@@ -1,0 +1,58 @@
+﻿start moodle-month
+
+month: {'04': 5109, '05': 4832, '06': 3891, '07': 4221, '08': 4219, '09': 3967, '10': 5659, '11': 5294, '12': 3375, '01': 3603, '02': 3260, '03': 4189}
+
+evaluation-turnaround-month: moodle turnaround, 500 projects tested
+  whole project: model 61%, baseline 62%, scored on 500 (forecast: model 500, baseline 500, both 500)
+  over at r 0.5 (nominal 0.50): model 0.47, baseline 0.56
+  over at r 0.8 (nominal 0.20): model 0.23, baseline 0.27
+  over at r 0.9 (nominal 0.10): model 0.15, baseline 0.18
+  step develop (n 212): model 97%, plain 95%, over at r 0.5 / 0.8 0.47 / 0.20
+  step integrate (n 500): model 68%, plain 65%, over at r 0.5 / 0.8 0.41 / 0.16
+  step peer-review (n 393): model 99%, plain 99%, over at r 0.5 / 0.8 0.53 / 0.25
+  step test (n 500): model 84%, plain 80%, over at r 0.5 / 0.8 0.54 / 0.24
+
+month-placebo: {'04': 5109, '10': 5659, '07': 4221, '11': 5294, '08': 4219, '02': 3260, '06': 3891, '09': 3967, '01': 3603, '05': 4832, '12': 3375, '03': 4189}
+
+evaluation-turnaround-month-placebo: moodle turnaround, 500 projects tested
+  whole project: model 61%, baseline 62%, scored on 500 (forecast: model 500, baseline 500, both 500)
+  over at r 0.5 (nominal 0.50): model 0.47, baseline 0.56
+  over at r 0.8 (nominal 0.20): model 0.23, baseline 0.27
+  over at r 0.9 (nominal 0.10): model 0.15, baseline 0.18
+  step develop (n 212): model 95%, plain 95%, over at r 0.5 / 0.8 0.45 / 0.17
+  step integrate (n 500): model 65%, plain 65%, over at r 0.5 / 0.8 0.38 / 0.16
+  step peer-review (n 393): model 99%, plain 99%, over at r 0.5 / 0.8 0.52 / 0.25
+  step test (n 500): model 79%, plain 80%, over at r 0.5 / 0.8 0.51 / 0.21
+
+week: {'17': 1126, '18': 1439, '19': 1409, '20': 999, '21': 860, '22': 811, '23': 831, '24': 1097, '25': 1002, '26': 812, '27': 991, '28': 881, '29': 958, '30': 939, '31': 937, '32': 837, '33': 1008, '34': 992, '35': 922, '36': 993, '37': 853, '38': 915, '39': 940, '40': 1150, '41': 1301, '42': 1205, '43': 1362, '44': 1396, '45': 1458, '46': 1237, '47': 1169, '48': 1064, '49': 941, '50': 1029, '51': 790, '52': 434, '01': 465, '02': 912, '03': 959, '04': 819, '05': 732, '06': 779, '07': 836, '08': 810, '09': 897, '10': 829, '11': 971, '12': 906, '13': 964, '14': 1152, '15': 1284, '16': 1185, '53': 31}
+
+evaluation-turnaround-week: moodle turnaround, 500 projects tested
+  whole project: model 61%, baseline 62%, scored on 500 (forecast: model 500, baseline 500, both 500)
+  over at r 0.5 (nominal 0.50): model 0.49, baseline 0.56
+  over at r 0.8 (nominal 0.20): model 0.24, baseline 0.27
+  over at r 0.9 (nominal 0.10): model 0.15, baseline 0.18
+  step develop (n 212): model 98%, plain 95%, over at r 0.5 / 0.8 0.47 / 0.20
+  step integrate (n 500): model 71%, plain 65%, over at r 0.5 / 0.8 0.41 / 0.16
+  step peer-review (n 393): model 99%, plain 99%, over at r 0.5 / 0.8 0.53 / 0.28
+  step test (n 500): model 83%, plain 80%, over at r 0.5 / 0.8 0.53 / 0.25
+
+week-placebo: {'15': 1284, '43': 1362, '31': 937, '42': 1205, '48': 1064, '35': 922, '09': 897, '25': 1002, '37': 853, '17': 1126, '04': 819, '19': 1409, '28': 881, '45': 1458, '36': 993, '07': 836, '14': 1152, '46': 1237, '49': 941, '10': 829, '22': 811, '08': 810, '24': 1097, '30': 939, '18': 1439, '39': 940, '29': 958, '33': 1008, '47': 1169, '03': 959, '51': 790, '40': 1150, '32': 837, '16': 1185, '21': 860, '11': 971, '06': 779, '02': 912, '23': 831, '34': 992, '20': 999, '05': 732, '13': 964, '52': 434, '50': 1029, '26': 812, '44': 1396, '27': 991, '12': 906, '41': 1301, '38': 915, '01': 465, '53': 31}
+
+evaluation-turnaround-week-placebo: moodle turnaround, 500 projects tested
+  whole project: model 62%, baseline 62%, scored on 500 (forecast: model 500, baseline 500, both 500)
+  over at r 0.5 (nominal 0.50): model 0.48, baseline 0.56
+  over at r 0.8 (nominal 0.20): model 0.25, baseline 0.27
+  over at r 0.9 (nominal 0.10): model 0.14, baseline 0.18
+  step develop (n 212): model 97%, plain 95%, over at r 0.5 / 0.8 0.47 / 0.18
+  step integrate (n 500): model 66%, plain 65%, over at r 0.5 / 0.8 0.39 / 0.15
+  step peer-review (n 393): model 99%, plain 99%, over at r 0.5 / 0.8 0.52 / 0.26
+  step test (n 500): model 81%, plain 80%, over at r 0.5 / 0.8 0.52 / 0.22
+
+moodle, whole project: typical error, each run on what it forecast | on the 500 projects every run forecast, with the share over at r 0.8
+  none: 500 of 500 forecast, 60% | 60%, 0.24
+  month: 500 of 500 forecast, 61% | 61%, 0.23
+  month-placebo: 500 of 500 forecast, 61% | 61%, 0.23
+  week: 500 of 500 forecast, 61% | 61%, 0.24
+  week-placebo: 500 of 500 forecast, 62% | 62%, 0.25
+done moodle-month (exit )
+all done

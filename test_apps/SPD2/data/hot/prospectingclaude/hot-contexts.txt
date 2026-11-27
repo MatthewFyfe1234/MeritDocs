@@ -1,0 +1,14 @@
+
+agentday: {'low': 1360, 'mid': 1867, 'high': 1745}
+
+evaluation-work-agentday: hot work, 500 projects tested
+  whole project: model 103%, baseline 1034%, scored on 50 (forecast: model 50, baseline 50, both 50)
+  over at r 0.5 (nominal 0.50): model 0.82, baseline 0.86
+  over at r 0.8 (nominal 0.20): model 0.50, baseline 0.78
+  over at r 0.9 (nominal 0.10): model 0.34, baseline 0.78
+  step map (n 500): model 89%, plain 196%, over at r 0.5 / 0.8 0.64 / 0.42
+  step validate (n 500): model 477%, plain 81%, over at r 0.5 / 0.8 0.92 / 0.92
+
+hot, whole project: typical error, each run on what it forecast | on the 50 projects every run forecast, with the share over at r 0.8
+  none: 50 of 500 forecast, 145% | 145%, 0.58
+  agentday: 50 of 500 forecast, 101% | 101%, 0.50

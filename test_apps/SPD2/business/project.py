@@ -7,7 +7,8 @@ from dataclasses import dataclass
 from business.analysis.accumulation import (accumulate, add_job_orders, arriving, ordering,
                                             product_values, total)
 from business.analysis.experience import eligible, gained
-from business.analysis.forecasting import distribution, percentile, product_value, recorded_value
+from business.analysis.forecasting import (CONTEXTS, distribution, in_context, percentile, product_value,
+                                           recorded_value)
 from business.structure.process import OUTSIDE
 from business.structure.derivation import ProjectProcess, derive, inputs, job_steps, outputs
 
@@ -41,6 +42,10 @@ class Project:
                                                  # was recorded
     median_value: dict                           # the project's own value read at the median, {metric:
                                                  # value}
+    samples: dict                                # the project's own value, sample by sample, {metric:
+                                                 # [values]}, for reading it at any r
+    step_samples: dict                           # each step's forecast, sample by sample, {step: {metric:
+                                                 # [values]}}
 
 
 @dataclass
@@ -106,9 +111,11 @@ def contract(j, project, G, own, r, operators=None, products=None, order=None):
 
 
 def project(i, r, T, G, mu, selections, agents, trace, floors=None, credited=None, given=None,
-            operators=None, order=None, uses=None, combine=None):
+            operators=None, order=None, uses=None, combine=None, memo=None, contexts=None, ready=None,
+            holders=None):
     """Project(T-hat) for project i, its selection T-hat being selections[i], everything read at r and
-       taken with the empty context, pooling over who will do the work.
+       taken with the empty context, pooling over who will do the work, but at a step given a context
+       once it is ready.
 
        floors     each floored node's (descriptor, floor) by its id (see eligible)
        credited   experience credited by hand, by (agent id, step id)
@@ -120,16 +127,29 @@ def project(i, r, T, G, mu, selections, agents, trace, floors=None, credited=Non
                   given
        combine    how each metric combines a descriptor's values over several instances, {metric:
                   combine} (see distribution), sum where none is given
+       memo       the past projects' descriptors and records by step (see points), to share between
+                  projects forecast from the same past and selections, a project's own records left
+                  out as it is forecast
+       contexts   the context each step is forecast in once ready, {step: name} (see CONTEXTS)
+       ready      when each of the project's steps became ready, {step: time}, those not yet ready
+                  absent; a step with a context is forecast from the past records whose step became
+                  ready in the same context, the weekday, say
+       holders    each job's contract holder, {job: agent}, once the contracts are taken: the project's
+                  own value then has an agent holding several jobs perform all their steps in turn (see
+                  add_job_orders); each contract's forecasts stand as agreed
 
        A metric is offered only where every step of the project it is measured at has a forecast for
        it, since its contracts and the project's own value need them all. A metric that depends on
        another is read at the other's value at the step: the value recorded there in project i, or else
        the median of its forecast, until one is chosen."""
     floors, credited, given, operators = floors or {}, credited or {}, given or {}, operators or {}
-    uses, combine = uses or {}, combine or {}
+    uses, combine, contexts, ready = uses or {}, combine or {}, contexts or {}, ready or {}
     process = derive(selections[i], mu, G)
+    context = {s: in_context(name, CONTEXTS[name](ready[s])) for s, name in contexts.items()
+               if s in process.steps and ready.get(s)}
 
     own = {}
+    memo = {} if memo is None else memo                  # past projects' descriptors, read once for all metrics
 
     def chosen(depends, s):
         if depends is None:
@@ -144,9 +164,9 @@ def project(i, r, T, G, mu, selections, agents, trace, floors=None, credited=Non
         if metric.kind != "numerical":
             continue                                     # see NOTES: categorical metrics
         steps = [s for s in process.steps if metric.steps is None or s in metric.steps]
-        samples = {s: distribution(s, m, i, trace, selections, mu, T, uses=uses.get(m),
+        samples = {s: distribution(s, m, i, trace, selections, mu, T, context.get(s), uses=uses.get(m),
                                    combine=combine.get(m), given=given.get((s, m)),
-                                   depends=metric.depends, at=chosen(metric.depends, s))
+                                   depends=metric.depends, at=chosen(metric.depends, s), memo=memo)
                    for s in steps}
         if samples and all(x is not None for x in samples.values()):
             own[m] = samples
@@ -155,7 +175,7 @@ def project(i, r, T, G, mu, selections, agents, trace, floors=None, credited=Non
                                   lambda e, m=m: product_value(e, m, i, selections, mu))
                 for m in own if m in operators}
     jobs = {G.steps[s].job for s in process.steps}
-    ordered = add_job_orders(process, G, order)
+    ordered = add_job_orders(process, G, order, holders)
 
     runs = {m: total(own[m], process.steps) for m in own}            # the project's value, sample by sample
     for m in own:
@@ -174,6 +194,8 @@ def project(i, r, T, G, mu, selections, agents, trace, floors=None, credited=Non
         value={**totals, **accumulated},
         median={s: {m: percentile(own[m][s], 0.5) for m in own if s in own[m]} for s in process.steps},
         median_value={m: percentile(runs[m], 0.5) for m in own},
+        samples=runs,
+        step_samples={s: {m: own[m][s] for m in own if s in own[m]} for s in process.steps},
     )
 
 
@@ -193,19 +215,21 @@ def reissue(j, holder, offered):
     return take(j, holder, offered) if holder in offered.eligible.get(j, set()) else None
 
 
-def delivery(i, process, G, mu, selections, trace, operators=None, order=None, floors=None):
+def delivery(i, process, G, mu, selections, trace, operators=None, order=None, floors=None, holders=None):
     """Project i's Delivery, as far as it has been executed: its records at each step executed, combined
        for each metric, the agents they name at each job's steps and the experience each gained there,
        the steps ready next, and the metrics accumulated along paths, as the forecasts are, over the
        recorded values instead of samples.
 
        A step is executed once it has records, and ready once every step before it in G_T-hat^J has
-       been, one agent performing a job's steps in turn.
+       been, one agent performing a job's steps in turn, and an agent holding several jobs all of theirs.
 
        operators  the Operators of each metric accumulated along paths, {metric: Operators}
        order      the order the steps were executed in (see ordering)
        floors     each floored node's (descriptor, floor) by its id, which experience is measured in
-                  (see gained)"""
+                  (see gained)
+       holders    each job's contract holder, {job: agent}, where the contracts are taken (see
+                  add_job_orders)"""
     operators, floors = operators or {}, floors or {}
     recorded = {}
     for s in process.steps:
@@ -219,7 +243,7 @@ def delivery(i, process, G, mu, selections, trace, operators=None, order=None, f
     ran = lambda a: [s for s in recorded if any(r.project == i and r.step == s and r.agents and a in r.agents
                                                 for r in trace)]
     gains = {a: gained(a, ran(a), i, trace, floors, selections, mu) for names in agents.values() for a in names}
-    ordered = add_job_orders(process, G, order)
+    ordered = add_job_orders(process, G, order, holders)
     before = lambda v: [u for u, w in ordered.precedence if w == v]
     ready = sorted(v for v in process.steps if v not in recorded and all(u in recorded for u in before(v)))
     done = len(recorded) == len(process.steps)
@@ -227,7 +251,7 @@ def delivery(i, process, G, mu, selections, trace, operators=None, order=None, f
     arrived, accumulated, value = {}, {}, {}
     for m in G.metrics:
         if m not in operators:
-            if done and all(m in recorded[s] for s in process.steps):
+            if G.metrics[m].kind == "numerical" and done and all(m in recorded[s] for s in process.steps):
                 value[m] = sum(recorded[s][m] for s in process.steps)
             continue
         ops = operators[m]

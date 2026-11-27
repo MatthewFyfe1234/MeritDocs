@@ -1,0 +1,18 @@
+== vancomycin: 10698 first orders in mg, 1000 tested; median dose 1000 mg, 8 distinct
+  dose, no descriptor: median absolute error 0 mg, over at r 0.8 0.11 (n 1000)
+  dose, weight: median absolute error 57 mg, over at r 0.8 0.19 (n 1000)
+  daily dose, no descriptor: median absolute error 500 mg, over at r 0.8 0.11 (n 719)
+  daily dose, weight: median absolute error 508 mg, over at r 0.8 0.18 (n 719)
+  daily dose, weight and creatinine: median absolute error 396 mg, over at r 0.8 0.18 (n 719)
+  by quarter of weight: 1-66 kg: dose 1000, forecast 931 | 66-78 kg: dose 1000, forecast 985 | 78-93 kg: dose 1000, forecast 1020 | 93-250 kg: dose 1000, forecast 1089
+
+== enoxaparin: 791 first orders in mg, 791 tested; median dose 70 mg, 16 distinct
+  dose, no descriptor: median absolute error 20 mg, over at r 0.8 0.15 (n 791)
+  dose, weight: median absolute error 14 mg, over at r 0.8 0.20 (n 791)
+  by quarter of weight: 0-64 kg: dose 50, forecast 60 | 64-75 kg: dose 70, forecast 67 | 75-90 kg: dose 80, forecast 74 | 90-250 kg: dose 100, forecast 88
+
+== destination by age alone, 500 stays: Brier, no descriptor | age
+  Home health care: 0.234 | 0.234 (skill +0.00)
+  Home: 0.190 | 0.190 (skill +0.00)
+  Skilled nursing facility: 0.198 | 0.198 (skill +0.00)
+  Hospice: 0.025 | 0.025 (skill +0.00)

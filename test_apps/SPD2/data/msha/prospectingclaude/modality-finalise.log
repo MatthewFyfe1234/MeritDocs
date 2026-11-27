@@ -1,0 +1,39 @@
+msha, days: 1 steps with 150+ records above zero; log errors leave-one-out, up to 400 projects a step; Silverman's test, multimodal where the bootstrap share < 0.05; whole units spread within the unit
+[----------] msha finalise: 0 of 400 projects, 0 min
+[#---------] msha finalise: 40 of 400 projects, 1 min, about 13 min to go
+[##--------] msha finalise: 80 of 400 projects, 2 min, about 9 min to go
+[###-------] msha finalise: 120 of 400 projects, 3 min, about 7 min to go
+[####------] msha finalise: 160 of 400 projects, 3 min, about 5 min to go
+[#####-----] msha finalise: 200 of 400 projects, 4 min, about 4 min to go
+[######----] msha finalise: 240 of 400 projects, 4 min, about 3 min to go
+[#######---] msha finalise: 280 of 400 projects, 5 min, about 2 min to go
+[########--] msha finalise: 320 of 400 projects, 6 min, about 1 min to go
+[#########-] msha finalise: 360 of 400 projects, 6 min, about 1 min to go
+[##########] msha finalise: 400 of 400 projects, 7 min, about 0 min to go
+
+finalise (400 tested)
+  nothing: 400; multimodal (bootstrap share 0.00, critical bandwidth 0.36, spread sd 0.55)
+    the smaller mode, above +1.19: 33 records (8%), median actual 223 against 45
+  descriptors: 400; multimodal (bootstrap share 0.01, critical bandwidth 0.24, spread sd 0.50)
+    the smaller mode, above +1.10: 24 records (6%), median actual 210 against 45
+  descriptors and office: 400; multimodal (bootstrap share 0.00, critical bandwidth 0.24, spread sd 0.50)
+    the smaller mode, above +1.10: 24 records (6%), median actual 210 against 45
+  descriptors and contested: 400; multimodal (bootstrap share 0.00, critical bandwidth 0.10, spread sd 0.28)
+    the smaller mode, below -0.13: 155 records (39%), median actual 36 against 45
+  descriptors and placebo: 400; multimodal (bootstrap share 0.01, critical bandwidth 0.24, spread sd 0.50)
+    the smaller mode, above +1.10: 24 records (6%), median actual 210 against 45
+  without the descriptors, the sides of the antimode (+1.19) by its value: Cramer's V 0.33 (shuffles as high 0.00); with it multimodal
+  without office, the sides of the antimode (+1.10) by its value: Cramer's V - (shuffles as high 1.00); with it multimodal
+  without contested, the sides of the antimode (+1.10) by its value: Cramer's V 0.63 (shuffles as high 0.00); with it multimodal
+  without placebo, the sides of the antimode (+1.10) by its value: Cramer's V - (shuffles as high 1.00); with it multimodal
+
+Steps multimodal, by setting
+  nothing: 1 of 1
+  descriptors: 1 of 1
+  descriptors and office: 1 of 1
+  descriptors and contested: 1 of 1
+  descriptors and placebo: 1 of 1
+  a multimodal spread's sides told apart by the descriptors: 1 of 1
+  a multimodal spread's sides told apart by office: 0 of 1
+  a multimodal spread's sides told apart by contested: 1 of 1
+  a multimodal spread's sides told apart by placebo: 0 of 1

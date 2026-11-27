@@ -1,44 +1,68 @@
 """A past project replayed from its records, as it was: who executed each step and what was recorded there,
-   against its forecast at r. Nothing is written. Where the data does not order the projects in time, as
-   MIMIC's date-shifted stays do not, the other projects stand for the past: the forecast is fitted on
-   them, as the model's forecasts always are, and the experience shown before the replay is theirs."""
+   against its forecast at r. Nothing is written. The forecast is fitted on the past of the project's fold
+   (see preparation), as the evaluation's is, and the experience shown before the replay is that past's:
+   where the dates are real, the records dated before its block began; where the data does not order the
+   projects in time, as MIMIC's date-shifted stays do not, every other project's. A step the dataset gives a
+   context is forecast in it once ready, from when its records say it became ready; the contracts, taken
+   before, keep their forecasts.
+
+   A contract binds one agent: each job's holder is the agent recorded on most of its steps, the earliest
+   where several tie. Every other agent its steps' records name worked on them too, and comes on with the
+   holder, so a step recorded with several agents keeps them all."""
 
 import business
-from simulation.builder import change
-from simulation.events import emit
+import preparation
+from business.analysis.forecasting import CONTEXTS
+from simulation.simulator.builder import change
+from simulation.simulator.events import emit
 
 
 def replay(dataset_id, i, r):
-    """Project i as a run for the page to play back: its process, offer and events, who took each job
-       first, who executed each step, its delivery, every step executed, and each agent's experience
-       without it."""
+    """Project i as a run for the page to play back: its process, offer and events, each job's holder,
+       {job: agent}, every agent recorded at each step, {step: [agent]}, everyone who worked on each job,
+       holder first, {job: [agent]}, its delivery, every step executed, each agent's experience without
+       it, and the context each step was forecast in, {step: value}."""
     M = business.load_model(dataset_id)
     G = M["G"]
     tree = business.read(business.dataset_dir(dataset_id) / "selections.json")[i]
-    process, offered, log = change(M, tree, i, r, heading="replayed")
+    past = {**M, "trace": preparation.fold_of(M, preparation.settings(dataset_id), i).past}
+    process, offered, log = change(past, tree, i, r, heading="replayed")
     delivered = business.delivered(M, i)
 
     time = next(iter(delivered.arrived), None)               # a path metric, by which the steps start
     start = delivered.arrived[time] if time else {}
     executed = sorted(delivered.recorded, key=lambda s: (start.get(s, 0), s))
-    agent_at = {}
+    agents_at = {}                                           # every agent the step's records name
     for rec in M["trace"]:
-        if rec.project == i and rec.agents and rec.step not in agent_at:
-            agent_at[rec.step] = min(rec.agents)          # a record's agents are a set
+        if rec.project == i and rec.agents:
+            agents_at.setdefault(rec.step, set()).update(rec.agents)
+    agents_at = {s: sorted(a) for s, a in agents_at.items()}
 
-    taken, holder = {}, {}
+    ready = {}                                               # when each step became ready
+    for rec in M["trace"]:
+        if rec.project == i and rec.time is not None:
+            ready[rec.step] = min(ready.get(rec.step, rec.time), rec.time)
+    contexts = {s: CONTEXTS[name](ready[s]) for s, name in M["contexts"].items()
+                if s in ready and s in process.steps} if offered else {}
+    if contexts:
+        within = business.offer(past, M["selections"], i, r, ready=ready)
+        for s in contexts:
+            offered.forecasts[s] = within.forecasts[s]
+
+    steps_of, first = {}, {}                                 # each job's agents: steps recorded on, when first
+    for k, s in enumerate(executed):
+        for a in agents_at.get(s, []):
+            steps_of.setdefault(G.steps[s].job, {}).setdefault(a, 0)
+            steps_of[G.steps[s].job][a] += 1
+            first.setdefault((G.steps[s].job, a), k)
+    taken, crew = {}, {}
+    for j, counts in steps_of.items():
+        crew[j] = sorted(counts, key=lambda a: (-counts[a], first[(j, a)], a))
+        taken[j] = crew[j][0]
+        emit(log, "taken", [j, taken[j]], agent=M["agents"][taken[j]].name, job=G.jobs[j].name)
     for s in executed:
-        j, agent = G.steps[s].job, agent_at.get(s)
-        if agent is None:
-            continue
-        if j not in taken:
-            taken[j] = holder[j] = agent
-            emit(log, "taken", [j, agent], agent=M["agents"][agent].name, job=G.jobs[j].name)
-        elif holder[j] != agent:
-            emit(log, "took over", [j, holder[j], agent], job=G.jobs[j].name,
-                 before=M["agents"][holder[j]].name, after=M["agents"][agent].name)
-            holder[j] = agent
-    for s in executed:
+        if s in contexts:
+            emit(log, "in context", [s], step=G.steps[s].name, value=contexts[s])
         for m, y in delivered.recorded[s].items():
             forecast = offered.forecasts[s].get(m) if offered else None
             emit(log, "recorded", [s], step=G.steps[s].name, metric=m, actual=round(y, 2),
@@ -48,5 +72,4 @@ def replay(dataset_id, i, r):
         emit(log, "delivered", [], project=i, metric=m, actual=round(y, 2),
              forecast="no" if forecast is None else round(forecast, 2))
 
-    others = {**M, "trace": [rec for rec in M["trace"] if rec.project != i]}
-    return process, offered, taken, agent_at, delivered, executed, log, business.experience(others)
+    return process, offered, taken, agents_at, crew, delivered, executed, log, business.experience(past), contexts

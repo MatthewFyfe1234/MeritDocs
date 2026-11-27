@@ -1,0 +1,14 @@
+{
+  "name": "Avian influenza outbreaks (WAHIS)",
+  "description": "Outbreaks of high pathogenicity avian influenza in poultry notified to WOAH from events begun 2017 to 2024, each a project on a master process mapped before any outbreak: a step for each control measure the country applies (culling, disposal, disinfection, zoning, surveillance and the rest), then the outbreak resolved, with what is known when it is found bound beforehand.",
+  "importer": "importers.import_wahis",
+  "operators": {"days": "time"},
+  "preparation": {"years": [2017, 2024], "folds": {"kind": "time", "months": 6}},
+  "credit": {
+    "source": "WOAH World Animal Health Information System (WAHIS)",
+    "url": "https://wahis.woah.org",
+    "citation": "World Organisation for Animal Health. World Animal Health Information System (WAHIS), immediate notifications and follow-up reports of high pathogenicity avian influenza in poultry, events 2017 to 2024, fetched November 2026.",
+    "verify": "Public data under WOAH's terms of use; check them before publishing."
+  },
+  "records": {"dated": "start", "elapsed": "days", "hours per unit": 24}
+}

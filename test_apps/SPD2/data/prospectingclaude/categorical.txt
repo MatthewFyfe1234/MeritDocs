@@ -1,0 +1,14 @@
+== hot
+hot outcome, at most 500 projects
+  validate, invalidated (50 forecast, 4% took it): Brier model 0.064, base rate 0.069, skill +0.08
+    calibration: 0.0-0.1: forecast 0.05, took 0.06 (n 34) | 0.2-0.3: forecast 0.28, took 0.00 (n 15) | 0.3-0.5: forecast 0.33, took 0.00 (n 1)
+  map, bad imagery (60 forecast, 0% took it): Brier model 0.001, base rate 0.003, skill +0.57
+    calibration: 0.0-0.1: forecast 0.03, took 0.00 (n 60)
+
+== scales
+scales ruling, at most 500 projects
+  mtd-ruling, granted (324 forecast, 62% took it): Brier model 0.232, base rate 0.236, skill +0.02
+    calibration: 0.3-0.5: forecast 0.48, took 0.60 (n 5) | 0.5-1.0: forecast 0.66, took 0.62 (n 319)
+  sj-ruling, granted (71 forecast, 83% took it): Brier model 0.198, base rate 0.195, skill -0.02
+    calibration: 0.2-0.3: forecast 0.23, took 1.00 (n 5) | 0.5-1.0: forecast 0.70, took 0.82 (n 66)
+

@@ -1,0 +1,14 @@
+{
+  "name": "Humanitarian mapping (HOT)",
+  "description": "Tasks of six HOT Tasking Manager projects, 2018 to 2023, each a project mapped and then validated by volunteers who chose it, with the time each held it locked recorded apart from the time it waited.",
+  "importer": "importers.import_hot",
+  "operators": {"turnaround": "time"},
+  "preparation": {"years": [2018, 2024], "folds": {"kind": "time", "days": 7}},
+  "credit": {
+    "source": "HOT Tasking Manager, Humanitarian OpenStreetMap Team",
+    "url": "https://tasks.hotosm.org",
+    "citation": "Humanitarian OpenStreetMap Team. Tasking Manager public API, projects 4944, 7588, 9838, 10881, 13893 and 15869, fetched November 2026.",
+    "verify": "Task histories name OpenStreetMap users; check HOT's terms before publishing, and keep the source out of any release."
+  },
+  "records": {"dated": "start", "elapsed": "turnaround", "hours per unit": 1}
+}

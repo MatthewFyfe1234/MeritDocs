@@ -1,0 +1,10 @@
+CRRT filters: 5551 in 2184 admissions, 5399 ended with their run before any change (censored); median life beyond the data (Kaplan-Meier), 41 among those changed; 72 changed as clotted
+  wear, TMP by the filter's age (median, n): 0-6h 66 (20260), 6-12h 75 (16706), 12-24h 79 (27553), 24-48h 83 (41330), 48-h 85 (78280)
+  wear, pressure drop by the filter's age (median, n): 0-6h 36 (20161), 6-12h 39 (16631), 12-24h 41 (27453), 24-48h 41 (41242), 48-h 42 (78136)
+  delivery, ultrafiltrate over the prescribed rates, by age (median, n): 0-6h 0.08 (27687), 6-12h 0.09 (24548), 12-24h 0.09 (40295), 24-48h 0.09 (58522), 48-h 0.09 (99041)
+  clearance, urea's fall in % an hour within one filter, by its age (median, n): 0-6h 2.22 (1055), 6-12h 1.87 (3060), 12-24h 1.61 (5026), 24-48h 1.06 (7294), 48-h 0.00 (12443)
+
+== urea clearance (% an hour) through the model, the stay's first pair of labs within a filter
+  240 of 240 cases tested; median urea clearance +3.01; median absolute error (over at r 0.8): descriptors only 0.80 (0.22) | filter age 0.79 (0.22) | TMP 0.80 (0.22) | filter age + TMP 0.81 (0.22) | plain median 0.81 (the project's own cases left out)
+== the first filter's life (hours to its change), 4 stays with early TMP, given it was changed (383 stays' first filters ended with the run, left out: the lives forecast run short of all filters'); citrate on 4, median life with citrate 63, without 0
+  4 of 4 cases tested; median filter life +62.58; median absolute error (over at r 0.8): descriptors only 16.84 (0.25) | citrate 16.84 (0.25) | TMP early + TMP rise 16.84 (0.25) | TMP early + TMP rise + citrate + blood flow 16.84 (0.25) | plain median 16.84 (the project's own cases left out)

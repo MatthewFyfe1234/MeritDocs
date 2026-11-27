@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Plus, Trash2, ChevronRight, Pencil, Film, StickyNote, FileText } from 'lucide-react';
 import type { DeckConfig, NamedVariation, StickNotesConfig, VideoConfig } from '../types';
 import { generateId } from '../types';
@@ -27,6 +27,40 @@ interface VideoGroup {
 interface SticknotesEntry {
   key: string;
   sticknotes: StickNotesConfig;
+}
+
+/** The heading of each kind of document's section. */
+const DOCUMENT_HEADINGS: Record<string, string> = { Paper: 'Papers', 'Data report': 'Data reports', Print: 'Print' };
+
+/** A home-page section whose heading collapses it; whether it is open is remembered in this browser. */
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  const storageKey = `home-section:${title}`;
+  const [open, setOpen] = useState(() => {
+    try { return localStorage.getItem(storageKey) !== 'closed'; } catch { return true; }
+  });
+  const toggle = () => {
+    setOpen(o => {
+      try { localStorage.setItem(storageKey, o ? 'closed' : 'open'); } catch { /* storage unavailable */ }
+      return !o;
+    });
+  };
+  return (
+    <div className="mb-10">
+      <button
+        onClick={toggle}
+        className="w-full flex items-center gap-1.5 text-left text-xs font-semibold uppercase tracking-widest pb-2"
+        style={{
+          color: 'var(--slide-primary)', opacity: 0.5, borderBottom: '1px solid var(--slide-border-primary)',
+          marginBottom: open ? '1rem' : 0,
+        }}
+        aria-expanded={open}
+      >
+        <ChevronRight className="w-3.5 h-3.5 transition-transform" style={{ transform: open ? 'rotate(90deg)' : 'none' }} />
+        {title}
+      </button>
+      {open && children}
+    </div>
+  );
 }
 
 export function DeckSelector({
@@ -120,13 +154,7 @@ export function DeckSelector({
         </div>
 
         {sticknotesEntries && sticknotesEntries.length > 0 && (
-          <div className="mb-10">
-            <div
-              className="text-xs font-semibold uppercase tracking-widest mb-4 pb-2"
-              style={{ color: 'var(--slide-primary)', opacity: 0.5, borderBottom: '1px solid var(--slide-border-primary)' }}
-            >
-              Sticknotes
-            </div>
+          <Section title="Sticknotes">
             <div className="flex flex-col gap-3">
               {sticknotesEntries.map(({ key, sticknotes }) => (
                 <div
@@ -151,19 +179,14 @@ export function DeckSelector({
                 </div>
               ))}
             </div>
-          </div>
+          </Section>
         )}
 
-        {documentEntries && documentEntries.length > 0 && (
-          <div className="mb-10">
-            <div
-              className="text-xs font-semibold uppercase tracking-widest mb-4 pb-2"
-              style={{ color: 'var(--slide-primary)', opacity: 0.5, borderBottom: '1px solid var(--slide-border-primary)' }}
-            >
-              Documents
-            </div>
+        {/* One section per kind of document, in the order the kinds first appear */}
+        {[...new Set((documentEntries ?? []).map(d => d.kind))].map(kind => (
+          <Section key={kind} title={DOCUMENT_HEADINGS[kind] ?? kind}>
             <div className="flex flex-col gap-3">
-              {documentEntries.map(({ key, title, kind }) => (
+              {documentEntries!.filter(d => d.kind === kind).map(({ key, title }) => (
                 <div
                   key={key}
                   className="flex items-center justify-between px-5 py-4 rounded-lg"
@@ -173,7 +196,6 @@ export function DeckSelector({
                     <FileText className="w-4 h-4 shrink-0" style={{ color: 'var(--slide-accent)', opacity: 0.7 }} />
                     <div>
                       <div className="text-sm font-semibold" style={{ color: 'var(--slide-primary)' }}>{title}</div>
-                      <div className="text-xs mt-0.5" style={{ color: 'var(--slide-text)', opacity: 0.4 }}>{kind}</div>
                     </div>
                   </div>
                   <button
@@ -186,21 +208,11 @@ export function DeckSelector({
                 </div>
               ))}
             </div>
-          </div>
-        )}
+          </Section>
+        ))}
 
         {videoGroups && videoGroups.length > 0 && (
-          <div className="mb-10">
-            <div
-              className="text-xs font-semibold uppercase tracking-widest mb-4 pb-2"
-              style={{
-                color: 'var(--slide-primary)',
-                opacity: 0.5,
-                borderBottom: '1px solid var(--slide-border-primary)',
-              }}
-            >
-              Videos
-            </div>
+          <Section title="Videos">
             <div className="flex flex-col gap-3">
               {videoGroups.map(group => group.entries.map(({ key, video }) => (
                 <div
@@ -229,17 +241,11 @@ export function DeckSelector({
                 </div>
               )))}
             </div>
-          </div>
+          </Section>
         )}
 
         {timelineGroups && timelineGroups.length > 0 && (
-          <div className="mb-10">
-            <div
-              className="text-xs font-semibold uppercase tracking-widest mb-4 pb-2"
-              style={{ color: 'var(--slide-primary)', opacity: 0.5, borderBottom: '1px solid var(--slide-border-primary)' }}
-            >
-              Timelines
-            </div>
+          <Section title="Timelines">
             <div className="flex flex-col gap-3">
               {timelineGroups.map(group => group.entries.map(({ key, title }) => (
                 <div
@@ -261,22 +267,11 @@ export function DeckSelector({
                 </div>
               )))}
             </div>
-          </div>
+          </Section>
         )}
 
         {groups.map(group => (
-          <div key={group.label} className="mb-10">
-            <div
-              className="text-xs font-semibold uppercase tracking-widest mb-4 pb-2"
-              style={{
-                color: 'var(--slide-primary)',
-                opacity: 0.5,
-                borderBottom: '1px solid var(--slide-border-primary)',
-              }}
-            >
-              {group.label}
-            </div>
-
+          <Section key={group.label} title={group.label}>
             <div className="flex flex-col gap-3">
               {group.entries.map(({ key, deck }) => {
                 const deckVariations = variations.filter(v => v.deckKey === key);
@@ -378,7 +373,7 @@ export function DeckSelector({
                 );
               })}
             </div>
-          </div>
+          </Section>
         ))}
       </div>
 

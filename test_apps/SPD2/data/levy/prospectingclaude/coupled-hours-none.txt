@@ -1,0 +1,48 @@
+
+worker against the descriptors: Cramer's V over all steps (by step)
+  part.type: 0.24 (final-qc 0.49, flat-grinding 0.35, lapping 0.25, laser 0.23, machining 0.39, machining-qc 0.47, packing 0.30, round-grinding 0.28)
+  order.quantity: 0.23 (final-qc 0.20, flat-grinding 0.31, lapping 0.34, laser 0.35, machining 0.31, machining-qc 0.17, packing 0.07, round-grinding 0.39)
+
+machine against the descriptors: Cramer's V over all steps (by step)
+  part.type: 0.21 (flat-grinding 0.17, machining 0.44, round-grinding 0.30)
+  order.quantity: 0.17 (flat-grinding 0.16, machining 0.31, round-grinding 0.34)
+
+shift against the descriptors: Cramer's V over all steps (by step)
+  part.type: 0.09 (final-qc 0.40, flat-grinding 0.43, lapping 0.30, laser 0.25, machining 0.24, machining-qc 0.29, round-grinding 0.32)
+  order.quantity: 0.04 (final-qc 0.15, flat-grinding 0.10, lapping 0.23, laser 0.09, machining 0.14, machining-qc 0.07, round-grinding 0.12)
+
+weekday against the descriptors: Cramer's V over all steps (by step)
+  part.type: 0.10 (final-qc 0.24, flat-grinding 0.33, lapping 0.25, laser 0.24, machining 0.22, machining-qc 0.24, packing 0.28, round-grinding 0.33)
+  order.quantity: 0.06 (final-qc 0.16, flat-grinding 0.31, lapping 0.15, laser 0.24, machining 0.16, machining-qc 0.17, packing 0.14, round-grinding 0.19)
+
+evaluation-hours-cd-none: levy hours, 155 projects tested
+  whole project: model 36%, baseline 41%
+  over at r 0.5 (nominal 0.50): model 0.43, baseline 0.50
+  over at r 0.8 (nominal 0.20): model 0.22, baseline 0.31
+  over at r 0.9 (nominal 0.10): model 0.13, baseline 0.27
+  step final-qc (n 155): model 65%, plain 69%, over at r 0.5 / 0.8 0.52 / 0.19
+  step fix (n 4): model 301%, plain 74%, over at r 0.5 / 0.8 0.50 / 0.50
+  step flat-grinding (n 52): model 64%, plain 68%, over at r 0.5 / 0.8 0.46 / 0.24
+  step heat (n 6): model 66%, plain 3234%, over at r 0.5 / 0.8 0.60 / 0.40
+  step lapping (n 108): model 46%, plain 60%, over at r 0.5 / 0.8 0.51 / 0.25
+  step laser (n 134): model 57%, plain 55%, over at r 0.5 / 0.8 0.49 / 0.24
+  step machining (n 136): model 37%, plain 57%, over at r 0.5 / 0.8 0.53 / 0.23
+  step machining-qc (n 136): model 66%, plain 53%, over at r 0.5 / 0.8 0.50 / 0.22
+  step packing (n 155): model 10%, plain 0%, over at r 0.5 / 0.8 0.49 / 0.21
+  step round-grinding (n 93): model 44%, plain 70%, over at r 0.5 / 0.8 0.54 / 0.25
+
+evaluation-hours-cd-none-nodesc: levy hours, 155 projects tested
+  whole project: model 53%, baseline 51%
+  over at r 0.5 (nominal 0.50): model 0.38, baseline 0.50
+  over at r 0.8 (nominal 0.20): model 0.19, baseline 0.20
+  over at r 0.9 (nominal 0.10): model 0.14, baseline 0.10
+  step final-qc (n 155): model 69%, plain 69%, over at r 0.5 / 0.8 0.50 / 0.19
+  step fix (n 4): model 74%, plain 74%, over at r 0.5 / 0.8 0.50 / 0.50
+  step flat-grinding (n 52): model 66%, plain 68%, over at r 0.5 / 0.8 0.54 / 0.19
+  step heat (n 6): model 3234%, plain 3234%, over at r 0.5 / 0.8 0.50 / 0.33
+  step lapping (n 108): model 60%, plain 60%, over at r 0.5 / 0.8 0.49 / 0.20
+  step laser (n 134): model 57%, plain 55%, over at r 0.5 / 0.8 0.51 / 0.20
+  step machining (n 136): model 56%, plain 57%, over at r 0.5 / 0.8 0.51 / 0.21
+  step machining-qc (n 136): model 53%, plain 53%, over at r 0.5 / 0.8 0.51 / 0.21
+  step packing (n 155): model 0%, plain 0%, over at r 0.5 / 0.8 0.32 / 0.13
+  step round-grinding (n 93): model 70%, plain 70%, over at r 0.5 / 0.8 0.51 / 0.23

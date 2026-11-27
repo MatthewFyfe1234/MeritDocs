@@ -42,10 +42,17 @@ def dataset_dir(dataset_id):
     return path
 
 
+# The order the datasets are listed in: the generic one, Vanhoucke's, the hospital, software, then cases handled
+# in an office, construction and manufacturing, then work in the field. Any not listed follow, by id.
+ORDER = ["generic", "dslib-it", "dslib-construction", "mimic-iv", "moodle", "bpic2012", "scales", "sf-buildings", "levy",
+         "pharma", "msha", "hot", "wahis", "lade"]
+
+
 def list_datasets():
-    """The datasets, each with its name and its credit (its source and citation), if any."""
+    """The datasets, in ORDER, each with its name and its credit (its source and citation), if any."""
+    rank = lambda d: (ORDER.index(d.name) if d.name in ORDER else len(ORDER), d.name)
     return [{"id": d.name, **{k: v for k, v in read(d / "dataset.json").items() if k in ("name", "credit")}}
-            for d in sorted(DATA.iterdir()) if (d / "dataset.json").is_file()]
+            for d in sorted(DATA.iterdir(), key=rank) if (d / "dataset.json").is_file()]
 
 
 def dataset_info(dataset_id):
@@ -53,9 +60,23 @@ def dataset_info(dataset_id):
     return read(dataset_dir(dataset_id) / "dataset.json")
 
 
+_loaded = {}                                     # each dataset's model, with its files' times when read
+
+
 def load_model(dataset_id):
-    """A dataset's model: its JSON parts checked, then read. A part other than REQUIRED may be absent."""
+    """A dataset's model: its JSON parts checked, then read. A part other than REQUIRED may be absent.
+       Kept until one of its files changes, so it is read once, not on every request; callers do not
+       change it, copying what they vary ({**M, "trace": ...})."""
     path = dataset_dir(dataset_id)
+    stamp = tuple(sorted((f.name, f.stat().st_mtime) for f in path.glob("*.json")))
+    if dataset_id in _loaded and _loaded[dataset_id][0] == stamp:
+        return _loaded[dataset_id][1]
+    M = _read_model(dataset_id, path)
+    _loaded[dataset_id] = (stamp, M)
+    return M
+
+
+def _read_model(dataset_id, path):
     parts = {part: read(path / f"{part}.json") for part in PARTS if (path / f"{part}.json").is_file()}
     for part in REQUIRED:
         if part not in parts:
@@ -82,6 +103,8 @@ def load_model(dataset_id):
         "given": parts.get("given", {}),                 # given forecasts: {step: {metric: value}}
         "operators": {m: OPERATORS[name] for m, name in settings.get("operators", {}).items()},
         "uses": read_uses(settings.get("uses", {}), G),
+        "contexts": settings.get("contexts", {}),        # {step: context name} (see CONTEXTS)
+        "records": settings.get("records", {}),          # how the importer dates the records (importers.common.records_as)
     }
 
 
@@ -110,11 +133,13 @@ def load_project(dataset_id, i, r):
     return offer(M, M["selections"], i, r)
 
 
-def offer(M, selections, i, r):
+def offer(M, selections, i, r, memo=None, ready=None, holders=None):
     """Project i offered from a loaded model M, its selection among selections (a new project's
-       included), read at the r-percentile, with the dataset's floors, credited experience and given
-       forecasts. A given forecast is a number, or a formula over descriptors read at the step's values
-       in this project, D(s, i), as an estimate that scales with size."""
+       included), read at the r-percentile, with the dataset's floors, credited experience, given
+       forecasts and contexts, each step with a context forecast in it once ready, ready giving when
+       its steps became ready, {step: time}, and holders each job's contract holder once taken, {job:
+       agent}. A given forecast is a number, or a formula over descriptors read at the step's values in
+       this project, D(s, i), as an estimate that scales with size."""
     credited = {(a, s): n for a, steps in M["credited"].items() for s, n in steps.items()}
     given = {}
     for s, metrics in M["given"].items():
@@ -125,15 +150,16 @@ def offer(M, selections, i, r):
                 given[(s, m)] = y
     return project(i, r, M["T"], M["G"], M["mu"], selections, M["agents"], M["trace"],
                    floors=M["floors"], credited=credited, given=given, operators=M["operators"],
-                   uses=M["uses"])
+                   uses=M["uses"], memo=memo, contexts=M["contexts"], ready=ready, holders=holders)
 
 
-def delivered(M, i, order=None):
+def delivered(M, i, order=None, holders=None):
     """Project i's Delivery from a loaded model M: its records, accumulated with the dataset's
-       operators, its steps executed in order."""
+       operators, its steps executed in order, each job's steps by its contract holder where holders
+       gives them, {job: agent}."""
     process = derive(M["selections"][i], M["mu"], M["G"])
     return delivery(i, process, M["G"], M["mu"], M["selections"], M["trace"], M["operators"], order,
-                    M["floors"])
+                    M["floors"], holders)
 
 
 def experience(M):

@@ -1,0 +1,48 @@
+== moodle
+moodle turnaround, leave-one-out: 500 projects, 500 forecast by every rung; typical error (share over at r 0.8)
+  whole: 60% (0.22)
+  steps: 64% (0.25)
+  + desc: 64% (0.24)
+  + weekday: 58% (0.22)
+  + agent: 65% (0.24)
+  + agent, 5+ records at the step: 65% (0.24)
+  whole, with the descriptors: 64% (0.24)
+
+== msha
+msha days, leave-one-out: 500 projects, 500 forecast by every rung; typical error (share over at r 0.8)
+  whole: 21% (0.22)
+  steps: 17% (0.14)
+  + desc: 17% (0.16)
+  + month: 17% (0.15)
+  + agent: 18% (0.16)
+  + agent, 5+ records at the step: 17% (0.16)
+  whole, with the descriptors: 15% (0.18)
+
+== lade
+lade minutes, leave-one-out: 500 projects, 500 forecast by every rung; typical error (share over at r 0.8)
+  whole: 50% (0.22)
+  steps: 50% (0.22)
+  + desc: 31% (0.24)
+  + hour: 29% (0.24)
+  + agent: 29% (0.22)
+  + agent, 5+ records at the step: 29% (0.22)
+  whole, with the descriptors: 31% (0.24)
+
+== sf-buildings
+sf-buildings days, leave-one-out: 500 projects, 500 forecast by every rung; typical error (share over at r 0.8)
+  whole: 78% (0.23)
+  steps: 68% (0.20)
+  + desc: 64% (0.22)
+  + month: 62% (0.22)
+  + agent: 60% (0.22)
+  whole, with the descriptors: 58% (0.20)
+
+== bpic2012
+bpic2012 turnaround, leave-one-out: 500 projects, 500 forecast by every rung; typical error (share over at r 0.8)
+  whole: 98% (0.24)
+  steps: 60% (0.23)
+  + desc: 58% (0.24)
+  + hour: 50% (0.23)
+  + agent: 54% (0.23)
+  whole, with the descriptors: 55% (0.23)
+

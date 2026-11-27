@@ -1,0 +1,38 @@
+{
+  "id": "issue",
+  "name": "Issue",
+  "steps": [
+    "integrate",
+    "test"
+  ],
+  "descriptors": [
+    {
+      "name": "type",
+      "kind": "categorical"
+    },
+    {
+      "name": "priority",
+      "kind": "categorical"
+    }
+  ],
+  "children": [
+    {
+      "id": "code-change",
+      "name": "Code change",
+      "steps": [
+        "develop"
+      ],
+      "descriptors": [],
+      "children": []
+    },
+    {
+      "id": "review",
+      "name": "Peer review",
+      "steps": [
+        "peer-review"
+      ],
+      "descriptors": [],
+      "children": []
+    }
+  ]
+}

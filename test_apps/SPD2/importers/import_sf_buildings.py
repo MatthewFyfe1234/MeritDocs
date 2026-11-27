@@ -1,0 +1,172 @@
+"""Imports the San Francisco buildings dataset: reads the city's building permits, permit contacts and building
+inspections, as published on DataSF, and writes the model's JSON files.
+
+Each permit filed in YEARS that was inspected through to its final inspection is a project on one shared master
+process: plan review, from filing to issue, then the construction stages its inspections record (STAGES), each
+reached at its first passed inspection, its time running from the stage before (or the permit's issue). The
+contractor named on the permit does the construction; an owner-builder's permit names none. Failed inspections
+before a stage passed are counted as its rework.
+
+Usage:
+    py -m importers.import_sf_buildings     (re)import data/sf-buildings/ from data/sf-buildings/source/
+"""
+
+import csv
+from collections import Counter, defaultdict
+
+from business import DATA
+from importers.common import (build, cached, days, in_order, instance, number, numbered, record, records_as,
+                              specification)
+
+DATASET_ID = "sf-buildings"
+RECORDS = records_as("start", "days", 24)              # dated when the stage began (filing, the stage before)
+SOURCE = DATA / DATASET_ID / "source"
+CACHE = SOURCE / "extract.json"                  # the rows read, so a re-import need not read the files again
+YEARS = ("2017", "2018")
+
+# The stages, in the order construction passes through them: (step, name, inspections that pass it)
+STAGES = [
+    ("start", "Start work", {"START WORK", "SITE VERIFICATION"}),
+    ("foundation", "Foundation", {"REINFORCING STEEL", "OK TO POUR", "OK TO POUR, PARTIAL", "FORMS", "FORMS, PARTIAL",
+                                  "MASONRY"}),
+    ("frame", "Frame", {"ROUGH FRAME", "ROUGH FRAME, PARTIAL", "SHEAR WALL"}),
+    ("close", "Close in", {"INSULATION", "SHEETROCK NAILING", "LATH, EXTERIOR", "OK TO COVER", "OK TO COVER, PARTIAL",
+                           "CEILING INSPECTION", "CEILING INSPECTION, PARTIAL"}),
+    ("final", "Final", {"PRE-FINAL", "FINAL INSPECT/APPRVD"}),
+]
+ORDER = ["review"] + [s for s, _, _ in STAGES]
+STAGE_OF = {d: s for s, _, ds in STAGES for d in ds}
+OWNERS = {"owner builder", "owner"}
+
+METRICS = [
+    {"name": "days", "kind": "numerical"},                          # days the step took
+    {"name": "failed", "kind": "numerical", "steps": [s for s, _, _ in STAGES]},  # failed inspections before it passed
+]
+
+
+def day(text):
+    """yyyy-mm-dd from "yyyy/mm/dd ...", None where blank."""
+    return text[:10].replace("/", "-") if text and len(text) >= 10 else None
+
+
+def read(name, keep):
+    with open(SOURCE / f"{name}.csv", encoding="utf-8", errors="replace") as f:
+        for r in csv.DictReader(f):
+            if keep(r):
+                yield r
+
+
+def extract():
+    """The permits filed in YEARS, their inspections and their contractor, read once (see cached)."""
+    return cached(CACHE, sorted(SOURCE.glob("*.csv")), read_files)
+
+
+def read_files():
+    permits = {}
+    for r in read("permits", lambda r: (r["Filed Date"] or "")[:4] in YEARS):
+        permits[r["Permit Number"]] = {
+            "type": r["Permit Type Definition"] or "None", "filed": day(r["Filed Date"]),
+            "issued": day(r["Issued Date"]), "cost": number(r["Estimated Cost"]),
+            "stories": number(r["Number of Proposed Stories"]), "units": number(r["Proposed Units"])}
+    inspections = defaultdict(list)
+    for r in read("inspections", lambda r: r["reference_number_type"] == "permit" and r["reference_number"] in permits):
+        inspections[r["reference_number"]].append(
+            (day(r["scheduled_date"]), r["inspection_description"], r["result"], r["inspector"]))
+    contractor = {}
+    for r in read("contacts", lambda r: r["Permit Number"] in permits and r["Role"].lower() == "contractor"):
+        firm = (r["Firm Name"] or "").strip()
+        who = "owner" if firm.lower() in OWNERS or (r["First Name"] + r["Last Name"]).lower() in OWNERS else (
+            r["License1"] or firm or None)
+        contractor.setdefault(r["Permit Number"], who)
+    return {"permits": permits, "inspections": inspections, "contractor": contractor}
+
+
+def stages(found, dropped):
+    """A permit's stages, {step: (passed, failed before)}, each at its first passed inspection, in the stages'
+       order. A stage passed before the stage reached before it is out of order and left out (counted)."""
+    passed, failed = {}, Counter()
+    for when, what, result, _ in sorted(i for i in found if i[0]):
+        s = STAGE_OF.get(what)
+        if s is None or s in passed:
+            continue
+        if result == "PASSED":
+            passed[s] = (when, failed[s])
+        elif result == "FAILED":
+            failed[s] += 1
+    return in_order(passed, ORDER[1:], lambda p: p[0], dropped)
+
+
+def read_permits():
+    data = extract()
+    dropped, cases = Counter(), {}
+    for p, info in data["permits"].items():
+        if not (info["filed"] and info["issued"]) or info["issued"] < info["filed"]:
+            dropped["not issued"] += 1
+            continue
+        st = stages(data["inspections"].get(p, []), dropped)
+        if "final" not in st:
+            dropped["no final inspection passed"] += 1
+            continue
+        if min(w for w, _ in st.values()) < info["issued"]:
+            dropped["inspected before issue"] += 1
+            continue
+        missing = [k for k in ("cost", "stories", "units") if info[k] is None]
+        if missing:
+            dropped[f"no {missing[0]} given"] += 1
+            continue
+        who = data["contractor"].get(p)
+        cases[p] = {"permit type": info["type"], "filed": info["filed"], "issued": info["issued"],
+                    "estimated cost": info["cost"], "stories": info["stories"], "units": info["units"],
+                    "stages": st, "contractor": None if who == "owner" else who,
+                    "owner builder": "Y" if who == "owner" else "N"}
+    print(f"{len(cases)} permits; left out: {dict(dropped)}")
+    return cases
+
+
+DESCRIPTORS = [("permit type", "categorical"), ("owner builder", "categorical"), ("estimated cost", "numerical"),
+               ("stories", "numerical"), ("units", "numerical")]
+
+
+def derive():
+    """Plan review, then the stages in order, each passing the work so far to the next, a permit's skipped stage
+       (an alteration with no foundation) passing it on down the line; the permit, with what is known when it is
+       filed, reviewed and finally inspected, and a node for each construction stage it may reach."""
+    cases = read_permits()
+    who = numbered(sorted({c["contractor"] for c in cases.values() if c["contractor"]}), "c")
+    arcs = [("Application", None, "review"), ("Completed building", "final", None)] + [
+        ("Issued permit" if u == "review" else f"{u.capitalize()} passed", u, v) for u, v in zip(ORDER, ORDER[1:])]
+    build(DATASET_ID,
+          {"jobs": [{"id": "PR", "name": "Plan review"}, {"id": "CO", "name": "Contractor"}],
+           "steps": [{"id": "review", "name": "Plan review", "job": "PR"}]
+                    + [{"id": s, "name": name, "job": "CO"} for s, name, _ in STAGES],
+           "arcs": [{"product": p, "src": u, "tgt": v, "basis": "reasoned"} for p, u, v in arcs],
+           "metrics": METRICS},
+          specification(("permit", "Permit", ["review", "final"], [{"name": n, "kind": k} for n, k in DESCRIPTORS],
+                         [(s, name, [s], [], []) for s, name, _ in STAGES if s != "final"])),
+          {p: instance(p, "permit", {n: c[n] for n, _ in DESCRIPTORS},
+                       [instance(p, s) for s, _, _ in STAGES if s != "final" and s in c["stages"]])
+           for p, c in cases.items()},
+          derive_trace(cases, who),
+          lambda a: f"Contractor {a[1:]}", records=RECORDS)
+
+
+def derive_trace(cases, who):
+    """Plan review's days, dated by filing; each stage's days from the step before and its failed inspections,
+       dated by when the step before finished, naming the contractor. The cut keeps every date in order (issued
+       after filing, stages in order, none before issue), so no time is negative."""
+    trace = []
+    for p, c in cases.items():
+        trace.append(record(p, "review", c["filed"], "days", days(c["filed"], c["issued"])))
+        prev = c["issued"]
+        agents = [who[c["contractor"]]] if c["contractor"] else None
+        for s in ORDER[1:]:
+            if s in c["stages"]:
+                when, failed = c["stages"][s]
+                trace += [record(p, s, prev, "days", days(prev, when), agents),
+                          record(p, s, prev, "failed", failed, agents)]
+                prev = when
+    return trace
+
+
+if __name__ == "__main__":
+    derive()

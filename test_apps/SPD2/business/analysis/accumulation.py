@@ -32,7 +32,8 @@ def total(own, S):
     """X_m(S): the sum of the steps' own values over the set of steps S, own giving each step's
        samples; a step the metric is not measured at, absent from own, adds nothing."""
     runs = len(next(iter(own.values())))
-    return [sum(own[s][k] for s in S if s in own) for k in range(runs)]
+    columns = [own[s] for s in S if s in own]
+    return [sum(run) for run in zip(*columns)] if columns else [0] * runs
 
 
 def ordering(project, order=None):
@@ -49,14 +50,17 @@ def ordering(project, order=None):
     return order
 
 
-def add_job_orders(project, G, order=None):
+def add_job_orders(project, G, order=None, holders=None):
     """G_T-hat^J: the project's process with an order assumed between each job's steps, one agent
        performing them one at a time, drawn from one ordering of all the project's steps consistent
-       with the process, so that no cycle forms."""
-    order = ordering(project, order)
+       with the process, so that no cycle forms. Once contracts are taken, holders gives each job's
+       agent, {job: agent}: an agent holding several jobs performs all their steps in turn, one chain
+       across them."""
+    order, holders = ordering(project, order), holders or {}
+    performer = lambda j: holders.get(j, ("job", j))     # a job not yet taken, its own agent to come
     orders = set()
-    for j in G.jobs:
-        steps = [s for s in order if G.steps[s].job == j]
+    for a in {performer(j) for j in G.jobs}:
+        steps = [s for s in order if performer(G.steps[s].job) == a]
         orders |= set(zip(steps, steps[1:]))
     return ProjectProcess(set(project.steps), project.precedence | orders)
 
@@ -112,10 +116,18 @@ def accumulate(ordered, own, products, ops, order=None):
     runs = len(next(iter(own.values())))
     X = {v: [] for v in order}
     project_value = []
+    # each step's suppliers, pred(v) and OUTSIDE where a product comes from outside, with the value each
+    # passes, found once rather than for every sample (as arriving does)
+    supply = {v: [(u, products.get((u, v), ops.extend_identity)) for u, w in ordered.precedence if w == v]
+                 + ([(OUTSIDE, products[(OUTSIDE, v)])] if (OUTSIDE, v) in products else [])
+              for v in order}
     for k in range(runs):
         here = {OUTSIDE: ops.extend_identity}
         for v in order:
-            here[v] = ops.extend(arriving(v, ordered, here, products, ops), own[v][k])
+            merged = ops.merge_identity
+            for u, y in supply[v]:
+                merged = ops.merge(merged, ops.extend(here[u], y))
+            here[v] = ops.extend(merged, own[v][k])
             X[v].append(here[v])
         merged = ops.merge_identity
         for (u, w), y in products.items():

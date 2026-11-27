@@ -1,0 +1,30 @@
+
+descriptors-numerical-days: sf-buildings days, 1825 projects tested
+  whole project: model 70%, baseline 79%
+  over at r 0.5 (nominal 0.50): model 0.51, baseline 0.61
+  over at r 0.8 (nominal 0.20): model 0.23, baseline 0.37
+  over at r 0.9 (nominal 0.10): model 0.14, baseline 0.25
+  step close (n 477): model 75%, plain 75%, over at r 0.5 / 0.8 0.51 / 0.24
+  step final (n 1825): model 76%, plain 79%, over at r 0.5 / 0.8 0.57 / 0.25
+  step foundation (n 276): model 76%, plain 80%, over at r 0.5 / 0.8 0.61 / 0.33
+  step frame (n 632): model 73%, plain 75%, over at r 0.5 / 0.8 0.56 / 0.28
+  step review (n 1825): model 100%, plain 100%, over at r 0.5 / 0.8 0.51 / 0.21
+  step start (n 69): model 123%, plain 103%, over at r 0.5 / 0.8 0.70 / 0.39
+
+descriptors-categorical-days: sf-buildings days, 1825 projects tested
+  whole project: model 68%, baseline 89%
+  over at r 0.5 (nominal 0.50): model 0.52, baseline 0.64
+  over at r 0.8 (nominal 0.20): model 0.23, baseline 0.35
+  over at r 0.9 (nominal 0.10): model 0.13, baseline 0.22
+  step close (n 477): model 75%, plain 75%, over at r 0.5 / 0.8 0.51 / 0.24
+  step final (n 1825): model 75%, plain 79%, over at r 0.5 / 0.8 0.56 / 0.23
+  step foundation (n 276): model 68%, plain 80%, over at r 0.5 / 0.8 0.55 / 0.28
+  step frame (n 632): model 71%, plain 75%, over at r 0.5 / 0.8 0.54 / 0.24
+  step review (n 1825): model 50%, plain 100%, over at r 0.5 / 0.8 0.48 / 0.20
+  step start (n 69): model 94%, plain 103%, over at r 0.5 / 0.8 0.65 / 0.31
+
+sf-buildings, whole project: typical error, each run on what it forecast | on the 1796 projects every run forecast, with the share over at r 0.8
+  on: 1796 of 1825 forecast, 65% | 65%, 0.23
+  numerical: 1825 of 1825 forecast, 70% | 69%, 0.22
+  categorical: 1797 of 1825 forecast, 68% | 68%, 0.23
+  off: 1825 of 1825 forecast, 73% | 71%, 0.23

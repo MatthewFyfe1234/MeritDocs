@@ -1,0 +1,95 @@
+{
+  "jobs": [
+    {
+      "id": "IN",
+      "name": "Inspecting office"
+    },
+    {
+      "id": "OP",
+      "name": "Operator"
+    },
+    {
+      "id": "AS",
+      "name": "Assessments"
+    }
+  ],
+  "steps": [
+    {
+      "id": "inspect",
+      "name": "Inspect",
+      "job": "IN"
+    },
+    {
+      "id": "abate",
+      "name": "Abate violations",
+      "job": "OP"
+    },
+    {
+      "id": "assess",
+      "name": "Assess penalties",
+      "job": "AS"
+    },
+    {
+      "id": "finalise",
+      "name": "Final order",
+      "job": "AS"
+    }
+  ],
+  "arcs": [
+    {
+      "product": "Mine",
+      "src": null,
+      "tgt": "inspect",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Inspection report",
+      "src": "inspect",
+      "tgt": null,
+      "basis": "reasoned"
+    },
+    {
+      "product": "Citation",
+      "src": "inspect",
+      "tgt": "abate",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Citation",
+      "src": "inspect",
+      "tgt": "assess",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Abated violation",
+      "src": "abate",
+      "tgt": null,
+      "basis": "reasoned"
+    },
+    {
+      "product": "Proposed assessment",
+      "src": "assess",
+      "tgt": "finalise",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Final order",
+      "src": "finalise",
+      "tgt": null,
+      "basis": "reasoned"
+    }
+  ],
+  "metrics": [
+    {
+      "name": "days",
+      "kind": "numerical"
+    },
+    {
+      "name": "hours",
+      "kind": "numerical",
+      "steps": [
+        "inspect"
+      ]
+    }
+  ]
+}

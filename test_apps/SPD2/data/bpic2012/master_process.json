@@ -1,0 +1,133 @@
+{
+  "jobs": [
+    {
+      "id": "LD",
+      "name": "Lead handler"
+    },
+    {
+      "id": "CA",
+      "name": "Application completer"
+    },
+    {
+      "id": "FO",
+      "name": "Offer follow-up"
+    },
+    {
+      "id": "VA",
+      "name": "Validator"
+    },
+    {
+      "id": "FI",
+      "name": "Incomplete-file follow-up"
+    }
+  ],
+  "steps": [
+    {
+      "id": "leads",
+      "name": "Handle leads",
+      "job": "LD"
+    },
+    {
+      "id": "complete",
+      "name": "Complete application",
+      "job": "CA"
+    },
+    {
+      "id": "offers",
+      "name": "Follow up offers",
+      "job": "FO"
+    },
+    {
+      "id": "validate",
+      "name": "Validate application",
+      "job": "VA"
+    },
+    {
+      "id": "incomplete",
+      "name": "Follow up incomplete files",
+      "job": "FI"
+    }
+  ],
+  "arcs": [
+    {
+      "product": "Application",
+      "src": null,
+      "tgt": "leads",
+      "basis": "data"
+    },
+    {
+      "product": "Application",
+      "src": null,
+      "tgt": "complete",
+      "basis": "data"
+    },
+    {
+      "product": "Qualified lead",
+      "src": "leads",
+      "tgt": "complete",
+      "basis": "data"
+    },
+    {
+      "product": "Qualified lead",
+      "src": "leads",
+      "tgt": null,
+      "basis": "data"
+    },
+    {
+      "product": "Completed application",
+      "src": "complete",
+      "tgt": "offers",
+      "basis": "data"
+    },
+    {
+      "product": "Completed application",
+      "src": "complete",
+      "tgt": null,
+      "basis": "data"
+    },
+    {
+      "product": "Accepted offer",
+      "src": "offers",
+      "tgt": "validate",
+      "basis": "data"
+    },
+    {
+      "product": "Accepted offer",
+      "src": "offers",
+      "tgt": null,
+      "basis": "data"
+    },
+    {
+      "product": "Validated application",
+      "src": "validate",
+      "tgt": "incomplete",
+      "basis": "data"
+    },
+    {
+      "product": "Validated application",
+      "src": "validate",
+      "tgt": null,
+      "basis": "data"
+    },
+    {
+      "product": "Completed file",
+      "src": "incomplete",
+      "tgt": null,
+      "basis": "data"
+    }
+  ],
+  "metrics": [
+    {
+      "name": "turnaround",
+      "kind": "numerical"
+    },
+    {
+      "name": "work",
+      "kind": "numerical"
+    },
+    {
+      "name": "wait",
+      "kind": "numerical"
+    }
+  ]
+}

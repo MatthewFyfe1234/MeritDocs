@@ -82,9 +82,14 @@ def experience_table(agents, steps, trace, floors, credited, selections, mu):
        eligibility reads it in, the latter with what is credited by hand, {agent: {step: {measure name:
        amount}}}."""
     table = {}
+    naming = {}                                          # the records naming each agent, read once
+    for r in trace:
+        for a in r.agents or ():
+            naming.setdefault(a, []).append(r)
     for a in agents:
+        own = naming.get(a, [])
         for s in steps:
-            amounts = {named(m): amount(trace, a, s, m, selections, mu) + (credited.get((a, s), 0) if m else 0)
+            amounts = {named(m): amount(own, a, s, m, selections, mu) + (credited.get((a, s), 0) if m else 0)
                        for m in measures(s, floors, mu)}
             if any(amounts.values()):
                 table.setdefault(a, {})[s] = amounts

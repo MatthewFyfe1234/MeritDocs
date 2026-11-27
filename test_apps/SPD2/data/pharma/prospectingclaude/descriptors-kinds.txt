@@ -1,0 +1,22 @@
+
+descriptors-numerical-hours: pharma hours, 849 projects tested
+  whole project: model 20%, baseline 20%
+  over at r 0.5 (nominal 0.50): model 0.33, baseline 0.33
+  over at r 0.8 (nominal 0.20): model 0.17, baseline 0.17
+  over at r 0.9 (nominal 0.10): model 0.11, baseline 0.11
+  step production (n 849): model 20%, plain 51%, over at r 0.5 / 0.8 0.35 / 0.17
+  step start-up (n 849): model 20%, plain 20%, over at r 0.5 / 0.8 0.51 / 0.22
+
+descriptors-categorical-hours: pharma hours, 849 projects tested
+  whole project: model 5%, baseline 5%
+  over at r 0.5 (nominal 0.50): model 0.50, baseline 0.50
+  over at r 0.8 (nominal 0.20): model 0.24, baseline 0.24
+  over at r 0.9 (nominal 0.10): model 0.16, baseline 0.16
+  step production (n 849): model 4%, plain 51%, over at r 0.5 / 0.8 0.46 / 0.23
+  step start-up (n 849): model 18%, plain 20%, over at r 0.5 / 0.8 0.54 / 0.27
+
+pharma, whole project: typical error, each run on what it forecast | on the 794 projects every run forecast, with the share over at r 0.8
+  on: 794 of 849 forecast, 5% | 5%, 0.24
+  numerical: 849 of 849 forecast, 20% | 20%, 0.18
+  categorical: 794 of 849 forecast, 5% | 5%, 0.24
+  off: 849 of 849 forecast, 46% | 46%, 0.18

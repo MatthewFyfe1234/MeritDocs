@@ -1,0 +1,58 @@
+{
+  "id": "application",
+  "name": "Application",
+  "steps": [],
+  "descriptors": [
+    {
+      "name": "amount",
+      "kind": "numerical"
+    }
+  ],
+  "children": [
+    {
+      "id": "leads",
+      "name": "Handle leads",
+      "steps": [
+        "leads"
+      ],
+      "descriptors": [],
+      "children": []
+    },
+    {
+      "id": "complete",
+      "name": "Complete application",
+      "steps": [
+        "complete"
+      ],
+      "descriptors": [],
+      "children": []
+    },
+    {
+      "id": "offers",
+      "name": "Follow up offers",
+      "steps": [
+        "offers"
+      ],
+      "descriptors": [],
+      "children": []
+    },
+    {
+      "id": "validate",
+      "name": "Validate application",
+      "steps": [
+        "validate"
+      ],
+      "descriptors": [],
+      "children": []
+    },
+    {
+      "id": "incomplete",
+      "name": "Follow up incomplete files",
+      "steps": [
+        "incomplete"
+      ],
+      "descriptors": [],
+      "children": []
+    }
+  ]
+}

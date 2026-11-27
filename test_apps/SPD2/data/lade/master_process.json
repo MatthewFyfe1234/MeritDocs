@@ -1,0 +1,35 @@
+{
+  "jobs": [
+    {
+      "id": "CR",
+      "name": "Courier"
+    }
+  ],
+  "steps": [
+    {
+      "id": "pickup",
+      "name": "Pick up",
+      "job": "CR"
+    }
+  ],
+  "arcs": [
+    {
+      "product": "Pickup request",
+      "src": null,
+      "tgt": "pickup",
+      "basis": "data"
+    },
+    {
+      "product": "Package",
+      "src": "pickup",
+      "tgt": null,
+      "basis": "data"
+    }
+  ],
+  "metrics": [
+    {
+      "name": "minutes",
+      "kind": "numerical"
+    }
+  ]
+}

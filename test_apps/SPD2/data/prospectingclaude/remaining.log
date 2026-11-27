@@ -1,0 +1,165 @@
+=== remaining reruns at 3 Thu Nov 26 20:08:17 GMTST 2026
+start simulation.categorical hot outcome "validate:invalidated,map:bad imagery"
+start simulation.categorical scales ruling mtd-ruling:granted,sj-ruling:granted
+start simulation.added_downstream msha days inspect count:violation
+scales ruling, at most 500 projects
+  mtd-ruling, granted (324 forecast, 62% took it): Brier model 0.232, base rate 0.236, skill +0.02
+    calibration: 0.3-0.5: forecast 0.48, took 0.60 (n 5) | 0.5-1.0: forecast 0.66, took 0.62 (n 319)
+  sj-ruling, granted (71 forecast, 83% took it): Brier model 0.198, base rate 0.195, skill -0.02
+    calibration: 0.2-0.3: forecast 0.23, took 1.00 (n 5) | 0.5-1.0: forecast 0.70, took 0.82 (n 66)
+hot outcome, at most 500 projects
+  validate, invalidated (50 forecast, 4% took it): Brier model 0.064, base rate 0.069, skill +0.08
+    calibration: 0.0-0.1: forecast 0.05, took 0.06 (n 34) | 0.2-0.3: forecast 0.28, took 0.00 (n 15) | 0.3-0.5: forecast 0.33, took 0.00 (n 1)
+  map, bad imagery (60 forecast, 0% took it): Brier model 0.001, base rate 0.003, skill +0.57
+    calibration: 0.0-0.1: forecast 0.03, took 0.00 (n 60)
+done simulation.categorical hot outcome "validate:invalidated,map:bad imagery" (exit )
+done simulation.categorical scales ruling mtd-ruling:granted,sj-ruling:granted (exit )
+start lade-contexts
+start simulation.unfolding mimic-iv duration 1500 paired
+
+load: {'high': 10686, 'mid': 10542, 'low': 10163}
+mimic-iv duration: 0 projects whose steps overlapped left out, 20775 kept
+msha: who did inspect -> count:violation, 36709 projects, 87 agents with 20+
+  share of its variation between agents: 8.7%, shuffled as high 0 of 200; persistence: rank correlation 0.85 (84 agents)
+  quarter adding least -3.67, quarter adding most 9.19; each one more goes with +4.9 days within like projects
+  cascade: the quarter adding most in the first half (21 agents), in the second half +7861 additions against the median agent over 2237 projects, about +38,136 days downstream (within like projects; an association, at most what bringing them to the median would save)
+done simulation.added_downstream msha days inspect count:violation (exit )
+start mimic-reference-admission
+
+evaluation-minutes-load: lade minutes, 500 projects tested
+  whole project: model 32%, baseline 31%, scored on 416 (forecast: model 416, baseline 416, both 416)
+  over at r 0.5 (nominal 0.50): model 0.49, baseline 0.49
+  over at r 0.8 (nominal 0.20): model 0.20, baseline 0.19
+  over at r 0.9 (nominal 0.10): model 0.10, baseline 0.10
+  step pickup (n 500): model 32%, plain 46%, over at r 0.5 / 0.8 0.49 / 0.20
+
+agentday: {'low': 9638, 'mid': 10997, 'high': 10756}
+
+evaluation-minutes-agentday: lade minutes, 500 projects tested
+  whole project: model 28%, baseline 31%, scored on 416 (forecast: model 416, baseline 416, both 416)
+  over at r 0.5 (nominal 0.50): model 0.46, baseline 0.49
+  over at r 0.8 (nominal 0.20): model 0.19, baseline 0.19
+  over at r 0.9 (nominal 0.10): model 0.09, baseline 0.10
+  step pickup (n 500): model 28%, plain 46%, over at r 0.5 / 0.8 0.46 / 0.19
+
+holiday-cn: {'no': 28673, 'holiday': 2718}
+
+evaluation-minutes-holiday-cn: lade minutes, 500 projects tested
+  whole project: model 31%, baseline 31%, scored on 416 (forecast: model 416, baseline 416, both 416)
+  over at r 0.5 (nominal 0.50): model 0.48, baseline 0.49
+  over at r 0.8 (nominal 0.20): model 0.18, baseline 0.19
+  over at r 0.9 (nominal 0.10): model 0.10, baseline 0.10
+  step pickup (n 500): model 31%, plain 46%, over at r 0.5 / 0.8 0.48 / 0.18
+
+evaluation-minutes-recent30: lade minutes, 500 projects tested
+  whole project: model 33%, baseline 31%, scored on 415 (forecast: model 415, baseline 416, both 415)
+  over at r 0.5 (nominal 0.50): model 0.50, baseline 0.49
+  over at r 0.8 (nominal 0.20): model 0.19, baseline 0.19
+  over at r 0.9 (nominal 0.10): model 0.12, baseline 0.10
+  step pickup (n 500): model 33%, plain 46%, over at r 0.5 / 0.8 0.50 / 0.19
+
+lade, whole project: typical error, each run on what it forecast | on the 415 projects every run forecast, with the share over at r 0.8
+  none: 416 of 500 forecast, 31% | 31%, 0.19
+  load: 416 of 500 forecast, 32% | 32%, 0.20
+  agentday: 416 of 500 forecast, 27% | 27%, 0.19
+  holiday-cn: 416 of 500 forecast, 31% | 31%, 0.18
+  last 30 days: 415 of 500 forecast, 33% | 33%, 0.19
+done lade-contexts (exit )
+start mimic-reference-nodes
+
+evaluation-duration-reference-admission: mimic-iv duration, 500 projects tested
+  whole project: model 42%, baseline 41%, scored on 500 (forecast: model 500, baseline 500, both 500)
+  over at r 0.5 (nominal 0.50): model 0.51, baseline 0.52
+  over at r 0.8 (nominal 0.20): model 0.22, baseline 0.19
+  over at r 0.9 (nominal 0.10): model 0.10, baseline 0.10
+  step discharge (n 441): model 42%, plain 42%, over at r 0.5 / 0.8 0.50 / 0.21
+  step ed (n 363): model 34%, plain 34%, over at r 0.5 / 0.8 0.46 / 0.18
+  step icu (n 288): model 54%, plain 54%, over at r 0.5 / 0.8 0.52 / 0.21
+  step operate (n 106): model 32%, plain 31%, over at r 0.5 / 0.8 0.53 / 0.16
+  step pre-op (n 106): model 88%, plain 90%, over at r 0.5 / 0.8 0.55 / 0.19
+  step ventilate (n 97): model 43%, plain 41%, over at r 0.5 / 0.8 0.45 / 0.18
+  step ward (n 461): model 46%, plain 46%, over at r 0.5 / 0.8 0.50 / 0.21
+  step ward-before (n 35): model 88%, plain 88%, over at r 0.5 / 0.8 0.46 / 0.23
+
+mimic-iv, whole project: typical error, each run on what it forecast | on the 500 projects every run forecast, with the share over at r 0.8
+  nodes and descriptors: 500 of 500 forecast, 36% | 36%, 0.18
+  admission: 500 of 500 forecast, 42% | 42%, 0.22
+done mimic-reference-admission (exit )
+start mimic-reference-type
+
+evaluation-duration-reference-nodes: mimic-iv duration, 500 projects tested
+  whole project: model 42%, baseline 38%, scored on 500 (forecast: model 500, baseline 500, both 500)
+  over at r 0.5 (nominal 0.50): model 0.51, baseline 0.52
+  over at r 0.8 (nominal 0.20): model 0.22, baseline 0.19
+  over at r 0.9 (nominal 0.10): model 0.10, baseline 0.10
+  step discharge (n 441): model 42%, plain 42%, over at r 0.5 / 0.8 0.50 / 0.21
+  step ed (n 363): model 34%, plain 34%, over at r 0.5 / 0.8 0.46 / 0.18
+  step icu (n 288): model 54%, plain 54%, over at r 0.5 / 0.8 0.52 / 0.21
+  step operate (n 106): model 30%, plain 31%, over at r 0.5 / 0.8 0.50 / 0.17
+  step pre-op (n 106): model 88%, plain 90%, over at r 0.5 / 0.8 0.55 / 0.19
+  step ventilate (n 97): model 41%, plain 41%, over at r 0.5 / 0.8 0.48 / 0.16
+  step ward (n 461): model 46%, plain 46%, over at r 0.5 / 0.8 0.50 / 0.21
+  step ward-before (n 35): model 88%, plain 88%, over at r 0.5 / 0.8 0.46 / 0.23
+
+mimic-iv, whole project: typical error, each run on what it forecast | on the 500 projects every run forecast, with the share over at r 0.8
+  nodes and descriptors: 500 of 500 forecast, 36% | 36%, 0.18
+  nodes: 500 of 500 forecast, 42% | 42%, 0.22
+done mimic-reference-nodes (exit )
+start mimic-transfer-renal
+
+evaluation-duration-reference-type: mimic-iv duration, 500 projects tested
+  whole project: model 37%, baseline 41%, scored on 500 (forecast: model 500, baseline 500, both 500)
+  over at r 0.5 (nominal 0.50): model 0.49, baseline 0.52
+  over at r 0.8 (nominal 0.20): model 0.19, baseline 0.19
+  over at r 0.9 (nominal 0.10): model 0.11, baseline 0.10
+  step discharge (n 441): model 41%, plain 42%, over at r 0.5 / 0.8 0.50 / 0.20
+  step ed (n 363): model 32%, plain 34%, over at r 0.5 / 0.8 0.46 / 0.18
+  step icu (n 288): model 53%, plain 54%, over at r 0.5 / 0.8 0.49 / 0.22
+  step operate (n 106): model 30%, plain 31%, over at r 0.5 / 0.8 0.50 / 0.17
+  step pre-op (n 106): model 88%, plain 90%, over at r 0.5 / 0.8 0.55 / 0.19
+  step ventilate (n 97): model 41%, plain 41%, over at r 0.5 / 0.8 0.48 / 0.16
+  step ward (n 461): model 40%, plain 46%, over at r 0.5 / 0.8 0.49 / 0.20
+  step ward-before (n 35): model 84%, plain 88%, over at r 0.5 / 0.8 0.40 / 0.26
+
+mimic-iv, whole project: typical error, each run on what it forecast | on the 500 projects every run forecast, with the share over at r 0.8
+  nodes and descriptors: 500 of 500 forecast, 36% | 36%, 0.18
+  type: 500 of 500 forecast, 37% | 37%, 0.19
+done mimic-reference-type (exit )
+start mimic-transfer-sepsis
+mimic-iv duration: the amount still to come after k steps done, typical error (median |actual -
+forecast| / forecast at r 0.5) and share over the forecast at r 0.8 (nominal 0.20); n checkpoints.
+  after 1 done (n 1478): model 35% (0.18) | adjusted 54% (0.28) | dependent - | baseline 41% (0.18)
+      paired: the model's median closer in 831, the baseline's in 647, tied 0; sign test p 1.94e-06
+  after 2 done (n 1317): model 35% (0.19) | adjusted 46% (0.22) | dependent - | baseline 93% (0.08)
+      paired: the model's median closer in 1021, the baseline's in 296, tied 0; sign test p 1.5e-88
+  after 3 done (n 668): model 27% (0.19) | adjusted 43% (0.28) | dependent - | baseline 74% (0.09)
+      paired: the model's median closer in 511, the baseline's in 157, tied 0; sign test p 1.33e-44
+  after 4 done (n 399): model 29% (0.20) | adjusted 43% (0.31) | dependent - | baseline 46% (0.08)
+      paired: the model's median closer in 288, the baseline's in 111, tied 0; sign test p 3.16e-19
+  after 5 done (n 287): model 41% (0.22) | adjusted 46% (0.25) | dependent - | baseline 95% (0.01)
+      paired: the model's median closer in 274, the baseline's in 13, tied 0; sign test p 9.22e-65
+  after 6 done (n 32): model 39% (0.19) | adjusted 42% (0.19) | dependent - | baseline 97% (0.00)
+      paired: the model's median closer in 32, the baseline's in 0, tied 0; sign test p 4.66e-10
+done simulation.unfolding mimic-iv duration 1500 paired (exit )
+start mimic-transfer-bypass
+
+Renal failure: 5837 projects, testing 200, other types 14938
+  k    2, scored on the 169 every arm forecast: steps pooled 0.40 (0.11, forecast 200) | steps by type 1.95 (0.82, forecast 174) | whole by type 0.90 (0.82, forecast 169) | whole pooled 0.90 (0.82, forecast 169)
+  k   10, scored on the 169 every arm forecast: steps pooled 0.40 (0.12, forecast 200) | steps by type 0.55 (0.45, forecast 174) | whole by type 0.51 (0.54, forecast 169) | whole pooled 0.51 (0.54, forecast 169)
+
+Septicemia or severe sepsis: 10551 projects, testing 200, other types 10224
+  k  100, scored on the 196 every arm forecast: steps pooled 0.44 (0.12, forecast 200) | steps by type 0.44 (0.19, forecast 200) | whole by type 0.46 (0.24, forecast 196) | whole pooled 0.46 (0.24, forecast 196)
+done mimic-transfer-renal (exit )
+start mimic-transfer-mixed-renal
+  k    2, scored on the 75 every arm forecast: steps pooled 0.46 (0.37, forecast 200) | steps by type 0.33 (0.29, forecast 200) | whole by type 0.42 (0.44, forecast 75) | whole pooled 0.42 (0.44, forecast 75)
+  k   10, scored on the 178 every arm forecast: steps pooled 0.49 (0.40, forecast 200) | steps by type 0.52 (0.26, forecast 200) | whole by type 0.58 (0.37, forecast 178) | whole pooled 0.59 (0.37, forecast 178)
+  k  100, scored on the 198 every arm forecast: steps pooled 0.52 (0.42, forecast 200) | steps by type 0.42 (0.16, forecast 200) | whole by type 0.44 (0.23, forecast 198) | whole pooled 0.46 (0.17, forecast 198)
+done mimic-transfer-sepsis (exit )
+start mimic-transfer-mixed-sepsis
+
+Coronary bypass: 4387 projects, testing 200, other types 16388
+  k    2, scored on the 100 every arm forecast: steps pooled 0.36 (0.04, forecast 136) | steps by type 0.25 (0.31, forecast 106) | whole by type 0.25 (0.48, forecast 100) | whole pooled 0.25 (0.48, forecast 100)
+  k   10, scored on the 191 every arm forecast: steps pooled 0.47 (0.09, forecast 200) | steps by type 0.41 (0.25, forecast 199) | whole by type 0.23 (0.34, forecast 191) | whole pooled 0.23 (0.34, forecast 191)
+  k  100, scored on the 196 every arm forecast: steps pooled 0.26 (0.09, forecast 200) | steps by type 0.22 (0.15, forecast 199) | whole by type 0.22 (0.18, forecast 196) | whole pooled 0.22 (0.18, forecast 196)
+done mimic-transfer-bypass (exit )
+start mimic-transfer-mixed-bypass

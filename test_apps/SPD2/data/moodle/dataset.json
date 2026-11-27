@@ -1,0 +1,16 @@
+{
+  "name": "Moodle (TAWOS)",
+  "description": "Changes to Moodle's code from 2011, each issue a project on Moodle's own workflow (development, peer review, integration review, testing), with the time waiting for each stage and in progress recorded apart.",
+  "importer": "importers.import_tawos",
+  "operators": {"turnaround": "time"},
+  "uses": {"turnaround": [], "wait": [], "work": []},
+  "contexts": {"integrate": "weekday", "test": "weekday"},
+  "preparation": {"years": [2011, 2018], "folds": {"kind": "time", "months": 6}},
+  "credit": {
+    "source": "TAWOS v1.1, a dataset of agile open-source software project issues",
+    "url": "https://github.com/SOLAR-group/TAWOS",
+    "citation": "Tawosi, V., Al-Subaihin, A., Moussa, R. and Sarro, F. (2022). A Versatile Dataset of Agile Open Source Software Projects. Proceedings of the 19th International Conference on Mining Software Repositories (MSR 2022).",
+    "verify": "Citation from the dataset's README; check the licence on the GitHub page before publishing."
+  },
+  "records": {"dated": "start", "elapsed": "turnaround", "hours per unit": 1}
+}

@@ -25,12 +25,16 @@ simulation/             the world: runs projects through the model (outside it)
   events.py             a run's events, each a change in the project's state
   messages.py           the dialog's message for each kind of event
   world.py              the hidden rule giving each step's outcome (a dataset's world.json)
+  evaluation.py, ...    the tests that run on any dataset, prospecting.py the exploratory ones and their helpers
+  <dataset>/            tests specific to one dataset (mimic_iv, hot, levy, pharma, lade, dslib_it)
 importers/              one per dataset: reads its raw source and writes its JSON files
 data/<dataset>/         one folder per dataset
   dataset.json            its name and importer
   source/                 the raw data, as obtained
   *.json                  the files the model reads
   REPORT.md               what the dataset needs to run, and what it cannot support
+  prospectingclaude/      every test's output, unchecked
+  prospectingverify/      results checked by hand
 presentation/           the web page that draws the model (display only), plain ES modules, no build
   index.html              the panels and the dialog, markup only
   styles.css              its styles
@@ -66,5 +70,6 @@ python -m importers.import_dslib
 python -m importers.import_mimic
 ```
 
-The first reads `data/dslib-it/source/` and rewrites the JSON files in `data/dslib-it/`. The second reads the
-MIMIC-IV demo's tables in `data/mimic-iv-demo-common-cases/` and rewrites `data/mimic-common/`.
+The first reads DSLIB's IT projects in `data/dslib-it/source/` (`python -m importers.import_dslib fetch`
+downloads the release, its IT projects there and its construction projects to `data/dslib-construction/source/`) and rewrites the JSON files in `data/dslib-it/`. The second reads MIMIC-IV's tables in
+`data/mimic-iv/source/` (credentialed, from PhysioNet, never committed) and rewrites `data/mimic-iv/`.

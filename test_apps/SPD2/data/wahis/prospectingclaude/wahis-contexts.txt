@@ -1,0 +1,45 @@
+
+load: {'low': 64056, 'mid': 3587, 'high': 3587}
+
+evaluation-days-load: wahis days, 500 projects tested
+  whole project: model 60%, baseline 81%, scored on 263 (forecast: model 342, baseline 263, both 263)
+  over at r 0.5 (nominal 0.50): model 0.55, baseline 0.69
+  over at r 0.8 (nominal 0.20): model 0.42, baseline 0.56
+  over at r 0.9 (nominal 0.10): model 0.36, baseline 0.49
+  step cull (n 357): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step disinfect (n 348): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step dispose (n 266): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step movement (n 310): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step quarantine (n 171): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step resolve (n 500): model 70%, plain 89%, over at r 0.5 / 0.8 0.56 / 0.45
+  step screen (n 150): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step survey_in (n 318): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step survey_out (n 196): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step trace (n 271): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step vaccinate (n 8): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step wildlife (n 75): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step zone (n 275): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+
+evaluation-days-recent180: wahis days, 500 projects tested
+  whole project: model 71%, baseline 87%, scored on 214 (forecast: model 258, baseline 263, both 214)
+  over at r 0.5 (nominal 0.50): model 0.52, baseline 0.69
+  over at r 0.8 (nominal 0.20): model 0.41, baseline 0.57
+  over at r 0.9 (nominal 0.10): model 0.38, baseline 0.52
+  step cull (n 357): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step disinfect (n 348): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step dispose (n 266): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step movement (n 310): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step quarantine (n 171): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step resolve (n 500): model 70%, plain 88%, over at r 0.5 / 0.8 0.52 / 0.42
+  step screen (n 150): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step survey_in (n 318): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step survey_out (n 196): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step trace (n 271): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step vaccinate (n 8): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step wildlife (n 75): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step zone (n 275): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+
+wahis, whole project: typical error, each run on what it forecast | on the 258 projects every run forecast, with the share over at r 0.8
+  none: 342 of 500 forecast, 59% | 54%, 0.41
+  load: 342 of 500 forecast, 70% | 64%, 0.45
+  last 180 days: 258 of 500 forecast, 70% | 70%, 0.42

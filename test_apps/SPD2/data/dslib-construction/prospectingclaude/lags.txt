@@ -1,0 +1,27 @@
+dslib-construction: 16 houses, calendar span median 140.0 days. Gap on each arc, the target's first start less the source's end, in calendar days (negative: overlapping)
+Arcs with a median gap of 5 days or more: median (quartiles), houses, share of the house's span; leave-one-out, the other houses' median gap against none, median absolute error in days
+  vent-2 -> vent-finish: 53 (53 / 60), 11 houses, 42% of the span; error, the past median 0 against none 53
+  screed -> plumb-finish: 53 (3 / 60), 15 houses, 42% of the span; error, the past median 7 against none 53
+  plaster -> joinery: 53 (51 / 57), 15 houses, 38% of the span; error, the past median 2 against none 53
+  kitchen-survey -> kitchen: 53 (53 / 60), 11 houses, 42% of the span; error, the past median 0 against none 53
+  water -> utilities: 50 (50 / 50), 11 houses, 36% of the span; error, the past median 0 against none 50
+  vent-1 -> vent-2: 50 (43 / 50), 11 houses, 36% of the span; error, the past median 4 against none 50
+  elec-1 -> elec-2: 50 (50 / 50), 11 houses, 36% of the span; error, the past median 0 against none 50
+  plaster -> stairs: 46 (46 / 53), 15 houses, 33% of the span; error, the past median 4 against none 46
+  elec-2 -> elec-finish: 39 (39 / 39), 11 houses, 31% of the span; error, the past median 0 against none 39
+  plumb-3 -> plumb-finish: 38 (38 / 45), 11 houses, 30% of the span; error, the past median 0 against none 38
+  plumb-1 -> plumb-2: 36 (29 / 36), 11 houses, 26% of the span; error, the past median 4 against none 36
+  flooring -> floor-finish: 31 (31 / 38), 11 houses, 25% of the span; error, the past median 0 against none 31
+  flooring -> vent-finish: 24 (1 / 24), 15 houses, 17% of the span; error, the past median 0 against none 24
+  screed -> flooring: 18 (18 / 18), 15 houses, 13% of the span; error, the past median 0 against none 18  [drying]
+  joinery-survey -> stairs: 18 (18 / 18), 11 houses, 14% of the span; error, the past median 0 against none 18
+  flooring -> kitchen: 17 (17 / 17), 13 houses, 12% of the span; error, the past median 0 against none 17
+  plaster -> screed: 15 (3 / 15), 15 houses, 11% of the span; error, the past median 0 against none 15
+  elec-1 -> plaster: 15 (3 / 15), 15 houses, 11% of the span; error, the past median 4 against none 15
+  underfloor -> screed: 10 (1 / 23), 6 houses, 3% of the span; error, the past median 19 against none 10
+  flooring -> joinery: 10 (1 / 10), 15 houses, 7% of the span; error, the past median 0 against none 10
+  foundations -> shell: 1 (1 / 1), 5 houses, 0% of the span; error, the past median 0 against none 1  [drying]
+The drying arcs by the season their source ended (Oct-Mar against Apr-Sep), median gap in days:
+  screed -> flooring: cold months 8.5 (n 4), warm 18 (n 11)
+  foundations -> shell: cold months - (n 0), warm 1 (n 5)
+Gaps on all arcs, summed along every arc (an upper bound, parallel arcs counted each): median 720.0 days against a span of 140.0

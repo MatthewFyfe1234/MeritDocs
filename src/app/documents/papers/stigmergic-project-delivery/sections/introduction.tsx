@@ -48,11 +48,27 @@ export function Introduction() {
           Prior accounts of stigmergic coordination concern independent tasks, informal site practice or the current
           intentions of agents in ongoing production. The paper&rsquo;s principal contribution is a formal model that
           extends it to the interdependent jobs of whole projects, with forecasting and eligibility read from a trace
-          of past executions held on a process derived from a specification. The paper develops this through one conceptual and five technical contributions, the last following from the other four. The conceptual contribution is the
+          of past executions held on a process derived from a specification. The paper develops this through one conceptual and <Rev minor>six</Rev> technical contributions. The conceptual contribution is the
           position above. Operations are the modular unit of delivery, and they belong to a domain that precedes and
           outlasts any one project, so a project&rsquo;s process can be derived, and its forecasting, coordination and control can draw on a cumulative trace of many projects. The technical contributions build on this position.
         </p>
         <ol>
+          <li>
+            <strong>Easing data scarcity through what work already records.</strong> Projects rarely repeat, but the
+            work within them does. What that work already leaves, such as manual records, telemetry and filed
+            documents, can be placed on the steps that produced it, so history accrues as a by-product of execution.
+          </li>
+          <li>
+            <strong>Forecasts as an output of the model.</strong> Methods from activity-on-node planning to schedule
+            risk analysis take each activity&rsquo;s forecast as an input. Where operations repeat within a domain
+            against a described specification, each step&rsquo;s forecast and its risk are produced from that history
+            instead, once it holds enough records<Rev>, for any metric the trace records, not only time</Rev>.
+          </li>
+          <li>
+            <strong><Rev minor>Forecasting and control by one mechanism.</Rev></strong> Progress is read live from the trace, against what each contract
+            anticipates, rather than from a judged percentage complete, and the project&rsquo;s forecast updates as
+            recorded values replace forecasts.
+          </li>
           <li>
             <strong>Derived typed contracts.</strong> Each job&rsquo;s contract states its typed inputs and outputs and its
             forecasts. Everything the model produces refers to the
@@ -63,19 +79,9 @@ export function Introduction() {
             extended.
           </li>
           <li>
-            <strong>Easing data scarcity through what work already records.</strong> Projects rarely repeat, but the
-            work within them does. What that work already leaves, such as manual records, telemetry and filed
-            documents, can be placed on the steps that produced it, so history accrues as a by-product of execution.
-          </li>
-          <li>
             <strong>Exposure and eligibility.</strong> Exposure is attributed to individual resources, so forecasts can
             be specific to each agent, tool or material rather than to a pooled resource, and eligibility can rest on
             an agent&rsquo;s own experience.
-          </li>
-          <li>
-            <strong>Project control as a by-product.</strong> Progress is read live from the trace, against what each contract
-            anticipates, rather than from a judged percentage complete, and the project&rsquo;s forecast updates as
-            recorded values replace forecasts.
           </li>
         </ol>
       </Rev>

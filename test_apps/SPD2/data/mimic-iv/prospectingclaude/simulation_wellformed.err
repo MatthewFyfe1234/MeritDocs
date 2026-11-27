@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\workspace\SlideMaker\test_apps\SPD2\simulation\prospecting.py", line 184, in <module>
+    dataset_id, run = task(name)
+                      ~~~~^^^^^^
+  File "C:\workspace\SlideMaker\test_apps\SPD2\simulation\prospecting.py", line 176, in task
+    dataset_id, package = PREFIXES[prefix]
+                          ~~~~~~~~^^^^^^^^
+KeyError: 'simulation.wellformed'

@@ -1,0 +1,938 @@
+=== stale reruns at 3 Thu Nov 26 11:24:19 GMTST 2026
+start sf-context
+start scales-reference
+start msha-contexts
+
+sf-buildings, whole project: typical error, each run on what it forecast | on the 246 projects every run forecast, with the share over at r 0.8
+  none: 1797 of 1825 forecast, 65% | 60%, 0.21
+  month: 246 of 500 forecast, 74% | 74%, 0.40
+  placebo: 1770 of 1825 forecast, 67% | 62%, 0.21
+
+load: {'mid': 38975, 'high': 39155, 'low': 38514}
+done sf-context (exit )
+start wahis-context
+
+wahis, whole project: typical error, each run on what it forecast | on the 342 projects every run forecast, with the share over at r 0.8
+  none: 2745 of 3558 forecast, 52% | 50%, 0.32
+  month: 342 of 500 forecast, 59% | 59%, 0.42
+done wahis-context (exit )
+start lade-contexts
+
+load: {'low': 10163, 'mid': 10542, 'high': 10686}
+
+evaluation-minutes-load: lade minutes, 500 projects tested
+  whole project: model 32%, baseline 31%, scored on 416 (forecast: model 416, baseline 416, both 416)
+  over at r 0.5 (nominal 0.50): model 0.49, baseline 0.49
+  over at r 0.8 (nominal 0.20): model 0.20, baseline 0.19
+  over at r 0.9 (nominal 0.10): model 0.10, baseline 0.10
+  step pickup (n 500): model 32%, plain 46%, over at r 0.5 / 0.8 0.49 / 0.20
+
+agentday: {'low': 9638, 'mid': 10997, 'high': 10756}
+
+evaluation-duration-reference-type: scales duration, 500 projects tested
+  whole project: model 59%, baseline 95%, scored on 485 (forecast: model 485, baseline 500, both 485)
+  over at r 0.5 (nominal 0.50): model 0.68, baseline 0.74
+  over at r 0.8 (nominal 0.20): model 0.44, baseline 0.50
+  over at r 0.9 (nominal 0.10): model 0.33, baseline 0.42
+  step answer (n 233): model 42%, plain 45%, over at r 0.5 / 0.8 0.55 / 0.27
+  step close (n 500): model 84%, plain 82%, over at r 0.5 / 0.8 0.63 / 0.38
+  step complaint (n 500): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step mtd (n 134): model 36%, plain 38%, over at r 0.5 / 0.8 0.59 / 0.29
+  step mtd-response (n 66): model 23%, plain 24%, over at r 0.5 / 0.8 0.61 / 0.25
+  step mtd-ruling (n 66): model 83%, plain 83%, over at r 0.5 / 0.8 0.61 / 0.38
+  step settlement (n 79): model 89%, plain 77%, over at r 0.5 / 0.8 0.69 / 0.56
+  step sj (n 37): model 73%, plain 71%, over at r 0.5 / 0.8 0.78 / 0.65
+  step sj-response (n 22): model 31%, plain 45%, over at r 0.5 / 0.8 0.91 / 0.45
+  step sj-ruling (n 26): model 99%, plain 90%, over at r 0.5 / 0.8 0.93 / 0.53
+
+evaluation-minutes-agentday: lade minutes, 500 projects tested
+  whole project: model 28%, baseline 31%, scored on 416 (forecast: model 416, baseline 416, both 416)
+  over at r 0.5 (nominal 0.50): model 0.46, baseline 0.49
+  over at r 0.8 (nominal 0.20): model 0.19, baseline 0.19
+  over at r 0.9 (nominal 0.10): model 0.09, baseline 0.10
+  step pickup (n 500): model 28%, plain 46%, over at r 0.5 / 0.8 0.46 / 0.19
+
+holiday-cn: {'no': 28673, 'holiday': 2718}
+
+evaluation-duration-reference-filing: scales duration, 500 projects tested
+  whole project: model 56%, baseline 72%, scored on 451 (forecast: model 451, baseline 493, both 451)
+  over at r 0.5 (nominal 0.50): model 0.66, baseline 0.69
+  over at r 0.8 (nominal 0.20): model 0.43, baseline 0.47
+  over at r 0.9 (nominal 0.10): model 0.31, baseline 0.39
+  step answer (n 233): model 43%, plain 44%, over at r 0.5 / 0.8 0.55 / 0.27
+  step close (n 500): model 78%, plain 77%, over at r 0.5 / 0.8 0.63 / 0.39
+  step complaint (n 500): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step mtd (n 134): model 34%, plain 31%, over at r 0.5 / 0.8 0.53 / 0.26
+  step mtd-response (n 66): model 21%, plain 24%, over at r 0.5 / 0.8 0.60 / 0.27
+  step mtd-ruling (n 66): model 81%, plain 71%, over at r 0.5 / 0.8 0.60 / 0.36
+  step settlement (n 79): model 81%, plain 72%, over at r 0.5 / 0.8 0.68 / 0.55
+  step sj (n 37): model 51%, plain 61%, over at r 0.5 / 0.8 0.69 / 0.38
+  step sj-response (n 22): model 36%, plain 40%, over at r 0.5 / 0.8 1.00 / 0.71
+  step sj-ruling (n 26): model 243%, plain 147%, over at r 0.5 / 0.8 1.00 / 0.75
+
+evaluation-days-load: msha days, 500 projects tested
+  whole project: model 17%, baseline 15%, scored on 500 (forecast: model 500, baseline 500, both 500)
+  over at r 0.5 (nominal 0.50): model 0.48, baseline 0.53
+  over at r 0.8 (nominal 0.20): model 0.23, baseline 0.30
+  over at r 0.9 (nominal 0.10): model 0.15, baseline 0.22
+  step abate (n 366): model 196%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.25
+  step assess (n 366): model 19%, plain 19%, over at r 0.5 / 0.8 0.54 / 0.24
+  step finalise (n 366): model 20%, plain 20%, over at r 0.5 / 0.8 0.46 / 0.29
+  step inspect (n 500): model 43%, plain 50%, over at r 0.5 / 0.8 0.54 / 0.24
+
+evaluation-minutes-holiday-cn: lade minutes, 500 projects tested
+  whole project: model 31%, baseline 31%, scored on 416 (forecast: model 416, baseline 416, both 416)
+  over at r 0.5 (nominal 0.50): model 0.48, baseline 0.49
+  over at r 0.8 (nominal 0.20): model 0.18, baseline 0.19
+  over at r 0.9 (nominal 0.10): model 0.10, baseline 0.10
+  step pickup (n 500): model 31%, plain 46%, over at r 0.5 / 0.8 0.48 / 0.18
+
+evaluation-duration-reference-nodes: scales duration, 500 projects tested
+  whole project: model 59%, baseline 58%, scored on 451 (forecast: model 494, baseline 451, both 451)
+  over at r 0.5 (nominal 0.50): model 0.66, baseline 0.68
+  over at r 0.8 (nominal 0.20): model 0.41, baseline 0.43
+  over at r 0.9 (nominal 0.10): model 0.30, baseline 0.33
+  step answer (n 233): model 46%, plain 46%, over at r 0.5 / 0.8 0.55 / 0.27
+  step close (n 500): model 83%, plain 82%, over at r 0.5 / 0.8 0.61 / 0.38
+  step complaint (n 500): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step mtd (n 134): model 38%, plain 38%, over at r 0.5 / 0.8 0.62 / 0.32
+  step mtd-response (n 66): model 25%, plain 26%, over at r 0.5 / 0.8 0.62 / 0.26
+  step mtd-ruling (n 66): model 83%, plain 83%, over at r 0.5 / 0.8 0.60 / 0.38
+  step settlement (n 79): model 84%, plain 84%, over at r 0.5 / 0.8 0.71 / 0.57
+  step sj (n 37): model 94%, plain 94%, over at r 0.5 / 0.8 0.81 / 0.74
+  step sj-response (n 22): model 64%, plain 59%, over at r 0.5 / 0.8 0.94 / 0.53
+  step sj-ruling (n 26): model 161%, plain 161%, over at r 0.5 / 0.8 1.00 / 0.60
+
+evaluation-minutes-recent30: lade minutes, 500 projects tested
+  whole project: model 33%, baseline 31%, scored on 415 (forecast: model 415, baseline 416, both 415)
+  over at r 0.5 (nominal 0.50): model 0.50, baseline 0.49
+  over at r 0.8 (nominal 0.20): model 0.19, baseline 0.19
+  over at r 0.9 (nominal 0.10): model 0.12, baseline 0.10
+  step pickup (n 500): model 33%, plain 46%, over at r 0.5 / 0.8 0.50 / 0.19
+
+lade, whole project: typical error, each run on what it forecast | on the 415 projects every run forecast, with the share over at r 0.8
+  none: 2966 of 3000 forecast, 35% | 30%, 0.19
+  load: 416 of 500 forecast, 32% | 32%, 0.20
+  agentday: 416 of 500 forecast, 27% | 27%, 0.19
+  holiday-cn: 416 of 500 forecast, 31% | 31%, 0.18
+  last 30 days: 415 of 500 forecast, 33% | 33%, 0.19
+done lade-contexts (exit )
+start bpic-context
+
+bpic2012, whole project: typical error, each run on what it forecast | on the 496 projects every run forecast, with the share over at r 0.8
+  none: 1201 of 1201 forecast, 47% | 47%, 0.25
+  work: 500 of 500 forecast, 49% | 49%, 0.28
+  hour: 1193 of 1201 forecast, 57% | 58%, 0.26
+done bpic-context (exit )
+start moodle-context
+
+moodle, whole project: typical error, each run on what it forecast | on the 500 projects every run forecast, with the share over at r 0.8
+  none: 500 of 500 forecast, 60% | 60%, 0.24
+  context: 500 of 500 forecast, 59% | 59%, 0.25
+  placebo: 500 of 500 forecast, 60% | 60%, 0.24
+done moodle-context (exit )
+start pharma-weekday
+
+evaluation-duration-reference-nodes-and-descriptors: scales duration, 500 projects tested
+  whole project: model 57%, baseline 53%, scored on 379 (forecast: model 451, baseline 379, both 379)
+  over at r 0.5 (nominal 0.50): model 0.64, baseline 0.65
+  over at r 0.8 (nominal 0.20): model 0.40, baseline 0.42
+  over at r 0.9 (nominal 0.10): model 0.28, baseline 0.33
+  step answer (n 233): model 43%, plain 44%, over at r 0.5 / 0.8 0.55 / 0.27
+  step close (n 500): model 78%, plain 77%, over at r 0.5 / 0.8 0.63 / 0.39
+  step complaint (n 500): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step mtd (n 134): model 34%, plain 31%, over at r 0.5 / 0.8 0.53 / 0.26
+  step mtd-response (n 66): model 21%, plain 24%, over at r 0.5 / 0.8 0.60 / 0.27
+  step mtd-ruling (n 66): model 81%, plain 71%, over at r 0.5 / 0.8 0.60 / 0.36
+  step settlement (n 79): model 81%, plain 72%, over at r 0.5 / 0.8 0.68 / 0.55
+  step sj (n 37): model 51%, plain 61%, over at r 0.5 / 0.8 0.69 / 0.38
+  step sj-response (n 22): model 36%, plain 40%, over at r 0.5 / 0.8 1.00 / 0.71
+  step sj-ruling (n 26): model 243%, plain 147%, over at r 0.5 / 0.8 1.00 / 0.75
+done scales-reference (exit )
+start hot-contexts
+
+agentday: {'low': 1360, 'mid': 1867, 'high': 1745}
+
+evaluation-hours-weekday: pharma hours, 500 projects tested
+  whole project: model 5%, baseline 5%, scored on 383 (forecast: model 383, baseline 468, both 383)
+  over at r 0.5 (nominal 0.50): model 0.46, baseline 0.49
+  over at r 0.8 (nominal 0.20): model 0.25, baseline 0.21
+  over at r 0.9 (nominal 0.10): model 0.19, baseline 0.11
+  step production (n 500): model 4%, plain 37%, over at r 0.5 / 0.8 0.46 / 0.27
+  step start-up (n 500): model 20%, plain 19%, over at r 0.5 / 0.8 0.54 / 0.31
+
+evaluation-work-agentday: hot work, 500 projects tested
+  whole project: model 103%, baseline 1034%, scored on 50 (forecast: model 50, baseline 50, both 50)
+  over at r 0.5 (nominal 0.50): model 0.82, baseline 0.86
+  over at r 0.8 (nominal 0.20): model 0.50, baseline 0.78
+  over at r 0.9 (nominal 0.10): model 0.34, baseline 0.78
+  step map (n 500): model 89%, plain 196%, over at r 0.5 / 0.8 0.64 / 0.42
+  step validate (n 500): model 477%, plain 81%, over at r 0.5 / 0.8 0.92 / 0.92
+
+hot, whole project: typical error, each run on what it forecast | on the 50 projects every run forecast, with the share over at r 0.8
+  none: 50 of 500 forecast, 145% | 145%, 0.58
+  agentday: 50 of 500 forecast, 101% | 101%, 0.50
+
+evaluation-hours-placebo0: pharma hours, 500 projects tested
+  whole project: model -, baseline -, scored on 0 (forecast: model 0, baseline 468, both 0)
+  over at r 0.5 (nominal 0.50): model -, baseline -
+  over at r 0.8 (nominal 0.20): model -, baseline -
+  over at r 0.9 (nominal 0.10): model -, baseline -
+  step production (n 500): model -, plain -, over at r 0.5 / 0.8 - / -
+  step start-up (n 500): model -, plain -, over at r 0.5 / 0.8 - / -
+done hot-contexts (exit )
+start sf-reference
+
+evaluation-hours-placebo1: pharma hours, 500 projects tested
+  whole project: model -, baseline -, scored on 0 (forecast: model 0, baseline 468, both 0)
+  over at r 0.5 (nominal 0.50): model -, baseline -
+  over at r 0.8 (nominal 0.20): model -, baseline -
+  over at r 0.9 (nominal 0.10): model -, baseline -
+  step production (n 500): model -, plain -, over at r 0.5 / 0.8 - / -
+  step start-up (n 500): model -, plain -, over at r 0.5 / 0.8 - / -
+
+evaluation-hours-none: pharma hours, 500 projects tested
+  whole project: model 5%, baseline 5%, scored on 468 (forecast: model 468, baseline 468, both 468)
+  over at r 0.5 (nominal 0.50): model 0.49, baseline 0.49
+  over at r 0.8 (nominal 0.20): model 0.22, baseline 0.22
+  over at r 0.9 (nominal 0.10): model 0.14, baseline 0.15
+  step production (n 500): model 3%, plain 53%, over at r 0.5 / 0.8 0.45 / 0.23
+  step start-up (n 500): model 19%, plain 20%, over at r 0.5 / 0.8 0.54 / 0.25
+done pharma-weekday (exit )
+start scales-history
+
+evaluation-days-recent90: msha days, 500 projects tested
+  whole project: model 19%, baseline 15%, scored on 499 (forecast: model 499, baseline 500, both 499)
+  over at r 0.5 (nominal 0.50): model 0.46, baseline 0.53
+  over at r 0.8 (nominal 0.20): model 0.21, baseline 0.30
+  over at r 0.9 (nominal 0.10): model 0.13, baseline 0.22
+  step abate (n 366): model 100%, plain inf%, over at r 0.5 / 0.8 0.45 / 0.19
+  step assess (n 366): model 20%, plain 19%, over at r 0.5 / 0.8 0.53 / 0.24
+  step finalise (n 366): model 20%, plain 20%, over at r 0.5 / 0.8 0.50 / 0.28
+  step inspect (n 500): model 45%, plain 50%, over at r 0.5 / 0.8 0.52 / 0.22
+
+msha, whole project: typical error, each run on what it forecast | on the 499 projects every run forecast, with the share over at r 0.8
+  none: 500 of 500 forecast, 16% | 16%, 0.21
+  load: 500 of 500 forecast, 17% | 17%, 0.22
+  last 90 days: 499 of 500 forecast, 19% | 19%, 0.21
+done msha-contexts (exit )
+start msha-deadline
+
+evaluation-duration-short-history: scales duration, 500 projects tested
+  whole project: model 81%, baseline 84%, scored on 263 (forecast: model 378, baseline 263, both 263)
+  over at r 0.5 (nominal 0.50): model 0.75, baseline 0.77
+  over at r 0.8 (nominal 0.20): model 0.56, baseline 0.58
+  over at r 0.9 (nominal 0.10): model 0.48, baseline 0.52
+  step answer (n 233): model 37%, plain 42%, over at r 0.5 / 0.8 0.62 / 0.34
+  step close (n 500): model 106%, plain 100%, over at r 0.5 / 0.8 0.76 / 0.60
+  step complaint (n 500): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step mtd (n 134): model 36%, plain 33%, over at r 0.5 / 0.8 0.63 / 0.41
+  step mtd-response (n 66): model 40%, plain 27%, over at r 0.5 / 0.8 0.65 / 0.40
+  step mtd-ruling (n 66): model 205%, plain 167%, over at r 0.5 / 0.8 0.83 / 0.59
+  step settlement (n 79): model 174%, plain 120%, over at r 0.5 / 0.8 0.80 / 0.80
+  step sj (n 37): model 805%, plain 805%, over at r 0.5 / 0.8 1.00 / 1.00
+  step sj-response (n 22): model -, plain -, over at r 0.5 / 0.8 - / -
+  step sj-ruling (n 26): model -, plain -, over at r 0.5 / 0.8 - / -
+
+Over at r 0.8 by block, learning from the last half-year only (model / baseline, cases closed):
+  2015 H2: 0.54 / 0.53 (378)
+  2016 H1: 0.56 / 0.58 (289)
+  2016 H2: 0.63 / 0.61 (366)
+  2017 H1: 0.49 / 0.47 (331)
+  2017 H2: 0.59 / 0.70 (383)
+done scales-history (exit )
+start wahis-contexts
+
+load: {'low': 64056, 'mid': 3587, 'high': 3587}
+26565 of 26645 inspections with violations have an original due date; days to it, median 0, quartiles [0.0, 0.0, 0.0]
+
+evaluation-days-reference-type: sf-buildings days, 500 projects tested
+  whole project: model 124%, baseline 200%, scored on 489 (forecast: model 489, baseline 489, both 489)
+  over at r 0.5 (nominal 0.50): model 0.77, baseline 0.81
+  over at r 0.8 (nominal 0.20): model 0.57, baseline 0.62
+  over at r 0.9 (nominal 0.10): model 0.50, baseline 0.53
+  step close (n 144): model 83%, plain 83%, over at r 0.5 / 0.8 0.60 / 0.32
+  step final (n 500): model 137%, plain 137%, over at r 0.5 / 0.8 0.77 / 0.54
+  step foundation (n 78): model 138%, plain 126%, over at r 0.5 / 0.8 0.78 / 0.56
+  step frame (n 181): model 83%, plain 83%, over at r 0.5 / 0.8 0.68 / 0.38
+  step review (n 500): model inf%, plain inf%, over at r 0.5 / 0.8 0.76 / 0.34
+  step start (n 17): model 285%, plain 257%, over at r 0.5 / 0.8 0.71 / 0.59
+
+evaluation-days-load: wahis days, 500 projects tested
+  whole project: model 60%, baseline 81%, scored on 263 (forecast: model 342, baseline 263, both 263)
+  over at r 0.5 (nominal 0.50): model 0.55, baseline 0.69
+  over at r 0.8 (nominal 0.20): model 0.42, baseline 0.56
+  over at r 0.9 (nominal 0.10): model 0.36, baseline 0.49
+  step cull (n 357): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step disinfect (n 348): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step dispose (n 266): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step movement (n 310): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step quarantine (n 171): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step resolve (n 500): model 70%, plain 89%, over at r 0.5 / 0.8 0.56 / 0.45
+  step screen (n 150): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step survey_in (n 318): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step survey_out (n 196): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step trace (n 271): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step vaccinate (n 8): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step wildlife (n 75): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step zone (n 275): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+
+evaluation-days-recent180: wahis days, 500 projects tested
+  whole project: model 71%, baseline 87%, scored on 214 (forecast: model 258, baseline 263, both 214)
+  over at r 0.5 (nominal 0.50): model 0.52, baseline 0.69
+  over at r 0.8 (nominal 0.20): model 0.41, baseline 0.57
+  over at r 0.9 (nominal 0.10): model 0.38, baseline 0.52
+  step cull (n 357): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step disinfect (n 348): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step dispose (n 266): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step movement (n 310): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step quarantine (n 171): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step resolve (n 500): model 70%, plain 88%, over at r 0.5 / 0.8 0.52 / 0.42
+  step screen (n 150): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step survey_in (n 318): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step survey_out (n 196): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step trace (n 271): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step vaccinate (n 8): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step wildlife (n 75): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step zone (n 275): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+
+wahis, whole project: typical error, each run on what it forecast | on the 258 projects every run forecast, with the share over at r 0.8
+  none: 342 of 500 forecast, 59% | 54%, 0.41
+  load: 342 of 500 forecast, 70% | 64%, 0.45
+  last 180 days: 258 of 500 forecast, 70% | 70%, 0.42
+done wahis-contexts (exit )
+start bpic-contexts
+
+load: {'mid': 7948, 'low': 6434, 'high': 7599}
+
+evaluation-turnaround-load: bpic2012 turnaround, 500 projects tested
+  whole project: model 66%, baseline 60%, scored on 500 (forecast: model 500, baseline 500, both 500)
+  over at r 0.5 (nominal 0.50): model 0.57, baseline 0.57
+  over at r 0.8 (nominal 0.20): model 0.31, baseline 0.27
+  over at r 0.9 (nominal 0.10): model 0.21, baseline 0.17
+  step complete (n 393): model 109%, plain 171%, over at r 0.5 / 0.8 0.59 / 0.33
+  step incomplete (n 103): model 100%, plain 100%, over at r 0.5 / 0.8 0.57 / 0.30
+  step leads (n 242): model 86%, plain 91%, over at r 0.5 / 0.8 0.46 / 0.18
+  step offers (n 272): model 36%, plain 37%, over at r 0.5 / 0.8 0.60 / 0.28
+  step validate (n 183): model 50%, plain 51%, over at r 0.5 / 0.8 0.43 / 0.24
+
+agentday: {'low': 6485, 'mid': 6780, 'high': 7342}
+
+evaluation-days-reference-filing: sf-buildings days, 500 projects tested
+  whole project: model 102%, baseline 154%, scored on 485 (forecast: model 485, baseline 486, both 485)
+  over at r 0.5 (nominal 0.50): model 0.76, baseline 0.80
+  over at r 0.8 (nominal 0.20): model 0.55, baseline 0.61
+  over at r 0.9 (nominal 0.10): model 0.49, baseline 0.52
+  step close (n 144): model 80%, plain 81%, over at r 0.5 / 0.8 0.53 / 0.30
+  step final (n 500): model 120%, plain 137%, over at r 0.5 / 0.8 0.75 / 0.52
+  step foundation (n 78): model 119%, plain 112%, over at r 0.5 / 0.8 0.74 / 0.54
+  step frame (n 181): model 80%, plain 83%, over at r 0.5 / 0.8 0.67 / 0.37
+  step review (n 500): model 235%, plain inf%, over at r 0.5 / 0.8 0.57 / 0.33
+  step start (n 17): model 350%, plain 257%, over at r 0.5 / 0.8 0.76 / 0.59
+
+evaluation-turnaround-agentday: bpic2012 turnaround, 500 projects tested
+  whole project: model 59%, baseline 60%, scored on 500 (forecast: model 500, baseline 500, both 500)
+  over at r 0.5 (nominal 0.50): model 0.55, baseline 0.57
+  over at r 0.8 (nominal 0.20): model 0.30, baseline 0.27
+  over at r 0.9 (nominal 0.10): model 0.19, baseline 0.17
+  step complete (n 393): model 99%, plain 171%, over at r 0.5 / 0.8 0.59 / 0.29
+  step incomplete (n 103): model 100%, plain 100%, over at r 0.5 / 0.8 0.54 / 0.23
+  step leads (n 242): model 94%, plain 91%, over at r 0.5 / 0.8 0.50 / 0.19
+  step offers (n 272): model 37%, plain 37%, over at r 0.5 / 0.8 0.54 / 0.26
+  step validate (n 183): model 52%, plain 51%, over at r 0.5 / 0.8 0.47 / 0.27
+
+elapsed: {'low': 8041, 'high': 5744, 'mid': 8196}
+  abatement, without the deadline: n 366, median error 1.5 days, over at r 0.8 0.20; where it ran past the inspection (n 88): median error 93% of the actual
+
+evaluation-turnaround-elapsed: bpic2012 turnaround, 500 projects tested
+  whole project: model 64%, baseline 60%, scored on 500 (forecast: model 500, baseline 500, both 500)
+  over at r 0.5 (nominal 0.50): model 0.56, baseline 0.57
+  over at r 0.8 (nominal 0.20): model 0.29, baseline 0.27
+  over at r 0.9 (nominal 0.10): model 0.18, baseline 0.17
+  step complete (n 393): model 112%, plain 171%, over at r 0.5 / 0.8 0.59 / 0.28
+  step incomplete (n 103): model 100%, plain 100%, over at r 0.5 / 0.8 0.57 / 0.23
+  step leads (n 242): model 91%, plain 91%, over at r 0.5 / 0.8 0.50 / 0.19
+  step offers (n 272): model 37%, plain 37%, over at r 0.5 / 0.8 0.53 / 0.25
+  step validate (n 183): model 54%, plain 51%, over at r 0.5 / 0.8 0.46 / 0.27
+
+evaluation-days-reference-nodes: sf-buildings days, 500 projects tested
+  whole project: model 136%, baseline 152%, scored on 484 (forecast: model 500, baseline 484, both 484)
+  over at r 0.5 (nominal 0.50): model 0.77, baseline 0.79
+  over at r 0.8 (nominal 0.20): model 0.57, baseline 0.60
+  over at r 0.9 (nominal 0.10): model 0.50, baseline 0.54
+  step close (n 144): model 87%, plain 89%, over at r 0.5 / 0.8 0.62 / 0.34
+  step final (n 500): model 145%, plain 145%, over at r 0.5 / 0.8 0.78 / 0.55
+  step foundation (n 78): model 208%, plain 200%, over at r 0.5 / 0.8 0.79 / 0.58
+  step frame (n 181): model 83%, plain 83%, over at r 0.5 / 0.8 0.68 / 0.40
+  step review (n 500): model inf%, plain inf%, over at r 0.5 / 0.8 0.78 / 0.35
+  step start (n 17): model 257%, plain 257%, over at r 0.5 / 0.8 0.71 / 0.59
+
+evaluation-turnaround-recent30: bpic2012 turnaround, 500 projects tested
+  whole project: model 60%, baseline 60%, scored on 500 (forecast: model 500, baseline 500, both 500)
+  over at r 0.5 (nominal 0.50): model 0.51, baseline 0.57
+  over at r 0.8 (nominal 0.20): model 0.27, baseline 0.27
+  over at r 0.9 (nominal 0.10): model 0.16, baseline 0.17
+  step complete (n 393): model 98%, plain 171%, over at r 0.5 / 0.8 0.55 / 0.26
+  step incomplete (n 103): model 97%, plain 100%, over at r 0.5 / 0.8 0.51 / 0.22
+  step leads (n 242): model 92%, plain 91%, over at r 0.5 / 0.8 0.46 / 0.19
+  step offers (n 272): model 41%, plain 37%, over at r 0.5 / 0.8 0.47 / 0.20
+  step validate (n 183): model 58%, plain 51%, over at r 0.5 / 0.8 0.50 / 0.27
+
+bpic2012, whole project: typical error, each run on what it forecast | on the 500 projects every run forecast, with the share over at r 0.8
+  none: 500 of 500 forecast, 67% | 67%, 0.30
+  load: 500 of 500 forecast, 66% | 66%, 0.31
+  agentday: 500 of 500 forecast, 59% | 59%, 0.30
+  elapsed: 500 of 500 forecast, 64% | 64%, 0.29
+  last 30 days: 500 of 500 forecast, 59% | 59%, 0.27
+done bpic-contexts (exit )
+start moodle-contexts
+
+load: {'high': 17748, 'mid': 17764, 'low': 16107}
+
+evaluation-turnaround-load: moodle turnaround, 500 projects tested
+  whole project: model 61%, baseline 62%, scored on 500 (forecast: model 500, baseline 500, both 500)
+  over at r 0.5 (nominal 0.50): model 0.49, baseline 0.56
+  over at r 0.8 (nominal 0.20): model 0.21, baseline 0.27
+  over at r 0.9 (nominal 0.10): model 0.14, baseline 0.18
+  step develop (n 212): model 96%, plain 95%, over at r 0.5 / 0.8 0.45 / 0.18
+  step integrate (n 500): model 67%, plain 65%, over at r 0.5 / 0.8 0.45 / 0.17
+  step peer-review (n 393): model 98%, plain 99%, over at r 0.5 / 0.8 0.49 / 0.21
+  step test (n 500): model 78%, plain 80%, over at r 0.5 / 0.8 0.51 / 0.19
+
+agentday: {'mid': 26315, 'low': 4056, 'high': 21248}
+  abatement, with the deadline: n 366, median error 1.3 days, over at r 0.8 0.20; where it ran past the inspection (n 88): median error 90% of the actual
+done msha-deadline (exit )
+start pharma-coarse
+
+evaluation-days-reference-nodes-and-descriptors: sf-buildings days, 500 projects tested
+  whole project: model 98%, baseline 107%, scored on 461 (forecast: model 485, baseline 461, both 461)
+  over at r 0.5 (nominal 0.50): model 0.75, baseline 0.77
+  over at r 0.8 (nominal 0.20): model 0.53, baseline 0.58
+  over at r 0.9 (nominal 0.10): model 0.47, baseline 0.49
+  step close (n 144): model 80%, plain 81%, over at r 0.5 / 0.8 0.53 / 0.30
+  step final (n 500): model 120%, plain 137%, over at r 0.5 / 0.8 0.75 / 0.52
+  step foundation (n 78): model 119%, plain 112%, over at r 0.5 / 0.8 0.74 / 0.54
+  step frame (n 181): model 80%, plain 83%, over at r 0.5 / 0.8 0.67 / 0.37
+  step review (n 500): model 235%, plain inf%, over at r 0.5 / 0.8 0.57 / 0.33
+  step start (n 17): model 350%, plain 257%, over at r 0.5 / 0.8 0.76 / 0.59
+done sf-reference (exit )
+start simulation.floors_known hot
+
+evaluation-hours-weekpart: pharma hours, 500 projects tested
+  whole project: model 4%, baseline 5%, scored on 455 (forecast: model 455, baseline 468, both 455)
+  over at r 0.5 (nominal 0.50): model 0.49, baseline 0.48
+  over at r 0.8 (nominal 0.20): model 0.23, baseline 0.22
+  over at r 0.9 (nominal 0.10): model 0.15, baseline 0.14
+  step production (n 500): model 4%, plain 52%, over at r 0.5 / 0.8 0.45 / 0.24
+  step start-up (n 500): model 19%, plain 20%, over at r 0.5 / 0.8 0.53 / 0.24
+
+evaluation-hours-weekday-fallback: pharma hours, 500 projects tested
+  whole project: model 5%, baseline 5%, scored on 468 (forecast: model 468, baseline 468, both 468)
+  over at r 0.5 (nominal 0.50): model 0.46, baseline 0.49
+  over at r 0.8 (nominal 0.20): model 0.26, baseline 0.22
+  over at r 0.9 (nominal 0.10): model 0.21, baseline 0.15
+  step production (n 500): model 4%, plain 53%, over at r 0.5 / 0.8 0.45 / 0.26
+  step start-up (n 500): model 20%, plain 20%, over at r 0.5 / 0.8 0.54 / 0.30
+
+evaluation-hours-weekpart-fallback: pharma hours, 500 projects tested
+  whole project: model 4%, baseline 5%, scored on 468 (forecast: model 468, baseline 468, both 468)
+  over at r 0.5 (nominal 0.50): model 0.49, baseline 0.49
+  over at r 0.8 (nominal 0.20): model 0.24, baseline 0.22
+  over at r 0.9 (nominal 0.10): model 0.16, baseline 0.15
+  step production (n 500): model 4%, plain 53%, over at r 0.5 / 0.8 0.45 / 0.24
+  step start-up (n 500): model 19%, plain 20%, over at r 0.5 / 0.8 0.53 / 0.25
+
+pharma, whole project: typical error, each run on what it forecast | on the 383 projects every run forecast, with the share over at r 0.8
+  none: 468 of 500 forecast, 5% | 4%, 0.20
+  weekday: 383 of 500 forecast, 5% | 5%, 0.25
+  weekpart: 455 of 500 forecast, 4% | 4%, 0.21
+  weekday, fallback: 468 of 500 forecast, 5% | 5%, 0.25
+  weekpart, fallback: 468 of 500 forecast, 4% | 4%, 0.21
+done pharma-coarse (exit )
+start simulation.telemetry pharma
+
+evaluation-turnaround-agentday: moodle turnaround, 500 projects tested
+  whole project: model 59%, baseline 62%, scored on 500 (forecast: model 500, baseline 500, both 500)
+  over at r 0.5 (nominal 0.50): model 0.48, baseline 0.56
+  over at r 0.8 (nominal 0.20): model 0.24, baseline 0.27
+  over at r 0.9 (nominal 0.10): model 0.14, baseline 0.18
+  step develop (n 212): model 95%, plain 95%, over at r 0.5 / 0.8 0.44 / 0.18
+  step integrate (n 500): model 64%, plain 65%, over at r 0.5 / 0.8 0.40 / 0.15
+  step peer-review (n 393): model 99%, plain 99%, over at r 0.5 / 0.8 0.53 / 0.25
+  step test (n 500): model 80%, plain 80%, over at r 0.5 / 0.8 0.50 / 0.22
+
+elapsed: {'mid': 18989, 'high': 14962, 'low': 17668}
+pharma hours still to come at a step, at each share of its output done: typical error (share over r 0.8, nominal 0.20)
+  25% done (n 467): model 5% (0.24) | progress 3% (0.19) | progress closer in 268 of 467
+  50% done (n 467): model 7% (0.23) | progress 4% (0.19) | progress closer in 284 of 467
+  75% done (n 465): model 14% (0.21) | progress 5% (0.16) | progress closer in 327 of 465
+done simulation.telemetry pharma (exit )
+start sf-contexts
+
+load: {'mid': 25918, 'low': 25823, 'high': 26092}
+2486 tasks; left out: {'later passes': 8611}
+hot work, floors on experience (from the first task's first day); typical error (share over r 0.8, nominal 0.20)
+  floor 10: contract for holders at or above it: pooled 680% (0.76, n 248) | floored 236% (0.58, n 248)
+    steps, admitted: pooled 676% (0.76, n 248) | agent 676% (0.74, n 248); excluded: pooled 2621% (0.86, n 110) | agent 2621% (0.86, n 110)
+  floor 50: contract for holders at or above it: pooled 479% (0.73, n 196) | floored 2668% (0.68, n 179)
+    steps, admitted: pooled 479% (0.73, n 196) | agent 430% (0.70, n 196); excluded: pooled 2208% (0.86, n 162) | agent 2392% (0.87, n 162)
+done simulation.floors_known hot (exit )
+start moodle-fair
+
+evaluation-days-load: sf-buildings days, 500 projects tested
+  whole project: model 187%, baseline 107%, scored on 461 (forecast: model 485, baseline 461, both 461)
+  over at r 0.5 (nominal 0.50): model 0.83, baseline 0.77
+  over at r 0.8 (nominal 0.20): model 0.71, baseline 0.58
+  over at r 0.9 (nominal 0.10): model 0.66, baseline 0.49
+  step close (n 144): model 87%, plain 81%, over at r 0.5 / 0.8 0.56 / 0.35
+  step final (n 500): model 230%, plain 137%, over at r 0.5 / 0.8 0.81 / 0.66
+  step foundation (n 78): model 119%, plain 112%, over at r 0.5 / 0.8 0.81 / 0.56
+  step frame (n 181): model 87%, plain 83%, over at r 0.5 / 0.8 0.68 / 0.46
+  step review (n 500): model 591%, plain inf%, over at r 0.5 / 0.8 0.62 / 0.40
+  step start (n 17): model 209%, plain 257%, over at r 0.5 / 0.8 0.71 / 0.65
+
+elapsed: {'mid': 17151, 'low': 43940, 'high': 16742}
+
+evaluation-turnaround-elapsed: moodle turnaround, 500 projects tested
+  whole project: model 61%, baseline 62%, scored on 500 (forecast: model 500, baseline 500, both 500)
+  over at r 0.5 (nominal 0.50): model 0.48, baseline 0.56
+  over at r 0.8 (nominal 0.20): model 0.23, baseline 0.27
+  over at r 0.9 (nominal 0.10): model 0.14, baseline 0.18
+  step develop (n 212): model 96%, plain 95%, over at r 0.5 / 0.8 0.45 / 0.19
+  step integrate (n 500): model 66%, plain 65%, over at r 0.5 / 0.8 0.40 / 0.15
+  step peer-review (n 393): model 99%, plain 99%, over at r 0.5 / 0.8 0.52 / 0.26
+  step test (n 500): model 81%, plain 80%, over at r 0.5 / 0.8 0.52 / 0.22
+
+release: {'early': 26033, 'middle': 15260, 'freeze': 10326}
+
+evaluation-turnaround-fair: moodle turnaround, 500 projects tested
+  whole project: model 59%, baseline 62%, scored on 500 (forecast: model 500, baseline 500, both 500)
+  over at r 0.5 (nominal 0.50): model 0.51, baseline 0.56
+  over at r 0.8 (nominal 0.20): model 0.25, baseline 0.27
+  over at r 0.9 (nominal 0.10): model 0.15, baseline 0.18
+  step develop (n 212): model 96%, plain 95%, over at r 0.5 / 0.8 0.45 / 0.19
+  step integrate (n 500): model 53%, plain 65%, over at r 0.5 / 0.8 0.51 / 0.19
+  step peer-review (n 393): model 99%, plain 99%, over at r 0.5 / 0.8 0.52 / 0.27
+  step test (n 500): model 55%, plain 80%, over at r 0.5 / 0.8 0.53 / 0.23
+
+evaluation-turnaround-release: moodle turnaround, 500 projects tested
+  whole project: model 62%, baseline 62%, scored on 500 (forecast: model 500, baseline 500, both 500)
+  over at r 0.5 (nominal 0.50): model 0.48, baseline 0.56
+  over at r 0.8 (nominal 0.20): model 0.23, baseline 0.27
+  over at r 0.9 (nominal 0.10): model 0.13, baseline 0.18
+  step develop (n 212): model 95%, plain 95%, over at r 0.5 / 0.8 0.46 / 0.20
+  step integrate (n 500): model 67%, plain 65%, over at r 0.5 / 0.8 0.39 / 0.17
+  step peer-review (n 393): model 99%, plain 99%, over at r 0.5 / 0.8 0.53 / 0.26
+  step test (n 500): model 78%, plain 80%, over at r 0.5 / 0.8 0.52 / 0.21
+
+evaluation-days-elapsed: sf-buildings days, 500 projects tested
+  whole project: model 92%, baseline 107%, scored on 461 (forecast: model 485, baseline 461, both 461)
+  over at r 0.5 (nominal 0.50): model 0.74, baseline 0.77
+  over at r 0.8 (nominal 0.20): model 0.54, baseline 0.58
+  over at r 0.9 (nominal 0.10): model 0.46, baseline 0.49
+  step close (n 144): model 75%, plain 81%, over at r 0.5 / 0.8 0.56 / 0.32
+  step final (n 500): model 102%, plain 137%, over at r 0.5 / 0.8 0.74 / 0.52
+  step foundation (n 78): model 99%, plain 112%, over at r 0.5 / 0.8 0.78 / 0.54
+  step frame (n 181): model 78%, plain 83%, over at r 0.5 / 0.8 0.67 / 0.36
+  step review (n 500): model 235%, plain inf%, over at r 0.5 / 0.8 0.57 / 0.33
+  step start (n 17): model 332%, plain 257%, over at r 0.5 / 0.8 0.76 / 0.71
+
+holiday-us: {'no': 75032, 'holiday': 2801}
+
+evaluation-turnaround-recent90: moodle turnaround, 500 projects tested
+  whole project: model 60%, baseline 62%, scored on 500 (forecast: model 500, baseline 500, both 500)
+  over at r 0.5 (nominal 0.50): model 0.45, baseline 0.56
+  over at r 0.8 (nominal 0.20): model 0.22, baseline 0.27
+  over at r 0.9 (nominal 0.10): model 0.12, baseline 0.18
+  step develop (n 212): model 97%, plain 95%, over at r 0.5 / 0.8 0.43 / 0.18
+  step integrate (n 500): model 65%, plain 65%, over at r 0.5 / 0.8 0.44 / 0.22
+  step peer-review (n 393): model 98%, plain 99%, over at r 0.5 / 0.8 0.44 / 0.21
+  step test (n 500): model 74%, plain 80%, over at r 0.5 / 0.8 0.46 / 0.19
+
+moodle, whole project: typical error, each run on what it forecast | on the 500 projects every run forecast, with the share over at r 0.8
+  none: 500 of 500 forecast, 60% | 60%, 0.24
+  load: 500 of 500 forecast, 61% | 61%, 0.21
+  agentday: 500 of 500 forecast, 59% | 59%, 0.24
+  elapsed: 500 of 500 forecast, 61% | 61%, 0.23
+  release: 500 of 500 forecast, 62% | 62%, 0.23
+  last 90 days: 500 of 500 forecast, 60% | 60%, 0.22
+done moodle-contexts (exit )
+start pharma-campaign
+
+campaign: {'1': 772, '2': 314, '3-5': 416, '6+': 370}
+
+evaluation-hours-campaign: pharma hours, 500 projects tested
+  whole project: model 5%, baseline 5%, scored on 468 (forecast: model 468, baseline 468, both 468)
+  over at r 0.5 (nominal 0.50): model 0.49, baseline 0.49
+  over at r 0.8 (nominal 0.20): model 0.23, baseline 0.22
+  over at r 0.9 (nominal 0.10): model 0.18, baseline 0.15
+  step production (n 500): model 4%, plain 53%, over at r 0.5 / 0.8 0.46 / 0.26
+  step start-up (n 500): model 19%, plain 20%, over at r 0.5 / 0.8 0.54 / 0.25
+
+evaluation-turnaround-fair-nocontext: moodle turnaround, 500 projects tested
+  whole project: model 60%, baseline 62%, scored on 500 (forecast: model 500, baseline 500, both 500)
+  over at r 0.5 (nominal 0.50): model 0.48, baseline 0.56
+  over at r 0.8 (nominal 0.20): model 0.24, baseline 0.27
+  over at r 0.9 (nominal 0.10): model 0.14, baseline 0.18
+  step develop (n 212): model 96%, plain 95%, over at r 0.5 / 0.8 0.45 / 0.19
+  step integrate (n 500): model 66%, plain 65%, over at r 0.5 / 0.8 0.38 / 0.16
+  step peer-review (n 393): model 99%, plain 99%, over at r 0.5 / 0.8 0.52 / 0.27
+  step test (n 500): model 80%, plain 80%, over at r 0.5 / 0.8 0.52 / 0.22
+done moodle-fair (exit )
+start simulation.floors_known levy
+
+evaluation-days-holiday-us: sf-buildings days, 500 projects tested
+  whole project: model 99%, baseline 107%, scored on 461 (forecast: model 485, baseline 461, both 461)
+  over at r 0.5 (nominal 0.50): model 0.75, baseline 0.77
+  over at r 0.8 (nominal 0.20): model 0.53, baseline 0.58
+  over at r 0.9 (nominal 0.10): model 0.46, baseline 0.49
+  step close (n 144): model 80%, plain 81%, over at r 0.5 / 0.8 0.53 / 0.30
+  step final (n 500): model 119%, plain 137%, over at r 0.5 / 0.8 0.75 / 0.52
+  step foundation (n 78): model 98%, plain 112%, over at r 0.5 / 0.8 0.72 / 0.54
+  step frame (n 181): model 82%, plain 83%, over at r 0.5 / 0.8 0.66 / 0.38
+  step review (n 500): model 240%, plain inf%, over at r 0.5 / 0.8 0.58 / 0.33
+  step start (n 17): model 350%, plain 257%, over at r 0.5 / 0.8 0.76 / 0.59
+
+evaluation-hours-recent90: pharma hours, 500 projects tested
+  whole project: model 6%, baseline 5%, scored on 367 (forecast: model 367, baseline 468, both 367)
+  over at r 0.5 (nominal 0.50): model 0.53, baseline 0.50
+  over at r 0.8 (nominal 0.20): model 0.25, baseline 0.22
+  over at r 0.9 (nominal 0.10): model 0.22, baseline 0.13
+  step production (n 500): model 5%, plain 31%, over at r 0.5 / 0.8 0.49 / 0.31
+  step start-up (n 500): model 21%, plain 20%, over at r 0.5 / 0.8 0.54 / 0.28
+
+pharma, whole project: typical error, each run on what it forecast | on the 367 projects every run forecast, with the share over at r 0.8
+  none: 468 of 500 forecast, 5% | 4%, 0.20
+  campaign: 468 of 500 forecast, 5% | 5%, 0.22
+  last 90 days: 367 of 500 forecast, 6% | 6%, 0.25
+done pharma-campaign (exit )
+start simulation.jobs sf-buildings days
+  0 of 24227 projects
+  200 of 24227 projects
+levy hours, floors on experience (from the export's first day); typical error (share over r 0.8, nominal 0.20)
+  floor 20: contract for holders at or above it: pooled 38% (0.19, n 270) | floored 44% (0.26, n 245)
+    steps, admitted: pooled 50% (0.22, n 443) | agent 52% (0.25, n 443); excluded: pooled 44% (0.16, n 45) | agent 44% (0.14, n 45)
+  floor 100: contract for holders at or above it: pooled 34% (0.17, n 169) | floored -
+    steps, admitted: pooled 44% (0.19, n 261) | agent 49% (0.24, n 261); excluded: pooled 52% (0.23, n 227) | agent 53% (0.24, n 227)
+done simulation.floors_known levy (exit )
+start simulation.unfolding hot turnaround 500 paired
+hot turnaround: 0 projects whose steps overlapped left out, 2486 kept
+  400 of 24227 projects
+hot turnaround: the amount still to come after k steps done, typical error (median |actual -
+forecast| / forecast at r 0.5) and share over the forecast at r 0.8 (nominal 0.20); n checkpoints.
+  after 1 done (n 40): model 1117% (0.95) | adjusted 7059% (0.82) | dependent - | baseline 1025% (0.95)
+      paired: the model's median closer in 24, the baseline's in 16, tied 0; sign test p 0.268
+done simulation.unfolding hot turnaround 500 paired (exit )
+start pharma-changeover
+days since product, median 0.0047708333333333335 | hours since press, median 0.1
+
+evaluation-days-recent90: sf-buildings days, 500 projects tested
+  whole project: model 84%, baseline 107%, scored on 461 (forecast: model 482, baseline 461, both 461)
+  over at r 0.5 (nominal 0.50): model 0.65, baseline 0.77
+  over at r 0.8 (nominal 0.20): model 0.46, baseline 0.58
+  over at r 0.9 (nominal 0.10): model 0.38, baseline 0.49
+  step close (n 144): model 76%, plain 83%, over at r 0.5 / 0.8 0.50 / 0.26
+  step final (n 500): model 92%, plain 137%, over at r 0.5 / 0.8 0.68 / 0.45
+  step foundation (n 78): model 100%, plain 126%, over at r 0.5 / 0.8 0.67 / 0.50
+  step frame (n 181): model 69%, plain 81%, over at r 0.5 / 0.8 0.62 / 0.30
+  step review (n 500): model 100%, plain inf%, over at r 0.5 / 0.8 0.53 / 0.28
+  step start (n 17): model 209%, plain 211%, over at r 0.5 / 0.8 0.67 / 0.60
+
+sf-buildings, whole project: typical error, each run on what it forecast | on the 482 projects every run forecast, with the share over at r 0.8
+  none: 485 of 500 forecast, 102% | 101%, 0.55
+  load: 485 of 500 forecast, 183% | 183%, 0.73
+  elapsed: 485 of 500 forecast, 94% | 94%, 0.56
+  holiday-us: 485 of 500 forecast, 102% | 100%, 0.55
+  last 90 days: 482 of 500 forecast, 85% | 85%, 0.48
+done sf-contexts (exit )
+start lade-coarse
+  600 of 24227 projects
+
+evaluation-hours-changeover-none: pharma hours, 500 projects tested
+  whole project: model 5%, baseline 5%, scored on 468 (forecast: model 468, baseline 468, both 468)
+  over at r 0.5 (nominal 0.50): model 0.49, baseline 0.49
+  over at r 0.8 (nominal 0.20): model 0.22, baseline 0.22
+  over at r 0.9 (nominal 0.10): model 0.14, baseline 0.15
+  step production (n 500): model 3%, plain 53%, over at r 0.5 / 0.8 0.45 / 0.23
+  step start-up (n 500): model 19%, plain 20%, over at r 0.5 / 0.8 0.54 / 0.25
+  800 of 24227 projects
+
+evaluation-waste-changeover-none: pharma waste, 500 projects tested
+  whole project: model 44%, baseline 47%, scored on 468 (forecast: model 468, baseline 468, both 468)
+  over at r 0.5 (nominal 0.50): model 0.50, baseline 0.50
+  over at r 0.8 (nominal 0.20): model 0.26, baseline 0.25
+  over at r 0.9 (nominal 0.10): model 0.16, baseline 0.15
+  step production (n 500): model 88%, plain 90%, over at r 0.5 / 0.8 0.46 / 0.26
+  step start-up (n 500): model 47%, plain 52%, over at r 0.5 / 0.8 0.50 / 0.26
+
+evaluation-minutes-hourband: lade minutes, 500 projects tested
+  whole project: model 30%, baseline 31%, scored on 416 (forecast: model 416, baseline 416, both 416)
+  over at r 0.5 (nominal 0.50): model 0.47, baseline 0.49
+  over at r 0.8 (nominal 0.20): model 0.19, baseline 0.19
+  over at r 0.9 (nominal 0.10): model 0.10, baseline 0.10
+  step pickup (n 500): model 30%, plain 46%, over at r 0.5 / 0.8 0.47 / 0.19
+  1000 of 24227 projects
+
+evaluation-hours-changeover-days: pharma hours, 500 projects tested
+  whole project: model 6%, baseline 5%, scored on 468 (forecast: model 468, baseline 468, both 468)
+  over at r 0.5 (nominal 0.50): model 0.50, baseline 0.49
+  over at r 0.8 (nominal 0.20): model 0.23, baseline 0.24
+  over at r 0.9 (nominal 0.10): model 0.15, baseline 0.16
+  step production (n 500): model 4%, plain 53%, over at r 0.5 / 0.8 0.47 / 0.24
+  step start-up (n 500): model 19%, plain 20%, over at r 0.5 / 0.8 0.54 / 0.26
+
+evaluation-minutes-hour-fallback: lade minutes, 500 projects tested
+  whole project: model 29%, baseline 31%, scored on 416 (forecast: model 416, baseline 416, both 416)
+  over at r 0.5 (nominal 0.50): model 0.47, baseline 0.49
+  over at r 0.8 (nominal 0.20): model 0.20, baseline 0.19
+  over at r 0.9 (nominal 0.10): model 0.10, baseline 0.10
+  step pickup (n 500): model 29%, plain 46%, over at r 0.5 / 0.8 0.47 / 0.20
+  1200 of 24227 projects
+
+evaluation-waste-changeover-days: pharma waste, 500 projects tested
+  whole project: model 44%, baseline 47%, scored on 468 (forecast: model 468, baseline 468, both 468)
+  over at r 0.5 (nominal 0.50): model 0.50, baseline 0.49
+  over at r 0.8 (nominal 0.20): model 0.27, baseline 0.26
+  over at r 0.9 (nominal 0.10): model 0.18, baseline 0.17
+  step production (n 500): model 90%, plain 90%, over at r 0.5 / 0.8 0.46 / 0.29
+  step start-up (n 500): model 49%, plain 52%, over at r 0.5 / 0.8 0.50 / 0.29
+  1400 of 24227 projects
+
+evaluation-hours-changeover-gap: pharma hours, 500 projects tested
+  whole project: model 6%, baseline 5%, scored on 468 (forecast: model 468, baseline 468, both 468)
+  over at r 0.5 (nominal 0.50): model 0.48, baseline 0.48
+  over at r 0.8 (nominal 0.20): model 0.23, baseline 0.24
+  over at r 0.9 (nominal 0.10): model 0.15, baseline 0.16
+  step production (n 500): model 5%, plain 53%, over at r 0.5 / 0.8 0.47 / 0.24
+  step start-up (n 500): model 19%, plain 20%, over at r 0.5 / 0.8 0.52 / 0.25
+
+evaluation-minutes-hourband-fallback: lade minutes, 500 projects tested
+  whole project: model 30%, baseline 31%, scored on 416 (forecast: model 416, baseline 416, both 416)
+  over at r 0.5 (nominal 0.50): model 0.47, baseline 0.49
+  over at r 0.8 (nominal 0.20): model 0.19, baseline 0.19
+  over at r 0.9 (nominal 0.10): model 0.10, baseline 0.10
+  step pickup (n 500): model 30%, plain 46%, over at r 0.5 / 0.8 0.47 / 0.19
+
+lade, whole project: typical error, each run on what it forecast | on the 416 projects every run forecast, with the share over at r 0.8
+  none: 416 of 500 forecast, 31% | 31%, 0.19
+  hour: 416 of 500 forecast, 29% | 29%, 0.20
+  hourband: 416 of 500 forecast, 30% | 30%, 0.19
+  hour, fallback: 416 of 500 forecast, 29% | 29%, 0.20
+  hourband, fallback: 416 of 500 forecast, 30% | 30%, 0.19
+done lade-coarse (exit )
+start simulation.telemetry levy
+levy hours still to come at a step, at each share of its output done: typical error (share over r 0.8, nominal 0.20)
+  25% done (n 447): model 67% (0.27) | progress 68% (0.20) | progress closer in 212 of 447
+  50% done (n 359): model 72% (0.26) | progress 77% (0.20) | progress closer in 177 of 359
+  75% done (n 236): model 72% (0.21) | progress 91% (0.21) | progress closer in 110 of 236
+done simulation.telemetry levy (exit )
+start pharma-opening
+Opens campaign values: ['no', 'yes']
+  start-up hours, opens campaign no: n 754, median 0.74, quartiles 0.62-0.91
+  start-up hours, opens campaign yes: n 182, median 0.99, quartiles 0.82-1.18
+  start-up waste, opens campaign no: n 754, median 4466.00, quartiles 2647.50-7740.50
+  start-up waste, opens campaign yes: n 182, median 7034.00, quartiles 4747.50-10780.25
+  production hours, opens campaign no: n 754, median 8.04, quartiles 4.15-12.62
+  production hours, opens campaign yes: n 182, median 9.32, quartiles 6.94-16.14
+  production waste, opens campaign no: n 754, median 246.00, quartiles 82.50-1038.00
+  production waste, opens campaign yes: n 182, median 486.50, quartiles 113.75-3611.00
+  whole batch forecast, opens campaign no: n 389, typical error 4%, over at r 0.8 0.21
+  whole batch forecast, opens campaign yes: n 79, typical error 5%, over at r 0.8 0.25
+  1600 of 24227 projects
+done pharma-opening (exit )
+start sf-coarse
+
+evaluation-waste-changeover-gap: pharma waste, 500 projects tested
+  whole project: model 45%, baseline 47%, scored on 468 (forecast: model 468, baseline 468, both 468)
+  over at r 0.5 (nominal 0.50): model 0.50, baseline 0.49
+  over at r 0.8 (nominal 0.20): model 0.26, baseline 0.26
+  over at r 0.9 (nominal 0.10): model 0.16, baseline 0.16
+  step production (n 500): model 91%, plain 90%, over at r 0.5 / 0.8 0.48 / 0.27
+  step start-up (n 500): model 47%, plain 52%, over at r 0.5 / 0.8 0.49 / 0.29
+  1800 of 24227 projects
+
+evaluation-hours-changeover-both: pharma hours, 500 projects tested
+  whole project: model 6%, baseline 6%, scored on 468 (forecast: model 468, baseline 468, both 468)
+  over at r 0.5 (nominal 0.50): model 0.50, baseline 0.50
+  over at r 0.8 (nominal 0.20): model 0.23, baseline 0.24
+  over at r 0.9 (nominal 0.10): model 0.17, baseline 0.18
+  step production (n 500): model 5%, plain 53%, over at r 0.5 / 0.8 0.48 / 0.25
+  step start-up (n 500): model 21%, plain 20%, over at r 0.5 / 0.8 0.52 / 0.28
+  2000 of 24227 projects
+
+evaluation-waste-changeover-both: pharma waste, 500 projects tested
+  whole project: model 46%, baseline 47%, scored on 468 (forecast: model 468, baseline 468, both 468)
+  over at r 0.5 (nominal 0.50): model 0.48, baseline 0.47
+  over at r 0.8 (nominal 0.20): model 0.28, baseline 0.28
+  over at r 0.9 (nominal 0.10): model 0.19, baseline 0.19
+  step production (n 500): model 91%, plain 90%, over at r 0.5 / 0.8 0.47 / 0.30
+  step start-up (n 500): model 47%, plain 52%, over at r 0.5 / 0.8 0.50 / 0.30
+done pharma-changeover (exit )
+start sf-steps
+
+evaluation-days-season: sf-buildings days, 500 projects tested
+  whole project: model 102%, baseline 92%, scored on 375 (forecast: model 379, baseline 461, both 375)
+  over at r 0.5 (nominal 0.50): model 0.73, baseline 0.73
+  over at r 0.8 (nominal 0.20): model 0.55, baseline 0.53
+  over at r 0.9 (nominal 0.10): model 0.49, baseline 0.43
+  step close (n 144): model 83%, plain 81%, over at r 0.5 / 0.8 0.55 / 0.38
+  step final (n 500): model 111%, plain 100%, over at r 0.5 / 0.8 0.73 / 0.51
+  step foundation (n 78): model 80%, plain 68%, over at r 0.5 / 0.8 0.54 / 0.44
+  step frame (n 181): model 91%, plain 81%, over at r 0.5 / 0.8 0.72 / 0.44
+  step review (n 500): model 267%, plain inf%, over at r 0.5 / 0.8 0.57 / 0.33
+  step start (n 17): model 87%, plain 89%, over at r 0.5 / 0.8 0.67 / 0.42
+  2200 of 24227 projects
+  2400 of 24227 projects
+  2600 of 24227 projects
+
+evaluation-days-month-fallback: sf-buildings days, 500 projects tested
+  whole project: model 94%, baseline 107%, scored on 461 (forecast: model 485, baseline 461, both 461)
+  over at r 0.5 (nominal 0.50): model 0.71, baseline 0.77
+  over at r 0.8 (nominal 0.20): model 0.52, baseline 0.58
+  over at r 0.9 (nominal 0.10): model 0.46, baseline 0.49
+  step close (n 144): model 80%, plain 81%, over at r 0.5 / 0.8 0.53 / 0.30
+  step final (n 500): model 101%, plain 137%, over at r 0.5 / 0.8 0.73 / 0.51
+  step foundation (n 78): model 98%, plain 112%, over at r 0.5 / 0.8 0.68 / 0.54
+  step frame (n 181): model 76%, plain 83%, over at r 0.5 / 0.8 0.65 / 0.36
+  step review (n 500): model 235%, plain inf%, over at r 0.5 / 0.8 0.57 / 0.32
+  step start (n 17): model 350%, plain 257%, over at r 0.5 / 0.8 0.76 / 0.59
+  2800 of 24227 projects
+  3000 of 24227 projects
+  3200 of 24227 projects
+  none: 1420 step forecasts
+
+evaluation-days-season-fallback: sf-buildings days, 500 projects tested
+  whole project: model 145%, baseline 107%, scored on 461 (forecast: model 485, baseline 461, both 461)
+  over at r 0.5 (nominal 0.50): model 0.76, baseline 0.77
+  over at r 0.8 (nominal 0.20): model 0.59, baseline 0.58
+  over at r 0.9 (nominal 0.10): model 0.53, baseline 0.49
+  step close (n 144): model 86%, plain 81%, over at r 0.5 / 0.8 0.55 / 0.38
+  step final (n 500): model 141%, plain 137%, over at r 0.5 / 0.8 0.75 / 0.55
+  step foundation (n 78): model 94%, plain 112%, over at r 0.5 / 0.8 0.68 / 0.53
+  step frame (n 181): model 91%, plain 83%, over at r 0.5 / 0.8 0.72 / 0.46
+  step review (n 500): model 350%, plain inf%, over at r 0.5 / 0.8 0.60 / 0.38
+  step start (n 17): model 350%, plain 257%, over at r 0.5 / 0.8 0.76 / 0.59
+
+sf-buildings: no project every run forecast
+done sf-coarse (exit )
+  3400 of 24227 projects
+  3600 of 24227 projects
+  month: 1420 step forecasts
+  3800 of 24227 projects
+  placebo: 1420 step forecasts
+  4000 of 24227 projects
+  4200 of 24227 projects
+  4400 of 24227 projects
+  month, fallback: 1420 step forecasts
+
+Each step on the permits every run forecast there: typical error, over at r 0.8
+done sf-steps (exit )
+  4600 of 24227 projects
+  4800 of 24227 projects
+  5000 of 24227 projects
+  5200 of 24227 projects
+  5400 of 24227 projects
+  5600 of 24227 projects
+  5800 of 24227 projects
+  6000 of 24227 projects
+  6200 of 24227 projects
+  6400 of 24227 projects
+  6600 of 24227 projects
+  6800 of 24227 projects
+  7000 of 24227 projects
+  7200 of 24227 projects
+  7400 of 24227 projects
+  7600 of 24227 projects
+  7800 of 24227 projects
+  8000 of 24227 projects
+  8200 of 24227 projects
+  8400 of 24227 projects
+  8600 of 24227 projects
+  8800 of 24227 projects
+  9000 of 24227 projects
+  9200 of 24227 projects
+  9400 of 24227 projects
+  9600 of 24227 projects
+  9800 of 24227 projects
+  10000 of 24227 projects
+  10200 of 24227 projects
+  10400 of 24227 projects
+  10600 of 24227 projects
+  10800 of 24227 projects
+  11000 of 24227 projects
+  11200 of 24227 projects
+  11400 of 24227 projects
+  11600 of 24227 projects
+  11800 of 24227 projects
+  12000 of 24227 projects
+  12200 of 24227 projects
+  12400 of 24227 projects
+  12600 of 24227 projects
+  12800 of 24227 projects
+  13000 of 24227 projects
+  13200 of 24227 projects
+  13400 of 24227 projects
+  13600 of 24227 projects
+  13800 of 24227 projects
+  14000 of 24227 projects
+  14200 of 24227 projects
+  14400 of 24227 projects
+  14600 of 24227 projects
+  14800 of 24227 projects
+  15000 of 24227 projects
+  15200 of 24227 projects
+  15400 of 24227 projects
+  15600 of 24227 projects
+  15800 of 24227 projects
+  16000 of 24227 projects
+  16200 of 24227 projects
+  16400 of 24227 projects
+  16600 of 24227 projects
+  16800 of 24227 projects
+  17000 of 24227 projects
+  17200 of 24227 projects
+  17400 of 24227 projects
+  17600 of 24227 projects
+  17800 of 24227 projects
+  18000 of 24227 projects
+  18200 of 24227 projects
+  18400 of 24227 projects
+  18600 of 24227 projects
+  18800 of 24227 projects
+  19000 of 24227 projects
+  19200 of 24227 projects
+  19400 of 24227 projects
+  19600 of 24227 projects
+  19800 of 24227 projects
+  20000 of 24227 projects
+  20200 of 24227 projects
+  20400 of 24227 projects
+  20600 of 24227 projects
+  20800 of 24227 projects
+  21000 of 24227 projects
+  21200 of 24227 projects
+  21400 of 24227 projects
+  21600 of 24227 projects
+  21800 of 24227 projects
+  22000 of 24227 projects
+  22200 of 24227 projects
+  22400 of 24227 projects
+  22600 of 24227 projects
+  22800 of 24227 projects
+  23000 of 24227 projects
+  23200 of 24227 projects
+  23400 of 24227 projects
+  23600 of 24227 projects
+  23800 of 24227 projects
+  24000 of 24227 projects
+  24200 of 24227 projects
+sf-buildings days: 12371 jobs of two or more steps, each job's total against its steps'
+forecasts combined; share over the forecast at r 0.5 / 0.8 / 0.9 (nominal 0.50 / 0.20 / 0.10), typical
+error at r 0.5
+  all jobs (n 12371): independent: over 0.79 / 0.60 / 0.51, error 102% | together: over 0.84 / 0.57 / 0.44, error 134%
+  jobs of 2 steps (n 7602): independent: over 0.77 / 0.57 / 0.47, error 98% | together: over 0.82 / 0.54 / 0.42, error 126%
+  jobs of 3 steps (n 3677): independent: over 0.80 / 0.62 / 0.53, error 95% | together: over 0.85 / 0.57 / 0.43, error 129%
+  jobs of 4 steps (n 1023): independent: over 0.87 / 0.77 / 0.71, error 153% | together: over 0.93 / 0.73 / 0.57, error 205%
+  jobs of 5 steps (n 69): independent: over 0.90 / 0.88 / 0.87, error 254% | together: over 0.91 / 0.88 / 0.72, error 359%
+done simulation.jobs sf-buildings days (exit )
+all done

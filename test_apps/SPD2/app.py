@@ -44,18 +44,21 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
+sys.dont_write_bytecode = True                   # no __pycache__ folders beside the code
+
 import business
-from simulation import run
 from business.structure.derivation import carried, leaving
-from simulation.builder import change
-from simulation.events import text
 from simulation.evaluation import evaluation
-from simulation.measures import measures
-from simulation.overview import overview
-from simulation.replay import replay
-from simulation.story import story
+from simulation.simulator import run
+from simulation.simulator.builder import change
+from simulation.simulator.events import text
+from simulation.simulator.measures import measures
+from simulation.simulator.overview import overview
+from simulation.simulator.replay import replay
+from simulation.simulator.story import story
 
 PRESENTATION = Path(__file__).resolve().parent / "presentation"
+CHUNK = 1 << 16                                  # bytes per write of a response
 
 
 def plain(obj):
@@ -144,11 +147,12 @@ class Handler(SimpleHTTPRequestHandler):
                 self.send_json({"project": run.in_progress(query.get("id", ""))})
             elif url.path == "/api/replay":
                 dataset = query.get("id", "")
-                process, offered, taken, agents, delivered, executed, log, before = replay(
+                process, offered, taken, agents, crew, delivered, executed, log, before, contexts = replay(
                     dataset, query.get("i", ""), float(query.get("r", 0.8)))
                 self.send_json({**built(dataset, process, offered, log), "taken": taken, "agents": agents,
+                                "crew": crew,
                                 "delivery": plain(delivered), "executed": executed, "done": True,
-                                "experience": before})
+                                "experience": before, "contexts": contexts})
             elif url.path == "/api/project":
                 r = float(query.get("r", 0.8))
                 self.send_json(plain(business.load_project(query.get("id", ""), query.get("i", ""), r)))
@@ -203,7 +207,8 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_header("Content-Type", "application/json")
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
-        self.wfile.write(body)
+        for k in range(0, len(body), CHUNK):             # one large write stalls on Windows (Python 3.14)
+            self.wfile.write(body[k:k + CHUNK])
 
 
 def restart_on_change(server):

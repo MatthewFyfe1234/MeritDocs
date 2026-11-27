@@ -1,0 +1,26 @@
+
+descriptors-numerical-turnaround: moodle turnaround, 3000 projects tested
+  whole project: model 61%, baseline 62%
+  over at r 0.5 (nominal 0.50): model 0.46, baseline 0.54
+  over at r 0.8 (nominal 0.20): model 0.24, baseline 0.28
+  over at r 0.9 (nominal 0.10): model 0.14, baseline 0.18
+  step develop (n 1214): model 97%, plain 97%, over at r 0.5 / 0.8 0.50 / 0.20
+  step integrate (n 3000): model 66%, plain 66%, over at r 0.5 / 0.8 0.37 / 0.15
+  step peer-review (n 2353): model 99%, plain 99%, over at r 0.5 / 0.8 0.54 / 0.27
+  step test (n 3000): model 79%, plain 79%, over at r 0.5 / 0.8 0.49 / 0.19
+
+descriptors-categorical-turnaround: moodle turnaround, 3000 projects tested
+  whole project: model 61%, baseline 62%
+  over at r 0.5 (nominal 0.50): model 0.46, baseline 0.54
+  over at r 0.8 (nominal 0.20): model 0.24, baseline 0.28
+  over at r 0.9 (nominal 0.10): model 0.14, baseline 0.18
+  step develop (n 1214): model 97%, plain 97%, over at r 0.5 / 0.8 0.50 / 0.20
+  step integrate (n 3000): model 66%, plain 66%, over at r 0.5 / 0.8 0.37 / 0.15
+  step peer-review (n 2353): model 99%, plain 99%, over at r 0.5 / 0.8 0.54 / 0.27
+  step test (n 3000): model 79%, plain 79%, over at r 0.5 / 0.8 0.49 / 0.19
+
+moodle, whole project: typical error, each run on what it forecast | on the 3000 projects every run forecast, with the share over at r 0.8
+  on: 3000 of 3000 forecast, 61% | 61%, 0.24
+  numerical: 3000 of 3000 forecast, 61% | 61%, 0.24
+  categorical: 3000 of 3000 forecast, 61% | 61%, 0.24
+  off: 3000 of 3000 forecast, 61% | 61%, 0.24

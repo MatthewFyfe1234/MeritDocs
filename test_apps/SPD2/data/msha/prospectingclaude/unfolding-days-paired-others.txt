@@ -1,0 +1,8 @@
+msha days: the amount still to come after k steps done, typical error (median |actual -
+forecast| / forecast at r 0.5) and share over the forecast at r 0.8 (nominal 0.20); n checkpoints.
+  after 1 done (n 325): model 17% (0.13) | adjusted 45% (0.26) | dependent - | baseline 15% (0.19)
+      paired: the model's median closer in 130, the baseline's in 195, tied 0; sign test p 0.00037
+  after 2 done (n 325): model 16% (0.17) | adjusted 61% (0.52) | dependent - | baseline 16% (0.18)
+      paired: the model's median closer in 170, the baseline's in 155, tied 0; sign test p 0.437
+  after 3 done (n 325): model 19% (0.18) | adjusted 32% (0.42) | dependent - | baseline 27% (0.16)
+      paired: the model's median closer in 213, the baseline's in 112, tied 0; sign test p 2.26e-08

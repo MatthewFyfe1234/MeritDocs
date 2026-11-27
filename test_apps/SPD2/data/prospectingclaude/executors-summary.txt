@@ -1,0 +1,82 @@
+Weighted executors at k = 20: per step and band of past records with 30+ cases
+  not read, bpic2012: agent's past records 0-5: pooled - | own - | both - | w5 - | w20 - | w50 -
+  not read, bpic2012: agent's past records 20-100: pooled - | own - | both - | w5 - | w20 - | w50 -
+  not read, bpic2012: agent's past records 100-+: pooled - | own - | both - | w5 - | w20 - | w50 -
+  bpic2012        7 cells: mix as good as the better 4, beats both 2
+      leads        5-20    pooled 83% own 57% mix 63%
+      leads        20-100  pooled 56% own 62% mix 54%
+      leads        100-+   pooled 60% own 78% mix 76%
+      complete     20-100  pooled 34% own 33% mix 32%
+      complete     100-+   pooled 23% own 26% mix 25%
+      validate     20-100  pooled 47% own 32% mix 35%
+      validate     100-+   pooled 44% own 45% mix 45%
+  not read, hot: agent's past records 20-100: pooled - | own - | both - | w5 - | w20 - | w50 -
+  not read, hot: agent's past records 100-+: pooled - | own - | both - | w5 - | w20 - | w50 -
+  not read, hot: agent's past records 5-20: pooled - | own - | both - | w5 - | w20 - | w50 -
+  not read, hot: agent's past records 100-+: pooled - | own - | both - | w5 - | w20 - | w50 -
+  hot             1 cells: mix as good as the better 0, beats both 0
+      validate     0-5     pooled 137% own 120% mix 137%
+  lade            2 cells: mix as good as the better 2, beats both 0
+      pickup       20-100  pooled 32% own 35% mix 32%
+      pickup       100-+   pooled 32% own 34% mix 33%
+  not read, mimic-iv: agent's past records 100-+: pooled - | own - | both - | w5 - | w20 - | w50 -
+  not read, mimic-iv: agent's past records 20-100: pooled - | own - | both - | w5 - | w20 - | w50 -
+  not read, mimic-iv: agent's past records 100-+: pooled - | own - | both - | w5 - | w20 - | w50 -
+  not read, mimic-iv: agent's past records 100-+: pooled - | own - | both - | w5 - | w20 - | w50 -
+  mimic-iv       14 cells: mix as good as the better 12, beats both 5
+      ed           0-5     pooled 34% own 39% mix 34%
+      ed           5-20    pooled 33% own 39% mix 33%
+      ed           20-100  pooled 34% own 37% mix 36%
+      pre-op       5-20    pooled 62% own 57% mix 55%
+      pre-op       20-100  pooled 58% own 63% mix 58%
+      pre-op       100-+   pooled 51% own 58% mix 59%
+      ward-before  0-5     pooled 95% own 93% mix 87%
+      ward         0-5     pooled 44% own 60% mix 44%
+      ward         5-20    pooled 43% own 54% mix 45%
+      ward         20-100  pooled 33% own 31% mix 31%
+      ward         100-+   pooled 27% own 27% mix 26%
+      icu          0-5     pooled 56% own 67% mix 54%
+      icu          5-20    pooled 51% own 63% mix 55%
+      icu          20-100  pooled 52% own 55% mix 51%
+  not read, moodle: agent's past records 0-5: pooled - | own - | both - | w5 - | w20 - | w50 -
+  moodle         14 cells: mix as good as the better 12, beats both 2
+      develop      0-5     pooled 100% own 100% mix 99%
+      develop      5-20    pooled 100% own 99% mix 100%
+      develop      20-100  pooled 97% own 98% mix 98%
+      develop      100-+   pooled 93% own 97% mix 96%
+      peer-review  0-5     pooled 100% own 99% mix 100%
+      peer-review  5-20    pooled 98% own 99% mix 98%
+      peer-review  20-100  pooled 96% own 95% mix 96%
+      peer-review  100-+   pooled 99% own 98% mix 98%
+      integrate    5-20    pooled 76% own 77% mix 77%
+      integrate    20-100  pooled 77% own 72% mix 74%
+      integrate    100-+   pooled 69% own 69% mix 69%
+      test         5-20    pooled 77% own 64% mix 75%
+      test         20-100  pooled 70% own 67% mix 66%
+      test         100-+   pooled 85% own 82% mix 83%
+  msha            3 cells: mix as good as the better 3, beats both 1
+      inspect      5-20    pooled 33% own 30% mix 32%
+      inspect      20-100  pooled 35% own 33% mix 31%
+      inspect      100-+   pooled 36% own 32% mix 32%
+  not read, scales: agent's past records 20-100: pooled - | own - | both - | w5 - | w20 - | w50 -
+  not read, scales: agent's past records 100-+: pooled - | own - | both - | w5 - | w20 - | w50 -
+  not read, scales: agent's past records 5-20: pooled - | own - | both - | w5 - | w20 - | w50 -
+  not read, scales: agent's past records 20-100: pooled - | own - | both - | w5 - | w20 - | w50 -
+  not read, scales: agent's past records 100-+: pooled - | own - | both - | w5 - | w20 - | w50 -
+  not read, scales: agent's past records 100-+: pooled - | own - | both - | w5 - | w20 - | w50 -
+  scales          3 cells: mix as good as the better 3, beats both 2
+      close        0-5     pooled 88% own 96% mix 87%
+      close        5-20    pooled 59% own 59% mix 60%
+      close        20-100  pooled 60% own 63% mix 59%
+  not read, sf-buildings: agent's past records 100-+: pooled - | own - | both - | w5 - | w20 - | w50 -
+  not read, sf-buildings: agent's past records 100-+: pooled - | own - | both - | w5 - | w20 - | w50 -
+  not read, sf-buildings: agent's past records 100-+: pooled - | own - | both - | w5 - | w20 - | w50 -
+  sf-buildings    7 cells: mix as good as the better 4, beats both 3
+      foundation   0-5     pooled 80% own 84% mix 80%
+      frame        0-5     pooled 87% own 112% mix 86%
+      frame        5-20    pooled 74% own 71% mix 65%
+      close        0-5     pooled 73% own 86% mix 76%
+      final        0-5     pooled 133% own 194% mix 139%
+      final        5-20    pooled 85% own 77% mix 74%
+      final        20-100  pooled 69% own 58% mix 62%
+  all: 51 cells, mix as good as the better of the two in 40, beats both in 15

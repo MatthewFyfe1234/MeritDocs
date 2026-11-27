@@ -35,7 +35,8 @@ function typeCard(name, id, instances) {
 
 // Agents, under each job they are qualified for (an agent may appear under several). With a project
 // shown, the jobs with no steps in it are faded, and once it is offered, so are the agents not in Elig(j).
-// Once a job's contract is taken, the agent holding it is marked.
+// Once a job's contract is taken, the agent holding it is marked, and in a replay everyone else recorded
+// on the job.
 export function renderAgents(M) {
   const view = state.view;
   const body = document.querySelector("#agents .body");
@@ -48,8 +49,10 @@ export function renderAgents(M) {
     const elig = view?.eligible?.[job.id];
     const card = typeCard(job.name, job.id, qualified.map(a => {
       const faded = elig !== undefined && !elig.includes(a.id);
-      const holder = (view?.taken?.[job.id]?.split(", ") ?? []).includes(a.id);
-      const note = holder ? `\nholds ${job.name}'s contract` : faded ? `\nnot eligible for ${job.name}` : "";
+      const onCrew = (view?.crew?.[job.id] ?? []).includes(a.id);
+      const holder = onCrew || (view?.taken?.[job.id]?.split(", ") ?? []).includes(a.id);
+      const note = onCrew ? `\nworked on ${job.name}, as recorded` : holder ? `\nholds ${job.name}'s contract`
+        : faded ? `\nnot eligible for ${job.name}` : "";
       // Experience in this job so far: its executions here on the chip, and each step's on hover
       const mine = Object.entries(state.experience[a.id] ?? {}).filter(([s]) => M.G.steps[s].job === job.id);
       const count = executionsIn(M, a.id, job.id);
@@ -131,7 +134,8 @@ export function renderSpecification(M) {
 }
 
 // "Descriptors: <node>": the chosen node's descriptors and their kinds, whether the new project includes
-// the node, and, where it does, the values bound on its instance (the model needs every one bound)
+// the node, and, where it does, the values bound on its instance (the model needs every one bound). A
+// past project shown has its own values, read only.
 function descriptorsSection(M) {
   const section = el("div", "descriptors");
   const focus = state.focus;
@@ -141,13 +145,15 @@ function descriptorsSection(M) {
 
   const included = state.draft?.nodes.has(focus) ?? false;
   const fixed = state.running?.locked.has(focus) ?? false;   // bound in the project in progress: it stays
+  const past = !state.draft && M.selections[state.view?.id];
+  const recorded = past ? Object.values(past.instances).find(x => x.node === focus)?.values ?? {} : null;
   if (!node.descriptors.length) section.append(el("small", null, "None"));
   for (const d of node.descriptors) {
     const label = el("label", null, `${d.name} =`);
     const input = Object.assign(el("input"), {
       type: d.kind === "numerical" ? "number" : "text",
-      value: state.draft?.values[focus]?.[d.name] ?? "",
-      disabled: !included || fixed,
+      value: (recorded ? recorded[d.name] : state.draft?.values[focus]?.[d.name]) ?? "",
+      disabled: !included || fixed || !!recorded,
     });
     if (d.range) Object.assign(input, { min: d.range[0], max: d.range[1] });
     // Live: the project is offered again as the value is typed
@@ -195,8 +201,10 @@ export function renderProjects(M) {
   }
   if (!ids.length) return body.append(el("div", "empty", "No past projects yet"));
   const list = el("ul", "project-list");
+  const counted = {};                                    // each project's records, counted in one pass
+  for (const r of M.trace) counted[r.project] = (counted[r.project] ?? 0) + 1;
   for (const i of ids) {
-    const records = M.trace.filter(r => r.project === i).length;
+    const records = counted[i] ?? 0;
     const item = el("li", null, i);
     const side = el("span");
     side.append(el("small", null, state.running?.id === i ? "in progress" : `${records} records`));

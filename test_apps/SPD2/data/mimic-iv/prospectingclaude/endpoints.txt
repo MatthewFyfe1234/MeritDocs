@@ -1,0 +1,190 @@
+Each material or tool started: per endpoint, coverage (share of starts with a reading before and after) and
+response (median change, less the median change around all starts, in units of the endpoint's drift). Shown
+where coverage is 20% or more and the response is 0.5 drifts or more either way.
+
+material Acetaminophen-IV (40578 starts)
+    bicarbonate        coverage  89%  response  +1.0
+    temperature        coverage  31%  response  -0.7
+    heart rate         coverage  99%  response  -0.7
+    respiratory rate   coverage  98%  response  -0.5
+
+material Albumin 25% (26470 starts)
+    bilirubin          coverage  55%  response  +1.0
+    haemoglobin        coverage  94%  response  -0.8
+    white cells        coverage  94%  response  -0.6
+    urea               coverage  95%  response  +0.5
+    calcium            coverage  90%  response  +0.5
+    sodium             coverage  95%  response  +0.5
+
+material Albumin 5% (30906 starts)
+    bilirubin          coverage  28%  response  +2.0
+    haemoglobin        coverage  95%  response  -1.7
+    white cells        coverage  95%  response  -1.2
+    platelets          coverage  95%  response  -1.0
+    bicarbonate        coverage  95%  response  +1.0
+
+material Calcium Gluconate (63563 starts)
+    calcium            coverage  78%  response  +1.5
+    bicarbonate        coverage  92%  response  +1.0
+    MAP (cuff)         coverage  37%  response  +0.5
+
+material Citrate (43062 starts)
+    creatinine         coverage  97%  response  -1.0
+    urea               coverage  97%  response  -1.0
+    magnesium          coverage  97%  response  -1.0
+    phosphate          coverage  97%  response  -0.5
+
+material Furosemide (Lasix) (110814 starts)
+    bicarbonate        coverage  95%  response  +1.0
+    urea               coverage  95%  response  +0.5
+
+material Hydralazine (34174 starts)
+    MAP (arterial)     coverage  60%  response  -1.4
+    MAP (cuff)         coverage  44%  response  -1.3
+    heart rate         coverage  99%  response  +1.0
+    urea               coverage  87%  response  +0.5
+
+material Hydromorphone (Dilaudid) (125403 starts)
+    respiratory rate   coverage  97%  response  -0.5
+
+material Insulin - Glargine (37251 starts)
+    bicarbonate        coverage  92%  response  +1.0
+    urea               coverage  92%  response  +0.5
+
+material Insulin - Humalog (97298 starts)
+    bicarbonate        coverage  93%  response  +1.0
+
+material Insulin - Regular (337380 starts)
+    bicarbonate        coverage  93%  response  +1.0
+    glucose            coverage  94%  response  -0.6
+
+material LR (126490 starts)
+    bicarbonate        coverage  87%  response  +1.0
+    haemoglobin        coverage  89%  response  -0.5
+    urea               coverage  88%  response  -0.5
+    pO2                coverage  54%  response  -0.5
+
+material Labetalol (23247 starts)
+    MAP (cuff)         coverage  46%  response  -0.7
+    heart rate         coverage  99%  response  -0.7
+    MAP (arterial)     coverage  56%  response  -0.6
+
+material Magnesium Sulfate (81710 starts)
+    magnesium          coverage  87%  response  +4.0
+    bicarbonate        coverage  90%  response  +1.0
+
+material Metoprolol (65598 starts)
+    heart rate         coverage  99%  response  -2.0
+
+material Morphine Sulfate (72689 starts)
+    bicarbonate        coverage  72%  response  +1.0
+    sodium             coverage  70%  response  -0.5
+
+material Nicardipine (41892 starts)
+    urea               coverage  85%  response  +0.5
+
+material OR Crystalloid Intake (23616 starts)
+    FiO2               coverage  44%  response -20.0
+    pO2                coverage  65%  response  -2.2
+    calcium            coverage  53%  response  -1.0
+    pCO2               coverage  65%  response  -0.7
+    urea               coverage  72%  response  -0.5
+    lactate            coverage  47%  response  -0.5
+
+material PO Intake (499439 starts)
+    bicarbonate        coverage  85%  response  +1.0
+
+material Packed Red Blood Cells (61967 starts)
+    haemoglobin        coverage  92%  response  +3.2
+    bilirubin          coverage  37%  response  +2.0
+    MAP (arterial)     coverage  48%  response  +0.8
+    MAP (cuff)         coverage  50%  response  +0.5
+
+material Phenylephrine (87751 starts)
+    bilirubin          coverage  21%  response  +1.0
+    platelets          coverage  90%  response  -0.5
+
+material Potassium Chloride (163064 starts)
+    potassium          coverage  92%  response  +1.0
+
+material Sterile Water (73865 starts)
+    creatinine         coverage  97%  response  -1.0
+    bilirubin          coverage  62%  response  +1.0
+    magnesium          coverage  97%  response  -1.0
+    urea               coverage  97%  response  -0.5
+
+tool Arterial Line (38800 starts)
+    FiO2               coverage  41%  response -10.0
+    pO2                coverage  65%  response  -1.0
+    pCO2               coverage  65%  response  -0.7
+
+tool Dialysis - CRRT (5399 starts)
+    creatinine         coverage  97%  response  -3.0
+    urea               coverage  97%  response  -2.0
+    phosphate          coverage  97%  response  -1.5
+    temperature        coverage  37%  response  -1.2
+    magnesium          coverage  97%  response  -1.0
+    bilirubin          coverage  62%  response  +1.0
+    glucose            coverage  98%  response  +0.7
+    heart rate         coverage  99%  response  -0.7
+
+tool Extubation (25483 starts)
+    SpO2               coverage  95%  response  -1.0
+    bicarbonate        coverage  86%  response  +1.0
+    pO2                coverage  31%  response  -0.6
+    respiratory rate   coverage  95%  response  +0.5
+
+tool Hemodialysis (5131 starts)
+    creatinine         coverage  92%  response -12.0
+    urea               coverage  93%  response  -9.0
+    bicarbonate        coverage  92%  response  +3.0
+    phosphate          coverage  89%  response  -2.7
+    magnesium          coverage  91%  response  -2.0
+    pH                 coverage  31%  response  +1.3
+    potassium          coverage  93%  response  -1.0
+    sodium             coverage  93%  response  +0.5
+
+tool Intubation (9777 starts)
+    FiO2               coverage  46%  response -20.0
+    sedation (RASS)    coverage  20%  response  -2.0
+    heart rate         coverage  89%  response  -1.7
+    MAP (cuff)         coverage  59%  response  -1.2
+    pO2                coverage  63%  response  +1.0
+    respiratory rate   coverage  88%  response  -1.0
+    calcium            coverage  74%  response  -1.0
+    MAP (arterial)     coverage  28%  response  -0.6
+    urea               coverage  80%  response  +0.5
+
+tool Invasive Ventilation (35479 starts)
+    FiO2               coverage  52%  response -20.0
+    pO2                coverage  58%  response  -1.1
+    bicarbonate        coverage  52%  response  -1.0
+    inr                coverage  44%  response  -1.0
+    calcium            coverage  42%  response  -1.0
+    MAP (cuff)         coverage  34%  response  -0.8
+    pCO2               coverage  58%  response  -0.7
+    heart rate         coverage  74%  response  -0.7
+    lactate            coverage  40%  response  -0.5
+
+tool Multi Lumen (25502 starts)
+    FiO2               coverage  34%  response -10.0
+
+tool Non-invasive Ventilation (3238 starts)
+    heart rate         coverage  90%  response  -1.0
+    respiratory rate   coverage  90%  response  -1.0
+    pCO2               coverage  54%  response  -0.7
+    pH                 coverage  56%  response  +0.7
+    urea               coverage  73%  response  +0.5
+
+tool PA Catheter (5845 starts)
+    FiO2               coverage  55%  response -40.0
+    pO2                coverage  87%  response  -3.6
+    calcium            coverage  38%  response  -1.5
+    inr                coverage  64%  response  -1.0
+    lactate            coverage  66%  response  -1.0
+    haemoglobin        coverage  95%  response  +0.7
+    pCO2               coverage  87%  response  -0.7
+    glucose            coverage  95%  response  -0.6
+    ptt                coverage  64%  response  -0.5
+    urea               coverage  72%  response  -0.5
+    sodium             coverage  63%  response  -0.5

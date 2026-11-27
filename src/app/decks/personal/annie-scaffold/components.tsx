@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
+import { Flag } from 'lucide-react';
 import { STAGES, STATUSES } from './data';
 import type { Burden, BurdenRange, Consensus, Infection, Stage, Status } from './data';
 import { attemptedOf, setComment, setStage, setStatus, stageOf, statusOf, toggleAttempted, useScaffold } from './store';
@@ -30,7 +31,16 @@ export const BURDEN_STYLE: Record<Burden, { bg: string; fg: string }> = {
   high:     { bg: '#fbd5d5', fg: '#b91c1c' },
 };
 
-const pillBase = 'inline-flex items-center rounded-full font-semibold whitespace-nowrap leading-none';
+// Red: consider dropping or merging. Blue: worth adding for testing.
+export const REVIEW = { drop: '#dc2626', test: '#2563eb' };
+
+export function ReviewFlag({ inf, size = 11 }: { inf: Infection; size?: number }) {
+  if (!inf.review) return null;
+  const c = REVIEW[inf.review.kind];
+  return <Flag className="shrink-0" style={{ width: size, height: size }} fill={c} stroke={c} />;
+}
+
+const pillBase ='inline-flex items-center rounded-full font-semibold whitespace-nowrap leading-none';
 
 function PillSelect<T extends string>({ value, options, onChange, style }: {
   value: T;
@@ -42,7 +52,7 @@ function PillSelect<T extends string>({ value, options, onChange, style }: {
     <select
       value={value}
       onChange={e => onChange(e.target.value as T)}
-      className={`${pillBase} appearance-none text-[9px] px-1.5 py-[3px] cursor-pointer outline-none text-center`}
+      className={`${pillBase} appearance-none text-[11px] px-2 py-[3px] cursor-pointer outline-none text-center`}
       style={style}
     >
       {options.map(o => <option key={o} value={o} style={{ color: '#252525', backgroundColor: '#fff', textDecoration: 'none' }}>{o}</option>)}

@@ -1,0 +1,122 @@
+# Courts (SCALES): report
+
+Source: SCALES, every closed case of six civil case types filed from 2015 in the Northern District of Illinois: 15,036
+cases (consumer credit 4,110, ERISA 2,595, other civil rights 2,485, employment 2,169, contract 1,991, fair labor
+standards 1,686).
+
+## Preparation
+
+### The cut
+
+Fixed before any forecast was run on the dataset:
+
+- The steps are the stages of the Federal Rules of Civil Procedure that any civil case can pass through, each recorded
+  as a dated, labelled docket entry: complaint (Rule 3), answer (Rule 12(a)), motion to dismiss (Rule 12(b)),
+  settlement conference (Rule 16), summary judgment (Rule 56), and the case's close.
+- Left out: entries that are means rather than stages (notices, scheduling, extensions), discovery (not docketed as
+  stages), and trials and appeals (too few to forecast).
+- The case type, employment, was the sample pulled before the model was considered. The further case types (other
+  civil rights, ERISA, fair labor standards, consumer credit, contract) were chosen for their volume of motions before
+  the same judges, to add rulings per judge, after a first test found too few; not by how well they forecast.
+- Record quality (trust-*.txt in data/prospectingclaude/): docket entries dated by the court, days unbunched; no step
+  begun before one feeding it, entries dated before a step the rules put ahead of them being left out (limitation 6).
+
+### The transformation
+
+The importer (importers/import_scales.py) reads the source in data/scales/ and writes:
+
+1. master_specification.json: the court resolution, cut down from viewer/models/courts to the nodes that necessitate
+   the steps below; descriptors on the case: case type, origin (filed, removed), jury demand, pro se plaintiff.
+2. master_process.json: four jobs, ten steps, one shared process in the rules' order, metric duration in days. Its
+   arcs are each move a case makes between the steps it reached, past those it skipped (39, from the data), since
+   the derivation passes a product only through skipped steps of the receiving step's job.
+   - Plaintiff's attorney: complaint, response to the motion to dismiss, response to summary judgment.
+   - Defence attorney: answer, motion to dismiss, motion for summary judgment.
+   - District judge: ruling on the motion to dismiss, ruling on summary judgment, close.
+   - Magistrate judge: settlement conference.
+3. resources.json: 5,978 agents, each disambiguated across cases by SCALES: 56 district judges (the assigned judge),
+   the judges named for settlement conferences, 3,206 plaintiff's and 2,713 defence lawyers (each side's first
+   listed), and one stand-in for plaintiffs filing pro se.
+4. selections.json: one per case, the nodes of the steps its docket reached.
+5. trace.json: one record per step reached, 45,582 in all, dated by its docket entry, naming the agent; duration is
+   the days since the latest step before it the case reached.
+   - Complaint 15,030, answer 6,513, settlement conference 1,716, close 15,036.
+   - Motion to dismiss 3,090, response 1,261, ruling 1,263.
+   - Summary judgment 819, response 404, ruling 450.
+6. dataset.json: duration accumulates along paths.
+
+Not done: appeals and trials; agents are shown by id, not name.
+
+### Folds
+
+Forward in time by six months of filing, 2015 to 2017, each block tested on the records dated before it; the first
+block is history only. Cases filed from 2018 are left out of testing, as those still open lack their longest.
+
+## Limitations
+
+1. Dates by day only, so same-day steps take 0 days.
+2. A case is closed by its end date; how it closed (settled, dismissed, judgment) is read from labels and text.
+3. Rulings are matched to their motion by its docket number in the text; "denied" is inferred, SCALES labels only grants.
+4. A response is found only where it refers to its motion: for 1,261 of 3,090 motions to dismiss and 404 of 819 for
+   summary judgment.
+5. A case with more than one motion of a kind has its first taken (counted on the employment cases: 224 with more than
+   one motion to dismiss, 55 for summary judgment).
+6. Entries dated before a step the rules put ahead of them are not taken as their stage (counted on the employment
+   cases: 330, 204 of them answers filed before a ruling on dismissal).
+7. Durations include waiting set by the judge's briefing schedule, not only work.
+8. Judges are assigned at random, so their exposure is unconfounded; lawyers are chosen by clients.
+9. Few lawyers have many cases (on the employment cases, 26 plaintiff's and 18 defence lawyers had 10 or more, against
+   40 of 54 judges): experience is mostly the judges'.
+10. Each side's first listed lawyer stands for its team; plaintiffs filing pro se are one stand-in, many later given
+    counsel.
+11. Some records name no agent, most of them settlement conferences whose entry names no judge.
+12. Clerks, law clerks and courtroom deputies appear only in docket text: their work is not a step.
+13. No self-selection: judges are assigned, lawyers engaged.
+14. 78 cases (0.5%) with no record in the court's integrated database, for jury demand, origin and pro se, are left
+    out; the results in RESULTS.md predate it.
+15. Where no entry is labelled a complaint, the first docket entry stands in: 799 cases (5.3%).
+16. The complaint's duration is 0 by construction, the step starting at its own date: it adds nothing.
+17. Only closed cases are kept: the latest filings lean to the quick ones, which is why cases filed from 2018 are
+    left out of testing.
+18. No tools or materials.
+19. A case reassigned between district judges (15-cv-00010, Darrah to Kennelly) keeps only the assigned judge.
+20. Only a case's first settlement conference is taken; further ones are dropped.
+
+## Mapping assumptions
+
+- Complaint: the first entry labelled complaint. Answer: the first entry labelled answer.
+- Motion to dismiss and summary judgment: the first entry labelled motion with that attribute, not filed by a plaintiff.
+- Response: the first response referring to the motion, not a reply or filed by a defendant.
+- Ruling: the first order or minute entry naming the motion's number, then granted or denied (not as moot).
+- Settlement conference: the first minute entry recording one held, by the judge it was held before.
+- Close: the case's end date, by the assigned judge.
+
+## Checklist
+
+Status: ✓ shown, ✗ not shown, – not possible here (why), ☐ to do. Each note gives the headline figure; the
+tables are in RESULTS.md.
+
+### Mechanics
+
+| Item | Status | Note |
+|---|---|---|
+| Specification to process mapping | ✓ | 104 distinct processes, each case's recorded steps its derived steps. |
+| Extension | ✓ | Every step and order kept in 14,958 of 14,958. |
+| Contracts and self-selection | ✓ | Counsel continuing a case take 0.79 times as long, faster for 71%; judges assigned at random. |
+| Eligibility, floors and experience | ✓ | A floor on performance admits fewer overruns (0.23 against 0.32 over at r 0.8); on experience the admitted are slower. |
+| Accumulation along paths | ✓ | Duration, by the time operators; a case's steps never overlap, so along paths equals the sum (58%). |
+| Dependent metrics | ✗ | The time elapsed so far, depended on in forecasting during progress, does worse. |
+| Context in the trace | ✗ | Load, US holidays and the last 90 days level (56-58% against 57-58%). |
+
+### Empirical forecasting
+
+| Item | Status | Note |
+|---|---|---|
+| Calibration | ✗ | 0.43 over at r 0.8, the short history: falling block by block from 0.67 to 0.26. |
+| Steps against the whole project | ✓ | Level at the start (58% against 55%); during progress 77% against 85% after two steps, 59% against 75% after four. |
+| More projects of one series | ✓ | The overrun falls as the finished cases grow. |
+| Transfer to sparse project types | ✓ | Steps pooled across types forecast every case calibrated, where a type's own few cases do not. |
+| Executor-specific forecasts | ✓ | The busiest judges' own records help at the close (77% to 65%); little elsewhere. |
+| Context after binding | ✗ | As above. |
+| Executor ranking stability | ✓ | Judges keep their places moderately (0.52-0.63). |
+| Exposure predicting performance | ✗ | Judges do not change with experience once the years are taken out. |

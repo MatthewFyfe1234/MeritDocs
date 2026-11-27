@@ -1,0 +1,32 @@
+
+evaluation-hours-weekday: pharma hours, 500 projects tested
+  whole project: model 5%, baseline 5%, scored on 383 (forecast: model 383, baseline 468, both 383)
+  over at r 0.5 (nominal 0.50): model 0.46, baseline 0.49
+  over at r 0.8 (nominal 0.20): model 0.25, baseline 0.21
+  over at r 0.9 (nominal 0.10): model 0.19, baseline 0.11
+  step production (n 500): model 4%, plain 37%, over at r 0.5 / 0.8 0.46 / 0.27
+  step start-up (n 500): model 20%, plain 19%, over at r 0.5 / 0.8 0.54 / 0.31
+
+evaluation-hours-placebo0: pharma hours, 500 projects tested
+  whole project: model -, baseline -, scored on 0 (forecast: model 0, baseline 468, both 0)
+  over at r 0.5 (nominal 0.50): model -, baseline -
+  over at r 0.8 (nominal 0.20): model -, baseline -
+  over at r 0.9 (nominal 0.10): model -, baseline -
+  step production (n 500): model -, plain -, over at r 0.5 / 0.8 - / -
+  step start-up (n 500): model -, plain -, over at r 0.5 / 0.8 - / -
+
+evaluation-hours-placebo1: pharma hours, 500 projects tested
+  whole project: model -, baseline -, scored on 0 (forecast: model 0, baseline 468, both 0)
+  over at r 0.5 (nominal 0.50): model -, baseline -
+  over at r 0.8 (nominal 0.20): model -, baseline -
+  over at r 0.9 (nominal 0.10): model -, baseline -
+  step production (n 500): model -, plain -, over at r 0.5 / 0.8 - / -
+  step start-up (n 500): model -, plain -, over at r 0.5 / 0.8 - / -
+
+evaluation-hours-none: pharma hours, 500 projects tested
+  whole project: model 5%, baseline 5%, scored on 468 (forecast: model 468, baseline 468, both 468)
+  over at r 0.5 (nominal 0.50): model 0.49, baseline 0.49
+  over at r 0.8 (nominal 0.20): model 0.22, baseline 0.22
+  over at r 0.9 (nominal 0.10): model 0.14, baseline 0.15
+  step production (n 500): model 3%, plain 53%, over at r 0.5 / 0.8 0.45 / 0.23
+  step start-up (n 500): model 19%, plain 20%, over at r 0.5 / 0.8 0.54 / 0.25

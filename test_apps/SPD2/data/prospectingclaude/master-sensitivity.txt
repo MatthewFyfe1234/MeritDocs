@@ -1,0 +1,53 @@
+== dslib-it
+dslib-it duration, at most 300 projects; each variant scored on the as built actual
+  as built: 34%, over at r 0.8 0.17 (12 scored on the target, as built on them 34%; against its own actual 34%)
+  links, 19 of 39 reasoned arcs between steps dropped (3 draws): 25%-30%, over at r 0.8 0.25-0.33 (12 scored on the target, as built on them 34%; against its own actual 39%-40%)
+  grain, each job one step (1 arcs against the jobs' order dropped): 61%, over at r 0.8 0.00 (5 scored on the target, as built on them 28%; against its own actual 65%)
+  order, each job's steps chained at random (3 draws, 13 tried): 32%-36%, over at r 0.8 0.17 (12 scored on the target, as built on them 34%; against its own actual 35%-40%)
+
+== dslib-construction
+dslib-construction duration, at most 300 projects; each variant scored on the as built actual
+  as built: 9%, over at r 0.8 0.12 (16 scored on the target, as built on them 9%; against its own actual 9%)
+  links, 8 of 16 reasoned arcs between steps dropped (3 draws): 6%-9%, over at r 0.8 0.12 (16 scored on the target, as built on them 9%; against its own actual 8%-9%)
+  grain, each job one step (17 arcs against the jobs' order dropped): 17%, over at r 0.8 0.07 (14 scored on the target, as built on them 8%; against its own actual 9%)
+  order: no random chain kept the process acyclic
+
+== levy
+levy hours, at most 300 projects; each variant scored on the as built actual
+  as built: 35%, over at r 0.8 0.23 (150 scored on the target, as built on them 35%; against its own actual 35%)
+  links, 13 of 26 reasoned arcs between steps dropped (3 draws): 69%-443%, over at r 0.8 0.52-0.89 (150 scored on the target, as built on them 35%; against its own actual 28%-37%)
+  grain, each job one step (5 arcs against the jobs' order dropped): 36%, over at r 0.8 0.28 (149 scored on the target, as built on them 35%; against its own actual 37%)
+  order, each job's steps chained at random (3 draws, 7 tried): 35%, over at r 0.8 0.23 (150 scored on the target, as built on them 35%; against its own actual 35%)
+
+== pharma
+pharma hours, at most 300 projects; each variant scored on the as built actual
+  as built: 5%, over at r 0.8 0.25 (282 scored on the target, as built on them 5%; against its own actual 5%)
+  grain, each job one step (0 arcs against the jobs' order dropped): 5%, over at r 0.8 0.25 (282 scored on the target, as built on them 5%; against its own actual 5%)
+  order, each job's steps chained at random (3 draws, 3 tried): 5%-13%, over at r 0.8 0.25-0.67 (282 scored on the target, as built on them 5%; against its own actual 3%-5%)
+
+== scales
+scales duration, at most 300 projects; each variant scored on the elapsed time from the records' timestamps
+  as built: 66%, over at r 0.8 0.49 (276 scored on the target, as built on them 66%; against its own actual 66%)
+  grain, each job one step (6 arcs against the jobs' order dropped): 72%, over at r 0.8 0.52 (262 scored on the target, as built on them 67%; against its own actual 63%)
+  order, each job's steps chained at random (1 draws, 142 tried): 66%, over at r 0.8 0.49 (276 scored on the target, as built on them 66%; against its own actual 66%)
+
+== sf-buildings
+sf-buildings days, at most 300 projects; each variant scored on the elapsed time from the records' timestamps
+  as built: 87%, over at r 0.8 0.49 (291 scored on the target, as built on them 87%; against its own actual 87%)
+  links, 2 of 5 reasoned arcs between steps dropped (3 draws): 97%-218%, over at r 0.8 0.53-0.63 (291 scored on the target, as built on them 87%; against its own actual 86%-96%)
+  grain, each job one step (0 arcs against the jobs' order dropped): 81%, over at r 0.8 0.49 (275 scored on the target, as built on them 84%; against its own actual 81%)
+  order, each job's steps chained at random (3 draws, 3 tried): 91%-201%, over at r 0.8 0.50-0.65 (291 scored on the target, as built on them 87%; against its own actual 87%-97%)
+
+== msha
+msha days, at most 300 projects; each variant scored on the elapsed time from the records' timestamps
+  as built: 19%, over at r 0.8 0.24 (299 scored on the target, as built on them 19%; against its own actual 19%)
+  links, 1 of 3 reasoned arcs between steps dropped (3 draws): 19%-22%, over at r 0.8 0.24-0.30 (299 scored on the target, as built on them 19%; against its own actual 19%-20%)
+  grain, each job one step (0 arcs against the jobs' order dropped): 20%, over at r 0.8 0.26 (299 scored on the target, as built on them 19%; against its own actual 20%)
+  order, each job's steps chained at random (3 draws, 3 tried): 19%-97%, over at r 0.8 0.24-0.75 (299 scored on the target, as built on them 19%; against its own actual 19%-27%)
+
+== mimic-iv
+mimic-iv duration, at most 300 projects; each variant scored on the elapsed time from the records' timestamps
+  as built: 34%, over at r 0.8 0.18 (300 scored on the target, as built on them 34%; against its own actual 34%)
+  grain, each job one step (1 arcs against the jobs' order dropped): 35%, over at r 0.8 0.20 (300 scored on the target, as built on them 34%; against its own actual 35%)
+  order, each job's steps chained at random (3 draws, 6 tried): 34%, over at r 0.8 0.18-0.19 (300 scored on the target, as built on them 34%; against its own actual 34%-35%)
+

@@ -1,0 +1,19 @@
+moodle: 51619 steps with a wait, work and turnaround; median share of the turnaround, by step
+  develop (6634): turnaround median 3.1 h; wait 0%, work 100%, the rest 0% (each the median of the records' shares)
+  integrate (16390): turnaround median 45.0 h; wait 97%, work 3%, the rest 0% (each the median of the records' shares)
+  peer-review (12043): turnaround median 43.0 h; wait 98%, work 3%, the rest 0% (each the median of the records' shares)
+  test (16202): turnaround median 19.0 h; wait 96%, work 4%, the rest 0% (each the median of the records' shares)
+
+Forecasts through the model, 500 steps: typical error (over at r 0.8)
+  wait: 99% (0.27); with the agent as context 98% (0.27)
+  work: 95% (0.19); with the agent as context 95% (0.19)
+  turnaround: 89% (0.21); with the agent as context 86% (0.19)
+  turnaround as wait and work summed: 89% (0.20)
+  the turnaround's log error follows the wait's (rank correlation +0.84) and the work's (+0.47)
+
+Tardiness: an agent's median, against the step and month's, in the two halves of the dates, rank correlation (agents with 10+ in each half)
+  wait: +0.30 (29 agents)
+  work: +0.23 (29 agents)
+
+Waits whose agent held the issue before the wait began: 189 of 46733
+  their persistence: - (0 agents)

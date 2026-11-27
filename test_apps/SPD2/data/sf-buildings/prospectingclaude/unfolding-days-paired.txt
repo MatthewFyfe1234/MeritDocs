@@ -1,0 +1,12 @@
+sf-buildings days: the amount still to come after k steps done, typical error (median |actual -
+forecast| / forecast at r 0.5) and share over the forecast at r 0.8 (nominal 0.20); n checkpoints.
+  after 1 done (n 387): model 100% (0.41) | adjusted 99% (0.20) | dependent - | baseline 100% (0.41)
+      paired: the model's median closer in 281, the baseline's in 106, tied 0; sign test p 2.18e-19
+  after 2 done (n 185): model 95% (0.49) | adjusted 96% (0.40) | dependent - | baseline 84% (0.46)
+      paired: the model's median closer in 94, the baseline's in 91, tied 0; sign test p 0.883
+  after 3 done (n 46): model 97% (0.50) | adjusted 86% (0.46) | dependent - | baseline 95% (0.50)
+      paired: the model's median closer in 27, the baseline's in 19, tied 0; sign test p 0.302
+  after 4 done (n 3): model 494% (1.00) | adjusted 138% (1.00) | dependent - | baseline 524% (1.00)
+      paired: the model's median closer in 2, the baseline's in 1, tied 0; sign test p 1
+  after 5 done (n 4): model inf% (1.00) | adjusted inf% (0.75) | dependent - | baseline -
+      paired: the model's median closer in 0, the baseline's in 0, tied 0; sign test p 1

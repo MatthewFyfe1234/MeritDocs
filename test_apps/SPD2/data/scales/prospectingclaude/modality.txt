@@ -1,0 +1,71 @@
+scales, duration: 9 steps with 150+ records above zero; log errors leave-one-out, up to 400 projects a step; Silverman's test, multimodal where the bootstrap share < 0.05; whole units spread within the unit
+
+answer (400 tested)
+  nothing: 400; unimodal (bootstrap share 0.85, critical bandwidth 0.11, spread sd 0.74)
+  descriptors: 399; unimodal (bootstrap share 0.62, critical bandwidth 0.11, spread sd 0.70)
+  descriptors and month: 397; unimodal (bootstrap share 0.66, critical bandwidth 0.11, spread sd 0.76)
+  descriptors and agent: 399; unimodal (bootstrap share 0.78, critical bandwidth 0.10, spread sd 0.70)
+  descriptors and placebo: 399; unimodal (bootstrap share 0.66, critical bandwidth 0.12, spread sd 0.74)
+
+close (400 tested)
+  nothing: 400; unimodal (bootstrap share 0.18, critical bandwidth 0.27, spread sd 1.06)
+  descriptors: 400; unimodal (bootstrap share 0.55, critical bandwidth 0.20, spread sd 1.04)
+  descriptors and month: 397; unimodal (bootstrap share 0.73, critical bandwidth 0.19, spread sd 1.10)
+  descriptors and agent: 397; unimodal (bootstrap share 0.73, critical bandwidth 0.17, spread sd 1.10)
+  descriptors and placebo: 400; unimodal (bootstrap share 0.46, critical bandwidth 0.20, spread sd 1.06)
+
+mtd (400 tested)
+  nothing: 400; unimodal (bootstrap share 0.46, critical bandwidth 0.15, spread sd 0.88)
+  descriptors: 398; unimodal (bootstrap share 0.59, critical bandwidth 0.14, spread sd 0.79)
+  descriptors and month: 398; unimodal (bootstrap share 0.41, critical bandwidth 0.16, spread sd 0.83)
+  descriptors and agent: 398; unimodal (bootstrap share 0.61, critical bandwidth 0.14, spread sd 0.79)
+  descriptors and placebo: 398; unimodal (bootstrap share 0.73, critical bandwidth 0.15, spread sd 0.95)
+
+mtd-response (400 tested)
+  nothing: 400; unimodal (bootstrap share 0.25, critical bandwidth 0.11, spread sd 0.63)
+  descriptors: 398; unimodal (bootstrap share 0.73, critical bandwidth 0.09, spread sd 0.64)
+  descriptors and month: 398; unimodal (bootstrap share 0.70, critical bandwidth 0.11, spread sd 0.74)
+  descriptors and agent: 398; unimodal (bootstrap share 0.72, critical bandwidth 0.10, spread sd 0.64)
+  descriptors and placebo: 398; unimodal (bootstrap share 0.99, critical bandwidth 0.07, spread sd 0.71)
+
+mtd-ruling (400 tested)
+  nothing: 400; unimodal (bootstrap share 0.15, critical bandwidth 0.43, spread sd 1.36)
+  descriptors: 400; unimodal (bootstrap share 0.71, critical bandwidth 0.31, spread sd 1.40)
+  descriptors and month: 399; unimodal (bootstrap share 0.81, critical bandwidth 0.29, spread sd 1.56)
+  descriptors and agent: 397; unimodal (bootstrap share 0.80, critical bandwidth 0.27, spread sd 1.55)
+  descriptors and placebo: 400; unimodal (bootstrap share 0.53, critical bandwidth 0.34, spread sd 1.55)
+
+settlement (400 tested)
+  nothing: 400; unimodal (bootstrap share 0.42, critical bandwidth 0.18, spread sd 0.84)
+  descriptors: 397; unimodal (bootstrap share 0.40, critical bandwidth 0.19, spread sd 0.83)
+  descriptors and month: 397; unimodal (bootstrap share 0.77, critical bandwidth 0.17, spread sd 0.97)
+  descriptors and agent: 397; unimodal (bootstrap share 0.67, critical bandwidth 0.17, spread sd 0.87)
+  descriptors and placebo: 397; unimodal (bootstrap share 0.47, critical bandwidth 0.18, spread sd 0.89)
+
+sj (400 tested)
+  nothing: 400; unimodal (bootstrap share 0.84, critical bandwidth 0.09, spread sd 0.73)
+  descriptors: 391; unimodal (bootstrap share 0.92, critical bandwidth 0.07, spread sd 0.71)
+  descriptors and month: 389; unimodal (bootstrap share 0.97, critical bandwidth 0.08, spread sd 0.78)
+  descriptors and agent: 391; unimodal (bootstrap share 0.65, critical bandwidth 0.09, spread sd 0.71)
+  descriptors and placebo: 391; unimodal (bootstrap share 0.86, critical bandwidth 0.10, spread sd 0.81)
+
+sj-response (400 tested)
+  nothing: 400; unimodal (bootstrap share 0.33, critical bandwidth 0.11, spread sd 0.54)
+  descriptors: 385; unimodal (bootstrap share 0.32, critical bandwidth 0.11, spread sd 0.56)
+  descriptors and month: 384; unimodal (bootstrap share 0.65, critical bandwidth 0.11, spread sd 0.65)
+  descriptors and agent: 385; unimodal (bootstrap share 0.14, critical bandwidth 0.13, spread sd 0.56)
+  descriptors and placebo: 385; unimodal (bootstrap share 0.17, critical bandwidth 0.15, spread sd 0.63)
+
+sj-ruling (400 tested)
+  nothing: 400; unimodal (bootstrap share 0.80, critical bandwidth 0.14, spread sd 1.01)
+  descriptors: 392; unimodal (bootstrap share 0.57, critical bandwidth 0.17, spread sd 1.09)
+  descriptors and month: 392; unimodal (bootstrap share 0.18, critical bandwidth 0.29, spread sd 1.27)
+  descriptors and agent: 392; unimodal (bootstrap share 0.37, critical bandwidth 0.18, spread sd 1.13)
+  descriptors and placebo: 392; unimodal (bootstrap share 0.89, critical bandwidth 0.19, spread sd 1.29)
+
+Steps multimodal, by setting
+  nothing: 0 of 9
+  descriptors: 0 of 9
+  descriptors and month: 0 of 9
+  descriptors and agent: 0 of 9
+  descriptors and placebo: 0 of 9

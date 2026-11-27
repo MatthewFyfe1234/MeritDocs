@@ -1,0 +1,16 @@
+{
+  "name": "MIMIC-IV",
+  "description": "Every admission of three case types (coronary bypass, renal failure, sepsis) in MIMIC-IV, each a project on one shared process, timed from the hospital's own records.",
+  "importer": "importers.import_mimic",
+  "operators": {"duration": "time"},
+  "contexts": {"ed": "hour", "icu": "hour"},
+  "preparation": {"folds": {"kind": "others"}, "sample": 1500},
+  "uses": {"MAP fall": ["patient.age", "patient.weight", "propofol dose"]},
+  "credit": {
+    "source": "MIMIC-IV Clinical Database 3.1, PhysioNet (credentialed access)",
+    "url": "https://physionet.org/content/mimiciv/3.1/",
+    "citation": "Johnson, A., Bulgarelli, L., Pollard, T., Gow, B., Moody, B., Horng, S., Celi, L. A. and Mark, R. (2024). MIMIC-IV (version 3.1). PhysioNet.",
+    "verify": "Citation from memory: check against the PhysioNet page before publishing."
+  },
+  "records": {"dated": "start", "elapsed": "duration", "hours per unit": 1}
+}

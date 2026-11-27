@@ -23,6 +23,8 @@ export interface CslItem {
   editor?: CslName[];
   issued?: CslDate;
   'container-title'?: string;
+  /** A book or proceedings series, such as Lecture Notes in Computer Science; `volume` is its number. */
+  'collection-title'?: string;
   volume?: string | number;
   issue?: string | number;
   page?: string;

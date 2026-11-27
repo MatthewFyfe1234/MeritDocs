@@ -1,0 +1,60 @@
+
+load: {'mid': 465, 'high': 492, 'low': 255}
+
+evaluation-hours-load: levy hours, 225 projects tested
+  whole project: model 38%, baseline 41%
+  over at r 0.5 (nominal 0.50): model 0.46, baseline 0.49
+  over at r 0.8 (nominal 0.20): model 0.23, baseline 0.32
+  over at r 0.9 (nominal 0.10): model 0.18, baseline 0.29
+  step final-qc (n 177): model 75%, plain 69%, over at r 0.5 / 0.8 0.50 / 0.25
+  step fix (n 7): model 88%, plain 68%, over at r 0.5 / 0.8 0.50 / 0.50
+  step flat-grinding (n 59): model 58%, plain 68%, over at r 0.5 / 0.8 0.45 / 0.22
+  step heat (n 7): model 66%, plain 100%, over at r 0.5 / 0.8 0.50 / 0.33
+  step lapping (n 132): model 47%, plain 57%, over at r 0.5 / 0.8 0.47 / 0.24
+  step laser (n 167): model 63%, plain 57%, over at r 0.5 / 0.8 0.51 / 0.26
+  step machining (n 184): model 53%, plain 54%, over at r 0.5 / 0.8 0.50 / 0.26
+  step machining-qc (n 187): model 61%, plain 56%, over at r 0.5 / 0.8 0.50 / 0.25
+  step packing (n 175): model 14%, plain 0%, over at r 0.5 / 0.8 0.44 / 0.22
+  step round-grinding (n 117): model 62%, plain 74%, over at r 0.5 / 0.8 0.48 / 0.25
+
+agentday: {'low': 268, 'mid': 489, 'high': 455}
+
+evaluation-hours-agentday: levy hours, 225 projects tested
+  whole project: model 33%, baseline 41%
+  over at r 0.5 (nominal 0.50): model 0.41, baseline 0.49
+  over at r 0.8 (nominal 0.20): model 0.20, baseline 0.32
+  over at r 0.9 (nominal 0.10): model 0.14, baseline 0.29
+  step final-qc (n 177): model 69%, plain 69%, over at r 0.5 / 0.8 0.49 / 0.25
+  step fix (n 7): model 88%, plain 68%, over at r 0.5 / 0.8 0.50 / 0.50
+  step flat-grinding (n 59): model 61%, plain 68%, over at r 0.5 / 0.8 0.45 / 0.24
+  step heat (n 7): model 66%, plain 100%, over at r 0.5 / 0.8 0.50 / 0.33
+  step lapping (n 132): model 52%, plain 57%, over at r 0.5 / 0.8 0.50 / 0.22
+  step laser (n 167): model 58%, plain 57%, over at r 0.5 / 0.8 0.53 / 0.24
+  step machining (n 184): model 39%, plain 54%, over at r 0.5 / 0.8 0.49 / 0.21
+  step machining-qc (n 187): model 58%, plain 56%, over at r 0.5 / 0.8 0.50 / 0.24
+  step packing (n 175): model 9%, plain 0%, over at r 0.5 / 0.8 0.44 / 0.23
+  step round-grinding (n 117): model 51%, plain 74%, over at r 0.5 / 0.8 0.48 / 0.22
+
+elapsed: {'low': 513, 'mid': 342, 'high': 357}
+
+evaluation-hours-elapsed: levy hours, 225 projects tested
+  whole project: model 37%, baseline 41%
+  over at r 0.5 (nominal 0.50): model 0.42, baseline 0.49
+  over at r 0.8 (nominal 0.20): model 0.23, baseline 0.32
+  over at r 0.9 (nominal 0.10): model 0.16, baseline 0.29
+  step final-qc (n 177): model 64%, plain 69%, over at r 0.5 / 0.8 0.47 / 0.27
+  step fix (n 7): model 88%, plain 68%, over at r 0.5 / 0.8 0.50 / 0.50
+  step flat-grinding (n 59): model 65%, plain 68%, over at r 0.5 / 0.8 0.49 / 0.27
+  step heat (n 7): model 66%, plain 100%, over at r 0.5 / 0.8 0.50 / 0.33
+  step lapping (n 132): model 54%, plain 57%, over at r 0.5 / 0.8 0.50 / 0.26
+  step laser (n 167): model 58%, plain 57%, over at r 0.5 / 0.8 0.50 / 0.26
+  step machining (n 184): model 38%, plain 54%, over at r 0.5 / 0.8 0.48 / 0.21
+  step machining-qc (n 187): model 64%, plain 56%, over at r 0.5 / 0.8 0.47 / 0.26
+  step packing (n 175): model 14%, plain 0%, over at r 0.5 / 0.8 0.44 / 0.24
+  step round-grinding (n 117): model 61%, plain 74%, over at r 0.5 / 0.8 0.47 / 0.26
+
+levy, whole project: typical error, each run on what it forecast | on the 214 projects every run forecast, with the share over at r 0.8
+  none: 214 of 225 forecast, 36% | 36%, 0.21
+  load: 215 of 225 forecast, 38% | 38%, 0.23
+  agentday: 215 of 225 forecast, 33% | 33%, 0.21
+  elapsed: 214 of 225 forecast, 37% | 37%, 0.23

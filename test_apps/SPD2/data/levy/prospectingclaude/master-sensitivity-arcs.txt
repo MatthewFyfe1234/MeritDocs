@@ -1,0 +1,27 @@
+levy hours: as built 35% (over at r 0.8 0.23); each reasoned arc between steps dropped alone, the whole project's typical error on the as built actual (over at r 0.8; against the variant's own actual):
+  flat-grinding -> final-qc: 34% (0.23; 35%), -0 points
+  machining -> machining-qc: 34% (0.27; 33%), -0 points
+  laser -> final-qc: 35% (0.23; 35%), -0 points
+  flat-grinding -> lapping: 35% (0.23; 35%), -0 points
+  heat -> laser: 35% (0.23; 35%), +0 points
+  laser -> fix: 35% (0.23; 35%), +0 points
+  machining -> final-qc: 35% (0.23; 35%), +0 points
+  machining -> lapping: 35% (0.23; 35%), +0 points
+  machining-qc -> final-qc: 35% (0.23; 35%), +0 points
+  machining-qc -> fix: 35% (0.23; 35%), +0 points
+  machining-qc -> heat: 35% (0.23; 35%), +0 points
+  machining-qc -> round-grinding: 35% (0.23; 35%), +0 points
+  flat-grinding -> round-grinding: 35% (0.23; 35%), +0 points
+  lapping -> final-qc: 35% (0.26; 35%), +0 points
+  laser -> round-grinding: 35% (0.23; 35%), +0 points
+  machining-qc -> flat-grinding: 35% (0.23; 35%), +0 points
+  machining-qc -> lapping: 35% (0.23; 35%), +0 points
+  round-grinding -> packing: 35% (0.23; 35%), +0 points
+  laser -> flat-grinding: 35% (0.23; 35%), +0 points
+  machining -> laser: 35% (0.23; 35%), +0 points
+  machining-qc -> laser: 35% (0.24; 35%), +0 points
+  fix -> final-qc: 35% (0.23; 35%), +0 points
+  round-grinding -> fix: 35% (0.23; 35%), +0 points
+  lapping -> round-grinding: 36% (0.23; 37%), +1 points
+  round-grinding -> final-qc: 36% (0.24; 35%), +2 points
+  final-qc -> packing: 92% (0.61; 28%), +58 points

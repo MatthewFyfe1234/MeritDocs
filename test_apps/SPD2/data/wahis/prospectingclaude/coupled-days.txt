@@ -1,0 +1,160 @@
+
+month against the descriptors: Cramer's V over all steps (by step)
+  outbreak.country: 0.31 (cull 0.30, disinfect 0.30, dispose 0.28, movement 0.31, quarantine 0.31, resolve 0.29, screen 0.37, survey_in 0.31, survey_out 0.28, trace 0.28, vaccinate 0.47, wildlife 0.31, zone 0.32)
+  outbreak.outbreaks before: 0.19 (cull 0.20, disinfect 0.21, dispose 0.22, movement 0.21, quarantine 0.27, resolve 0.18, screen 0.40, survey_in 0.22, survey_out 0.20, trace 0.24, vaccinate 0.43, wildlife 0.41, zone 0.22)
+  outbreak.susceptible: 0.17 (cull 0.18, disinfect 0.18, dispose 0.18, movement 0.19, quarantine 0.23, resolve 0.17, screen 0.19, survey_in 0.18, survey_out 0.16, trace 0.17, vaccinate 0.20, wildlife 0.30, zone 0.17)
+  outbreak.unit: 0.09 (cull 0.12, disinfect 0.11, dispose 0.13, movement 0.13, quarantine 0.12, resolve 0.09, screen 0.20, survey_in 0.11, survey_out 0.12, trace 0.11, vaccinate 0.40, wildlife 0.33, zone 0.11)
+  outbreak.species: 0.03 (cull 0.04, disinfect 0.04, dispose 0.05, movement 0.03, quarantine 0.04, resolve 0.03, screen 0.05, survey_in 0.03, survey_out 0.05, trace 0.03, zone 0.03)
+
+reporter against the descriptors: Cramer's V over all steps (by step)
+  outbreak.country: 1.00 (cull 1.00, disinfect 1.00, dispose 1.00, movement 1.00, quarantine 1.00, resolve 1.00, screen 1.00, survey_in 1.00, survey_out 1.00, trace 1.00, vaccinate 1.00, wildlife 1.00, zone 1.00)
+  outbreak.outbreaks before: 0.64 (cull 0.63, disinfect 0.63, dispose 0.65, movement 0.63, quarantine 0.68, resolve 0.65, screen 0.59, survey_in 0.64, survey_out 0.67, trace 0.64, vaccinate 0.17, wildlife 0.38, zone 0.63)
+  outbreak.susceptible: 0.40 (cull 0.41, disinfect 0.40, dispose 0.37, movement 0.40, quarantine 0.38, resolve 0.41, screen 0.42, survey_in 0.38, survey_out 0.39, trace 0.36, vaccinate 0.37, wildlife 0.37, zone 0.36)
+  outbreak.unit: 0.34 (cull 0.42, disinfect 0.40, dispose 0.30, movement 0.38, quarantine 0.34, resolve 0.40, screen 0.35, survey_in 0.35, survey_out 0.43, trace 0.36, vaccinate 0.40, wildlife 0.31, zone 0.33)
+  outbreak.species: 0.15 (cull 0.13, disinfect 0.16, dispose 0.14, movement 0.27, quarantine 0.16, resolve 0.14, screen 0.15, survey_in 0.11, survey_out 0.12, trace 0.16, zone 0.12)
+
+evaluation-days-cd-none: wahis days, 500 projects tested
+  whole project: model 56%, baseline 81%, scored on 263 (forecast: model 342, baseline 263, both 263)
+  over at r 0.5 (nominal 0.50): model 0.56, baseline 0.69
+  over at r 0.8 (nominal 0.20): model 0.41, baseline 0.56
+  over at r 0.9 (nominal 0.10): model 0.33, baseline 0.49
+  step cull (n 357): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step disinfect (n 348): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step dispose (n 266): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step movement (n 310): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step quarantine (n 171): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step resolve (n 500): model 59%, plain 89%, over at r 0.5 / 0.8 0.56 / 0.42
+  step screen (n 150): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step survey_in (n 318): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step survey_out (n 196): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step trace (n 271): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step vaccinate (n 8): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step wildlife (n 75): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step zone (n 275): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+
+evaluation-days-cd-none-nodesc: wahis days, 500 projects tested
+  whole project: model 88%, baseline 88%, scored on 500 (forecast: model 500, baseline 500, both 500)
+  over at r 0.5 (nominal 0.50): model 0.56, baseline 0.56
+  over at r 0.8 (nominal 0.20): model 0.24, baseline 0.24
+  over at r 0.9 (nominal 0.10): model 0.16, baseline 0.15
+  step cull (n 357): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step disinfect (n 348): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step dispose (n 266): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step movement (n 310): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step quarantine (n 171): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step resolve (n 500): model 88%, plain 88%, over at r 0.5 / 0.8 0.56 / 0.24
+  step screen (n 150): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step survey_in (n 318): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step survey_out (n 196): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step trace (n 271): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step vaccinate (n 8): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step wildlife (n 75): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step zone (n 275): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+
+cd-month: {'01': 11500, '02': 6944, '03': 12454, '04': 7545, '05': 2968, '06': 1999, '07': 1939, '08': 1818, '09': 2497, '10': 3721, '11': 8500, '12': 9345}
+
+evaluation-days-cd-month: wahis days, 500 projects tested
+  whole project: model 64%, baseline 81%, scored on 263 (forecast: model 342, baseline 263, both 263)
+  over at r 0.5 (nominal 0.50): model 0.59, baseline 0.69
+  over at r 0.8 (nominal 0.20): model 0.49, baseline 0.56
+  over at r 0.9 (nominal 0.10): model 0.42, baseline 0.49
+  step cull (n 357): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step disinfect (n 348): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step dispose (n 266): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step movement (n 310): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step quarantine (n 171): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step resolve (n 500): model 64%, plain 89%, over at r 0.5 / 0.8 0.58 / 0.49
+  step screen (n 150): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step survey_in (n 318): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step survey_out (n 196): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step trace (n 271): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step vaccinate (n 8): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step wildlife (n 75): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step zone (n 275): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+
+wahis, whole project: typical error, each run on what it forecast | on the 342 projects every run forecast, with the share over at r 0.8
+  none: 342 of 500 forecast, 59% | 59%, 0.42
+  cd-month: 342 of 500 forecast, 64% | 64%, 0.49
+
+cd-month-nodesc: {'01': 11500, '02': 6944, '03': 12454, '04': 7545, '05': 2968, '06': 1999, '07': 1939, '08': 1818, '09': 2497, '10': 3721, '11': 8500, '12': 9345}
+
+evaluation-days-cd-month-nodesc: wahis days, 500 projects tested
+  whole project: model 86%, baseline 88%, scored on 500 (forecast: model 500, baseline 500, both 500)
+  over at r 0.5 (nominal 0.50): model 0.49, baseline 0.56
+  over at r 0.8 (nominal 0.20): model 0.27, baseline 0.24
+  over at r 0.9 (nominal 0.10): model 0.19, baseline 0.15
+  step cull (n 357): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step disinfect (n 348): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step dispose (n 266): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step movement (n 310): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step quarantine (n 171): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step resolve (n 500): model 86%, plain 88%, over at r 0.5 / 0.8 0.49 / 0.27
+  step screen (n 150): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step survey_in (n 318): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step survey_out (n 196): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step trace (n 271): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step vaccinate (n 8): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step wildlife (n 75): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step zone (n 275): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+
+wahis, whole project: typical error, each run on what it forecast | on the 500 projects every run forecast, with the share over at r 0.8
+  none: 500 of 500 forecast, 88% | 88%, 0.24
+  cd-month-nodesc: 500 of 500 forecast, 85% | 85%, 0.27
+
+cd-reporter: {'sUGA': 4, 'sUKR': 160, 'sCZE': 663, 'sGRC': 65, 'sBGD': 6, 'sIRN': 558, 'sITA': 3425, 'sMKD': 7, 'sDEU': 4206, 'sNER': 72, 'sKHM': 129, 'sTWN': 1641, 'sKOR': 3077, 'sBIH': 6, 'sVNM': 1100, 'sNPL': 603, 'sESP': 404, 'sCHN': 235, 'sMYS': 401, 'sUSA': 13837, 'sHRV': 39, 'sMEX': 471, 'sCOD': 48, 'sGBR': 1172, 'sZWE': 11, 'sTGO': 66, 'sBEL': 80, 'sZAF': 766, 'sLAO': 58, 'sMMR': 16, 'sPHL': 2803, 'sBGR': 831, 'sNLD': 689, 'sRUS': 1886, 'sSAU': 305, 'sIND': 1154, 'sIRQ': 270, 'sJPN': 742, 'sAFG': 38, 'sBTN': 31, 'sGHA': 30, 'sEGY': 10, 'sISR': 294, 'sNGA': 1256, 'sPOL': 2305, 'sSVK': 81, 'sHUN': 9222, 'sROU': 89, 'sAUS': 68, 'sKAZ': 134, 'sKWT': 95, 'sFRA': 12279, 'sSWE': 176, 'sDNK': 189, 'sIRL': 54, 'sSEN': 10, 'sLTU': 23, 'sDZA': 14, 'sFIN': 8, 'sEST': 31, 'sMLI': 33, 'sALB': 102, 'sLSO': 16, 'sCIV': 29, 'sBWA': 10, 'sBEN': 1, 'sPAK': 34, 'sNOR': 24, 'sBFA': 9, 'sSRB': 5, 'sPRT': 68, 'sSVN': 7, 'sMDA': 62, 'sCAN': 2053, 'sIDN': 9, 'sGAB': 6, 'sGIN': 60, 'sREU': 1, 'sPER': 128, 'sECU': 27, 'sAUT': 9, 'sBOL': 28, 'sTUR': 9, 'sARG': 18, 'sCHL': 22, 'sCHE': 1, 'sMOZ': 4, 'sNZL': 1, 'sISL': 1, 'sPRI': 10}
+
+evaluation-days-cd-reporter: wahis days, 500 projects tested
+  whole project: model 56%, baseline 81%, scored on 263 (forecast: model 342, baseline 263, both 263)
+  over at r 0.5 (nominal 0.50): model 0.56, baseline 0.69
+  over at r 0.8 (nominal 0.20): model 0.41, baseline 0.56
+  over at r 0.9 (nominal 0.10): model 0.33, baseline 0.49
+  step cull (n 357): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step disinfect (n 348): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step dispose (n 266): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step movement (n 310): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step quarantine (n 171): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step resolve (n 500): model 59%, plain 89%, over at r 0.5 / 0.8 0.56 / 0.42
+  step screen (n 150): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step survey_in (n 318): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step survey_out (n 196): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step trace (n 271): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step vaccinate (n 8): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step wildlife (n 75): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step zone (n 275): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+
+wahis, whole project: typical error, each run on what it forecast | on the 342 projects every run forecast, with the share over at r 0.8
+  none: 342 of 500 forecast, 59% | 59%, 0.42
+  cd-reporter: 342 of 500 forecast, 59% | 59%, 0.42
+
+cd-reporter-nodesc: {'sUGA': 4, 'sUKR': 160, 'sCZE': 663, 'sGRC': 65, 'sBGD': 6, 'sIRN': 558, 'sITA': 3425, 'sMKD': 7, 'sDEU': 4206, 'sNER': 72, 'sKHM': 129, 'sTWN': 1641, 'sKOR': 3077, 'sBIH': 6, 'sVNM': 1100, 'sNPL': 603, 'sESP': 404, 'sCHN': 235, 'sMYS': 401, 'sUSA': 13837, 'sHRV': 39, 'sMEX': 471, 'sCOD': 48, 'sGBR': 1172, 'sZWE': 11, 'sTGO': 66, 'sBEL': 80, 'sZAF': 766, 'sLAO': 58, 'sMMR': 16, 'sPHL': 2803, 'sBGR': 831, 'sNLD': 689, 'sRUS': 1886, 'sSAU': 305, 'sIND': 1154, 'sIRQ': 270, 'sJPN': 742, 'sAFG': 38, 'sBTN': 31, 'sGHA': 30, 'sEGY': 10, 'sISR': 294, 'sNGA': 1256, 'sPOL': 2305, 'sSVK': 81, 'sHUN': 9222, 'sROU': 89, 'sAUS': 68, 'sKAZ': 134, 'sKWT': 95, 'sFRA': 12279, 'sSWE': 176, 'sDNK': 189, 'sIRL': 54, 'sSEN': 10, 'sLTU': 23, 'sDZA': 14, 'sFIN': 8, 'sEST': 31, 'sMLI': 33, 'sALB': 102, 'sLSO': 16, 'sCIV': 29, 'sBWA': 10, 'sBEN': 1, 'sPAK': 34, 'sNOR': 24, 'sBFA': 9, 'sSRB': 5, 'sPRT': 68, 'sSVN': 7, 'sMDA': 62, 'sCAN': 2053, 'sIDN': 9, 'sGAB': 6, 'sGIN': 60, 'sREU': 1, 'sPER': 128, 'sECU': 27, 'sAUT': 9, 'sBOL': 28, 'sTUR': 9, 'sARG': 18, 'sCHL': 22, 'sCHE': 1, 'sMOZ': 4, 'sNZL': 1, 'sISL': 1, 'sPRI': 10}
+
+evaluation-days-cd-reporter-nodesc: wahis days, 500 projects tested
+  whole project: model 63%, baseline 88%, scored on 500 (forecast: model 500, baseline 500, both 500)
+  over at r 0.5 (nominal 0.50): model 0.52, baseline 0.56
+  over at r 0.8 (nominal 0.20): model 0.26, baseline 0.24
+  over at r 0.9 (nominal 0.10): model 0.20, baseline 0.15
+  step cull (n 357): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step disinfect (n 348): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step dispose (n 266): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step movement (n 310): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step quarantine (n 171): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step resolve (n 500): model 63%, plain 88%, over at r 0.5 / 0.8 0.52 / 0.26
+  step screen (n 150): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step survey_in (n 318): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step survey_out (n 196): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step trace (n 271): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step vaccinate (n 8): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step wildlife (n 75): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step zone (n 275): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+
+wahis, whole project: typical error, each run on what it forecast | on the 500 projects every run forecast, with the share over at r 0.8
+  none: 500 of 500 forecast, 88% | 88%, 0.24
+  cd-reporter-nodesc: 500 of 500 forecast, 63% | 63%, 0.26
+
+wahis, whole project: typical error, each run on what it forecast | on the 342 projects every run forecast, with the share over at r 0.8
+  none: 500 of 500 forecast, 88% | 89%, 0.26
+  month: 500 of 500 forecast, 85% | 89%, 0.30
+  reporter: 500 of 500 forecast, 63% | 50%, 0.24
+  descriptors: 342 of 500 forecast, 59% | 59%, 0.42
+  descriptors and month: 342 of 500 forecast, 64% | 64%, 0.49
+  descriptors and reporter: 342 of 500 forecast, 59% | 59%, 0.42

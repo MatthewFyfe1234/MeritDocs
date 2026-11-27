@@ -1,0 +1,306 @@
+{
+  "jobs": [
+    {
+      "id": "MC",
+      "name": "Machining"
+    },
+    {
+      "id": "QC",
+      "name": "Quality control"
+    },
+    {
+      "id": "HT",
+      "name": "Heat treatment"
+    },
+    {
+      "id": "FN",
+      "name": "Finishing"
+    },
+    {
+      "id": "RG",
+      "name": "Round grinding"
+    },
+    {
+      "id": "FX",
+      "name": "Fixes"
+    },
+    {
+      "id": "PK",
+      "name": "Packing"
+    }
+  ],
+  "steps": [
+    {
+      "id": "machining",
+      "name": "Turning and milling",
+      "job": "MC"
+    },
+    {
+      "id": "machining-qc",
+      "name": "Machining check",
+      "job": "QC"
+    },
+    {
+      "id": "heat",
+      "name": "Stress relief and nitration",
+      "job": "HT"
+    },
+    {
+      "id": "laser",
+      "name": "Laser marking",
+      "job": "FN"
+    },
+    {
+      "id": "flat-grinding",
+      "name": "Flat grinding",
+      "job": "FN"
+    },
+    {
+      "id": "lapping",
+      "name": "Lapping",
+      "job": "FN"
+    },
+    {
+      "id": "round-grinding",
+      "name": "Round grinding",
+      "job": "RG"
+    },
+    {
+      "id": "fix",
+      "name": "Fixes and changes",
+      "job": "FX"
+    },
+    {
+      "id": "final-qc",
+      "name": "Final inspection",
+      "job": "QC"
+    },
+    {
+      "id": "packing",
+      "name": "Packing",
+      "job": "PK"
+    }
+  ],
+  "arcs": [
+    {
+      "product": "Work order",
+      "src": null,
+      "tgt": "machining",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Work order",
+      "src": null,
+      "tgt": "machining-qc",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Work order",
+      "src": null,
+      "tgt": "laser",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Work order",
+      "src": null,
+      "tgt": "flat-grinding",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Work order",
+      "src": null,
+      "tgt": "lapping",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Work order",
+      "src": null,
+      "tgt": "round-grinding",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Work order",
+      "src": null,
+      "tgt": "final-qc",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Work order",
+      "src": null,
+      "tgt": "packing",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Machined parts",
+      "src": "machining",
+      "tgt": "machining-qc",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Machined parts",
+      "src": "machining",
+      "tgt": "laser",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Machined parts",
+      "src": "machining",
+      "tgt": "lapping",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Machined parts",
+      "src": "machining",
+      "tgt": "final-qc",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Checked parts",
+      "src": "machining-qc",
+      "tgt": "heat",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Checked parts",
+      "src": "machining-qc",
+      "tgt": "laser",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Checked parts",
+      "src": "machining-qc",
+      "tgt": "flat-grinding",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Checked parts",
+      "src": "machining-qc",
+      "tgt": "lapping",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Checked parts",
+      "src": "machining-qc",
+      "tgt": "round-grinding",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Checked parts",
+      "src": "machining-qc",
+      "tgt": "fix",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Checked parts",
+      "src": "machining-qc",
+      "tgt": "final-qc",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Treated parts",
+      "src": "heat",
+      "tgt": "laser",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Marked parts",
+      "src": "laser",
+      "tgt": "flat-grinding",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Marked parts",
+      "src": "laser",
+      "tgt": "round-grinding",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Marked parts",
+      "src": "laser",
+      "tgt": "fix",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Marked parts",
+      "src": "laser",
+      "tgt": "final-qc",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Flat-ground parts",
+      "src": "flat-grinding",
+      "tgt": "lapping",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Flat-ground parts",
+      "src": "flat-grinding",
+      "tgt": "round-grinding",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Flat-ground parts",
+      "src": "flat-grinding",
+      "tgt": "final-qc",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Lapped parts",
+      "src": "lapping",
+      "tgt": "round-grinding",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Lapped parts",
+      "src": "lapping",
+      "tgt": "final-qc",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Ground parts",
+      "src": "round-grinding",
+      "tgt": "fix",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Ground parts",
+      "src": "round-grinding",
+      "tgt": "final-qc",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Ground parts",
+      "src": "round-grinding",
+      "tgt": "packing",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Fixed parts",
+      "src": "fix",
+      "tgt": "final-qc",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Inspected parts",
+      "src": "final-qc",
+      "tgt": "packing",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Packed parts",
+      "src": "packing",
+      "tgt": null,
+      "basis": "reasoned"
+    }
+  ],
+  "metrics": [
+    {
+      "name": "hours",
+      "kind": "numerical"
+    },
+    {
+      "name": "rejected",
+      "kind": "numerical"
+    }
+  ]
+}

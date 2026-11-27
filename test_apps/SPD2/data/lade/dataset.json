@@ -1,0 +1,15 @@
+{
+  "name": "Parcel pickups (LaDe, Yantai)",
+  "description": "Packages picked up by Cainiao couriers in one region of Yantai, May to October 2022, each a project with one step: the courier accepts the task and picks the package up within the customer's window.",
+  "importer": "importers.import_lade",
+  "operators": {"minutes": "time"},
+  "contexts": {"pickup": "hour"},
+  "preparation": {"years": [2022, 2022], "folds": {"kind": "time", "months": 1}},
+  "credit": {
+    "source": "LaDe: The First Comprehensive Last-mile Delivery Dataset from Industry (Cainiao Network)",
+    "url": "https://huggingface.co/datasets/Cainiao-AI/LaDe",
+    "citation": "Wu, L., Wen, H., Hu, H., et al. (2024). LaDe: The First Comprehensive Last-mile Express Dataset from Industry. Proceedings of KDD 2024. arXiv:2306.10675.",
+    "verify": "Apache-2.0 on Hugging Face; the README asks users to read its terms; check before publishing."
+  },
+  "records": {"dated": "start", "elapsed": "minutes", "hours per unit": 0.016666666666666666}
+}

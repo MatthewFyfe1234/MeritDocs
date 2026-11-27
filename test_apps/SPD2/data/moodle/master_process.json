@@ -1,0 +1,106 @@
+{
+  "jobs": [
+    {
+      "id": "DV",
+      "name": "Developer"
+    },
+    {
+      "id": "PR",
+      "name": "Peer reviewer"
+    },
+    {
+      "id": "IN",
+      "name": "Integrator"
+    },
+    {
+      "id": "TS",
+      "name": "Tester"
+    }
+  ],
+  "steps": [
+    {
+      "id": "develop",
+      "name": "Development",
+      "job": "DV"
+    },
+    {
+      "id": "peer-review",
+      "name": "Peer review",
+      "job": "PR"
+    },
+    {
+      "id": "integrate",
+      "name": "Integration review",
+      "job": "IN"
+    },
+    {
+      "id": "test",
+      "name": "Testing",
+      "job": "TS"
+    }
+  ],
+  "arcs": [
+    {
+      "product": "Issue",
+      "src": null,
+      "tgt": "develop",
+      "basis": "data"
+    },
+    {
+      "product": "Issue",
+      "src": null,
+      "tgt": "peer-review",
+      "basis": "data"
+    },
+    {
+      "product": "Issue",
+      "src": null,
+      "tgt": "integrate",
+      "basis": "data"
+    },
+    {
+      "product": "Patch",
+      "src": "develop",
+      "tgt": "peer-review",
+      "basis": "data"
+    },
+    {
+      "product": "Patch",
+      "src": "develop",
+      "tgt": "integrate",
+      "basis": "data"
+    },
+    {
+      "product": "Reviewed patch",
+      "src": "peer-review",
+      "tgt": "integrate",
+      "basis": "data"
+    },
+    {
+      "product": "Integrated change",
+      "src": "integrate",
+      "tgt": "test",
+      "basis": "data"
+    },
+    {
+      "product": "Tested change",
+      "src": "test",
+      "tgt": null,
+      "basis": "data"
+    }
+  ],
+  "metrics": [
+    {
+      "name": "turnaround",
+      "kind": "numerical"
+    },
+    {
+      "name": "work",
+      "kind": "numerical"
+    },
+    {
+      "name": "wait",
+      "kind": "numerical"
+    }
+  ]
+}

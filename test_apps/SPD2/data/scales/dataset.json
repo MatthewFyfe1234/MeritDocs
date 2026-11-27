@@ -1,0 +1,14 @@
+{
+  "name": "Courts (SCALES)",
+  "description": "Closed employment cases in the US District Court for the Northern District of Illinois, filed from 2015, each a project on one shared process of the Federal Rules of Civil Procedure, timed from the docket.",
+  "importer": "importers.import_scales",
+  "operators": {"duration": "time"},
+  "preparation": {"years": [2015, 2017], "folds": {"kind": "time", "months": 6}},
+  "credit": {
+    "source": "SCALES open knowledge graph (Systematic Content Analysis of Litigation EventS)",
+    "url": "https://registry.okn.us/registry/kgs/scales/",
+    "citation": "SCALES OKN, queried through https://apps.okn.us/scales/sparql on 2026-10-21.",
+    "verify": "No licence or formal citation stated on the registry page: check before publishing."
+  },
+  "records": {"dated": "end", "elapsed": "duration", "hours per unit": 24}
+}

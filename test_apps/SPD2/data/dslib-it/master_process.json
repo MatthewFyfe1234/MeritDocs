@@ -191,21 +191,15 @@
       "basis": "reasoned"
     },
     {
-      "product": "Validated analysis",
+      "product": "Conceptual design output",
       "src": "analysis-conceptual-design",
-      "tgt": null,
+      "tgt": "technical-design",
       "basis": "data"
     },
     {
-      "product": "Completed build",
+      "product": "Bug fixing output",
       "src": "bug-fixing",
-      "tgt": null,
-      "basis": "data"
-    },
-    {
-      "product": "Validated analysis",
-      "src": "business-analysis",
-      "tgt": null,
+      "tgt": "test-execution",
       "basis": "data"
     },
     {
@@ -215,27 +209,27 @@
       "basis": "data"
     },
     {
+      "product": "Business analysis output",
+      "src": "business-analysis",
+      "tgt": "design-integration-mapping",
+      "basis": "data"
+    },
+    {
       "product": "Validated analysis",
       "src": "business-analysis",
       "tgt": "technical-assembly-test",
       "basis": "data"
     },
     {
-      "product": "Completed build",
+      "product": "Business analysis output",
+      "src": "business-analysis",
+      "tgt": "user-interface-design",
+      "basis": "data"
+    },
+    {
+      "product": "Coding output",
       "src": "coding",
-      "tgt": null,
-      "basis": "data"
-    },
-    {
-      "product": "Live system",
-      "src": "deploy-to-production",
-      "tgt": null,
-      "basis": "data"
-    },
-    {
-      "product": "Validated design",
-      "src": "design-integration-mapping",
-      "tgt": null,
+      "tgt": "test-execution",
       "basis": "data"
     },
     {
@@ -248,18 +242,6 @@
       "product": "Validated design",
       "src": "design-integration-mapping",
       "tgt": "technical-assembly-test",
-      "basis": "data"
-    },
-    {
-      "product": "Validated design",
-      "src": "design-isp-design",
-      "tgt": null,
-      "basis": "data"
-    },
-    {
-      "product": "Live system",
-      "src": "project-management",
-      "tgt": null,
       "basis": "data"
     },
     {
@@ -269,57 +251,15 @@
       "basis": "data"
     },
     {
-      "product": "Validated requirements",
-      "src": "requirements",
-      "tgt": null,
+      "product": "Project management output",
+      "src": "project-management",
+      "tgt": "technical-design",
       "basis": "data"
     },
     {
-      "product": "Completed build",
-      "src": "technical-assembly-test",
-      "tgt": null,
-      "basis": "data"
-    },
-    {
-      "product": "Validated design",
+      "product": "Technical design output",
       "src": "technical-design",
-      "tgt": null,
-      "basis": "data"
-    },
-    {
-      "product": "ICT-tested build",
-      "src": "test-coordination",
-      "tgt": null,
-      "basis": "data"
-    },
-    {
-      "product": "ICT-tested build",
-      "src": "test-execution",
-      "tgt": null,
-      "basis": "data"
-    },
-    {
-      "product": "ICT-tested build",
-      "src": "test-ict-regression-testing",
-      "tgt": null,
-      "basis": "data"
-    },
-    {
-      "product": "ICT-tested build",
-      "src": "test-preparation",
-      "tgt": null,
-      "basis": "data"
-    },
-    {
-      "product": "Accepted release",
-      "src": "uat-support",
-      "tgt": null,
-      "basis": "data"
-    },
-    {
-      "product": "Validated design",
-      "src": "user-interface-design",
-      "tgt": null,
+      "tgt": "coding",
       "basis": "data"
     },
     {
@@ -341,45 +281,57 @@
       "basis": "reasoned"
     },
     {
+      "product": "Requirements output",
+      "src": "requirements",
+      "tgt": "design-integration-mapping",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Requirements output",
+      "src": "requirements",
+      "tgt": "user-interface-design",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Requirements output",
+      "src": "requirements",
+      "tgt": "design-isp-design",
+      "basis": "reasoned"
+    },
+    {
       "product": "Business analysis output",
       "src": "business-analysis",
       "tgt": "technical-design",
       "basis": "reasoned"
     },
     {
-      "product": "Conceptual design output",
-      "src": "analysis-conceptual-design",
-      "tgt": "technical-design",
+      "product": "Business analysis output",
+      "src": "business-analysis",
+      "tgt": "design-isp-design",
       "basis": "reasoned"
     },
     {
-      "product": "Technical design output",
-      "src": "technical-design",
-      "tgt": "coding",
+      "product": "Conceptual design output",
+      "src": "analysis-conceptual-design",
+      "tgt": "design-integration-mapping",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Conceptual design output",
+      "src": "analysis-conceptual-design",
+      "tgt": "user-interface-design",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Conceptual design output",
+      "src": "analysis-conceptual-design",
+      "tgt": "design-isp-design",
       "basis": "reasoned"
     },
     {
       "product": "ISP design output",
       "src": "design-isp-design",
       "tgt": "coding",
-      "basis": "reasoned"
-    },
-    {
-      "product": "Coding output",
-      "src": "coding",
-      "tgt": "test-preparation",
-      "basis": "reasoned"
-    },
-    {
-      "product": "Technical assembly test output",
-      "src": "technical-assembly-test",
-      "tgt": "test-preparation",
-      "basis": "reasoned"
-    },
-    {
-      "product": "Bug fixing output",
-      "src": "bug-fixing",
-      "tgt": "test-preparation",
       "basis": "reasoned"
     },
     {
@@ -413,15 +365,69 @@
       "basis": "reasoned"
     },
     {
-      "product": "Coding output",
-      "src": "coding",
-      "tgt": "validation-and-support",
+      "product": "Technical design output",
+      "src": "technical-design",
+      "tgt": "test-preparation",
       "basis": "reasoned"
     },
     {
-      "product": "Validation and support output",
-      "src": "validation-and-support",
-      "tgt": "bug-fixing",
+      "product": "Technical design output",
+      "src": "technical-design",
+      "tgt": "test-coordination",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Integration (mapping) output",
+      "src": "design-integration-mapping",
+      "tgt": "test-preparation",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Integration (mapping) output",
+      "src": "design-integration-mapping",
+      "tgt": "test-coordination",
+      "basis": "reasoned"
+    },
+    {
+      "product": "User interface design output",
+      "src": "user-interface-design",
+      "tgt": "test-preparation",
+      "basis": "reasoned"
+    },
+    {
+      "product": "User interface design output",
+      "src": "user-interface-design",
+      "tgt": "test-coordination",
+      "basis": "reasoned"
+    },
+    {
+      "product": "ISP design output",
+      "src": "design-isp-design",
+      "tgt": "test-preparation",
+      "basis": "reasoned"
+    },
+    {
+      "product": "ISP design output",
+      "src": "design-isp-design",
+      "tgt": "test-coordination",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Technical assembly test output",
+      "src": "technical-assembly-test",
+      "tgt": "test-execution",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Bug fixing output",
+      "src": "bug-fixing",
+      "tgt": "deploy-to-production",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Coding output",
+      "src": "coding",
+      "tgt": "validation-and-support",
       "basis": "reasoned"
     },
     {
@@ -434,6 +440,48 @@
       "product": "Project management output",
       "src": "project-management",
       "tgt": "requirements",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Completed build",
+      "src": "bug-fixing",
+      "tgt": null,
+      "basis": "reasoned"
+    },
+    {
+      "product": "Completed build",
+      "src": "coding",
+      "tgt": null,
+      "basis": "reasoned"
+    },
+    {
+      "product": "Live system",
+      "src": "deploy-to-production",
+      "tgt": null,
+      "basis": "reasoned"
+    },
+    {
+      "product": "ICT-tested build",
+      "src": "test-execution",
+      "tgt": null,
+      "basis": "reasoned"
+    },
+    {
+      "product": "ICT-tested build",
+      "src": "test-preparation",
+      "tgt": null,
+      "basis": "reasoned"
+    },
+    {
+      "product": "Accepted release",
+      "src": "uat-support",
+      "tgt": null,
+      "basis": "reasoned"
+    },
+    {
+      "product": "Live system",
+      "src": "validation-and-support",
+      "tgt": null,
       "basis": "reasoned"
     }
   ],

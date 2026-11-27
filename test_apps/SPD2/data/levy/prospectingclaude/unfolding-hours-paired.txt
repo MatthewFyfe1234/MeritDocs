@@ -1,0 +1,18 @@
+levy hours: the amount still to come after k steps done, typical error (median |actual -
+forecast| / forecast at r 0.5) and share over the forecast at r 0.8 (nominal 0.20); n checkpoints.
+  after 1 done (n 114): model 32% (0.17) | adjusted 38% (0.23) | dependent - | baseline 53% (0.21)
+      paired: the model's median closer in 82, the baseline's in 32, tied 0; sign test p 3.14e-06
+  after 2 done (n 109): model 34% (0.17) | adjusted 44% (0.22) | dependent - | baseline 59% (0.17)
+      paired: the model's median closer in 83, the baseline's in 26, tied 0; sign test p 4.01e-08
+  after 3 done (n 109): model 35% (0.19) | adjusted 33% (0.23) | dependent - | baseline 66% (0.17)
+      paired: the model's median closer in 87, the baseline's in 22, tied 0; sign test p 2.49e-10
+  after 4 done (n 100): model 38% (0.15) | adjusted 45% (0.21) | dependent - | baseline 69% (0.14)
+      paired: the model's median closer in 81, the baseline's in 19, tied 0; sign test p 2.7e-10
+  after 5 done (n 88): model 38% (0.17) | adjusted 52% (0.22) | dependent - | baseline 84% (0.06)
+      paired: the model's median closer in 84, the baseline's in 4, tied 0; sign test p 1.58e-20
+  after 6 done (n 60): model 33% (0.15) | adjusted 50% (0.23) | dependent - | baseline 93% (0.02)
+      paired: the model's median closer in 58, the baseline's in 2, tied 0; sign test p 3.18e-15
+  after 7 done (n 15): model 7% (0.13) | adjusted 36% (0.13) | dependent - | baseline 94% (0.07)
+      paired: the model's median closer in 14, the baseline's in 1, tied 0; sign test p 0.000977
+  after 8 done (n 2): model 93% (0.50) | adjusted 119% (0.50) | dependent - | baseline -
+      paired: the model's median closer in 0, the baseline's in 0, tied 0; sign test p 1

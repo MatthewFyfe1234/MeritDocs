@@ -1,0 +1,28 @@
+pharma, hours: 2 steps with 150+ records above zero; log errors leave-one-out, up to 400 projects a step; Silverman's test, multimodal where the bootstrap share < 0.05
+
+production (400 tested)
+  nothing: 400; multimodal (bootstrap share 0.00, critical bandwidth 0.44, spread sd 0.87)
+    the smaller mode, below -0.91: 101 records (25%), median actual 2.43 against 8.38
+  descriptors: 398; multimodal (bootstrap share 0.00, critical bandwidth 0.32, spread sd 0.41)
+    the smaller mode, above +1.07: 21 records (5%), median actual 61.3 against 8.01
+  descriptors and weekday: 398; unimodal (bootstrap share 0.18, critical bandwidth 0.04, spread sd 0.41)
+  descriptors and placebo: 398; multimodal (bootstrap share 0.01, critical bandwidth 0.32, spread sd 0.45)
+    the smaller mode, above +1.08: 21 records (5%), median actual 61.3 against 8.01
+  without the descriptors, the sides of the antimode (-0.91) by its value: Cramer's V 0.89 (shuffles as high 0.00); with it multimodal
+  without weekday, the sides of the antimode (+1.07) by its value: Cramer's V 0.51 (shuffles as high 0.00); with it unimodal
+  without placebo, the sides of the antimode (+1.07) by its value: Cramer's V 0.10 (shuffles as high 0.53); with it multimodal
+
+start-up (400 tested)
+  nothing: 400; unimodal (bootstrap share 0.86, critical bandwidth 0.05, spread sd 0.43)
+  descriptors: 398; unimodal (bootstrap share 0.26, critical bandwidth 0.07, spread sd 0.42)
+  descriptors and weekday: 398; unimodal (bootstrap share 0.88, critical bandwidth 0.04, spread sd 0.45)
+  descriptors and placebo: 398; unimodal (bootstrap share 0.56, critical bandwidth 0.06, spread sd 0.46)
+
+Steps multimodal, by setting
+  nothing: 1 of 2
+  descriptors: 1 of 2
+  descriptors and weekday: 0 of 2
+  descriptors and placebo: 1 of 2
+  a multimodal spread's sides told apart by the descriptors: 1 of 1
+  a multimodal spread's sides told apart by weekday: 1 of 1
+  a multimodal spread's sides told apart by placebo: 0 of 1

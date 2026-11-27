@@ -1,0 +1,16 @@
+scales duration: the amount still to come after k steps done, typical error (median |actual -
+forecast| / forecast at r 0.5) and share over the forecast at r 0.8 (nominal 0.20); n checkpoints.
+  after 1 done (n 1378): model 54% (0.40) | adjusted 54% (0.40) | dependent 56% (0.42) | baseline 55% (0.41)
+      paired: the model's median closer in 503, the baseline's in 570, tied 95; sign test p 0.0439
+  after 2 done (n 839): model 75% (0.50) | adjusted 77% (0.49) | dependent 81% (0.54) | baseline 75% (0.50)
+      paired: the model's median closer in 295, the baseline's in 323, tied 0; sign test p 0.277
+  after 3 done (n 387): model 61% (0.36) | adjusted 66% (0.35) | dependent 74% (0.49) | baseline 62% (0.35)
+      paired: the model's median closer in 97, the baseline's in 77, tied 2; sign test p 0.15
+  after 4 done (n 148): model 65% (0.36) | adjusted 68% (0.32) | dependent 82% (0.53) | baseline 84% (0.47)
+      paired: the model's median closer in 20, the baseline's in 19, tied 1; sign test p 1
+  after 5 done (n 67): model 50% (0.34) | adjusted 61% (0.33) | dependent 72% (0.49) | baseline 78% (0.40)
+      paired: the model's median closer in 4, the baseline's in 6, tied 0; sign test p 0.754
+  after 6 done (n 19): model 98% (0.42) | adjusted 99% (0.42) | dependent 99% (0.37) | baseline -
+      paired: the model's median closer in 0, the baseline's in 0, tied 0; sign test p 1
+  after 7 done (n 4): model 155% (0.25) | adjusted 171% (0.25) | dependent 77% (0.25) | baseline -
+      paired: the model's median closer in 0, the baseline's in 0, tied 0; sign test p 1

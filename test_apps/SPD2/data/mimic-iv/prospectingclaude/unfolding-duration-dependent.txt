@@ -1,0 +1,7 @@
+mimic-iv duration: the amount still to come after k steps done, typical error (median |actual -
+forecast| / forecast at r 0.5) and share over the forecast at r 0.8 (nominal 0.20); n checkpoints.
+  after 1 done (n 468): model 42% (0.20) | adjusted 58% (0.30) | dependent 42% (0.19) | baseline 37% (0.17)
+  after 2 done (n 243): model 40% (0.19) | adjusted 50% (0.21) | dependent 37% (0.20) | baseline 33% (0.14)
+  after 3 done (n 136): model 30% (0.14) | adjusted 41% (0.24) | dependent 32% (0.12) | baseline 30% (0.15)
+  after 4 done (n 97): model 29% (0.11) | adjusted 41% (0.22) | dependent 30% (0.11) | baseline 29% (0.09)
+  after 5 done (n 12): model 25% (0.17) | adjusted 23% (0.08) | dependent 33% (0.08) | baseline 44% (0.08)

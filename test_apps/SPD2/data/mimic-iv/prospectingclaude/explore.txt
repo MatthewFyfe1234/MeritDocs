@@ -1,0 +1,328 @@
+394925 admissions with a case type; 84370 with an ICU stay
+
+== all: 394925 admissions, 84370 with ICU
+  target                       n   model  type  plain | given hours: model  type
+  hospital days             198479    42%   42%    51%
+  icu hours                  42406    49%   49%    52%
+  norepinephrine              6914    88%   89%    90% |   84%   84%
+  phenylephrine               6530    91%   91%    93% |   90%   91%
+  vasopressin                 2371    75%   77%    77% |   69%   69%
+  propofol                   12902    68%   70%    78% |   65%   67%
+  fentanyl                     556    74%   78%    83% |   65%   70%
+  midazolam                   5268    92%   92%    90% |   92%   93%
+  dexmedetomidine              325    81%   82%    92% |   77%   80%
+  insulin                    11908    63%   67%    79% |   64%   66%
+  heparin                     5441    68%   70%    71% |   59%   60%
+  vancomycin                 13584    50%   50%    67% |   45%   46%
+  furosemide                 11830    67%   67%    75% |   56%   57%
+  potassium chloride         14681    60%   60%    67% |   53%   54%
+  magnesium sulfate          17063    50%   50%    50% |   45%   45%
+  red cells                   8008    49%   50%    50% |   53%   53%
+  albumin 5%                  4724    50%   50%    33% |   52%   53%
+  saline                     32400    76%   76%    85% |   66%   66%
+  lactated ringers           14245    50%   50%    50% |   59%   61%
+  warfarin                   20284    33%   33%    33%
+  furosemide (ward)          48847    50%   50%    33%
+  metoprolol                 45311    50%   50%    60%
+  enoxaparin                 17673    14%   12%    25%
+  CT scans                    7071     0%    0%     0% |   49%   50%
+  X-rays                     16634    50%   50%    50% |   41%   42%
+  MRI scans                   2949     0%    0%     0% |   50%   52%
+  echos                       5252     0%    0%     0% |   49%   49%
+  ultrasounds                 4293     0%    0%     0% |   49%   50%
+  cultures                    8190    50%   50%    50% |   51%   51%
+  arterial line hours        14312    46%   47%    54% |   28%   28%
+  central line hours         15126    55%   54%    60% |   11%   11%
+  urinary catheter hours      8453    54%   54%    60% |   19%   20%
+  ventilator hours           14416    60%   61%    82% |   41%   41%
+  dialysis machine hours       911    65%   65%    70% |   48%   48%
+  P(home) 0.74: Brier 0.210 against 0.260, skill 0.19
+  P(died) 0.03: Brier 0.028 against 0.029, skill 0.05
+  P(blood culture grew) 0.09: Brier 0.093 against 0.093, skill -0.00
+  P(MRSA) 0.42: Brier 0.456 against 0.424, skill -0.08
+  drugs used at all (share/skill): norepinephrine 0.16/0.02, phenylephrine 0.15/0.14, vasopressin 0.06/-0.04, propofol 0.30/0.37, fentanyl 0.01/-0.04, midazolam 0.12/-0.02, dexmedetomidine 0.01/-0.00, insulin 0.28/0.37, heparin 0.13/0.02, vancomycin 0.32/0.24, furosemide 0.28/0.25, potassium chloride 0.35/0.23, magnesium sulfate 0.40/0.13, red cells 0.19/0.04, albumin 5% 0.11/0.09, saline 0.76/0.32, lactated ringers 0.34/0.33
+  scans and cultures at all (share/skill): CT scans 0.17/0.05, X-rays 0.39/0.34, MRI scans 0.07/-0.02, echos 0.12/-0.04, ultrasounds 0.10/-0.01, cultures 0.19/0.04
+  devices used at all (share/skill): arterial line hours 0.34/0.45, central line hours 0.36/0.30, urinary catheter hours 0.20/0.01, ventilator hours 0.34/0.37, dialysis machine hours 0.02/-0.03
+
+== coronary bypass: 5240 admissions, 5037 with ICU
+  target                       n   model  type  plain | given hours: model  type
+  hospital days               2749    23%   25%    29%
+  icu hours                   2654    31%   31%    33%
+  norepinephrine               258    86%   87%    87% |   80%   81%
+  phenylephrine               1463    88%   90%    90% |   87%   89%
+  vasopressin                   70    61%   66%    61% |   67%   70%
+  propofol                    2166    44%   45%    44% |   49%   52%
+  midazolam                     74    50%   75%    50% |   73%   74%
+  insulin                     2175    42%   43%    43% |   45%   47%
+  heparin                      256    59%   63%    63% |   64%   61%
+  vancomycin                  1433    50%   50%    50% |   31%   30%
+  furosemide                  1796    50%   50%    50% |   37%   37%
+  potassium chloride          1782    50%   33%    33% |   45%   45%
+  magnesium sulfate           1227     0%    0%     0% |   34%   32%
+  red cells                    532    46%   44%    45% |   46%   43%
+  albumin 5%                  1235    43%   33%    33% |   47%   45%
+  saline                      2246    78%   78%    78% |   72%   71%
+  lactated ringers            2074    34%   40%    40% |   48%   51%
+  warfarin                     415    33%   30%    20%
+  furosemide (ward)           2690     0%    0%     0%
+  metoprolol                  2665    33%   33%    33%
+  CT scans                      51     0%    0%     0% |   40%   38%
+  X-rays                      2167    50%   50%    50% |   28%   28%
+  echos                        128     0%    0%     0% |   45%   47%
+  ultrasounds                   86     0%    0%     0% |   46%   46%
+  cultures                     188     0%    0%     0% |   43%   44%
+  arterial line hours         2146    21%   21%    21% |   22%   22%
+  central line hours          1959    28%   29%    29% |    8%    8%
+  urinary catheter hours       863    28%   29%    31% |    7%    7%
+  ventilator hours            2107    38%   39%    39% |   44%   43%
+  P(home) 0.70: Brier 0.260 against 0.304, skill 0.14
+  P(died) 0.01: Brier 0.006 against 0.006, skill -0.01
+  P(blood culture grew) 0.05: Brier 0.039 against 0.047, skill 0.16
+  drugs used at all (share/skill): norepinephrine 0.10/-0.01, phenylephrine 0.55/0.30, vasopressin 0.03/0.00, propofol 0.82/0.54, fentanyl 0.00/-0.01, midazolam 0.03/0.04, dexmedetomidine 0.00/0.09, insulin 0.82/0.56, heparin 0.10/0.02, vancomycin 0.54/0.49, furosemide 0.68/0.33, potassium chloride 0.67/0.33, magnesium sulfate 0.46/0.13, red cells 0.20/-0.02, albumin 5% 0.47/0.16, saline 0.85/0.62, lactated ringers 0.78/0.46
+  scans and cultures at all (share/skill): CT scans 0.02/0.03, X-rays 0.82/0.53, MRI scans 0.00/-0.01, echos 0.05/0.01, ultrasounds 0.03/0.00, cultures 0.07/0.00
+  devices used at all (share/skill): arterial line hours 0.81/0.52, central line hours 0.74/0.44, urinary catheter hours 0.33/-0.01, ventilator hours 0.79/0.48, dialysis machine hours 0.00/-0.01
+
+== septicemia or severe sepsis: 11605 admissions, 6586 with ICU
+  target                       n   model  type  plain | given hours: model  type
+  hospital days               5759    46%   48%    49%
+  icu hours                   3260    55%   55%    57%
+  norepinephrine              1556    88%   88%    88% |   82%   81%
+  phenylephrine                406    83%   85%    85% |   91%   91%
+  vasopressin                  522    68%   68%    68% |   62%   61%
+  propofol                     643    86%   86%    86% |   80%   81%
+  fentanyl                      55    68%   68%    68% |   69%   69%
+  midazolam                    678    95%   96%    95% |   95%   96%
+  dexmedetomidine               38    80%   91%   117% |   62%   82%
+  insulin                      522    82%   83%    83% |   82%   83%
+  heparin                      447    81%   85%    83% |   66%   67%
+  vancomycin                  2022    50%   67%    67% |   50%   49%
+  furosemide                   853    80%   82%    83% |   66%   67%
+  potassium chloride          1132    60%   47%    45% |   56%   56%
+  magnesium sulfate           1549    50%   50%    50% |   49%   49%
+  red cells                    569    42%   37%    37% |   61%   57%
+  albumin 5%                   127    50%   50%    50% |   60%   65%
+  saline                      2805    75%   74%    75% |   62%   64%
+  lactated ringers            1308    50%   50%    50% |   66%   66%
+  warfarin                     630    33%   33%    33%
+  furosemide (ward)           2022    50%   50%    50%
+  metoprolol                  1554    50%   50%    50%
+  enoxaparin                   342    33%   33%    33%
+  CT scans                     444     0%    0%     0% |   57%   56%
+  X-rays                      1137    50%   50%    50% |   45%   43%
+  MRI scans                    124     0%    0%     0% |   52%   51%
+  echos                        485     0%    0%     0% |   58%   59%
+  ultrasounds                  456     0%    0%     0% |   51%   52%
+  cultures                    1026    50%   50%    50% |   52%   51%
+  arterial line hours          758    68%   65%    67% |   27%   27%
+  central line hours          1750    62%   62%    63% |    6%    5%
+  urinary catheter hours       706    69%   64%    66% |   16%   11%
+  ventilator hours            1013    74%   74%    75% |   28%   28%
+  dialysis machine hours       152    78%   75%    78% |   44%   44%
+  P(home) 0.48: Brier 0.329 against 0.481, skill 0.32
+  P(died) 0.16: Brier 0.158 against 0.159, skill 0.01
+  P(blood culture grew) 0.14: Brier 0.145 against 0.145, skill 0.00
+  P(MRSA) 0.48: Brier 0.509 against 0.477, skill -0.07
+  drugs used at all (share/skill): norepinephrine 0.48/0.09, phenylephrine 0.12/-0.00, vasopressin 0.16/-0.00, propofol 0.20/-0.00, fentanyl 0.02/-0.00, midazolam 0.21/-0.00, dexmedetomidine 0.01/-0.00, insulin 0.16/-0.00, heparin 0.14/-0.00, vancomycin 0.62/0.24, furosemide 0.26/-0.03, potassium chloride 0.35/-0.01, magnesium sulfate 0.47/0.16, red cells 0.17/-0.00, albumin 5% 0.04/-0.00, saline 0.86/0.48, lactated ringers 0.40/-0.03
+  scans and cultures at all (share/skill): CT scans 0.14/-0.00, X-rays 0.35/-0.01, MRI scans 0.04/-0.00, echos 0.15/-0.00, ultrasounds 0.14/-0.00, cultures 0.31/-0.01
+  devices used at all (share/skill): arterial line hours 0.23/0.00, central line hours 0.54/0.18, urinary catheter hours 0.22/-0.00, ventilator hours 0.31/-0.03, dialysis machine hours 0.05/-0.00
+
+== heart failure & shock: 8909 admissions, 1582 with ICU
+  target                       n   model  type  plain | given hours: model  type
+  hospital days               4422    44%   44%    44%
+  icu hours                    760    55%   54%    54%
+  norepinephrine                89    84%   87%    84% |   84%   86%
+  phenylephrine                 35    89%   91%    90% |   74%   75%
+  propofol                      43    78%   81%    82% |   64%   69%
+  midazolam                     53    95%   93%    92% |   93%   93%
+  insulin                       92    62%   61%    62% |   74%   70%
+  heparin                      137    49%   61%    61% |   59%   66%
+  vancomycin                   190    50%   50%    50% |   49%   49%
+  furosemide                   538    67%   63%    63% |   59%   57%
+  potassium chloride           121    51%   61%    62% |   60%   60%
+  magnesium sulfate            227     0%    0%     0% |   57%   57%
+  red cells                     61    39%   28%    28% |   49%   67%
+  saline                       478    83%   79%    79% |   67%   63%
+  lactated ringers              33      -   50%    75% |     -   76%
+  warfarin                    1367    38%   33%    33%
+  furosemide (ward)           3996    50%   50%    60%
+  metoprolol                  1798    50%   50%    50%
+  enoxaparin                   150    25%   29%    29%
+  CT scans                      52     0%    0%     0% |   52%   55%
+  X-rays                       227     0%    0%     0% |   51%   48%
+  echos                        169     0%    0%     0% |   63%   59%
+  ultrasounds                   68     0%    0%     0% |   63%   55%
+  cultures                     114    50%    0%     0% |   51%   56%
+  arterial line hours           67    53%   53%    51% |   26%   29%
+  central line hours           189    61%   62%    63% |   13%   11%
+  urinary catheter hours       138    53%   53%    53% |   12%   12%
+  ventilator hours              71    53%   53%    54% |   45%   46%
+  P(home) 0.70: Brier 0.283 against 0.298, skill 0.05
+  P(died) 0.02: Brier 0.025 against 0.025, skill 0.00
+  P(blood culture grew) 0.05: Brier 0.050 against 0.050, skill 0.00
+  drugs used at all (share/skill): norepinephrine 0.12/0.00, phenylephrine 0.05/0.00, vasopressin 0.03/0.00, propofol 0.06/0.00, fentanyl 0.01/0.00, midazolam 0.07/0.00, dexmedetomidine 0.00/0.00, insulin 0.12/0.00, heparin 0.18/0.00, vancomycin 0.25/0.00, furosemide 0.71/0.01, potassium chloride 0.16/0.00, magnesium sulfate 0.30/-0.04, red cells 0.08/0.00, albumin 5% 0.00/0.00, saline 0.63/-0.02, lactated ringers 0.04/0.00
+  scans and cultures at all (share/skill): CT scans 0.07/0.00, X-rays 0.30/-0.06, MRI scans 0.01/0.00, echos 0.22/0.00, ultrasounds 0.09/0.00, cultures 0.15/0.00
+  devices used at all (share/skill): arterial line hours 0.09/0.00, central line hours 0.25/0.00, urinary catheter hours 0.18/0.01, ventilator hours 0.09/0.00, dialysis machine hours 0.02/0.00
+
+== renal failure: 6761 admissions, 834 with ICU
+  target                       n   model  type  plain | given hours: model  type
+  hospital days               3368    48%   46%    48%
+  icu hours                    416    46%   45%    45%
+  norepinephrine                58    74%   74%    72% |   68%   68%
+  insulin                       68    54%   54%    54% |   63%   63%
+  heparin                       46    83%   83%    79% |   46%   46%
+  vancomycin                    88   100%  100%   100% |   42%   38%
+  furosemide                    88    67%   67%    67% |   65%   64%
+  potassium chloride            78    62%   62%    62% |   62%   62%
+  magnesium sulfate            115    50%   50%    50% |   45%   42%
+  red cells                     63    38%   38%    38% |   59%   57%
+  saline                       335    87%   87%    87% |   83%   82%
+  lactated ringers              82    50%   50%    50% |   64%   64%
+  warfarin                     397    38%   33%    36%
+  furosemide (ward)            864    50%   50%    50%
+  metoprolol                   762    50%   50%    50%
+  enoxaparin                    68    33%   33%    33%
+  X-rays                        99     0%    0%     0% |   42%   42%
+  echos                         40     0%    0%     0% |   55%   55%
+  ultrasounds                   65     0%    0%     0% |   48%   48%
+  cultures                      73     0%    0%     0% |   60%   62%
+  arterial line hours           38    55%   55%    55% |   20%   20%
+  central line hours           112    56%   59%    58% |   10%    9%
+  urinary catheter hours        45    44%   44%    44% |    8%    8%
+  ventilator hours              34    89%   89%    89% |   51%   51%
+  P(home) 0.72: Brier 0.269 against 0.282, skill 0.05
+  P(died) 0.02: Brier 0.020 against 0.020, skill -0.01
+  P(blood culture grew) 0.06: Brier 0.064 against 0.064, skill -0.00
+  drugs used at all (share/skill): norepinephrine 0.14/-0.00, phenylephrine 0.02/-0.00, vasopressin 0.02/-0.00, propofol 0.06/-0.00, fentanyl 0.01/-0.00, midazolam 0.04/-0.00, dexmedetomidine 0.00/-0.00, insulin 0.16/-0.00, heparin 0.11/-0.00, vancomycin 0.21/-0.00, furosemide 0.21/-0.00, potassium chloride 0.19/-0.00, magnesium sulfate 0.28/-0.00, red cells 0.15/-0.00, albumin 5% 0.01/-0.00, saline 0.81/0.15, lactated ringers 0.20/-0.00
+  scans and cultures at all (share/skill): CT scans 0.07/-0.00, X-rays 0.24/-0.00, MRI scans 0.02/-0.00, echos 0.10/-0.00, ultrasounds 0.16/-0.00, cultures 0.18/-0.00
+  devices used at all (share/skill): arterial line hours 0.09/-0.00, central line hours 0.27/-0.00, urinary catheter hours 0.11/-0.00, ventilator hours 0.08/-0.00, dialysis machine hours 0.04/-0.00
+
+== intracranial hemorrhage or cerebral infarction: 7393 admissions, 3505 with ICU
+  target                       n   model  type  plain | given hours: model  type
+  hospital days               3724    49%   50%    51%
+  icu hours                   1746    56%   56%    58%
+  norepinephrine                82    90%   90%    90% |   94%   95%
+  phenylephrine                 89    96%   97%    99% |   98%  102%
+  vasopressin                   36    80%   82%    69% |   68%   73%
+  propofol                     296    78%   80%    80% |   81%   77%
+  midazolam                     79    87%   89%    93% |   99%  181%
+  insulin                      331    80%   75%    75% |   88%   78%
+  heparin                      164    69%   70%    68% |   52%   52%
+  vancomycin                   162    53%   67%    67% |   49%   50%
+  furosemide                   156    50%   50%    50% |   71%   68%
+  potassium chloride           386    53%   50%    50% |   62%   61%
+  magnesium sulfate            401     0%    0%     0% |   50%   48%
+  red cells                     39    67%   67%    67% |   65%   65%
+  saline                      1293    67%   66%    67% |   57%   59%
+  lactated ringers             133    61%   61%    57% |   75%   80%
+  warfarin                     518    20%   20%    20%
+  furosemide (ward)            586    25%   25%    25%
+  metoprolol                  1148    60%   60%    60%
+  enoxaparin                   173    14%   12%    12%
+  CT scans                     579     0%    0%     0% |   55%   51%
+  X-rays                       404    50%    0%     0% |   50%   52%
+  MRI scans                    473     0%    0%     0% |   52%   53%
+  echos                        244     0%    0%     0% |   50%   51%
+  ultrasounds                  113     0%    0%     0% |   50%   51%
+  cultures                     217    50%   50%    50% |   56%   54%
+  arterial line hours          253    56%   56%    55% |   30%   32%
+  central line hours           259    63%   65%    64% |   19%   18%
+  urinary catheter hours       242    62%   64%    61% |   67%   66%
+  ventilator hours             401    65%   66%    65% |   44%   46%
+  P(home) 0.44: Brier 0.350 against 0.440, skill 0.21
+  P(died) 0.11: Brier 0.113 against 0.113, skill -0.00
+  P(blood culture grew) 0.08: Brier 0.084 against 0.083, skill -0.00
+  drugs used at all (share/skill): norepinephrine 0.05/0.00, phenylephrine 0.05/0.00, vasopressin 0.02/0.00, propofol 0.17/-0.00, fentanyl 0.00/0.00, midazolam 0.05/0.00, dexmedetomidine 0.00/0.00, insulin 0.19/0.00, heparin 0.09/0.00, vancomycin 0.09/0.00, furosemide 0.09/0.00, potassium chloride 0.22/0.00, magnesium sulfate 0.23/0.00, red cells 0.02/0.00, albumin 5% 0.01/0.00, saline 0.74/0.45, lactated ringers 0.08/0.00
+  scans and cultures at all (share/skill): CT scans 0.33/-0.03, X-rays 0.23/0.00, MRI scans 0.27/0.00, echos 0.14/0.00, ultrasounds 0.06/0.00, cultures 0.12/0.00
+  devices used at all (share/skill): arterial line hours 0.14/0.00, central line hours 0.15/0.00, urinary catheter hours 0.14/0.00, ventilator hours 0.23/-0.09, dialysis machine hours 0.00/0.00
+
+== g.i. hemorrhage: 5371 admissions, 2014 with ICU
+  target                       n   model  type  plain | given hours: model  type
+  hospital days               2662    41%   45%    45%
+  icu hours                    964    43%   41%    41%
+  norepinephrine                80    85%   86%    86% |   71%   77%
+  phenylephrine                 33    97%   97%    97% |   96%   96%
+  propofol                     121    89%   94%    94% |   83%   89%
+  midazolam                    265    47%   33%    33% |   59%   61%
+  insulin                       60    70%   70%    70% |   67%   67%
+  heparin                       33    55%   55%    55% |   71%   71%
+  vancomycin                    96    50%   50%    50% |   63%   58%
+  furosemide                   124    56%   50%    50% |   54%   50%
+  potassium chloride           219    50%   50%    50% |   46%   44%
+  magnesium sulfate            334    33%    0%     0% |   46%   44%
+  red cells                    625    48%   50%    50% |   43%   43%
+  saline                       769    79%   77%    77% |   72%   74%
+  lactated ringers             201    50%   50%    50% |   58%   58%
+  warfarin                     281    33%   33%    33%
+  furosemide (ward)            633    50%   50%    50%
+  metoprolol                   591    50%   50%    50%
+  enoxaparin                    76    29%   29%    29%
+  CT scans                      68     0%    0%     0% |   52%   49%
+  X-rays                       151     0%    0%     0% |   45%   43%
+  echos                         49     0%    0%     0% |   48%   48%
+  ultrasounds                   59     0%    0%     0% |   55%   55%
+  cultures                     109    50%   50%    50% |   50%   51%
+  arterial line hours           53    53%   53%    53% |   25%   25%
+  central line hours           202    58%   56%    56% |   10%    8%
+  urinary catheter hours        70    59%   50%    50% |   21%   26%
+  ventilator hours             145    84%   83%    83% |   67%   68%
+  P(home) 0.77: Brier 0.231 against 0.231, skill -0.00
+  P(died) 0.02: Brier 0.018 against 0.018, skill 0.00
+  P(blood culture grew) 0.07: Brier 0.074 against 0.074, skill 0.00
+  drugs used at all (share/skill): norepinephrine 0.08/0.00, phenylephrine 0.03/0.00, vasopressin 0.02/0.00, propofol 0.13/0.00, fentanyl 0.01/0.00, midazolam 0.27/-0.02, dexmedetomidine 0.00/0.00, insulin 0.06/0.00, heparin 0.03/0.00, vancomycin 0.10/0.00, furosemide 0.13/0.00, potassium chloride 0.23/0.00, magnesium sulfate 0.35/-0.16, red cells 0.65/0.01, albumin 5% 0.02/0.00, saline 0.80/0.00, lactated ringers 0.21/0.00
+  scans and cultures at all (share/skill): CT scans 0.07/0.00, X-rays 0.16/0.00, MRI scans 0.00/0.00, echos 0.05/0.00, ultrasounds 0.06/0.00, cultures 0.11/0.00
+  devices used at all (share/skill): arterial line hours 0.05/0.00, central line hours 0.21/0.00, urinary catheter hours 0.07/0.00, ventilator hours 0.15/0.00, dialysis machine hours 0.01/0.00
+
+== major joint replacement or reattachment of lower extremity: 4168 admissions, 174 with ICU
+  target                       n   model  type  plain | given hours: model  type
+  hospital days               2134    17%   15%    15%
+  icu hours                     81    51%   51%    51%
+  magnesium sulfate             36     0%    0%     0% |   48%   48%
+  saline                        67    80%   80%    80% |   68%   66%
+  lactated ringers              40    66%   66%    66% |   93%   93%
+  warfarin                     220    25%   25%    25%
+  furosemide (ward)            269    50%   50%    50%
+  metoprolol                   297    65%   40%    40%
+  enoxaparin                  1977    14%    0%     0%
+  P(home) 0.47: Brier 0.320 against 0.468, skill 0.32
+  P(died) 0.00: Brier 0.004 against 0.004, skill 0.00
+  P(blood culture grew) 0.03: Brier 0.028 against 0.028, skill 0.00
+
+== simple pneumonia & pleurisy: 5928 admissions, 777 with ICU
+  target                       n   model  type  plain | given hours: model  type
+  hospital days               2942    44%   44%    44%
+  icu hours                    389    51%   50%    50%
+  heparin                       38    63%   63%    63% |   68%   68%
+  vancomycin                   218    50%   50%    50% |   42%   43%
+  furosemide                   107    67%   67%    67% |   59%   59%
+  potassium chloride            37    50%   50%    50% |   40%   40%
+  magnesium sulfate            103    50%    0%     0% |   48%   49%
+  red cells                     34    41%   41%    41% |   57%   57%
+  saline                       315    77%   76%    76% |   75%   71%
+  lactated ringers              39    54%   54%    54% |   84%   84%
+  warfarin                     363    37%   33%    33%
+  furosemide (ward)            765    50%   33%    33%
+  metoprolol                   558    50%   50%    50%
+  enoxaparin                   128    33%   33%    33%
+  CT scans                      38     0%    0%     0% |   46%   46%
+  X-rays                       107     0%    0%     0% |   48%   45%
+  echos                         53     0%    0%     0% |   44%   44%
+  cultures                      90     0%    0%     0% |   40%   40%
+  central line hours            64    55%   55%    55% |   18%   18%
+  P(home) 0.76: Brier 0.233 against 0.243, skill 0.04
+  P(died) 0.02: Brier 0.020 against 0.020, skill 0.00
+  P(blood culture grew) 0.01: Brier 0.013 against 0.013, skill 0.00
+  drugs used at all (share/skill): norepinephrine 0.03/0.00, phenylephrine 0.01/0.00, vasopressin 0.00/0.00, propofol 0.01/0.00, fentanyl 0.00/0.00, midazolam 0.02/0.00, dexmedetomidine 0.00/0.00, insulin 0.06/0.00, heparin 0.10/0.00, vancomycin 0.56/0.20, furosemide 0.28/0.00, potassium chloride 0.10/0.00, magnesium sulfate 0.26/0.00, red cells 0.09/0.00, albumin 5% 0.01/0.00, saline 0.81/0.00, lactated ringers 0.10/0.00
+  scans and cultures at all (share/skill): CT scans 0.10/0.00, X-rays 0.28/0.00, MRI scans 0.01/0.00, echos 0.14/0.00, ultrasounds 0.06/0.00, cultures 0.23/0.00
+  devices used at all (share/skill): arterial line hours 0.03/0.00, central line hours 0.16/0.00, urinary catheter hours 0.06/0.00, ventilator hours 0.01/0.00, dialysis machine hours 0.00/0.00
+
+== drugs given the lab they are dosed by (typical error; n)
+  target              lab            case type                  without lab  with lab  plain
+  red cells           haemoglobin    CORONARY BYPASS               46%        42%    45%  (n 532)
+  red cells           haemoglobin    G.I. HEMORRHAGE               48%        48%    48%  (n 624)
+  vancomycin          creatinine     SEPTICEMIA                    50%        50%    67%  (n 2052)
+  norepinephrine      lactate        SEPTICEMIA                    87%        86%    87%  (n 1473)
+  insulin             glucose        all                           63%        62%    79%  (n 11885)
+  potassium chloride  potassium      all                           59%        57%    67%  (n 14641)
+  warfarin            inr            all                           33%        33%    33%  (n 19957)
+  furosemide          creatinine     HEART FAILURE                 67%        60%    63%  (n 552)
+  heparin             platelets      all                           68%        69%    71%  (n 5426)

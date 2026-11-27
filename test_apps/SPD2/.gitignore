@@ -1,0 +1,35 @@
+# Python's bytecode caches, written when importers and tests run outside app.py
+__pycache__/
+
+# Raw source datasets, too large to commit: downloaded, read by the importers
+data/public-jira/
+data/scales/ilnd-*/
+data/moodle/source/
+data/hot/source/
+data/lade/source/
+data/sf-buildings/source/
+data/msha/source/
+data/wahis/source/
+data/dslib-it/source/
+data/dslib-construction/source/
+data/pharma/source/
+data/levy/source/
+# The blueprint projects' GitHub histories, and the token that fetches them: never committed
+data/etp/source/
+data/rust/source/
+# MIMIC-IV, credentialed: never committed (PhysioNet data use agreement)
+data/mimic-iv/source/
+# MIMIC-IV built data, patient-level and under the same agreement: only the write-ups, the dataset's settings, its
+# master process and specification, and the test results committed
+data/mimic-iv/*
+!data/mimic-iv/*.md
+!data/mimic-iv/dataset.json
+!data/mimic-iv/master_process.json
+!data/mimic-iv/master_specification.json
+!data/mimic-iv/prospectingclaude/
+# Built datasets, rebuilt by the importers: too large to commit, except those already committed
+data/*/trace.json
+data/*/selections.json
+!data/generic/*.json
+!data/dslib-it/*.json
+!data/mimic-common/*.json

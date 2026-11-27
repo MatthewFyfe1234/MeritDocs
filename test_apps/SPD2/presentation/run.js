@@ -297,8 +297,8 @@ async function replay(i) {
   resetButton.disabled = false;
   Object.assign(state.view, {
     forecasts: result.offer?.forecasts ?? null, values: result.offer?.values ?? null, r: Number(rInput.value),
-    contracts: result.offer?.contracts ?? null, eligible: null,
-    taken: {}, recorded: {}, progress: {}, delivered: null,
+    contracts: result.offer?.contracts ?? null, eligible: null, contexts: result.contexts ?? null,
+    taken: {}, crew: {}, recorded: {}, progress: {}, delivered: null,
   });
   showButtons();
   renderAgents(state.model);
@@ -378,7 +378,7 @@ resetButton.addEventListener("click", async () => {
 });
 
 // Autoplay: projects in a loop. The world draws each new project's selection at random (see
-// simulation/world.py). The project begins with the root alone, whose first step defines the
+// simulation/simulator/world.py). The project begins with the root alone, whose first step defines the
 // specification; the rest of the draw then joins it, an extension, any contract whose holder is not
 // eligible at the steps added being handed over, and it is played to delivery like Play, its agents'
 // experience mounting from project to project. A project already set up, or in progress, is played

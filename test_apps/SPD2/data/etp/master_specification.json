@@ -1,0 +1,23 @@
+{
+  "id": "task",
+  "name": "Task",
+  "steps": [
+    "work",
+    "review"
+  ],
+  "descriptors": [
+    {
+      "name": "project",
+      "kind": "categorical"
+    },
+    {
+      "name": "kind",
+      "kind": "categorical"
+    },
+    {
+      "name": "size",
+      "kind": "numerical"
+    }
+  ],
+  "children": []
+}

@@ -1,0 +1,126 @@
+== sf-buildings
+sf-buildings days: 500 projects; typical error (share over at r 0.8, nominal 0.20)
+  forward, all: 461 scored, model 98% (0.53 over at r 0.8), baseline 107% (0.58)
+  others, all: 500 scored, model 60% (0.22 over at r 0.8), baseline 60% (0.21)
+  third 1, folds 2017 M2 to 2017 M4, the baseline's past 694 to 5117 projects whole
+    forward: 138 scored, model 187% (0.70 over at r 0.8), baseline 209% (0.76)
+    others: 166 scored, model 55% (0.22 over at r 0.8), baseline 56% (0.21)
+  third 2, folds 2017 M4 to 2018 M2, the baseline's past 5117 to 11470 projects whole
+    forward: 160 scored, model 91% (0.49 over at r 0.8), baseline 101% (0.53)
+    others: 167 scored, model 67% (0.22 over at r 0.8), baseline 70% (0.22)
+  third 3, folds 2018 M2 to 2018 M4, the baseline's past 11470 to 18391 projects whole
+    forward: 163 scored, model 78% (0.42 over at r 0.8), baseline 80% (0.48)
+    others: 167 scored, model 60% (0.22 over at r 0.8), baseline 60% (0.21)
+
+== scales
+scales duration: 500 projects; typical error (share over at r 0.8, nominal 0.20)
+  forward, all: 379 scored, model 57% (0.40 over at r 0.8), baseline 53% (0.42)
+  others, all: 473 scored, model 42% (0.23 over at r 0.8), baseline 42% (0.22)
+  third 1, folds 2015 H2 to 2016 H1, the baseline's past 378 to 1252 projects whole
+    forward: 106 scored, model 67% (0.51 over at r 0.8), baseline 67% (0.52)
+    others: 159 scored, model 41% (0.18 over at r 0.8), baseline 43% (0.19)
+  third 2, folds 2016 H1 to 2017 H1, the baseline's past 1252 to 3808 projects whole
+    forward: 128 scored, model 59% (0.41 over at r 0.8), baseline 54% (0.43)
+    others: 155 scored, model 41% (0.25 over at r 0.8), baseline 44% (0.25)
+  third 3, folds 2017 H1 to 2017 H2, the baseline's past 3808 to 5319 projects whole
+    forward: 145 scored, model 48% (0.30 over at r 0.8), baseline 46% (0.34)
+    others: 159 scored, model 45% (0.24 over at r 0.8), baseline 41% (0.23)
+
+== wahis
+wahis days: 500 projects; typical error (share over at r 0.8, nominal 0.20)
+  forward, all: 263 scored, model 56% (0.41 over at r 0.8), baseline 81% (0.56)
+  others, all: 483 scored, model 33% (0.17 over at r 0.8), baseline 25% (0.20)
+  third 1, folds 2017 H2 to 2021 H1, the baseline's past 187 to 1392 projects whole
+    forward: 37 scored, model 174% (0.59 over at r 0.8), baseline 327% (0.68)
+    others: 152 scored, model 38% (0.20 over at r 0.8), baseline 25% (0.21)
+  third 2, folds 2021 H1 to 2023 H1, the baseline's past 1392 to 6548 projects whole
+    forward: 77 scored, model 170% (0.60 over at r 0.8), baseline 204% (0.71)
+    others: 166 scored, model 26% (0.17 over at r 0.8), baseline 23% (0.20)
+  third 3, folds 2023 H1 to 2024 H2, the baseline's past 6548 to 8877 projects whole
+    forward: 149 scored, model 46% (0.26 over at r 0.8), baseline 63% (0.45)
+    others: 165 scored, model 36% (0.15 over at r 0.8), baseline 30% (0.20)
+
+== bpic2012
+bpic2012 turnaround: 500 projects; typical error (share over at r 0.8, nominal 0.20)
+  forward, all: 500 scored, model 67% (0.30 over at r 0.8), baseline 60% (0.27)
+  others, all: 500 scored, model 58% (0.24 over at r 0.8), baseline 55% (0.19)
+  third 1, folds 2011 M11 to 2011 M12, the baseline's past 1185 to 3274 projects whole
+    forward: 166 scored, model 85% (0.35 over at r 0.8), baseline 82% (0.33)
+    others: 166 scored, model 77% (0.23 over at r 0.8), baseline 62% (0.16)
+  third 2, folds 2011 M12 to 2012 M1, the baseline's past 3274 to 4913 projects whole
+    forward: 167 scored, model 74% (0.30 over at r 0.8), baseline 70% (0.32)
+    others: 167 scored, model 62% (0.28 over at r 0.8), baseline 66% (0.26)
+  third 3, folds 2012 M1 to 2012 M2, the baseline's past 4913 to 6744 projects whole
+    forward: 167 scored, model 47% (0.25 over at r 0.8), baseline 47% (0.17)
+    others: 167 scored, model 51% (0.21 over at r 0.8), baseline 44% (0.16)
+
+== msha
+msha days: 500 projects; typical error (share over at r 0.8, nominal 0.20)
+  forward, all: 500 scored, model 16% (0.21 over at r 0.8), baseline 15% (0.30)
+  others, all: 500 scored, model 17% (0.15 over at r 0.8), baseline 15% (0.19)
+  third 1, folds 2017 M2 to 2017 M4, the baseline's past 1211 to 10047 projects whole
+    forward: 166 scored, model 19% (0.29 over at r 0.8), baseline 18% (0.44)
+    others: 166 scored, model 18% (0.17 over at r 0.8), baseline 14% (0.19)
+  third 2, folds 2017 M4 to 2018 M2, the baseline's past 10047 to 18649 projects whole
+    forward: 167 scored, model 15% (0.22 over at r 0.8), baseline 14% (0.26)
+    others: 167 scored, model 14% (0.16 over at r 0.8), baseline 14% (0.20)
+  third 3, folds 2018 M2 to 2018 M4, the baseline's past 18649 to 28329 projects whole
+    forward: 167 scored, model 18% (0.14 over at r 0.8), baseline 15% (0.19)
+    others: 167 scored, model 17% (0.13 over at r 0.8), baseline 17% (0.19)
+
+== moodle
+moodle turnaround: 500 projects; typical error (share over at r 0.8, nominal 0.20)
+  forward, all: 500 scored, model 60% (0.24 over at r 0.8), baseline 62% (0.27)
+  others, all: 500 scored, model 63% (0.20 over at r 0.8), baseline 59% (0.22)
+  third 1, folds 2011 H2 to 2013 H2, the baseline's past 595 to 5383 projects whole
+    forward: 166 scored, model 48% (0.25 over at r 0.8), baseline 62% (0.28)
+    others: 166 scored, model 52% (0.20 over at r 0.8), baseline 56% (0.16)
+  third 2, folds 2013 H2 to 2016 H1, the baseline's past 5383 to 9848 projects whole
+    forward: 167 scored, model 61% (0.20 over at r 0.8), baseline 58% (0.25)
+    others: 167 scored, model 63% (0.16 over at r 0.8), baseline 58% (0.21)
+  third 3, folds 2016 H1 to 2018 H2, the baseline's past 9848 to 13672 projects whole
+    forward: 167 scored, model 67% (0.26 over at r 0.8), baseline 69% (0.28)
+    others: 167 scored, model 67% (0.23 over at r 0.8), baseline 69% (0.28)
+
+== hot
+hot work: 500 projects; typical error (share over at r 0.8, nominal 0.20)
+  forward, all: 50 scored, model 147% (0.58 over at r 0.8), baseline 1034% (0.78)
+  others, all: 500 scored, model 68% (0.19 over at r 0.8), baseline 67% (0.20)
+  third 1, folds 2019-12-18 to 2020-11-11, the baseline's past 208 to 441 projects whole
+    forward: 34 scored, model 293% (0.74 over at r 0.8), baseline 1873% (1.00)
+    others: 166 scored, model 67% (0.27 over at r 0.8), baseline 66% (0.27)
+  third 2, folds 2020-11-11 to 2020-11-11, the baseline's past 441 to 441 projects whole
+    forward: 0 scored, model - (- over at r 0.8), baseline - (-)
+    others: 167 scored, model 75% (0.16 over at r 0.8), baseline 76% (0.15)
+  third 3, folds 2020-11-11 to 2023-12-27, the baseline's past 441 to 2431 projects whole
+    forward: 16 scored, model 65% (0.25 over at r 0.8), baseline 60% (0.31)
+    others: 167 scored, model 57% (0.16 over at r 0.8), baseline 58% (0.18)
+
+== lade
+lade minutes: 500 projects; typical error (share over at r 0.8, nominal 0.20)
+  forward, all: 416 scored, model 31% (0.19 over at r 0.8), baseline 31% (0.19)
+  others, all: 500 scored, model 31% (0.20 over at r 0.8), baseline 31% (0.19)
+  third 1, folds 2022 M5 to 2022 M6, the baseline's past 0 to 5007 projects whole
+    forward: 82 scored, model 33% (0.18 over at r 0.8), baseline 33% (0.18)
+    others: 166 scored, model 33% (0.20 over at r 0.8), baseline 33% (0.19)
+  third 2, folds 2022 M6 to 2022 M8, the baseline's past 5007 to 16372 projects whole
+    forward: 167 scored, model 33% (0.18 over at r 0.8), baseline 32% (0.18)
+    others: 167 scored, model 32% (0.20 over at r 0.8), baseline 33% (0.20)
+  third 3, folds 2022 M8 to 2022 M10, the baseline's past 16372 to 26272 projects whole
+    forward: 167 scored, model 28% (0.20 over at r 0.8), baseline 27% (0.20)
+    others: 167 scored, model 29% (0.20 over at r 0.8), baseline 29% (0.20)
+
+== pharma
+pharma hours: 500 projects; typical error (share over at r 0.8, nominal 0.20)
+  forward, all: 468 scored, model 5% (0.22 over at r 0.8), baseline 5% (0.22)
+  others, all: 496 scored, model 4% (0.19 over at r 0.8), baseline 4% (0.21)
+  third 1, folds 2019 M1 to 2019 M3, the baseline's past 87 to 344 projects whole
+    forward: 134 scored, model 4% (0.25 over at r 0.8), baseline 4% (0.25)
+    others: 162 scored, model 4% (0.19 over at r 0.8), baseline 4% (0.22)
+  third 2, folds 2019 M3 to 2020 M2, the baseline's past 344 to 587 projects whole
+    forward: 167 scored, model 4% (0.20 over at r 0.8), baseline 5% (0.20)
+    others: 167 scored, model 3% (0.19 over at r 0.8), baseline 3% (0.19)
+  third 3, folds 2020 M2 to 2021 M2, the baseline's past 587 to 925 projects whole
+    forward: 167 scored, model 6% (0.20 over at r 0.8), baseline 6% (0.22)
+    others: 167 scored, model 6% (0.20 over at r 0.8), baseline 6% (0.22)
+

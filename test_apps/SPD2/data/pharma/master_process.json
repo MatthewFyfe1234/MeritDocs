@@ -1,0 +1,50 @@
+{
+  "jobs": [
+    {
+      "id": "TP",
+      "name": "Tablet press"
+    }
+  ],
+  "steps": [
+    {
+      "id": "start-up",
+      "name": "Start-up",
+      "job": "TP"
+    },
+    {
+      "id": "production",
+      "name": "Production",
+      "job": "TP"
+    }
+  ],
+  "arcs": [
+    {
+      "product": "Batch materials",
+      "src": null,
+      "tgt": "start-up",
+      "basis": "data"
+    },
+    {
+      "product": "Press set up",
+      "src": "start-up",
+      "tgt": "production",
+      "basis": "data"
+    },
+    {
+      "product": "Tablets",
+      "src": "production",
+      "tgt": null,
+      "basis": "data"
+    }
+  ],
+  "metrics": [
+    {
+      "name": "hours",
+      "kind": "numerical"
+    },
+    {
+      "name": "waste",
+      "kind": "numerical"
+    }
+  ]
+}

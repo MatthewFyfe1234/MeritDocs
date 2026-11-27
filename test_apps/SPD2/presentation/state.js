@@ -22,8 +22,10 @@ export const state = {
   pane: "now",          // the dialog's tab shown
 };
 
-// Each job's token on the board, kept while its project is in progress
+// Each job's token on the board, its holder's, kept while its project is in progress
 export const tokenOf = {};
+// In a replay, the tokens of the others recorded on each job's steps, {job: {agent: token}}
+export const crewOf = {};
 
 // A run's steps take each of these in turn, for the whole project's time, as Play fast-forwards
 export const PLAY_MS = [12000, 6000, 3000];

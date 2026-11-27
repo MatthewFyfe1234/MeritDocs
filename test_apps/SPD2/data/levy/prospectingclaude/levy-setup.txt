@@ -1,0 +1,12 @@
+Report hours by type, all steps: {'B': 172, 'D': 11327, 'S': 2424}
+Per step: orders with setup; setup and production hours, median; each fitted on quantity (slope per 100 parts, R2)
+  machining (184 orders, 169 with setup): S median 8.9 h, 1.06 h per 100, R2 0.02; D median 11.0 h, 21.81 h per 100, R2 0.41;
+  machining-qc (187 orders, 18 with setup): S median 1.6 h, -0.94 h per 100, R2 0.01; D median 2.5 h, 1.23 h per 100, R2 0.08;
+  laser (167 orders, 0 with setup): S too few; D median 1.1 h, 0.75 h per 100, R2 0.46;
+  flat-grinding (59 orders, 0 with setup): S too few; D median 1.9 h, 1.97 h per 100, R2 0.26;
+  heat (7 orders, 0 with setup): S too few; D median 0.1 h, -0.45 h per 100, R2 0.20;
+  lapping (132 orders, 1 with setup): S too few; D median 2.7 h, 2.53 h per 100, R2 0.23;
+  round-grinding (117 orders, 100 with setup): S median 2.6 h, 0.33 h per 100, R2 0.02; D median 10.1 h, 13.26 h per 100, R2 0.33;
+  fix (7 orders, 2 with setup): S too few; D median 4.0 h, 2.76 h per 100, R2 0.08;
+  final-qc (177 orders, 3 with setup): S too few; D median 3.8 h, 2.20 h per 100, R2 0.10;
+  packing (175 orders, 0 with setup): S too few; D median 1.0 h, 0.35 h per 100, R2 0.13;

@@ -1,0 +1,11 @@
+mimic-iv duration: 1500 projects tested, saved in evaluation-duration.json
+  whole project: model 38%, baseline 36%
+  over at r 0.5 (nominal 0.50): model 0.50, baseline 0.52
+  over at r 0.8 (nominal 0.20): model 0.20, baseline 0.20
+  over at r 0.9 (nominal 0.10): model 0.10, baseline 0.10
+  step ed (n 1071): model 34%, plain 34%, over at r 0.5 / 0.8 0.47 / 0.20
+  step icu (n 839): model 52%, plain 54%, over at r 0.5 / 0.8 0.50 / 0.21
+  step operate (n 317): model 30%, plain 32%, over at r 0.5 / 0.8 0.52 / 0.18
+  step pre-op (n 317): model 50%, plain 92%, over at r 0.5 / 0.8 0.53 / 0.17
+  step ventilate (n 292): model 50%, plain 44%, over at r 0.5 / 0.8 0.48 / 0.18
+  step ward (n 1411): model 45%, plain 45%, over at r 0.5 / 0.8 0.51 / 0.21

@@ -1,0 +1,18 @@
+lade, minutes: 1 steps with 150+ records above zero; log errors leave-one-out, up to 400 projects a step; Silverman's test, multimodal where the bootstrap share < 0.05; whole units spread within the unit
+
+pickup (400 tested)
+  nothing: 400; multimodal (bootstrap share 0.01, critical bandwidth 0.40, spread sd 1.14)
+    the smaller mode, above +2.31: 23 records (6%), median actual 1.52e+03 against 107
+  descriptors: 400; unimodal (bootstrap share 0.23, critical bandwidth 0.23, spread sd 0.69)
+  descriptors and hour: 400; unimodal (bootstrap share 0.65, critical bandwidth 0.14, spread sd 0.69)
+  descriptors and courier: 400; unimodal (bootstrap share 0.42, critical bandwidth 0.18, spread sd 0.67)
+  descriptors and placebo: 400; unimodal (bootstrap share 0.38, critical bandwidth 0.19, spread sd 0.70)
+  without the descriptors, the sides of the antimode (+2.31) by its value: Cramer's V 0.51 (shuffles as high 0.00); with it unimodal
+
+Steps multimodal, by setting
+  nothing: 1 of 1
+  descriptors: 0 of 1
+  descriptors and hour: 0 of 1
+  descriptors and courier: 0 of 1
+  descriptors and placebo: 0 of 1
+  a multimodal spread's sides told apart by the descriptors: 1 of 1

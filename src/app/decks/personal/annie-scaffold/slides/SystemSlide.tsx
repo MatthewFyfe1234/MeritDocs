@@ -2,7 +2,7 @@ import { Fragment } from 'react';
 import { SlideLayout } from '@/components/slides/SlideLayout';
 import { infectionsIn, systemOf } from '../data';
 import type { Infection, SystemId } from '../data';
-import { AbxTag, AttemptedBox, BurdenPill, CommentsBox, ConsensusTag, EditFooter, StagePill, StatusPill } from '../components';
+import { AbxTag, AttemptedBox, BurdenPill, CommentsBox, ConsensusTag, EditFooter, REVIEW, ReviewFlag, StagePill, StatusPill } from '../components';
 
 // Infection | Status · Stage | Treatment options | Burden | Key risk | Attempted?
 // Each option is its own grid row so its Attempted checkbox lines up with it.
@@ -18,6 +18,11 @@ function Row({ inf }: { inf: Infection }) {
         <span className="text-[10.5px] font-semibold leading-tight" style={{ color: 'var(--slide-primary)' }}>{inf.name}</span>
         {inf.flag && (
           <span className="text-[8px] font-bold leading-tight" style={{ color: 'var(--slide-accent)' }}>★ {inf.flag}</span>
+        )}
+        {inf.review && (
+          <span className="inline-flex items-center gap-1 text-[8px] font-bold leading-tight" style={{ color: REVIEW[inf.review.kind] }}>
+            <ReviewFlag inf={inf} size={9} />{inf.review.note}
+          </span>
         )}
         {straddle && (
           <span className="text-[8px] italic leading-tight" style={{ color: 'var(--slide-text-muted)' }}>also in {straddle}</span>

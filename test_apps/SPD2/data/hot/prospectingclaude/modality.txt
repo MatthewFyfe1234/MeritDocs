@@ -1,0 +1,22 @@
+hot, work: 2 steps with 150+ records above zero; log errors leave-one-out, up to 400 projects a step; Silverman's test, multimodal where the bootstrap share < 0.05
+
+map (400 tested)
+  nothing: 400; unimodal (bootstrap share 0.09, critical bandwidth 0.65, spread sd 1.79)
+  descriptors: 400; unimodal (bootstrap share 0.90, critical bandwidth 0.25, spread sd 1.56)
+  descriptors and hour: 399; unimodal (bootstrap share 0.94, critical bandwidth 0.26, spread sd 1.60)
+  descriptors and mapper: 395; unimodal (bootstrap share 0.90, critical bandwidth 0.21, spread sd 1.51)
+  descriptors and placebo: 394; unimodal (bootstrap share 0.53, critical bandwidth 0.36, spread sd 1.77)
+
+validate (400 tested)
+  nothing: 400; unimodal (bootstrap share 0.40, critical bandwidth 0.43, spread sd 1.59)
+  descriptors: 399; unimodal (bootstrap share 0.30, critical bandwidth 0.47, spread sd 1.52)
+  descriptors and hour: 380; unimodal (bootstrap share 0.11, critical bandwidth 0.40, spread sd 1.53)
+  descriptors and mapper: 398; unimodal (bootstrap share 0.59, critical bandwidth 0.20, spread sd 1.16)
+  descriptors and placebo: 393; unimodal (bootstrap share 0.58, critical bandwidth 0.30, spread sd 1.55)
+
+Steps multimodal, by setting
+  nothing: 0 of 2
+  descriptors: 0 of 2
+  descriptors and hour: 0 of 2
+  descriptors and mapper: 0 of 2
+  descriptors and placebo: 0 of 2

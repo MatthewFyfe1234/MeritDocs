@@ -1,0 +1,64 @@
+== dslib-it
+dslib-it duration: 14 projects from descriptors-on-duration.json; forecast by the model 12, the matched baseline 0, the regression 14
+  on the 12 the model and the regression forecast: model 34% (0.17) | regression 45% (0.17); the model's median closer in 6, the regression's in 6, sign test p 1
+
+== dslib-construction
+dslib-construction duration: 16 projects from descriptors-on-duration.json; forecast by the model 16, the matched baseline 11, the regression 16
+  on the 11 all three forecast: model 6% (0.09) | matched 11% (0.32) | regression 6% (0.09)
+  on the 16 the model and the regression forecast: model 9% (0.12) | regression 7% (0.12); the model's median closer in 9, the regression's in 7, sign test p 0.804
+
+== levy
+levy hours: 155 projects from descriptors-on-hours.json; forecast by the model 150, the matched baseline 125, the regression 155
+  on the 125 all three forecast: model 33% (0.21) | matched 41% (0.31) | regression 35% (0.16)
+  on the 150 the model and the regression forecast: model 35% (0.23) | regression 42% (0.17); the model's median closer in 71, the regression's in 79, sign test p 0.568
+
+== pharma
+pharma hours: 500 projects from descriptors-on-hours.json; forecast by the model 468, the matched baseline 468, the regression 500
+  on the 468 all three forecast: model 5% (0.22) | matched 5% (0.22) | regression 8% (0.19)
+  on the 468 the model and the regression forecast: model 5% (0.22) | regression 8% (0.19); the model's median closer in 298, the regression's in 170, sign test p 3.49e-09
+
+== hot
+hot work: 500 projects from descriptors-on-work.json; forecast by the model 50, the matched baseline 50, the regression 500
+  on the 50 all three forecast: model 145% (0.58) | matched 879% (0.78) | regression 928% (0.82)
+  on the 50 the model and the regression forecast: model 145% (0.58) | regression 928% (0.82); the model's median closer in 41, the regression's in 9, sign test p 5.61e-06
+
+== moodle
+moodle turnaround: 500 projects from descriptors-on-turnaround.json; forecast by the model 500, the matched baseline 500, the regression 500
+  on the 500 all three forecast: model 60% (0.24) | matched 62% (0.27) | regression 62% (0.27)
+  on the 500 the model and the regression forecast: model 60% (0.24) | regression 62% (0.27); the model's median closer in 284, the regression's in 216, sign test p 0.0027
+
+== bpic2012
+bpic2012 turnaround: 500 projects from descriptors-on-turnaround.json; forecast by the model 500, the matched baseline 500, the regression 500
+  on the 500 all three forecast: model 67% (0.30) | matched 60% (0.27) | regression 64% (0.24)
+  on the 500 the model and the regression forecast: model 67% (0.30) | regression 64% (0.24); the model's median closer in 212, the regression's in 288, sign test p 0.00078
+
+== scales
+scales duration: 500 projects from descriptors-on-duration.json; forecast by the model 451, the matched baseline 379, the regression 500
+  on the 379 all three forecast: model 57% (0.40) | matched 53% (0.42) | regression 51% (0.34)
+  on the 451 the model and the regression forecast: model 56% (0.43) | regression 52% (0.35); the model's median closer in 205, the regression's in 246, sign test p 0.0595
+
+== sf-buildings
+sf-buildings days: 500 projects from descriptors-on-days.json; forecast by the model 485, the matched baseline 461, the regression 500
+  on the 461 all three forecast: model 98% (0.53) | matched 107% (0.58) | regression 114% (0.51)
+  on the 485 the model and the regression forecast: model 102% (0.55) | regression 109% (0.51); the model's median closer in 318, the regression's in 167, sign test p 6.59e-12
+
+== msha
+msha days: 500 projects from descriptors-on-days.json; forecast by the model 500, the matched baseline 500, the regression 500
+  on the 500 all three forecast: model 16% (0.21) | matched 15% (0.30) | regression 21% (0.23)
+  on the 500 the model and the regression forecast: model 16% (0.21) | regression 21% (0.23); the model's median closer in 276, the regression's in 224, sign test p 0.0225
+
+== wahis
+wahis days: 500 projects from descriptors-on-days.json; forecast by the model 342, the matched baseline 263, the regression 500
+  on the 263 all three forecast: model 56% (0.41) | matched 81% (0.56) | regression 46% (0.30)
+  on the 342 the model and the regression forecast: model 59% (0.42) | regression 50% (0.31); the model's median closer in 174, the regression's in 168, sign test p 0.787
+
+== lade
+lade minutes: 500 projects from descriptors-on-minutes.json; forecast by the model 416, the matched baseline 416, the regression 416
+  on the 416 all three forecast: model 31% (0.19) | matched 31% (0.19) | regression 39% (0.13)
+  on the 416 the model and the regression forecast: model 31% (0.19) | regression 39% (0.13); the model's median closer in 269, the regression's in 147, sign test p 2.31e-09
+
+== mimic-iv
+mimic-iv duration: 500 projects from descriptors-on-duration.json; forecast by the model 500, the matched baseline 500, the regression 500
+  on the 500 all three forecast: model 36% (0.18) | matched 37% (0.19) | regression 37% (0.20)
+  on the 500 the model and the regression forecast: model 36% (0.18) | regression 37% (0.20); the model's median closer in 237, the regression's in 263, sign test p 0.264
+

@@ -1,0 +1,680 @@
+=== simulation.evaluation dslib-it duration
+[----------] dslib-it duration: 0 of 14 projects, 0 min
+[#---------] dslib-it duration: 2 of 14 projects, 0 min, about 0 min to go
+[##--------] dslib-it duration: 3 of 14 projects, 0 min, about 0 min to go
+[###-------] dslib-it duration: 5 of 14 projects, 0 min, about 0 min to go
+[####------] dslib-it duration: 6 of 14 projects, 0 min, about 0 min to go
+[#####-----] dslib-it duration: 7 of 14 projects, 0 min, about 0 min to go
+[######----] dslib-it duration: 9 of 14 projects, 0 min, about 0 min to go
+[#######---] dslib-it duration: 10 of 14 projects, 0 min, about 0 min to go
+[########--] dslib-it duration: 12 of 14 projects, 0 min, about 0 min to go
+[#########-] dslib-it duration: 13 of 14 projects, 0 min, about 0 min to go
+[##########] dslib-it duration: 14 of 14 projects, 0 min, about 0 min to go
+dslib-it duration: 14 projects tested, saved in evaluation-duration.json
+  whole project: model 36%, baseline -
+  over at r 0.5 (nominal 0.50): model 0.25, baseline -
+  over at r 0.8 (nominal 0.20): model 0.17, baseline -
+  over at r 0.9 (nominal 0.10): model 0.17, baseline -
+  step analysis-conceptual-design (n 6): model 80%, plain 90%, over at r 0.5 / 0.8 0.40 / 0.00
+  step bug-fixing (n 8): model 38%, plain 93%, over at r 0.5 / 0.8 0.50 / 0.17
+  step business-analysis (n 8): model 7%, plain 420%, over at r 0.5 / 0.8 0.43 / 0.14
+  step coding (n 13): model 86%, plain 78%, over at r 0.5 / 0.8 0.36 / 0.27
+  step deploy-to-production (n 3): model 33%, plain 33%, over at r 0.5 / 0.8 0.33 / 0.33
+  step design-integration-mapping (n 2): model 0%, plain 0%, over at r 0.5 / 0.8 0.00 / 0.00
+  step design-isp-design (n 1): model -, plain -, over at r 0.5 / 0.8 - / -
+  step project-management (n 14): model 53%, plain 39%, over at r 0.5 / 0.8 0.33 / 0.17
+  step requirements (n 4): model 125%, plain 125%, over at r 0.5 / 0.8 0.50 / 0.25
+  step technical-assembly-test (n 4): model 1400%, plain 1400%, over at r 0.5 / 0.8 0.67 / 0.33
+  step technical-design (n 11): model 37%, plain 90%, over at r 0.5 / 0.8 0.50 / 0.40
+  step test-coordination (n 7): model 54%, plain 75%, over at r 0.5 / 0.8 0.20 / 0.20
+  step test-execution (n 10): model 72%, plain 56%, over at r 0.5 / 0.8 0.50 / 0.38
+  step test-ict-regression-testing (n 1): model -, plain -, over at r 0.5 / 0.8 - / -
+  step test-preparation (n 8): model 91%, plain 84%, over at r 0.5 / 0.8 0.17 / 0.17
+  step uat-support (n 3): model 800%, plain 89%, over at r 0.5 / 0.8 0.50 / 0.50
+  step user-interface-design (n 3): model 944%, plain 90%, over at r 0.5 / 0.8 0.50 / 0.50
+  step validation-and-support (n 7): model 26%, plain 44%, over at r 0.5 / 0.8 0.40 / 0.20
+=== simulation.converging dslib-it duration
+[----------] dslib-it duration: 0 of 14 projects, 0 min
+[#---------] dslib-it duration: 2 of 14 projects, 0 min, about 0 min to go
+[##--------] dslib-it duration: 3 of 14 projects, 0 min, about 0 min to go
+[###-------] dslib-it duration: 5 of 14 projects, 0 min, about 0 min to go
+[####------] dslib-it duration: 6 of 14 projects, 0 min, about 0 min to go
+[#####-----] dslib-it duration: 7 of 14 projects, 0 min, about 0 min to go
+[######----] dslib-it duration: 9 of 14 projects, 0 min, about 0 min to go
+[#######---] dslib-it duration: 10 of 14 projects, 0 min, about 0 min to go
+[########--] dslib-it duration: 12 of 14 projects, 0 min, about 0 min to go
+[#########-] dslib-it duration: 13 of 14 projects, 0 min, about 0 min to go
+[##########] dslib-it duration: 14 of 14 projects, 0 min, about 0 min to go
+dslib-it duration: 46 converging steps (two or more predecessors), when each was ready
+against its forecast; share later than the forecast at r 0.5 / 0.8 / 0.9 (nominal 0.50 / 0.20 / 0.10)
+and typical error at r 0.5; the medians give one forecast, scored at each r alike
+  all (n 46): model over 0.26 / 0.26 / 0.24, error 52% | medians over 0.35, error 43%
+  2 predecessors (n 29): model over 0.17 / 0.17 / 0.14, error 39% | medians over 0.24, error 29%
+=== simulation.prospecting dslib-teams
+dslib-it duration: 113 steps of a project with agents; by kind {'alone': 60, 'handover': 33, 'together': 20}
+
+  coding: 13, with 2+ agents 11
+    handover: 1: - | 2: - | 3: - | 4+: -
+    together: 1: - | 2: - | 3: - | 4+: -
+
+The team as known in advance: each step's effort, leave-one-out, as the median effort per agent at the step times the team, against the plain median effort at the step (typical error)
+  analysis-conceptual-design (n 6, teams [1, 1, 1, 2, 3, 5]): plain 85%, by team 79%
+  bug-fixing (n 8, teams [1, 1, 2, 2, 2, 2, 3, 4]): plain 77%, by team 102%
+  business-analysis (n 8, teams [1, 1, 1, 1, 1, 2, 2, 3]): plain 259%, by team 138%
+  coding (n 13, teams [1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5]): plain 77%, by team 69%
+  project-management (n 14, teams [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2]): plain 39%, by team 57%
+  technical-design (n 11, teams [1, 1, 1, 2, 2, 2, 3, 4, 4, 4, 5]): plain 98%, by team 58%
+  test-coordination (n 7, teams [1, 1, 1, 1, 1, 1, 2]): plain 71%, by team 65%
+  test-execution (n 10, teams [1, 1, 1, 1, 1, 2, 2, 4, 4, 5]): plain 47%, by team 57%
+  test-preparation (n 8, teams [1, 1, 1, 1, 1, 1, 1, 2]): plain 84%, by team 63%
+  validation-and-support (n 7, teams [2, 2, 2, 2, 3, 5, 7]): plain 46%, by team 91%
+=== simulation.prospecting dslib-periods
+DSLIB IT, final cost forecast at each tracking period: typical error as a share of the final cost; model closer than EAC (PF=CPI) / that closer; over at r 0.8
+
+all projects
+  period 1 (12 projects): model 30.3% | PF=1 31.1% | CPI 12.1% | SCI(t) 108.5% | 0.8 CPI + 0.2 SPI(t) 19.6%; 5 / 7; over 0.17
+  period 2 (11 projects): model 16.0% | PF=1 13.2% | CPI 16.7% | SCI(t) 27.4% | 0.8 CPI + 0.2 SPI(t) 13.0%; 5 / 6; over 0.27
+  period 3 (6 projects): model 12.8% | PF=1 8.0% | CPI 12.8% | SCI(t) 14.0% | 0.8 CPI + 0.2 SPI(t) 10.0%; 2 / 4; over 0.67
+  period 4 (2 projects): model 19.3% | PF=1 1.6% | CPI 7.3% | SCI(t) 7.8% | 0.8 CPI + 0.2 SPI(t) 6.5%; 0 / 2; over 1.00
+  period 5 (2 projects): model 6.2% | PF=1 2.6% | CPI 1.6% | SCI(t) 2.6% | 0.8 CPI + 0.2 SPI(t) 2.0%; 1 / 1; over 0.50
+
+actuals not copying the plan
+  period 1 (12 projects): model 30.3% | PF=1 31.1% | CPI 12.1% | SCI(t) 108.5% | 0.8 CPI + 0.2 SPI(t) 19.6%; 5 / 7; over 0.17
+  period 2 (11 projects): model 16.0% | PF=1 13.2% | CPI 16.7% | SCI(t) 27.4% | 0.8 CPI + 0.2 SPI(t) 13.0%; 5 / 6; over 0.27
+  period 3 (6 projects): model 12.8% | PF=1 8.0% | CPI 12.8% | SCI(t) 14.0% | 0.8 CPI + 0.2 SPI(t) 10.0%; 2 / 4; over 0.67
+  period 4 (2 projects): model 19.3% | PF=1 1.6% | CPI 7.3% | SCI(t) 7.8% | 0.8 CPI + 0.2 SPI(t) 6.5%; 0 / 2; over 1.00
+  period 5 (2 projects): model 6.2% | PF=1 2.6% | CPI 1.6% | SCI(t) 2.6% | 0.8 CPI + 0.2 SPI(t) 2.0%; 1 / 1; over 0.50
+=== simulation.reissue dslib-it
+[----------] dslib-it re-issue: 0 of 14 projects, 0 min
+[#---------] dslib-it re-issue: 2 of 14 projects, 0 min, about 0 min to go
+[##--------] dslib-it re-issue: 3 of 14 projects, 0 min, about 0 min to go
+[###-------] dslib-it re-issue: 5 of 14 projects, 0 min, about 0 min to go
+[####------] dslib-it re-issue: 6 of 14 projects, 0 min, about 0 min to go
+[#####-----] dslib-it re-issue: 7 of 14 projects, 0 min, about 0 min to go
+[######----] dslib-it re-issue: 9 of 14 projects, 0 min, about 0 min to go
+[#######---] dslib-it re-issue: 10 of 14 projects, 0 min, about 0 min to go
+[########--] dslib-it re-issue: 12 of 14 projects, 0 min, about 0 min to go
+[#########-] dslib-it re-issue: 13 of 14 projects, 0 min, about 0 min to go
+[##########] dslib-it re-issue: 14 of 14 projects, 0 min, about 0 min to go
+dslib-it cost: 68 jobs begun; the selection grown after the job began changed its steps in 30 (44%)
+  where it changed (22 forecast): the original contract 89%, over at r 0.8 0.50; re-issued 68%, over at r 0.8 0.23; re-issued closer in 10 of 22
+    job DV (7): over at r 0.8, original 0.43, re-issued 0.43
+    job TS (6): over at r 0.8, original 0.83, re-issued 0.17
+    job PM (5): over at r 0.8, original 0.40, re-issued 0.20
+    job BA (3): over at r 0.8, original 0.33, re-issued 0.00
+    job DS (1): over at r 0.8, original 0.00, re-issued 0.00
+=== simulation.master_sensitivity dslib-it
+[----------] dslib-it duration: 0 of 14 projects, 0 min
+[#---------] dslib-it duration: 2 of 14 projects, 0 min, about 0 min to go
+[##--------] dslib-it duration: 3 of 14 projects, 0 min, about 0 min to go
+[###-------] dslib-it duration: 5 of 14 projects, 0 min, about 0 min to go
+[####------] dslib-it duration: 6 of 14 projects, 0 min, about 0 min to go
+[#####-----] dslib-it duration: 7 of 14 projects, 0 min, about 0 min to go
+[######----] dslib-it duration: 9 of 14 projects, 0 min, about 0 min to go
+[#######---] dslib-it duration: 10 of 14 projects, 0 min, about 0 min to go
+[########--] dslib-it duration: 12 of 14 projects, 0 min, about 0 min to go
+[#########-] dslib-it duration: 13 of 14 projects, 0 min, about 0 min to go
+[##########] dslib-it duration: 14 of 14 projects, 0 min, about 0 min to go
+dslib-it duration, at most 300 projects
+  as built: 36%, over at r 0.8 0.17 (12 forecast)
+[----------] dslib-it duration: 0 of 14 projects, 0 min
+[#---------] dslib-it duration: 2 of 14 projects, 0 min, about 0 min to go
+[##--------] dslib-it duration: 3 of 14 projects, 0 min, about 0 min to go
+[###-------] dslib-it duration: 5 of 14 projects, 0 min, about 0 min to go
+[####------] dslib-it duration: 6 of 14 projects, 0 min, about 0 min to go
+[#####-----] dslib-it duration: 7 of 14 projects, 0 min, about 0 min to go
+[######----] dslib-it duration: 9 of 14 projects, 0 min, about 0 min to go
+[#######---] dslib-it duration: 10 of 14 projects, 0 min, about 0 min to go
+[########--] dslib-it duration: 12 of 14 projects, 0 min, about 0 min to go
+[#########-] dslib-it duration: 13 of 14 projects, 0 min, about 0 min to go
+[##########] dslib-it duration: 14 of 14 projects, 0 min, about 0 min to go
+[----------] dslib-it duration: 0 of 14 projects, 0 min
+[#---------] dslib-it duration: 2 of 14 projects, 0 min, about 0 min to go
+[##--------] dslib-it duration: 3 of 14 projects, 0 min, about 0 min to go
+[###-------] dslib-it duration: 5 of 14 projects, 0 min, about 0 min to go
+[####------] dslib-it duration: 6 of 14 projects, 0 min, about 0 min to go
+[#####-----] dslib-it duration: 7 of 14 projects, 0 min, about 0 min to go
+[######----] dslib-it duration: 9 of 14 projects, 0 min, about 0 min to go
+[#######---] dslib-it duration: 10 of 14 projects, 0 min, about 0 min to go
+[########--] dslib-it duration: 12 of 14 projects, 0 min, about 0 min to go
+[#########-] dslib-it duration: 13 of 14 projects, 0 min, about 0 min to go
+[##########] dslib-it duration: 14 of 14 projects, 0 min, about 0 min to go
+[----------] dslib-it duration: 0 of 14 projects, 0 min
+[#---------] dslib-it duration: 2 of 14 projects, 0 min, about 0 min to go
+[##--------] dslib-it duration: 3 of 14 projects, 0 min, about 0 min to go
+[###-------] dslib-it duration: 5 of 14 projects, 0 min, about 0 min to go
+[####------] dslib-it duration: 6 of 14 projects, 0 min, about 0 min to go
+[#####-----] dslib-it duration: 7 of 14 projects, 0 min, about 0 min to go
+[######----] dslib-it duration: 9 of 14 projects, 0 min, about 0 min to go
+[#######---] dslib-it duration: 10 of 14 projects, 0 min, about 0 min to go
+[########--] dslib-it duration: 12 of 14 projects, 0 min, about 0 min to go
+[#########-] dslib-it duration: 13 of 14 projects, 0 min, about 0 min to go
+[##########] dslib-it duration: 14 of 14 projects, 0 min, about 0 min to go
+  links, 19 of 39 reasoned arcs between steps dropped (3 draws): 40%-42%, over at r 0.8 0.17 (12 forecast)
+[----------] dslib-it duration: 0 of 14 projects, 0 min
+[#---------] dslib-it duration: 2 of 14 projects, 0 min, about 0 min to go
+[##--------] dslib-it duration: 3 of 14 projects, 0 min, about 0 min to go
+[###-------] dslib-it duration: 5 of 14 projects, 0 min, about 0 min to go
+[####------] dslib-it duration: 6 of 14 projects, 0 min, about 0 min to go
+[#####-----] dslib-it duration: 7 of 14 projects, 0 min, about 0 min to go
+[######----] dslib-it duration: 9 of 14 projects, 0 min, about 0 min to go
+[#######---] dslib-it duration: 10 of 14 projects, 0 min, about 0 min to go
+[########--] dslib-it duration: 12 of 14 projects, 0 min, about 0 min to go
+[#########-] dslib-it duration: 13 of 14 projects, 0 min, about 0 min to go
+[##########] dslib-it duration: 14 of 14 projects, 0 min, about 0 min to go
+  grain, each job one step (1 arcs against the jobs' order dropped): 49%, over at r 0.8 0.20 (5 forecast)
+[----------] dslib-it duration: 0 of 14 projects, 0 min
+[#---------] dslib-it duration: 2 of 14 projects, 0 min, about 0 min to go
+[##--------] dslib-it duration: 3 of 14 projects, 0 min, about 0 min to go
+[###-------] dslib-it duration: 5 of 14 projects, 0 min, about 0 min to go
+[####------] dslib-it duration: 6 of 14 projects, 0 min, about 0 min to go
+[#####-----] dslib-it duration: 7 of 14 projects, 0 min, about 0 min to go
+[######----] dslib-it duration: 9 of 14 projects, 0 min, about 0 min to go
+[#######---] dslib-it duration: 10 of 14 projects, 0 min, about 0 min to go
+[########--] dslib-it duration: 12 of 14 projects, 0 min, about 0 min to go
+[#########-] dslib-it duration: 13 of 14 projects, 0 min, about 0 min to go
+[##########] dslib-it duration: 14 of 14 projects, 0 min, about 0 min to go
+[----------] dslib-it duration: 0 of 14 projects, 0 min
+[#---------] dslib-it duration: 2 of 14 projects, 0 min, about 0 min to go
+[##--------] dslib-it duration: 3 of 14 projects, 0 min, about 0 min to go
+[###-------] dslib-it duration: 5 of 14 projects, 0 min, about 0 min to go
+[####------] dslib-it duration: 6 of 14 projects, 0 min, about 0 min to go
+[#####-----] dslib-it duration: 7 of 14 projects, 0 min, about 0 min to go
+[######----] dslib-it duration: 9 of 14 projects, 0 min, about 0 min to go
+[#######---] dslib-it duration: 10 of 14 projects, 0 min, about 0 min to go
+[########--] dslib-it duration: 12 of 14 projects, 0 min, about 0 min to go
+[#########-] dslib-it duration: 13 of 14 projects, 0 min, about 0 min to go
+[##########] dslib-it duration: 14 of 14 projects, 0 min, about 0 min to go
+[----------] dslib-it duration: 0 of 14 projects, 0 min
+[#---------] dslib-it duration: 2 of 14 projects, 0 min, about 0 min to go
+[##--------] dslib-it duration: 3 of 14 projects, 0 min, about 0 min to go
+[###-------] dslib-it duration: 5 of 14 projects, 0 min, about 0 min to go
+[####------] dslib-it duration: 6 of 14 projects, 0 min, about 0 min to go
+[#####-----] dslib-it duration: 7 of 14 projects, 0 min, about 0 min to go
+[######----] dslib-it duration: 9 of 14 projects, 0 min, about 0 min to go
+[#######---] dslib-it duration: 10 of 14 projects, 0 min, about 0 min to go
+[########--] dslib-it duration: 12 of 14 projects, 0 min, about 0 min to go
+[#########-] dslib-it duration: 13 of 14 projects, 0 min, about 0 min to go
+[##########] dslib-it duration: 14 of 14 projects, 0 min, about 0 min to go
+  order, each job's steps chained at random (3 draws, 13 tried): 36%-45%, over at r 0.8 0.17 (12 forecast)
+=== simulation.master_sensitivity each dslib-it
+[----------] dslib-it duration: 0 of 14 projects, 0 min
+[#---------] dslib-it duration: 2 of 14 projects, 0 min, about 0 min to go
+[##--------] dslib-it duration: 3 of 14 projects, 0 min, about 0 min to go
+[###-------] dslib-it duration: 5 of 14 projects, 0 min, about 0 min to go
+[####------] dslib-it duration: 6 of 14 projects, 0 min, about 0 min to go
+[#####-----] dslib-it duration: 7 of 14 projects, 0 min, about 0 min to go
+[######----] dslib-it duration: 9 of 14 projects, 0 min, about 0 min to go
+[#######---] dslib-it duration: 10 of 14 projects, 0 min, about 0 min to go
+[########--] dslib-it duration: 12 of 14 projects, 0 min, about 0 min to go
+[#########-] dslib-it duration: 13 of 14 projects, 0 min, about 0 min to go
+[##########] dslib-it duration: 14 of 14 projects, 0 min, about 0 min to go
+[----------] dslib-it duration: 0 of 14 projects, 0 min
+[#---------] dslib-it duration: 2 of 14 projects, 0 min, about 0 min to go
+[##--------] dslib-it duration: 3 of 14 projects, 0 min, about 0 min to go
+[###-------] dslib-it duration: 5 of 14 projects, 0 min, about 0 min to go
+[####------] dslib-it duration: 6 of 14 projects, 0 min, about 0 min to go
+[#####-----] dslib-it duration: 7 of 14 projects, 0 min, about 0 min to go
+[######----] dslib-it duration: 9 of 14 projects, 0 min, about 0 min to go
+[#######---] dslib-it duration: 10 of 14 projects, 0 min, about 0 min to go
+[########--] dslib-it duration: 12 of 14 projects, 0 min, about 0 min to go
+[#########-] dslib-it duration: 13 of 14 projects, 0 min, about 0 min to go
+[##########] dslib-it duration: 14 of 14 projects, 0 min, about 0 min to go
+[----------] dslib-it duration: 0 of 14 projects, 0 min
+[#---------] dslib-it duration: 2 of 14 projects, 0 min, about 0 min to go
+[##--------] dslib-it duration: 3 of 14 projects, 0 min, about 0 min to go
+[###-------] dslib-it duration: 5 of 14 projects, 0 min, about 0 min to go
+[####------] dslib-it duration: 6 of 14 projects, 0 min, about 0 min to go
+[#####-----] dslib-it duration: 7 of 14 projects, 0 min, about 0 min to go
+[######----] dslib-it duration: 9 of 14 projects, 0 min, about 0 min to go
+[#######---] dslib-it duration: 10 of 14 projects, 0 min, about 0 min to go
+[########--] dslib-it duration: 12 of 14 projects, 0 min, about 0 min to go
+[#########-] dslib-it duration: 13 of 14 projects, 0 min, about 0 min to go
+[##########] dslib-it duration: 14 of 14 projects, 0 min, about 0 min to go
+[----------] dslib-it duration: 0 of 14 projects, 0 min
+[#---------] dslib-it duration: 2 of 14 projects, 0 min, about 0 min to go
+[##--------] dslib-it duration: 3 of 14 projects, 0 min, about 0 min to go
+[###-------] dslib-it duration: 5 of 14 projects, 0 min, about 0 min to go
+[####------] dslib-it duration: 6 of 14 projects, 0 min, about 0 min to go
+[#####-----] dslib-it duration: 7 of 14 projects, 0 min, about 0 min to go
+[######----] dslib-it duration: 9 of 14 projects, 0 min, about 0 min to go
+[#######---] dslib-it duration: 10 of 14 projects, 0 min, about 0 min to go
+[########--] dslib-it duration: 12 of 14 projects, 0 min, about 0 min to go
+[#########-] dslib-it duration: 13 of 14 projects, 0 min, about 0 min to go
+[##########] dslib-it duration: 14 of 14 projects, 0 min, about 0 min to go
+[----------] dslib-it duration: 0 of 14 projects, 0 min
+[#---------] dslib-it duration: 2 of 14 projects, 0 min, about 0 min to go
+[##--------] dslib-it duration: 3 of 14 projects, 0 min, about 0 min to go
+[###-------] dslib-it duration: 5 of 14 projects, 0 min, about 0 min to go
+[####------] dslib-it duration: 6 of 14 projects, 0 min, about 0 min to go
+[#####-----] dslib-it duration: 7 of 14 projects, 0 min, about 0 min to go
+[######----] dslib-it duration: 9 of 14 projects, 0 min, about 0 min to go
+[#######---] dslib-it duration: 10 of 14 projects, 0 min, about 0 min to go
+[########--] dslib-it duration: 12 of 14 projects, 0 min, about 0 min to go
+[#########-] dslib-it duration: 13 of 14 projects, 0 min, about 0 min to go
+[##########] dslib-it duration: 14 of 14 projects, 0 min, about 0 min to go
+[----------] dslib-it duration: 0 of 14 projects, 0 min
+[#---------] dslib-it duration: 2 of 14 projects, 0 min, about 0 min to go
+[##--------] dslib-it duration: 3 of 14 projects, 0 min, about 0 min to go
+[###-------] dslib-it duration: 5 of 14 projects, 0 min, about 0 min to go
+[####------] dslib-it duration: 6 of 14 projects, 0 min, about 0 min to go
+[#####-----] dslib-it duration: 7 of 14 projects, 0 min, about 0 min to go
+[######----] dslib-it duration: 9 of 14 projects, 0 min, about 0 min to go
+[#######---] dslib-it duration: 10 of 14 projects, 0 min, about 0 min to go
+[########--] dslib-it duration: 12 of 14 projects, 0 min, about 0 min to go
+[#########-] dslib-it duration: 13 of 14 projects, 0 min, about 0 min to go
+[##########] dslib-it duration: 14 of 14 projects, 0 min, about 0 min to go
+[----------] dslib-it duration: 0 of 14 projects, 0 min
+[#---------] dslib-it duration: 2 of 14 projects, 0 min, about 0 min to go
+[##--------] dslib-it duration: 3 of 14 projects, 0 min, about 0 min to go
+[###-------] dslib-it duration: 5 of 14 projects, 0 min, about 0 min to go
+[####------] dslib-it duration: 6 of 14 projects, 0 min, about 0 min to go
+[#####-----] dslib-it duration: 7 of 14 projects, 0 min, about 0 min to go
+[######----] dslib-it duration: 9 of 14 projects, 0 min, about 0 min to go
+[#######---] dslib-it duration: 10 of 14 projects, 0 min, about 0 min to go
+[########--] dslib-it duration: 12 of 14 projects, 0 min, about 0 min to go
+[#########-] dslib-it duration: 13 of 14 projects, 0 min, about 0 min to go
+[##########] dslib-it duration: 14 of 14 projects, 0 min, about 0 min to go
+[----------] dslib-it duration: 0 of 14 projects, 0 min
+[#---------] dslib-it duration: 2 of 14 projects, 0 min, about 0 min to go
+[##--------] dslib-it duration: 3 of 14 projects, 0 min, about 0 min to go
+[###-------] dslib-it duration: 5 of 14 projects, 0 min, about 0 min to go
+[####------] dslib-it duration: 6 of 14 projects, 0 min, about 0 min to go
+[#####-----] dslib-it duration: 7 of 14 projects, 0 min, about 0 min to go
+[######----] dslib-it duration: 9 of 14 projects, 0 min, about 0 min to go
+[#######---] dslib-it duration: 10 of 14 projects, 0 min, about 0 min to go
+[########--] dslib-it duration: 12 of 14 projects, 0 min, about 0 min to go
+[#########-] dslib-it duration: 13 of 14 projects, 0 min, about 0 min to go
+[##########] dslib-it duration: 14 of 14 projects, 0 min, about 0 min to go
+[----------] dslib-it duration: 0 of 14 projects, 0 min
+[#---------] dslib-it duration: 2 of 14 projects, 0 min, about 0 min to go
+[##--------] dslib-it duration: 3 of 14 projects, 0 min, about 0 min to go
+[###-------] dslib-it duration: 5 of 14 projects, 0 min, about 0 min to go
+[####------] dslib-it duration: 6 of 14 projects, 0 min, about 0 min to go
+[#####-----] dslib-it duration: 7 of 14 projects, 0 min, about 0 min to go
+[######----] dslib-it duration: 9 of 14 projects, 0 min, about 0 min to go
+[#######---] dslib-it duration: 10 of 14 projects, 0 min, about 0 min to go
+[########--] dslib-it duration: 12 of 14 projects, 0 min, about 0 min to go
+[#########-] dslib-it duration: 13 of 14 projects, 0 min, about 0 min to go
+[##########] dslib-it duration: 14 of 14 projects, 0 min, about 0 min to go
+[----------] dslib-it duration: 0 of 14 projects, 0 min
+[#---------] dslib-it duration: 2 of 14 projects, 0 min, about 0 min to go
+[##--------] dslib-it duration: 3 of 14 projects, 0 min, about 0 min to go
+[###-------] dslib-it duration: 5 of 14 projects, 0 min, about 0 min to go
+[####------] dslib-it duration: 6 of 14 projects, 0 min, about 0 min to go
+[#####-----] dslib-it duration: 7 of 14 projects, 0 min, about 0 min to go
+[######----] dslib-it duration: 9 of 14 projects, 0 min, about 0 min to go
+[#######---] dslib-it duration: 10 of 14 projects, 0 min, about 0 min to go
+[########--] dslib-it duration: 12 of 14 projects, 0 min, about 0 min to go
+[#########-] dslib-it duration: 13 of 14 projects, 0 min, about 0 min to go
+[##########] dslib-it duration: 14 of 14 projects, 0 min, about 0 min to go
+[----------] dslib-it duration: 0 of 14 projects, 0 min
+[#---------] dslib-it duration: 2 of 14 projects, 0 min, about 0 min to go
+[##--------] dslib-it duration: 3 of 14 projects, 0 min, about 0 min to go
+[###-------] dslib-it duration: 5 of 14 projects, 0 min, about 0 min to go
+[####------] dslib-it duration: 6 of 14 projects, 0 min, about 0 min to go
+[#####-----] dslib-it duration: 7 of 14 projects, 0 min, about 0 min to go
+[######----] dslib-it duration: 9 of 14 projects, 0 min, about 0 min to go
+[#######---] dslib-it duration: 10 of 14 projects, 0 min, about 0 min to go
+[########--] dslib-it duration: 12 of 14 projects, 0 min, about 0 min to go
+[#########-] dslib-it duration: 13 of 14 projects, 0 min, about 0 min to go
+[##########] dslib-it duration: 14 of 14 projects, 0 min, about 0 min to go
+[----------] dslib-it duration: 0 of 14 projects, 0 min
+[#---------] dslib-it duration: 2 of 14 projects, 0 min, about 0 min to go
+[##--------] dslib-it duration: 3 of 14 projects, 0 min, about 0 min to go
+[###-------] dslib-it duration: 5 of 14 projects, 0 min, about 0 min to go
+[####------] dslib-it duration: 6 of 14 projects, 0 min, about 0 min to go
+[#####-----] dslib-it duration: 7 of 14 projects, 0 min, about 0 min to go
+[######----] dslib-it duration: 9 of 14 projects, 0 min, about 0 min to go
+[#######---] dslib-it duration: 10 of 14 projects, 0 min, about 0 min to go
+[########--] dslib-it duration: 12 of 14 projects, 0 min, about 0 min to go
+[#########-] dslib-it duration: 13 of 14 projects, 0 min, about 0 min to go
+[##########] dslib-it duration: 14 of 14 projects, 0 min, about 0 min to go
+[----------] dslib-it duration: 0 of 14 projects, 0 min
+[#---------] dslib-it duration: 2 of 14 projects, 0 min, about 0 min to go
+[##--------] dslib-it duration: 3 of 14 projects, 0 min, about 0 min to go
+[###-------] dslib-it duration: 5 of 14 projects, 0 min, about 0 min to go
+[####------] dslib-it duration: 6 of 14 projects, 0 min, about 0 min to go
+[#####-----] dslib-it duration: 7 of 14 projects, 0 min, about 0 min to go
+[######----] dslib-it duration: 9 of 14 projects, 0 min, about 0 min to go
+[#######---] dslib-it duration: 10 of 14 projects, 0 min, about 0 min to go
+[########--] dslib-it duration: 12 of 14 projects, 0 min, about 0 min to go
+[#########-] dslib-it duration: 13 of 14 projects, 0 min, about 0 min to go
+[##########] dslib-it duration: 14 of 14 projects, 0 min, about 0 min to go
+[----------] dslib-it duration: 0 of 14 projects, 0 min
+[#---------] dslib-it duration: 2 of 14 projects, 0 min, about 0 min to go
+[##--------] dslib-it duration: 3 of 14 projects, 0 min, about 0 min to go
+[###-------] dslib-it duration: 5 of 14 projects, 0 min, about 0 min to go
+[####------] dslib-it duration: 6 of 14 projects, 0 min, about 0 min to go
+[#####-----] dslib-it duration: 7 of 14 projects, 0 min, about 0 min to go
+[######----] dslib-it duration: 9 of 14 projects, 0 min, about 0 min to go
+[#######---] dslib-it duration: 10 of 14 projects, 0 min, about 0 min to go
+[########--] dslib-it duration: 12 of 14 projects, 0 min, about 0 min to go
+[#########-] dslib-it duration: 13 of 14 projects, 0 min, about 0 min to go
+[##########] dslib-it duration: 14 of 14 projects, 0 min, about 0 min to go
+[----------] dslib-it duration: 0 of 14 projects, 0 min
+[#---------] dslib-it duration: 2 of 14 projects, 0 min, about 0 min to go
+[##--------] dslib-it duration: 3 of 14 projects, 0 min, about 0 min to go
+[###-------] dslib-it duration: 5 of 14 projects, 0 min, about 0 min to go
+[####------] dslib-it duration: 6 of 14 projects, 0 min, about 0 min to go
+[#####-----] dslib-it duration: 7 of 14 projects, 0 min, about 0 min to go
+[######----] dslib-it duration: 9 of 14 projects, 0 min, about 0 min to go
+[#######---] dslib-it duration: 10 of 14 projects, 0 min, about 0 min to go
+[########--] dslib-it duration: 12 of 14 projects, 0 min, about 0 min to go
+[#########-] dslib-it duration: 13 of 14 projects, 0 min, about 0 min to go
+[##########] dslib-it duration: 14 of 14 projects, 0 min, about 0 min to go
+[----------] dslib-it duration: 0 of 14 projects, 0 min
+[#---------] dslib-it duration: 2 of 14 projects, 0 min, about 0 min to go
+[##--------] dslib-it duration: 3 of 14 projects, 0 min, about 0 min to go
+[###-------] dslib-it duration: 5 of 14 projects, 0 min, about 0 min to go
+[####------] dslib-it duration: 6 of 14 projects, 0 min, about 0 min to go
+[#####-----] dslib-it duration: 7 of 14 projects, 0 min, about 0 min to go
+[######----] dslib-it duration: 9 of 14 projects, 0 min, about 0 min to go
+[#######---] dslib-it duration: 10 of 14 projects, 0 min, about 0 min to go
+[########--] dslib-it duration: 12 of 14 projects, 0 min, about 0 min to go
+[#########-] dslib-it duration: 13 of 14 projects, 0 min, about 0 min to go
+[##########] dslib-it duration: 14 of 14 projects, 0 min, about 0 min to go
+[----------] dslib-it duration: 0 of 14 projects, 0 min
+[#---------] dslib-it duration: 2 of 14 projects, 0 min, about 0 min to go
+[##--------] dslib-it duration: 3 of 14 projects, 0 min, about 0 min to go
+[###-------] dslib-it duration: 5 of 14 projects, 0 min, about 0 min to go
+[####------] dslib-it duration: 6 of 14 projects, 0 min, about 0 min to go
+[#####-----] dslib-it duration: 7 of 14 projects, 0 min, about 0 min to go
+[######----] dslib-it duration: 9 of 14 projects, 0 min, about 0 min to go
+[#######---] dslib-it duration: 10 of 14 projects, 0 min, about 0 min to go
+[########--] dslib-it duration: 12 of 14 projects, 0 min, about 0 min to go
+[#########-] dslib-it duration: 13 of 14 projects, 0 min, about 0 min to go
+[##########] dslib-it duration: 14 of 14 projects, 0 min, about 0 min to go
+[----------] dslib-it duration: 0 of 14 projects, 0 min
+[#---------] dslib-it duration: 2 of 14 projects, 0 min, about 0 min to go
+[##--------] dslib-it duration: 3 of 14 projects, 0 min, about 0 min to go
+[###-------] dslib-it duration: 5 of 14 projects, 0 min, about 0 min to go
+[####------] dslib-it duration: 6 of 14 projects, 0 min, about 0 min to go
+[#####-----] dslib-it duration: 7 of 14 projects, 0 min, about 0 min to go
+[######----] dslib-it duration: 9 of 14 projects, 0 min, about 0 min to go
+[#######---] dslib-it duration: 10 of 14 projects, 0 min, about 0 min to go
+[########--] dslib-it duration: 12 of 14 projects, 0 min, about 0 min to go
+[#########-] dslib-it duration: 13 of 14 projects, 0 min, about 0 min to go
+[##########] dslib-it duration: 14 of 14 projects, 0 min, about 0 min to go
+[----------] dslib-it duration: 0 of 14 projects, 0 min
+[#---------] dslib-it duration: 2 of 14 projects, 0 min, about 0 min to go
+[##--------] dslib-it duration: 3 of 14 projects, 0 min, about 0 min to go
+[###-------] dslib-it duration: 5 of 14 projects, 0 min, about 0 min to go
+[####------] dslib-it duration: 6 of 14 projects, 0 min, about 0 min to go
+[#####-----] dslib-it duration: 7 of 14 projects, 0 min, about 0 min to go
+[######----] dslib-it duration: 9 of 14 projects, 0 min, about 0 min to go
+[#######---] dslib-it duration: 10 of 14 projects, 0 min, about 0 min to go
+[########--] dslib-it duration: 12 of 14 projects, 0 min, about 0 min to go
+[#########-] dslib-it duration: 13 of 14 projects, 0 min, about 0 min to go
+[##########] dslib-it duration: 14 of 14 projects, 0 min, about 0 min to go
+[----------] dslib-it duration: 0 of 14 projects, 0 min
+[#---------] dslib-it duration: 2 of 14 projects, 0 min, about 0 min to go
+[##--------] dslib-it duration: 3 of 14 projects, 0 min, about 0 min to go
+[###-------] dslib-it duration: 5 of 14 projects, 0 min, about 0 min to go
+[####------] dslib-it duration: 6 of 14 projects, 0 min, about 0 min to go
+[#####-----] dslib-it duration: 7 of 14 projects, 0 min, about 0 min to go
+[######----] dslib-it duration: 9 of 14 projects, 0 min, about 0 min to go
+[#######---] dslib-it duration: 10 of 14 projects, 0 min, about 0 min to go
+[########--] dslib-it duration: 12 of 14 projects, 0 min, about 0 min to go
+[#########-] dslib-it duration: 13 of 14 projects, 0 min, about 0 min to go
+[##########] dslib-it duration: 14 of 14 projects, 0 min, about 0 min to go
+[----------] dslib-it duration: 0 of 14 projects, 0 min
+[#---------] dslib-it duration: 2 of 14 projects, 0 min, about 0 min to go
+[##--------] dslib-it duration: 3 of 14 projects, 0 min, about 0 min to go
+[###-------] dslib-it duration: 5 of 14 projects, 0 min, about 0 min to go
+[####------] dslib-it duration: 6 of 14 projects, 0 min, about 0 min to go
+[#####-----] dslib-it duration: 7 of 14 projects, 0 min, about 0 min to go
+[######----] dslib-it duration: 9 of 14 projects, 0 min, about 0 min to go
+[#######---] dslib-it duration: 10 of 14 projects, 0 min, about 0 min to go
+[########--] dslib-it duration: 12 of 14 projects, 0 min, about 0 min to go
+[#########-] dslib-it duration: 13 of 14 projects, 0 min, about 0 min to go
+[##########] dslib-it duration: 14 of 14 projects, 0 min, about 0 min to go
+[----------] dslib-it duration: 0 of 14 projects, 0 min
+[#---------] dslib-it duration: 2 of 14 projects, 0 min, about 0 min to go
+[##--------] dslib-it duration: 3 of 14 projects, 0 min, about 0 min to go
+[###-------] dslib-it duration: 5 of 14 projects, 0 min, about 0 min to go
+[####------] dslib-it duration: 6 of 14 projects, 0 min, about 0 min to go
+[#####-----] dslib-it duration: 7 of 14 projects, 0 min, about 0 min to go
+[######----] dslib-it duration: 9 of 14 projects, 0 min, about 0 min to go
+[#######---] dslib-it duration: 10 of 14 projects, 0 min, about 0 min to go
+[########--] dslib-it duration: 12 of 14 projects, 0 min, about 0 min to go
+[#########-] dslib-it duration: 13 of 14 projects, 0 min, about 0 min to go
+[##########] dslib-it duration: 14 of 14 projects, 0 min, about 0 min to go
+[----------] dslib-it duration: 0 of 14 projects, 0 min
+[#---------] dslib-it duration: 2 of 14 projects, 0 min, about 0 min to go
+[##--------] dslib-it duration: 3 of 14 projects, 0 min, about 0 min to go
+[###-------] dslib-it duration: 5 of 14 projects, 0 min, about 0 min to go
+[####------] dslib-it duration: 6 of 14 projects, 0 min, about 0 min to go
+[#####-----] dslib-it duration: 7 of 14 projects, 0 min, about 0 min to go
+[######----] dslib-it duration: 9 of 14 projects, 0 min, about 0 min to go
+[#######---] dslib-it duration: 10 of 14 projects, 0 min, about 0 min to go
+[########--] dslib-it duration: 12 of 14 projects, 0 min, about 0 min to go
+[#########-] dslib-it duration: 13 of 14 projects, 0 min, about 0 min to go
+[##########] dslib-it duration: 14 of 14 projects, 0 min, about 0 min to go
+[----------] dslib-it duration: 0 of 14 projects, 0 min
+[#---------] dslib-it duration: 2 of 14 projects, 0 min, about 0 min to go
+[##--------] dslib-it duration: 3 of 14 projects, 0 min, about 0 min to go
+[###-------] dslib-it duration: 5 of 14 projects, 0 min, about 0 min to go
+[####------] dslib-it duration: 6 of 14 projects, 0 min, about 0 min to go
+[#####-----] dslib-it duration: 7 of 14 projects, 0 min, about 0 min to go
+[######----] dslib-it duration: 9 of 14 projects, 0 min, about 0 min to go
+[#######---] dslib-it duration: 10 of 14 projects, 0 min, about 0 min to go
+[########--] dslib-it duration: 12 of 14 projects, 0 min, about 0 min to go
+[#########-] dslib-it duration: 13 of 14 projects, 0 min, about 0 min to go
+[##########] dslib-it duration: 14 of 14 projects, 0 min, about 0 min to go
+[----------] dslib-it duration: 0 of 14 projects, 0 min
+[#---------] dslib-it duration: 2 of 14 projects, 0 min, about 0 min to go
+[##--------] dslib-it duration: 3 of 14 projects, 0 min, about 0 min to go
+[###-------] dslib-it duration: 5 of 14 projects, 0 min, about 0 min to go
+[####------] dslib-it duration: 6 of 14 projects, 0 min, about 0 min to go
+[#####-----] dslib-it duration: 7 of 14 projects, 0 min, about 0 min to go
+[######----] dslib-it duration: 9 of 14 projects, 0 min, about 0 min to go
+[#######---] dslib-it duration: 10 of 14 projects, 0 min, about 0 min to go
+[########--] dslib-it duration: 12 of 14 projects, 0 min, about 0 min to go
+[#########-] dslib-it duration: 13 of 14 projects, 0 min, about 0 min to go
+[##########] dslib-it duration: 14 of 14 projects, 0 min, about 0 min to go
+[----------] dslib-it duration: 0 of 14 projects, 0 min
+[#---------] dslib-it duration: 2 of 14 projects, 0 min, about 0 min to go
+[##--------] dslib-it duration: 3 of 14 projects, 0 min, about 0 min to go
+[###-------] dslib-it duration: 5 of 14 projects, 0 min, about 0 min to go
+[####------] dslib-it duration: 6 of 14 projects, 0 min, about 0 min to go
+[#####-----] dslib-it duration: 7 of 14 projects, 0 min, about 0 min to go
+[######----] dslib-it duration: 9 of 14 projects, 0 min, about 0 min to go
+[#######---] dslib-it duration: 10 of 14 projects, 0 min, about 0 min to go
+[########--] dslib-it duration: 12 of 14 projects, 0 min, about 0 min to go
+[#########-] dslib-it duration: 13 of 14 projects, 0 min, about 0 min to go
+[##########] dslib-it duration: 14 of 14 projects, 0 min, about 0 min to go
+[----------] dslib-it duration: 0 of 14 projects, 0 min
+[#---------] dslib-it duration: 2 of 14 projects, 0 min, about 0 min to go
+[##--------] dslib-it duration: 3 of 14 projects, 0 min, about 0 min to go
+[###-------] dslib-it duration: 5 of 14 projects, 0 min, about 0 min to go
+[####------] dslib-it duration: 6 of 14 projects, 0 min, about 0 min to go
+[#####-----] dslib-it duration: 7 of 14 projects, 0 min, about 0 min to go
+[######----] dslib-it duration: 9 of 14 projects, 0 min, about 0 min to go
+[#######---] dslib-it duration: 10 of 14 projects, 0 min, about 0 min to go
+[########--] dslib-it duration: 12 of 14 projects, 0 min, about 0 min to go
+[#########-] dslib-it duration: 13 of 14 projects, 0 min, about 0 min to go
+[##########] dslib-it duration: 14 of 14 projects, 0 min, about 0 min to go
+[----------] dslib-it duration: 0 of 14 projects, 0 min
+[#---------] dslib-it duration: 2 of 14 projects, 0 min, about 0 min to go
+[##--------] dslib-it duration: 3 of 14 projects, 0 min, about 0 min to go
+[###-------] dslib-it duration: 5 of 14 projects, 0 min, about 0 min to go
+[####------] dslib-it duration: 6 of 14 projects, 0 min, about 0 min to go
+[#####-----] dslib-it duration: 7 of 14 projects, 0 min, about 0 min to go
+[######----] dslib-it duration: 9 of 14 projects, 0 min, about 0 min to go
+[#######---] dslib-it duration: 10 of 14 projects, 0 min, about 0 min to go
+[########--] dslib-it duration: 12 of 14 projects, 0 min, about 0 min to go
+[#########-] dslib-it duration: 13 of 14 projects, 0 min, about 0 min to go
+[##########] dslib-it duration: 14 of 14 projects, 0 min, about 0 min to go
+[----------] dslib-it duration: 0 of 14 projects, 0 min
+[#---------] dslib-it duration: 2 of 14 projects, 0 min, about 0 min to go
+[##--------] dslib-it duration: 3 of 14 projects, 0 min, about 0 min to go
+[###-------] dslib-it duration: 5 of 14 projects, 0 min, about 0 min to go
+[####------] dslib-it duration: 6 of 14 projects, 0 min, about 0 min to go
+[#####-----] dslib-it duration: 7 of 14 projects, 0 min, about 0 min to go
+[######----] dslib-it duration: 9 of 14 projects, 0 min, about 0 min to go
+[#######---] dslib-it duration: 10 of 14 projects, 0 min, about 0 min to go
+[########--] dslib-it duration: 12 of 14 projects, 0 min, about 0 min to go
+[#########-] dslib-it duration: 13 of 14 projects, 0 min, about 0 min to go
+[##########] dslib-it duration: 14 of 14 projects, 0 min, about 0 min to go
+[----------] dslib-it duration: 0 of 14 projects, 0 min
+[#---------] dslib-it duration: 2 of 14 projects, 0 min, about 0 min to go
+[##--------] dslib-it duration: 3 of 14 projects, 0 min, about 0 min to go
+[###-------] dslib-it duration: 5 of 14 projects, 0 min, about 0 min to go
+[####------] dslib-it duration: 6 of 14 projects, 0 min, about 0 min to go
+[#####-----] dslib-it duration: 7 of 14 projects, 0 min, about 0 min to go
+[######----] dslib-it duration: 9 of 14 projects, 0 min, about 0 min to go
+[#######---] dslib-it duration: 10 of 14 projects, 0 min, about 0 min to go
+[########--] dslib-it duration: 12 of 14 projects, 0 min, about 0 min to go
+[#########-] dslib-it duration: 13 of 14 projects, 0 min, about 0 min to go
+[##########] dslib-it duration: 14 of 14 projects, 0 min, about 0 min to go
+[----------] dslib-it duration: 0 of 14 projects, 0 min
+[#---------] dslib-it duration: 2 of 14 projects, 0 min, about 0 min to go
+[##--------] dslib-it duration: 3 of 14 projects, 0 min, about 0 min to go
+[###-------] dslib-it duration: 5 of 14 projects, 0 min, about 0 min to go
+[####------] dslib-it duration: 6 of 14 projects, 0 min, about 0 min to go
+[#####-----] dslib-it duration: 7 of 14 projects, 0 min, about 0 min to go
+[######----] dslib-it duration: 9 of 14 projects, 0 min, about 0 min to go
+[#######---] dslib-it duration: 10 of 14 projects, 0 min, about 0 min to go
+[########--] dslib-it duration: 12 of 14 projects, 0 min, about 0 min to go
+[#########-] dslib-it duration: 13 of 14 projects, 0 min, about 0 min to go
+[##########] dslib-it duration: 14 of 14 projects, 0 min, about 0 min to go
+[----------] dslib-it duration: 0 of 14 projects, 0 min
+[#---------] dslib-it duration: 2 of 14 projects, 0 min, about 0 min to go
+[##--------] dslib-it duration: 3 of 14 projects, 0 min, about 0 min to go
+[###-------] dslib-it duration: 5 of 14 projects, 0 min, about 0 min to go
+[####------] dslib-it duration: 6 of 14 projects, 0 min, about 0 min to go
+[#####-----] dslib-it duration: 7 of 14 projects, 0 min, about 0 min to go
+[######----] dslib-it duration: 9 of 14 projects, 0 min, about 0 min to go
+[#######---] dslib-it duration: 10 of 14 projects, 0 min, about 0 min to go
+[########--] dslib-it duration: 12 of 14 projects, 0 min, about 0 min to go
+[#########-] dslib-it duration: 13 of 14 projects, 0 min, about 0 min to go
+[##########] dslib-it duration: 14 of 14 projects, 0 min, about 0 min to go
+[----------] dslib-it duration: 0 of 14 projects, 0 min
+[#---------] dslib-it duration: 2 of 14 projects, 0 min, about 0 min to go
+[##--------] dslib-it duration: 3 of 14 projects, 0 min, about 0 min to go
+[###-------] dslib-it duration: 5 of 14 projects, 0 min, about 0 min to go
+[####------] dslib-it duration: 6 of 14 projects, 0 min, about 0 min to go
+[#####-----] dslib-it duration: 7 of 14 projects, 0 min, about 0 min to go
+[######----] dslib-it duration: 9 of 14 projects, 0 min, about 0 min to go
+[#######---] dslib-it duration: 10 of 14 projects, 0 min, about 0 min to go
+[########--] dslib-it duration: 12 of 14 projects, 0 min, about 0 min to go
+[#########-] dslib-it duration: 13 of 14 projects, 0 min, about 0 min to go
+[##########] dslib-it duration: 14 of 14 projects, 0 min, about 0 min to go
+[----------] dslib-it duration: 0 of 14 projects, 0 min
+[#---------] dslib-it duration: 2 of 14 projects, 0 min, about 0 min to go
+[##--------] dslib-it duration: 3 of 14 projects, 0 min, about 0 min to go
+[###-------] dslib-it duration: 5 of 14 projects, 0 min, about 0 min to go
+[####------] dslib-it duration: 6 of 14 projects, 0 min, about 0 min to go
+[#####-----] dslib-it duration: 7 of 14 projects, 0 min, about 0 min to go
+[######----] dslib-it duration: 9 of 14 projects, 0 min, about 0 min to go
+[#######---] dslib-it duration: 10 of 14 projects, 0 min, about 0 min to go
+[########--] dslib-it duration: 12 of 14 projects, 0 min, about 0 min to go
+[#########-] dslib-it duration: 13 of 14 projects, 0 min, about 0 min to go
+[##########] dslib-it duration: 14 of 14 projects, 0 min, about 0 min to go
+[----------] dslib-it duration: 0 of 14 projects, 0 min
+[#---------] dslib-it duration: 2 of 14 projects, 0 min, about 0 min to go
+[##--------] dslib-it duration: 3 of 14 projects, 0 min, about 0 min to go
+[###-------] dslib-it duration: 5 of 14 projects, 0 min, about 0 min to go
+[####------] dslib-it duration: 6 of 14 projects, 0 min, about 0 min to go
+[#####-----] dslib-it duration: 7 of 14 projects, 0 min, about 0 min to go
+[######----] dslib-it duration: 9 of 14 projects, 0 min, about 0 min to go
+[#######---] dslib-it duration: 10 of 14 projects, 0 min, about 0 min to go
+[########--] dslib-it duration: 12 of 14 projects, 0 min, about 0 min to go
+[#########-] dslib-it duration: 13 of 14 projects, 0 min, about 0 min to go
+[##########] dslib-it duration: 14 of 14 projects, 0 min, about 0 min to go
+[----------] dslib-it duration: 0 of 14 projects, 0 min
+[#---------] dslib-it duration: 2 of 14 projects, 0 min, about 0 min to go
+[##--------] dslib-it duration: 3 of 14 projects, 0 min, about 0 min to go
+[###-------] dslib-it duration: 5 of 14 projects, 0 min, about 0 min to go
+[####------] dslib-it duration: 6 of 14 projects, 0 min, about 0 min to go
+[#####-----] dslib-it duration: 7 of 14 projects, 0 min, about 0 min to go
+[######----] dslib-it duration: 9 of 14 projects, 0 min, about 0 min to go
+[#######---] dslib-it duration: 10 of 14 projects, 0 min, about 0 min to go
+[########--] dslib-it duration: 12 of 14 projects, 0 min, about 0 min to go
+[#########-] dslib-it duration: 13 of 14 projects, 0 min, about 0 min to go
+[##########] dslib-it duration: 14 of 14 projects, 0 min, about 0 min to go
+[----------] dslib-it duration: 0 of 14 projects, 0 min
+[#---------] dslib-it duration: 2 of 14 projects, 0 min, about 0 min to go
+[##--------] dslib-it duration: 3 of 14 projects, 0 min, about 0 min to go
+[###-------] dslib-it duration: 5 of 14 projects, 0 min, about 0 min to go
+[####------] dslib-it duration: 6 of 14 projects, 0 min, about 0 min to go
+[#####-----] dslib-it duration: 7 of 14 projects, 0 min, about 0 min to go
+[######----] dslib-it duration: 9 of 14 projects, 0 min, about 0 min to go
+[#######---] dslib-it duration: 10 of 14 projects, 0 min, about 0 min to go
+[########--] dslib-it duration: 12 of 14 projects, 0 min, about 0 min to go
+[#########-] dslib-it duration: 13 of 14 projects, 0 min, about 0 min to go
+[##########] dslib-it duration: 14 of 14 projects, 0 min, about 0 min to go
+[----------] dslib-it duration: 0 of 14 projects, 0 min
+[#---------] dslib-it duration: 2 of 14 projects, 0 min, about 0 min to go
+[##--------] dslib-it duration: 3 of 14 projects, 0 min, about 0 min to go
+[###-------] dslib-it duration: 5 of 14 projects, 0 min, about 0 min to go
+[####------] dslib-it duration: 6 of 14 projects, 0 min, about 0 min to go
+[#####-----] dslib-it duration: 7 of 14 projects, 0 min, about 0 min to go
+[######----] dslib-it duration: 9 of 14 projects, 0 min, about 0 min to go
+[#######---] dslib-it duration: 10 of 14 projects, 0 min, about 0 min to go
+[########--] dslib-it duration: 12 of 14 projects, 0 min, about 0 min to go
+[#########-] dslib-it duration: 13 of 14 projects, 0 min, about 0 min to go
+[##########] dslib-it duration: 14 of 14 projects, 0 min, about 0 min to go
+[----------] dslib-it duration: 0 of 14 projects, 0 min
+[#---------] dslib-it duration: 2 of 14 projects, 0 min, about 0 min to go
+[##--------] dslib-it duration: 3 of 14 projects, 0 min, about 0 min to go
+[###-------] dslib-it duration: 5 of 14 projects, 0 min, about 0 min to go
+[####------] dslib-it duration: 6 of 14 projects, 0 min, about 0 min to go
+[#####-----] dslib-it duration: 7 of 14 projects, 0 min, about 0 min to go
+[######----] dslib-it duration: 9 of 14 projects, 0 min, about 0 min to go
+[#######---] dslib-it duration: 10 of 14 projects, 0 min, about 0 min to go
+[########--] dslib-it duration: 12 of 14 projects, 0 min, about 0 min to go
+[#########-] dslib-it duration: 13 of 14 projects, 0 min, about 0 min to go
+[##########] dslib-it duration: 14 of 14 projects, 0 min, about 0 min to go
+[----------] dslib-it duration: 0 of 14 projects, 0 min
+[#---------] dslib-it duration: 2 of 14 projects, 0 min, about 0 min to go
+[##--------] dslib-it duration: 3 of 14 projects, 0 min, about 0 min to go
+[###-------] dslib-it duration: 5 of 14 projects, 0 min, about 0 min to go
+[####------] dslib-it duration: 6 of 14 projects, 0 min, about 0 min to go
+[#####-----] dslib-it duration: 7 of 14 projects, 0 min, about 0 min to go
+[######----] dslib-it duration: 9 of 14 projects, 0 min, about 0 min to go
+[#######---] dslib-it duration: 10 of 14 projects, 0 min, about 0 min to go
+[########--] dslib-it duration: 12 of 14 projects, 0 min, about 0 min to go
+[#########-] dslib-it duration: 13 of 14 projects, 0 min, about 0 min to go
+[##########] dslib-it duration: 14 of 14 projects, 0 min, about 0 min to go
+dslib-it duration: as built 36% (over at r 0.8 0.17); each reasoned arc between steps dropped alone, the whole project's typical error (over at r 0.8):
+  analysis-conceptual-design -> design-integration-mapping: 36% (0.17), +0 points
+  analysis-conceptual-design -> design-isp-design: 36% (0.17), +0 points
+  analysis-conceptual-design -> user-interface-design: 36% (0.17), +0 points
+  bug-fixing -> deploy-to-production: 36% (0.17), +0 points
+  business-analysis -> analysis-conceptual-design: 36% (0.17), +0 points
+  business-analysis -> design-isp-design: 36% (0.17), +0 points
+  coding -> validation-and-support: 36% (0.17), +0 points
+  design-integration-mapping -> test-coordination: 36% (0.17), +0 points
+  design-integration-mapping -> test-preparation: 36% (0.17), +0 points
+  design-integration-mapping -> user-interface-design: 36% (0.17), +0 points
+  design-isp-design -> coding: 36% (0.17), +0 points
+  design-isp-design -> test-coordination: 36% (0.17), +0 points
+  design-isp-design -> test-preparation: 36% (0.17), +0 points
+  project-management -> requirements: 36% (0.17), +0 points
+  project-management -> validation-and-support: 36% (0.17), +0 points
+  requirements -> business-analysis: 36% (0.17), +0 points
+  requirements -> design-integration-mapping: 36% (0.17), +0 points
+  requirements -> design-isp-design: 36% (0.17), +0 points
+  requirements -> technical-design: 36% (0.17), +0 points
+  requirements -> user-interface-design: 36% (0.17), +0 points
+  technical-assembly-test -> bug-fixing: 36% (0.17), +0 points
+  technical-assembly-test -> test-execution: 36% (0.17), +0 points
+  technical-design -> design-integration-mapping: 36% (0.17), +0 points
+  technical-design -> test-coordination: 36% (0.17), +0 points
+  test-coordination -> deploy-to-production: 36% (0.17), +0 points
+  test-coordination -> test-execution: 36% (0.17), +0 points
+  test-execution -> test-ict-regression-testing: 36% (0.17), +0 points
+  test-ict-regression-testing -> deploy-to-production: 36% (0.17), +0 points
+  test-ict-regression-testing -> uat-support: 36% (0.17), +0 points
+  test-preparation -> deploy-to-production: 36% (0.17), +0 points
+  test-preparation -> test-coordination: 36% (0.17), +0 points
+  uat-support -> deploy-to-production: 36% (0.17), +0 points
+  user-interface-design -> design-isp-design: 36% (0.17), +0 points
+  user-interface-design -> test-coordination: 36% (0.17), +0 points
+  user-interface-design -> test-preparation: 36% (0.17), +0 points
+  test-execution -> deploy-to-production: 40% (0.17), +4 points
+  business-analysis -> technical-design: 41% (0.17), +6 points
+  coding -> technical-assembly-test: 43% (0.17), +7 points
+  technical-design -> test-preparation: 49% (0.17), +13 points

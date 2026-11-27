@@ -3,10 +3,12 @@ import { SlideLayout } from '@/components/slides/SlideLayout';
 import { infectionsIn, systems } from '../data';
 import type { SystemId } from '../data';
 import { systemHeat, useScaffold } from '../store';
-import { CaveatBanner, CommentsBox, EditFooter, HEAT, StagePill, StatusPill } from '../components';
+import { Flag } from 'lucide-react';
+import { HEAT, REVIEW, ReviewFlag, StagePill, StatusPill } from '../components';
 
-// Node geometry in SVG units (viewBox 500 × 320)
-const nodes: Record<SystemId, { cx: number; cy: number; w: number; h: number }> = {
+// Node geometry in SVG units (viewBox 500 × 320). Environmental and nutritional are in the list only, not on the map.
+type MapId = Exclude<SystemId, 'environmental' | 'nutritional'>;
+const nodes: Record<MapId, { cx: number; cy: number; w: number; h: number }> = {
   vector:        { cx: 65,  cy: 36,  w: 110, h: 44 },
   gut:           { cx: 190, cy: 36,  w: 110, h: 44 },
   intracellular: { cx: 315, cy: 36,  w: 110, h: 44 },
@@ -16,8 +18,9 @@ const nodes: Record<SystemId, { cx: number; cy: number; w: number; h: number }> 
   endocrine:     { cx: 375, cy: 280, w: 140, h: 42 },
 };
 
-const sources: SystemId[] = ['vector', 'gut', 'intracellular', 'viral'];
-const listOrder: SystemId[] = ['vector', 'gut', 'intracellular', 'viral', 'immune', 'endocrine', 'nervous'];
+const sources: MapId[] = ['vector', 'gut', 'intracellular', 'viral'];
+const listOrder: SystemId[] = ['vector', 'gut', 'intracellular', 'viral', 'immune', 'endocrine', 'nervous', 'environmental', 'nutritional'];
+const onMap = (id: SystemId): id is MapId => id in nodes;
 
 const edgeStyle = { stroke: 'var(--slide-primary)', strokeWidth: 1.4, opacity: 0.55, fill: 'none' };
 
@@ -43,6 +46,9 @@ function Graph() {
         );
       })}
 
+      {/* Gut-brain axis, both ways: gut acts on the nervous system directly, and the nervous system sets gut motility */}
+      <line x1={nodes.gut.cx - 25} y1={nodes.gut.cy + nodes.gut.h / 2 + 2} x2={nodes.nervous.cx - 20} y2={nodes.nervous.cy - nodes.nervous.h / 2 - 2} {...edgeStyle} markerEnd="url(#annie-arrow)" markerStart="url(#annie-arrow)" />
+
       {/* Hub drives the downstream systems; endocrine drives nervous */}
       <line x1={hub.cx - 40} y1={hub.cy + hub.h / 2 + 2} x2={nodes.nervous.cx + 20} y2={nodes.nervous.cy - nodes.nervous.h / 2 - 2} {...edgeStyle} markerEnd="url(#annie-arrow)" />
       <line x1={hub.cx + 40} y1={hub.cy + hub.h / 2 + 2} x2={nodes.endocrine.cx - 20} y2={nodes.endocrine.cy - nodes.endocrine.h / 2 - 2} {...edgeStyle} markerEnd="url(#annie-arrow)" />
@@ -57,8 +63,8 @@ function Graph() {
         <tspan x="16" dy="10">straddle both</tspan>
       </text>
 
-      {systems.map(sys => {
-        const n = nodes[sys.id];
+      {systems.filter(sys => onMap(sys.id)).map(sys => {
+        const n = nodes[sys.id as MapId];
         const { heat, ring } = systemHeat(s, sys.id);
         const ruledOut = heat === 'ruled-out';
         const c = HEAT[ruledOut ? 'grey' : heat];
@@ -103,6 +109,8 @@ function Legend() {
     { el: swatch(HEAT.green.fill, HEAT.green.stroke), label: 'all resolved' },
     { el: swatch(HEAT.green.fill, HEAT.green.stroke, { outline: `2px solid ${HEAT.ring}`, outlineOffset: 1 }), label: 'recurred' },
     { el: swatch(HEAT.grey.fill, HEAT.grey.stroke, { opacity: 0.4 }), label: 'ruled out' },
+    { el: <Flag className="w-2.5 h-2.5" fill={REVIEW.drop} stroke={REVIEW.drop} />, label: 'consider dropping' },
+    { el: <Flag className="w-2.5 h-2.5" fill={REVIEW.test} stroke={REVIEW.test} />, label: 'worth testing' },
   ];
   return (
     <div className="flex flex-wrap gap-x-3 gap-y-1 text-[8.5px] shrink-0" style={{ color: 'var(--slide-text)' }}>
@@ -118,33 +126,29 @@ export function OverviewSlide() {
     <SlideLayout
       title="System Map and Status"
       subtitle="Arrows: dysfunction in A drives or worsens B. Node colour shows the worst outstanding status among that system's infections."
-      headerContent={<div className="mt-2"><CaveatBanner /></div>}
     >
       <div className="flex-1 min-h-0 flex gap-5">
-        {/* Left: dependency graph + global notes */}
+        {/* Left: dependency graph */}
         <div className="w-[44%] flex flex-col gap-2 min-h-0">
           <div className="flex-1 min-h-0"><Graph /></div>
           <Legend />
-          <CommentsBox id="strategy" label="Strategy notes / comments" className="h-[88px] shrink-0" />
         </div>
 
         {/* Right: every candidate infection, grouped by system */}
         <div className="flex-1 min-h-0 flex flex-col">
-          <p className="text-[10px] font-semibold mb-1.5 shrink-0" style={{ color: '#b45309' }}>
-            Set status/stage from Annie's actual test results before using.
-          </p>
           <div className="columns-2 gap-4 flex-1 min-h-0">
             {listOrder.map(id => {
               const sys = systems.find(s => s.id === id)!;
               return (
-                <div key={id} className="break-inside-avoid mb-2">
-                  <div className="text-[9px] font-bold uppercase tracking-wider pb-0.5 mb-0.5"
+                <div key={id} className="break-inside-avoid mb-3">
+                  <div className="text-[11px] font-bold uppercase tracking-wider pb-0.5 mb-1"
                     style={{ color: 'var(--slide-primary)', borderBottom: '1px solid var(--slide-border-primary)' }}>
                     {sys.label}
                   </div>
                   {infectionsIn(id).map(inf => (
-                    <div key={inf.id} className="flex items-center gap-1 py-[1.5px]">
-                      <span className="flex-1 truncate text-[10px]" style={{ color: 'var(--slide-text)' }}>{inf.name}</span>
+                    <div key={inf.id} className="flex items-center gap-1 py-[2.5px]">
+                      <span className="flex-1 truncate text-[12px]" style={{ color: 'var(--slide-text)' }}>{inf.name}</span>
+                      <ReviewFlag inf={inf} />
                       <StatusPill inf={inf} />
                       <StagePill inf={inf} />
                     </div>
@@ -155,7 +159,6 @@ export function OverviewSlide() {
           </div>
         </div>
       </div>
-      <EditFooter />
     </SlideLayout>
   );
 }

@@ -1,0 +1,68 @@
+{
+  "id": "permit",
+  "name": "Permit",
+  "steps": [
+    "review",
+    "final"
+  ],
+  "descriptors": [
+    {
+      "name": "permit type",
+      "kind": "categorical"
+    },
+    {
+      "name": "owner builder",
+      "kind": "categorical"
+    },
+    {
+      "name": "estimated cost",
+      "kind": "numerical"
+    },
+    {
+      "name": "stories",
+      "kind": "numerical"
+    },
+    {
+      "name": "units",
+      "kind": "numerical"
+    }
+  ],
+  "children": [
+    {
+      "id": "start",
+      "name": "Start work",
+      "steps": [
+        "start"
+      ],
+      "descriptors": [],
+      "children": []
+    },
+    {
+      "id": "foundation",
+      "name": "Foundation",
+      "steps": [
+        "foundation"
+      ],
+      "descriptors": [],
+      "children": []
+    },
+    {
+      "id": "frame",
+      "name": "Frame",
+      "steps": [
+        "frame"
+      ],
+      "descriptors": [],
+      "children": []
+    },
+    {
+      "id": "close",
+      "name": "Close in",
+      "steps": [
+        "close"
+      ],
+      "descriptors": [],
+      "children": []
+    }
+  ]
+}

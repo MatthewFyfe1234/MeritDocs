@@ -1,0 +1,187 @@
+"""Imports the Moodle dataset: reads the TAWOS MySQL dump, as published, and writes the model's JSON files.
+
+Each Moodle issue that went through integration and testing is a project on one shared master process, its
+steps the stages of Moodle's workflow as its tracker records them in statuses (STAGES): development, peer
+review, integration review and testing. Each stage but development has a "waiting for" status before its
+"in progress" one, so the time waiting and the time in progress are recorded apart, and their sum, the
+stage's turnaround, accumulates along the process. The first pass through each stage is taken; an issue
+that loops back (rework after review, a failed test) has its later passes left out. Who did a stage is
+the author of the change into its "in progress" status.
+
+Usage:
+    py -m importers.import_tawos        (re)import data/moodle/ from data/moodle/source/TAWOS.sql
+"""
+
+from collections import Counter, defaultdict
+
+from business import DATA
+from importers.common import (build, cached, hours, instance, moves, process_from_moves, record, records_as,
+                              specification)
+
+DATASET_ID = "moodle"
+RECORDS = records_as("start", "turnaround", 1)         # dated when the stage began, in hours
+SOURCE = DATA / DATASET_ID / "source" / "TAWOS.sql"
+CACHE = SOURCE.parent / "moodle-extract.json"    # the rows read, so a re-import need not parse the dump again
+PROJECT = "MDL"
+FROM_YEAR = 2011                                 # the workflow's statuses begin in 2011
+
+JOBS = [("DV", "Developer"), ("PR", "Peer reviewer"), ("IN", "Integrator"), ("TS", "Tester")]
+
+# The stages, each a step in its job, in the workflow's order: (step, name, job, waiting status, in-progress status)
+STAGES = [
+    ("develop", "Development", "DV", None, "Development in progress"),
+    ("peer-review", "Peer review", "PR", "Waiting for peer review", "Peer review in progress"),
+    ("integrate", "Integration review", "IN", "Waiting for integration review", "Integration review in progress"),
+    ("test", "Testing", "TS", "Waiting for testing", "Testing in progress"),
+]
+ORDER = [s for s, *_ in STAGES]
+REQUIRED = {"integrate", "test"}                 # every code change is integrated and tested
+
+# The product each stage passes on, and what comes in and goes out
+PRODUCT = {None: "Issue", "develop": "Patch", "peer-review": "Reviewed patch", "integrate": "Integrated change",
+           "test": "Tested change"}
+
+# What an issue takes on: (id, name, steps, descriptors, children). Every issue is integrated and tested;
+# development and peer review are recorded on some. The weekday an issue joins the integration and testing
+# queues, which Moodle runs in weekly cycles, is read from the trace as context (dataset.json contexts).
+SPECIFICATION = ("issue", "Issue", ["integrate", "test"],
+                 [{"name": "type", "kind": "categorical"}, {"name": "priority", "kind": "categorical"}], [
+    ("code-change", "Code change", ["develop"], [], []),
+    ("review", "Peer review", ["peer-review"], [], []),
+])
+NODE = {"develop": "code-change", "peer-review": "review"}
+
+METRICS = [
+    {"name": "turnaround", "kind": "numerical"},                    # hours, waiting and in progress
+    {"name": "work", "kind": "numerical"},                          # hours in progress
+    {"name": "wait", "kind": "numerical"},                          # hours waiting for the stage
+]
+
+# The columns read, by position in the dump's tables
+ISSUE = {"id": 0, "key": 2, "type": 8, "priority": 9, "created": 12, "project": 28}
+CHANGE = {"field": 1, "to": 5, "date": 7, "author": 8, "issue": 9}
+ESC = {"0": "\0", "n": "\n", "r": "\r", "t": "\t", "Z": "\x1a"}
+
+
+def rows(table, keep=None):
+    """The table's rows from the dump's INSERT statements, each a list of strings, NULL as None; keep(row),
+       if given, says which to keep."""
+    head = f"INSERT INTO `{table}` VALUES "
+    with open(SOURCE, encoding="utf-8", errors="replace") as f:
+        for line in f:
+            if not line.startswith(head):
+                continue
+            i, n = len(head), len(line)
+            row, field, inq, quoted = [], [], False, False
+            while i < n:
+                c = line[i]
+                if inq:
+                    if c == "\\":
+                        field.append(ESC.get(line[i + 1], line[i + 1]))
+                        i += 2
+                        continue
+                    if c == "'":
+                        inq = False
+                    else:
+                        field.append(c)
+                elif c == "'":
+                    inq = quoted = True
+                elif c == "(":
+                    row, field, quoted = [], [], False
+                elif c in ",)":
+                    v = "".join(field)
+                    row.append(v if quoted else (None if v == "NULL" else v))
+                    field, quoted = [], False
+                    if c == ")":
+                        if keep is None or keep(row):
+                            yield row
+                        i += 1
+                        while i < n and line[i] in ",;\n":
+                            i += 1
+                        continue
+                else:
+                    field.append(c)
+                i += 1
+
+
+def stages(changes, dropped):
+    """An issue's stages, {step: (start, waiting, work start, end, agent)}, each its first pass, from its
+       status changes in time order [(date, status, author)]. A stage first entered only after a later
+       stage began is rework, its first pass not logged (development after review, typically), and is
+       left out (counted)."""
+    found = {}
+    for step, _, _, waiting, progress in STAGES:
+        k = next((n for n, (_, s, _) in enumerate(changes) if s == progress), None)
+        if k is None or k + 1 >= len(changes):
+            continue                                     # never in progress, or still in it
+        work, agent = changes[k][0], changes[k][2]
+        end = changes[k + 1][0]
+        w = next((d for d, s, _ in reversed(changes[:k]) if s == waiting), None) if waiting else None
+        found[step] = (w or work, w, work, end, agent)
+    kept, after = {}, None
+    for step in reversed(ORDER):
+        if step not in found:
+            continue
+        if after is not None and found[step][2] > kept[after][0]:
+            dropped[step] += 1                           # in progress only after a later stage began: rework
+            continue
+        kept[step], after = found[step], step
+    return kept
+
+
+def extract():
+    """The project's issues, {id: row}, and their status changes, {id: [(date, status, author)]}, read from
+       the dump once (see cached)."""
+    def read():
+        project = next(r[0] for r in rows("Project") if r[1] == PROJECT)
+        issues = {r[ISSUE["id"]]: {k: r[c] for k, c in ISSUE.items()}
+                  for r in rows("Issue", lambda r: r[ISSUE["project"]] == project
+                                and r[ISSUE["created"]] and r[ISSUE["created"]][:4] >= str(FROM_YEAR))}
+        changes = defaultdict(list)
+        for r in rows("Change_Log", lambda r: r[CHANGE["field"]] == "status" and r[CHANGE["issue"]] in issues):
+            changes[r[CHANGE["issue"]]].append((r[CHANGE["date"]], r[CHANGE["to"]], r[CHANGE["author"]]))
+        return [issues, changes]
+    issues, changes = cached(CACHE, [SOURCE], read)
+    return issues, {i: [tuple(c) for c in cs] for i, cs in changes.items()}
+
+
+def read_issues():
+    issues, changes = extract()
+    dropped, cases = Counter(), {}
+    for i, cs in changes.items():
+        st = stages(sorted(cs), dropped)
+        if REQUIRED <= st.keys():
+            r = issues[i]
+            cases[r["key"]] = {"stages": st, "type": r["type"] or "None", "priority": r["priority"] or "None"}
+    print(f"{len(cases)} issues; stages dropped as rework: {dict(dropped)}")
+    return cases
+
+
+def derive():
+    """The process, an arc for each move between stages the issues make; each issue, its type and priority and the
+       optional stages it reached; three records per stage reached, dated by its start and naming its agent: its
+       turnaround, from waiting to leaving, its work, in progress, and its wait, all in hours."""
+    cases = read_issues()
+    made = moves([s for s in ORDER if s in c["stages"]] for c in cases.values())
+    job_name = dict(JOBS)
+    trace = []
+    for i, c in cases.items():
+        for s in ORDER:
+            if s in c["stages"]:
+                start, waiting, work, end, agent = c["stages"][s]
+                who = [f"u{agent}"] if agent else None
+                trace += [record(i, s, start, "turnaround", hours(start, end, 2), who),
+                          record(i, s, start, "work", hours(work, end, 2), who),
+                          record(i, s, start, "wait", hours(waiting, work, 2) if waiting else 0, who)]
+    build(DATASET_ID,
+          process_from_moves([(s, name, j, job_name[j]) for s, name, j, _, _ in STAGES], made, PRODUCT, METRICS),
+          specification(SPECIFICATION),
+          {i: instance(i, "issue", {"type": c["type"], "priority": c["priority"]},
+                       [instance(i, NODE[s]) for s in ORDER if s in c["stages"] and s in NODE])
+           for i, c in cases.items()},
+          trace,
+          lambda a: f"Moodle user {a[1:]}", records=RECORDS)
+
+
+if __name__ == "__main__":
+    derive()

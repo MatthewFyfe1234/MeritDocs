@@ -1,0 +1,118 @@
+import { Fragment } from 'react';
+import { Flag } from 'lucide-react';
+import { SlideLayout } from '@/components/slides/SlideLayout';
+import { infections, SYMPTOM_GROUPS, symptoms, systemOf } from '../data';
+import type { Infection } from '../data';
+import { REVIEW, ReviewFlag } from '../components';
+
+// Columns: every condition except the acute short-course infections, in system order
+const acute = ['anaplasma', 'powassan', 'tbe', 'plasmodium'];
+const order = ['vector', 'gut', 'intracellular', 'viral', 'immune', 'endocrine', 'nervous', 'environmental', 'nutritional'];
+
+const short: Record<string, string> = {
+  borrelia: 'Lyme', miyamotoi: 'B. miyamotoi', babesia: 'Babesia', bartonella: 'Bartonella',  hpylori: 'H. pylori', sibo: 'SIBO', candida: 'Candida', parasites: 'Parasites',
+  mycoplasma: 'Mycoplasma', chlamydia: 'C. pneumoniae', ureaplasma: 'Ureaplasma',
+  herpesviruses: 'EBV / CMV / HHV-6', mcas: 'MCAS', histamine: 'Histamine int.',
+  thyroid: 'Thyroid', neuroborreliosis: 'Neuroborreliosis', parkinsonism: 'Parkinsonism',
+  mycotoxins: 'Mycotoxins', pots: 'POTS', sfn: 'Small fibre neur.',
+  deficiency: 'Iron deficiency',
+};
+
+const columns: Infection[] = infections
+  .filter(i => !acute.includes(i.id))
+  .sort((a, b) => order.indexOf(a.system) - order.indexOf(b.system));
+
+// Consecutive columns sharing a system, for the header band and dividers
+const runs = columns.reduce<{ system: Infection['system']; start: number; span: number }[]>((acc, inf, i) => {
+  const last = acc[acc.length - 1];
+  if (last && last.system === inf.system) last.span++;
+  else acc.push({ system: inf.system, start: i, span: 1 });
+  return acc;
+}, []);
+const runStarts = new Set(runs.map(r => r.start));
+
+// Columns share the width; the right padding leaves room for the last tilted labels
+const LABEL_W = 175;
+const grid = { gridTemplateColumns: `${LABEL_W}px repeat(${columns.length}, minmax(0, 1fr))`, paddingRight: 70 };
+
+// Short band labels so single-column systems don't run into each other
+const band: Record<string, string> = {
+  vector: 'Vector-borne / blood', gut: 'Gut', intracellular: 'Intracellular', viral: 'Viral',
+  immune: 'Immune', endocrine: 'Endo.', nervous: 'Nervous system', environmental: 'Env.', nutritional: 'Nutr.',};
+const divider = (i: number) => (runStarts.has(i) ? '1px solid var(--slide-border-primary)' : undefined);
+
+function Mark({ link }: { link?: 'common' | 'possible' }) {
+  if (!link) return null;
+  return link === 'common'
+    ? <span className="inline-block w-[11px] h-[11px] rounded-full" style={{ backgroundColor: 'var(--slide-primary)' }} />
+    : <span className="inline-block w-[11px] h-[11px] rounded-full" style={{ border: '1.5px solid var(--slide-primary)', opacity: 0.7 }} />;
+}
+
+export function SymptomSlide() {
+  return (
+    <SlideLayout
+      title="Symptoms and Possible Causes"
+      subtitle="Read down a column to see how much of the picture a condition could explain."
+    >
+      <div className="flex-1 min-h-0 flex flex-col">
+        <div className="grid" style={grid}>
+          {/* System band */}
+          <div />
+          {runs.map(r => (
+            <div key={r.start} className="text-[8px] font-bold uppercase tracking-wide text-center leading-tight px-0.5 pb-0.5"
+              style={{ gridColumn: `${r.start + 2} / span ${r.span}`, color: 'var(--slide-primary)', borderLeft: divider(r.start),
+                borderBottom: '1px solid var(--slide-border-primary)' }}>
+              {band[r.system] ?? systemOf(r.system).label}
+            </div>
+          ))}
+
+          {/* Condition names, vertical */}
+          <div />
+          {columns.map((c, i) => (
+            <div key={c.id} className="relative h-[88px]" style={{ borderLeft: divider(i) }}>
+              <span className="absolute left-1/2 bottom-1 origin-bottom-left text-[11.5px] font-semibold whitespace-nowrap inline-flex items-center gap-1"
+                style={{ transform: 'rotate(-45deg)', color: c.review ? REVIEW[c.review.kind] : 'var(--slide-text)' }}>
+                {short[c.id] ?? c.name}
+                <ReviewFlag inf={c} />
+              </span>
+            </div>
+          ))}
+
+          {/* Symptom rows, grouped */}
+          {SYMPTOM_GROUPS.map(g => (
+            <Fragment key={g}>
+              <div className="text-[9px] font-bold uppercase tracking-wider pt-1 pb-0.5"
+                style={{ gridColumn: `1 / span ${columns.length + 1}`, color: 'var(--slide-accent)', borderBottom: '1px solid var(--slide-border)' }}>
+                {g}
+              </div>
+              {symptoms.filter(s => s.group === g).map(s => (
+                <Fragment key={s.label}>
+                  <div className="text-[11px] py-[1.5px] truncate" style={{ color: 'var(--slide-text)', borderBottom: '1px solid var(--slide-border)' }}>
+                    {s.label}
+                  </div>
+                  {columns.map((c, i) => (
+                    <div key={c.id} className="flex items-center justify-center"
+                      style={{ borderLeft: divider(i), borderBottom: '1px solid var(--slide-border)' }}>
+                      <Mark link={s.links[c.id]} />
+                    </div>
+                  ))}
+                </Fragment>
+              ))}
+            </Fragment>
+          ))}
+        </div>
+      </div>
+      <p className="text-[9px] mt-1.5 shrink-0 flex items-center gap-3" style={{ color: 'var(--slide-text-muted)' }}>
+        <span className="inline-flex items-center gap-1"><Mark link="common" /> common cause</span>
+        <span className="inline-flex items-center gap-1"><Mark link="possible" /> possible cause</span>
+        <span className="inline-flex items-center gap-1" style={{ color: REVIEW.drop }}>
+          <Flag className="w-2.5 h-2.5" fill={REVIEW.drop} stroke={REVIEW.drop} /> consider dropping
+        </span>
+        <span className="inline-flex items-center gap-1" style={{ color: REVIEW.test }}>
+          <Flag className="w-2.5 h-2.5" fill={REVIEW.test} stroke={REVIEW.test} /> worth testing
+        </span>
+        <span>Plausible links for discussion, not a diagnosis. Acute short-course infections left out.</span>
+      </p>
+    </SlideLayout>
+  );
+}

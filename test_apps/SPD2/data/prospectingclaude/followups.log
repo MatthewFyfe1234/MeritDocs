@@ -1,0 +1,120 @@
+=== window follow-ups at 3 Thu Nov 26 15:32:23 GMTST 2026
+start wahis-measures
+start simulation.unfolding_others all
+start simulation.ladder all
+sf-buildings days: 0 projects whose steps overlapped left out, 27874 kept
+wahis days, leave-one-out: 500 outbreaks, 486 forecast all three ways; typical error (share over at r 0.8)
+  the model: 33% (0.19)
+  the baseline, every node: 28% (0.21)
+  the baseline, the outbreak node alone: 32% (0.20)
+done wahis-measures (exit )
+sf-buildings days: the amount still to come after k steps done, typical error (median |actual -
+forecast| / forecast at r 0.5) and share over the forecast at r 0.8 (nominal 0.20); n checkpoints.
+  after 1 done (n 498): model 95% (0.16) | adjusted 98% (0.10) | dependent - | baseline 88% (0.11)
+      paired: the model's median closer in 338, the baseline's in 160, tied 0; sign test p 1.08e-15
+  after 2 done (n 252): model 58% (0.17) | adjusted 80% (0.13) | dependent - | baseline 59% (0.08)
+      paired: the model's median closer in 152, the baseline's in 100, tied 0; sign test p 0.00127
+  after 3 done (n 102): model 53% (0.17) | adjusted 63% (0.18) | dependent - | baseline 51% (0.03)
+      paired: the model's median closer in 59, the baseline's in 43, tied 0; sign test p 0.137
+  after 4 done (n 29): model 68% (0.21) | adjusted 63% (0.17) | dependent - | baseline 55% (0.00)
+      paired: the model's median closer in 16, the baseline's in 13, tied 0; sign test p 0.711
+scales duration: 181 projects whose steps overlapped left out, 9210 kept
+scales duration: the amount still to come after k steps done, typical error (median |actual -
+forecast| / forecast at r 0.5) and share over the forecast at r 0.8 (nominal 0.20); n checkpoints.
+  after 1 done (n 481): model 48% (0.24) | adjusted 48% (0.24) | dependent - | baseline 47% (0.22)
+      paired: the model's median closer in 211, the baseline's in 255, tied 15; sign test p 0.0463
+  after 2 done (n 278): model 59% (0.29) | adjusted 72% (0.33) | dependent - | baseline 57% (0.22)
+      paired: the model's median closer in 127, the baseline's in 151, tied 0; sign test p 0.168
+  after 3 done (n 128): model 57% (0.18) | adjusted 65% (0.21) | dependent - | baseline 61% (0.16)
+      paired: the model's median closer in 82, the baseline's in 46, tied 0; sign test p 0.00186
+  after 4 done (n 46): model 40% (0.15) | adjusted 36% (0.20) | dependent - | baseline 54% (0.15)
+      paired: the model's median closer in 29, the baseline's in 15, tied 2; sign test p 0.0488
+  after 5 done (n 22): model 44% (0.09) | adjusted 47% (0.14) | dependent - | baseline 54% (0.09)
+      paired: the model's median closer in 17, the baseline's in 5, tied 0; sign test p 0.0169
+  after 6 done (n 4): model 60% (0.50) | adjusted 36% (0.25) | dependent - | baseline 80% (0.25)
+      paired: the model's median closer in 3, the baseline's in 1, tied 0; sign test p 0.625
+  after 7 done (n 1): model 25% (0.00) | adjusted 25% (0.00) | dependent - | baseline 79% (0.00)
+      paired: the model's median closer in 1, the baseline's in 0, tied 0; sign test p 1
+wahis days: 0 projects whose steps overlapped left out, 9640 kept
+wahis days: the amount still to come after k steps done, typical error (median |actual -
+forecast| / forecast at r 0.5) and share over the forecast at r 0.8 (nominal 0.20); n checkpoints.
+  after 1 done (n 378): model 31% (0.19) | adjusted 31% (0.19) | dependent - | baseline 27% (0.20)
+      paired: the model's median closer in 153, the baseline's in 218, tied 7; sign test p 0.000868
+  after 2 done (n 375): model 33% (0.19) | adjusted 33% (0.19) | dependent - | baseline 28% (0.20)
+      paired: the model's median closer in 157, the baseline's in 212, tied 6; sign test p 0.00487
+  after 3 done (n 373): model 36% (0.21) | adjusted 36% (0.21) | dependent - | baseline 29% (0.18)
+      paired: the model's median closer in 170, the baseline's in 196, tied 7; sign test p 0.191
+  after 4 done (n 346): model 54% (0.28) | adjusted 54% (0.28) | dependent - | baseline 50% (0.13)
+      paired: the model's median closer in 211, the baseline's in 127, tied 8; sign test p 5.72e-06
+  after 5 done (n 334): model inf% (0.38) | adjusted inf% (0.38) | dependent - | baseline 100% (0.07)
+      paired: the model's median closer in 262, the baseline's in 67, tied 5; sign test p 2.19e-28
+  after 6 done (n 319): model inf% (0.50) | adjusted inf% (0.50) | dependent - | baseline 100% (0.00)
+      paired: the model's median closer in 319, the baseline's in 0, tied 0; sign test p 1.87e-96
+  after 7 done (n 248): model inf% (0.50) | adjusted inf% (0.50) | dependent - | baseline 100% (0.00)
+      paired: the model's median closer in 248, the baseline's in 0, tied 0; sign test p 4.42e-75
+  after 8 done (n 163): model inf% (0.50) | adjusted inf% (0.50) | dependent - | baseline 100% (0.00)
+      paired: the model's median closer in 163, the baseline's in 0, tied 0; sign test p 1.71e-49
+  after 9 done (n 92): model inf% (0.50) | adjusted inf% (0.50) | dependent - | baseline 100% (0.00)
+      paired: the model's median closer in 92, the baseline's in 0, tied 0; sign test p 4.04e-28
+  after 10 done (n 26): model inf% (0.50) | adjusted inf% (0.50) | dependent - | baseline 100% (0.00)
+      paired: the model's median closer in 26, the baseline's in 0, tied 0; sign test p 2.98e-08
+  after 11 done (n 7): model inf% (0.50) | adjusted inf% (0.50) | dependent - | baseline 100% (0.00)
+      paired: the model's median closer in 7, the baseline's in 0, tied 0; sign test p 0.0156
+bpic2012 turnaround: 0 projects whose steps overlapped left out, 9606 kept
+moodle turnaround, leave-one-out: 500 projects, 500 forecast by every rung; typical error (share over at r 0.8)
+  whole: 60% (0.22)
+  steps: 64% (0.25)
+  + desc: 64% (0.24)
+  + weekday: 58% (0.22)
+  + agent: 65% (0.24)
+  whole, with the descriptors: 64% (0.24)
+bpic2012 turnaround: the amount still to come after k steps done, typical error (median |actual -
+forecast| / forecast at r 0.5) and share over the forecast at r 0.8 (nominal 0.20); n checkpoints.
+  after 1 done (n 336): model 43% (0.24) | adjusted 99% (0.46) | dependent - | baseline 50% (0.23)
+      paired: the model's median closer in 159, the baseline's in 177, tied 0; sign test p 0.354
+  after 2 done (n 207): model 48% (0.21) | adjusted 87% (0.37) | dependent - | baseline 50% (0.14)
+      paired: the model's median closer in 121, the baseline's in 86, tied 0; sign test p 0.0179
+  after 3 done (n 115): model 89% (0.30) | adjusted 97% (0.33) | dependent - | baseline 66% (0.07)
+      paired: the model's median closer in 72, the baseline's in 43, tied 0; sign test p 0.00874
+  after 4 done (n 29): model 139% (0.34) | adjusted 102% (0.34) | dependent - | baseline 86% (0.07)
+      paired: the model's median closer in 16, the baseline's in 13, tied 0; sign test p 0.711
+msha days: 7048 projects whose steps overlapped left out, 29661 kept
+msha days: the amount still to come after k steps done, typical error (median |actual -
+forecast| / forecast at r 0.5) and share over the forecast at r 0.8 (nominal 0.20); n checkpoints.
+  after 1 done (n 325): model 17% (0.13) | adjusted 45% (0.26) | dependent - | baseline 15% (0.19)
+      paired: the model's median closer in 130, the baseline's in 195, tied 0; sign test p 0.00037
+  after 2 done (n 325): model 16% (0.17) | adjusted 61% (0.52) | dependent - | baseline 16% (0.18)
+      paired: the model's median closer in 170, the baseline's in 155, tied 0; sign test p 0.437
+  after 3 done (n 325): model 19% (0.18) | adjusted 32% (0.42) | dependent - | baseline 27% (0.16)
+      paired: the model's median closer in 213, the baseline's in 112, tied 0; sign test p 2.26e-08
+done simulation.unfolding_others all (exit )
+msha days, leave-one-out: 500 projects, 500 forecast by every rung; typical error (share over at r 0.8)
+  whole: 21% (0.22)
+  steps: 17% (0.14)
+  + desc: 17% (0.16)
+  + month: 17% (0.15)
+  + agent: 18% (0.16)
+  whole, with the descriptors: 15% (0.18)
+lade minutes, leave-one-out: 500 projects, 500 forecast by every rung; typical error (share over at r 0.8)
+  whole: 50% (0.22)
+  steps: 50% (0.22)
+  + desc: 31% (0.24)
+  + hour: 29% (0.24)
+  + agent: 29% (0.22)
+  whole, with the descriptors: 31% (0.24)
+sf-buildings days, leave-one-out: 500 projects, 500 forecast by every rung; typical error (share over at r 0.8)
+  whole: 78% (0.23)
+  steps: 68% (0.20)
+  + desc: 64% (0.22)
+  + month: 62% (0.22)
+  + agent: 60% (0.22)
+  whole, with the descriptors: 58% (0.20)
+bpic2012 turnaround, leave-one-out: 500 projects, 500 forecast by every rung; typical error (share over at r 0.8)
+  whole: 98% (0.24)
+  steps: 60% (0.23)
+  + desc: 58% (0.24)
+  + hour: 50% (0.23)
+  + agent: 54% (0.23)
+  whole, with the descriptors: 55% (0.23)
+done simulation.ladder all (exit )
+all done

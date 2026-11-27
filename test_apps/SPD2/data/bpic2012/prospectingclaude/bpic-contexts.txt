@@ -1,0 +1,57 @@
+
+load: {'mid': 7948, 'low': 6434, 'high': 7599}
+
+evaluation-turnaround-load: bpic2012 turnaround, 500 projects tested
+  whole project: model 66%, baseline 60%, scored on 500 (forecast: model 500, baseline 500, both 500)
+  over at r 0.5 (nominal 0.50): model 0.57, baseline 0.57
+  over at r 0.8 (nominal 0.20): model 0.31, baseline 0.27
+  over at r 0.9 (nominal 0.10): model 0.21, baseline 0.17
+  step complete (n 393): model 109%, plain 171%, over at r 0.5 / 0.8 0.59 / 0.33
+  step incomplete (n 103): model 100%, plain 100%, over at r 0.5 / 0.8 0.57 / 0.30
+  step leads (n 242): model 86%, plain 91%, over at r 0.5 / 0.8 0.46 / 0.18
+  step offers (n 272): model 36%, plain 37%, over at r 0.5 / 0.8 0.60 / 0.28
+  step validate (n 183): model 50%, plain 51%, over at r 0.5 / 0.8 0.43 / 0.24
+
+agentday: {'low': 6485, 'mid': 6780, 'high': 7342}
+
+evaluation-turnaround-agentday: bpic2012 turnaround, 500 projects tested
+  whole project: model 59%, baseline 60%, scored on 500 (forecast: model 500, baseline 500, both 500)
+  over at r 0.5 (nominal 0.50): model 0.55, baseline 0.57
+  over at r 0.8 (nominal 0.20): model 0.30, baseline 0.27
+  over at r 0.9 (nominal 0.10): model 0.19, baseline 0.17
+  step complete (n 393): model 99%, plain 171%, over at r 0.5 / 0.8 0.59 / 0.29
+  step incomplete (n 103): model 100%, plain 100%, over at r 0.5 / 0.8 0.54 / 0.23
+  step leads (n 242): model 94%, plain 91%, over at r 0.5 / 0.8 0.50 / 0.19
+  step offers (n 272): model 37%, plain 37%, over at r 0.5 / 0.8 0.54 / 0.26
+  step validate (n 183): model 52%, plain 51%, over at r 0.5 / 0.8 0.47 / 0.27
+
+elapsed: {'low': 8041, 'high': 5744, 'mid': 8196}
+
+evaluation-turnaround-elapsed: bpic2012 turnaround, 500 projects tested
+  whole project: model 64%, baseline 60%, scored on 500 (forecast: model 500, baseline 500, both 500)
+  over at r 0.5 (nominal 0.50): model 0.56, baseline 0.57
+  over at r 0.8 (nominal 0.20): model 0.29, baseline 0.27
+  over at r 0.9 (nominal 0.10): model 0.18, baseline 0.17
+  step complete (n 393): model 112%, plain 171%, over at r 0.5 / 0.8 0.59 / 0.28
+  step incomplete (n 103): model 100%, plain 100%, over at r 0.5 / 0.8 0.57 / 0.23
+  step leads (n 242): model 91%, plain 91%, over at r 0.5 / 0.8 0.50 / 0.19
+  step offers (n 272): model 37%, plain 37%, over at r 0.5 / 0.8 0.53 / 0.25
+  step validate (n 183): model 54%, plain 51%, over at r 0.5 / 0.8 0.46 / 0.27
+
+evaluation-turnaround-recent30: bpic2012 turnaround, 500 projects tested
+  whole project: model 60%, baseline 60%, scored on 500 (forecast: model 500, baseline 500, both 500)
+  over at r 0.5 (nominal 0.50): model 0.51, baseline 0.57
+  over at r 0.8 (nominal 0.20): model 0.27, baseline 0.27
+  over at r 0.9 (nominal 0.10): model 0.16, baseline 0.17
+  step complete (n 393): model 98%, plain 171%, over at r 0.5 / 0.8 0.55 / 0.26
+  step incomplete (n 103): model 97%, plain 100%, over at r 0.5 / 0.8 0.51 / 0.22
+  step leads (n 242): model 92%, plain 91%, over at r 0.5 / 0.8 0.46 / 0.19
+  step offers (n 272): model 41%, plain 37%, over at r 0.5 / 0.8 0.47 / 0.20
+  step validate (n 183): model 58%, plain 51%, over at r 0.5 / 0.8 0.50 / 0.27
+
+bpic2012, whole project: typical error, each run on what it forecast | on the 500 projects every run forecast, with the share over at r 0.8
+  none: 500 of 500 forecast, 67% | 67%, 0.30
+  load: 500 of 500 forecast, 66% | 66%, 0.31
+  agentday: 500 of 500 forecast, 59% | 59%, 0.30
+  elapsed: 500 of 500 forecast, 64% | 64%, 0.29
+  last 30 days: 500 of 500 forecast, 59% | 59%, 0.27

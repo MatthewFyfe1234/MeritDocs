@@ -1,0 +1,41 @@
+18519 ward stays over 24 hours; skillsets called on in the first 24:
+  none: 7527
+  rehabilitation: 7106
+  specialist: 1043
+  social: 600
+  rehabilitation+social: 529
+  nursing: 408
+  nursing+rehabilitation: 310
+  rehabilitation+specialist: 299
+  social+specialist: 128
+  nursing+specialist: 97
+  palliative: 80
+  nursing+rehabilitation+social: 71
+  nursing+social: 57
+  rehabilitation+social+specialist: 56
+  palliative+rehabilitation: 37
+  nursing+rehabilitation+specialist: 34
+  palliative+specialist: 24
+  nursing+rehabilitation+social+specialist: 21
+  palliative+social: 19
+  nursing+social+specialist: 14
+  palliative+rehabilitation+social: 11
+  palliative+rehabilitation+specialist: 10
+  nursing+palliative: 9
+  nursing+palliative+rehabilitation+social: 6
+  palliative+social+specialist: 5
+  nursing+palliative+specialist: 5
+  palliative+rehabilitation+social+specialist: 4
+  nursing+palliative+rehabilitation: 3
+  nursing+palliative+social: 3
+  nursing+palliative+rehabilitation+specialist: 1
+  nursing+palliative+rehabilitation+social+specialist: 1
+  nursing+palliative+social+specialist: 1
+
+Hours still to come on the ward after its first 24, 500 stays: typical error (over at r 0.8)
+  everyone's 48% (0.17); by the skillsets called on 47% (0.16)
+  none (n 194): 55% against 56%, median actual 70 h, forecast 89 / 84 h
+  rehabilitation (n 198): 33% against 35%, median actual 64 h, forecast 61 / 60 h
+  specialist (n 27): 48% against 58%, median actual 93 h, forecast 89 / 101 h
+  social (n 16): 44% against 47%, median actual 68 h, forecast 93 / 95 h
+  rehabilitation+social (n 15): 51% against 45%, median actual 89 h, forecast 88 / 108 h

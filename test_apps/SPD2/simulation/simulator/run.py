@@ -13,10 +13,10 @@ from business.checks import check_extension
 from business.project import delivery, reissue, take
 from business.structure.derivation import derive, late, leaving
 from business.structure.specification import read_selection
-from simulation.builder import change
-from simulation.events import emit
-from simulation.policy import self_select
-from simulation.world import load_world, outcome, random_selection
+from simulation.simulator.builder import change
+from simulation.simulator.events import emit
+from simulation.simulator.policy import self_select
+from simulation.simulator.world import load_world, outcome, random_selection
 
 
 class Late(ValueError):
@@ -150,10 +150,12 @@ def advance(dataset_id, tree, project, r, to_end, keep_open=False):
                  before=M["agents"][held].name, after=M["agents"][agent].name)
         taken[j] = take(j, agent, offered)
 
+    held = {j: t.agent for j, t in taken.items()}         # an agent holding two jobs works their steps in turn
     trace, records, executed_now = M["trace"], [], []
     time = next(iter(M["operators"]), None)               # the metric accumulated along paths, if any
     while True:
-        so_far = delivery(project, process, G, M["mu"], selections, trace + read_trace(records), M["operators"])
+        so_far = delivery(project, process, G, M["mu"], selections, trace + read_trace(records), M["operators"],
+                          holders=held)
         if not so_far.ready:
             break
         if time is not None and all(s in so_far.arrived[time] for s in so_far.ready):
@@ -174,11 +176,11 @@ def advance(dataset_id, tree, project, r, to_end, keep_open=False):
 
     business.write_model(dataset_id, selections={**saved(dataset_id, "selections", {}), project: tree},
                          trace=[*saved(dataset_id, "trace", []), *records])
-    delivered = business.delivered(business.load_model(dataset_id), project)
+    delivered = business.delivered(business.load_model(dataset_id), project, holders=held)
     done = len(delivered.recorded) == len(process.steps) and not keep_open
     state.pop(project, None)
     if not done:
-        state[project] = {"taken": {j: t.agent for j, t in taken.items()}}
+        state[project] = {"taken": held}
     save_runs(dataset_id, state)
 
     for s in executed_now:

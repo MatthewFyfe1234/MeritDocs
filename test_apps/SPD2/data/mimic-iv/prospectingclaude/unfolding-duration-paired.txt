@@ -1,0 +1,14 @@
+mimic-iv duration: the amount still to come after k steps done, typical error (median |actual -
+forecast| / forecast at r 0.5) and share over the forecast at r 0.8 (nominal 0.20); n checkpoints.
+  after 1 done (n 1478): model 35% (0.18) | adjusted 54% (0.28) | dependent - | baseline 41% (0.18)
+      paired: the model's median closer in 831, the baseline's in 647, tied 0; sign test p 1.94e-06
+  after 2 done (n 1317): model 35% (0.19) | adjusted 46% (0.22) | dependent - | baseline 93% (0.08)
+      paired: the model's median closer in 1021, the baseline's in 296, tied 0; sign test p 1.5e-88
+  after 3 done (n 668): model 27% (0.19) | adjusted 43% (0.28) | dependent - | baseline 74% (0.09)
+      paired: the model's median closer in 511, the baseline's in 157, tied 0; sign test p 1.33e-44
+  after 4 done (n 399): model 29% (0.20) | adjusted 43% (0.31) | dependent - | baseline 46% (0.08)
+      paired: the model's median closer in 288, the baseline's in 111, tied 0; sign test p 3.16e-19
+  after 5 done (n 287): model 41% (0.22) | adjusted 46% (0.25) | dependent - | baseline 95% (0.01)
+      paired: the model's median closer in 274, the baseline's in 13, tied 0; sign test p 9.22e-65
+  after 6 done (n 32): model 39% (0.19) | adjusted 42% (0.19) | dependent - | baseline 97% (0.00)
+      paired: the model's median closer in 32, the baseline's in 0, tied 0; sign test p 4.66e-10

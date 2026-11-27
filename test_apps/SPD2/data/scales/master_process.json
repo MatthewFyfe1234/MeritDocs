@@ -1,0 +1,310 @@
+{
+  "jobs": [
+    {
+      "id": "PA",
+      "name": "Plaintiff's attorney"
+    },
+    {
+      "id": "DA",
+      "name": "Defence attorney"
+    },
+    {
+      "id": "DJ",
+      "name": "District judge"
+    },
+    {
+      "id": "MJ",
+      "name": "Magistrate judge"
+    }
+  ],
+  "steps": [
+    {
+      "id": "complaint",
+      "name": "Complaint",
+      "job": "PA"
+    },
+    {
+      "id": "mtd",
+      "name": "Motion to dismiss",
+      "job": "DA"
+    },
+    {
+      "id": "mtd-response",
+      "name": "Response to the motion to dismiss",
+      "job": "PA"
+    },
+    {
+      "id": "mtd-ruling",
+      "name": "Ruling on the motion to dismiss",
+      "job": "DJ"
+    },
+    {
+      "id": "answer",
+      "name": "Answer",
+      "job": "DA"
+    },
+    {
+      "id": "settlement",
+      "name": "Settlement conference",
+      "job": "MJ"
+    },
+    {
+      "id": "sj",
+      "name": "Motion for summary judgment",
+      "job": "DA"
+    },
+    {
+      "id": "sj-response",
+      "name": "Response to summary judgment",
+      "job": "PA"
+    },
+    {
+      "id": "sj-ruling",
+      "name": "Ruling on summary judgment",
+      "job": "DJ"
+    },
+    {
+      "id": "close",
+      "name": "Close",
+      "job": "DJ"
+    }
+  ],
+  "arcs": [
+    {
+      "product": "Claim",
+      "src": null,
+      "tgt": "complaint",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Served complaint",
+      "src": "complaint",
+      "tgt": "mtd",
+      "basis": "data"
+    },
+    {
+      "product": "Motion to dismiss",
+      "src": "mtd",
+      "tgt": "mtd-response",
+      "basis": "data"
+    },
+    {
+      "product": "Briefed motion to dismiss",
+      "src": "mtd-response",
+      "tgt": "mtd-ruling",
+      "basis": "data"
+    },
+    {
+      "product": "Surviving claims",
+      "src": "mtd-ruling",
+      "tgt": "answer",
+      "basis": "data"
+    },
+    {
+      "product": "Joined issues",
+      "src": "answer",
+      "tgt": "settlement",
+      "basis": "data"
+    },
+    {
+      "product": "Joined issues",
+      "src": "answer",
+      "tgt": "sj",
+      "basis": "data"
+    },
+    {
+      "product": "Motion for summary judgment",
+      "src": "sj",
+      "tgt": "sj-response",
+      "basis": "data"
+    },
+    {
+      "product": "Briefed motion for summary judgment",
+      "src": "sj-response",
+      "tgt": "sj-ruling",
+      "basis": "data"
+    },
+    {
+      "product": "Summary judgment ruling",
+      "src": "sj-ruling",
+      "tgt": "close",
+      "basis": "data"
+    },
+    {
+      "product": "Settlement terms",
+      "src": "settlement",
+      "tgt": "close",
+      "basis": "data"
+    },
+    {
+      "product": "Court resolution",
+      "src": "close",
+      "tgt": null,
+      "basis": "reasoned"
+    },
+    {
+      "product": "Served complaint",
+      "src": "complaint",
+      "tgt": "mtd-response",
+      "basis": "data"
+    },
+    {
+      "product": "Briefed motion to dismiss",
+      "src": "mtd-response",
+      "tgt": "sj-response",
+      "basis": "data"
+    },
+    {
+      "product": "Motion to dismiss",
+      "src": "mtd",
+      "tgt": "answer",
+      "basis": "data"
+    },
+    {
+      "product": "Surviving claims",
+      "src": "mtd-ruling",
+      "tgt": "sj-ruling",
+      "basis": "data"
+    },
+    {
+      "product": "Served complaint",
+      "src": "complaint",
+      "tgt": "mtd-ruling",
+      "basis": "data"
+    },
+    {
+      "product": "Served complaint",
+      "src": "complaint",
+      "tgt": "answer",
+      "basis": "data"
+    },
+    {
+      "product": "Served complaint",
+      "src": "complaint",
+      "tgt": "settlement",
+      "basis": "data"
+    },
+    {
+      "product": "Served complaint",
+      "src": "complaint",
+      "tgt": "sj",
+      "basis": "data"
+    },
+    {
+      "product": "Served complaint",
+      "src": "complaint",
+      "tgt": "close",
+      "basis": "data"
+    },
+    {
+      "product": "Motion to dismiss",
+      "src": "mtd",
+      "tgt": "mtd-ruling",
+      "basis": "data"
+    },
+    {
+      "product": "Motion to dismiss",
+      "src": "mtd",
+      "tgt": "settlement",
+      "basis": "data"
+    },
+    {
+      "product": "Motion to dismiss",
+      "src": "mtd",
+      "tgt": "sj-ruling",
+      "basis": "data"
+    },
+    {
+      "product": "Motion to dismiss",
+      "src": "mtd",
+      "tgt": "close",
+      "basis": "data"
+    },
+    {
+      "product": "Briefed motion to dismiss",
+      "src": "mtd-response",
+      "tgt": "answer",
+      "basis": "data"
+    },
+    {
+      "product": "Briefed motion to dismiss",
+      "src": "mtd-response",
+      "tgt": "settlement",
+      "basis": "data"
+    },
+    {
+      "product": "Briefed motion to dismiss",
+      "src": "mtd-response",
+      "tgt": "sj",
+      "basis": "data"
+    },
+    {
+      "product": "Briefed motion to dismiss",
+      "src": "mtd-response",
+      "tgt": "close",
+      "basis": "data"
+    },
+    {
+      "product": "Surviving claims",
+      "src": "mtd-ruling",
+      "tgt": "settlement",
+      "basis": "data"
+    },
+    {
+      "product": "Surviving claims",
+      "src": "mtd-ruling",
+      "tgt": "sj",
+      "basis": "data"
+    },
+    {
+      "product": "Surviving claims",
+      "src": "mtd-ruling",
+      "tgt": "sj-response",
+      "basis": "data"
+    },
+    {
+      "product": "Joined issues",
+      "src": "answer",
+      "tgt": "sj-ruling",
+      "basis": "data"
+    },
+    {
+      "product": "Joined issues",
+      "src": "answer",
+      "tgt": "close",
+      "basis": "data"
+    },
+    {
+      "product": "Motion for summary judgment",
+      "src": "sj",
+      "tgt": "sj-ruling",
+      "basis": "data"
+    },
+    {
+      "product": "Motion for summary judgment",
+      "src": "sj",
+      "tgt": "close",
+      "basis": "data"
+    },
+    {
+      "product": "Briefed motion for summary judgment",
+      "src": "sj-response",
+      "tgt": "close",
+      "basis": "data"
+    }
+  ],
+  "metrics": [
+    {
+      "name": "duration",
+      "kind": "numerical"
+    },
+    {
+      "name": "ruling",
+      "kind": "categorical",
+      "steps": [
+        "mtd-ruling",
+        "sj-ruling"
+      ]
+    }
+  ]
+}

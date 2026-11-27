@@ -1,0 +1,32 @@
+== red cells: 14947 orders tested
+  forward, error in the rise: forecast 0.50, textbook 0.60
+  inverse, orders below the target 8.0: 8722; given as recommended 93%, above 0%, below 7%; target reached 59%
+   band before        as recommended                 above                 below
+           5.5         41% (n   278)                     -         28% (n    36)
+           6.0         37% (n   898)                     -         24% (n   195)
+           6.5         49% (n  2725)                     -         28% (n   302)
+           7.0         68% (n  2102)                     -                     -
+           7.5         87% (n  1951)                     -                     -
+
+== magnesium sulfate: 20901 orders tested
+  forward, error in the rise: forecast 0.20, textbook 0.16
+  inverse, orders below the target 2.0: 18076; given as recommended 25%, above 75%, below 0%; target reached 84%
+   band before        as recommended                 above                 below
+           1.0         69% (n   180)         78% (n    77)                     -
+           1.2         69% (n   663)         88% (n   136)                     -
+           1.4         71% (n  1601)         85% (n  1039)                     -
+           1.6         72% (n  1950)         85% (n  4103)                     -
+           1.8         73% (n    48)         91% (n  8158)                     -
+
+== potassium chloride: 34613 orders tested
+  forward, error in the rise: forecast 0.30, textbook 0.30
+  inverse, orders below the target 4.0: 27298; given as recommended 15%, above 7%, below 78%; target reached 37%
+   band before        as recommended                 above                 below
+           2.6                     -                     -         23% (n   315)
+           2.8         20% (n    60)         27% (n    41)         22% (n   797)
+           3.0         20% (n   136)         22% (n   102)         26% (n  2015)
+           3.2         37% (n   126)         30% (n   233)         29% (n  3712)
+           3.4         45% (n   582)         37% (n   247)         32% (n  5289)
+           3.6         52% (n   456)         50% (n   137)         38% (n  7052)
+           3.8         54% (n  2643)         62% (n  1125)         47% (n  1968)
+

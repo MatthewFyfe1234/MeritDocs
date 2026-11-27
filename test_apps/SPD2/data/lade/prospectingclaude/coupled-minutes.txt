@@ -1,0 +1,82 @@
+
+hour against the descriptors: Cramer's V over all steps (by step)
+  package.window minutes: 0.54 (pickup 0.54)
+  package.area type: 0.03 (pickup 0.03)
+
+courier against the descriptors: Cramer's V over all steps (by step)
+  package.area type: 0.33 (pickup 0.33)
+  package.window minutes: 0.13 (pickup 0.13)
+
+evaluation-minutes-cd-none: lade minutes, 500 projects tested
+  whole project: model 31%, baseline 31%, scored on 416 (forecast: model 416, baseline 416, both 416)
+  over at r 0.5 (nominal 0.50): model 0.48, baseline 0.49
+  over at r 0.8 (nominal 0.20): model 0.19, baseline 0.19
+  over at r 0.9 (nominal 0.10): model 0.10, baseline 0.10
+  step pickup (n 500): model 31%, plain 46%, over at r 0.5 / 0.8 0.48 / 0.19
+
+evaluation-minutes-cd-none-nodesc: lade minutes, 500 projects tested
+  whole project: model 47%, baseline 46%, scored on 416 (forecast: model 416, baseline 416, both 416)
+  over at r 0.5 (nominal 0.50): model 0.47, baseline 0.47
+  over at r 0.8 (nominal 0.20): model 0.16, baseline 0.16
+  over at r 0.9 (nominal 0.10): model 0.09, baseline 0.09
+  step pickup (n 500): model 47%, plain 46%, over at r 0.5 / 0.8 0.47 / 0.16
+
+cd-hour: {'07': 7617, '08': 8303, '09': 3860, '15': 1496, '10': 2117, '11': 1497, '12': 1682, '13': 1555, '14': 1724, '16': 1518, '17': 14, '20': 2, '18': 1, '06': 4, '19': 1}
+
+evaluation-minutes-cd-hour: lade minutes, 500 projects tested
+  whole project: model 29%, baseline 31%, scored on 416 (forecast: model 416, baseline 416, both 416)
+  over at r 0.5 (nominal 0.50): model 0.47, baseline 0.49
+  over at r 0.8 (nominal 0.20): model 0.20, baseline 0.19
+  over at r 0.9 (nominal 0.10): model 0.10, baseline 0.10
+  step pickup (n 500): model 29%, plain 46%, over at r 0.5 / 0.8 0.47 / 0.20
+
+lade, whole project: typical error, each run on what it forecast | on the 416 projects every run forecast, with the share over at r 0.8
+  none: 416 of 500 forecast, 31% | 31%, 0.19
+  cd-hour: 416 of 500 forecast, 29% | 29%, 0.20
+
+cd-hour-nodesc: {'07': 7617, '08': 8303, '09': 3860, '15': 1496, '10': 2117, '11': 1497, '12': 1682, '13': 1555, '14': 1724, '16': 1518, '17': 14, '20': 2, '18': 1, '06': 4, '19': 1}
+
+evaluation-minutes-cd-hour-nodesc: lade minutes, 500 projects tested
+  whole project: model 46%, baseline 46%, scored on 416 (forecast: model 416, baseline 416, both 416)
+  over at r 0.5 (nominal 0.50): model 0.47, baseline 0.47
+  over at r 0.8 (nominal 0.20): model 0.18, baseline 0.16
+  over at r 0.9 (nominal 0.10): model 0.09, baseline 0.09
+  step pickup (n 500): model 46%, plain 46%, over at r 0.5 / 0.8 0.47 / 0.18
+
+lade, whole project: typical error, each run on what it forecast | on the 416 projects every run forecast, with the share over at r 0.8
+  none: 416 of 500 forecast, 47% | 47%, 0.16
+  cd-hour-nodesc: 416 of 500 forecast, 46% | 46%, 0.18
+
+cd-courier: {'k10165': 5050, 'k9410': 1308, 'k5540': 2011, 'k5940': 1875, 'k4923': 6506, 'k869': 11, 'k4564': 2389, 'k1469': 14, 'k15005': 20, 'k335': 23, 'k9614': 1, 'k9091': 1, 'k15099': 1, 'k5812': 1, 'k2166': 30, 'k1095': 68, 'k10422': 61, 'k8560': 4, 'k13473': 5, 'k2766': 9, 'k2831': 4, 'k6944': 41, 'k5152': 1, 'k1155': 17, 'k8574': 20, 'k9751': 23, 'k5205': 14, 'k13242': 2, 'k1609': 69, 'k10024': 2, 'k7151': 1, 'k10517': 2945, 'k15836': 36, 'k5829': 2, 'k1105': 4, 'k15839': 13, 'k14913': 5, 'k13014': 1, 'k11809': 3, 'k7585': 2, 'k5019': 2, 'k5953': 1, 'k4077': 27, 'k12710': 1, 'k7481': 4, 'k7443': 32, 'k378': 27, 'k436': 4, 'k5374': 26, 'k9368': 21, 'k14570': 28, 'k15985': 1, 'k2030': 3, 'k7072': 1, 'k2563': 32, 'k8568': 1, 'k10189': 1, 'k14584': 3, 'k15901': 25, 'k3443': 32, 'k2797': 37, 'k15978': 12, 'k6142': 3, 'k15520': 1, 'k10844': 1, 'k11832': 3, 'k14693': 1545, 'k15593': 2, 'k7252': 5, 'k14983': 22, 'k15063': 3, 'k11337': 1418, 'k3049': 44, 'k6082': 1, 'k4117': 15, 'k2713': 20, 'k12667': 9, 'k3067': 2, 'k6202': 1, 'k14624': 22, 'k9520': 20, 'k10094': 29, 'k8365': 1, 'k13766': 2, 'k3844': 4, 'k10130': 6, 'k14747': 3, 'k831': 20, 'k1690': 22, 'k3232': 8, 'k6190': 1, 'k2358': 2, 'k14965': 6, 'k676': 4, 'k10276': 15, 'k3324': 15, 'k16043': 2, 'k507': 3, 'k13629': 8, 'k12771': 6, 'k12882': 2, 'k10677': 4, 'k1963': 8, 'k4832': 1, 'k738': 790, 'k9233': 2, 'k7283': 1, 'k13102': 1, 'k13396': 3, 'k9192': 1, 'k11490': 46, 'k7782': 8, 'k1461': 7, 'k5107': 1, 'k4989': 1, 'k8826': 4, 'k2976': 1203, 'k5685': 2, 'k3131': 2, 'k14435': 2, 'k1540': 209, 'k2112': 2, 'k2591': 10, 'k8588': 1784, 'k16029': 9, 'k5719': 7, 'k8860': 1, 'k9314': 4, 'k5823': 211, 'k4944': 1, 'k2703': 19, 'k13922': 6, 'k10723': 8, 'k15114': 2, 'k13509': 2, 'k8644': 4, 'k14593': 757, 'k12498': 2, 'k8030': 1, 'k14854': 13, 'k13181': 4, 'k13030': 3, 'k7242': 1, 'k778': 3, 'k1716': 1, 'k5470': 1, 'k4483': 4, 'k704': 4, 'k2180': 1, 'k8123': 1, 'k16062': 1, 'k3691': 1, 'k12637': 1, 'k6855': 2, 'k6427': 2, 'k1831': 2, 'k9088': 2, 'k13220': 2, 'k4363': 3, 'k10647': 1, 'k9764': 1, 'k6787': 1}
+
+evaluation-minutes-cd-courier: lade minutes, 500 projects tested
+  whole project: model 31%, baseline 31%, scored on 416 (forecast: model 416, baseline 416, both 416)
+  over at r 0.5 (nominal 0.50): model 0.51, baseline 0.49
+  over at r 0.8 (nominal 0.20): model 0.21, baseline 0.19
+  over at r 0.9 (nominal 0.10): model 0.14, baseline 0.10
+  step pickup (n 500): model 31%, plain 46%, over at r 0.5 / 0.8 0.51 / 0.21
+
+lade, whole project: typical error, each run on what it forecast | on the 416 projects every run forecast, with the share over at r 0.8
+  none: 416 of 500 forecast, 31% | 31%, 0.19
+  cd-courier: 416 of 500 forecast, 31% | 31%, 0.21
+
+cd-courier-nodesc: {'k10165': 5050, 'k9410': 1308, 'k5540': 2011, 'k5940': 1875, 'k4923': 6506, 'k869': 11, 'k4564': 2389, 'k1469': 14, 'k15005': 20, 'k335': 23, 'k9614': 1, 'k9091': 1, 'k15099': 1, 'k5812': 1, 'k2166': 30, 'k1095': 68, 'k10422': 61, 'k8560': 4, 'k13473': 5, 'k2766': 9, 'k2831': 4, 'k6944': 41, 'k5152': 1, 'k1155': 17, 'k8574': 20, 'k9751': 23, 'k5205': 14, 'k13242': 2, 'k1609': 69, 'k10024': 2, 'k7151': 1, 'k10517': 2945, 'k15836': 36, 'k5829': 2, 'k1105': 4, 'k15839': 13, 'k14913': 5, 'k13014': 1, 'k11809': 3, 'k7585': 2, 'k5019': 2, 'k5953': 1, 'k4077': 27, 'k12710': 1, 'k7481': 4, 'k7443': 32, 'k378': 27, 'k436': 4, 'k5374': 26, 'k9368': 21, 'k14570': 28, 'k15985': 1, 'k2030': 3, 'k7072': 1, 'k2563': 32, 'k8568': 1, 'k10189': 1, 'k14584': 3, 'k15901': 25, 'k3443': 32, 'k2797': 37, 'k15978': 12, 'k6142': 3, 'k15520': 1, 'k10844': 1, 'k11832': 3, 'k14693': 1545, 'k15593': 2, 'k7252': 5, 'k14983': 22, 'k15063': 3, 'k11337': 1418, 'k3049': 44, 'k6082': 1, 'k4117': 15, 'k2713': 20, 'k12667': 9, 'k3067': 2, 'k6202': 1, 'k14624': 22, 'k9520': 20, 'k10094': 29, 'k8365': 1, 'k13766': 2, 'k3844': 4, 'k10130': 6, 'k14747': 3, 'k831': 20, 'k1690': 22, 'k3232': 8, 'k6190': 1, 'k2358': 2, 'k14965': 6, 'k676': 4, 'k10276': 15, 'k3324': 15, 'k16043': 2, 'k507': 3, 'k13629': 8, 'k12771': 6, 'k12882': 2, 'k10677': 4, 'k1963': 8, 'k4832': 1, 'k738': 790, 'k9233': 2, 'k7283': 1, 'k13102': 1, 'k13396': 3, 'k9192': 1, 'k11490': 46, 'k7782': 8, 'k1461': 7, 'k5107': 1, 'k4989': 1, 'k8826': 4, 'k2976': 1203, 'k5685': 2, 'k3131': 2, 'k14435': 2, 'k1540': 209, 'k2112': 2, 'k2591': 10, 'k8588': 1784, 'k16029': 9, 'k5719': 7, 'k8860': 1, 'k9314': 4, 'k5823': 211, 'k4944': 1, 'k2703': 19, 'k13922': 6, 'k10723': 8, 'k15114': 2, 'k13509': 2, 'k8644': 4, 'k14593': 757, 'k12498': 2, 'k8030': 1, 'k14854': 13, 'k13181': 4, 'k13030': 3, 'k7242': 1, 'k778': 3, 'k1716': 1, 'k5470': 1, 'k4483': 4, 'k704': 4, 'k2180': 1, 'k8123': 1, 'k16062': 1, 'k3691': 1, 'k12637': 1, 'k6855': 2, 'k6427': 2, 'k1831': 2, 'k9088': 2, 'k13220': 2, 'k4363': 3, 'k10647': 1, 'k9764': 1, 'k6787': 1}
+
+evaluation-minutes-cd-courier-nodesc: lade minutes, 500 projects tested
+  whole project: model 48%, baseline 46%, scored on 416 (forecast: model 416, baseline 416, both 416)
+  over at r 0.5 (nominal 0.50): model 0.49, baseline 0.47
+  over at r 0.8 (nominal 0.20): model 0.17, baseline 0.16
+  over at r 0.9 (nominal 0.10): model 0.09, baseline 0.09
+  step pickup (n 500): model 48%, plain 46%, over at r 0.5 / 0.8 0.49 / 0.17
+
+lade, whole project: typical error, each run on what it forecast | on the 416 projects every run forecast, with the share over at r 0.8
+  none: 416 of 500 forecast, 47% | 47%, 0.16
+  cd-courier-nodesc: 416 of 500 forecast, 48% | 48%, 0.17
+
+lade, whole project: typical error, each run on what it forecast | on the 416 projects every run forecast, with the share over at r 0.8
+  none: 416 of 500 forecast, 47% | 47%, 0.16
+  hour: 416 of 500 forecast, 46% | 46%, 0.18
+  courier: 416 of 500 forecast, 48% | 48%, 0.17
+  descriptors: 416 of 500 forecast, 31% | 31%, 0.19
+  descriptors and hour: 416 of 500 forecast, 29% | 29%, 0.20
+  descriptors and courier: 416 of 500 forecast, 31% | 31%, 0.21

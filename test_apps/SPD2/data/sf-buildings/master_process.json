@@ -1,0 +1,105 @@
+{
+  "jobs": [
+    {
+      "id": "PR",
+      "name": "Plan review"
+    },
+    {
+      "id": "CO",
+      "name": "Contractor"
+    }
+  ],
+  "steps": [
+    {
+      "id": "review",
+      "name": "Plan review",
+      "job": "PR"
+    },
+    {
+      "id": "start",
+      "name": "Start work",
+      "job": "CO"
+    },
+    {
+      "id": "foundation",
+      "name": "Foundation",
+      "job": "CO"
+    },
+    {
+      "id": "frame",
+      "name": "Frame",
+      "job": "CO"
+    },
+    {
+      "id": "close",
+      "name": "Close in",
+      "job": "CO"
+    },
+    {
+      "id": "final",
+      "name": "Final",
+      "job": "CO"
+    }
+  ],
+  "arcs": [
+    {
+      "product": "Application",
+      "src": null,
+      "tgt": "review",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Completed building",
+      "src": "final",
+      "tgt": null,
+      "basis": "reasoned"
+    },
+    {
+      "product": "Issued permit",
+      "src": "review",
+      "tgt": "start",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Start passed",
+      "src": "start",
+      "tgt": "foundation",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Foundation passed",
+      "src": "foundation",
+      "tgt": "frame",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Frame passed",
+      "src": "frame",
+      "tgt": "close",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Close passed",
+      "src": "close",
+      "tgt": "final",
+      "basis": "reasoned"
+    }
+  ],
+  "metrics": [
+    {
+      "name": "days",
+      "kind": "numerical"
+    },
+    {
+      "name": "failed",
+      "kind": "numerical",
+      "steps": [
+        "start",
+        "foundation",
+        "frame",
+        "close",
+        "final"
+      ]
+    }
+  ]
+}

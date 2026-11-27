@@ -1,0 +1,16 @@
+
+evaluation-rejected: levy rejected, 225 projects tested
+  whole project: model 100%, baseline 100%
+  over at r 0.5 (nominal 0.50): model 0.44, baseline 0.41
+  over at r 0.8 (nominal 0.20): model 0.20, baseline 0.28
+  over at r 0.9 (nominal 0.10): model 0.11, baseline 0.25
+  step final-qc (n 177): model 100%, plain -, over at r 0.5 / 0.8 0.37 / 0.18
+  step fix (n 7): model -, plain -, over at r 0.5 / 0.8 0.00 / 0.00
+  step flat-grinding (n 59): model 100%, plain -, over at r 0.5 / 0.8 0.16 / 0.07
+  step heat (n 7): model -, plain -, over at r 0.5 / 0.8 0.00 / 0.00
+  step lapping (n 132): model 100%, plain -, over at r 0.5 / 0.8 0.14 / 0.06
+  step laser (n 167): model 100%, plain -, over at r 0.5 / 0.8 0.26 / 0.11
+  step machining (n 184): model 100%, plain -, over at r 0.5 / 0.8 0.35 / 0.15
+  step machining-qc (n 187): model 100%, plain -, over at r 0.5 / 0.8 0.44 / 0.21
+  step packing (n 175): model -, plain -, over at r 0.5 / 0.8 0.00 / 0.00
+  step round-grinding (n 117): model 100%, plain -, over at r 0.5 / 0.8 0.45 / 0.19

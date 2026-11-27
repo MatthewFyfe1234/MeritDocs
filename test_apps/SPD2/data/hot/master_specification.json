@@ -1,0 +1,19 @@
+{
+  "id": "task",
+  "name": "Task",
+  "steps": [
+    "map",
+    "validate"
+  ],
+  "descriptors": [
+    {
+      "name": "project",
+      "kind": "categorical"
+    },
+    {
+      "name": "area",
+      "kind": "numerical"
+    }
+  ],
+  "children": []
+}

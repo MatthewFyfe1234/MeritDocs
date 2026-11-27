@@ -3,7 +3,7 @@
 
 from dataclasses import dataclass, field
 
-from simulation.messages import MESSAGES
+from simulation.simulator.messages import MESSAGES
 
 
 @dataclass

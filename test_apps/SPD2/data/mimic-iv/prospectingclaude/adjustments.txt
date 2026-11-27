@@ -1,0 +1,33 @@
+== heparin infusion, adjusted by ptt: 39688 decisions tested, 54% of them a change
+  new rate, typical error: forecast 6%, keep the previous 7%
+  where the rate changed (21446): forecast 9%, keep the previous 16%; direction right 85%
+  whether it changes: Brier 0.206 against 0.248, skill 0.17
+  next ptt in range (60-100) within 12 h: 46% of 34721
+   lab band before         as forecast               above               below
+                15       24% (n   533)       20% (n   409)        9% (n   314)
+                30       19% (n  3158)       24% (n  1444)       19% (n  1483)
+                45       45% (n  7973)       55% (n  1662)       35% (n   937)
+                60       64% (n  4861)       57% (n   266)       44% (n   455)
+                75       73% (n  3003)       61% (n   173)       59% (n   823)
+                90       65% (n  1501)       52% (n   280)       57% (n   444)
+               105       62% (n   867)       55% (n   361)       43% (n   209)
+               120       54% (n   407)       47% (n   337)       33% (n   150)
+               135       53% (n   261)       38% (n   172)       42% (n    85)
+               150       28% (n   999)       27% (n   660)       33% (n   494)
+
+== insulin infusion, adjusted by glucose: 73964 decisions tested, 93% of them a change
+  new rate, typical error: forecast 31%, keep the previous 40%
+  where the rate changed (68907): forecast 33%, keep the previous 40%; direction right 65%
+  whether it changes: Brier 0.063 against 0.064, skill 0.02
+  next glucose in range (70-180) within 4 h: 80% of 39875
+   lab band before         as forecast               above               below
+                50       92% (n   639)       86% (n  1262)       89% (n  1273)
+               100       95% (n  3948)       90% (n  6576)       93% (n  6949)
+               150       83% (n  2231)       83% (n  3979)       86% (n  3929)
+               200       56% (n   917)       49% (n  1432)       74% (n  1508)
+               250       46% (n   581)       31% (n   642)       67% (n   775)
+               300       43% (n   349)       27% (n   397)       66% (n   495)
+               350       35% (n   157)       16% (n   258)       60% (n   205)
+               400       21% (n   156)       14% (n   134)       49% (n   172)
+               450        6% (n   102)        5% (n    96)       29% (n   110)
+

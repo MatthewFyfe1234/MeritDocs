@@ -29,7 +29,7 @@ import { deck as clientFeaturesIe } from './decks/client/client-features/ie';
 import { deck as clientMiniDemo } from './decks/client/client-mini-demo';
 import { deck as clientInnovateUk } from './decks/client/client-innovate-uk';
 import { deck as annieScaffold } from './decks/personal/annie-scaffold';
-import { presentationFolder, businessCard, flyer, modelPaperTemplate, stigmergicProjectDelivery, stigmergicCoordination, attributedContribution } from './documents';
+import { presentationFolder, businessCard, flyer, modelPaperTemplate, stigmergicProjectDelivery, stigmergicCoordination, attributedContribution, spdDataReports } from './documents';
 import { PresentationDeck } from './components/PresentationDeck';
 import { NotesDeck } from './components/NotesDeck';
 import { ExportLayout } from './components/ExportLayout';
@@ -115,6 +115,7 @@ const documents = {
   'stigmergic-project-delivery': stigmergicProjectDelivery,
   'stigmergic-coordination': stigmergicCoordination,
   'attributed-contribution': attributedContribution,
+  ...spdDataReports,
   'model-paper-template': modelPaperTemplate,
 };
 
@@ -261,7 +262,9 @@ export default function App() {
         }}
         onUpdateVariation={handleUpdateVariation}
         onDeleteVariation={handleDeleteVariation}
-        documentEntries={Object.entries(documents).map(([key, d]) => ({ key, title: d.title, kind: 'content' in d ? 'Paper' : 'Print' }))}
+        documentEntries={Object.entries(documents).map(([key, d]) => ({
+          key, title: d.title, kind: key in spdDataReports ? 'Data report' : 'content' in d ? 'Paper' : 'Print',
+        }))}
         onOpenDocument={(key) => { window.location.search = new URLSearchParams({ doc: key }).toString(); }}
         videoGroups={videoGroups}
         onOpenVideo={(key) => { window.location.search = new URLSearchParams({ video: key }).toString(); }}

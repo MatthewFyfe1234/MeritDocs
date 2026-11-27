@@ -1,0 +1,15 @@
+{
+  "name": "Tablet batches (pharmaceutical)",
+  "description": "1,005 production batches of a film-coated tablet made to stock in campaigns, 2018 to 2021, each specified before it runs by its product, strength, size and the laboratory results of the lots of material it is made from, through the tablet press's start-up and production.",
+  "importer": "importers.import_pharma",
+  "operators": {"hours": "time"},
+  "uses": {"hours": ["batch.code", "batch.strength", "batch.tablets", "batch.opens campaign"]},
+  "preparation": {"folds": {"kind": "time", "months": 3}},
+  "credit": {
+    "source": "Big data collection in pharmaceutical manufacturing (figshare collection 5645578)",
+    "url": "https://doi.org/10.6084/m9.figshare.c.5645578",
+    "citation": "Žagar, J. and Mihelič, J. (2022). Big data collection in pharmaceutical manufacturing and its use for product quality predictions. Scientific Data, 9, 99. doi:10.1038/s41597-022-01203-x.",
+    "verify": "CC BY 4.0 on figshare; check before publishing."
+  },
+  "records": {"dated": "start", "elapsed": "hours", "hours per unit": 1}
+}

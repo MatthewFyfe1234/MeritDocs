@@ -1,0 +1,132 @@
+{
+  "id": "resolution",
+  "name": "Court resolution",
+  "steps": [
+    "complaint",
+    "close"
+  ],
+  "descriptors": [
+    {
+      "name": "case type",
+      "kind": "categorical"
+    },
+    {
+      "name": "origin",
+      "kind": "categorical"
+    },
+    {
+      "name": "jury demand",
+      "kind": "categorical"
+    },
+    {
+      "name": "pro se plaintiff",
+      "kind": "categorical"
+    }
+  ],
+  "children": [
+    {
+      "id": "plaintiff",
+      "name": "Plaintiff's case",
+      "steps": [],
+      "descriptors": [],
+      "children": [
+        {
+          "id": "dismissal-opposition",
+          "name": "Opposition to dismissal",
+          "steps": [
+            "mtd-response"
+          ],
+          "descriptors": [],
+          "children": []
+        },
+        {
+          "id": "judgment-opposition",
+          "name": "Opposition to summary judgment",
+          "steps": [
+            "sj-response"
+          ],
+          "descriptors": [],
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "defence",
+      "name": "Defence case",
+      "steps": [],
+      "descriptors": [],
+      "children": [
+        {
+          "id": "answered",
+          "name": "Answer to the complaint",
+          "steps": [
+            "answer"
+          ],
+          "descriptors": [],
+          "children": []
+        },
+        {
+          "id": "dismissal-motion",
+          "name": "Motion to dismiss",
+          "steps": [
+            "mtd"
+          ],
+          "descriptors": [],
+          "children": []
+        },
+        {
+          "id": "judgment-motion",
+          "name": "Motion for summary judgment",
+          "steps": [
+            "sj"
+          ],
+          "descriptors": [],
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "rulings",
+      "name": "Rulings",
+      "steps": [],
+      "descriptors": [],
+      "children": [
+        {
+          "id": "dismissal-ruling",
+          "name": "Ruling on dismissal",
+          "steps": [
+            "mtd-ruling"
+          ],
+          "descriptors": [],
+          "children": []
+        },
+        {
+          "id": "judgment-ruling",
+          "name": "Ruling on summary judgment",
+          "steps": [
+            "sj-ruling"
+          ],
+          "descriptors": [],
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "settlement-concern",
+      "name": "Settlement",
+      "steps": [],
+      "descriptors": [],
+      "children": [
+        {
+          "id": "conference",
+          "name": "Settlement conference",
+          "steps": [
+            "settlement"
+          ],
+          "descriptors": [],
+          "children": []
+        }
+      ]
+    }
+  ]
+}

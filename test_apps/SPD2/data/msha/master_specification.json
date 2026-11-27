@@ -1,0 +1,43 @@
+{
+  "id": "inspection",
+  "name": "Inspection",
+  "steps": [
+    "inspect"
+  ],
+  "descriptors": [
+    {
+      "name": "mine type",
+      "kind": "categorical"
+    },
+    {
+      "name": "commodity",
+      "kind": "categorical"
+    },
+    {
+      "name": "employees",
+      "kind": "numerical"
+    },
+    {
+      "name": "active sections",
+      "kind": "numerical"
+    }
+  ],
+  "children": [
+    {
+      "id": "violation",
+      "name": "Violation",
+      "steps": [
+        "abate",
+        "assess",
+        "finalise"
+      ],
+      "descriptors": [
+        {
+          "name": "significant and substantial",
+          "kind": "numerical"
+        }
+      ],
+      "children": []
+    }
+  ]
+}

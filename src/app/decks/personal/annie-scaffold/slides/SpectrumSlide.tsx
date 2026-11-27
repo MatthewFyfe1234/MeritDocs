@@ -23,7 +23,7 @@ const bands: { level: Burden; title: string; items: Item[] }[] = [
     title: 'Low / gut-sparing',
     items: [
       { label: 'Rifaximin (SIBO)' },
-      { label: 'Short-course doxycycline (Anaplasma / Ehrlichia / Rickettsia)' },
+      { label: 'Short-course doxycycline (Anaplasma)' },
       { label: 'Nitazoxanide (parasites)' },
       { label: 'H. pylori dual therapy + probiotic' },
     ],

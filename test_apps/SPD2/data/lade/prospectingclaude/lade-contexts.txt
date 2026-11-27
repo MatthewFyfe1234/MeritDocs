@@ -1,0 +1,41 @@
+
+load: {'high': 10686, 'mid': 10542, 'low': 10163}
+
+evaluation-minutes-load: lade minutes, 500 projects tested
+  whole project: model 32%, baseline 31%, scored on 416 (forecast: model 416, baseline 416, both 416)
+  over at r 0.5 (nominal 0.50): model 0.49, baseline 0.49
+  over at r 0.8 (nominal 0.20): model 0.20, baseline 0.19
+  over at r 0.9 (nominal 0.10): model 0.10, baseline 0.10
+  step pickup (n 500): model 32%, plain 46%, over at r 0.5 / 0.8 0.49 / 0.20
+
+agentday: {'low': 9638, 'mid': 10997, 'high': 10756}
+
+evaluation-minutes-agentday: lade minutes, 500 projects tested
+  whole project: model 28%, baseline 31%, scored on 416 (forecast: model 416, baseline 416, both 416)
+  over at r 0.5 (nominal 0.50): model 0.46, baseline 0.49
+  over at r 0.8 (nominal 0.20): model 0.19, baseline 0.19
+  over at r 0.9 (nominal 0.10): model 0.09, baseline 0.10
+  step pickup (n 500): model 28%, plain 46%, over at r 0.5 / 0.8 0.46 / 0.19
+
+holiday-cn: {'no': 28673, 'holiday': 2718}
+
+evaluation-minutes-holiday-cn: lade minutes, 500 projects tested
+  whole project: model 31%, baseline 31%, scored on 416 (forecast: model 416, baseline 416, both 416)
+  over at r 0.5 (nominal 0.50): model 0.48, baseline 0.49
+  over at r 0.8 (nominal 0.20): model 0.18, baseline 0.19
+  over at r 0.9 (nominal 0.10): model 0.10, baseline 0.10
+  step pickup (n 500): model 31%, plain 46%, over at r 0.5 / 0.8 0.48 / 0.18
+
+evaluation-minutes-recent30: lade minutes, 500 projects tested
+  whole project: model 33%, baseline 31%, scored on 415 (forecast: model 415, baseline 416, both 415)
+  over at r 0.5 (nominal 0.50): model 0.50, baseline 0.49
+  over at r 0.8 (nominal 0.20): model 0.19, baseline 0.19
+  over at r 0.9 (nominal 0.10): model 0.12, baseline 0.10
+  step pickup (n 500): model 33%, plain 46%, over at r 0.5 / 0.8 0.50 / 0.19
+
+lade, whole project: typical error, each run on what it forecast | on the 415 projects every run forecast, with the share over at r 0.8
+  none: 416 of 500 forecast, 31% | 31%, 0.19
+  load: 416 of 500 forecast, 32% | 32%, 0.20
+  agentday: 416 of 500 forecast, 27% | 27%, 0.19
+  holiday-cn: 416 of 500 forecast, 31% | 31%, 0.18
+  last 30 days: 415 of 500 forecast, 33% | 33%, 0.19

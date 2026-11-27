@@ -15,6 +15,18 @@ import { state, fadedStep, necessitating } from "./state.js";
 // vertical there joins every lane involved; each consumer's lane carries it in its in channel (above the
 // boxes) and down into the consumer, so no line crosses a box. Lines sharing a channel or gap are offset.
 // Into and out of the process: vertical, as in the paper.
+// The key in the panel's bar: each kind of line, the data's or added by an importer, hidden or shown by a
+// click, the choice kept as the panel redraws
+const panel = document.querySelector("#process");
+for (const [kind, hide] of [["given", "hide-given"], ["added", "hide-added"]]) {
+  const button = panel.querySelector(`.line-key .key-${kind}`);
+  button.addEventListener("click", () => {
+    const shown = button.getAttribute("aria-pressed") !== "true";
+    button.setAttribute("aria-pressed", String(shown));
+    panel.classList.toggle(hide, !shown);
+  });
+}
+
 export function renderProcess(M) {
   const view = state.view;
   const body = document.querySelector("#process .body");
@@ -24,9 +36,14 @@ export function renderProcess(M) {
 
   // Each step's text: its name, then a line per metric, its forecast where the project shown has one, or
   // once executed, its recorded value beside its forecast, with the error, the recorded value's
-  // difference from the forecast as a share of it. Every box is as tall as the most lines need.
+  // difference from the forecast as a share of it, under the context it was forecast in, if any ("in Mon").
+  // Every box is as tall as the most lines need.
   const fixed = v => +v.toFixed(2);
   const values = id => {
+    const context = view?.contexts?.[id];
+    return [...(context ? [`in ${context}`] : []), ...forecastLines(id)];
+  };
+  const forecastLines = id => {
     const forecast = view?.forecasts?.[id], recorded = view?.recorded?.[id];
     if (recorded) return Object.entries(recorded).flatMap(([m, v]) => forecast?.[m] !== undefined
       ? [`${m} ${fixed(v)} / ${fixed(forecast[m])}`, ...error(v, forecast[m])] : [`${m} ${fixed(v)}`]);
@@ -84,22 +101,38 @@ export function renderProcess(M) {
   const columns = Math.max(...Object.values(column)) + 1;
   const graphW = Math.max(W - labelW, columns * colW + 80);
   const n = jobs.length;
-  const laneH = Math.max(minLaneH, (H - 1) / n);
-  const laneY = i => i * laneH;
-  const graphH = n * laneH;
+  // Each product leaving a lane for another, labelled below the boxes, has a row of its own there, ROW
+  // apart, so no two labels share a line; each lane is as tall as its own rows need, any room the panel
+  // has left over shared out evenly
+  const ROW = 13;
+  const rows = {};
+  const usesRow = new Map();                             // a row each: a product down one column, or one routed
+  for (const e of arcs.filter(e => e.src !== null && e.tgt !== null && jobOf(e.src) !== jobOf(e.tgt))) {
+    if (straight(e.src, e.tgt)) { if (laneOf(e.tgt) > laneOf(e.src)) usesRow.set(e, laneOf(e.src)); }
+    else usesRow.set(e.src + "\u0000" + e.product, laneOf(e.src));
+  }
+  for (const i of usesRow.values()) rows[i] = (rows[i] ?? 0) + 1;
+  const above = padTop + 26;                             // room for the products coming in from outside
+  const below = i => 10 + (Math.max(1, rows[i] ?? 0) - 1) * ROW + 16;   // room for the lane's rows
+  const needed = jobs.map((_, i) => Math.max(minLaneH, above + nodeH + below(i)));
+  const spare = Math.max(0, (H - 1 - needed.reduce((a, b) => a + b, 0)) / n);
+  const laneHt = needed.map(h => h + spare);
+  const laneY = i => laneHt.slice(0, i).reduce((a, b) => a + b, 0);
+  const graphH = laneHt.reduce((a, b) => a + b, 0);
+  const centre = i => laneY(i) + (laneHt[i] - above - nodeH - below(i)) / 2 + above + nodeH / 2;
 
   const pos = {};
   for (const s of steps) {
     const i = lane[s.job];
-    pos[s.id] = { x: column[s.id] * colW + colW / 2, y: laneY(i) + laneH / 2, lane: i };
+    pos[s.id] = { x: column[s.id] * colW + colW / 2, y: centre(i), lane: i };
   }
   const top = id => pos[id].y - nodeH / 2, bottom = id => pos[id].y + nodeH / 2;
   // Product channels: in above the boxes, out below
-  const prodIn = i => laneY(i) + laneH / 2 - nodeH / 2 - padTop / 2;
-  const prodOut = i => laneY(i) + laneH / 2 + nodeH / 2 + 10;
+  const prodIn = i => centre(i) - nodeH / 2 - padTop / 2;
+  const prodOut = i => centre(i) + nodeH / 2 + 10;
 
   const lanes = (svg, w) => jobs.forEach((_, i) => {
-    svg.append(svgEl("rect", { class: "lane " + (i % 2 ? "b" : "a"), x: 0, y: laneY(i), width: w, height: laneH }));
+    svg.append(svgEl("rect", { class: "lane " + (i % 2 ? "b" : "a"), x: 0, y: laneY(i), width: w, height: laneHt[i] }));
   });
 
   // Lane labels (fixed)
@@ -121,9 +154,10 @@ export function renderProcess(M) {
   };
   jobs.forEach((k, i) => {
     const inProject = !view || [...view.steps].some(s => jobOf(s) === k.id);
-    const t = svgEl("text", { class: inProject ? "lane-label" : "lane-label faded", x: labelW - 12, y: laneY(i) + laneH / 2, "text-anchor": "end", "dominant-baseline": "middle", "data-id": k.id });
+    const t = svgEl("text", { class: inProject ? "lane-label" : "lane-label faded", x: labelW - 12, y: centre(i), "text-anchor": "end", "dominant-baseline": "middle", "data-id": k.id });
     const phi = view?.contracts?.[k.id]?.forecasts;
-    const holder = view?.taken?.[k.id];
+    const named = view?.taken?.[k.id]?.split(", ") ?? [];  // the holder, and in a replay everyone else on the job
+    const holder = [...named, ...(view?.crew?.[k.id] ?? []).filter(a => !named.includes(a))].join(", ");
     const lines = [...wrapTo(k.name).map(text => ({ text }))];
     if (holder) lines.push(...wrapTo(`· ${holder}`, ", ").map((text, n, all) => ({ text: text + (n < all.length - 1 ? "," : "") })));
     if (phi) lines.push(...wrapTo(Object.entries(phi).map(([m, v]) => `${m} ${+v.toFixed(2)}`).join(", "), ", ")
@@ -143,12 +177,14 @@ export function renderProcess(M) {
   const defs = svgEl("defs");
   defs.append(arrowMarker("arrow-precedence", "#8a6d4a"), arrowMarker("arrow-product", "#157f8f"),
               arrowMarker("arrow-faded", "#cfcfcf"),
-              arrowMarker("arrow-precedence-reasoned", "#c4ad8f"), arrowMarker("arrow-product-reasoned", "#86bcc4"));
+              arrowMarker("arrow-precedence-reasoned", "#a3a3a3"), arrowMarker("arrow-product-reasoned", "#a3a3a3"));
   const hatching = svgEl("pattern", { id: "hatch", width: 6, height: 6, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" });
   hatching.append(svgEl("line", { x1: 0, y1: 0, x2: 0, y2: 6, stroke: "#8a6d4a", "stroke-width": 1.6, "stroke-opacity": .45 }));
   defs.append(hatching);
   svg.append(defs);
   lanes(svg, graphW);
+  const added = svgEl("g", { class: "added" });          // the lines an importer reasoned, beneath the rest
+  svg.append(added);
 
   // With a project shown, each arc is solid where the project derives both its ends (outside counting as
   // derived), bridged where the model says it carries a product through steps the project skips (u ~> v,
@@ -204,19 +240,21 @@ export function renderProcess(M) {
   };
 
   // A line, in its look: "" solid, "bridged" or "faded"; one an importer reasoned, rather than read from
-  // the data, drawn in a lighter shade of its colour (see each arc's basis)
-  const path = (cls, d, marker, tip, look = "", byImporter = false) => {
+  // the data, grey and beneath the lines the data gives (see each arc's basis)
+  // A run shared by arcs of both kinds is mixed: drawn as the data's, and shown while either kind is
+  const path = (cls, d, marker, tip, look = "", byImporter = false, mixed = false) => {
+    const kind = byImporter ? "by-importer" : mixed ? "mixed" : "given";
     if (look === "bridged") {
       const pts = corners(d), [a, b] = [pts[0], pts[1]], [y, z] = [pts[pts.length - 2], pts[pts.length - 1]];
       const out = skippedAt(a), into = skippedAt(z);
-      if (out) (departures[out] ??= []).push({ point: a, vertical: a.x === b.x, cls });
-      if (into) (arrivals[into] ??= []).push({ point: z, vertical: y.x === z.x, cls });
+      if (out) (departures[out] ??= []).push({ point: a, vertical: a.x === b.x, cls, kind });
+      if (into) (arrivals[into] ??= []).push({ point: z, vertical: y.x === z.x, cls, kind });
     }
     const shade = byImporter && look !== "faded";
-    const p = svgEl("path", { class: `flow ${cls}${look ? " " + look : ""}${shade ? " reasoned" : ""}`, d });
+    const p = svgEl("path", { class: `flow ${cls}${look ? " " + look : ""}${shade ? " reasoned" : ""} ${kind}`, d });
     if (marker) p.setAttribute("marker-end", `url(#arrow-${look === "faded" ? "faded" : marker + (shade ? "-reasoned" : "")})`);
     if (tip) p.append(svgTitle(tip + (byImporter ? "\nreasoned: added by the importer, not in the data" : "")));
-    svg.append(p);
+    (byImporter ? added : svg).append(p);
     return p;
   };
   const reasoned = e => e.basis === "reasoned";
@@ -230,7 +268,9 @@ export function renderProcess(M) {
         for (const d of departures[s] ?? []) {
           const corner = a.vertical ? { x: a.point.x, y: d.point.y } : { x: d.point.x, y: a.point.y };
           const pts = [a.point, corner, d.point].filter((p, i, all) => i === 0 || p.x !== all[i - 1].x || p.y !== all[i - 1].y);
-          squiggles.append(svgEl("path", { class: `flow ${d.cls} through`, d: wavy(pts) }));
+          // of the kind both lines share, else mixed, so it hides and shows with them (see path)
+          const kind = a.kind === d.kind ? a.kind : "mixed";
+          squiggles.append(svgEl("path", { class: `flow ${d.cls} through ${kind}${kind === "by-importer" ? " reasoned" : ""}`, d: wavy(pts) }));
         }
       }
     }
@@ -240,16 +280,19 @@ export function renderProcess(M) {
     const formulas = Object.entries(e.formulas).map(([m, f]) => `\n${m} = ${f}`).join("");
     return `${e.product}\n${e.src ?? "outside"} → ${e.tgt ?? "outside"}${formulas}`;
   };
-  const label = (text, x, y, anchor = "middle", faded = false, shade = false) => {
-    const t = svgEl("text", { class: `product-label${faded ? " faded" : shade ? " reasoned" : ""}`, x, y, "text-anchor": anchor });
+  const label = (text, x, y, anchor = "middle", faded = false, shade = false, mixed = false) => {
+    const kind = shade ? " by-importer" : mixed ? " mixed" : " given";
+    const t = svgEl("text", { class: `product-label${faded ? " faded" : shade ? " reasoned" : ""}${kind}`, x, y, "text-anchor": anchor });
     t.textContent = text;
     svg.append(t);
     return t;
   };
 
-  // Lines sharing a channel or gap are offset from one another
+  // Lines sharing a channel or gap are offset from one another; a lane's out channel gives each product
+  // its own row (see ROW)
   const taken = {};
   const offset = key => ((taken[key] = (taken[key] ?? -1) + 1) % 3) * 4;
+  const row = i => (taken["out" + i] = (taken["out" + i] ?? -1) + 1) * ROW;
 
   // Within a job: a straight arrow, or over the lane's boxes where others lie between
   const crossing = [];
@@ -276,13 +319,14 @@ export function renderProcess(M) {
   // Where the master has many exits, each one's label shows only while the pointer is on it, so the
   // labels do not crowd those of the products below the boxes
   const quiet = arcs.filter(e => e.tgt === null).length > 2;
-  const exit = (src, product, tip, look, shade = false) => {
+  const exit = (src, product, tip, look, shade = false, mixed = false) => {
     const s = pos[src], y1 = bottom(src), y2 = y1 + 31;
-    const line = path("product", `M${s.x},${y1} V${y2}`, "product", tip, look, shade);
-    const text = label(product, s.x + 6, y2 - 4, "start", look === "faded", shade);
+    const line = path("product", `M${s.x},${y1} V${y2}`, "product", tip, look, shade, mixed);
+    const text = label(product, s.x + 6, y2 - 4, "start", look === "faded", shade, mixed);
     if (!quiet) return;
     const g = svgEl("g", { class: "exit" });
-    const hit = svgEl("path", { class: "hit", d: `M${s.x},${y1} V${y2}` });
+    // its hover target hides with the line, so a hidden exit shows no label
+    const hit = svgEl("path", { class: `hit ${shade ? "by-importer" : mixed ? "mixed" : "given"}`, d: `M${s.x},${y1} V${y2}` });
     hit.append(svgTitle(tip));
     text.classList.add("exit-label");
     svg.append(g);
@@ -295,7 +339,9 @@ export function renderProcess(M) {
   const exits = {};
   for (const e of leavingVia) (exits[e.src + "\u0000" + e.product] ??= []).push(e);
   for (const group of Object.values(exits)) {
-    exit(group[0].src, group[0].product, `${group[0].product}\n${group[0].src} → outside, through skipped steps`, "");
+    const all = group.every(reasoned), some = group.some(reasoned);
+    exit(group[0].src, group[0].product, `${group[0].product}\n${group[0].src} → outside, through skipped steps`, "",
+         all, some && !all);
   }
 
   // Between jobs, straight where the steps share a column: down from the producer's bottom into the
@@ -305,7 +351,9 @@ export function renderProcess(M) {
     const a = pos[e.src], down = pos[e.tgt].lane > a.lane;
     const y1 = down ? bottom(e.src) : top(e.src), y2 = down ? top(e.tgt) - 2 : bottom(e.tgt) + 2;
     path("product", `M${a.x},${y1} V${y2}`, "product", tipOf(e), arcState(e), reasoned(e));
-    if (!(exits[e.src + "\u0000" + e.product] && arcState(e) === "faded")) label(e.product, a.x + 6, (y1 + y2) / 2, "start", fadedArc(e), reasoned(e));
+    // labelled on its own row below its producer going down, or halfway going up
+    const at = down ? prodOut(a.lane) + row(a.lane) + 11 : (y1 + y2) / 2;
+    if (!(exits[e.src + "\u0000" + e.product] && arcState(e) === "faded")) label(e.product, a.x + 6, at, "start", fadedArc(e), reasoned(e));
   }
 
   // Otherwise through the channels, grouped by producer and product, so one product needed by several
@@ -317,26 +365,55 @@ export function renderProcess(M) {
     const to = group.map(e => e.tgt);
     const tip = group.map(tipOf).join("\n\n");
     const home = pos[src].lane, base = pos[src].x + colW / 2;
-    const gap = base + offset("gap" + base), out = prodOut(home) + offset("out" + home);
+    const gap = base + offset("gap" + base), out = prodOut(home) + row(home);
     const joins = [out];
     const trunk = strongest(group.map(arcState));            // a shared run takes its branches' strongest state
     const trunkFaded = trunk === "faded";
     const stateTo = id => arcState(group.find(e => e.tgt === id));
     const reasonedTo = id => reasoned(group.find(e => e.tgt === id));
     const allReasoned = group.every(reasoned);              // a shared run is reasoned only if all its arcs are
+    const mixed = !allReasoned && group.some(reasoned);      // and mixed where only some are
 
-    path("product", `M${pos[src].x},${bottom(src)} V${out} H${gap}`, null, tip, trunk, allReasoned);
+    path("product", `M${pos[src].x},${bottom(src)} V${out} H${gap}`, null, tip, trunk, allReasoned, mixed);
+    // A shared stretch, from a to b along one axis, reached by the added arcs as far as r and by the data's
+    // as far as g (null where none reach along it): the part both reach drawn mixed, the rest each kind's
+    // own, so hiding one kind leaves no stub running on to nowhere
+    const stretch = (draw, a, r, g, look) => {
+      const far = (x, y) => Math.abs(x - a) >= Math.abs(y - a) ? x : y;
+      if (r !== null && g !== null) {
+        const near = far(r, g) === r ? g : r;
+        draw(a, near, look, false, true);
+        if (near !== far(r, g)) draw(near, far(r, g), look, far(r, g) === r, false);
+      } else draw(a, r ?? g, look, r !== null, false);
+    };
     const byLane = {};
     for (const id of to) (byLane[pos[id].lane] ??= []).push(id);
+    const reach = { r: [out], g: [out] };                   // where each kind's arcs join the vertical
+    if (!group.some(reasoned)) reach.r = [];
+    if (group.every(reasoned)) reach.g = [];
     for (const [i, ids] of Object.entries(byLane)) {
       const y = prodIn(i) - offset("in" + i);
-      path("product", `M${gap},${y} H${Math.max(...ids.map(id => pos[id].x))}`, null, tip, strongest(ids.map(stateTo)), ids.every(reasonedTo));
+      const xs = kind => ids.filter(id => reasonedTo(id) === kind).map(id => pos[id].x);
+      const xr = xs(true).length ? Math.max(...xs(true)) : null, xg = xs(false).length ? Math.max(...xs(false)) : null;
+      stretch((x1, x2, look, added, both) => path("product", `M${x1},${y} H${x2}`, null, tip, look, added, both),
+              gap, xr, xg, strongest(ids.map(stateTo)));
       for (const id of ids) path("product", `M${pos[id].x},${y} V${top(id) - 2}`, "product", tip, stateTo(id), reasonedTo(id));
+      if (xr !== null) reach.r.push(y);
+      if (xg !== null) reach.g.push(y);
       joins.push(y);
     }
-    if (joins.length > 1) path("product", `M${gap},${Math.min(...joins)} V${Math.max(...joins)}`, null, tip, trunk, allReasoned);
+    // The vertical joining the lanes, above and below the out channel, in parts by the kinds that reach them
+    if (joins.length > 1) {
+      for (const side of [ys => ys.filter(y => y < out), ys => ys.filter(y => y > out)]) {
+        const r = side(reach.r), g = side(reach.g);
+        const end = ys => ys.length ? ys.reduce((a, b) => Math.abs(b - out) > Math.abs(a - out) ? b : a) : null;
+        if (r.length || g.length)
+          stretch((y1, y2, look, added, both) => path("product", `M${gap},${y1} V${y2}`, null, tip, look, added, both),
+                  out, end(r), end(g), trunk);
+      }
+    }
     // A product leaving from here is labelled at its exit instead
-    if (!(exits[src + "\u0000" + product] && trunkFaded)) label(product, (pos[src].x + gap) / 2, out + 11, "middle", trunkFaded || !derived(src), allReasoned);
+    if (!(exits[src + "\u0000" + product] && trunkFaded)) label(product, (pos[src].x + gap) / 2, out + 11, "middle", trunkFaded || !derived(src), allReasoned, mixed);
   }
 
   // Steps, each with the nodes that necessitate it, and its forecast where the project shown has one; once
@@ -389,6 +466,7 @@ export function renderProcess(M) {
   graphBox.append(svg);
   graphBox.addEventListener("scroll", () => { labelBox.scrollTop = graphBox.scrollTop; });
   body.replaceChildren(labelBox, graphBox);
+  panel.querySelector(".line-key").hidden = !arcs.some(reasoned);   // a key wherever an importer added lines
   // The graph's horizontal scrollbar takes some of its height: the labels leave as much room at their
   // foot, so the two scroll together all the way down
   labelBox.style.paddingBottom = `${graphBox.offsetHeight - graphBox.clientHeight}px`;

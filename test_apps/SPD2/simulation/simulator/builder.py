@@ -6,7 +6,7 @@ import business
 from business.checks import check_ranges, check_selection
 from business.structure.derivation import derive
 from business.structure.specification import read_selection, unbound
-from simulation.events import emit
+from simulation.simulator.events import emit
 
 
 def change(M, tree, project, r, heading="project"):

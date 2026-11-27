@@ -1,0 +1,33 @@
+mimic-iv, duration: 1 steps with 150+ records above zero; log errors leave-one-out, up to 400 projects a step; Silverman's test, multimodal where the bootstrap share < 0.05
+
+pre-op (400 tested)
+  nothing: 400; multimodal (bootstrap share 0.00, critical bandwidth 1.69, spread sd 2.36)
+    the smaller mode, below -5.75: 33 records (8%), median actual 0.02 against 24.1
+  descriptors: 400; multimodal (bootstrap share 0.00, critical bandwidth 2.07, spread sd 2.33)
+    the smaller mode, below -6.56: 32 records (8%), median actual 0.02 against 24
+  descriptors and service: 400; multimodal (bootstrap share 0.00, critical bandwidth 2.10, spread sd 2.35)
+    the smaller mode, below -6.54: 32 records (8%), median actual 0.02 against 24
+  descriptors and hour: 398; multimodal (bootstrap share 0.00, critical bandwidth 2.05, spread sd 2.27)
+    the smaller mode, below -6.40: 31 records (8%), median actual 0.02 against 24.1
+  descriptors and through the ED: 400; multimodal (bootstrap share 0.00, critical bandwidth 2.00, spread sd 2.29)
+    the smaller mode, below -6.30: 32 records (8%), median actual 0.02 against 24
+  descriptors and placebo: 400; multimodal (bootstrap share 0.00, critical bandwidth 2.07, spread sd 2.33)
+    the smaller mode, below -6.55: 32 records (8%), median actual 0.02 against 24
+  without the descriptors, the sides of the antimode (-5.75) by its value: Cramer's V 0.07 (shuffles as high 0.93); with it multimodal
+  without service, the sides of the antimode (-6.56) by its value: Cramer's V 0.18 (shuffles as high 0.01); with it multimodal
+  without hour, the sides of the antimode (-6.56) by its value: Cramer's V 0.26 (shuffles as high 0.01); with it multimodal
+  without through the ED, the sides of the antimode (-6.56) by its value: Cramer's V 0.13 (shuffles as high 0.01); with it multimodal
+  without placebo, the sides of the antimode (-6.56) by its value: Cramer's V 0.04 (shuffles as high 0.98); with it multimodal
+
+Steps multimodal, by setting
+  nothing: 1 of 1
+  descriptors: 1 of 1
+  descriptors and service: 1 of 1
+  descriptors and hour: 1 of 1
+  descriptors and through the ED: 1 of 1
+  descriptors and placebo: 1 of 1
+  a multimodal spread's sides told apart by the descriptors: 0 of 1
+  a multimodal spread's sides told apart by service: 1 of 1
+  a multimodal spread's sides told apart by hour: 1 of 1
+  a multimodal spread's sides told apart by through the ED: 1 of 1
+  a multimodal spread's sides told apart by placebo: 0 of 1

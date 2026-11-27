@@ -1,0 +1,1058 @@
+=== fixed reruns at 2 Thu Nov 26 20:12:38 GMTST 2026
+start simulation.placebo lade minutes 500
+start simulation.placebo lade minutes 500 1
+lade minutes: typical error, over at r 0.8 in brackets
+  pickup (hour, n 500): placebo 32% (0.20) | context 29% (0.20) | none 31% (0.19)
+  whole: placebo 32% | context 29% | none 31%
+lade minutes: typical error, over at r 0.8 in brackets
+  pickup (hour, n 500): placebo 30% (0.20) | context 29% (0.20) | none 31% (0.19)
+  whole: placebo 30% | context 29% | none 31%
+done simulation.placebo lade minutes 500 1 (exit )
+done simulation.placebo lade minutes 500 (exit )
+start simulation.placebo lade minutes 500 2
+start simulation.placebo lade minutes 500 3
+lade minutes: typical error, over at r 0.8 in brackets
+  pickup (hour, n 500): placebo 34% (0.18) | context 29% (0.20) | none 31% (0.19)
+  whole: placebo 34% | context 29% | none 31%
+lade minutes: typical error, over at r 0.8 in brackets
+  pickup (hour, n 500): placebo 32% (0.20) | context 29% (0.20) | none 31% (0.19)
+  whole: placebo 32% | context 29% | none 31%
+done simulation.placebo lade minutes 500 2 (exit )
+done simulation.placebo lade minutes 500 3 (exit )
+start simulation.placebo sf-buildings days 300
+start lade-placebo
+run: forecast median | over r 0.5 | |a-f|/f | |a-f|/a | |log a/f| | |a-f| minutes | n
+  none: 109 | 0.48 | 31% | 27% | 0.288 | 39 | 415
+  hour: 112 | 0.47 | 29% | 27% | 0.278 | 36 | 414
+  placebo: 109 | 0.49 | 29% | 28% | 0.291 | 38 | 414
+  placebo1: 106 | 0.49 | 32% | 28% | 0.297 | 39 | 415
+  placebo2: 108 | 0.49 | 34% | 29% | 0.320 | 41 | 415
+  placebo3: 107 | 0.49 | 32% | 28% | 0.306 | 39 | 414
+On the 415 pickups every run forecast: |a-f|/f (0 or less a miss), over at r 0.8
+  none: 31%, 0.19
+  hour: 29%, 0.20
+  placebo: 30%, 0.20
+  placebo1: 32%, 0.20
+  placebo2: 34%, 0.18
+  placebo3: 32%, 0.20
+Forecast without context but not with placebo1: 0, their error without context -
+placebo1 forecast / none, per pickup: quartiles [0.95, 0.99, 1.02]
+done lade-placebo (exit )
+start sf-context
+
+sf-buildings: no project every run forecast
+done sf-context (exit )
+start sf-steps
+sf-buildings days: typical error, over at r 0.8 in brackets
+  close (month, n 144): placebo 83% (0.35) | context 75% (0.26) | none 80% (0.30)
+  final (month, n 500): placebo 111% (0.53) | context 78% (0.39) | none 120% (0.52)
+  foundation (month, n 78): placebo 106% (0.57) | context 74% (0.39) | none 119% (0.54)
+  frame (month, n 181): placebo 83% (0.37) | context 76% (0.35) | none 80% (0.37)
+  review (month, n 500): placebo 127% (0.33) | context 210% (0.30) | none 235% (0.33)
+  whole: placebo 95% | context 74% | none 98%
+done simulation.placebo sf-buildings days 300 (exit )
+start sf-coarse
+
+evaluation-days-season: sf-buildings days, 500 projects tested
+  whole project: model 102%, baseline 92%, scored on 375 (forecast: model 379, baseline 461, both 375)
+  over at r 0.5 (nominal 0.50): model 0.73, baseline 0.73
+  over at r 0.8 (nominal 0.20): model 0.55, baseline 0.53
+  over at r 0.9 (nominal 0.10): model 0.49, baseline 0.43
+  step close (n 144): model 83%, plain 81%, over at r 0.5 / 0.8 0.55 / 0.38
+  step final (n 500): model 111%, plain 100%, over at r 0.5 / 0.8 0.73 / 0.51
+  step foundation (n 78): model 80%, plain 68%, over at r 0.5 / 0.8 0.54 / 0.44
+  step frame (n 181): model 91%, plain 81%, over at r 0.5 / 0.8 0.72 / 0.44
+  step review (n 500): model 267%, plain inf%, over at r 0.5 / 0.8 0.57 / 0.33
+  step start (n 17): model 87%, plain 89%, over at r 0.5 / 0.8 0.67 / 0.42
+  none: 1420 step forecasts
+
+evaluation-days-month-fallback: sf-buildings days, 500 projects tested
+  whole project: model 94%, baseline 107%, scored on 461 (forecast: model 485, baseline 461, both 461)
+  over at r 0.5 (nominal 0.50): model 0.71, baseline 0.77
+  over at r 0.8 (nominal 0.20): model 0.52, baseline 0.58
+  over at r 0.9 (nominal 0.10): model 0.46, baseline 0.49
+  step close (n 144): model 80%, plain 81%, over at r 0.5 / 0.8 0.53 / 0.30
+  step final (n 500): model 101%, plain 137%, over at r 0.5 / 0.8 0.73 / 0.51
+  step foundation (n 78): model 98%, plain 112%, over at r 0.5 / 0.8 0.68 / 0.54
+  step frame (n 181): model 76%, plain 83%, over at r 0.5 / 0.8 0.65 / 0.36
+  step review (n 500): model 235%, plain inf%, over at r 0.5 / 0.8 0.57 / 0.32
+  step start (n 17): model 350%, plain 257%, over at r 0.5 / 0.8 0.76 / 0.59
+  month: 1420 step forecasts
+  placebo: 1420 step forecasts
+
+evaluation-days-season-fallback: sf-buildings days, 500 projects tested
+  whole project: model 145%, baseline 107%, scored on 461 (forecast: model 485, baseline 461, both 461)
+  over at r 0.5 (nominal 0.50): model 0.76, baseline 0.77
+  over at r 0.8 (nominal 0.20): model 0.59, baseline 0.58
+  over at r 0.9 (nominal 0.10): model 0.53, baseline 0.49
+  step close (n 144): model 86%, plain 81%, over at r 0.5 / 0.8 0.55 / 0.38
+  step final (n 500): model 141%, plain 137%, over at r 0.5 / 0.8 0.75 / 0.55
+  step foundation (n 78): model 94%, plain 112%, over at r 0.5 / 0.8 0.68 / 0.53
+  step frame (n 181): model 91%, plain 83%, over at r 0.5 / 0.8 0.72 / 0.46
+  step review (n 500): model 350%, plain inf%, over at r 0.5 / 0.8 0.60 / 0.38
+  step start (n 17): model 350%, plain 257%, over at r 0.5 / 0.8 0.76 / 0.59
+
+sf-buildings, whole project: typical error, each run on what it forecast | on the 246 projects every run forecast, with the share over at r 0.8
+  none: 485 of 500 forecast, 102% | 79%, 0.43
+  month: 246 of 500 forecast, 74% | 74%, 0.40
+  placebo: 470 of 500 forecast, 96% | 79%, 0.43
+  season: 379 of 500 forecast, 108% | 74%, 0.41
+  month, fallback: 485 of 500 forecast, 98% | 74%, 0.40
+  season, fallback: 485 of 500 forecast, 150% | 74%, 0.41
+done sf-coarse (exit )
+start simulation.executors mimic-iv duration ed,pre-op,ward-before,ward,icu
+  fold cabg-20000147 done
+  fold cabg-20029194 done
+  fold cabg-20053832 done
+  fold cabg-20098814 done
+  fold cabg-20111271 done
+  fold cabg-20137569 done
+  fold cabg-20167242 done
+  fold cabg-20184064 done
+  fold cabg-20220022 done
+  fold cabg-20254898 done
+  fold cabg-20276677 done
+  fold cabg-20297618 done
+  fold cabg-20317485 done
+  fold cabg-20363371 done
+  fold cabg-20386326 done
+  fold cabg-20421136 done
+  fold cabg-20460369 done
+  fold cabg-20497568 done
+  fold cabg-20517304 done
+  fold cabg-20561855 done
+  fold cabg-20613115 done
+  fold cabg-20639307 done
+  fold cabg-20675990 done
+  fold cabg-20717230 done
+  fold cabg-20740112 done
+  fold cabg-20770786 done
+  fold cabg-20786392 done
+  fold cabg-20804499 done
+  fold cabg-20829208 done
+  fold cabg-20857461 done
+  fold cabg-20882340 done
+  fold cabg-20924241 done
+  fold cabg-20946245 done
+  month, fallback: 1420 step forecasts
+
+Each step on the permits every run forecast there: typical error, over at r 0.8
+  close (n 69): none 72% (0.25) | month 75% (0.26) | placebo 73% (0.29) | month, fallback 75% (0.26)
+  final (n 246): none 86% (0.40) | month 78% (0.39) | placebo 85% (0.41) | month, fallback 78% (0.39)
+  foundation (n 33): none 74% (0.42) | month 74% (0.39) | placebo 72% (0.42) | month, fallback 74% (0.39)
+  frame (n 78): none 74% (0.37) | month 76% (0.35) | placebo 85% (0.41) | month, fallback 76% (0.35)
+  review (n 243): none 202% (0.32) | month 183% (0.30) | placebo 121% (0.32) | month, fallback 183% (0.30)
+  fold cabg-20988602 done
+done sf-steps (exit )
+start simulation.ladder all
+  fold cabg-21013849 done
+  fold cabg-21043653 done
+  fold cabg-21077537 done
+  fold cabg-21124863 done
+  fold cabg-21161699 done
+  fold cabg-21198087 done
+  fold cabg-21219132 done
+  fold cabg-21231460 done
+  fold cabg-21254381 done
+  fold cabg-21279147 done
+  fold cabg-21319123 done
+  fold cabg-21361275 done
+  fold cabg-21396083 done
+  fold cabg-21419932 done
+  fold cabg-21468194 done
+  fold cabg-21499334 done
+  fold cabg-21520120 done
+  fold cabg-21553565 done
+  fold cabg-21578328 done
+  fold cabg-21607087 done
+  fold cabg-21631460 done
+  fold cabg-21660606 done
+  fold cabg-21703857 done
+  fold cabg-21730152 done
+  fold cabg-21762182 done
+  fold cabg-21785686 done
+  fold cabg-21841027 done
+  fold cabg-21856533 done
+  fold cabg-21887132 done
+  fold cabg-21919592 done
+  fold cabg-21947903 done
+  fold cabg-21984728 done
+  fold cabg-22017011 done
+  fold cabg-22041471 done
+  fold cabg-22066810 done
+  fold cabg-22105292 done
+  fold cabg-22158673 done
+  fold cabg-22184611 done
+  fold cabg-22204038 done
+  fold cabg-22223665 done
+  fold cabg-22269205 done
+  fold cabg-22301810 done
+  fold cabg-22319209 done
+  fold cabg-22364285 done
+  fold cabg-22389821 done
+  fold cabg-22422866 done
+  fold cabg-22458966 done
+  fold cabg-22497903 done
+  fold cabg-22535535 done
+  fold cabg-22564905 done
+  fold cabg-22592649 done
+  fold cabg-22623661 done
+  fold cabg-22655917 done
+  fold cabg-22673732 done
+  fold cabg-22707591 done
+  fold cabg-22741630 done
+  fold cabg-22770996 done
+  fold cabg-22797978 done
+  fold cabg-22828488 done
+  fold cabg-22849419 done
+  fold cabg-22870044 done
+  fold cabg-22908654 done
+  fold cabg-22949444 done
+  fold cabg-22969682 done
+  fold cabg-23020041 done
+  fold cabg-23048828 done
+  fold cabg-23089229 done
+  fold cabg-23116293 done
+  fold cabg-23149374 done
+  fold cabg-23185632 done
+  fold cabg-23222671 done
+  fold cabg-23247126 done
+  fold cabg-23285128 done
+  fold cabg-23301890 done
+  fold cabg-23336467 done
+  fold cabg-23368912 done
+  fold cabg-23394784 done
+  fold cabg-23444030 done
+  fold cabg-23470673 done
+  fold cabg-23517102 done
+  fold cabg-23543112 done
+  fold cabg-23573927 done
+  fold cabg-23626217 done
+  fold cabg-23667796 done
+  fold cabg-23689325 done
+  fold cabg-23715931 done
+  fold cabg-23741424 done
+  fold cabg-23767749 done
+  fold cabg-23817643 done
+  fold cabg-23841190 done
+  fold cabg-23868763 done
+  fold cabg-23889408 done
+  fold cabg-23920669 done
+  fold cabg-23946748 done
+  fold cabg-23986848 done
+  fold cabg-24030990 done
+  fold cabg-24050236 done
+  fold cabg-24082545 done
+  fold cabg-24105588 done
+  fold cabg-24141765 done
+  fold cabg-24175373 done
+  fold cabg-24205121 done
+  fold cabg-24238638 done
+  fold cabg-24279849 done
+  fold cabg-24311917 done
+  fold cabg-24339081 done
+  fold cabg-24377969 done
+  fold cabg-24414733 done
+  fold cabg-24450727 done
+  fold cabg-24488936 done
+  fold cabg-24512724 done
+  fold cabg-24553849 done
+  fold cabg-24590705 done
+  fold cabg-24617935 done
+  fold cabg-24658155 done
+  fold cabg-24691665 done
+  fold cabg-24730491 done
+  fold cabg-24755057 done
+  fold cabg-24785909 done
+  fold cabg-24816792 done
+  fold cabg-24842468 done
+  fold cabg-24871236 done
+  fold cabg-24899563 done
+  fold cabg-24940154 done
+  fold cabg-24963871 done
+  fold cabg-25000205 done
+  fold cabg-25038500 done
+  fold cabg-25073572 done
+  fold cabg-25107900 done
+  fold cabg-25138352 done
+  fold cabg-25174702 done
+  fold cabg-25202993 done
+  fold cabg-25235254 done
+  fold cabg-25260283 done
+  fold cabg-25285139 done
+  fold cabg-25322680 done
+  fold cabg-25340799 done
+  fold cabg-25371148 done
+  fold cabg-25391127 done
+  fold cabg-25425846 done
+  fold cabg-25452587 done
+  fold cabg-25493435 done
+  fold cabg-25525962 done
+  fold cabg-25555909 done
+  fold cabg-25582340 done
+  fold cabg-25601393 done
+  fold cabg-25626656 done
+  fold cabg-25662440 done
+  fold cabg-25697125 done
+  fold cabg-25727898 done
+  fold cabg-25756484 done
+  fold cabg-25783936 done
+  fold cabg-25809131 done
+  fold cabg-25825162 done
+  fold cabg-25850452 done
+  fold cabg-25876090 done
+  fold cabg-25921082 done
+  fold cabg-25944266 done
+  fold cabg-25983966 done
+  fold cabg-26010813 done
+  fold cabg-26039561 done
+  fold cabg-26063830 done
+  fold cabg-26090978 done
+  fold cabg-26123208 done
+  fold cabg-26174315 done
+  fold cabg-26205248 done
+  fold cabg-26234972 done
+  fold cabg-26265291 done
+  fold cabg-26296290 done
+  fold cabg-26321541 done
+  fold cabg-26353368 done
+  fold cabg-26398825 done
+  fold cabg-26429706 done
+  fold cabg-26453030 done
+  fold cabg-26476725 done
+  fold cabg-26515339 done
+  fold cabg-26543532 done
+  fold cabg-26571512 done
+  fold cabg-26595402 done
+  fold cabg-26638278 done
+  fold cabg-26667861 done
+  fold cabg-26682535 done
+  fold cabg-26732460 done
+  fold cabg-26758625 done
+  fold cabg-26777528 done
+  fold cabg-26805308 done
+  fold cabg-26852517 done
+  fold cabg-26881927 done
+  fold cabg-26931048 done
+  fold cabg-26949430 done
+  fold cabg-26979562 done
+  fold cabg-27012854 done
+  fold cabg-27048856 done
+  fold cabg-27078232 done
+  fold cabg-27103191 done
+  fold cabg-27144424 done
+  fold cabg-27193582 done
+  fold cabg-27239124 done
+  fold cabg-27263165 done
+  fold cabg-27299813 done
+  fold cabg-27319177 done
+  fold cabg-27354120 done
+  fold cabg-27373128 done
+  fold cabg-27411630 done
+  fold cabg-27453877 done
+  fold cabg-27482473 done
+  fold cabg-27502553 done
+  fold cabg-27527712 done
+  fold cabg-27565229 done
+  fold cabg-27590200 done
+  fold cabg-27624253 done
+  fold cabg-27641418 done
+  fold cabg-27684514 done
+  fold cabg-27705433 done
+  fold cabg-27740574 done
+  fold cabg-27770883 done
+  fold cabg-27811352 done
+  fold cabg-27847543 done
+  fold cabg-27875868 done
+  fold cabg-27901658 done
+  fold cabg-27928720 done
+  fold cabg-27960173 done
+  fold cabg-28013345 done
+  fold cabg-28057759 done
+  fold cabg-28098071 done
+  fold cabg-28128841 done
+  fold cabg-28169320 done
+  fold cabg-28204973 done
+  fold cabg-28247091 done
+  fold cabg-28276269 done
+  fold cabg-28308491 done
+  fold cabg-28356665 done
+  fold cabg-28395044 done
+  fold cabg-28420582 done
+  fold cabg-28450540 done
+  fold cabg-28486795 done
+  fold cabg-28516146 done
+  fold cabg-28550838 done
+  fold cabg-28582311 done
+  fold cabg-28612159 done
+  fold cabg-28650625 done
+  fold cabg-28687121 done
+  fold cabg-28730433 done
+  fold cabg-28767039 done
+  fold cabg-28802446 done
+  fold cabg-28842526 done
+  fold cabg-28878404 done
+  fold cabg-28909253 done
+  fold cabg-28938128 done
+  fold cabg-28974811 done
+  fold cabg-29001206 done
+  fold cabg-29035697 done
+  fold cabg-29064860 done
+  fold cabg-29091266 done
+  fold cabg-29121575 done
+  fold cabg-29163036 done
+  fold cabg-29191151 done
+  fold cabg-29210214 done
+  fold cabg-29247266 done
+  fold cabg-29279651 done
+  fold cabg-29300074 done
+  fold cabg-29334306 done
+  fold cabg-29384067 done
+  fold cabg-29411157 done
+  fold cabg-29453096 done
+  fold cabg-29495216 done
+  fold cabg-29523796 done
+  fold cabg-29542255 done
+  fold cabg-29555657 done
+  fold cabg-29570963 done
+  fold cabg-29602641 done
+  fold cabg-29625315 done
+  fold cabg-29664778 done
+  fold cabg-29693592 done
+  fold cabg-29725951 done
+  fold cabg-29770332 done
+  fold cabg-29799700 done
+  fold cabg-29815643 done
+  fold cabg-29859538 done
+  fold cabg-29884542 done
+  fold cabg-29919383 done
+  fold cabg-29940016 done
+  fold cabg-29981396 done
+  fold renal-20005525 done
+  fold renal-20035051 done
+  fold renal-20057560 done
+  fold renal-20079405 done
+  fold renal-20106854 done
+  fold renal-20121162 done
+  fold renal-20143759 done
+  fold renal-20173460 done
+  fold renal-20189081 done
+  fold renal-20206508 done
+  fold renal-20230866 done
+  fold renal-20251325 done
+  fold renal-20287190 done
+  fold renal-20303352 done
+  fold renal-20330851 done
+  fold renal-20362238 done
+  fold renal-20382783 done
+  fold renal-20404580 done
+  fold renal-20421964 done
+  fold renal-20441580 done
+  fold renal-20452617 done
+  fold renal-20481995 done
+  fold renal-20512929 done
+  fold renal-20529826 done
+  fold renal-20553714 done
+  fold renal-20577374 done
+  fold renal-20596621 done
+  fold renal-20615954 done
+  fold renal-20638821 done
+  fold renal-20658845 done
+  fold renal-20685759 done
+  fold renal-20705043 done
+  fold renal-20729088 done
+  fold renal-20756708 done
+  fold renal-20782858 done
+  fold renal-20795696 done
+  fold renal-20817624 done
+  fold renal-20839534 done
+  fold renal-20854927 done
+  fold renal-20880769 done
+  fold renal-20921447 done
+  fold renal-20951667 done
+  fold renal-20989268 done
+  fold renal-21007578 done
+  fold renal-21030624 done
+  fold renal-21048609 done
+  fold renal-21067997 done
+  fold renal-21083466 done
+  fold renal-21105561 done
+  fold renal-21134242 done
+  fold renal-21164963 done
+  fold renal-21187765 done
+  fold renal-21209146 done
+  fold renal-21226294 done
+  fold renal-21245085 done
+  fold renal-21259041 done
+  fold renal-21274952 done
+  fold renal-21295212 done
+  fold renal-21312337 done
+  fold renal-21335449 done
+  fold renal-21360160 done
+  fold renal-21378275 done
+  fold renal-21404767 done
+  fold renal-21439323 done
+  fold renal-21463093 done
+  fold renal-21493378 done
+  fold renal-21521558 done
+  fold renal-21554440 done
+  fold renal-21580836 done
+  fold renal-21607948 done
+  fold renal-21624696 done
+  fold renal-21652279 done
+  fold renal-21677201 done
+  fold renal-21699057 done
+  fold renal-21722709 done
+  fold renal-21744068 done
+  fold renal-21769992 done
+  fold renal-21785933 done
+  fold renal-21819026 done
+  fold renal-21840635 done
+  fold renal-21859206 done
+  fold renal-21885672 done
+  fold renal-21914558 done
+  fold renal-21938525 done
+  fold renal-21962191 done
+  fold renal-21987407 done
+  fold renal-22005007 done
+  fold renal-22025144 done
+  fold renal-22056514 done
+  fold renal-22082422 done
+  fold renal-22098570 done
+  fold renal-22127157 done
+  fold renal-22148654 done
+  fold renal-22172369 done
+  fold renal-22186534 done
+  fold renal-22208701 done
+  fold renal-22232490 done
+  fold renal-22254355 done
+  fold renal-22283039 done
+  fold renal-22307782 done
+  fold renal-22323612 done
+  fold renal-22339957 done
+  fold renal-22357420 done
+  fold renal-22383574 done
+  fold renal-22392429 done
+  fold renal-22427323 done
+  fold renal-22450198 done
+  fold renal-22475854 done
+  fold renal-22495110 done
+  fold renal-22510561 done
+  fold renal-22526286 done
+  fold renal-22556732 done
+  fold renal-22584349 done
+  fold renal-22606063 done
+  fold renal-22628532 done
+  fold renal-22661693 done
+  fold renal-22680555 done
+  fold renal-22711458 done
+  fold renal-22736442 done
+  fold renal-22759613 done
+  fold renal-22786066 done
+  fold renal-22815036 done
+  fold renal-22858549 done
+  fold renal-22888190 done
+  fold renal-22921889 done
+  fold renal-22946369 done
+  fold renal-22968650 done
+  fold renal-22989015 done
+  fold renal-23017433 done
+  fold renal-23044946 done
+  fold renal-23069643 done
+  fold renal-23090449 done
+  fold renal-23118100 done
+  fold renal-23144359 done
+  fold renal-23173466 done
+  fold renal-23195560 done
+  fold renal-23213906 done
+  fold renal-23230421 done
+  fold renal-23260211 done
+  fold renal-23285171 done
+  fold renal-23307505 done
+  fold renal-23326720 done
+  fold renal-23363100 done
+  fold renal-23378858 done
+  fold renal-23396869 done
+  fold renal-23422979 done
+  fold renal-23442635 done
+  fold renal-23466304 done
+  fold renal-23487191 done
+  fold renal-23529064 done
+  fold renal-23545595 done
+  fold renal-23558840 done
+  fold renal-23581778 done
+  fold renal-23599703 done
+  fold renal-23611887 done
+  fold renal-23640126 done
+  fold renal-23661797 done
+  fold renal-23682157 done
+  fold renal-23707193 done
+  fold renal-23729153 done
+  fold renal-23755855 done
+  fold renal-23789350 done
+  fold renal-23810547 done
+  fold renal-23851777 done
+  fold renal-23891750 done
+  fold renal-23912910 done
+  fold renal-23937790 done
+  fold renal-23964408 done
+  fold renal-23987500 done
+  fold renal-24014449 done
+  fold renal-24044083 done
+  fold renal-24067947 done
+  fold renal-24094743 done
+  fold renal-24116956 done
+  fold renal-24148068 done
+  fold renal-24189516 done
+  fold renal-24215099 done
+  fold renal-24237082 done
+  fold renal-24274249 done
+  fold renal-24290721 done
+  fold renal-24322283 done
+  fold renal-24345164 done
+  fold renal-24369500 done
+  fold renal-24395827 done
+  fold renal-24407231 done
+  fold renal-24429255 done
+  fold renal-24454778 done
+  fold renal-24483514 done
+  fold renal-24521368 done
+  fold renal-24548100 done
+  fold renal-24562745 done
+  fold renal-24587457 done
+  fold renal-24616431 done
+  fold renal-24647829 done
+  fold renal-24672582 done
+  fold renal-24693506 done
+  fold renal-24722973 done
+  fold renal-24743174 done
+  fold renal-24762249 done
+  fold renal-24787931 done
+  fold renal-24809485 done
+  fold renal-24847344 done
+  fold renal-24861669 done
+  fold renal-24880408 done
+  fold renal-24899383 done
+  fold renal-24926022 done
+  fold renal-24945223 done
+  fold renal-24969478 done
+  fold renal-24990458 done
+  fold renal-25010232 done
+  fold renal-25044543 done
+  fold renal-25067748 done
+  fold renal-25084819 done
+  fold renal-25102635 done
+  fold renal-25128532 done
+  fold renal-25146399 done
+  fold renal-25166851 done
+  fold renal-25189000 done
+  fold renal-25203874 done
+  fold renal-25235239 done
+  fold renal-25251242 done
+  fold renal-25282962 done
+  fold renal-25304967 done
+  fold renal-25329303 done
+  fold renal-25352441 done
+  fold renal-25378157 done
+  fold renal-25407263 done
+  fold renal-25443872 done
+  fold renal-25474193 done
+  fold renal-25495581 done
+  fold renal-25522413 done
+  fold renal-25553519 done
+  fold renal-25570367 done
+  fold renal-25600995 done
+  fold renal-25624022 done
+  fold renal-25644305 done
+  fold renal-25660135 done
+  fold renal-25681219 done
+  fold renal-25699609 done
+  fold renal-25730089 done
+  fold renal-25756961 done
+  fold renal-25782184 done
+  fold renal-25808767 done
+  fold renal-25827432 done
+  fold renal-25841732 done
+  fold renal-25860879 done
+  fold renal-25897633 done
+  fold renal-25921067 done
+  fold renal-25947038 done
+  fold renal-25962100 done
+  fold renal-25986105 done
+  fold renal-26016725 done
+  fold renal-26039583 done
+  fold renal-26058106 done
+  fold renal-26078100 done
+  fold renal-26107440 done
+  fold renal-26135937 done
+  fold renal-26160486 done
+  fold renal-26183101 done
+  fold renal-26212734 done
+  fold renal-26228185 done
+  fold renal-26243322 done
+  fold renal-26265183 done
+  fold renal-26284367 done
+  fold renal-26303973 done
+  fold renal-26331248 done
+  fold renal-26350355 done
+  fold renal-26372699 done
+  fold renal-26398130 done
+  fold renal-26413339 done
+  fold renal-26429541 done
+  fold renal-26448395 done
+  fold renal-26469604 done
+  fold renal-26491155 done
+  fold renal-26509146 done
+  fold renal-26535958 done
+  fold renal-26571680 done
+  fold renal-26583960 done
+  fold renal-26613788 done
+  fold renal-26637680 done
+  fold renal-26660932 done
+  fold renal-26687203 done
+  fold renal-26711086 done
+  fold renal-26737469 done
+  fold renal-26752118 done
+  fold renal-26785122 done
+  fold renal-26805865 done
+  fold renal-26823556 done
+  fold renal-26856086 done
+  fold renal-26878142 done
+  fold renal-26899232 done
+  fold renal-26909922 done
+  fold renal-26929762 done
+  fold renal-26953028 done
+  fold renal-26972732 done
+  fold renal-26995432 done
+  fold renal-27029643 done
+  fold renal-27051675 done
+  fold renal-27071661 done
+  fold renal-27097666 done
+  fold renal-27122452 done
+  fold renal-27155002 done
+  fold renal-27175030 done
+  fold renal-27198133 done
+  fold renal-27227570 done
+  fold renal-27241854 done
+  fold renal-27261932 done
+  fold renal-27286284 done
+  fold renal-27301826 done
+  fold renal-27322801 done
+  fold renal-27343379 done
+  fold renal-27376076 done
+  fold renal-27398577 done
+  fold renal-27409352 done
+  fold renal-27427852 done
+  fold renal-27452157 done
+  fold renal-27484316 done
+  fold renal-27506992 done
+  fold renal-27532532 done
+  fold renal-27549843 done
+  fold renal-27575877 done
+  fold renal-27612450 done
+  fold renal-27636875 done
+  fold renal-27663358 done
+  fold renal-27687288 done
+  fold renal-27721532 done
+  fold renal-27741058 done
+  fold renal-27763520 done
+  fold renal-27806143 done
+  fold renal-27841470 done
+  fold renal-27860799 done
+  fold renal-27883767 done
+  fold renal-27901510 done
+  fold renal-27924006 done
+  fold renal-27939703 done
+  fold renal-27958906 done
+  fold renal-27981696 done
+  fold renal-27999314 done
+  fold renal-28027954 done
+  fold renal-28063633 done
+  fold renal-28085027 done
+  fold renal-28102607 done
+  fold renal-28130430 done
+  fold renal-28150082 done
+  fold renal-28173167 done
+  fold renal-28196196 done
+  fold renal-28218310 done
+  fold renal-28240567 done
+  fold renal-28273854 done
+  fold renal-28303624 done
+  fold renal-28325431 done
+  fold renal-28342826 done
+  fold renal-28366730 done
+  fold renal-28398654 done
+  fold renal-28423818 done
+  fold renal-28459669 done
+  fold renal-28486819 done
+  fold renal-28507776 done
+  fold renal-28539128 done
+  fold renal-28563677 done
+  fold renal-28599574 done
+  fold renal-28627472 done
+  fold renal-28647328 done
+  fold renal-28678185 done
+  fold renal-28693354 done
+  fold renal-28720913 done
+  fold renal-28741259 done
+  fold renal-28766589 done
+  fold renal-28787409 done
+  fold renal-28797005 done
+  fold renal-28813459 done
+  fold renal-28833703 done
+  fold renal-28855146 done
+  fold renal-28877436 done
+  fold renal-28899427 done
+  fold renal-28928118 done
+  fold renal-28943302 done
+  fold renal-28965030 done
+  fold renal-28983832 done
+  fold renal-29004406 done
+  fold renal-29020929 done
+  fold renal-29058507 done
+  fold renal-29087016 done
+  fold renal-29107180 done
+  fold renal-29127011 done
+  fold renal-29152120 done
+  fold renal-29172006 done
+  fold renal-29209487 done
+  fold renal-29235759 done
+  fold renal-29246536 done
+  fold renal-29274213 done
+  fold renal-29291420 done
+  fold renal-29315785 done
+  fold renal-29329464 done
+  fold renal-29358534 done
+  fold renal-29382238 done
+  fold renal-29414079 done
+  fold renal-29435278 done
+  fold renal-29461718 done
+  fold renal-29494709 done
+  fold renal-29517208 done
+  fold renal-29531524 done
+  fold renal-29546600 done
+  fold renal-29577933 done
+  fold renal-29597318 done
+  fold renal-29610419 done
+  fold renal-29633567 done
+  fold renal-29648071 done
+  fold renal-29675273 done
+  fold renal-29695108 done
+  fold renal-29714759 done
+  fold renal-29739341 done
+  fold renal-29755313 done
+  fold renal-29770417 done
+  fold renal-29785449 done
+  fold renal-29812188 done
+  fold renal-29847661 done
+  fold renal-29882758 done
+  fold renal-29910956 done
+  fold renal-29941223 done
+  fold renal-29960115 done
+  fold renal-29993112 done
+  fold sepsis-20015872 done
+  fold sepsis-20025037 done
+  fold sepsis-20035624 done
+  fold sepsis-20046727 done
+  fold sepsis-20065900 done
+  fold sepsis-20078527 done
+  fold sepsis-20088909 done
+  fold sepsis-20099821 done
+  fold sepsis-20106496 done
+  fold sepsis-20118852 done
+  fold sepsis-20134023 done
+  fold sepsis-20149451 done
+  fold sepsis-20165101 done
+  fold sepsis-20176966 done
+  fold sepsis-20190148 done
+  fold sepsis-20200353 done
+  fold sepsis-20208976 done
+  fold sepsis-20221705 done
+  fold sepsis-20236686 done
+  fold sepsis-20252780 done
+  fold sepsis-20264335 done
+  fold sepsis-20279739 done
+  fold sepsis-20294792 done
+  fold sepsis-20307579 done
+  fold sepsis-20319583 done
+  fold sepsis-20335935 done
+  fold sepsis-20352809 done
+  fold sepsis-20364526 done
+  fold sepsis-20376406 done
+  fold sepsis-20389562 done
+  fold sepsis-20403239 done
+  fold sepsis-20412720 done
+  fold sepsis-20432508 done
+  fold sepsis-20446798 done
+  fold sepsis-20458642 done
+  fold sepsis-20468827 done
+  fold sepsis-20478956 done
+  fold sepsis-20492840 done
+  fold sepsis-20503127 done
+  fold sepsis-20518382 done
+  fold sepsis-20531414 done
+  fold sepsis-20542770 done
+  fold sepsis-20553807 done
+  fold sepsis-20567785 done
+  fold sepsis-20580983 done
+  fold sepsis-20592201 done
+  fold sepsis-20605927 done
+  fold sepsis-20618576 done
+  fold sepsis-20634006 done
+  fold sepsis-20645190 done
+  fold sepsis-20657068 done
+  fold sepsis-20672991 done
+  fold sepsis-20690612 done
+  fold sepsis-20698362 done
+  fold sepsis-20708111 done
+  fold sepsis-20718890 done
+  fold sepsis-20731516 done
+  fold sepsis-20741970 done
+  fold sepsis-20761817 done
+  fold sepsis-20773870 done
+  fold sepsis-20787944 done
+  fold sepsis-20797679 done
+  fold sepsis-20806475 done
+  fold sepsis-20823377 done
+  fold sepsis-20837551 done
+  fold sepsis-20849922 done
+  fold sepsis-20861667 done
+  fold sepsis-20880244 done
+  fold sepsis-20897174 done
+  fold sepsis-20909649 done
+  fold sepsis-20923425 done
+  fold sepsis-20936063 done
+  fold sepsis-20947071 done
+  fold sepsis-20959109 done
+  fold sepsis-20972006 done
+  fold sepsis-20988100 done
+  fold sepsis-20999229 done
+  fold sepsis-21009162 done
+  fold sepsis-21023771 done
+  fold sepsis-21039423 done
+  fold sepsis-21048076 done
+  fold sepsis-21058167 done
+  fold sepsis-21073286 done
+  fold sepsis-21090875 done
+  fold sepsis-21106742 done
+  fold sepsis-21116369 done
+  fold sepsis-21130110 done
+  fold sepsis-21151385 done
+  fold sepsis-21162904 done
+  fold sepsis-21175592 done
+  fold sepsis-21189573 done
+  fold sepsis-21209051 done
+  fold sepsis-21220387 done
+  fold sepsis-21234958 done
+  fold sepsis-21249244 done
+  fold sepsis-21259664 done
+  fold sepsis-21267641 done
+  fold sepsis-21279465 done
+  fold sepsis-21292694 done
+  fold sepsis-21308371 done
+  fold sepsis-21325561 done
+  fold sepsis-21336033 done
+  fold sepsis-21349110 done
+  fold sepsis-21365030 done
+  fold sepsis-21376834 done
+  fold sepsis-21391967 done
+  fold sepsis-21401551 done
+  fold sepsis-21419504 done
+  fold sepsis-21430398 done
+  fold sepsis-21442447 done
+  fold sepsis-21454954 done
+  fold sepsis-21465364 done
+  fold sepsis-21477968 done
+  fold sepsis-21495720 done
+  fold sepsis-21508795 done
+  fold sepsis-21526453 done
+  fold sepsis-21538556 done
+  fold sepsis-21550725 done
+  fold sepsis-21562503 done
+  fold sepsis-21573191 done
+  fold sepsis-21582535 done
+  fold sepsis-21596301 done
+  fold sepsis-21607077 done
+  fold sepsis-21622954 done
+  fold sepsis-21633425 done
+  fold sepsis-21647081 done
+  fold sepsis-21653137 done
+  fold sepsis-21663871 done
+  fold sepsis-21676306 done
+  fold sepsis-21686382 done
+  fold sepsis-21698830 done
+  fold sepsis-21715575 done
+  fold sepsis-21726917 done
+  fold sepsis-21738068 done
+  fold sepsis-21752679 done
+  fold sepsis-21764011 done
+  fold sepsis-21771492 done
+  fold sepsis-21787035 done
+  fold sepsis-21800440 done
+  fold sepsis-21816153 done
+  fold sepsis-21827250 done
+  fold sepsis-21843872 done
+  fold sepsis-21853762 done
+  fold sepsis-21866872 done
+  fold sepsis-21891821 done
+  fold sepsis-21904329 done
+  fold sepsis-21917610 done
+  fold sepsis-21931509 done
+  fold sepsis-21947404 done
+  fold sepsis-21954250 done
+  fold sepsis-21977260 done
+  fold sepsis-21989543 done
+  fold sepsis-22003876 done
+  fold sepsis-22022625 done
+  fold sepsis-22034675 done
+  fold sepsis-22046803 done
+  fold sepsis-22068969 done
+  fold sepsis-22084629 done
+  fold sepsis-22098042 done
+  fold sepsis-22116833 done
+  fold sepsis-22131644 done
+  fold sepsis-22147618 done
+  fold sepsis-22158922 done
+  fold sepsis-22174916 done
+  fold sepsis-22187065 done
+  fold sepsis-22201497 done
+  fold sepsis-22216376 done
+  fold sepsis-22224673 done
+  fold sepsis-22237367 done
+  fold sepsis-22247584 done
+  fold sepsis-22270690 done
+  fold sepsis-22284531 done
+  fold sepsis-22302903 done
+  fold sepsis-22318477 done
+  fold sepsis-22338457 done
+  fold sepsis-22348316 done
+  fold sepsis-22361519 done
+  fold sepsis-22371730 done
+  fold sepsis-22394816 done
+  fold sepsis-22402677 done
+  fold sepsis-22414462 done
+done simulation.executors mimic-iv duration ed,pre-op,ward-before,ward,icu (exit )
+moodle turnaround, leave-one-out: 500 projects, 500 forecast by every rung; typical error (share over at r 0.8)
+  whole: 60% (0.22)
+  steps: 64% (0.25)
+  + desc: 64% (0.24)
+  + weekday: 58% (0.22)
+  + agent: 65% (0.24)
+  + agent, 5+ records at the step: 65% (0.24)
+  whole, with the descriptors: 64% (0.24)
+msha days, leave-one-out: 500 projects, 500 forecast by every rung; typical error (share over at r 0.8)
+  whole: 21% (0.22)
+  steps: 17% (0.14)
+  + desc: 17% (0.16)
+  + month: 17% (0.15)
+  + agent: 18% (0.16)
+  + agent, 5+ records at the step: 17% (0.16)
+  whole, with the descriptors: 15% (0.18)
+lade minutes, leave-one-out: 500 projects, 500 forecast by every rung; typical error (share over at r 0.8)
+  whole: 50% (0.22)
+  steps: 50% (0.22)
+  + desc: 31% (0.24)
+  + hour: 29% (0.24)
+  + agent: 29% (0.22)
+  + agent, 5+ records at the step: 29% (0.22)
+  whole, with the descriptors: 31% (0.24)

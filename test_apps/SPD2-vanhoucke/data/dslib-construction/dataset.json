@@ -1,0 +1,13 @@
+{
+  "name": "DSLIB construction",
+  "description": "One contractor's houses from the OR&S DSLIB project database, Ghent University: four single houses, the structural work of a fifth and the finishing works of eleven estate houses (C2016-11 to C2016-26), each a project on one shared process of trades, deriving its structure, its finishing or both, its cost tracked against plan.",
+  "importer": "importers.import_dslib_construction",
+  "operators": {"duration": "time"},
+  "credit": {
+    "source": "DSLIB project database, Operations Research and Scheduling (OR&S) group, Ghent University",
+    "url": "https://github.com/MarioVanhoucke/DSLIB-Dynamic-Scheduling-Empirical-Project-Library",
+    "citation": "Batselier, J. and Vanhoucke, M. (2015). Construction and evaluation framework for a real-life project database. International Journal of Project Management, 33(3), 697-710. DSLIB v3.4.",
+    "verify": "Check the citation and the release's terms before publishing."
+  },
+  "records": {"dated": "start", "elapsed": "duration", "hours per unit": null}
+}

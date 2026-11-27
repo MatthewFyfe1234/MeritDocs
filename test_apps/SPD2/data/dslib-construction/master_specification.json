@@ -1,0 +1,589 @@
+{
+  "id": "house",
+  "name": "House",
+  "steps": [],
+  "descriptors": [
+    {
+      "name": "planned cost",
+      "kind": "numerical"
+    }
+  ],
+  "children": [
+    {
+      "id": "structure",
+      "name": "Structure",
+      "steps": [],
+      "descriptors": [],
+      "children": [
+        {
+          "id": "preparation-work",
+          "name": "Preparation",
+          "steps": [
+            "preparation"
+          ],
+          "descriptors": [
+            {
+              "name": "planned cost",
+              "kind": "numerical"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "foundations-work",
+          "name": "Foundations",
+          "steps": [
+            "foundations"
+          ],
+          "descriptors": [
+            {
+              "name": "planned cost",
+              "kind": "numerical"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "shell-work",
+          "name": "Shell",
+          "steps": [
+            "shell"
+          ],
+          "descriptors": [
+            {
+              "name": "planned cost",
+              "kind": "numerical"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "odd-jobs-work",
+          "name": "Odd jobs",
+          "steps": [
+            "odd-jobs"
+          ],
+          "descriptors": [
+            {
+              "name": "planned cost",
+              "kind": "numerical"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "envelope",
+          "name": "Roof, envelope and site",
+          "steps": [],
+          "descriptors": [],
+          "children": [
+            {
+              "id": "roof-work",
+              "name": "Roof",
+              "steps": [
+                "roof"
+              ],
+              "descriptors": [
+                {
+                  "name": "planned cost",
+                  "kind": "numerical"
+                }
+              ],
+              "children": []
+            },
+            {
+              "id": "exterior-joinery-work",
+              "name": "Exterior joinery",
+              "steps": [
+                "exterior-joinery"
+              ],
+              "descriptors": [
+                {
+                  "name": "planned cost",
+                  "kind": "numerical"
+                }
+              ],
+              "children": []
+            },
+            {
+              "id": "airtightness-work",
+              "name": "Airtightness",
+              "steps": [
+                "airtightness"
+              ],
+              "descriptors": [
+                {
+                  "name": "planned cost",
+                  "kind": "numerical"
+                }
+              ],
+              "children": []
+            },
+            {
+              "id": "services-prep-work",
+              "name": "Services preparation",
+              "steps": [
+                "services-prep"
+              ],
+              "descriptors": [
+                {
+                  "name": "planned cost",
+                  "kind": "numerical"
+                }
+              ],
+              "children": []
+            },
+            {
+              "id": "site-work",
+              "name": "Site works",
+              "steps": [
+                "site"
+              ],
+              "descriptors": [
+                {
+                  "name": "planned cost",
+                  "kind": "numerical"
+                }
+              ],
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "finishing",
+      "name": "Finishing",
+      "steps": [],
+      "descriptors": [],
+      "children": [
+        {
+          "id": "vent-1-work",
+          "name": "Ventilation, phase 1",
+          "steps": [
+            "vent-1"
+          ],
+          "descriptors": [
+            {
+              "name": "planned cost",
+              "kind": "numerical"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "vent-finish-work",
+          "name": "Ventilation, finishing",
+          "steps": [
+            "vent-finish"
+          ],
+          "descriptors": [
+            {
+              "name": "planned cost",
+              "kind": "numerical"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "plumb-1-work",
+          "name": "Sanitary and heating, phase 1",
+          "steps": [
+            "plumb-1"
+          ],
+          "descriptors": [
+            {
+              "name": "planned cost",
+              "kind": "numerical"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "plumb-finish-work",
+          "name": "Sanitary and heating, finishing",
+          "steps": [
+            "plumb-finish"
+          ],
+          "descriptors": [
+            {
+              "name": "planned cost",
+              "kind": "numerical"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "elec-1-work",
+          "name": "Electrics, phase 1",
+          "steps": [
+            "elec-1"
+          ],
+          "descriptors": [
+            {
+              "name": "planned cost",
+              "kind": "numerical"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "elec-finish-work",
+          "name": "Electrics, finishing",
+          "steps": [
+            "elec-finish"
+          ],
+          "descriptors": [
+            {
+              "name": "planned cost",
+              "kind": "numerical"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "plaster-work",
+          "name": "Plastering",
+          "steps": [
+            "plaster"
+          ],
+          "descriptors": [
+            {
+              "name": "planned cost",
+              "kind": "numerical"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "floor-insulation-work",
+          "name": "Floor insulation",
+          "steps": [
+            "floor-insulation"
+          ],
+          "descriptors": [
+            {
+              "name": "planned cost",
+              "kind": "numerical"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "screed-work",
+          "name": "Screed",
+          "steps": [
+            "screed"
+          ],
+          "descriptors": [
+            {
+              "name": "planned cost",
+              "kind": "numerical"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "flooring-work",
+          "name": "Flooring",
+          "steps": [
+            "flooring"
+          ],
+          "descriptors": [
+            {
+              "name": "planned cost",
+              "kind": "numerical"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "joinery-work",
+          "name": "Interior joinery",
+          "steps": [
+            "joinery"
+          ],
+          "descriptors": [
+            {
+              "name": "planned cost",
+              "kind": "numerical"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "stairs-work",
+          "name": "Stairs",
+          "steps": [
+            "stairs"
+          ],
+          "descriptors": [
+            {
+              "name": "planned cost",
+              "kind": "numerical"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "estate-phases",
+          "name": "Estate finishing phases",
+          "steps": [],
+          "descriptors": [],
+          "children": [
+            {
+              "id": "vent-2-work",
+              "name": "Ventilation, phase 2",
+              "steps": [
+                "vent-2"
+              ],
+              "descriptors": [
+                {
+                  "name": "planned cost",
+                  "kind": "numerical"
+                }
+              ],
+              "children": []
+            },
+            {
+              "id": "plumb-2-work",
+              "name": "Sanitary and heating, phase 2",
+              "steps": [
+                "plumb-2"
+              ],
+              "descriptors": [
+                {
+                  "name": "planned cost",
+                  "kind": "numerical"
+                }
+              ],
+              "children": []
+            },
+            {
+              "id": "plumb-3-work",
+              "name": "Sanitary and heating, phase 3",
+              "steps": [
+                "plumb-3"
+              ],
+              "descriptors": [
+                {
+                  "name": "planned cost",
+                  "kind": "numerical"
+                }
+              ],
+              "children": []
+            },
+            {
+              "id": "elec-2-work",
+              "name": "Electrics, phase 2",
+              "steps": [
+                "elec-2"
+              ],
+              "descriptors": [
+                {
+                  "name": "planned cost",
+                  "kind": "numerical"
+                }
+              ],
+              "children": []
+            },
+            {
+              "id": "roof-insulation-work",
+              "name": "Roof insulation",
+              "steps": [
+                "roof-insulation"
+              ],
+              "descriptors": [
+                {
+                  "name": "planned cost",
+                  "kind": "numerical"
+                }
+              ],
+              "children": []
+            },
+            {
+              "id": "plaster-finish-work",
+              "name": "Plastering, finishing",
+              "steps": [
+                "plaster-finish"
+              ],
+              "descriptors": [
+                {
+                  "name": "planned cost",
+                  "kind": "numerical"
+                }
+              ],
+              "children": []
+            },
+            {
+              "id": "floor-finish-work",
+              "name": "Flooring, finishing",
+              "steps": [
+                "floor-finish"
+              ],
+              "descriptors": [
+                {
+                  "name": "planned cost",
+                  "kind": "numerical"
+                }
+              ],
+              "children": []
+            },
+            {
+              "id": "joinery-survey-work",
+              "name": "Interior joinery, survey",
+              "steps": [
+                "joinery-survey"
+              ],
+              "descriptors": [
+                {
+                  "name": "planned cost",
+                  "kind": "numerical"
+                }
+              ],
+              "children": []
+            },
+            {
+              "id": "kitchen-survey-work",
+              "name": "Kitchen, survey",
+              "steps": [
+                "kitchen-survey"
+              ],
+              "descriptors": [
+                {
+                  "name": "planned cost",
+                  "kind": "numerical"
+                }
+              ],
+              "children": []
+            },
+            {
+              "id": "utilities-work",
+              "name": "Opening electricity, gas and water",
+              "steps": [
+                "utilities"
+              ],
+              "descriptors": [
+                {
+                  "name": "planned cost",
+                  "kind": "numerical"
+                }
+              ],
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "water-connection",
+          "name": "Water connection",
+          "steps": [],
+          "descriptors": [],
+          "children": [
+            {
+              "id": "water-work",
+              "name": "Water connection",
+              "steps": [
+                "water"
+              ],
+              "descriptors": [
+                {
+                  "name": "planned cost",
+                  "kind": "numerical"
+                }
+              ],
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "kitchen-node",
+          "name": "Kitchen",
+          "steps": [],
+          "descriptors": [],
+          "children": [
+            {
+              "id": "kitchen-work",
+              "name": "Kitchen",
+              "steps": [
+                "kitchen"
+              ],
+              "descriptors": [
+                {
+                  "name": "planned cost",
+                  "kind": "numerical"
+                }
+              ],
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "underfloor-heating",
+          "name": "Underfloor heating",
+          "steps": [],
+          "descriptors": [],
+          "children": [
+            {
+              "id": "underfloor-work",
+              "name": "Underfloor heating",
+              "steps": [
+                "underfloor"
+              ],
+              "descriptors": [
+                {
+                  "name": "planned cost",
+                  "kind": "numerical"
+                }
+              ],
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "solar-node",
+          "name": "Solar",
+          "steps": [],
+          "descriptors": [],
+          "children": [
+            {
+              "id": "solar-work",
+              "name": "Solar",
+              "steps": [
+                "solar"
+              ],
+              "descriptors": [
+                {
+                  "name": "planned cost",
+                  "kind": "numerical"
+                }
+              ],
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "painting-node",
+          "name": "Painting",
+          "steps": [],
+          "descriptors": [],
+          "children": [
+            {
+              "id": "painting-work",
+              "name": "Painting",
+              "steps": [
+                "painting"
+              ],
+              "descriptors": [
+                {
+                  "name": "planned cost",
+                  "kind": "numerical"
+                }
+              ],
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Loan applications (BPIC 2012)",
+  "description": "A Dutch financial institute's personal loan applications, October 2011 to March 2012, each a project on the work staff do on it (leads, completion, offer follow-up, validation, incomplete files), with the time each resource worked on an item recorded apart from the time it waited.",
+  "importer": "importers.import_bpic2012",
+  "operators": {"turnaround": "time"},
+  "preparation": {"years": [2011, 2012], "folds": {"kind": "time", "months": 1}},
+  "credit": {
+    "source": "BPI Challenge 2012, event log of a loan application process",
+    "url": "https://doi.org/10.4121/uuid:3926db30-f712-4394-aebc-75976070e91f",
+    "citation": "van Dongen, B.F. (2012). BPI Challenge 2012. 4TU.ResearchData. https://doi.org/10.4121/uuid:3926db30-f712-4394-aebc-75976070e91f",
+    "verify": "Published under the 4TU General Terms of Use; check them before publishing."
+  },
+  "records": {"dated": "start", "elapsed": "turnaround", "hours per unit": 1}
+}

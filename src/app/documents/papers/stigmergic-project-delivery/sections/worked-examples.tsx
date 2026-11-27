@@ -98,7 +98,9 @@ export function WorkedExamples() {
         number of studs worked rather than their length. Stack Panel scales by width (&times;1.5), since a wider
         panel is heavier to move.</Rev> <Rev>The difference between the scaled and recorded values is partly chance, which no forecast can
         remove, and partly factors the scaling does not yet account for, such as who did the work or the condition of
-        the gun.</Rev>
+        the gun.</Rev> <Rev>Over more panels, a difference that varies with the panel shows the scaling to revise, as
+        Lay Out might take a fixed addition where the panel is wider than the bench, a descriptor derived from the
+        width.</Rev>
       </p>
 
       <h4><Rev minor>Project 3</Rev>: forecasting the next <Rev minor>frames</Rev></h4>
@@ -118,7 +120,7 @@ export function WorkedExamples() {
       </div>
       <p>
         <Rev>The scaling <M>{"\\theta"}</M> brings each prior frame to the two panels&rsquo; combined descriptors, 7
-        studs and 2700mm of width, step by step as in Project 2, and both are used. Project 1&rsquo;s steps scale to
+        studs and 2700mm of width, their number, two, included, step by step as in Project 2, and both are used. Project 1&rsquo;s steps scale to
         about 11.4 min and 0.28 kWh, and Project 2&rsquo;s to about 11.3 min and 0.32 kWh.</Rev>
       </p>
       <table>
@@ -169,7 +171,8 @@ export function WorkedExamples() {
         sheathing node at 40 boards fixed, a board covering 1200mm of panel. The second table shows the experience at each
         step of two agents qualified for the job, in the descriptor of the floor that applies there. Only Agent 2 is
         eligible, and Projects 1 and 2 were both Agent 2&rsquo;s, so the forecasts above, from the frames
-        shown, stand for the contract&rsquo;s.</Rev>
+        shown, stand for the contract&rsquo;s, those frames standing in turn for Agent 2&rsquo;s wider record. The
+        contract&rsquo;s forecasts are given at their centres; offered, each is read at <M>{"r"}</M>.</Rev>
       </p>
       <table>
         <thead><tr><th>Contract</th><th>Fabricator&rsquo;s job</th></tr></thead>
@@ -194,11 +197,26 @@ export function WorkedExamples() {
         </tbody>
       </table>
       <p>
-        <Rev>The floor and experience are illustrative. Agent 2 is offered the contract. Agent 1 has sheathed enough
+        <Rev>The floors and experience are illustrative. Agent 2 is offered the contract. Agent 1 has sheathed enough
         but framed too few panels. Agent 2 clears the panel floor only with experience credited from a previous
         role. Both agents&rsquo; sheathing predates the trace and is credited, so Fix Sheathing has no records to
         forecast from.</Rev>
       </p>
+
+      <Rev block>
+        <h4>Project 3 in progress</h4>
+        <p>
+          Agent 2 takes the contract. Once Mark Out and Lay Out are recorded, their times stand in for their
+          forecasts, and the uncertainty in the job&rsquo;s time is that of the steps still to run. Progress within a
+          step is read from the work itself. Three of the second panel&rsquo;s five framing members laid out puts Lay
+          Out three-fifths of the way through its inputs, though not necessarily through its effort, and the nail gun
+          records each nail it fires against the 31 forecast. Members and nails both tracking their expected use give
+          more confidence than either alone. About a share <M>{"1 - r"}</M> of well-forecast steps run over by
+          design, so one step&rsquo;s overrun signals little, and the job&rsquo;s forecast at <M>{"t"}</M>, from its
+          recorded and remaining steps, shows whether the contract is at risk. Fix Sheathing gains its first records,
+          from which later projects&rsquo; forecasts can be read in place of the heuristic.
+        </p>
+      </Rev>
 
       <h3>Patient care (illustrative)</h3>
       <p>

@@ -1,0 +1,114 @@
+== dslib-it
+dslib-it duration: 14 projects tested, from N past projects, 2 draws each; typical error (share over at r 0.8)
+  N 10: forecast by the model 23, the baseline 0, both 0, of 28; the model on all it forecast 53%; on both: none both forecast
+  N 13: forecast by the model 12, the baseline 0, both 0, of 14; the model on all it forecast 34%; on both: none both forecast
+
+== dslib-construction
+dslib-construction duration: 16 projects tested, from N past projects, 2 draws each; typical error (share over at r 0.8)
+  N 10: forecast by the model 31, the baseline 20, both 20, of 32; the model on all it forecast 9%; on both: model 6% (0.20), baseline 10% (0.30)
+  N 15: forecast by the model 16, the baseline 11, both 11, of 16; the model on all it forecast 9%; on both: model 6% (0.09), baseline 11% (0.32)
+
+== levy
+levy hours: 225 projects tested, from N past projects, 2 draws each; typical error (share over at r 0.8)
+  N 10: forecast by the model 138, the baseline 61, both 61, of 310; the model on all it forecast 58%; on both: model 61% (0.34), baseline 58% (0.38)
+  N 30: forecast by the model 241, the baseline 125, both 125, of 310; the model on all it forecast 40%; on both: model 40% (0.30), baseline 56% (0.50)
+  N 100: forecast by the model 284, the baseline 205, both 205, of 310; the model on all it forecast 39%; on both: model 36% (0.24), baseline 45% (0.40)
+  N 224: forecast by the model 150, the baseline 125, both 125, of 155; the model on all it forecast 35%; on both: model 33% (0.21), baseline 41% (0.31)
+
+== pharma
+pharma hours: 200 projects tested, from N past projects, 2 draws each; typical error (share over at r 0.8)
+  N 10: forecast by the model 220, the baseline 220, both 220, of 400; the model on all it forecast 6%; on both: model 6% (0.35), baseline 5% (0.35)
+  N 30: forecast by the model 282, the baseline 282, both 282, of 400; the model on all it forecast 6%; on both: model 6% (0.33), baseline 6% (0.31)
+  N 100: forecast by the model 346, the baseline 346, both 346, of 400; the model on all it forecast 5%; on both: model 5% (0.23), baseline 5% (0.25)
+  N 300: forecast by the model 386, the baseline 386, both 386, of 400; the model on all it forecast 5%; on both: model 5% (0.23), baseline 5% (0.24)
+  N 736: forecast by the model 198, the baseline 198, both 198, of 200; the model on all it forecast 4%; on both: model 4% (0.21), baseline 4% (0.22)
+
+== hot
+hot work: 200 projects tested, from N past projects, 2 draws each; typical error (share over at r 0.8)
+  N 10: forecast by the model 300, the baseline 300, both 300, of 400; the model on all it forecast 82%; on both: model 82% (0.21), baseline 79% (0.22)
+  N 30: forecast by the model 400, the baseline 400, both 400, of 400; the model on all it forecast 70%; on both: model 70% (0.25), baseline 70% (0.23)
+  N 100: forecast by the model 400, the baseline 400, both 400, of 400; the model on all it forecast 67%; on both: model 67% (0.21), baseline 68% (0.19)
+  N 300: forecast by the model 400, the baseline 400, both 400, of 400; the model on all it forecast 66%; on both: model 67% (0.21), baseline 65% (0.21)
+  N 1000: forecast by the model 400, the baseline 400, both 400, of 400; the model on all it forecast 62%; on both: model 62% (0.20), baseline 62% (0.19)
+  N 2286: forecast by the model 200, the baseline 200, both 200, of 200; the model on all it forecast 63%; on both: model 63% (0.18), baseline 63% (0.18)
+
+== moodle
+moodle turnaround: 200 projects tested, from N past projects, 2 draws each; typical error (share over at r 0.8)
+  N 10: forecast by the model 400, the baseline 400, both 400, of 400; the model on all it forecast 73%; on both: model 73% (0.21), baseline 91% (0.31)
+  N 30: forecast by the model 400, the baseline 400, both 400, of 400; the model on all it forecast 68%; on both: model 68% (0.27), baseline 65% (0.20)
+  N 100: forecast by the model 400, the baseline 400, both 400, of 400; the model on all it forecast 72%; on both: model 72% (0.27), baseline 78% (0.26)
+  N 300: forecast by the model 400, the baseline 400, both 400, of 400; the model on all it forecast 72%; on both: model 72% (0.28), baseline 75% (0.25)
+  N 1000: forecast by the model 400, the baseline 400, both 400, of 400; the model on all it forecast 72%; on both: model 72% (0.27), baseline 70% (0.24)
+  N 3000: forecast by the model 400, the baseline 400, both 400, of 400; the model on all it forecast 71%; on both: model 71% (0.27), baseline 68% (0.23)
+  N 14062: forecast by the model 200, the baseline 200, both 200, of 200; the model on all it forecast 71%; on both: model 71% (0.27), baseline 68% (0.23)
+
+== bpic2012
+bpic2012 turnaround: 200 projects tested, from N past projects, 2 draws each; typical error (share over at r 0.8)
+  N 10: forecast by the model 400, the baseline 234, both 234, of 400; the model on all it forecast 67%; on both: model 68% (0.20), baseline 84% (0.28)
+  N 30: forecast by the model 400, the baseline 360, both 360, of 400; the model on all it forecast 58%; on both: model 65% (0.29), baseline 72% (0.35)
+  N 100: forecast by the model 400, the baseline 400, both 400, of 400; the model on all it forecast 57%; on both: model 57% (0.20), baseline 54% (0.24)
+  N 300: forecast by the model 400, the baseline 400, both 400, of 400; the model on all it forecast 59%; on both: model 59% (0.23), baseline 54% (0.18)
+  N 1000: forecast by the model 400, the baseline 400, both 400, of 400; the model on all it forecast 59%; on both: model 59% (0.24), baseline 56% (0.18)
+  N 3000: forecast by the model 400, the baseline 400, both 400, of 400; the model on all it forecast 59%; on both: model 60% (0.22), baseline 54% (0.19)
+  N 9406: forecast by the model 200, the baseline 200, both 200, of 200; the model on all it forecast 58%; on both: model 58% (0.23), baseline 53% (0.18)
+
+== scales
+scales duration: 200 projects tested, from N past projects, 2 draws each; typical error (share over at r 0.8)
+  N 10: forecast by the model 116, the baseline 70, both 70, of 400; the model on all it forecast 62%; on both: model 66% (0.61), baseline 56% (0.64)
+  N 30: forecast by the model 182, the baseline 112, both 112, of 400; the model on all it forecast 72%; on both: model 71% (0.45), baseline 71% (0.53)
+  N 100: forecast by the model 270, the baseline 207, both 207, of 400; the model on all it forecast 46%; on both: model 46% (0.23), baseline 53% (0.29)
+  N 300: forecast by the model 335, the baseline 264, both 264, of 400; the model on all it forecast 42%; on both: model 46% (0.20), baseline 45% (0.26)
+  N 1000: forecast by the model 373, the baseline 320, both 320, of 400; the model on all it forecast 47%; on both: model 48% (0.24), baseline 46% (0.28)
+  N 3000: forecast by the model 389, the baseline 348, both 348, of 400; the model on all it forecast 44%; on both: model 46% (0.21), baseline 46% (0.24)
+  N 9191: forecast by the model 197, the baseline 188, both 188, of 200; the model on all it forecast 46%; on both: model 47% (0.22), baseline 42% (0.23)
+
+== sf-buildings
+sf-buildings days: 200 projects tested, from N past projects, 2 draws each; typical error (share over at r 0.8)
+  N 10: forecast by the model 296, the baseline 263, both 263, of 400; the model on all it forecast 85%; on both: model 82% (0.33), baseline 81% (0.34)
+  N 30: forecast by the model 342, the baseline 320, both 320, of 400; the model on all it forecast 68%; on both: model 66% (0.23), baseline 82% (0.28)
+  N 100: forecast by the model 378, the baseline 358, both 358, of 400; the model on all it forecast 66%; on both: model 66% (0.15), baseline 75% (0.21)
+  N 300: forecast by the model 398, the baseline 383, both 383, of 400; the model on all it forecast 62%; on both: model 62% (0.15), baseline 73% (0.22)
+  N 1000: forecast by the model 398, the baseline 396, both 396, of 400; the model on all it forecast 61%; on both: model 61% (0.17), baseline 68% (0.19)
+  N 3000: forecast by the model 400, the baseline 400, both 400, of 400; the model on all it forecast 59%; on both: model 59% (0.16), baseline 65% (0.17)
+  N 27674: forecast by the model 200, the baseline 200, both 200, of 200; the model on all it forecast 59%; on both: model 59% (0.14), baseline 53% (0.15)
+
+== msha
+msha days: 200 projects tested, from N past projects, 2 draws each; typical error (share over at r 0.8)
+  N 10: forecast by the model 303, the baseline 253, both 253, of 400; the model on all it forecast 19%; on both: model 15% (0.30), baseline 14% (0.31)
+  N 30: forecast by the model 349, the baseline 340, both 340, of 400; the model on all it forecast 33%; on both: model 33% (0.14), baseline 36% (0.24)
+  N 100: forecast by the model 396, the baseline 384, both 384, of 400; the model on all it forecast 29%; on both: model 29% (0.21), baseline 26% (0.26)
+  N 300: forecast by the model 400, the baseline 398, both 398, of 400; the model on all it forecast 23%; on both: model 23% (0.20), baseline 22% (0.26)
+  N 1000: forecast by the model 400, the baseline 400, both 400, of 400; the model on all it forecast 18%; on both: model 18% (0.17), baseline 18% (0.21)
+  N 3000: forecast by the model 400, the baseline 400, both 400, of 400; the model on all it forecast 19%; on both: model 20% (0.17), baseline 20% (0.22)
+  N 36509: forecast by the model 200, the baseline 200, both 200, of 200; the model on all it forecast 19%; on both: model 19% (0.17), baseline 20% (0.21)
+
+== wahis
+wahis days: 200 projects tested, from N past projects, 2 draws each; typical error (share over at r 0.8)
+  N 10: forecast by the model 132, the baseline 83, both 83, of 400; the model on all it forecast 33%; on both: model 33% (0.40), baseline 30% (0.43)
+  N 30: forecast by the model 189, the baseline 155, both 155, of 400; the model on all it forecast 49%; on both: model 51% (0.48), baseline 41% (0.46)
+  N 100: forecast by the model 303, the baseline 269, both 269, of 400; the model on all it forecast 50%; on both: model 48% (0.35), baseline 50% (0.39)
+  N 300: forecast by the model 330, the baseline 310, both 310, of 400; the model on all it forecast 42%; on both: model 41% (0.25), baseline 32% (0.34)
+  N 1000: forecast by the model 369, the baseline 361, both 361, of 400; the model on all it forecast 37%; on both: model 36% (0.22), baseline 28% (0.23)
+  N 3000: forecast by the model 382, the baseline 376, both 376, of 400; the model on all it forecast 38%; on both: model 39% (0.21), baseline 29% (0.23)
+  N 9440: forecast by the model 193, the baseline 191, both 191, of 200; the model on all it forecast 32%; on both: model 32% (0.19), baseline 26% (0.22)
+
+== lade
+lade minutes: 200 projects tested, from N past projects, 2 draws each; typical error (share over at r 0.8)
+  N 10: forecast by the model 372, the baseline 372, both 372, of 400; the model on all it forecast 71%; on both: model 72% (0.39), baseline 61% (0.39)
+  N 30: forecast by the model 376, the baseline 376, both 376, of 400; the model on all it forecast 36%; on both: model 37% (0.23), baseline 39% (0.23)
+  N 100: forecast by the model 395, the baseline 395, both 395, of 400; the model on all it forecast 33%; on both: model 33% (0.23), baseline 35% (0.23)
+  N 300: forecast by the model 393, the baseline 393, both 393, of 400; the model on all it forecast 37%; on both: model 37% (0.24), baseline 36% (0.23)
+  N 1000: forecast by the model 400, the baseline 400, both 400, of 400; the model on all it forecast 34%; on both: model 34% (0.27), baseline 35% (0.28)
+  N 3000: forecast by the model 400, the baseline 400, both 400, of 400; the model on all it forecast 33%; on both: model 33% (0.23), baseline 33% (0.23)
+  N 31191: forecast by the model 200, the baseline 200, both 200, of 200; the model on all it forecast 34%; on both: model 34% (0.24), baseline 34% (0.24)
+
+== mimic-iv
+mimic-iv duration: 200 projects tested, from N past projects, 2 draws each; typical error (share over at r 0.8)
+  N 10: forecast by the model 329, the baseline 237, both 237, of 400; the model on all it forecast 51%; on both: model 50% (0.18), baseline 54% (0.46)
+  N 30: forecast by the model 384, the baseline 336, both 336, of 400; the model on all it forecast 44%; on both: model 43% (0.29), baseline 47% (0.28)
+  N 100: forecast by the model 394, the baseline 378, both 378, of 400; the model on all it forecast 39%; on both: model 39% (0.24), baseline 45% (0.27)
+  N 300: forecast by the model 396, the baseline 394, both 394, of 400; the model on all it forecast 38%; on both: model 38% (0.21), baseline 41% (0.26)
+  N 1000: forecast by the model 398, the baseline 398, both 398, of 400; the model on all it forecast 37%; on both: model 37% (0.21), baseline 39% (0.25)
+  N 3000: forecast by the model 398, the baseline 398, both 398, of 400; the model on all it forecast 36%; on both: model 36% (0.19), baseline 38% (0.23)
+  N 20575: forecast by the model 199, the baseline 199, both 199, of 200; the model on all it forecast 37%; on both: model 37% (0.20), baseline 37% (0.22)
+

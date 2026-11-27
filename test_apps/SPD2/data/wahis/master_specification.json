@@ -1,0 +1,139 @@
+{
+  "id": "outbreak",
+  "name": "Outbreak",
+  "steps": [
+    "resolve"
+  ],
+  "descriptors": [
+    {
+      "name": "country",
+      "kind": "categorical"
+    },
+    {
+      "name": "unit",
+      "kind": "categorical"
+    },
+    {
+      "name": "species",
+      "kind": "categorical"
+    },
+    {
+      "name": "susceptible",
+      "kind": "numerical"
+    },
+    {
+      "name": "outbreaks before",
+      "kind": "numerical"
+    }
+  ],
+  "children": [
+    {
+      "id": "cull",
+      "name": "Cull",
+      "steps": [
+        "cull"
+      ],
+      "descriptors": [],
+      "children": []
+    },
+    {
+      "id": "dispose",
+      "name": "Dispose",
+      "steps": [
+        "dispose"
+      ],
+      "descriptors": [],
+      "children": []
+    },
+    {
+      "id": "disinfect",
+      "name": "Disinfect",
+      "steps": [
+        "disinfect"
+      ],
+      "descriptors": [],
+      "children": []
+    },
+    {
+      "id": "zone",
+      "name": "Zone",
+      "steps": [
+        "zone"
+      ],
+      "descriptors": [],
+      "children": []
+    },
+    {
+      "id": "trace",
+      "name": "Trace",
+      "steps": [
+        "trace"
+      ],
+      "descriptors": [],
+      "children": []
+    },
+    {
+      "id": "quarantine",
+      "name": "Quarantine",
+      "steps": [
+        "quarantine"
+      ],
+      "descriptors": [],
+      "children": []
+    },
+    {
+      "id": "movement",
+      "name": "Control movement",
+      "steps": [
+        "movement"
+      ],
+      "descriptors": [],
+      "children": []
+    },
+    {
+      "id": "survey_in",
+      "name": "Survey the zone",
+      "steps": [
+        "survey_in"
+      ],
+      "descriptors": [],
+      "children": []
+    },
+    {
+      "id": "survey_out",
+      "name": "Survey outside the zone",
+      "steps": [
+        "survey_out"
+      ],
+      "descriptors": [],
+      "children": []
+    },
+    {
+      "id": "screen",
+      "name": "Screen",
+      "steps": [
+        "screen"
+      ],
+      "descriptors": [],
+      "children": []
+    },
+    {
+      "id": "wildlife",
+      "name": "Control wildlife",
+      "steps": [
+        "wildlife"
+      ],
+      "descriptors": [],
+      "children": []
+    },
+    {
+      "id": "vaccinate",
+      "name": "Vaccinate",
+      "steps": [
+        "vaccinate"
+      ],
+      "descriptors": [],
+      "children": []
+    }
+  ]
+}

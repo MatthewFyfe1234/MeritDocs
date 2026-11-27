@@ -1,0 +1,252 @@
+== simulation.evaluation dslib-it duration 18:17
+dslib-it duration: 14 projects tested, saved in evaluation-duration.json
+  whole project: model 65%, baseline -
+  over at r 0.5 (nominal 0.50): model 0.42, baseline -
+  over at r 0.8 (nominal 0.20): model 0.25, baseline -
+  over at r 0.9 (nominal 0.10): model 0.25, baseline -
+  step analysis-conceptual-design (n 6): model 90%, plain 90%, over at r 0.5 / 0.8 0.60 / 0.20
+  step bug-fixing (n 8): model 60%, plain 93%, over at r 0.5 / 0.8 0.50 / 0.17
+  step business-analysis (n 8): model 420%, plain 420%, over at r 0.5 / 0.8 0.57 / 0.29
+  step coding (n 13): model 95%, plain 78%, over at r 0.5 / 0.8 0.55 / 0.27
+  step deploy-to-production (n 3): model 33%, plain 33%, over at r 0.5 / 0.8 0.33 / 0.33
+  step design-integration-mapping (n 2): model 0%, plain 0%, over at r 0.5 / 0.8 0.00 / 0.00
+  step design-isp-design (n 1): model -, plain -, over at r 0.5 / 0.8 - / -
+  step project-management (n 14): model 39%, plain 39%, over at r 0.5 / 0.8 0.42 / 0.17
+  step requirements (n 4): model 125%, plain 125%, over at r 0.5 / 0.8 0.50 / 0.25
+  step technical-assembly-test (n 4): model 1400%, plain 1400%, over at r 0.5 / 0.8 0.67 / 0.33
+  step technical-design (n 11): model 99%, plain 90%, over at r 0.5 / 0.8 0.60 / 0.40
+  step test-coordination (n 7): model 67%, plain 75%, over at r 0.5 / 0.8 0.40 / 0.20
+  step test-execution (n 10): model 89%, plain 56%, over at r 0.5 / 0.8 0.50 / 0.25
+  step test-ict-regression-testing (n 1): model -, plain -, over at r 0.5 / 0.8 - / -
+  step test-preparation (n 8): model 83%, plain 84%, over at r 0.5 / 0.8 0.33 / 0.17
+  step uat-support (n 3): model 800%, plain 89%, over at r 0.5 / 0.8 0.50 / 0.50
+  step user-interface-design (n 3): model 944%, plain 90%, over at r 0.5 / 0.8 0.50 / 0.50
+  step validation-and-support (n 7): model 92%, plain 44%, over at r 0.5 / 0.8 0.60 / 0.40
+== simulation.descriptors dslib-it 18:17
+
+descriptors-on-duration: dslib-it duration, 14 projects tested
+  whole project: model 65%, baseline -
+  over at r 0.5 (nominal 0.50): model 0.42, baseline -
+  over at r 0.8 (nominal 0.20): model 0.25, baseline -
+  over at r 0.9 (nominal 0.10): model 0.25, baseline -
+  step analysis-conceptual-design (n 6): model 90%, plain 90%, over at r 0.5 / 0.8 0.60 / 0.20
+  step bug-fixing (n 8): model 60%, plain 93%, over at r 0.5 / 0.8 0.50 / 0.17
+  step business-analysis (n 8): model 420%, plain 420%, over at r 0.5 / 0.8 0.57 / 0.29
+  step coding (n 13): model 95%, plain 78%, over at r 0.5 / 0.8 0.55 / 0.27
+  step deploy-to-production (n 3): model 33%, plain 33%, over at r 0.5 / 0.8 0.33 / 0.33
+  step design-integration-mapping (n 2): model 0%, plain 0%, over at r 0.5 / 0.8 0.00 / 0.00
+  step design-isp-design (n 1): model -, plain -, over at r 0.5 / 0.8 - / -
+  step project-management (n 14): model 39%, plain 39%, over at r 0.5 / 0.8 0.42 / 0.17
+  step requirements (n 4): model 125%, plain 125%, over at r 0.5 / 0.8 0.50 / 0.25
+  step technical-assembly-test (n 4): model 1400%, plain 1400%, over at r 0.5 / 0.8 0.67 / 0.33
+  step technical-design (n 11): model 99%, plain 90%, over at r 0.5 / 0.8 0.60 / 0.40
+  step test-coordination (n 7): model 67%, plain 75%, over at r 0.5 / 0.8 0.40 / 0.20
+  step test-execution (n 10): model 89%, plain 56%, over at r 0.5 / 0.8 0.50 / 0.25
+  step test-ict-regression-testing (n 1): model -, plain -, over at r 0.5 / 0.8 - / -
+  step test-preparation (n 8): model 83%, plain 84%, over at r 0.5 / 0.8 0.33 / 0.17
+  step uat-support (n 3): model 800%, plain 89%, over at r 0.5 / 0.8 0.50 / 0.50
+  step user-interface-design (n 3): model 944%, plain 90%, over at r 0.5 / 0.8 0.50 / 0.50
+  step validation-and-support (n 7): model 92%, plain 44%, over at r 0.5 / 0.8 0.60 / 0.40
+
+descriptors-off-duration: dslib-it duration, 14 projects tested
+  whole project: model 58%, baseline 84%
+  over at r 0.5 (nominal 0.50): model 0.38, baseline 0.50
+  over at r 0.8 (nominal 0.20): model 0.31, baseline 0.21
+  over at r 0.9 (nominal 0.10): model 0.23, baseline 0.14
+  step analysis-conceptual-design (n 6): model 90%, plain 90%, over at r 0.5 / 0.8 0.60 / 0.20
+  step bug-fixing (n 8): model 60%, plain 93%, over at r 0.5 / 0.8 0.57 / 0.29
+  step business-analysis (n 8): model 420%, plain 420%, over at r 0.5 / 0.8 0.50 / 0.25
+  step coding (n 13): model 98%, plain 78%, over at r 0.5 / 0.8 0.58 / 0.25
+  step deploy-to-production (n 3): model 33%, plain 33%, over at r 0.5 / 0.8 0.33 / 0.33
+  step design-integration-mapping (n 2): model 0%, plain 0%, over at r 0.5 / 0.8 0.00 / 0.00
+  step design-isp-design (n 1): model -, plain -, over at r 0.5 / 0.8 - / -
+  step project-management (n 14): model 39%, plain 39%, over at r 0.5 / 0.8 0.46 / 0.23
+  step requirements (n 4): model 125%, plain 125%, over at r 0.5 / 0.8 0.50 / 0.25
+  step technical-assembly-test (n 4): model 1400%, plain 1400%, over at r 0.5 / 0.8 0.67 / 0.33
+  step technical-design (n 11): model 90%, plain 90%, over at r 0.5 / 0.8 0.45 / 0.18
+  step test-coordination (n 7): model 78%, plain 75%, over at r 0.5 / 0.8 0.50 / 0.33
+  step test-execution (n 10): model 56%, plain 56%, over at r 0.5 / 0.8 0.33 / 0.22
+  step test-ict-regression-testing (n 1): model -, plain -, over at r 0.5 / 0.8 - / -
+  step test-preparation (n 8): model 83%, plain 84%, over at r 0.5 / 0.8 0.43 / 0.14
+  step uat-support (n 3): model 800%, plain 89%, over at r 0.5 / 0.8 0.50 / 0.50
+  step user-interface-design (n 3): model 90%, plain 90%, over at r 0.5 / 0.8 0.33 / 0.33
+  step validation-and-support (n 7): model 92%, plain 44%, over at r 0.5 / 0.8 0.50 / 0.33
+
+dslib-it, whole project: typical error, each run on what it forecast | on the 12 projects every run forecast, with the share over at r 0.8
+  descriptors on: 12 of 14 forecast, 62% | 62%, 0.25
+  descriptors off: 13 of 14 forecast, 58% | 65%, 0.33
+== simulation.descriptors dslib-it kinds 18:18
+
+descriptors-numerical-duration: dslib-it duration, 14 projects tested
+  whole project: model 65%, baseline -
+  over at r 0.5 (nominal 0.50): model 0.42, baseline -
+  over at r 0.8 (nominal 0.20): model 0.25, baseline -
+  over at r 0.9 (nominal 0.10): model 0.25, baseline -
+  step analysis-conceptual-design (n 6): model 90%, plain 90%, over at r 0.5 / 0.8 0.60 / 0.20
+  step bug-fixing (n 8): model 60%, plain 93%, over at r 0.5 / 0.8 0.50 / 0.17
+  step business-analysis (n 8): model 420%, plain 420%, over at r 0.5 / 0.8 0.57 / 0.29
+  step coding (n 13): model 95%, plain 78%, over at r 0.5 / 0.8 0.55 / 0.27
+  step deploy-to-production (n 3): model 33%, plain 33%, over at r 0.5 / 0.8 0.33 / 0.33
+  step design-integration-mapping (n 2): model 0%, plain 0%, over at r 0.5 / 0.8 0.00 / 0.00
+  step design-isp-design (n 1): model -, plain -, over at r 0.5 / 0.8 - / -
+  step project-management (n 14): model 39%, plain 39%, over at r 0.5 / 0.8 0.42 / 0.17
+  step requirements (n 4): model 125%, plain 125%, over at r 0.5 / 0.8 0.50 / 0.25
+  step technical-assembly-test (n 4): model 1400%, plain 1400%, over at r 0.5 / 0.8 0.67 / 0.33
+  step technical-design (n 11): model 99%, plain 90%, over at r 0.5 / 0.8 0.60 / 0.40
+  step test-coordination (n 7): model 67%, plain 75%, over at r 0.5 / 0.8 0.40 / 0.20
+  step test-execution (n 10): model 89%, plain 56%, over at r 0.5 / 0.8 0.50 / 0.25
+  step test-ict-regression-testing (n 1): model -, plain -, over at r 0.5 / 0.8 - / -
+  step test-preparation (n 8): model 83%, plain 84%, over at r 0.5 / 0.8 0.33 / 0.17
+  step uat-support (n 3): model 800%, plain 89%, over at r 0.5 / 0.8 0.50 / 0.50
+  step user-interface-design (n 3): model 944%, plain 90%, over at r 0.5 / 0.8 0.50 / 0.50
+  step validation-and-support (n 7): model 92%, plain 44%, over at r 0.5 / 0.8 0.60 / 0.40
+
+descriptors-categorical-duration: dslib-it duration, 14 projects tested
+  whole project: model 58%, baseline 84%
+  over at r 0.5 (nominal 0.50): model 0.38, baseline 0.50
+  over at r 0.8 (nominal 0.20): model 0.31, baseline 0.21
+  over at r 0.9 (nominal 0.10): model 0.23, baseline 0.14
+  step analysis-conceptual-design (n 6): model 90%, plain 90%, over at r 0.5 / 0.8 0.60 / 0.20
+  step bug-fixing (n 8): model 60%, plain 93%, over at r 0.5 / 0.8 0.57 / 0.29
+  step business-analysis (n 8): model 420%, plain 420%, over at r 0.5 / 0.8 0.50 / 0.25
+  step coding (n 13): model 98%, plain 78%, over at r 0.5 / 0.8 0.58 / 0.25
+  step deploy-to-production (n 3): model 33%, plain 33%, over at r 0.5 / 0.8 0.33 / 0.33
+  step design-integration-mapping (n 2): model 0%, plain 0%, over at r 0.5 / 0.8 0.00 / 0.00
+  step design-isp-design (n 1): model -, plain -, over at r 0.5 / 0.8 - / -
+  step project-management (n 14): model 39%, plain 39%, over at r 0.5 / 0.8 0.46 / 0.23
+  step requirements (n 4): model 125%, plain 125%, over at r 0.5 / 0.8 0.50 / 0.25
+  step technical-assembly-test (n 4): model 1400%, plain 1400%, over at r 0.5 / 0.8 0.67 / 0.33
+  step technical-design (n 11): model 90%, plain 90%, over at r 0.5 / 0.8 0.45 / 0.18
+  step test-coordination (n 7): model 78%, plain 75%, over at r 0.5 / 0.8 0.50 / 0.33
+  step test-execution (n 10): model 56%, plain 56%, over at r 0.5 / 0.8 0.33 / 0.22
+  step test-ict-regression-testing (n 1): model -, plain -, over at r 0.5 / 0.8 - / -
+  step test-preparation (n 8): model 83%, plain 84%, over at r 0.5 / 0.8 0.43 / 0.14
+  step uat-support (n 3): model 800%, plain 89%, over at r 0.5 / 0.8 0.50 / 0.50
+  step user-interface-design (n 3): model 90%, plain 90%, over at r 0.5 / 0.8 0.33 / 0.33
+  step validation-and-support (n 7): model 92%, plain 44%, over at r 0.5 / 0.8 0.50 / 0.33
+
+dslib-it, whole project: typical error, each run on what it forecast | on the 12 projects every run forecast, with the share over at r 0.8
+  on: 12 of 14 forecast, 62% | 62%, 0.25
+  numerical: 12 of 14 forecast, 62% | 62%, 0.25
+  categorical: 13 of 14 forecast, 58% | 65%, 0.33
+  off: 13 of 14 forecast, 58% | 65%, 0.33
+== simulation.claims dslib-it 18:18
+dslib-it duration: 12 projects
+  correlation: intraclass correlation of the steps' log errors within projects +0.23 (12 projects with 2+ steps); over r 0.8: steps 0.27, totals 0.25
+  interaction: rank correlation of the project's log error with its distinct nodes -0.07, with how many others select the same nodes +0.12; over r 0.8 for the quarter with most nodes 0.33, the rarest quarter 0.33
+  order: the elapsed value, along paths 62% (over 0.25) against the steps' sum 62% (over 0.25); projects whose steps overlapped 67%
+  percentiles: totals over the r 0.8 of the sum 0.25, over the sum of r 0.8s 0.17 (nominal 0.20); the sum of r 0.8s 1.17 times the r 0.8 of the sum (median)
+  warning, half the steps done (12 projects, overruns 25%): any step over: raised 75%, followed by an overrun 33%, catching 100% of overruns; their sum over: raised 33%, followed by an overrun 50%, catching 67% of overruns
+== simulation.converging dslib-it duration 18:18
+  0 of 14 projects
+dslib-it duration: 38 converging steps (two or more predecessors), when each was ready
+against its forecast; share later than the forecast at r 0.5 / 0.8 / 0.9 (nominal 0.50 / 0.20 / 0.10)
+and typical error at r 0.5; the medians give one forecast, scored at each r alike
+  all (n 38): model over 0.45 / 0.34 / 0.24, error 81% | medians over 0.53, error 89%
+  2 predecessors (n 23): model over 0.48 / 0.35 / 0.26, error 83% | medians over 0.61, error 89%
+== simulation.jobs dslib-it duration 18:18
+  0 of 14 projects
+dslib-it duration: 25 jobs of two or more steps, each job's total against its steps'
+forecasts combined; share over the forecast at r 0.5 / 0.8 / 0.9 (nominal 0.50 / 0.20 / 0.10), typical
+error at r 0.5
+  all jobs (n 25): independent: over 0.52 / 0.36 / 0.24, error 89% | together: over 0.52 / 0.40 / 0.16, error 89%
+== simulation.prospecting dslib-gates 18:18
+30 pairs, a step begun before one the derived process puts ahead of it
+  by the arc: {'reasoned': 15, 'data': 12, 'bridged': 3}
+  by subsystem: {'not split by subsystem': 28, 'within a subsystem': 2}
+  days ahead: median 14.0, quartiles [7.0, 14.0, 88.75], same day 0
+  each:
+    C2015-13 technical-design began 7 days before analysis-conceptual-design (data, not split by subsystem)
+    C2015-13 deploy-to-production began 7 days before test-execution (reasoned, not split by subsystem)
+    C2015-14 test-execution began 14 days before bug-fixing (data, not split by subsystem)
+    C2015-14 test-preparation began 7 days before technical-design (reasoned, not split by subsystem)
+    C2015-15 test-preparation began 7 days before technical-design (reasoned, not split by subsystem)
+    C2015-16 analysis-conceptual-design began 245 days before business-analysis (reasoned, not split by subsystem)
+    C2015-16 bug-fixing began 21 days before coding (reasoned, not split by subsystem)
+    C2015-16 analysis-conceptual-design began 112 days before project-management (data, not split by subsystem)
+    C2015-19 coding began 14 days before technical-design (data, within a subsystem)
+    C2015-20 coding began 7 days before business-analysis (data, not split by subsystem)
+    C2015-20 technical-design began 7 days before business-analysis (reasoned, not split by subsystem)
+    C2015-20 technical-design began 7 days before project-management (data, not split by subsystem)
+    C2015-21 coding began 8 days before design-integration-mapping (data, not split by subsystem)
+    C2015-21 technical-assembly-test began 1 days before design-integration-mapping (data, not split by subsystem)
+    C2015-21 test-coordination began 8 days before design-integration-mapping (reasoned, not split by subsystem)
+    C2015-21 test-preparation began 1 days before design-integration-mapping (reasoned, not split by subsystem)
+    C2015-22 design-isp-design began 7 days before analysis-conceptual-design (reasoned, not split by subsystem)
+    C2015-22 test-execution began 29 days before bug-fixing (data, not split by subsystem)
+    C2015-22 test-execution began 29 days before technical-assembly-test (reasoned, not split by subsystem)
+    C2015-22 uat-support began 25 days before test-ict-regression-testing (reasoned, not split by subsystem)
+    C2015-23 test-execution began 98 days before bug-fixing (data, not split by subsystem)
+    C2015-23 test-execution began 91 days before coding (data, not split by subsystem)
+    C2015-23 business-analysis began 7 days before project-management (bridged, not split by subsystem)
+    C2015-23 coding began 14 days before technical-design (data, within a subsystem)
+    C2015-23 test-coordination began 17 days before technical-design (reasoned, not split by subsystem)
+    C2015-23 test-execution began 88 days before test-coordination (reasoned, not split by subsystem)
+    C2015-23 test-execution began 105 days before test-preparation (reasoned, not split by subsystem)
+    C2015-24 analysis-conceptual-design began 95 days before requirements (bridged, not split by subsystem)
+    C2015-24 uat-support began 147 days before test-execution (bridged, not split by subsystem)
+    C2015-24 test-execution began 8 days before test-preparation (reasoned, not split by subsystem)
+== simulation.prospecting dslib-order 18:18
+Reasoned arc: agree / level / against (projects) | schedules' links u to v / v to u | the rule's decision
+  project-management -> validation-and-support (within a job): 7 / 0 / 0 | 20 / 0 | keep
+  requirements -> business-analysis (within a job): 1 / 1 / 0 | 0 / 0 | keep
+  business-analysis -> analysis-conceptual-design (within a job): 0 / 0 / 1 | 0 / 0 | flip
+  coding -> technical-assembly-test (within a job): 3 / 0 / 0 | 3 / 0 | keep
+  coding -> bug-fixing (between phases or other): 6 / 0 / 1 | 3 / 12 | keep
+  test-preparation -> test-execution (between phases or other): 4 / 1 / 2 | 9 / 0 | keep
+  test-coordination -> test-execution (within a job): 6 / 0 / 1 | 6 / 2 | keep
+  test-execution -> test-ict-regression-testing (within a job): 1 / 0 / 0 | 2 / 0 | keep
+  test-ict-regression-testing -> uat-support (within a job): 0 / 0 / 1 | 0 / 0 | flip
+  requirements -> technical-design (between phases or other): 3 / 0 / 0 | 0 / 0 | keep
+  requirements -> design-integration-mapping (between phases or other): 0 / 0 / 0 | 0 / 0 | no evidence
+  requirements -> user-interface-design (between phases or other): 0 / 0 / 0 | 0 / 0 | no evidence
+  requirements -> design-isp-design (between phases or other): 0 / 0 / 0 | 0 / 0 | no evidence
+  business-analysis -> technical-design (between phases or other): 4 / 1 / 1 | 0 / 0 | keep
+  business-analysis -> design-isp-design (between phases or other): 0 / 0 / 0 | 0 / 0 | no evidence
+  analysis-conceptual-design -> design-integration-mapping (between phases or other): 0 / 0 / 0 | 0 / 0 | no evidence
+  analysis-conceptual-design -> user-interface-design (between phases or other): 1 / 0 / 0 | 0 / 0 | keep
+  analysis-conceptual-design -> design-isp-design (between phases or other): 0 / 0 / 1 | 0 / 0 | flip
+  design-isp-design -> coding (between phases or other): 1 / 0 / 0 | 0 / 0 | keep
+  test-preparation -> deploy-to-production (between phases or other): 2 / 0 / 0 | 0 / 0 | keep
+  test-coordination -> deploy-to-production (between phases or other): 2 / 0 / 0 | 0 / 0 | keep
+  test-execution -> deploy-to-production (between phases or other): 2 / 0 / 1 | 0 / 0 | keep
+  test-ict-regression-testing -> deploy-to-production (between phases or other): 0 / 0 / 0 | 0 / 0 | no evidence
+  uat-support -> deploy-to-production (between phases or other): 0 / 1 / 0 | 0 / 0 | no evidence
+  technical-design -> test-preparation (between phases or other): 3 / 1 / 2 | 0 / 0 | drop
+  technical-design -> test-coordination (between phases or other): 3 / 1 / 1 | 0 / 0 | keep
+  design-integration-mapping -> test-preparation (between phases or other): 1 / 0 / 1 | 0 / 0 | drop
+  design-integration-mapping -> test-coordination (between phases or other): 1 / 0 / 1 | 0 / 0 | drop
+  user-interface-design -> test-preparation (between phases or other): 2 / 0 / 0 | 0 / 0 | keep
+  user-interface-design -> test-coordination (between phases or other): 2 / 1 / 0 | 0 / 0 | keep
+  design-isp-design -> test-preparation (between phases or other): 1 / 0 / 0 | 0 / 0 | keep
+  design-isp-design -> test-coordination (between phases or other): 1 / 0 / 0 | 0 / 0 | keep
+  technical-assembly-test -> test-execution (between phases or other): 2 / 1 / 1 | 0 / 0 | keep
+  bug-fixing -> deploy-to-production (between phases or other): 1 / 0 / 0 | 0 / 0 | keep
+  coding -> validation-and-support (between phases or other): 4 / 3 / 0 | 0 / 0 | keep
+  project-management -> requirements (between phases or other): 3 / 1 / 0 | 0 / 0 | keep
+== simulation.prospecting dslib-plan 18:18
+steps of a project: 113, every activity's actual as planned in 19
+  as planned, model: n 16, typical error 86%, over at r 0.8 0.19
+  as planned, plain: n 18, typical error 82%, over at r 0.8 0.11
+  differs, model: n 74, typical error 88%, over at r 0.8 0.28
+  differs, plain: n 93, typical error 78%, over at r 0.8 0.26
+whole project: model 65%, baseline -
+== simulation.prospecting dslib-teams 18:18
+dslib-it duration: 113 steps of a project with agents; by kind {'alone': 60, 'handover': 33, 'together': 20}
+
+  coding: 13, with 2+ agents 11
+    handover: 1: - | 2: - | 3: - | 4+: -
+    together: 1: - | 2: - | 3: - | 4+: -
+
+The team as known in advance: each step's effort, leave-one-out, as the median effort per agent at the step times the team, against the plain median effort at the step (typical error)
+  analysis-conceptual-design (n 6, teams [1, 1, 1, 2, 3, 5]): plain 85%, by team 79%
+  bug-fixing (n 8, teams [1, 1, 2, 2, 2, 2, 3, 4]): plain 77%, by team 102%
+  business-analysis (n 8, teams [1, 1, 1, 1, 1, 2, 2, 3]): plain 259%, by team 138%
+  coding (n 13, teams [1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5]): plain 77%, by team 69%
+  project-management (n 14, teams [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2]): plain 39%, by team 57%
+  technical-design (n 11, teams [1, 1, 1, 2, 2, 2, 3, 4, 4, 4, 5]): plain 98%, by team 58%
+  test-coordination (n 7, teams [1, 1, 1, 1, 1, 1, 2]): plain 71%, by team 65%
+  test-execution (n 10, teams [1, 1, 1, 1, 1, 2, 2, 4, 4, 5]): plain 47%, by team 57%
+  test-preparation (n 8, teams [1, 1, 1, 1, 1, 1, 1, 2]): plain 84%, by team 63%
+  validation-and-support (n 7, teams [2, 2, 2, 2, 3, 5, 7]): plain 46%, by team 91%
+== done 18:18

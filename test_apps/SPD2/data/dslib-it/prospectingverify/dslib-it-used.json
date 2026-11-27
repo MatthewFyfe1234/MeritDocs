@@ -1,0 +1,5775 @@
+{
+ "C2015-10": {
+  "file": "C2015-10 Tax Return System (1).xlsx",
+  "schedule": [
+   {
+    "ID": "0",
+    "Name": "Tax Return System (1)",
+    "WBS": "1",
+    "Predecessors": null,
+    "Duration": "85d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "21",
+    "Name": "supporting tasks",
+    "WBS": "1.1",
+    "Predecessors": null,
+    "Duration": "2d 5h",
+    "Resource Demand": null
+   },
+   {
+    "ID": "1",
+    "Name": "project management",
+    "WBS": "1.1.1",
+    "Predecessors": null,
+    "Duration": "2d 5h",
+    "Resource Demand": "Employee A"
+   },
+   {
+    "ID": "22",
+    "Name": "design",
+    "WBS": "1.2",
+    "Predecessors": null,
+    "Duration": "22d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "2",
+    "Name": "design - corp/AIA",
+    "WBS": "1.2.1",
+    "Predecessors": null,
+    "Duration": "1d 7h",
+    "Resource Demand": "Employee B"
+   },
+   {
+    "ID": "3",
+    "Name": "design - DWH",
+    "WBS": "1.2.2",
+    "Predecessors": null,
+    "Duration": "2d 4h",
+    "Resource Demand": "Employee C"
+   },
+   {
+    "ID": "4",
+    "Name": "design - DWH",
+    "WBS": "1.2.3",
+    "Predecessors": null,
+    "Duration": "2d",
+    "Resource Demand": "Employee D"
+   },
+   {
+    "ID": "5",
+    "Name": "design - HP",
+    "WBS": "1.2.4",
+    "Predecessors": null,
+    "Duration": "2d 7h",
+    "Resource Demand": "Employee F"
+   },
+   {
+    "ID": "6",
+    "Name": "deisgn - TGL",
+    "WBS": "1.2.5",
+    "Predecessors": null,
+    "Duration": "1d",
+    "Resource Demand": "Employee G"
+   },
+   {
+    "ID": "7",
+    "Name": "design validated",
+    "WBS": "1.2.6",
+    "Predecessors": "2FS;3FS;4FS;5FS;6FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "23",
+    "Name": "development",
+    "WBS": "1.3",
+    "Predecessors": null,
+    "Duration": "23d 7h",
+    "Resource Demand": null
+   },
+   {
+    "ID": "8",
+    "Name": "development - corp/AIA",
+    "WBS": "1.3.1",
+    "Predecessors": null,
+    "Duration": "1d 7h",
+    "Resource Demand": "Employee B"
+   },
+   {
+    "ID": "9",
+    "Name": "development - DWH",
+    "WBS": "1.3.2",
+    "Predecessors": null,
+    "Duration": "2d 7h",
+    "Resource Demand": "Employee I"
+   },
+   {
+    "ID": "10",
+    "Name": "development - HP",
+    "WBS": "1.3.3",
+    "Predecessors": null,
+    "Duration": "2d 7h",
+    "Resource Demand": "Employee J"
+   },
+   {
+    "ID": "11",
+    "Name": "development - TGL",
+    "WBS": "1.3.4",
+    "Predecessors": null,
+    "Duration": "3d 1h",
+    "Resource Demand": "Employee G"
+   },
+   {
+    "ID": "12",
+    "Name": "development DWH completed",
+    "WBS": "1.3.5",
+    "Predecessors": "8FS;10FS;11FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "24",
+    "Name": "test",
+    "WBS": "1.4",
+    "Predecessors": null,
+    "Duration": "30d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "13",
+    "Name": "test TGL",
+    "WBS": "1.4.1",
+    "Predecessors": null,
+    "Duration": "6h",
+    "Resource Demand": "Employee G"
+   },
+   {
+    "ID": "14",
+    "Name": "test corp/AIA",
+    "WBS": "1.4.2",
+    "Predecessors": null,
+    "Duration": "1d 7h",
+    "Resource Demand": "Employee B"
+   },
+   {
+    "ID": "15",
+    "Name": "test DWH",
+    "WBS": "1.4.3",
+    "Predecessors": null,
+    "Duration": "1d",
+    "Resource Demand": "Employee C"
+   },
+   {
+    "ID": "16",
+    "Name": "test HP",
+    "WBS": "1.4.4",
+    "Predecessors": null,
+    "Duration": "2d 7h",
+    "Resource Demand": "Employee F"
+   },
+   {
+    "ID": "17",
+    "Name": "test DWH completed",
+    "WBS": "1.4.5",
+    "Predecessors": "13FS;14FS;15FS;16FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "25",
+    "Name": "implementation",
+    "WBS": "1.5",
+    "Predecessors": null,
+    "Duration": "1d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "18",
+    "Name": "execution",
+    "WBS": "1.5.1",
+    "Predecessors": null,
+    "Duration": "1d",
+    "Resource Demand": "Employee B"
+   },
+   {
+    "ID": "19",
+    "Name": "implementation",
+    "WBS": "1.5.2",
+    "Predecessors": null,
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "20",
+    "Name": "go live",
+    "WBS": "1.5.3",
+    "Predecessors": "1FS;7FS;12FS;17FS",
+    "Duration": "0",
+    "Resource Demand": null
+   }
+  ],
+  "last period": {
+   "TP3": [
+    {
+     "ID": "0",
+     "Actual Start": null,
+     "Actual Duration": "85d",
+     "Actual Cost": "8010"
+    },
+    {
+     "ID": "21",
+     "Actual Start": null,
+     "Actual Duration": "2d 3h",
+     "Actual Cost": "1710"
+    },
+    {
+     "ID": "1",
+     "Actual Start": "2014-02-18 08:00",
+     "Actual Duration": "2d 3h",
+     "Actual Cost": "1710"
+    },
+    {
+     "ID": "22",
+     "Actual Start": null,
+     "Actual Duration": "31d 7h",
+     "Actual Cost": "4050"
+    },
+    {
+     "ID": "2",
+     "Actual Start": "2014-03-03 08:00",
+     "Actual Duration": "4h",
+     "Actual Cost": "300"
+    },
+    {
+     "ID": "3",
+     "Actual Start": "2014-03-31 08:00",
+     "Actual Duration": "2d 4h",
+     "Actual Cost": "1500"
+    },
+    {
+     "ID": "4",
+     "Actual Start": "2014-03-31 08:00",
+     "Actual Duration": "2d",
+     "Actual Cost": "1200"
+    },
+    {
+     "ID": "5",
+     "Actual Start": "2014-03-10 08:00",
+     "Actual Duration": "1d 4h",
+     "Actual Cost": "900"
+    },
+    {
+     "ID": "6",
+     "Actual Start": "2014-02-24 08:00",
+     "Actual Duration": "2h",
+     "Actual Cost": "150"
+    },
+    {
+     "ID": "7",
+     "Actual Start": "2014-04-08 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "23",
+     "Actual Start": null,
+     "Actual Duration": "21d 1h",
+     "Actual Cost": "825"
+    },
+    {
+     "ID": "8",
+     "Actual Start": "2014-03-24 08:00",
+     "Actual Duration": "1h",
+     "Actual Cost": "75"
+    },
+    {
+     "ID": "9",
+     "Actual Start": "2014-04-22 08:00",
+     "Actual Duration": "1h",
+     "Actual Cost": "75"
+    },
+    {
+     "ID": "10",
+     "Actual Start": "2014-03-31 08:00",
+     "Actual Duration": "4h",
+     "Actual Cost": "300"
+    },
+    {
+     "ID": "11",
+     "Actual Start": "2014-04-07 08:00",
+     "Actual Duration": "5h",
+     "Actual Cost": "375"
+    },
+    {
+     "ID": "12",
+     "Actual Start": "2014-04-18 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "24",
+     "Actual Start": null,
+     "Actual Duration": "35d 1h",
+     "Actual Cost": "825"
+    },
+    {
+     "ID": "13",
+     "Actual Start": "2014-04-14 08:00",
+     "Actual Duration": "7h",
+     "Actual Cost": "525"
+    },
+    {
+     "ID": "14",
+     "Actual Start": "2014-06-02 08:00",
+     "Actual Duration": "1h",
+     "Actual Cost": "75"
+    },
+    {
+     "ID": "15",
+     "Actual Start": "2014-05-05 08:00",
+     "Actual Duration": "1h",
+     "Actual Cost": "75"
+    },
+    {
+     "ID": "16",
+     "Actual Start": "2014-04-21 08:00",
+     "Actual Duration": "2h",
+     "Actual Cost": "150"
+    },
+    {
+     "ID": "17",
+     "Actual Start": "2014-06-02 08:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "25",
+     "Actual Start": null,
+     "Actual Duration": "1d",
+     "Actual Cost": "600"
+    },
+    {
+     "ID": "18",
+     "Actual Start": "2014-06-16 08:00",
+     "Actual Duration": "1d",
+     "Actual Cost": "600"
+    },
+    {
+     "ID": "19",
+     "Actual Start": "2014-06-16 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "20",
+     "Actual Start": "2014-06-16 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    }
+   ]
+  }
+ },
+ "C2015-11": {
+  "file": "C2015-11 Staff Authorization System.xlsx",
+  "schedule": [
+   {
+    "ID": "0",
+    "Name": "Staff Authorization System",
+    "WBS": "1",
+    "Predecessors": null,
+    "Duration": "55d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "14",
+    "Name": "supporting tasks",
+    "WBS": "1.1",
+    "Predecessors": null,
+    "Duration": "35d 6h",
+    "Resource Demand": null
+   },
+   {
+    "ID": "1",
+    "Name": "project management",
+    "WBS": "1.1.1",
+    "Predecessors": null,
+    "Duration": "2d 4h",
+    "Resource Demand": "Employee A"
+   },
+   {
+    "ID": "2",
+    "Name": "validation and support",
+    "WBS": "1.1.2",
+    "Predecessors": "1FS",
+    "Duration": "1h",
+    "Resource Demand": "Employee B"
+   },
+   {
+    "ID": "3",
+    "Name": "validation and support",
+    "WBS": "1.1.3",
+    "Predecessors": "1FS",
+    "Duration": "2d 6h",
+    "Resource Demand": "Employee C"
+   },
+   {
+    "ID": "15",
+    "Name": "requirements",
+    "WBS": "1.2",
+    "Predecessors": null,
+    "Duration": "5d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "4",
+    "Name": "requirements",
+    "WBS": "1.2.1",
+    "Predecessors": null,
+    "Duration": "2d 1h",
+    "Resource Demand": "Employee D"
+   },
+   {
+    "ID": "5",
+    "Name": "requirements validated",
+    "WBS": "1.2.2",
+    "Predecessors": "4FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "16",
+    "Name": "analysis",
+    "WBS": "1.3",
+    "Predecessors": null,
+    "Duration": "17d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "6",
+    "Name": "analysis - business analysis",
+    "WBS": "1.3.1",
+    "Predecessors": null,
+    "Duration": "6d 2h",
+    "Resource Demand": "Employee A"
+   },
+   {
+    "ID": "7",
+    "Name": "analysis validated",
+    "WBS": "1.3.2",
+    "Predecessors": "6FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "17",
+    "Name": "development",
+    "WBS": "1.4",
+    "Predecessors": null,
+    "Duration": "21d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "8",
+    "Name": "development - coding",
+    "WBS": "1.4.1",
+    "Predecessors": null,
+    "Duration": "3d 6h",
+    "Resource Demand": "Employee D"
+   },
+   {
+    "ID": "9",
+    "Name": "development - bugfixing and support",
+    "WBS": "1.4.2",
+    "Predecessors": "8FS",
+    "Duration": "4d 6h",
+    "Resource Demand": "Employee D"
+   },
+   {
+    "ID": "10",
+    "Name": "development completed",
+    "WBS": "1.4.3",
+    "Predecessors": "8FS;9FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "18",
+    "Name": "implementation",
+    "WBS": "1.5",
+    "Predecessors": null,
+    "Duration": "35d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "11",
+    "Name": "release handover",
+    "WBS": "1.5.1",
+    "Predecessors": null,
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "12",
+    "Name": "code freeze",
+    "WBS": "1.5.2",
+    "Predecessors": null,
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "13",
+    "Name": "go live",
+    "WBS": "1.5.3",
+    "Predecessors": "5FS;7FS;10FS;12FS;11FS",
+    "Duration": "0",
+    "Resource Demand": null
+   }
+  ],
+  "last period": {
+   "TP3": [
+    {
+     "ID": "0",
+     "Actual Start": null,
+     "Actual Duration": "54d 7h",
+     "Actual Cost": "9105"
+    },
+    {
+     "ID": "14",
+     "Actual Start": null,
+     "Actual Duration": "35d 1h",
+     "Actual Cost": "1950"
+    },
+    {
+     "ID": "1",
+     "Actual Start": "2014-02-24 08:00",
+     "Actual Duration": "2d 4h",
+     "Actual Cost": "1800"
+    },
+    {
+     "ID": "2",
+     "Actual Start": "2014-04-14 08:00",
+     "Actual Duration": "1h",
+     "Actual Cost": "75"
+    },
+    {
+     "ID": "3",
+     "Actual Start": "2014-04-14 08:00",
+     "Actual Duration": "1h",
+     "Actual Cost": "75"
+    },
+    {
+     "ID": "15",
+     "Actual Start": null,
+     "Actual Duration": "4d 7h",
+     "Actual Cost": "1275"
+    },
+    {
+     "ID": "4",
+     "Actual Start": "2014-02-24 08:00",
+     "Actual Duration": "2d 1h",
+     "Actual Cost": "1275"
+    },
+    {
+     "ID": "5",
+     "Actual Start": "2014-02-28 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "16",
+     "Actual Start": null,
+     "Actual Duration": "41d 7h",
+     "Actual Cost": "4680"
+    },
+    {
+     "ID": "6",
+     "Actual Start": "2014-02-24 08:00",
+     "Actual Duration": "6d 4h",
+     "Actual Cost": "4680"
+    },
+    {
+     "ID": "7",
+     "Actual Start": "2014-04-22 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "17",
+     "Actual Start": null,
+     "Actual Duration": "26d 7h",
+     "Actual Cost": "1200"
+    },
+    {
+     "ID": "8",
+     "Actual Start": "2014-03-03 08:00",
+     "Actual Duration": "1h",
+     "Actual Cost": "75"
+    },
+    {
+     "ID": "9",
+     "Actual Start": "2014-03-31 08:00",
+     "Actual Duration": "1d 7h",
+     "Actual Cost": "1125"
+    },
+    {
+     "ID": "10",
+     "Actual Start": "2014-04-08 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "18",
+     "Actual Start": null,
+     "Actual Duration": "35d",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "11",
+     "Actual Start": "2014-03-21 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "12",
+     "Actual Start": "2014-04-25 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "13",
+     "Actual Start": "2014-05-09 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    }
+   ]
+  }
+ },
+ "C2015-13": {
+  "file": "C2015-13 Broker Account Conversion System.xlsx",
+  "schedule": [
+   {
+    "ID": "0",
+    "Name": "Broker Account Conversion System",
+    "WBS": "1",
+    "Predecessors": null,
+    "Duration": "117d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "25",
+    "Name": "supporting tasks",
+    "WBS": "1.1",
+    "Predecessors": null,
+    "Duration": "4d 2h",
+    "Resource Demand": null
+   },
+   {
+    "ID": "1",
+    "Name": "project management",
+    "WBS": "1.1.1",
+    "Predecessors": null,
+    "Duration": "4d 2h",
+    "Resource Demand": "Employee A"
+   },
+   {
+    "ID": "26",
+    "Name": "requirements",
+    "WBS": "1.2",
+    "Predecessors": null,
+    "Duration": "15d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "2",
+    "Name": "requirements",
+    "WBS": "1.2.1",
+    "Predecessors": null,
+    "Duration": "2h",
+    "Resource Demand": "Employee B"
+   },
+   {
+    "ID": "3",
+    "Name": "requirements validated",
+    "WBS": "1.2.2",
+    "Predecessors": "2FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "27",
+    "Name": "analysis",
+    "WBS": "1.3",
+    "Predecessors": null,
+    "Duration": "13d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "4",
+    "Name": "analysis - solution concept",
+    "WBS": "1.3.1",
+    "Predecessors": null,
+    "Duration": "2h",
+    "Resource Demand": "Employee B"
+   },
+   {
+    "ID": "5",
+    "Name": "analysis validated",
+    "WBS": "1.3.2",
+    "Predecessors": "4FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "28",
+    "Name": "design",
+    "WBS": "1.4",
+    "Predecessors": null,
+    "Duration": "4d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "6",
+    "Name": "design - data design upload passieve makelaars",
+    "WBS": "1.4.1",
+    "Predecessors": null,
+    "Duration": "1h",
+    "Resource Demand": "Employee C"
+   },
+   {
+    "ID": "33",
+    "Name": "design - data design upload passieve makelaars",
+    "WBS": "1.4.2",
+    "Predecessors": null,
+    "Duration": "1h",
+    "Resource Demand": "Employee B"
+   },
+   {
+    "ID": "7",
+    "Name": "design validated",
+    "WBS": "1.4.3",
+    "Predecessors": "6FS;33FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "29",
+    "Name": "development",
+    "WBS": "1.5",
+    "Predecessors": null,
+    "Duration": "41d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "8",
+    "Name": "development - TAT testing",
+    "WBS": "1.5.1",
+    "Predecessors": null,
+    "Duration": "2d 4h",
+    "Resource Demand": "Employee D"
+   },
+   {
+    "ID": "9",
+    "Name": "development - TAT testing",
+    "WBS": "1.5.2",
+    "Predecessors": null,
+    "Duration": "3d 3h",
+    "Resource Demand": "Employee E"
+   },
+   {
+    "ID": "10",
+    "Name": "development - TAT testing",
+    "WBS": "1.5.3",
+    "Predecessors": null,
+    "Duration": "1d 7h",
+    "Resource Demand": "Employee F"
+   },
+   {
+    "ID": "11",
+    "Name": "development completed",
+    "WBS": "1.5.4",
+    "Predecessors": "8FS;9FS;10FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "30",
+    "Name": "test ict",
+    "WBS": "1.6",
+    "Predecessors": null,
+    "Duration": "46d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "12",
+    "Name": "test ict - build bugfixing",
+    "WBS": "1.6.1",
+    "Predecessors": "16FS",
+    "Duration": "1d",
+    "Resource Demand": "Employee D"
+   },
+   {
+    "ID": "13",
+    "Name": "test ict - build bugfixing",
+    "WBS": "1.6.2",
+    "Predecessors": "16FS",
+    "Duration": "1d",
+    "Resource Demand": "Employee E"
+   },
+   {
+    "ID": "14",
+    "Name": "test ict - test coordination",
+    "WBS": "1.6.3",
+    "Predecessors": null,
+    "Duration": "1d 1h",
+    "Resource Demand": "Employee G"
+   },
+   {
+    "ID": "15",
+    "Name": "test ict - test execution",
+    "WBS": "1.6.4",
+    "Predecessors": "16FS",
+    "Duration": "1d 7h",
+    "Resource Demand": "Employee G"
+   },
+   {
+    "ID": "16",
+    "Name": "test ict - test preparation",
+    "WBS": "1.6.5",
+    "Predecessors": "14FS",
+    "Duration": "1d",
+    "Resource Demand": "Employee G"
+   },
+   {
+    "ID": "17",
+    "Name": "ict test completed",
+    "WBS": "1.6.6",
+    "Predecessors": "12FS;13FS;15FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "31",
+    "Name": "implementation",
+    "WBS": "1.7",
+    "Predecessors": null,
+    "Duration": "5d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "18",
+    "Name": "implementation - preparation",
+    "WBS": "1.7.1",
+    "Predecessors": null,
+    "Duration": "1d",
+    "Resource Demand": "Employee E"
+   },
+   {
+    "ID": "34",
+    "Name": "implementation - preparation",
+    "WBS": "1.7.2",
+    "Predecessors": null,
+    "Duration": "1h",
+    "Resource Demand": "Employee D"
+   },
+   {
+    "ID": "19",
+    "Name": "implementation - preparation",
+    "WBS": "1.7.3",
+    "Predecessors": null,
+    "Duration": "4h",
+    "Resource Demand": "Employee F"
+   },
+   {
+    "ID": "20",
+    "Name": "go live",
+    "WBS": "1.7.4",
+    "Predecessors": "18FS;19FS;3FS;1FS;5FS;7FS;11FS;17FS;34FS",
+    "Duration": "0",
+    "Resource Demand": null
+   }
+  ],
+  "last period": {
+   "TP4": [
+    {
+     "ID": "0",
+     "Actual Start": null,
+     "Actual Duration": "116d 7h",
+     "Actual Cost": "9990"
+    },
+    {
+     "ID": "25",
+     "Actual Start": null,
+     "Actual Duration": "3d 7h",
+     "Actual Cost": "2790"
+    },
+    {
+     "ID": "1",
+     "Actual Start": "2013-11-28 08:00",
+     "Actual Duration": "3d 7h",
+     "Actual Cost": "2790"
+    },
+    {
+     "ID": "26",
+     "Actual Start": null,
+     "Actual Duration": "18d 7h",
+     "Actual Cost": "150"
+    },
+    {
+     "ID": "2",
+     "Actual Start": "2014-01-06 08:00",
+     "Actual Duration": "2h",
+     "Actual Cost": "150"
+    },
+    {
+     "ID": "3",
+     "Actual Start": "2014-01-30 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "27",
+     "Actual Start": null,
+     "Actual Duration": "16d 7h",
+     "Actual Cost": "150"
+    },
+    {
+     "ID": "4",
+     "Actual Start": "2014-01-27 08:00",
+     "Actual Duration": "2h",
+     "Actual Cost": "150"
+    },
+    {
+     "ID": "5",
+     "Actual Start": "2014-02-18 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "28",
+     "Actual Start": null,
+     "Actual Duration": "65d 7h",
+     "Actual Cost": "300"
+    },
+    {
+     "ID": "6",
+     "Actual Start": "2014-01-20 08:00",
+     "Actual Duration": "1h",
+     "Actual Cost": "75"
+    },
+    {
+     "ID": "33",
+     "Actual Start": "2014-04-21 08:00",
+     "Actual Duration": "3h",
+     "Actual Cost": "225"
+    },
+    {
+     "ID": "7",
+     "Actual Start": "2014-04-21 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "29",
+     "Actual Start": null,
+     "Actual Duration": "44d 7h",
+     "Actual Cost": "3600"
+    },
+    {
+     "ID": "8",
+     "Actual Start": "2014-02-03 08:00",
+     "Actual Duration": "2d 4h",
+     "Actual Cost": "1500"
+    },
+    {
+     "ID": "9",
+     "Actual Start": "2014-02-17 08:00",
+     "Actual Duration": "1d 7h",
+     "Actual Cost": "1125"
+    },
+    {
+     "ID": "10",
+     "Actual Start": "2014-01-20 08:00",
+     "Actual Duration": "1d 5h",
+     "Actual Cost": "975"
+    },
+    {
+     "ID": "11",
+     "Actual Start": "2014-03-21 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "30",
+     "Actual Start": null,
+     "Actual Duration": "60d 7h",
+     "Actual Cost": "2550"
+    },
+    {
+     "ID": "12",
+     "Actual Start": "2014-03-17 08:00",
+     "Actual Duration": "7h",
+     "Actual Cost": "525"
+    },
+    {
+     "ID": "13",
+     "Actual Start": "2014-03-24 08:00",
+     "Actual Duration": "1h",
+     "Actual Cost": "75"
+    },
+    {
+     "ID": "14",
+     "Actual Start": "2014-01-27 08:00",
+     "Actual Duration": "1d 1h",
+     "Actual Cost": "675"
+    },
+    {
+     "ID": "15",
+     "Actual Start": "2014-03-31 08:00",
+     "Actual Duration": "5h",
+     "Actual Cost": "375"
+    },
+    {
+     "ID": "16",
+     "Actual Start": "2014-03-17 08:00",
+     "Actual Duration": "1d 4h",
+     "Actual Cost": "900"
+    },
+    {
+     "ID": "17",
+     "Actual Start": "2014-04-21 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "31",
+     "Actual Start": null,
+     "Actual Duration": "34d 7h",
+     "Actual Cost": "450"
+    },
+    {
+     "ID": "18",
+     "Actual Start": "2014-05-05 08:00",
+     "Actual Duration": "1h",
+     "Actual Cost": "75"
+    },
+    {
+     "ID": "34",
+     "Actual Start": "2014-03-24 08:00",
+     "Actual Duration": "4h",
+     "Actual Cost": "300"
+    },
+    {
+     "ID": "19",
+     "Actual Start": "2014-04-21 08:00",
+     "Actual Duration": "1h",
+     "Actual Cost": "75"
+    },
+    {
+     "ID": "20",
+     "Actual Start": "2014-05-09 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    }
+   ]
+  }
+ },
+ "C2015-14": {
+  "file": "C2015-14 Supplementary Pensions Database.xlsx",
+  "schedule": [
+   {
+    "ID": "0",
+    "Name": "Supplementary Pensions Database",
+    "WBS": "1",
+    "Predecessors": null,
+    "Duration": "124d 1h",
+    "Resource Demand": null
+   },
+   {
+    "ID": "25",
+    "Name": "supporting tasks",
+    "WBS": "1.1",
+    "Predecessors": null,
+    "Duration": "4d 4h",
+    "Resource Demand": null
+   },
+   {
+    "ID": "1",
+    "Name": "project management",
+    "WBS": "1.1.1",
+    "Predecessors": null,
+    "Duration": "2d 2h",
+    "Resource Demand": "Employee F"
+   },
+   {
+    "ID": "2",
+    "Name": "project management",
+    "WBS": "1.1.2",
+    "Predecessors": null,
+    "Duration": "4d 4h",
+    "Resource Demand": "Employee G"
+   },
+   {
+    "ID": "26",
+    "Name": "requirements",
+    "WBS": "1.2",
+    "Predecessors": null,
+    "Duration": "2h",
+    "Resource Demand": null
+   },
+   {
+    "ID": "3",
+    "Name": "requirements",
+    "WBS": "1.2.1",
+    "Predecessors": null,
+    "Duration": "1h",
+    "Resource Demand": "Employee I"
+   },
+   {
+    "ID": "4",
+    "Name": "requirements",
+    "WBS": "1.2.2",
+    "Predecessors": null,
+    "Duration": "2h",
+    "Resource Demand": "Employee G"
+   },
+   {
+    "ID": "27",
+    "Name": "analysis",
+    "WBS": "1.3",
+    "Predecessors": null,
+    "Duration": "24d 1h",
+    "Resource Demand": null
+   },
+   {
+    "ID": "5",
+    "Name": "analysis - functioneel",
+    "WBS": "1.3.1",
+    "Predecessors": "7FS",
+    "Duration": "5d 1h",
+    "Resource Demand": "Employee A"
+   },
+   {
+    "ID": "6",
+    "Name": "analysis - functioneel",
+    "WBS": "1.3.2",
+    "Predecessors": "7FS",
+    "Duration": "1d 3h",
+    "Resource Demand": "Employee G"
+   },
+   {
+    "ID": "7",
+    "Name": "analysis - support by code & test",
+    "WBS": "1.3.3",
+    "Predecessors": null,
+    "Duration": "1h",
+    "Resource Demand": "Employee G"
+   },
+   {
+    "ID": "8",
+    "Name": "analysis validated",
+    "WBS": "1.3.4",
+    "Predecessors": "5FS;6FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "28",
+    "Name": "design",
+    "WBS": "1.4",
+    "Predecessors": null,
+    "Duration": "15d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "9",
+    "Name": "design - AIA",
+    "WBS": "1.4.1",
+    "Predecessors": null,
+    "Duration": "5d 3h",
+    "Resource Demand": "Employee F"
+   },
+   {
+    "ID": "10",
+    "Name": "design validated",
+    "WBS": "1.4.2",
+    "Predecessors": "9FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "29",
+    "Name": "development",
+    "WBS": "1.5",
+    "Predecessors": null,
+    "Duration": "25d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "11",
+    "Name": "development - AIA",
+    "WBS": "1.5.1",
+    "Predecessors": "12FS",
+    "Duration": "6d 5h",
+    "Resource Demand": "Employee F"
+   },
+   {
+    "ID": "12",
+    "Name": "development - progress",
+    "WBS": "1.5.2",
+    "Predecessors": null,
+    "Duration": "7d 7h",
+    "Resource Demand": "Employee D"
+   },
+   {
+    "ID": "13",
+    "Name": "development completed",
+    "WBS": "1.5.3",
+    "Predecessors": "11FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "30",
+    "Name": "build",
+    "WBS": "1.6",
+    "Predecessors": null,
+    "Duration": "13d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "14",
+    "Name": "build - bugfixing",
+    "WBS": "1.6.1",
+    "Predecessors": null,
+    "Duration": "2d 3h",
+    "Resource Demand": "Employee J"
+   },
+   {
+    "ID": "15",
+    "Name": "build - bugfixing",
+    "WBS": "1.6.2",
+    "Predecessors": null,
+    "Duration": "1d 4h",
+    "Resource Demand": "Employee D"
+   },
+   {
+    "ID": "16",
+    "Name": "build completed",
+    "WBS": "1.6.3",
+    "Predecessors": "14FS;15FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "31",
+    "Name": "ict test",
+    "WBS": "1.7",
+    "Predecessors": null,
+    "Duration": "42d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "17",
+    "Name": "test coordination",
+    "WBS": "1.7.1",
+    "Predecessors": "20FS",
+    "Duration": "1d 1h",
+    "Resource Demand": "Employee L"
+   },
+   {
+    "ID": "18",
+    "Name": "test execution",
+    "WBS": "1.7.2",
+    "Predecessors": "17FS",
+    "Duration": "3d 6h",
+    "Resource Demand": "Employee F"
+   },
+   {
+    "ID": "19",
+    "Name": "test execution",
+    "WBS": "1.7.3",
+    "Predecessors": "17FS",
+    "Duration": "5d 5h",
+    "Resource Demand": "Employee M"
+   },
+   {
+    "ID": "20",
+    "Name": "test preparation",
+    "WBS": "1.7.4",
+    "Predecessors": null,
+    "Duration": "5d 3h",
+    "Resource Demand": "Employee M"
+   },
+   {
+    "ID": "21",
+    "Name": "ict test completed",
+    "WBS": "1.7.5",
+    "Predecessors": "18FS;19FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "32",
+    "Name": "implementation",
+    "WBS": "1.8",
+    "Predecessors": null,
+    "Duration": "10d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "22",
+    "Name": "code freeze",
+    "WBS": "1.8.1",
+    "Predecessors": null,
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "23",
+    "Name": "go live",
+    "WBS": "1.8.2",
+    "Predecessors": "22FS;21FS;16FS;13FS;8FS;1FS;2FS;3FS;4FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "33",
+    "Name": "post implementation",
+    "WBS": "1.9",
+    "Predecessors": null,
+    "Duration": "1h",
+    "Resource Demand": null
+   },
+   {
+    "ID": "24",
+    "Name": "post implementation - post go live support",
+    "WBS": "1.9.1",
+    "Predecessors": null,
+    "Duration": "1h",
+    "Resource Demand": "Employee D"
+   }
+  ],
+  "last period": {
+   "TP4": [
+    {
+     "ID": "0",
+     "Actual Start": null,
+     "Actual Duration": "123d 7h",
+     "Actual Cost": "18285"
+    },
+    {
+     "ID": "25",
+     "Actual Start": null,
+     "Actual Duration": "76d 2h",
+     "Actual Cost": "2820"
+    },
+    {
+     "ID": "1",
+     "Actual Start": "2014-03-03 08:00",
+     "Actual Duration": "2d 2h",
+     "Actual Cost": "1620"
+    },
+    {
+     "ID": "2",
+     "Actual Start": "2013-11-19 08:00",
+     "Actual Duration": "2d",
+     "Actual Cost": "1200"
+    },
+    {
+     "ID": "26",
+     "Actual Start": null,
+     "Actual Duration": "55d 3h",
+     "Actual Cost": "300"
+    },
+    {
+     "ID": "3",
+     "Actual Start": "2013-12-02 08:00",
+     "Actual Duration": "1h",
+     "Actual Cost": "75"
+    },
+    {
+     "ID": "4",
+     "Actual Start": "2014-02-17 08:00",
+     "Actual Duration": "3h",
+     "Actual Cost": "225"
+    },
+    {
+     "ID": "27",
+     "Actual Start": null,
+     "Actual Duration": "23d 7h",
+     "Actual Cost": "4200"
+    },
+    {
+     "ID": "5",
+     "Actual Start": "2014-02-03 08:00",
+     "Actual Duration": "5d 1h",
+     "Actual Cost": "3075"
+    },
+    {
+     "ID": "6",
+     "Actual Start": "2014-03-03 08:00",
+     "Actual Duration": "1d 3h",
+     "Actual Cost": "825"
+    },
+    {
+     "ID": "7",
+     "Actual Start": "2014-02-03 08:00",
+     "Actual Duration": "4h",
+     "Actual Cost": "300"
+    },
+    {
+     "ID": "8",
+     "Actual Start": "2014-03-06 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "28",
+     "Actual Start": null,
+     "Actual Duration": "35d 7h",
+     "Actual Cost": "2070"
+    },
+    {
+     "ID": "9",
+     "Actual Start": "2014-03-03 08:00",
+     "Actual Duration": "2d 7h",
+     "Actual Cost": "2070"
+    },
+    {
+     "ID": "10",
+     "Actual Start": "2014-04-21 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "29",
+     "Actual Start": null,
+     "Actual Duration": "35d 7h",
+     "Actual Cost": "1005"
+    },
+    {
+     "ID": "11",
+     "Actual Start": "2014-04-28 08:00",
+     "Actual Duration": "2h",
+     "Actual Cost": "180"
+    },
+    {
+     "ID": "12",
+     "Actual Start": "2014-03-10 08:00",
+     "Actual Duration": "1d 3h",
+     "Actual Cost": "825"
+    },
+    {
+     "ID": "13",
+     "Actual Start": "2014-04-28 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "30",
+     "Actual Start": null,
+     "Actual Duration": "12d 7h",
+     "Actual Cost": "450"
+    },
+    {
+     "ID": "14",
+     "Actual Start": "2014-04-14 08:00",
+     "Actual Duration": "1h",
+     "Actual Cost": "75"
+    },
+    {
+     "ID": "15",
+     "Actual Start": "2014-04-21 08:00",
+     "Actual Duration": "5h",
+     "Actual Cost": "375"
+    },
+    {
+     "ID": "16",
+     "Actual Start": "2014-04-30 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "31",
+     "Actual Start": null,
+     "Actual Duration": "43d 7h",
+     "Actual Cost": "7365"
+    },
+    {
+     "ID": "17",
+     "Actual Start": "2014-03-03 08:00",
+     "Actual Duration": "6h",
+     "Actual Cost": "450"
+    },
+    {
+     "ID": "18",
+     "Actual Start": "2014-03-31 08:00",
+     "Actual Duration": "1h",
+     "Actual Cost": "90"
+    },
+    {
+     "ID": "19",
+     "Actual Start": "2014-04-21 08:00",
+     "Actual Duration": "2d 1h",
+     "Actual Cost": "1275"
+    },
+    {
+     "ID": "20",
+     "Actual Start": "2014-02-24 08:00",
+     "Actual Duration": "9d 2h",
+     "Actual Cost": "5550"
+    },
+    {
+     "ID": "21",
+     "Actual Start": "2014-04-24 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "32",
+     "Actual Start": null,
+     "Actual Duration": "10d",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "22",
+     "Actual Start": "2014-04-25 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "23",
+     "Actual Start": "2014-05-09 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "33",
+     "Actual Start": null,
+     "Actual Duration": "1h",
+     "Actual Cost": "75"
+    },
+    {
+     "ID": "24",
+     "Actual Start": "2014-04-21 08:00",
+     "Actual Duration": "1h",
+     "Actual Cost": "75"
+    }
+   ]
+  }
+ },
+ "C2015-15": {
+  "file": "C2015-15 FACTA System.xlsx",
+  "schedule": [
+   {
+    "ID": "0",
+    "Name": "FACTA System",
+    "WBS": "1",
+    "Predecessors": null,
+    "Duration": "57d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "21",
+    "Name": "supporting tasks",
+    "WBS": "1.1",
+    "Predecessors": null,
+    "Duration": "1d 2h",
+    "Resource Demand": null
+   },
+   {
+    "ID": "1",
+    "Name": "project management",
+    "WBS": "1.1.1",
+    "Predecessors": null,
+    "Duration": "1d 2h",
+    "Resource Demand": "Employee A"
+   },
+   {
+    "ID": "22",
+    "Name": "analysis",
+    "WBS": "1.2",
+    "Predecessors": null,
+    "Duration": "1d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "2",
+    "Name": "analysis - conceptual design",
+    "WBS": "1.2.1",
+    "Predecessors": "1FS",
+    "Duration": "1h",
+    "Resource Demand": "Employee D"
+   },
+   {
+    "ID": "3",
+    "Name": "analysis validated",
+    "WBS": "1.2.2",
+    "Predecessors": "2FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "23",
+    "Name": "design",
+    "WBS": "1.3",
+    "Predecessors": null,
+    "Duration": "5d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "4",
+    "Name": "design - technical design",
+    "WBS": "1.3.1",
+    "Predecessors": null,
+    "Duration": "4h",
+    "Resource Demand": "Employee E"
+   },
+   {
+    "ID": "5",
+    "Name": "design validated",
+    "WBS": "1.3.2",
+    "Predecessors": "4FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "24",
+    "Name": "development",
+    "WBS": "1.4",
+    "Predecessors": null,
+    "Duration": "16d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "6",
+    "Name": "development - coding",
+    "WBS": "1.4.1",
+    "Predecessors": null,
+    "Duration": "4h",
+    "Resource Demand": "Employee F"
+   },
+   {
+    "ID": "7",
+    "Name": "development - coding",
+    "WBS": "1.4.2",
+    "Predecessors": null,
+    "Duration": "1d 6h",
+    "Resource Demand": "Employee G"
+   },
+   {
+    "ID": "8",
+    "Name": "development - coding",
+    "WBS": "1.4.3",
+    "Predecessors": null,
+    "Duration": "1d 4h",
+    "Resource Demand": "Employee H"
+   },
+   {
+    "ID": "10",
+    "Name": "development completed",
+    "WBS": "1.4.4",
+    "Predecessors": "6FS;7FS;8FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "25",
+    "Name": "ict test",
+    "WBS": "1.5",
+    "Predecessors": null,
+    "Duration": "17d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "11",
+    "Name": "test ict - test preparation",
+    "WBS": "1.5.1",
+    "Predecessors": null,
+    "Duration": "4d 2h",
+    "Resource Demand": "Employee K"
+   },
+   {
+    "ID": "12",
+    "Name": "test ict - test coordination",
+    "WBS": "1.5.2",
+    "Predecessors": null,
+    "Duration": "1d 3h",
+    "Resource Demand": "Employee B"
+   },
+   {
+    "ID": "13",
+    "Name": "test ict - test execution",
+    "WBS": "1.5.3",
+    "Predecessors": "11FS;12FS",
+    "Duration": "2h",
+    "Resource Demand": "Employee K"
+   },
+   {
+    "ID": "14",
+    "Name": "ict test completed",
+    "WBS": "1.5.4",
+    "Predecessors": "13FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "26",
+    "Name": "implementation",
+    "WBS": "1.6",
+    "Predecessors": null,
+    "Duration": "30d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "15",
+    "Name": "uat - test support",
+    "WBS": "1.6.1",
+    "Predecessors": null,
+    "Duration": "4d 6h",
+    "Resource Demand": "Employee K"
+   },
+   {
+    "ID": "16",
+    "Name": "uat completed",
+    "WBS": "1.6.2",
+    "Predecessors": "15FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "17",
+    "Name": "implementation - put in production",
+    "WBS": "1.6.3",
+    "Predecessors": null,
+    "Duration": "1d",
+    "Resource Demand": "Employee L"
+   },
+   {
+    "ID": "18",
+    "Name": "go live",
+    "WBS": "1.6.4",
+    "Predecessors": "17FS;3FS;5FS;10FS;14FS;16FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "27",
+    "Name": "post implementation",
+    "WBS": "1.7",
+    "Predecessors": null,
+    "Duration": "1d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "19",
+    "Name": "post implementation - post go live support",
+    "WBS": "1.7.1",
+    "Predecessors": "18FS",
+    "Duration": "1d",
+    "Resource Demand": "Employee B"
+   },
+   {
+    "ID": "20",
+    "Name": "post implementation - post go live support",
+    "WBS": "1.7.2",
+    "Predecessors": "18FS",
+    "Duration": "1d",
+    "Resource Demand": "Employee K"
+   }
+  ],
+  "last period": {
+   "TP3": [
+    {
+     "ID": "0",
+     "Actual Start": null,
+     "Actual Duration": "57d",
+     "Actual Cost": "7035"
+    },
+    {
+     "ID": "21",
+     "Actual Start": null,
+     "Actual Duration": "2d 3h",
+     "Actual Cost": "1710"
+    },
+    {
+     "ID": "1",
+     "Actual Start": "2014-02-21 08:00",
+     "Actual Duration": "2d 3h",
+     "Actual Cost": "1710"
+    },
+    {
+     "ID": "22",
+     "Actual Start": null,
+     "Actual Duration": "4d 7h",
+     "Actual Cost": "75"
+    },
+    {
+     "ID": "2",
+     "Actual Start": "2014-02-24 08:00",
+     "Actual Duration": "1h",
+     "Actual Cost": "75"
+    },
+    {
+     "ID": "3",
+     "Actual Start": "2014-02-28 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "23",
+     "Actual Start": null,
+     "Actual Duration": "4d 7h",
+     "Actual Cost": "75"
+    },
+    {
+     "ID": "4",
+     "Actual Start": "2014-03-03 08:00",
+     "Actual Duration": "1h",
+     "Actual Cost": "75"
+    },
+    {
+     "ID": "5",
+     "Actual Start": "2014-03-07 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "24",
+     "Actual Start": null,
+     "Actual Duration": "15d 7h",
+     "Actual Cost": "1650"
+    },
+    {
+     "ID": "6",
+     "Actual Start": "2014-03-03 08:00",
+     "Actual Duration": "1h",
+     "Actual Cost": "75"
+    },
+    {
+     "ID": "7",
+     "Actual Start": "2014-03-03 08:00",
+     "Actual Duration": "1d 1h",
+     "Actual Cost": "675"
+    },
+    {
+     "ID": "8",
+     "Actual Start": "2014-03-10 08:00",
+     "Actual Duration": "1d 4h",
+     "Actual Cost": "900"
+    },
+    {
+     "ID": "10",
+     "Actual Start": "2014-03-24 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "25",
+     "Actual Start": null,
+     "Actual Duration": "20d 7h",
+     "Actual Cost": "2175"
+    },
+    {
+     "ID": "11",
+     "Actual Start": "2014-02-24 08:00",
+     "Actual Duration": "3d",
+     "Actual Cost": "1800"
+    },
+    {
+     "ID": "12",
+     "Actual Start": "2014-03-17 08:00",
+     "Actual Duration": "3h",
+     "Actual Cost": "225"
+    },
+    {
+     "ID": "13",
+     "Actual Start": "2014-03-24 08:00",
+     "Actual Duration": "2h",
+     "Actual Cost": "150"
+    },
+    {
+     "ID": "14",
+     "Actual Start": "2014-03-24 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "26",
+     "Actual Start": null,
+     "Actual Duration": "29d 7h",
+     "Actual Cost": "150"
+    },
+    {
+     "ID": "15",
+     "Actual Start": "2014-03-31 08:00",
+     "Actual Duration": "1h",
+     "Actual Cost": "75"
+    },
+    {
+     "ID": "16",
+     "Actual Start": "2014-04-25 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "17",
+     "Actual Start": "2014-03-31 08:00",
+     "Actual Duration": "1h",
+     "Actual Cost": "75"
+    },
+    {
+     "ID": "18",
+     "Actual Start": "2014-05-09 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "27",
+     "Actual Start": null,
+     "Actual Duration": "1d",
+     "Actual Cost": "1200"
+    },
+    {
+     "ID": "19",
+     "Actual Start": "2014-05-12 08:00",
+     "Actual Duration": "1d",
+     "Actual Cost": "600"
+    },
+    {
+     "ID": "20",
+     "Actual Start": "2014-05-12 08:00",
+     "Actual Duration": "1d",
+     "Actual Cost": "600"
+    }
+   ]
+  }
+ },
+ "C2015-16": {
+  "file": "C2015-16 Generic Document Output System.xlsx",
+  "schedule": [
+   {
+    "ID": "0",
+    "Name": "Generic Document Output System",
+    "WBS": "1",
+    "Predecessors": null,
+    "Duration": "270d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "28",
+    "Name": "supporting tasks",
+    "WBS": "1.1",
+    "Predecessors": null,
+    "Duration": "149d 2h",
+    "Resource Demand": null
+   },
+   {
+    "ID": "1",
+    "Name": "project management",
+    "WBS": "1.1.1",
+    "Predecessors": "3FS;4FS;5FS;6FS;7FS",
+    "Duration": "5d 5h",
+    "Resource Demand": "Employee A"
+   },
+   {
+    "ID": "38",
+    "Name": "validation and support",
+    "WBS": "1.1.2",
+    "Predecessors": "1FS",
+    "Duration": "4d 2h",
+    "Resource Demand": "Employee B"
+   },
+   {
+    "ID": "2",
+    "Name": "validation and support",
+    "WBS": "1.1.3",
+    "Predecessors": "1FS",
+    "Duration": "4d 2h",
+    "Resource Demand": "Employee A"
+   },
+   {
+    "ID": "29",
+    "Name": "analysis",
+    "WBS": "1.2",
+    "Predecessors": null,
+    "Duration": "196d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "3",
+    "Name": "analysis - solution concept",
+    "WBS": "1.2.1",
+    "Predecessors": null,
+    "Duration": "5h",
+    "Resource Demand": "Employee A"
+   },
+   {
+    "ID": "4",
+    "Name": "analysis - solution concept",
+    "WBS": "1.2.2",
+    "Predecessors": null,
+    "Duration": "3d",
+    "Resource Demand": "Employee B"
+   },
+   {
+    "ID": "5",
+    "Name": "analysis - solution concept",
+    "WBS": "1.2.3",
+    "Predecessors": null,
+    "Duration": "3d",
+    "Resource Demand": "Employee C"
+   },
+   {
+    "ID": "6",
+    "Name": "analysis - solution concept",
+    "WBS": "1.2.4",
+    "Predecessors": null,
+    "Duration": "5h",
+    "Resource Demand": "Employee D"
+   },
+   {
+    "ID": "7",
+    "Name": "analysis - solution concept",
+    "WBS": "1.2.5",
+    "Predecessors": null,
+    "Duration": "2d 1h",
+    "Resource Demand": "Employee E"
+   },
+   {
+    "ID": "8",
+    "Name": "analysis - business analysis",
+    "WBS": "1.2.6",
+    "Predecessors": null,
+    "Duration": "4h",
+    "Resource Demand": "Employee A"
+   },
+   {
+    "ID": "9",
+    "Name": "analysis validated",
+    "WBS": "1.2.7",
+    "Predecessors": "3FS;4FS;5FS;6FS;7FS;8FS;1FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "30",
+    "Name": "design",
+    "WBS": "1.3",
+    "Predecessors": null,
+    "Duration": "34d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "10",
+    "Name": "design - SAD/interface design",
+    "WBS": "1.3.1",
+    "Predecessors": null,
+    "Duration": "5d 1h",
+    "Resource Demand": "Employee H"
+   },
+   {
+    "ID": "11",
+    "Name": "design - SAD/interface design",
+    "WBS": "1.3.2",
+    "Predecessors": null,
+    "Duration": "2h",
+    "Resource Demand": "Employee I"
+   },
+   {
+    "ID": "12",
+    "Name": "design - CDM/process design",
+    "WBS": "1.3.3",
+    "Predecessors": null,
+    "Duration": "9d 3h",
+    "Resource Demand": "Employee F"
+   },
+   {
+    "ID": "13",
+    "Name": "design - CDM/process design",
+    "WBS": "1.3.4",
+    "Predecessors": null,
+    "Duration": "4h",
+    "Resource Demand": "Employee G"
+   },
+   {
+    "ID": "14",
+    "Name": "design validated",
+    "WBS": "1.3.5",
+    "Predecessors": "10FS;11FS;12FS;13FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "31",
+    "Name": "development",
+    "WBS": "1.4",
+    "Predecessors": null,
+    "Duration": "71d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "15",
+    "Name": "development - coding DMS",
+    "WBS": "1.4.1",
+    "Predecessors": "36FS;37FS;19FS",
+    "Duration": "2d 7h",
+    "Resource Demand": "Employee C"
+   },
+   {
+    "ID": "16",
+    "Name": "development - coding ESB",
+    "WBS": "1.4.2",
+    "Predecessors": "36FS;37FS;19FS",
+    "Duration": "9d 3h",
+    "Resource Demand": "Employee J"
+   },
+   {
+    "ID": "17",
+    "Name": "development - coding ESB",
+    "WBS": "1.4.3",
+    "Predecessors": "36FS;37FS;19FS",
+    "Duration": "30d",
+    "Resource Demand": "Employee E"
+   },
+   {
+    "ID": "18",
+    "Name": "development - coding OMS",
+    "WBS": "1.4.4",
+    "Predecessors": "36FS;37FS;19FS",
+    "Duration": "5d",
+    "Resource Demand": "Employee K"
+   },
+   {
+    "ID": "36",
+    "Name": "development - bugfixing",
+    "WBS": "1.4.5",
+    "Predecessors": null,
+    "Duration": "8d 6h",
+    "Resource Demand": "Employee C"
+   },
+   {
+    "ID": "37",
+    "Name": "development - bugfixing",
+    "WBS": "1.4.6",
+    "Predecessors": null,
+    "Duration": "3d 1h",
+    "Resource Demand": "Employee E"
+   },
+   {
+    "ID": "19",
+    "Name": "development - bugfixing and support",
+    "WBS": "1.4.7",
+    "Predecessors": null,
+    "Duration": "1d 1h",
+    "Resource Demand": "Employee K"
+   },
+   {
+    "ID": "20",
+    "Name": "development completed",
+    "WBS": "1.4.8",
+    "Predecessors": "15FS;16FS;17FS;18FS;19FS;36FS;37FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "32",
+    "Name": "test ict",
+    "WBS": "1.5",
+    "Predecessors": null,
+    "Duration": "38d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "21",
+    "Name": "test ict - test coordination",
+    "WBS": "1.5.1",
+    "Predecessors": null,
+    "Duration": "1d 2h",
+    "Resource Demand": "Employee L"
+   },
+   {
+    "ID": "22",
+    "Name": "test ict - test execution",
+    "WBS": "1.5.2",
+    "Predecessors": "21FS",
+    "Duration": "4d 6h",
+    "Resource Demand": "Employee L"
+   },
+   {
+    "ID": "23",
+    "Name": "ict test completed",
+    "WBS": "1.5.3",
+    "Predecessors": "21FS;22FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "33",
+    "Name": "UAT",
+    "WBS": "1.6",
+    "Predecessors": null,
+    "Duration": "30d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "24",
+    "Name": "full handover",
+    "WBS": "1.6.1",
+    "Predecessors": null,
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "25",
+    "Name": "release handover",
+    "WBS": "1.6.2",
+    "Predecessors": null,
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "26",
+    "Name": "code freeze",
+    "WBS": "1.6.3",
+    "Predecessors": null,
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "34",
+    "Name": "implementation",
+    "WBS": "1.7",
+    "Predecessors": null,
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "27",
+    "Name": "go live",
+    "WBS": "1.7.1",
+    "Predecessors": "9FS;14FS;20FS;23FS;24FS",
+    "Duration": "0",
+    "Resource Demand": null
+   }
+  ],
+  "last period": {
+   "TP6": [
+    {
+     "ID": "0",
+     "Actual Start": null,
+     "Actual Duration": "269d 7h",
+     "Actual Cost": "64125"
+    },
+    {
+     "ID": "28",
+     "Actual Start": null,
+     "Actual Duration": "147d 1h",
+     "Actual Cost": "9150"
+    },
+    {
+     "ID": "1",
+     "Actual Start": "2013-08-19 08:00",
+     "Actual Duration": "7d 2h",
+     "Actual Cost": "5220"
+    },
+    {
+     "ID": "38",
+     "Actual Start": "2014-02-24 08:00",
+     "Actual Duration": "4d",
+     "Actual Cost": "2400"
+    },
+    {
+     "ID": "2",
+     "Actual Start": "2014-03-10 08:00",
+     "Actual Duration": "2d 1h",
+     "Actual Cost": "1530"
+    },
+    {
+     "ID": "29",
+     "Actual Start": null,
+     "Actual Duration": "255d 7h",
+     "Actual Cost": "10500"
+    },
+    {
+     "ID": "3",
+     "Actual Start": "2013-07-08 08:00",
+     "Actual Duration": "5h",
+     "Actual Cost": "450"
+    },
+    {
+     "ID": "4",
+     "Actual Start": "2013-04-29 08:00",
+     "Actual Duration": "5d 7h",
+     "Actual Cost": "3525"
+    },
+    {
+     "ID": "5",
+     "Actual Start": "2013-09-23 08:00",
+     "Actual Duration": "3d 2h",
+     "Actual Cost": "1950"
+    },
+    {
+     "ID": "6",
+     "Actual Start": "2013-08-05 08:00",
+     "Actual Duration": "5h",
+     "Actual Cost": "375"
+    },
+    {
+     "ID": "7",
+     "Actual Start": "2013-08-05 08:00",
+     "Actual Duration": "6d 2h",
+     "Actual Cost": "3750"
+    },
+    {
+     "ID": "8",
+     "Actual Start": "2013-12-30 08:00",
+     "Actual Duration": "5h",
+     "Actual Cost": "450"
+    },
+    {
+     "ID": "9",
+     "Actual Start": "2014-04-21 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "30",
+     "Actual Start": null,
+     "Actual Duration": "65d 7h",
+     "Actual Cost": "17325"
+    },
+    {
+     "ID": "10",
+     "Actual Start": "2014-01-20 08:00",
+     "Actual Duration": "11d 4h",
+     "Actual Cost": "6900"
+    },
+    {
+     "ID": "11",
+     "Actual Start": "2014-01-20 08:00",
+     "Actual Duration": "2h",
+     "Actual Cost": "150"
+    },
+    {
+     "ID": "12",
+     "Actual Start": "2014-01-20 08:00",
+     "Actual Duration": "16d 5h",
+     "Actual Cost": "9975"
+    },
+    {
+     "ID": "13",
+     "Actual Start": "2014-01-20 08:00",
+     "Actual Duration": "4h",
+     "Actual Cost": "300"
+    },
+    {
+     "ID": "14",
+     "Actual Start": "2014-04-21 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "31",
+     "Actual Start": null,
+     "Actual Duration": "75d 7h",
+     "Actual Cost": "24450"
+    },
+    {
+     "ID": "15",
+     "Actual Start": "2014-03-31 08:00",
+     "Actual Duration": "5d",
+     "Actual Cost": "3000"
+    },
+    {
+     "ID": "16",
+     "Actual Start": "2014-01-28 08:00",
+     "Actual Duration": "1h",
+     "Actual Cost": "75"
+    },
+    {
+     "ID": "17",
+     "Actual Start": "2014-01-27 08:00",
+     "Actual Duration": "26d 6h",
+     "Actual Cost": "16050"
+    },
+    {
+     "ID": "18",
+     "Actual Start": "2014-02-17 08:00",
+     "Actual Duration": "4d 4h",
+     "Actual Cost": "2700"
+    },
+    {
+     "ID": "36",
+     "Actual Start": "2014-04-07 08:00",
+     "Actual Duration": "2d",
+     "Actual Cost": "1200"
+    },
+    {
+     "ID": "37",
+     "Actual Start": "2014-04-14 08:00",
+     "Actual Duration": "1d 2h",
+     "Actual Cost": "750"
+    },
+    {
+     "ID": "19",
+     "Actual Start": "2014-01-06 08:00",
+     "Actual Duration": "1d 1h",
+     "Actual Cost": "675"
+    },
+    {
+     "ID": "20",
+     "Actual Start": "2014-04-21 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "32",
+     "Actual Start": null,
+     "Actual Duration": "45d 7h",
+     "Actual Cost": "2700"
+    },
+    {
+     "ID": "21",
+     "Actual Start": "2014-02-17 08:00",
+     "Actual Duration": "2d 1h",
+     "Actual Cost": "1275"
+    },
+    {
+     "ID": "22",
+     "Actual Start": "2014-04-07 08:00",
+     "Actual Duration": "2d 3h",
+     "Actual Cost": "1425"
+    },
+    {
+     "ID": "23",
+     "Actual Start": "2014-04-21 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "33",
+     "Actual Start": null,
+     "Actual Duration": "3d",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "24",
+     "Actual Start": "2014-04-22 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "25",
+     "Actual Start": "2014-04-22 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "26",
+     "Actual Start": "2014-04-25 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "34",
+     "Actual Start": null,
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "27",
+     "Actual Start": "2014-05-09 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    }
+   ]
+  }
+ },
+ "C2015-18": {
+  "file": "C2015-18 Tax Return System (2).xlsx",
+  "schedule": [
+   {
+    "ID": "0",
+    "Name": "Tax Return System (2)",
+    "WBS": "1",
+    "Predecessors": null,
+    "Duration": "128d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "23",
+    "Name": "supporting tasks",
+    "WBS": "1.1",
+    "Predecessors": null,
+    "Duration": "5d 1h",
+    "Resource Demand": null
+   },
+   {
+    "ID": "1",
+    "Name": "project management",
+    "WBS": "1.1.1",
+    "Predecessors": null,
+    "Duration": "5d 1h",
+    "Resource Demand": "Employee A"
+   },
+   {
+    "ID": "24",
+    "Name": "analyse",
+    "WBS": "1.2",
+    "Predecessors": null,
+    "Duration": "62d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "2",
+    "Name": "analyse",
+    "WBS": "1.2.1",
+    "Predecessors": null,
+    "Duration": "1d 6h",
+    "Resource Demand": "Employee A"
+   },
+   {
+    "ID": "4",
+    "Name": "analyse AIA",
+    "WBS": "1.2.2",
+    "Predecessors": null,
+    "Duration": "6d 2h",
+    "Resource Demand": "Employee B"
+   },
+   {
+    "ID": "5",
+    "Name": "analysis validated",
+    "WBS": "1.2.3",
+    "Predecessors": "2FS;4FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "25",
+    "Name": "design",
+    "WBS": "1.3",
+    "Predecessors": null,
+    "Duration": "53d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "6",
+    "Name": "design HP",
+    "WBS": "1.3.1",
+    "Predecessors": null,
+    "Duration": "8d 6h",
+    "Resource Demand": "Employee C"
+   },
+   {
+    "ID": "7",
+    "Name": "design HP",
+    "WBS": "1.3.2",
+    "Predecessors": null,
+    "Duration": "1d 3h",
+    "Resource Demand": "Employee D"
+   },
+   {
+    "ID": "8",
+    "Name": "design AIA",
+    "WBS": "1.3.3",
+    "Predecessors": null,
+    "Duration": "1d 1h",
+    "Resource Demand": "Employee B"
+   },
+   {
+    "ID": "9",
+    "Name": "design validated",
+    "WBS": "1.3.4",
+    "Predecessors": "6FS;7FS;8FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "26",
+    "Name": "development",
+    "WBS": "1.4",
+    "Predecessors": null,
+    "Duration": "84d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "10",
+    "Name": "build HP",
+    "WBS": "1.4.1",
+    "Predecessors": null,
+    "Duration": "9d",
+    "Resource Demand": "Employee E"
+   },
+   {
+    "ID": "11",
+    "Name": "build MF",
+    "WBS": "1.4.2",
+    "Predecessors": null,
+    "Duration": "6d 6h",
+    "Resource Demand": "Employee F"
+   },
+   {
+    "ID": "12",
+    "Name": "build AIA",
+    "WBS": "1.4.3",
+    "Predecessors": null,
+    "Duration": "10d 3h",
+    "Resource Demand": "Employee B"
+   },
+   {
+    "ID": "13",
+    "Name": "development MF completed",
+    "WBS": "1.4.4",
+    "Predecessors": "10FS;11FS;12FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "27",
+    "Name": "test ict & uat",
+    "WBS": "1.5",
+    "Predecessors": null,
+    "Duration": "60d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "14",
+    "Name": "testing HP",
+    "WBS": "1.5.1",
+    "Predecessors": null,
+    "Duration": "1d 7h",
+    "Resource Demand": "Employee C"
+   },
+   {
+    "ID": "15",
+    "Name": "testing HP",
+    "WBS": "1.5.2",
+    "Predecessors": null,
+    "Duration": "2d 7h",
+    "Resource Demand": "Employee D"
+   },
+   {
+    "ID": "16",
+    "Name": "testing MF",
+    "WBS": "1.5.3",
+    "Predecessors": null,
+    "Duration": "4h",
+    "Resource Demand": "Employee F"
+   },
+   {
+    "ID": "17",
+    "Name": "testing AIA",
+    "WBS": "1.5.4",
+    "Predecessors": null,
+    "Duration": "4d 6h",
+    "Resource Demand": "Employee B"
+   },
+   {
+    "ID": "18",
+    "Name": "testing MF completed",
+    "WBS": "1.5.5",
+    "Predecessors": "14FS;15FS;16FS;17FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "28",
+    "Name": "implementation",
+    "WBS": "1.6",
+    "Predecessors": null,
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "19",
+    "Name": "go live MF",
+    "WBS": "1.6.1",
+    "Predecessors": "5FS;1FS;9FS;13FS;18FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "29",
+    "Name": "post implementation",
+    "WBS": "1.7",
+    "Predecessors": null,
+    "Duration": "11d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "20",
+    "Name": "post implementation - post go live support",
+    "WBS": "1.7.1",
+    "Predecessors": null,
+    "Duration": "1d",
+    "Resource Demand": "Employee F"
+   },
+   {
+    "ID": "21",
+    "Name": "post implementation - post go live support",
+    "WBS": "1.7.2",
+    "Predecessors": null,
+    "Duration": "2d 7h",
+    "Resource Demand": "Employee B"
+   },
+   {
+    "ID": "22",
+    "Name": "closure project",
+    "WBS": "1.7.3",
+    "Predecessors": "20FS;21FS",
+    "Duration": "0",
+    "Resource Demand": null
+   }
+  ],
+  "last period": {
+   "TP3": [
+    {
+     "ID": "0",
+     "Actual Start": null,
+     "Actual Duration": "127d 7h",
+     "Actual Cost": "25380"
+    },
+    {
+     "ID": "23",
+     "Actual Start": null,
+     "Actual Duration": "3d 1h",
+     "Actual Cost": "2250"
+    },
+    {
+     "ID": "1",
+     "Actual Start": "2014-01-02 08:00",
+     "Actual Duration": "3d 1h",
+     "Actual Cost": "2250"
+    },
+    {
+     "ID": "24",
+     "Actual Start": null,
+     "Actual Duration": "67d 7h",
+     "Actual Cost": "4455"
+    },
+    {
+     "ID": "2",
+     "Actual Start": "2014-01-02 08:00",
+     "Actual Duration": "7h",
+     "Actual Cost": "630"
+    },
+    {
+     "ID": "4",
+     "Actual Start": "2014-01-06 08:00",
+     "Actual Duration": "6d 3h",
+     "Actual Cost": "3825"
+    },
+    {
+     "ID": "5",
+     "Actual Start": "2014-04-07 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "25",
+     "Actual Start": null,
+     "Actual Duration": "59d 7h",
+     "Actual Cost": "6300"
+    },
+    {
+     "ID": "6",
+     "Actual Start": "2014-02-24 08:00",
+     "Actual Duration": "8d 7h",
+     "Actual Cost": "5325"
+    },
+    {
+     "ID": "7",
+     "Actual Start": "2014-01-27 08:00",
+     "Actual Duration": "1d 1h",
+     "Actual Cost": "675"
+    },
+    {
+     "ID": "8",
+     "Actual Start": "2014-02-10 08:00",
+     "Actual Duration": "4h",
+     "Actual Cost": "300"
+    },
+    {
+     "ID": "9",
+     "Actual Start": "2014-04-18 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "26",
+     "Actual Start": null,
+     "Actual Duration": "84d 7h",
+     "Actual Cost": "9450"
+    },
+    {
+     "ID": "10",
+     "Actual Start": "2014-01-27 08:00",
+     "Actual Duration": "6d 3h",
+     "Actual Cost": "3825"
+    },
+    {
+     "ID": "11",
+     "Actual Start": "2014-01-27 08:00",
+     "Actual Duration": "5d 4h",
+     "Actual Cost": "3300"
+    },
+    {
+     "ID": "12",
+     "Actual Start": "2014-03-10 08:00",
+     "Actual Duration": "3d 7h",
+     "Actual Cost": "2325"
+    },
+    {
+     "ID": "13",
+     "Actual Start": "2014-05-23 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "27",
+     "Actual Start": null,
+     "Actual Duration": "39d 7h",
+     "Actual Cost": "2250"
+    },
+    {
+     "ID": "14",
+     "Actual Start": "2014-05-05 08:00",
+     "Actual Duration": "1d",
+     "Actual Cost": "600"
+    },
+    {
+     "ID": "15",
+     "Actual Start": "2014-05-05 08:00",
+     "Actual Duration": "1d",
+     "Actual Cost": "600"
+    },
+    {
+     "ID": "16",
+     "Actual Start": "2014-04-21 08:00",
+     "Actual Duration": "1d 5h",
+     "Actual Cost": "975"
+    },
+    {
+     "ID": "17",
+     "Actual Start": "2014-05-26 08:00",
+     "Actual Duration": "1h",
+     "Actual Cost": "75"
+    },
+    {
+     "ID": "18",
+     "Actual Start": "2014-06-13 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "28",
+     "Actual Start": null,
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "19",
+     "Actual Start": "2014-06-16 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "29",
+     "Actual Start": null,
+     "Actual Duration": "10d 7h",
+     "Actual Cost": "675"
+    },
+    {
+     "ID": "20",
+     "Actual Start": "2014-06-16 08:00",
+     "Actual Duration": "1d",
+     "Actual Cost": "600"
+    },
+    {
+     "ID": "21",
+     "Actual Start": "2014-06-16 08:00",
+     "Actual Duration": "1h",
+     "Actual Cost": "75"
+    },
+    {
+     "ID": "22",
+     "Actual Start": "2014-06-30 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    }
+   ]
+  }
+ },
+ "C2015-19": {
+  "file": "C2015-19 Receipt Numbering System.xlsx",
+  "schedule": [
+   {
+    "ID": "0",
+    "Name": "Receipt Numbering System",
+    "WBS": "1",
+    "Predecessors": null,
+    "Duration": "181d 7h",
+    "Resource Demand": null
+   },
+   {
+    "ID": "25",
+    "Name": "supporting tasks",
+    "WBS": "1.1",
+    "Predecessors": null,
+    "Duration": "65d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "1",
+    "Name": "project management",
+    "WBS": "1.1.1",
+    "Predecessors": null,
+    "Duration": "6d 7h",
+    "Resource Demand": "Employee I"
+   },
+   {
+    "ID": "2",
+    "Name": "validation and support",
+    "WBS": "1.1.2",
+    "Predecessors": "1FS",
+    "Duration": "1d 7h",
+    "Resource Demand": "Employee A"
+   },
+   {
+    "ID": "3",
+    "Name": "validation and support",
+    "WBS": "1.1.3",
+    "Predecessors": "1FS",
+    "Duration": "1d",
+    "Resource Demand": "Employee K"
+   },
+   {
+    "ID": "4",
+    "Name": "validation and support",
+    "WBS": "1.1.4",
+    "Predecessors": "1FS",
+    "Duration": "6d",
+    "Resource Demand": "Employee D"
+   },
+   {
+    "ID": "5",
+    "Name": "validation and support",
+    "WBS": "1.1.5",
+    "Predecessors": "1FS",
+    "Duration": "2d 4h",
+    "Resource Demand": "Employee L"
+   },
+   {
+    "ID": "26",
+    "Name": "analysis",
+    "WBS": "1.2",
+    "Predecessors": null,
+    "Duration": "83d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "6",
+    "Name": "analysis - conceptual design",
+    "WBS": "1.2.1",
+    "Predecessors": null,
+    "Duration": "1d 1h",
+    "Resource Demand": "Employee A"
+   },
+   {
+    "ID": "7",
+    "Name": "analysis - conceptual design",
+    "WBS": "1.2.2",
+    "Predecessors": null,
+    "Duration": "1h",
+    "Resource Demand": "Employee B"
+   },
+   {
+    "ID": "8",
+    "Name": "analysis validated",
+    "WBS": "1.2.3",
+    "Predecessors": "6FS;7FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "27",
+    "Name": "design",
+    "WBS": "1.3",
+    "Predecessors": null,
+    "Duration": "57d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "9",
+    "Name": "design - MF",
+    "WBS": "1.3.1",
+    "Predecessors": "5FS;7FS",
+    "Duration": "2h",
+    "Resource Demand": "Employee D"
+   },
+   {
+    "ID": "10",
+    "Name": "design - MF",
+    "WBS": "1.3.2",
+    "Predecessors": "5FS;7FS",
+    "Duration": "1d 6h",
+    "Resource Demand": "Employee E"
+   },
+   {
+    "ID": "11",
+    "Name": "design - MF",
+    "WBS": "1.3.3",
+    "Predecessors": "5FS;7FS",
+    "Duration": "14d 2h",
+    "Resource Demand": "Employee F"
+   },
+   {
+    "ID": "12",
+    "Name": "design - DWH",
+    "WBS": "1.3.4",
+    "Predecessors": null,
+    "Duration": "1h",
+    "Resource Demand": "Employee C"
+   },
+   {
+    "ID": "13",
+    "Name": "design validated",
+    "WBS": "1.3.5",
+    "Predecessors": "9FS;10FS;11FS;12FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "28",
+    "Name": "development",
+    "WBS": "1.4",
+    "Predecessors": null,
+    "Duration": "74d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "14",
+    "Name": "development - coding MF",
+    "WBS": "1.4.1",
+    "Predecessors": null,
+    "Duration": "19d",
+    "Resource Demand": "Employee G"
+   },
+   {
+    "ID": "15",
+    "Name": "development - coding MF",
+    "WBS": "1.4.2",
+    "Predecessors": null,
+    "Duration": "7d 5h",
+    "Resource Demand": "Employee H"
+   },
+   {
+    "ID": "16",
+    "Name": "development - coding MF",
+    "WBS": "1.4.3",
+    "Predecessors": null,
+    "Duration": "5h",
+    "Resource Demand": "Employee E"
+   },
+   {
+    "ID": "17",
+    "Name": "development - coding MF",
+    "WBS": "1.4.4",
+    "Predecessors": null,
+    "Duration": "7h",
+    "Resource Demand": "Employee F"
+   },
+   {
+    "ID": "20",
+    "Name": "development completed",
+    "WBS": "1.4.5",
+    "Predecessors": "14FS;15FS;16FS;17FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "33",
+    "Name": "development bugfixing",
+    "WBS": "1.5",
+    "Predecessors": null,
+    "Duration": "2d 3h",
+    "Resource Demand": null
+   },
+   {
+    "ID": "32",
+    "Name": "development - bugfixing",
+    "WBS": "1.5.1",
+    "Predecessors": "20FS",
+    "Duration": "2d 3h",
+    "Resource Demand": "Employee G"
+   },
+   {
+    "ID": "31",
+    "Name": "development - bugfixing",
+    "WBS": "1.5.2",
+    "Predecessors": "20FS",
+    "Duration": "1d 3h",
+    "Resource Demand": "Employee D"
+   },
+   {
+    "ID": "29",
+    "Name": "implementation",
+    "WBS": "1.6",
+    "Predecessors": null,
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "24",
+    "Name": "go live",
+    "WBS": "1.6.1",
+    "Predecessors": "5FS;8FS;13FS;20FS;32FS;31FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "30",
+    "Name": "post implementation",
+    "WBS": "1.7",
+    "Predecessors": null,
+    "Duration": "1d 7h",
+    "Resource Demand": null
+   },
+   {
+    "ID": "21",
+    "Name": "post implementation - post go live support",
+    "WBS": "1.7.1",
+    "Predecessors": "24FS",
+    "Duration": "1d",
+    "Resource Demand": "Employee A"
+   },
+   {
+    "ID": "22",
+    "Name": "post implementation - post go live support",
+    "WBS": "1.7.2",
+    "Predecessors": "24FS",
+    "Duration": "1d",
+    "Resource Demand": "Employee G"
+   },
+   {
+    "ID": "23",
+    "Name": "post implementation - post go live support",
+    "WBS": "1.7.3",
+    "Predecessors": "24FS",
+    "Duration": "1d 7h",
+    "Resource Demand": "Employee D"
+   }
+  ],
+  "last period": {
+   "TP4": [
+    {
+     "ID": "0",
+     "Actual Start": null,
+     "Actual Duration": "181d 7h",
+     "Actual Cost": "37530"
+    },
+    {
+     "ID": "25",
+     "Actual Start": null,
+     "Actual Duration": "181d",
+     "Actual Cost": "6480"
+    },
+    {
+     "ID": "1",
+     "Actual Start": "2013-09-02 08:00",
+     "Actual Duration": "4d",
+     "Actual Cost": "2880"
+    },
+    {
+     "ID": "2",
+     "Actual Start": null,
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "3",
+     "Actual Start": null,
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "4",
+     "Actual Start": "2013-11-18 08:00",
+     "Actual Duration": "4d 6h",
+     "Actual Cost": "2850"
+    },
+    {
+     "ID": "5",
+     "Actual Start": "2014-01-20 08:00",
+     "Actual Duration": "1d 2h",
+     "Actual Cost": "750"
+    },
+    {
+     "ID": "26",
+     "Actual Start": null,
+     "Actual Duration": "101d 7h",
+     "Actual Cost": "750"
+    },
+    {
+     "ID": "6",
+     "Actual Start": "2013-09-06 08:00",
+     "Actual Duration": "1d 1h",
+     "Actual Cost": "675"
+    },
+    {
+     "ID": "7",
+     "Actual Start": "2013-12-16 08:00",
+     "Actual Duration": "1h",
+     "Actual Cost": "75"
+    },
+    {
+     "ID": "8",
+     "Actual Start": "2014-01-27 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "27",
+     "Actual Start": null,
+     "Actual Duration": "55d 7h",
+     "Actual Cost": "10200"
+    },
+    {
+     "ID": "9",
+     "Actual Start": "2013-12-30 08:00",
+     "Actual Duration": "2h",
+     "Actual Cost": "150"
+    },
+    {
+     "ID": "10",
+     "Actual Start": "2013-12-02 08:00",
+     "Actual Duration": "1d 6h",
+     "Actual Cost": "1050"
+    },
+    {
+     "ID": "11",
+     "Actual Start": "2014-01-06 08:00",
+     "Actual Duration": "14d 7h",
+     "Actual Cost": "8925"
+    },
+    {
+     "ID": "12",
+     "Actual Start": "2013-12-09 08:00",
+     "Actual Duration": "1h",
+     "Actual Cost": "75"
+    },
+    {
+     "ID": "13",
+     "Actual Start": "2014-02-17 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "28",
+     "Actual Start": null,
+     "Actual Duration": "56d 7h",
+     "Actual Cost": "17475"
+    },
+    {
+     "ID": "14",
+     "Actual Start": "2014-01-06 08:00",
+     "Actual Duration": "20d",
+     "Actual Cost": "12000"
+    },
+    {
+     "ID": "15",
+     "Actual Start": "2014-01-13 08:00",
+     "Actual Duration": "7d 5h",
+     "Actual Cost": "4575"
+    },
+    {
+     "ID": "16",
+     "Actual Start": "2013-11-18 08:00",
+     "Actual Duration": "5h",
+     "Actual Cost": "375"
+    },
+    {
+     "ID": "17",
+     "Actual Start": "2014-02-03 08:00",
+     "Actual Duration": "7h",
+     "Actual Cost": "525"
+    },
+    {
+     "ID": "20",
+     "Actual Start": "2014-02-04 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "33",
+     "Actual Start": null,
+     "Actual Duration": "6d 2h",
+     "Actual Cost": "825"
+    },
+    {
+     "ID": "32",
+     "Actual Start": "2014-03-24 08:00",
+     "Actual Duration": "1h",
+     "Actual Cost": "75"
+    },
+    {
+     "ID": "31",
+     "Actual Start": "2014-03-31 08:00",
+     "Actual Duration": "1d 2h",
+     "Actual Cost": "750"
+    },
+    {
+     "ID": "29",
+     "Actual Start": null,
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "24",
+     "Actual Start": "2014-05-09 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "30",
+     "Actual Start": null,
+     "Actual Duration": "1d 7h",
+     "Actual Cost": "1800"
+    },
+    {
+     "ID": "21",
+     "Actual Start": "2014-05-12 08:00",
+     "Actual Duration": "1d",
+     "Actual Cost": "600"
+    },
+    {
+     "ID": "22",
+     "Actual Start": "2014-05-12 08:00",
+     "Actual Duration": "1h",
+     "Actual Cost": "75"
+    },
+    {
+     "ID": "23",
+     "Actual Start": "2014-05-12 08:00",
+     "Actual Duration": "1d 7h",
+     "Actual Cost": "1125"
+    }
+   ]
+  }
+ },
+ "C2015-20": {
+  "file": "C2015-20 Policy Numbering System.xlsx",
+  "schedule": [
+   {
+    "ID": "0",
+    "Name": "Policy Numbering System",
+    "WBS": "1",
+    "Predecessors": null,
+    "Duration": "171d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "12",
+    "Name": "supporting tasks",
+    "WBS": "1.1",
+    "Predecessors": null,
+    "Duration": "1d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "1",
+    "Name": "project management",
+    "WBS": "1.1.1",
+    "Predecessors": null,
+    "Duration": "1d",
+    "Resource Demand": "Employee A"
+   },
+   {
+    "ID": "13",
+    "Name": "analysis",
+    "WBS": "1.2",
+    "Predecessors": null,
+    "Duration": "43d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "2",
+    "Name": "analysis - business analysis",
+    "WBS": "1.2.1",
+    "Predecessors": null,
+    "Duration": "1d 6h",
+    "Resource Demand": "Employee B"
+   },
+   {
+    "ID": "4",
+    "Name": "analysis validated",
+    "WBS": "1.2.2",
+    "Predecessors": "2FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "14",
+    "Name": "design",
+    "WBS": "1.3",
+    "Predecessors": null,
+    "Duration": "61d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "3",
+    "Name": "design - technical design",
+    "WBS": "1.3.1",
+    "Predecessors": null,
+    "Duration": "5d 1h",
+    "Resource Demand": "Employee C"
+   },
+   {
+    "ID": "5",
+    "Name": "design validated",
+    "WBS": "1.3.2",
+    "Predecessors": "3FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "15",
+    "Name": "development",
+    "WBS": "1.4",
+    "Predecessors": null,
+    "Duration": "130d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "6",
+    "Name": "development - coding",
+    "WBS": "1.4.1",
+    "Predecessors": null,
+    "Duration": "6d 2h",
+    "Resource Demand": "Employee D"
+   },
+   {
+    "ID": "7",
+    "Name": "development - coding",
+    "WBS": "1.4.2",
+    "Predecessors": null,
+    "Duration": "4d 7h",
+    "Resource Demand": "Employee E"
+   },
+   {
+    "ID": "8",
+    "Name": "development - coding",
+    "WBS": "1.4.3",
+    "Predecessors": null,
+    "Duration": "1d 7h",
+    "Resource Demand": "Employee F"
+   },
+   {
+    "ID": "9",
+    "Name": "development completed",
+    "WBS": "1.4.4",
+    "Predecessors": "6FS;7FS;8FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "16",
+    "Name": "implementation",
+    "WBS": "1.5",
+    "Predecessors": null,
+    "Duration": "6d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "10",
+    "Name": "code freeze",
+    "WBS": "1.5.1",
+    "Predecessors": null,
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "11",
+    "Name": "go live",
+    "WBS": "1.5.2",
+    "Predecessors": "1FS;4FS;5FS;9FS;10FS",
+    "Duration": "0",
+    "Resource Demand": null
+   }
+  ],
+  "last period": {
+   "TP4": [
+    {
+     "ID": "0",
+     "Actual Start": null,
+     "Actual Duration": "161d",
+     "Actual Cost": "11100"
+    },
+    {
+     "ID": "12",
+     "Actual Start": null,
+     "Actual Duration": "1d 2h",
+     "Actual Cost": "900"
+    },
+    {
+     "ID": "1",
+     "Actual Start": "2013-09-16 08:00",
+     "Actual Duration": "1d 2h",
+     "Actual Cost": "900"
+    },
+    {
+     "ID": "13",
+     "Actual Start": null,
+     "Actual Duration": "42d 7h",
+     "Actual Cost": "75"
+    },
+    {
+     "ID": "2",
+     "Actual Start": "2013-09-16 08:00",
+     "Actual Duration": "1h",
+     "Actual Cost": "75"
+    },
+    {
+     "ID": "4",
+     "Actual Start": "2013-11-13 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "14",
+     "Actual Start": null,
+     "Actual Duration": "61d 7h",
+     "Actual Cost": "2325"
+    },
+    {
+     "ID": "3",
+     "Actual Start": "2013-09-09 08:00",
+     "Actual Duration": "3d 7h",
+     "Actual Cost": "2325"
+    },
+    {
+     "ID": "5",
+     "Actual Start": "2013-12-03 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "15",
+     "Actual Start": null,
+     "Actual Duration": "161d",
+     "Actual Cost": "7800"
+    },
+    {
+     "ID": "6",
+     "Actual Start": "2013-09-09 08:00",
+     "Actual Duration": "6d 2h",
+     "Actual Cost": "3750"
+    },
+    {
+     "ID": "7",
+     "Actual Start": "2013-09-09 08:00",
+     "Actual Duration": "4d 7h",
+     "Actual Cost": "2925"
+    },
+    {
+     "ID": "8",
+     "Actual Start": "2013-09-09 08:00",
+     "Actual Duration": "1d 7h",
+     "Actual Cost": "1125"
+    },
+    {
+     "ID": "9",
+     "Actual Start": null,
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "16",
+     "Actual Start": null,
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "10",
+     "Actual Start": null,
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "11",
+     "Actual Start": null,
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    }
+   ]
+  }
+ },
+ "C2015-21": {
+  "file": "C2015-21 Investment Product (1).xlsx",
+  "schedule": [
+   {
+    "ID": "0",
+    "Name": "Investment Product (1)",
+    "WBS": "1",
+    "Predecessors": null,
+    "Duration": "37d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "24",
+    "Name": "supporting tasks",
+    "WBS": "1.1",
+    "Predecessors": null,
+    "Duration": "10d 2h",
+    "Resource Demand": null
+   },
+   {
+    "ID": "1",
+    "Name": "project management",
+    "WBS": "1.1.1",
+    "Predecessors": null,
+    "Duration": "1d",
+    "Resource Demand": "Employee A"
+   },
+   {
+    "ID": "2",
+    "Name": "validation and support",
+    "WBS": "1.1.2",
+    "Predecessors": "1FS",
+    "Duration": "2h",
+    "Resource Demand": "Employee B"
+   },
+   {
+    "ID": "3",
+    "Name": "validation and support",
+    "WBS": "1.1.3",
+    "Predecessors": "1FS",
+    "Duration": "1h",
+    "Resource Demand": "Employee C"
+   },
+   {
+    "ID": "4",
+    "Name": "validation and support",
+    "WBS": "1.1.4",
+    "Predecessors": "1FS",
+    "Duration": "1h",
+    "Resource Demand": "Employee D"
+   },
+   {
+    "ID": "25",
+    "Name": "analysis",
+    "WBS": "1.2",
+    "Predecessors": null,
+    "Duration": "1d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "5",
+    "Name": "analysis - business analysis",
+    "WBS": "1.2.1",
+    "Predecessors": null,
+    "Duration": "4h",
+    "Resource Demand": "Employee C"
+   },
+   {
+    "ID": "6",
+    "Name": "analysis validated",
+    "WBS": "1.2.2",
+    "Predecessors": "5FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "26",
+    "Name": "design",
+    "WBS": "1.3",
+    "Predecessors": null,
+    "Duration": "5d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "7",
+    "Name": "design - integration (mapping)",
+    "WBS": "1.3.1",
+    "Predecessors": null,
+    "Duration": "4h",
+    "Resource Demand": "Employee E"
+   },
+   {
+    "ID": "8",
+    "Name": "design - user interface design",
+    "WBS": "1.3.2",
+    "Predecessors": null,
+    "Duration": "1d",
+    "Resource Demand": "Employee D"
+   },
+   {
+    "ID": "9",
+    "Name": "design validated",
+    "WBS": "1.3.3",
+    "Predecessors": "7FS;8FS;6FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "27",
+    "Name": "development",
+    "WBS": "1.4",
+    "Predecessors": null,
+    "Duration": "1d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "10",
+    "Name": "development - coding",
+    "WBS": "1.4.1",
+    "Predecessors": "9FS",
+    "Duration": "1d",
+    "Resource Demand": "Employee F"
+   },
+   {
+    "ID": "12",
+    "Name": "development - technical assembly",
+    "WBS": "1.4.2",
+    "Predecessors": "9FS",
+    "Duration": "4h",
+    "Resource Demand": "Employee D"
+   },
+   {
+    "ID": "28",
+    "Name": "test ICT",
+    "WBS": "1.5",
+    "Predecessors": null,
+    "Duration": "11d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "13",
+    "Name": "test ICT - test coordination",
+    "WBS": "1.5.1",
+    "Predecessors": "16FS",
+    "Duration": "4h",
+    "Resource Demand": "Employee B"
+   },
+   {
+    "ID": "16",
+    "Name": "test ICT - test preparation",
+    "WBS": "1.5.2",
+    "Predecessors": null,
+    "Duration": "4h",
+    "Resource Demand": "Employee H"
+   },
+   {
+    "ID": "19",
+    "Name": "test ICT - test execution",
+    "WBS": "1.5.3",
+    "Predecessors": "16FS",
+    "Duration": "4h",
+    "Resource Demand": "Employee H"
+   },
+   {
+    "ID": "20",
+    "Name": "ICT test completed",
+    "WBS": "1.5.4",
+    "Predecessors": "19FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "29",
+    "Name": "implementation",
+    "WBS": "1.6",
+    "Predecessors": null,
+    "Duration": "21d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "21",
+    "Name": "full handover",
+    "WBS": "1.6.1",
+    "Predecessors": null,
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "22",
+    "Name": "go live",
+    "WBS": "1.6.2",
+    "Predecessors": "20FS;21FS;9FS;6FS",
+    "Duration": "0",
+    "Resource Demand": null
+   }
+  ],
+  "last period": {
+   "TP2": [
+    {
+     "ID": "0",
+     "Actual Start": null,
+     "Actual Duration": "36d 7h",
+     "Actual Cost": "3240"
+    },
+    {
+     "ID": "24",
+     "Actual Start": null,
+     "Actual Duration": "15d 2h",
+     "Actual Cost": "840"
+    },
+    {
+     "ID": "1",
+     "Actual Start": "2014-03-17 08:00",
+     "Actual Duration": "6h",
+     "Actual Cost": "540"
+    },
+    {
+     "ID": "2",
+     "Actual Start": "2014-04-07 08:00",
+     "Actual Duration": "2h",
+     "Actual Cost": "150"
+    },
+    {
+     "ID": "3",
+     "Actual Start": "2014-03-24 08:00",
+     "Actual Duration": "1h",
+     "Actual Cost": "75"
+    },
+    {
+     "ID": "4",
+     "Actual Start": "2014-03-31 08:00",
+     "Actual Duration": "1h",
+     "Actual Cost": "75"
+    },
+    {
+     "ID": "25",
+     "Actual Start": null,
+     "Actual Duration": "7h",
+     "Actual Cost": "300"
+    },
+    {
+     "ID": "5",
+     "Actual Start": "2014-03-17 08:00",
+     "Actual Duration": "4h",
+     "Actual Cost": "300"
+    },
+    {
+     "ID": "6",
+     "Actual Start": "2014-03-17 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "26",
+     "Actual Start": null,
+     "Actual Duration": "6d 7h",
+     "Actual Cost": "750"
+    },
+    {
+     "ID": "7",
+     "Actual Start": "2014-03-25 08:00",
+     "Actual Duration": "1h",
+     "Actual Cost": "75"
+    },
+    {
+     "ID": "8",
+     "Actual Start": "2014-03-17 08:00",
+     "Actual Duration": "1d 1h",
+     "Actual Cost": "675"
+    },
+    {
+     "ID": "9",
+     "Actual Start": "2014-03-25 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "27",
+     "Actual Start": null,
+     "Actual Duration": "5d 1h",
+     "Actual Cost": "300"
+    },
+    {
+     "ID": "10",
+     "Actual Start": "2014-03-17 08:00",
+     "Actual Duration": "3h",
+     "Actual Cost": "225"
+    },
+    {
+     "ID": "12",
+     "Actual Start": "2014-03-24 08:00",
+     "Actual Duration": "1h",
+     "Actual Cost": "75"
+    },
+    {
+     "ID": "28",
+     "Actual Start": null,
+     "Actual Duration": "15d 7h",
+     "Actual Cost": "1050"
+    },
+    {
+     "ID": "13",
+     "Actual Start": "2014-03-17 08:00",
+     "Actual Duration": "2h",
+     "Actual Cost": "150"
+    },
+    {
+     "ID": "16",
+     "Actual Start": "2014-03-24 08:00",
+     "Actual Duration": "4h",
+     "Actual Cost": "300"
+    },
+    {
+     "ID": "19",
+     "Actual Start": "2014-03-24 08:00",
+     "Actual Duration": "1d",
+     "Actual Cost": "600"
+    },
+    {
+     "ID": "20",
+     "Actual Start": "2014-04-07 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "29",
+     "Actual Start": null,
+     "Actual Duration": "21d",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "21",
+     "Actual Start": "2014-04-07 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "22",
+     "Actual Start": "2014-05-06 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    }
+   ]
+  }
+ },
+ "C2015-22": {
+  "file": "C2015-22 Risk Profile Questionnaire.xlsx",
+  "schedule": [
+   {
+    "ID": "0",
+    "Name": "Risk Profile Questionnaire",
+    "WBS": "1",
+    "Predecessors": null,
+    "Duration": "151d 2h",
+    "Resource Demand": null
+   },
+   {
+    "ID": "32",
+    "Name": "supporting tasks",
+    "WBS": "1.1",
+    "Predecessors": null,
+    "Duration": "47d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "1",
+    "Name": "project management",
+    "WBS": "1.1.1",
+    "Predecessors": null,
+    "Duration": "6d 4h",
+    "Resource Demand": "Employee A"
+   },
+   {
+    "ID": "2",
+    "Name": "project management",
+    "WBS": "1.1.2",
+    "Predecessors": null,
+    "Duration": "2d",
+    "Resource Demand": "Employee B"
+   },
+   {
+    "ID": "3",
+    "Name": "validation and support",
+    "WBS": "1.1.3",
+    "Predecessors": "1FS;2FS",
+    "Duration": "1h",
+    "Resource Demand": "Employee C"
+   },
+   {
+    "ID": "4",
+    "Name": "validation and support",
+    "WBS": "1.1.4",
+    "Predecessors": "1FS;2FS",
+    "Duration": "4d",
+    "Resource Demand": "Employee D"
+   },
+   {
+    "ID": "33",
+    "Name": "analysis",
+    "WBS": "1.2",
+    "Predecessors": null,
+    "Duration": "12d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "5",
+    "Name": "analysis - conceptual design",
+    "WBS": "1.2.1",
+    "Predecessors": null,
+    "Duration": "7h",
+    "Resource Demand": "Employee C"
+   },
+   {
+    "ID": "6",
+    "Name": "analysis validated",
+    "WBS": "1.2.2",
+    "Predecessors": "5FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "34",
+    "Name": "design",
+    "WBS": "1.3",
+    "Predecessors": null,
+    "Duration": "4d 4h",
+    "Resource Demand": null
+   },
+   {
+    "ID": "7",
+    "Name": "design - ISP design",
+    "WBS": "1.3.1",
+    "Predecessors": null,
+    "Duration": "4d 4h",
+    "Resource Demand": "Employee D"
+   },
+   {
+    "ID": "8",
+    "Name": "design validated",
+    "WBS": "1.3.2",
+    "Predecessors": "7FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "35",
+    "Name": "development",
+    "WBS": "1.4",
+    "Predecessors": null,
+    "Duration": "12d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "9",
+    "Name": "development - build ISP",
+    "WBS": "1.4.1",
+    "Predecessors": null,
+    "Duration": "1d",
+    "Resource Demand": "Employee E"
+   },
+   {
+    "ID": "10",
+    "Name": "development - build ISP",
+    "WBS": "1.4.2",
+    "Predecessors": null,
+    "Duration": "1d 7h",
+    "Resource Demand": "Employee F"
+   },
+   {
+    "ID": "11",
+    "Name": "development - technical assembly test",
+    "WBS": "1.4.3",
+    "Predecessors": null,
+    "Duration": "2d 2h",
+    "Resource Demand": "Employee D"
+   },
+   {
+    "ID": "12",
+    "Name": "development - bugfixing",
+    "WBS": "1.4.4",
+    "Predecessors": null,
+    "Duration": "4h",
+    "Resource Demand": "Employee F"
+   },
+   {
+    "ID": "13",
+    "Name": "development completed",
+    "WBS": "1.4.5",
+    "Predecessors": "9FS;10FS;11FS;12FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "36",
+    "Name": "test ict",
+    "WBS": "1.5",
+    "Predecessors": null,
+    "Duration": "25d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "14",
+    "Name": "test ict - regression testing",
+    "WBS": "1.5.1",
+    "Predecessors": "16FS;17FS",
+    "Duration": "2d",
+    "Resource Demand": "Employee G"
+   },
+   {
+    "ID": "15",
+    "Name": "test ict - test coordination",
+    "WBS": "1.5.2",
+    "Predecessors": null,
+    "Duration": "1d 2h",
+    "Resource Demand": "Employee H"
+   },
+   {
+    "ID": "16",
+    "Name": "test ict - test execution",
+    "WBS": "1.5.3",
+    "Predecessors": "15FS;18FS;19FS",
+    "Duration": "1d",
+    "Resource Demand": "Employee G"
+   },
+   {
+    "ID": "17",
+    "Name": "test ict - test execution",
+    "WBS": "1.5.4",
+    "Predecessors": "15FS;18FS;19FS",
+    "Duration": "1d",
+    "Resource Demand": "Employee I"
+   },
+   {
+    "ID": "18",
+    "Name": "test ict - test preparation",
+    "WBS": "1.5.5",
+    "Predecessors": null,
+    "Duration": "1d 5h",
+    "Resource Demand": "Employee G"
+   },
+   {
+    "ID": "19",
+    "Name": "test ict - test preparation",
+    "WBS": "1.5.6",
+    "Predecessors": null,
+    "Duration": "3d 4h",
+    "Resource Demand": "Employee I"
+   },
+   {
+    "ID": "20",
+    "Name": "ict test completed",
+    "WBS": "1.5.7",
+    "Predecessors": "14FS;15FS;16FS;17FS;18FS;19FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "37",
+    "Name": "uat",
+    "WBS": "1.6",
+    "Predecessors": null,
+    "Duration": "21d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "21",
+    "Name": "uat - test execution support",
+    "WBS": "1.6.1",
+    "Predecessors": null,
+    "Duration": "1d 2h",
+    "Resource Demand": "Employee H"
+   },
+   {
+    "ID": "22",
+    "Name": "uat - test execution support",
+    "WBS": "1.6.2",
+    "Predecessors": null,
+    "Duration": "7d 4h",
+    "Resource Demand": "Employee G"
+   },
+   {
+    "ID": "23",
+    "Name": "uat - test execution support",
+    "WBS": "1.6.3",
+    "Predecessors": null,
+    "Duration": "2d",
+    "Resource Demand": "Employee I"
+   },
+   {
+    "ID": "24",
+    "Name": "full handover",
+    "WBS": "1.6.4",
+    "Predecessors": null,
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "25",
+    "Name": "release handover",
+    "WBS": "1.6.5",
+    "Predecessors": null,
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "26",
+    "Name": "uat completed",
+    "WBS": "1.6.6",
+    "Predecessors": "21FS;22FS;23FS;24FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "38",
+    "Name": "implementation",
+    "WBS": "1.7",
+    "Predecessors": null,
+    "Duration": "9d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "27",
+    "Name": "code freeze",
+    "WBS": "1.7.1",
+    "Predecessors": null,
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "28",
+    "Name": "go live",
+    "WBS": "1.7.2",
+    "Predecessors": "6FS;13FS;8FS;20FS;25FS;26FS;27FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "39",
+    "Name": "post implementation",
+    "WBS": "1.8",
+    "Predecessors": null,
+    "Duration": "1d 2h",
+    "Resource Demand": null
+   },
+   {
+    "ID": "29",
+    "Name": "post implementation - post go live support",
+    "WBS": "1.8.1",
+    "Predecessors": "28FS",
+    "Duration": "1d 2h",
+    "Resource Demand": "Employee H"
+   },
+   {
+    "ID": "30",
+    "Name": "post implementation - post go live support",
+    "WBS": "1.8.2",
+    "Predecessors": "28FS",
+    "Duration": "1d 2h",
+    "Resource Demand": "Employee G"
+   },
+   {
+    "ID": "31",
+    "Name": "post implementation - post go live support",
+    "WBS": "1.8.3",
+    "Predecessors": "28FS",
+    "Duration": "1d 2h",
+    "Resource Demand": "Employee I"
+   }
+  ],
+  "last period": {
+   "TP4": [
+    {
+     "ID": "0",
+     "Actual Start": null,
+     "Actual Duration": "151d 2h",
+     "Actual Cost": "17400"
+    },
+    {
+     "ID": "32",
+     "Actual Start": null,
+     "Actual Duration": "110d 1h",
+     "Actual Cost": "5025"
+    },
+    {
+     "ID": "1",
+     "Actual Start": "2014-02-24 08:00",
+     "Actual Duration": "1d 7h",
+     "Actual Cost": "1350"
+    },
+    {
+     "ID": "2",
+     "Actual Start": "2013-10-14 08:00",
+     "Actual Duration": "2d",
+     "Actual Cost": "1200"
+    },
+    {
+     "ID": "3",
+     "Actual Start": "2014-03-17 08:00",
+     "Actual Duration": "1h",
+     "Actual Cost": "75"
+    },
+    {
+     "ID": "4",
+     "Actual Start": "2014-03-03 08:00",
+     "Actual Duration": "4d",
+     "Actual Cost": "2400"
+    },
+    {
+     "ID": "33",
+     "Actual Start": null,
+     "Actual Duration": "15d 7h",
+     "Actual Cost": "525"
+    },
+    {
+     "ID": "5",
+     "Actual Start": "2014-02-03 08:00",
+     "Actual Duration": "7h",
+     "Actual Cost": "525"
+    },
+    {
+     "ID": "6",
+     "Actual Start": "2014-02-24 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "34",
+     "Actual Start": null,
+     "Actual Duration": "8d 3h",
+     "Actual Cost": "2700"
+    },
+    {
+     "ID": "7",
+     "Actual Start": "2014-01-27 08:00",
+     "Actual Duration": "4d 4h",
+     "Actual Cost": "2700"
+    },
+    {
+     "ID": "8",
+     "Actual Start": "2014-02-06 11:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "35",
+     "Actual Start": null,
+     "Actual Duration": "26d 1h",
+     "Actual Cost": "975"
+    },
+    {
+     "ID": "9",
+     "Actual Start": "2014-03-17 08:00",
+     "Actual Duration": "1d 1h",
+     "Actual Cost": "675"
+    },
+    {
+     "ID": "10",
+     "Actual Start": "2014-03-03 08:00",
+     "Actual Duration": "2h",
+     "Actual Cost": "150"
+    },
+    {
+     "ID": "11",
+     "Actual Start": "2014-04-08 08:00",
+     "Actual Duration": "1h",
+     "Actual Cost": "75"
+    },
+    {
+     "ID": "12",
+     "Actual Start": "2014-04-08 08:00",
+     "Actual Duration": "1h",
+     "Actual Cost": "75"
+    },
+    {
+     "ID": "13",
+     "Actual Start": "2014-03-25 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "36",
+     "Actual Start": null,
+     "Actual Duration": "31d 1h",
+     "Actual Cost": "5700"
+    },
+    {
+     "ID": "14",
+     "Actual Start": "2014-04-08 08:00",
+     "Actual Duration": "1h",
+     "Actual Cost": "75"
+    },
+    {
+     "ID": "15",
+     "Actual Start": "2014-02-24 08:00",
+     "Actual Duration": "1d 4h",
+     "Actual Cost": "900"
+    },
+    {
+     "ID": "16",
+     "Actual Start": "2014-03-24 08:00",
+     "Actual Duration": "1d 4h",
+     "Actual Cost": "900"
+    },
+    {
+     "ID": "17",
+     "Actual Start": "2014-03-10 08:00",
+     "Actual Duration": "1d",
+     "Actual Cost": "600"
+    },
+    {
+     "ID": "18",
+     "Actual Start": "2014-02-24 08:00",
+     "Actual Duration": "1d 7h",
+     "Actual Cost": "1125"
+    },
+    {
+     "ID": "19",
+     "Actual Start": "2014-03-03 08:00",
+     "Actual Duration": "3d 4h",
+     "Actual Cost": "2100"
+    },
+    {
+     "ID": "20",
+     "Actual Start": "2014-03-28 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "37",
+     "Actual Start": null,
+     "Actual Duration": "26d 7h",
+     "Actual Cost": "225"
+    },
+    {
+     "ID": "21",
+     "Actual Start": "2014-03-14 08:00",
+     "Actual Duration": "1h",
+     "Actual Cost": "75"
+    },
+    {
+     "ID": "22",
+     "Actual Start": "2014-04-09 08:00",
+     "Actual Duration": "1h",
+     "Actual Cost": "75"
+    },
+    {
+     "ID": "23",
+     "Actual Start": "2014-04-08 08:00",
+     "Actual Duration": "1h",
+     "Actual Cost": "75"
+    },
+    {
+     "ID": "24",
+     "Actual Start": "2014-03-24 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "25",
+     "Actual Start": "2014-03-21 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "26",
+     "Actual Start": "2014-04-21 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "38",
+     "Actual Start": null,
+     "Actual Duration": "9d",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "27",
+     "Actual Start": "2014-04-28 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "28",
+     "Actual Start": "2014-05-09 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "39",
+     "Actual Start": null,
+     "Actual Duration": "1d 2h",
+     "Actual Cost": "2250"
+    },
+    {
+     "ID": "29",
+     "Actual Start": "2014-05-12 08:00",
+     "Actual Duration": "1d 2h",
+     "Actual Cost": "750"
+    },
+    {
+     "ID": "30",
+     "Actual Start": "2014-05-12 08:00",
+     "Actual Duration": "1d 2h",
+     "Actual Cost": "750"
+    },
+    {
+     "ID": "31",
+     "Actual Start": "2014-05-12 08:00",
+     "Actual Duration": "1d 2h",
+     "Actual Cost": "750"
+    }
+   ]
+  }
+ },
+ "C2015-23": {
+  "file": "C2015-23 Investment Product (2).xlsx",
+  "schedule": [
+   {
+    "ID": "0",
+    "Name": "Investment Product (2)",
+    "WBS": "1",
+    "Predecessors": null,
+    "Duration": "121d 4h",
+    "Resource Demand": null
+   },
+   {
+    "ID": "48",
+    "Name": "supporting tasks",
+    "WBS": "1.1",
+    "Predecessors": null,
+    "Duration": "16d 2h",
+    "Resource Demand": null
+   },
+   {
+    "ID": "1",
+    "Name": "project management",
+    "WBS": "1.1.1",
+    "Predecessors": null,
+    "Duration": "6d",
+    "Resource Demand": "Employee A"
+   },
+   {
+    "ID": "2",
+    "Name": "validation and support",
+    "WBS": "1.1.2",
+    "Predecessors": "1FS",
+    "Duration": "1d",
+    "Resource Demand": "Employee B"
+   },
+   {
+    "ID": "3",
+    "Name": "validation and support",
+    "WBS": "1.1.3",
+    "Predecessors": "1FS",
+    "Duration": "1d 2h",
+    "Resource Demand": "Employee C"
+   },
+   {
+    "ID": "4",
+    "Name": "validation and support",
+    "WBS": "1.1.4",
+    "Predecessors": "1FS",
+    "Duration": "4h",
+    "Resource Demand": "Employee E"
+   },
+   {
+    "ID": "5",
+    "Name": "validation and support",
+    "WBS": "1.1.5",
+    "Predecessors": "1FS",
+    "Duration": "1d 1h",
+    "Resource Demand": "Employee F"
+   },
+   {
+    "ID": "32",
+    "Name": "validation and support",
+    "WBS": "1.1.6",
+    "Predecessors": "1FS",
+    "Duration": "6h",
+    "Resource Demand": "Employee D"
+   },
+   {
+    "ID": "49",
+    "Name": "design",
+    "WBS": "1.2",
+    "Predecessors": null,
+    "Duration": "10d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "6",
+    "Name": "design - OMS",
+    "WBS": "1.2.1",
+    "Predecessors": "1FS",
+    "Duration": "1d 7h",
+    "Resource Demand": "Employee G"
+   },
+   {
+    "ID": "7",
+    "Name": "design validated",
+    "WBS": "1.2.2",
+    "Predecessors": "6FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "50",
+    "Name": "begunstigingsclausules bank",
+    "WBS": "1.3",
+    "Predecessors": null,
+    "Duration": "85d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "8",
+    "Name": "analyse",
+    "WBS": "1.3.1",
+    "Predecessors": null,
+    "Duration": "1d",
+    "Resource Demand": "Employee E"
+   },
+   {
+    "ID": "9",
+    "Name": "design front",
+    "WBS": "1.3.2",
+    "Predecessors": "8FS",
+    "Duration": "4d 7h",
+    "Resource Demand": "Employee F"
+   },
+   {
+    "ID": "10",
+    "Name": "design mapping",
+    "WBS": "1.3.3",
+    "Predecessors": "8FS",
+    "Duration": "3d 6h",
+    "Resource Demand": "Employee C"
+   },
+   {
+    "ID": "25",
+    "Name": "design extra velden",
+    "WBS": "1.3.4",
+    "Predecessors": "9FS;10FS",
+    "Duration": "5h",
+    "Resource Demand": "Employee C"
+   },
+   {
+    "ID": "26",
+    "Name": "uitbreiding extra velden",
+    "WBS": "1.3.5",
+    "Predecessors": "9FS;10FS",
+    "Duration": "4h",
+    "Resource Demand": "Employee H"
+   },
+   {
+    "ID": "27",
+    "Name": "uitbreiding service extra velden",
+    "WBS": "1.3.6",
+    "Predecessors": "25FS;34FS",
+    "Duration": "2h",
+    "Resource Demand": "Employee I"
+   },
+   {
+    "ID": "34",
+    "Name": "uitbreiding extra velden",
+    "WBS": "1.3.7",
+    "Predecessors": "9FS;10FS",
+    "Duration": "2d 4h",
+    "Resource Demand": "Employee K"
+   },
+   {
+    "ID": "28",
+    "Name": "uitbreiding rapportering completed",
+    "WBS": "1.3.8",
+    "Predecessors": "27FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "51",
+    "Name": "elektronische handtekening",
+    "WBS": "1.4",
+    "Predecessors": null,
+    "Duration": "48d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "11",
+    "Name": "build OMS",
+    "WBS": "1.4.1",
+    "Predecessors": null,
+    "Duration": "1d 6h",
+    "Resource Demand": "Employee G"
+   },
+   {
+    "ID": "12",
+    "Name": "build progress",
+    "WBS": "1.4.2",
+    "Predecessors": null,
+    "Duration": "2d",
+    "Resource Demand": "Employee H"
+   },
+   {
+    "ID": "13",
+    "Name": "ICT test",
+    "WBS": "1.4.3",
+    "Predecessors": "17FS",
+    "Duration": "2d 2h",
+    "Resource Demand": "Employee I"
+   },
+   {
+    "ID": "14",
+    "Name": "iPad: fixing blocking issues",
+    "WBS": "1.4.4",
+    "Predecessors": "11FS;12FS",
+    "Duration": "5d",
+    "Resource Demand": "Employee D"
+   },
+   {
+    "ID": "15",
+    "Name": "iPad: test iPad",
+    "WBS": "1.4.5",
+    "Predecessors": "11FS;12FS",
+    "Duration": "1d",
+    "Resource Demand": "Employee J"
+   },
+   {
+    "ID": "17",
+    "Name": "iPad: test ISP",
+    "WBS": "1.4.6",
+    "Predecessors": "14FS;15FS",
+    "Duration": "5d",
+    "Resource Demand": "Employee I"
+   },
+   {
+    "ID": "18",
+    "Name": "Pod iPad completed",
+    "WBS": "1.4.7",
+    "Predecessors": "13FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "52",
+    "Name": "development",
+    "WBS": "1.5",
+    "Predecessors": null,
+    "Duration": "10d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "19",
+    "Name": "build personal page",
+    "WBS": "1.5.1",
+    "Predecessors": null,
+    "Duration": "1d 3h",
+    "Resource Demand": "Employee B"
+   },
+   {
+    "ID": "20",
+    "Name": "build OMS",
+    "WBS": "1.5.2",
+    "Predecessors": null,
+    "Duration": "1d 7h",
+    "Resource Demand": "Employee G"
+   },
+   {
+    "ID": "21",
+    "Name": "development - bugfixing",
+    "WBS": "1.5.3",
+    "Predecessors": null,
+    "Duration": "7d 3h",
+    "Resource Demand": "Employee B"
+   },
+   {
+    "ID": "22",
+    "Name": "development - bugfixing",
+    "WBS": "1.5.4",
+    "Predecessors": null,
+    "Duration": "2d 5h",
+    "Resource Demand": "Employee C"
+   },
+   {
+    "ID": "33",
+    "Name": "development - bugfixing",
+    "WBS": "1.5.5",
+    "Predecessors": null,
+    "Duration": "2h",
+    "Resource Demand": "Employee E"
+   },
+   {
+    "ID": "24",
+    "Name": "development completed",
+    "WBS": "1.5.6",
+    "Predecessors": "19FS;20FS;21FS;22FS;33FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "53",
+    "Name": "test ict",
+    "WBS": "1.6",
+    "Predecessors": null,
+    "Duration": "105d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "29",
+    "Name": "test ict - test coordination",
+    "WBS": "1.6.1",
+    "Predecessors": "36FS",
+    "Duration": "2d 5h",
+    "Resource Demand": "Employee M"
+   },
+   {
+    "ID": "30",
+    "Name": "test ict - test execution",
+    "WBS": "1.6.2",
+    "Predecessors": "31FS",
+    "Duration": "5d 3h",
+    "Resource Demand": "Employee N"
+   },
+   {
+    "ID": "35",
+    "Name": "test ict - test execution",
+    "WBS": "1.6.3",
+    "Predecessors": "31FS",
+    "Duration": "1d 7h",
+    "Resource Demand": "Employee O"
+   },
+   {
+    "ID": "31",
+    "Name": "test ict - test preparation",
+    "WBS": "1.6.4",
+    "Predecessors": "29FS",
+    "Duration": "3d 1h",
+    "Resource Demand": "Employee N"
+   },
+   {
+    "ID": "36",
+    "Name": "test ict - test support",
+    "WBS": "1.6.5",
+    "Predecessors": "37FS;38FS",
+    "Duration": "2d 1h",
+    "Resource Demand": "Employee F"
+   },
+   {
+    "ID": "37",
+    "Name": "test ict - test uitvoering",
+    "WBS": "1.6.6",
+    "Predecessors": null,
+    "Duration": "3d",
+    "Resource Demand": "Employee O"
+   },
+   {
+    "ID": "38",
+    "Name": "test ict - test uitvoering",
+    "WBS": "1.6.7",
+    "Predecessors": null,
+    "Duration": "7h",
+    "Resource Demand": "Employee P"
+   },
+   {
+    "ID": "39",
+    "Name": "test ict completed",
+    "WBS": "1.6.8",
+    "Predecessors": "30FS;35FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "54",
+    "Name": "implementation",
+    "WBS": "1.7",
+    "Predecessors": null,
+    "Duration": "24d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "40",
+    "Name": "full handover",
+    "WBS": "1.7.1",
+    "Predecessors": null,
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "41",
+    "Name": "go live",
+    "WBS": "1.7.2",
+    "Predecessors": "7FS;28FS;18FS;24FS;39FS;40FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "55",
+    "Name": "post implementation",
+    "WBS": "1.8",
+    "Predecessors": null,
+    "Duration": "1d 4h",
+    "Resource Demand": null
+   },
+   {
+    "ID": "47",
+    "Name": "post implementation - post go live support",
+    "WBS": "1.8.1",
+    "Predecessors": "41FS",
+    "Duration": "1d 4h",
+    "Resource Demand": "Employee G"
+   }
+  ],
+  "last period": {
+   "TP4": [
+    {
+     "ID": "0",
+     "Actual Start": null,
+     "Actual Duration": "119d 7h",
+     "Actual Cost": "32805"
+    },
+    {
+     "ID": "48",
+     "Actual Start": null,
+     "Actual Duration": "35d 4h",
+     "Actual Cost": "8130"
+    },
+    {
+     "ID": "1",
+     "Actual Start": "2014-02-24 08:00",
+     "Actual Duration": "7d 6h",
+     "Actual Cost": "5580"
+    },
+    {
+     "ID": "2",
+     "Actual Start": "2014-03-17 08:00",
+     "Actual Duration": "1h",
+     "Actual Cost": "75"
+    },
+    {
+     "ID": "3",
+     "Actual Start": "2014-03-17 08:00",
+     "Actual Duration": "1h",
+     "Actual Cost": "75"
+    },
+    {
+     "ID": "4",
+     "Actual Start": "2014-03-17 08:00",
+     "Actual Duration": "1d 4h",
+     "Actual Cost": "900"
+    },
+    {
+     "ID": "5",
+     "Actual Start": "2014-03-24 08:00",
+     "Actual Duration": "2d",
+     "Actual Cost": "1200"
+    },
+    {
+     "ID": "32",
+     "Actual Start": "2014-04-14 08:00",
+     "Actual Duration": "4h",
+     "Actual Cost": "300"
+    },
+    {
+     "ID": "49",
+     "Actual Start": null,
+     "Actual Duration": "9d 7h",
+     "Actual Cost": "525"
+    },
+    {
+     "ID": "6",
+     "Actual Start": "2014-03-10 08:00",
+     "Actual Duration": "7h",
+     "Actual Cost": "525"
+    },
+    {
+     "ID": "7",
+     "Actual Start": "2014-03-21 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "50",
+     "Actual Start": null,
+     "Actual Duration": "24d 7h",
+     "Actual Cost": "4500"
+    },
+    {
+     "ID": "8",
+     "Actual Start": "2014-02-17 08:00",
+     "Actual Duration": "1d 2h",
+     "Actual Cost": "750"
+    },
+    {
+     "ID": "9",
+     "Actual Start": "2014-02-17 08:00",
+     "Actual Duration": "4d 3h",
+     "Actual Cost": "2625"
+    },
+    {
+     "ID": "10",
+     "Actual Start": "2014-02-18 08:00",
+     "Actual Duration": "1h",
+     "Actual Cost": "75"
+    },
+    {
+     "ID": "25",
+     "Actual Start": "2014-03-10 08:00",
+     "Actual Duration": "1h",
+     "Actual Cost": "75"
+    },
+    {
+     "ID": "26",
+     "Actual Start": "2014-03-03 08:00",
+     "Actual Duration": "1h",
+     "Actual Cost": "75"
+    },
+    {
+     "ID": "27",
+     "Actual Start": "2014-03-17 08:00",
+     "Actual Duration": "1h",
+     "Actual Cost": "75"
+    },
+    {
+     "ID": "34",
+     "Actual Start": "2014-03-17 08:00",
+     "Actual Duration": "1d 3h",
+     "Actual Cost": "825"
+    },
+    {
+     "ID": "28",
+     "Actual Start": "2014-03-21 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "51",
+     "Actual Start": null,
+     "Actual Duration": "47d 7h",
+     "Actual Cost": "7650"
+    },
+    {
+     "ID": "11",
+     "Actual Start": "2014-02-24 08:00",
+     "Actual Duration": "3h",
+     "Actual Cost": "225"
+    },
+    {
+     "ID": "12",
+     "Actual Start": "2014-02-24 08:00",
+     "Actual Duration": "2d 2h",
+     "Actual Cost": "1350"
+    },
+    {
+     "ID": "13",
+     "Actual Start": "2014-04-07 08:00",
+     "Actual Duration": "1h",
+     "Actual Cost": "75"
+    },
+    {
+     "ID": "14",
+     "Actual Start": "2014-03-03 08:00",
+     "Actual Duration": "6d 1h",
+     "Actual Cost": "3675"
+    },
+    {
+     "ID": "15",
+     "Actual Start": "2014-03-10 08:00",
+     "Actual Duration": "1h",
+     "Actual Cost": "75"
+    },
+    {
+     "ID": "17",
+     "Actual Start": "2014-03-17 08:00",
+     "Actual Duration": "3d 6h",
+     "Actual Cost": "2250"
+    },
+    {
+     "ID": "18",
+     "Actual Start": "2014-04-30 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "52",
+     "Actual Start": null,
+     "Actual Duration": "25d 7h",
+     "Actual Cost": "750"
+    },
+    {
+     "ID": "19",
+     "Actual Start": "2014-03-17 08:00",
+     "Actual Duration": "3h",
+     "Actual Cost": "225"
+    },
+    {
+     "ID": "20",
+     "Actual Start": "2014-03-31 08:00",
+     "Actual Duration": "3h",
+     "Actual Cost": "225"
+    },
+    {
+     "ID": "21",
+     "Actual Start": "2014-03-17 08:00",
+     "Actual Duration": "1h",
+     "Actual Cost": "75"
+    },
+    {
+     "ID": "22",
+     "Actual Start": "2014-03-17 08:00",
+     "Actual Duration": "1h",
+     "Actual Cost": "75"
+    },
+    {
+     "ID": "33",
+     "Actual Start": "2014-04-21 08:00",
+     "Actual Duration": "2h",
+     "Actual Cost": "150"
+    },
+    {
+     "ID": "24",
+     "Actual Start": "2014-04-21 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "53",
+     "Actual Start": null,
+     "Actual Duration": "104d 7h",
+     "Actual Cost": "10350"
+    },
+    {
+     "ID": "29",
+     "Actual Start": "2014-02-24 08:00",
+     "Actual Duration": "1d 7h",
+     "Actual Cost": "1125"
+    },
+    {
+     "ID": "30",
+     "Actual Start": "2014-03-24 08:00",
+     "Actual Duration": "5d 1h",
+     "Actual Cost": "3075"
+    },
+    {
+     "ID": "35",
+     "Actual Start": "2014-03-31 08:00",
+     "Actual Duration": "1d 7h",
+     "Actual Cost": "1125"
+    },
+    {
+     "ID": "31",
+     "Actual Start": "2014-03-10 08:00",
+     "Actual Duration": "4d 3h",
+     "Actual Cost": "2625"
+    },
+    {
+     "ID": "36",
+     "Actual Start": "2014-02-21 08:00",
+     "Actual Duration": "1h",
+     "Actual Cost": "75"
+    },
+    {
+     "ID": "37",
+     "Actual Start": "2014-01-27 08:00",
+     "Actual Duration": "3d",
+     "Actual Cost": "1800"
+    },
+    {
+     "ID": "38",
+     "Actual Start": "2013-11-25 08:00",
+     "Actual Duration": "7h",
+     "Actual Cost": "525"
+    },
+    {
+     "ID": "39",
+     "Actual Start": "2014-04-18 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "54",
+     "Actual Start": null,
+     "Actual Duration": "24d",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "40",
+     "Actual Start": "2014-04-07 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "41",
+     "Actual Start": "2014-05-09 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "55",
+     "Actual Start": null,
+     "Actual Duration": "1d 4h",
+     "Actual Cost": "900"
+    },
+    {
+     "ID": "47",
+     "Actual Start": "2014-03-10 08:00",
+     "Actual Duration": "1d 4h",
+     "Actual Cost": "900"
+    }
+   ]
+  }
+ },
+ "C2015-24": {
+  "file": "C2015-24 CRM System.xlsx",
+  "schedule": [
+   {
+    "ID": "0",
+    "Name": "CRM System",
+    "WBS": "1",
+    "Predecessors": null,
+    "Duration": "233d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "28",
+    "Name": "supporting tasks",
+    "WBS": "1.1",
+    "Predecessors": null,
+    "Duration": "24d 5h",
+    "Resource Demand": null
+   },
+   {
+    "ID": "1",
+    "Name": "project management",
+    "WBS": "1.1.1",
+    "Predecessors": null,
+    "Duration": "24d 5h",
+    "Resource Demand": "Employee I"
+   },
+   {
+    "ID": "29",
+    "Name": "requirements",
+    "WBS": "1.2",
+    "Predecessors": null,
+    "Duration": "1d 1h",
+    "Resource Demand": null
+   },
+   {
+    "ID": "27",
+    "Name": "requirements",
+    "WBS": "1.2.1",
+    "Predecessors": null,
+    "Duration": "1d 1h",
+    "Resource Demand": "Employee J"
+   },
+   {
+    "ID": "30",
+    "Name": "analysis",
+    "WBS": "1.3",
+    "Predecessors": null,
+    "Duration": "177d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "2",
+    "Name": "analysis - solution concept",
+    "WBS": "1.3.1",
+    "Predecessors": null,
+    "Duration": "1d 4h",
+    "Resource Demand": "Employee B"
+   },
+   {
+    "ID": "3",
+    "Name": "analysis - solution concept",
+    "WBS": "1.3.2",
+    "Predecessors": null,
+    "Duration": "1d",
+    "Resource Demand": "Employee C"
+   },
+   {
+    "ID": "4",
+    "Name": "analysis - conceptual design",
+    "WBS": "1.3.3",
+    "Predecessors": "2FS;3FS",
+    "Duration": "4d 4h",
+    "Resource Demand": "Employee A"
+   },
+   {
+    "ID": "11",
+    "Name": "analysis validated",
+    "WBS": "1.3.4",
+    "Predecessors": "2FS;3FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "31",
+    "Name": "design",
+    "WBS": "1.4",
+    "Predecessors": null,
+    "Duration": "45d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "5",
+    "Name": "design - data design",
+    "WBS": "1.4.1",
+    "Predecessors": null,
+    "Duration": "3d 7h",
+    "Resource Demand": "Employee G"
+   },
+   {
+    "ID": "6",
+    "Name": "design - data design",
+    "WBS": "1.4.2",
+    "Predecessors": null,
+    "Duration": "9d 6h",
+    "Resource Demand": "Employee A"
+   },
+   {
+    "ID": "7",
+    "Name": "design - distributiekanaal",
+    "WBS": "1.4.3",
+    "Predecessors": null,
+    "Duration": "6h",
+    "Resource Demand": "Employee E"
+   },
+   {
+    "ID": "8",
+    "Name": "design - distributiekanaal",
+    "WBS": "1.4.4",
+    "Predecessors": null,
+    "Duration": "4h",
+    "Resource Demand": "Employee H"
+   },
+   {
+    "ID": "9",
+    "Name": "design completed",
+    "WBS": "1.4.5",
+    "Predecessors": "5FS;6FS;7FS;8FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "32",
+    "Name": "build",
+    "WBS": "1.5",
+    "Predecessors": null,
+    "Duration": "36d 7h",
+    "Resource Demand": null
+   },
+   {
+    "ID": "10",
+    "Name": "build - distributiekanaal",
+    "WBS": "1.5.1",
+    "Predecessors": null,
+    "Duration": "1d 6h",
+    "Resource Demand": "Employee E"
+   },
+   {
+    "ID": "12",
+    "Name": "build - stored procedures A",
+    "WBS": "1.5.2",
+    "Predecessors": "10FS",
+    "Duration": "5d 3h",
+    "Resource Demand": "Employee F"
+   },
+   {
+    "ID": "13",
+    "Name": "build - stored procedures B",
+    "WBS": "1.5.3",
+    "Predecessors": "10FS",
+    "Duration": "1d 2h",
+    "Resource Demand": "Employee F"
+   },
+   {
+    "ID": "14",
+    "Name": "build - technical assembly test",
+    "WBS": "1.5.4",
+    "Predecessors": "12FS;10FS;13FS",
+    "Duration": "1d 7h",
+    "Resource Demand": "Employee F"
+   },
+   {
+    "ID": "33",
+    "Name": "development",
+    "WBS": "1.6",
+    "Predecessors": null,
+    "Duration": "10d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "15",
+    "Name": "development - bugfixing",
+    "WBS": "1.6.1",
+    "Predecessors": null,
+    "Duration": "4h",
+    "Resource Demand": "Employee E"
+   },
+   {
+    "ID": "16",
+    "Name": "development - bugfixing",
+    "WBS": "1.6.2",
+    "Predecessors": null,
+    "Duration": "3d 6h",
+    "Resource Demand": "Employee F"
+   },
+   {
+    "ID": "17",
+    "Name": "development completed",
+    "WBS": "1.6.3",
+    "Predecessors": "15FS;16FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "34",
+    "Name": "UAT",
+    "WBS": "1.7",
+    "Predecessors": null,
+    "Duration": "135d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "18",
+    "Name": "test ict - distributiekanaal - prep",
+    "WBS": "1.7.1",
+    "Predecessors": null,
+    "Duration": "1d",
+    "Resource Demand": "Employee K"
+   },
+   {
+    "ID": "37",
+    "Name": "test ict - distributiekanaal - exec",
+    "WBS": "1.7.2",
+    "Predecessors": null,
+    "Duration": "2d 2h",
+    "Resource Demand": "Employee K"
+   },
+   {
+    "ID": "19",
+    "Name": "ict test completed",
+    "WBS": "1.7.3",
+    "Predecessors": "18FS;37FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "20",
+    "Name": "uat - test execution support",
+    "WBS": "1.7.4",
+    "Predecessors": null,
+    "Duration": "5h",
+    "Resource Demand": "Employee K"
+   },
+   {
+    "ID": "38",
+    "Name": "uat - test execution support",
+    "WBS": "1.7.5",
+    "Predecessors": null,
+    "Duration": "5h",
+    "Resource Demand": "Employee L"
+   },
+   {
+    "ID": "21",
+    "Name": "full handover ict > uat",
+    "WBS": "1.7.6",
+    "Predecessors": null,
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "22",
+    "Name": "uat completed",
+    "WBS": "1.7.7",
+    "Predecessors": null,
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "23",
+    "Name": "code freeze",
+    "WBS": "1.7.8",
+    "Predecessors": null,
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "35",
+    "Name": "implementation",
+    "WBS": "1.8",
+    "Predecessors": null,
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "24",
+    "Name": "go live",
+    "WBS": "1.8.1",
+    "Predecessors": "1FS;11FS;9FS;17FS;19FS;21FS;22FS;23FS",
+    "Duration": "0",
+    "Resource Demand": null
+   },
+   {
+    "ID": "36",
+    "Name": "post implementation",
+    "WBS": "1.9",
+    "Predecessors": null,
+    "Duration": "1d",
+    "Resource Demand": null
+   },
+   {
+    "ID": "25",
+    "Name": "post implementation - post go live support",
+    "WBS": "1.9.1",
+    "Predecessors": null,
+    "Duration": "1d",
+    "Resource Demand": "Employee A"
+   },
+   {
+    "ID": "26",
+    "Name": "post implementation - post go live support",
+    "WBS": "1.9.2",
+    "Predecessors": null,
+    "Duration": "1d",
+    "Resource Demand": "Employee F"
+   }
+  ],
+  "last period": {
+   "TP6": [
+    {
+     "ID": "0",
+     "Actual Start": null,
+     "Actual Duration": "233d",
+     "Actual Cost": "36870"
+    },
+    {
+     "ID": "28",
+     "Actual Start": null,
+     "Actual Duration": "14d 1h",
+     "Actual Cost": "10170"
+    },
+    {
+     "ID": "1",
+     "Actual Start": "2013-06-20 08:00",
+     "Actual Duration": "14d 1h",
+     "Actual Cost": "10170"
+    },
+    {
+     "ID": "29",
+     "Actual Start": null,
+     "Actual Duration": "1d 1h",
+     "Actual Cost": "675"
+    },
+    {
+     "ID": "27",
+     "Actual Start": "2013-09-23 08:00",
+     "Actual Duration": "1d 1h",
+     "Actual Cost": "675"
+    },
+    {
+     "ID": "30",
+     "Actual Start": null,
+     "Actual Duration": "187d 7h",
+     "Actual Cost": "7725"
+    },
+    {
+     "ID": "2",
+     "Actual Start": "2013-06-20 08:00",
+     "Actual Duration": "1d 4h",
+     "Actual Cost": "900"
+    },
+    {
+     "ID": "3",
+     "Actual Start": "2013-11-04 08:00",
+     "Actual Duration": "1d",
+     "Actual Cost": "600"
+    },
+    {
+     "ID": "4",
+     "Actual Start": "2013-09-23 08:00",
+     "Actual Duration": "10d 3h",
+     "Actual Cost": "6225"
+    },
+    {
+     "ID": "11",
+     "Actual Start": "2014-03-10 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "31",
+     "Actual Start": null,
+     "Actual Duration": "56d 7h",
+     "Actual Cost": "6900"
+    },
+    {
+     "ID": "5",
+     "Actual Start": "2014-01-06 08:00",
+     "Actual Duration": "4d 2h",
+     "Actual Cost": "2550"
+    },
+    {
+     "ID": "6",
+     "Actual Start": "2014-01-27 08:00",
+     "Actual Duration": "6d",
+     "Actual Cost": "3600"
+    },
+    {
+     "ID": "7",
+     "Actual Start": "2014-01-06 08:00",
+     "Actual Duration": "6h",
+     "Actual Cost": "450"
+    },
+    {
+     "ID": "8",
+     "Actual Start": "2014-01-06 08:00",
+     "Actual Duration": "4h",
+     "Actual Cost": "300"
+    },
+    {
+     "ID": "9",
+     "Actual Start": "2014-03-25 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "32",
+     "Actual Start": null,
+     "Actual Duration": "37d 6h",
+     "Actual Cost": "5250"
+    },
+    {
+     "ID": "10",
+     "Actual Start": "2014-01-20 08:00",
+     "Actual Duration": "1d 6h",
+     "Actual Cost": "1050"
+    },
+    {
+     "ID": "12",
+     "Actual Start": "2014-01-27 08:00",
+     "Actual Duration": "3d 7h",
+     "Actual Cost": "2325"
+    },
+    {
+     "ID": "13",
+     "Actual Start": "2014-02-03 08:00",
+     "Actual Duration": "1d 2h",
+     "Actual Cost": "750"
+    },
+    {
+     "ID": "14",
+     "Actual Start": "2014-03-10 16:00",
+     "Actual Duration": "1d 7h",
+     "Actual Cost": "1125"
+    },
+    {
+     "ID": "33",
+     "Actual Start": null,
+     "Actual Duration": "26d 7h",
+     "Actual Cost": "2850"
+    },
+    {
+     "ID": "15",
+     "Actual Start": "2014-03-31 08:00",
+     "Actual Duration": "1d 2h",
+     "Actual Cost": "750"
+    },
+    {
+     "ID": "16",
+     "Actual Start": "2014-02-24 08:00",
+     "Actual Duration": "3d 4h",
+     "Actual Cost": "2100"
+    },
+    {
+     "ID": "17",
+     "Actual Start": "2014-04-01 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "34",
+     "Actual Start": null,
+     "Actual Duration": "134d 7h",
+     "Actual Cost": "2100"
+    },
+    {
+     "ID": "18",
+     "Actual Start": "2014-03-25 08:00",
+     "Actual Duration": "1h",
+     "Actual Cost": "75"
+    },
+    {
+     "ID": "37",
+     "Actual Start": "2014-03-17 08:00",
+     "Actual Duration": "2d 2h",
+     "Actual Cost": "1350"
+    },
+    {
+     "ID": "19",
+     "Actual Start": "2014-03-25 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "20",
+     "Actual Start": "2014-03-31 08:00",
+     "Actual Duration": "4h",
+     "Actual Cost": "300"
+    },
+    {
+     "ID": "38",
+     "Actual Start": "2013-10-21 08:00",
+     "Actual Duration": "5h",
+     "Actual Cost": "375"
+    },
+    {
+     "ID": "21",
+     "Actual Start": "2014-03-25 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "22",
+     "Actual Start": "2014-04-18 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "23",
+     "Actual Start": "2014-04-25 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "35",
+     "Actual Start": null,
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "24",
+     "Actual Start": "2014-05-09 16:00",
+     "Actual Duration": "0",
+     "Actual Cost": "0"
+    },
+    {
+     "ID": "36",
+     "Actual Start": null,
+     "Actual Duration": "1d",
+     "Actual Cost": "1200"
+    },
+    {
+     "ID": "25",
+     "Actual Start": "2014-05-12 08:00",
+     "Actual Duration": "1d",
+     "Actual Cost": "600"
+    },
+    {
+     "ID": "26",
+     "Actual Start": "2014-05-12 08:00",
+     "Actual Duration": "1d",
+     "Actual Cost": "600"
+    }
+   ]
+  }
+ }
+}

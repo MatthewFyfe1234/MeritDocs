@@ -1,0 +1,43 @@
+The machine shop: the part's type within orders of similar quantity (quarters of each step's quantities)
+
+final-qc: 177 orders, 1 types; between types 0.0% of the variation, within quarters of quantity 0.0% (shuffles within quarters 0.0% on average, as high 1.000)
+  forecast in its quarter, nothing: 71% (0.21 over at r 0.8)
+  forecast in its quarter, type: 71% (0.21 over at r 0.8)
+  the type's forecast closer in 0, nothing's in 0 (p 1.000)
+
+flat-grinding: 57 orders, 9 types; between types 4.4% of the variation, within quarters of quantity 21.6% (shuffles within quarters 33.4% on average, as high 0.810)
+  forecast in its quarter, nothing: 64% (0.21 over at r 0.8)
+  forecast in its quarter, type: 77% (0.31 over at r 0.8)
+  the type's forecast closer in 18, nothing's in 28 (p 0.184)
+
+lapping: 129 orders, 10 types; between types 12.4% of the variation, within quarters of quantity 27.4% (shuffles within quarters 18.9% on average, as high 0.126)
+  forecast in its quarter, nothing: 52% (0.22 over at r 0.8)
+  forecast in its quarter, type: 46% (0.25 over at r 0.8)
+  the type's forecast closer in 55, nothing's in 59 (p 0.779)
+
+laser: 167 orders, 12 types; between types 6.5% of the variation, within quarters of quantity 19.5% (shuffles within quarters 15.5% on average, as high 0.186)
+  forecast in its quarter, nothing: 57% (0.22 over at r 0.8)
+  forecast in its quarter, type: 72% (0.24 over at r 0.8)
+  the type's forecast closer in 64, nothing's in 89 (p 0.052)
+
+machining: 184 orders, 13 types; between types 14.5% of the variation, within quarters of quantity 44.5% (shuffles within quarters 18.6% on average, as high 0.008)
+  forecast in its quarter, nothing: 43% (0.19 over at r 0.8)
+  forecast in its quarter, type: 44% (0.26 over at r 0.8)
+  the type's forecast closer in 80, nothing's in 80 (p 1.000)
+
+machining-qc: 187 orders, 12 types; between types 11.9% of the variation, within quarters of quantity 27.1% (shuffles within quarters 15.6% on average, as high 0.014)
+  forecast in its quarter, nothing: 53% (0.20 over at r 0.8)
+  forecast in its quarter, type: 57% (0.25 over at r 0.8)
+  the type's forecast closer in 77, nothing's in 92 (p 0.281)
+
+packing: 175 orders, 1 types; between types 0.0% of the variation, within quarters of quantity 0.0% (shuffles within quarters 0.0% on average, as high 1.000)
+  forecast in its quarter, nothing: 0% (0.29 over at r 0.8)
+  forecast in its quarter, type: 0% (0.29 over at r 0.8)
+  the type's forecast closer in 0, nothing's in 0 (p 1.000)
+
+round-grinding: 117 orders, 10 types; between types 18.4% of the variation, within quarters of quantity 30.4% (shuffles within quarters 17.6% on average, as high 0.023)
+  forecast in its quarter, nothing: 57% (0.22 over at r 0.8)
+  forecast in its quarter, type: 66% (0.23 over at r 0.8)
+  the type's forecast closer in 55, nothing's in 55 (p 1.000)
+
+Every step: forecast in its quarter, nothing 50%, the type 52%; the type closer in 349, nothing in 403 (p 0.053)

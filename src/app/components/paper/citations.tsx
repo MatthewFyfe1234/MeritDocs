@@ -128,25 +128,19 @@ export function BibEntry({ item }: { item: CslItem }) {
     );
   }
 
-  if (item.type === 'paper-conference') {
-    const vol = item.volume !== undefined ? `Vol. ${item.volume}` : '';
-    const pp = item.page ? `pp. ${item.page}` : '';
-    const loc = [vol, pp].filter(Boolean).join(', ');
-    return (
-      <>
-        {lead}{year}{withStop(title)} In <Ital>{item['container-title']}</Ital>{loc ? ` (${loc})` : ''}.{linkNode}
-      </>
-    );
-  }
-
-  if (item.type === 'chapter') {
+  // Proceedings papers and book chapters: In Eds., Container (Series Vol., pp. x–y). Publisher.
+  if (item.type === 'paper-conference' || item.type === 'chapter') {
     const eds = item.editor?.length
       ? `In ${joinNames(item.editor.map(e => (e.literal ?? `${initials(e.given)} ${e.family}`)))} (${item.editor.length > 1 ? 'Eds.' : 'Ed.'}), `
       : 'In ';
-    const pages = item.page ? ` (pp. ${item.page})` : '';
+    const series = item['collection-title']
+      ? `${item['collection-title']}${item.volume !== undefined ? ` ${item.volume}` : ''}`
+      : item.volume !== undefined ? `Vol. ${item.volume}` : '';
+    const pp = item.page ? `pp. ${item.page}` : '';
+    const loc = [series, pp].filter(Boolean).join(', ');
     return (
       <>
-        {lead}{year}{withStop(title)} {eds}<Ital>{item['container-title']}</Ital>{pages}.
+        {lead}{year}{withStop(title)} {eds}<Ital>{item['container-title']}</Ital>{loc ? ` (${loc})` : ''}.
         {item.publisher ? ` ${withStop(item.publisher)}` : ''}{linkNode}
       </>
     );

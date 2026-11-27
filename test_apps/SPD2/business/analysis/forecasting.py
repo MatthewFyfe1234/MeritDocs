@@ -3,12 +3,17 @@
    A distribution is a list of samples, so forecasts and their accumulation run as a Monte Carlo
    simulation, each sample one run of the project."""
 
+import math
 import random
+from datetime import datetime
 
 from business.structure.derivation import served
 from business.structure.process import OUTSIDE, evaluate
 
 SAMPLES = 10000                                  # samples drawn for each distribution
+LOG_FIT = False                                  # the fit on the logarithms, on trial (see log_fit)
+BASE_RATE_K = 20                                # a categorical metric's matching records, h, weighted h / (h + K)
+                                                 # against the step's records of every kind
 
 
 def descriptor_values(s, i, selections, mu):
@@ -32,38 +37,72 @@ def numbers(s, i, selections, mu):
 
 
 def recorded_value(trace, s, i, m, context=None):
-    """y_m(s, i): step s's records for metric m in project i combined, here summed, keeping only those
-       that match the context; None where there are none. context(record) says whether a record
-       matches c, and None is the empty context."""
+    """y_m(s, i): step s's records for metric m in project i combined, keeping only those that match the
+       context; None where there are none. context(record) says whether a record matches c, and None is
+       the empty context. A numerical metric's records are summed; a categorical one's give their most
+       common value, the first recorded among equals."""
     ys = [r.value for r in trace
           if r.project == i and r.step == s and r.metric == m and (context is None or context(r))]
-    return sum(ys) if ys else None
+    if not ys:
+        return None
+    if all(isinstance(y, (int, float)) for y in ys):
+        return sum(ys)
+    return max(dict.fromkeys(ys), key=ys.count)
 
 
 DEPENDS = ""                                     # the node id under which a metric depended on joins D
+_names = lambda x: tuple(x) if isinstance(x, (tuple, list)) else (x,)   # one metric depended on, or several
+
+# The contexts a dataset.json may name for a step, each read from a record's time, when its step became
+# ready: the weekday, say, an issue joined a weekly cycle's queue, or the month, for work with seasons
+CONTEXTS = {"weekday": lambda time: datetime.fromisoformat(time).strftime("%a"),
+            "hour": lambda time: datetime.fromisoformat(time).strftime("%H"),
+            "month": lambda time: datetime.fromisoformat(time).strftime("%b")}
+_contexts = {}
 
 
-def points(trace, s, m, i, selections, mu, context=None, depends=None):
+def in_context(name, value):
+    """c, as context(record): the records whose time reads value under the named context. The same
+       function for the same context, so a memo can keep the records matching it (see points); a new one
+       where the name has been given a different reading since (a placebo's second draw, say)."""
+    read = CONTEXTS[name]
+    if (name, value) not in _contexts or _contexts[(name, value)][0] is not read:
+        _contexts[(name, value)] = (read, lambda r: r.time is not None and read(r.time) == value)
+    return _contexts[(name, value)][1]
+
+
+def points(trace, s, m, i, selections, mu, context=None, depends=None, memo=None):
     """R: a point for each past project i' in I_c(s, m), those other than i with records of metric m at
        step s matching the context, each as (D(s, i'), the number of each node's instances, y_m(s, i')).
-       Where m depends on another metric, that metric's value at the step joins D, under (DEPENDS, its
-       name), and a project that has none is left out."""
-    past = {r.project for r in trace
-            if r.project != i and r.step == s and r.metric == m and (context is None or context(r))}
+       Where m depends on other metrics, a name or several, each one's value at the step joins D, under
+       (DEPENDS, its name), and a project lacking any is left out. memo, if given, keeps each past project's D and
+       numbers at the step, {(s, i'): (D, numbers)}, and the step's records by project, i's included but
+       not read, for the other metrics forecast for project i, and any other project, on the same trace
+       and selections."""
+    memo = {} if memo is None else memo
+    known = lambda p: memo[(s, p)] if (s, p) in memo else memo.setdefault(
+        (s, p), (descriptor_values(s, p, selections, mu), numbers(s, p, selections, mu)))
+    at = memo.get(("records", s, context))
+    if at is None:
+        at = {}                                          # the step's records by project, read once
+        for r in trace:
+            if r.step == s and (context is None or context(r)):
+                at.setdefault(r.project, []).append(r)
+        memo[("records", s, context)] = at
     result = []
-    for p in sorted(past):
-        D = descriptor_values(s, p, selections, mu)
+    for p in sorted(q for q, rs in at.items() if q != i and any(r.metric == m for r in rs)):
+        D, n = known(p)
         if depends is not None:
-            v = recorded_value(trace, s, p, depends, context)
-            if v is None:
+            vs = {d: recorded_value(at[p], s, p, d) for d in _names(depends)}
+            if None in vs.values():
                 continue
-            D = {**D, (DEPENDS, depends): [v]}
-        result.append((D, numbers(s, p, selections, mu), recorded_value(trace, s, p, m, context)))
+            D = {**D, **{(DEPENDS, d): [v] for d, v in vs.items()}}
+        result.append((D, n, recorded_value(at[p], s, p, m)))
     return result
 
 
 def distribution(s, m, i, trace, selections, mu, T, context=None, uses=None, combine=None,
-                 given=None, depends=None, at=None, samples=SAMPLES, seed=0):
+                 given=None, depends=None, at=None, samples=SAMPLES, seed=0, memo=None):
     """y_m(s) ~ F_m(theta(D), s, c): samples of metric m at step s in project i, from a fit over R read
        at D(s, i).
 
@@ -73,24 +112,30 @@ def distribution(s, m, i, trace, selections, mu, T, context=None, uses=None, com
                   this metric, {(node id, name): function}, sum where none is given
        given      a forecast taken in place of the trace where it has no points, a number or samples
        depends    the metric m depends on during execution, if any, such as the dose a fall in blood
-                  pressure follows: its value at the step joins the descriptors in the fit
-       at         the value of the metric depended on at which the forecast is read, a chosen dose; with
-                  none there is no forecast
+                  pressure follows: its value at the step joins the descriptors in the fit; a tuple of
+                  names where it depends on several, such as a dose and the level before it
+       at         the value of the metric depended on at which the forecast is read, a chosen dose, a
+                  tuple of values matching depends where several; with none there is no forecast
+       memo       the past projects' D and numbers, shared across the metrics forecast (see points)
 
        Categorical descriptors separate the points, keeping those that match the project's values, and
        numerical ones scale them, with the number of instances of each node, by least squares. An input
        that adds nothing to the others in the points is left out (see independent). The spread is the fit's
        residuals, resampled. With too few points for the fit, the matching points' values are
-       resampled as they are. With no points and no given forecast, there is no forecast, None. The
-       metric must be numerical (see NOTES)."""
+       resampled as they are. With no points and no given forecast, there is no forecast, None. A
+       categorical metric's samples are the matching points' values resampled, the categorical
+       descriptors separating them and nothing scaling them, mixed with the values of every point at the
+       step where few match (BASE_RATE_K); its share of each value is the forecast
+       (it cannot be read at a percentile or accumulated, see NOTES)."""
     kinds = {(x.id, d.name): d.kind for x in T.nodes.values() for d in x.descriptors}
     combine = combine or {}
     own = descriptor_values(s, i, selections, mu)
     if depends is not None:
         if at is None:
             return None
-        kinds[(DEPENDS, depends)] = "numerical"
-        own[(DEPENDS, depends)] = [at]
+        for d, v in zip(_names(depends), _names(at)):
+            kinds[(DEPENDS, d)] = "numerical"
+            own[(DEPENDS, d)] = [v]
     used = lambda k: uses is None or k in uses
 
     def describe(D, n):
@@ -102,16 +147,25 @@ def distribution(s, m, i, trace, selections, mu, T, context=None, uses=None, com
         return (group, tuple(numerical), tuple(counted)), inputs
 
     key, x = describe(own, numbers(s, i, selections, mu))
-    matching = [(px, y) for D, n, y in points(trace, s, m, i, selections, mu, context, depends)
-                for pkey, px in [describe(D, n)] if pkey == key]
+    found = points(trace, s, m, i, selections, mu, context, depends, memo)
+    matching = [(px, y) for D, n, y in found for pkey, px in [describe(D, n)] if pkey == key]
 
-    rng = random.Random(seed)
+    rng = random.Random(f"{seed}|{s}|{m}")               # each step and metric its own draws: one seed for all
+                                                         # would draw like-sized steps alike, their samples, summed
+                                                         # sample by sample, moving together
     if not matching:
         if given is None:
             return None
         return list(given) if isinstance(given, (list, tuple)) else [given] * samples
 
+    if any(isinstance(y, str) for _, y in matching):     # a categorical metric: the matching values as they are,
+        ys, every = [y for _, y in matching], [y for _, _, y in found]
+        w = len(ys) / (len(ys) + BASE_RATE_K)            # mixed with the step's base rate where few match
+        return [rng.choice(ys) if rng.random() < w else rng.choice(every) for _ in range(samples)]
     kept = independent([px for px, _ in matching])
+    if LOG_FIT and all(y > 0 for _, y in matching) and all(v > 0 for px, _ in matching for v in px) \
+            and all(v > 0 for v in x):
+        return log_fit(matching, x, kept, rng, samples)
     pick = lambda v: [1] + [v[k] for k in kept]
     b = least_squares([pick(px) for px, _ in matching], [y for _, y in matching])
     if b is None:
@@ -119,7 +173,23 @@ def distribution(s, m, i, trace, selections, mu, T, context=None, uses=None, com
         return [rng.choice(ys) for _ in range(samples)]
     fitted = lambda v: sum(bk * vk for bk, vk in zip(b, pick(v)))
     residuals = [y - fitted(px) for px, y in matching]
-    return [fitted(x) + rng.choice(residuals) for _ in range(samples)]
+    centre = fitted(x)
+    return [centre + rng.choice(residuals) for _ in range(samples)]
+
+
+def log_fit(matching, x, kept, rng, samples):
+    """The fit made on the logarithms (LOG_FIT, on trial): log y against the log of each input, so the metric scales
+       in proportion, its spread with its size, and no sample falls below zero; the matching values resampled where
+       the points cannot fix it."""
+    pick = lambda v: [1] + [math.log(v[k]) for k in kept]
+    b = least_squares([pick(px) for px, _ in matching], [math.log(y) for _, y in matching])
+    if b is None:
+        ys = [y for _, y in matching]
+        return [rng.choice(ys) for _ in range(samples)]
+    fitted = lambda v: sum(bk * vk for bk, vk in zip(b, pick(v)))
+    residuals = [math.log(y) - fitted(px) for px, y in matching]
+    centre = fitted(x)
+    return [math.exp(centre + rng.choice(residuals)) for _ in range(samples)]
 
 
 def independent(rows):

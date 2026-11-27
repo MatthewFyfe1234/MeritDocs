@@ -1,0 +1,15 @@
+{
+  "name": "San Francisco buildings (DBI)",
+  "description": "Building permits filed in San Francisco in 2017 and 2018 and inspected through to their final inspection, each a project: plan review, then the construction stages its inspections record (start, foundation, frame, close-in, final), done by the contractor named on the permit.",
+  "importer": "importers.import_sf_buildings",
+  "operators": {"days": "time"},
+  "contexts": {"review": "month", "foundation": "month", "frame": "month", "close": "month", "final": "month"},
+  "preparation": {"years": [2017, 2018], "folds": {"kind": "time", "months": 3}},
+  "credit": {
+    "source": "DataSF: Building Permits, Building Permits Contacts and Building Inspections, Department of Building Inspection",
+    "url": "https://data.sfgov.org",
+    "citation": "City and County of San Francisco, Department of Building Inspection. Building Permits (i98e-djp9), Building Permits Contacts (3pee-9qhc) and Building Inspections (vckc-dh2h), DataSF, downloaded November 2026.",
+    "verify": "DataSF open data; contacts name people and firms, kept out of the model; check the licence before publishing."
+  },
+  "records": {"dated": "start", "elapsed": "days", "hours per unit": 24}
+}

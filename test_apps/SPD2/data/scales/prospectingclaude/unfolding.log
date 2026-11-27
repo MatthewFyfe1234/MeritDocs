@@ -1,0 +1,13 @@
+  100 of 500 projects
+  200 of 500 projects
+  300 of 500 projects
+  400 of 500 projects
+scales duration: the amount still to come after k steps done, typical error (median |actual -
+forecast| / forecast at r 0.5) and share over the forecast at r 0.8 (nominal 0.20); n checkpoints.
+  after 1 done (n 468): model 54% (0.39) | adjusted 54% (0.39) | baseline 58% (0.42)
+  after 2 done (n 287): model 77% (0.49) | adjusted 81% (0.50) | baseline 85% (0.52)
+  after 3 done (n 129): model 56% (0.33) | adjusted 70% (0.36) | baseline 66% (0.36)
+  after 4 done (n 58): model 59% (0.33) | adjusted 71% (0.40) | baseline 75% (0.43)
+  after 5 done (n 27): model 46% (0.26) | adjusted 57% (0.30) | baseline 53% (0.50)
+  after 6 done (n 5): model 131% (0.40) | adjusted 155% (0.40) | baseline -
+  after 7 done (n 1): model 604% (0.00) | adjusted 795% (0.00) | baseline -

@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\workspace\SlideMaker\test_apps\SPD2\simulation\prospecting.py", line 320, in <module>
+    dataset_id, run = task(name)
+                      ~~~~^^^^^^
+  File "C:\workspace\SlideMaker\test_apps\SPD2\simulation\prospecting.py", line 310, in task
+    dataset_id, run = TASKS[name]
+                      ~~~~~^^^^^^
+KeyError: 'mimic-transfer-bypass,mimic-service'

@@ -17,9 +17,11 @@ export function Rev({ block, existing, minor, children }: { block?: boolean; exi
 
 /** Image, SVG or diagram with a caption. Kept together on one page when printed. Pass `table` to number it as
  *  "Table n" on its own counter, leaving figure numbers unchanged. */
-export function Figure({ caption, table, children }: { caption?: ReactNode; table?: boolean; children: ReactNode }) {
+export function Figure({ caption, table, breakable, children }: {
+  caption?: ReactNode; table?: boolean; breakable?: boolean; children: ReactNode;
+}) {
   return (
-    <figure className={`paper-figure${table ? ' paper-table' : ''}`}>
+    <figure className={`paper-figure${table ? ' paper-table' : ''}`} style={breakable ? { breakInside: 'auto' } : undefined}>
       {children}
       {caption && <figcaption>{caption}</figcaption>}
     </figure>

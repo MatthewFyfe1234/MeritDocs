@@ -1,0 +1,234 @@
+{
+  "jobs": [
+    {
+      "id": "VS",
+      "name": "Veterinary service"
+    }
+  ],
+  "steps": [
+    {
+      "id": "cull",
+      "name": "Cull",
+      "job": "VS"
+    },
+    {
+      "id": "dispose",
+      "name": "Dispose",
+      "job": "VS"
+    },
+    {
+      "id": "disinfect",
+      "name": "Disinfect",
+      "job": "VS"
+    },
+    {
+      "id": "zone",
+      "name": "Zone",
+      "job": "VS"
+    },
+    {
+      "id": "trace",
+      "name": "Trace",
+      "job": "VS"
+    },
+    {
+      "id": "quarantine",
+      "name": "Quarantine",
+      "job": "VS"
+    },
+    {
+      "id": "movement",
+      "name": "Control movement",
+      "job": "VS"
+    },
+    {
+      "id": "survey_in",
+      "name": "Survey the zone",
+      "job": "VS"
+    },
+    {
+      "id": "survey_out",
+      "name": "Survey outside the zone",
+      "job": "VS"
+    },
+    {
+      "id": "screen",
+      "name": "Screen",
+      "job": "VS"
+    },
+    {
+      "id": "wildlife",
+      "name": "Control wildlife",
+      "job": "VS"
+    },
+    {
+      "id": "vaccinate",
+      "name": "Vaccinate",
+      "job": "VS"
+    },
+    {
+      "id": "resolve",
+      "name": "Resolve",
+      "job": "VS"
+    }
+  ],
+  "arcs": [
+    {
+      "product": "Order to cull",
+      "src": null,
+      "tgt": "cull",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Order to zone",
+      "src": null,
+      "tgt": "zone",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Order to trace",
+      "src": null,
+      "tgt": "trace",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Order to quarantine",
+      "src": null,
+      "tgt": "quarantine",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Order to control movement",
+      "src": null,
+      "tgt": "movement",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Order to survey the zone",
+      "src": null,
+      "tgt": "survey_in",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Order to survey outside the zone",
+      "src": null,
+      "tgt": "survey_out",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Order to screen",
+      "src": null,
+      "tgt": "screen",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Order to control wildlife",
+      "src": null,
+      "tgt": "wildlife",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Order to vaccinate",
+      "src": null,
+      "tgt": "vaccinate",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Quarantine held",
+      "src": "quarantine",
+      "tgt": "movement",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Movements controlled",
+      "src": "movement",
+      "tgt": "zone",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Zone set",
+      "src": "zone",
+      "tgt": "screen",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Animals screened",
+      "src": "screen",
+      "tgt": "survey_in",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Zone surveyed",
+      "src": "survey_in",
+      "tgt": "survey_out",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Surroundings surveyed",
+      "src": "survey_out",
+      "tgt": "trace",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Contacts traced",
+      "src": "trace",
+      "tgt": "cull",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Carcasses",
+      "src": "cull",
+      "tgt": "dispose",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Premises cleared",
+      "src": "dispose",
+      "tgt": "disinfect",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Premises disinfected",
+      "src": "disinfect",
+      "tgt": "vaccinate",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Flocks vaccinated",
+      "src": "vaccinate",
+      "tgt": "wildlife",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Wildlife controlled",
+      "src": "wildlife",
+      "tgt": "resolve",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Outbreak report",
+      "src": null,
+      "tgt": "resolve",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Outbreak resolved",
+      "src": "resolve",
+      "tgt": null,
+      "basis": "reasoned"
+    }
+  ],
+  "metrics": [
+    {
+      "name": "days",
+      "kind": "numerical"
+    },
+    {
+      "name": "killed",
+      "kind": "numerical",
+      "steps": [
+        "resolve"
+      ]
+    }
+  ]
+}

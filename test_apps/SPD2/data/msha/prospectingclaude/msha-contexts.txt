@@ -1,0 +1,27 @@
+
+load: {'mid': 38975, 'high': 39155, 'low': 38514}
+
+evaluation-days-load: msha days, 500 projects tested
+  whole project: model 17%, baseline 15%, scored on 500 (forecast: model 500, baseline 500, both 500)
+  over at r 0.5 (nominal 0.50): model 0.48, baseline 0.53
+  over at r 0.8 (nominal 0.20): model 0.23, baseline 0.30
+  over at r 0.9 (nominal 0.10): model 0.15, baseline 0.22
+  step abate (n 366): model 196%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.25
+  step assess (n 366): model 19%, plain 19%, over at r 0.5 / 0.8 0.54 / 0.24
+  step finalise (n 366): model 20%, plain 20%, over at r 0.5 / 0.8 0.46 / 0.29
+  step inspect (n 500): model 43%, plain 50%, over at r 0.5 / 0.8 0.54 / 0.24
+
+evaluation-days-recent90: msha days, 500 projects tested
+  whole project: model 19%, baseline 15%, scored on 499 (forecast: model 499, baseline 500, both 499)
+  over at r 0.5 (nominal 0.50): model 0.46, baseline 0.53
+  over at r 0.8 (nominal 0.20): model 0.21, baseline 0.30
+  over at r 0.9 (nominal 0.10): model 0.13, baseline 0.22
+  step abate (n 366): model 100%, plain inf%, over at r 0.5 / 0.8 0.45 / 0.19
+  step assess (n 366): model 20%, plain 19%, over at r 0.5 / 0.8 0.53 / 0.24
+  step finalise (n 366): model 20%, plain 20%, over at r 0.5 / 0.8 0.50 / 0.28
+  step inspect (n 500): model 45%, plain 50%, over at r 0.5 / 0.8 0.52 / 0.22
+
+msha, whole project: typical error, each run on what it forecast | on the 499 projects every run forecast, with the share over at r 0.8
+  none: 500 of 500 forecast, 16% | 16%, 0.21
+  load: 500 of 500 forecast, 17% | 17%, 0.22
+  last 90 days: 499 of 500 forecast, 19% | 19%, 0.21

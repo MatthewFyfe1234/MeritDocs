@@ -1,0 +1,94 @@
+{
+  "jobs": [
+    {
+      "id": "CL",
+      "name": "Claimant"
+    },
+    {
+      "id": "RV",
+      "name": "Reviewer"
+    }
+  ],
+  "steps": [
+    {
+      "id": "work",
+      "name": "Proof and pull request",
+      "job": "CL"
+    },
+    {
+      "id": "review",
+      "name": "Review and merge",
+      "job": "RV"
+    }
+  ],
+  "arcs": [
+    {
+      "product": "Posted task",
+      "src": null,
+      "tgt": "work",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Pull request",
+      "src": "work",
+      "tgt": "review",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Merged proof",
+      "src": "review",
+      "tgt": null,
+      "basis": "reasoned"
+    }
+  ],
+  "metrics": [
+    {
+      "name": "turnaround",
+      "kind": "numerical"
+    },
+    {
+      "name": "wait",
+      "kind": "numerical"
+    },
+    {
+      "name": "work",
+      "kind": "numerical"
+    },
+    {
+      "name": "released",
+      "kind": "numerical"
+    },
+    {
+      "name": "lines",
+      "kind": "numerical"
+    },
+    {
+      "name": "files",
+      "kind": "numerical"
+    },
+    {
+      "name": "rounds",
+      "kind": "numerical"
+    },
+    {
+      "name": "comments",
+      "kind": "numerical"
+    },
+    {
+      "name": "ci failures",
+      "kind": "numerical"
+    },
+    {
+      "name": "reopened",
+      "kind": "numerical"
+    },
+    {
+      "name": "referenced later",
+      "kind": "numerical"
+    },
+    {
+      "name": "misformalised",
+      "kind": "numerical"
+    }
+  ]
+}

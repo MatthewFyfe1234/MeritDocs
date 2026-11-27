@@ -1,0 +1,19 @@
+18445 stays with a destination: Home health care 7265, Home 5016, Skilled nursing facility 4287, Chronic/long term acute care 561, Rehab 489, Hospice 377, Died 132, Against advice 105, Acute hospital 83, Other facility 53, Assisted living 41, Psych facility 34, Healthcare facility 2
+by the skillsets consulted on the ward, the share going home:
+  rehabilitation (n 7377): 0.10, skilled nursing 0.30
+  none (n 4749): 0.59, skilled nursing 0.09
+  rehabilitation+specialist (n 1020): 0.12, skilled nursing 0.35
+  specialist (n 1011): 0.53, skilled nursing 0.07
+  rehabilitation+social (n 998): 0.15, skilled nursing 0.33
+  nursing+rehabilitation (n 569): 0.05, skilled nursing 0.37
+  social (n 562): 0.55, skilled nursing 0.07
+  rehabilitation+social+specialist (n 308): 0.16, skilled nursing 0.31
+
+500 stays forecast. Brier score: base rate | descriptors | descriptors and the skillsets consulted
+  Home health care (37% took it): 0.233 | 0.205 (skill +0.12) | 0.200 (skill +0.14)
+  Home (26% took it): 0.191 | 0.169 (skill +0.12) | 0.131 (skill +0.31)
+  Skilled nursing facility (27% took it): 0.197 | 0.197 (skill +0.00) | 0.187 (skill +0.05)
+  Chronic/long term acute care (4% took it): 0.040 | 0.040 (skill +0.01) | 0.039 (skill +0.04)
+  Rehab (2% took it): 0.020 | 0.019 (skill +0.01) | 0.019 (skill +0.01)
+  Hospice (3% took it): 0.025 | 0.025 (skill +0.02) | 0.021 (skill +0.17)
+  the likeliest destination taken: always Home health care 37% | descriptors 40% | with the skillsets 51%

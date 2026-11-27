@@ -1,0 +1,62 @@
+{
+  "jobs": [
+    {
+      "id": "MP",
+      "name": "Mapper"
+    },
+    {
+      "id": "VA",
+      "name": "Validator"
+    }
+  ],
+  "steps": [
+    {
+      "id": "map",
+      "name": "Map",
+      "job": "MP"
+    },
+    {
+      "id": "validate",
+      "name": "Validate",
+      "job": "VA"
+    }
+  ],
+  "arcs": [
+    {
+      "product": "Task",
+      "src": null,
+      "tgt": "map",
+      "basis": "data"
+    },
+    {
+      "product": "Mapped task",
+      "src": "map",
+      "tgt": "validate",
+      "basis": "data"
+    },
+    {
+      "product": "Validated task",
+      "src": "validate",
+      "tgt": null,
+      "basis": "data"
+    }
+  ],
+  "metrics": [
+    {
+      "name": "turnaround",
+      "kind": "numerical"
+    },
+    {
+      "name": "work",
+      "kind": "numerical"
+    },
+    {
+      "name": "wait",
+      "kind": "numerical"
+    },
+    {
+      "name": "outcome",
+      "kind": "categorical"
+    }
+  ]
+}

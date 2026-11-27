@@ -129,6 +129,24 @@ document.addEventListener("click", event => {
   }
 });
 
+// A tab's width, fixed: the narrowest at which its name takes at most two lines, no word cut
+function fitTab(tab) {
+  const lines = () => {
+    const s = getComputedStyle(tab);
+    return Math.round((tab.clientHeight - parseFloat(s.paddingTop) - parseFloat(s.paddingBottom))
+                      / parseFloat(s.lineHeight));
+  };
+  tab.style.alignSelf = "flex-start";                    // its own height, not the row's, while measured
+  tab.style.whiteSpace = "nowrap";
+  tab.style.width = "";
+  const one = Math.ceil(tab.getBoundingClientRect().width);
+  tab.style.whiteSpace = "";
+  let width = Math.ceil(one / 2);
+  tab.style.width = `${width}px`;
+  while ((lines() > 2 || tab.scrollWidth > tab.clientWidth) && width < one) tab.style.width = `${width += 2}px`;
+  tab.style.alignSelf = "";
+}
+
 // The dataset tabs: the selected dataset is kept in the URL hash, with a project shown in it, if any:
 // #dataset or #dataset/project
 fetch("/api/datasets")
@@ -144,6 +162,7 @@ fetch("/api/datasets")
       tabs.append(tab);
     }
     tabs.append(el("span", "credit"));
+    document.fonts.ready.then(() => tabs.querySelectorAll(".tab").forEach(fitTab));
     const [wanted, project] = decodeURIComponent(location.hash.slice(1)).split("/");
     if (list.some(d => d.id === wanted)) show(wanted, project ?? null);
     else show(list[0].id);

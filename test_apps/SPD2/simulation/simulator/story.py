@@ -3,8 +3,8 @@
    (its forecasts and events) and what the trace recorded."""
 
 import business
-from simulation.measures import measures
-from simulation.run import ledger
+from simulation.simulator.measures import measures
+from simulation.simulator.run import ledger
 
 
 def figure(y):

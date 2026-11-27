@@ -1,0 +1,6 @@
+levy hours: 215 projects
+  correlation: intraclass correlation of the steps' log errors within projects +0.16 (199 projects with 2+ steps); over r 0.8: steps 0.22, totals 0.22
+  interaction: rank correlation of the project's log error with its distinct nodes +0.26, with how many others select the same nodes +0.13; over r 0.8 for the quarter with most nodes 0.30, the rarest quarter 0.23
+  order: the elapsed value, along paths 37% (over 0.20) against the steps' sum 37% (over 0.20); projects whose steps overlapped 48%
+  percentiles: totals over the r 0.8 of the sum 0.22, over the sum of r 0.8s 0.15 (nominal 0.20); the sum of r 0.8s 1.09 times the r 0.8 of the sum (median)
+  warning, half the steps done (200 projects, overruns 22%): any step over: raised 40%, followed by an overrun 46%, catching 82% of overruns; their sum over: raised 20%, followed by an overrun 72%, catching 64% of overruns

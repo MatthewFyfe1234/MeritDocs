@@ -10,6 +10,7 @@ import { paper as modelPaperTemplate } from './papers/model-paper-template';
 import { paper as stigmergicProjectDelivery } from './papers/stigmergic-project-delivery';
 import { paper as stigmergicCoordination } from './papers/stigmergic-coordination';
 import { paper as attributedContribution } from './papers/attributed-contribution';
+import { spdDataReports } from './papers/spd-data-report';
 
 export const presentationFolder = {
   title: 'Merit OI: Presentation Folder',
@@ -51,3 +52,4 @@ export const flyer = {
 
 // Flowing, paginated documents (rendered by PaperViewer). Add new papers here.
 export { modelPaperTemplate, stigmergicProjectDelivery, stigmergicCoordination, attributedContribution };
+export { spdDataReports };

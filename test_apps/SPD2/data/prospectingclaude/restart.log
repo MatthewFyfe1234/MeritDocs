@@ -1,0 +1,3 @@
+﻿start mimic-transfer-mixed-renal
+start simulation.transfer wahis outbreak.country days ITA POL CAN --out=transfer-country.txt
+start simulation.transfer lade "package.area type" minutes 3 12 --out=transfer-area.txt

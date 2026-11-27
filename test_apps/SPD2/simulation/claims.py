@@ -1,0 +1,172 @@
+"""Tests of claims the paper makes beyond the headline forecast, over each dataset's evaluation folds (as evaluation:
+each project forecast from the past its fold allows, business.offer, contexts off). Per project it keeps each step's
+forecast samples and record, the project's accumulated forecast (along paths, the dataset's operators) and its
+recorded value, and the steps' total.
+
+   correlation   steps within a project share sources, so their errors correlate and the total, summed as if
+                 independent, runs over its forecast more often than single steps do: the intraclass correlation of
+                 the steps' log errors within projects; the share of steps, and of projects' totals, over r 0.8
+   interaction   co-selected nodes interact, so projects selecting more nodes, or a rarer combination, run over the
+                 additive forecast: rank correlation of the project's log error with its distinct nodes, and with
+                 how many other projects select the same set of nodes
+   order         order inherited from the products passed: the project's elapsed value forecast along paths (the
+                 dataset's operators) against the steps' plain sum, for a metric accumulated as time
+   percentiles   a percentile of a sum is not a sum of percentiles: the total read at r 0.8 from the summed
+                 distributions against the sum of the steps' r 0.8 values, each against the recorded total
+   warning       deviations read at the project rather than the step: with the first half of a project's steps done
+                 (in the order they became ready), a flag where any of them exceeds its r 0.8 value, against a flag
+                 where their sum exceeds the r 0.8 value of their summed distributions; how often each flag is
+                 followed by the total exceeding its r 0.8 forecast
+
+   py -m simulation.claims <dataset>|all|<dataset>+      writes the dataset's section of data/prospectingclaude/claims.txt"""
+
+import math
+import statistics as st
+from array import array
+import sys
+
+import business
+import preparation
+from business.analysis.forecasting import percentile
+from business.structure.derivation import derive
+from simulation import across
+from simulation.descriptors import RUNS
+from simulation.progress import CAP, Memo, Progress, plan, records_by_project
+from simulation.scoring import beyond, error, shown
+from simulation.trust import spearman
+
+R = 0.8
+EPS = 1e-9
+
+
+def collect(dataset, metric, per_fold, cap=CAP, medians=False):
+    """The model, and each project's row (see report); with medians, each step's and total's samples kept as their
+       median alone, for a test that reads no more, so a run over every project fits in memory."""
+    M = business.load_model(dataset)
+    given = preparation.settings(dataset)
+    done = {}
+    own = records_by_project(M["trace"])
+    for i in preparation.projects(M, given):
+        d = business.delivered({**M, "trace": own.get(i, [])}, i)
+        if d.recorded and len(d.recorded) == len(derive(M["selections"][i], M["mu"], M["G"]).steps) and d.value:
+            if metric in d.value and all(metric in v for v in d.recorded.values()):
+                done[i] = (d.value[metric], {s: v[metric] for s, v in d.recorded.items()})
+    ready = {}                                           # each step's start, however the records are dated
+    for rec in M["trace"]:
+        if rec.project in done and rec.time is not None:
+            at = ready.setdefault(rec.project, {})
+            at.setdefault(rec.step, preparation.began(M, rec.project, rec.step) or str(rec.time))
+    nodes = {i: frozenset(x.node for x in M["selections"][i].instances.values()) for i in done}
+    sets = {}
+    for v in nodes.values():
+        sets[v] = sets.get(v, 0) + 1
+    rows = []
+    planned = plan(preparation.folds(M, given), lambda i: i in done, per_fold, cap)
+    bar = Progress(f"{dataset} {metric}", sum(len(c) for _, c in planned))
+    memo = Memo()
+    for fold, chosen in planned:
+        past = {**M, "trace": fold.past}
+        shared = memo.of(fold.past)
+        for i in chosen:
+            bar.step()
+            o = business.offer(past, M["selections"], i, 0.5, memo=shared)
+            path = o.samples.get(metric)
+            steps = {s: o.step_samples.get(s, {}).get(metric) for s in done[i][1]}
+            if not path or not all(steps.values()):
+                continue
+            n = min(len(v) for v in steps.values())
+            total = [sum(v[k] for v in steps.values()) for k in range(n)]
+            order = sorted(done[i][1], key=lambda s: (ready.get(i, {}).get(s) or "", s))
+            packed = ((lambda v: array("d", [percentile(v, 0.5)])) if medians
+                      else (lambda v: array("d", v)))    # the same samples in a quarter of the memory
+            rows.append({"project": i, "actual": done[i][0], "recorded": done[i][1], "path": packed(path),
+                         "steps": {s: packed(v) for s, v in steps.items()}, "total": packed(total),
+                         "order": order, "nodes": len(nodes[i]), "alike": sets[nodes[i]] - 1})
+    return M, rows
+
+
+def report(dataset, metric, rows, timed, say):
+    say(f"{dataset} {metric}: {len(rows)} projects")
+    if not rows:
+        return
+    # correlation
+    groups = []
+    for r in rows:
+        g = [math.log((y + EPS) / (percentile(r["steps"][s], 0.5) + EPS)) for s, y in r["recorded"].items()
+             if y > 0 and percentile(r["steps"][s], 0.5) > 0]
+        if len(g) >= 2:
+            groups.append(g)
+    if len(groups) >= 10:
+        allv = [x for g in groups for x in g]
+        grand = st.mean(allv)
+        k = st.mean(len(g) for g in groups)
+        msb = sum(len(g) * (st.mean(g) - grand) ** 2 for g in groups) / (len(groups) - 1)
+        msw = sum((x - st.mean(g)) ** 2 for g in groups for x in g) / (len(allv) - len(groups))
+        icc = (msb - msw) / (msb + (k - 1) * msw) if msb + (k - 1) * msw > 0 else float("nan")
+        step_over = st.mean(beyond(y, percentile(r["steps"][s], R)) for r in rows for s, y in r["recorded"].items())
+        total_over = st.mean(beyond(sum(r["recorded"].values()), percentile(r["total"], R)) for r in rows)
+        say(f"  correlation: intraclass correlation of the steps' log errors within projects {icc:+.2f} "
+            f"({len(groups)} projects with 2+ steps); over r 0.8: steps {step_over:.2f}, totals {total_over:.2f}")
+    # interaction
+    pos = [r for r in rows if r["actual"] > 0 and percentile(r["path"], 0.5) > 0]   # a fit can dip below zero
+    err = [math.log(r["actual"] / percentile(r["path"], 0.5)) for r in pos]
+    if len({r["nodes"] for r in pos}) > 1:
+        say(f"  interaction: rank correlation of the project's log error with its distinct nodes "
+            f"{shown(spearman([r['nodes'] for r in pos], err))}, with how many others select the same nodes "
+            f"{shown(spearman([r['alike'] for r in pos], err))}; over r 0.8 for the quarter with most nodes "
+            f"{st.mean(beyond(r['actual'], percentile(r['path'], R)) for r in sorted(rows, key=lambda r: -r['nodes'])[:max(1, len(rows) // 4)]):.2f}"
+            f", the rarest quarter "
+            f"{st.mean(beyond(r['actual'], percentile(r['path'], R)) for r in sorted(rows, key=lambda r: r['alike'])[:max(1, len(rows) // 4)]):.2f}")
+    # order
+    if timed:
+        typical = lambda f: st.median(error(r["actual"], percentile(f(r), 0.5)) for r in rows)   # 0 or less a miss
+        over = lambda f: st.mean(beyond(r["actual"], percentile(f(r), R)) for r in rows)
+        parallel = st.mean(sum(r["recorded"].values()) > r["actual"] * 1.01 for r in rows)
+        say(f"  order: the elapsed value, along paths {typical(lambda r: r['path']):.0%} (over {over(lambda r: r['path']):.2f})"
+            f" against the steps' sum {typical(lambda r: r['total']):.0%} (over {over(lambda r: r['total']):.2f}); "
+            f"projects whose steps overlapped {parallel:.0%}")
+    # percentiles
+    tot = [sum(r["recorded"].values()) for r in rows]
+    of_sum = [percentile(r["total"], R) for r in rows]
+    sum_of = [sum(percentile(v, R) for v in r["steps"].values()) for r in rows]
+    say(f"  percentiles: totals over the r 0.8 of the sum {st.mean(beyond(a, f) for a, f in zip(tot, of_sum)):.2f}, over the "
+        f"sum of r 0.8s {st.mean(beyond(a, f) for a, f in zip(tot, sum_of)):.2f} (nominal 0.20); the sum of r 0.8s "
+        f"{st.median(f / max(EPS, g) for f, g in zip(sum_of, of_sum)):.2f} times the r 0.8 of the sum (median)")
+    # warning
+    flags = []
+    for r in rows:
+        k = len(r["order"]) // 2
+        if k < 1 or len(r["order"]) < 2:
+            continue
+        first = r["order"][:k]
+        n = min(len(r["steps"][s]) for s in first)
+        part = [sum(r["steps"][s][j] for s in first) for j in range(n)]
+        step_flag = any(r["recorded"][s] > percentile(r["steps"][s], R) for s in first)
+        proj_flag = sum(r["recorded"][s] for s in first) > percentile(part, R)
+        outcome = sum(r["recorded"].values()) > percentile(r["total"], R)
+        flags.append((step_flag, proj_flag, outcome))
+    if len(flags) >= 10:
+        base = st.mean(f[2] for f in flags)
+        def cell(k):
+            hit = [f for f in flags if f[k]]
+            caught = sum(1 for f in flags if f[k] and f[2]) / max(1, sum(1 for f in flags if f[2]))
+            return (f"raised {len(hit) / len(flags):.0%}, followed by an overrun {st.mean(f[2] for f in hit) if hit else float('nan'):.0%}"
+                    f", catching {caught:.0%} of overruns")
+        say(f"  warning, half the steps done ({len(flags)} projects, overruns {base:.0%}): any step over: {cell(0)}; "
+            f"their sum over: {cell(1)}")
+
+
+def main(which):
+    names = [d for d, *_ in RUNS]
+    for dataset, metric, per_fold in RUNS:
+        if dataset == "lade" or not (which in ("all", dataset) or
+                                     (which.endswith("+") and names.index(dataset) >= names.index(which[:-1]))):
+            continue
+        with across("claims.txt", dataset, names):
+            M, rows = collect(dataset, metric, per_fold)
+            timed = M["operators"].get(metric) is not None and M["operators"][metric].merge is max
+            report(dataset, metric, rows, timed, lambda s="": print(s, flush=True))
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])

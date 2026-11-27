@@ -1,0 +1,92 @@
+== dslib-it
+dslib-it duration: 12 projects
+  correlation: intraclass correlation of the steps' log errors within projects +0.15 (12 projects with 2+ steps); over r 0.8: steps 0.25, totals 0.17
+  interaction: rank correlation of the project's log error with its distinct nodes +0.08, with how many others select the same nodes -; over r 0.8 for the quarter with most nodes 0.67, the rarest quarter 0.00
+  order: the elapsed value, along paths 34% (over 0.17) against the steps' sum 39% (over 0.17); projects whose steps overlapped 67%
+  percentiles: totals over the r 0.8 of the sum 0.17, over the sum of r 0.8s 0.17 (nominal 0.20); the sum of r 0.8s 1.18 times the r 0.8 of the sum (median)
+  warning, half the steps done (12 projects, overruns 17%): any step over: raised 58%, followed by an overrun 29%, catching 100% of overruns; their sum over: raised 25%, followed by an overrun 67%, catching 100% of overruns
+
+== dslib-construction
+dslib-construction duration: 16 projects
+  correlation: intraclass correlation of the steps' log errors within projects +0.05 (16 projects with 2+ steps); over r 0.8: steps 0.25, totals 0.31
+  interaction: rank correlation of the project's log error with its distinct nodes -0.09, with how many others select the same nodes +0.26; over r 0.8 for the quarter with most nodes 0.25, the rarest quarter 0.25
+  order: the elapsed value, along paths 9% (over 0.12) against the steps' sum 28% (over 0.06); projects whose steps overlapped 94%
+  percentiles: totals over the r 0.8 of the sum 0.31, over the sum of r 0.8s 0.06 (nominal 0.20); the sum of r 0.8s 1.09 times the r 0.8 of the sum (median)
+  warning, half the steps done (16 projects, overruns 31%): any step over: raised 69%, followed by an overrun 27%, catching 60% of overruns; their sum over: raised 19%, followed by an overrun 33%, catching 20% of overruns
+
+== levy
+levy hours: 150 projects
+  correlation: intraclass correlation of the steps' log errors within projects +0.13 (150 projects with 2+ steps); over r 0.8: steps 0.23, totals 0.23
+  interaction: rank correlation of the project's log error with its distinct nodes +0.38, with how many others select the same nodes +0.21; over r 0.8 for the quarter with most nodes 0.32, the rarest quarter 0.24
+  order: the elapsed value, along paths 35% (over 0.23) against the steps' sum 34% (over 0.23); projects whose steps overlapped 0%
+  percentiles: totals over the r 0.8 of the sum 0.23, over the sum of r 0.8s 0.18 (nominal 0.20); the sum of r 0.8s 1.10 times the r 0.8 of the sum (median)
+  warning, half the steps done (150 projects, overruns 23%): any step over: raised 44%, followed by an overrun 45%, catching 88% of overruns; their sum over: raised 21%, followed by an overrun 78%, catching 74% of overruns
+
+== pharma
+pharma hours: 468 projects
+  correlation: intraclass correlation of the steps' log errors within projects -0.08 (468 projects with 2+ steps); over r 0.8: steps 0.24, totals 0.22
+  order: the elapsed value, along paths 5% (over 0.22) against the steps' sum 5% (over 0.22); projects whose steps overlapped 0%
+  percentiles: totals over the r 0.8 of the sum 0.22, over the sum of r 0.8s 0.21 (nominal 0.20); the sum of r 0.8s 1.01 times the r 0.8 of the sum (median)
+  warning, half the steps done (468 projects, overruns 22%): any step over: raised 23%, followed by an overrun 73%, catching 78% of overruns; their sum over: raised 23%, followed by an overrun 73%, catching 78% of overruns
+
+== hot
+hot work: 50 projects
+  correlation: intraclass correlation of the steps' log errors within projects +0.06 (50 projects with 2+ steps); over r 0.8: steps 0.71, totals 0.58
+  percentiles: totals over the r 0.8 of the sum 0.58, over the sum of r 0.8s 0.58 (nominal 0.20); the sum of r 0.8s 1.00 times the r 0.8 of the sum (median)
+  warning, half the steps done (50 projects, overruns 58%): any step over: raised 50%, followed by an overrun 96%, catching 83% of overruns; their sum over: raised 50%, followed by an overrun 96%, catching 83% of overruns
+
+== moodle
+moodle turnaround: 500 projects
+  correlation: intraclass correlation of the steps' log errors within projects +0.09 (499 projects with 2+ steps); over r 0.8: steps 0.21, totals 0.24
+  interaction: rank correlation of the project's log error with its distinct nodes -0.04, with how many others select the same nodes +0.09; over r 0.8 for the quarter with most nodes 0.19, the rarest quarter 0.18
+  order: the elapsed value, along paths 60% (over 0.24) against the steps' sum 60% (over 0.24); projects whose steps overlapped 0%
+  percentiles: totals over the r 0.8 of the sum 0.24, over the sum of r 0.8s 0.23 (nominal 0.20); the sum of r 0.8s 1.05 times the r 0.8 of the sum (median)
+  warning, half the steps done (500 projects, overruns 24%): any step over: raised 30%, followed by an overrun 68%, catching 85% of overruns; their sum over: raised 24%, followed by an overrun 81%, catching 82% of overruns
+
+== bpic2012
+bpic2012 turnaround: 500 projects
+  correlation: intraclass correlation of the steps' log errors within projects +0.15 (323 projects with 2+ steps); over r 0.8: steps 0.26, totals 0.30
+  interaction: rank correlation of the project's log error with its distinct nodes -0.26, with how many others select the same nodes +0.13; over r 0.8 for the quarter with most nodes 0.18, the rarest quarter 0.30
+  order: the elapsed value, along paths 67% (over 0.30) against the steps' sum 67% (over 0.30); projects whose steps overlapped 0%
+  percentiles: totals over the r 0.8 of the sum 0.30, over the sum of r 0.8s 0.30 (nominal 0.20); the sum of r 0.8s 1.00 times the r 0.8 of the sum (median)
+  warning, half the steps done (331 projects, overruns 26%): any step over: raised 22%, followed by an overrun 35%, catching 29% of overruns; their sum over: raised 16%, followed by an overrun 45%, catching 28% of overruns
+
+== scales
+scales duration: 451 projects
+  correlation: intraclass correlation of the steps' log errors within projects -0.01 (274 projects with 2+ steps); over r 0.8: steps 0.40, totals 0.43
+  interaction: rank correlation of the project's log error with its distinct nodes +0.06, with how many others select the same nodes -0.07; over r 0.8 for the quarter with most nodes 0.49, the rarest quarter 0.53
+  order: the elapsed value, along paths 56% (over 0.43) against the steps' sum 56% (over 0.43); projects whose steps overlapped 0%
+  percentiles: totals over the r 0.8 of the sum 0.43, over the sum of r 0.8s 0.39 (nominal 0.20); the sum of r 0.8s 1.02 times the r 0.8 of the sum (median)
+  warning, half the steps done (451 projects, overruns 43%): any step over: raised 26%, followed by an overrun 85%, catching 52% of overruns; their sum over: raised 26%, followed by an overrun 86%, catching 52% of overruns
+
+== sf-buildings
+sf-buildings days: 485 projects
+  correlation: intraclass correlation of the steps' log errors within projects +0.02 (324 projects with 2+ steps); over r 0.8: steps 0.42, totals 0.55
+  interaction: rank correlation of the project's log error with its distinct nodes -0.01, with how many others select the same nodes -0.04; over r 0.8 for the quarter with most nodes 0.64, the rarest quarter 0.69
+  order: the elapsed value, along paths 102% (over 0.55) against the steps' sum 103% (over 0.55); projects whose steps overlapped 0%
+  percentiles: totals over the r 0.8 of the sum 0.55, over the sum of r 0.8s 0.54 (nominal 0.20); the sum of r 0.8s 1.01 times the r 0.8 of the sum (median)
+  warning, half the steps done (485 projects, overruns 55%): any step over: raised 52%, followed by an overrun 78%, catching 72% of overruns; their sum over: raised 49%, followed by an overrun 81%, catching 71% of overruns
+
+== msha
+msha days: 500 projects
+  correlation: intraclass correlation of the steps' log errors within projects -0.06 (366 projects with 2+ steps); over r 0.8: steps 0.23, totals 0.22
+  interaction: rank correlation of the project's log error with its distinct nodes +0.34, with how many others select the same nodes +0.34; over r 0.8 for the quarter with most nodes 0.38, the rarest quarter 0.08
+  order: the elapsed value, along paths 16% (over 0.21) against the steps' sum 18% (over 0.18); projects whose steps overlapped 17%
+  percentiles: totals over the r 0.8 of the sum 0.22, over the sum of r 0.8s 0.21 (nominal 0.20); the sum of r 0.8s 1.00 times the r 0.8 of the sum (median)
+  warning, half the steps done (366 projects, overruns 27%): any step over: raised 45%, followed by an overrun 39%, catching 64% of overruns; their sum over: raised 22%, followed by an overrun 59%, catching 48% of overruns
+
+== wahis
+wahis days: 342 projects
+  interaction: rank correlation of the project's log error with its distinct nodes -0.09, with how many others select the same nodes +0.08; over r 0.8 for the quarter with most nodes 0.36, the rarest quarter 0.45
+  order: the elapsed value, along paths 59% (over 0.42) against the steps' sum 59% (over 0.42); projects whose steps overlapped 0%
+  percentiles: totals over the r 0.8 of the sum 0.42, over the sum of r 0.8s 0.42 (nominal 0.20); the sum of r 0.8s 1.00 times the r 0.8 of the sum (median)
+  warning, half the steps done (224 projects, overruns 45%): any step over: raised 6%, followed by an overrun 100%, catching 13% of overruns; their sum over: raised 6%, followed by an overrun 100%, catching 13% of overruns
+
+== mimic-iv
+mimic-iv duration: 500 projects
+  correlation: intraclass correlation of the steps' log errors within projects -0.00 (495 projects with 2+ steps); over r 0.8: steps 0.20, totals 0.18
+  interaction: rank correlation of the project's log error with its distinct nodes -0.09, with how many others select the same nodes -0.09; over r 0.8 for the quarter with most nodes 0.14, the rarest quarter 0.26
+  order: the elapsed value, along paths 36% (over 0.18) against the steps' sum 37% (over 0.18); projects whose steps overlapped 0%
+  percentiles: totals over the r 0.8 of the sum 0.18, over the sum of r 0.8s 0.17 (nominal 0.20); the sum of r 0.8s 1.01 times the r 0.8 of the sum (median)
+  warning, half the steps done (495 projects, overruns 18%): any step over: raised 30%, followed by an overrun 33%, catching 55% of overruns; their sum over: raised 22%, followed by an overrun 37%, catching 45% of overruns
+

@@ -1,7 +1,7 @@
 """The state with no project shown, for the dialog: the dataset's name, then what its master holds,
    its resources and inputs, and its trace so far."""
 
-from simulation.events import emit
+from simulation.simulator.events import emit
 
 
 def count(n, word):
