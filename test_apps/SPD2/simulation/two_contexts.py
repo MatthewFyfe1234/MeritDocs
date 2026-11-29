@@ -19,6 +19,7 @@ import sys
 import business
 from simulation import across
 from simulation.coupled import generic, levy, mimic
+from simulation.evaluation import case_mix
 from simulation.hooks import forecasting, pooled
 from simulation.prospecting import common, evaluate, model, pct, two
 
@@ -36,8 +37,9 @@ def run(dataset):
     metric, per_fold, (a, build_a), (b, build_b) = PAIRS[dataset]
     M = business.load_model(dataset)
     groups = {a: build_a(M, metric), b: build_b(M, metric)}
-    # the dataset's own uses, every descriptor where it sets none (as simulation.coupled)
-    uses = lambda M: {**M["uses"], **({} if M["uses"].get(metric) else {metric: None})}
+    # the dataset's own uses, every descriptor where it gives none, the root's where it reads nothing (as
+    # simulation.coupled)
+    uses = lambda M: {**M["uses"], metric: case_mix(M, metric)}
     name = lambda tag: f"two-{metric}-{tag}"
     runs = {}
     with model(uses=uses):

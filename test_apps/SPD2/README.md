@@ -26,6 +26,8 @@ simulation/             the world: runs projects through the model (outside it)
   messages.py           the dialog's message for each kind of event
   world.py              the hidden rule giving each step's outcome (a dataset's world.json)
   evaluation.py, ...    the tests that run on any dataset, prospecting.py the exploratory ones and their helpers
+  fit_trials.py         the trials of conventional techniques in the fit, swapped in for the model's forecast
+                        only while a trial runs (IMPLEMENTATION.md)
   <dataset>/            tests specific to one dataset (mimic_iv, hot, levy, pharma, lade, dslib_it)
 importers/              one per dataset: reads its raw source and writes its JSON files
 data/<dataset>/         one folder per dataset
@@ -33,6 +35,8 @@ data/<dataset>/         one folder per dataset
   source/                 the raw data, as obtained
   *.json                  the files the model reads
   REPORT.md               what the dataset needs to run, and what it cannot support
+  RESULTS.md              its test results
+  NOTES.md                its own open items, where it has any
   prospectingclaude/      every test's output, unchecked
   prospectingverify/      results checked by hand
 presentation/           the web page that draws the model (display only), plain ES modules, no build
@@ -49,6 +53,29 @@ presentation/           the web page that draws the model (display only), plain 
 ```
 
 Only `business/` holds the model. The importers prepare data for it, and the presentation only draws it.
+
+## Documents
+
+```
+EVALUATION.md           the evaluation across the datasets, as the paper reports it
+EVIDENCE.md             each claim of the paper and the tests bearing on it
+IMPLEMENTATION.md       how the code implements what the paper leaves open, the trials of conventional techniques,
+                        and the decision to keep the model as the paper defines it
+NOTES.md                open items only
+```
+
+## Rerunning tests
+
+- An evaluation's sample (`simulation.progress.plan`) depends on its settings: the per-fold limit and the cap of 500
+  pick different projects even where they give the same number a fold, so a rerun must use the original's settings
+  (`window.RUNS` has them; each evaluation's output records its settings from 2026-11-29). Two samples of one build
+  move the model 0 to 3 points and the baseline 0 to 10 (attribution-sample-swing.txt).
+- A comparison on common projects reads saved runs, so it goes stale when one of them is rerun: rerun
+  `python -m simulation.recompare` after any main evaluation is rerun.
+- `simulation.reproduce` flags an output made before its dataset's last build. The rebuilds of 2026-11-29 (Moodle's
+  story points and MIMIC's weight moved onto the issue and the patient, arcs added for the outbreaks and DSLIB IT)
+  came after that day's reruns: the main evaluations of Moodle, the outbreaks and DSLIB IT reproduced exactly on
+  them, and MIMIC's moved under a point (its dose and heparin tests rerun), so the flagged outputs stand.
 
 ## Inside a model file
 

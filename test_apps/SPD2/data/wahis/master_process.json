@@ -1,75 +1,91 @@
 {
   "jobs": [
     {
-      "id": "VS",
-      "name": "Veterinary service"
+      "id": "CT",
+      "name": "Containment"
+    },
+    {
+      "id": "SV",
+      "name": "Surveillance"
+    },
+    {
+      "id": "DS",
+      "name": "Destruction"
+    },
+    {
+      "id": "PR",
+      "name": "Vaccination and wildlife"
+    },
+    {
+      "id": "RS",
+      "name": "Resolution"
     }
   ],
   "steps": [
     {
       "id": "cull",
       "name": "Cull",
-      "job": "VS"
+      "job": "DS"
     },
     {
       "id": "dispose",
       "name": "Dispose",
-      "job": "VS"
+      "job": "DS"
     },
     {
       "id": "disinfect",
       "name": "Disinfect",
-      "job": "VS"
+      "job": "DS"
     },
     {
       "id": "zone",
       "name": "Zone",
-      "job": "VS"
+      "job": "CT"
     },
     {
       "id": "trace",
       "name": "Trace",
-      "job": "VS"
+      "job": "SV"
     },
     {
       "id": "quarantine",
       "name": "Quarantine",
-      "job": "VS"
+      "job": "CT"
     },
     {
       "id": "movement",
       "name": "Control movement",
-      "job": "VS"
+      "job": "CT"
     },
     {
       "id": "survey_in",
       "name": "Survey the zone",
-      "job": "VS"
+      "job": "SV"
     },
     {
       "id": "survey_out",
       "name": "Survey outside the zone",
-      "job": "VS"
+      "job": "SV"
     },
     {
       "id": "screen",
       "name": "Screen",
-      "job": "VS"
+      "job": "SV"
     },
     {
       "id": "wildlife",
       "name": "Control wildlife",
-      "job": "VS"
+      "job": "PR"
     },
     {
       "id": "vaccinate",
       "name": "Vaccinate",
-      "job": "VS"
+      "job": "PR"
     },
     {
       "id": "resolve",
       "name": "Resolve",
-      "job": "VS"
+      "job": "RS"
     }
   ],
   "arcs": [
@@ -134,48 +150,6 @@
       "basis": "reasoned"
     },
     {
-      "product": "Quarantine held",
-      "src": "quarantine",
-      "tgt": "movement",
-      "basis": "reasoned"
-    },
-    {
-      "product": "Movements controlled",
-      "src": "movement",
-      "tgt": "zone",
-      "basis": "reasoned"
-    },
-    {
-      "product": "Zone set",
-      "src": "zone",
-      "tgt": "screen",
-      "basis": "reasoned"
-    },
-    {
-      "product": "Animals screened",
-      "src": "screen",
-      "tgt": "survey_in",
-      "basis": "reasoned"
-    },
-    {
-      "product": "Zone surveyed",
-      "src": "survey_in",
-      "tgt": "survey_out",
-      "basis": "reasoned"
-    },
-    {
-      "product": "Surroundings surveyed",
-      "src": "survey_out",
-      "tgt": "trace",
-      "basis": "reasoned"
-    },
-    {
-      "product": "Contacts traced",
-      "src": "trace",
-      "tgt": "cull",
-      "basis": "reasoned"
-    },
-    {
       "product": "Carcasses",
       "src": "cull",
       "tgt": "dispose",
@@ -190,18 +164,72 @@
     {
       "product": "Premises disinfected",
       "src": "disinfect",
-      "tgt": "vaccinate",
+      "tgt": "resolve",
       "basis": "reasoned"
     },
     {
-      "product": "Flocks vaccinated",
-      "src": "vaccinate",
-      "tgt": "wildlife",
+      "product": "Zone set",
+      "src": "zone",
+      "tgt": "resolve",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Contacts traced",
+      "src": "trace",
+      "tgt": "resolve",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Quarantine held",
+      "src": "quarantine",
+      "tgt": "resolve",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Movements controlled",
+      "src": "movement",
+      "tgt": "resolve",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Zone surveyed",
+      "src": "survey_in",
+      "tgt": "resolve",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Surroundings surveyed",
+      "src": "survey_out",
+      "tgt": "resolve",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Animals screened",
+      "src": "screen",
+      "tgt": "resolve",
       "basis": "reasoned"
     },
     {
       "product": "Wildlife controlled",
       "src": "wildlife",
+      "tgt": "resolve",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Flocks vaccinated",
+      "src": "vaccinate",
+      "tgt": "resolve",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Holding depopulated",
+      "src": "cull",
+      "tgt": "resolve",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Waste disposed of",
+      "src": "dispose",
       "tgt": "resolve",
       "basis": "reasoned"
     },

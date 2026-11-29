@@ -36,8 +36,8 @@ evaluation-turnaround-cd-hour: bpic2012 turnaround, 500 projects tested
   over at r 0.9 (nominal 0.10): model 0.21, baseline 0.17
   step complete (n 393): model 98%, plain 171%, over at r 0.5 / 0.8 0.59 / 0.31
   step incomplete (n 103): model 100%, plain 100%, over at r 0.5 / 0.8 0.54 / 0.25
-  step leads (n 242): model 82%, plain 91%, over at r 0.5 / 0.8 0.51 / 0.21
-  step offers (n 272): model 39%, plain 37%, over at r 0.5 / 0.8 0.54 / 0.25
+  step leads (n 242): model 81%, plain 91%, over at r 0.5 / 0.8 0.51 / 0.21
+  step offers (n 272): model 38%, plain 37%, over at r 0.5 / 0.8 0.54 / 0.25
   step validate (n 183): model 53%, plain 51%, over at r 0.5 / 0.8 0.47 / 0.28
 
 bpic2012, whole project: typical error, each run on what it forecast | on the 500 projects every run forecast, with the share over at r 0.8
@@ -47,7 +47,7 @@ bpic2012, whole project: typical error, each run on what it forecast | on the 50
 cd-hour-nodesc: {'00': 169, '08': 257, '09': 1921, '10': 2560, '11': 2556, '12': 1816, '13': 1509, '14': 1719, '15': 1518, '16': 1637, '17': 971, '18': 1104, '19': 1235, '20': 1344, '21': 634, '23': 298, '22': 456, '01': 71, '06': 29, '02': 37, '05': 5, '07': 95, '04': 17, '03': 23}
 
 evaluation-turnaround-cd-hour-nodesc: bpic2012 turnaround, 500 projects tested
-  whole project: model 54%, baseline 100%, scored on 500 (forecast: model 500, baseline 500, both 500)
+  whole project: model 53%, baseline 100%, scored on 500 (forecast: model 500, baseline 500, both 500)
   over at r 0.5 (nominal 0.50): model 0.57, baseline 0.63
   over at r 0.8 (nominal 0.20): model 0.32, baseline 0.30
   over at r 0.9 (nominal 0.10): model 0.21, baseline 0.20
@@ -81,7 +81,7 @@ bpic2012, whole project: typical error, each run on what it forecast | on the 50
 cd-staff-nodesc: {'?': 2778, 'r10912': 308, 'r11019': 156, 'r10939': 316, 'r10913': 516, 'r11000': 483, 'r11203': 467, 'r10982': 648, 'r11119': 730, 'r10899': 150, 'r11180': 463, 'r11001': 44, 'r10889': 413, 'r11201': 451, 'r11049': 164, 'r10809': 413, 'r10779': 15, 'r10863': 328, 'r10629': 596, 'r11169': 1087, 'r11181': 657, 'r11009': 472, 'r11179': 461, 'r10909': 704, 'r11121': 388, 'r11122': 669, 'r11189': 1033, 'r10609': 817, 'r10881': 418, 'r11002': 142, 'r10972': 576, 'r10138': 890, 'r10789': 55, 'r10228': 104, 'r10914': 41, 'r10861': 726, 'r10933': 168, 'r11259': 143, 'r11269': 1, 'r10910': 797, 'r10932': 455, 'r10931': 211, 'r10929': 462, 'r11003': 324, 'r10935': 100, 'r11289': 251, 'r11079': 2, 'r10124': 1, 'r11309': 75, 'r11299': 45, 'r11319': 55, 'r11300': 135, 'r11302': 70, 'r11339': 7}
 
 evaluation-turnaround-cd-staff-nodesc: bpic2012 turnaround, 500 projects tested
-  whole project: model 63%, baseline 100%, scored on 500 (forecast: model 500, baseline 500, both 500)
+  whole project: model 62%, baseline 100%, scored on 500 (forecast: model 500, baseline 500, both 500)
   over at r 0.5 (nominal 0.50): model 0.60, baseline 0.63
   over at r 0.8 (nominal 0.20): model 0.32, baseline 0.30
   over at r 0.9 (nominal 0.10): model 0.20, baseline 0.20

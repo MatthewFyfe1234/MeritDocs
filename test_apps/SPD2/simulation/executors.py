@@ -16,8 +16,9 @@
    step, by how many past records the agent had there: the typical error (median |actual - forecast| / forecast at
    r 0.5) and the share over the forecast at r 0.8, against 0.20.
 
-   py -m simulation.executors <dataset> <metric> <step,step,...> [per_fold] [most folds, evenly spaced]
-       writes data/<dataset>/prospectingclaude/executors-weighted.txt"""
+   py -m simulation.executors <dataset> <metric> <step,step,...> [per_fold] [most folds, evenly spaced] [placebo]
+       writes data/<dataset>/prospectingclaude/executors-weighted.txt; with placebo, the agents shuffled among each
+       step's solo records, written to executors-weighted-placebo.txt"""
 
 import statistics as st
 import sys
@@ -26,6 +27,7 @@ import business
 import preparation
 from business.analysis.forecasting import distribution, percentile
 from simulation.hooks import credible
+from simulation.progress import Progress
 from simulation.scoring import beyond, error
 
 MIN = 20
@@ -34,9 +36,12 @@ WEIGHTS = (5, 20, 50)
 SHIFTED = {"mimic-iv"}                           # dates shifted per patient: no order across projects
 
 
-def executors(dataset_id, metric, steps, per_fold=150, most=None):
-    """{step: {bin: {forecast: [(actual, at r 0.5, at r 0.8)]}}}, the bins by the agent's past records at the step."""
+def executors(dataset_id, metric, steps, per_fold=150, most=None, placebo=False):
+    """{step: {bin: {forecast: [(actual, at r 0.5, at r 0.8)]}}}, the bins by the agent's past records at the step.
+       placebo: the agents shuffled among each step's solo records (2026-11-28), so "own" is a random group of the
+       same size: how often the mix beats both by chance."""
     import bisect
+    import dataclasses
     M = business.load_model(dataset_id)
     S, mu, T = M["selections"], M["mu"], M["T"]
     uses = M["uses"].get(metric)
@@ -49,6 +54,18 @@ def executors(dataset_id, metric, steps, per_fold=150, most=None):
             alone[(r.project, r.step)] = (r.value, min(r.agents), str(r.time or ""))
     for k in several:
         alone.pop(k, None)
+    if placebo:                                      # each step's agents dealt at random among its solo records
+        import random as _random
+        deal = _random.Random(1)
+        swapped = {}
+        for s in steps:
+            keys = [k for k in alone if k[1] == s]
+            agents = [alone[k][1] for k in keys]
+            deal.shuffle(agents)
+            swapped.update(dict(zip(keys, agents)))
+        alone = {k: (v, swapped[k], t) for k, (v, _, t) in alone.items()}
+        M = {**M, "trace": [dataclasses.replace(r, agents={swapped[(r.project, r.step)]})
+                            if (r.project, r.step) in swapped and r.agents else r for r in M["trace"]]}
     single = lambda r: (r.project, r.step) in alone
     # a project's kind at a step: its categorical descriptors there, which separate the points the forecast fits on,
     # so h counts the agent's earlier projects of the same kind, those their own forecast is fitted on
@@ -70,7 +87,9 @@ def executors(dataset_id, metric, steps, per_fold=150, most=None):
     every = preparation.folds(M, preparation.settings(dataset_id))
     if most and len(every) > most:                   # at most `most` folds, evenly spaced (MIMIC's one per admission)
         every = [every[k * len(every) // most] for k in range(most)]
+    bar = Progress(f"{dataset_id} {metric}, folds", len(every))   # to stderr, the queue's log
     for n, fold in enumerate(every, 1):
+        bar.step()
         tested = fold.tested[:: max(1, len(fold.tested) // per_fold)][:per_fold]
         # each agent's solo projects at each step, by time: h counts those before the step tested, the records the
         # agent's own forecast is fitted on
@@ -133,9 +152,12 @@ if __name__ == "__main__":
     import contextlib
     from simulation import results
     from simulation.prospecting import Tee
+    placebo = "placebo" in sys.argv[4:]
+    numbers = [int(a) for a in sys.argv[4:] if a.isdigit()]
     dataset, metric, steps = sys.argv[1], sys.argv[2], sys.argv[3].split(",")
-    found = executors(dataset, metric, steps, int(sys.argv[4]) if len(sys.argv) > 4 else 150,
-                      int(sys.argv[5]) if len(sys.argv) > 5 else None)
-    with open(results(dataset) / "executors-weighted.txt", "w", encoding="utf-8") as out, \
+    found = executors(dataset, metric, steps, numbers[0] if numbers else 150, numbers[1] if len(numbers) > 1 else None,
+                      placebo=placebo)
+    name = "executors-weighted-placebo.txt" if placebo else "executors-weighted.txt"
+    with open(results(dataset) / name, "w", encoding="utf-8") as out, \
             contextlib.redirect_stdout(Tee(sys.__stdout__, out)):
         report(dataset, metric, found)

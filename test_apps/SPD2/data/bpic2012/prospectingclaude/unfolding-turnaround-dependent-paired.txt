@@ -1,10 +1,11 @@
 bpic2012 turnaround: the amount still to come after k steps done, typical error (median |actual -
 forecast| / forecast at r 0.5) and share over the forecast at r 0.8 (nominal 0.20); n checkpoints.
-  after 1 done (n 939): model 47% (0.32) | adjusted 95% (0.41) | dependent 47% (0.32) | baseline 47% (0.29)
+  left out: 0 projects whose steps overlapped (9606 kept); the whole-project forecast exhausted (no sample beyond the amount spent, scored as nothing still to come, a miss) at 15 checkpoints
+  after 1 done (n 939): model 47% (0.32) | adjusted 95% (0.41) | dependent 47% (0.32) | baseline 47% (0.29) | remaining -
       paired: the model's median closer in 450, the baseline's in 489, tied 0; sign test p 0.215
-  after 2 done (n 566): model 50% (0.24) | adjusted 82% (0.27) | dependent 50% (0.25) | baseline 50% (0.17)
-      paired: the model's median closer in 324, the baseline's in 242, tied 0; sign test p 0.00065
-  after 3 done (n 312): model 83% (0.22) | adjusted 90% (0.26) | dependent 79% (0.23) | baseline 77% (0.09)
-      paired: the model's median closer in 220, the baseline's in 92, tied 0; sign test p 3.02e-13
-  after 4 done (n 73): model 95% (0.27) | adjusted 92% (0.21) | dependent 92% (0.25) | baseline 92% (0.12)
-      paired: the model's median closer in 50, the baseline's in 23, tied 0; sign test p 0.00212
+  after 2 done (n 571): model 50% (0.24) | adjusted 82% (0.27) | dependent 50% (0.25) | baseline 50% (0.18) | remaining -
+      paired: the model's median closer in 327, the baseline's in 244, tied 0; sign test p 0.000588
+  after 3 done (n 317): model 83% (0.23) | adjusted 90% (0.26) | dependent 80% (0.23) | baseline 77% (0.10) | remaining -
+      paired: the model's median closer in 223, the baseline's in 94, tied 0; sign test p 3.07e-13
+  after 4 done (n 78): model 96% (0.29) | adjusted 94% (0.24) | dependent 92% (0.27) | baseline 92% (0.18) | remaining -
+      paired: the model's median closer in 55, the baseline's in 23, tied 0; sign test p 0.000378

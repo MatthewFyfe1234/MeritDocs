@@ -86,10 +86,15 @@ PRODUCT = {u: p for u, _, p in ARCS if u}
 
 # What a case takes on, after the courts model (viewer/models/courts) cut down to the nodes that necessitate
 # the steps: (id, name, steps, descriptors, children)
+CASE = ["case type", "origin", "jury demand", "pro se plaintiff", "plaintiffs", "defendants", "class action",
+        "demanded", "sub-category"]
 SPECIFICATION = ("resolution", "Court resolution", ["complaint", "close"],
                  [{"name": "case type", "kind": "categorical"},
                   {"name": "origin", "kind": "categorical"}, {"name": "jury demand", "kind": "categorical"},
-                  {"name": "pro se plaintiff", "kind": "categorical"}], [
+                  {"name": "pro se plaintiff", "kind": "categorical"},
+                  {"name": "plaintiffs", "kind": "numerical"}, {"name": "defendants", "kind": "numerical"},
+                  {"name": "class action", "kind": "categorical"}, {"name": "demanded", "kind": "numerical"},
+                  {"name": "sub-category", "kind": "categorical"}], [
     ("plaintiff", "Plaintiff's case", [], [], [
         ("dismissal-opposition", "Opposition to dismissal", ["mtd-response"], [], []),
         ("judgment-opposition", "Opposition to summary judgment", ["sj-response"], [], []),
@@ -138,6 +143,7 @@ class Sources:
         self.cases, self.props, self.entries = {}, defaultdict(dict), defaultdict(list)
         self.judge, self.judges = {}, {}                  # assigned judge by case; name by judge entity
         self.lawyers = defaultdict(lambda: {"initiating": [], "defendant": []})
+        self.party_counts = defaultdict(Counter)        # each case's parties by side
         self.names = {}
         labels, refs, side, case_of = defaultdict(set), defaultdict(list), {}, {}
         self.case_type = {}
@@ -156,6 +162,7 @@ class Sources:
                     self.judge[r["case"]] = short(r["judge_entity"])
             for r in rows(folder, "parties"):
                 side[r["party"]], case_of[r["party"]] = r["side"], r["case"]
+                self.party_counts[r["case"]][r["side"]] += 1
             for r in rows(folder, "lawyers"):
                 s = side.get(r["party"])
                 if s in ("initiating", "defendant"):
@@ -293,6 +300,13 @@ def read_cases():
             "origin": "Removed" if p.get("IdbOrigin") == "2.0" else "Filed",
             "jury demand": JURY.get(p.get("IdbJury"), "None"),
             "pro se plaintiff": "Yes" if p.get("IdbProse") in ("1.0", "3.0") else "No",
+            # the case's own makeup at filing (2026-11-27): its parties, a class action, the amount demanded
+            # (thousands of dollars, 0 where none), the statute's sub-category
+            "plaintiffs": src.party_counts[c]["initiating"],
+            "defendants": src.party_counts[c]["defendant"],
+            "class action": "Yes" if p.get("IdbClassact") in ("1", "1.0") else "No",
+            "demanded": float(p.get("IdbDemanded") or 0),
+            "sub-category": p.get("CaseSubCategoryText") or "None",
         }
     print(f"{len(cases)} cases; left out, stood in for, or steps dropped as out of the rules' order: {dict(dropped)}")
     return cases, src
@@ -352,7 +366,7 @@ def derive_selections(cases):
             if s in NODE:
                 groups[GROUP[NODE[s]]].append(instance(i, NODE[s]))
         selections[i] = instance(i, "resolution",
-                                 {k: c[k] for k in ("case type", "origin", "jury demand", "pro se plaintiff")},
+                                 {k: c[k] for k in CASE},
                                  [instance(i, g[0], children=groups[g[0]]) for g in SPECIFICATION[4] if groups[g[0]]])
     return selections
 

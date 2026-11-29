@@ -17,7 +17,7 @@ const DESCRIPTORS = 'With descriptors', CONTEXT = 'With context', MIXED = 'Mixed
   EXTENSION = 'Extension', PROGRESS = 'During progress', CONTRACTS = 'Contracts', ACCUMULATION = 'Accumulation';
 
 /** The concepts and claims every source is checked against, by stage; rows sharing a group sit indented under it.
-    Forecasting runs from a baseline, with neither descriptors nor context, through each added in turn, to mixed
+    Forecasting runs from the step baseline, with neither descriptors nor context, through each added in turn, to mixed
     contexts, each context a forecast filtered on it; a sub row sits under the row before it. tone 'red' marks a row
     still in question. */
 export const checklist: readonly {
@@ -33,7 +33,7 @@ export const checklist: readonly {
   { id: 'selfselect-choice', stage: PLAN, group: CONTRACTS, sub: true, name: 'Choice', claim: 'Agents shown a contract’s forecasts take the work they are best placed for.' },
   { id: 'selfselect-outcome', stage: PLAN, group: CONTRACTS, sub: true, name: 'Outcome', claim: 'Self-selected work goes better than assigned work.' },
   { id: 'selfselect-bias', stage: PLAN, group: CONTRACTS, sub: true, name: 'Bias in the trace', claim: 'Self-selection biases the trace towards agents’ strengths.' },
-  { id: 'forecasting', stage: RISK, name: 'Baseline forecast', claim: 'Forecasts accumulated from each step’s past records, with no descriptors or context, are calibrated at the risk level set.' },
+  { id: 'forecasting', stage: RISK, name: 'Step baseline', claim: 'Forecasts accumulated from each step’s past records, with no descriptors or context, are calibrated at the risk level set.' },
   { id: 'thinning', stage: RISK, name: 'Less history needed', claim: 'Forecasts built from each step’s records need fewer past projects than forecasts of the whole project.' },
   { id: 'selection', stage: RISK, name: 'Against reference class forecasting', claim: 'Forecasts built from each step’s records are more accurate than forecasts of the whole project from past projects’ totals.' },
   { id: 'metric-kind', stage: RISK, name: 'Any kind of metric', claim: 'The model forecasts any metric the trace records, numerical or categorical, a category as its distribution over the categories.' },
@@ -56,6 +56,7 @@ export const checklist: readonly {
   { id: 'along-paths', stage: RISK, group: ACCUMULATION, name: 'Along the path', claim: 'Elapsed values accumulated along the process forecast better than the steps’ sum, where steps overlap.' },
   { id: 'merge', stage: RISK, group: ACCUMULATION, name: 'At a merge', claim: 'At a step fed by several paths, the maximum taken over their distributions forecasts better than the critical path of medians.' },
   { id: 'sum-percentiles', stage: RISK, group: ACCUMULATION, name: 'A percentile of a sum', claim: 'Accumulating distributions is calibrated where summing the steps’ percentiles is too cautious.' },
+  { id: 'correlated', stage: RISK, group: ACCUMULATION, name: 'Steps running together', claim: 'Where a project’s steps run long together, accumulating them as dependent is calibrated where accumulating them as independent is too narrow.' },
   { id: 'interaction', stage: RISK, group: ACCUMULATION, tone: 'red', name: 'Co-selected nodes', claim: 'Co-selected nodes interact, so the additive forecast under-predicts them.' },
   { id: 'floors', stage: RISK, name: 'Eligibility criteria', claim: 'Criteria on an agent’s recorded exposure or performance admit agents who overrun less.' },
   { id: 'extension', stage: CONTROL, group: EXTENSION, name: 'Selections deepen', claim: 'Selections deepen during execution, and earlier records stay valid.' },
@@ -72,7 +73,7 @@ export const checklist: readonly {
 
 /** A group's claim, given once on its heading row where its rows share one. */
 const groupClaims: Record<string, string> = {
-  [CONTEXT]: 'Forecasts filtered on each context recorded in the trace, without the descriptors, are more accurate than the baseline, for whichever metric the source forecasts.',
+  [CONTEXT]: 'Forecasts filtered on each context recorded in the trace, without the descriptors, are more accurate than the step baseline, for whichever metric the source forecasts.',
 };
 
 /** The checklist's rows under each stage, a group's name given before its first row. */
@@ -99,7 +100,7 @@ export type TestId = string;
 export type Status = 'tested' | 'partial' | 'not testable' | 'not yet run';
 
 /** A row's status and note; in Forecasting & risk, also its typical error (%) and share over at r = 0.8, its change
-    read against the forecast it builds on: the baseline's, or from where it builds on another (the descriptors
+    read against the forecast it builds on: the step baseline's, or from where it builds on another (the descriptors
     alone, for a context), unless the row is scored on another basis (base: false). */
 export type ChecklistEntry = {
   status: Status; note: ReactNode; error?: number; over?: number; from?: number; base?: false;
@@ -111,7 +112,7 @@ const figure: CSSProperties = { textAlign: 'center' };
 /** The checklist runs over several pages, so it breaks between rows rather than starting on a fresh page. */
 const breakable: CSSProperties = { breakInside: 'auto' };
 
-/** Typical error against the baseline's, in points. */
+/** Typical error against the step baseline's, in points. */
 const againstBase = (error?: number, base?: number) =>
   error === undefined || base === undefined ? '' : error === base ? '0' : `${error > base ? '+' : '−'}${Math.abs(error - base)}`;
 export type DatasetChecklist = Partial<Record<TestId, ChecklistEntry>>;
@@ -138,7 +139,7 @@ function summary(entries: ChecklistEntry[], note: string): ChecklistEntry | unde
   return { status, note };
 }
 
-/** A source's checklist with its Baseline forecast row derived from its factor entries, and a row per context from
+/** A source's checklist with its Step baseline row derived from its factor entries, and a row per context from
     its context entries, so each status is entered once, unless the source gives the row itself. */
 export function withDerived(
   d: { checklist: DatasetChecklist; factors?: Entries<FactorId>; contexts?: Entries<ContextId> },
@@ -362,11 +363,11 @@ export function EntryTable<K extends string>({ items, entries, label }: {
 export const modes = [
   { id: 'workflow', name: 'Source’s workflow', group: 'Process' },
   { id: 'reasoned', name: 'Rules or reference', group: 'Process' },
-  { id: 'plans', name: 'Plans', group: 'Process' },
+  { id: 'plans', name: 'Schedules', group: 'Process' },
   { id: 'observed', name: 'Observed order', group: 'Process' },
   { id: 'fixed', name: 'Fixed', group: 'Selection' },
-  { id: 'ran', name: 'From steps run', group: 'Selection' },
-  { id: 'found', name: 'Added as found', group: 'Selection' },
+  { id: 'ran', name: 'Read back', group: 'Selection' },
+  { id: 'found', name: 'Extended by findings', group: 'Selection' },
   { id: 'before', name: 'Known before', group: 'Selection' },
 ] as const;
 

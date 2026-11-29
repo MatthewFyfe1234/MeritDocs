@@ -2,6 +2,8 @@
 
    typical      the typical error: the median of |actual - forecast| / forecast, at r 0.5, a forecast of 0 or less a
                 miss (error)
+   ratio        the typical ratio error: the median of |log(actual / forecast)|, given as exp of it less 1, so a
+                forecast half the actual and one double it are both 100% off (ratio_error)
    over         the share of actuals over a forecast, at r, against 1 - r, a tie counted half (beyond)
    brier        the mean squared error of a forecast share against what happened (0 or 1)
    skill        1 - a score over a reference's (the base rate's, say): above 0 better than the reference
@@ -9,7 +11,8 @@
    cramers_v    the association of two categorical lists, 0 none to 1 one fixing the other
    sign_test    the two-sided p of a split of wins and losses as uneven, each a coin toss
    pinball      the quantile score of a forecast at r, a proper score: lower better, scaled by the actual
-   interval     a bootstrap interval of a measure over cases, resampled with replacement"""
+   interval     a bootstrap interval of a measure over cases, resampled with replacement
+   checked      a warning where a forecast's scores look broken rather than poor, to check before writing it up"""
 
 import math
 import statistics as st
@@ -28,10 +31,45 @@ def typical(pairs):
     return st.median(errors) if errors else None
 
 
+def ratio_error(actual, forecast):
+    """exp(|log(actual / forecast)|) - 1, over and under alike (2026-11-29): error caps a forecast above the actual
+       at 100% off and leaves one below unbounded, so it favours forecasting high. A forecast or actual of 0 or less a
+       miss (infinite), unless both are 0."""
+    if actual == forecast == 0:
+        return 0.0
+    return math.exp(abs(math.log(actual / forecast))) - 1 if actual > 0 and forecast > 0 else math.inf
+
+
+def ratio(pairs):
+    """pairs: [(actual, forecast)], the median ratio error (see ratio_error); None where no forecast is given."""
+    errors = [ratio_error(a, f) for a, f in pairs if f is not None]
+    return st.median(errors) if errors else None
+
+
 def beyond(actual, forecast):
     """1 where the actual is over the forecast, a half where it equals it, 0 under: a whole-number metric often equals
        its forecast, and counting that as under would read the share over low."""
     return 1.0 if actual > forecast else 0.5 if actual == forecast else 0.0
+
+
+def checked(label, err=None, over8=None, n=None, before=None, err_before=None):
+    """A line warning of scores that look broken rather than poor, or "" if none: rarely exceeded at r 0.8 (under
+       0.10 against 0.20, the forecast too wide or shifted), exceeded most of the time (over 0.5, too narrow or
+       short), a typical error over 150% or more than double the checkpoint before's (err_before), or more cases
+       counted than at the checkpoint before (before), which a later checkpoint, reached by fewer projects, cannot
+       have. A warning to look, not a verdict."""
+    found = []
+    if over8 is not None and over8 < 0.10:
+        found.append(f"rarely exceeded at r 0.8 ({over8:.2f})")
+    if over8 is not None and over8 > 0.5:
+        found.append(f"exceeded at r 0.8 in {over8:.2f}")
+    if err is not None and err > 1.5:
+        found.append(f"typical error {err:.0%}")
+    if err is not None and err_before and err > 2 * err_before:
+        found.append(f"typical error {err:.0%} against {err_before:.0%} at the checkpoint before")
+    if n is not None and before is not None and n > before:
+        found.append(f"{n} counted against {before} at the checkpoint before")
+    return f"      check {label}: " + "; ".join(found) if found else ""
 
 
 def over(pairs):
@@ -117,14 +155,20 @@ def between(groups, least, fewest):
     return sum(len(v) * (st.mean(v) - m) ** 2 for v in kept) / total if total else None
 
 
+FLOOR = 1e-6                                     # a forecast at or below zero read as this share of the actual
+
+
 def pinball(actual, forecast, r):
-    """The quantile (pinball) score of the forecast at r, as a share of the actual: r times the shortfall where the
-       actual is over the forecast, 1 - r times the excess where under. Proper, so it rewards sharpness and
-       calibration together; a forecast at or below zero scored as it is, not left out. None where the actual is not
-       above zero."""
+    """The quantile (pinball) score of the forecast at r on the log scale: u = log(actual) - log(forecast), r times u
+       where the actual is over the forecast, 1 - r times -u where under. Proper for the quantile at r (a quantile
+       keeps its place under the log, and no weight depends on the outcome), so it rewards sharpness and calibration
+       together, and scale-free, a project's size not weighting it. A forecast at or below zero read as FLOOR times
+       the actual, a heavy miss, not left out. None where the actual is not above zero. (Until 2026-11-28 the score
+       was divided by the actual, which weights each case by its outcome and so is not proper: it favoured forecasting
+       low.)"""
     if actual <= 0:
         return None
-    u = (actual - forecast) / actual
+    u = math.log(actual) - math.log(max(forecast, FLOOR * actual))
     return u * r if u >= 0 else -u * (1 - r)
 
 

@@ -1,6 +1,6 @@
 {
   "id": "order",
-  "name": "Work order",
+  "name": "Ordered parts",
   "steps": [
     "final-qc",
     "packing"
@@ -25,7 +25,7 @@
       "children": [
         {
           "id": "machined",
-          "name": "Machined",
+          "name": "Machined form",
           "steps": [
             "machining",
             "machining-qc"
@@ -35,7 +35,7 @@
         },
         {
           "id": "marked",
-          "name": "Marked",
+          "name": "Laser marking",
           "steps": [
             "laser"
           ],
@@ -44,7 +44,7 @@
         },
         {
           "id": "flat-ground",
-          "name": "Flat ground",
+          "name": "Flat-ground faces",
           "steps": [
             "flat-grinding"
           ],
@@ -53,7 +53,7 @@
         },
         {
           "id": "heat-treated",
-          "name": "Heat treated",
+          "name": "Hardening",
           "steps": [
             "heat"
           ],
@@ -62,7 +62,7 @@
         },
         {
           "id": "lapped",
-          "name": "Lapped",
+          "name": "Lapped faces",
           "steps": [
             "lapping"
           ],
@@ -71,7 +71,7 @@
         },
         {
           "id": "round-ground",
-          "name": "Round ground",
+          "name": "Round-ground diameters",
           "steps": [
             "round-grinding"
           ],
@@ -82,7 +82,7 @@
     },
     {
       "id": "version",
-      "name": "Version change",
+      "name": "Revision",
       "steps": [
         "fix"
       ],

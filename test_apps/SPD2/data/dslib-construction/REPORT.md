@@ -4,6 +4,17 @@ Source: DSLIB v3.4, the OR&S project database (Batselier and Vanhoucke, 2015): s
 submitted together (C2016-11 to C2016-26), each a workbook of activities with planned and actual durations and
 costs, tracked over several periods.
 
+## Record quality
+
+From trust-*.txt in data/prospectingclaude/.
+
+- Durations whole days, 67% on multiples of 5, the estate's slots.
+- The estate's durations are planned slots, not measured times.
+- In 4 of 16 houses a step began before one the derived process puts ahead of it (32 of 727 pairs), each a link the
+  schedules record (floor insulation after screed, the ventilation's and electrics' finishing after the plumbing's;
+  order-dslib-construction.txt).
+- The tracking typed in after the fact, its order kept as a finding.
+
 ## Preparation
 
 ### The cut
@@ -17,10 +28,6 @@ Fixed before any forecast was run:
 - DSLIB grades every house's project and tracking data green for authenticity.
 - The metric is cost: the estate's durations ran to plan, in fixed five-day slots, while every house's costs were
   tracked and deviate. Duration is kept, accumulated along paths, for the claims about order.
-- Record quality (trust-*.txt in data/prospectingclaude/): durations whole days, 67% on multiples of 5, the estate's
-  slots. In 4 of 16 houses a step began before one the derived process puts ahead of it (32 of 727 pairs), each a
-  link the schedules record (floor insulation after screed, the ventilation's and electrics' finishing after the
-  plumbing's; order-dslib-construction.txt); the tracking typed in after the fact, kept as a finding.
 
 ### The transformation
 
@@ -36,9 +43,15 @@ The importer (importers/import_dslib_construction.py) reads the houses' workbook
    cyclic, mostly where the single houses' order differs from the estate's (underfloor heating before the electrics'
    first phase, flooring before plastering); two links within a trade that jumped a step are left out (floor
    insulation to flooring, past screed; plumbing phase 1 to underfloor heating).
-3. master_specification.json: the house, its structure and its finishing, each step on a node of its own bound to
-   the step's planned cost; the house bound to its total planned cost. An estate house derives the finishing, a
-   single house the structure and the finishing, C2016-15 the structure alone: 7 distinct processes.
+3. master_specification.json (2026-11-28): the house, bound to its total planned cost; beneath it its components
+   (structure, envelope, plot, ventilation, sanitary and heating, electrics, utility connections, walls and
+   ceilings, floors, interior joinery, kitchen, painting); beneath a component the systems or works a house takes
+   or leaves on their own (service openings, underfloor heating, solar panels, roof insulation, the surveys, the
+   finishing of plaster and floors; the estate's services installed in more fixes than the single houses', three for
+   ventilation and electrics, four for sanitary and heating, the extra fixes a system of their own). Each node carries the planned cost
+   of each of its own steps, informing that step alone. An
+   estate house derives the finishing, a single house the structure and the finishing, C2016-15 the structure
+   alone: 7 distinct processes. The arcs carry each step's product.
 4. selections.json and trace.json: one selection per house, one record per activity tracked and metric (986).
    An activity with no actuals has no record, rather than zero.
 5. dataset.json: duration accumulates along paths.
@@ -57,9 +70,8 @@ forecast from houses finished before it.
 3. Planned cost is the only descriptor: no quantities (areas, lengths) from which a unit rate could be learnt, as a
    quantity surveyor would; the contractor's plan, priced from the bill of quantities and quotes, is better still
    for most houses.
-4. The estate's durations are planned slots, not measured times.
-5. The schedules link activities only in part, and twelve of their links run against the order taken.
-6. The single houses' activities are mapped onto the estate's by judgment (below).
+4. The schedules link activities only in part, and twelve of their links run against the order taken.
+5. The single houses' activities are mapped onto the estate's by judgment (below).
 
 ## Mapping assumptions
 

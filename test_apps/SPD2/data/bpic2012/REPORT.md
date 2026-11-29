@@ -4,6 +4,16 @@ Source: BPI Challenge 2012 (van Dongen, 4TU.ResearchData, 2012, doi 10.4121/uuid
 the event log of a Dutch financial institute's personal loan applications, October 2011 to March 2012: 13,087
 applications, of which 9,606 kept.
 
+## Record quality
+
+From trust-*.txt in data/prospectingclaude/.
+
+- Events timestamped by the workflow system, none typed in.
+- No step begun before one feeding it.
+- Work never exceeds the time elapsed.
+- 13% of a member of staff's sessions overlap another of their own, as if at two items at once (or a session left
+  open).
+
 ## Preparation
 
 ### The cut
@@ -18,25 +28,28 @@ Fixed before the model was run on the dataset:
   or cancelled before any work are left out.
 - Chosen as the one candidate found that records when a resource starts and completes each piece of work, so work is
   timed apart from waiting. Not chosen by how well it forecasts.
-- A quick forward test on the raw records was run before this cut was fixed (the executor's own records against
-  pooled, and the loan amount); the cut takes nothing from it.
-- Record quality (trust-*.txt in data/prospectingclaude/): events timestamped by the workflow system, none typed in;
-  no step begun before one feeding it; work never exceeds the time elapsed; but 13% of a member of staff's sessions
-  overlap another of their own, as if at two items at once (or a session left open).
 
 ### The transformation
 
 The importer (importers/import_bpic2012.py) reads the source in data/bpic2012/source/ and writes:
 
-1. master_specification.json: the application, with the amount requested as a numerical descriptor, and a node for
-   each stage it reached.
+1. master_specification.json: what a loan takes on, each part added as the bank or the customer decides, all
+   siblings under the loan (the order they come in is the process's):
+   - the loan, with the amount requested as a numerical descriptor;
+   - a lead, where it arrived as one (handle leads);
+   - the application form, once taken forward (complete application);
+   - the offer, once accepted (follow up offers), one node however many were made, as offers after the first are
+     made during the follow-up;
+   - the returned file, the signed offer and its documents (validate application), with its missing documents where
+     they are (follow up incomplete files).
+   A declined application is one these decisions never extended.
 2. master_process.json: five jobs, five steps, one shared process in the order applications move through it, an arc
    for each move they make.
    - Handle leads, complete application, follow up offers, validate application, follow up incomplete files.
 3. resources.json: 56 agents, the resources who started work items, by their anonymised id, each qualified for the
    steps they worked at.
-4. selections.json: one per application, the stages it reached (leads 4,755, completion 7,366, offer follow-up 5,006,
-   validation 3,207, incomplete files 1,647).
+4. selections.json: one per application, the nodes its decisions added (lead 4,755, form 7,366, offer 5,006,
+   returned file 3,207, missing documents 1,647); each selection derives exactly the steps its records reach.
 5. trace.json: one record per step, agent and metric, dated by when the work item was first scheduled.
    - work: hours between each START and its COMPLETE, summed over the agent's sessions on the item.
    - wait: hours from first scheduled to first started.
@@ -95,8 +108,8 @@ tables are in RESULTS.md.
 
 | Item | Status | Note |
 |---|---|---|
-| Calibration | ☐ | Forward by month. |
-| Steps against the whole project | ☐ | |
+| Calibration | ✗ | Forward by month, turnaround 0.30 over at r 0.8 (baseline 0.27): the month's past holds only the applications already ended. Leave-one-out 0.24. |
+| Steps against the whole project | ✗ | Behind at the start (turnaround 67% against 60%); during progress the steps closer from the second step (115 against 71). |
 | Transfer to sparse project types | – | One project type. |
 | Executor-specific forecasts | ☐ | Quick test on raw records: work error 77% pooled, 69% from the executor's own records, calibration held. |
 | Context after binding | ☐ | The executor; the weekday or hour scheduled. |

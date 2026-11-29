@@ -1,4 +1,4 @@
-"""A trial of the fit on the logarithms (business.analysis.forecasting.LOG_FIT): each dataset evaluated as the
+"""A trial of the fit on the logarithms (simulation.fit_trials, LOG_FIT): each dataset evaluated as the
 descriptor runs are (simulation.evaluation, contexts off, at most CAP projects), the fit as it is and on the logs, on
 the projects both forecast: the whole project's typical error and share over at r 0.5, 0.8 and 0.9, and each step's
 typical error.
@@ -8,8 +8,7 @@ typical error.
 import statistics as st
 import sys
 
-from business.analysis import forecasting
-from simulation import evaluation, results
+from simulation import evaluation, fit_trials, results
 from simulation.descriptors import RUNS
 from simulation.scoring import beyond, error
 
@@ -20,9 +19,8 @@ def main(dataset):
     metric, per_fold = next((m, p) for d, m, p in RUNS if d == dataset)
     runs = {}
     for label, on in (("as it is", False), ("on the logs", True)):
-        forecasting.LOG_FIT = on
-        runs[label] = evaluation.evaluation(dataset, metric=metric, per_fold=per_fold, contexts=False, cap=CAP)
-    forecasting.LOG_FIT = False
+        with fit_trials.trial(LOG_FIT=on):
+            runs[label] = evaluation.evaluation(dataset, metric=metric, per_fold=per_fold, contexts=False, cap=CAP)
     got = {k: {p["project"]: p for p in e["projects"] if p["model"].get(0.5)} for k, e in runs.items()}
     common = set.intersection(*(set(v) for v in got.values()))
     lines = [f"{dataset} {metric}, the fit as it is and on the logarithms, on the {len(common)} projects both forecast"]

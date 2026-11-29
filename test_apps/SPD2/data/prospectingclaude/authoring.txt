@@ -1,16 +1,16 @@
 == authoring
-  dslib-it duration, technical-design, by designed-component count (11 forecast): rank correlation of the model's error with it -0.76
-    low (0-0, n 3): model 3000%, plain 99%, spread 18769.0 | middle (1-2, n 4): model 21%, plain 84%, spread inf | high (2-12, n 4): model 18%, plain 80%, spread 1.4
-  dslib-it duration, coding, by coded-component count (13 forecast): rank correlation of the model's error with it +0.06
-    low (0-0, n 4): model 95%, plain 96%, spread 34.7 | middle (0-2, n 4): model 176%, plain 76%, spread inf | high (3-6, n 5): model 74%, plain 78%, spread 5.4
-  dslib-it duration, test-execution, by tested-component count (9 forecast): rank correlation of the model's error with it +0.09
-    low (0-0, n 3): model 72%, plain 72%, spread 12.7 | middle (0-0, n 3): model 138%, plain 11%, spread 5.6 | high (1-4, n 3): model 64%, plain 39%, spread 7.4
+  dslib-it duration, technical-design, by component-design count (11 forecast): rank correlation of the model's error with it -0.45
+    low (1-1, n 3): model inf%, plain 95%, spread inf | middle (1-2, n 4): model 21%, plain 107%, spread 1.8 | high (2-12, n 4): model 54%, plain 80%, spread 3.2
+  dslib-it duration, coding, by component-code count (13 forecast): rank correlation of the model's error with it +0.08
+    low (1-1, n 4): model 38%, plain 129%, spread 2.3 | middle (1-2, n 4): model 109%, plain 76%, spread inf | high (3-6, n 5): model 44%, plain 78%, spread 2.0
+  dslib-it duration, test-execution, by component-tests count (10 forecast): rank correlation of the model's error with it +0.29
+    low (1-1, n 3): model 73%, plain 72%, spread 4.3 | middle (1-1, n 3): model 37%, plain 11%, spread 2.6 | high (1-4, n 4): model inf%, plain 53%, spread inf
   bpic2012 work, leads, by application.amount (500 forecast): rank correlation of the model's error with it +0.22
     low (100-6000, n 166): model 60%, plain 54%, spread 3.5 | middle (6000-15000, n 167): model 58%, plain 53%, spread 3.5 | high (15000-75000, n 167): model 173%, plain 47%, spread 198.7
   bpic2012 work, offers, by application.amount (500 forecast): rank correlation of the model's error with it +0.48
     low (1000-9000, n 166): model 64%, plain 75%, spread 4.4 | middle (9000-17500, n 167): model 78%, plain 76%, spread 6.7 | high (17500-60000, n 167): model 2298%, plain 69%, spread inf
-  dslib-construction cost, underfloor, by underfloor-work.planned cost (6 forecast): rank correlation of the model's error with it +0.83
+  dslib-construction cost, underfloor, by underfloor-heating.planned cost, underfloor (6 forecast): rank correlation of the model's error with it +0.83
     low (1716.95-1720.69, n 2): model 8%, plain 5%, spread 1.2 | middle (1849.78-2102, n 2): model 20%, plain 2%, spread 1.6 | high (2557-5467, n 2): model 61%, plain 111%, spread 4.5
-  dslib-construction cost, roof-insulation, by roof-insulation-work.planned cost (11 forecast): rank correlation of the model's error with it +0.10
+  dslib-construction cost, roof-insulation, by roof-insulation.planned cost, roof-insulation (11 forecast): rank correlation of the model's error with it +0.10
     low (2121.48-2146.11, n 3): model 16%, plain 20%, spread 1.8 | middle (2227.91-2390.49, n 4): model 25%, plain 12%, spread 1.7 | high (2466.18-2636.98, n 4): model 24%, plain 35%, spread 1.5
 

@@ -2,10 +2,14 @@
 Health Information System, through its public interface's API, and writes the model's JSON files from them.
 
 Each outbreak of high pathogenicity avian influenza in poultry, in the events chosen, is a project on one shared
-master process, mapped before any outbreak: a step for each control measure (MEASURES), in turn (CHAIN), then the
-outbreak resolved. Each measure the country reports applied is
+master process, mapped before any outbreak: a step for each control measure (MEASURES), side by side but for culling,
+disposal and disinfection in turn (SEQUENCE), each in its skillset's job (JOB_OF), then the outbreak resolved. Each
+measure the country reports applied is
 a node of the outbreak's selection and brings its step, so an outbreak, once found, derives its plan from the
-measures alone. WAHIS dates no measure: each is recorded untimed (0 days) and the outbreak's days, from its start to
+measures alone. The measures sit under what they act on (PARTS, 2026-11-28): the infected premises, the zone, the
+contacts, the surroundings, the animals screened, wildlife and the population at risk; a part with one measure
+carries its step itself. Each measure stays its own node, as countries apply them one by one (tracing without
+quarantine in 3,989 outbreaks, say). WAHIS dates no measure: each is recorded untimed (0 days) and the outbreak's days, from its start to
 when the country reports it ended, are recorded on resolving it, with the animals killed. (Laboratory confirmation is
 reported for the event, mostly, not for each outbreak.) What is known when an outbreak is found, the country, the
 kind of unit, the species, the animals at risk and how many outbreaks its event has had before it, is bound on its
@@ -70,17 +74,39 @@ MEASURES = {
                   "Flocks vaccinated"),
 }
 STEP_OF = {" ".join(name.split()): s for s, (_, names, _, _) in MEASURES.items() for name in names}
-# One veterinary service works the measures in turn, each passing its product to the next, an outbreak's skipped
-# measure passing it on down the line: containment (quarantine, movement, zoning), the extent found (screening,
-# surveillance in and outside the zone, tracing), culling, disposal and disinfection, vaccination and wildlife,
-# then the outbreak resolved
-CHAIN = ["quarantine", "movement", "zone", "screen", "survey_in", "survey_out", "trace", "cull", "dispose",
-         "disinfect", "vaccinate", "wildlife", "resolve"]
+# What the measures act on: (node, name, its measures); a part of several holds each as a node beneath it, a part of
+# one is that measure's node itself
+PARTS = [("premises", "Infected premises", ["cull", "dispose", "disinfect"]),
+         ("zone-area", "Restricted zone", ["zone", "movement", "survey_in"]),
+         ("contacts", "Contacts", ["trace", "quarantine"]),
+         ("surroundings", "Surroundings", ["survey_out"]),
+         ("screening", "Inspected animals", ["screen"]),
+         ("wildlife", "Wildlife", ["wildlife"]),
+         ("population", "Population at risk", ["vaccinate"])]
+NODE_OF = {ms[0]: p for p, _, ms in PARTS if len(ms) == 1}      # a single measure's node: its part
+# The measures run side by side, each from its order to the outbreak resolved, but for the one true sequence: the
+# carcasses culled, then disposed of, then the premises disinfected (SEQUENCE). Zoning, movement control, culling and
+# surveillance run at once in practice; a chain would accumulate the days along a path that does not exist (the
+# measures are untimed here, 0 days, so it moved no forecast, but misstated the process; a chain of all thirteen until
+# 2026-11-27).
+SEQUENCE = ["cull", "dispose", "disinfect"]
 PRODUCT = {**{s: out for s, (_, _, _, out) in MEASURES.items() if out}, "cull": "Carcasses",
            "dispose": "Premises cleared"}
 ARCS = ([(into, None, s) for s, (_, _, into, _) in MEASURES.items() if into]
-        + [(PRODUCT[u], u, v) for u, v in zip(CHAIN, CHAIN[1:])]
+        + [(PRODUCT[u], u, v) for u, v in zip(SEQUENCE, SEQUENCE[1:])]
+        + [(PRODUCT[s], s, "resolve") for s in MEASURES if s not in SEQUENCE[:-1]]
+        # culling and disposal each into resolution as well (2026-11-29): a product passes skipped steps only within
+        # the receiving step's job, so an outbreak that culled without disposing or disinfecting (99), or disposed
+        # without disinfecting (93), left its product reaching no step
+        + [("Holding depopulated", "cull", "resolve"), ("Waste disposed of", "dispose", "resolve")]
         + [("Outbreak report", None, "resolve"), ("Outbreak resolved", "resolve", None)])
+# The measures' skillsets, each a job; the country's veterinary service the agent of every one
+JOBS = {"containment": ("CT", "Containment"), "surveillance": ("SV", "Surveillance"),
+        "destruction": ("DS", "Destruction"), "protection": ("PR", "Vaccination and wildlife"),
+        "resolution": ("RS", "Resolution")}
+JOB_OF = {"quarantine": "CT", "movement": "CT", "zone": "CT", "screen": "SV", "survey_in": "SV", "survey_out": "SV",
+          "trace": "SV", "cull": "DS", "dispose": "DS", "disinfect": "DS", "vaccinate": "PR", "wildlife": "PR",
+          "resolve": "RS"}
 
 
 # Fetching ------------------------------------------------------------------------------------------------------
@@ -177,22 +203,34 @@ def read_outbreaks():
     return cases
 
 
+def parts_of(i, measures):
+    """The outbreak's parts holding the measures applied (PARTS): a part of several with a node beneath for each
+       measure applied, a part of one as that measure's node."""
+    out = []
+    for p, _, ms in PARTS:
+        applied = [s for s in ms if s in measures]
+        if applied:
+            out.append(instance(i, p, children=[] if len(ms) == 1 else [instance(i, s) for s in applied]))
+    return out
+
+
 def derive():
-    """The outbreak, with what is known when it is found, and a node for each measure applied; the countries'
-       veterinary services as agents."""
+    """The outbreak, with what is known when it is found, and the parts its measures act on, each measure applied a
+       node (PARTS); the countries' veterinary services as agents."""
     cases = read_outbreaks()
     known = ["country", "unit", "species", "susceptible", "outbreaks before"]
     steps = [(s, name) for s, (name, *_) in MEASURES.items()] + [("resolve", "Resolve")]
+    nodes = [(p, name, ms, [], []) if len(ms) == 1 else
+             (p, name, [], [], [(s, MEASURES[s][0], [s], [], []) for s in ms]) for p, name, ms in PARTS]
     build(DATASET_ID,
-          {"jobs": [{"id": "VS", "name": "Veterinary service"}],
-           "steps": [{"id": s, "name": name, "job": "VS"} for s, name in steps],
+          {"jobs": [{"id": j, "name": name} for j, name in JOBS.values()],
+           "steps": [{"id": s, "name": name, "job": JOB_OF[s]} for s, name in steps],
            "arcs": [{"product": p, "src": u, "tgt": v, "basis": "reasoned"} for p, u, v in ARCS],
            "metrics": METRICS},
-          specification(("outbreak", "Outbreak", ["resolve"],
+          specification(("outbreak", "Outbreak brought under control", ["resolve"],
                          [{"name": d, "kind": "numerical" if d in ("susceptible", "outbreaks before") else "categorical"}
-                          for d in known],
-                         [(s, name, [s], [], []) for s, (name, *_) in MEASURES.items()])),
-          {i: instance(i, "outbreak", {d: c[d] for d in known}, [instance(i, s) for s in c["measures"]])
+                          for d in known], nodes)),
+          {i: instance(i, "outbreak", {d: c[d] for d in known}, parts_of(i, c["measures"]))
            for i, c in cases.items()},
           derive_trace(cases),
           lambda a: f"Veterinary service of {a[1:]}", records=RECORDS)

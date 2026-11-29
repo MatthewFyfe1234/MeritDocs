@@ -138,7 +138,7 @@ def pooling():
     pooled = unfolding.unfolding("levy", "hours")
     with model(T=T, selections=selections):
         same = unfolding.unfolding("levy", "hours")
-    at = lambda rows: {(k, i): (a, f["model"]) for k, a, f, i in rows if f.get("model")}
+    at = lambda rows: {(k, i): (a, f["model"]) for k, a, f, i, *_ in rows if f.get("model")}
     P, R = at(pooled), at(same)
     print("\nOperations done: pooled across routes | same route only, typical error (over at r 0.8) | closer, pooled / same")
     for k in sorted({k for k, _ in P}):

@@ -28,6 +28,7 @@ from business.analysis.forecasting import descriptor_values, distribution, perce
 from simulation import results
 from simulation.contexting import labels
 from simulation.descriptors import Nothing
+from simulation.evaluation import case_mix
 from simulation.progress import Progress
 from simulation.scoring import cramers_v
 
@@ -219,9 +220,7 @@ def main(dataset, only=None):
     only = only.split(",") if only else None
     M = business.load_model(dataset)
     S, mu, T, trace = M["selections"], M["mu"], M["T"], M["trace"]
-    uses = M["uses"].get(metric) if metric in M["uses"] else None
-    if uses is not None and not uses:
-        uses = None                                         # every descriptor where the dataset sets none
+    uses = case_mix(M, metric)                              # the root's descriptors where the forecast reads none
     A = actuals(M, metric)
     unit = whole(A.values())
     ctx = {n: b(M, metric) for n, b in builders.items()}

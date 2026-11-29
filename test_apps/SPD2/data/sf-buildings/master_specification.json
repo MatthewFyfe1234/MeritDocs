@@ -1,6 +1,6 @@
 {
   "id": "permit",
-  "name": "Permit",
+  "name": "Permitted works",
   "steps": [
     "review",
     "final"
@@ -25,12 +25,32 @@
     {
       "name": "units",
       "kind": "numerical"
+    },
+    {
+      "name": "construction type",
+      "kind": "categorical"
+    },
+    {
+      "name": "occupancy",
+      "kind": "categorical"
+    },
+    {
+      "name": "use",
+      "kind": "categorical"
+    },
+    {
+      "name": "structural notification",
+      "kind": "categorical"
+    },
+    {
+      "name": "ADU",
+      "kind": "categorical"
     }
   ],
   "children": [
     {
       "id": "start",
-      "name": "Start work",
+      "name": "Site set-up",
       "steps": [
         "start"
       ],
@@ -57,7 +77,7 @@
     },
     {
       "id": "close",
-      "name": "Close in",
+      "name": "Walls and ceilings",
       "steps": [
         "close"
       ],

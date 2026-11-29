@@ -1,0 +1,30 @@
+The main evaluations, typical error and ratio error (over and under alike), model and baseline on the
+projects both forecast; high: the share of forecasts above the actual at r 0.5.
+
+dataset              run                             n  typical m / b    ratio m / b   high m / b
+bpic2012             turnaround                    500    67% / 60%      99% / 87%    0.44 / 0.43
+bpic2012             work-nocontext                500    49% / 47%      67% / 64%    0.45 / 0.44
+bpic2012             work                          500    49% / 47%      67% / 64%    0.45 / 0.44
+dslib-construction   cost                           11     5% / 6%        5% / 7%     0.73 / 0.55
+dslib-construction   duration                       11     6% / 11%       7% / 11%    0.64 / 0.36
+dslib-it             cost                           13    43% / -        74% / -      0.62 / -   
+dslib-it             duration                       13    28% / -        40% / -      0.62 / -   
+etp                  turnaround                    344    96% / 165%    394% / 418%   0.42 / 0.36
+hot                  work                           50   145% / 879%    177% / 1039%  0.16 / 0.14
+lade                 minutes-nocontext             416    31% / 31%      33% / 34%    0.52 / 0.51
+lade                 minutes                       416    29% / 31%      32% / 34%    0.53 / 0.51
+levy                 hours                         125    33% / 41%      41% / 51%    0.58 / 0.50
+levy                 rejected                      125   100% / 100%    388% / 360%   0.50 / 0.51
+mimic-iv             duration-nocontext            499    37% / 37%      50% / 52%    0.52 / 0.52
+mimic-iv             duration                      499    38% / 37%      50% / 52%    0.54 / 0.52
+moodle               turnaround-nocontext          500    60% / 62%     105% / 111%   0.52 / 0.44
+moodle               turnaround                    500    59% / 62%      94% / 111%   0.49 / 0.44
+msha                 days                          500    16% / 15%      18% / 17%    0.53 / 0.47
+msha                 hours                         500    41% / 37%      59% / 45%    0.73 / 0.55
+pharma               hours                         468     5% / 5%        5% / 5%     0.51 / 0.51
+pharma               waste                         468    44% / 47%      58% / 58%    0.50 / 0.50
+scales               duration                      379    57% / 53%      77% / 71%    0.35 / 0.34
+sf-buildings         days-nocontext                461    98% / 107%    164% / 171%   0.25 / 0.23
+sf-buildings         days                          244    74% / 80%     111% / 116%   0.37 / 0.30
+wahis                days-nocontext                263    56% / 81%      97% / 115%   0.43 / 0.31
+wahis                days                          263    56% / 81%      97% / 115%   0.43 / 0.31

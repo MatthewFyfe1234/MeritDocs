@@ -3,7 +3,8 @@
   "description": "Three collaborative formalisation projects in Lean run from a blueprint, the Equational Theories Project, Fermat's Last Theorem and PrimeNumberTheorem+: each outstanding task posted as a GitHub issue, claimed by a contributor (one at a time, handed back by a disclaim), delivered as a pull request and merged after review, all time-stamped by GitHub.",
   "importer": "importers.import_etp",
   "operators": {"turnaround": "time"},
-  "preparation": {"folds": {"kind": "time", "months": 1}},
+  "uses": {"turnaround": ["task.project", "task.size"]},
+  "preparation": {"folds": {"kind": "time", "months": 1}, "history": {"descriptor": "task.project", "months": 1}},
   "credit": {
     "source": "GitHub: teorth/equational_theories, ImperialCollegeLondon/FLT, AlexKontorovich/PrimeNumberTheoremAnd (Apache-2.0)",
     "url": "https://github.com/teorth/equational_theories",

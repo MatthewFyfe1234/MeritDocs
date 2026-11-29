@@ -13,10 +13,14 @@
              own records stay in the past given, as a forecast never draws on them, so that a metric
              depending on another is read at the value the project recorded.
      sample  n: with folds of others, only n projects tested, evenly spaced through them by id, each still
-             forecast from every other project's records; for a dataset too large to test every project."""
+             forecast from every other project's records; for a dataset too large to test every project.
+     history {"descriptor": "node.name", "months": n}: with folds in time, the projects filed in the first n
+             months of their group (the descriptor's value: the blueprint projects) history only, never tested,
+             each group's own first block (see history)."""
 
 import json
 from bisect import bisect_left
+from collections.abc import Set
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 
@@ -30,6 +34,29 @@ class Fold:
     tested: list                                 # the projects tested, by id
     past: list                                   # the records they are forecast from
     closed: set                                  # the projects whole by then, each with every record in past
+
+
+class AllBut(Set):
+    """Every project but one, as a set (2026-11-28): the leave-one-out folds' closed projects, the one set of all of
+       them shared, so a fold holds no copy of its own (thousands of folds of tens of thousands of projects each).
+       Read only; set operations give an ordinary set. It runs through the projects in sorted order (order, the
+       folds' one sorted tuple, where given), so sorting it, as the tests do, is a single pass."""
+
+    def __init__(self, every, but, order=None):
+        self.every, self.but, self.order = every, but, order
+
+    def __contains__(self, p):
+        return p != self.but and p in self.every
+
+    def __iter__(self):
+        return (p for p in (self.order if self.order is not None else sorted(self.every)) if p != self.but)
+
+    def __len__(self):
+        return len(self.every) - (self.but in self.every)
+
+    @classmethod
+    def _from_iterable(cls, it):
+        return set(it)
 
 
 def settings(dataset_id):
@@ -108,7 +135,25 @@ def fold_of(M, given, i):
         start = filed(M)[i]
         before = [r for r in M["trace"] if r.project != i and (ended(M, r) or start) < start]   # ended by then
         return Fold(i, [i], before, set())
-    return Fold(i, [i], M["trace"], set(M["selections"]) - {i})
+    return Fold(i, [i], M["trace"], AllBut(frozenset(M["selections"]), i))
+
+
+def history(M, given, first, kept):
+    """The projects filed in their group's first months, history only (given "history": {"descriptor": "node.name",
+       "months": n}): a dataset of several groups starting at different times (the blueprint projects) gives each
+       its own first block, as the dataset's first block is for all. In the past like any other, never tested."""
+    h = given.get("history")
+    if not h:
+        return set()
+    node, name = h["descriptor"].split(".", 1)
+    group = {i: next((x.values.get(name) for x in M["selections"][i].instances.values() if x.node == node), None)
+             for i in kept}
+    start = {}
+    for i in kept:
+        start[group[i]] = min(start.get(group[i], first[i]), first[i])
+    months = h.get("months", 1)
+    until = lambda d: date(d.year + (d.month - 1 + months) // 12, (d.month - 1 + months) % 12 + 1, 1)
+    return {i for i in kept if first[i] < until(start[group[i]])}
 
 
 _cut = {}                                        # folds already cut, by the trace and preparation they came from
@@ -131,8 +176,8 @@ def _folds(M, given):
     if kind == "others":
         n = given.get("sample")
         tested = kept if not n or len(kept) <= n else [kept[k * len(kept) // n] for k in range(n)]
-        every = set(kept)
-        return [Fold(i, [i], M["trace"], every - {i}) for i in tested]
+        every, order = frozenset(kept), tuple(sorted(kept))
+        return [Fold(i, [i], M["trace"], AllBut(every, i, order)) for i in tested]
     if kind != "time":
         raise ValueError(f"preparation: unknown kind of folds {kind!r}")
     months, span = given["folds"].get("months", 6), given["folds"].get("days")
@@ -151,10 +196,11 @@ def _folds(M, given):
     last = {}                                            # when each project was whole, its last step ended
     for d, _, r in dated:
         last[r.project] = max(last.get(r.project, d), d)
+    young = history(M, given, first, kept)
     out, k = [], 1
     while begin(k) <= max(first[i] for i in kept):
         a, b = begin(k), begin(k + 1)
-        tested = [i for i in kept if a <= first[i] < b]
+        tested = [i for i in kept if a <= first[i] < b and i not in young]
         past = [r for _, _, r in dated[:bisect_left(days, a)]]
         closed = {i for i in kept if last[i] < a}
         name = a.isoformat() if span else f"{a.year} {'H' if months == 6 else 'M'}{(a.month - 1) // months + 1}"

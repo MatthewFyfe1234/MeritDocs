@@ -1,0 +1,23 @@
+consults before the discharge order
+20781 stays with a destination: Home health care 8126, Home 5625, Skilled nursing facility 4862, Chronic/long term acute care 612, Rehab 571, Hospice 422, Died 167, Against advice 125, Acute hospital 105, Other facility 62, Assisted living 53, Psych facility 48, Healthcare facility 3
+by the skillsets consulted on the ward, the share going home:
+  rehabilitation (n 8298): 0.09, skilled nursing 0.30
+  none (n 5251): 0.59, skilled nursing 0.10
+  specialist (n 1188): 0.53, skilled nursing 0.06
+  rehabilitation+specialist (n 1183): 0.12, skilled nursing 0.34
+  rehabilitation+social (n 1105): 0.15, skilled nursing 0.33
+  social (n 649): 0.55, skilled nursing 0.06
+  nursing+rehabilitation (n 629): 0.05, skilled nursing 0.38
+  rehabilitation+social+specialist (n 368): 0.17, skilled nursing 0.31
+
+500 stays forecast. Brier score: base rate | descriptors | descriptors and the skillsets consulted
+  Home health care (37% took it): 0.234 | 0.206 (skill +0.12) | 0.203 (skill +0.13)
+    calibration, with the skillsets: 0.1-0.2: forecast 0.19, took 0.23 (n 74) | 0.2-0.3: forecast 0.26, took 0.23 (n 124) | 0.3-0.5: forecast 0.37, took 0.33 (n 181) | 0.5-1.0: forecast 0.66, took 0.66 (n 121)
+  Home (28% took it): 0.203 | 0.178 (skill +0.12) | 0.151 (skill +0.26)
+    calibration, with the skillsets: 0.0-0.1: forecast 0.03, took 0.03 (n 144) | 0.1-0.2: forecast 0.14, took 0.20 (n 117) | 0.2-0.3: forecast 0.22, took 0.21 (n 52) | 0.3-0.5: forecast 0.44, took 0.39 (n 36) | 0.5-1.0: forecast 0.62, took 0.59 (n 151)
+  Skilled nursing facility (22% took it): 0.174 | 0.172 (skill +0.01) | 0.160 (skill +0.08)
+    calibration, with the skillsets: 0.0-0.1: forecast 0.05, took 0.05 (n 103) | 0.1-0.2: forecast 0.12, took 0.13 (n 83) | 0.2-0.3: forecast 0.25, took 0.26 (n 144) | 0.3-0.5: forecast 0.37, took 0.35 (n 169)
+  Chronic/long term acute care (4% took it): 0.035 | 0.034 (skill +0.02) | 0.033 (skill +0.04)
+  Rehab (3% took it): 0.033 | 0.032 (skill +0.02) | 0.032 (skill +0.03)
+  Hospice (3% took it): 0.027 | 0.027 (skill +0.01) | 0.025 (skill +0.09)
+  the likeliest destination taken: always Home health care 37% | descriptors 40% | with the skillsets 52%

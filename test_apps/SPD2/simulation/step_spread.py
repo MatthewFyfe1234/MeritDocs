@@ -1,6 +1,6 @@
 """Whether each step has a spread of its own, once descriptors are accounted for. Each record's log value, within its
 step and the project's categorical descriptor values (groups of MIN or more records), less a least squares fit on the
-project's numerical descriptors (log 1 + x), or less the group's median where too few to fit: its residual, scaled by
+project's numerical descriptors (log 1 + x), the descriptors those the dataset says the metric uses, or less the group's median where too few to fit: its residual, scaled by
 sqrt(n / (n - p)) for the fit's p parameters on the group's n records, as a small group's fit shrinks it. A step's
 spread is the interquartile range of its residuals (steps with STEP or more).
 
@@ -20,6 +20,7 @@ import zlib
 import business
 from business.analysis.forecasting import least_squares
 from simulation import across
+from simulation.evaluation import case_mix
 from simulation.descriptors import RUNS
 from simulation.risk import iqr
 from simulation.trust import spearman
@@ -30,13 +31,14 @@ MIN, STEP, PERMS = 10, 30, 200
 def run(dataset, metric, say):
     M = business.load_model(dataset)
     T = M["T"]
+    uses = case_mix(M, metric)                           # net of what the forecast reads (dataset.json)
     info = {}
     for p, S in M["selections"].items():
         cat, num = [], {}
         for i in S.instances.values():
             for d in T.nodes[i.node].descriptors:
                 v = i.values.get(d.name)
-                if v is None:
+                if v is None or (uses is not None and (i.node, d.name) not in uses):
                     continue
                 if d.kind == "categorical":
                     cat.append((i.node, d.name, str(v)))

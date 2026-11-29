@@ -11,13 +11,23 @@
   ],
   "steps": [
     {
-      "id": "work",
-      "name": "Proof and pull request",
+      "id": "draft",
+      "name": "Proof drafted",
       "job": "CL"
     },
     {
-      "id": "review",
-      "name": "Review and merge",
+      "id": "await",
+      "name": "Awaiting review",
+      "job": "RV"
+    },
+    {
+      "id": "revise",
+      "name": "Revised under review",
+      "job": "CL"
+    },
+    {
+      "id": "merge",
+      "name": "Merged",
       "job": "RV"
     }
   ],
@@ -25,18 +35,30 @@
     {
       "product": "Posted task",
       "src": null,
-      "tgt": "work",
+      "tgt": "draft",
       "basis": "reasoned"
     },
     {
       "product": "Pull request",
-      "src": "work",
-      "tgt": "review",
+      "src": "draft",
+      "tgt": "await",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Reviewed pull request",
+      "src": "await",
+      "tgt": "revise",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Approved pull request",
+      "src": "revise",
+      "tgt": "merge",
       "basis": "reasoned"
     },
     {
       "product": "Merged proof",
-      "src": "review",
+      "src": "merge",
       "tgt": null,
       "basis": "reasoned"
     }
@@ -88,6 +110,14 @@
     },
     {
       "name": "misformalised",
+      "kind": "numerical"
+    },
+    {
+      "name": "commits",
+      "kind": "numerical"
+    },
+    {
+      "name": "active",
       "kind": "numerical"
     }
   ]

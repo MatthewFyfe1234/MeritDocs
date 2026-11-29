@@ -126,11 +126,41 @@ ARCS = [("Mine", None, "inspect"), ("Inspection report", "inspect", None), ("Cit
 DESCRIPTORS = [("mine type", "categorical", "type"), ("commodity", "categorical", "commodity"),
                ("employees", "numerical", "employees"), ("active sections", "numerical", "sections")]
 
+# What each violation records of what must be put right (2026-11-27), categorical, "None" where blank: the standard
+# cited, grouped by its part of 30 CFR and its section's subject (56.14 machinery, 75.4 combustible materials), and
+# the inspector's gravity (likelihood, injury), negligence and the citation's type. A violation is cited during the
+# inspection, so all of it is read back: known before the abatement, not before the inspection (REPORT.md).
+VIOLATION_FIELDS = {"likelihood": "LIKELIHOOD", "injury": "INJ_ILLNESS", "negligence": "NEGLIGENCE",
+                    "citation type": "CIT_ORD_SAFE"}
+FIELDS_CACHE = SOURCE / "violation-fields.json"
+
+
+def standard(part_section):
+    """The standard's group: its part and its section's leading digits, 56.14132(a) as 56.14, 75.400 as 75.4."""
+    text = (part_section or "").strip()
+    if "." not in text:
+        return "None"
+    part, section = text.split(".", 1)
+    digits = "".join(ch for ch in section if ch.isdigit())
+    return f"{part}.{digits[:2] if len(digits) >= 5 else digits[:1]}" if digits else part
+
+
+def violation_fields(numbers):
+    """{violation: {field: value}} for the violations given, read from Violations.zip once (see cached)."""
+    def read_fields():
+        return {r["VIOLATION_NO"]: {"standard": standard(r.get("PART_SECTION")),
+                                    **{k: (r.get(c) or "").strip() or "None" for k, c in VIOLATION_FIELDS.items()}}
+                for r in rows("Violations", lambda r: r["VIOLATION_NO"] in numbers)}
+    return cached(FIELDS_CACHE, [SOURCE / "Violations.zip"], read_fields)
+
 
 def derive():
     """The inspection, with its mine's details, and a violation node for each violation cited; the inspecting
        offices and the operators cited as agents."""
     cases = read_inspections()
+    more = violation_fields({no for c in cases.values() for no, _ in c["violations"]})
+    named = ["standard"] + list(VIOLATION_FIELDS)
+    blank = {k: "None" for k in named}
     jobs = dict((j, n) for _, _, j, n in STEPS)
     build(DATASET_ID,
           {"jobs": [{"id": j, "name": n} for j, n in jobs.items()],
@@ -139,9 +169,11 @@ def derive():
            "metrics": [{k: v for k, v in m.items() if v is not None} for m in METRICS]},
           specification(("inspection", "Inspection", ["inspect"], [{"name": n, "kind": k} for n, k, _ in DESCRIPTORS],
                          [("violation", "Violation", ["abate", "assess", "finalise"],
-                           [{"name": "significant and substantial", "kind": "numerical"}], [])])),
+                           [{"name": "significant and substantial", "kind": "numerical"}]
+                           + [{"name": n, "kind": "categorical"} for n in named], [])])),
           {e: instance(e, "inspection", {n: c[f] for n, _, f in DESCRIPTORS},
-                       [instance(e, "violation", {"significant and substantial": v["sig_sub"]}, key=f"v{no}")
+                       [instance(e, "violation", {"significant and substantial": v["sig_sub"], **more.get(no, blank)},
+                                 key=f"v{no}")
                         for no, v in c["violations"]]) for e, c in cases.items()},
           derive_trace(cases),
           lambda a: f"{'Office' if a[0] == 'o' else 'Operator'} {a[1:]}", records=RECORDS)

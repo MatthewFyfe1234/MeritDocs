@@ -49,7 +49,7 @@ function figmaAssetPlugin() {
 }
 
 /**
- * Dev-only endpoint for the in-viewer editor. POST /__edit { find, replace }
+ * Dev-only endpoint for the in-viewer editor. POST /__edit { find, replace, before, after, action }
  * finds the (prose) selection in the source .tsx under src/app/documents and
  * patches it in place. Matching normalises whitespace and HTML entities so a
  * rendered selection maps back to the hand-authored JSX; selections that cross a
@@ -57,6 +57,7 @@ function figmaAssetPlugin() {
  */
 function editSourcePlugin() {
   const SEARCH_DIR = path.resolve(__dirname, 'src/app/documents');
+  const MARK = 'paper-unchecked';
   const ENTITIES: Record<string, string> = {
     '&rsquo;': '’', '&lsquo;': '‘', '&ldquo;': '“', '&rdquo;': '”',
     '&ndash;': '–', '&mdash;': '—', '&times;': '×', '&ge;': '≥',
@@ -104,7 +105,9 @@ function editSourcePlugin() {
         req.on('data', (c: any) => { body += c; });
         req.on('end', () => {
           try {
-            const { find, replace } = JSON.parse(body);
+            // action: 'highlight' wraps the text in the review aid's mark (.paper-unchecked), 'unhighlight' removes
+            // the mark around it; otherwise the text is replaced.
+            const { find, replace, before: shownBefore, after: shownAfter, action } = JSON.parse(body);
             const nf = String(find).replace(/\s+/g, ' ').trim();
             if (nf.length < 3) { res.end(JSON.stringify({ ok: false, reason: 'selection too short' })); return; }
             const matches: { file: string; start: number; end: number }[] = [];
@@ -117,10 +120,50 @@ function editSourcePlugin() {
               }
             }
             if (matches.length === 0) { res.end(JSON.stringify({ ok: false, reason: 'not found in source (the selection may cross an equation, a tag, or formatting)' })); return; }
-            if (matches.length > 1) { res.end(JSON.stringify({ ok: false, reason: `ambiguous: this text appears ${matches.length} times — select a longer, unique span` })); return; }
-            const { file, start, end } = matches[0];
+            let chosen = matches[0];
+            if (matches.length > 1) {
+              // The same text in several places: take the one whose surroundings in the source read as the
+              // selection's do on the page (the text before and after it in its paragraph), tags and
+              // expressions dropped, as the page shows them not.
+              const flat = (s: string) => s.replace(/\s+/g, ' ');
+              const shown = (s: string) => flat(s.replace(/<[^>]*>/g, '').replace(/\{[^{}]*\}/g, '')
+                .replace(/&[a-zA-Z]+;/g, (e) => ENTITIES[e] ?? e));
+              const before = flat(String(shownBefore ?? '')).trimEnd();
+              const after = flat(String(shownAfter ?? '')).trimStart();
+              const common = (a: string, b: string, fromEnd: boolean) => {
+                let k = 0;
+                while (k < a.length && k < b.length
+                  && (fromEnd ? a[a.length - 1 - k] === b[b.length - 1 - k] : a[k] === b[k])) k++;
+                return k;
+              };
+              const scored = matches.map((m) => {
+                const src = fs.readFileSync(m.file, 'utf8');
+                const b = shown(src.slice(Math.max(0, m.start - 2000), m.start)).trimEnd();
+                const a = shown(src.slice(m.end, m.end + 2000)).trimStart();
+                return { m, score: common(b, before, true) + common(a, after, false) };
+              }).sort((x, y) => y.score - x.score);
+              if (scored[0].score === scored[1].score) {
+                res.end(JSON.stringify({ ok: false, reason: `ambiguous: this text appears ${matches.length} times, and its surroundings do not single one out — select a longer span` }));
+                return;
+              }
+              chosen = scored[0].m;
+            }
+            const { file, start, end } = chosen;
             const src = fs.readFileSync(file, 'utf8');
-            fs.writeFileSync(file, src.slice(0, start) + encodeReplace(String(replace)) + src.slice(end));
+            const openBefore = new RegExp(`<span className="${MARK}">\\s*$`).exec(src.slice(Math.max(0, start - 200), start));
+            if (action === 'highlight' && openBefore) {
+              res.end(JSON.stringify({ ok: false, reason: 'already highlighted' }));
+              return;
+            } else if (action === 'highlight') {
+              fs.writeFileSync(file, src.slice(0, start) + `<span className="${MARK}">` + src.slice(start, end) + '</span>' + src.slice(end));
+            } else if (action === 'unhighlight') {
+              const open = openBefore;
+              const close = /^\s*<\/span>/.exec(src.slice(end, end + 200));
+              if (!open || !close) { res.end(JSON.stringify({ ok: false, reason: 'no highlight found around this text in the source' })); return; }
+              fs.writeFileSync(file, src.slice(0, start - open[0].length) + src.slice(start, end) + src.slice(end + close[0].length));
+            } else {
+              fs.writeFileSync(file, src.slice(0, start) + encodeReplace(String(replace)) + src.slice(end));
+            }
             res.end(JSON.stringify({ ok: true, file: path.relative(__dirname, file) }));
           } catch (e: any) {
             res.statusCode = 500; res.end(JSON.stringify({ ok: false, reason: String((e && e.message) || e) }));

@@ -4,6 +4,19 @@ Source: SCALES, every closed case of six civil case types filed from 2015 in the
 cases (consumer credit 4,110, ERISA 2,595, other civil rights 2,485, employment 2,169, contract 1,991, fair labor
 standards 1,686).
 
+## Record quality
+
+From trust-*.txt in data/prospectingclaude/.
+
+- Docket entries dated by the court.
+- Days unbunched.
+- No step begun before one feeding it, entries dated before a step the rules put ahead of them being left out
+  (limitation 5).
+- Dates by day only, so same-day steps take 0 days.
+- 78 cases (0.5%) with no record in the court's integrated database, for jury demand, origin and pro se, are left
+  out; the results in RESULTS.md predate it.
+- Where no entry is labelled a complaint, the first docket entry stands in: 799 cases (5.3%).
+
 ## Preparation
 
 ### The cut
@@ -18,8 +31,6 @@ Fixed before any forecast was run on the dataset:
 - The case type, employment, was the sample pulled before the model was considered. The further case types (other
   civil rights, ERISA, fair labor standards, consumer credit, contract) were chosen for their volume of motions before
   the same judges, to add rulings per judge, after a first test found too few; not by how well they forecast.
-- Record quality (trust-*.txt in data/prospectingclaude/): docket entries dated by the court, days unbunched; no step
-  begun before one feeding it, entries dated before a step the rules put ahead of them being left out (limitation 6).
 
 ### The transformation
 
@@ -27,9 +38,12 @@ The importer (importers/import_scales.py) reads the source in data/scales/ and w
 
 1. master_specification.json: the court resolution, cut down from viewer/models/courts to the nodes that necessitate
    the steps below; descriptors on the case: case type, origin (filed, removed), jury demand, pro se plaintiff.
+   Added 2026-11-27, the case's makeup at filing: the plaintiffs and defendants counted and the amount demanded
+   (numerical), whether a class action and the sub-category (categorical).
 2. master_process.json: four jobs, ten steps, one shared process in the rules' order, metric duration in days. Its
    arcs are each move a case makes between the steps it reached, past those it skipped (39, from the data), since
-   the derivation passes a product only through skipped steps of the receiving step's job.
+   the derivation passes a product only through skipped steps of the receiving step's job. Each job's steps are
+   chained in turn (2026-11-22), so a job is held and run as one sequence.
    - Plaintiff's attorney: complaint, response to the motion to dismiss, response to summary judgment.
    - Defence attorney: answer, motion to dismiss, motion for summary judgment.
    - District judge: ruling on the motion to dismiss, ruling on summary judgment, close.
@@ -43,7 +57,8 @@ The importer (importers/import_scales.py) reads the source in data/scales/ and w
    - Complaint 15,030, answer 6,513, settlement conference 1,716, close 15,036.
    - Motion to dismiss 3,090, response 1,261, ruling 1,263.
    - Summary judgment 819, response 404, ruling 450.
-6. dataset.json: duration accumulates along paths.
+6. dataset.json: duration accumulates along paths; the forecasts read the four descriptors read before the makeup
+   was added (uses), so earlier results stand; the makeup's worth is tested apart (RESULTS.md).
 
 Not done: appeals and trials; agents are shown by id, not name.
 
@@ -54,33 +69,29 @@ block is history only. Cases filed from 2018 are left out of testing, as those s
 
 ## Limitations
 
-1. Dates by day only, so same-day steps take 0 days.
-2. A case is closed by its end date; how it closed (settled, dismissed, judgment) is read from labels and text.
-3. Rulings are matched to their motion by its docket number in the text; "denied" is inferred, SCALES labels only grants.
-4. A response is found only where it refers to its motion: for 1,261 of 3,090 motions to dismiss and 404 of 819 for
+1. A case is closed by its end date; how it closed (settled, dismissed, judgment) is read from labels and text.
+2. Rulings are matched to their motion by its docket number in the text; "denied" is inferred, SCALES labels only grants.
+3. A response is found only where it refers to its motion: for 1,261 of 3,090 motions to dismiss and 404 of 819 for
    summary judgment.
-5. A case with more than one motion of a kind has its first taken (counted on the employment cases: 224 with more than
+4. A case with more than one motion of a kind has its first taken (counted on the employment cases: 224 with more than
    one motion to dismiss, 55 for summary judgment).
-6. Entries dated before a step the rules put ahead of them are not taken as their stage (counted on the employment
+5. Entries dated before a step the rules put ahead of them are not taken as their stage (counted on the employment
    cases: 330, 204 of them answers filed before a ruling on dismissal).
-7. Durations include waiting set by the judge's briefing schedule, not only work.
-8. Judges are assigned at random, so their exposure is unconfounded; lawyers are chosen by clients.
-9. Few lawyers have many cases (on the employment cases, 26 plaintiff's and 18 defence lawyers had 10 or more, against
+6. Durations include waiting set by the judge's briefing schedule, not only work.
+7. Judges are assigned at random, so their exposure is unconfounded; lawyers are chosen by clients.
+8. Few lawyers have many cases (on the employment cases, 26 plaintiff's and 18 defence lawyers had 10 or more, against
    40 of 54 judges): experience is mostly the judges'.
-10. Each side's first listed lawyer stands for its team; plaintiffs filing pro se are one stand-in, many later given
-    counsel.
-11. Some records name no agent, most of them settlement conferences whose entry names no judge.
-12. Clerks, law clerks and courtroom deputies appear only in docket text: their work is not a step.
-13. No self-selection: judges are assigned, lawyers engaged.
-14. 78 cases (0.5%) with no record in the court's integrated database, for jury demand, origin and pro se, are left
-    out; the results in RESULTS.md predate it.
-15. Where no entry is labelled a complaint, the first docket entry stands in: 799 cases (5.3%).
-16. The complaint's duration is 0 by construction, the step starting at its own date: it adds nothing.
-17. Only closed cases are kept: the latest filings lean to the quick ones, which is why cases filed from 2018 are
+9. Each side's first listed lawyer stands for its team; plaintiffs filing pro se are one stand-in, many later given
+   counsel.
+10. Some records name no agent, most of them settlement conferences whose entry names no judge.
+11. Clerks, law clerks and courtroom deputies appear only in docket text: their work is not a step.
+12. No self-selection: judges are assigned, lawyers engaged.
+13. The complaint's duration is 0 by construction, the step starting at its own date: it adds nothing.
+14. Only closed cases are kept: the latest filings lean to the quick ones, which is why cases filed from 2018 are
     left out of testing.
-18. No tools or materials.
-19. A case reassigned between district judges (15-cv-00010, Darrah to Kennelly) keeps only the assigned judge.
-20. Only a case's first settlement conference is taken; further ones are dropped.
+15. No tools or materials.
+16. A case reassigned between district judges (15-cv-00010, Darrah to Kennelly) keeps only the assigned judge.
+17. Only a case's first settlement conference is taken; further ones are dropped.
 
 ## Mapping assumptions
 
@@ -112,8 +123,8 @@ tables are in RESULTS.md.
 
 | Item | Status | Note |
 |---|---|---|
-| Calibration | ✗ | 0.43 over at r 0.8, the short history: falling block by block from 0.67 to 0.26. |
-| Steps against the whole project | ✓ | Level at the start (58% against 55%); during progress 77% against 85% after two steps, 59% against 75% after four. |
+| Calibration | ✗ | Forward 0.40 over at r 0.8 (baseline 0.42): each block's past holds only the cases already closed, the quick ones. Leave-one-out 0.23. |
+| Steps against the whole project | ✗ | Behind at the start (57% against 53%, on 379 of 500); during progress the whole case given the days spent closer after one and two steps (82% against 61% after two); leave-one-out the steps closer from the third (84 against 47). |
 | More projects of one series | ✓ | The overrun falls as the finished cases grow. |
 | Transfer to sparse project types | ✓ | Steps pooled across types forecast every case calibrated, where a type's own few cases do not. |
 | Executor-specific forecasts | ✓ | The busiest judges' own records help at the close (77% to 65%); little elsewhere. |

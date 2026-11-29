@@ -2,7 +2,7 @@
 
 Duration, days. Forward folds of six months by filing, 2015 to 2017, cases filed from 2018 left out of testing (those
 still open lack their longest). Typical error: the median of |actual - forecast| / forecast at r 0.5. Over: the share
-over the forecast at r, against 1 - r. Full output in evaluation-duration.txt, executor-trends.txt, converging-duration.txt
+over the forecast at r, against 1 - r. Full output in evaluation-duration.json, executor-trends.txt, converging-duration.txt
 and unfolding-duration.txt in prospectingclaude/; the judges' and transfer tables from an earlier session, before 78 cases
 with no integrated database record were dropped.
 
@@ -14,6 +14,7 @@ Rerun with each fold's past the records ended before it (evaluation-duration.jso
 | | Model | Baseline |
 |---|---|---|
 | Typical error | 57% | 53% |
+| Ratio error (over and under alike) | 77% | 71% |
 | Over at r 0.5 (nominal 0.50) | 0.64 | 0.65 |
 | Over at r 0.8 (nominal 0.20) | 0.40 | 0.42 |
 | Over at r 0.9 (nominal 0.10) | 0.28 | 0.33 |
@@ -41,8 +42,7 @@ the nominal 0.20 as the past fills.
 | Close | 500 | 78% / 77% | 0.63 / 0.39 |
 | Complaint | 500 | 0 by construction | |
 
-Before the rerun (1,500 cases), the summary judgment motion was 43% against 94% and its ruling 48% against 137%;
-on the smaller sample now the motion still gains, its ruling (26 cases) is far worse.
+The summary judgment motion gains; its ruling (26 cases) is far worse.
 
 ## Context
 
@@ -103,6 +103,16 @@ granted: no skill any way (dismissal 321 cases, -0.00 to +0.02; summary judgment
 dismissal rulings by a judge with 20 past. The judge's effect is real (Further tests) but too small, or too thinly
 recorded per judge, to sharpen a forecast.
 
+The case's own makeup at filing, added 2026-11-27 (new-descriptors.txt; dataset.json's uses pinned to the four
+read before): the plaintiffs and defendants counted (a median of one each) and the amount demanded (given in 3,889
+cases), numerical, leave-one-out on 500, on the 497 every variant forecast: the model 49% as now, 48-50% with any of
+them; the baseline 47%, 46-47%. Nothing gained: the case type, origin, jury demand and pro se plaintiff already carry
+what the makeup tells of the duration. The sub-category repeats the case type; class actions 2.
+
+The rulings as a categorical metric, on the case descriptors with the step's base rate mixed in where few cases match
+(categorical.txt, rerun 2026-11-26): dismissal granted in 62% of 324 cases, Brier skill +0.02 against the base rate;
+summary judgment granted in 83% of 71, -0.02. Level with the base rate.
+
 ## Transfer
 
 A sparse case type forecast from steps shared with the other types: 200 cases of the type tested, training on k
@@ -125,15 +135,69 @@ other cases of the type and every case of the other types. Each cell: typical er
 
 ## Further tests
 
-What the plaintiff's lawyer adds downstream (an earlier run of simulation.added_downstream), like case types compared: a motion to dismiss in
-1% of the cases of the quarter of lawyers drawing fewest, 30% for the quarter drawing most (5.0% of the variation, no
-shuffle of 200 as high, rank correlation 0.31), cases with one 423 days against 223; a settlement conference 0% against
-26% (7.0%, 0.41), 523 days against 231; summary judgment 0% against 9% (2.1%, 0.28), 845 days against 231.
+### The short history
+
+The short history (scales-history.txt, rerun): every block forecast only from the cases filed in the half-year
+before it, as the first block had to be. The overrun returns in every block, 0.49 to 0.63 over at r 0.8 (model 81%,
+baseline 84% on 263 cases): the early overrun is a past holding only the cases that finished quickly.
+
+### The window
+
+The window (window.txt): forecast leave-one-out, so the long cases are in the past, both are calibrated and level (42%
+each, 0.23 and 0.22 over at r 0.8), against 57% and 53% forward with 0.40-0.42; forward the overrun falls by third of
+the folds (0.51, 0.41, 0.30) as the past fills. Forecasting during progress leave-one-out
+(unfolding-duration-paired-others.txt): the whole case given the days spent closer after one step (255 against 211,
+p 0.05), level after two, the steps closer after three (84 against 47, p 0.002) and ahead after four (45% against
+68%), both near calibrated (0.16-0.30). So the courts' forward loss after one and two steps is partly the window, and
+the steps' lead returns late in a case.
+
+### Running steps as at least this long
+
+Each step running at a fold's start entered its past at least as long as it had run, its value drawn from the step's
+ended values that long or longer (simulation/running_bound.py; forward-combined.txt, arms declared in advance), on
+the 379 cases every arm forecast: the model 57% to 47% (ratio error 77% to 65%, 0.40 to 0.26 over at r 0.8), ahead of
+the baseline's 53%. Calibrated on earlier folds as well, no further gain (48%); the baseline calibrated alike 50%
+(ratio error 63% against the model's 64%), the model closer on 209 cases against 168 (p 0.04). The baseline learns
+from finished cases only, so cannot take running ones as a lower bound: the window again.
+
+### The judges
+
+The judges (scales-judges.txt; the judge closing the case as the agent, through simulation.added_downstream and
+downstream). District judges are assigned at random, so differences between them are not the cases'. Settlement
+conferences (13,406 cases, like cases compared): the quarter of judges holding them least 5 points below like cases,
+the most 35 above, persistent between halves (0.72), 7.4% of the variation; motions to dismiss ruled at the judge's own
+pace (17.3% of the variation, persistent 0.62), though knowing the judge does not sharpen that forecast (84% to 85%); whether a motion to dismiss or for
+summary judgment is filed, under 1%; the defendant's answer untouched (1%, within chance). The closing judge included
+magistrates where the parties consented, not assigned at random. On district judges alone, rerun
+(scales-district.txt; the 12 magistrates' cases and the 1,531 reassigned left out, 13,137 cases, 38 judges with 20 or
+more): settlement conferences 4.0% of the variation (no shuffle of 200 as high), persistent (0.76), the quarter of
+judges holding them most 20 points above like cases, the least 5 below; rulings on dismissal at the judge's own pace,
+17.4% of the variation, persistent 0.69; the answer 0.8%, within chance (61 of 200 shuffles as high). With assignment
+at random, the judges' own effects.
+
+### The spread around the forecast
+
+The spread around the forecast (simulation/modality.py, modality.txt; each step's log errors, leave-one-out on 400
+cases, tested for a second mode holding 5% or more of the records): all nine steps unimodal in every setting. Before
+the rerun the ruling on a motion to dismiss had one with nothing accounted for (25% of cases ruled far sooner),
+gone with the descriptors.
+
+### Steps that wait on others
 
 When a step that waits on others is ready (converging-duration.txt): 7,517 steps with two or more predecessors; the
 model, sampling each path, about as accurate as each step at its median (37% against 38%), both too early, the more
 so the more paths converge (0.27 over at r 0.8 with two, 0.48 with four, 0.59 with six). A contested case is slow on
 every track at once, and nothing in the data says which cases are.
+
+### What the upstream agent adds downstream
+
+What the plaintiff's lawyer adds downstream (added-downstream.txt, the complaint sections, rerun 2026-11-28 on 14,947
+cases, 109 lawyers with 20 or more), like case types compared: a motion to dismiss 5.0% of the variation between
+lawyers, no shuffle of 200 as high, rank correlation between halves 0.30, cases with one 490 days against 268; a
+settlement conference 7.0%, none of 200 as high, 0.42, 591 days against 275; summary judgment 2.1%, 1 of 200 as high,
+0.27, 915 days against 269.
+
+### Forecasting during progress
 
 Forecasting during progress: the days still to come after k steps done, 500 cases
 (unfolding-duration-paired.txt), each checkpoint on the cases every arm forecast. Each cell: typical error (over at r
@@ -146,42 +210,23 @@ Forecasting during progress: the days still to come after k steps done, 500 case
 | 3 | 53 | 71% (0.28) | 76% (0.30) | 56% (0.26) | 26 / 27 |
 | 4 | 11 | 67% (0.36) | 76% (0.45) | 63% (0.36) | 5 / 6 |
 
-The baseline is now the closer after one and two steps, and level after; before the rerun the model led at every
-checkpoint in typical error (77% against 85% after two steps), the cases closer about equally often.
+The baseline is the closer after one and two steps, and level after.
+
+### Time elapsed in forecasting during progress
 
 Time elapsed in forecasting during progress (unfolding-duration-dependent-paired.txt, before the rerun, 1,500 cases):
 each step still to do forecast as depending on the time spent before it is worse than the model at every checkpoint
 (after one step 56% against 54%, after three 74% against 61%).
 
-The short history (scales-history.txt, rerun): every block forecast only from the cases filed in the half-year
-before it, as the first block had to be. The overrun returns in every block, 0.49 to 0.63 over at r 0.8 (model 81%,
-baseline 84% on 263 cases): the early overrun is a past holding only the cases that finished quickly.
+### The project's own record
 
-The window (window.txt): forecast leave-one-out, so the long cases are in the past, both are calibrated and level (42%
-each, 0.23 and 0.22 over at r 0.8), against 57% and 53% forward with 0.40-0.42; forward the overrun falls by third of
-the folds (0.51, 0.41, 0.30) as the past fills. Forecasting during progress leave-one-out
-(unfolding-duration-paired-others.txt): the whole case given the days spent closer after one step (255 against 211,
-p 0.05), level after two, the steps closer after three (82 against 46, p 0.002) and ahead after four (40% against
-54%), both near calibrated (0.15-0.29). So the courts' forward loss after one and two steps is partly the window, and
-the steps' lead returns late in a case.
-
-The judges (scales-judges.txt; the judge closing the case as the agent, through simulation.added_downstream and
-downstream). District judges are assigned at random, so differences between them are not the cases'. Settlement
-conferences: the quarter of judges holding them least in 5% of cases, the most in 50%, persistent between halves
-(0.81), 8.6% of the variation; motions to dismiss ruled at the judge's own pace (15% of the variation, persistent
-0.70), though knowing the judge does not sharpen that forecast (79% either way); whether a motion to dismiss or for
-summary judgment is filed, under 1%; the defendant's answer untouched (1%, within chance). The closing judge included
-magistrates where the parties consented, not assigned at random. On district judges alone, rerun
-(scales-district.txt; the 12 magistrates' cases and the 1,531 reassigned left out, 13,137 cases, 38 judges with 20 or
-more): settlement conferences 4.0% of the variation (no shuffle of 200 as high), persistent (0.76), the quarter of
-judges holding them most 20 points above like cases, the least 5 below; rulings on dismissal at the judge's own pace,
-17.4% of the variation, persistent 0.69; the answer 0.8%, within chance (61 of 200 shuffles as high). With assignment
-at random, the judges' own effects.
-
-The spread around the forecast (simulation/modality.py, modality.txt; each step's log errors, leave-one-out on 400
-cases, tested for a second mode holding 5% or more of the records): all nine steps unimodal in every setting. Before
-the rerun the ruling on a motion to dismiss had one with nothing accounted for (25% of cases ruled far sooner),
-gone with the descriptors.
+The case's own record so far (own-record.txt, 500 cases): how far its done steps ran over their forecasts carried
+into the rest by a share fitted on the cases begun before it (20 or more). After one step the record reads even in
+every case, so even taken in full it leaves the forecast as it was; after two a share of 0.61 fitted, the error 81%
+against the model's 82%, closer than a placebo in 128 against 127; after three worse than the model case by case
+(further in 32 against 16, p 0.03). At a time into the case instead of after k steps (own-record.txt, scales-time,
+every case, steps overlapping included): at the median case's span 155% against the model's 160%, level with a
+placebo (189 against 171). The record carries nothing.
 
 ## Reading
 

@@ -1,6 +1,0 @@
-sf-buildings days: 1797 projects
-  correlation: intraclass correlation of the steps' log errors within projects +0.08 (1171 projects with 2+ steps); over r 0.8: steps 0.23, totals 0.24
-  interaction: rank correlation of the project's log error with its distinct nodes +0.03, with how many others select the same nodes -0.14; over r 0.8 for the quarter with most nodes 0.25, the rarest quarter 0.29
-  order: the elapsed value, along paths 65% (over 0.23) against the steps' sum 66% (over 0.24); projects whose steps overlapped 0%
-  percentiles: totals over the r 0.8 of the sum 0.24, over the sum of r 0.8s 0.26 (nominal 0.20); the sum of r 0.8s 0.88 times the r 0.8 of the sum (median)
-  warning, half the steps done (1797 projects, overruns 24%): any step over: raised 32%, followed by an overrun 53%, catching 72% of overruns; their sum over: raised 27%, followed by an overrun 60%, catching 69% of overruns

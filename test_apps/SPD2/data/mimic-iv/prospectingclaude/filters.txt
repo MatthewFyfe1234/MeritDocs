@@ -5,6 +5,6 @@ CRRT filters: 5551 in 2184 admissions, 5399 ended with their run before any chan
   clearance, urea's fall in % an hour within one filter, by its age (median, n): 0-6h 2.22 (1055), 6-12h 1.87 (3060), 12-24h 1.61 (5026), 24-48h 1.06 (7294), 48-h 0.00 (12443)
 
 == urea clearance (% an hour) through the model, the stay's first pair of labs within a filter
-  240 of 240 cases tested; median urea clearance +3.01; median absolute error (over at r 0.8): descriptors only 0.80 (0.22) | filter age 0.79 (0.22) | TMP 0.80 (0.22) | filter age + TMP 0.81 (0.22) | plain median 0.81 (the project's own cases left out)
-== the first filter's life (hours to its change), 4 stays with early TMP, given it was changed (383 stays' first filters ended with the run, left out: the lives forecast run short of all filters'); citrate on 4, median life with citrate 63, without 0
-  4 of 4 cases tested; median filter life +62.58; median absolute error (over at r 0.8): descriptors only 16.84 (0.25) | citrate 16.84 (0.25) | TMP early + TMP rise 16.84 (0.25) | TMP early + TMP rise + citrate + blood flow 16.84 (0.25) | plain median 16.84 (the project's own cases left out)
+  224 of 224 cases tested; median urea clearance +3.05; median absolute error (over at r 0.8): descriptors only 0.74 (0.20) | filter age 0.78 (0.21) | TMP 0.76 (0.20) | filter age + TMP 0.77 (0.20) | plain median 0.76 (the project's own cases left out)
+== the first filter's life (hours to its change), 4 stays with early TMP, given it was changed (364 stays' first filters ended with the run, left out: the lives forecast run short of all filters'); citrate on 4, median life with citrate 63, without 0
+  4 of 4 cases tested; median filter life +62.58; median absolute error (over at r 0.8): descriptors only 30.36 (0.25) | citrate 30.36 (0.25) | TMP early + TMP rise 16.84 (0.25) | TMP early + TMP rise + citrate + blood flow 16.84 (0.25) | plain median 16.84 (the project's own cases left out)

@@ -1,26 +1,29 @@
 == given or not: potassium chloride, level 3-3.8, the change to the next reading 3-12 hours on
-  given 398, not given 3079; median change given +0.30, not given +0.20
-  3000 of 3477 cases tested; median potassium chloride change +0.20; median absolute error (over at r 0.8): descriptors only 0.29 (0.20) | before 0.27 (0.20) | before + dose 0.27 (0.19) | plain median 0.30
+  given 395, not given 3375; median change given +0.30, not given +0.20
+  1500 of 3770 cases tested; median potassium chloride change +0.20; median absolute error (over at r 0.8): descriptors only 0.30 (0.21) | before 0.29 (0.20) | before + dose 0.28 (0.21) | plain median 0.30 (the project's own cases left out)
 == given or not: magnesium sulfate, level 1.4-2, the change to the next reading 3-12 hours on
-  given 506, not given 3371; median change given +0.40, not given +0.00
-  3000 of 3877 cases tested; median magnesium sulfate change +0.00; median absolute error (over at r 0.8): descriptors only 0.15 (0.17) | before 0.16 (0.17) | before + dose 0.13 (0.18) | plain median 0.10
+  given 501, not given 3728; median change given +0.40, not given +0.00
+  1500 of 4229 cases tested; median magnesium sulfate change +0.00; median absolute error (over at r 0.8): descriptors only 0.10 (0.18) | before 0.18 (0.18) | before + dose 0.13 (0.19) | plain median 0.10 (the project's own cases left out)
 == given or not: red cells, level 6-8, the change to the next reading 3-12 hours on
-  given 132, not given 2446; median change given +1.25, not given +0.40
-  2578 of 2578 cases tested; median red cells change +0.40; median absolute error (over at r 0.8): descriptors only 0.70 (0.20) | before 0.71 (0.20) | before + dose 0.71 (0.20) | plain median 0.70
+  given 130, not given 2707; median change given +1.30, not given +0.40
+  1500 of 2837 cases tested; median red cells change +0.40; median absolute error (over at r 0.8): descriptors only 0.71 (0.19) | before 0.71 (0.19) | before + dose 0.71 (0.19) | plain median 0.70 (the project's own cases left out)
 == given or not: haemodialysis by its hours, potassium 4.5-7, the change to the next reading 4-24 hours on
-  given 15, not given 7234; median change given -1.60, not given -0.30
-  3000 of 7249 cases tested; median dialysis potassium change -0.30; median absolute error (over at r 0.8): descriptors only 0.30 (0.20) | before 0.31 (0.20) | before + dose 0.31 (0.20) | plain median 0.30
+  given 15, not given 7901; median change given -1.60, not given -0.30
+  1500 of 7916 cases tested; median dialysis potassium change -0.30; median absolute error (over at r 0.8): descriptors only 0.30 (0.20) | before 0.33 (0.21) | before + dose 0.33 (0.21) | plain median 0.30 (the project's own cases left out)
 
-  failed: TypeError: read_csv() got an unexpected keyword argument 'schema_overrides'
+== furosemide: urine passed in the 6 hours after a dose (mL), the stays not given any at dose zero
+  given 4279 (median dose 20 mg, quartiles 20-20), not given 5496
+  1500 of 9775 cases tested; median urine after +523.50; median absolute error (over at r 0.8): descriptors only 260.94 (0.18) | urine before 229.81 (0.19) | urine before + dose 201.26 (0.19) | plain median 271.50 (the project's own cases left out)
+  given only: 1500 of 4279 cases tested; median urine after +755.00; median absolute error (over at r 0.8): urine before 275.57 (0.22) | urine before + dose 276.00 (0.22) | plain median 300.00 (the project's own cases left out)
 
 == propofol: the change in RASS 30 minutes to 3 hours after it starts, by its rate (mcg/kg/min)
-  699 of 699 cases tested; median RASS change +0.00; median absolute error (over at r 0.8): descriptors only 1.71 (0.20) | RASS before 1.16 (0.19) | RASS before + dose 1.14 (0.19) | plain median 2.00
+  679 of 679 cases tested; median RASS change +0.00; median absolute error (over at r 0.8): descriptors only 2.00 (0.23) | RASS before 1.17 (0.21) | RASS before + dose 1.16 (0.21) | plain median 2.00 (the project's own cases left out)
 
-== FiO2: SpO2's change, from the last before to the median 30-120 minutes after, by the change in FiO2 (zero where unchanged); changed in 3659 of 6706
-  3000 of 6706 cases tested; median SpO2 change (FiO2) +0.00; median absolute error (over at r 0.8): descriptors only 0.94 (0.22) | SpO2 before 0.78 (0.20) | SpO2 before + change 0.77 (0.20) | plain median 1.00
-== PEEP: SpO2's change, from the last before to the median 30-120 minutes after, by the change in PEEP (zero where unchanged); changed in 153 of 606
-  606 of 606 cases tested; median SpO2 change (PEEP) +0.00; median absolute error (over at r 0.8): descriptors only 0.93 (0.22) | SpO2 before 0.69 (0.20) | SpO2 before + change 0.69 (0.19) | plain median 1.00
+== FiO2: SpO2's change, from the last before to the median 30-120 minutes after, by the change in FiO2 (zero where unchanged); changed in 3983 of 7235
+  1500 of 7235 cases tested; median SpO2 change (FiO2) +0.00; median absolute error (over at r 0.8): descriptors only 0.96 (0.19) | SpO2 before 0.86 (0.20) | SpO2 before + change 0.81 (0.18) | plain median 1.00 (the project's own cases left out)
+== PEEP: SpO2's change, from the last before to the median 30-120 minutes after, by the change in PEEP (zero where unchanged); changed in 178 of 677
+  677 of 677 cases tested; median SpO2 change (PEEP) +0.00; median absolute error (over at r 0.8): descriptors only 0.94 (0.20) | SpO2 before 0.72 (0.19) | SpO2 before + change 0.72 (0.20) | plain median 1.00 (the project's own cases left out)
 
 == fluid bolus: MAP's change, last before to the median 30-120 minutes after, by the volume (mL); volumes 500-1000
-  3000 of 8073 cases tested; median MAP change (fluids) +1.00; median absolute error (over at r 0.8): descriptors only 7.35 (0.21) | MAP before 6.07 (0.20) | MAP before + dose 6.12 (0.20) | plain median 7.00
+  1500 of 8004 cases tested; median MAP change (fluids) +1.00; median absolute error (over at r 0.8): descriptors only 7.61 (0.22) | MAP before 6.32 (0.21) | MAP before + dose 6.27 (0.21) | plain median 7.50 (the project's own cases left out)
 

@@ -1,55 +1,55 @@
 == moodle
 
 two-turnaround-neither: moodle turnaround, 500 projects tested
-  whole project: model 60%, baseline 62%, scored on 496 (forecast: model 497, baseline 496, both 496)
-  over at r 0.5 (nominal 0.50): model 0.47, baseline 0.47
-  over at r 0.8 (nominal 0.20): model 0.24, baseline 0.23
-  over at r 0.9 (nominal 0.10): model 0.14, baseline 0.14
+  whole project: model 60%, baseline 62%, scored on 497 (forecast: model 497, baseline 498, both 497)
+  over at r 0.5 (nominal 0.50): model 0.47, baseline 0.54
+  over at r 0.8 (nominal 0.20): model 0.24, baseline 0.28
+  over at r 0.9 (nominal 0.10): model 0.14, baseline 0.18
   step develop (n 212): model 93%, plain 95%, over at r 0.5 / 0.8 0.45 / 0.18
   step integrate (n 500): model 67%, plain 65%, over at r 0.5 / 0.8 0.40 / 0.16
   step peer-review (n 393): model 99%, plain 99%, over at r 0.5 / 0.8 0.53 / 0.25
   step test (n 500): model 77%, plain 79%, over at r 0.5 / 0.8 0.52 / 0.21
 
 two-turnaround-agent: moodle turnaround, 500 projects tested
-  whole project: model 63%, baseline 62%, scored on 496 (forecast: model 497, baseline 496, both 496)
-  over at r 0.5 (nominal 0.50): model 0.50, baseline 0.47
-  over at r 0.8 (nominal 0.20): model 0.26, baseline 0.23
-  over at r 0.9 (nominal 0.10): model 0.17, baseline 0.14
+  whole project: model 63%, baseline 62%, scored on 497 (forecast: model 497, baseline 498, both 497)
+  over at r 0.5 (nominal 0.50): model 0.50, baseline 0.54
+  over at r 0.8 (nominal 0.20): model 0.26, baseline 0.28
+  over at r 0.9 (nominal 0.10): model 0.16, baseline 0.18
   step develop (n 212): model 96%, plain 95%, over at r 0.5 / 0.8 0.47 / 0.21
-  step integrate (n 500): model 70%, plain 65%, over at r 0.5 / 0.8 0.44 / 0.23
+  step integrate (n 500): model 70%, plain 65%, over at r 0.5 / 0.8 0.45 / 0.23
   step peer-review (n 393): model 99%, plain 99%, over at r 0.5 / 0.8 0.51 / 0.29
   step test (n 500): model 73%, plain 79%, over at r 0.5 / 0.8 0.52 / 0.24
 
 two-turnaround-weekday: moodle turnaround, 500 projects tested
-  whole project: model 61%, baseline 62%, scored on 496 (forecast: model 497, baseline 496, both 496)
-  over at r 0.5 (nominal 0.50): model 0.49, baseline 0.47
-  over at r 0.8 (nominal 0.20): model 0.26, baseline 0.23
-  over at r 0.9 (nominal 0.10): model 0.17, baseline 0.14
-  step develop (n 212): model 93%, plain 95%, over at r 0.5 / 0.8 0.45 / 0.19
-  step integrate (n 500): model 57%, plain 65%, over at r 0.5 / 0.8 0.51 / 0.22
-  step peer-review (n 393): model 98%, plain 99%, over at r 0.5 / 0.8 0.54 / 0.27
+  whole project: model 61%, baseline 62%, scored on 497 (forecast: model 497, baseline 498, both 497)
+  over at r 0.5 (nominal 0.50): model 0.49, baseline 0.54
+  over at r 0.8 (nominal 0.20): model 0.26, baseline 0.28
+  over at r 0.9 (nominal 0.10): model 0.17, baseline 0.18
+  step develop (n 212): model 93%, plain 95%, over at r 0.5 / 0.8 0.46 / 0.19
+  step integrate (n 500): model 57%, plain 65%, over at r 0.5 / 0.8 0.51 / 0.21
+  step peer-review (n 393): model 99%, plain 99%, over at r 0.5 / 0.8 0.54 / 0.27
   step test (n 500): model 54%, plain 79%, over at r 0.5 / 0.8 0.54 / 0.23
 
 two-turnaround-both: moodle turnaround, 500 projects tested
-  whole project: model 64%, baseline 62%, scored on 496 (forecast: model 497, baseline 496, both 496)
-  over at r 0.5 (nominal 0.50): model 0.50, baseline 0.47
-  over at r 0.8 (nominal 0.20): model 0.26, baseline 0.23
-  over at r 0.9 (nominal 0.10): model 0.17, baseline 0.14
+  whole project: model 63%, baseline 62%, scored on 497 (forecast: model 497, baseline 498, both 497)
+  over at r 0.5 (nominal 0.50): model 0.50, baseline 0.54
+  over at r 0.8 (nominal 0.20): model 0.26, baseline 0.28
+  over at r 0.9 (nominal 0.10): model 0.17, baseline 0.18
   step develop (n 212): model 96%, plain 95%, over at r 0.5 / 0.8 0.48 / 0.22
-  step integrate (n 500): model 68%, plain 65%, over at r 0.5 / 0.8 0.45 / 0.23
-  step peer-review (n 393): model 99%, plain 99%, over at r 0.5 / 0.8 0.51 / 0.30
+  step integrate (n 500): model 69%, plain 65%, over at r 0.5 / 0.8 0.46 / 0.23
+  step peer-review (n 393): model 99%, plain 99%, over at r 0.5 / 0.8 0.51 / 0.29
   step test (n 500): model 68%, plain 79%, over at r 0.5 / 0.8 0.53 / 0.23
 
 moodle, whole project: typical error, each run on what it forecast | on the 497 projects every run forecast, with the share over at r 0.8
   neither: 497 of 500 forecast, 60% | 60%, 0.24
   agent: 497 of 500 forecast, 63% | 63%, 0.26
   weekday: 497 of 500 forecast, 61% | 61%, 0.26
-  both: 497 of 500 forecast, 64% | 64%, 0.26
+  both: 497 of 500 forecast, 63% | 63%, 0.26
 
 moodle turnaround, each step: typical error (share over at r 0.8), the plain median's beside
   develop (n 212, plain 95%): neither 93% (0.18) | agent 96% (0.21) | weekday 93% (0.19) | both 96% (0.22)
-  integrate (n 500, plain 65%): neither 67% (0.16) | agent 70% (0.23) | weekday 57% (0.22) | both 68% (0.23)
-  peer-review (n 393, plain 99%): neither 99% (0.25) | agent 99% (0.29) | weekday 98% (0.27) | both 99% (0.30)
+  integrate (n 500, plain 65%): neither 67% (0.16) | agent 70% (0.23) | weekday 57% (0.21) | both 69% (0.23)
+  peer-review (n 393, plain 99%): neither 99% (0.25) | agent 99% (0.29) | weekday 99% (0.27) | both 99% (0.29)
   test (n 500, plain 79%): neither 77% (0.21) | agent 73% (0.24) | weekday 54% (0.23) | both 68% (0.23)
 
 == bpic2012
@@ -66,50 +66,50 @@ two-turnaround-neither: bpic2012 turnaround, 500 projects tested
   step validate (n 183): model 52%, plain 51%, over at r 0.5 / 0.8 0.48 / 0.26
 
 two-turnaround-staff: bpic2012 turnaround, 500 projects tested
-  whole project: model 69%, baseline 60%, scored on 500 (forecast: model 500, baseline 500, both 500)
+  whole project: model 68%, baseline 60%, scored on 500 (forecast: model 500, baseline 500, both 500)
   over at r 0.5 (nominal 0.50): model 0.58, baseline 0.57
   over at r 0.8 (nominal 0.20): model 0.31, baseline 0.27
   over at r 0.9 (nominal 0.10): model 0.21, baseline 0.17
   step complete (n 393): model 112%, plain 171%, over at r 0.5 / 0.8 0.60 / 0.29
   step incomplete (n 103): model 98%, plain 100%, over at r 0.5 / 0.8 0.56 / 0.25
   step leads (n 242): model 92%, plain 91%, over at r 0.5 / 0.8 0.52 / 0.18
-  step offers (n 272): model 34%, plain 37%, over at r 0.5 / 0.8 0.55 / 0.26
-  step validate (n 183): model 54%, plain 51%, over at r 0.5 / 0.8 0.46 / 0.28
+  step offers (n 272): model 33%, plain 37%, over at r 0.5 / 0.8 0.55 / 0.26
+  step validate (n 183): model 54%, plain 51%, over at r 0.5 / 0.8 0.47 / 0.27
 
 two-turnaround-hour: bpic2012 turnaround, 500 projects tested
-  whole project: model 58%, baseline 60%, scored on 500 (forecast: model 500, baseline 500, both 500)
+  whole project: model 57%, baseline 60%, scored on 500 (forecast: model 500, baseline 500, both 500)
   over at r 0.5 (nominal 0.50): model 0.55, baseline 0.57
   over at r 0.8 (nominal 0.20): model 0.31, baseline 0.27
-  over at r 0.9 (nominal 0.10): model 0.21, baseline 0.17
+  over at r 0.9 (nominal 0.10): model 0.20, baseline 0.17
   step complete (n 393): model 98%, plain 171%, over at r 0.5 / 0.8 0.58 / 0.31
   step incomplete (n 103): model 100%, plain 100%, over at r 0.5 / 0.8 0.53 / 0.24
-  step leads (n 242): model 80%, plain 91%, over at r 0.5 / 0.8 0.50 / 0.18
-  step offers (n 272): model 38%, plain 37%, over at r 0.5 / 0.8 0.55 / 0.26
+  step leads (n 242): model 80%, plain 91%, over at r 0.5 / 0.8 0.50 / 0.19
+  step offers (n 272): model 38%, plain 37%, over at r 0.5 / 0.8 0.55 / 0.25
   step validate (n 183): model 53%, plain 51%, over at r 0.5 / 0.8 0.47 / 0.28
 
 two-turnaround-both: bpic2012 turnaround, 500 projects tested
   whole project: model 60%, baseline 60%, scored on 500 (forecast: model 500, baseline 500, both 500)
   over at r 0.5 (nominal 0.50): model 0.58, baseline 0.57
   over at r 0.8 (nominal 0.20): model 0.32, baseline 0.27
-  over at r 0.9 (nominal 0.10): model 0.20, baseline 0.17
+  over at r 0.9 (nominal 0.10): model 0.21, baseline 0.17
   step complete (n 393): model 99%, plain 171%, over at r 0.5 / 0.8 0.59 / 0.29
-  step incomplete (n 103): model 94%, plain 100%, over at r 0.5 / 0.8 0.53 / 0.25
-  step leads (n 242): model 86%, plain 91%, over at r 0.5 / 0.8 0.54 / 0.20
-  step offers (n 272): model 35%, plain 37%, over at r 0.5 / 0.8 0.54 / 0.26
-  step validate (n 183): model 54%, plain 51%, over at r 0.5 / 0.8 0.47 / 0.27
+  step incomplete (n 103): model 94%, plain 100%, over at r 0.5 / 0.8 0.52 / 0.25
+  step leads (n 242): model 85%, plain 91%, over at r 0.5 / 0.8 0.54 / 0.20
+  step offers (n 272): model 35%, plain 37%, over at r 0.5 / 0.8 0.55 / 0.27
+  step validate (n 183): model 54%, plain 51%, over at r 0.5 / 0.8 0.47 / 0.28
 
 bpic2012, whole project: typical error, each run on what it forecast | on the 500 projects every run forecast, with the share over at r 0.8
   neither: 500 of 500 forecast, 67% | 67%, 0.30
-  staff: 500 of 500 forecast, 69% | 69%, 0.31
-  hour: 500 of 500 forecast, 58% | 58%, 0.31
-  both: 500 of 500 forecast, 59% | 59%, 0.32
+  staff: 500 of 500 forecast, 68% | 68%, 0.31
+  hour: 500 of 500 forecast, 57% | 57%, 0.31
+  both: 500 of 500 forecast, 60% | 60%, 0.32
 
 bpic2012 turnaround, each step: typical error (share over at r 0.8), the plain median's beside
   complete (n 393, plain 171%): neither 121% (0.28) | staff 112% (0.29) | hour 98% (0.31) | both 99% (0.29)
   incomplete (n 103, plain 100%): neither 100% (0.26) | staff 98% (0.25) | hour 100% (0.24) | both 94% (0.25)
-  leads (n 242, plain 91%): neither 91% (0.19) | staff 92% (0.18) | hour 80% (0.18) | both 86% (0.20)
-  offers (n 272, plain 37%): neither 35% (0.27) | staff 34% (0.26) | hour 38% (0.26) | both 35% (0.26)
-  validate (n 183, plain 51%): neither 52% (0.26) | staff 54% (0.28) | hour 53% (0.28) | both 54% (0.27)
+  leads (n 242, plain 91%): neither 91% (0.19) | staff 92% (0.18) | hour 80% (0.19) | both 85% (0.20)
+  offers (n 272, plain 37%): neither 35% (0.27) | staff 33% (0.26) | hour 38% (0.25) | both 35% (0.27)
+  validate (n 183, plain 51%): neither 52% (0.26) | staff 54% (0.27) | hour 53% (0.28) | both 54% (0.28)
 
 == lade
 
@@ -158,6 +158,8 @@ two-hours-neither: msha hours, 500 projects tested
   over at r 0.8 (nominal 0.20): model 0.05, baseline 0.17
   over at r 0.9 (nominal 0.10): model 0.01, baseline 0.09
   step inspect (n 500): model 41%, plain 49%, over at r 0.5 / 0.8 0.27 / 0.05
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: rarely exceeded at r 0.8 (0.05)
 
 two-hours-office: msha hours, 500 projects tested
   whole project: model 38%, baseline 37%, scored on 500 (forecast: model 500, baseline 500, both 500)
@@ -165,6 +167,8 @@ two-hours-office: msha hours, 500 projects tested
   over at r 0.8 (nominal 0.20): model 0.08, baseline 0.17
   over at r 0.9 (nominal 0.10): model 0.01, baseline 0.09
   step inspect (n 500): model 38%, plain 49%, over at r 0.5 / 0.8 0.27 / 0.08
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: rarely exceeded at r 0.8 (0.08)
 
 two-hours-month: msha hours, 500 projects tested
   whole project: model 41%, baseline 37%, scored on 500 (forecast: model 500, baseline 500, both 500)
@@ -172,6 +176,8 @@ two-hours-month: msha hours, 500 projects tested
   over at r 0.8 (nominal 0.20): model 0.05, baseline 0.17
   over at r 0.9 (nominal 0.10): model 0.02, baseline 0.09
   step inspect (n 500): model 41%, plain 49%, over at r 0.5 / 0.8 0.27 / 0.05
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: rarely exceeded at r 0.8 (0.05)
 
 two-hours-both: msha hours, 500 projects tested
   whole project: model 38%, baseline 37%, scored on 500 (forecast: model 500, baseline 500, both 500)
@@ -179,12 +185,19 @@ two-hours-both: msha hours, 500 projects tested
   over at r 0.8 (nominal 0.20): model 0.07, baseline 0.17
   over at r 0.9 (nominal 0.10): model 0.01, baseline 0.09
   step inspect (n 500): model 38%, plain 49%, over at r 0.5 / 0.8 0.27 / 0.07
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: rarely exceeded at r 0.8 (0.07)
 
 msha, whole project: typical error, each run on what it forecast | on the 500 projects every run forecast, with the share over at r 0.8
   neither: 500 of 500 forecast, 41% | 41%, 0.05
   office: 500 of 500 forecast, 38% | 38%, 0.08
   month: 500 of 500 forecast, 41% | 41%, 0.05
   both: 500 of 500 forecast, 38% | 38%, 0.07
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check neither: rarely exceeded at r 0.8 (0.05)
+      check office: rarely exceeded at r 0.8 (0.08)
+      check month: rarely exceeded at r 0.8 (0.05)
+      check both: rarely exceeded at r 0.8 (0.07)
 
 msha hours, each step: typical error (share over at r 0.8), the plain median's beside
   inspect (n 500, plain 49%): neither 41% (0.05) | office 38% (0.08) | month 41% (0.05) | both 38% (0.07)
@@ -198,10 +211,13 @@ two-days-neither: sf-buildings days, 500 projects tested
   over at r 0.9 (nominal 0.10): model 0.47, baseline 0.49
   step close (n 144): model 80%, plain 81%, over at r 0.5 / 0.8 0.53 / 0.30
   step final (n 500): model 120%, plain 137%, over at r 0.5 / 0.8 0.75 / 0.52
-  step foundation (n 78): model 119%, plain 112%, over at r 0.5 / 0.8 0.74 / 0.54
+  step foundation (n 78): model 106%, plain 101%, over at r 0.5 / 0.8 0.74 / 0.54
   step frame (n 181): model 80%, plain 83%, over at r 0.5 / 0.8 0.67 / 0.37
   step review (n 500): model 235%, plain inf%, over at r 0.5 / 0.8 0.57 / 0.33
   step start (n 17): model 350%, plain 257%, over at r 0.5 / 0.8 0.76 / 0.59
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.53
+      check baseline: exceeded at r 0.8 in 0.58
 
 two-days-contractor: sf-buildings days, 500 projects tested
   whole project: model 94%, baseline 107%, scored on 461 (forecast: model 485, baseline 461, both 461)
@@ -210,48 +226,62 @@ two-days-contractor: sf-buildings days, 500 projects tested
   over at r 0.9 (nominal 0.10): model 0.45, baseline 0.49
   step close (n 144): model 82%, plain 81%, over at r 0.5 / 0.8 0.54 / 0.30
   step final (n 500): model 110%, plain 137%, over at r 0.5 / 0.8 0.75 / 0.50
-  step foundation (n 78): model 119%, plain 112%, over at r 0.5 / 0.8 0.74 / 0.54
+  step foundation (n 78): model 111%, plain 101%, over at r 0.5 / 0.8 0.74 / 0.54
   step frame (n 181): model 74%, plain 83%, over at r 0.5 / 0.8 0.66 / 0.35
   step review (n 500): model 235%, plain inf%, over at r 0.5 / 0.8 0.57 / 0.33
   step start (n 17): model 350%, plain 257%, over at r 0.5 / 0.8 0.76 / 0.59
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.53
+      check baseline: exceeded at r 0.8 in 0.58
 
 two-days-month: sf-buildings days, 500 projects tested
   whole project: model 94%, baseline 107%, scored on 461 (forecast: model 485, baseline 461, both 461)
-  over at r 0.5 (nominal 0.50): model 0.71, baseline 0.77
-  over at r 0.8 (nominal 0.20): model 0.52, baseline 0.58
+  over at r 0.5 (nominal 0.50): model 0.70, baseline 0.77
+  over at r 0.8 (nominal 0.20): model 0.51, baseline 0.58
   over at r 0.9 (nominal 0.10): model 0.46, baseline 0.49
   step close (n 144): model 81%, plain 81%, over at r 0.5 / 0.8 0.52 / 0.31
-  step final (n 500): model 100%, plain 137%, over at r 0.5 / 0.8 0.73 / 0.51
-  step foundation (n 78): model 97%, plain 112%, over at r 0.5 / 0.8 0.66 / 0.54
-  step frame (n 181): model 79%, plain 83%, over at r 0.5 / 0.8 0.64 / 0.36
+  step final (n 500): model 104%, plain 137%, over at r 0.5 / 0.8 0.72 / 0.51
+  step foundation (n 78): model 98%, plain 101%, over at r 0.5 / 0.8 0.66 / 0.54
+  step frame (n 181): model 80%, plain 83%, over at r 0.5 / 0.8 0.64 / 0.36
   step review (n 500): model 228%, plain inf%, over at r 0.5 / 0.8 0.57 / 0.32
   step start (n 17): model 350%, plain 257%, over at r 0.5 / 0.8 0.76 / 0.59
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.51
+      check baseline: exceeded at r 0.8 in 0.58
 
 two-days-both: sf-buildings days, 500 projects tested
-  whole project: model 90%, baseline 107%, scored on 461 (forecast: model 485, baseline 461, both 461)
+  whole project: model 91%, baseline 107%, scored on 461 (forecast: model 485, baseline 461, both 461)
   over at r 0.5 (nominal 0.50): model 0.72, baseline 0.77
   over at r 0.8 (nominal 0.20): model 0.51, baseline 0.58
   over at r 0.9 (nominal 0.10): model 0.45, baseline 0.49
   step close (n 144): model 82%, plain 81%, over at r 0.5 / 0.8 0.52 / 0.31
-  step final (n 500): model 98%, plain 137%, over at r 0.5 / 0.8 0.74 / 0.50
-  step foundation (n 78): model 100%, plain 112%, over at r 0.5 / 0.8 0.68 / 0.56
-  step frame (n 181): model 71%, plain 83%, over at r 0.5 / 0.8 0.63 / 0.35
+  step final (n 500): model 98%, plain 137%, over at r 0.5 / 0.8 0.73 / 0.50
+  step foundation (n 78): model 98%, plain 101%, over at r 0.5 / 0.8 0.68 / 0.56
+  step frame (n 181): model 73%, plain 83%, over at r 0.5 / 0.8 0.63 / 0.35
   step review (n 500): model 228%, plain inf%, over at r 0.5 / 0.8 0.57 / 0.32
-  step start (n 17): model 350%, plain 257%, over at r 0.5 / 0.8 0.76 / 0.59
+  step start (n 17): model 354%, plain 257%, over at r 0.5 / 0.8 0.76 / 0.59
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.51
+      check baseline: exceeded at r 0.8 in 0.58
 
 sf-buildings, whole project: typical error, each run on what it forecast | on the 485 projects every run forecast, with the share over at r 0.8
   neither: 485 of 500 forecast, 102% | 102%, 0.55
   contractor: 485 of 500 forecast, 98% | 98%, 0.55
   month: 485 of 500 forecast, 98% | 98%, 0.54
-  both: 485 of 500 forecast, 93% | 93%, 0.54
+  both: 485 of 500 forecast, 95% | 95%, 0.53
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check neither: exceeded at r 0.8 in 0.55
+      check contractor: exceeded at r 0.8 in 0.55
+      check month: exceeded at r 0.8 in 0.54
+      check both: exceeded at r 0.8 in 0.53
 
 sf-buildings days, each step: typical error (share over at r 0.8), the plain median's beside
   close (n 144, plain 81%): neither 80% (0.30) | contractor 82% (0.30) | month 81% (0.31) | both 82% (0.31)
-  final (n 500, plain 137%): neither 120% (0.52) | contractor 110% (0.50) | month 100% (0.51) | both 98% (0.50)
-  foundation (n 78, plain 112%): neither 119% (0.54) | contractor 119% (0.54) | month 97% (0.54) | both 100% (0.56)
-  frame (n 181, plain 83%): neither 80% (0.37) | contractor 74% (0.35) | month 79% (0.36) | both 71% (0.35)
+  final (n 500, plain 137%): neither 120% (0.52) | contractor 110% (0.50) | month 104% (0.51) | both 98% (0.50)
+  foundation (n 78, plain 101%): neither 106% (0.54) | contractor 111% (0.54) | month 98% (0.54) | both 98% (0.56)
+  frame (n 181, plain 83%): neither 80% (0.37) | contractor 74% (0.35) | month 80% (0.36) | both 73% (0.35)
   review (n 500, plain inf%): neither 235% (0.33) | contractor 235% (0.33) | month 228% (0.32) | both 228% (0.32)
-  start (n 17, plain 257%): neither 350% (0.59) | contractor 350% (0.59) | month 350% (0.59) | both 350% (0.59)
+  start (n 17, plain 257%): neither 350% (0.59) | contractor 350% (0.59) | month 350% (0.59) | both 354% (0.59)
 
 == levy
 
@@ -260,15 +290,15 @@ two-hours-neither: levy hours, 155 projects tested
   over at r 0.5 (nominal 0.50): model 0.42, baseline 0.50
   over at r 0.8 (nominal 0.20): model 0.21, baseline 0.31
   over at r 0.9 (nominal 0.10): model 0.11, baseline 0.27
-  step final-qc (n 155): model 65%, plain 69%, over at r 0.5 / 0.8 0.53 / 0.18
-  step fix (n 4): model 301%, plain 74%, over at r 0.5 / 0.8 0.50 / 0.50
-  step flat-grinding (n 52): model 64%, plain 66%, over at r 0.5 / 0.8 0.48 / 0.26
+  step final-qc (n 155): model 64%, plain 69%, over at r 0.5 / 0.8 0.53 / 0.18
+  step fix (n 4): model 195%, plain 68%, over at r 0.5 / 0.8 0.50 / 0.50
+  step flat-grinding (n 52): model 63%, plain 66%, over at r 0.5 / 0.8 0.48 / 0.26
   step heat (n 6): model 66%, plain 3234%, over at r 0.5 / 0.8 0.60 / 0.40
-  step lapping (n 108): model 48%, plain 59%, over at r 0.5 / 0.8 0.52 / 0.25
-  step laser (n 134): model 57%, plain 57%, over at r 0.5 / 0.8 0.50 / 0.26
-  step machining (n 136): model 36%, plain 56%, over at r 0.5 / 0.8 0.53 / 0.23
+  step lapping (n 108): model 47%, plain 58%, over at r 0.5 / 0.8 0.52 / 0.25
+  step laser (n 134): model 57%, plain 56%, over at r 0.5 / 0.8 0.50 / 0.26
+  step machining (n 136): model 36%, plain 55%, over at r 0.5 / 0.8 0.53 / 0.23
   step machining-qc (n 136): model 63%, plain 53%, over at r 0.5 / 0.8 0.48 / 0.22
-  step packing (n 155): model 11%, plain 0%, over at r 0.5 / 0.8 0.50 / 0.21
+  step packing (n 155): model 10%, plain 0%, over at r 0.5 / 0.8 0.50 / 0.21
   step round-grinding (n 93): model 44%, plain 70%, over at r 0.5 / 0.8 0.54 / 0.26
 
 two-hours-worker: levy hours, 155 projects tested
@@ -276,48 +306,48 @@ two-hours-worker: levy hours, 155 projects tested
   over at r 0.5 (nominal 0.50): model 0.40, baseline 0.50
   over at r 0.8 (nominal 0.20): model 0.22, baseline 0.31
   over at r 0.9 (nominal 0.10): model 0.12, baseline 0.27
-  step final-qc (n 155): model 70%, plain 69%, over at r 0.5 / 0.8 0.54 / 0.19
-  step fix (n 4): model 301%, plain 74%, over at r 0.5 / 0.8 0.50 / 0.50
-  step flat-grinding (n 52): model 67%, plain 66%, over at r 0.5 / 0.8 0.48 / 0.26
+  step final-qc (n 155): model 70%, plain 69%, over at r 0.5 / 0.8 0.53 / 0.19
+  step fix (n 4): model 195%, plain 68%, over at r 0.5 / 0.8 0.50 / 0.50
+  step flat-grinding (n 52): model 65%, plain 66%, over at r 0.5 / 0.8 0.48 / 0.28
   step heat (n 6): model 66%, plain 3234%, over at r 0.5 / 0.8 0.60 / 0.40
-  step lapping (n 108): model 46%, plain 59%, over at r 0.5 / 0.8 0.48 / 0.23
-  step laser (n 134): model 63%, plain 57%, over at r 0.5 / 0.8 0.51 / 0.24
-  step machining (n 136): model 36%, plain 56%, over at r 0.5 / 0.8 0.53 / 0.26
+  step lapping (n 108): model 46%, plain 58%, over at r 0.5 / 0.8 0.48 / 0.23
+  step laser (n 134): model 63%, plain 56%, over at r 0.5 / 0.8 0.51 / 0.24
+  step machining (n 136): model 36%, plain 55%, over at r 0.5 / 0.8 0.54 / 0.26
   step machining-qc (n 136): model 60%, plain 53%, over at r 0.5 / 0.8 0.52 / 0.25
-  step packing (n 155): model 11%, plain 0%, over at r 0.5 / 0.8 0.48 / 0.21
+  step packing (n 155): model 10%, plain 0%, over at r 0.5 / 0.8 0.48 / 0.21
   step round-grinding (n 93): model 55%, plain 70%, over at r 0.5 / 0.8 0.51 / 0.25
 
 two-hours-machine: levy hours, 155 projects tested
-  whole project: model 32%, baseline 41%, scored on 125 (forecast: model 150, baseline 125, both 125)
-  over at r 0.5 (nominal 0.50): model 0.42, baseline 0.50
+  whole project: model 33%, baseline 41%, scored on 125 (forecast: model 150, baseline 125, both 125)
+  over at r 0.5 (nominal 0.50): model 0.43, baseline 0.50
   over at r 0.8 (nominal 0.20): model 0.20, baseline 0.31
   over at r 0.9 (nominal 0.10): model 0.13, baseline 0.27
-  step final-qc (n 155): model 64%, plain 69%, over at r 0.5 / 0.8 0.52 / 0.18
-  step fix (n 4): model 99%, plain 74%, over at r 0.5 / 0.8 0.50 / 0.50
-  step flat-grinding (n 52): model 62%, plain 66%, over at r 0.5 / 0.8 0.48 / 0.24
+  step final-qc (n 155): model 66%, plain 69%, over at r 0.5 / 0.8 0.52 / 0.18
+  step fix (n 4): model 94%, plain 68%, over at r 0.5 / 0.8 0.50 / 0.50
+  step flat-grinding (n 52): model 60%, plain 66%, over at r 0.5 / 0.8 0.46 / 0.24
   step heat (n 6): model 66%, plain 3234%, over at r 0.5 / 0.8 0.60 / 0.40
-  step lapping (n 108): model 46%, plain 59%, over at r 0.5 / 0.8 0.52 / 0.25
-  step laser (n 134): model 58%, plain 57%, over at r 0.5 / 0.8 0.51 / 0.25
-  step machining (n 136): model 36%, plain 56%, over at r 0.5 / 0.8 0.51 / 0.27
-  step machining-qc (n 136): model 63%, plain 53%, over at r 0.5 / 0.8 0.49 / 0.23
-  step packing (n 155): model 11%, plain 0%, over at r 0.5 / 0.8 0.50 / 0.21
-  step round-grinding (n 93): model 54%, plain 70%, over at r 0.5 / 0.8 0.46 / 0.22
+  step lapping (n 108): model 46%, plain 58%, over at r 0.5 / 0.8 0.52 / 0.25
+  step laser (n 134): model 56%, plain 56%, over at r 0.5 / 0.8 0.50 / 0.25
+  step machining (n 136): model 36%, plain 55%, over at r 0.5 / 0.8 0.51 / 0.27
+  step machining-qc (n 136): model 63%, plain 53%, over at r 0.5 / 0.8 0.49 / 0.22
+  step packing (n 155): model 10%, plain 0%, over at r 0.5 / 0.8 0.50 / 0.21
+  step round-grinding (n 93): model 53%, plain 70%, over at r 0.5 / 0.8 0.46 / 0.22
 
 two-hours-both: levy hours, 155 projects tested
   whole project: model 32%, baseline 41%, scored on 125 (forecast: model 150, baseline 125, both 125)
   over at r 0.5 (nominal 0.50): model 0.45, baseline 0.50
   over at r 0.8 (nominal 0.20): model 0.22, baseline 0.31
-  over at r 0.9 (nominal 0.10): model 0.14, baseline 0.27
+  over at r 0.9 (nominal 0.10): model 0.15, baseline 0.27
   step final-qc (n 155): model 70%, plain 69%, over at r 0.5 / 0.8 0.53 / 0.19
-  step fix (n 4): model 99%, plain 74%, over at r 0.5 / 0.8 0.50 / 0.50
+  step fix (n 4): model 94%, plain 68%, over at r 0.5 / 0.8 0.50 / 0.50
   step flat-grinding (n 52): model 68%, plain 66%, over at r 0.5 / 0.8 0.48 / 0.26
   step heat (n 6): model 66%, plain 3234%, over at r 0.5 / 0.8 0.60 / 0.40
-  step lapping (n 108): model 46%, plain 59%, over at r 0.5 / 0.8 0.48 / 0.23
-  step laser (n 134): model 63%, plain 57%, over at r 0.5 / 0.8 0.51 / 0.24
-  step machining (n 136): model 40%, plain 56%, over at r 0.5 / 0.8 0.52 / 0.28
-  step machining-qc (n 136): model 62%, plain 53%, over at r 0.5 / 0.8 0.52 / 0.26
-  step packing (n 155): model 11%, plain 0%, over at r 0.5 / 0.8 0.48 / 0.21
-  step round-grinding (n 93): model 56%, plain 70%, over at r 0.5 / 0.8 0.48 / 0.21
+  step lapping (n 108): model 46%, plain 58%, over at r 0.5 / 0.8 0.48 / 0.23
+  step laser (n 134): model 62%, plain 56%, over at r 0.5 / 0.8 0.50 / 0.24
+  step machining (n 136): model 39%, plain 55%, over at r 0.5 / 0.8 0.52 / 0.29
+  step machining-qc (n 136): model 60%, plain 53%, over at r 0.5 / 0.8 0.52 / 0.26
+  step packing (n 155): model 10%, plain 0%, over at r 0.5 / 0.8 0.48 / 0.20
+  step round-grinding (n 93): model 56%, plain 70%, over at r 0.5 / 0.8 0.47 / 0.22
 
 levy, whole project: typical error, each run on what it forecast | on the 150 projects every run forecast, with the share over at r 0.8
   neither: 150 of 155 forecast, 35% | 35%, 0.23
@@ -326,88 +356,88 @@ levy, whole project: typical error, each run on what it forecast | on the 150 pr
   both: 150 of 155 forecast, 34% | 34%, 0.23
 
 levy hours, each step: typical error (share over at r 0.8), the plain median's beside
-  final-qc (n 155, plain 69%): neither 65% (0.18) | worker 70% (0.19) | machine 64% (0.18) | both 70% (0.19)
-  fix (n 4, plain 74%): neither 301% (0.50) | worker 301% (0.50) | machine 99% (0.50) | both 99% (0.50)
-  flat-grinding (n 52, plain 66%): neither 64% (0.26) | worker 67% (0.26) | machine 62% (0.24) | both 68% (0.26)
+  final-qc (n 155, plain 69%): neither 64% (0.18) | worker 70% (0.19) | machine 66% (0.18) | both 70% (0.19)
+  fix (n 4, plain 68%): neither 195% (0.50) | worker 195% (0.50) | machine 94% (0.50) | both 94% (0.50)
+  flat-grinding (n 52, plain 66%): neither 63% (0.26) | worker 65% (0.28) | machine 60% (0.24) | both 68% (0.26)
   heat (n 6, plain 3234%): neither 66% (0.40) | worker 66% (0.40) | machine 66% (0.40) | both 66% (0.40)
-  lapping (n 108, plain 59%): neither 48% (0.25) | worker 46% (0.23) | machine 46% (0.25) | both 46% (0.23)
-  laser (n 134, plain 57%): neither 57% (0.26) | worker 63% (0.24) | machine 58% (0.25) | both 63% (0.24)
-  machining (n 136, plain 56%): neither 36% (0.23) | worker 36% (0.26) | machine 36% (0.27) | both 40% (0.28)
-  machining-qc (n 136, plain 53%): neither 63% (0.22) | worker 60% (0.25) | machine 63% (0.23) | both 62% (0.26)
-  packing (n 155, plain 0%): neither 11% (0.21) | worker 11% (0.21) | machine 11% (0.21) | both 11% (0.21)
-  round-grinding (n 93, plain 70%): neither 44% (0.26) | worker 55% (0.25) | machine 54% (0.22) | both 56% (0.21)
+  lapping (n 108, plain 58%): neither 47% (0.25) | worker 46% (0.23) | machine 46% (0.25) | both 46% (0.23)
+  laser (n 134, plain 56%): neither 57% (0.26) | worker 63% (0.24) | machine 56% (0.25) | both 62% (0.24)
+  machining (n 136, plain 55%): neither 36% (0.23) | worker 36% (0.26) | machine 36% (0.27) | both 39% (0.29)
+  machining-qc (n 136, plain 53%): neither 63% (0.22) | worker 60% (0.25) | machine 63% (0.22) | both 60% (0.26)
+  packing (n 155, plain 0%): neither 10% (0.21) | worker 10% (0.21) | machine 10% (0.21) | both 10% (0.20)
+  round-grinding (n 93, plain 70%): neither 44% (0.26) | worker 55% (0.25) | machine 53% (0.22) | both 56% (0.22)
 
 == mimic-iv
 
 two-duration-neither: mimic-iv duration, 500 projects tested
-  whole project: model 36%, baseline 37%, scored on 500 (forecast: model 500, baseline 500, both 500)
-  over at r 0.5 (nominal 0.50): model 0.49, baseline 0.53
-  over at r 0.8 (nominal 0.20): model 0.18, baseline 0.19
-  over at r 0.9 (nominal 0.10): model 0.10, baseline 0.10
-  step discharge (n 441): model 43%, plain 42%, over at r 0.5 / 0.8 0.50 / 0.20
-  step ed (n 363): model 33%, plain 34%, over at r 0.5 / 0.8 0.45 / 0.18
-  step icu (n 288): model 55%, plain 54%, over at r 0.5 / 0.8 0.50 / 0.22
-  step operate (n 106): model 27%, plain 31%, over at r 0.5 / 0.8 0.49 / 0.17
-  step pre-op (n 106): model 48%, plain 90%, over at r 0.5 / 0.8 0.55 / 0.18
-  step ventilate (n 97): model 48%, plain 41%, over at r 0.5 / 0.8 0.48 / 0.15
-  step ward (n 461): model 40%, plain 46%, over at r 0.5 / 0.8 0.48 / 0.20
-  step ward-before (n 35): model 87%, plain 88%, over at r 0.5 / 0.8 0.43 / 0.26
+  whole project: model 38%, baseline 37%, scored on 499 (forecast: model 499, baseline 499, both 499)
+  over at r 0.5 (nominal 0.50): model 0.47, baseline 0.48
+  over at r 0.8 (nominal 0.20): model 0.18, baseline 0.21
+  over at r 0.9 (nominal 0.10): model 0.10, baseline 0.11
+  step discharge (n 454): model 43%, plain 45%, over at r 0.5 / 0.8 0.48 / 0.17
+  step ed (n 354): model 35%, plain 37%, over at r 0.5 / 0.8 0.48 / 0.23
+  step icu (n 261): model 52%, plain 54%, over at r 0.5 / 0.8 0.51 / 0.19
+  step operate (n 107): model 57%, plain 43%, over at r 0.5 / 0.8 0.64 / 0.32
+  step pre-op (n 107): model 54%, plain 90%, over at r 0.5 / 0.8 0.48 / 0.17
+  step ventilate (n 147): model 51%, plain 70%, over at r 0.5 / 0.8 0.55 / 0.23
+  step ward (n 473): model 42%, plain 46%, over at r 0.5 / 0.8 0.47 / 0.18
+  step ward-before (n 34): model 86%, plain 88%, over at r 0.5 / 0.8 0.50 / 0.18
 
 two-duration-caregiver: mimic-iv duration, 500 projects tested
-  whole project: model 39%, baseline 37%, scored on 500 (forecast: model 500, baseline 500, both 500)
-  over at r 0.5 (nominal 0.50): model 0.48, baseline 0.53
-  over at r 0.8 (nominal 0.20): model 0.20, baseline 0.19
-  over at r 0.9 (nominal 0.10): model 0.11, baseline 0.10
-  step discharge (n 441): model 44%, plain 42%, over at r 0.5 / 0.8 0.51 / 0.20
-  step ed (n 363): model 36%, plain 34%, over at r 0.5 / 0.8 0.47 / 0.19
-  step icu (n 288): model 54%, plain 54%, over at r 0.5 / 0.8 0.48 / 0.19
-  step operate (n 106): model 43%, plain 31%, over at r 0.5 / 0.8 0.47 / 0.18
-  step pre-op (n 106): model 60%, plain 90%, over at r 0.5 / 0.8 0.55 / 0.20
-  step ventilate (n 97): model 55%, plain 41%, over at r 0.5 / 0.8 0.53 / 0.21
-  step ward (n 461): model 43%, plain 46%, over at r 0.5 / 0.8 0.48 / 0.21
-  step ward-before (n 35): model 88%, plain 88%, over at r 0.5 / 0.8 0.40 / 0.23
+  whole project: model 38%, baseline 37%, scored on 499 (forecast: model 499, baseline 499, both 499)
+  over at r 0.5 (nominal 0.50): model 0.46, baseline 0.48
+  over at r 0.8 (nominal 0.20): model 0.19, baseline 0.21
+  over at r 0.9 (nominal 0.10): model 0.11, baseline 0.11
+  step discharge (n 454): model 42%, plain 45%, over at r 0.5 / 0.8 0.47 / 0.16
+  step ed (n 354): model 35%, plain 37%, over at r 0.5 / 0.8 0.49 / 0.25
+  step icu (n 261): model 55%, plain 54%, over at r 0.5 / 0.8 0.48 / 0.22
+  step operate (n 107): model 56%, plain 43%, over at r 0.5 / 0.8 0.57 / 0.35
+  step pre-op (n 107): model 61%, plain 90%, over at r 0.5 / 0.8 0.51 / 0.19
+  step ventilate (n 147): model 50%, plain 70%, over at r 0.5 / 0.8 0.55 / 0.25
+  step ward (n 473): model 44%, plain 46%, over at r 0.5 / 0.8 0.46 / 0.19
+  step ward-before (n 34): model 87%, plain 88%, over at r 0.5 / 0.8 0.47 / 0.18
 
 two-duration-hour: mimic-iv duration, 500 projects tested
-  whole project: model 36%, baseline 37%, scored on 500 (forecast: model 500, baseline 500, both 500)
-  over at r 0.5 (nominal 0.50): model 0.49, baseline 0.53
-  over at r 0.8 (nominal 0.20): model 0.18, baseline 0.19
-  over at r 0.9 (nominal 0.10): model 0.11, baseline 0.10
-  step discharge (n 441): model 41%, plain 42%, over at r 0.5 / 0.8 0.52 / 0.21
-  step ed (n 363): model 36%, plain 34%, over at r 0.5 / 0.8 0.45 / 0.18
-  step icu (n 288): model 54%, plain 54%, over at r 0.5 / 0.8 0.51 / 0.20
-  step operate (n 106): model 29%, plain 31%, over at r 0.5 / 0.8 0.51 / 0.17
-  step pre-op (n 106): model 51%, plain 90%, over at r 0.5 / 0.8 0.44 / 0.20
-  step ventilate (n 97): model 49%, plain 41%, over at r 0.5 / 0.8 0.44 / 0.21
-  step ward (n 461): model 42%, plain 46%, over at r 0.5 / 0.8 0.49 / 0.21
-  step ward-before (n 35): model 94%, plain 88%, over at r 0.5 / 0.8 0.43 / 0.23
+  whole project: model 36%, baseline 37%, scored on 499 (forecast: model 499, baseline 499, both 499)
+  over at r 0.5 (nominal 0.50): model 0.47, baseline 0.48
+  over at r 0.8 (nominal 0.20): model 0.18, baseline 0.21
+  over at r 0.9 (nominal 0.10): model 0.10, baseline 0.11
+  step discharge (n 454): model 42%, plain 45%, over at r 0.5 / 0.8 0.46 / 0.15
+  step ed (n 354): model 33%, plain 37%, over at r 0.5 / 0.8 0.49 / 0.22
+  step icu (n 261): model 54%, plain 54%, over at r 0.5 / 0.8 0.53 / 0.23
+  step operate (n 107): model 48%, plain 43%, over at r 0.5 / 0.8 0.55 / 0.30
+  step pre-op (n 107): model 47%, plain 90%, over at r 0.5 / 0.8 0.40 / 0.18
+  step ventilate (n 147): model 46%, plain 70%, over at r 0.5 / 0.8 0.57 / 0.22
+  step ward (n 473): model 41%, plain 46%, over at r 0.5 / 0.8 0.46 / 0.18
+  step ward-before (n 34): model 86%, plain 88%, over at r 0.5 / 0.8 0.44 / 0.15
 
 two-duration-both: mimic-iv duration, 500 projects tested
-  whole project: model 39%, baseline 37%, scored on 500 (forecast: model 500, baseline 500, both 500)
-  over at r 0.5 (nominal 0.50): model 0.48, baseline 0.53
-  over at r 0.8 (nominal 0.20): model 0.20, baseline 0.19
-  over at r 0.9 (nominal 0.10): model 0.11, baseline 0.10
-  step discharge (n 441): model 42%, plain 42%, over at r 0.5 / 0.8 0.51 / 0.20
-  step ed (n 363): model 37%, plain 34%, over at r 0.5 / 0.8 0.47 / 0.20
-  step icu (n 288): model 52%, plain 54%, over at r 0.5 / 0.8 0.48 / 0.17
-  step operate (n 106): model 45%, plain 31%, over at r 0.5 / 0.8 0.48 / 0.21
-  step pre-op (n 106): model 57%, plain 90%, over at r 0.5 / 0.8 0.55 / 0.21
-  step ventilate (n 97): model 52%, plain 41%, over at r 0.5 / 0.8 0.51 / 0.23
-  step ward (n 461): model 43%, plain 46%, over at r 0.5 / 0.8 0.49 / 0.21
-  step ward-before (n 35): model 95%, plain 88%, over at r 0.5 / 0.8 0.43 / 0.20
+  whole project: model 37%, baseline 37%, scored on 499 (forecast: model 499, baseline 499, both 499)
+  over at r 0.5 (nominal 0.50): model 0.46, baseline 0.48
+  over at r 0.8 (nominal 0.20): model 0.20, baseline 0.21
+  over at r 0.9 (nominal 0.10): model 0.11, baseline 0.11
+  step discharge (n 454): model 42%, plain 45%, over at r 0.5 / 0.8 0.46 / 0.16
+  step ed (n 354): model 34%, plain 37%, over at r 0.5 / 0.8 0.50 / 0.25
+  step icu (n 261): model 54%, plain 54%, over at r 0.5 / 0.8 0.48 / 0.23
+  step operate (n 107): model 55%, plain 43%, over at r 0.5 / 0.8 0.57 / 0.34
+  step pre-op (n 107): model 64%, plain 90%, over at r 0.5 / 0.8 0.48 / 0.19
+  step ventilate (n 147): model 46%, plain 70%, over at r 0.5 / 0.8 0.53 / 0.23
+  step ward (n 473): model 45%, plain 46%, over at r 0.5 / 0.8 0.45 / 0.20
+  step ward-before (n 34): model 88%, plain 88%, over at r 0.5 / 0.8 0.44 / 0.15
 
-mimic-iv, whole project: typical error, each run on what it forecast | on the 500 projects every run forecast, with the share over at r 0.8
-  neither: 500 of 500 forecast, 36% | 36%, 0.18
-  caregiver: 500 of 500 forecast, 39% | 39%, 0.20
-  hour: 500 of 500 forecast, 36% | 36%, 0.18
-  both: 500 of 500 forecast, 38% | 38%, 0.20
+mimic-iv, whole project: typical error, each run on what it forecast | on the 499 projects every run forecast, with the share over at r 0.8
+  neither: 499 of 500 forecast, 38% | 38%, 0.18
+  caregiver: 499 of 500 forecast, 38% | 38%, 0.19
+  hour: 499 of 500 forecast, 36% | 36%, 0.18
+  both: 499 of 500 forecast, 37% | 37%, 0.20
 
 mimic-iv duration, each step: typical error (share over at r 0.8), the plain median's beside
-  discharge (n 441, plain 42%): neither 43% (0.20) | caregiver 44% (0.20) | hour 41% (0.21) | both 42% (0.20)
-  ed (n 363, plain 34%): neither 33% (0.18) | caregiver 36% (0.19) | hour 36% (0.18) | both 37% (0.20)
-  icu (n 288, plain 54%): neither 55% (0.22) | caregiver 54% (0.19) | hour 54% (0.20) | both 52% (0.17)
-  operate (n 106, plain 31%): neither 27% (0.17) | caregiver 43% (0.18) | hour 29% (0.17) | both 45% (0.21)
-  pre-op (n 106, plain 90%): neither 48% (0.18) | caregiver 60% (0.20) | hour 51% (0.20) | both 57% (0.21)
-  ventilate (n 97, plain 41%): neither 48% (0.15) | caregiver 55% (0.21) | hour 49% (0.21) | both 52% (0.23)
-  ward (n 461, plain 46%): neither 40% (0.20) | caregiver 43% (0.21) | hour 42% (0.21) | both 43% (0.21)
-  ward-before (n 35, plain 88%): neither 87% (0.26) | caregiver 88% (0.23) | hour 94% (0.23) | both 95% (0.20)
+  discharge (n 454, plain 45%): neither 43% (0.17) | caregiver 42% (0.16) | hour 42% (0.15) | both 42% (0.16)
+  ed (n 354, plain 37%): neither 35% (0.23) | caregiver 35% (0.25) | hour 33% (0.22) | both 34% (0.25)
+  icu (n 261, plain 54%): neither 52% (0.19) | caregiver 55% (0.22) | hour 54% (0.23) | both 54% (0.23)
+  operate (n 107, plain 43%): neither 57% (0.32) | caregiver 56% (0.35) | hour 48% (0.30) | both 55% (0.34)
+  pre-op (n 107, plain 90%): neither 54% (0.17) | caregiver 61% (0.19) | hour 47% (0.18) | both 64% (0.19)
+  ventilate (n 147, plain 70%): neither 51% (0.23) | caregiver 50% (0.25) | hour 46% (0.22) | both 46% (0.23)
+  ward (n 473, plain 46%): neither 42% (0.18) | caregiver 44% (0.19) | hour 41% (0.18) | both 45% (0.20)
+  ward-before (n 34, plain 88%): neither 86% (0.18) | caregiver 87% (0.18) | hour 86% (0.15) | both 88% (0.15)
 

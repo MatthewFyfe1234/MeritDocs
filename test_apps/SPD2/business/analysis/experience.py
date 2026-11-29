@@ -25,10 +25,10 @@ def exposure(trace, steps, context, credited=None, recorded=None, bound=None, se
             total += sum(r.value for r in records if r.metric == recorded)
         else:
             node, name = bound
-            total += sum(x.values[name]
+            total += sum(x.values[name]                  # an instance leaving it unbound adds none
                          for i in {r.project for r in records}
                          for x in served(s, selections[i], mu)
-                         if x.node == node)
+                         if x.node == node and name in x.values)
     return total
 
 

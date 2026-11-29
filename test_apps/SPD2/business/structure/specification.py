@@ -10,6 +10,8 @@ class Descriptor:
     kind: str                                    # "numerical" or "categorical"
     range: list | None = None                    # [low, high] a new selection's value must lie in, if set
                                                  # (numerical only)
+    steps: frozenset | None = None               # the steps it informs, where named (a part's plan for each of
+                                                 # its steps, say); else every step its node serves
 
 
 @dataclass
@@ -50,14 +52,16 @@ class Selection:
 
 def read_master_specification(tree):
     """Builds T from its nested JSON form, each node {id, name, descriptors, children}, each descriptor
-       {name, kind, range}, range optional.
+       {name, kind, range, steps}, range and steps optional.
 
        Other fields a dataset's JSON may carry, such as a node's steps (the mapping), are left to their
        own definitions."""
     nodes, relations = {}, set()
 
     def add(item, parent):
-        descriptors = [Descriptor(d["name"], d["kind"], d.get("range")) for d in item.get("descriptors", [])]
+        descriptors = [Descriptor(d["name"], d["kind"], d.get("range"),
+                                  frozenset(d["steps"]) if "steps" in d else None)
+                       for d in item.get("descriptors", [])]
         nodes[item["id"]] = Node(item["id"], item["name"], descriptors)
         if parent is not None:
             relations.add((parent, item["id"]))

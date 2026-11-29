@@ -34,6 +34,8 @@ STAGES = [
                            "CEILING INSPECTION", "CEILING INSPECTION, PARTIAL"}),
     ("final", "Final", {"PRE-FINAL", "FINAL INSPECT/APPRVD"}),
 ]
+# The part of the building each stage's node stands for, where the stage is named for the work (2026-11-28)
+PART = {"start": "Site set-up", "close": "Walls and ceilings"}
 ORDER = ["review"] + [s for s, _, _ in STAGES]
 STAGE_OF = {d: s for s, _, ds in STAGES for d in ds}
 OWNERS = {"owner builder", "owner"}
@@ -126,12 +128,32 @@ def read_permits():
 DESCRIPTORS = [("permit type", "categorical"), ("owner builder", "categorical"), ("estimated cost", "numerical"),
                ("stories", "numerical"), ("units", "numerical")]
 
+# What else the permit states of the building when it is filed, categorical, "None" where blank, so no permit is
+# left out for it (2026-11-27): the proposed construction type, occupancy and use, the structural notification and
+# whether it adds an accessory dwelling unit. The existing stories and units, numerical, are left out: a permit
+# missing either would be left out, the cut changing.
+FIELDS = {"construction type": "Proposed Construction Type", "occupancy": "Proposed Occupancy",
+          "use": "Proposed Use", "structural notification": "Structural Notification", "ADU": "ADU"}
+FIELDS_CACHE = SOURCE / "permit-fields.json"
+
+
+def fields():
+    """{permit: {descriptor: value}} of FIELDS, read from permits.csv once (see cached)."""
+    def read_fields():
+        return {r["Permit Number"]: {k: (r[c] or "None").strip() or "None" for k, c in FIELDS.items()}
+                for r in read("permits", lambda r: (r["Filed Date"] or "")[:4] in YEARS)}
+    return cached(FIELDS_CACHE, [SOURCE / "permits.csv"], read_fields)
+
 
 def derive():
     """Plan review, then the stages in order, each passing the work so far to the next, a permit's skipped stage
        (an alteration with no foundation) passing it on down the line; the permit, with what is known when it is
        filed, reviewed and finally inspected, and a node for each construction stage it may reach."""
     cases = read_permits()
+    more = fields()
+    for p, c in cases.items():
+        c.update(more.get(p, {k: "None" for k in FIELDS}))
+    described = DESCRIPTORS + [(k, "categorical") for k in FIELDS]
     who = numbered(sorted({c["contractor"] for c in cases.values() if c["contractor"]}), "c")
     arcs = [("Application", None, "review"), ("Completed building", "final", None)] + [
         ("Issued permit" if u == "review" else f"{u.capitalize()} passed", u, v) for u, v in zip(ORDER, ORDER[1:])]
@@ -141,9 +163,10 @@ def derive():
                     + [{"id": s, "name": name, "job": "CO"} for s, name, _ in STAGES],
            "arcs": [{"product": p, "src": u, "tgt": v, "basis": "reasoned"} for p, u, v in arcs],
            "metrics": METRICS},
-          specification(("permit", "Permit", ["review", "final"], [{"name": n, "kind": k} for n, k in DESCRIPTORS],
-                         [(s, name, [s], [], []) for s, name, _ in STAGES if s != "final"])),
-          {p: instance(p, "permit", {n: c[n] for n, _ in DESCRIPTORS},
+          specification(("permit", "Permitted works", ["review", "final"],
+                         [{"name": n, "kind": k} for n, k in described],
+                         [(s, PART.get(s, name), [s], [], []) for s, name, _ in STAGES if s != "final"])),
+          {p: instance(p, "permit", {n: c[n] for n, _ in described},
                        [instance(p, s) for s, _, _ in STAGES if s != "final" and s in c["stages"]])
            for p, c in cases.items()},
           derive_trace(cases, who),

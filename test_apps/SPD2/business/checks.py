@@ -36,12 +36,16 @@ def nested(tree):
 
 def check_master_specification(tree):
     """T is a tree, each node appearing once, and each descriptor is numerical or categorical, a range,
-       where set, on a numerical one, from a lower number to a higher."""
+       where set, on a numerical one, from a lower number to a higher, and the steps it informs, where named,
+       steps its node or a node beneath it necessitates."""
     once_each([item["id"] for item in nested(tree)], "node")
     for item in nested(tree):
+        below = {s for x in nested(item) for s in x.get("steps", [])}
         for d in item.get("descriptors", []):
             where = f"node {item['id']!r}, descriptor {d['name']!r}"
             require(d["kind"] in KINDS, f"{where}: must be one of {KINDS}")
+            for s in d.get("steps", []):
+                require(s in below, f"{where}: informs {s!r}, which neither its node nor a node beneath it brings")
             if "range" in d:
                 low_high = d["range"]
                 require(d["kind"] == "numerical", f"{where}: only a numerical descriptor has a range")
@@ -131,8 +135,9 @@ def check_mapping(tree, T, G):
 
 def check_selection(forest, T):
     """T-hat is a forest: each tree's top instance is of T's root, each instance appears once and sits
-       under an instance of its node's parent, and binds exactly its node's descriptors, a numerical one
-       to a number. forest is a list of trees, or a single tree."""
+       under an instance of its node's parent, and binds only its node's descriptors, each it binds a numerical
+       one to a number; a descriptor may go unbound, as each may take a value (2026-11-29). forest is a list of
+       trees, or a single tree."""
     parent_of = {c: p for p, c in T.relations}
     once_each([item["id"] for tree in trees(forest) for item in nested(tree)], "instance")
 
@@ -142,9 +147,9 @@ def check_selection(forest, T):
         require(parent_of.get(x) == parent_node, f"instance {i!r}: {x!r} must sit under an instance of its node's parent")
         values = item.get("values", {})
         names = {d.name for d in T.nodes[x].descriptors}
-        require(set(values) == names, f"instance {i!r}: must bind exactly the descriptors {sorted(names)}")
+        require(set(values) <= names, f"instance {i!r}: binds only the descriptors {sorted(names)}")
         for d in T.nodes[x].descriptors:
-            if d.kind == "numerical":
+            if d.kind == "numerical" and d.name in values:
                 require(isinstance(values[d.name], (int, float)), f"instance {i!r}: {d.name!r} is numerical")
         for child in item.get("children", []):
             walk(child, x)

@@ -1,0 +1,14 @@
+msha days: the amount still to come after k steps done, typical error (median |actual -
+forecast| / forecast at r 0.5) and share over the forecast at r 0.8 (nominal 0.20); n checkpoints.
+  left out: 7048 projects whose steps overlapped (29661 kept); the whole-project forecast exhausted (no sample beyond the amount spent, scored as nothing still to come, a miss) at 16 checkpoints
+  after 1 done (n 324): model 13% (0.23) | adjusted 41% (0.30) | dependent - | baseline 15% (0.36) | remaining 14% (0.34)
+      paired: the model's median closer in 173, the baseline's in 151, tied 0; sign test p 0.243
+      paired, the remaining steps whole: the model's median closer in 180, theirs in 144; sign test p 0.0517
+  after 2 done (n 324): model 14% (0.27) | adjusted 51% (0.55) | dependent - | baseline 17% (0.36) | remaining 15% (0.33)
+      paired: the model's median closer in 200, the baseline's in 124, tied 0; sign test p 2.86e-05
+      paired, the remaining steps whole: the model's median closer in 184, theirs in 140; sign test p 0.0168
+  after 3 done (n 324): model 18% (0.29) | adjusted 28% (0.48) | dependent - | baseline 28% (0.35) | remaining 19% (0.30)
+      paired: the model's median closer in 227, the baseline's in 96, tied 1; sign test p 2.21e-13
+      paired, the remaining steps whole: the model's median closer in 150, theirs in 165; sign test p 0.43
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check adjusted after 2: exceeded at r 0.8 in 0.55

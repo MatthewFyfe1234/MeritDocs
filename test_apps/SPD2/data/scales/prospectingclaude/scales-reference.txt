@@ -9,11 +9,13 @@ evaluation-duration-reference-type: scales duration, 500 projects tested
   step complaint (n 500): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
   step mtd (n 134): model 36%, plain 38%, over at r 0.5 / 0.8 0.59 / 0.29
   step mtd-response (n 66): model 23%, plain 24%, over at r 0.5 / 0.8 0.61 / 0.25
-  step mtd-ruling (n 66): model 83%, plain 83%, over at r 0.5 / 0.8 0.61 / 0.38
+  step mtd-ruling (n 66): model 80%, plain 83%, over at r 0.5 / 0.8 0.61 / 0.38
   step settlement (n 79): model 89%, plain 77%, over at r 0.5 / 0.8 0.69 / 0.56
   step sj (n 37): model 73%, plain 71%, over at r 0.5 / 0.8 0.78 / 0.65
   step sj-response (n 22): model 31%, plain 45%, over at r 0.5 / 0.8 0.91 / 0.45
   step sj-ruling (n 26): model 99%, plain 90%, over at r 0.5 / 0.8 0.93 / 0.53
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check baseline: exceeded at r 0.8 in 0.50
 
 evaluation-duration-reference-filing: scales duration, 500 projects tested
   whole project: model 56%, baseline 72%, scored on 451 (forecast: model 451, baseline 493, both 451)
@@ -23,13 +25,13 @@ evaluation-duration-reference-filing: scales duration, 500 projects tested
   step answer (n 233): model 43%, plain 44%, over at r 0.5 / 0.8 0.55 / 0.27
   step close (n 500): model 78%, plain 77%, over at r 0.5 / 0.8 0.63 / 0.39
   step complaint (n 500): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
-  step mtd (n 134): model 34%, plain 31%, over at r 0.5 / 0.8 0.53 / 0.26
-  step mtd-response (n 66): model 21%, plain 24%, over at r 0.5 / 0.8 0.60 / 0.27
+  step mtd (n 134): model 34%, plain 30%, over at r 0.5 / 0.8 0.53 / 0.26
+  step mtd-response (n 66): model 21%, plain 23%, over at r 0.5 / 0.8 0.60 / 0.27
   step mtd-ruling (n 66): model 81%, plain 71%, over at r 0.5 / 0.8 0.60 / 0.36
   step settlement (n 79): model 81%, plain 72%, over at r 0.5 / 0.8 0.68 / 0.55
   step sj (n 37): model 51%, plain 61%, over at r 0.5 / 0.8 0.69 / 0.38
   step sj-response (n 22): model 36%, plain 40%, over at r 0.5 / 0.8 1.00 / 0.71
-  step sj-ruling (n 26): model 243%, plain 147%, over at r 0.5 / 0.8 1.00 / 0.75
+  step sj-ruling (n 26): model 155%, plain 118%, over at r 0.5 / 0.8 1.00 / 0.75
 
 evaluation-duration-reference-nodes: scales duration, 500 projects tested
   whole project: model 59%, baseline 58%, scored on 451 (forecast: model 494, baseline 451, both 451)
@@ -42,10 +44,10 @@ evaluation-duration-reference-nodes: scales duration, 500 projects tested
   step mtd (n 134): model 38%, plain 38%, over at r 0.5 / 0.8 0.62 / 0.32
   step mtd-response (n 66): model 25%, plain 26%, over at r 0.5 / 0.8 0.62 / 0.26
   step mtd-ruling (n 66): model 83%, plain 83%, over at r 0.5 / 0.8 0.60 / 0.38
-  step settlement (n 79): model 84%, plain 84%, over at r 0.5 / 0.8 0.71 / 0.57
+  step settlement (n 79): model 80%, plain 80%, over at r 0.5 / 0.8 0.71 / 0.57
   step sj (n 37): model 94%, plain 94%, over at r 0.5 / 0.8 0.81 / 0.74
   step sj-response (n 22): model 64%, plain 59%, over at r 0.5 / 0.8 0.94 / 0.53
-  step sj-ruling (n 26): model 161%, plain 161%, over at r 0.5 / 0.8 1.00 / 0.60
+  step sj-ruling (n 26): model 154%, plain 154%, over at r 0.5 / 0.8 1.00 / 0.60
 
 evaluation-duration-reference-nodes-and-descriptors: scales duration, 500 projects tested
   whole project: model 57%, baseline 53%, scored on 379 (forecast: model 451, baseline 379, both 379)
@@ -55,10 +57,10 @@ evaluation-duration-reference-nodes-and-descriptors: scales duration, 500 projec
   step answer (n 233): model 43%, plain 44%, over at r 0.5 / 0.8 0.55 / 0.27
   step close (n 500): model 78%, plain 77%, over at r 0.5 / 0.8 0.63 / 0.39
   step complaint (n 500): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
-  step mtd (n 134): model 34%, plain 31%, over at r 0.5 / 0.8 0.53 / 0.26
-  step mtd-response (n 66): model 21%, plain 24%, over at r 0.5 / 0.8 0.60 / 0.27
+  step mtd (n 134): model 34%, plain 30%, over at r 0.5 / 0.8 0.53 / 0.26
+  step mtd-response (n 66): model 21%, plain 23%, over at r 0.5 / 0.8 0.60 / 0.27
   step mtd-ruling (n 66): model 81%, plain 71%, over at r 0.5 / 0.8 0.60 / 0.36
   step settlement (n 79): model 81%, plain 72%, over at r 0.5 / 0.8 0.68 / 0.55
   step sj (n 37): model 51%, plain 61%, over at r 0.5 / 0.8 0.69 / 0.38
   step sj-response (n 22): model 36%, plain 40%, over at r 0.5 / 0.8 1.00 / 0.71
-  step sj-ruling (n 26): model 243%, plain 147%, over at r 0.5 / 0.8 1.00 / 0.75
+  step sj-ruling (n 26): model 155%, plain 118%, over at r 0.5 / 0.8 1.00 / 0.75

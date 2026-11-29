@@ -119,85 +119,79 @@
   ],
   "arcs": [
     {
-      "product": "Project management output",
-      "src": "project-management",
-      "tgt": "validation-and-support",
-      "basis": "reasoned"
-    },
-    {
-      "product": "Requirements output",
+      "product": "Requirements",
       "src": "requirements",
       "tgt": "business-analysis",
       "basis": "reasoned"
     },
     {
-      "product": "Business analysis output",
+      "product": "Business analysis",
       "src": "business-analysis",
       "tgt": "analysis-conceptual-design",
       "basis": "reasoned"
     },
     {
-      "product": "Technical design output",
+      "product": "Technical design",
       "src": "technical-design",
       "tgt": "design-integration-mapping",
       "basis": "reasoned"
     },
     {
-      "product": "Integration (mapping) output",
+      "product": "Integration mapping",
       "src": "design-integration-mapping",
       "tgt": "user-interface-design",
       "basis": "reasoned"
     },
     {
-      "product": "User interface design output",
+      "product": "User interface design",
       "src": "user-interface-design",
       "tgt": "design-isp-design",
       "basis": "reasoned"
     },
     {
-      "product": "Coding output",
+      "product": "Code",
       "src": "coding",
       "tgt": "technical-assembly-test",
       "basis": "reasoned"
     },
     {
-      "product": "Technical assembly test output",
+      "product": "Assembled build",
       "src": "technical-assembly-test",
       "tgt": "bug-fixing",
       "basis": "reasoned"
     },
     {
-      "product": "Test preparation output",
+      "product": "Test cases",
       "src": "test-preparation",
       "tgt": "test-coordination",
       "basis": "reasoned"
     },
     {
-      "product": "Test coordination output",
+      "product": "Test plan",
       "src": "test-coordination",
       "tgt": "test-execution",
       "basis": "reasoned"
     },
     {
-      "product": "Test execution output",
+      "product": "Test results",
       "src": "test-execution",
       "tgt": "test-ict-regression-testing",
       "basis": "reasoned"
     },
     {
-      "product": "Regression testing output",
+      "product": "Regression results",
       "src": "test-ict-regression-testing",
       "tgt": "uat-support",
       "basis": "reasoned"
     },
     {
-      "product": "Conceptual design output",
+      "product": "Conceptual design",
       "src": "analysis-conceptual-design",
       "tgt": "technical-design",
       "basis": "data"
     },
     {
-      "product": "Bug fixing output",
+      "product": "Fixes",
       "src": "bug-fixing",
       "tgt": "test-execution",
       "basis": "data"
@@ -209,7 +203,7 @@
       "basis": "data"
     },
     {
-      "product": "Business analysis output",
+      "product": "Business analysis",
       "src": "business-analysis",
       "tgt": "design-integration-mapping",
       "basis": "data"
@@ -221,13 +215,13 @@
       "basis": "data"
     },
     {
-      "product": "Business analysis output",
+      "product": "Business analysis",
       "src": "business-analysis",
       "tgt": "user-interface-design",
       "basis": "data"
     },
     {
-      "product": "Coding output",
+      "product": "Code",
       "src": "coding",
       "tgt": "test-execution",
       "basis": "data"
@@ -245,19 +239,7 @@
       "basis": "data"
     },
     {
-      "product": "Project management output",
-      "src": "project-management",
-      "tgt": "analysis-conceptual-design",
-      "basis": "data"
-    },
-    {
-      "product": "Project management output",
-      "src": "project-management",
-      "tgt": "technical-design",
-      "basis": "data"
-    },
-    {
-      "product": "Technical design output",
+      "product": "Technical design",
       "src": "technical-design",
       "tgt": "coding",
       "basis": "data"
@@ -275,157 +257,157 @@
       "basis": "data"
     },
     {
-      "product": "Requirements output",
+      "product": "Requirements",
       "src": "requirements",
       "tgt": "technical-design",
       "basis": "reasoned"
     },
     {
-      "product": "Requirements output",
+      "product": "Requirements",
       "src": "requirements",
       "tgt": "design-integration-mapping",
       "basis": "reasoned"
     },
     {
-      "product": "Requirements output",
+      "product": "Requirements",
       "src": "requirements",
       "tgt": "user-interface-design",
       "basis": "reasoned"
     },
     {
-      "product": "Requirements output",
+      "product": "Requirements",
       "src": "requirements",
       "tgt": "design-isp-design",
       "basis": "reasoned"
     },
     {
-      "product": "Business analysis output",
+      "product": "Business analysis",
       "src": "business-analysis",
       "tgt": "technical-design",
       "basis": "reasoned"
     },
     {
-      "product": "Business analysis output",
+      "product": "Business analysis",
       "src": "business-analysis",
       "tgt": "design-isp-design",
       "basis": "reasoned"
     },
     {
-      "product": "Conceptual design output",
+      "product": "Conceptual design",
       "src": "analysis-conceptual-design",
       "tgt": "design-integration-mapping",
       "basis": "reasoned"
     },
     {
-      "product": "Conceptual design output",
+      "product": "Conceptual design",
       "src": "analysis-conceptual-design",
       "tgt": "user-interface-design",
       "basis": "reasoned"
     },
     {
-      "product": "Conceptual design output",
+      "product": "Conceptual design",
       "src": "analysis-conceptual-design",
       "tgt": "design-isp-design",
       "basis": "reasoned"
     },
     {
-      "product": "ISP design output",
+      "product": "ISP design",
       "src": "design-isp-design",
       "tgt": "coding",
       "basis": "reasoned"
     },
     {
-      "product": "Test preparation output",
+      "product": "Test cases",
       "src": "test-preparation",
       "tgt": "deploy-to-production",
       "basis": "reasoned"
     },
     {
-      "product": "Test coordination output",
+      "product": "Test plan",
       "src": "test-coordination",
       "tgt": "deploy-to-production",
       "basis": "reasoned"
     },
     {
-      "product": "Test execution output",
+      "product": "Test results",
       "src": "test-execution",
       "tgt": "deploy-to-production",
       "basis": "reasoned"
     },
     {
-      "product": "Regression testing output",
+      "product": "Regression results",
       "src": "test-ict-regression-testing",
       "tgt": "deploy-to-production",
       "basis": "reasoned"
     },
     {
-      "product": "UAT support output",
+      "product": "Acceptance test results",
       "src": "uat-support",
       "tgt": "deploy-to-production",
       "basis": "reasoned"
     },
     {
-      "product": "Technical design output",
+      "product": "Technical design",
       "src": "technical-design",
       "tgt": "test-preparation",
       "basis": "reasoned"
     },
     {
-      "product": "Technical design output",
+      "product": "Technical design",
       "src": "technical-design",
       "tgt": "test-coordination",
       "basis": "reasoned"
     },
     {
-      "product": "Integration (mapping) output",
+      "product": "Integration mapping",
       "src": "design-integration-mapping",
       "tgt": "test-preparation",
       "basis": "reasoned"
     },
     {
-      "product": "Integration (mapping) output",
+      "product": "Integration mapping",
       "src": "design-integration-mapping",
       "tgt": "test-coordination",
       "basis": "reasoned"
     },
     {
-      "product": "User interface design output",
+      "product": "User interface design",
       "src": "user-interface-design",
       "tgt": "test-preparation",
       "basis": "reasoned"
     },
     {
-      "product": "User interface design output",
+      "product": "User interface design",
       "src": "user-interface-design",
       "tgt": "test-coordination",
       "basis": "reasoned"
     },
     {
-      "product": "ISP design output",
+      "product": "ISP design",
       "src": "design-isp-design",
       "tgt": "test-preparation",
       "basis": "reasoned"
     },
     {
-      "product": "ISP design output",
+      "product": "ISP design",
       "src": "design-isp-design",
       "tgt": "test-coordination",
       "basis": "reasoned"
     },
     {
-      "product": "Technical assembly test output",
+      "product": "Assembled build",
       "src": "technical-assembly-test",
       "tgt": "test-execution",
       "basis": "reasoned"
     },
     {
-      "product": "Bug fixing output",
+      "product": "Fixes",
       "src": "bug-fixing",
       "tgt": "deploy-to-production",
       "basis": "reasoned"
     },
     {
-      "product": "Coding output",
+      "product": "Code",
       "src": "coding",
       "tgt": "validation-and-support",
       "basis": "reasoned"
@@ -437,9 +419,21 @@
       "basis": "reasoned"
     },
     {
-      "product": "Project management output",
-      "src": "project-management",
+      "product": "Request",
+      "src": null,
       "tgt": "requirements",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Request",
+      "src": null,
+      "tgt": "technical-design",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Project direction",
+      "src": "project-management",
+      "tgt": null,
       "basis": "reasoned"
     },
     {

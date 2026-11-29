@@ -1,0 +1,35 @@
+﻿start simulation.evaluation mimic-iv duration 100000 nocontext
+start simulation.evaluation moodle turnaround 200 nocontext
+start simulation.evaluation moodle turnaround 200
+done simulation.evaluation moodle turnaround 200 (exit 0, 2 min)
+start simulation.evaluation mimic-iv duration 100000
+done simulation.evaluation moodle turnaround 200 nocontext (exit 0, 2.7 min)
+start simulation.descriptors mimic-iv
+done simulation.evaluation mimic-iv duration 100000 nocontext (exit 0, 3.8 min)
+start simulation.descriptors mimic-iv kinds
+done simulation.evaluation mimic-iv duration 100000 (exit 0, 4.8 min)
+start simulation.new_descriptors moodle
+done simulation.descriptors mimic-iv (exit 0, 16.4 min)
+start simulation.new_descriptors mimic-iv
+done simulation.descriptors mimic-iv kinds (exit 0, 17.4 min)
+start simulation.mimic_iv.weight_dose
+done simulation.mimic_iv.weight_dose (exit 0, 2 min)
+start simulation.mimic_iv.weight_dose heparin
+done simulation.mimic_iv.weight_dose heparin (exit 0, 0.7 min)
+start simulation.responses heparin
+done simulation.responses heparin (exit 0, 2.5 min)
+start simulation.responses heparin-rate
+done simulation.new_descriptors mimic-iv (exit 0, 25.5 min)
+start simulation.responses propofol
+done simulation.responses propofol (exit 0, 2.8 min)
+start simulation.responses norepinephrine
+done simulation.responses norepinephrine (exit 0, 0.8 min)
+start simulation.responses tools
+done simulation.new_descriptors moodle (exit 0, 42.2 min)
+start simulation.mimic_iv.dose_from_level
+done simulation.responses tools (exit 0, 1 min)
+start simulation.mimic_iv.responses_model
+done simulation.responses heparin-rate (exit 0, 23.2 min)
+done simulation.mimic_iv.dose_from_level (exit 0, 4.2 min)
+done simulation.mimic_iv.responses_model (exit 0, 9 min)
+all done

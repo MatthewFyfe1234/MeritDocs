@@ -1,7 +1,7 @@
-37 pairs, a step begun before one the derived process puts ahead of it
-  by the arc: {'reasoned': 19, 'data': 12, 'bridged': 6}
-  by subsystem: {'not split by subsystem': 35, 'within a subsystem': 2}
-  days ahead: median 14, quartiles [7.0, 14.0, 29.0], same day 0
+34 pairs, a step begun before one the derived process puts ahead of it
+  by the arc: {'reasoned': 19, 'data': 10, 'bridged': 5}
+  by subsystem: {'not split by subsystem': 32, 'within a subsystem': 2}
+  days ahead: median 14.0, quartiles [7.0, 14.0, 29.0], same day 0
   each:
     C2015-13 technical-design began 7 days before analysis-conceptual-design (data, not split by subsystem)
     C2015-13 deploy-to-production began 7 days before test-execution (reasoned, not split by subsystem)
@@ -11,12 +11,10 @@
     C2015-15 test-preparation began 7 days before technical-design (reasoned, not split by subsystem)
     C2015-16 analysis-conceptual-design began 245 days before business-analysis (reasoned, not split by subsystem)
     C2015-16 bug-fixing began 21 days before coding (bridged, not split by subsystem)
-    C2015-16 analysis-conceptual-design began 112 days before project-management (data, not split by subsystem)
     C2015-16 bug-fixing began 14 days before user-interface-design (bridged, not split by subsystem)
     C2015-19 coding began 14 days before technical-design (data, within a subsystem)
     C2015-20 coding began 7 days before business-analysis (data, not split by subsystem)
     C2015-20 technical-design began 7 days before business-analysis (reasoned, not split by subsystem)
-    C2015-20 technical-design began 7 days before project-management (data, not split by subsystem)
     C2015-21 coding began 8 days before design-integration-mapping (data, not split by subsystem)
     C2015-21 technical-assembly-test began 1 days before design-integration-mapping (data, not split by subsystem)
     C2015-21 test-coordination began 8 days before design-integration-mapping (reasoned, not split by subsystem)
@@ -30,7 +28,6 @@
     C2015-23 test-execution began 98 days before bug-fixing (data, not split by subsystem)
     C2015-23 test-execution began 91 days before coding (data, not split by subsystem)
     C2015-23 user-interface-design began 1 days before design-integration-mapping (reasoned, not split by subsystem)
-    C2015-23 business-analysis began 7 days before project-management (bridged, not split by subsystem)
     C2015-23 coding began 14 days before technical-design (data, within a subsystem)
     C2015-23 design-integration-mapping began 20 days before technical-design (reasoned, not split by subsystem)
     C2015-23 test-coordination began 17 days before technical-design (reasoned, not split by subsystem)

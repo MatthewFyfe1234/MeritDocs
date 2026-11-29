@@ -4,6 +4,18 @@ Source: MIMIC-IV 3.1 (Johnson et al., PhysioNet, 2024, credentialed access): adm
 Medical Center, Boston, with their transfers between care units, ICU procedure events, orders and charting, each
 timed by the hospital's systems. The source is kept out of the repository; only aggregate results are reported.
 
+## Record quality
+
+From trust-*.txt in data/prospectingclaude/.
+
+- Transfers and charting timed by the hospital's systems as the care happened, to the minute (1% of durations whole
+  hours).
+- In 6 stays a step began before one the derived process puts ahead of it (9 of 52,276 pairs), after the ward was
+  split by its input (1,480 before).
+- The dates are shifted per patient, one random offset into 2100-2200, keeping intervals within a patient and the
+  hour of day, losing the weekday and season, and the order of a caregiver's work across patients.
+- Weight is the outpatient reading nearest the admission, however far from it.
+
 ## Preparation
 
 ### The cut
@@ -14,14 +26,9 @@ Fixed before any forecast was run:
   septicaemia or severe sepsis. 20,775 admissions, each a project on one shared master process, the case type and
   the care a patient needs selecting which steps run.
 - Left out, and counted: a bypass admission with no theatre or cardiac ICU recorded; an admission with no care
-  recorded in the ED, an ICU or a ward; an admission with a step whose span has no end, or ends before it starts
-  (251), as its path would skip a step it took; and one with no weight recorded (2,575: 609 bypass, 924 renal, 1,042
-  sepsis), as every descriptor is bound.
-- Record quality (trust-*.txt in data/prospectingclaude/): transfers and charting timed by the hospital's systems as
-  the care happened, to the minute (1% of durations whole hours). In 6 stays a step began before one the derived
-  process puts ahead of it (9 of 52,276 pairs), after the ward was split by its input (1,480 before).
-- The dates are shifted per patient, one random offset into 2100-2200, keeping intervals within a patient and the
-  hour of day, losing the weekday and season, and the order of a caregiver's work across patients.
+  recorded in the ED, an ICU or a ward; and an admission with a step whose span has no end, or ends before it starts
+  (251), as its path would skip a step it took. 23,350 admissions. The weight is on a node of its own, selected where
+  recorded, so an admission with none stays in (2,575: 609 bypass, 924 renal, 1,042 sepsis).
 
 ### The transformation
 
@@ -36,21 +43,30 @@ and writes:
    ICU transfer after theatre where that is not charted; ventilation to the end of the invasive ventilation event;
    intensive care, after surgery, from extubation, to the last cardiac ICU exit.
 2. The ward split by its input: a patient admitted to a ward who deteriorates there takes "ward care before intensive
-   care" (1,476 stays), so the ward after intensive care is fed by it alone.
+   care" (1,565 stays on the rebuild, 1,476 before), so the ward after intensive care is fed by it alone.
 3. master_process.json: 18 arcs, one per move between steps the stays make, each carrying the patient as a product
    named for the move; one reasoned, the ward before intensive care to the ward after, as each job's steps follow in
    turn and no stay moves straight between them.
-4. master_specification.json: the patient (age, weight, planned or unplanned admission), the condition (bypass with
-   its grafts and post-operative ventilation; renal failure; sepsis) and the care settings (emergency, early ward,
-   intensive, wards, discharge planning), each care setting a node of its own as a case may not need it. The billing
-   group (the case type) a categorical descriptor every step reads.
-5. resources.json: 3,697 agents, as attributed (below); 3 tools (ventilator, non-invasive ventilator, CRRT machine);
-   210 materials, the drugs and fluids given, carrier solutions and intake left out.
-6. selections.json and trace.json: one selection per admission, one record per step and metric; the propofol dose
+4. master_specification.json: the patient (age, planned or unplanned admission, and from earlier stays the prior
+   admissions and dependence on dialysis), the weight on a node of its own where recorded, the condition (bypass with
+   its grafts; renal failure, with the creatinine at arrival where drawn; sepsis, with the lactate at arrival where
+   drawn; a lab within 6 hours of arrival, by the patient, as the ED's labs often carry no admission) and the care
+   received, each setting named for what it provides (ventilation, emergency care, ward care before intensive care,
+   intensive care, ward care, the discharge plan), each a node of its own as a case may not need it (renamed
+   2026-11-28 from "Care coordination" and the settings' names). The billing group (the case type) a categorical descriptor every step
+   reads. The prior admissions, dialysis and labs added 2026-11-28 and not read by the forecasts (dataset.json's uses),
+   their worth tested apart (RESULTS.md).
+5. Ventilation a step of its own for every ventilated stay (since 2026-11-28; before, after bypass only, inside
+   intensive care otherwise): for a medical stay from its first intensive care arrival to its last extubation, the
+   short time before intubation taken in (sepsis median 0.8 hours), intensive care the time after; 2,251 medical stays.
+   Its tool the ventilator, its materials unrecorded.
+6. resources.json: 4,022 agents, as attributed (below); 3 tools (ventilator, non-invasive ventilator, CRRT machine);
+   209 materials, the drugs and fluids given, carrier solutions and intake left out.
+7. selections.json and trace.json: one selection per admission, one record per step and metric; the propofol dose
    and the fall in blood pressure after it recorded at ventilation and intensive care, a metric depending on another;
    where the patient goes (admissions.discharge_location) at the discharge step, a categorical metric, discharge
    planning's product.
-7. dataset.json: duration accumulates along paths; the ED and ICU forecast in the hour they became ready.
+8. dataset.json: duration accumulates along paths; the ED and ICU forecast in the hour they became ready.
 
 Who executed each step is attributed from the events, not recorded as responsible:
 
@@ -70,13 +86,18 @@ forecast from every other.
 1. The dates are shifted per patient, so no forward folds, weekday or season, and no ordering of a caregiver's work
    across patients: exposure and experience cannot build up in time.
 2. Agents are attributed by who ordered or charted most, not who was responsible; the surgeon is a stand-in.
-3. Weight is the outpatient reading nearest the admission, however far from it.
-4. The ICU span runs to the last cardiac ICU exit, so a readmission to the ICU absorbs the ward time between.
-5. Diagnoses are recorded only at discharge, without anatomy, so the condition is a case type, not nested under the
+3. The ICU span runs to the last cardiac ICU exit, so a readmission to the ICU absorbs the ward time between.
+4. Diagnoses are recorded only at discharge, without anatomy, so the condition is a case type, not nested under the
    anatomy it affects; the care settings hang beside it, so their steps do not read the case type (node-presence.txt).
-6. The selection, the care settings included, is known to the forecasts in advance: generous to both the model and
+5. The selection, the care settings included, is known to the forecasts in advance: generous to both the model and
    the whole-stay baseline.
-7. Three case types; nursing steps on the wards are not separated.
+6. Three case types; nursing steps on the wards are not separated.
+7. The tools are three types (ventilator, non-invasive ventilator, CRRT machine), not devices: the source names no
+   machine, so a tool's own records are every ventilator's, and one machine's wear cannot be tested.
+8. Pre-operative workup runs from admission, or leaving the ED, to leaving for theatre, so it is mostly the wait for a
+   theatre slot: the hospital's capacity, which the paper's scope leaves out. Its forecast is of that queue, and
+   its gain from the descriptors is the planned admission alone (46% against 48% with every descriptor; a planned
+   workup a median of 8 hours, an unplanned one 62; RESULTS.md).
 
 ## Mapping assumptions
 
@@ -116,8 +137,8 @@ tables are in RESULTS.md.
 
 | Item | Status | Note |
 |---|---|---|
-| Calibration | ✓ | Whole stay 0.20 over at r 0.8, model and baseline alike. |
-| Steps against the whole project | ✗ | The whole stay leads at admission (35% against 39%); the steps lead after four steps (25% against 31%). |
+| Calibration | ✓ | Whole stay 0.19 over at r 0.8, model and baseline alike (rerun 2026-11-26). |
+| Steps against the whole project | ✓ | Level at admission (37% each); during progress, the discharge folded into the ward, the steps lead from the first step (34% against 39%). |
 | More projects of one series | – | Leave-one-out only, the dates shifted. |
 | Transfer to sparse project types | ✓ | Renal failure from the other types' shared steps 44% from the start; sepsis and bypass not. |
 | Executor-specific forecasts | ✓ | Little gain: ward doctors 48% to 46%, ICU nurses 54% to 52%. |

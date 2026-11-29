@@ -1,0 +1,14 @@
+dslib-construction cost, leave-one-out, 10 arms declared in advance, on the 16 projects every arm forecast: typical error, ratio error, over at r 0.8; then calibrated (jackknife)
+  as is                        forecast 16: 5%, 6%, 0.31 | calibrated 4%, 4%, 0.19
+  ratio                        forecast 16: 6%, 6%, 0.31 | calibrated 2%, 2%, 0.19
+  plan M2                      forecast 16: 4%, 4%, 0.25 | calibrated 4%, 4%, 0.19
+  ratio + plan M2              forecast 16: 4%, 4%, 0.31 | calibrated 2%, 2%, 0.19
+  ratio + plan M5              forecast 16: 3%, 3%, 0.31 | calibrated 2%, 2%, 0.19
+  ratio + robust               forecast 16: 5%, 6%, 0.31 | calibrated 3%, 3%, 0.19
+  ratio + robust + plan M2     forecast 16: 4%, 4%, 0.31 | calibrated 2%, 2%, 0.19
+  ratio + fallback + plan M2   forecast 16: 4%, 4%, 0.31 | calibrated 2%, 2%, 0.19
+  log + ratio + plan M2        forecast 16: 5%, 5%, 0.25 | calibrated 3%, 3%, 0.19
+  cost only + ratio + plan M2  forecast 16: 5%, 5%, 0.31 | calibrated 3%, 3%, 0.19
+ratio + plan M2, project by project:
+  against the model as it is (6% ratio error, typical 5%): closer on 12, further on 4, sign test p 0.08
+  against the scaled plan (2% ratio error, typical 2%): closer on 4, further on 12, sign test p 0.08

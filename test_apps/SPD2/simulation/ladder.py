@@ -40,7 +40,7 @@ def run(dataset):
     ids = [kept[k * len(kept) // N] for k in range(min(N, len(kept)))]
     steps = sorted({r.step for r in M["trace"]})
     labels = agents(M, metric)
-    every = lambda M: {**M["uses"], **({} if M["uses"].get(metric) else {metric: None})}   # as simulation.coupled
+    every = lambda M: {**M["uses"], metric: evaluation.case_mix(M, metric)}   # as simulation.coupled
     go = lambda contexts: evaluation.evaluation(dataset, metric=metric, contexts=contexts, cap=None)
     runs = {}
     with others(ids):

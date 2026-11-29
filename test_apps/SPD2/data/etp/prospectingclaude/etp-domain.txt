@@ -1,0 +1,15 @@
+etp, the domain's contexts on the draft, leave-one-out with the module names and the fallback, 449 tasks; typical error (share over at r 0.8)
+
+  work, none: 99% (0.23), off by 13.93 h, 449 forecast; the plain median off by 7.90 h
+  work, AI-assisted: 98% (0.24), off by 15.14 h (placebo 99% (0.24), off by 15.92 h); values {'False': 300, 'True': 149}
+  work, familiar: 99% (0.24), off by 13.40 h (placebo 99% (0.23), off by 14.70 h); values {'False': 336, 'True': 113}
+  work, experience: 99% (0.25), off by 17.16 h (placebo 99% (0.25), off by 16.03 h); values {'1-4': 159, '0': 83, '5+': 207}
+  work, summer: 99% (0.25), off by 14.63 h (placebo 99% (0.24), off by 14.31 h); values {'False': 418, 'True': 31}
+  work, weekday claimed: 100% (0.28), off by 19.58 h (placebo 100% (0.28), off by 22.50 h); values {'Sun': 84, 'Wed': 65, 'Mon': 77, 'Tue': 57, 'Thu': 49, 'Sat': 65, 'Fri': 52}
+
+  active, none: 50% (0.23), off by 0.54 h, 449 forecast; the plain median off by 0.50 h
+  active, AI-assisted: 50% (0.23), off by 0.52 h (placebo 58% (0.24), off by 0.65 h); values {'False': 300, 'True': 149}
+  active, familiar: 50% (0.24), off by 0.60 h (placebo 53% (0.23), off by 0.58 h); values {'False': 336, 'True': 113}
+  active, experience: 61% (0.25), off by 0.72 h (placebo 60% (0.25), off by 0.80 h); values {'1-4': 159, '0': 83, '5+': 207}
+  active, summer: 56% (0.23), off by 0.58 h (placebo 50% (0.23), off by 0.55 h); values {'False': 418, 'True': 31}
+  active, weekday claimed: 62% (0.26), off by 0.78 h (placebo 67% (0.26), off by 0.94 h); values {'Sun': 84, 'Wed': 65, 'Mon': 77, 'Tue': 57, 'Thu': 49, 'Sat': 65, 'Fri': 52}

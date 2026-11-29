@@ -41,15 +41,28 @@ REQUIRED = {"integrate", "test"}                 # every code change is integrat
 PRODUCT = {None: "Issue", "develop": "Patch", "peer-review": "Reviewed patch", "integrate": "Integrated change",
            "test": "Tested change"}
 
-# What an issue takes on: (id, name, steps, descriptors, children). Every issue is integrated and tested;
-# development and peer review are recorded on some. The weekday an issue joins the integration and testing
-# queues, which Moodle runs in weekly cycles, is read from the trace as context (dataset.json contexts).
-SPECIFICATION = ("issue", "Issue", ["integrate", "test"],
-                 [{"name": "type", "kind": "categorical"}, {"name": "priority", "kind": "categorical"}], [
-    ("code-change", "Code change", ["develop"], [], []),
-    ("review", "Peer review", ["peer-review"], [], []),
+# What an issue takes on: (id, name, steps, descriptors, children). Every issue is integrated and tested, brought by
+# the components it lands in (every issue has one), the issue carrying its descriptors alone; the weekday it joins the integration and testing queues, which Moodle runs in weekly cycles, is read from the
+# trace as context (dataset.json contexts). The planned size, the story points, on the issue, bound where it was
+# estimated (901 of 16,400) and unbound elsewhere (2026-11-29, a descriptor may go unbound; before, on an optional
+# node of its own), read at integration and testing as before. Its parts (2026-11-28): the code change, the patch, every issue's, with two optional parts beneath it,
+# its development in the tracker and its peer review, each where the tracker records it (a patch reached review
+# without development logged in 6,867 issues, and development went unreviewed in the records in 1,520; where
+# development is not selected, the patch enters at peer review from outside the tracked work); and each component of
+# Moodle the issue is filed against (the tracker's Issue_Component), one instance each, its name a descriptor, as the
+# Lean modules are in the blueprint proofs.
+SPECIFICATION = ("issue", "Change", [],
+                 [{"name": "type", "kind": "categorical"}, {"name": "priority", "kind": "categorical"},
+                  {"name": "story points", "kind": "numerical", "steps": ["integrate", "test"]}], [
+    ("code-change", "Patch", [], [], [
+        ("development", "Written in the tracker", ["develop"], [], []),
+        ("review", "Review", ["peer-review"], [], []),
+    ]),
+    ("component", "Component", ["integrate", "test"], [{"name": "component", "kind": "categorical"}], []),
 ])
-NODE = {"develop": "code-change", "peer-review": "review"}
+NODE = {"develop": "development", "peer-review": "review"}
+PARTS = SOURCE.parent / "moodle-parts.json"      # each issue's components and story points, read from the dump once
+STORY_POINT = 16                                 # the Issue table's column
 
 METRICS = [
     {"name": "turnaround", "kind": "numerical"},                    # hours, waiting and in progress
@@ -145,6 +158,23 @@ def extract():
     return issues, {i: [tuple(c) for c in cs] for i, cs in changes.items()}
 
 
+def parts():
+    """{issue key: {"components": [names], "story points": number or None}} for the project's issues, read from the
+       dump once (see cached): the Issue table's story points, Issue_Component's links, Component's names."""
+    def read():
+        project = next(r[0] for r in rows("Project") if r[1] == PROJECT)
+        issues = {r[ISSUE["id"]]: (r[ISSUE["key"]], r[STORY_POINT])
+                  for r in rows("Issue", lambda r: r[ISSUE["project"]] == project)}
+        names = {r[0]: r[2] for r in rows("Component", lambda r: r[4] == project)}
+        linked = defaultdict(list)
+        for r in rows("Issue_Component", lambda r: r[0] in issues):
+            if r[1] in names:
+                linked[r[0]].append(names[r[1]])
+        return {key: {"components": sorted(set(linked.get(i, []))),
+                      "story points": float(sp) if sp not in (None, "") else None} for i, (key, sp) in issues.items()}
+    return cached(PARTS, [SOURCE], read)
+
+
 def read_issues():
     issues, changes = extract()
     dropped, cases = Counter(), {}
@@ -163,6 +193,16 @@ def derive():
        turnaround, from waiting to leaving, its work, in progress, and its wait, all in hours."""
     cases = read_issues()
     made = moves([s for s in ORDER if s in c["stages"]] for c in cases.values())
+    part = parts()
+    print(f"components on {sum(1 for i in cases if part.get(i, {}).get('components'))} of {len(cases)} issues, story"
+          f" points on {sum(1 for i in cases if part.get(i, {}).get('story points') is not None)}")
+    change = lambda i, c: instance(i, "code-change", children=[instance(i, NODE[s]) for s in ORDER
+                                                                if s in c["stages"] and s in NODE])
+    children = lambda i, c: ([change(i, c)] + [instance(i, "component", {"component": n}, key=f"component-{k}")
+                                               for k, n in enumerate(part.get(i, {}).get("components", []))])
+    points = lambda i: part.get(i, {}).get("story points")
+    values = lambda i, c: {"type": c["type"], "priority": c["priority"],
+                           **({"story points": points(i)} if points(i) is not None else {})}
     job_name = dict(JOBS)
     trace = []
     for i, c in cases.items():
@@ -176,9 +216,7 @@ def derive():
     build(DATASET_ID,
           process_from_moves([(s, name, j, job_name[j]) for s, name, j, _, _ in STAGES], made, PRODUCT, METRICS),
           specification(SPECIFICATION),
-          {i: instance(i, "issue", {"type": c["type"], "priority": c["priority"]},
-                       [instance(i, NODE[s]) for s in ORDER if s in c["stages"] and s in NODE])
-           for i, c in cases.items()},
+          {i: instance(i, "issue", values(i, c), children(i, c)) for i, c in cases.items()},
           trace,
           lambda a: f"Moodle user {a[1:]}", records=RECORDS)
 

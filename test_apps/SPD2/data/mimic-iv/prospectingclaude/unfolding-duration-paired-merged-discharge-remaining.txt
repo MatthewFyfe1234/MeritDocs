@@ -1,0 +1,20 @@
+mimic-iv duration: the amount still to come after k steps done, typical error (median |actual -
+forecast| / forecast at r 0.5) and share over the forecast at r 0.8 (nominal 0.20); n checkpoints.
+  left out: 0 projects whose steps overlapped (23350 kept); the whole-project forecast exhausted (no sample beyond the amount spent, scored as nothing still to come, a miss) at 7 checkpoints
+  after 1 done (n 1410): model 38% (0.18) | adjusted 56% (0.29) | dependent - | baseline 40% (0.20) | remaining 38% (0.21)
+      paired: the model's median closer in 735, the baseline's in 675, tied 0; sign test p 0.116
+      paired, the remaining steps whole: the model's median closer in 688, theirs in 722; sign test p 0.379
+  after 2 done (n 733): model 32% (0.20) | adjusted 49% (0.23) | dependent - | baseline 41% (0.17) | remaining 31% (0.22)
+      paired: the model's median closer in 476, the baseline's in 257, tied 0; sign test p 4.96e-16
+      paired, the remaining steps whole: the model's median closer in 356, theirs in 377; sign test p 0.46
+  after 3 done (n 466): model 25% (0.18) | adjusted 43% (0.27) | dependent - | baseline 36% (0.15) | remaining 23% (0.20)
+      paired: the model's median closer in 306, the baseline's in 160, tied 0; sign test p 1.27e-11
+      paired, the remaining steps whole: the model's median closer in 226, theirs in 240; sign test p 0.547
+  after 4 done (n 285): model 23% (0.19) | adjusted 41% (0.27) | dependent - | baseline 35% (0.12) | remaining 24% (0.21)
+      paired: the model's median closer in 191, the baseline's in 94, tied 0; sign test p 9.42e-09
+      paired, the remaining steps whole: the model's median closer in 161, theirs in 124; sign test p 0.0328
+  after 5 done (n 39): model 33% (0.21) | adjusted 41% (0.18) | dependent - | baseline 42% (0.05) | remaining 33% (0.18)
+      paired: the model's median closer in 26, the baseline's in 13, tied 0; sign test p 0.0533
+      paired, the remaining steps whole: the model's median closer in 18, theirs in 21; sign test p 0.749
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check baseline after 5: rarely exceeded at r 0.8 (0.05)

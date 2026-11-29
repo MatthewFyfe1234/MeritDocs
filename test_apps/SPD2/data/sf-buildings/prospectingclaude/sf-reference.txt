@@ -10,6 +10,9 @@ evaluation-days-reference-type: sf-buildings days, 500 projects tested
   step frame (n 181): model 83%, plain 83%, over at r 0.5 / 0.8 0.68 / 0.38
   step review (n 500): model inf%, plain inf%, over at r 0.5 / 0.8 0.76 / 0.34
   step start (n 17): model 285%, plain 257%, over at r 0.5 / 0.8 0.71 / 0.59
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.57
+      check baseline: exceeded at r 0.8 in 0.62; typical error 200%
 
 evaluation-days-reference-filing: sf-buildings days, 500 projects tested
   whole project: model 102%, baseline 154%, scored on 485 (forecast: model 485, baseline 486, both 485)
@@ -18,22 +21,28 @@ evaluation-days-reference-filing: sf-buildings days, 500 projects tested
   over at r 0.9 (nominal 0.10): model 0.49, baseline 0.52
   step close (n 144): model 80%, plain 81%, over at r 0.5 / 0.8 0.53 / 0.30
   step final (n 500): model 120%, plain 137%, over at r 0.5 / 0.8 0.75 / 0.52
-  step foundation (n 78): model 119%, plain 112%, over at r 0.5 / 0.8 0.74 / 0.54
+  step foundation (n 78): model 106%, plain 101%, over at r 0.5 / 0.8 0.74 / 0.54
   step frame (n 181): model 80%, plain 83%, over at r 0.5 / 0.8 0.67 / 0.37
   step review (n 500): model 235%, plain inf%, over at r 0.5 / 0.8 0.57 / 0.33
   step start (n 17): model 350%, plain 257%, over at r 0.5 / 0.8 0.76 / 0.59
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.55
+      check baseline: exceeded at r 0.8 in 0.61; typical error 154%
 
 evaluation-days-reference-nodes: sf-buildings days, 500 projects tested
-  whole project: model 136%, baseline 152%, scored on 484 (forecast: model 500, baseline 484, both 484)
+  whole project: model 135%, baseline 150%, scored on 484 (forecast: model 500, baseline 484, both 484)
   over at r 0.5 (nominal 0.50): model 0.77, baseline 0.79
   over at r 0.8 (nominal 0.20): model 0.57, baseline 0.60
   over at r 0.9 (nominal 0.10): model 0.50, baseline 0.54
-  step close (n 144): model 87%, plain 89%, over at r 0.5 / 0.8 0.62 / 0.34
-  step final (n 500): model 145%, plain 145%, over at r 0.5 / 0.8 0.78 / 0.55
-  step foundation (n 78): model 208%, plain 200%, over at r 0.5 / 0.8 0.79 / 0.58
+  step close (n 144): model 86%, plain 88%, over at r 0.5 / 0.8 0.62 / 0.34
+  step final (n 500): model 144%, plain 145%, over at r 0.5 / 0.8 0.78 / 0.55
+  step foundation (n 78): model 204%, plain 200%, over at r 0.5 / 0.8 0.79 / 0.58
   step frame (n 181): model 83%, plain 83%, over at r 0.5 / 0.8 0.68 / 0.40
   step review (n 500): model inf%, plain inf%, over at r 0.5 / 0.8 0.78 / 0.35
   step start (n 17): model 257%, plain 257%, over at r 0.5 / 0.8 0.71 / 0.59
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.57
+      check baseline: exceeded at r 0.8 in 0.60; typical error 150%
 
 evaluation-days-reference-nodes-and-descriptors: sf-buildings days, 500 projects tested
   whole project: model 98%, baseline 107%, scored on 461 (forecast: model 485, baseline 461, both 461)
@@ -42,7 +51,10 @@ evaluation-days-reference-nodes-and-descriptors: sf-buildings days, 500 projects
   over at r 0.9 (nominal 0.10): model 0.47, baseline 0.49
   step close (n 144): model 80%, plain 81%, over at r 0.5 / 0.8 0.53 / 0.30
   step final (n 500): model 120%, plain 137%, over at r 0.5 / 0.8 0.75 / 0.52
-  step foundation (n 78): model 119%, plain 112%, over at r 0.5 / 0.8 0.74 / 0.54
+  step foundation (n 78): model 106%, plain 101%, over at r 0.5 / 0.8 0.74 / 0.54
   step frame (n 181): model 80%, plain 83%, over at r 0.5 / 0.8 0.67 / 0.37
   step review (n 500): model 235%, plain inf%, over at r 0.5 / 0.8 0.57 / 0.33
   step start (n 17): model 350%, plain 257%, over at r 0.5 / 0.8 0.76 / 0.59
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.53
+      check baseline: exceeded at r 0.8 in 0.58

@@ -2,7 +2,7 @@
 
 For each project, the agent who did the upstream step alone, and the downstream value: the metric at the downstream
 steps named (summed where several, as for the rest of a project), against what it usually is for projects with the
-same categorical descriptors (the median in that stratum), as a log ratio. Three checks over the upstream agents:
+same categorical descriptors, of those the metric uses (the median in that stratum), as a log ratio. Three checks over the upstream agents:
 
    persistence   the agents with at least MIN projects in each half (of the dates, or a random half where the dates
                  are shifted), ranked by their median downstream ratio in each half: the rank correlation between
@@ -34,7 +34,7 @@ import sys
 from collections import defaultdict
 
 import business
-from simulation import results, section
+from simulation import evaluation, results, section
 from simulation.scoring import shown
 from simulation.scoring import between, spearman
 
@@ -54,9 +54,7 @@ def main(dataset_id, metric, upstream, downstream, random_halves=False, by=None,
     from business.analysis.forecasting import CONTEXTS
     M = business.load_model(dataset_id)
     kinds = {(x.id, d.name): d.kind for x in M["T"].nodes.values() for d in x.descriptors}
-    stratum = {i: tuple(sorted((x.node, d, str(v)) for x in S.instances.values() for d, v in x.values.items()
-                               if kinds.get((x.node, d)) == "categorical"))
-               for i, S in M["selections"].items()}
+    stratum = {i: evaluation.like(S, kinds, evaluation.case_mix(M, metric)) for i, S in M["selections"].items()}
     agent, time, value, after = {}, {}, defaultdict(float), {}
     for r in M["trace"]:
         if fair and r.step == downstream[0] and r.agents and len(r.agents) == 1:

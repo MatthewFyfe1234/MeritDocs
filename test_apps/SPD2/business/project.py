@@ -150,11 +150,15 @@ def project(i, r, T, G, mu, selections, agents, trace, floors=None, credited=Non
 
     own = {}
     memo = {} if memo is None else memo                  # past projects' descriptors, read once for all metrics
+    mine = None                                          # the project's own records, read once where needed
 
     def chosen(depends, s):
+        nonlocal mine
         if depends is None:
             return None
-        y = recorded_value(trace, s, i, depends)
+        if mine is None:
+            mine = [r for r in trace if r.project == i]
+        y = recorded_value(mine, s, i, depends)
         if y is None and s in own.get(depends, {}):
             y = percentile(own[depends][s], 0.5)
         return y
@@ -177,11 +181,12 @@ def project(i, r, T, G, mu, selections, agents, trace, floors=None, credited=Non
     jobs = {G.steps[s].job for s in process.steps}
     ordered = add_job_orders(process, G, order, holders)
 
-    runs = {m: total(own[m], process.steps) for m in own}            # the project's value, sample by sample
+    summed = {m: total(own[m], process.steps) for m in own}          # the steps' values summed, sample by sample
+    runs = dict(summed)                                              # the project's value, sample by sample
     for m in own:
         if m in operators:
             runs[m] = accumulate(ordered, own[m], products[m], operators[m], order)[1]
-    totals = {m: percentile(total(own[m], process.steps), r) for m in own}
+    totals = {m: percentile(summed[m], r) for m in own}
     accumulated = {m: percentile(runs[m], r) for m in own if m in operators}
     return Project(
         process=process,

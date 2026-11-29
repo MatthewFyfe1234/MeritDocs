@@ -1,4 +1,5 @@
 import { OverviewSlide } from './slides/OverviewSlide';
+import { StorySlide } from './slides/StorySlide';
 import { SymptomSlide } from './slides/SymptomSlide';
 import { MealsSlide } from './slides/MealsSlide';
 import { ThyroidSlide } from './slides/ThyroidSlide';
@@ -12,6 +13,7 @@ export const deck = {
   title: 'Annie: Strategy Scaffold',
   exportFilename: 'Annie-Strategy-Scaffold.pdf',
   slides: [
+    <StorySlide key="story" />,
     <OverviewSlide key="overview" />,
     <SymptomSlide key="symptoms" />,
     <MealsSlide key="meals" />,

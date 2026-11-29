@@ -20,14 +20,21 @@ import statistics as st
 import sys
 
 import business
-from business.analysis.forecasting import descriptor_values, distribution, recorded_value
+from business.analysis.forecasting import distribution, recorded_value
 from simulation import results
+from simulation.plans import step_plans
 from simulation.progress import Progress, records_by_project
 from simulation.scoring import beyond, error
 
 KS, DRAWS, MIX = (0, 1, 2, 3, 5, 10), 5, (2, 5)
 
-# dataset: (the metric forecast, the planned descriptor standing as its given forecast, on each step's "<step>-work")
+def step_plan(s, i, S, mu, planned, T):
+    """The step's planned value in project i (simulation.plans): not the root's, which holds the project's totals
+       (DSLIB IT's project management, brought by the root, so none)."""
+    return step_plans(S[i], T, mu, planned).get(s)
+
+
+# dataset: (the metric forecast, the planned descriptor standing as its given forecast, on the node bringing the step)
 RUNS = {"dslib-construction": ("cost", "planned cost"), "dslib-it": ("duration", "planned duration")}
 
 
@@ -52,7 +59,7 @@ def main(dataset="dslib-construction"):
                 past = [r for p in chosen for r in own[p]]
                 for s in steps:
                     y = recorded_value(own[i], s, i, metric)
-                    plan = descriptor_values(s, i, S, mu).get((f"{s}-work", planned), [None])[0]
+                    plan = step_plan(s, i, S, mu, planned, T)
                     if y is None or not plan:
                         continue
                     f = distribution(s, metric, i, past, S, mu, T, given=plan)

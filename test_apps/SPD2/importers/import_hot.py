@@ -178,7 +178,7 @@ def derive():
     build(DATASET_ID,
           chain([(s, name, j, job) for s, name, j, job, _ in STEPS], ["Task", "Mapped task", "Validated task"],
                 METRICS, basis="data"),
-          specification(("task", "Task", ["map", "validate"],
+          specification(("task", "Mapped area", ["map", "validate"],
                          [{"name": "project", "kind": "categorical"}, {"name": "area", "kind": "numerical"}], [])),
           {i: instance(i, "task", {"project": t["project"], "area": t["area"]}) for i, t in tasks.items()},
           derive_trace(tasks, who),

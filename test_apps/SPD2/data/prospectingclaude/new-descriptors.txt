@@ -1,0 +1,82 @@
+== moodle
+  now (nothing) done, 500 forecast
+  components counted done, 500 forecast
+  components named done, 500 forecast
+  story points done, 500 forecast
+  components named and story points done, 500 forecast
+moodle turnaround, leave-one-out on 500; on the 500 every variant forecast, typical error (share over at r 0.8):
+  now (nothing): model 64% (0.25), baseline 59% (0.22)
+  components counted: model 64% (0.25), baseline 64% (0.22)
+  components named: model 63% (0.23), baseline 63% (0.23)
+  story points: model 64% (0.25), baseline 61% (0.22)
+  components named and story points: model 63% (0.23), baseline 64% (0.23)
+
+== msha
+  now done, 500 forecast
+  and the violations' standard done, 500 forecast
+  and the violations' likelihood done, 500 forecast
+  and the violations' injury done, 500 forecast
+  and the violations' negligence done, 500 forecast
+  and the violations' citation type done, 500 forecast
+  and all five done, 500 forecast
+msha days, leave-one-out on 500; on the 500 every variant forecast, typical error (share over at r 0.8):
+  now: model 17% (0.16), baseline 15% (0.18)
+  and the violations' standard: model 17% (0.18), baseline 15% (0.18)
+  and the violations' likelihood: model 16% (0.17), baseline 15% (0.19)
+  and the violations' injury: model 18% (0.18), baseline 15% (0.19)
+  and the violations' negligence: model 17% (0.18), baseline 15% (0.19)
+  and the violations' citation type: model 16% (0.16), baseline 15% (0.19)
+  and all five: model 19% (0.23), baseline 15% (0.17)
+
+== scales
+  now done, 497 forecast
+  and the plaintiffs done, 497 forecast
+  and the defendants done, 497 forecast
+  and the demanded done, 497 forecast
+  and all three done, 497 forecast
+scales duration, leave-one-out on 500; on the 497 every variant forecast, typical error (share over at r 0.8):
+  now: model 49% (0.23), baseline 47% (0.22)
+  and the plaintiffs: model 50% (0.23), baseline 47% (0.23)
+  and the defendants: model 48% (0.22), baseline 47% (0.25)
+  and the demanded: model 50% (0.23), baseline 46% (0.24)
+  and all three: model 50% (0.22), baseline 46% (0.25)
+
+== sf-buildings
+  now done, 500 forecast
+  and construction type done, 500 forecast
+  and occupancy done, 500 forecast
+  and use done, 500 forecast
+  and structural notification done, 500 forecast
+  and ADU done, 500 forecast
+  and all five done, 500 forecast
+sf-buildings days, leave-one-out on 500; on the 500 every variant forecast, typical error (share over at r 0.8):
+  now: model 64% (0.22), baseline 58% (0.20)
+  and construction type: model 63% (0.21), baseline 59% (0.20)
+  and occupancy: model 61% (0.22), baseline 61% (0.21)
+  and use: model 59% (0.21), baseline 60% (0.21)
+  and structural notification: model 62% (0.21), baseline 58% (0.20)
+  and ADU: model 64% (0.22), baseline 59% (0.21)
+  and all five: model 57% (0.22), baseline 61% (0.22)
+
+== mimic-iv
+  now done, 499 forecast
+  and prior admissions done, 499 forecast
+  and on dialysis done, 499 forecast
+  and the lab at arrival done, 499 forecast
+  and all done, 499 forecast
+mimic-iv duration, leave-one-out on 500; on the 499 every variant forecast, typical error (share over at r 0.8):
+  now: model 37% (0.19), baseline 37% (0.22)
+  and prior admissions: model 37% (0.20), baseline 35% (0.23)
+  and on dialysis: model 38% (0.18), baseline 37% (0.22)
+  and the lab at arrival: model 37% (0.19), baseline 37% (0.23)
+  and all: model 37% (0.19), baseline 37% (0.24)
+
+== sf-buildings forward
+  now done, 484 forecast
+  and use done, 484 forecast
+  and all five done, 484 forecast
+sf-buildings days, forward folds; on the 484 every variant forecast, typical error (share over at r 0.8):
+  now: model 104% (0.55), baseline 144% (0.60)
+  and use: model 98% (0.56), baseline 135% (0.60)
+  and all five: model 103% (0.59), baseline 140% (0.61)
+

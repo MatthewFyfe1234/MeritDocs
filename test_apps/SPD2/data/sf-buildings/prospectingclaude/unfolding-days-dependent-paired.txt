@@ -1,12 +1,27 @@
 sf-buildings days: the amount still to come after k steps done, typical error (median |actual -
 forecast| / forecast at r 0.5) and share over the forecast at r 0.8 (nominal 0.20); n checkpoints.
-  after 1 done (n 1184): model 100% (0.40) | adjusted 99% (0.18) | dependent 100% (0.40) | baseline 100% (0.43)
-      paired: the model's median closer in 872, the baseline's in 312, tied 0; sign test p 2.4e-59
-  after 2 done (n 552): model 96% (0.50) | adjusted 94% (0.36) | dependent 90% (0.50) | baseline 90% (0.51)
-      paired: the model's median closer in 313, the baseline's in 239, tied 0; sign test p 0.00186
-  after 3 done (n 157): model 133% (0.55) | adjusted 97% (0.52) | dependent 118% (0.54) | baseline 96% (0.53)
-      paired: the model's median closer in 84, the baseline's in 73, tied 0; sign test p 0.425
-  after 4 done (n 15): model 457% (0.80) | adjusted 289% (0.80) | dependent 282% (0.87) | baseline 361% (0.67)
-      paired: the model's median closer in 10, the baseline's in 5, tied 0; sign test p 0.302
-  after 5 done (n 10): model 477% (1.00) | adjusted 353% (0.80) | dependent 240% (1.00) | baseline -
+  left out: 0 projects whose steps overlapped (27874 kept); the whole-project forecast exhausted (no sample beyond the amount spent, scored as nothing still to come, a miss) at 471 checkpoints
+  after 1 done (n 1396): model 100% (0.40) | adjusted 100% (0.16) | dependent 100% (0.42) | baseline 100% (0.48) | remaining -
+      paired: the model's median closer in 980, the baseline's in 414, tied 2; sign test p 9.85e-52
+  after 2 done (n 702): model 105% (0.54) | adjusted 94% (0.30) | dependent 97% (0.52) | baseline 211% (0.61) | remaining -
+      paired: the model's median closer in 452, the baseline's in 250, tied 0; sign test p 2.19e-14
+  after 3 done (n 244): model 148% (0.59) | adjusted 90% (0.45) | dependent 102% (0.53) | baseline 484% (0.69) | remaining -
+      paired: the model's median closer in 163, the baseline's in 81, tied 0; sign test p 1.67e-07
+  after 4 done (n 37): model 309% (0.68) | adjusted 118% (0.54) | dependent 180% (0.70) | baseline inf% (0.86) | remaining -
+      paired: the model's median closer in 31, the baseline's in 6, tied 0; sign test p 4.13e-05
+  after 5 done (n 10): model 477% (1.00) | adjusted 353% (0.80) | dependent 240% (1.00) | baseline - | remaining -
       paired: the model's median closer in 0, the baseline's in 0, tied 0; sign test p 1
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model after 2: exceeded at r 0.8 in 0.54
+      check dependent after 2: exceeded at r 0.8 in 0.52
+      check baseline after 2: exceeded at r 0.8 in 0.61; typical error 211%; typical error 211% against 100% at the checkpoint before
+      check model after 3: exceeded at r 0.8 in 0.59
+      check dependent after 3: exceeded at r 0.8 in 0.53
+      check baseline after 3: exceeded at r 0.8 in 0.69; typical error 484%; typical error 484% against 211% at the checkpoint before
+      check model after 4: exceeded at r 0.8 in 0.68; typical error 309%; typical error 309% against 148% at the checkpoint before
+      check adjusted after 4: exceeded at r 0.8 in 0.54
+      check dependent after 4: exceeded at r 0.8 in 0.70; typical error 180%
+      check baseline after 4: exceeded at r 0.8 in 0.86; typical error inf%; typical error inf% against 484% at the checkpoint before
+      check model after 5: exceeded at r 0.8 in 1.00; typical error 477%
+      check adjusted after 5: exceeded at r 0.8 in 0.80; typical error 353%; typical error 353% against 118% at the checkpoint before
+      check dependent after 5: exceeded at r 0.8 in 1.00; typical error 240%

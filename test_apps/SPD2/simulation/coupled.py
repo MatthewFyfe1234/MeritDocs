@@ -20,6 +20,7 @@ from simulation import results
 from simulation.contexting import explore, labels
 from simulation.coupling import report
 from simulation.descriptors import Nothing
+from simulation.evaluation import case_mix
 from simulation.prospecting import Tee, common, evaluate, model
 
 
@@ -80,8 +81,9 @@ def pooled(dataset, metric, per_fold, builders, all_descriptors, M, k=20):
 def main(dataset, part=None):
     metrics, per_fold, builders = RUNS[dataset]
     M = business.load_model(dataset)
-    # the dataset's own uses, and every descriptor where it sets none (Moodle's turnaround)
-    all_descriptors = lambda M: {**M["uses"], **{m: None for m in metrics if not M["uses"].get(m)}}
+    # the dataset's own uses, every descriptor where it gives none, the root's where it reads nothing (Moodle's
+    # turnaround: the issue's type and priority, see simulation.evaluation.case_mix)
+    all_descriptors = lambda M: {**M["uses"], **{m: case_mix(M, m) for m in metrics}}
     for metric in metrics:
         if not any(r.metric == metric for r in M["trace"]):
             continue

@@ -1,8 +1,13 @@
 moodle turnaround: the amount still to come after k steps done, typical error (median |actual -
 forecast| / forecast at r 0.5) and share over the forecast at r 0.8 (nominal 0.20); n checkpoints.
-  after 1 done (n 499): model 53% (0.15) | adjusted 96% (0.35) | dependent - | baseline 63% (0.09)
-      paired: the model's median closer in 341, the baseline's in 158, tied 0; sign test p 1.71e-16
-  after 2 done (n 416): model 61% (0.17) | adjusted 90% (0.22) | dependent - | baseline 79% (0.01)
-      paired: the model's median closer in 358, the baseline's in 58, tied 0; sign test p 7.48e-54
-  after 3 done (n 151): model 65% (0.17) | adjusted 86% (0.30) | dependent - | baseline 86% (0.00)
-      paired: the model's median closer in 146, the baseline's in 5, tied 0; sign test p 4.44e-37
+  left out: 0 projects whose steps overlapped (14262 kept); the whole-project forecast exhausted (no sample beyond the amount spent, scored as nothing still to come, a miss) at 3 checkpoints
+  after 1 done (n 500): model 53% (0.15) | adjusted 97% (0.35) | dependent - | baseline 64% (0.09) | remaining -
+      paired: the model's median closer in 342, the baseline's in 158, tied 0; sign test p 1.25e-16
+  after 2 done (n 417): model 62% (0.17) | adjusted 90% (0.22) | dependent - | baseline 79% (0.01) | remaining -
+      paired: the model's median closer in 359, the baseline's in 58, tied 0; sign test p 4.34e-54
+  after 3 done (n 152): model 65% (0.17) | adjusted 86% (0.30) | dependent - | baseline 86% (0.01) | remaining -
+      paired: the model's median closer in 147, the baseline's in 5, tied 0; sign test p 2.29e-37
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check baseline after 1: rarely exceeded at r 0.8 (0.09)
+      check baseline after 2: rarely exceeded at r 0.8 (0.01)
+      check baseline after 3: rarely exceeded at r 0.8 (0.01)

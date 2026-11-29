@@ -149,7 +149,8 @@ export function PaperViewer({ paper }: { paper: PaperConfig }) {
 
   const [editMode, setEditMode] = useState(false);
   const [showRevisions, setShowRevisions] = useState(paper.revisions ?? false);
-  const [sel, setSel] = useState<{ text: string; top: number; left: number } | null>(null);
+  // marked: the selection is a highlight clicked on, offered for removal rather than editing.
+  const [sel, setSel] = useState<{ text: string; before: string; after: string; top: number; left: number; marked?: boolean } | null>(null);
   const [draft, setDraft] = useState('');
   const [status, setStatus] = useState<string | null>(null);
   const sheetRef = useRef<HTMLDivElement>(null);
@@ -158,7 +159,19 @@ export function PaperViewer({ paper }: { paper: PaperConfig }) {
   const onSheetMouseUp = () => {
     if (!editMode) return;
     const s = window.getSelection();
-    if (!s || s.isCollapsed || !s.rangeCount) return;
+    if (!s || !s.rangeCount) return;
+    // A click on a highlight, or a selection within one, takes the whole highlight, offered for removal (or its
+    // wording edited); a highlight is never highlighted again.
+    const node = s.getRangeAt(0).commonAncestorContainer;
+    const mark = (node.nodeType === Node.ELEMENT_NODE ? node as Element : node.parentElement)?.closest('.paper-unchecked');
+    const marked = !!mark && !!sheetRef.current?.contains(mark);
+    if (s.isCollapsed && !marked) return;
+    if (marked) {
+      const r = document.createRange();
+      r.selectNodeContents(mark!);
+      s.removeAllRanges();
+      s.addRange(r);
+    }
     const range = s.getRangeAt(0);
     if (!sheetRef.current || !sheetRef.current.contains(range.commonAncestorContainer)) return;
     if (range.cloneContents().querySelector('.katex')) {
@@ -168,20 +181,33 @@ export function PaperViewer({ paper }: { paper: PaperConfig }) {
     }
     const text = s.toString();
     if (text.trim().length < 3) { setSel(null); return; }
+    // The text around the selection, within its paragraph or item, so the source edit can tell apart a phrase
+    // that appears more than once.
+    const start = range.startContainer;
+    const el = (start.nodeType === Node.ELEMENT_NODE ? start : start.parentElement) as Element | null;
+    const block = el?.closest('p, li, td, th, figcaption, h1, h2, h3, h4, h5, h6, blockquote') ?? sheetRef.current!;
+    const around = (from: boolean) => {
+      const r = document.createRange();
+      r.selectNodeContents(block);
+      if (from) r.setEnd(range.startContainer, range.startOffset);
+      else r.setStart(range.endContainer, range.endOffset);
+      return r.toString();
+    };
     const rect = range.getBoundingClientRect();
     setDraft(text);
-    setSel({ text, top: rect.bottom + window.scrollY + 6, left: rect.left + window.scrollX });
+    setSel({ text, before: around(true), after: around(false), top: rect.bottom + window.scrollY + 6, left: rect.left + window.scrollX, marked });
     setStatus(null);
   };
 
-  const applyEdit = async () => {
+  // action: 'highlight' marks the selection as not yet checked, 'unhighlight' removes the mark; else the edit.
+  const applyEdit = async (action?: 'highlight' | 'unhighlight') => {
     if (!sel) return;
     setStatus('Saving…');
     try {
       const r = await fetch('/__edit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ find: sel.text, replace: draft }),
+        body: JSON.stringify({ find: sel.text, replace: draft, before: sel.before, after: sel.after, action }),
       });
       const j = await r.json();
       if (j.ok) {
@@ -236,7 +262,7 @@ export function PaperViewer({ paper }: { paper: PaperConfig }) {
                 color: editMode ? '#fff' : 'var(--slide-text)',
                 border: '1px solid var(--slide-border)',
               }}
-              title="Select prose in the paper, then edit its wording in place (dev only)"
+              title="Select prose in the paper, then edit its wording or highlight it as not yet checked; click a highlight to remove it (dev only)"
             >
               <Pencil className="w-4 h-4" />
               {editMode ? 'Editing' : 'Edit'}
@@ -286,7 +312,9 @@ export function PaperViewer({ paper }: { paper: PaperConfig }) {
             borderRadius: 8, boxShadow: '0 8px 30px rgba(0,0,0,.25)', padding: 12,
           }}
         >
-          <div className="text-xs font-semibold mb-1" style={{ color: 'var(--slide-primary)' }}>Edit wording</div>
+          <div className="text-xs font-semibold mb-1" style={{ color: 'var(--slide-primary)' }}>
+            {sel.marked ? 'Highlighted: edit its wording or remove the highlight' : 'Edit wording'}
+          </div>
           <textarea
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
@@ -297,7 +325,16 @@ export function PaperViewer({ paper }: { paper: PaperConfig }) {
           />
           <div className="flex items-center justify-end gap-2 mt-2">
             <button onClick={() => { setSel(null); setStatus(null); }} className="px-3 py-1.5 rounded text-sm" style={{ color: 'var(--slide-text)' }}>Cancel</button>
-            <button onClick={applyEdit} className="px-3 py-1.5 rounded text-sm font-semibold" style={{ background: 'var(--slide-accent)', color: '#fff' }}>Apply</button>
+            {sel.marked ? (
+              <button onClick={() => applyEdit('unhighlight')} className="flex items-center gap-1 px-3 py-1.5 rounded text-sm font-semibold" style={{ background: 'var(--slide-bg-muted)', color: 'var(--slide-text)', border: '1px solid var(--slide-border)' }}>
+                <Highlighter className="w-3.5 h-3.5" /> Remove highlight
+              </button>
+            ) : (
+              <button onClick={() => applyEdit('highlight')} className="flex items-center gap-1 px-3 py-1.5 rounded text-sm font-semibold" style={{ background: 'rgba(224, 196, 96, 0.55)', color: 'var(--slide-text)' }}>
+                <Highlighter className="w-3.5 h-3.5" /> Highlight
+              </button>
+            )}
+            <button onClick={() => applyEdit()} className="px-3 py-1.5 rounded text-sm font-semibold" style={{ background: 'var(--slide-accent)', color: '#fff' }}>Apply</button>
           </div>
         </div>
       )}

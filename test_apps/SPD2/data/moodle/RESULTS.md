@@ -11,13 +11,22 @@ descriptor), context (the same weekday as context in the trace). Full output in 
 | | Before: model / baseline | Descriptor: model / baseline | Context: model / baseline |
 |---|---|---|---|
 | Typical error | 60% / 62% | 59% / 56% | 59% / 62% |
+| Ratio error (over and under alike) | 105% / 111% | | 94% / 111% |
 | Over at r 0.5 (nominal 0.50) | 0.48 / 0.56 | 0.51 / 0.51 | 0.51 / 0.56 |
 | Over at r 0.8 (nominal 0.20) | 0.24 / 0.27 | 0.25 / 0.27 | 0.25 / 0.27 |
 | Over at r 0.9 (nominal 0.10) | 0.14 / 0.18 | 0.15 / 0.19 | 0.15 / 0.18 |
 
-The descriptor setting is from before the rerun. Baseline forecast, each step from its own past records alone (no
+The whole issue's figure is the one without context (evaluation-turnaround-nocontext.json): the context column
+reads integration's and testing's weekdays from when they became ready, unknown when the issue opens. The
+descriptor setting is from before the rerun. Baseline forecast, each step from its own past records alone (no
 descriptors or context), accumulated along the process (descriptors-off-turnaround.json, 500 forecast): 60%, over at
 r 0.5 / 0.8 / 0.9 0.48 / 0.24 / 0.14; type and priority add nothing.
+
+The issue's components and story points, added to the specification 2026-11-27 (new-descriptors.txt; leave-one-out
+on 500 issues, dataset.json's uses still reading nothing): the components counted 64%, named 63%, the story points
+(on the 5% of issues estimated) 64%, the components named with the story points 63%, against 64% reading nothing;
+0.23-0.25 over at r 0.8. The components a node each, bringing integration and testing, so they count among the
+selection's nodes (8 distinct selections, 4 before; derivations.txt).
 
 ## Steps, against the plain median of the step's past records
 
@@ -25,13 +34,13 @@ r 0.5 / 0.8 / 0.9 0.48 / 0.24 / 0.14; type and priority add nothing.
 |---|---|---|---|---|
 | Development | 212 | 96% / 95% | 95% / 95% | 0.45 / 0.19 |
 | Peer review | 393 | 99% / 99% | 99% / 99% | 0.52 / 0.27 |
-| Integration | 500 | 66% / 65% | 53% / 65% | 0.51 / 0.19 |
+| Integration | 500 | 66% / 65% | 52% / 65% | 0.51 / 0.19 |
 | Testing | 500 | 80% / 80% | 55% / 80% | 0.53 / 0.23 |
 
 ## Context
 
 The weekday an issue joined integration and testing, read from the record's time, each step forecast from the past
-records that became ready on the same weekday: integration 66% to 53%, testing 80% to 55%, calibration held; the same
+records that became ready on the same weekday: integration 66% to 52%, testing 80% to 55%, calibration held; the same
 as the weekday as a descriptor (before the rerun), without adding to the specification.
 
 Placebo (simulation.placebo): a fake weekday, seven values assigned at random, thinning the records as the real one
@@ -39,14 +48,45 @@ does: integration 66% (0.15 over at r 0.8), testing 80% (0.21), exactly as witho
 information. These are the steps forecast once ready, as the model uses context; the whole issue's gain (60% to 59%)
 also reads the later steps' weekdays before they are known.
 
+Within each agent's own steps, so who works on which day cannot explain it (within-agent.txt; the share of a step's
+log turnaround the context explains among one agent's steps, against 100 shuffles within the agent):
+
+| Step | Weekday | Month | Week of the year | Shuffles | The agent's own share |
+|---|---|---|---|---|---|
+| Develop | 0.3% | 1.0% | 2.1% | 0.1-0.9% | 14% |
+| Integrate | 1.6% | 3.6% | 5.9% | 0.0-0.3% | 9% |
+| Peer review | 1.0% | 2.1% | 3.4% | 0.1-0.4% | 13% |
+| Test | 9.3% | 4.6% | 6.0% | 0.0-0.3% | 41% |
+
+The weekday after like issues taken out: testing 8.9%, integration 1.6% (the same type and priority); rerun with
+the components among the descriptors, 8.8% and 2.1%, though 37% of integration's and testing's records then fall in
+like-issue groups too small to use. The month and
+week with each agent's years apart, so growing experience is not read as the season. May and November
+are fastest at every step (0.5-0.7 times the agent's usual; testing in November 0.49), July to September and December
+to February slowest (1.2-1.6): Moodle's release months against summer and the year's end.
+
+The month and the week as context, with the fallback, each against a placebo of the same values shuffled across the
+steps (moodle-month.txt, 500 issues): the whole issue 61% for both, 60% without, placebos 61-62%; integration 68%
+and 71% against 65%; testing 84% and 83% against 80%. A real seasonal effect within agents that does not sharpen the
+forecast: its 4-6% of the spread is less than splitting the past records 12 or 53 ways costs.
+
+Each context mixed in rather than filtered (mixed-contexts.txt): each step forecast from everyone's records mixed
+with those sharing its value by h / (h + 20), against a placebo mixed alike. The weekday mixed 58% (integration 51%,
+testing 55%), filtered 58% (53%, 55%), its placebo 60% (65%, 80%); the month mixed 61% (testing 84%), the week 61%
+(83%), against 60% (80%) without. Mixed or filtered, the weekday pays and the month and week do not.
+
+The ladder of gains, leave-one-out (ladder.txt, 500 issues): the whole issue 60%, its steps 64%, with the descriptors
+64%, the weekday 58%, the agent mixed in 65%, the agent only where they have five or more records at the step 65%;
+the whole issue with the descriptors 64%; 0.22-0.25 over at r 0.8.
+
 Further contexts with the fallback (moodle-contexts.txt, rerun): load, the agent's day, time elapsed, the release
 cycle (domain-specific: weeks to the next release, under 4 the freeze) and the last 90 days leave the whole issue at
-59-62% against 60%. Before the rerun the release cycle and the last 90 days each brought testing from 79% to 75% at
-the step, alike, so as likely the drift of time as the freeze. The baseline on the model's information alone
+59-62% against 60%. The baseline on the model's information alone
 (moodle-fair.txt, rerun): with the weekday 59% against 62%, without 60% against 62%, the baseline's calibration 0.27.
 
-The weekday with and without the descriptors (coupled-turnaround.txt, 497 issues, every descriptor read): none 60%,
-the weekday 57%, the descriptors 60%, both 62%; integration 66%, 53%, 67%, 58%; testing 80%, 55%, 77%, 55%. The
+The weekday with and without the descriptors (coupled-turnaround.txt, 497 issues, the descriptors the issue's type
+and priority; rerun 2026-11-28 with the components added to the specification and left out here, unchanged): none 60%,
+the weekday 57%, the descriptors 60%, both 62%; integration 66%, 52%, 67%, 58%; testing 80%, 55%, 77%, 55%. The
 weekday is untied to the issue's type and priority (Cramer's V 0.03) and sharpens testing by the same either way, the
 release's weekly cycle, which the descriptors do not touch; integration a little less beside them, and the whole
 issue, reading later steps' weekdays early, two points worse.
@@ -96,17 +136,30 @@ Not tested: one project.
 
 ## Further tests
 
+### Forecasting during progress
+
 Forecasting during progress: the turnaround still to come after k steps done, 500 issues
 (unfolding-turnaround-paired.txt), each checkpoint on the issues every arm forecast. Each cell: typical error (over at
 r 0.8).
 
 | Steps done | n | Model | Adjusted by the issue's own record | Baseline | Closer: model / baseline |
 |---|---|---|---|---|---|
-| 1 | 499 | 53% (0.15) | 96% (0.35) | 63% (0.09) | 341 / 158 |
-| 2 | 416 | 61% (0.17) | 90% (0.22) | 79% (0.01) | 358 / 58 |
-| 3 | 151 | 65% (0.17) | 86% (0.30) | 86% (0.00) | 146 / 5 |
+| 1 | 500 | 53% (0.15) | 97% (0.35) | 64% (0.09) | 342 / 158 |
+| 2 | 417 | 62% (0.17) | 90% (0.22) | 79% (0.01) | 359 / 58 |
+| 3 | 152 | 65% (0.17) | 86% (0.30) | 86% (0.01) | 147 / 5 |
 
 Sign test p < 0.001 at each.
+
+### The project's own record
+
+The issue's own record so far, gentler than the adjustment above (own-record.txt, the same checkpoints): how far its
+done steps ran over their forecasts carried into the rest by a share fitted on the issues begun before it (20 or
+more). The share fitted is 0.13 after one step, 0.16 after two, 0.22 after three; the error 57%, 64%, 70% against the
+model's 53%, 62%, 65%; after one step the record is further from the actual than the model in 269 issues against 211
+(p 0.009), and than a placebo (another issue's record) in 273 against 207. A step running over says nothing useful
+about the steps after it; carried in, it does slight harm.
+
+### Effects across the network
 
 Effects across the network (downstream.txt): the developer and the review, done by another, measured fairly (each
 reviewer's own tendency taken out, developers whose issues reached 3+ reviewers): 5.5% of the review's variation
@@ -114,7 +167,7 @@ between developers (no shuffle of 200 as high), rank correlation 0.51 between ha
 
 ## Reading
 
-- The weekday cuts integration's error from 66% to 53% and testing's from 80% to 55%, calibration held.
+- The weekday cuts integration's error from 66% to 52% and testing's from 80% to 55%, calibration held.
 - Context gives the same step results as the descriptor, without adding to the specification.
 - A random weekday changes nothing, so the gain is the weekday's, not the narrower records'.
 - Type and priority add nothing at any step; development and peer review stay near 100% either way.

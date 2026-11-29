@@ -75,7 +75,7 @@ export const infections: Infection[] = [
       o('Herbal: cryptolepis, Japanese knotweed, Chinese skullcap (weak evidence)', NON, 'contested'),
     ],
     burden: { from: 'moderate' },
-    risk: 'Gut disruption and Herxheimer. Guidelines advise against extended antibiotics for lingering symptoms.',
+    risk: 'Confirmed Jul 2025 by a Borrelia centre in Romania (test type ?). Gut disruption and Herxheimer. Guidelines advise against extended antibiotics for lingering symptoms.',
   },
   {
     ...base, id: 'miyamotoi', name: 'B. miyamotoi', system: 'vector',
@@ -306,7 +306,7 @@ export const infections: Infection[] = [
       o('Treat underlying driver', NON, 'guideline'),
     ],
     burden: { from: 'none' },
-    risk: 'MRI, DaTscan and PET all normal, so Parkinson\'s disease is unlikely. Reported: one-sided onset, softer voice, less facial expression. Neurologist should know about the mucuna.',
+    risk: 'MRI, DaTscan and PET all normal, so Parkinson\'s disease is unlikely. Reported: onset 2007-08 on the left side (weakness, shaking finger, later dragging foot), softer voice, less facial expression. Neurologist should know about the mucuna.',
   },
   {
     ...base, id: 'pots', name: 'POTS / dysautonomia', system: 'nervous',

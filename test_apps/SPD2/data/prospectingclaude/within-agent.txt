@@ -1,34 +1,95 @@
 == lade
 lade minutes, the hour within each agent; at each step: share of the log value's variance the hour explains, across everyone | within agents (the placebos' mean, p) | the agent's own share
   pickup (56 agents, 31022 steps): 12.1% | 12.6% (0.0%, p 0.01) | 3.6%, 0 min
+    within agents, times the agent's usual: 06 2.53 (n 2), 07 1.28 (n 7553), 08 1.30 (n 8223), 09 1.58 (n 3807), 10 0.66 (n 2092), 11 0.74 (n 1477), 12 0.73 (n 1660), 13 0.82 (n 1529), 14 0.48 (n 1700), 15 0.53 (n 1472), 16 0.39 (n 1495), 17 0.74 (n 9), 18 1.83 (n 1), 20 2.90 (n 2)
 
 == moodle
 moodle turnaround, the weekday within each agent; at each step: share of the log value's variance the weekday explains, across everyone | within agents (the placebos' mean, p) | the agent's own share
   develop (69 agents, 6316 steps): 0.4% | 0.3% (0.1%, p 0.01) | 8.9%, 0 min
+    within agents, times the agent's usual: Fri 1.07 (n 1070), Mon 1.00 (n 1225), Sat 0.79 (n 228), Sun 0.54 (n 232), Thu 1.07 (n 1219), Tue 1.04 (n 1290), Wed 0.99 (n 1052)
   integrate (14 agents, 16388 steps): 2.3% | 1.6% (0.0%, p 0.01) | 2.8%, 0 min
+    within agents, times the agent's usual: Fri 1.46 (n 1821), Mon 0.93 (n 7466), Sat 1.62 (n 469), Sun 1.25 (n 1431), Thu 1.03 (n 1780), Tue 0.74 (n 1851), Wed 0.87 (n 1570)
   peer-review (77 agents, 11845 steps): 0.8% | 1.0% (0.1%, p 0.01) | 7.1%, 0 min
+    within agents, times the agent's usual: Fri 1.19 (n 2247), Mon 0.82 (n 2035), Sat 2.83 (n 371), Sun 1.83 (n 313), Thu 0.96 (n 2353), Tue 0.91 (n 2327), Wed 0.89 (n 2199)
   test (51 agents, 16112 steps): 11.5% | 9.3% (0.0%, p 0.01) | 30.5%, 0 min
+    within agents, times the agent's usual: Fri 0.40 (n 700), Mon 1.89 (n 4770), Sat 1.06 (n 52), Sun 2.02 (n 136), Thu 0.41 (n 1514), Tue 1.19 (n 5634), Wed 0.53 (n 3306)
 
 == bpic2012
 bpic2012 turnaround, the hour within each agent; at each step: share of the log value's variance the hour explains, across everyone | within agents (the placebos' mean, p) | the agent's own share
   complete (39 agents, 6173 steps): 6.3% | 5.8% (0.4%, p 0.01) | 7.1%, 0 min
+    within agents, times the agent's usual: 00 4.05 (n 38), 01 4.40 (n 31), 02 7.54 (n 14), 03 3.91 (n 6), 04 3.70 (n 7), 05 4.69 (n 3), 06 1.00 (n 10), 07 2.31 (n 30), 08 1.34 (n 70), 09 1.30 (n 683), 10 0.78 (n 521), 11 0.66 (n 451), 12 0.75 (n 493), 13 0.65 (n 423), 14 0.63 (n 510), 15 0.69 (n 433), 16 0.81 (n 449), 17 0.92 (n 308), 18 0.85 (n 355), 19 0.90 (n 396), 20 1.32 (n 434), 21 4.69 (n 253), 22 4.45 (n 198), 23 3.84 (n 57)
   incomplete (32 agents, 1426 steps): 0.8% | 0.7% (0.9%, p 0.62) | 12.9%, 0 min
+    within agents, times the agent's usual: 07 1.26 (n 10), 08 0.82 (n 70), 09 0.84 (n 173), 10 0.73 (n 174), 11 1.12 (n 184), 12 1.02 (n 154), 13 1.03 (n 119), 14 1.17 (n 169), 15 1.02 (n 159), 16 1.18 (n 137), 17 1.83 (n 14), 18 1.31 (n 26), 19 0.66 (n 18), 20 1.55 (n 19)
   leads (35 agents, 4078 steps): 32.1% | 28.6% (0.5%, p 0.01) | 14.4%, 0 min
+    within agents, times the agent's usual: 00 6.37 (n 104), 01 5.83 (n 29), 02 5.39 (n 17), 03 4.95 (n 11), 04 2.86 (n 7), 05 9.60 (n 2), 06 2.17 (n 16), 07 1.85 (n 35), 08 1.10 (n 53), 09 0.34 (n 173), 10 0.43 (n 231), 11 0.53 (n 300), 12 0.46 (n 235), 13 0.56 (n 282), 14 0.49 (n 309), 15 0.45 (n 284), 16 0.49 (n 321), 17 1.44 (n 252), 18 0.97 (n 248), 19 0.93 (n 263), 20 0.99 (n 297), 21 7.58 (n 229), 22 6.97 (n 184), 23 6.85 (n 196)
   offers (42 agents, 4180 steps): 3.1% | 0.4% (0.3%, p 0.23) | 59.0%, 0 min
+    within agents, times the agent's usual: 08 1.04 (n 1), 09 0.94 (n 198), 10 0.95 (n 375), 11 1.00 (n 412), 12 0.94 (n 403), 13 0.99 (n 271), 14 0.98 (n 367), 15 1.07 (n 379), 16 1.07 (n 391), 17 0.98 (n 222), 18 1.05 (n 340), 19 0.99 (n 376), 20 1.00 (n 409), 21 1.17 (n 36)
   validate (13 agents, 3122 steps): 4.0% | 4.0% (0.4%, p 0.01) | 1.1%, 0 min
+    within agents, times the agent's usual: 07 0.29 (n 3), 08 0.63 (n 24), 09 0.84 (n 452), 10 1.07 (n 997), 11 1.24 (n 902), 12 0.93 (n 284), 13 0.88 (n 178), 14 0.74 (n 81), 15 0.22 (n 35), 16 0.84 (n 107), 17 0.87 (n 49), 18 0.21 (n 7), 19 0.01 (n 2), 20 1.41 (n 1)
 
 == msha
 msha days, the month within each agent; at each step: share of the log value's variance the month explains, across everyone | within agents (the placebos' mean, p) | the agent's own share
   abate (21 agents, 361 steps): 0.5% | 2.9% (3.0%, p 0.49) | 4.9%, 0 min
+    within agents, times the agent's usual: 01 0.88 (n 23), 02 0.86 (n 34), 03 0.83 (n 36), 04 0.88 (n 30), 05 1.24 (n 31), 06 1.02 (n 36), 07 1.13 (n 17), 08 0.96 (n 31), 09 0.92 (n 25), 10 0.86 (n 33), 11 1.21 (n 38), 12 1.45 (n 27)
   inspect (89 agents, 36679 steps): 4.3% | 1.0% (0.0%, p 0.01) | 52.3%, 0 min
+    within agents, times the agent's usual: 01 1.13 (n 3307), 02 0.97 (n 2498), 03 0.93 (n 2803), 04 1.10 (n 3654), 05 0.93 (n 3455), 06 0.90 (n 3365), 07 1.04 (n 3457), 08 0.92 (n 3422), 09 0.84 (n 1548), 10 1.13 (n 4595), 11 1.02 (n 2555), 12 0.97 (n 2020)
 
 == sf-buildings
 sf-buildings days, the month within each agent; at each step: share of the log value's variance the month explains, across everyone | within agents (the placebos' mean, p) | the agent's own share
   close (82 agents, 1375 steps): 0.2% | 1.0% (0.8%, p 0.19) | 26.9%, 0 min
+    within agents, times the agent's usual: 01 1.07 (n 93), 02 0.91 (n 103), 03 0.86 (n 125), 04 0.87 (n 122), 05 0.91 (n 142), 06 1.09 (n 155), 07 1.00 (n 123), 08 1.18 (n 147), 09 0.95 (n 125), 10 1.07 (n 94), 11 1.02 (n 72), 12 1.20 (n 74)
   final (570 agents, 14388 steps): 0.2% | 0.1% (0.1%, p 0.10) | 32.3%, 0 min
+    within agents, times the agent's usual: 01 1.00 (n 1094), 02 1.00 (n 1098), 03 0.97 (n 1346), 04 1.00 (n 1245), 05 0.93 (n 1505), 06 1.00 (n 1496), 07 1.01 (n 1341), 08 0.99 (n 1523), 09 1.07 (n 1023), 10 1.02 (n 1116), 11 1.00 (n 831), 12 1.08 (n 770)
   foundation (45 agents, 1035 steps): 1.4% | 2.7% (1.0%, p 0.01) | 23.5%, 0 min
+    within agents, times the agent's usual: 01 0.72 (n 83), 02 0.95 (n 93), 03 0.86 (n 84), 04 0.99 (n 87), 05 0.86 (n 82), 06 0.82 (n 78), 07 1.00 (n 98), 08 1.20 (n 117), 09 1.23 (n 109), 10 1.13 (n 80), 11 1.17 (n 68), 12 1.18 (n 56)
   frame (159 agents, 3164 steps): 0.4% | 0.6% (0.3%, p 0.05) | 20.5%, 0 min
+    within agents, times the agent's usual: 01 0.99 (n 230), 02 1.07 (n 292), 03 0.91 (n 299), 04 0.95 (n 311), 05 0.96 (n 304), 06 1.06 (n 307), 07 0.91 (n 290), 08 0.93 (n 322), 09 1.16 (n 214), 10 1.02 (n 213), 11 1.09 (n 213), 12 1.12 (n 169)
   start: 2 agents with 10+ records, too few
+
+== hot
+hot work, the hour within each agent; at each step: share of the log value's variance the hour explains, across everyone | within agents (the placebos' mean, p) | the agent's own share
+  map (51 agents, 1148 steps): 11.7% | 5.1% (1.3%, p 0.01) | 41.2%, 0 min
+    within agents, times the agent's usual: 00 0.20 (n 9), 01 1.23 (n 45), 02 1.20 (n 72), 03 0.72 (n 49), 04 1.10 (n 23), 05 0.98 (n 31), 06 0.75 (n 25), 07 1.50 (n 51), 08 1.25 (n 28), 09 0.80 (n 75), 10 0.80 (n 80), 11 0.71 (n 79), 12 1.08 (n 27), 13 2.02 (n 57), 14 0.83 (n 65), 15 0.88 (n 28), 16 1.72 (n 56), 17 1.05 (n 84), 18 0.62 (n 57), 19 1.04 (n 30), 20 0.91 (n 74), 21 1.15 (n 77), 22 1.44 (n 25), 23 1.01 (n 1)
+  validate (28 agents, 2346 steps): 3.4% | 1.2% (1.0%, p 0.20) | 50.9%, 0 min
+    within agents, times the agent's usual: 00 1.20 (n 46), 01 0.86 (n 72), 02 1.19 (n 73), 03 1.01 (n 44), 04 1.00 (n 48), 05 0.86 (n 45), 06 1.40 (n 41), 07 1.09 (n 78), 08 0.98 (n 61), 09 0.90 (n 139), 10 1.10 (n 159), 11 0.80 (n 154), 12 0.96 (n 95), 13 0.93 (n 74), 14 1.01 (n 97), 15 0.91 (n 152), 16 0.97 (n 124), 17 1.10 (n 218), 18 1.18 (n 159), 19 1.00 (n 92), 20 1.09 (n 133), 21 0.92 (n 102), 22 0.98 (n 110), 23 0.72 (n 30)
+
+== levy
+levy hours, the hour within each agent; at each step: share of the log value's variance the hour explains, across everyone | within agents (the placebos' mean, p) | the agent's own share
+  final-qc (4 agents, 177 steps): 9.4% | 6.6% (6.9%, p 0.50) | 10.7%, 0 min
+    within agents, times the agent's usual: 00 0.58 (n 1), 06 0.89 (n 10), 07 1.33 (n 33), 08 0.91 (n 13), 09 0.95 (n 32), 10 1.42 (n 14), 11 0.92 (n 20), 12 0.75 (n 8), 13 1.30 (n 15), 14 1.29 (n 12), 15 0.66 (n 10), 16 0.19 (n 5), 17 0.90 (n 4)
+  fix: 0 agents with 10+ records, too few
+  flat-grinding (2 agents, 50 steps): 37.2% | 26.9% (20.8%, p 0.22) | 5.2%, 0 min
+    within agents, times the agent's usual: 00 1.65 (n 9), 08 1.86 (n 3), 09 0.52 (n 3), 10 1.36 (n 6), 11 0.64 (n 10), 12 1.01 (n 3), 13 1.48 (n 4), 14 0.91 (n 7), 15 1.22 (n 2), 16 1.84 (n 2), 17 0.01 (n 1)
+  heat: 0 agents with 10+ records, too few
+  lapping (2 agents, 114 steps): 15.2% | 12.6% (8.6%, p 0.14) | 1.4%, 0 min
+    within agents, times the agent's usual: 00 1.48 (n 33), 07 0.83 (n 3), 08 1.24 (n 9), 09 0.60 (n 14), 10 0.88 (n 6), 11 0.89 (n 8), 12 0.76 (n 13), 13 0.73 (n 3), 14 1.00 (n 9), 15 0.54 (n 8), 16 1.98 (n 7), 17 0.46 (n 1)
+  laser (2 agents, 134 steps): 22.6% | 20.6% (10.2%, p 0.03) | 4.8%, 0 min
+    within agents, times the agent's usual: 00 1.71 (n 2), 06 0.50 (n 1), 07 1.83 (n 4), 08 1.01 (n 14), 09 1.07 (n 20), 10 1.47 (n 18), 11 0.50 (n 19), 12 1.42 (n 13), 13 1.73 (n 9), 14 0.72 (n 11), 15 1.25 (n 14), 16 0.84 (n 5), 17 0.47 (n 3), 18 0.02 (n 1)
+  machining (10 agents, 173 steps): 16.9% | 15.0% (11.8%, p 0.18) | 4.0%, 0 min
+    within agents, times the agent's usual: 00 0.66 (n 12), 01 0.77 (n 4), 02 0.56 (n 4), 03 2.66 (n 4), 04 0.92 (n 3), 05 1.31 (n 4), 06 0.67 (n 6), 07 0.81 (n 34), 08 1.16 (n 6), 09 1.03 (n 13), 10 0.99 (n 13), 11 1.21 (n 13), 12 3.37 (n 2), 13 1.04 (n 5), 14 1.42 (n 6), 15 0.57 (n 2), 16 3.00 (n 7), 17 0.66 (n 4), 18 1.26 (n 6), 19 1.19 (n 2), 20 0.88 (n 9), 21 1.61 (n 5), 22 1.52 (n 5), 23 0.27 (n 4)
+  machining-qc (4 agents, 186 steps): 2.9% | 2.6% (5.9%, p 0.94) | 9.4%, 0 min
+    within agents, times the agent's usual: 00 1.41 (n 6), 06 1.14 (n 22), 07 0.96 (n 53), 08 1.44 (n 7), 09 0.74 (n 18), 10 1.20 (n 14), 11 1.23 (n 19), 12 0.84 (n 6), 13 0.68 (n 13), 14 1.10 (n 11), 15 0.90 (n 8), 16 0.96 (n 6), 17 0.97 (n 3)
+  packing: 0 agents with 10+ records, too few
+  round-grinding (5 agents, 98 steps): 20.9% | 32.4% (23.8%, p 0.14) | 16.7%, 0 min
+    within agents, times the agent's usual: 00 3.21 (n 2), 01 2.48 (n 2), 02 1.83 (n 1), 03 0.12 (n 1), 04 0.75 (n 2), 05 0.60 (n 1), 06 2.73 (n 5), 07 1.86 (n 7), 08 1.04 (n 6), 09 1.49 (n 3), 10 0.90 (n 8), 11 0.91 (n 3), 12 0.35 (n 7), 13 0.71 (n 8), 14 2.94 (n 2), 15 1.26 (n 6), 16 0.56 (n 6), 17 0.70 (n 3), 18 1.10 (n 5), 19 0.59 (n 4), 20 1.51 (n 6), 21 0.87 (n 5), 22 1.21 (n 3), 23 0.62 (n 2)
+
+== mimic-iv
+mimic-iv duration, the hour within each agent; at each step: share of the log value's variance the hour explains, across everyone | within agents (the placebos' mean, p) | the agent's own share
+  discharge (697 agents, 16388 steps): 8.8% | 5.7% (0.2%, p 0.01) | 9.5%, 0 min
+    within agents, times the agent's usual: 00 4.26 (n 2), 01 1.37 (n 2), 02 0.69 (n 3), 04 1.44 (n 1), 05 1.94 (n 3), 06 2.04 (n 7), 07 1.74 (n 42), 08 1.52 (n 162), 09 1.45 (n 472), 10 1.27 (n 942), 11 1.26 (n 1731), 12 1.10 (n 2096), 13 1.01 (n 2716), 14 0.94 (n 2610), 15 0.90 (n 2231), 16 0.85 (n 1857), 17 0.78 (n 1011), 18 0.72 (n 372), 19 0.64 (n 86), 20 0.43 (n 19), 21 0.50 (n 13), 22 2.24 (n 4), 23 1.25 (n 6)
+  ed (240 agents, 12507 steps): 0.9% | 1.6% (0.2%, p 0.01) | 9.9%, 0 min
+    within agents, times the agent's usual: 00 0.88 (n 335), 01 0.91 (n 315), 02 0.84 (n 268), 03 0.83 (n 188), 04 0.89 (n 182), 05 0.99 (n 159), 06 0.96 (n 211), 07 1.05 (n 192), 08 1.09 (n 298), 09 1.09 (n 477), 10 1.10 (n 696), 11 1.08 (n 840), 12 1.08 (n 867), 13 1.07 (n 832), 14 1.03 (n 834), 15 1.02 (n 830), 16 0.96 (n 801), 17 1.00 (n 797), 18 0.95 (n 708), 19 0.95 (n 691), 20 0.97 (n 622), 21 0.94 (n 516), 22 0.98 (n 466), 23 0.95 (n 382)
+  icu (345 agents, 9715 steps): 0.7% | 0.7% (0.3%, p 0.01) | 5.4%, 0 min
+    within agents, times the agent's usual: 00 1.08 (n 362), 01 1.12 (n 303), 02 1.07 (n 249), 03 0.86 (n 217), 04 0.94 (n 200), 05 1.10 (n 189), 06 0.97 (n 233), 07 0.85 (n 155), 08 1.06 (n 319), 09 1.30 (n 419), 10 1.01 (n 412), 11 1.19 (n 366), 12 1.18 (n 343), 13 1.12 (n 323), 14 1.04 (n 466), 15 0.88 (n 633), 16 0.90 (n 751), 17 0.82 (n 725), 18 0.90 (n 697), 19 1.06 (n 465), 20 1.01 (n 541), 21 0.91 (n 479), 22 1.03 (n 473), 23 1.14 (n 395)
+  operate (11 agents, 4266 steps): 12.0% | 14.0% (0.5%, p 0.01) | 1.6%, 0 min
+    within agents, times the agent's usual: 00 19.36 (n 10), 01 16.18 (n 5), 02 5.08 (n 5), 03 2.96 (n 2), 04 2.93 (n 3), 05 21.90 (n 3), 06 1.21 (n 117), 07 1.05 (n 682), 08 0.96 (n 733), 09 0.93 (n 877), 10 0.84 (n 702), 11 0.91 (n 390), 12 1.01 (n 210), 13 0.85 (n 157), 14 1.00 (n 129), 15 0.80 (n 63), 16 1.48 (n 50), 17 2.80 (n 31), 18 2.11 (n 30), 19 2.62 (n 19), 20 4.09 (n 21), 21 4.78 (n 11), 22 9.78 (n 9), 23 7.26 (n 7)
+  pre-op (58 agents, 4651 steps): 14.3% | 10.1% (0.5%, p 0.01) | 14.5%, 0 min
+    within agents, times the agent's usual: 00 1.31 (n 773), 01 0.86 (n 96), 02 1.12 (n 66), 03 1.23 (n 44), 04 0.91 (n 57), 05 0.81 (n 35), 06 1.27 (n 31), 07 0.44 (n 542), 08 0.48 (n 63), 09 0.05 (n 32), 10 0.13 (n 86), 11 0.20 (n 128), 12 0.57 (n 143), 13 0.61 (n 168), 14 0.91 (n 235), 15 1.12 (n 227), 16 1.33 (n 351), 17 1.66 (n 337), 18 1.56 (n 340), 19 1.82 (n 303), 20 1.96 (n 238), 21 1.64 (n 165), 22 1.55 (n 112), 23 1.41 (n 79)
+  ventilate (123 agents, 4512 steps): 32.1% | 3.2% (0.6%, p 0.01) | 61.0%, 0 min
+    within agents, times the agent's usual: 00 1.08 (n 64), 01 0.91 (n 53), 02 0.72 (n 48), 03 0.96 (n 41), 04 0.90 (n 34), 05 1.32 (n 30), 06 0.94 (n 37), 07 1.27 (n 29), 08 1.34 (n 36), 09 1.63 (n 93), 10 1.26 (n 135), 11 0.85 (n 390), 12 0.86 (n 726), 13 0.95 (n 610), 14 0.94 (n 505), 15 1.05 (n 398), 16 1.06 (n 351), 17 1.12 (n 287), 18 1.20 (n 232), 19 1.04 (n 117), 20 1.23 (n 89), 21 1.45 (n 74), 22 0.83 (n 68), 23 0.99 (n 65)
+  ward (731 agents, 17265 steps): 0.3% | 0.3% (0.1%, p 0.01) | 12.8%, 0 min
+    within agents, times the agent's usual: 00 1.02 (n 683), 01 0.95 (n 535), 02 0.94 (n 397), 03 0.95 (n 333), 04 0.96 (n 312), 05 0.99 (n 217), 06 0.90 (n 165), 07 1.05 (n 154), 08 0.86 (n 139), 09 0.91 (n 179), 10 0.95 (n 402), 11 0.97 (n 611), 12 1.00 (n 671), 13 1.03 (n 705), 14 1.02 (n 851), 15 1.00 (n 1011), 16 0.98 (n 1361), 17 1.03 (n 1687), 18 1.03 (n 1725), 19 1.00 (n 828), 20 1.04 (n 1105), 21 1.05 (n 1340), 22 1.00 (n 1112), 23 0.94 (n 742)
+  ward-before: 0 agents with 10+ records, too few
 
 == moodle month
 moodle turnaround, the month within each agent; at each step: share of the log value's variance the month explains, across everyone | within agents (the placebos' mean, p) | the agent's own share
@@ -62,4 +123,58 @@ moodle turnaround, the week within each agent; at each step: share of the log va
     within agents, times the agent's usual: 01 1.25 (n 146), 02 1.33 (n 197), 03 1.23 (n 210), 04 1.45 (n 146), 05 1.59 (n 169), 06 1.47 (n 206), 07 1.79 (n 183), 08 1.52 (n 178), 09 1.66 (n 211), 10 1.06 (n 161), 11 0.97 (n 232), 12 1.39 (n 191), 13 0.81 (n 243), 14 1.27 (n 252), 15 1.02 (n 212), 16 0.77 (n 244), 17 0.79 (n 260), 18 0.55 (n 284), 19 0.35 (n 277), 20 0.62 (n 248), 21 0.86 (n 182), 22 0.92 (n 191), 23 1.22 (n 167), 24 0.96 (n 219), 25 1.14 (n 226), 26 0.88 (n 172), 27 1.29 (n 194), 28 1.41 (n 182), 29 1.06 (n 196), 30 0.97 (n 191), 31 1.17 (n 198), 32 1.66 (n 184), 33 1.28 (n 273), 34 1.36 (n 211), 35 1.36 (n 207), 36 1.25 (n 228), 37 1.71 (n 188), 38 1.22 (n 212), 39 0.97 (n 190), 40 0.65 (n 258), 41 1.23 (n 231), 42 0.98 (n 279), 43 0.81 (n 278), 44 0.77 (n 327), 45 0.29 (n 295), 46 0.52 (n 301), 47 0.58 (n 250), 48 0.79 (n 250), 49 1.72 (n 248), 50 1.12 (n 213), 51 1.57 (n 182), 52 3.01 (n 87), 53 3.52 (n 12)
   test (167 agents, 15871 steps): 6.1% | 6.0% (0.3%, p 0.01) | 41.2%, 0 min
     within agents, times the agent's usual: 01 1.10 (n 95), 02 1.38 (n 288), 03 1.37 (n 321), 04 1.36 (n 290), 05 1.52 (n 222), 06 1.44 (n 241), 07 1.59 (n 249), 08 1.21 (n 236), 09 1.15 (n 250), 10 1.02 (n 286), 11 1.17 (n 249), 12 1.40 (n 324), 13 1.33 (n 267), 14 0.88 (n 362), 15 1.19 (n 376), 16 0.54 (n 387), 17 0.62 (n 353), 18 0.66 (n 453), 19 0.51 (n 454), 20 0.43 (n 269), 21 0.84 (n 269), 22 1.14 (n 244), 23 0.96 (n 284), 24 0.88 (n 366), 25 1.05 (n 310), 26 1.18 (n 236), 27 1.31 (n 304), 28 1.57 (n 300), 29 1.55 (n 272), 30 1.55 (n 309), 31 1.75 (n 267), 32 1.34 (n 296), 33 1.42 (n 254), 34 1.52 (n 343), 35 1.63 (n 267), 36 1.58 (n 288), 37 1.54 (n 296), 38 1.81 (n 264), 39 1.04 (n 284), 40 1.18 (n 357), 41 1.00 (n 410), 42 0.89 (n 382), 43 0.85 (n 413), 44 0.60 (n 424), 45 0.43 (n 525), 46 0.37 (n 320), 47 0.64 (n 378), 48 0.51 (n 284), 49 0.80 (n 252), 50 1.58 (n 318), 51 1.14 (n 257), 52 0.99 (n 116), 53 2.28 (n 10)
+
+== moodle described
+moodle turnaround, the weekday within each agent; at each step: share of the log value, less like cases' mean, variance the weekday explains, across everyone | within agents (the placebos' mean, p) | the agent's own share
+  develop (69 agents, 6307 steps): 0.4% | 0.3% (0.1%, p 0.02) | 9.0%, 0 min
+    within agents, times the agent's usual: Fri 1.08 (n 1069), Mon 0.99 (n 1223), Sat 0.81 (n 227), Sun 0.53 (n 232), Thu 1.06 (n 1216), Tue 1.03 (n 1289), Wed 1.02 (n 1051)
+  integrate (14 agents, 10308 steps): 2.8% | 2.1% (0.1%, p 0.01) | 2.3%, 0 min
+    within agents, times the agent's usual: Fri 1.59 (n 1149), Mon 0.88 (n 4635), Sat 1.48 (n 339), Sun 1.10 (n 935), Thu 1.17 (n 1100), Tue 0.80 (n 1184), Wed 0.94 (n 966)
+  peer-review (77 agents, 11835 steps): 0.8% | 1.0% (0.1%, p 0.01) | 7.5%, 0 min
+    within agents, times the agent's usual: Fri 1.17 (n 2245), Mon 0.84 (n 2033), Sat 2.74 (n 371), Sun 1.80 (n 311), Thu 0.96 (n 2352), Tue 0.92 (n 2325), Wed 0.89 (n 2198)
+  test (46 agents, 10094 steps): 10.9% | 8.8% (0.1%, p 0.01) | 27.9%, 0 min
+    within agents, times the agent's usual: Fri 0.43 (n 425), Mon 1.81 (n 2953), Sat 1.11 (n 30), Sun 2.20 (n 62), Thu 0.42 (n 936), Tue 1.20 (n 3586), Wed 0.54 (n 2102)
+
+== lade described
+lade minutes, the hour within each agent; at each step: share of the log value, less like cases' mean, variance the hour explains, across everyone | within agents (the placebos' mean, p) | the agent's own share
+  pickup (56 agents, 31022 steps): 12.2% | 12.5% (0.0%, p 0.01) | 3.3%, 0 min
+    within agents, times the agent's usual: 06 2.33 (n 2), 07 1.28 (n 7553), 08 1.29 (n 8223), 09 1.57 (n 3807), 10 0.66 (n 2092), 11 0.75 (n 1477), 12 0.73 (n 1660), 13 0.82 (n 1529), 14 0.48 (n 1700), 15 0.54 (n 1472), 16 0.39 (n 1495), 17 0.75 (n 9), 18 1.87 (n 1), 20 2.98 (n 2)
+
+== bpic2012 described
+bpic2012 turnaround, the hour within each agent; at each step: share of the log value, less like cases' mean, variance the hour explains, across everyone | within agents (the placebos' mean, p) | the agent's own share
+  complete (39 agents, 6173 steps): 6.3% | 5.8% (0.4%, p 0.01) | 7.1%, 0 min
+    within agents, times the agent's usual: 00 4.05 (n 38), 01 4.40 (n 31), 02 7.54 (n 14), 03 3.91 (n 6), 04 3.70 (n 7), 05 4.69 (n 3), 06 1.00 (n 10), 07 2.31 (n 30), 08 1.34 (n 70), 09 1.30 (n 683), 10 0.78 (n 521), 11 0.66 (n 451), 12 0.75 (n 493), 13 0.65 (n 423), 14 0.63 (n 510), 15 0.69 (n 433), 16 0.81 (n 449), 17 0.92 (n 308), 18 0.85 (n 355), 19 0.90 (n 396), 20 1.32 (n 434), 21 4.69 (n 253), 22 4.45 (n 198), 23 3.84 (n 57)
+  incomplete (32 agents, 1426 steps): 0.8% | 0.7% (0.9%, p 0.62) | 12.9%, 0 min
+    within agents, times the agent's usual: 07 1.26 (n 10), 08 0.82 (n 70), 09 0.84 (n 173), 10 0.73 (n 174), 11 1.12 (n 184), 12 1.02 (n 154), 13 1.03 (n 119), 14 1.17 (n 169), 15 1.02 (n 159), 16 1.18 (n 137), 17 1.83 (n 14), 18 1.31 (n 26), 19 0.66 (n 18), 20 1.55 (n 19)
+  leads (35 agents, 4078 steps): 32.1% | 28.6% (0.5%, p 0.01) | 14.4%, 0 min
+    within agents, times the agent's usual: 00 6.37 (n 104), 01 5.83 (n 29), 02 5.39 (n 17), 03 4.95 (n 11), 04 2.86 (n 7), 05 9.60 (n 2), 06 2.17 (n 16), 07 1.85 (n 35), 08 1.10 (n 53), 09 0.34 (n 173), 10 0.43 (n 231), 11 0.53 (n 300), 12 0.46 (n 235), 13 0.56 (n 282), 14 0.49 (n 309), 15 0.45 (n 284), 16 0.49 (n 321), 17 1.44 (n 252), 18 0.97 (n 248), 19 0.93 (n 263), 20 0.99 (n 297), 21 7.58 (n 229), 22 6.97 (n 184), 23 6.85 (n 196)
+  offers (42 agents, 4180 steps): 3.1% | 0.4% (0.3%, p 0.23) | 59.0%, 0 min
+    within agents, times the agent's usual: 08 1.04 (n 1), 09 0.94 (n 198), 10 0.95 (n 375), 11 1.00 (n 412), 12 0.94 (n 403), 13 0.99 (n 271), 14 0.98 (n 367), 15 1.07 (n 379), 16 1.07 (n 391), 17 0.98 (n 222), 18 1.05 (n 340), 19 0.99 (n 376), 20 1.00 (n 409), 21 1.17 (n 36)
+  validate (13 agents, 3122 steps): 4.0% | 4.0% (0.4%, p 0.01) | 1.1%, 0 min
+    within agents, times the agent's usual: 07 0.29 (n 3), 08 0.63 (n 24), 09 0.84 (n 452), 10 1.07 (n 997), 11 1.24 (n 902), 12 0.93 (n 284), 13 0.88 (n 178), 14 0.74 (n 81), 15 0.22 (n 35), 16 0.84 (n 107), 17 0.87 (n 49), 18 0.21 (n 7), 19 0.01 (n 2), 20 1.41 (n 1)
+
+== hot described
+hot work, the hour within each agent; at each step: share of the log value, less like cases' mean, variance the hour explains, across everyone | within agents (the placebos' mean, p) | the agent's own share
+  map (51 agents, 1148 steps): 10.0% | 5.2% (1.3%, p 0.01) | 36.8%, 0 min
+    within agents, times the agent's usual: 00 0.20 (n 9), 01 1.23 (n 45), 02 1.20 (n 72), 03 0.72 (n 49), 04 1.10 (n 23), 05 0.97 (n 31), 06 0.74 (n 25), 07 1.56 (n 51), 08 1.23 (n 28), 09 0.79 (n 75), 10 0.80 (n 80), 11 0.71 (n 79), 12 1.08 (n 27), 13 2.02 (n 57), 14 0.83 (n 65), 15 0.88 (n 28), 16 1.72 (n 56), 17 1.05 (n 84), 18 0.63 (n 57), 19 1.04 (n 30), 20 0.91 (n 74), 21 1.15 (n 77), 22 1.44 (n 25), 23 1.01 (n 1)
+  validate (28 agents, 2346 steps): 1.9% | 1.5% (1.0%, p 0.07) | 36.0%, 0 min
+    within agents, times the agent's usual: 00 1.29 (n 46), 01 0.89 (n 72), 02 1.34 (n 73), 03 1.07 (n 44), 04 1.17 (n 48), 05 0.71 (n 45), 06 1.19 (n 41), 07 0.95 (n 78), 08 0.83 (n 61), 09 0.90 (n 139), 10 1.09 (n 159), 11 0.78 (n 154), 12 0.90 (n 95), 13 0.92 (n 74), 14 1.01 (n 97), 15 0.95 (n 152), 16 0.96 (n 124), 17 1.11 (n 218), 18 1.20 (n 159), 19 1.03 (n 92), 20 1.10 (n 133), 21 0.95 (n 102), 22 1.01 (n 110), 23 0.77 (n 30)
+
+== mimic-iv described
+mimic-iv duration, the hour within each agent; at each step: share of the log value, less like cases' mean, variance the hour explains, across everyone | within agents (the placebos' mean, p) | the agent's own share
+  discharge (595 agents, 13971 steps): 7.2% | 5.6% (0.2%, p 0.01) | 7.3%, 0 min
+    within agents, times the agent's usual: 00 6.14 (n 1), 02 0.86 (n 1), 04 1.57 (n 1), 05 1.58 (n 2), 06 2.01 (n 4), 07 1.75 (n 27), 08 1.62 (n 128), 09 1.44 (n 361), 10 1.30 (n 791), 11 1.27 (n 1462), 12 1.10 (n 1792), 13 1.01 (n 2337), 14 0.94 (n 2235), 15 0.90 (n 1936), 16 0.85 (n 1603), 17 0.77 (n 863), 18 0.76 (n 322), 19 0.64 (n 73), 20 0.45 (n 14), 21 0.51 (n 10), 22 1.83 (n 2), 23 1.25 (n 6)
+  ed (230 agents, 11155 steps): 1.0% | 1.7% (0.2%, p 0.01) | 10.5%, 0 min
+    within agents, times the agent's usual: 00 0.88 (n 301), 01 0.93 (n 275), 02 0.87 (n 227), 03 0.82 (n 168), 04 0.86 (n 158), 05 0.98 (n 143), 06 0.95 (n 189), 07 1.07 (n 169), 08 1.07 (n 276), 09 1.09 (n 431), 10 1.12 (n 631), 11 1.09 (n 748), 12 1.09 (n 785), 13 1.05 (n 739), 14 1.02 (n 739), 15 1.01 (n 736), 16 0.96 (n 707), 17 0.99 (n 715), 18 0.95 (n 648), 19 0.94 (n 605), 20 0.99 (n 556), 21 0.94 (n 462), 22 0.97 (n 407), 23 0.95 (n 340)
+  icu (329 agents, 9199 steps): 0.6% | 0.7% (0.2%, p 0.01) | 6.1%, 0 min
+    within agents, times the agent's usual: 00 0.96 (n 454), 01 0.94 (n 362), 02 0.92 (n 303), 03 0.93 (n 253), 04 0.83 (n 229), 05 1.01 (n 213), 06 0.95 (n 258), 07 0.95 (n 160), 08 1.18 (n 219), 09 1.30 (n 223), 10 1.09 (n 204), 11 1.15 (n 206), 12 1.11 (n 212), 13 1.19 (n 251), 14 1.03 (n 360), 15 0.98 (n 540), 16 1.03 (n 668), 17 0.93 (n 686), 18 1.02 (n 704), 19 1.03 (n 523), 20 1.03 (n 609), 21 0.99 (n 556), 22 0.91 (n 536), 23 0.96 (n 470)
+  operate (9 agents, 3951 steps): 10.7% | 13.2% (0.5%, p 0.01) | 0.7%, 0 min
+    within agents, times the agent's usual: 00 17.49 (n 9), 01 13.14 (n 5), 02 4.24 (n 5), 03 2.47 (n 2), 04 2.39 (n 3), 05 18.51 (n 3), 06 1.08 (n 97), 07 0.95 (n 603), 08 0.94 (n 661), 09 0.98 (n 821), 10 0.91 (n 652), 11 0.93 (n 373), 12 1.00 (n 202), 13 0.85 (n 151), 14 0.99 (n 125), 15 0.83 (n 63), 16 1.53 (n 49), 17 2.46 (n 31), 18 1.58 (n 29), 19 2.15 (n 19), 20 3.40 (n 21), 21 3.95 (n 11), 22 8.05 (n 9), 23 5.94 (n 7)
+  pre-op (52 agents, 4071 steps): 8.3% | 8.5% (0.6%, p 0.01) | 5.8%, 0 min
+    within agents, times the agent's usual: 00 2.27 (n 660), 01 1.10 (n 85), 02 1.77 (n 60), 03 1.48 (n 37), 04 1.38 (n 51), 05 1.23 (n 31), 06 1.50 (n 26), 07 0.84 (n 507), 08 0.80 (n 55), 09 0.07 (n 25), 10 0.17 (n 81), 11 0.22 (n 110), 12 0.46 (n 126), 13 0.44 (n 138), 14 0.68 (n 202), 15 0.84 (n 204), 16 0.99 (n 307), 17 1.09 (n 296), 18 1.08 (n 301), 19 1.23 (n 270), 20 1.11 (n 206), 21 1.19 (n 135), 22 1.26 (n 93), 23 1.08 (n 65)
+  ventilate (65 agents, 3496 steps): 6.8% | 5.2% (0.7%, p 0.01) | 3.0%, 0 min
+    within agents, times the agent's usual: 00 2.41 (n 5), 01 1.01 (n 1), 02 0.59 (n 1), 03 0.93 (n 1), 04 4.93 (n 2), 06 1.96 (n 1), 07 4.04 (n 3), 08 1.60 (n 23), 09 1.71 (n 75), 10 1.33 (n 113), 11 0.86 (n 369), 12 0.85 (n 705), 13 0.95 (n 559), 14 0.94 (n 468), 15 1.03 (n 351), 16 1.06 (n 299), 17 1.13 (n 237), 18 1.26 (n 176), 19 1.12 (n 62), 20 1.33 (n 23), 21 2.31 (n 15), 22 1.66 (n 5), 23 0.97 (n 2)
+  ward (635 agents, 14785 steps): 0.2% | 0.2% (0.2%, p 0.06) | 9.3%, 0 min
+    within agents, times the agent's usual: 00 1.04 (n 580), 01 0.96 (n 452), 02 0.98 (n 342), 03 0.95 (n 271), 04 0.98 (n 270), 05 0.97 (n 177), 06 0.92 (n 138), 07 1.10 (n 130), 08 0.84 (n 113), 09 0.92 (n 148), 10 0.95 (n 331), 11 0.97 (n 527), 12 1.00 (n 590), 13 1.03 (n 620), 14 1.00 (n 716), 15 1.00 (n 872), 16 0.98 (n 1162), 17 1.02 (n 1479), 18 1.01 (n 1502), 19 1.00 (n 694), 20 1.05 (n 938), 21 1.03 (n 1163), 22 1.02 (n 942), 23 0.96 (n 628)
+  ward-before: 0 agents with 10+ records, too few
 

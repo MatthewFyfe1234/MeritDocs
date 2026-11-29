@@ -1,12 +1,13 @@
 import { SlideLayout } from '@/components/slides/SlideLayout';
 
-// What Annie has tried, by the issue it was aimed at. Results are as she reports them.
-// "Followed by" means came after, not caused. '?' marks what we still need to ask.
+// What Annie has tried, by the issue it was aimed at, from her dated list (28 Nov 2026).
+// Only measured results are shown, never impressions. "Followed by" means came after, not caused.
+// '?' marks what we still need to ask.
 
 interface Tried {
   name: string;
   when?: string;
-  result?: string;
+  measured?: string;
   followed?: string;
 }
 
@@ -14,23 +15,31 @@ const rows: { issue: string; items: Tried[] }[] = [
   {
     issue: 'Movement (treated as Parkinson\'s)',
     items: [
-      { name: 'Sinemet (carbidopa / levodopa)', when: 'USA, ~6 months', result: 'OK, but pain stayed' },
-      { name: 'Faecal transplant', when: 'Before the Lyme diagnosis' },
-      { name: 'Pramipexole', when: 'Bulgaria, ~1 year' },
-      { name: 'Mucuna', when: 'Current, through day and night', result: 'Helps sometimes, unpredictably' },
+      { name: 'Sinemet (carbidopa / levodopa)', when: 'Sep 2014 to ~Jun 2015, USA' },
+      { name: 'Pramipexole', when: 'Aug 2015 to 2016, Bulgaria' },
+      { name: 'Mucuna', when: 'Jun 2016 to now, doses varied' },
+      { name: 'Faecal transplant', when: 'Mar and May 2023, then 2024, 2025' },
+      { name: 'Psilocybin mushrooms', when: '2024' },
+    ],
+  },
+  {
+    issue: 'Mood',
+    items: [
+      { name: 'Seroprame (citalopram)', when: 'Aug 2015 to 2016, for severe depression' },
     ],
   },
   {
     issue: 'Lyme',
     items: [
-      { name: 'Antibiotics', followed: 'Digestive problems' },
+      { name: 'Antibiotics', when: 'Aug 2025 to Apr 2026, on and off', followed: 'Digestive problems' },
+      { name: 'SOT', when: 'Sep 2026' },
     ],
   },
   {
     issue: 'Thyroid',
     items: [
       { name: 'Thyroid hormone, taken by mistake', when: 'Jun to Jul 2026', followed: 'Overactive thyroid (blood tests, Jul)' },
-      { name: 'Thyrozol', when: 'Jul to Oct 2026, tapered', result: 'Levels normal by late Aug (blood tests)' },
+      { name: 'Thyrozol', when: 'Jul to Oct 2026, tapered', measured: 'Levels normal by late Aug' },
     ],
   },
   {
@@ -42,9 +51,8 @@ const rows: { issue: string; items: Tried[] }[] = [
   {
     issue: 'Not yet linked to an issue',
     items: [
-      { name: 'Stem cells' },
-      { name: 'SOT' },
-      { name: 'Many other things' },
+      { name: 'Stem cells', when: 'Nov 2022, Jun 2023, 2024, 2025, Feb 2026, Aug 2026' },
+      { name: 'Acupuncture', when: 'Italy' },
     ],
   },
 ];
@@ -63,7 +71,7 @@ function Field({ label, value, accent }: { label: string; value?: string; accent
 }
 
 function Card({ t }: { t: Tried }) {
-  const gaps = !t.when && !t.result;
+  const gaps = !t.when;
   return (
     <div className="w-[205px] rounded-md px-2.5 py-1.5 flex flex-col gap-0.5"
       style={{
@@ -72,7 +80,7 @@ function Card({ t }: { t: Tried }) {
       }}>
       <span className="text-[11.5px] font-bold leading-tight" style={{ color: 'var(--slide-primary)' }}>{t.name}</span>
       <Field label="When" value={t.when} />
-      <Field label="Reported" value={t.result} />
+      {t.measured && <Field label="Measured" value={t.measured} />}
       {t.followed && <Field label="Followed by" value={t.followed} accent />}
     </div>
   );
@@ -82,7 +90,7 @@ export function TriedSlide() {
   return (
     <SlideLayout
       title="What's Been Tried"
-      subtitle="By the issue each was aimed at. Results as reported. 'Followed by' means came after, not caused. ? = still to ask."
+      subtitle="By the issue each was aimed at. Measured results only. 'Followed by' means came after, not caused."
     >
       <div className="flex-1 min-h-0 flex flex-col">
         {rows.map(r => (
@@ -95,6 +103,9 @@ export function TriedSlide() {
             </div>
           </div>
         ))}
+        <p className="text-[9.5px] mt-2" style={{ color: 'var(--slide-text-muted)' }}>
+          Given in the USA, Bulgaria, Serbia, Greece and Italy. Which treatment was given where is still to confirm, apart from Sinemet and pramipexole.
+        </p>
       </div>
     </SlideLayout>
   );

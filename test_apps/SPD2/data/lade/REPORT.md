@@ -3,6 +3,15 @@
 Source: LaDe (Wu et al., KDD 2024), Cainiao Network's last-mile dataset, pickups in Yantai (LaDe-P), May to October
 2022: 1,146,781 pickups by 2,593 couriers in 30 regions, of which 31,391 kept, one region's.
 
+## Record quality
+
+From trust-*.txt in data/prospectingclaude/.
+
+- Acceptance and pickup times logged by the couriers' app, none typed in.
+- Minutes unbunched (multiples of 5 and 10 at 20% and 10%, as chance gives).
+- The source gives month and day without the year; 2022 is taken from the dataset's paper.
+- Coordinates are perturbed by the source for privacy; not used.
+
 ## Preparation
 
 ### The cut
@@ -15,8 +24,6 @@ Fixed before any forecast was run on the dataset:
   courier's six months kept whole; the city as a whole is too large for the model.
 - Yantai is the city the dataset calls small; its full per-city file was taken, the five-city sample covering only
   March and April. Not chosen by how well it forecasts.
-- Record quality (trust-*.txt in data/prospectingclaude/): acceptance and pickup times logged by the couriers' app,
-  none typed in; minutes unbunched (multiples of 5 and 10 at 20% and 10%, as chance gives).
 
 ### The transformation
 
@@ -42,12 +49,10 @@ is history only.
 ## Limitations
 
 1. One step per package: the process has no structure to forecast through.
-2. The source gives month and day without the year; 2022 is taken from the dataset's paper.
-3. A courier's pickups interleave within a route, so a pickup's minutes include work on others.
-4. Most couriers in the region have few pickups (a median of 4); most pickups are by a few couriers.
-5. Coordinates are perturbed by the source for privacy; not used.
-6. Only pickups made are recorded: the source holds no pickup left undone.
-7. No tools or materials.
+2. A courier's pickups interleave within a route, so a pickup's minutes include work on others.
+3. Most couriers in the region have few pickups (a median of 4); most pickups are by a few couriers.
+4. Only pickups made are recorded: the source holds no pickup left undone.
+5. No tools or materials.
 
 ## Mapping assumptions
 
@@ -77,7 +82,7 @@ tables are in RESULTS.md.
 
 | Item | Status | Note |
 |---|---|---|
-| Calibration | ✓ | 0.18 over at r 0.8. |
+| Calibration | ✓ | 0.19 over at r 0.8 (on the rerun; 0.18 before). |
 | Steps against the whole project | – | One step: the model and the baseline coincide without context. |
 | Transfer to sparse project types | ☐ | Area types as types. |
 | Executor-specific forecasts | ✗ | Couriers with 100+ past pickups: 30% pooled and own. |

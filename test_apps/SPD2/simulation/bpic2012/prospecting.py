@@ -12,10 +12,34 @@ GAP_BANDS = (1, 8, 24, 72)                               # hours elapsed in the 
 
 
 def context():
-    """The saved runs with the work context and the hour, and without, on the applications every run forecast."""
-    from simulation.prospecting import common
-    common("bpic2012", {"none": "evaluation-work-nocontext.json", "work": "evaluation-work.json",
-                        "hour": "evaluation-work-hour.json"})
+    """The hour a work item became ready as context for its work, with the fallback, at the main evaluation's settings
+       (300 a fold), against the saved run without (2026-11-29: the hour run had been from an earlier sample)."""
+    import business
+    from simulation.contexting import explore
+    from simulation.coupled import generic
+    explore("bpic2012", "work", "hours", 300, "evaluation-work-nocontext.json", [],
+            labels={"hour": generic("hour")(business.load_model("bpic2012"), "work")})
+
+
+def hour():
+    """The hour each step became ready as context, with the fallback, against four placebos: the hours shuffled among
+       each step's own records, so a step keeps its mix of hours but they mean nothing, each a different shuffle."""
+    import random
+    import business
+    from simulation.contexting import explore
+    from simulation.coupled import generic
+    real = generic("hour")(business.load_model("bpic2012"), "turnaround")
+    labels, by_step = {"hour": real}, defaultdict(list)
+    for k in real:
+        by_step[k[1]].append(k)
+    for salt in range(4):
+        rng, fake = random.Random(salt), {}
+        for keys in by_step.values():
+            values = [real[k] for k in keys]
+            rng.shuffle(values)
+            fake.update(zip(keys, values))
+        labels[f"hour-placebo{salt}"] = fake
+    explore("bpic2012", "turnaround", "hours", 300, "evaluation-turnaround.json", [], labels=labels)
 
 
 def contexts():

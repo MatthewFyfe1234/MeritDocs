@@ -8,13 +8,18 @@ foreach ($p in $Also) { $running["already running ($p)"] = Get-Process -Id $p } 
 $queue = [System.Collections.Queue]::new($Tasks)
 while ($queue.Count -or $running.Count) {
     foreach ($t in @($running.Keys)) {
-        if ($running[$t].HasExited) { "done $t (exit $($running[$t].ExitCode))"; $running.Remove($t) }
+        if ($running[$t].HasExited) {
+            $p = $running[$t]
+            "done $t (exit $($p.ExitCode), $([math]::Round(((Get-Date) - $p.StartTime).TotalMinutes, 1)) min)"
+            $running.Remove($t)
+        }
     }
     while ($queue.Count -and $running.Count -lt $At) {
         $t = $queue.Dequeue()
         $command = if ($t.StartsWith("simulation.")) { "-m $t" } else { "-m simulation.prospecting $t" }
         $log = "data/mimic-iv/prospectingclaude/" + ($t -replace '[^A-Za-z0-9-]+', '_') + ".err"
         $running[$t] = Start-Process py -ArgumentList $command -NoNewWindow -PassThru -RedirectStandardError $log
+        $null = $running[$t].Handle                      # held, so the exit code is kept once it ends
         "start $t"
     }
     Start-Sleep 10

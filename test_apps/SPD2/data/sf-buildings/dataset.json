@@ -3,6 +3,10 @@
   "description": "Building permits filed in San Francisco in 2017 and 2018 and inspected through to their final inspection, each a project: plan review, then the construction stages its inspections record (start, foundation, frame, close-in, final), done by the contractor named on the permit.",
   "importer": "importers.import_sf_buildings",
   "operators": {"days": "time"},
+  "uses": {"days": ["permit.permit type", "permit.owner builder", "permit.estimated cost", "permit.stories",
+                    "permit.units", "permit", "start", "foundation", "frame", "close"],
+           "failed": ["permit.permit type", "permit.owner builder", "permit.estimated cost", "permit.stories",
+                      "permit.units", "permit", "start", "foundation", "frame", "close"]},
   "contexts": {"review": "month", "foundation": "month", "frame": "month", "close": "month", "final": "month"},
   "preparation": {"years": [2017, 2018], "folds": {"kind": "time", "months": 3}},
   "credit": {

@@ -1,0 +1,21 @@
+  forward: tested from 2018-11-05, trained on what finished before
+
+Coal: 5244 projects, testing 200, other types 26157
+  k   10, scored on the 99 every arm forecast: steps pooled 1.77 (0.55, forecast 200) | steps by type 6.00 (0.68, forecast 99) | whole by type 6.00 (0.68, forecast 99) | whole pooled 2.46 (0.70, forecast 200)
+  k   30, scored on the 116 every arm forecast: steps pooled 0.82 (0.48, forecast 200) | steps by type 0.79 (0.44, forecast 116) | whole by type 0.79 (0.44, forecast 116) | whole pooled 1.55 (0.60, forecast 200)
+  k  100, scored on the 116 every arm forecast: steps pooled 0.91 (0.50, forecast 200) | steps by type 0.82 (0.44, forecast 116) | whole by type 0.82 (0.44, forecast 116) | whole pooled 1.20 (0.60, forecast 200)
+  k  400, scored on the 200 every arm forecast: steps pooled 0.55 (0.49, forecast 200) | steps by type 0.75 (0.41, forecast 200) | whole by type 0.65 (0.45, forecast 200) | whole pooled 0.56 (0.55, forecast 200)
+  forward: tested from 2018-08-13, trained on what finished before
+
+Metal: 1115 projects, testing 200, other types 24625
+  k   10, scored on the 32 every arm forecast: steps pooled 0.82 (0.06, forecast 200) | steps by type 0.47 (0.42, forecast 32) | whole by type 0.50 (0.42, forecast 32) | whole pooled 0.47 (0.09, forecast 200)
+  k   30, scored on the 32 every arm forecast: steps pooled 0.80 (0.06, forecast 200) | steps by type 0.29 (0.22, forecast 32) | whole by type 0.29 (0.22, forecast 32) | whole pooled 0.47 (0.09, forecast 200)
+  k  100, scored on the 200 every arm forecast: steps pooled 0.27 (0.21, forecast 200) | steps by type 0.21 (0.42, forecast 200) | whole by type 0.24 (0.47, forecast 200) | whole pooled 0.26 (0.23, forecast 200)
+  k  400, scored on the 200 every arm forecast: steps pooled 0.25 (0.23, forecast 200) | steps by type 0.22 (0.30, forecast 200) | whole by type 0.23 (0.34, forecast 200) | whole pooled 0.25 (0.26, forecast 200)
+  forward: tested from 2018-10-29, trained on what finished before
+
+Nonmetal: 2853 projects, testing 200, other types 27645
+  k   10, scored on the 38 every arm forecast: steps pooled 0.44 (0.16, forecast 200) | steps by type 0.38 (0.28, forecast 38) | whole by type 0.38 (0.28, forecast 38) | whole pooled 0.44 (0.18, forecast 200)
+  k   30, scored on the 38 every arm forecast: steps pooled 0.44 (0.16, forecast 200) | steps by type 0.40 (0.32, forecast 38) | whole by type 0.67 (0.32, forecast 38) | whole pooled 0.44 (0.18, forecast 200)
+  k  100, scored on the 182 every arm forecast: steps pooled 0.17 (0.13, forecast 200) | steps by type 0.28 (0.65, forecast 182) | whole by type 0.25 (0.67, forecast 182) | whole pooled 0.16 (0.14, forecast 200)
+  k  400, scored on the 200 every arm forecast: steps pooled 0.17 (0.14, forecast 200) | steps by type 0.14 (0.36, forecast 200) | whole by type 0.13 (0.42, forecast 200) | whole pooled 0.16 (0.15, forecast 200)

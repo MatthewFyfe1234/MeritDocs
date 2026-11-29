@@ -1,7 +1,16 @@
 mimic-iv duration: the amount still to come after k steps done, typical error (median |actual -
 forecast| / forecast at r 0.5) and share over the forecast at r 0.8 (nominal 0.20); n checkpoints.
-  after 1 done (n 469): model 45% (0.20) | adjusted 58% (0.27) | baseline 42% (0.21)
-  after 2 done (n 213): model 43% (0.18) | adjusted 50% (0.23) | baseline 36% (0.13)
-  after 3 done (n 93): model 30% (0.06) | adjusted 35% (0.13) | baseline 26% (0.15)
-  after 4 done (n 89): model 25% (0.12) | adjusted 41% (0.19) | baseline 29% (0.09)
-  after 5 done (n 11): model 23% (0.09) | adjusted 13% (0.18) | baseline 26% (0.09)
+  left out: 0 projects whose steps overlapped (23350 kept); the whole-project forecast exhausted (no sample beyond the amount spent, scored as nothing still to come, a miss) at 10 checkpoints
+  after 1 done (n 1494): model 38% (0.19) | adjusted 55% (0.29) | dependent - | baseline 42% (0.19) | remaining -
+  after 2 done (n 1356): model 36% (0.19) | adjusted 49% (0.21) | dependent - | baseline 94% (0.09) | remaining -
+  after 3 done (n 674): model 29% (0.17) | adjusted 44% (0.24) | dependent - | baseline 67% (0.10) | remaining -
+  after 4 done (n 441): model 30% (0.20) | adjusted 47% (0.28) | dependent - | baseline 57% (0.08) | remaining -
+  after 5 done (n 282): model 36% (0.14) | adjusted 50% (0.22) | dependent - | baseline 96% (0.01) | remaining -
+  after 6 done (n 38): model 46% (0.08) | adjusted 42% (0.05) | dependent - | baseline 98% (0.00) | remaining -
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check baseline after 2: rarely exceeded at r 0.8 (0.09); typical error 94% against 42% at the checkpoint before
+      check baseline after 4: rarely exceeded at r 0.8 (0.08)
+      check baseline after 5: rarely exceeded at r 0.8 (0.01)
+      check model after 6: rarely exceeded at r 0.8 (0.08)
+      check adjusted after 6: rarely exceeded at r 0.8 (0.05)
+      check baseline after 6: rarely exceeded at r 0.8 (0.00)

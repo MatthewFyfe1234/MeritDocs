@@ -1,10 +1,13 @@
 bpic2012 turnaround: the amount still to come after k steps done, typical error (median |actual -
 forecast| / forecast at r 0.5) and share over the forecast at r 0.8 (nominal 0.20); n checkpoints.
-  after 1 done (n 296): model 47% (0.33) | adjusted 96% (0.41) | dependent - | baseline 45% (0.31)
+  left out: 0 projects whose steps overlapped (9606 kept); the whole-project forecast exhausted (no sample beyond the amount spent, scored as nothing still to come, a miss) at 6 checkpoints
+  after 1 done (n 296): model 47% (0.33) | adjusted 96% (0.41) | dependent - | baseline 45% (0.31) | remaining -
       paired: the model's median closer in 142, the baseline's in 154, tied 0; sign test p 0.523
-  after 2 done (n 184): model 49% (0.25) | adjusted 86% (0.27) | dependent - | baseline 56% (0.20)
-      paired: the model's median closer in 114, the baseline's in 70, tied 0; sign test p 0.00146
-  after 3 done (n 97): model 74% (0.18) | adjusted 89% (0.26) | dependent - | baseline 80% (0.06)
-      paired: the model's median closer in 69, the baseline's in 28, tied 0; sign test p 3.8e-05
-  after 4 done (n 18): model 104% (0.22) | adjusted 93% (0.11) | dependent - | baseline 88% (0.11)
-      paired: the model's median closer in 13, the baseline's in 5, tied 0; sign test p 0.0963
+  after 2 done (n 186): model 49% (0.25) | adjusted 86% (0.27) | dependent - | baseline 56% (0.20) | remaining -
+      paired: the model's median closer in 115, the baseline's in 71, tied 0; sign test p 0.00155
+  after 3 done (n 99): model 74% (0.17) | adjusted 88% (0.25) | dependent - | baseline 81% (0.08) | remaining -
+      paired: the model's median closer in 70, the baseline's in 29, tied 0; sign test p 4.61e-05
+  after 4 done (n 20): model 104% (0.25) | adjusted 95% (0.20) | dependent - | baseline 92% (0.20) | remaining -
+      paired: the model's median closer in 15, the baseline's in 5, tied 0; sign test p 0.0414
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check baseline after 3: rarely exceeded at r 0.8 (0.08)

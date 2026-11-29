@@ -1,13 +1,15 @@
 
 weekday against the descriptors: Cramer's V over all steps (by step)
+  estimate.story points: 0.07 (develop 0.11, integrate 0.11, peer-review 0.11, test 0.18)
+  component.component: 0.07 (develop 0.15, integrate 0.13, peer-review 0.10, test 0.09)
   issue.priority: 0.03 (develop 0.04, integrate 0.06, peer-review 0.03, test 0.10)
   issue.type: 0.03 (develop 0.04, integrate 0.10, peer-review 0.03, test 0.05)
 
 evaluation-turnaround-cd-none: moodle turnaround, 500 projects tested
-  whole project: model 60%, baseline 62%, scored on 496 (forecast: model 497, baseline 496, both 496)
-  over at r 0.5 (nominal 0.50): model 0.47, baseline 0.47
-  over at r 0.8 (nominal 0.20): model 0.24, baseline 0.23
-  over at r 0.9 (nominal 0.10): model 0.14, baseline 0.14
+  whole project: model 60%, baseline 62%, scored on 497 (forecast: model 497, baseline 498, both 497)
+  over at r 0.5 (nominal 0.50): model 0.47, baseline 0.54
+  over at r 0.8 (nominal 0.20): model 0.24, baseline 0.28
+  over at r 0.9 (nominal 0.10): model 0.14, baseline 0.18
   step develop (n 212): model 93%, plain 95%, over at r 0.5 / 0.8 0.45 / 0.18
   step integrate (n 500): model 67%, plain 65%, over at r 0.5 / 0.8 0.40 / 0.16
   step peer-review (n 393): model 99%, plain 99%, over at r 0.5 / 0.8 0.53 / 0.25
@@ -18,7 +20,7 @@ evaluation-turnaround-cd-none-nodesc: moodle turnaround, 500 projects tested
   over at r 0.5 (nominal 0.50): model 0.48, baseline 0.56
   over at r 0.8 (nominal 0.20): model 0.24, baseline 0.27
   over at r 0.9 (nominal 0.10): model 0.14, baseline 0.18
-  step develop (n 212): model 96%, plain 95%, over at r 0.5 / 0.8 0.45 / 0.19
+  step develop (n 212): model 95%, plain 95%, over at r 0.5 / 0.8 0.45 / 0.19
   step integrate (n 500): model 66%, plain 65%, over at r 0.5 / 0.8 0.38 / 0.16
   step peer-review (n 393): model 99%, plain 99%, over at r 0.5 / 0.8 0.52 / 0.27
   step test (n 500): model 80%, plain 80%, over at r 0.5 / 0.8 0.52 / 0.22
@@ -26,10 +28,10 @@ evaluation-turnaround-cd-none-nodesc: moodle turnaround, 500 projects tested
 cd-weekday: {'Tue': 11325, 'Wed': 8317, 'Thu': 7019, 'Fri': 6016, 'Sun': 2137, 'Mon': 15659, 'Sat': 1146}
 
 evaluation-turnaround-cd-weekday: moodle turnaround, 500 projects tested
-  whole project: model 62%, baseline 62%, scored on 496 (forecast: model 497, baseline 496, both 496)
-  over at r 0.5 (nominal 0.50): model 0.50, baseline 0.47
-  over at r 0.8 (nominal 0.20): model 0.26, baseline 0.23
-  over at r 0.9 (nominal 0.10): model 0.17, baseline 0.14
+  whole project: model 62%, baseline 62%, scored on 497 (forecast: model 497, baseline 498, both 497)
+  over at r 0.5 (nominal 0.50): model 0.50, baseline 0.54
+  over at r 0.8 (nominal 0.20): model 0.26, baseline 0.28
+  over at r 0.9 (nominal 0.10): model 0.17, baseline 0.18
   step develop (n 212): model 93%, plain 95%, over at r 0.5 / 0.8 0.45 / 0.19
   step integrate (n 500): model 58%, plain 65%, over at r 0.5 / 0.8 0.52 / 0.22
   step peer-review (n 393): model 99%, plain 99%, over at r 0.5 / 0.8 0.54 / 0.28
@@ -47,7 +49,7 @@ evaluation-turnaround-cd-weekday-nodesc: moodle turnaround, 500 projects tested
   over at r 0.8 (nominal 0.20): model 0.24, baseline 0.27
   over at r 0.9 (nominal 0.10): model 0.15, baseline 0.18
   step develop (n 212): model 95%, plain 95%, over at r 0.5 / 0.8 0.42 / 0.17
-  step integrate (n 500): model 53%, plain 65%, over at r 0.5 / 0.8 0.51 / 0.19
+  step integrate (n 500): model 52%, plain 65%, over at r 0.5 / 0.8 0.51 / 0.19
   step peer-review (n 393): model 98%, plain 99%, over at r 0.5 / 0.8 0.53 / 0.26
   step test (n 500): model 55%, plain 80%, over at r 0.5 / 0.8 0.53 / 0.23
 

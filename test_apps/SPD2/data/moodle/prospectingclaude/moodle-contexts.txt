@@ -1,5 +1,5 @@
 
-load: {'high': 17748, 'mid': 17764, 'low': 16107}
+load: {'mid': 17764, 'low': 16107, 'high': 17748}
 
 evaluation-turnaround-load: moodle turnaround, 500 projects tested
   whole project: model 61%, baseline 62%, scored on 500 (forecast: model 500, baseline 500, both 500)
@@ -7,7 +7,7 @@ evaluation-turnaround-load: moodle turnaround, 500 projects tested
   over at r 0.8 (nominal 0.20): model 0.21, baseline 0.27
   over at r 0.9 (nominal 0.10): model 0.14, baseline 0.18
   step develop (n 212): model 96%, plain 95%, over at r 0.5 / 0.8 0.45 / 0.18
-  step integrate (n 500): model 67%, plain 65%, over at r 0.5 / 0.8 0.45 / 0.17
+  step integrate (n 500): model 66%, plain 65%, over at r 0.5 / 0.8 0.45 / 0.17
   step peer-review (n 393): model 98%, plain 99%, over at r 0.5 / 0.8 0.49 / 0.21
   step test (n 500): model 78%, plain 80%, over at r 0.5 / 0.8 0.51 / 0.19
 
@@ -23,19 +23,19 @@ evaluation-turnaround-agentday: moodle turnaround, 500 projects tested
   step peer-review (n 393): model 99%, plain 99%, over at r 0.5 / 0.8 0.53 / 0.25
   step test (n 500): model 80%, plain 80%, over at r 0.5 / 0.8 0.50 / 0.22
 
-elapsed: {'mid': 18989, 'high': 14962, 'low': 17668}
+elapsed: {'low': 17668, 'high': 14962, 'mid': 18989}
 
 evaluation-turnaround-elapsed: moodle turnaround, 500 projects tested
   whole project: model 61%, baseline 62%, scored on 500 (forecast: model 500, baseline 500, both 500)
   over at r 0.5 (nominal 0.50): model 0.48, baseline 0.56
   over at r 0.8 (nominal 0.20): model 0.23, baseline 0.27
   over at r 0.9 (nominal 0.10): model 0.14, baseline 0.18
-  step develop (n 212): model 96%, plain 95%, over at r 0.5 / 0.8 0.45 / 0.19
+  step develop (n 212): model 95%, plain 95%, over at r 0.5 / 0.8 0.45 / 0.19
   step integrate (n 500): model 66%, plain 65%, over at r 0.5 / 0.8 0.40 / 0.15
   step peer-review (n 393): model 99%, plain 99%, over at r 0.5 / 0.8 0.52 / 0.26
   step test (n 500): model 81%, plain 80%, over at r 0.5 / 0.8 0.52 / 0.22
 
-release: {'early': 26033, 'middle': 15260, 'freeze': 10326}
+release: {'freeze': 10326, 'middle': 15260, 'early': 26033}
 
 evaluation-turnaround-release: moodle turnaround, 500 projects tested
   whole project: model 62%, baseline 62%, scored on 500 (forecast: model 500, baseline 500, both 500)

@@ -18,7 +18,7 @@ import sys
 import business
 from business.analysis import forecasting
 from simulation import evaluation, hooks, placebo, results, transfer
-from simulation.scoring import beyond, typical
+from simulation.scoring import beyond, checked, typical
 
 
 class Tee:
@@ -58,6 +58,10 @@ def evaluate(dataset_id, name, metric, per_fold=None, contexts=True):
         print(f"  step {s} (n {v['n']}): model {pct(v['typical'].get('model'))}, plain "
               f"{pct(v['typical'].get('baseline'))}, over at r 0.5 / 0.8 {two(v['summary'][0.5]['model'])} / "
               f"{two(v['summary'][0.8]['model'])}")
+    checks = [checked(arm, e["typical"].get(arm), e["summary"][0.8][arm]) for arm in ("model", "baseline")]
+    if any(checks):
+        print("  Checks (scores that may be broken rather than poor; look before writing up):")
+        print("\n".join(c for c in checks if c))
     return e
 
 
@@ -79,11 +83,13 @@ def contexted(dataset_id, name, metric, context, n, per_fold=None):
 def transfers(dataset_id, descriptor, metric, targets, ks, spare):
     """transfer.transfer for each target, testing all but spare of its projects."""
     import preparation
+    from simulation.progress import records_by_project
     M = business.load_model(dataset_id)
     node, name = descriptor.split(".", 1)
+    own = records_by_project(M["trace"])                 # each project's delivery reads only its own records
     count = {}                                           # the projects of each type delivered whole, as transfer tests:
     for i in preparation.projects(M, preparation.settings(dataset_id)):   # each once, in the dataset's years
-        if metric not in business.delivered(M, i).value:
+        if metric not in business.delivered({**M, "trace": own.get(i, [])}, i).value:
             continue
         kind = next((x.values.get(name) for x in M["selections"][i].instances.values() if x.node == node), None)
         count[kind] = count.get(kind, 0) + 1
@@ -110,10 +116,15 @@ def common(dataset_id, runs):
     err = lambda ps: pct(typical([(p["actual"], p["model"]["0.5"]) for p in ps]))   # 0 or less a miss
     print(f"\n{dataset_id}, whole project: typical error, each run on what it forecast | on the {len(shared)} "
           f"projects every run forecast, with the share over at r 0.8")
+    checks = []
     for k, v in loaded.items():
         ps = [v[i] for i in shared]
-        print(f"  {k}: {len(v)} of {len(saved[k]['projects'])} forecast, {err(v.values())} | {err(ps)}, "
-              f"{two(sum(beyond(p['actual'], p['model']['0.8']) for p in ps) / len(ps))}")
+        over8 = sum(beyond(p['actual'], p['model']['0.8']) for p in ps) / len(ps)
+        print(f"  {k}: {len(v)} of {len(saved[k]['projects'])} forecast, {err(v.values())} | {err(ps)}, {two(over8)}")
+        checks.append(checked(k, typical([(p["actual"], p["model"]["0.5"]) for p in ps]), over8))
+    if any(checks):
+        print("  Checks (scores that may be broken rather than poor; look before writing up):")
+        print("\n".join(c for c in checks if c))
 
 
 # coarser contexts, fewer values than the hour, weekday or month

@@ -1,10 +1,10 @@
 == dslib-it
-dslib-it duration: 14 projects from descriptors-on-duration.json; forecast by the model 12, the matched baseline 0, the regression 14
-  on the 12 the model and the regression forecast: model 34% (0.17) | regression 45% (0.17); the model's median closer in 6, the regression's in 6, sign test p 1
+dslib-it duration: 14 projects from descriptors-on-duration.json; forecast by the model 13, the matched baseline 0, the regression 14
+  on the 13 the model and the regression forecast: model 28% (0.23) | regression 57% (0.15); the model's median closer in 9, the regression's in 4, sign test p 0.267
 
 == dslib-construction
 dslib-construction duration: 16 projects from descriptors-on-duration.json; forecast by the model 16, the matched baseline 11, the regression 16
-  on the 11 all three forecast: model 6% (0.09) | matched 11% (0.32) | regression 6% (0.09)
+  on the 11 all three forecast: model 6% (0.09) | matched 11% (0.32) | regression 5% (0.09)
   on the 16 the model and the regression forecast: model 9% (0.12) | regression 7% (0.12); the model's median closer in 9, the regression's in 7, sign test p 0.804
 
 == levy
@@ -49,8 +49,8 @@ msha days: 500 projects from descriptors-on-days.json; forecast by the model 500
 
 == wahis
 wahis days: 500 projects from descriptors-on-days.json; forecast by the model 342, the matched baseline 263, the regression 500
-  on the 263 all three forecast: model 56% (0.41) | matched 81% (0.56) | regression 46% (0.30)
-  on the 342 the model and the regression forecast: model 59% (0.42) | regression 50% (0.31); the model's median closer in 174, the regression's in 168, sign test p 0.787
+  on the 263 all three forecast: model 56% (0.41) | matched 81% (0.56) | regression 49% (0.33)
+  on the 342 the model and the regression forecast: model 59% (0.42) | regression 52% (0.34); the model's median closer in 164, the regression's in 178, sign test p 0.482
 
 == lade
 lade minutes: 500 projects from descriptors-on-minutes.json; forecast by the model 416, the matched baseline 416, the regression 416
@@ -59,6 +59,6 @@ lade minutes: 500 projects from descriptors-on-minutes.json; forecast by the mod
 
 == mimic-iv
 mimic-iv duration: 500 projects from descriptors-on-duration.json; forecast by the model 500, the matched baseline 500, the regression 500
-  on the 500 all three forecast: model 36% (0.18) | matched 37% (0.19) | regression 37% (0.20)
-  on the 500 the model and the regression forecast: model 36% (0.18) | regression 37% (0.20); the model's median closer in 237, the regression's in 263, sign test p 0.264
+  on the 500 all three forecast: model 36% (0.18) | matched 37% (0.19) | regression 36% (0.19)
+  on the 500 the model and the regression forecast: model 36% (0.18) | regression 36% (0.19); the model's median closer in 233, the regression's in 267, sign test p 0.14
 

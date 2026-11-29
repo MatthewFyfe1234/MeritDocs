@@ -25,8 +25,9 @@ from business.analysis.forecasting import percentile
 from business.structure.derivation import derive
 from business.structure.specification import read_selection
 from simulation import across
+from simulation.progress import Progress, records_by_project
 from simulation.scoring import beyond, error
-from simulation.evaluation import baseline, whole
+from simulation.evaluation import baseline, case_mix, whole
 
 RUNS = [("scales", "duration"), ("sf-buildings", "days"), ("bpic2012", "turnaround"), ("moodle", "turnaround"),
         ("levy", "hours"), ("dslib-construction", "duration")]
@@ -65,13 +66,15 @@ def run(dataset, metric, say):
     trees = {i: root_of(t) for i, t in business.read(business.dataset_dir(dataset) / "selections.json").items()}
     kinds = {(x.id, d.name): d.kind for x in M["T"].nodes.values() for d in x.descriptors}
     root = M["T"].root
-    cats = [d.name for d in M["T"].nodes[root].descriptors if d.kind == "categorical"]
+    uses = case_mix(M, metric)                           # those the forecast reads (dataset.json)
+    cats = [d.name for d in M["T"].nodes[root].descriptors if d.kind == "categorical"
+            and (uses is None or (root, d.name) in uses)]
     key = {i: tuple(str(t.get("values", {}).get(c)) for c in cats) for i, t in trees.items()}
     paths = {i: course(t) for i, t in trees.items()}
     reduced = {i: read_selection({**copy.deepcopy(t), "children": []}) for i, t in trees.items()}
-    done = {}
+    done, own = {}, records_by_project(M["trace"])     # each project's delivery reads only its own records
     for i in preparation.projects(M, given):
-        d = business.delivered(M, i)
+        d = business.delivered({**M, "trace": own.get(i, [])}, i)
         if i in trees and d.value and metric in d.value and d.recorded \
                 and len(d.recorded) == len(derive(M["selections"][i], M["mu"], M["G"]).steps):
             done[i] = d.value[metric]
@@ -79,7 +82,9 @@ def run(dataset, metric, say):
     tested = [(f, i) for f in folds for i in f.tested if i in done]
     tested = [tested[k * len(tested) // LIMIT] for k in range(LIMIT)] if len(tested) > LIMIT else tested
     rng, rows, varied = random.Random(0), [], 0
+    bar = Progress(f"{dataset} {metric}", len(tested))   # to stderr, the queue's log
     for fold, i in tested:
+        bar.step()
         closed = [p for p in sorted(fold.closed) if p in done]
         peers = [p for p in closed if key[p] == key[i]] or closed
         counts = Counter(paths[p] for p in peers)
@@ -99,8 +104,10 @@ def run(dataset, metric, say):
             f = business.offer(past, sels, i, 0.5).samples.get(metric)
             if f:
                 mix += [rng.choice(f) for _ in range(round(SAMPLES * k / total))]
-        b0 = baseline(whole(reduced[i]), [(whole(reduced[p]), done[p]) for p in closed], kinds)
-        b1 = baseline(whole(M["selections"][i]), [(whole(M["selections"][p]), done[p]) for p in closed], kinds)
+        read = M["uses"].get(metric)                     # the baseline reads what the model reads
+        b0 = baseline(whole(reduced[i], read), [(whole(reduced[p], read), done[p]) for p in closed], kinds)
+        b1 = baseline(whole(M["selections"][i], read), [(whole(M["selections"][p], read), done[p]) for p in closed],
+                      kinds)
         m1 = business.offer(past, M["selections"], i, 0.5).samples.get(metric)
         rows.append((done[i], {"model": mix or None, "baseline": b0, "model, course known": m1,
                                "baseline, course known": b1}))

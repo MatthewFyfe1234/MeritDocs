@@ -1,0 +1,224 @@
+== pharma hours
+
+evaluation-hours-plain: pharma hours, 500 projects tested
+  whole project: model 5%, baseline 5%, scored on 468 (forecast: model 468, baseline 468, both 468)
+  over at r 0.5 (nominal 0.50): model 0.49, baseline 0.49
+  over at r 0.8 (nominal 0.20): model 0.22, baseline 0.22
+  over at r 0.9 (nominal 0.10): model 0.14, baseline 0.15
+  step production (n 500): model 3%, plain 53%, over at r 0.5 / 0.8 0.45 / 0.23
+  step start-up (n 500): model 19%, plain 20%, over at r 0.5 / 0.8 0.54 / 0.25
+
+api-lot: {'api:2': 30, 'api:4': 4, 'api:3': 6, 'api:5': 6, 'api:18': 4, 'api:8': 58, 'api:6': 2, 'api:7': 2, 'api:9': 6, 'api:11': 2, 'api:10': 22, 'api:12': 6, 'api:119': 6, 'api:13': 10, 'api:156': 28, 'api:126': 6, 'api:130': 12, 'api:124': 4, 'api:14': 12, 'api:125': 6, 'api:138': 18, 'api:1': 4, 'api:19': 8, 'api:27': 10, 'api:36': 4, 'api:139': 12, 'api:20': 22, 'api:16': 4, 'api:15': 8, 'api:25': 2, 'api:26': 2, 'api:98': 4, 'api:110': 36, 'api:21': 6, 'api:22': 10, 'api:35': 6, 'api:28': 6, 'api:30': 4, 'api:132': 20, 'api:163': 42, 'api:38': 6, 'api:37': 4, 'api:39': 2, 'api:40': 6, 'api:41': 6, 'api:42': 2, 'api:43': 4, 'api:44': 8, 'api:29': 4, 'api:34': 6, 'api:136': 16, 'api:31': 4, 'api:141': 20, 'api:32': 4, 'api:50': 6, 'api:17': 6, 'api:51': 6, 'api:170': 48, 'api:33': 26, 'api:85': 8, 'api:49': 2, 'api:86': 10, 'api:134': 20, 'api:46': 2, 'api:53': 4, 'api:54': 2, 'api:52': 2, 'api:140': 6, 'api:162': 18, 'api:165': 12, 'api:112': 16, 'api:117': 18, 'api:47': 6, 'api:48': 8, 'api:45': 30, 'api:57': 38, 'api:55': 4, 'api:56': 4, 'api:58': 28, 'api:72': 6, 'api:59': 6, 'api:60': 2, 'api:61': 4, 'api:62': 4, 'api:66': 4, 'api:63': 4, 'api:73': 8, 'api:74': 4, 'api:65': 6, 'api:75': 4, 'api:76': 4, 'api:68': 8, 'api:67': 10, 'api:69': 4, 'api:23': 8, 'api:24': 2, 'api:87': 6, 'api:143': 20, 'api:88': 4, 'api:145': 4, 'api:154': 4, 'api:71': 4, 'api:78': 12, 'api:158': 20, 'api:79': 12, 'api:89': 2, 'api:80': 8, 'api:64': 22, 'api:77': 2, 'api:81': 8, 'api:82': 10, 'api:83': 8, 'api:84': 6, 'api:90': 10, 'api:91': 10, 'api:103': 6, 'api:70': 2, 'api:104': 10, 'api:105': 6, 'api:92': 2, 'api:108': 2, 'api:109': 10, 'api:106': 4, 'api:107': 2, 'api:160': 12, 'api:111': 12, 'api:93': 10, 'api:102': 4, 'api:113': 10, 'api:114': 10, 'api:115': 10, 'api:116': 2, 'api:121': 4, 'api:122': 2, 'api:123': 4, 'api:128': 6, 'api:129': 10, 'api:176': 10, 'api:178': 8, 'api:172': 8, 'api:147': 6, 'api:173': 6, 'api:148': 8, 'api:149': 4, 'api:177': 10, 'api:179': 8, 'api:180': 2, 'api:186': 8, 'api:150': 4, 'api:151': 8, 'api:152': 10, 'api:168': 4, 'api:153': 10, 'api:187': 2, 'api:188': 6, 'api:166': 10, 'api:189': 6, 'api:190': 10, 'api:191': 10, 'api:192': 8, 'api:193': 10, 'api:169': 12, 'api:167': 8, 'api:194': 10, 'api:195': 8, 'api:197': 4, 'api:198': 4, 'api:181': 4, 'api:199': 8, 'api:200': 10, 'api:182': 10, 'api:183': 6, 'api:201': 6, 'api:202': 12, 'api:203': 10, 'api:204': 8, 'api:221': 4, 'api:206': 10, 'api:207': 10, 'api:205': 4, 'api:184': 8, 'api:208': 8, 'api:185': 2, 'api:222': 6, 'api:220': 8, 'api:223': 2, 'api:225': 6, 'api:244': 10, 'api:226': 4, 'api:214': 10, 'api:213': 4, 'api:227': 2, 'api:215': 4, 'api:216': 10, 'api:234': 10, 'api:235': 10, 'api:228': 2, 'api:233': 8, 'api:236': 4, 'api:252': 8, 'api:237': 4, 'api:238': 12, 'api:239': 6, 'api:217': 8, 'api:218': 2, 'api:243': 10, 'api:240': 2, 'api:241': 2, 'api:242': 10, 'api:219': 4, 'api:229': 10, 'api:245': 2, 'api:230': 2, 'api:247': 12, 'api:249': 8, 'api:250': 10, 'api:251': 4, 'api:231': 4, 'api:246': 2, 'api:232': 6, 'api:248': 2, 'api:253': 8, 'api:254': 10}
+
+evaluation-hours-api-lot: pharma hours, 500 projects tested
+  whole project: model 5%, baseline 5%, scored on 468 (forecast: model 468, baseline 468, both 468)
+  over at r 0.5 (nominal 0.50): model 0.49, baseline 0.49
+  over at r 0.8 (nominal 0.20): model 0.22, baseline 0.22
+  over at r 0.9 (nominal 0.10): model 0.14, baseline 0.15
+  step production (n 500): model 3%, plain 53%, over at r 0.5 / 0.8 0.45 / 0.23
+  step start-up (n 500): model 19%, plain 20%, over at r 0.5 / 0.8 0.54 / 0.25
+
+api-lot-placebo: {'api:240': 2, 'api:251': 4, 'api:170': 48, 'api:134': 20, 'api:84': 6, 'api:234': 10, 'api:201': 6, 'api:150': 4, 'api:19': 8, 'api:8': 58, 'api:177': 10, 'api:58': 28, 'api:190': 10, 'api:169': 12, 'api:223': 2, 'api:219': 4, 'api:193': 10, 'api:163': 42, 'api:192': 8, 'api:221': 4, 'api:73': 8, 'api:32': 4, 'api:207': 10, 'api:183': 6, 'api:153': 10, 'api:110': 36, 'api:63': 4, 'api:98': 4, 'api:78': 12, 'api:45': 30, 'api:179': 8, 'api:162': 18, 'api:104': 10, 'api:79': 12, 'api:48': 8, 'api:184': 8, 'api:253': 8, 'api:12': 6, 'api:10': 22, 'api:182': 10, 'api:233': 8, 'api:43': 4, 'api:191': 10, 'api:115': 10, 'api:254': 10, 'api:33': 26, 'api:204': 8, 'api:117': 18, 'api:54': 2, 'api:113': 10, 'api:82': 10, 'api:132': 20, 'api:238': 12, 'api:51': 6, 'api:156': 28, 'api:195': 8, 'api:2': 30, 'api:91': 10, 'api:109': 10, 'api:232': 6, 'api:152': 10, 'api:121': 4, 'api:81': 8, 'api:235': 10, 'api:130': 12, 'api:22': 10, 'api:57': 38, 'api:71': 4, 'api:23': 8, 'api:112': 16, 'api:83': 8, 'api:151': 8, 'api:35': 6, 'api:66': 4, 'api:69': 4, 'api:160': 12, 'api:6': 2, 'api:213': 4, 'api:111': 12, 'api:185': 2, 'api:80': 8, 'api:68': 8, 'api:13': 10, 'api:203': 10, 'api:173': 6, 'api:158': 20, 'api:176': 10, 'api:114': 10, 'api:242': 10, 'api:56': 4, 'api:102': 4, 'api:136': 16, 'api:27': 10, 'api:85': 8, 'api:60': 2, 'api:180': 2, 'api:87': 6, 'api:172': 8, 'api:220': 8, 'api:199': 8, 'api:241': 2, 'api:194': 10, 'api:188': 6, 'api:143': 20, 'api:189': 6, 'api:16': 4, 'api:106': 4, 'api:93': 10, 'api:105': 6, 'api:139': 12, 'api:200': 10, 'api:30': 4, 'api:250': 10, 'api:15': 8, 'api:9': 6, 'api:197': 4, 'api:125': 6, 'api:168': 4, 'api:5': 6, 'api:129': 10, 'api:244': 10, 'api:178': 8, 'api:116': 2, 'api:20': 22, 'api:29': 4, 'api:44': 8, 'api:108': 2, 'api:53': 4, 'api:24': 2, 'api:248': 2, 'api:41': 6, 'api:64': 22, 'api:149': 4, 'api:216': 10, 'api:67': 10, 'api:141': 20, 'api:39': 2, 'api:86': 10, 'api:88': 4, 'api:28': 6, 'api:252': 8, 'api:229': 10, 'api:90': 10, 'api:36': 4, 'api:186': 8, 'api:37': 4, 'api:75': 4, 'api:148': 8, 'api:138': 18, 'api:140': 6, 'api:165': 12, 'api:249': 8, 'api:202': 12, 'api:246': 2, 'api:40': 6, 'api:243': 10, 'api:247': 12, 'api:126': 6, 'api:74': 4, 'api:205': 4, 'api:17': 6, 'api:92': 2, 'api:55': 4, 'api:47': 6, 'api:198': 4, 'api:208': 8, 'api:217': 8, 'api:25': 2, 'api:4': 4, 'api:128': 6, 'api:34': 6, 'api:124': 4, 'api:206': 10, 'api:218': 2, 'api:18': 4, 'api:214': 10, 'api:222': 6, 'api:166': 10, 'api:145': 4, 'api:61': 4, 'api:62': 4, 'api:14': 12, 'api:31': 4, 'api:3': 6, 'api:26': 2, 'api:154': 4, 'api:147': 6, 'api:227': 2, 'api:236': 4, 'api:76': 4, 'api:187': 2, 'api:122': 2, 'api:225': 6, 'api:228': 2, 'api:72': 6, 'api:181': 4, 'api:89': 2, 'api:59': 6, 'api:21': 6, 'api:237': 4, 'api:50': 6, 'api:239': 6, 'api:103': 6, 'api:7': 2, 'api:38': 6, 'api:65': 6, 'api:226': 4, 'api:119': 6, 'api:1': 4, 'api:123': 4, 'api:11': 2, 'api:215': 4, 'api:167': 8, 'api:245': 2, 'api:49': 2, 'api:42': 2, 'api:46': 2, 'api:70': 2, 'api:52': 2, 'api:230': 2, 'api:107': 2, 'api:231': 4, 'api:77': 2}
+
+evaluation-hours-api-lot-placebo: pharma hours, 500 projects tested
+  whole project: model 5%, baseline 5%, scored on 468 (forecast: model 468, baseline 468, both 468)
+  over at r 0.5 (nominal 0.50): model 0.49, baseline 0.49
+  over at r 0.8 (nominal 0.20): model 0.21, baseline 0.22
+  over at r 0.9 (nominal 0.10): model 0.14, baseline 0.15
+  step production (n 500): model 3%, plain 53%, over at r 0.5 / 0.8 0.45 / 0.23
+  step start-up (n 500): model 19%, plain 20%, over at r 0.5 / 0.8 0.54 / 0.25
+
+lactose-lot: {'lactose:2': 54, 'lactose:3': 98, 'lactose:4': 46, 'lactose:5': 130, 'lactose:1': 30, 'lactose:6': 128, 'lactose:7': 206, 'lactose:8': 144, 'lactose:9': 80, 'lactose:10': 138, 'lactose:12': 30, 'lactose:13': 52, 'lactose:11': 50, 'lactose:14': 116, 'lactose:15': 46, 'lactose:16': 46, 'lactose:18': 124, 'lactose:17': 74, 'lactose:19': 122, 'lactose:21': 36, 'lactose:22': 64, 'lactose:20': 58}
+
+evaluation-hours-lactose-lot: pharma hours, 500 projects tested
+  whole project: model 5%, baseline 5%, scored on 468 (forecast: model 468, baseline 468, both 468)
+  over at r 0.5 (nominal 0.50): model 0.49, baseline 0.49
+  over at r 0.8 (nominal 0.20): model 0.23, baseline 0.22
+  over at r 0.9 (nominal 0.10): model 0.17, baseline 0.15
+  step production (n 500): model 4%, plain 53%, over at r 0.5 / 0.8 0.46 / 0.25
+  step start-up (n 500): model 19%, plain 20%, over at r 0.5 / 0.8 0.53 / 0.25
+
+lactose-lot-placebo: {'lactose:20': 58, 'lactose:22': 64, 'lactose:14': 116, 'lactose:12': 30, 'lactose:9': 80, 'lactose:19': 122, 'lactose:18': 124, 'lactose:16': 46, 'lactose:4': 46, 'lactose:3': 98, 'lactose:15': 46, 'lactose:7': 206, 'lactose:17': 74, 'lactose:21': 36, 'lactose:6': 128, 'lactose:8': 144, 'lactose:5': 130, 'lactose:10': 138, 'lactose:1': 30, 'lactose:11': 50, 'lactose:13': 52, 'lactose:2': 54}
+
+evaluation-hours-lactose-lot-placebo: pharma hours, 500 projects tested
+  whole project: model 6%, baseline 5%, scored on 468 (forecast: model 468, baseline 468, both 468)
+  over at r 0.5 (nominal 0.50): model 0.48, baseline 0.49
+  over at r 0.8 (nominal 0.20): model 0.27, baseline 0.22
+  over at r 0.9 (nominal 0.10): model 0.20, baseline 0.15
+  step production (n 500): model 5%, plain 53%, over at r 0.5 / 0.8 0.47 / 0.26
+  step start-up (n 500): model 20%, plain 20%, over at r 0.5 / 0.8 0.54 / 0.29
+
+smcc-lot: {'smcc:1': 36, 'smcc:2': 116, 'smcc:3': 152, 'smcc:4': 132, 'smcc:5': 158, 'smcc:6': 222, 'smcc:7': 14, 'smcc:8': 118, 'smcc:9': 140, 'smcc:10': 42, 'smcc:11': 36, 'smcc:12': 96, 'smcc:13': 88, 'smcc:14': 136, 'smcc:15': 84, 'smcc:16': 88, 'smcc:18': 110, 'smcc:17': 104}
+
+evaluation-hours-smcc-lot: pharma hours, 500 projects tested
+  whole project: model 4%, baseline 5%, scored on 468 (forecast: model 468, baseline 468, both 468)
+  over at r 0.5 (nominal 0.50): model 0.48, baseline 0.49
+  over at r 0.8 (nominal 0.20): model 0.23, baseline 0.22
+  over at r 0.9 (nominal 0.10): model 0.16, baseline 0.15
+  step production (n 500): model 3%, plain 53%, over at r 0.5 / 0.8 0.45 / 0.23
+  step start-up (n 500): model 19%, plain 20%, over at r 0.5 / 0.8 0.54 / 0.26
+
+smcc-lot-placebo: {'smcc:17': 104, 'smcc:18': 110, 'smcc:12': 96, 'smcc:10': 42, 'smcc:8': 118, 'smcc:15': 84, 'smcc:14': 136, 'smcc:3': 152, 'smcc:2': 116, 'smcc:13': 88, 'smcc:6': 222, 'smcc:16': 88, 'smcc:4': 132, 'smcc:5': 158, 'smcc:9': 140, 'smcc:1': 36, 'smcc:11': 36, 'smcc:7': 14}
+
+evaluation-hours-smcc-lot-placebo: pharma hours, 500 projects tested
+  whole project: model 6%, baseline 5%, scored on 468 (forecast: model 468, baseline 468, both 468)
+  over at r 0.5 (nominal 0.50): model 0.49, baseline 0.49
+  over at r 0.8 (nominal 0.20): model 0.26, baseline 0.22
+  over at r 0.9 (nominal 0.10): model 0.21, baseline 0.15
+  step production (n 500): model 5%, plain 53%, over at r 0.5 / 0.8 0.46 / 0.26
+  step start-up (n 500): model 21%, plain 20%, over at r 0.5 / 0.8 0.52 / 0.31
+
+starch-lot: {'starch:1': 78, 'starch:2': 74, 'starch:4': 70, 'starch:3': 118, 'starch:6': 98, 'starch:5': 124, 'starch:7': 142, 'starch:8': 92, 'starch:9': 142, 'starch:10': 128, 'starch:11': 100, 'starch:12': 178, 'starch:13': 108, 'starch:14': 126, 'starch:15': 140, 'starch:16': 64, 'starch:17': 90}
+
+evaluation-hours-starch-lot: pharma hours, 500 projects tested
+  whole project: model 5%, baseline 5%, scored on 468 (forecast: model 468, baseline 468, both 468)
+  over at r 0.5 (nominal 0.50): model 0.49, baseline 0.49
+  over at r 0.8 (nominal 0.20): model 0.24, baseline 0.22
+  over at r 0.9 (nominal 0.10): model 0.17, baseline 0.15
+  step production (n 500): model 3%, plain 53%, over at r 0.5 / 0.8 0.47 / 0.25
+  step start-up (n 500): model 19%, plain 20%, over at r 0.5 / 0.8 0.52 / 0.25
+
+starch-lot-placebo: {'starch:16': 64, 'starch:17': 90, 'starch:12': 178, 'starch:11': 100, 'starch:9': 142, 'starch:15': 140, 'starch:14': 126, 'starch:13': 108, 'starch:4': 70, 'starch:2': 74, 'starch:7': 142, 'starch:5': 124, 'starch:8': 92, 'starch:3': 118, 'starch:10': 128, 'starch:6': 98, 'starch:1': 78}
+
+evaluation-hours-starch-lot-placebo: pharma hours, 500 projects tested
+  whole project: model 6%, baseline 5%, scored on 468 (forecast: model 468, baseline 468, both 468)
+  over at r 0.5 (nominal 0.50): model 0.49, baseline 0.49
+  over at r 0.8 (nominal 0.20): model 0.28, baseline 0.22
+  over at r 0.9 (nominal 0.10): model 0.24, baseline 0.15
+  step production (n 500): model 5%, plain 53%, over at r 0.5 / 0.8 0.48 / 0.28
+  step start-up (n 500): model 20%, plain 20%, over at r 0.5 / 0.8 0.53 / 0.29
+
+month: {'11': 236, '12': 142, '01': 122, '02': 184, '03': 164, '04': 184, '05': 200, '06': 166, '07': 132, '08': 60, '09': 152, '10': 130}
+
+evaluation-hours-month: pharma hours, 500 projects tested
+  whole project: model 5%, baseline 5%, scored on 468 (forecast: model 468, baseline 468, both 468)
+  over at r 0.5 (nominal 0.50): model 0.48, baseline 0.49
+  over at r 0.8 (nominal 0.20): model 0.23, baseline 0.22
+  over at r 0.9 (nominal 0.10): model 0.16, baseline 0.15
+  step production (n 500): model 4%, plain 53%, over at r 0.5 / 0.8 0.45 / 0.25
+  step start-up (n 500): model 20%, plain 20%, over at r 0.5 / 0.8 0.55 / 0.27
+
+pharma, whole project: typical error, each run on what it forecast | on the 468 projects every run forecast, with the share over at r 0.8
+  none: 468 of 500 forecast, 5% | 5%, 0.22
+  api-lot: 468 of 500 forecast, 5% | 5%, 0.22
+  api-lot-placebo: 468 of 500 forecast, 5% | 5%, 0.21
+  lactose-lot: 468 of 500 forecast, 5% | 5%, 0.23
+  lactose-lot-placebo: 468 of 500 forecast, 6% | 6%, 0.27
+  smcc-lot: 468 of 500 forecast, 4% | 4%, 0.23
+  smcc-lot-placebo: 468 of 500 forecast, 6% | 6%, 0.26
+  starch-lot: 468 of 500 forecast, 5% | 5%, 0.24
+  starch-lot-placebo: 468 of 500 forecast, 6% | 6%, 0.28
+  month: 468 of 500 forecast, 5% | 5%, 0.23
+
+== pharma waste
+
+evaluation-waste-plain: pharma waste, 500 projects tested
+  whole project: model 44%, baseline 47%, scored on 468 (forecast: model 468, baseline 468, both 468)
+  over at r 0.5 (nominal 0.50): model 0.50, baseline 0.50
+  over at r 0.8 (nominal 0.20): model 0.26, baseline 0.25
+  over at r 0.9 (nominal 0.10): model 0.16, baseline 0.15
+  step production (n 500): model 88%, plain 90%, over at r 0.5 / 0.8 0.46 / 0.26
+  step start-up (n 500): model 47%, plain 52%, over at r 0.5 / 0.8 0.50 / 0.26
+
+api-lot: {'api:2': 30, 'api:4': 4, 'api:3': 6, 'api:5': 6, 'api:18': 4, 'api:8': 58, 'api:6': 2, 'api:7': 2, 'api:9': 6, 'api:11': 2, 'api:10': 22, 'api:12': 6, 'api:119': 6, 'api:13': 10, 'api:156': 28, 'api:126': 6, 'api:130': 12, 'api:124': 4, 'api:14': 12, 'api:125': 6, 'api:138': 18, 'api:1': 4, 'api:19': 8, 'api:27': 10, 'api:36': 4, 'api:139': 12, 'api:20': 22, 'api:16': 4, 'api:15': 8, 'api:25': 2, 'api:26': 2, 'api:98': 4, 'api:110': 36, 'api:21': 6, 'api:22': 10, 'api:35': 6, 'api:28': 6, 'api:30': 4, 'api:132': 20, 'api:163': 42, 'api:38': 6, 'api:37': 4, 'api:39': 2, 'api:40': 6, 'api:41': 6, 'api:42': 2, 'api:43': 4, 'api:44': 8, 'api:29': 4, 'api:34': 6, 'api:136': 16, 'api:31': 4, 'api:141': 20, 'api:32': 4, 'api:50': 6, 'api:17': 6, 'api:51': 6, 'api:170': 48, 'api:33': 26, 'api:85': 8, 'api:49': 2, 'api:86': 10, 'api:134': 20, 'api:46': 2, 'api:53': 4, 'api:54': 2, 'api:52': 2, 'api:140': 6, 'api:162': 18, 'api:165': 12, 'api:112': 16, 'api:117': 18, 'api:47': 6, 'api:48': 8, 'api:45': 30, 'api:57': 38, 'api:55': 4, 'api:56': 4, 'api:58': 28, 'api:72': 6, 'api:59': 6, 'api:60': 2, 'api:61': 4, 'api:62': 4, 'api:66': 4, 'api:63': 4, 'api:73': 8, 'api:74': 4, 'api:65': 6, 'api:75': 4, 'api:76': 4, 'api:68': 8, 'api:67': 10, 'api:69': 4, 'api:23': 8, 'api:24': 2, 'api:87': 6, 'api:143': 20, 'api:88': 4, 'api:145': 4, 'api:154': 4, 'api:71': 4, 'api:78': 12, 'api:158': 20, 'api:79': 12, 'api:89': 2, 'api:80': 8, 'api:64': 22, 'api:77': 2, 'api:81': 8, 'api:82': 10, 'api:83': 8, 'api:84': 6, 'api:90': 10, 'api:91': 10, 'api:103': 6, 'api:70': 2, 'api:104': 10, 'api:105': 6, 'api:92': 2, 'api:108': 2, 'api:109': 10, 'api:106': 4, 'api:107': 2, 'api:160': 12, 'api:111': 12, 'api:93': 10, 'api:102': 4, 'api:113': 10, 'api:114': 10, 'api:115': 10, 'api:116': 2, 'api:121': 4, 'api:122': 2, 'api:123': 4, 'api:128': 6, 'api:129': 10, 'api:176': 10, 'api:178': 8, 'api:172': 8, 'api:147': 6, 'api:173': 6, 'api:148': 8, 'api:149': 4, 'api:177': 10, 'api:179': 8, 'api:180': 2, 'api:186': 8, 'api:150': 4, 'api:151': 8, 'api:152': 10, 'api:168': 4, 'api:153': 10, 'api:187': 2, 'api:188': 6, 'api:166': 10, 'api:189': 6, 'api:190': 10, 'api:191': 10, 'api:192': 8, 'api:193': 10, 'api:169': 12, 'api:167': 8, 'api:194': 10, 'api:195': 8, 'api:197': 4, 'api:198': 4, 'api:181': 4, 'api:199': 8, 'api:200': 10, 'api:182': 10, 'api:183': 6, 'api:201': 6, 'api:202': 12, 'api:203': 10, 'api:204': 8, 'api:221': 4, 'api:206': 10, 'api:207': 10, 'api:205': 4, 'api:184': 8, 'api:208': 8, 'api:185': 2, 'api:222': 6, 'api:220': 8, 'api:223': 2, 'api:225': 6, 'api:244': 10, 'api:226': 4, 'api:214': 10, 'api:213': 4, 'api:227': 2, 'api:215': 4, 'api:216': 10, 'api:234': 10, 'api:235': 10, 'api:228': 2, 'api:233': 8, 'api:236': 4, 'api:252': 8, 'api:237': 4, 'api:238': 12, 'api:239': 6, 'api:217': 8, 'api:218': 2, 'api:243': 10, 'api:240': 2, 'api:241': 2, 'api:242': 10, 'api:219': 4, 'api:229': 10, 'api:245': 2, 'api:230': 2, 'api:247': 12, 'api:249': 8, 'api:250': 10, 'api:251': 4, 'api:231': 4, 'api:246': 2, 'api:232': 6, 'api:248': 2, 'api:253': 8, 'api:254': 10}
+
+evaluation-waste-api-lot: pharma waste, 500 projects tested
+  whole project: model 44%, baseline 47%, scored on 468 (forecast: model 468, baseline 468, both 468)
+  over at r 0.5 (nominal 0.50): model 0.50, baseline 0.50
+  over at r 0.8 (nominal 0.20): model 0.26, baseline 0.25
+  over at r 0.9 (nominal 0.10): model 0.16, baseline 0.15
+  step production (n 500): model 88%, plain 90%, over at r 0.5 / 0.8 0.46 / 0.26
+  step start-up (n 500): model 47%, plain 52%, over at r 0.5 / 0.8 0.50 / 0.26
+
+api-lot-placebo: {'api:240': 2, 'api:251': 4, 'api:170': 48, 'api:134': 20, 'api:84': 6, 'api:234': 10, 'api:201': 6, 'api:150': 4, 'api:19': 8, 'api:8': 58, 'api:177': 10, 'api:58': 28, 'api:190': 10, 'api:169': 12, 'api:223': 2, 'api:219': 4, 'api:193': 10, 'api:163': 42, 'api:192': 8, 'api:221': 4, 'api:73': 8, 'api:32': 4, 'api:207': 10, 'api:183': 6, 'api:153': 10, 'api:110': 36, 'api:63': 4, 'api:98': 4, 'api:78': 12, 'api:45': 30, 'api:179': 8, 'api:162': 18, 'api:104': 10, 'api:79': 12, 'api:48': 8, 'api:184': 8, 'api:253': 8, 'api:12': 6, 'api:10': 22, 'api:182': 10, 'api:233': 8, 'api:43': 4, 'api:191': 10, 'api:115': 10, 'api:254': 10, 'api:33': 26, 'api:204': 8, 'api:117': 18, 'api:54': 2, 'api:113': 10, 'api:82': 10, 'api:132': 20, 'api:238': 12, 'api:51': 6, 'api:156': 28, 'api:195': 8, 'api:2': 30, 'api:91': 10, 'api:109': 10, 'api:232': 6, 'api:152': 10, 'api:121': 4, 'api:81': 8, 'api:235': 10, 'api:130': 12, 'api:22': 10, 'api:57': 38, 'api:71': 4, 'api:23': 8, 'api:112': 16, 'api:83': 8, 'api:151': 8, 'api:35': 6, 'api:66': 4, 'api:69': 4, 'api:160': 12, 'api:6': 2, 'api:213': 4, 'api:111': 12, 'api:185': 2, 'api:80': 8, 'api:68': 8, 'api:13': 10, 'api:203': 10, 'api:173': 6, 'api:158': 20, 'api:176': 10, 'api:114': 10, 'api:242': 10, 'api:56': 4, 'api:102': 4, 'api:136': 16, 'api:27': 10, 'api:85': 8, 'api:60': 2, 'api:180': 2, 'api:87': 6, 'api:172': 8, 'api:220': 8, 'api:199': 8, 'api:241': 2, 'api:194': 10, 'api:188': 6, 'api:143': 20, 'api:189': 6, 'api:16': 4, 'api:106': 4, 'api:93': 10, 'api:105': 6, 'api:139': 12, 'api:200': 10, 'api:30': 4, 'api:250': 10, 'api:15': 8, 'api:9': 6, 'api:197': 4, 'api:125': 6, 'api:168': 4, 'api:5': 6, 'api:129': 10, 'api:244': 10, 'api:178': 8, 'api:116': 2, 'api:20': 22, 'api:29': 4, 'api:44': 8, 'api:108': 2, 'api:53': 4, 'api:24': 2, 'api:248': 2, 'api:41': 6, 'api:64': 22, 'api:149': 4, 'api:216': 10, 'api:67': 10, 'api:141': 20, 'api:39': 2, 'api:86': 10, 'api:88': 4, 'api:28': 6, 'api:252': 8, 'api:229': 10, 'api:90': 10, 'api:36': 4, 'api:186': 8, 'api:37': 4, 'api:75': 4, 'api:148': 8, 'api:138': 18, 'api:140': 6, 'api:165': 12, 'api:249': 8, 'api:202': 12, 'api:246': 2, 'api:40': 6, 'api:243': 10, 'api:247': 12, 'api:126': 6, 'api:74': 4, 'api:205': 4, 'api:17': 6, 'api:92': 2, 'api:55': 4, 'api:47': 6, 'api:198': 4, 'api:208': 8, 'api:217': 8, 'api:25': 2, 'api:4': 4, 'api:128': 6, 'api:34': 6, 'api:124': 4, 'api:206': 10, 'api:218': 2, 'api:18': 4, 'api:214': 10, 'api:222': 6, 'api:166': 10, 'api:145': 4, 'api:61': 4, 'api:62': 4, 'api:14': 12, 'api:31': 4, 'api:3': 6, 'api:26': 2, 'api:154': 4, 'api:147': 6, 'api:227': 2, 'api:236': 4, 'api:76': 4, 'api:187': 2, 'api:122': 2, 'api:225': 6, 'api:228': 2, 'api:72': 6, 'api:181': 4, 'api:89': 2, 'api:59': 6, 'api:21': 6, 'api:237': 4, 'api:50': 6, 'api:239': 6, 'api:103': 6, 'api:7': 2, 'api:38': 6, 'api:65': 6, 'api:226': 4, 'api:119': 6, 'api:1': 4, 'api:123': 4, 'api:11': 2, 'api:215': 4, 'api:167': 8, 'api:245': 2, 'api:49': 2, 'api:42': 2, 'api:46': 2, 'api:70': 2, 'api:52': 2, 'api:230': 2, 'api:107': 2, 'api:231': 4, 'api:77': 2}
+
+evaluation-waste-api-lot-placebo: pharma waste, 500 projects tested
+  whole project: model 43%, baseline 47%, scored on 468 (forecast: model 468, baseline 468, both 468)
+  over at r 0.5 (nominal 0.50): model 0.50, baseline 0.50
+  over at r 0.8 (nominal 0.20): model 0.25, baseline 0.25
+  over at r 0.9 (nominal 0.10): model 0.15, baseline 0.15
+  step production (n 500): model 88%, plain 90%, over at r 0.5 / 0.8 0.46 / 0.26
+  step start-up (n 500): model 47%, plain 52%, over at r 0.5 / 0.8 0.50 / 0.26
+
+lactose-lot: {'lactose:2': 54, 'lactose:3': 98, 'lactose:4': 46, 'lactose:5': 130, 'lactose:1': 30, 'lactose:6': 128, 'lactose:7': 206, 'lactose:8': 144, 'lactose:9': 80, 'lactose:10': 138, 'lactose:12': 30, 'lactose:13': 52, 'lactose:11': 50, 'lactose:14': 116, 'lactose:15': 46, 'lactose:16': 46, 'lactose:18': 124, 'lactose:17': 74, 'lactose:19': 122, 'lactose:21': 36, 'lactose:22': 64, 'lactose:20': 58}
+
+evaluation-waste-lactose-lot: pharma waste, 500 projects tested
+  whole project: model 45%, baseline 47%, scored on 468 (forecast: model 468, baseline 468, both 468)
+  over at r 0.5 (nominal 0.50): model 0.51, baseline 0.50
+  over at r 0.8 (nominal 0.20): model 0.27, baseline 0.25
+  over at r 0.9 (nominal 0.10): model 0.17, baseline 0.15
+  step production (n 500): model 87%, plain 90%, over at r 0.5 / 0.8 0.45 / 0.27
+  step start-up (n 500): model 48%, plain 52%, over at r 0.5 / 0.8 0.50 / 0.28
+
+lactose-lot-placebo: {'lactose:20': 58, 'lactose:22': 64, 'lactose:14': 116, 'lactose:12': 30, 'lactose:9': 80, 'lactose:19': 122, 'lactose:18': 124, 'lactose:16': 46, 'lactose:4': 46, 'lactose:3': 98, 'lactose:15': 46, 'lactose:7': 206, 'lactose:17': 74, 'lactose:21': 36, 'lactose:6': 128, 'lactose:8': 144, 'lactose:5': 130, 'lactose:10': 138, 'lactose:1': 30, 'lactose:11': 50, 'lactose:13': 52, 'lactose:2': 54}
+
+evaluation-waste-lactose-lot-placebo: pharma waste, 500 projects tested
+  whole project: model 48%, baseline 47%, scored on 468 (forecast: model 468, baseline 468, both 468)
+  over at r 0.5 (nominal 0.50): model 0.51, baseline 0.50
+  over at r 0.8 (nominal 0.20): model 0.30, baseline 0.25
+  over at r 0.9 (nominal 0.10): model 0.23, baseline 0.15
+  step production (n 500): model 91%, plain 90%, over at r 0.5 / 0.8 0.46 / 0.29
+  step start-up (n 500): model 48%, plain 52%, over at r 0.5 / 0.8 0.50 / 0.30
+
+smcc-lot: {'smcc:1': 36, 'smcc:2': 116, 'smcc:3': 152, 'smcc:4': 132, 'smcc:5': 158, 'smcc:6': 222, 'smcc:7': 14, 'smcc:8': 118, 'smcc:9': 140, 'smcc:10': 42, 'smcc:11': 36, 'smcc:12': 96, 'smcc:13': 88, 'smcc:14': 136, 'smcc:15': 84, 'smcc:16': 88, 'smcc:18': 110, 'smcc:17': 104}
+
+evaluation-waste-smcc-lot: pharma waste, 500 projects tested
+  whole project: model 44%, baseline 47%, scored on 468 (forecast: model 468, baseline 468, both 468)
+  over at r 0.5 (nominal 0.50): model 0.50, baseline 0.50
+  over at r 0.8 (nominal 0.20): model 0.28, baseline 0.25
+  over at r 0.9 (nominal 0.10): model 0.20, baseline 0.15
+  step production (n 500): model 88%, plain 90%, over at r 0.5 / 0.8 0.46 / 0.28
+  step start-up (n 500): model 48%, plain 52%, over at r 0.5 / 0.8 0.51 / 0.29
+
+smcc-lot-placebo: {'smcc:17': 104, 'smcc:18': 110, 'smcc:12': 96, 'smcc:10': 42, 'smcc:8': 118, 'smcc:15': 84, 'smcc:14': 136, 'smcc:3': 152, 'smcc:2': 116, 'smcc:13': 88, 'smcc:6': 222, 'smcc:16': 88, 'smcc:4': 132, 'smcc:5': 158, 'smcc:9': 140, 'smcc:1': 36, 'smcc:11': 36, 'smcc:7': 14}
+
+evaluation-waste-smcc-lot-placebo: pharma waste, 500 projects tested
+  whole project: model 47%, baseline 47%, scored on 468 (forecast: model 468, baseline 468, both 468)
+  over at r 0.5 (nominal 0.50): model 0.51, baseline 0.50
+  over at r 0.8 (nominal 0.20): model 0.31, baseline 0.25
+  over at r 0.9 (nominal 0.10): model 0.25, baseline 0.15
+  step production (n 500): model 92%, plain 90%, over at r 0.5 / 0.8 0.46 / 0.30
+  step start-up (n 500): model 49%, plain 52%, over at r 0.5 / 0.8 0.51 / 0.34
+
+starch-lot: {'starch:1': 78, 'starch:2': 74, 'starch:4': 70, 'starch:3': 118, 'starch:6': 98, 'starch:5': 124, 'starch:7': 142, 'starch:8': 92, 'starch:9': 142, 'starch:10': 128, 'starch:11': 100, 'starch:12': 178, 'starch:13': 108, 'starch:14': 126, 'starch:15': 140, 'starch:16': 64, 'starch:17': 90}
+
+evaluation-waste-starch-lot: pharma waste, 500 projects tested
+  whole project: model 45%, baseline 47%, scored on 468 (forecast: model 468, baseline 468, both 468)
+  over at r 0.5 (nominal 0.50): model 0.50, baseline 0.50
+  over at r 0.8 (nominal 0.20): model 0.28, baseline 0.25
+  over at r 0.9 (nominal 0.10): model 0.19, baseline 0.15
+  step production (n 500): model 87%, plain 90%, over at r 0.5 / 0.8 0.45 / 0.27
+  step start-up (n 500): model 48%, plain 52%, over at r 0.5 / 0.8 0.49 / 0.28
+
+starch-lot-placebo: {'starch:16': 64, 'starch:17': 90, 'starch:12': 178, 'starch:11': 100, 'starch:9': 142, 'starch:15': 140, 'starch:14': 126, 'starch:13': 108, 'starch:4': 70, 'starch:2': 74, 'starch:7': 142, 'starch:5': 124, 'starch:8': 92, 'starch:3': 118, 'starch:10': 128, 'starch:6': 98, 'starch:1': 78}
+
+evaluation-waste-starch-lot-placebo: pharma waste, 500 projects tested
+  whole project: model 47%, baseline 47%, scored on 468 (forecast: model 468, baseline 468, both 468)
+  over at r 0.5 (nominal 0.50): model 0.50, baseline 0.50
+  over at r 0.8 (nominal 0.20): model 0.31, baseline 0.25
+  over at r 0.9 (nominal 0.10): model 0.24, baseline 0.15
+  step production (n 500): model 90%, plain 90%, over at r 0.5 / 0.8 0.46 / 0.28
+  step start-up (n 500): model 49%, plain 52%, over at r 0.5 / 0.8 0.47 / 0.31
+
+month: {'11': 236, '12': 142, '01': 122, '02': 184, '03': 164, '04': 184, '05': 200, '06': 166, '07': 132, '08': 60, '09': 152, '10': 130}
+
+evaluation-waste-month: pharma waste, 500 projects tested
+  whole project: model 46%, baseline 47%, scored on 468 (forecast: model 468, baseline 468, both 468)
+  over at r 0.5 (nominal 0.50): model 0.51, baseline 0.50
+  over at r 0.8 (nominal 0.20): model 0.27, baseline 0.25
+  over at r 0.9 (nominal 0.10): model 0.18, baseline 0.15
+  step production (n 500): model 87%, plain 90%, over at r 0.5 / 0.8 0.45 / 0.27
+  step start-up (n 500): model 47%, plain 52%, over at r 0.5 / 0.8 0.49 / 0.27
+
+pharma, whole project: typical error, each run on what it forecast | on the 468 projects every run forecast, with the share over at r 0.8
+  none: 468 of 500 forecast, 44% | 44%, 0.26
+  api-lot: 468 of 500 forecast, 44% | 44%, 0.26
+  api-lot-placebo: 468 of 500 forecast, 43% | 43%, 0.25
+  lactose-lot: 468 of 500 forecast, 45% | 45%, 0.27
+  lactose-lot-placebo: 468 of 500 forecast, 48% | 48%, 0.30
+  smcc-lot: 468 of 500 forecast, 44% | 44%, 0.28
+  smcc-lot-placebo: 468 of 500 forecast, 47% | 47%, 0.31
+  starch-lot: 468 of 500 forecast, 45% | 45%, 0.28
+  starch-lot-placebo: 468 of 500 forecast, 47% | 47%, 0.31
+  month: 468 of 500 forecast, 46% | 46%, 0.27
+

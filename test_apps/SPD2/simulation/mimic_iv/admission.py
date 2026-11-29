@@ -28,10 +28,11 @@ import preparation
 from business.analysis.forecasting import percentile
 from business.structure.specification import read_selection
 from simulation.evaluation import baseline, whole
+from simulation.progress import Memo, Progress
 from simulation.scoring import beyond, error
 
 METRIC = "duration"
-UNKNOWN = {"intensive", "wards", "post-op-ventilation"}   # nodes not known at admission
+UNKNOWN = {"intensive", "wards", "ventilation"}          # nodes not known at admission
 UNKNOWN_VALUES = {"billing group"}                         # the DRG, coded at discharge
 RS = (0.5, 0.8, 0.9)
 SAMPLES = 1000
@@ -64,16 +65,12 @@ def strip(tree):
 
 
 def with_course(tree, i, course):
-    """The stripped tree with a course of care's nodes added: intensive and wards under care, post-operative
-       ventilation under the bypass."""
+    """The stripped tree with a course of care's nodes added under care: ventilation, intensive and wards."""
     t = strip(tree)
     def walk(x):
         if x["node"] == "care":
             x["children"] += [{"id": f"{i}-{n}", "node": n, "values": {}, "children": []}
-                              for n in ("intensive", "wards") if n in course]
-        if x["node"] == "bypass" and "post-op-ventilation" in course:
-            x["children"].append({"id": f"{i}-post-op-ventilation", "node": "post-op-ventilation", "values": {},
-                                  "children": []})
+                              for n in ("ventilation", "intensive", "wards") if n in course]
         for c in x.get("children", []):
             walk(c)
         return x
@@ -97,9 +94,18 @@ def main(limit=300):
     tested = [(f, i) for f in folds for i in f.tested if i in done]
     tested = [tested[k * len(tested) // limit] for k in range(limit)] if len(tested) > limit else tested
     rng, rows = random.Random(0), []
+    # read once (2026-11-28): each stay's information as a whole, and the past's working for each set of selections,
+    # the mix's (the plain past, the stay's own course varied, never kept: see forecasting.distribution) and the
+    # full one's; the folds share one past
+    w_reduced, w_full = {}, {}
+    of = lambda cache, sels, p: cache[p] if p in cache else cache.setdefault(p, whole(sels[p]))
+    memo_mix, memo_full = Memo(), Memo()
+    bar = Progress("mimic-iv at admission", len(tested))    # to stderr, the queue's log
     for n, (fold, i) in enumerate(tested):
+        bar.step()
         past = {**M, "trace": fold.past}
-        peers = Counter(course[p] for p in fold.closed if p in done and known_key[p] == known_key[i])
+        # sorted, so courses tied in number are tried in one order every run (a set's order varies between runs)
+        peers = Counter(course[p] for p in sorted(fold.closed) if p in done and known_key[p] == known_key[i])
         total = sum(peers.values())
         if not total:
             continue
@@ -107,14 +113,14 @@ def main(limit=300):
         for c, k in peers.most_common():
             sels = dict(plain)
             sels[i] = read_selection(with_course(trees[i], i, c))
-            f = business.offer(past, sels, i, 0.5).samples.get(METRIC)
+            f = business.offer(past, sels, i, 0.5, memo=memo_mix.of(fold.past)).samples.get(METRIC)
             if f:
                 mix += [rng.choice(f) for _ in range(round(SAMPLES * k / total))]
-        others_reduced = [(whole(reduced[p]), done[p]) for p in sorted(fold.closed) if p in done]   # sorted: see evaluation
-        others_full = [(whole(M["selections"][p]), done[p]) for p in sorted(fold.closed) if p in done]
-        b_reduced = baseline(whole(reduced[i]), others_reduced, kinds)
-        b_full = baseline(whole(M["selections"][i]), others_full, kinds)
-        m_full = business.offer(past, M["selections"], i, 0.5).samples.get(METRIC)
+        others_reduced = [(of(w_reduced, reduced, p), done[p]) for p in sorted(fold.closed) if p in done]   # sorted: see evaluation
+        others_full = [(of(w_full, M["selections"], p), done[p]) for p in sorted(fold.closed) if p in done]
+        b_reduced = baseline(of(w_reduced, reduced, i), others_reduced, kinds)
+        b_full = baseline(of(w_full, M["selections"], i), others_full, kinds)
+        m_full = business.offer(past, M["selections"], i, 0.5, memo=memo_full.of(fold.past)).samples.get(METRIC)
         rows.append((done[i], {"model": mix or None, "baseline": b_reduced, "model, course known": m_full,
                                "baseline, course known": b_full}))
         if n % 25 == 0:

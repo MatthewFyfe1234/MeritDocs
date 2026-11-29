@@ -8,16 +8,24 @@
       "kind": "numerical"
     },
     {
-      "name": "weight",
-      "kind": "numerical"
-    },
-    {
       "name": "admission",
       "kind": "categorical"
     },
     {
       "name": "billing group",
       "kind": "categorical"
+    },
+    {
+      "name": "prior admissions",
+      "kind": "numerical"
+    },
+    {
+      "name": "on dialysis",
+      "kind": "categorical"
+    },
+    {
+      "name": "weight",
+      "kind": "numerical"
     }
   ],
   "children": [
@@ -44,17 +52,7 @@
               ]
             }
           ],
-          "children": [
-            {
-              "id": "post-op-ventilation",
-              "name": "Post-operative ventilation",
-              "steps": [
-                "ventilate"
-              ],
-              "descriptors": [],
-              "children": []
-            }
-          ]
+          "children": []
         }
       ]
     },
@@ -69,7 +67,20 @@
           "name": "Renal failure",
           "steps": [],
           "descriptors": [],
-          "children": []
+          "children": [
+            {
+              "id": "creatinine-at-arrival",
+              "name": "Creatinine at arrival",
+              "steps": [],
+              "descriptors": [
+                {
+                  "name": "creatinine",
+                  "kind": "numerical"
+                }
+              ],
+              "children": []
+            }
+          ]
         }
       ]
     },
@@ -84,19 +95,41 @@
           "name": "Sepsis",
           "steps": [],
           "descriptors": [],
-          "children": []
+          "children": [
+            {
+              "id": "lactate-at-arrival",
+              "name": "Lactate at arrival",
+              "steps": [],
+              "descriptors": [
+                {
+                  "name": "lactate",
+                  "kind": "numerical"
+                }
+              ],
+              "children": []
+            }
+          ]
         }
       ]
     },
     {
       "id": "care",
-      "name": "Care coordination",
+      "name": "Care received",
       "steps": [],
       "descriptors": [],
       "children": [
         {
+          "id": "ventilation",
+          "name": "Ventilation received",
+          "steps": [
+            "ventilate"
+          ],
+          "descriptors": [],
+          "children": []
+        },
+        {
           "id": "emergency",
-          "name": "Emergency department",
+          "name": "Emergency care received",
           "steps": [
             "ed"
           ],
@@ -105,7 +138,7 @@
         },
         {
           "id": "early-ward",
-          "name": "Ward before intensive care",
+          "name": "Ward care before intensive care",
           "steps": [
             "ward-before"
           ],
@@ -114,7 +147,7 @@
         },
         {
           "id": "intensive",
-          "name": "Intensive care",
+          "name": "Intensive care received",
           "steps": [
             "icu"
           ],
@@ -123,7 +156,7 @@
         },
         {
           "id": "wards",
-          "name": "Ward",
+          "name": "Ward care received",
           "steps": [
             "ward"
           ],
@@ -132,7 +165,7 @@
         },
         {
           "id": "discharge-planning",
-          "name": "Discharge planning",
+          "name": "Discharge plan",
           "steps": [
             "discharge"
           ],

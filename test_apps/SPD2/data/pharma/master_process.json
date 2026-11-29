@@ -1,20 +1,20 @@
 {
   "jobs": [
     {
-      "id": "TP",
-      "name": "Tablet press"
+      "id": "PO",
+      "name": "Press operator"
     }
   ],
   "steps": [
     {
       "id": "start-up",
       "name": "Start-up",
-      "job": "TP"
+      "job": "PO"
     },
     {
       "id": "production",
       "name": "Production",
-      "job": "TP"
+      "job": "PO"
     }
   ],
   "arcs": [

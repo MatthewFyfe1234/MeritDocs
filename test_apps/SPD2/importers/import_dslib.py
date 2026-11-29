@@ -56,38 +56,40 @@ JOBS = [
 
 # What the client agrees to buy: (name, dataset activities and milestones it comes from, children).
 # Its steps (the mapping) are the activities among them; a project selects a node where any of them, or
-# any of its children's, appear in its schedule. A node necessitates the same steps in every project, so
-# steps the projects take or leave independently sit on nodes of their own.
+# any of its children's, appear in its schedule. A node necessitates the same steps in every project, and the
+# projects take or leave nearly every step on its own (no two projects hold the same set), so the products of
+# those steps sit on nodes of their own beneath what they belong to (2026-11-28): the solution's components, one
+# instance for each subsystem worked on (and one for the work done for none), each with its technical design, code
+# and tests where its own activities are recorded; the documents; and the information system as a whole, its
+# assembly, fixes, test cases, test plan, regression and acceptance tests. Until 2026-11-28 a subsystem's design,
+# code and tests were three nodes apart, each under a different parent, and an empty handover node stood for two
+# milestones.
 SPECIFICATION = ("Delivered solution", ["project management", "go live"], [
-    ("Validation and support", ["validation and support"]),
-    ("Production deployment", ["deploy to production"]),
-    ("Information system", ["development completed"], [
-        ("Coded component", ["coding"]),
-        ("Tested component", ["test execution"]),
-        ("Application code", ["coding"]),
-        ("Assembly test", ["technical assembly test"]),
-        ("Bug fixes", ["bug fixing"]),
-        ("ICT testing", ["ict test completed"], [
-            ("Test preparation", ["test preparation"]),
-            ("Test coordination", ["test coordination"]),
-            ("Test execution", ["test execution"]),
-        ]),
-        ("Regression test", ["test ict - regression testing"]),
-        ("Acceptance support", ["uat support", "uat completed"]),
-    ]),
+    ("Validated solution", ["validation and support"]),
+    ("Production release", ["deploy to production"]),
     ("Requirements specification", ["requirements", "requirements validated"]),
     ("Functional analysis", ["analysis validated"], [
         ("Business analysis", ["business analysis"]),
         ("Conceptual design", ["analysis - conceptual design"]),
     ]),
     ("Design documents", ["design validated"], [
-        ("Designed component", ["technical design"]),
-        ("Technical design", ["technical design"]),
         ("User interface design", ["user interface design"]),
         ("Integration mapping", ["design - integration (mapping)"]),
         ("ISP design", ["design - isp design"]),
     ]),
-    ("Handover package", ["release handover", "full handover to uat"]),
+    ("Component", ["development completed"], [
+        ("Component design", ["technical design"]),
+        ("Component code", ["coding"]),
+        ("Component tests", ["test execution"]),
+    ]),
+    ("Information system", ["ict test completed"], [
+        ("Assembled build", ["technical assembly test"]),
+        ("Fixes", ["bug fixing"]),
+        ("Test cases", ["test preparation"]),
+        ("Test plan", ["test coordination"]),
+        ("Regression tests", ["test ict - regression testing"]),
+        ("Acceptance tests", ["uat support", "uat completed"]),
+    ]),
 ])
 
 # What each milestone stands for, named as a thing: a product a step passes on through it
@@ -187,18 +189,37 @@ COMPONENTS = [
     (r"(?:testing|test ict - |test|ipad: test) ?(.+?)(?: - exec)?", "test execution", None),
 ]
 ALIASES = {"corp/aia": "aia", "stored procedures a": "stored procedures", "stored procedures b": "stored procedures"}
-# The node a subsystem's activity at each step instances
-COMPONENT_NODES = {"technical design": "Designed component", "coding": "Coded component",
-                   "test execution": "Tested component"}
+# The node a subsystem's activity at each step instances, beneath the subsystem's component
+COMPONENT = "Component"
+COMPONENT_NODES = {"technical design": "Component design", "coding": "Component code",
+                   "test execution": "Component tests"}
+
+# What each step makes, the product its arcs carry where no milestone names it (each step's "<step> output" until
+# 2026-11-28)
+MADE = {"project management": "Project direction", "validation and support": "Validated build",
+        "requirements": "Requirements", "business analysis": "Business analysis",
+        "analysis - conceptual design": "Conceptual design", "technical design": "Technical design",
+        "design - integration (mapping)": "Integration mapping", "user interface design": "User interface design",
+        "design - isp design": "ISP design", "coding": "Code", "technical assembly test": "Assembled build",
+        "bug fixing": "Fixes", "test preparation": "Test cases", "test coordination": "Test plan",
+        "test execution": "Test results", "test ict - regression testing": "Regression results",
+        "uat support": "Acceptance test results", "deploy to production": "Production release"}
 
 # The order of the phases, by job: each phase's work passes to the next. Reasoned: the schedules link
 # activities only in part, timing the rest by fixed dates. Project management, a short kick-off, comes
 # before them all (see derive_process).
 PHASE_ORDER = ["BA", "DS", "DV", "TS", "OP"]
 
+# Project management is level-of-effort work: it runs alongside the project from the request to the handover, its
+# hours (7% to 26% of each project's) spread over the whole, passing no product the work is done from. So it is fed
+# by the request and hands its output out at the end, ahead of no step: as a predecessor its hours would sit at the
+# head of every path. The schedules' links from it (to conceptual and technical design) anchor dates to the kick-off,
+# a level-of-effort activity's links, not a product passed, and are left out (LEVEL).
+LEVEL = {"project management"}
+
 # Within a job, each step passes its product to the next, in JOB_ORDER, a project's skipped step passing it on
-# down the line: one agent works a job's steps in turn.
-WITHIN = [(u, v) for job in JOB_ORDER for u, v in zip(job, job[1:])]
+# down the line: one agent works a job's steps in turn. Not from a level-of-effort step.
+WITHIN = [(u, v) for job in JOB_ORDER for u, v in zip(job, job[1:]) if u not in LEVEL]
 
 # The steps of a job that the previous phase's steps feed: the first, but every design deliverable, each worked from
 # the analysis.
@@ -402,22 +423,25 @@ def derive_process(projects, steps):
        output where it is direct (data). Between phases, each step of one passes its work to the next's
        entry steps in PHASE_ORDER, its first or as ENTRY gives, and into testing by step (TESTING)
        (reasoned), so the link holds whichever steps a project runs, a path passing through skipped steps
-       of the receiving job. The request comes in from outside once, to project management, which passes its
-       output to any other step nothing feeds; a step that ends some project's work, its product reaching none
+       of the receiving job. The request comes in from outside to every step nothing feeds, project management
+       among them, level-of-effort, ahead of no step and handing its output out at the end (LEVEL); a step that
+       ends some project's work, its product reaching none
        of the project's other steps, hands the solution over, out of the process (reasoned). A step's work
        reaching go live through milestones alone is not taken as leaving: the milestones are a checklist, and
        its product goes on to later steps."""
     arcs = []
     for u, v in WITHIN:
-        arcs.append({"product": f"{label(u)} output", "src": slug(u), "tgt": slug(v), "basis": "reasoned"})
+        arcs.append({"product": MADE[u], "src": slug(u), "tgt": slug(v), "basis": "reasoned"})
     backwards = []
     for (u, v), via in sorted(links(projects, steps).items(), key=lambda kv: (kv[0][0], kv[0][1] or "")):
         if v is not None and job_of(u) != job_of(v) and SEQUENCE.index(u) > SEQUENCE.index(v):
             backwards.append((u, v))
         elif v is None:
             continue                     # reaching go live through milestones, a checklist: the product goes on
+        elif u in LEVEL:
+            continue                     # a level-of-effort step's link anchors dates, passes no product (LEVEL)
         elif job_of(u) != job_of(v):
-            arcs.append({"product": PRODUCTS.get(via, f"{label(u)} output"), "src": slug(u), "tgt": slug(v),
+            arcs.append({"product": PRODUCTS.get(via, MADE[u]), "src": slug(u), "tgt": slug(v),
                          "basis": "data"})
     print(f"schedule links left out, backwards in SEQUENCE: {backwards}")
     linked = {(a["src"], a["tgt"]) for a in arcs}
@@ -428,12 +452,12 @@ def derive_process(projects, steps):
         for u in next(job for job in JOB_ORDER if job_of(job[0]) == before):
             for v in ENTRY.get(after, [first[after]]):
                 if (slug(u), slug(v)) not in linked:
-                    arcs.append({"product": f"{label(u)} output", "src": slug(u), "tgt": slug(v), "basis": "reasoned"})
+                    arcs.append({"product": MADE[u], "src": slug(u), "tgt": slug(v), "basis": "reasoned"})
     for u, v in TESTING:
         if (slug(u), slug(v)) not in linked:
-            arcs.append({"product": f"{label(u)} output", "src": slug(u), "tgt": slug(v), "basis": "reasoned"})
+            arcs.append({"product": MADE[u], "src": slug(u), "tgt": slug(v), "basis": "reasoned"})
     for u, v in VALIDATES:
-        arcs.append({"product": f"{label(u)} output", "src": slug(u), "tgt": slug(v), "basis": "reasoned"})
+        arcs.append({"product": MADE[u], "src": slug(u), "tgt": slug(v), "basis": "reasoned"})
     fed = {a["tgt"] for a in arcs}
     reached = {}                                         # the milestone each step's product reaches first
     for acts in projects.values():
@@ -441,13 +465,14 @@ def derive_process(projects, steps):
             if a["milestone"] and a["name"] in PRODUCTS:
                 for u in a["preds"]:
                     reached.setdefault(u, a["name"])
-    entry = JOB_ORDER[0][0]                              # project management, where the request comes in
-    for n in steps:
-        if n == entry:
+    for n in steps:                                      # the request comes in to every step nothing feeds, project
+        if slug(n) not in fed:                           # management among them, which leaves at the end
             arcs.append({"product": INTO, "src": None, "tgt": slug(n), "basis": "reasoned"})
-        elif slug(n) not in fed:
-            arcs.append({"product": f"{label(entry)} output", "src": slug(entry), "tgt": slug(n),
-                         "basis": "reasoned"})
+    if "technical design" in steps and slug("technical design") in fed:   # and to technical design, which a project
+        arcs.append({"product": INTO, "src": None,                      # may run with no recorded analysis before
+                     "tgt": slug("technical design"), "basis": "reasoned"})   # it (2026-11-29; C2015-10)
+    for n in LEVEL & set(steps):
+        arcs.append({"product": MADE[n], "src": slug(n), "tgt": None, "basis": "reasoned"})
     process = {
         "jobs": [{"id": j, "name": name} for j, name, _ in JOBS],
         "steps": [{"id": slug(n), "name": label(n), "job": job_of(n)} for n in [s for job in JOB_ORDER for s in job]],
@@ -462,38 +487,38 @@ def derive_process(projects, steps):
         taken = {slug(a["name"]) for a in acts if a["name"] in steps}
         ends |= {s for s in taken if not any(e.src == s and reaches(e, v, taken, G) for e in G.arcs for v in taken)}
     for n in steps:
-        if slug(n) in ends:
-            arcs.append({"product": PRODUCTS.get(reached.get(n), f"{label(n)} output"), "src": slug(n), "tgt": None,
+        if slug(n) in ends and n not in LEVEL:           # a level-of-effort step leaves already (LEVEL)
+            arcs.append({"product": PRODUCTS.get(reached.get(n), MADE[n]), "src": slug(n), "tgt": None,
                          "basis": "reasoned"})
     return process
 
 
-# What is known before the work starts, from the baseline schedule: each step's planned hours and cost, on a node of
-# its own beneath the root (as in DSLIB construction), the project's totals on the root
+# What is known before the work starts, from the baseline schedule: each step's planned hours and cost, on the node
+# that brings the step (a subsystem's node its subsystem's plan), the project's totals on the root
 PLANNED = [{"name": "planned cost", "kind": "numerical"}, {"name": "planned duration", "kind": "numerical"}]
 
 
 def derive_specification(every, steps):
-    """T and its mapping: each node with the steps among the activities it comes from; beneath the root, a node for
-       each step's planned work (PLANNED)."""
+    """T and its mapping: each node with the steps among the activities it comes from, each step brought by one
+       node; a node bringing a step, and the root, described by the planned work (PLANNED)."""
     def build(name, sources, children=()):
         missing = [s for s in sources if s not in every]
         if missing:
             raise ValueError(f"{name}: not in the dataset: {missing}")
-        return {"id": slug(name), "name": name, "steps": [slug(s) for s in sources if not every[s]],
-                "descriptors": [], "children": [build(*c) for c in children]}
+        brings = [slug(s) for s in sources if not every[s]]
+        return {"id": slug(name), "name": name, "steps": brings, "descriptors": PLANNED if brings else [],
+                "children": [build(*c) for c in children]}
     root = build(*SPECIFICATION)
     root["descriptors"] = PLANNED
-    root["children"] += [{"id": f"{slug(s)}-work", "name": f"{label(s)} work", "steps": [slug(s)],
-                          "descriptors": PLANNED, "children": []} for s in steps]
     return root
 
 
-def planned(acts, steps):
-    """{step: {"planned cost", "planned duration"}}: the baseline schedule's, summed over the step's activities."""
+def planned(acts, steps, component=False):
+    """{step: {"planned cost", "planned duration"}}: the baseline schedule's, summed over the step's activities; with
+       component given (a subsystem, or None for those done for none), only those done for it."""
     out = {}
     for a in acts:
-        if a["name"] in steps and a["name"] not in EXCLUDED:
+        if a["name"] in steps and a["name"] not in EXCLUDED and (component is False or a["component"] == component):
             p = out.setdefault(a["name"], {"planned cost": 0.0, "planned duration": 0.0})
             p["planned cost"] += a["planned cost"]
             p["planned duration"] += a["planned hours"]
@@ -508,26 +533,40 @@ def agent(project, employee):
 
 def derive_selections(projects, steps):
     """Each project's selection: the nodes whose activities or milestones its schedule contains, with
-       their ancestors, the root always, bound to the project's planned totals; beneath the root, each step's
-       planned work (see planned)."""
+       their ancestors, the root always, bound to the project's planned totals; each node bringing a step bound to
+       that step's planned work (see planned), a subsystem's to its subsystem's."""
+    def plan(values):
+        """The planned work of the steps a node brings, summed."""
+        return {k: round(sum(p[k] for p in values), 2) for k in ("planned cost", "planned duration")} if values else {}
+
     def selected(project, acts, node):
-        """The node's instances: one per subsystem done at its step for a component node, else one where
-           any of its activities or milestones, or its children's, appear."""
+        """The node's instances: for a component node one per subsystem done at its step, and one for its step's
+           work done for none; else one where any of its activities or milestones, or its children's, appear."""
         name, sources, children = (node + ((),))[:3]
-        if name in COMPONENT_NODES.values():
-            found = sorted({a["component"] for a in acts if a["component"] and a["name"] in sources})
-            return [instance(project, slug(name), key=f"{slug(name)}-{slug(c)}") for c in found]
+        brings = [s for s in sources if s in steps]
+        if name == COMPONENT:                            # one per subsystem, and one for the work done for none
+            at = {s for s in COMPONENT_NODES}
+            groups = sorted({a["component"] for a in acts if a["name"] in at}, key=lambda c: (c is None, c or ""))
+            out = []
+            for c in groups:
+                key = f"{slug(name)}-{slug(c)}" if c else None
+                parts = [instance(project, slug(COMPONENT_NODES[s]), plan(list(planned(acts, [s], c).values())),
+                                  key=f"{key or slug(name)}-{slug(COMPONENT_NODES[s])}")
+                         for s in COMPONENT_NODES if any(a["name"] == s and a["component"] == c for a in acts)]
+                out.append(instance(project, slug(name), {}, children=parts, key=key))
+            return out
         kids = [k for c in children for k in selected(project, acts, c)]
         if not kids and not set(sources) & {a["name"] for a in acts if not a["component"]}:
             return []
-        return [instance(project, slug(name), children=kids)]
+        return [instance(project, slug(name), plan(list(planned(acts, brings).values())) if brings else {},
+                         children=kids)]
 
     out = {}
     for project, acts in projects.items():
         root = (selected(project, acts, SPECIFICATION) or [instance(project, slug(SPECIFICATION[0]))])[0]
         work = planned(acts, steps)
-        root["values"] = {k: round(sum(p[k] for p in work.values()), 2) for k in ("planned cost", "planned duration")}
-        root["children"] += [instance(project, f"{slug(s)}-work", p) for s, p in sorted(work.items())]
+        root["values"] = {**root["values"], **{k: round(sum(p[k] for p in work.values()), 2)
+                                               for k in ("planned cost", "planned duration")}}
         out[project] = root
     return out
 

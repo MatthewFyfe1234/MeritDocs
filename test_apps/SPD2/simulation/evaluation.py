@@ -31,7 +31,7 @@ from business.analysis.forecasting import SAMPLES, independent, least_squares, p
 from business.structure.derivation import derive
 from simulation import results
 from simulation.progress import CAP, Memo, Progress, plan, records_by_project
-from simulation.scoring import beyond, error
+from simulation.scoring import beyond, error, ratio_error
 
 RS = (0.5, 0.8, 0.9)
 
@@ -74,16 +74,22 @@ def evaluation(dataset_id, rs=RS, given=None, per_fold=None, metric=None, contex
     planned = plan(preparation.folds(M, given), lambda i: i in done and metric in done[i], per_fold, cap)
     bar = Progress(f"{dataset_id} {metric}", sum(len(c) for _, c in planned))
     memo = Memo()
-    for fold, chosen in planned:
+    last, at, ordered = None, None, None                 # read once for each past (2026-11-28): leave-one-out folds
+    for fold, chosen in planned:                         # share one, each fold differing by the project held out
         past = {**M, "trace": fold.past}
+        if fold.past is not last:
+            last, ordered = fold.past, None
+            at = {}                                      # each step's past values, by project
+            for rec in fold.past:
+                if rec.metric == metric:
+                    at.setdefault(rec.step, {}).setdefault(rec.project, 0)
+                    at[rec.step][rec.project] += rec.value
         # sorted: closed is a set, and the fit's resampling follows the order, so a set's order, varying
-        # between runs, would vary the baseline
-        others = [(inputs[p], done[p][metric]) for p in sorted(fold.closed) if p in done and metric in done[p]]
-        at = {}                                          # each step's past values, by project
-        for rec in fold.past:
-            if rec.metric == metric:
-                at.setdefault(rec.step, {}).setdefault(rec.project, 0)
-                at[rec.step][rec.project] += rec.value
+        # between runs, would vary the baseline; sorted once for the past, each fold's closed taken in that order
+        if ordered is None or not fold.closed <= ordered[1]:
+            ordered = (sorted(fold.closed | set(fold.tested)), fold.closed | set(fold.tested))
+        others = [(inputs[p], done[p][metric]) for p in ordered[0]
+                  if p in fold.closed and p in done and metric in done[p]]
         tested, tested_steps = [], []
         shared = memo.of(fold.past)                      # the past's working, shared by its projects
         for i in chosen:
@@ -112,8 +118,10 @@ def evaluation(dataset_id, rs=RS, given=None, per_fold=None, metric=None, contex
         if fold.tested and len(fold.tested) > 1:
             folds.append({"name": fold.name, "n": len(tested), "past": len(fold.past), "closed": len(others),
                           **scores(tested, rs), "steps": by_step(tested_steps, rs)})
-    return {"rs": list(rs), "metric": metric, "projects": projects, **scores(projects, rs), "folds": folds,
-            "steps": by_step(steps, rs)}
+    # the settings that pick the sample (2026-11-29): a rerun with others tests other projects (simulation.progress.plan)
+    settings = {"per_fold": per_fold, "cap": cap, "contexts": contexts, "preparation": given}
+    return {"rs": list(rs), "metric": metric, "settings": settings, "projects": projects, **scores(projects, rs),
+            "folds": folds, "steps": by_step(steps, rs)}
 
 
 def by_step(tested, rs):
@@ -139,15 +147,23 @@ def scores(projects, rs):
         judged = [p for p in scored if p[kind][r] is not None]
         return sum(beyond(p["actual"], p[kind][r]) for p in judged) / len(judged) if judged else None
 
-    def typical(kind):
-        errors = sorted(error(p["actual"], p[kind][0.5]) for p in scored if p[kind].get(0.5) is not None)
-        return errors[len(errors) // 2] if errors else None   # a forecast of 0 or less a miss (scoring.error)
+    def typical(kind, measure=error):
+        errors = sorted(measure(p["actual"], p[kind][0.5]) for p in scored if p[kind].get(0.5) is not None)
+        # the median as scoring.typical takes it, the two middle values averaged where even (2026-11-28; before, the
+        # upper of the two, a fraction of a point apart); a forecast of 0 or less a miss (scoring.error)
+        if not errors:
+            return None
+        n = len(errors)
+        return errors[n // 2] if n % 2 else (errors[n // 2 - 1] + errors[n // 2]) / 2
 
     n = max(len(scored), 1)
     return {
         "summary": {r: {"nominal": 1 - r, "slack": 2 * math.sqrt(r * (1 - r) / n),
                         "model": over("model", r), "baseline": over("baseline", r)} for r in rs},
         "typical": {"model": typical("model"), "baseline": typical("baseline")} if 0.5 in rs else {},
+        # the ratio error, over and under alike (scoring.ratio_error; 2026-11-29)
+        "ratio": {"model": typical("model", ratio_error), "baseline": typical("baseline", ratio_error)}
+        if 0.5 in rs else {},
         "forecast": counts,
     }
 
@@ -166,20 +182,92 @@ def whole(selection, uses=None):
     return D, n
 
 
-def baseline(info, others, kinds, samples=SAMPLES, seed=0):
+def case_mix(M, metric):
+    """What a test takes like projects by: what the forecast reads (dataset.json's uses), all where none is given,
+       and where the forecast reads nothing (Moodle) the root's descriptors, the case as given at the start."""
+    given = M["uses"].get(metric)
+    if given is not None and not given:
+        return {(M["T"].root, d.name) for d in M["T"].nodes[M["T"].root].descriptors}
+    return given
+
+
+def like(selection, kinds, uses=None):
+    """A project's categorical values, of those the metric uses (see whole), as a key: projects alike to the
+       forecast share it. kinds: {(node, descriptor): kind}."""
+    return tuple(sorted((k, str(v)) for k, vs in whole(selection, uses)[0].items() for v in vs
+                        if kinds.get(k) == "categorical"))
+
+
+def described(info, kinds):
+    """A project's information (see whole) as the baseline matches it: (key, numerical values), the key its
+       categorical values and which descriptors and nodes it has."""
+    D, n = info
+    group = tuple((d, tuple(sorted(map(str, D[d])))) for d in sorted(D) if kinds[d] == "categorical")
+    numerical = [d for d in sorted(D) if kinds[d] == "numerical"]
+    counted = sorted(n)
+    return (group, tuple(numerical), tuple(counted)), [sum(D[d]) for d in numerical] + [n[x] for x in counted]
+
+
+def matches(info, others, kinds):
+    """How many of the other projects the baseline would match the project with."""
+    key = described(info, kinds)[0]
+    return sum(described(D, kinds)[0] == key for D, _ in others)
+
+
+_last = [None, None, 0, None]                    # the other projects last described: (list, kinds, length, described)
+_seen = {}                                       # each project's information described, by its object and kinds'
+
+
+def _described_all(others, kinds):
+    """Each of the other projects described (see described), kept for the list last given (2026-11-28): a fold's
+       projects are each forecast from the same list, so it is described once a fold, not once a project; and each
+       project's information kept by the object, as the folds' lists hold the same ones (cleared when large, as a
+       hook's lists are new each call)."""
+    if _last[0] is not others or _last[1] is not kinds or _last[2] != len(others):
+        if len(_seen) > 200_000:
+            _seen.clear()
+
+        def one(D):
+            k = (id(D), id(kinds))
+            hit = _seen.get(k)
+            if hit is None or hit[0] is not D or hit[1] is not kinds:
+                hit = _seen[k] = (D, kinds, described(D, kinds))
+            return hit[2]
+        _last[:] = [others, kinds, len(others), [one(D) for D, _ in others]]
+    return _last[3]
+
+
+def baseline(info, others, kinds, samples=SAMPLES, seed=0, least=1, widen=False):
     """Samples of a project's value from the other projects' values, as a step's distribution is formed
        (see forecasting.distribution): the projects matching it in its categorical values and in which
        descriptors and nodes it has, its numerical values and node counts scaling the value by least
        squares, the spread the fit's residuals resampled; the matching values resampled where they are
-       too few to fit. None where no project matches."""
-    def describe(D, n):
-        group = tuple((d, tuple(sorted(map(str, D[d])))) for d in sorted(D) if kinds[d] == "categorical")
-        numerical = [d for d in sorted(D) if kinds[d] == "numerical"]
-        counted = sorted(n)
-        return (group, tuple(numerical), tuple(counted)), [sum(D[d]) for d in numerical] + [n[x] for x in counted]
-
-    key, x = describe(*info)
-    matching = [(px, y) for D, y in others for pkey, px in [describe(*D)] if pkey == key]
+       too few to fit. None where no project matches. Off unless asked (2026-11-28, simulation.baseline_floor):
+       least, where fewer past projects than this match, the categorical values dropped from the match, as a context
+       falls back below 20, so a class of two or three is not the forecast; widen, the residuals scaled by
+       sqrt(n / (n - p)) for the fit's p terms on n points, as a fit's own residuals understate its spread where n
+       is little more than p."""
+    key, x = described(info, kinds)
+    every = _described_all(others, kinds)
+    matching = [(px, y) for (pkey, px), (_, y) in zip(every, others) if pkey == key]
+    D_i, n_i = info
+    present = {node for node, c in n_i.items() if c}
+    mine = dict(key[0])
+    unbound = lambda names: all(d[0] in present and d not in D_i for d in names)
+    widened = []                                         # as forecasting.distribution (2026-11-29): a descriptor
+    for (pkey, px), (_, y) in zip(every, others):        # this project leaves unbound on an instance it has is
+        if pkey == key or pkey[2] != key[2]:             # read nowhere, so a project binding it can match
+            continue
+        theirs = dict(pkey[0])
+        extra = (set(theirs) - set(mine)) | (set(pkey[1]) - set(key[1]))
+        if extra and unbound(extra) and set(key[1]) <= set(pkey[1]) \
+                and all(theirs.get(d) == v for d, v in mine.items()):
+            at = [pkey[1].index(d) for d in key[1]] + [len(pkey[1]) + k for k in range(len(pkey[2]))]
+            widened.append(([px[k] for k in at], y))
+    matching += widened
+    if least > 1 and len(matching) < least and any(kinds.get(d) == "categorical" for d in info[0]):
+        drop = lambda inf: ({d: v for d, v in inf[0].items() if kinds.get(d) != "categorical"}, inf[1])
+        return baseline(drop(info), [(drop(D), y) for D, y in others], kinds, samples, seed, 1, widen)
     if not matching:
         return None
     rng = random.Random(seed)
@@ -190,6 +278,11 @@ def baseline(info, others, kinds, samples=SAMPLES, seed=0):
         return [rng.choice([y for _, y in matching]) for _ in range(samples)]
     fitted = lambda v: sum(bk * vk for bk, vk in zip(b, pick(v)))
     residuals = [y - fitted(px) for px, y in matching]
+    if widen:
+        n, p = len(matching), len(b)
+        if n <= p + 1:                                   # a fit through nearly every point: no spread to read
+            return [rng.choice([y for _, y in matching]) for _ in range(samples)]
+        residuals = [e * math.sqrt(n / (n - p)) for e in residuals]
     return [fitted(x) + rng.choice(residuals) for _ in range(samples)]
 
 

@@ -13,10 +13,14 @@ from simulation import results
 ROW = re.compile(r"past records (\S+): pooled ([\d.]+|-) .*?\| own ([\d.]+|-) .*?\| w20 ([\d.]+|-) \([\d.]+, n (\d+)\)")
 
 
-def main():
-    lines = ["Weighted executors at k = 20: per step and band of past records with 30+ cases"]
+def main(placebo=False):
+    """placebo: from executors-weighted-placebo.txt, the agents shuffled (simulation.executors placebo), how often the
+       mix beats both by chance; written to executors-summary-placebo.txt."""
+    tag = "-placebo" if placebo else ""
+    lines = [f"Weighted executors at k = 20{', agents shuffled (placebo)' if placebo else ''}: per step and band of past "
+             f"records with 30+ cases"]
     total = as_good = beats = 0
-    for path in sorted(DATA.glob("*/prospectingclaude/executors-weighted.txt")):
+    for path in sorted(DATA.glob(f"*/prospectingclaude/executors-weighted{tag}.txt")):
         ds, step = path.parent.parent.name, None
         rows = []
         for line in path.read_text(encoding="utf-8").splitlines():
@@ -39,8 +43,9 @@ def main():
     lines.append(f"  all: {total} cells, mix as good as the better of the two in {as_good}, beats both in {beats}")
     text = "\n".join(lines)
     print(text)
-    (results() / "executors-summary.txt").write_text(text + "\n", encoding="utf-8")
+    (results() / f"executors-summary{tag}.txt").write_text(text + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    main("placebo" in sys.argv[1:])

@@ -3,7 +3,7 @@
 Minutes from accepting a pickup to picking it up. Forward folds of one month by acceptance, May to October 2022, 500
 pickups tested in all (416 forecast), each forecast from the records ended before its month. Typical error: the
 median of |actual - forecast| / forecast at r 0.5. Over: the share over the forecast at r, against 1 - r. Full output
-in evaluation-minutes.txt, evaluation-minutes-nocontext.txt, executors.txt and executor-trends.txt in prospectingclaude/.
+in evaluation-minutes.json, evaluation-minutes-nocontext.json, executors-weighted.txt and executor-trends.txt in prospectingclaude/.
 
 ## Whole project, against the whole-project baseline
 
@@ -12,6 +12,7 @@ One step: without context, the model and the baseline coincide.
 | | Model | Baseline | Model, hour as context |
 |---|---|---|---|
 | Typical error | 31% | 31% | 29% |
+| Ratio error (over and under alike) | 33% | 34% | 32% |
 | Over at r 0.5 (nominal 0.50) | 0.46 | as the model | 0.47 |
 | Over at r 0.8 (nominal 0.20) | 0.19 | as the model | 0.20 |
 | Over at r 0.9 (nominal 0.10) | 0.10 | as the model | 0.10 |
@@ -29,9 +30,17 @@ context; descriptors-off-minutes.json): 47%, over at r 0.8 0.16.
 
 The hour the pickup was accepted, read from the record's time: 31% to 29% on the same 416 pickups, calibration held.
 
-Against placebos (lade-placebo.txt): with the no-context run rerun, on 415 pickups none 31%, the hour 29%. The
-placebos' rerun forecast no pickup at all, a fault in simulation.placebo for this dataset, to fix; before the rerun a
-fake hour (24 random values, four draws) gave 31-34%, against the hour's 29%.
+Against placebos (lade-placebo.txt, rerun with the placebo fixed): on 415 pickups none 31%, the hour 29%, a fake
+hour (24 values shuffled across the records' times, four draws) 30-34%. The hour's gain is within what a meaningless
+split gives.
+
+Within each courier's own pickups (within-agent.txt; the share of the log minutes the hour explains among one
+courier's pickups, against shuffles within the courier): 12.6%, against 12.1% across everyone and 0.0% for the
+shuffles. The hour is a real difference within a courier, not who works when, though as context it gains a point.
+
+The ladder of gains, leave-one-out (ladder.txt, 500 pickups): the whole pickup 50%, its one step 50%, with the
+descriptors 31%, the hour 29%, the courier mixed in 29%, and only where they have five or more records 29%; the whole
+pickup with the descriptors 31%.
 
 Cut coarser, or with the fallback to no context where fewer than 20 past pickups share the value (lade-coarse.txt,
 rerun), on the 416 pickups every run forecast: hour bands 30%, the hour with the fallback 29%, against 31% without.
@@ -61,9 +70,19 @@ experience -0.3% (95% interval -3.0% to +2.3%), 55% getting quicker; rank correl
 
 ## Transfer
 
-Not tested: area types as types, to do.
+An area type forecast from the other area types' pickups, against its own (k of its own, 200 tested;
+transfer-area.txt, rerun 2026-11-27). Typical error (over at r 0.8).
+
+| Area type | Pickups | k | Other types | Its own |
+|---|---|---|---|---|
+| 3 | 1,398 | 10 / 100 / 400 | 31% (0.18) / 31% / 31% | 34% (0.03) / 31% / 33% |
+| 12 | 520 | 10 / 100 / 320 | 29% (0.21) / 29% / 29% | 37% (0.45) / 29% / 29% |
+
+Pickups are alike across area types: the others' records are as good from the start, its own catching up by 100.
 
 ## Further tests
+
+### The spread around the forecast
 
 The spread around the forecast (simulation/modality.py, modality.txt; log errors leave-one-out on 400 pickups, tested
 for a second mode holding 5% or more of the records): one with nothing accounted for (6% of pickups far longer, 1,520

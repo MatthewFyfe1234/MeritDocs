@@ -31,6 +31,8 @@ evaluation-days-cd-none: wahis days, 500 projects tested
   step vaccinate (n 8): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
   step wildlife (n 75): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
   step zone (n 275): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check baseline: exceeded at r 0.8 in 0.56
 
 evaluation-days-cd-none-nodesc: wahis days, 500 projects tested
   whole project: model 88%, baseline 88%, scored on 500 (forecast: model 500, baseline 500, both 500)
@@ -71,6 +73,8 @@ evaluation-days-cd-month: wahis days, 500 projects tested
   step vaccinate (n 8): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
   step wildlife (n 75): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
   step zone (n 275): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check baseline: exceeded at r 0.8 in 0.56
 
 wahis, whole project: typical error, each run on what it forecast | on the 342 projects every run forecast, with the share over at r 0.8
   none: 342 of 500 forecast, 59% | 59%, 0.42
@@ -79,7 +83,7 @@ wahis, whole project: typical error, each run on what it forecast | on the 342 p
 cd-month-nodesc: {'01': 11500, '02': 6944, '03': 12454, '04': 7545, '05': 2968, '06': 1999, '07': 1939, '08': 1818, '09': 2497, '10': 3721, '11': 8500, '12': 9345}
 
 evaluation-days-cd-month-nodesc: wahis days, 500 projects tested
-  whole project: model 86%, baseline 88%, scored on 500 (forecast: model 500, baseline 500, both 500)
+  whole project: model 85%, baseline 88%, scored on 500 (forecast: model 500, baseline 500, both 500)
   over at r 0.5 (nominal 0.50): model 0.49, baseline 0.56
   over at r 0.8 (nominal 0.20): model 0.27, baseline 0.24
   over at r 0.9 (nominal 0.10): model 0.19, baseline 0.15
@@ -88,7 +92,7 @@ evaluation-days-cd-month-nodesc: wahis days, 500 projects tested
   step dispose (n 266): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
   step movement (n 310): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
   step quarantine (n 171): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
-  step resolve (n 500): model 86%, plain 88%, over at r 0.5 / 0.8 0.49 / 0.27
+  step resolve (n 500): model 85%, plain 88%, over at r 0.5 / 0.8 0.49 / 0.27
   step screen (n 150): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
   step survey_in (n 318): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
   step survey_out (n 196): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
@@ -121,6 +125,8 @@ evaluation-days-cd-reporter: wahis days, 500 projects tested
   step vaccinate (n 8): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
   step wildlife (n 75): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
   step zone (n 275): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check baseline: exceeded at r 0.8 in 0.56
 
 wahis, whole project: typical error, each run on what it forecast | on the 342 projects every run forecast, with the share over at r 0.8
   none: 342 of 500 forecast, 59% | 59%, 0.42

@@ -88,6 +88,12 @@ PRODUCTS = {
     ("operate", "ventilate"): "Patient from theatre",
     ("operate", "icu"): "Patient from theatre",
     ("ventilate", "icu"): "Extubated patient",
+    # a medical stay's ventilation, its own step since 2026-11-28
+    (None, "ventilate"): "Patient admitted to ICU",
+    ("ed", "ventilate"): "Patient for ICU",
+    ("ward-before", "ventilate"): "Deteriorating patient",
+    ("ventilate", "ward"): "Patient stepped down",
+    ("ventilate", None): "Patient leaving the ICU",
     ("icu", "ward"): "Patient stepped down",
     ("ward", None): "Discharged patient",
     ("ward", "discharge"): "Patient ready to leave",
@@ -98,34 +104,49 @@ PRODUCTS = {
 # What a case takes on, after the hospital model's anatomy: (id, name, steps, descriptors, children). Its
 # case type, and the care it needs, each care setting a node of its own, as a case may not need it.
 SPECIFICATION = ("patient", "Patient", [],
-                 [{"name": "age", "kind": "numerical"}, {"name": "weight", "kind": "numerical"},
+                 [{"name": "age", "kind": "numerical"},
                   {"name": "admission", "kind": "categorical"},
                   # the admission's billing group (its DRG), as the hospital classifies the stay: read by every
                   # step, the care settings' among them, which the condition's node beside them does not reach
-                  {"name": "billing group", "kind": "categorical"}], [
+                  {"name": "billing group", "kind": "categorical"},
+                  # known at arrival from the patient's earlier stays (2026-11-28, arrival)
+                  {"name": "prior admissions", "kind": "numerical"},
+                  {"name": "on dialysis", "kind": "categorical"},
+                  # the weight where one is recorded (the outpatient reading nearest the admission, else the ICU's),
+                  # unbound where none is, the stay kept (2026-11-29, a descriptor may go unbound; before, on an
+                  # optional node that brought no step, so no step read it)
+                  {"name": "weight", "kind": "numerical"}], [
     ("chest", "Chest", [], [], [
         ("bypass", "Coronary artery bypass", ["pre-op", "operate"],
-         [{"name": "grafts", "kind": "numerical", "range": [1, 5]}], [
-            ("post-op-ventilation", "Post-operative ventilation", ["ventilate"], [], []),
+         [{"name": "grafts", "kind": "numerical", "range": [1, 5]}], []),
+    ]),
+    # the condition's severity at arrival, where a lab was drawn then (arrival, LAB_HOURS)
+    ("kidneys", "Kidneys", [], [], [
+        ("renal-failure", "Renal failure", [], [], [
+            ("creatinine-at-arrival", "Creatinine at arrival", [], [{"name": "creatinine", "kind": "numerical"}], []),
         ]),
     ]),
-    ("kidneys", "Kidneys", [], [], [
-        ("renal-failure", "Renal failure", [], [], []),
-    ]),
     ("whole-body", "Whole body", [], [], [
-        ("sepsis", "Sepsis", [], [], []),
+        ("sepsis", "Sepsis", [], [], [
+            ("lactate-at-arrival", "Lactate at arrival", [], [{"name": "lactate", "kind": "numerical"}], []),
+        ]),
     ]),
-    ("care", "Care coordination", [], [], [
-        ("emergency", "Emergency department", ["ed"], [], []),
-        ("early-ward", "Ward before intensive care", ["ward-before"], [], []),
-        ("intensive", "Intensive care", ["icu"], [], []),
-        ("wards", "Ward", ["ward"], [], []),
-        ("discharge-planning", "Discharge planning", ["discharge"], [], []),
+    # the care given, each setting named for what it provides (2026-11-28; "Care coordination" and the settings' names
+    # before): a service, part of what the stay delivers
+    ("care", "Care received", [], [], [
+        # invasive ventilation, whatever the condition (2026-11-28; before, after bypass only)
+        ("ventilation", "Ventilation received", ["ventilate"], [], []),
+        ("emergency", "Emergency care received", ["ed"], [], []),
+        ("early-ward", "Ward care before intensive care", ["ward-before"], [], []),
+        ("intensive", "Intensive care received", ["icu"], [], []),
+        ("wards", "Ward care received", ["ward"], [], []),
+        ("discharge-planning", "Discharge plan", ["discharge"], [], []),
     ]),
 ])
 TYPE_NODE = {"cabg": ("chest", "bypass"), "renal": ("kidneys", "renal-failure"), "sepsis": ("whole-body", "sepsis")}
-CARE_NODE = {"ed": "emergency", "ward-before": "early-ward", "icu": "intensive", "ward": "wards",
-             "discharge": "discharge-planning"}
+CARE_NODE = {"ventilate": "ventilation", "ed": "emergency", "ward-before": "early-ward", "icu": "intensive",
+             "ward": "wards", "discharge": "discharge-planning"}
+LAB_NODE = {"renal": ("creatinine-at-arrival", "creatinine"), "sepsis": ("lactate-at-arrival", "lactate")}
 
 # The admission types, as planned or not: split further, a type has too few cases to forecast from
 PLANNED = {"ELECTIVE", "SURGICAL SAME DAY ADMISSION"}
@@ -404,7 +425,9 @@ def read_cases():
 def derive():
     """The process, an arc for each move between steps the stays make; the agents who executed a step or started
        its sedation, the machines the ICU steps used, as tools, and the materials kept."""
-    cases = split_discharge(split_ward(timed(cached(CACHE, sorted(SOURCE.glob("*/*.csv.gz")), read_cases))))
+    read = cached(CACHE, sorted(SOURCE.glob("*/*.csv.gz")), read_cases)
+    known = arrival(read)
+    cases = split_discharge(split_ward(ventilated(timed(read), known)))
     made = moves([s for s in ORDER if s in c["steps"]] for c in cases.values())
     missing = made - PRODUCTS.keys()
     if missing:
@@ -419,7 +442,7 @@ def derive():
     for u, v in job_chain(ORDER, {s: j for s, _, j, _ in STEPS}, [j for j, _ in JOBS]):
         if (u, v) not in made:
             process["arcs"].append({"product": PRODUCTS[(u, v)], "src": u, "tgt": v, "basis": "reasoned"})
-    build(DATASET_ID, process, specification(SPECIFICATION), derive_selections(cases), derive_trace(cases),
+    build(DATASET_ID, process, specification(SPECIFICATION), derive_selections(cases, known), derive_trace(cases),
           lambda a: f"Caregiver {a}" if a.isdigit() else f"Provider {a}",
           tools=[{"id": slug(t), "name": t} for t in sorted(set(TOOLS.values()))],
           materials=[{"id": slug(m), "name": m} for m in sorted(stocked(cases))], records=RECORDS)
@@ -430,20 +453,56 @@ ORDER = [s for s, *_ in STEPS]
 
 def timed(cases):
     """The cases with each step's spans kept only where both ends are recorded and the end is not before the start;
-       a case with a step left with none is left out (counted), as its path would skip a step it took, and a case
-       with no weight recorded, as every descriptor is bound."""
+       a case with a step left with none is left out (counted), as its path would skip a step it took. A case with
+       no weight recorded is kept, its weight left unbound (2026-11-29)."""
     kept, dropped = {}, Counter()
     for i, c in cases.items():
         steps = {s: ([(a, b) for a, b in spans if a and b and b >= a], who) for s, (spans, who) in c["steps"].items()}
         untimed = [s for s, (spans, _) in steps.items() if not spans]
         if untimed:
             dropped[f"{c['type']}: {untimed[0]} untimed"] += 1
-        elif c["weight"] is None:
-            dropped[f"{c['type']}: no weight recorded"] += 1
         else:
             kept[i] = {**c, "steps": steps}
     print(f"{len(kept)} cases timed; {dict(dropped)}", flush=True)
     return kept
+
+
+def ventilated(cases, known):
+    """A medical stay invasively ventilated in intensive care takes ventilation as a step of its own, as a bypass
+       stay does (2026-11-28; before, inside intensive care): from its first intensive care arrival to its last
+       extubation, the intensive care time after it the ICU step. The time in intensive care before intubation is
+       short (sepsis median 0.8 hours, three quarters within 6.6; ventilation-check.txt), so it is taken into the
+       ventilation rather than made a step; an episode's gaps likewise. A stay leaving intensive care still
+       ventilated has no ICU step after. The ventilation names the ventilator as its tool, its materials unrecorded
+       (the ICU's inventory is read over the whole of its time); a sedation started during it moves to it."""
+    moved = 0
+    for i, c in cases.items():
+        st = c["steps"]
+        vent = known.get(i, {}).get("vent") or []
+        if c["type"] == "cabg" or "icu" not in st or not vent:
+            continue
+        spans, who = st["icu"]
+        start, end = min(a for a, _ in spans), max(b for _, b in spans)
+        overlapping = [(a, b) for a, b in vent if a < end and b > start]
+        if not overlapping:
+            continue
+        extubated = min(max(b for _, b in overlapping), end)
+        st["ventilate"] = ([(a, min(b, extubated)) for a, b in spans if a < extubated], who)
+        after = [(max(a, extubated), b) for a, b in spans if b > extubated]
+        if after:
+            st["icu"] = (after, who)
+        else:
+            del st["icu"]
+        tools, materials = c["inventory"].get("icu", (None, None))
+        c["inventory"] = {**c["inventory"], "ventilate": (["Ventilator"], None)}
+        if not after:
+            c["inventory"].pop("icu", None)
+        sed = c.get("sedation")
+        if sed and sed["step"] == "icu" and any(a <= sed["time"] <= b for a, b in st["ventilate"][0]):
+            c["sedation"] = {**sed, "step": "ventilate"}
+        moved += 1
+    print(f"{moved} medical stays with ventilation a step of its own", flush=True)
+    return cases
 
 
 def split_ward(cases):
@@ -454,8 +513,11 @@ def split_ward(cases):
     split = 0
     for c in cases.values():
         st = c["steps"]
-        if "icu" in st and "ward" in st:
-            first_icu = min(a for a, _ in st["icu"][0])
+        # the first critical care: a medical stay's ventilation, where it has one, now begins its intensive care
+        kinds = ("icu",) if c["type"] == "cabg" else ("ventilate", "icu")
+        critical = [a for s in kinds if s in st for a, _ in st[s][0]]
+        if critical and "ward" in st:
+            first_icu = min(critical)
             spans, who = st["ward"]
             before = [(a, b) for a, b in spans if b <= first_icu]
             if before:
@@ -514,27 +576,92 @@ def split_discharge(cases):
     return cases
 
 
+ARRIVAL = SOURCE / "arrival.json"
+LAB_HOURS = 6                                    # a lab drawn from arrival to this many hours after counts as at arrival
+LABS = {"creatinine": ("Creatinine", "Blood"), "lactate": ("Lactate", "Blood")}
+DIALYSIS = {("Z992", "10"), ("V4511", "9")}      # dependence on renal dialysis, ICD-10 and ICD-9
+
+
+def read_arrival(cases):
+    """What is known of each case at arrival, and its ventilation (2026-11-28), {case: {...}}: its invasive
+       ventilation spans (procedureevents); the first creatinine and lactate drawn from arrival (its first step's
+       start) to LAB_HOURS after, by the patient, as the ED's labs often carry no admission; how many admissions the
+       patient had before; and whether an earlier admission recorded dependence on dialysis. Streamed once."""
+    hadm = {i.split("-", 1)[1]: i for i in cases}
+    arrived = {i: at(min(a for spans, _ in c["steps"].values() for a, _ in spans if a)) for i, c in cases.items()}
+    admissions = list(table("hosp/admissions", columns=["subject_id", "hadm_id", "admittime"]))
+    subject = {r["hadm_id"]: r["subject_id"] for r in admissions if r["hadm_id"] in hadm}
+    subjects = set(subject.values())
+    earlier = defaultdict(list)                          # subject: [(admittime, hadm)]
+    for r in admissions:
+        if r["subject_id"] in subjects:
+            earlier[r["subject_id"]].append((r["admittime"], r["hadm_id"]))
+    print(f"arrival: {len(hadm)} cases, {len(subjects)} patients", flush=True)
+    items = {r["itemid"]: r["label"] for r in table("icu/d_items")}
+    vent = defaultdict(list)
+    for r in table("icu/procedureevents", "hadm_id", set(hadm), ["hadm_id", "itemid", "starttime", "endtime"]):
+        if items.get(r["itemid"]) == "Invasive Ventilation" and r["starttime"] and r["endtime"]:
+            vent[hadm[r["hadm_id"]]].append((r["starttime"], r["endtime"]))
+    print("arrival: ventilation read", flush=True)
+    on_dialysis = {r["hadm_id"] for r in table("hosp/diagnoses_icd", "subject_id", subjects)
+                   if (r["icd_code"], r["icd_version"]) in DIALYSIS}
+    lab_item = {r["itemid"]: name for r in table("hosp/d_labitems") for name, (label, fluid) in LABS.items()
+                if r["label"] == label and r["fluid"] == fluid}
+    labs = defaultdict(list)                             # subject: [(time, name, value)]
+    with gzip.open(SOURCE / "hosp/labevents.csv.gz", "rt", encoding="utf-8") as f:
+        r = csv.reader(f)
+        head = next(r)
+        s, item, t, v = (head.index(c) for c in ("subject_id", "itemid", "charttime", "valuenum"))
+        for n, row in enumerate(r):
+            if row[item] in lab_item and row[s] in subjects and row[v]:
+                labs[row[s]].append((row[t], lab_item[row[item]], float(row[v])))
+            if n % 20_000_000 == 0:
+                print(f"arrival: labevents, {n:,} rows read", flush=True)
+    out = {}
+    for h, i in hadm.items():
+        p, start = subject.get(h), arrived[i]
+        mine = next((t for t, x in earlier[p] if x == h), None)
+        before = [x for t, x in earlier[p] if mine and t < mine]
+        first = {}
+        for t, name, value in sorted(labs[p]):
+            if name not in first and 0 <= (at(t) - start).total_seconds() <= LAB_HOURS * 3600:
+                first[name] = value
+        out[i] = {"vent": sorted(vent[i]), **{name: first.get(name) for name in LABS},
+                  "prior admissions": len(before), "on dialysis": "Yes" if on_dialysis & set(before) else "No"}
+    return out
+
+
+def arrival(cases):
+    """read_arrival, cached in data/mimic-iv/source/arrival.json."""
+    return cached(ARRIVAL, [SOURCE / "hosp/labevents.csv.gz", CACHE], lambda: read_arrival(cases))
+
+
 def stocked(cases):
     """The materials kept: those given in at least MIN_CASES stays, propofol always."""
-    stays = Counter(m for c in cases.values() for m in {m for _, ms in c["inventory"].values() for m in ms})
+    stays = Counter(m for c in cases.values() for m in {m for _, ms in c["inventory"].values() for m in ms or ()})
     return {m for m, n in stays.items() if n >= MIN_CASES} | {SEDATIVE}
 
 
-def derive_selections(cases):
-    """Each admission's selection: the patient, its case type, the bypass with its grafts and ventilation
-       after it, where recorded, and the care settings it passed through."""
+def derive_selections(cases, known):
+    """Each admission's selection: the patient, with what its earlier stays tell (known, see arrival), its weight
+       where recorded, its case type, the bypass with its grafts, the condition's lab at arrival where drawn, and
+       the care settings it passed through, invasive ventilation among them."""
     selections = {}
     for i, c in cases.items():
         node = lambda id, values=None, children=(): instance(i, id, values, children)
         group, leaf = TYPE_NODE[c["type"]]
+        k = known.get(i, {})
         if c["type"] == "cabg":
-            vent = [node("post-op-ventilation")] if "ventilate" in c["steps"] else []
-            kind = node(leaf, {"grafts": c["grafts"]}, vent)
+            kind = node(leaf, {"grafts": c["grafts"]})
         else:
-            kind = node(leaf)
+            lab, name = LAB_NODE[c["type"]]
+            kind = node(leaf, children=[node(lab, {name: k[name]})] if k.get(name) is not None else [])
         care = [node(n) for s, n in CARE_NODE.items() if s in c["steps"]]
-        selections[i] = node("patient", {"age": c["age"], "weight": c["weight"], "admission": c["admission"],
-                                         "billing group": dict(TYPES)[c["type"]].capitalize()},
+        weighed = {"weight": c["weight"]} if c["weight"] is not None else {}
+        selections[i] = node("patient", {"age": c["age"], "admission": c["admission"],
+                                         "billing group": dict(TYPES)[c["type"]].capitalize(),
+                                         "prior admissions": k.get("prior admissions", 0),
+                                         "on dialysis": k.get("on dialysis", "No"), **weighed},
                              [node(group, children=[kind]), node("care", children=care)])
     return selections
 

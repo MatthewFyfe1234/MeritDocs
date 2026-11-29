@@ -63,6 +63,24 @@ def hour():
     run("hour-ready", hour_labels)
 
 
+def hourband():
+    """The hour each step became ready in four bands (night 0-6, morning 7-12, afternoon 13-18, evening 19-23), with
+       the fallback, so a step of about 100 stays is split four ways rather than 24, and a placebo: the bands
+       shuffled among each step's own stays."""
+    import random
+    M = business.load_model("mimic-iv")
+    band = lambda h: "night" if h < 7 else "morning" if h < 13 else "afternoon" if h < 19 else "evening"
+    real = {k: band(int(h)) for k, h in hour_labels(M).items()}
+    by_step, fake, rng = defaultdict(list), {}, random.Random(0)
+    for k in real:
+        by_step[k[1]].append(k)
+    for keys in by_step.values():
+        values = [real[k] for k in keys]
+        rng.shuffle(values)
+        fake.update(zip(keys, values))
+    explore("mimic-iv", "duration", "hours", None, NONE, [], labels={"hour-band": real, "hour-band-placebo": fake})
+
+
 def make():
     run("make", make_labels)
 

@@ -1,10 +1,7 @@
 {
   "id": "issue",
-  "name": "Issue",
-  "steps": [
-    "integrate",
-    "test"
-  ],
+  "name": "Change",
+  "steps": [],
   "descriptors": [
     {
       "name": "type",
@@ -13,25 +10,56 @@
     {
       "name": "priority",
       "kind": "categorical"
+    },
+    {
+      "name": "story points",
+      "kind": "numerical",
+      "steps": [
+        "integrate",
+        "test"
+      ]
     }
   ],
   "children": [
     {
       "id": "code-change",
-      "name": "Code change",
-      "steps": [
-        "develop"
-      ],
+      "name": "Patch",
+      "steps": [],
       "descriptors": [],
-      "children": []
+      "children": [
+        {
+          "id": "development",
+          "name": "Written in the tracker",
+          "steps": [
+            "develop"
+          ],
+          "descriptors": [],
+          "children": []
+        },
+        {
+          "id": "review",
+          "name": "Review",
+          "steps": [
+            "peer-review"
+          ],
+          "descriptors": [],
+          "children": []
+        }
+      ]
     },
     {
-      "id": "review",
-      "name": "Peer review",
+      "id": "component",
+      "name": "Component",
       "steps": [
-        "peer-review"
+        "integrate",
+        "test"
       ],
-      "descriptors": [],
+      "descriptors": [
+        {
+          "name": "component",
+          "kind": "categorical"
+        }
+      ],
       "children": []
     }
   ]

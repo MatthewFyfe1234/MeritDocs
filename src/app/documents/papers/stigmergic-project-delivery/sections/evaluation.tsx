@@ -25,7 +25,7 @@ export function Evaluation() {
 
         <h3>Data and method</h3>
         <p>
-          The model was built over thirteen sources, each from a different domain, from IT projects and house building
+          The model was built over fourteen sources, each from a different domain, from IT projects and house building
           to hospital care, federal civil cases and batch manufacturing. Each was translated into the model&rsquo;s
           objects, its master inferred from the source&rsquo;s workflow, the rules the work follows, the projects&rsquo;
           own plans or the order the projects take, and each project&rsquo;s selection fixed, read back from the steps
@@ -34,9 +34,9 @@ export function Evaluation() {
           totals, a reference class forecast. The typical error is the median absolute difference between the actual
           value and the forecast at <M>{"r"}</M> = 0.5, as a share of the forecast, and a forecast is calibrated where
           the share of projects over it at <M>{"r"}</M> = 0.8 is within chance of 0.20. Forecasts are tested forward
-          in time where the dates are real, and leave-one-out otherwise. Four sources&rsquo; reports are verified,
-          DSLIB IT and DSLIB housing <Cite id="batselier2015" />, MIMIC-IV <Cite id="johnson2024mimic" /> and a
-          machine shop <Cite id="levy2014" />. Each source&rsquo;s report, and a central report combining them, are
+          in time where the dates are real, and leave-one-out otherwise. Five sources&rsquo; reports are verified,
+          DSLIB IT and DSLIB housing <Cite id="batselier2015" />, MIMIC-IV <Cite id="johnson2024mimic" />, a
+          machine shop <Cite id="levy2014" /> and blueprint proofs in Lean <Cite id="etp-blueprints" />. Each source&rsquo;s report, and a central report combining them, are
           supplementary material.
         </p>
 
@@ -60,16 +60,21 @@ export function Evaluation() {
           cautious. Forward in time, the past holds only the projects already ended, so the long ones are missing
           from it and the rest run over, a little in Moodle and the loans, much in the courts, the outbreaks, the
           permits and the mapping, the whole-project forecast as far off or further; leave-one-out, each is near
-          calibrated. Descriptors help where they drive the work (tablet production 3% against the plain
+          calibrated. The steps learn also from the finished steps of projects still running: learning only from
+          finished projects, as the whole-project forecast must, would take the permits from 104% to 135% and the
+          mines from 0.25 to 0.31 over at <M>{"r"}</M> = 0.8. Descriptors help where they drive the work (tablet production 3% against the plain
           median&rsquo;s 53%, the machine shop&rsquo;s round grinding 44% against 70%, MIMIC-IV&rsquo;s pre-operative
           workup 48% against 90%) and hurt where they do not, as the loans&rsquo; amount.
         </p>
         <p>
-          Context alone helps where it bears on the work or stands for it. MIMIC-IV&rsquo;s caregiver, hour and
-          service take the whole stay from 42% to 39%, 40% and 38%, the machine shop&rsquo;s worker from 52% to 50%,
-          and Moodle&rsquo;s weekday its integration from 66% to 53%. Added to the descriptors, a context mostly adds
-          nothing, as caregivers and workers follow the case. The mines&rsquo; offices (41% to 38% in hours) and the
-          hour of a pickup (31% to 29%) add only alongside them, and the courts&rsquo; judges, assigned at random,
+          Context alone helps where it bears on the work or stands for it. <Rev>MIMIC-IV&rsquo;s hour takes its
+          pre-operative workup from 90% to 44%, its service ventilation from 71% to 50%, and its caregiver discharge
+          from 45% to 41%</Rev>, the machine shop&rsquo;s worker from 52% to 50%,
+          Moodle&rsquo;s weekday its testing from 80% to 55% and the loans&rsquo; hour from 65% to 53%. The last two
+          hold within each worker&rsquo;s own records, so are the time&rsquo;s, not who works then. Elsewhere the hour
+          and the season differ within a worker&rsquo;s records, but too little to sharpen the forecast. Added to the
+          descriptors, a context mostly adds nothing, as caregivers and workers follow the case. The mines&rsquo;
+          offices (41% to 38% in hours) add only alongside them, and the courts&rsquo; judges, assigned at random,
           nothing. Criteria on performance admit agents who overrun less in nine of the ten sources that name
           agents.
         </p>

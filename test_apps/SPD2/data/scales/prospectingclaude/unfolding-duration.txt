@@ -1,9 +1,16 @@
 scales duration: the amount still to come after k steps done, typical error (median |actual -
 forecast| / forecast at r 0.5) and share over the forecast at r 0.8 (nominal 0.20); n checkpoints.
-  after 1 done (n 468): model 54% (0.39) | adjusted 54% (0.39) | baseline 58% (0.42)
-  after 2 done (n 287): model 77% (0.49) | adjusted 81% (0.50) | baseline 85% (0.52)
-  after 3 done (n 129): model 56% (0.33) | adjusted 70% (0.36) | baseline 66% (0.36)
-  after 4 done (n 58): model 59% (0.33) | adjusted 71% (0.40) | baseline 75% (0.43)
-  after 5 done (n 27): model 46% (0.26) | adjusted 57% (0.30) | baseline 53% (0.50)
-  after 6 done (n 5): model 131% (0.40) | adjusted 155% (0.40) | baseline -
-  after 7 done (n 1): model 604% (0.00) | adjusted 795% (0.00) | baseline -
+  left out: 181 projects whose steps overlapped (9210 kept); the whole-project forecast exhausted (no sample beyond the amount spent, scored as nothing still to come, a miss) at 25 checkpoints
+  after 1 done (n 399): model 56% (0.39) | adjusted 56% (0.39) | dependent - | baseline 55% (0.42) | remaining -
+  after 2 done (n 215): model 83% (0.50) | adjusted 86% (0.48) | dependent - | baseline 64% (0.50) | remaining -
+  after 3 done (n 69): model 71% (0.30) | adjusted 80% (0.29) | dependent - | baseline 80% (0.43) | remaining -
+  after 4 done (n 14): model 73% (0.43) | adjusted 74% (0.43) | dependent - | baseline 72% (0.50) | remaining -
+  after 5 done (n 3): model 69% (0.00) | adjusted 60% (0.00) | dependent - | baseline 90% (0.33) | remaining -
+  after 6 done (n 2): model 120% (0.50) | adjusted 116% (0.50) | dependent - | baseline - | remaining -
+  after 7 done (n 1): model 49% (0.00) | adjusted 58% (0.00) | dependent - | baseline - | remaining -
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model after 2: exceeded at r 0.8 in 0.50
+      check model after 5: rarely exceeded at r 0.8 (0.00)
+      check adjusted after 5: rarely exceeded at r 0.8 (0.00)
+      check model after 7: rarely exceeded at r 0.8 (0.00)
+      check adjusted after 7: rarely exceeded at r 0.8 (0.00)

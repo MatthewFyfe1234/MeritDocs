@@ -1,6 +1,6 @@
 {
   "id": "outbreak",
-  "name": "Outbreak",
+  "name": "Outbreak brought under control",
   "steps": [
     "resolve"
   ],
@@ -28,80 +28,104 @@
   ],
   "children": [
     {
-      "id": "cull",
-      "name": "Cull",
-      "steps": [
-        "cull"
-      ],
+      "id": "premises",
+      "name": "Infected premises",
+      "steps": [],
       "descriptors": [],
-      "children": []
+      "children": [
+        {
+          "id": "cull",
+          "name": "Cull",
+          "steps": [
+            "cull"
+          ],
+          "descriptors": [],
+          "children": []
+        },
+        {
+          "id": "dispose",
+          "name": "Dispose",
+          "steps": [
+            "dispose"
+          ],
+          "descriptors": [],
+          "children": []
+        },
+        {
+          "id": "disinfect",
+          "name": "Disinfect",
+          "steps": [
+            "disinfect"
+          ],
+          "descriptors": [],
+          "children": []
+        }
+      ]
     },
     {
-      "id": "dispose",
-      "name": "Dispose",
-      "steps": [
-        "dispose"
-      ],
+      "id": "zone-area",
+      "name": "Restricted zone",
+      "steps": [],
       "descriptors": [],
-      "children": []
+      "children": [
+        {
+          "id": "zone",
+          "name": "Zone",
+          "steps": [
+            "zone"
+          ],
+          "descriptors": [],
+          "children": []
+        },
+        {
+          "id": "movement",
+          "name": "Control movement",
+          "steps": [
+            "movement"
+          ],
+          "descriptors": [],
+          "children": []
+        },
+        {
+          "id": "survey_in",
+          "name": "Survey the zone",
+          "steps": [
+            "survey_in"
+          ],
+          "descriptors": [],
+          "children": []
+        }
+      ]
     },
     {
-      "id": "disinfect",
-      "name": "Disinfect",
-      "steps": [
-        "disinfect"
-      ],
+      "id": "contacts",
+      "name": "Contacts",
+      "steps": [],
       "descriptors": [],
-      "children": []
+      "children": [
+        {
+          "id": "trace",
+          "name": "Trace",
+          "steps": [
+            "trace"
+          ],
+          "descriptors": [],
+          "children": []
+        },
+        {
+          "id": "quarantine",
+          "name": "Quarantine",
+          "steps": [
+            "quarantine"
+          ],
+          "descriptors": [],
+          "children": []
+        }
+      ]
     },
     {
-      "id": "zone",
-      "name": "Zone",
-      "steps": [
-        "zone"
-      ],
-      "descriptors": [],
-      "children": []
-    },
-    {
-      "id": "trace",
-      "name": "Trace",
-      "steps": [
-        "trace"
-      ],
-      "descriptors": [],
-      "children": []
-    },
-    {
-      "id": "quarantine",
-      "name": "Quarantine",
-      "steps": [
-        "quarantine"
-      ],
-      "descriptors": [],
-      "children": []
-    },
-    {
-      "id": "movement",
-      "name": "Control movement",
-      "steps": [
-        "movement"
-      ],
-      "descriptors": [],
-      "children": []
-    },
-    {
-      "id": "survey_in",
-      "name": "Survey the zone",
-      "steps": [
-        "survey_in"
-      ],
-      "descriptors": [],
-      "children": []
-    },
-    {
-      "id": "survey_out",
-      "name": "Survey outside the zone",
+      "id": "surroundings",
+      "name": "Surroundings",
       "steps": [
         "survey_out"
       ],
@@ -109,8 +133,8 @@
       "children": []
     },
     {
-      "id": "screen",
-      "name": "Screen",
+      "id": "screening",
+      "name": "Inspected animals",
       "steps": [
         "screen"
       ],
@@ -119,7 +143,7 @@
     },
     {
       "id": "wildlife",
-      "name": "Control wildlife",
+      "name": "Wildlife",
       "steps": [
         "wildlife"
       ],
@@ -127,8 +151,8 @@
       "children": []
     },
     {
-      "id": "vaccinate",
-      "name": "Vaccinate",
+      "id": "population",
+      "name": "Population at risk",
       "steps": [
         "vaccinate"
       ],

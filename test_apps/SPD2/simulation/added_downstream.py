@@ -3,7 +3,8 @@ steps, nodes and materials the project adds after it: the kind of effect that ba
 own work.
 
 For each project, the agent who did the upstream step alone, and an outcome counted on what the project went on to
-include, against its stratum's mean (projects with the same categorical descriptors):
+include, against its stratum's mean (projects with the same categorical descriptors, of those the dataset says the
+metric uses):
 
    node:<id>        whether the selection holds the node (1 or 0)
    count:<id>       how many instances of the node it holds
@@ -28,7 +29,7 @@ import sys
 from collections import defaultdict
 
 import business
-from simulation import results, section
+from simulation import evaluation, results, section
 from simulation.scoring import between, spearman
 
 MIN = 20
@@ -44,9 +45,7 @@ def between_share(rows):
 def main(dataset_id, metric, upstream, outcome, random_halves=False):
     M = business.load_model(dataset_id)
     kinds = {(x.id, d.name): d.kind for x in M["T"].nodes.values() for d in x.descriptors}
-    stratum = {i: tuple(sorted((x.node, d, str(v)) for x in S.instances.values() for d, v in x.values.items()
-                               if kinds.get((x.node, d)) == "categorical"))
-               for i, S in M["selections"].items()}
+    stratum = {i: evaluation.like(S, kinds, evaluation.case_mix(M, metric)) for i, S in M["selections"].items()}
     agent, time, total = {}, {}, defaultdict(float)
     mats, tools, steps = defaultdict(set), defaultdict(set), defaultdict(set)
     for r in M["trace"]:

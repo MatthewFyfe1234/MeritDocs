@@ -1,6 +1,6 @@
 {
   "id": "application",
-  "name": "Application",
+  "name": "Loan",
   "steps": [],
   "descriptors": [
     {
@@ -10,8 +10,8 @@
   ],
   "children": [
     {
-      "id": "leads",
-      "name": "Handle leads",
+      "id": "lead",
+      "name": "Lead",
       "steps": [
         "leads"
       ],
@@ -19,8 +19,8 @@
       "children": []
     },
     {
-      "id": "complete",
-      "name": "Complete application",
+      "id": "form",
+      "name": "Application form",
       "steps": [
         "complete"
       ],
@@ -28,8 +28,8 @@
       "children": []
     },
     {
-      "id": "offers",
-      "name": "Follow up offers",
+      "id": "offer",
+      "name": "Offer",
       "steps": [
         "offers"
       ],
@@ -37,22 +37,23 @@
       "children": []
     },
     {
-      "id": "validate",
-      "name": "Validate application",
+      "id": "file",
+      "name": "Returned file",
       "steps": [
         "validate"
       ],
       "descriptors": [],
-      "children": []
-    },
-    {
-      "id": "incomplete",
-      "name": "Follow up incomplete files",
-      "steps": [
-        "incomplete"
-      ],
-      "descriptors": [],
-      "children": []
+      "children": [
+        {
+          "id": "missing",
+          "name": "Missing documents",
+          "steps": [
+            "incomplete"
+          ],
+          "descriptors": [],
+          "children": []
+        }
+      ]
     }
   ]
 }

@@ -17,7 +17,7 @@ totalled over the steps, such as cost, and for time where the steps run one afte
 overlapped (their recorded values summing to more than its whole) is left out, and the count printed. Checkpoints
 are by how many steps are done; the last step is never a checkpoint, nothing being left after it.
 
-   py -m simulation.unfolding <dataset> <metric> [projects] [dependent] [paired]
+   py -m simulation.unfolding <dataset> <metric> [projects] [dependent] [paired] [merge=<step>:<into>] [remaining]
        writes data/<dataset>/unfolding-<metric>[-dependent][-paired].txt; projects: at most this many tested, evenly
        spaced; paired: at each checkpoint, how often the model's median is closer to the actual than the baseline's,
        with a sign test"""
@@ -34,7 +34,7 @@ from business.analysis.forecasting import DEPENDS, distribution, percentile
 from business.structure.derivation import derive
 from simulation.evaluation import baseline, whole
 from simulation.progress import Memo, Progress, records_by_project
-from simulation.scoring import beyond, error, sign_test
+from simulation.scoring import beyond, checked, error, sign_test
 
 SAMPLES = 1000
 
@@ -61,8 +61,30 @@ def with_elapsed(trace, order, values, metric):
     return list(trace) + added
 
 
-def unfolding(dataset_id, metric, limit=None, dependent=False):
-    """[(checkpoint, actual remaining, {forecast: samples}, project)] over the projects tested."""
+TIME_POINTS = (0.25, 0.5, 1.0)                           # by time: checkpoints as shares of the median project's span
+ARMS = ("model", "adjusted", "dependent", "baseline", "remaining")
+LEFT_OUT = {}                                            # the last run's counts, for the report
+
+
+def unfolding(dataset_id, metric, limit=None, dependent=False, merge=None, by_time=False, start=False,
+              remaining=False, keep=None):
+    """[(checkpoint, actual remaining, {forecast: samples}, project, detail)] over the projects tested, detail the
+       done steps' (actual, forecast median), the steps still to do's samples, in order, and when the project's first
+       step began. merge: (step, into),
+       the step's value and forecast added to the one it follows, so no checkpoint falls between them (MIMIC's
+       discharge, a couple of hours from the order to leaving, into the ward). by_time: the checkpoints not after k
+       steps done but at a time after the project's first step began, the same for every project, each of
+       TIME_POINTS times the median project's span (first start to last end, preparation.step_times): the steps
+       ended by then done, the rest to do, the amount still to come the steps to do summed (their work, where steps
+       overlap, not the time left); so projects whose steps overlap stay in, and no baseline is given. The
+       checkpoint's label is the share. start: a checkpoint 0 too, before any step is done (simulation.correlated).
+       remaining (2026-11-28): a fourth arm, the remaining steps forecast whole, the baseline knowing what the model
+       knows of what is left: the past finished projects that ran every step still to do, matched and scaled on the
+       same descriptors (evaluation.baseline), their values at those steps summed; so a lead of the steps over it is
+       the forecasting, not the knowing which steps remain. keep (2026-11-28): the checkpoints returned, all where
+       None; every one still forecast, so the draws, and the rows kept, are as they would be, but the others' samples
+       not held (MIMIC's 1,500 stays at every checkpoint ran to gigabytes for simulation.correlated, which reads
+       checkpoint 0 alone)."""
     M = business.load_model(dataset_id)
     given = preparation.settings(dataset_id)
     kinds = {(x.id, d.name): d.kind for x in M["T"].nodes.values() for d in x.descriptors}
@@ -79,45 +101,95 @@ def unfolding(dataset_id, metric, limit=None, dependent=False):
                 if r.time:
                     first[r.step] = min(first.get(r.step, r.time), r.time)
             order[i] = sorted(values[i], key=lambda s: (first.get(s, ""), s))
+            if merge and merge[0] in values[i] and merge[1] in values[i]:
+                values[i][merge[1]] += values[i].pop(merge[0])
+                order[i].remove(merge[0])
     # the time still to come is the whole less the steps done, right only where they ran one after another: a
     # project whose steps overlapped (their sum beyond the whole, as the mines' abatement and assessment running
     # side by side) is left out, its still to come not that subtraction
-    overlapped = {i for i in done if sum(values[i].values()) > done[i] * 1.001 + 1e-9}
-    for i in overlapped:
-        del done[i]
-    print(f"{dataset_id} {metric}: {len(overlapped)} projects whose steps overlapped left out, {len(done)} kept",
-          flush=True)
+    times = preparation.step_times(M)
+    started = {i: min((times[(i, s)][0] for s in order[i] if (i, s) in times), default=None) for i in done}
+    if by_time:                                          # overlap kept; a project needs every step timed
+        untimed = {i for i in done if any((i, s) not in times for s in order[i])}
+        for i in untimed:
+            del done[i]
+        spans = sorted(max(times[(i, s)][1] for s in order[i]) - started[i] for i in done)
+        span = spans[len(spans) // 2] if spans else None
+        print(f"{dataset_id} {metric}: {len(untimed)} projects with a step untimed left out, {len(done)} kept; "
+              f"median span {span}", flush=True)
+    else:
+        overlapped = {i for i in done if sum(values[i].values()) > done[i] * 1.001 + 1e-9}
+        for i in overlapped:
+            del done[i]
+        print(f"{dataset_id} {metric}: {len(overlapped)} projects whose steps overlapped left out, {len(done)} kept",
+              flush=True)
+        LEFT_OUT["overlapping"] = len(overlapped)
+        LEFT_OUT["kept"] = len(done)
     folds = [f for f in preparation.folds(M, given) if any(i in done for i in f.tested)]
     tested = [(f, i) for f in folds for i in f.tested if i in done]
     if limit and len(tested) > limit:
         tested = [tested[k * len(tested) // limit] for k in range(limit)]
     rng, out = random.Random(0), []
-    augmented = {}                                       # each fold's past with "elapsed" added, once
+    augmented = {}                                       # each past with "elapsed" added, once (by the past, not the
+                                                         # fold, 2026-11-28: leave-one-out folds share one)
+    uses = M["uses"].get(metric)                         # what the dataset says influences the metric, for every arm
+    wholes = {}                                          # each project's information as a whole, read once
+
+    def whole_of(p):
+        if p not in wholes:
+            wholes[p] = whole(M["selections"][p], uses)
+        return wholes[p]
     memo, bar = Memo(), Progress(f"{dataset_id} {metric}", len(tested))
     for n, (fold, i) in enumerate(tested):
         bar.step()
         past = {**M, "trace": fold.past}
-        if dependent and id(fold) not in augmented:
-            augmented[id(fold)] = with_elapsed(fold.past, order, values, metric)
+        if dependent and id(fold.past) not in augmented:
+            augmented[id(fold.past)] = with_elapsed(fold.past, order, values, metric)
         offered = business.offer(past, M["selections"], i, 0.5, memo=memo.of(fold.past))
         own = {s: offered.step_samples.get(s, {}).get(metric) for s in order[i]}
         if any(v is None for v in own.values()):
             continue
-        uses = M["uses"].get(metric)                      # what the dataset says influences the metric, for every arm
-        others = [(whole(M["selections"][p], uses), done[p]) for p in sorted(fold.closed) if p in done]  # sorted: see evaluation
-        whole_samples = baseline(whole(M["selections"][i], uses), others, kinds)
-        for k in range(1, len(order[i])):
+        if merge and merge[1] in own and merge[0] in offered.step_samples:    # the merged step's forecast added
+            folded = offered.step_samples[merge[0]].get(metric)
+            if folded:
+                own[merge[1]] = summed([own[merge[1]], folded], rng)
+        if by_time:
+            for share in TIME_POINTS:
+                at = started[i] + span * share
+                ended = sorted((s for s in order[i] if times[(i, s)][1] <= at), key=lambda s: times[(i, s)][1])
+                to_do = [s for s in order[i] if s not in ended]
+                if not ended or not to_do:
+                    continue
+                detail = {"done": [(values[i][s], percentile(own[s], 0.5)) for s in ended],
+                          "rest": [own[s] for s in to_do], "start": started[i]}
+                out.append((share, sum(values[i][s] for s in to_do), {"model": summed([own[s] for s in to_do], rng)},
+                            i, detail))
+            continue
+        others = [(whole_of(p), done[p]) for p in sorted(fold.closed) if p in done]  # sorted: see evaluation
+        whole_samples = baseline(whole_of(i), others, kinds)
+        for k in range(0 if start else 1, len(order[i])):
             spent = sum(values[i][s] for s in order[i][:k])
             actual = done[i] - spent
             rest = summed([own[s] for s in order[i][k:]], rng)
             ratios = [values[i][s] / percentile(own[s], 0.5) for s in order[i][:k] if percentile(own[s], 0.5) > 0]
             scale = st.median(ratios) if ratios else 1.0
+            # the whole-project forecast given the amount spent: its samples beyond what is spent; where none is beyond
+            # (the project already longer than any its past gave), a forecast of nothing still to come, a miss, not a
+            # checkpoint dropped (2026-11-28; before, dropped for every arm, which left out the baseline's worst)
             reached = [x - spent for x in whole_samples or [] if x >= spent]
+            if whole_samples and not reached:
+                reached = [0.0]
+                LEFT_OUT["baseline exhausted"] = LEFT_OUT.get("baseline exhausted", 0) + 1
             forecasts = {"model": rest, "adjusted": [x * scale for x in rest], "baseline": reached or None}
+            if remaining:
+                left = set(order[i][k:])
+                pool = [(whole_of(p), sum(values[p][s] for s in left))
+                        for p in sorted(fold.closed) if p in done and p != i and left <= set(values[p])]
+                forecasts["remaining"] = baseline(whole_of(i), pool, kinds) if pool else None
             if dependent:
                 at, parts = spent, []
                 for s in order[i][k:]:
-                    f = distribution(s, metric, i, augmented[id(fold)], M["selections"], M["mu"], M["T"],
+                    f = distribution(s, metric, i, augmented[id(fold.past)], M["selections"], M["mu"], M["T"],
                                      uses=None if uses is None else set(uses) | {(DEPENDS, "elapsed")},
                                      depends="elapsed", at=at)
                     if not f:
@@ -125,7 +197,12 @@ def unfolding(dataset_id, metric, limit=None, dependent=False):
                     parts.append(f)
                     at += percentile(f, 0.5)
                 forecasts["dependent"] = summed(parts, rng)
-            out.append((k, actual, forecasts, i))
+            detail = {"done": [(values[i][s], percentile(own[s], 0.5)) for s in order[i][:k]],
+                      "rest": [own[s] for s in order[i][k:]], "start": started[i],   # for simulation.own_record
+                      "actuals": [values[i][s] for s in order[i][k:]],               # and simulation.correlated
+                      "steps": list(order[i][k:])}
+            if keep is None or k in keep:
+                out.append((k, actual, forecasts, i, detail))
     return out
 
 
@@ -133,24 +210,41 @@ def report(dataset_id, metric, rows, dependent=False, paired=False, tag=""):
     """Each arm scored on the checkpoints every arm present forecast, so no arm gains by leaving out the hard ones.
        tag: added to the file's name, for a run tested another way (simulation.unfolding_others)."""
     lines = [f"{dataset_id} {metric}: the amount still to come after k steps done, typical error (median |actual -",
-             "forecast| / forecast at r 0.5) and share over the forecast at r 0.8 (nominal 0.20); n checkpoints."]
+             "forecast| / forecast at r 0.5) and share over the forecast at r 0.8 (nominal 0.20); n checkpoints.",
+             f"  left out: {LEFT_OUT.get('overlapping', 0)} projects whose steps overlapped ({LEFT_OUT.get('kept', 0)} "
+             f"kept); the whole-project forecast exhausted (no sample beyond the amount spent, scored as nothing still "
+             f"to come, a miss) at {LEFT_OUT.get('baseline exhausted', 0)} checkpoints"]
+    before, checks, last = None, [], {}                  # checks: scores that look broken, listed at the end
     for k in sorted({row[0] for row in rows}):
         part = [(a, f) for kk, a, f, *_ in rows if kk == k]
-        arms = [n for n in ("model", "adjusted", "dependent", "baseline") if any(f.get(n) for _, f in part)]
+        arms = [n for n in ARMS if any(f.get(n) for _, f in part)]
         part = [(a, f) for a, f in part if all(f.get(n) for n in arms)]
         cells = []
-        for name in ("model", "adjusted", "dependent", "baseline"):
+        for name in ARMS:
             scored = [(a, percentile(f[name], 0.5), percentile(f[name], 0.8)) for a, f in part if f.get(name)]
             err = [error(a, m) for a, m, _ in scored]                     # 0 or less a miss
             over = sum(beyond(a, m8) for a, _, m8 in scored) / len(scored) if scored else None
             cells.append(f"{name} {st.median(err):.0%} ({over:.2f})" if err else f"{name} -")
+            if err:
+                checks.append(checked(f"{name} after {k}", st.median(err), over, err_before=last.get(name)))
+                last[name] = st.median(err)
         lines.append(f"  after {k} done (n {len(part)}): " + " | ".join(cells))
+        checks.append(checked(f"after {k}", n=len(part), before=before))
+        before = len(part)
         if paired:
             both = [(abs(a - percentile(f["model"], 0.5)), abs(a - percentile(f["baseline"], 0.5)))
                     for a, f in part if f.get("model") and f.get("baseline")]
             wins, losses = sum(m < b for m, b in both), sum(m > b for m, b in both)
             lines.append(f"      paired: the model's median closer in {wins}, the baseline's in {losses}, "
                          f"tied {len(both) - wins - losses}; sign test p {sign_test(wins, losses):.3g}")
+            both = [(abs(a - percentile(f["model"], 0.5)), abs(a - percentile(f["remaining"], 0.5)))
+                    for a, f in part if f.get("model") and f.get("remaining")]
+            if both:
+                wins, losses = sum(m < b for m, b in both), sum(m > b for m, b in both)
+                lines.append(f"      paired, the remaining steps whole: the model's median closer in {wins}, theirs in "
+                             f"{losses}; sign test p {sign_test(wins, losses):.3g}")
+    if any(checks):
+        lines += ["  Checks (scores that may be broken rather than poor; look before writing up):"] + [c for c in checks if c]
     text = "\n".join(lines)
     print(text)
     name = f"unfolding-{metric}{'-dependent' if dependent else ''}{'-paired' if paired else ''}{tag}.txt"
@@ -161,4 +255,7 @@ if __name__ == "__main__":
     dataset, metric = sys.argv[1], sys.argv[2]
     limit = next((int(a) for a in sys.argv[3:] if a.isdigit()), None)
     dependent, paired = "dependent" in sys.argv[3:], "paired" in sys.argv[3:]
-    report(dataset, metric, unfolding(dataset, metric, limit, dependent=dependent), dependent, paired)
+    merge = next((tuple(a[6:].split(":")) for a in sys.argv[3:] if a.startswith("merge=")), None)
+    remaining = "remaining" in sys.argv[3:]
+    report(dataset, metric, unfolding(dataset, metric, limit, dependent=dependent, merge=merge, remaining=remaining),
+           dependent, paired, tag=(f"-merged-{merge[0]}" if merge else "") + ("-remaining" if remaining else ""))

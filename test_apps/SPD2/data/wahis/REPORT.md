@@ -4,6 +4,17 @@ Source: WAHIS, the World Organisation for Animal Health's World Animal Health In
 public interface's API: outbreaks of high pathogenicity avian influenza in poultry, from events begun 2017 to 2024,
 10,756 kept of 11,266 listed.
 
+## Record quality
+
+From trust-*.txt in data/prospectingclaude/.
+
+- Start and end dates reported by national authorities.
+- Days unbunched.
+- No step begun before one feeding it.
+- WAHIS dates no measure: each is recorded at 0 days, a placeholder that trains its forecast at 0, the outbreak's
+  days all at resolving it.
+- The animals killed sum the species counted, slaughter included; unrecorded where no count is given.
+
 ## Preparation
 
 ### The cut
@@ -16,22 +27,26 @@ Fixed before any forecast was run on the dataset:
   by the API, 57 with no start or end, 135 with no animals at risk given).
 - Chosen to show a plan mapped before any outbreak, which an outbreak, once found, derives from the measures it
   needs. Not chosen by how well it forecasts.
-- Record quality (trust-*.txt in data/prospectingclaude/): start and end dates reported by national authorities,
-  days unbunched; no step begun before one feeding it.
 
 ### The transformation
 
 The importer (importers/import_wahis.py) fetches the events and outbreaks into data/wahis/source/ and writes:
 
-1. master_specification.json: the outbreak, with its country, kind of unit and species (categorical), animals at
-   risk and its event's outbreaks before it (numerical), all known when it is found; a node for each control measure
-   it may need.
-2. master_process.json: 13 steps in one job, the veterinary service: a step for each group of control measures
-   (cull, dispose, disinfect, zone, trace, quarantine, control movement, survey the zone, survey outside it, screen,
-   control wildlife, vaccinate), culling, disposal and disinfection in turn and the rest alongside, then resolve; 24
-   arcs, each its own product.
+1. master_specification.json: the outbreak brought under control, with its country, kind of unit and species (categorical), animals at
+   risk and its event's outbreaks before it (numerical), all known when it is found; beneath it, what the measures act
+   on, each measure applied its own node, as countries apply them one by one:
+   - the infected premises (cull, dispose, disinfect), the restricted zone (zone, control movement, survey the zone),
+     the contacts (trace, quarantine);
+   - the surroundings (survey outside the zone), the inspected animals (screening), wildlife and the population at risk
+     (vaccinate), each of one measure, the part its node.
+2. master_process.json: 13 steps in five jobs by skillset (containment: quarantine, movement control, zoning;
+   surveillance: screening, surveys in and outside the zone, tracing; destruction: culling, disposal, disinfection;
+   vaccination and wildlife control; resolution), every one the veterinary service's: a step for each group of
+   control measures, culling, disposal and disinfection in turn and the rest alongside, each into resolve; 24 arcs,
+   each its own product. Each job's steps are chained in turn (2026-11-22), so a job is held and run as one sequence.
 3. resources.json: 92 agents, each country's veterinary service.
-4. selections.json: one per outbreak, the measures it applied as instances.
+4. selections.json: one per outbreak, the parts its measures act on and the measures it applied as instances; each
+   selection derives exactly the steps its records reach.
 5. trace.json: one record per step and metric.
    - days: at each measure 0, a placeholder, not an observation (a project is delivered only once every step has a
      record); at resolve, from the outbreak's start to its end.
@@ -48,15 +63,12 @@ to 300 outbreaks a half-year; the first is history only.
 
 ## Limitations
 
-1. WAHIS dates no measure: each is recorded at 0 days, a placeholder that trains its forecast at 0, the outbreak's
-   days all at resolving it.
-2. 2,530 outbreaks list no measures: they derive resolve alone.
-3. An outbreak's end is when the country reports it ended, which may lag the work.
-4. Countries report at different detail; the agent is a country's whole service.
-5. The animals killed sum the species counted, slaughter included; unrecorded where no count is given.
-6. Only ended outbreaks are kept: the latest lean to the short ones, most in the last forward fold, where
+1. 2,530 outbreaks list no measures: they derive resolve alone.
+2. An outbreak's end is when the country reports it ended, which may lag the work.
+3. Countries report at different detail; the agent is a country's whole service.
+4. Only ended outbreaks are kept: the latest lean to the short ones, most in the last forward fold, where
    calibration is then optimistic.
-7. No tools or materials.
+5. No tools or materials.
 
 ## Mapping assumptions
 
@@ -86,8 +98,8 @@ tables are in RESULTS.md.
 
 | Item | Status | Note |
 |---|---|---|
-| Calibration | ✗ | Long outbreaks run over: 0.32 over at r 0.8. |
-| Steps against the whole project | ✗ | 47% against 45%. |
+| Calibration | ✗ | Forward 0.41 over at r 0.8 (baseline 0.56): each half-year's past holds only the outbreaks already resolved. Leave-one-out 0.17. |
+| Steps against the whole project | ✓ | 56% against 81%, on the 263 of 500 both forecast (the model 342). |
 | Transfer to sparse project types | ☐ | Countries with few outbreaks, from the others. |
 | Executor-specific forecasts | ☐ | A country's own outbreaks against all. |
 | Context after binding | ☐ | |

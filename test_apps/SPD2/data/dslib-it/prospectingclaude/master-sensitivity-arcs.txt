@@ -1,40 +1,38 @@
-dslib-it duration: as built 36% (over at r 0.8 0.17); each reasoned arc between steps dropped alone, the whole project's typical error (over at r 0.8):
-  analysis-conceptual-design -> design-integration-mapping: 36% (0.17), +0 points
-  analysis-conceptual-design -> design-isp-design: 36% (0.17), +0 points
-  analysis-conceptual-design -> user-interface-design: 36% (0.17), +0 points
-  bug-fixing -> deploy-to-production: 36% (0.17), +0 points
-  business-analysis -> analysis-conceptual-design: 36% (0.17), +0 points
-  business-analysis -> design-isp-design: 36% (0.17), +0 points
-  coding -> validation-and-support: 36% (0.17), +0 points
-  design-integration-mapping -> test-coordination: 36% (0.17), +0 points
-  design-integration-mapping -> test-preparation: 36% (0.17), +0 points
-  design-integration-mapping -> user-interface-design: 36% (0.17), +0 points
-  design-isp-design -> coding: 36% (0.17), +0 points
-  design-isp-design -> test-coordination: 36% (0.17), +0 points
-  design-isp-design -> test-preparation: 36% (0.17), +0 points
-  project-management -> requirements: 36% (0.17), +0 points
-  project-management -> validation-and-support: 36% (0.17), +0 points
-  requirements -> business-analysis: 36% (0.17), +0 points
-  requirements -> design-integration-mapping: 36% (0.17), +0 points
-  requirements -> design-isp-design: 36% (0.17), +0 points
-  requirements -> technical-design: 36% (0.17), +0 points
-  requirements -> user-interface-design: 36% (0.17), +0 points
-  technical-assembly-test -> bug-fixing: 36% (0.17), +0 points
-  technical-assembly-test -> test-execution: 36% (0.17), +0 points
-  technical-design -> design-integration-mapping: 36% (0.17), +0 points
-  technical-design -> test-coordination: 36% (0.17), +0 points
-  test-coordination -> deploy-to-production: 36% (0.17), +0 points
-  test-coordination -> test-execution: 36% (0.17), +0 points
-  test-execution -> test-ict-regression-testing: 36% (0.17), +0 points
-  test-ict-regression-testing -> deploy-to-production: 36% (0.17), +0 points
-  test-ict-regression-testing -> uat-support: 36% (0.17), +0 points
-  test-preparation -> deploy-to-production: 36% (0.17), +0 points
-  test-preparation -> test-coordination: 36% (0.17), +0 points
-  uat-support -> deploy-to-production: 36% (0.17), +0 points
-  user-interface-design -> design-isp-design: 36% (0.17), +0 points
-  user-interface-design -> test-coordination: 36% (0.17), +0 points
-  user-interface-design -> test-preparation: 36% (0.17), +0 points
-  test-execution -> deploy-to-production: 40% (0.17), +4 points
-  business-analysis -> technical-design: 41% (0.17), +6 points
-  coding -> technical-assembly-test: 43% (0.17), +7 points
-  technical-design -> test-preparation: 49% (0.17), +13 points
+dslib-it duration: as built 28% (over at r 0.8 0.23); each reasoned arc between steps dropped alone, the whole project's typical error on the as built actual (over at r 0.8; against the variant's own actual):
+  coding -> validation-and-support: 23% (0.23; 28%), -6 points
+  business-analysis -> technical-design: 25% (0.23; 29%), -4 points
+  requirements -> business-analysis: 25% (0.23; 28%), -3 points
+  technical-assembly-test -> bug-fixing: 25% (0.23; 28%), -3 points
+  analysis-conceptual-design -> design-integration-mapping: 28% (0.23; 28%), +0 points
+  analysis-conceptual-design -> design-isp-design: 28% (0.23; 28%), +0 points
+  analysis-conceptual-design -> user-interface-design: 28% (0.23; 28%), +0 points
+  bug-fixing -> deploy-to-production: 28% (0.23; 28%), +0 points
+  business-analysis -> analysis-conceptual-design: 28% (0.23; 28%), +0 points
+  business-analysis -> design-isp-design: 28% (0.23; 28%), +0 points
+  coding -> technical-assembly-test: 28% (0.23; 26%), +0 points
+  design-integration-mapping -> test-coordination: 28% (0.23; 28%), +0 points
+  design-integration-mapping -> test-preparation: 28% (0.23; 28%), +0 points
+  design-integration-mapping -> user-interface-design: 28% (0.23; 28%), +0 points
+  design-isp-design -> coding: 28% (0.23; 28%), +0 points
+  design-isp-design -> test-coordination: 28% (0.23; 28%), +0 points
+  design-isp-design -> test-preparation: 28% (0.23; 28%), +0 points
+  requirements -> design-integration-mapping: 28% (0.23; 28%), +0 points
+  requirements -> design-isp-design: 28% (0.23; 28%), +0 points
+  requirements -> technical-design: 28% (0.23; 28%), +0 points
+  requirements -> user-interface-design: 28% (0.23; 28%), +0 points
+  technical-assembly-test -> test-execution: 28% (0.23; 28%), +0 points
+  technical-design -> design-integration-mapping: 28% (0.23; 28%), +0 points
+  technical-design -> test-coordination: 28% (0.23; 28%), +0 points
+  technical-design -> test-preparation: 28% (0.23; 28%), +0 points
+  test-coordination -> deploy-to-production: 28% (0.23; 28%), +0 points
+  test-coordination -> test-execution: 28% (0.23; 29%), +0 points
+  test-execution -> deploy-to-production: 28% (0.23; 28%), +0 points
+  test-execution -> test-ict-regression-testing: 28% (0.23; 28%), +0 points
+  test-ict-regression-testing -> deploy-to-production: 28% (0.23; 28%), +0 points
+  test-ict-regression-testing -> uat-support: 28% (0.23; 28%), +0 points
+  test-preparation -> deploy-to-production: 28% (0.23; 28%), +0 points
+  test-preparation -> test-coordination: 28% (0.23; 29%), +0 points
+  uat-support -> deploy-to-production: 28% (0.23; 28%), +0 points
+  user-interface-design -> design-isp-design: 28% (0.23; 28%), +0 points
+  user-interface-design -> test-coordination: 28% (0.23; 28%), +0 points
+  user-interface-design -> test-preparation: 28% (0.23; 28%), +0 points

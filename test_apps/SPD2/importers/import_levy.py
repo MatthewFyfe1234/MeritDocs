@@ -134,13 +134,13 @@ def route_moves(orders):
 # each necessitating the operation that makes it; the order itself brings its final inspection and packing, and a
 # change of the part's version its fixes. The source records the operations, not the features: an order's features
 # are read from the operations it reached.
-FEATURES = [("machined", "Machined", ["machining", "machining-qc"]), ("marked", "Marked", ["laser"]),
-            ("flat-ground", "Flat ground", ["flat-grinding"]), ("heat-treated", "Heat treated", ["heat"]),
-            ("lapped", "Lapped", ["lapping"]), ("round-ground", "Round ground", ["round-grinding"])]
-SPECIFICATION = ("order", "Work order", ["final-qc", "packing"], [{"name": "quantity", "kind": "numerical"}], [
+FEATURES = [("machined", "Machined form", ["machining", "machining-qc"]), ("marked", "Laser marking", ["laser"]),
+            ("flat-ground", "Flat-ground faces", ["flat-grinding"]), ("heat-treated", "Hardening", ["heat"]),
+            ("lapped", "Lapped faces", ["lapping"]), ("round-ground", "Round-ground diameters", ["round-grinding"])]
+SPECIFICATION = ("order", "Ordered parts", ["final-qc", "packing"], [{"name": "quantity", "kind": "numerical"}], [
     ("part", "Part", [], [{"name": "type", "kind": "categorical"}],
      [(node, name, steps, [], []) for node, name, steps in FEATURES]),
-    ("version", "Version change", ["fix"], [], []),
+    ("version", "Revision", ["fix"], [], []),
 ])
 
 

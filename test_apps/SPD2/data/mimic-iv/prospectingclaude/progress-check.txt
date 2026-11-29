@@ -1,0 +1,33 @@
+mimic-iv duration, forecasting during progress on 300 stays: at each checkpoint, the steps done, hours spent and still to come (medians), the model's and the baseline's median for what is left, and the baseline's draws that reached the hours spent (of 1,000)
+
+  after 1 done (n 298): still to come 120 h; model 120 h; baseline 117 h, its draws left 10000 (of 1,000), no draws left in 0
+    209 with ed done
+    58 with pre-op done
+    21 with ward done
+    4 with ward-before done
+
+  after 2 done (n 264): still to come 57 h; model 103 h; baseline 93 h, its draws left 8850 (of 1,000), no draws left in 0
+    113 with ed > ward done
+    55 with pre-op > operate done
+    36 with ed > icu done
+    22 with ed > ventilate done
+
+  after 3 done (n 141): still to come 92 h; model 110 h; baseline 118 h, its draws left 9370 (of 1,000), no draws left in 0
+    52 with pre-op > operate > ventilate done
+    33 with ed > icu > ward done
+    17 with ed > ward-before > icu done
+    15 with ed > ventilate > icu done
+
+  after 4 done (n 99): still to come 56 h; model 72 h; baseline 100 h, its draws left 9525 (of 1,000), no draws left in 0
+    52 with pre-op > operate > ventilate > icu done
+    17 with ed > ward-before > icu > ward done
+    12 with ed > ventilate > icu > ward done
+    7 with ed > pre-op > operate > ventilate done
+
+  after 5 done (n 59): still to come 3 h; model 2 h; baseline 57 h, its draws left 6688 (of 1,000), no draws left in 0
+    51 with pre-op > operate > ventilate > icu > ward done
+    7 with ed > pre-op > operate > ventilate > icu done
+    1 with ed > ward-before > ventilate > icu > ward done
+
+  after 6 done (n 7): still to come 2 h; model 2 h; baseline 78 h, its draws left 5455 (of 1,000), no draws left in 0
+    7 with ed > pre-op > operate > ventilate > icu > ward done

@@ -1,19 +1,19 @@
 
 evaluation-duration-own: mimic-iv duration, 500 projects tested
-  whole project: model 44%, baseline 37%
-  over at r 0.5 (nominal 0.50): model 0.47, baseline 0.53
-  over at r 0.8 (nominal 0.20): model 0.27, baseline 0.19
-  over at r 0.9 (nominal 0.10): model 0.20, baseline 0.10
-  step discharge (n 441): model 48%, plain 42%, over at r 0.5 / 0.8 0.51 / 0.26
-  step ed (n 363): model 39%, plain 34%, over at r 0.5 / 0.8 0.48 / 0.23
-  step icu (n 288): model 54%, plain 54%, over at r 0.5 / 0.8 0.47 / 0.22
-  step operate (n 106): model 44%, plain 31%, over at r 0.5 / 0.8 0.49 / 0.19
-  step pre-op (n 106): model 61%, plain 90%, over at r 0.5 / 0.8 0.57 / 0.25
-  step ventilate (n 97): model 58%, plain 41%, over at r 0.5 / 0.8 0.52 / 0.26
-  step ward (n 461): model 50%, plain 46%, over at r 0.5 / 0.8 0.50 / 0.29
-  step ward-before (n 35): model 94%, plain 88%, over at r 0.5 / 0.8 0.46 / 0.40
+  whole project: model 41%, baseline 37%, scored on 499 (forecast: model 499, baseline 499, both 499)
+  over at r 0.5 (nominal 0.50): model 0.45, baseline 0.48
+  over at r 0.8 (nominal 0.20): model 0.23, baseline 0.21
+  over at r 0.9 (nominal 0.10): model 0.19, baseline 0.11
+  step discharge (n 454): model 45%, plain 45%, over at r 0.5 / 0.8 0.50 / 0.23
+  step ed (n 354): model 37%, plain 37%, over at r 0.5 / 0.8 0.48 / 0.27
+  step icu (n 261): model 57%, plain 54%, over at r 0.5 / 0.8 0.47 / 0.25
+  step operate (n 107): model 58%, plain 43%, over at r 0.5 / 0.8 0.59 / 0.36
+  step pre-op (n 107): model 63%, plain 90%, over at r 0.5 / 0.8 0.50 / 0.20
+  step ventilate (n 147): model 58%, plain 70%, over at r 0.5 / 0.8 0.51 / 0.29
+  step ward (n 473): model 48%, plain 46%, over at r 0.5 / 0.8 0.44 / 0.24
+  step ward-before (n 34): model 93%, plain 88%, over at r 0.5 / 0.8 0.44 / 0.26
 
-mimic-iv, whole project: typical error, each run on what it forecast | on the 498 projects every run forecast, with the share over at r 0.8
-  everyone's: 500 of 500 forecast, 37% | 37%, 0.18
-  mixed: 500 of 500 forecast, 40% | 39%, 0.20
-  own only: 498 of 500 forecast, 44% | 44%, 0.27
+mimic-iv, whole project: typical error, each run on what it forecast | on the 499 projects every run forecast, with the share over at r 0.8
+  everyone's: 499 of 500 forecast, 37% | 37%, 0.19
+  mixed: 499 of 500 forecast, 38% | 38%, 0.19
+  own only: 499 of 500 forecast, 41% | 41%, 0.23

@@ -1,3 +1,8 @@
 hot turnaround: the amount still to come after k steps done, typical error (median |actual -
 forecast| / forecast at r 0.5) and share over the forecast at r 0.8 (nominal 0.20); n checkpoints.
-  after 1 done (n 60): model 93% (0.07) | adjusted 181% (0.60) | baseline 92% (0.12)
+  left out: 0 projects whose steps overlapped (2486 kept); the whole-project forecast exhausted (no sample beyond the amount spent, scored as nothing still to come, a miss) at 10 checkpoints
+  after 1 done (n 50): model 1322% (0.96) | adjusted 2395% (0.70) | dependent - | baseline 1376% (0.96) | remaining -
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model after 1: exceeded at r 0.8 in 0.96; typical error 1322%
+      check adjusted after 1: exceeded at r 0.8 in 0.70; typical error 2395%
+      check baseline after 1: exceeded at r 0.8 in 0.96; typical error 1376%

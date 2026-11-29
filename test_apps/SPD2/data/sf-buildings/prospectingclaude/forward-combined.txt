@@ -1,0 +1,11 @@
+sf-buildings days, contexts off, on the 461 projects every arm's model and the baseline forecast: typical error, ratio error, over at r 0.8
+  as is, as is                   model 98%, 164%, 0.53; baseline 107%, 171%, 0.58
+  as is, calibrated              model 82%, 144%, 0.42; baseline 82%, 145%, 0.43
+  bound, as is                   model 75%, 113%, 0.40; baseline 107%, 171%, 0.58
+  bound, calibrated              model 78%, 117%, 0.41; baseline 82%, 145%, 0.43
+  bound + fallback, as is        model 75%, 113%, 0.40; baseline 107%, 171%, 0.58
+  bound + fallback, calibrated   model 78%, 117%, 0.41; baseline 82%, 145%, 0.43
+bound + fallback, calibrated, project by project (ratio error):
+  against the baseline calibrated: closer on 261, further on 199, sign test p 0.004
+  against the baseline as it is: closer on 305, further on 155, sign test p 0.000
+  against the model as it is: closer on 309, further on 151, sign test p 0.000

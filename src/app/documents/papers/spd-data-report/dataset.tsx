@@ -26,6 +26,9 @@ export type Dataset = {
   preparation?: ReactNode;
   /** The master built over the source: steps, jobs, arcs and their basis, the specification, what was left out; then the model's form. */
   authoring?: ReactNode;
+  /** How the forecasts were tested and scored, where the source departs from or adds to the central report's: the
+      folds, the forecasts compared, and the target where it can be read more than one way. */
+  scoring?: ReactNode;
   /** What the checklist shows for this source, in a few paragraphs: the figures, the reasons and what is specific to
       it; by stage, each under its part of the checklist, or as one block after the whole (the older form). */
   findings?: ReactNode | Partial<Record<Stage, ReactNode>>;
@@ -66,6 +69,8 @@ export function makeReport(d: Dataset): PaperConfig {
         <h2>Method</h2>
         <h3>Authoring the master</h3>
         {d.authoring ?? todo('Steps, jobs and arcs, and the basis of each; the specification; what was left out; then the model’s form: master process, master specification, agents, selections and records.')}
+        <h3>Forecasting and scoring</h3>
+        {d.scoring ?? todo('How the forecasts were tested (forward in time or leave-one-out, and why), the forecasts the model is set against, the projects scored and any not forecast, and the target where it can be read more than one way; the definitions as in the central report.')}
         <h2>Findings</h2>
         <Legend />
         {isStaged(d.findings) ? stages.map(stage => (
@@ -77,7 +82,7 @@ export function makeReport(d: Dataset): PaperConfig {
         )) : (
           <>
             <Checklist entries={withDerived(d)} />
-            {d.findings ?? todo('What the checklist shows for this source: the forecasting from the baseline on, the context, control, and what is specific to the source, with the figures and their reasons.')}
+            {d.findings ?? todo('What the checklist shows for this source: the forecasting from the step baseline on, the context, control, and what is specific to the source, with the figures and their reasons.')}
           </>
         )}
         <Bibliography />

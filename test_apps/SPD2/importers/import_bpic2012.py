@@ -6,6 +6,16 @@ Each application that staff worked on is a project on one shared master process,
 a named resource, perhaps over several sessions, so the time worked on it is recorded apart from the time waiting.
 Who did a session is the resource that started it.
 
+What an application takes on grows with the bank's and the customer's decisions (SPECIFICATION, 2026-11-28), each
+part added once decided: the application, with the amount requested; a lead where it arrived as one, to be handled;
+the application form, once taken forward, to be completed (not the application's own step, as 2,240 were declined at
+the lead); the offer, once accepted, followed up; the file the customer returns, the signed offer and its documents,
+to be validated, with its missing documents where they are, followed up. The parts are siblings: the order they
+come in is the process's arcs. The offer is one node however many were made: offers after the first are made during
+the follow-up, so their number, counted as instances, would hand the forecasts its outcome. A declined application
+is one these decisions never extended. Until 2026-11-28 each stage was a node of its own, so a declined application read as one needing
+fewer steps.
+
 Usage:
     py -m importers.import_bpic2012     (re)import data/bpic2012/ from data/bpic2012/source/
 """
@@ -34,6 +44,16 @@ STEP = {item: s for s, _, _, _, item in STAGES}
 
 PRODUCT = {None: "Application", "leads": "Qualified lead", "complete": "Completed application",
            "offers": "Accepted offer", "validate": "Validated application", "incomplete": "Completed file"}
+
+# What an application takes on, each part added as its decision is made: (id, name, steps, descriptors, children)
+SPECIFICATION = ("application", "Loan", [], [{"name": "amount", "kind": "numerical"}], [
+    ("lead", "Lead", ["leads"], [], []),
+    ("form", "Application form", ["complete"], [], []),
+    ("offer", "Offer", ["offers"], [], []),
+    ("file", "Returned file", ["validate"], [], [
+        ("missing", "Missing documents", ["incomplete"], [], []),
+    ]),
+])
 
 METRICS = [
     {"name": "turnaround", "kind": "numerical"},                    # hours, first scheduled to last completed
@@ -106,18 +126,31 @@ def read_applications():
     return cases
 
 
+def selection(i, c, odd):
+    """The application's selection (SPECIFICATION) from the stages it reached: each part where its step was reached.
+       Missing documents without a returned file (an incomplete-file follow-up with no validation) is counted in odd
+       and the file placed, with no step recorded for it."""
+    st = c["stages"]
+    if "incomplete" in st and "validate" not in st:
+        odd["incomplete without validate"] += 1
+    node = {"leads": "lead", "complete": "form", "offers": "offer"}
+    missing = [instance(i, "missing")] if "incomplete" in st else []
+    file = [instance(i, "file", children=missing)] if "validate" in st or missing else []
+    return instance(i, "application", {"amount": c["amount"]}, [instance(i, node[s]) for s in ORDER
+                                                                if s in node and s in st] + file)
+
+
 def derive():
-    """The process, an arc for each move between stages the applications make; the application, with the amount
-       requested, and a node for each stage it may reach; each application's stages reached."""
+    """The process, an arc for each move between stages the applications make; each application's selection, the
+       nodes its decisions added (SPECIFICATION)."""
     cases = read_applications()
     made = moves([s for s in ORDER if s in c["stages"]] for c in cases.values())
+    odd = Counter()
+    selections = {i: selection(i, c, odd) for i, c in cases.items()}
+    print(f"stages reached without their parent's: {dict(odd)}")
     build(DATASET_ID,
           process_from_moves([(s, name, j, job) for s, name, j, job, _ in STAGES], made, PRODUCT, METRICS),
-          specification(("application", "Application", [], [{"name": "amount", "kind": "numerical"}],
-                         [(s, name, [s], [], []) for s, name, *_ in STAGES])),
-          {i: instance(i, "application", {"amount": c["amount"]},
-                       [instance(i, s) for s in ORDER if s in c["stages"]]) for i, c in cases.items()},
-          derive_trace(cases),
+          specification(SPECIFICATION), selections, derive_trace(cases),
           lambda a: f"Resource {a[1:]}", records=RECORDS)
 
 

@@ -8,115 +8,8 @@
     },
     "children": [
       {
-        "id": "C2015-10-production-deployment",
-        "node": "production-deployment",
-        "values": {},
-        "children": []
-      },
-      {
-        "id": "C2015-10-information-system",
-        "node": "information-system",
-        "values": {},
-        "children": [
-          {
-            "id": "C2015-10-coded-component-aia",
-            "node": "coded-component",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-10-coded-component-dwh",
-            "node": "coded-component",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-10-coded-component-hp",
-            "node": "coded-component",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-10-coded-component-tgl",
-            "node": "coded-component",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-10-tested-component-aia",
-            "node": "tested-component",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-10-tested-component-dwh",
-            "node": "tested-component",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-10-tested-component-hp",
-            "node": "tested-component",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-10-tested-component-tgl",
-            "node": "tested-component",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-10-ict-testing",
-            "node": "ict-testing",
-            "values": {},
-            "children": []
-          }
-        ]
-      },
-      {
-        "id": "C2015-10-design-documents",
-        "node": "design-documents",
-        "values": {},
-        "children": [
-          {
-            "id": "C2015-10-designed-component-aia",
-            "node": "designed-component",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-10-designed-component-dwh",
-            "node": "designed-component",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-10-designed-component-hp",
-            "node": "designed-component",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-10-designed-component-tgl",
-            "node": "designed-component",
-            "values": {},
-            "children": []
-          }
-        ]
-      },
-      {
-        "id": "C2015-10-coding-work",
-        "node": "coding-work",
-        "values": {
-          "planned cost": 6450.0,
-          "planned duration": 86.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-10-deploy-to-production-work",
-        "node": "deploy-to-production-work",
+        "id": "C2015-10-production-release",
+        "node": "production-release",
         "values": {
           "planned cost": 600.0,
           "planned duration": 8.0
@@ -124,30 +17,151 @@
         "children": []
       },
       {
-        "id": "C2015-10-project-management-work",
-        "node": "project-management-work",
-        "values": {
-          "planned cost": 1890.0,
-          "planned duration": 21.0
-        },
+        "id": "C2015-10-design-documents",
+        "node": "design-documents",
+        "values": {},
         "children": []
       },
       {
-        "id": "C2015-10-technical-design-work",
-        "node": "technical-design-work",
-        "values": {
-          "planned cost": 6150.0,
-          "planned duration": 82.0
-        },
-        "children": []
+        "id": "C2015-10-component-aia",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-10-component-aia-component-design",
+            "node": "component-design",
+            "values": {
+              "planned cost": 1125.0,
+              "planned duration": 15.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-10-component-aia-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 1125.0,
+              "planned duration": 15.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-10-component-aia-component-tests",
+            "node": "component-tests",
+            "values": {
+              "planned cost": 1125.0,
+              "planned duration": 15.0
+            },
+            "children": []
+          }
+        ]
       },
       {
-        "id": "C2015-10-test-execution-work",
-        "node": "test-execution-work",
-        "values": {
-          "planned cost": 3900.0,
-          "planned duration": 52.0
-        },
+        "id": "C2015-10-component-dwh",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-10-component-dwh-component-design",
+            "node": "component-design",
+            "values": {
+              "planned cost": 2700.0,
+              "planned duration": 36.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-10-component-dwh-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 1725.0,
+              "planned duration": 23.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-10-component-dwh-component-tests",
+            "node": "component-tests",
+            "values": {
+              "planned cost": 600.0,
+              "planned duration": 8.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-10-component-hp",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-10-component-hp-component-design",
+            "node": "component-design",
+            "values": {
+              "planned cost": 1725.0,
+              "planned duration": 23.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-10-component-hp-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 1725.0,
+              "planned duration": 23.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-10-component-hp-component-tests",
+            "node": "component-tests",
+            "values": {
+              "planned cost": 1725.0,
+              "planned duration": 23.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-10-component-tgl",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-10-component-tgl-component-design",
+            "node": "component-design",
+            "values": {
+              "planned cost": 600.0,
+              "planned duration": 8.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-10-component-tgl-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 1875.0,
+              "planned duration": 25.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-10-component-tgl-component-tests",
+            "node": "component-tests",
+            "values": {
+              "planned cost": 450.0,
+              "planned duration": 6.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-10-information-system",
+        "node": "information-system",
+        "values": {},
         "children": []
       }
     ]
@@ -161,34 +175,21 @@
     },
     "children": [
       {
-        "id": "C2015-11-validation-and-support",
-        "node": "validation-and-support",
-        "values": {},
+        "id": "C2015-11-validated-solution",
+        "node": "validated-solution",
+        "values": {
+          "planned cost": 1725.0,
+          "planned duration": 23.0
+        },
         "children": []
-      },
-      {
-        "id": "C2015-11-information-system",
-        "node": "information-system",
-        "values": {},
-        "children": [
-          {
-            "id": "C2015-11-application-code",
-            "node": "application-code",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-11-bug-fixes",
-            "node": "bug-fixes",
-            "values": {},
-            "children": []
-          }
-        ]
       },
       {
         "id": "C2015-11-requirements-specification",
         "node": "requirements-specification",
-        "values": {},
+        "values": {
+          "planned cost": 1275.0,
+          "planned duration": 17.0
+        },
         "children": []
       },
       {
@@ -199,70 +200,45 @@
           {
             "id": "C2015-11-business-analysis",
             "node": "business-analysis",
-            "values": {},
+            "values": {
+              "planned cost": 4500.0,
+              "planned duration": 50.0
+            },
             "children": []
           }
         ]
       },
       {
-        "id": "C2015-11-handover-package",
-        "node": "handover-package",
+        "id": "C2015-11-component",
+        "node": "component",
         "values": {},
-        "children": []
+        "children": [
+          {
+            "id": "C2015-11-component-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 2250.0,
+              "planned duration": 30.0
+            },
+            "children": []
+          }
+        ]
       },
       {
-        "id": "C2015-11-bug-fixing-work",
-        "node": "bug-fixing-work",
-        "values": {
-          "planned cost": 2850.0,
-          "planned duration": 38.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-11-business-analysis-work",
-        "node": "business-analysis-work",
-        "values": {
-          "planned cost": 4500.0,
-          "planned duration": 50.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-11-coding-work",
-        "node": "coding-work",
-        "values": {
-          "planned cost": 2250.0,
-          "planned duration": 30.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-11-project-management-work",
-        "node": "project-management-work",
-        "values": {
-          "planned cost": 1800.0,
-          "planned duration": 20.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-11-requirements-work",
-        "node": "requirements-work",
-        "values": {
-          "planned cost": 1275.0,
-          "planned duration": 17.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-11-validation-and-support-work",
-        "node": "validation-and-support-work",
-        "values": {
-          "planned cost": 1725.0,
-          "planned duration": 23.0
-        },
-        "children": []
+        "id": "C2015-11-information-system",
+        "node": "information-system",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-11-fixes",
+            "node": "fixes",
+            "values": {
+              "planned cost": 2850.0,
+              "planned duration": 38.0
+            },
+            "children": []
+          }
+        ]
       }
     ]
   },
@@ -275,66 +251,13 @@
     },
     "children": [
       {
-        "id": "C2015-12-validation-and-support",
-        "node": "validation-and-support",
-        "values": {},
+        "id": "C2015-12-validated-solution",
+        "node": "validated-solution",
+        "values": {
+          "planned cost": 20475.0,
+          "planned duration": 273.0
+        },
         "children": []
-      },
-      {
-        "id": "C2015-12-information-system",
-        "node": "information-system",
-        "values": {},
-        "children": [
-          {
-            "id": "C2015-12-coded-component-boeking-teruggave",
-            "node": "coded-component",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-12-coded-component-impact-op-andere-progs",
-            "node": "coded-component",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-12-coded-component-landscape-document-voorzien",
-            "node": "coded-component",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-12-coded-component-lay-out-brief",
-            "node": "coded-component",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-12-coded-component-methode-fractioneren",
-            "node": "coded-component",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-12-coded-component-proces-opzetten",
-            "node": "coded-component",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-12-ict-testing",
-            "node": "ict-testing",
-            "values": {},
-            "children": [
-              {
-                "id": "C2015-12-test-preparation",
-                "node": "test-preparation",
-                "values": {},
-                "children": []
-              }
-            ]
-          }
-        ]
       },
       {
         "id": "C2015-12-functional-analysis",
@@ -344,7 +267,10 @@
           {
             "id": "C2015-12-business-analysis",
             "node": "business-analysis",
-            "values": {},
+            "values": {
+              "planned cost": 22200.0,
+              "planned duration": 296.0
+            },
             "children": []
           }
         ]
@@ -353,134 +279,276 @@
         "id": "C2015-12-design-documents",
         "node": "design-documents",
         "values": {},
+        "children": []
+      },
+      {
+        "id": "C2015-12-component-aanleveren-input",
+        "node": "component",
+        "values": {},
         "children": [
           {
-            "id": "C2015-12-designed-component-aanleveren-input",
-            "node": "designed-component",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-12-designed-component-aanpassingen-aanbieding",
-            "node": "designed-component",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-12-designed-component-boeking-teruggave",
-            "node": "designed-component",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-12-designed-component-convertie-teruggaves",
-            "node": "designed-component",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-12-designed-component-creatie-artikels",
-            "node": "designed-component",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-12-designed-component-impact-op-andere-progs",
-            "node": "designed-component",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-12-designed-component-lay-out-brief",
-            "node": "designed-component",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-12-designed-component-mailoptie",
-            "node": "designed-component",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-12-designed-component-methode-fractioneren",
-            "node": "designed-component",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-12-designed-component-opzet-oms",
-            "node": "designed-component",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-12-designed-component-proces-opzetten",
-            "node": "designed-component",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-12-designed-component-stopzetting-afbetalingsplan",
-            "node": "designed-component",
-            "values": {},
+            "id": "C2015-12-component-aanleveren-input-component-design",
+            "node": "component-design",
+            "values": {
+              "planned cost": 4500.0,
+              "planned duration": 60.0
+            },
             "children": []
           }
         ]
       },
       {
-        "id": "C2015-12-business-analysis-work",
-        "node": "business-analysis-work",
-        "values": {
-          "planned cost": 22200.0,
-          "planned duration": 296.0
-        },
-        "children": []
+        "id": "C2015-12-component-aanpassingen-aanbieding",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-12-component-aanpassingen-aanbieding-component-design",
+            "node": "component-design",
+            "values": {
+              "planned cost": 3975.0,
+              "planned duration": 53.0
+            },
+            "children": []
+          }
+        ]
       },
       {
-        "id": "C2015-12-coding-work",
-        "node": "coding-work",
-        "values": {
-          "planned cost": 25800.0,
-          "planned duration": 344.0
-        },
-        "children": []
+        "id": "C2015-12-component-boeking-teruggave",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-12-component-boeking-teruggave-component-design",
+            "node": "component-design",
+            "values": {
+              "planned cost": 2850.0,
+              "planned duration": 38.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-12-component-boeking-teruggave-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 3975.0,
+              "planned duration": 53.0
+            },
+            "children": []
+          }
+        ]
       },
       {
-        "id": "C2015-12-project-management-work",
-        "node": "project-management-work",
-        "values": {
-          "planned cost": 23670.0,
-          "planned duration": 263.0
-        },
-        "children": []
+        "id": "C2015-12-component-convertie-teruggaves",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-12-component-convertie-teruggaves-component-design",
+            "node": "component-design",
+            "values": {
+              "planned cost": 2250.0,
+              "planned duration": 30.0
+            },
+            "children": []
+          }
+        ]
       },
       {
-        "id": "C2015-12-technical-design-work",
-        "node": "technical-design-work",
-        "values": {
-          "planned cost": 29175.0,
-          "planned duration": 389.0
-        },
-        "children": []
+        "id": "C2015-12-component-creatie-artikels",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-12-component-creatie-artikels-component-design",
+            "node": "component-design",
+            "values": {
+              "planned cost": 600.0,
+              "planned duration": 8.0
+            },
+            "children": []
+          }
+        ]
       },
       {
-        "id": "C2015-12-test-preparation-work",
-        "node": "test-preparation-work",
-        "values": {
-          "planned cost": 11250.0,
-          "planned duration": 150.0
-        },
-        "children": []
+        "id": "C2015-12-component-impact-op-andere-progs",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-12-component-impact-op-andere-progs-component-design",
+            "node": "component-design",
+            "values": {
+              "planned cost": 3300.0,
+              "planned duration": 44.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-12-component-impact-op-andere-progs-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 10350.0,
+              "planned duration": 138.0
+            },
+            "children": []
+          }
+        ]
       },
       {
-        "id": "C2015-12-validation-and-support-work",
-        "node": "validation-and-support-work",
-        "values": {
-          "planned cost": 20475.0,
-          "planned duration": 273.0
-        },
-        "children": []
+        "id": "C2015-12-component-landscape-document-voorzien",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-12-component-landscape-document-voorzien-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 2925.0,
+              "planned duration": 39.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-12-component-lay-out-brief",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-12-component-lay-out-brief-component-design",
+            "node": "component-design",
+            "values": {
+              "planned cost": 2850.0,
+              "planned duration": 38.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-12-component-lay-out-brief-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 2850.0,
+              "planned duration": 38.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-12-component-mailoptie",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-12-component-mailoptie-component-design",
+            "node": "component-design",
+            "values": {
+              "planned cost": 1125.0,
+              "planned duration": 15.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-12-component-methode-fractioneren",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-12-component-methode-fractioneren-component-design",
+            "node": "component-design",
+            "values": {
+              "planned cost": 2100.0,
+              "planned duration": 28.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-12-component-methode-fractioneren-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 3975.0,
+              "planned duration": 53.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-12-component-opzet-oms",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-12-component-opzet-oms-component-design",
+            "node": "component-design",
+            "values": {
+              "planned cost": 1125.0,
+              "planned duration": 15.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-12-component-proces-opzetten",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-12-component-proces-opzetten-component-design",
+            "node": "component-design",
+            "values": {
+              "planned cost": 750.0,
+              "planned duration": 10.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-12-component-proces-opzetten-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 1725.0,
+              "planned duration": 23.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-12-component-stopzetting-afbetalingsplan",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-12-component-stopzetting-afbetalingsplan-component-design",
+            "node": "component-design",
+            "values": {
+              "planned cost": 3750.0,
+              "planned duration": 50.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-12-information-system",
+        "node": "information-system",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-12-test-cases",
+            "node": "test-cases",
+            "values": {
+              "planned cost": 11250.0,
+              "planned duration": 150.0
+            },
+            "children": []
+          }
+        ]
       }
     ]
   },
@@ -493,59 +561,21 @@
     },
     "children": [
       {
-        "id": "C2015-13-production-deployment",
-        "node": "production-deployment",
-        "values": {},
+        "id": "C2015-13-production-release",
+        "node": "production-release",
+        "values": {
+          "planned cost": 975.0,
+          "planned duration": 13.0
+        },
         "children": []
-      },
-      {
-        "id": "C2015-13-information-system",
-        "node": "information-system",
-        "values": {},
-        "children": [
-          {
-            "id": "C2015-13-assembly-test",
-            "node": "assembly-test",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-13-bug-fixes",
-            "node": "bug-fixes",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-13-ict-testing",
-            "node": "ict-testing",
-            "values": {},
-            "children": [
-              {
-                "id": "C2015-13-test-preparation",
-                "node": "test-preparation",
-                "values": {},
-                "children": []
-              },
-              {
-                "id": "C2015-13-test-coordination",
-                "node": "test-coordination",
-                "values": {},
-                "children": []
-              },
-              {
-                "id": "C2015-13-test-execution",
-                "node": "test-execution",
-                "values": {},
-                "children": []
-              }
-            ]
-          }
-        ]
       },
       {
         "id": "C2015-13-requirements-specification",
         "node": "requirements-specification",
-        "values": {},
+        "values": {
+          "planned cost": 150.0,
+          "planned duration": 2.0
+        },
         "children": []
       },
       {
@@ -556,7 +586,10 @@
           {
             "id": "C2015-13-conceptual-design",
             "node": "conceptual-design",
-            "values": {},
+            "values": {
+              "planned cost": 150.0,
+              "planned duration": 2.0
+            },
             "children": []
           }
         ]
@@ -565,104 +598,82 @@
         "id": "C2015-13-design-documents",
         "node": "design-documents",
         "values": {},
+        "children": []
+      },
+      {
+        "id": "C2015-13-component-data",
+        "node": "component",
+        "values": {},
         "children": [
           {
-            "id": "C2015-13-designed-component-data",
-            "node": "designed-component",
-            "values": {},
+            "id": "C2015-13-component-data-component-design",
+            "node": "component-design",
+            "values": {
+              "planned cost": 150.0,
+              "planned duration": 2.0
+            },
             "children": []
           }
         ]
       },
       {
-        "id": "C2015-13-analysis-conceptual-design-work",
-        "node": "analysis-conceptual-design-work",
-        "values": {
-          "planned cost": 150.0,
-          "planned duration": 2.0
-        },
-        "children": []
+        "id": "C2015-13-component",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-13-component-component-tests",
+            "node": "component-tests",
+            "values": {
+              "planned cost": 1125.0,
+              "planned duration": 15.0
+            },
+            "children": []
+          }
+        ]
       },
       {
-        "id": "C2015-13-bug-fixing-work",
-        "node": "bug-fixing-work",
-        "values": {
-          "planned cost": 1200.0,
-          "planned duration": 16.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-13-deploy-to-production-work",
-        "node": "deploy-to-production-work",
-        "values": {
-          "planned cost": 975.0,
-          "planned duration": 13.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-13-project-management-work",
-        "node": "project-management-work",
-        "values": {
-          "planned cost": 3060.0,
-          "planned duration": 34.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-13-requirements-work",
-        "node": "requirements-work",
-        "values": {
-          "planned cost": 150.0,
-          "planned duration": 2.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-13-technical-assembly-test-work",
-        "node": "technical-assembly-test-work",
-        "values": {
-          "planned cost": 4650.0,
-          "planned duration": 62.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-13-technical-design-work",
-        "node": "technical-design-work",
-        "values": {
-          "planned cost": 150.0,
-          "planned duration": 2.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-13-test-coordination-work",
-        "node": "test-coordination-work",
-        "values": {
-          "planned cost": 675.0,
-          "planned duration": 9.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-13-test-execution-work",
-        "node": "test-execution-work",
-        "values": {
-          "planned cost": 1125.0,
-          "planned duration": 15.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-13-test-preparation-work",
-        "node": "test-preparation-work",
-        "values": {
-          "planned cost": 600.0,
-          "planned duration": 8.0
-        },
-        "children": []
+        "id": "C2015-13-information-system",
+        "node": "information-system",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-13-assembled-build",
+            "node": "assembled-build",
+            "values": {
+              "planned cost": 4650.0,
+              "planned duration": 62.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-13-fixes",
+            "node": "fixes",
+            "values": {
+              "planned cost": 1200.0,
+              "planned duration": 16.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-13-test-cases",
+            "node": "test-cases",
+            "values": {
+              "planned cost": 600.0,
+              "planned duration": 8.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-13-test-plan",
+            "node": "test-plan",
+            "values": {
+              "planned cost": 675.0,
+              "planned duration": 9.0
+            },
+            "children": []
+          }
+        ]
       }
     ]
   },
@@ -675,59 +686,12 @@
     },
     "children": [
       {
-        "id": "C2015-14-information-system",
-        "node": "information-system",
-        "values": {},
-        "children": [
-          {
-            "id": "C2015-14-coded-component-aia",
-            "node": "coded-component",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-14-coded-component-progress",
-            "node": "coded-component",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-14-bug-fixes",
-            "node": "bug-fixes",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-14-ict-testing",
-            "node": "ict-testing",
-            "values": {},
-            "children": [
-              {
-                "id": "C2015-14-test-preparation",
-                "node": "test-preparation",
-                "values": {},
-                "children": []
-              },
-              {
-                "id": "C2015-14-test-coordination",
-                "node": "test-coordination",
-                "values": {},
-                "children": []
-              },
-              {
-                "id": "C2015-14-test-execution",
-                "node": "test-execution",
-                "values": {},
-                "children": []
-              }
-            ]
-          }
-        ]
-      },
-      {
         "id": "C2015-14-requirements-specification",
         "node": "requirements-specification",
-        "values": {},
+        "values": {
+          "planned cost": 225.0,
+          "planned duration": 3.0
+        },
         "children": []
       },
       {
@@ -738,7 +702,10 @@
           {
             "id": "C2015-14-business-analysis",
             "node": "business-analysis",
-            "values": {},
+            "values": {
+              "planned cost": 3975.0,
+              "planned duration": 53.0
+            },
             "children": []
           }
         ]
@@ -747,95 +714,98 @@
         "id": "C2015-14-design-documents",
         "node": "design-documents",
         "values": {},
+        "children": []
+      },
+      {
+        "id": "C2015-14-component-aia",
+        "node": "component",
+        "values": {},
         "children": [
           {
-            "id": "C2015-14-designed-component-aia",
-            "node": "designed-component",
-            "values": {},
+            "id": "C2015-14-component-aia-component-design",
+            "node": "component-design",
+            "values": {
+              "planned cost": 3870.0,
+              "planned duration": 43.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-14-component-aia-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 4770.0,
+              "planned duration": 53.0
+            },
             "children": []
           }
         ]
       },
       {
-        "id": "C2015-14-bug-fixing-work",
-        "node": "bug-fixing-work",
-        "values": {
-          "planned cost": 2325.0,
-          "planned duration": 31.0
-        },
-        "children": []
+        "id": "C2015-14-component-progress",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-14-component-progress-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 4725.0,
+              "planned duration": 63.0
+            },
+            "children": []
+          }
+        ]
       },
       {
-        "id": "C2015-14-business-analysis-work",
-        "node": "business-analysis-work",
-        "values": {
-          "planned cost": 3975.0,
-          "planned duration": 53.0
-        },
-        "children": []
+        "id": "C2015-14-component",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-14-component-component-tests",
+            "node": "component-tests",
+            "values": {
+              "planned cost": 6075.0,
+              "planned duration": 75.0
+            },
+            "children": []
+          }
+        ]
       },
       {
-        "id": "C2015-14-coding-work",
-        "node": "coding-work",
-        "values": {
-          "planned cost": 9495.0,
-          "planned duration": 116.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-14-project-management-work",
-        "node": "project-management-work",
-        "values": {
-          "planned cost": 4320.0,
-          "planned duration": 54.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-14-requirements-work",
-        "node": "requirements-work",
-        "values": {
-          "planned cost": 225.0,
-          "planned duration": 3.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-14-technical-design-work",
-        "node": "technical-design-work",
-        "values": {
-          "planned cost": 3870.0,
-          "planned duration": 43.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-14-test-coordination-work",
-        "node": "test-coordination-work",
-        "values": {
-          "planned cost": 675.0,
-          "planned duration": 9.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-14-test-execution-work",
-        "node": "test-execution-work",
-        "values": {
-          "planned cost": 6075.0,
-          "planned duration": 75.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-14-test-preparation-work",
-        "node": "test-preparation-work",
-        "values": {
-          "planned cost": 3225.0,
-          "planned duration": 43.0
-        },
-        "children": []
+        "id": "C2015-14-information-system",
+        "node": "information-system",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-14-fixes",
+            "node": "fixes",
+            "values": {
+              "planned cost": 2325.0,
+              "planned duration": 31.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-14-test-cases",
+            "node": "test-cases",
+            "values": {
+              "planned cost": 3225.0,
+              "planned duration": 43.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-14-test-plan",
+            "node": "test-plan",
+            "values": {
+              "planned cost": 675.0,
+              "planned duration": 9.0
+            },
+            "children": []
+          }
+        ]
       }
     ]
   },
@@ -848,54 +818,13 @@
     },
     "children": [
       {
-        "id": "C2015-15-production-deployment",
-        "node": "production-deployment",
-        "values": {},
+        "id": "C2015-15-production-release",
+        "node": "production-release",
+        "values": {
+          "planned cost": 600.0,
+          "planned duration": 8.0
+        },
         "children": []
-      },
-      {
-        "id": "C2015-15-information-system",
-        "node": "information-system",
-        "values": {},
-        "children": [
-          {
-            "id": "C2015-15-application-code",
-            "node": "application-code",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-15-ict-testing",
-            "node": "ict-testing",
-            "values": {},
-            "children": [
-              {
-                "id": "C2015-15-test-preparation",
-                "node": "test-preparation",
-                "values": {},
-                "children": []
-              },
-              {
-                "id": "C2015-15-test-coordination",
-                "node": "test-coordination",
-                "values": {},
-                "children": []
-              },
-              {
-                "id": "C2015-15-test-execution",
-                "node": "test-execution",
-                "values": {},
-                "children": []
-              }
-            ]
-          },
-          {
-            "id": "C2015-15-acceptance-support",
-            "node": "acceptance-support",
-            "values": {},
-            "children": []
-          }
-        ]
       },
       {
         "id": "C2015-15-functional-analysis",
@@ -905,7 +834,10 @@
           {
             "id": "C2015-15-conceptual-design",
             "node": "conceptual-design",
-            "values": {},
+            "values": {
+              "planned cost": 75.0,
+              "planned duration": 1.0
+            },
             "children": []
           }
         ]
@@ -914,95 +846,75 @@
         "id": "C2015-15-design-documents",
         "node": "design-documents",
         "values": {},
+        "children": []
+      },
+      {
+        "id": "C2015-15-component",
+        "node": "component",
+        "values": {},
         "children": [
           {
-            "id": "C2015-15-technical-design",
-            "node": "technical-design",
-            "values": {},
+            "id": "C2015-15-component-component-design",
+            "node": "component-design",
+            "values": {
+              "planned cost": 300.0,
+              "planned duration": 4.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-15-component-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 2250.0,
+              "planned duration": 30.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-15-component-component-tests",
+            "node": "component-tests",
+            "values": {
+              "planned cost": 150.0,
+              "planned duration": 2.0
+            },
             "children": []
           }
         ]
       },
       {
-        "id": "C2015-15-analysis-conceptual-design-work",
-        "node": "analysis-conceptual-design-work",
-        "values": {
-          "planned cost": 75.0,
-          "planned duration": 1.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-15-coding-work",
-        "node": "coding-work",
-        "values": {
-          "planned cost": 2250.0,
-          "planned duration": 30.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-15-deploy-to-production-work",
-        "node": "deploy-to-production-work",
-        "values": {
-          "planned cost": 600.0,
-          "planned duration": 8.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-15-project-management-work",
-        "node": "project-management-work",
-        "values": {
-          "planned cost": 900.0,
-          "planned duration": 10.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-15-technical-design-work",
-        "node": "technical-design-work",
-        "values": {
-          "planned cost": 300.0,
-          "planned duration": 4.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-15-test-coordination-work",
-        "node": "test-coordination-work",
-        "values": {
-          "planned cost": 825.0,
-          "planned duration": 11.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-15-test-execution-work",
-        "node": "test-execution-work",
-        "values": {
-          "planned cost": 150.0,
-          "planned duration": 2.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-15-test-preparation-work",
-        "node": "test-preparation-work",
-        "values": {
-          "planned cost": 2550.0,
-          "planned duration": 34.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-15-uat-support-work",
-        "node": "uat-support-work",
-        "values": {
-          "planned cost": 2850.0,
-          "planned duration": 38.0
-        },
-        "children": []
+        "id": "C2015-15-information-system",
+        "node": "information-system",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-15-test-cases",
+            "node": "test-cases",
+            "values": {
+              "planned cost": 2550.0,
+              "planned duration": 34.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-15-test-plan",
+            "node": "test-plan",
+            "values": {
+              "planned cost": 825.0,
+              "planned duration": 11.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-15-acceptance-tests",
+            "node": "acceptance-tests",
+            "values": {
+              "planned cost": 2850.0,
+              "planned duration": 38.0
+            },
+            "children": []
+          }
+        ]
       }
     ]
   },
@@ -1015,60 +927,13 @@
     },
     "children": [
       {
-        "id": "C2015-16-validation-and-support",
-        "node": "validation-and-support",
-        "values": {},
+        "id": "C2015-16-validated-solution",
+        "node": "validated-solution",
+        "values": {
+          "planned cost": 5610.0,
+          "planned duration": 68.0
+        },
         "children": []
-      },
-      {
-        "id": "C2015-16-information-system",
-        "node": "information-system",
-        "values": {},
-        "children": [
-          {
-            "id": "C2015-16-coded-component-dms",
-            "node": "coded-component",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-16-coded-component-esb",
-            "node": "coded-component",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-16-coded-component-oms",
-            "node": "coded-component",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-16-bug-fixes",
-            "node": "bug-fixes",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-16-ict-testing",
-            "node": "ict-testing",
-            "values": {},
-            "children": [
-              {
-                "id": "C2015-16-test-coordination",
-                "node": "test-coordination",
-                "values": {},
-                "children": []
-              },
-              {
-                "id": "C2015-16-test-execution",
-                "node": "test-execution",
-                "values": {},
-                "children": []
-              }
-            ]
-          }
-        ]
       },
       {
         "id": "C2015-16-functional-analysis",
@@ -1078,13 +943,19 @@
           {
             "id": "C2015-16-business-analysis",
             "node": "business-analysis",
-            "values": {},
+            "values": {
+              "planned cost": 360.0,
+              "planned duration": 4.0
+            },
             "children": []
           },
           {
             "id": "C2015-16-conceptual-design",
             "node": "conceptual-design",
-            "values": {},
+            "values": {
+              "planned cost": 5700.0,
+              "planned duration": 75.0
+            },
             "children": []
           }
         ]
@@ -1095,114 +966,113 @@
         "values": {},
         "children": [
           {
-            "id": "C2015-16-technical-design",
-            "node": "technical-design",
-            "values": {},
-            "children": []
-          },
-          {
             "id": "C2015-16-user-interface-design",
             "node": "user-interface-design",
-            "values": {},
+            "values": {
+              "planned cost": 3225.0,
+              "planned duration": 43.0
+            },
             "children": []
           }
         ]
       },
       {
-        "id": "C2015-16-handover-package",
-        "node": "handover-package",
+        "id": "C2015-16-component-dms",
+        "node": "component",
         "values": {},
-        "children": []
+        "children": [
+          {
+            "id": "C2015-16-component-dms-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 1725.0,
+              "planned duration": 23.0
+            },
+            "children": []
+          }
+        ]
       },
       {
-        "id": "C2015-16-analysis-conceptual-design-work",
-        "node": "analysis-conceptual-design-work",
-        "values": {
-          "planned cost": 5700.0,
-          "planned duration": 75.0
-        },
-        "children": []
+        "id": "C2015-16-component-esb",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-16-component-esb-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 23625.0,
+              "planned duration": 315.0
+            },
+            "children": []
+          }
+        ]
       },
       {
-        "id": "C2015-16-bug-fixing-work",
-        "node": "bug-fixing-work",
-        "values": {
-          "planned cost": 7800.0,
-          "planned duration": 104.0
-        },
-        "children": []
+        "id": "C2015-16-component-oms",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-16-component-oms-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 3000.0,
+              "planned duration": 40.0
+            },
+            "children": []
+          }
+        ]
       },
       {
-        "id": "C2015-16-business-analysis-work",
-        "node": "business-analysis-work",
-        "values": {
-          "planned cost": 360.0,
-          "planned duration": 4.0
-        },
-        "children": []
+        "id": "C2015-16-component",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-16-component-component-design",
+            "node": "component-design",
+            "values": {
+              "planned cost": 5925.0,
+              "planned duration": 79.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-16-component-component-tests",
+            "node": "component-tests",
+            "values": {
+              "planned cost": 2850.0,
+              "planned duration": 38.0
+            },
+            "children": []
+          }
+        ]
       },
       {
-        "id": "C2015-16-coding-work",
-        "node": "coding-work",
-        "values": {
-          "planned cost": 28350.0,
-          "planned duration": 378.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-16-project-management-work",
-        "node": "project-management-work",
-        "values": {
-          "planned cost": 4050.0,
-          "planned duration": 45.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-16-technical-design-work",
-        "node": "technical-design-work",
-        "values": {
-          "planned cost": 5925.0,
-          "planned duration": 79.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-16-test-coordination-work",
-        "node": "test-coordination-work",
-        "values": {
-          "planned cost": 750.0,
-          "planned duration": 10.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-16-test-execution-work",
-        "node": "test-execution-work",
-        "values": {
-          "planned cost": 2850.0,
-          "planned duration": 38.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-16-user-interface-design-work",
-        "node": "user-interface-design-work",
-        "values": {
-          "planned cost": 3225.0,
-          "planned duration": 43.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-16-validation-and-support-work",
-        "node": "validation-and-support-work",
-        "values": {
-          "planned cost": 5610.0,
-          "planned duration": 68.0
-        },
-        "children": []
+        "id": "C2015-16-information-system",
+        "node": "information-system",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-16-fixes",
+            "node": "fixes",
+            "values": {
+              "planned cost": 7800.0,
+              "planned duration": 104.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-16-test-plan",
+            "node": "test-plan",
+            "values": {
+              "planned cost": 750.0,
+              "planned duration": 10.0
+            },
+            "children": []
+          }
+        ]
       }
     ]
   },
@@ -1215,55 +1085,6 @@
     },
     "children": [
       {
-        "id": "C2015-18-information-system",
-        "node": "information-system",
-        "values": {},
-        "children": [
-          {
-            "id": "C2015-18-coded-component-aia",
-            "node": "coded-component",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-18-coded-component-hp",
-            "node": "coded-component",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-18-coded-component-mf",
-            "node": "coded-component",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-18-tested-component-aia",
-            "node": "tested-component",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-18-tested-component-hp",
-            "node": "tested-component",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-18-tested-component-mf",
-            "node": "tested-component",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-18-ict-testing",
-            "node": "ict-testing",
-            "values": {},
-            "children": []
-          }
-        ]
-      },
-      {
         "id": "C2015-18-functional-analysis",
         "node": "functional-analysis",
         "values": {},
@@ -1271,7 +1092,10 @@
           {
             "id": "C2015-18-business-analysis",
             "node": "business-analysis",
-            "values": {},
+            "values": {
+              "planned cost": 5010.0,
+              "planned duration": 64.0
+            },
             "children": []
           }
         ]
@@ -1280,64 +1104,105 @@
         "id": "C2015-18-design-documents",
         "node": "design-documents",
         "values": {},
+        "children": []
+      },
+      {
+        "id": "C2015-18-component-aia",
+        "node": "component",
+        "values": {},
         "children": [
           {
-            "id": "C2015-18-designed-component-aia",
-            "node": "designed-component",
-            "values": {},
+            "id": "C2015-18-component-aia-component-design",
+            "node": "component-design",
+            "values": {
+              "planned cost": 675.0,
+              "planned duration": 9.0
+            },
             "children": []
           },
           {
-            "id": "C2015-18-designed-component-hp",
-            "node": "designed-component",
-            "values": {},
+            "id": "C2015-18-component-aia-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 6225.0,
+              "planned duration": 83.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-18-component-aia-component-tests",
+            "node": "component-tests",
+            "values": {
+              "planned cost": 2850.0,
+              "planned duration": 38.0
+            },
             "children": []
           }
         ]
       },
       {
-        "id": "C2015-18-business-analysis-work",
-        "node": "business-analysis-work",
-        "values": {
-          "planned cost": 5010.0,
-          "planned duration": 64.0
-        },
-        "children": []
+        "id": "C2015-18-component-hp",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-18-component-hp-component-design",
+            "node": "component-design",
+            "values": {
+              "planned cost": 6075.0,
+              "planned duration": 81.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-18-component-hp-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 5400.0,
+              "planned duration": 72.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-18-component-hp-component-tests",
+            "node": "component-tests",
+            "values": {
+              "planned cost": 2850.0,
+              "planned duration": 38.0
+            },
+            "children": []
+          }
+        ]
       },
       {
-        "id": "C2015-18-coding-work",
-        "node": "coding-work",
-        "values": {
-          "planned cost": 15675.0,
-          "planned duration": 209.0
-        },
-        "children": []
+        "id": "C2015-18-component-mf",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-18-component-mf-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 4050.0,
+              "planned duration": 54.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-18-component-mf-component-tests",
+            "node": "component-tests",
+            "values": {
+              "planned cost": 300.0,
+              "planned duration": 4.0
+            },
+            "children": []
+          }
+        ]
       },
       {
-        "id": "C2015-18-project-management-work",
-        "node": "project-management-work",
-        "values": {
-          "planned cost": 3690.0,
-          "planned duration": 41.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-18-technical-design-work",
-        "node": "technical-design-work",
-        "values": {
-          "planned cost": 6750.0,
-          "planned duration": 90.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-18-test-execution-work",
-        "node": "test-execution-work",
-        "values": {
-          "planned cost": 6000.0,
-          "planned duration": 80.0
-        },
+        "id": "C2015-18-information-system",
+        "node": "information-system",
+        "values": {},
         "children": []
       }
     ]
@@ -1351,29 +1216,13 @@
     },
     "children": [
       {
-        "id": "C2015-19-validation-and-support",
-        "node": "validation-and-support",
-        "values": {},
+        "id": "C2015-19-validated-solution",
+        "node": "validated-solution",
+        "values": {
+          "planned cost": 6825.0,
+          "planned duration": 91.0
+        },
         "children": []
-      },
-      {
-        "id": "C2015-19-information-system",
-        "node": "information-system",
-        "values": {},
-        "children": [
-          {
-            "id": "C2015-19-coded-component-mf",
-            "node": "coded-component",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-19-bug-fixes",
-            "node": "bug-fixes",
-            "values": {},
-            "children": []
-          }
-        ]
       },
       {
         "id": "C2015-19-functional-analysis",
@@ -1383,7 +1232,10 @@
           {
             "id": "C2015-19-conceptual-design",
             "node": "conceptual-design",
-            "values": {},
+            "values": {
+              "planned cost": 750.0,
+              "planned duration": 10.0
+            },
             "children": []
           }
         ]
@@ -1392,74 +1244,64 @@
         "id": "C2015-19-design-documents",
         "node": "design-documents",
         "values": {},
+        "children": []
+      },
+      {
+        "id": "C2015-19-component-dwh",
+        "node": "component",
+        "values": {},
         "children": [
           {
-            "id": "C2015-19-designed-component-dwh",
-            "node": "designed-component",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-19-designed-component-mf",
-            "node": "designed-component",
-            "values": {},
+            "id": "C2015-19-component-dwh-component-design",
+            "node": "component-design",
+            "values": {
+              "planned cost": 75.0,
+              "planned duration": 1.0
+            },
             "children": []
           }
         ]
       },
       {
-        "id": "C2015-19-analysis-conceptual-design-work",
-        "node": "analysis-conceptual-design-work",
-        "values": {
-          "planned cost": 750.0,
-          "planned duration": 10.0
-        },
-        "children": []
+        "id": "C2015-19-component-mf",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-19-component-mf-component-design",
+            "node": "component-design",
+            "values": {
+              "planned cost": 9750.0,
+              "planned duration": 130.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-19-component-mf-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 16875.0,
+              "planned duration": 225.0
+            },
+            "children": []
+          }
+        ]
       },
       {
-        "id": "C2015-19-bug-fixing-work",
-        "node": "bug-fixing-work",
-        "values": {
-          "planned cost": 2250.0,
-          "planned duration": 30.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-19-coding-work",
-        "node": "coding-work",
-        "values": {
-          "planned cost": 16875.0,
-          "planned duration": 225.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-19-project-management-work",
-        "node": "project-management-work",
-        "values": {
-          "planned cost": 4950.0,
-          "planned duration": 55.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-19-technical-design-work",
-        "node": "technical-design-work",
-        "values": {
-          "planned cost": 9825.0,
-          "planned duration": 131.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-19-validation-and-support-work",
-        "node": "validation-and-support-work",
-        "values": {
-          "planned cost": 6825.0,
-          "planned duration": 91.0
-        },
-        "children": []
+        "id": "C2015-19-information-system",
+        "node": "information-system",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-19-fixes",
+            "node": "fixes",
+            "values": {
+              "planned cost": 2250.0,
+              "planned duration": 30.0
+            },
+            "children": []
+          }
+        ]
       }
     ]
   },
@@ -1472,19 +1314,6 @@
     },
     "children": [
       {
-        "id": "C2015-20-information-system",
-        "node": "information-system",
-        "values": {},
-        "children": [
-          {
-            "id": "C2015-20-application-code",
-            "node": "application-code",
-            "values": {},
-            "children": []
-          }
-        ]
-      },
-      {
         "id": "C2015-20-functional-analysis",
         "node": "functional-analysis",
         "values": {},
@@ -1492,7 +1321,10 @@
           {
             "id": "C2015-20-business-analysis",
             "node": "business-analysis",
-            "values": {},
+            "values": {
+              "planned cost": 1050.0,
+              "planned duration": 14.0
+            },
             "children": []
           }
         ]
@@ -1501,50 +1333,32 @@
         "id": "C2015-20-design-documents",
         "node": "design-documents",
         "values": {},
+        "children": []
+      },
+      {
+        "id": "C2015-20-component",
+        "node": "component",
+        "values": {},
         "children": [
           {
-            "id": "C2015-20-technical-design",
-            "node": "technical-design",
-            "values": {},
+            "id": "C2015-20-component-component-design",
+            "node": "component-design",
+            "values": {
+              "planned cost": 3075.0,
+              "planned duration": 41.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-20-component-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 7800.0,
+              "planned duration": 104.0
+            },
             "children": []
           }
         ]
-      },
-      {
-        "id": "C2015-20-business-analysis-work",
-        "node": "business-analysis-work",
-        "values": {
-          "planned cost": 1050.0,
-          "planned duration": 14.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-20-coding-work",
-        "node": "coding-work",
-        "values": {
-          "planned cost": 7800.0,
-          "planned duration": 104.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-20-project-management-work",
-        "node": "project-management-work",
-        "values": {
-          "planned cost": 720.0,
-          "planned duration": 8.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-20-technical-design-work",
-        "node": "technical-design-work",
-        "values": {
-          "planned cost": 3075.0,
-          "planned duration": 41.0
-        },
-        "children": []
       }
     ]
   },
@@ -1557,54 +1371,13 @@
     },
     "children": [
       {
-        "id": "C2015-21-validation-and-support",
-        "node": "validation-and-support",
-        "values": {},
+        "id": "C2015-21-validated-solution",
+        "node": "validated-solution",
+        "values": {
+          "planned cost": 300.0,
+          "planned duration": 4.0
+        },
         "children": []
-      },
-      {
-        "id": "C2015-21-information-system",
-        "node": "information-system",
-        "values": {},
-        "children": [
-          {
-            "id": "C2015-21-application-code",
-            "node": "application-code",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-21-assembly-test",
-            "node": "assembly-test",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-21-ict-testing",
-            "node": "ict-testing",
-            "values": {},
-            "children": [
-              {
-                "id": "C2015-21-test-preparation",
-                "node": "test-preparation",
-                "values": {},
-                "children": []
-              },
-              {
-                "id": "C2015-21-test-coordination",
-                "node": "test-coordination",
-                "values": {},
-                "children": []
-              },
-              {
-                "id": "C2015-21-test-execution",
-                "node": "test-execution",
-                "values": {},
-                "children": []
-              }
-            ]
-          }
-        ]
       },
       {
         "id": "C2015-21-functional-analysis",
@@ -1614,7 +1387,10 @@
           {
             "id": "C2015-21-business-analysis",
             "node": "business-analysis",
-            "values": {},
+            "values": {
+              "planned cost": 300.0,
+              "planned duration": 4.0
+            },
             "children": []
           }
         ]
@@ -1627,112 +1403,81 @@
           {
             "id": "C2015-21-user-interface-design",
             "node": "user-interface-design",
-            "values": {},
+            "values": {
+              "planned cost": 600.0,
+              "planned duration": 8.0
+            },
             "children": []
           },
           {
             "id": "C2015-21-integration-mapping",
             "node": "integration-mapping",
-            "values": {},
+            "values": {
+              "planned cost": 300.0,
+              "planned duration": 4.0
+            },
             "children": []
           }
         ]
       },
       {
-        "id": "C2015-21-handover-package",
-        "node": "handover-package",
+        "id": "C2015-21-component",
+        "node": "component",
         "values": {},
-        "children": []
+        "children": [
+          {
+            "id": "C2015-21-component-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 600.0,
+              "planned duration": 8.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-21-component-component-tests",
+            "node": "component-tests",
+            "values": {
+              "planned cost": 300.0,
+              "planned duration": 4.0
+            },
+            "children": []
+          }
+        ]
       },
       {
-        "id": "C2015-21-business-analysis-work",
-        "node": "business-analysis-work",
-        "values": {
-          "planned cost": 300.0,
-          "planned duration": 4.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-21-coding-work",
-        "node": "coding-work",
-        "values": {
-          "planned cost": 600.0,
-          "planned duration": 8.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-21-design-integration-mapping-work",
-        "node": "design-integration-mapping-work",
-        "values": {
-          "planned cost": 300.0,
-          "planned duration": 4.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-21-project-management-work",
-        "node": "project-management-work",
-        "values": {
-          "planned cost": 720.0,
-          "planned duration": 8.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-21-technical-assembly-test-work",
-        "node": "technical-assembly-test-work",
-        "values": {
-          "planned cost": 300.0,
-          "planned duration": 4.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-21-test-coordination-work",
-        "node": "test-coordination-work",
-        "values": {
-          "planned cost": 300.0,
-          "planned duration": 4.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-21-test-execution-work",
-        "node": "test-execution-work",
-        "values": {
-          "planned cost": 300.0,
-          "planned duration": 4.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-21-test-preparation-work",
-        "node": "test-preparation-work",
-        "values": {
-          "planned cost": 300.0,
-          "planned duration": 4.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-21-user-interface-design-work",
-        "node": "user-interface-design-work",
-        "values": {
-          "planned cost": 600.0,
-          "planned duration": 8.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-21-validation-and-support-work",
-        "node": "validation-and-support-work",
-        "values": {
-          "planned cost": 300.0,
-          "planned duration": 4.0
-        },
-        "children": []
+        "id": "C2015-21-information-system",
+        "node": "information-system",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-21-assembled-build",
+            "node": "assembled-build",
+            "values": {
+              "planned cost": 300.0,
+              "planned duration": 4.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-21-test-cases",
+            "node": "test-cases",
+            "values": {
+              "planned cost": 300.0,
+              "planned duration": 4.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-21-test-plan",
+            "node": "test-plan",
+            "values": {
+              "planned cost": 300.0,
+              "planned duration": 4.0
+            },
+            "children": []
+          }
+        ]
       }
     ]
   },
@@ -1745,72 +1490,13 @@
     },
     "children": [
       {
-        "id": "C2015-22-validation-and-support",
-        "node": "validation-and-support",
-        "values": {},
+        "id": "C2015-22-validated-solution",
+        "node": "validated-solution",
+        "values": {
+          "planned cost": 2475.0,
+          "planned duration": 33.0
+        },
         "children": []
-      },
-      {
-        "id": "C2015-22-information-system",
-        "node": "information-system",
-        "values": {},
-        "children": [
-          {
-            "id": "C2015-22-application-code",
-            "node": "application-code",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-22-assembly-test",
-            "node": "assembly-test",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-22-bug-fixes",
-            "node": "bug-fixes",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-22-ict-testing",
-            "node": "ict-testing",
-            "values": {},
-            "children": [
-              {
-                "id": "C2015-22-test-preparation",
-                "node": "test-preparation",
-                "values": {},
-                "children": []
-              },
-              {
-                "id": "C2015-22-test-coordination",
-                "node": "test-coordination",
-                "values": {},
-                "children": []
-              },
-              {
-                "id": "C2015-22-test-execution",
-                "node": "test-execution",
-                "values": {},
-                "children": []
-              }
-            ]
-          },
-          {
-            "id": "C2015-22-regression-test",
-            "node": "regression-test",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-22-acceptance-support",
-            "node": "acceptance-support",
-            "values": {},
-            "children": []
-          }
-        ]
       },
       {
         "id": "C2015-22-functional-analysis",
@@ -1820,7 +1506,10 @@
           {
             "id": "C2015-22-conceptual-design",
             "node": "conceptual-design",
-            "values": {},
+            "values": {
+              "planned cost": 525.0,
+              "planned duration": 7.0
+            },
             "children": []
           }
         ]
@@ -1833,124 +1522,99 @@
           {
             "id": "C2015-22-isp-design",
             "node": "isp-design",
-            "values": {},
+            "values": {
+              "planned cost": 2700.0,
+              "planned duration": 36.0
+            },
             "children": []
           }
         ]
       },
       {
-        "id": "C2015-22-handover-package",
-        "node": "handover-package",
+        "id": "C2015-22-component",
+        "node": "component",
         "values": {},
-        "children": []
+        "children": [
+          {
+            "id": "C2015-22-component-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 1725.0,
+              "planned duration": 23.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-22-component-component-tests",
+            "node": "component-tests",
+            "values": {
+              "planned cost": 1200.0,
+              "planned duration": 16.0
+            },
+            "children": []
+          }
+        ]
       },
       {
-        "id": "C2015-22-analysis-conceptual-design-work",
-        "node": "analysis-conceptual-design-work",
-        "values": {
-          "planned cost": 525.0,
-          "planned duration": 7.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-22-bug-fixing-work",
-        "node": "bug-fixing-work",
-        "values": {
-          "planned cost": 300.0,
-          "planned duration": 4.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-22-coding-work",
-        "node": "coding-work",
-        "values": {
-          "planned cost": 1725.0,
-          "planned duration": 23.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-22-design-isp-design-work",
-        "node": "design-isp-design-work",
-        "values": {
-          "planned cost": 2700.0,
-          "planned duration": 36.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-22-project-management-work",
-        "node": "project-management-work",
-        "values": {
-          "planned cost": 5880.0,
-          "planned duration": 68.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-22-technical-assembly-test-work",
-        "node": "technical-assembly-test-work",
-        "values": {
-          "planned cost": 1350.0,
-          "planned duration": 18.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-22-test-coordination-work",
-        "node": "test-coordination-work",
-        "values": {
-          "planned cost": 750.0,
-          "planned duration": 10.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-22-test-execution-work",
-        "node": "test-execution-work",
-        "values": {
-          "planned cost": 1200.0,
-          "planned duration": 16.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-22-test-ict-regression-testing-work",
-        "node": "test-ict-regression-testing-work",
-        "values": {
-          "planned cost": 1200.0,
-          "planned duration": 16.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-22-test-preparation-work",
-        "node": "test-preparation-work",
-        "values": {
-          "planned cost": 3075.0,
-          "planned duration": 41.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-22-uat-support-work",
-        "node": "uat-support-work",
-        "values": {
-          "planned cost": 6450.0,
-          "planned duration": 86.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-22-validation-and-support-work",
-        "node": "validation-and-support-work",
-        "values": {
-          "planned cost": 2475.0,
-          "planned duration": 33.0
-        },
-        "children": []
+        "id": "C2015-22-information-system",
+        "node": "information-system",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-22-assembled-build",
+            "node": "assembled-build",
+            "values": {
+              "planned cost": 1350.0,
+              "planned duration": 18.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-22-fixes",
+            "node": "fixes",
+            "values": {
+              "planned cost": 300.0,
+              "planned duration": 4.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-22-test-cases",
+            "node": "test-cases",
+            "values": {
+              "planned cost": 3075.0,
+              "planned duration": 41.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-22-test-plan",
+            "node": "test-plan",
+            "values": {
+              "planned cost": 750.0,
+              "planned duration": 10.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-22-regression-tests",
+            "node": "regression-tests",
+            "values": {
+              "planned cost": 1200.0,
+              "planned duration": 16.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-22-acceptance-tests",
+            "node": "acceptance-tests",
+            "values": {
+              "planned cost": 6450.0,
+              "planned duration": 86.0
+            },
+            "children": []
+          }
+        ]
       }
     ]
   },
@@ -1963,84 +1627,13 @@
     },
     "children": [
       {
-        "id": "C2015-23-validation-and-support",
-        "node": "validation-and-support",
-        "values": {},
+        "id": "C2015-23-validated-solution",
+        "node": "validated-solution",
+        "values": {
+          "planned cost": 2775.0,
+          "planned duration": 37.0
+        },
         "children": []
-      },
-      {
-        "id": "C2015-23-information-system",
-        "node": "information-system",
-        "values": {},
-        "children": [
-          {
-            "id": "C2015-23-coded-component-extra-velden",
-            "node": "coded-component",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-23-coded-component-oms",
-            "node": "coded-component",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-23-coded-component-personal-page",
-            "node": "coded-component",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-23-coded-component-progress",
-            "node": "coded-component",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-23-tested-component-ipad",
-            "node": "tested-component",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-23-tested-component-isp",
-            "node": "tested-component",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-23-bug-fixes",
-            "node": "bug-fixes",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-23-ict-testing",
-            "node": "ict-testing",
-            "values": {},
-            "children": [
-              {
-                "id": "C2015-23-test-preparation",
-                "node": "test-preparation",
-                "values": {},
-                "children": []
-              },
-              {
-                "id": "C2015-23-test-coordination",
-                "node": "test-coordination",
-                "values": {},
-                "children": []
-              },
-              {
-                "id": "C2015-23-test-execution",
-                "node": "test-execution",
-                "values": {},
-                "children": []
-              }
-            ]
-          }
-        ]
       },
       {
         "id": "C2015-23-functional-analysis",
@@ -2050,7 +1643,10 @@
           {
             "id": "C2015-23-business-analysis",
             "node": "business-analysis",
-            "values": {},
+            "values": {
+              "planned cost": 600.0,
+              "planned duration": 8.0
+            },
             "children": []
           }
         ]
@@ -2061,135 +1657,188 @@
         "values": {},
         "children": [
           {
-            "id": "C2015-23-designed-component-extra-velden",
-            "node": "designed-component",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-23-designed-component-oms",
-            "node": "designed-component",
-            "values": {},
-            "children": []
-          },
-          {
             "id": "C2015-23-user-interface-design",
             "node": "user-interface-design",
-            "values": {},
+            "values": {
+              "planned cost": 2925.0,
+              "planned duration": 39.0
+            },
             "children": []
           },
           {
             "id": "C2015-23-integration-mapping",
             "node": "integration-mapping",
-            "values": {},
+            "values": {
+              "planned cost": 2250.0,
+              "planned duration": 30.0
+            },
             "children": []
           }
         ]
       },
       {
-        "id": "C2015-23-handover-package",
-        "node": "handover-package",
+        "id": "C2015-23-component-extra-velden",
+        "node": "component",
         "values": {},
-        "children": []
+        "children": [
+          {
+            "id": "C2015-23-component-extra-velden-component-design",
+            "node": "component-design",
+            "values": {
+              "planned cost": 375.0,
+              "planned duration": 5.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-23-component-extra-velden-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 1950.0,
+              "planned duration": 26.0
+            },
+            "children": []
+          }
+        ]
       },
       {
-        "id": "C2015-23-bug-fixing-work",
-        "node": "bug-fixing-work",
-        "values": {
-          "planned cost": 9150.0,
-          "planned duration": 122.0
-        },
-        "children": []
+        "id": "C2015-23-component-ipad",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-23-component-ipad-component-tests",
+            "node": "component-tests",
+            "values": {
+              "planned cost": 600.0,
+              "planned duration": 8.0
+            },
+            "children": []
+          }
+        ]
       },
       {
-        "id": "C2015-23-business-analysis-work",
-        "node": "business-analysis-work",
-        "values": {
-          "planned cost": 600.0,
-          "planned duration": 8.0
-        },
-        "children": []
+        "id": "C2015-23-component-isp",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-23-component-isp-component-tests",
+            "node": "component-tests",
+            "values": {
+              "planned cost": 3000.0,
+              "planned duration": 40.0
+            },
+            "children": []
+          }
+        ]
       },
       {
-        "id": "C2015-23-coding-work",
-        "node": "coding-work",
-        "values": {
-          "planned cost": 6150.0,
-          "planned duration": 82.0
-        },
-        "children": []
+        "id": "C2015-23-component-oms",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-23-component-oms-component-design",
+            "node": "component-design",
+            "values": {
+              "planned cost": 1125.0,
+              "planned duration": 15.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-23-component-oms-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 2175.0,
+              "planned duration": 29.0
+            },
+            "children": []
+          }
+        ]
       },
       {
-        "id": "C2015-23-design-integration-mapping-work",
-        "node": "design-integration-mapping-work",
-        "values": {
-          "planned cost": 2250.0,
-          "planned duration": 30.0
-        },
-        "children": []
+        "id": "C2015-23-component-personal-page",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-23-component-personal-page-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 825.0,
+              "planned duration": 11.0
+            },
+            "children": []
+          }
+        ]
       },
       {
-        "id": "C2015-23-project-management-work",
-        "node": "project-management-work",
-        "values": {
-          "planned cost": 4320.0,
-          "planned duration": 48.0
-        },
-        "children": []
+        "id": "C2015-23-component-progress",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-23-component-progress-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 1200.0,
+              "planned duration": 16.0
+            },
+            "children": []
+          }
+        ]
       },
       {
-        "id": "C2015-23-technical-design-work",
-        "node": "technical-design-work",
-        "values": {
-          "planned cost": 1500.0,
-          "planned duration": 20.0
-        },
-        "children": []
+        "id": "C2015-23-component",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-23-component-component-tests",
+            "node": "component-tests",
+            "values": {
+              "planned cost": 8025.0,
+              "planned duration": 107.0
+            },
+            "children": []
+          }
+        ]
       },
       {
-        "id": "C2015-23-test-coordination-work",
-        "node": "test-coordination-work",
-        "values": {
-          "planned cost": 2850.0,
-          "planned duration": 38.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-23-test-execution-work",
-        "node": "test-execution-work",
-        "values": {
-          "planned cost": 11625.0,
-          "planned duration": 155.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-23-test-preparation-work",
-        "node": "test-preparation-work",
-        "values": {
-          "planned cost": 1875.0,
-          "planned duration": 25.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-23-user-interface-design-work",
-        "node": "user-interface-design-work",
-        "values": {
-          "planned cost": 2925.0,
-          "planned duration": 39.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-23-validation-and-support-work",
-        "node": "validation-and-support-work",
-        "values": {
-          "planned cost": 2775.0,
-          "planned duration": 37.0
-        },
-        "children": []
+        "id": "C2015-23-information-system",
+        "node": "information-system",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-23-fixes",
+            "node": "fixes",
+            "values": {
+              "planned cost": 9150.0,
+              "planned duration": 122.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-23-test-cases",
+            "node": "test-cases",
+            "values": {
+              "planned cost": 1875.0,
+              "planned duration": 25.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-23-test-plan",
+            "node": "test-plan",
+            "values": {
+              "planned cost": 2850.0,
+              "planned duration": 38.0
+            },
+            "children": []
+          }
+        ]
       }
     ]
   },
@@ -2202,65 +1851,12 @@
     },
     "children": [
       {
-        "id": "C2015-24-information-system",
-        "node": "information-system",
-        "values": {},
-        "children": [
-          {
-            "id": "C2015-24-coded-component-distributiekanaal",
-            "node": "coded-component",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-24-coded-component-stored-procedures",
-            "node": "coded-component",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-24-tested-component-distributiekanaal",
-            "node": "tested-component",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-24-assembly-test",
-            "node": "assembly-test",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-24-bug-fixes",
-            "node": "bug-fixes",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-24-ict-testing",
-            "node": "ict-testing",
-            "values": {},
-            "children": [
-              {
-                "id": "C2015-24-test-preparation",
-                "node": "test-preparation",
-                "values": {},
-                "children": []
-              }
-            ]
-          },
-          {
-            "id": "C2015-24-acceptance-support",
-            "node": "acceptance-support",
-            "values": {},
-            "children": []
-          }
-        ]
-      },
-      {
         "id": "C2015-24-requirements-specification",
         "node": "requirements-specification",
-        "values": {},
+        "values": {
+          "planned cost": 675.0,
+          "planned duration": 9.0
+        },
         "children": []
       },
       {
@@ -2271,7 +1867,10 @@
           {
             "id": "C2015-24-conceptual-design",
             "node": "conceptual-design",
-            "values": {},
+            "values": {
+              "planned cost": 4200.0,
+              "planned duration": 56.0
+            },
             "children": []
           }
         ]
@@ -2280,116 +1879,116 @@
         "id": "C2015-24-design-documents",
         "node": "design-documents",
         "values": {},
+        "children": []
+      },
+      {
+        "id": "C2015-24-component-data",
+        "node": "component",
+        "values": {},
         "children": [
           {
-            "id": "C2015-24-designed-component-data",
-            "node": "designed-component",
-            "values": {},
-            "children": []
-          },
-          {
-            "id": "C2015-24-designed-component-distributiekanaal",
-            "node": "designed-component",
-            "values": {},
+            "id": "C2015-24-component-data-component-design",
+            "node": "component-design",
+            "values": {
+              "planned cost": 8175.0,
+              "planned duration": 109.0
+            },
             "children": []
           }
         ]
       },
       {
-        "id": "C2015-24-handover-package",
-        "node": "handover-package",
+        "id": "C2015-24-component-distributiekanaal",
+        "node": "component",
         "values": {},
-        "children": []
+        "children": [
+          {
+            "id": "C2015-24-component-distributiekanaal-component-design",
+            "node": "component-design",
+            "values": {
+              "planned cost": 750.0,
+              "planned duration": 10.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-24-component-distributiekanaal-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 1050.0,
+              "planned duration": 14.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-24-component-distributiekanaal-component-tests",
+            "node": "component-tests",
+            "values": {
+              "planned cost": 1350.0,
+              "planned duration": 18.0
+            },
+            "children": []
+          }
+        ]
       },
       {
-        "id": "C2015-24-analysis-conceptual-design-work",
-        "node": "analysis-conceptual-design-work",
-        "values": {
-          "planned cost": 4200.0,
-          "planned duration": 56.0
-        },
-        "children": []
+        "id": "C2015-24-component-stored-procedures",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-24-component-stored-procedures-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 3975.0,
+              "planned duration": 53.0
+            },
+            "children": []
+          }
+        ]
       },
       {
-        "id": "C2015-24-bug-fixing-work",
-        "node": "bug-fixing-work",
-        "values": {
-          "planned cost": 2550.0,
-          "planned duration": 34.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-24-coding-work",
-        "node": "coding-work",
-        "values": {
-          "planned cost": 5025.0,
-          "planned duration": 67.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-24-project-management-work",
-        "node": "project-management-work",
-        "values": {
-          "planned cost": 17730.0,
-          "planned duration": 197.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-24-requirements-work",
-        "node": "requirements-work",
-        "values": {
-          "planned cost": 675.0,
-          "planned duration": 9.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-24-technical-assembly-test-work",
-        "node": "technical-assembly-test-work",
-        "values": {
-          "planned cost": 1125.0,
-          "planned duration": 15.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-24-technical-design-work",
-        "node": "technical-design-work",
-        "values": {
-          "planned cost": 8925.0,
-          "planned duration": 119.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-24-test-execution-work",
-        "node": "test-execution-work",
-        "values": {
-          "planned cost": 1350.0,
-          "planned duration": 18.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-24-test-preparation-work",
-        "node": "test-preparation-work",
-        "values": {
-          "planned cost": 600.0,
-          "planned duration": 8.0
-        },
-        "children": []
-      },
-      {
-        "id": "C2015-24-uat-support-work",
-        "node": "uat-support-work",
-        "values": {
-          "planned cost": 750.0,
-          "planned duration": 10.0
-        },
-        "children": []
+        "id": "C2015-24-information-system",
+        "node": "information-system",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-24-assembled-build",
+            "node": "assembled-build",
+            "values": {
+              "planned cost": 1125.0,
+              "planned duration": 15.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-24-fixes",
+            "node": "fixes",
+            "values": {
+              "planned cost": 2550.0,
+              "planned duration": 34.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-24-test-cases",
+            "node": "test-cases",
+            "values": {
+              "planned cost": 600.0,
+              "planned duration": 8.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-24-acceptance-tests",
+            "node": "acceptance-tests",
+            "values": {
+              "planned cost": 750.0,
+              "planned duration": 10.0
+            },
+            "children": []
+          }
+        ]
       }
     ]
   }

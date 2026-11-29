@@ -1,5 +1,3223 @@
 {
   "agents": [],
-  "tools": [],
-  "materials": []
+  "tools": [
+    {
+      "id": "press",
+      "name": "Tablet press"
+    }
+  ],
+  "materials": [
+    {
+      "id": "api:1",
+      "name": "Active ingredient lot 1",
+      "properties": {
+        "water": 1.12,
+        "impurities": 0.14,
+        "assay": 95.0,
+        "particle size d10": 0.0,
+        "particle size d50": 25.74,
+        "particle size d90": 163.303
+      }
+    },
+    {
+      "id": "api:10",
+      "name": "Active ingredient lot 10",
+      "properties": {
+        "water": 2.16,
+        "impurities": 0.05,
+        "assay": 94.1,
+        "particle size d10": 2.42,
+        "particle size d50": 49.43,
+        "particle size d90": 158.215
+      }
+    },
+    {
+      "id": "api:102",
+      "name": "Active ingredient lot 102",
+      "properties": {
+        "water": 1.45,
+        "impurities": 0.19,
+        "assay": 94.6,
+        "particle size d10": 1.52,
+        "particle size d50": 28.81,
+        "particle size d90": 131.56
+      }
+    },
+    {
+      "id": "api:103",
+      "name": "Active ingredient lot 103",
+      "properties": {
+        "water": 1.65,
+        "impurities": 0.34,
+        "assay": 94.2,
+        "particle size d10": 3.1,
+        "particle size d50": 42.74,
+        "particle size d90": 157.97
+      }
+    },
+    {
+      "id": "api:104",
+      "name": "Active ingredient lot 104",
+      "properties": {
+        "water": 1.49,
+        "impurities": 0.31,
+        "assay": 94.2,
+        "particle size d10": 4.14,
+        "particle size d50": 57.06,
+        "particle size d90": 202.21
+      }
+    },
+    {
+      "id": "api:105",
+      "name": "Active ingredient lot 105",
+      "properties": {
+        "water": 1.43,
+        "impurities": 0.31,
+        "assay": 94.4,
+        "particle size d10": 3.63,
+        "particle size d50": 46.37,
+        "particle size d90": 170.13
+      }
+    },
+    {
+      "id": "api:106",
+      "name": "Active ingredient lot 106",
+      "properties": {
+        "water": 1.33,
+        "impurities": 0.32,
+        "assay": 94.4,
+        "particle size d10": 3.77,
+        "particle size d50": 47.82,
+        "particle size d90": 169.15
+      }
+    },
+    {
+      "id": "api:107",
+      "name": "Active ingredient lot 107",
+      "properties": {
+        "water": 2.33,
+        "impurities": 0.34,
+        "assay": 93.4,
+        "particle size d10": 3.96,
+        "particle size d50": 49.92,
+        "particle size d90": 177.26
+      }
+    },
+    {
+      "id": "api:108",
+      "name": "Active ingredient lot 108",
+      "properties": {
+        "water": 1.42,
+        "impurities": 0.36,
+        "assay": 94.2,
+        "particle size d10": 3.28,
+        "particle size d50": 44.86,
+        "particle size d90": 166.98
+      }
+    },
+    {
+      "id": "api:109",
+      "name": "Active ingredient lot 109",
+      "properties": {
+        "water": 1.51,
+        "impurities": 0.38,
+        "assay": 94.2,
+        "particle size d10": 4.64,
+        "particle size d50": 55.43,
+        "particle size d90": 185.03
+      }
+    },
+    {
+      "id": "api:11",
+      "name": "Active ingredient lot 11",
+      "properties": {
+        "water": 1.08,
+        "impurities": 0.2,
+        "assay": 95.0,
+        "particle size d10": 1.36,
+        "particle size d50": 28.22,
+        "particle size d90": 144.887
+      }
+    },
+    {
+      "id": "api:110",
+      "name": "Active ingredient lot 110",
+      "properties": {
+        "water": 0.0,
+        "impurities": 0.11,
+        "assay": 94.4,
+        "particle size d10": 1.73,
+        "particle size d50": 52.0,
+        "particle size d90": 186.602
+      }
+    },
+    {
+      "id": "api:111",
+      "name": "Active ingredient lot 111",
+      "properties": {
+        "water": 1.42,
+        "impurities": 0.38,
+        "assay": 94.3,
+        "particle size d10": 4.63,
+        "particle size d50": 59.39,
+        "particle size d90": 218.59
+      }
+    },
+    {
+      "id": "api:112",
+      "name": "Active ingredient lot 112",
+      "properties": {
+        "water": 0.95,
+        "impurities": 0.38,
+        "assay": 94.8,
+        "particle size d10": 4.41,
+        "particle size d50": 56.24,
+        "particle size d90": 188.37
+      }
+    },
+    {
+      "id": "api:113",
+      "name": "Active ingredient lot 113",
+      "properties": {
+        "water": 1.41,
+        "impurities": 0.19,
+        "assay": 94.7,
+        "particle size d10": 1.75,
+        "particle size d50": 30.84,
+        "particle size d90": 145.53
+      }
+    },
+    {
+      "id": "api:114",
+      "name": "Active ingredient lot 114",
+      "properties": {
+        "water": 0.72,
+        "impurities": 0.17,
+        "assay": 95.3,
+        "particle size d10": 1.42,
+        "particle size d50": 25.9,
+        "particle size d90": 161.54
+      }
+    },
+    {
+      "id": "api:115",
+      "name": "Active ingredient lot 115",
+      "properties": {
+        "water": 1.48,
+        "impurities": 0.17,
+        "assay": 94.6,
+        "particle size d10": 1.59,
+        "particle size d50": 28.73,
+        "particle size d90": 135.03
+      }
+    },
+    {
+      "id": "api:116",
+      "name": "Active ingredient lot 116",
+      "properties": {
+        "water": 1.43,
+        "impurities": 0.18,
+        "assay": 94.6,
+        "particle size d10": 1.94,
+        "particle size d50": 43.18,
+        "particle size d90": 161.72
+      }
+    },
+    {
+      "id": "api:117",
+      "name": "Active ingredient lot 117",
+      "properties": {
+        "water": 0.95,
+        "impurities": 0.38,
+        "assay": 94.8,
+        "particle size d10": 4.41,
+        "particle size d50": 56.24,
+        "particle size d90": 188.37
+      }
+    },
+    {
+      "id": "api:119",
+      "name": "Active ingredient lot 119",
+      "properties": {
+        "water": 1.67,
+        "impurities": 0.25,
+        "assay": 94.4,
+        "particle size d10": 1.4,
+        "particle size d50": 25.09,
+        "particle size d90": 125.568
+      }
+    },
+    {
+      "id": "api:12",
+      "name": "Active ingredient lot 12",
+      "properties": {
+        "water": 1.91,
+        "impurities": 0.24,
+        "assay": 94.1,
+        "particle size d10": 1.45,
+        "particle size d50": 18.76,
+        "particle size d90": 115.7
+      }
+    },
+    {
+      "id": "api:121",
+      "name": "Active ingredient lot 121",
+      "properties": {
+        "water": 1.38,
+        "impurities": 0.17,
+        "assay": 94.7,
+        "particle size d10": 1.34,
+        "particle size d50": 22.5,
+        "particle size d90": 121.11
+      }
+    },
+    {
+      "id": "api:122",
+      "name": "Active ingredient lot 122",
+      "properties": {
+        "water": 0.66,
+        "impurities": 0.16,
+        "assay": 95.4,
+        "particle size d10": 1.61,
+        "particle size d50": 25.61,
+        "particle size d90": 149.36
+      }
+    },
+    {
+      "id": "api:123",
+      "name": "Active ingredient lot 123",
+      "properties": {
+        "water": 0.68,
+        "impurities": 0.17,
+        "assay": 95.4,
+        "particle size d10": 1.41,
+        "particle size d50": 19.25,
+        "particle size d90": 146.27
+      }
+    },
+    {
+      "id": "api:124",
+      "name": "Active ingredient lot 124",
+      "properties": {
+        "water": 0.0,
+        "impurities": 0.08,
+        "assay": 94.4,
+        "particle size d10": 1.31,
+        "particle size d50": 22.97,
+        "particle size d90": 128.636
+      }
+    },
+    {
+      "id": "api:125",
+      "name": "Active ingredient lot 125",
+      "properties": {
+        "water": 0.0,
+        "impurities": 0.08,
+        "assay": 94.4,
+        "particle size d10": 1.31,
+        "particle size d50": 22.97,
+        "particle size d90": 128.636
+      }
+    },
+    {
+      "id": "api:126",
+      "name": "Active ingredient lot 126",
+      "properties": {
+        "water": 2.01,
+        "impurities": 0.19,
+        "assay": 94.1,
+        "particle size d10": 1.52,
+        "particle size d50": 31.7,
+        "particle size d90": 163.707
+      }
+    },
+    {
+      "id": "api:128",
+      "name": "Active ingredient lot 128",
+      "properties": {
+        "water": 0.8,
+        "impurities": 0.23,
+        "assay": 95.2,
+        "particle size d10": 1.2,
+        "particle size d50": 26.0,
+        "particle size d90": 142.0
+      }
+    },
+    {
+      "id": "api:129",
+      "name": "Active ingredient lot 129",
+      "properties": {
+        "water": 1.05,
+        "impurities": 0.16,
+        "assay": 95.0,
+        "particle size d10": 1.558,
+        "particle size d50": 37.264,
+        "particle size d90": 161.856
+      }
+    },
+    {
+      "id": "api:13",
+      "name": "Active ingredient lot 13",
+      "properties": {
+        "water": 2.26,
+        "impurities": 0.18,
+        "assay": 93.9,
+        "particle size d10": 1.65,
+        "particle size d50": 45.13,
+        "particle size d90": 198.63
+      }
+    },
+    {
+      "id": "api:130",
+      "name": "Active ingredient lot 130",
+      "properties": {
+        "water": 2.01,
+        "impurities": 0.19,
+        "assay": 94.1,
+        "particle size d10": 1.52,
+        "particle size d50": 31.7,
+        "particle size d90": 163.707
+      }
+    },
+    {
+      "id": "api:132",
+      "name": "Active ingredient lot 132",
+      "properties": {
+        "water": 1.2,
+        "impurities": 0.21,
+        "assay": 94.8,
+        "particle size d10": 1.51,
+        "particle size d50": 37.55,
+        "particle size d90": 177.532
+      }
+    },
+    {
+      "id": "api:134",
+      "name": "Active ingredient lot 134",
+      "properties": {
+        "water": 2.08,
+        "impurities": 0.2,
+        "assay": 94.0,
+        "particle size d10": 1.47,
+        "particle size d50": 38.66,
+        "particle size d90": 178.783
+      }
+    },
+    {
+      "id": "api:136",
+      "name": "Active ingredient lot 136",
+      "properties": {
+        "water": 0.93,
+        "impurities": 0.19,
+        "assay": 95.1,
+        "particle size d10": 1.37,
+        "particle size d50": 23.47,
+        "particle size d90": 122.823
+      }
+    },
+    {
+      "id": "api:138",
+      "name": "Active ingredient lot 138",
+      "properties": {
+        "water": 0.0,
+        "impurities": 0.16,
+        "assay": 94.3,
+        "particle size d10": 1.64,
+        "particle size d50": 35.37,
+        "particle size d90": 150.166
+      }
+    },
+    {
+      "id": "api:139",
+      "name": "Active ingredient lot 139",
+      "properties": {
+        "water": 2.0,
+        "impurities": 0.39,
+        "assay": 93.7,
+        "particle size d10": 3.56,
+        "particle size d50": 49.08,
+        "particle size d90": 172.07
+      }
+    },
+    {
+      "id": "api:14",
+      "name": "Active ingredient lot 14",
+      "properties": {
+        "water": 2.09,
+        "impurities": 0.19,
+        "assay": 94.0,
+        "particle size d10": 1.71,
+        "particle size d50": 42.61,
+        "particle size d90": 205.972
+      }
+    },
+    {
+      "id": "api:140",
+      "name": "Active ingredient lot 140",
+      "properties": {
+        "water": 0.95,
+        "impurities": 0.36,
+        "assay": 94.8,
+        "particle size d10": 4.41,
+        "particle size d50": 56.24,
+        "particle size d90": 188.37
+      }
+    },
+    {
+      "id": "api:141",
+      "name": "Active ingredient lot 141",
+      "properties": {
+        "water": 0.95,
+        "impurities": 0.17,
+        "assay": 95.1,
+        "particle size d10": 1.85,
+        "particle size d50": 45.13,
+        "particle size d90": 178.481
+      }
+    },
+    {
+      "id": "api:143",
+      "name": "Active ingredient lot 143",
+      "properties": {
+        "water": 1.77,
+        "impurities": 0.17,
+        "assay": 94.3,
+        "particle size d10": 1.61,
+        "particle size d50": 29.3,
+        "particle size d90": 132.342
+      }
+    },
+    {
+      "id": "api:145",
+      "name": "Active ingredient lot 145",
+      "properties": {
+        "water": 1.77,
+        "impurities": 0.17,
+        "assay": 94.3,
+        "particle size d10": 1.61,
+        "particle size d50": 29.3,
+        "particle size d90": 132.342
+      }
+    },
+    {
+      "id": "api:147",
+      "name": "Active ingredient lot 147",
+      "properties": {
+        "water": 1.58,
+        "impurities": 0.2,
+        "assay": 94.5,
+        "particle size d10": 1.06,
+        "particle size d50": 18.79,
+        "particle size d90": 140.01
+      }
+    },
+    {
+      "id": "api:148",
+      "name": "Active ingredient lot 148",
+      "properties": {
+        "water": 1.19,
+        "impurities": 0.19,
+        "assay": 94.9,
+        "particle size d10": 1.77,
+        "particle size d50": 46.99,
+        "particle size d90": 187.69
+      }
+    },
+    {
+      "id": "api:149",
+      "name": "Active ingredient lot 149",
+      "properties": {
+        "water": 1.63,
+        "impurities": 0.19,
+        "assay": 94.4,
+        "particle size d10": 1.4,
+        "particle size d50": 28.18,
+        "particle size d90": 153.07
+      }
+    },
+    {
+      "id": "api:15",
+      "name": "Active ingredient lot 15",
+      "properties": {
+        "water": 2.0,
+        "impurities": 0.46,
+        "assay": 93.7,
+        "particle size d10": 3.56,
+        "particle size d50": 49.08,
+        "particle size d90": 172.07
+      }
+    },
+    {
+      "id": "api:150",
+      "name": "Active ingredient lot 150",
+      "properties": {
+        "water": 1.37,
+        "impurities": 0.18,
+        "assay": 94.7,
+        "particle size d10": 1.27,
+        "particle size d50": 20.31,
+        "particle size d90": 125.68
+      }
+    },
+    {
+      "id": "api:151",
+      "name": "Active ingredient lot 151",
+      "properties": {
+        "water": 1.65,
+        "impurities": 0.19,
+        "assay": 94.4,
+        "particle size d10": 1.62,
+        "particle size d50": 37.54,
+        "particle size d90": 158.23
+      }
+    },
+    {
+      "id": "api:152",
+      "name": "Active ingredient lot 152",
+      "properties": {
+        "water": 1.15,
+        "impurities": 0.18,
+        "assay": 94.9,
+        "particle size d10": 1.46,
+        "particle size d50": 19.22,
+        "particle size d90": 126.5
+      }
+    },
+    {
+      "id": "api:153",
+      "name": "Active ingredient lot 153",
+      "properties": {
+        "water": 1.43,
+        "impurities": 0.19,
+        "assay": 94.6,
+        "particle size d10": 1.6,
+        "particle size d50": 32.02,
+        "particle size d90": 158.12
+      }
+    },
+    {
+      "id": "api:154",
+      "name": "Active ingredient lot 154",
+      "properties": {
+        "water": 1.21,
+        "impurities": 0.17,
+        "assay": 94.9,
+        "particle size d10": 1.56,
+        "particle size d50": 30.91,
+        "particle size d90": 139.481
+      }
+    },
+    {
+      "id": "api:156",
+      "name": "Active ingredient lot 156",
+      "properties": {
+        "water": 1.91,
+        "impurities": 0.24,
+        "assay": 94.1,
+        "particle size d10": 1.45,
+        "particle size d50": 18.76,
+        "particle size d90": 115.7
+      }
+    },
+    {
+      "id": "api:158",
+      "name": "Active ingredient lot 158",
+      "properties": {
+        "water": 1.77,
+        "impurities": 0.19,
+        "assay": 94.3,
+        "particle size d10": 1.58,
+        "particle size d50": 42.33,
+        "particle size d90": 189.227
+      }
+    },
+    {
+      "id": "api:16",
+      "name": "Active ingredient lot 16",
+      "properties": {
+        "water": 2.11,
+        "impurities": 0.47,
+        "assay": 93.5,
+        "particle size d10": 3.89,
+        "particle size d50": 48.58,
+        "particle size d90": 186.96
+      }
+    },
+    {
+      "id": "api:160",
+      "name": "Active ingredient lot 160",
+      "properties": {
+        "water": 1.11,
+        "impurities": 0.18,
+        "assay": 95.0,
+        "particle size d10": 1.77,
+        "particle size d50": 34.03,
+        "particle size d90": 163.837
+      }
+    },
+    {
+      "id": "api:162",
+      "name": "Active ingredient lot 162",
+      "properties": {
+        "water": 0.95,
+        "impurities": 0.23,
+        "assay": 94.8,
+        "particle size d10": 4.41,
+        "particle size d50": 56.24,
+        "particle size d90": 188.37
+      }
+    },
+    {
+      "id": "api:163",
+      "name": "Active ingredient lot 163",
+      "properties": {
+        "water": 0.51,
+        "impurities": 0.18,
+        "assay": 95.5,
+        "particle size d10": 1.22,
+        "particle size d50": 18.39,
+        "particle size d90": 126.948
+      }
+    },
+    {
+      "id": "api:165",
+      "name": "Active ingredient lot 165",
+      "properties": {
+        "water": 0.95,
+        "impurities": 0.43,
+        "assay": 94.8,
+        "particle size d10": 4.41,
+        "particle size d50": 56.24,
+        "particle size d90": 188.37
+      }
+    },
+    {
+      "id": "api:166",
+      "name": "Active ingredient lot 166",
+      "properties": {
+        "water": 1.22,
+        "impurities": 0.2,
+        "assay": 94.8,
+        "particle size d10": 1.31,
+        "particle size d50": 19.06,
+        "particle size d90": 135.53
+      }
+    },
+    {
+      "id": "api:167",
+      "name": "Active ingredient lot 167",
+      "properties": {
+        "water": 1.59,
+        "impurities": 0.18,
+        "assay": 94.5,
+        "particle size d10": 1.33,
+        "particle size d50": 15.63,
+        "particle size d90": 110.14
+      }
+    },
+    {
+      "id": "api:168",
+      "name": "Active ingredient lot 168",
+      "properties": {
+        "water": 1.04,
+        "impurities": 0.19,
+        "assay": 95.0,
+        "particle size d10": 1.2,
+        "particle size d50": 15.78,
+        "particle size d90": 101.13
+      }
+    },
+    {
+      "id": "api:169",
+      "name": "Active ingredient lot 169",
+      "properties": {
+        "water": 1.1,
+        "impurities": 0.19,
+        "assay": 95.0,
+        "particle size d10": 1.48,
+        "particle size d50": 33.49,
+        "particle size d90": 164.72
+      }
+    },
+    {
+      "id": "api:17",
+      "name": "Active ingredient lot 17",
+      "properties": {
+        "water": 1.85,
+        "impurities": 0.5,
+        "assay": 93.8,
+        "particle size d10": 3.82,
+        "particle size d50": 47.86,
+        "particle size d90": 177.89
+      }
+    },
+    {
+      "id": "api:170",
+      "name": "Active ingredient lot 170",
+      "properties": {
+        "water": 1.63,
+        "impurities": 0.21,
+        "assay": 94.4,
+        "particle size d10": 1.2,
+        "particle size d50": 23.47,
+        "particle size d90": 113.423
+      }
+    },
+    {
+      "id": "api:172",
+      "name": "Active ingredient lot 172",
+      "properties": {
+        "water": 1.4,
+        "impurities": 0.3,
+        "assay": 94.4,
+        "particle size d10": 5.0,
+        "particle size d50": 52.0,
+        "particle size d90": 188.0
+      }
+    },
+    {
+      "id": "api:173",
+      "name": "Active ingredient lot 173",
+      "properties": {
+        "water": 1.4,
+        "impurities": 0.28,
+        "assay": 94.4,
+        "particle size d10": 4.0,
+        "particle size d50": 52.0,
+        "particle size d90": 188.0
+      }
+    },
+    {
+      "id": "api:176",
+      "name": "Active ingredient lot 176",
+      "properties": {
+        "water": 1.7,
+        "impurities": 0.33,
+        "assay": 94.1,
+        "particle size d10": 4.0,
+        "particle size d50": 39.0,
+        "particle size d90": 140.0
+      }
+    },
+    {
+      "id": "api:177",
+      "name": "Active ingredient lot 177",
+      "properties": {
+        "water": 1.7,
+        "impurities": 0.34,
+        "assay": 94.0,
+        "particle size d10": 3.0,
+        "particle size d50": 37.0,
+        "particle size d90": 132.0
+      }
+    },
+    {
+      "id": "api:178",
+      "name": "Active ingredient lot 178",
+      "properties": {
+        "water": 1.3,
+        "impurities": 0.36,
+        "assay": 94.4,
+        "particle size d10": 4.0,
+        "particle size d50": 47.0,
+        "particle size d90": 186.0
+      }
+    },
+    {
+      "id": "api:179",
+      "name": "Active ingredient lot 179",
+      "properties": {
+        "water": 1.2,
+        "impurities": 0.35,
+        "assay": 94.5,
+        "particle size d10": 4.0,
+        "particle size d50": 42.0,
+        "particle size d90": 159.0
+      }
+    },
+    {
+      "id": "api:18",
+      "name": "Active ingredient lot 18",
+      "properties": {
+        "water": 1.84,
+        "impurities": 0.36,
+        "assay": 93.9,
+        "particle size d10": 3.8,
+        "particle size d50": 47.81,
+        "particle size d90": 170.36
+      }
+    },
+    {
+      "id": "api:180",
+      "name": "Active ingredient lot 180",
+      "properties": {
+        "water": 1.4,
+        "impurities": 0.32,
+        "assay": 94.3,
+        "particle size d10": 4.0,
+        "particle size d50": 46.0,
+        "particle size d90": 159.0
+      }
+    },
+    {
+      "id": "api:181",
+      "name": "Active ingredient lot 181",
+      "properties": {
+        "water": 1.11,
+        "impurities": 0.19,
+        "assay": 94.9,
+        "particle size d10": 1.23,
+        "particle size d50": 19.4,
+        "particle size d90": 123.0
+      }
+    },
+    {
+      "id": "api:182",
+      "name": "Active ingredient lot 182",
+      "properties": {
+        "water": 1.21,
+        "impurities": 0.18,
+        "assay": 94.9,
+        "particle size d10": 1.53,
+        "particle size d50": 34.67,
+        "particle size d90": 162.82
+      }
+    },
+    {
+      "id": "api:183",
+      "name": "Active ingredient lot 183",
+      "properties": {
+        "water": 1.35,
+        "impurities": 0.18,
+        "assay": 94.7,
+        "particle size d10": 1.43,
+        "particle size d50": 25.61,
+        "particle size d90": 129.7
+      }
+    },
+    {
+      "id": "api:184",
+      "name": "Active ingredient lot 184",
+      "properties": {
+        "water": 0.93,
+        "impurities": 0.24,
+        "assay": 95.1,
+        "particle size d10": 1.67,
+        "particle size d50": 36.96,
+        "particle size d90": 153.18
+      }
+    },
+    {
+      "id": "api:185",
+      "name": "Active ingredient lot 185",
+      "properties": {
+        "water": 1.08,
+        "impurities": 0.23,
+        "assay": 94.9,
+        "particle size d10": 1.42,
+        "particle size d50": 26.11,
+        "particle size d90": 135.64
+      }
+    },
+    {
+      "id": "api:186",
+      "name": "Active ingredient lot 186",
+      "properties": {
+        "water": 1.4,
+        "impurities": 0.32,
+        "assay": 94.3,
+        "particle size d10": 4.0,
+        "particle size d50": 46.0,
+        "particle size d90": 159.0
+      }
+    },
+    {
+      "id": "api:187",
+      "name": "Active ingredient lot 187",
+      "properties": {
+        "water": 2.1,
+        "impurities": 0.37,
+        "assay": 93.7,
+        "particle size d10": 4.0,
+        "particle size d50": 46.0,
+        "particle size d90": 162.0
+      }
+    },
+    {
+      "id": "api:188",
+      "name": "Active ingredient lot 188",
+      "properties": {
+        "water": 1.7,
+        "impurities": 0.34,
+        "assay": 94.1,
+        "particle size d10": 4.0,
+        "particle size d50": 42.0,
+        "particle size d90": 151.0
+      }
+    },
+    {
+      "id": "api:189",
+      "name": "Active ingredient lot 189",
+      "properties": {
+        "water": 1.9,
+        "impurities": 0.33,
+        "assay": 93.8,
+        "particle size d10": 5.0,
+        "particle size d50": 52.0,
+        "particle size d90": 187.0
+      }
+    },
+    {
+      "id": "api:19",
+      "name": "Active ingredient lot 19",
+      "properties": {
+        "water": 0.0,
+        "impurities": 0.08,
+        "assay": 95.0,
+        "particle size d10": 1.33,
+        "particle size d50": 29.95,
+        "particle size d90": 141.19
+      }
+    },
+    {
+      "id": "api:190",
+      "name": "Active ingredient lot 190",
+      "properties": {
+        "water": 1.9,
+        "impurities": 0.31,
+        "assay": 93.9,
+        "particle size d10": 4.0,
+        "particle size d50": 44.0,
+        "particle size d90": 157.0
+      }
+    },
+    {
+      "id": "api:191",
+      "name": "Active ingredient lot 191",
+      "properties": {
+        "water": 2.1,
+        "impurities": 0.34,
+        "assay": 93.7,
+        "particle size d10": 4.0,
+        "particle size d50": 47.0,
+        "particle size d90": 166.0
+      }
+    },
+    {
+      "id": "api:192",
+      "name": "Active ingredient lot 192",
+      "properties": {
+        "water": 2.1,
+        "impurities": 0.37,
+        "assay": 93.7,
+        "particle size d10": 5.0,
+        "particle size d50": 47.0,
+        "particle size d90": 162.0
+      }
+    },
+    {
+      "id": "api:193",
+      "name": "Active ingredient lot 193",
+      "properties": {
+        "water": 1.8,
+        "impurities": 0.31,
+        "assay": 94.0,
+        "particle size d10": 4.0,
+        "particle size d50": 44.0,
+        "particle size d90": 152.0
+      }
+    },
+    {
+      "id": "api:194",
+      "name": "Active ingredient lot 194",
+      "properties": {
+        "water": 1.9,
+        "impurities": 0.27,
+        "assay": 94.0,
+        "particle size d10": 4.0,
+        "particle size d50": 44.0,
+        "particle size d90": 156.0
+      }
+    },
+    {
+      "id": "api:195",
+      "name": "Active ingredient lot 195",
+      "properties": {
+        "water": 1.8,
+        "impurities": 0.24,
+        "assay": 94.0,
+        "particle size d10": 5.0,
+        "particle size d50": 53.0,
+        "particle size d90": 192.0
+      }
+    },
+    {
+      "id": "api:197",
+      "name": "Active ingredient lot 197",
+      "properties": {
+        "water": 1.9,
+        "impurities": 0.29,
+        "assay": 93.9,
+        "particle size d10": 4.0,
+        "particle size d50": 47.0,
+        "particle size d90": 165.0
+      }
+    },
+    {
+      "id": "api:198",
+      "name": "Active ingredient lot 198",
+      "properties": {
+        "water": 1.8,
+        "impurities": 0.27,
+        "assay": 94.0,
+        "particle size d10": 4.0,
+        "particle size d50": 48.0,
+        "particle size d90": 167.0
+      }
+    },
+    {
+      "id": "api:199",
+      "name": "Active ingredient lot 199",
+      "properties": {
+        "water": 1.4,
+        "impurities": 0.3,
+        "assay": 94.5,
+        "particle size d10": 4.0,
+        "particle size d50": 41.0,
+        "particle size d90": 144.0
+      }
+    },
+    {
+      "id": "api:2",
+      "name": "Active ingredient lot 2",
+      "properties": {
+        "water": 1.53,
+        "impurities": 0.25,
+        "assay": 94.5,
+        "particle size d10": 1.27,
+        "particle size d50": 18.52,
+        "particle size d90": 109.999
+      }
+    },
+    {
+      "id": "api:20",
+      "name": "Active ingredient lot 20",
+      "properties": {
+        "water": 1.64,
+        "impurities": 0.18,
+        "assay": 94.4,
+        "particle size d10": 2.99,
+        "particle size d50": 57.3,
+        "particle size d90": 173.586
+      }
+    },
+    {
+      "id": "api:200",
+      "name": "Active ingredient lot 200",
+      "properties": {
+        "water": 1.2,
+        "impurities": 0.29,
+        "assay": 94.6,
+        "particle size d10": 4.0,
+        "particle size d50": 44.0,
+        "particle size d90": 151.0
+      }
+    },
+    {
+      "id": "api:201",
+      "name": "Active ingredient lot 201",
+      "properties": {
+        "water": 1.74,
+        "impurities": 0.28,
+        "assay": 93.8,
+        "particle size d10": 3.82,
+        "particle size d50": 48.19,
+        "particle size d90": 175.49
+      }
+    },
+    {
+      "id": "api:202",
+      "name": "Active ingredient lot 202",
+      "properties": {
+        "water": 2.0,
+        "impurities": 0.38,
+        "assay": 93.7,
+        "particle size d10": 5.0,
+        "particle size d50": 47.0,
+        "particle size d90": 159.0
+      }
+    },
+    {
+      "id": "api:203",
+      "name": "Active ingredient lot 203",
+      "properties": {
+        "water": 1.8,
+        "impurities": 0.27,
+        "assay": 94.0,
+        "particle size d10": 5.0,
+        "particle size d50": 49.0,
+        "particle size d90": 165.0
+      }
+    },
+    {
+      "id": "api:204",
+      "name": "Active ingredient lot 204",
+      "properties": {
+        "water": 1.5,
+        "impurities": 0.3,
+        "assay": 94.3,
+        "particle size d10": 4.0,
+        "particle size d50": 46.0,
+        "particle size d90": 158.0
+      }
+    },
+    {
+      "id": "api:205",
+      "name": "Active ingredient lot 205",
+      "properties": {
+        "water": 1.8,
+        "impurities": 0.28,
+        "assay": 94.1,
+        "particle size d10": 5.0,
+        "particle size d50": 48.0,
+        "particle size d90": 170.0
+      }
+    },
+    {
+      "id": "api:206",
+      "name": "Active ingredient lot 206",
+      "properties": {
+        "water": 1.6,
+        "impurities": 0.33,
+        "assay": 94.2,
+        "particle size d10": 4.0,
+        "particle size d50": 40.0,
+        "particle size d90": 136.0
+      }
+    },
+    {
+      "id": "api:207",
+      "name": "Active ingredient lot 207",
+      "properties": {
+        "water": 1.5,
+        "impurities": 0.3,
+        "assay": 94.3,
+        "particle size d10": 4.0,
+        "particle size d50": 42.0,
+        "particle size d90": 153.0
+      }
+    },
+    {
+      "id": "api:208",
+      "name": "Active ingredient lot 208",
+      "properties": {
+        "water": 1.3,
+        "impurities": 0.29,
+        "assay": 94.5,
+        "particle size d10": 3.0,
+        "particle size d50": 39.0,
+        "particle size d90": 144.0
+      }
+    },
+    {
+      "id": "api:21",
+      "name": "Active ingredient lot 21",
+      "properties": {
+        "water": 1.64,
+        "impurities": 0.07,
+        "assay": 94.6,
+        "particle size d10": 0.0,
+        "particle size d50": 21.52,
+        "particle size d90": 163.819
+      }
+    },
+    {
+      "id": "api:213",
+      "name": "Active ingredient lot 213",
+      "properties": {
+        "water": 0.68,
+        "impurities": 0.17,
+        "assay": 95.4,
+        "particle size d10": 1.59,
+        "particle size d50": 39.1,
+        "particle size d90": 163.67
+      }
+    },
+    {
+      "id": "api:214",
+      "name": "Active ingredient lot 214",
+      "properties": {
+        "water": 0.94,
+        "impurities": 0.24,
+        "assay": 95.1,
+        "particle size d10": 1.32,
+        "particle size d50": 24.46,
+        "particle size d90": 132.56
+      }
+    },
+    {
+      "id": "api:215",
+      "name": "Active ingredient lot 215",
+      "properties": {
+        "water": 0.73,
+        "impurities": 0.24,
+        "assay": 95.3,
+        "particle size d10": 1.59,
+        "particle size d50": 39.43,
+        "particle size d90": 160.59
+      }
+    },
+    {
+      "id": "api:216",
+      "name": "Active ingredient lot 216",
+      "properties": {
+        "water": 0.94,
+        "impurities": 0.26,
+        "assay": 95.0,
+        "particle size d10": 1.37,
+        "particle size d50": 23.8,
+        "particle size d90": 127.89
+      }
+    },
+    {
+      "id": "api:217",
+      "name": "Active ingredient lot 217",
+      "properties": {
+        "water": 1.2,
+        "impurities": 0.19,
+        "assay": 94.9,
+        "particle size d10": 1.47,
+        "particle size d50": 31.4,
+        "particle size d90": 144.85
+      }
+    },
+    {
+      "id": "api:218",
+      "name": "Active ingredient lot 218",
+      "properties": {
+        "water": 0.95,
+        "impurities": 0.22,
+        "assay": 95.1,
+        "particle size d10": 1.45,
+        "particle size d50": 29.25,
+        "particle size d90": 146.48
+      }
+    },
+    {
+      "id": "api:219",
+      "name": "Active ingredient lot 219",
+      "properties": {
+        "water": 0.97,
+        "impurities": 0.19,
+        "assay": 95.1,
+        "particle size d10": 1.48,
+        "particle size d50": 34.13,
+        "particle size d90": 156.96
+      }
+    },
+    {
+      "id": "api:22",
+      "name": "Active ingredient lot 22",
+      "properties": {
+        "water": 0.71,
+        "impurities": 0.07,
+        "assay": 95.4,
+        "particle size d10": 0.0,
+        "particle size d50": 40.27,
+        "particle size d90": 190.234
+      }
+    },
+    {
+      "id": "api:220",
+      "name": "Active ingredient lot 220",
+      "properties": {
+        "water": 1.8,
+        "impurities": 0.27,
+        "assay": 94.0,
+        "particle size d10": 3.0,
+        "particle size d50": 35.0,
+        "particle size d90": 139.0
+      }
+    },
+    {
+      "id": "api:221",
+      "name": "Active ingredient lot 221",
+      "properties": {
+        "water": 1.4,
+        "impurities": 0.35,
+        "assay": 93.3,
+        "particle size d10": 3.0,
+        "particle size d50": 33.0,
+        "particle size d90": 128.0
+      }
+    },
+    {
+      "id": "api:222",
+      "name": "Active ingredient lot 222",
+      "properties": {
+        "water": 1.3,
+        "impurities": 0.34,
+        "assay": 94.1,
+        "particle size d10": 4.0,
+        "particle size d50": 40.0,
+        "particle size d90": 154.0
+      }
+    },
+    {
+      "id": "api:223",
+      "name": "Active ingredient lot 223",
+      "properties": {
+        "water": 1.9,
+        "impurities": 0.39,
+        "assay": 93.9,
+        "particle size d10": 4.0,
+        "particle size d50": 46.0,
+        "particle size d90": 185.0
+      }
+    },
+    {
+      "id": "api:225",
+      "name": "Active ingredient lot 225",
+      "properties": {
+        "water": 1.7,
+        "impurities": 0.38,
+        "assay": 94.1,
+        "particle size d10": 4.0,
+        "particle size d50": 49.0,
+        "particle size d90": 189.0
+      }
+    },
+    {
+      "id": "api:226",
+      "name": "Active ingredient lot 226",
+      "properties": {
+        "water": 1.4,
+        "impurities": 0.41,
+        "assay": 94.4,
+        "particle size d10": 4.0,
+        "particle size d50": 47.0,
+        "particle size d90": 177.0
+      }
+    },
+    {
+      "id": "api:227",
+      "name": "Active ingredient lot 227",
+      "properties": {
+        "water": 1.8,
+        "impurities": 0.34,
+        "assay": 94.1,
+        "particle size d10": 4.0,
+        "particle size d50": 49.0,
+        "particle size d90": 185.0
+      }
+    },
+    {
+      "id": "api:228",
+      "name": "Active ingredient lot 228",
+      "properties": {
+        "water": 1.6,
+        "impurities": 0.31,
+        "assay": 94.3,
+        "particle size d10": 3.0,
+        "particle size d50": 46.0,
+        "particle size d90": 193.0
+      }
+    },
+    {
+      "id": "api:229",
+      "name": "Active ingredient lot 229",
+      "properties": {
+        "water": 1.2,
+        "impurities": 0.22,
+        "assay": 94.8,
+        "particle size d10": 1.25,
+        "particle size d50": 18.52,
+        "particle size d90": 109.22
+      }
+    },
+    {
+      "id": "api:23",
+      "name": "Active ingredient lot 23",
+      "properties": {
+        "water": 0.53,
+        "impurities": 0.1,
+        "assay": 95.6,
+        "particle size d10": 0.0,
+        "particle size d50": 11.87,
+        "particle size d90": 124.681
+      }
+    },
+    {
+      "id": "api:230",
+      "name": "Active ingredient lot 230",
+      "properties": {
+        "water": 0.83,
+        "impurities": 0.2,
+        "assay": 95.2,
+        "particle size d10": 1.44,
+        "particle size d50": 34.14,
+        "particle size d90": 167.49
+      }
+    },
+    {
+      "id": "api:231",
+      "name": "Active ingredient lot 231",
+      "properties": {
+        "water": 1.22,
+        "impurities": 0.19,
+        "assay": 94.8,
+        "particle size d10": 1.3,
+        "particle size d50": 22.08,
+        "particle size d90": 129.81
+      }
+    },
+    {
+      "id": "api:232",
+      "name": "Active ingredient lot 232",
+      "properties": {
+        "water": 1.29,
+        "impurities": 0.17,
+        "assay": 94.8,
+        "particle size d10": 1.54,
+        "particle size d50": 37.52,
+        "particle size d90": 166.91
+      }
+    },
+    {
+      "id": "api:233",
+      "name": "Active ingredient lot 233",
+      "properties": {
+        "water": 1.5,
+        "impurities": 0.42,
+        "assay": 94.3,
+        "particle size d10": 3.0,
+        "particle size d50": 33.0,
+        "particle size d90": 151.0
+      }
+    },
+    {
+      "id": "api:234",
+      "name": "Active ingredient lot 234",
+      "properties": {
+        "water": 1.6,
+        "impurities": 0.37,
+        "assay": 94.3,
+        "particle size d10": 3.0,
+        "particle size d50": 30.0,
+        "particle size d90": 146.0
+      }
+    },
+    {
+      "id": "api:235",
+      "name": "Active ingredient lot 235",
+      "properties": {
+        "water": 1.5,
+        "impurities": 0.38,
+        "assay": 94.3,
+        "particle size d10": 3.0,
+        "particle size d50": 42.0,
+        "particle size d90": 182.0
+      }
+    },
+    {
+      "id": "api:236",
+      "name": "Active ingredient lot 236",
+      "properties": {
+        "water": 1.6,
+        "impurities": 0.42,
+        "assay": 94.2,
+        "particle size d10": 3.0,
+        "particle size d50": 42.0,
+        "particle size d90": 183.0
+      }
+    },
+    {
+      "id": "api:237",
+      "name": "Active ingredient lot 237",
+      "properties": {
+        "water": 2.0,
+        "impurities": 0.36,
+        "assay": 93.9,
+        "particle size d10": 3.0,
+        "particle size d50": 36.0,
+        "particle size d90": 147.0
+      }
+    },
+    {
+      "id": "api:238",
+      "name": "Active ingredient lot 238",
+      "properties": {
+        "water": 1.5,
+        "impurities": 0.38,
+        "assay": 94.3,
+        "particle size d10": 4.0,
+        "particle size d50": 51.0,
+        "particle size d90": 206.0
+      }
+    },
+    {
+      "id": "api:239",
+      "name": "Active ingredient lot 239",
+      "properties": {
+        "water": 1.5,
+        "impurities": 0.38,
+        "assay": 94.3,
+        "particle size d10": 6.0,
+        "particle size d50": 55.0,
+        "particle size d90": 192.0
+      }
+    },
+    {
+      "id": "api:24",
+      "name": "Active ingredient lot 24",
+      "properties": {
+        "water": 1.47,
+        "impurities": 0.13,
+        "assay": 94.7,
+        "particle size d10": 0.0,
+        "particle size d50": 24.12,
+        "particle size d90": 133.656
+      }
+    },
+    {
+      "id": "api:240",
+      "name": "Active ingredient lot 240",
+      "properties": {
+        "water": 1.7,
+        "impurities": 0.39,
+        "assay": 94.2,
+        "particle size d10": 4.0,
+        "particle size d50": 55.0,
+        "particle size d90": 212.0
+      }
+    },
+    {
+      "id": "api:241",
+      "name": "Active ingredient lot 241",
+      "properties": {
+        "water": 1.7,
+        "impurities": 0.39,
+        "assay": 94.2,
+        "particle size d10": 4.0,
+        "particle size d50": 55.0,
+        "particle size d90": 212.0
+      }
+    },
+    {
+      "id": "api:242",
+      "name": "Active ingredient lot 242",
+      "properties": {
+        "water": 1.9,
+        "impurities": 0.32,
+        "assay": 94.0,
+        "particle size d10": 4.0,
+        "particle size d50": 45.0,
+        "particle size d90": 162.0
+      }
+    },
+    {
+      "id": "api:243",
+      "name": "Active ingredient lot 243",
+      "properties": {
+        "water": 1.7,
+        "impurities": 0.42,
+        "assay": 94.2,
+        "particle size d10": 5.0,
+        "particle size d50": 50.0,
+        "particle size d90": 175.0
+      }
+    },
+    {
+      "id": "api:244",
+      "name": "Active ingredient lot 244",
+      "properties": {
+        "water": 1.4,
+        "impurities": 0.34,
+        "assay": 94.5,
+        "particle size d10": 4.0,
+        "particle size d50": 46.0,
+        "particle size d90": 180.0
+      }
+    },
+    {
+      "id": "api:245",
+      "name": "Active ingredient lot 245",
+      "properties": {
+        "water": 1.6,
+        "impurities": 0.26,
+        "assay": 94.4,
+        "particle size d10": 4.0,
+        "particle size d50": 44.0,
+        "particle size d90": 171.0
+      }
+    },
+    {
+      "id": "api:246",
+      "name": "Active ingredient lot 246",
+      "properties": {
+        "water": 1.5,
+        "impurities": 0.3,
+        "assay": 94.4,
+        "particle size d10": 3.0,
+        "particle size d50": 36.0,
+        "particle size d90": 143.0
+      }
+    },
+    {
+      "id": "api:247",
+      "name": "Active ingredient lot 247",
+      "properties": {
+        "water": 1.4,
+        "impurities": 0.27,
+        "assay": 94.5,
+        "particle size d10": 4.0,
+        "particle size d50": 50.0,
+        "particle size d90": 204.0
+      }
+    },
+    {
+      "id": "api:248",
+      "name": "Active ingredient lot 248",
+      "properties": {
+        "water": 1.6,
+        "impurities": 0.28,
+        "assay": 94.3,
+        "particle size d10": 4.0,
+        "particle size d50": 48.0,
+        "particle size d90": 195.0
+      }
+    },
+    {
+      "id": "api:249",
+      "name": "Active ingredient lot 249",
+      "properties": {
+        "water": 1.7,
+        "impurities": 0.27,
+        "assay": 94.2,
+        "particle size d10": 4.0,
+        "particle size d50": 50.0,
+        "particle size d90": 198.0
+      }
+    },
+    {
+      "id": "api:25",
+      "name": "Active ingredient lot 25",
+      "properties": {
+        "water": 1.38,
+        "impurities": 0.18,
+        "assay": 94.7,
+        "particle size d10": 1.42,
+        "particle size d50": 26.75,
+        "particle size d90": 139.624
+      }
+    },
+    {
+      "id": "api:250",
+      "name": "Active ingredient lot 250",
+      "properties": {
+        "water": 1.6,
+        "impurities": 0.26,
+        "assay": 94.4,
+        "particle size d10": 4.0,
+        "particle size d50": 44.0,
+        "particle size d90": 188.0
+      }
+    },
+    {
+      "id": "api:251",
+      "name": "Active ingredient lot 251",
+      "properties": {
+        "water": 1.5,
+        "impurities": 0.28,
+        "assay": 94.4,
+        "particle size d10": 4.0,
+        "particle size d50": 43.0,
+        "particle size d90": 168.0
+      }
+    },
+    {
+      "id": "api:252",
+      "name": "Active ingredient lot 252",
+      "properties": {
+        "water": 1.6,
+        "impurities": 0.22,
+        "assay": 94.4,
+        "particle size d10": 3.0,
+        "particle size d50": 38.0,
+        "particle size d90": 161.0
+      }
+    },
+    {
+      "id": "api:253",
+      "name": "Active ingredient lot 253",
+      "properties": {
+        "water": 1.4,
+        "impurities": 0.31,
+        "assay": 94.5,
+        "particle size d10": 3.0,
+        "particle size d50": 40.0,
+        "particle size d90": 159.0
+      }
+    },
+    {
+      "id": "api:254",
+      "name": "Active ingredient lot 254",
+      "properties": {
+        "water": 1.5,
+        "impurities": 0.32,
+        "assay": 94.4,
+        "particle size d10": 3.0,
+        "particle size d50": 36.0,
+        "particle size d90": 145.0
+      }
+    },
+    {
+      "id": "api:26",
+      "name": "Active ingredient lot 26",
+      "properties": {
+        "water": 1.58,
+        "impurities": 0.19,
+        "assay": 94.5,
+        "particle size d10": 1.33,
+        "particle size d50": 23.32,
+        "particle size d90": 150.697
+      }
+    },
+    {
+      "id": "api:27",
+      "name": "Active ingredient lot 27",
+      "properties": {
+        "water": 1.16,
+        "impurities": 0.19,
+        "assay": 94.9,
+        "particle size d10": 1.54,
+        "particle size d50": 39.79,
+        "particle size d90": 170.963
+      }
+    },
+    {
+      "id": "api:28",
+      "name": "Active ingredient lot 28",
+      "properties": {
+        "water": 1.09,
+        "impurities": 0.2,
+        "assay": 95.0,
+        "particle size d10": 1.16,
+        "particle size d50": 20.25,
+        "particle size d90": 137.208
+      }
+    },
+    {
+      "id": "api:29",
+      "name": "Active ingredient lot 29",
+      "properties": {
+        "water": 0.51,
+        "impurities": 0.18,
+        "assay": 95.5,
+        "particle size d10": 1.22,
+        "particle size d50": 18.39,
+        "particle size d90": 126.948
+      }
+    },
+    {
+      "id": "api:3",
+      "name": "Active ingredient lot 3",
+      "properties": {
+        "water": 1.64,
+        "impurities": 0.05,
+        "assay": 94.6,
+        "particle size d10": 1.21,
+        "particle size d50": 18.06,
+        "particle size d90": 132.505
+      }
+    },
+    {
+      "id": "api:30",
+      "name": "Active ingredient lot 30",
+      "properties": {
+        "water": 1.77,
+        "impurities": 0.19,
+        "assay": 94.3,
+        "particle size d10": 1.58,
+        "particle size d50": 42.33,
+        "particle size d90": 189.227
+      }
+    },
+    {
+      "id": "api:31",
+      "name": "Active ingredient lot 31",
+      "properties": {
+        "water": 1.66,
+        "impurities": 0.2,
+        "assay": 94.4,
+        "particle size d10": 1.26,
+        "particle size d50": 19.82,
+        "particle size d90": 132.601
+      }
+    },
+    {
+      "id": "api:32",
+      "name": "Active ingredient lot 32",
+      "properties": {
+        "water": 0.95,
+        "impurities": 0.18,
+        "assay": 95.1,
+        "particle size d10": 2.33,
+        "particle size d50": 39.87,
+        "particle size d90": 176.738
+      }
+    },
+    {
+      "id": "api:33",
+      "name": "Active ingredient lot 33",
+      "properties": {
+        "water": 1.76,
+        "impurities": 0.19,
+        "assay": 94.3,
+        "particle size d10": 1.22,
+        "particle size d50": 26.86,
+        "particle size d90": 156.272
+      }
+    },
+    {
+      "id": "api:34",
+      "name": "Active ingredient lot 34",
+      "properties": {
+        "water": 1.4,
+        "impurities": 0.18,
+        "assay": 94.7,
+        "particle size d10": 1.63,
+        "particle size d50": 41.73,
+        "particle size d90": 167.095
+      }
+    },
+    {
+      "id": "api:35",
+      "name": "Active ingredient lot 35",
+      "properties": {
+        "water": 1.73,
+        "impurities": 0.05,
+        "assay": 94.5,
+        "particle size d10": 2.52,
+        "particle size d50": 52.78,
+        "particle size d90": 179.602
+      }
+    },
+    {
+      "id": "api:36",
+      "name": "Active ingredient lot 36",
+      "properties": {
+        "water": 1.83,
+        "impurities": 0.05,
+        "assay": 94.4,
+        "particle size d10": 1.68,
+        "particle size d50": 34.05,
+        "particle size d90": 156.921
+      }
+    },
+    {
+      "id": "api:37",
+      "name": "Active ingredient lot 37",
+      "properties": {
+        "water": 1.01,
+        "impurities": 0.05,
+        "assay": 95.2,
+        "particle size d10": 1.11,
+        "particle size d50": 8.31,
+        "particle size d90": 105.949
+      }
+    },
+    {
+      "id": "api:38",
+      "name": "Active ingredient lot 38",
+      "properties": {
+        "water": 1.74,
+        "impurities": 0.05,
+        "assay": 94.5,
+        "particle size d10": 1.73,
+        "particle size d50": 32.15,
+        "particle size d90": 144.872
+      }
+    },
+    {
+      "id": "api:39",
+      "name": "Active ingredient lot 39",
+      "properties": {
+        "water": 2.07,
+        "impurities": 0.05,
+        "assay": 94.2,
+        "particle size d10": 2.75,
+        "particle size d50": 55.62,
+        "particle size d90": 191.724
+      }
+    },
+    {
+      "id": "api:4",
+      "name": "Active ingredient lot 4",
+      "properties": {
+        "water": 1.68,
+        "impurities": 0.05,
+        "assay": 94.5,
+        "particle size d10": 1.76,
+        "particle size d50": 31.55,
+        "particle size d90": 136.534
+      }
+    },
+    {
+      "id": "api:40",
+      "name": "Active ingredient lot 40",
+      "properties": {
+        "water": 1.83,
+        "impurities": 0.05,
+        "assay": 94.4,
+        "particle size d10": 1.78,
+        "particle size d50": 31.94,
+        "particle size d90": 140.164
+      }
+    },
+    {
+      "id": "api:41",
+      "name": "Active ingredient lot 41",
+      "properties": {
+        "water": 2.06,
+        "impurities": 0.05,
+        "assay": 94.2,
+        "particle size d10": 2.04,
+        "particle size d50": 44.19,
+        "particle size d90": 158.334
+      }
+    },
+    {
+      "id": "api:42",
+      "name": "Active ingredient lot 42",
+      "properties": {
+        "water": 1.69,
+        "impurities": 0.05,
+        "assay": 94.5,
+        "particle size d10": 1.68,
+        "particle size d50": 34.48,
+        "particle size d90": 146.197
+      }
+    },
+    {
+      "id": "api:43",
+      "name": "Active ingredient lot 43",
+      "properties": {
+        "water": 1.76,
+        "impurities": 0.05,
+        "assay": 94.5,
+        "particle size d10": 1.9,
+        "particle size d50": 41.23,
+        "particle size d90": 160.454
+      }
+    },
+    {
+      "id": "api:44",
+      "name": "Active ingredient lot 44",
+      "properties": {
+        "water": 2.23,
+        "impurities": 0.05,
+        "assay": 94.0,
+        "particle size d10": 1.89,
+        "particle size d50": 37.12,
+        "particle size d90": 148.0
+      }
+    },
+    {
+      "id": "api:45",
+      "name": "Active ingredient lot 45",
+      "properties": {
+        "water": 1.97,
+        "impurities": 0.05,
+        "assay": 94.3,
+        "particle size d10": 2.41,
+        "particle size d50": 50.32,
+        "particle size d90": 171.716
+      }
+    },
+    {
+      "id": "api:46",
+      "name": "Active ingredient lot 46",
+      "properties": {
+        "water": 1.0,
+        "impurities": 0.19,
+        "assay": 95.1,
+        "particle size d10": 1.4,
+        "particle size d50": 24.95,
+        "particle size d90": 143.248
+      }
+    },
+    {
+      "id": "api:47",
+      "name": "Active ingredient lot 47",
+      "properties": {
+        "water": 1.01,
+        "impurities": 0.18,
+        "assay": 95.1,
+        "particle size d10": 1.46,
+        "particle size d50": 27.81,
+        "particle size d90": 152.997
+      }
+    },
+    {
+      "id": "api:48",
+      "name": "Active ingredient lot 48",
+      "properties": {
+        "water": 1.16,
+        "impurities": 0.18,
+        "assay": 94.9,
+        "particle size d10": 1.66,
+        "particle size d50": 38.31,
+        "particle size d90": 175.139
+      }
+    },
+    {
+      "id": "api:49",
+      "name": "Active ingredient lot 49",
+      "properties": {
+        "water": 1.64,
+        "impurities": 0.45,
+        "assay": 94.0,
+        "particle size d10": 2.46,
+        "particle size d50": 28.26,
+        "particle size d90": 122.08
+      }
+    },
+    {
+      "id": "api:5",
+      "name": "Active ingredient lot 5",
+      "properties": {
+        "water": 1.9,
+        "impurities": 0.05,
+        "assay": 94.3,
+        "particle size d10": 1.95,
+        "particle size d50": 38.01,
+        "particle size d90": 143.904
+      }
+    },
+    {
+      "id": "api:50",
+      "name": "Active ingredient lot 50",
+      "properties": {
+        "water": 1.85,
+        "impurities": 0.48,
+        "assay": 93.8,
+        "particle size d10": 3.82,
+        "particle size d50": 47.86,
+        "particle size d90": 177.89
+      }
+    },
+    {
+      "id": "api:51",
+      "name": "Active ingredient lot 51",
+      "properties": {
+        "water": 1.75,
+        "impurities": 0.33,
+        "assay": 94.0,
+        "particle size d10": 3.64,
+        "particle size d50": 46.34,
+        "particle size d90": 162.19
+      }
+    },
+    {
+      "id": "api:52",
+      "name": "Active ingredient lot 52",
+      "properties": {
+        "water": 2.39,
+        "impurities": 0.23,
+        "assay": 93.5,
+        "particle size d10": 3.5,
+        "particle size d50": 42.9,
+        "particle size d90": 175.5
+      }
+    },
+    {
+      "id": "api:53",
+      "name": "Active ingredient lot 53",
+      "properties": {
+        "water": 1.91,
+        "impurities": 0.36,
+        "assay": 93.8,
+        "particle size d10": 3.13,
+        "particle size d50": 40.9,
+        "particle size d90": 151.59
+      }
+    },
+    {
+      "id": "api:54",
+      "name": "Active ingredient lot 54",
+      "properties": {
+        "water": 0.95,
+        "impurities": 0.36,
+        "assay": 94.8,
+        "particle size d10": 4.41,
+        "particle size d50": 56.24,
+        "particle size d90": 188.37
+      }
+    },
+    {
+      "id": "api:55",
+      "name": "Active ingredient lot 55",
+      "properties": {
+        "water": 2.35,
+        "impurities": 0.05,
+        "assay": 93.9,
+        "particle size d10": 2.48,
+        "particle size d50": 57.88,
+        "particle size d90": 189.65
+      }
+    },
+    {
+      "id": "api:56",
+      "name": "Active ingredient lot 56",
+      "properties": {
+        "water": 2.07,
+        "impurities": 0.05,
+        "assay": 94.1,
+        "particle size d10": 2.32,
+        "particle size d50": 49.18,
+        "particle size d90": 172.91
+      }
+    },
+    {
+      "id": "api:57",
+      "name": "Active ingredient lot 57",
+      "properties": {
+        "water": 1.9,
+        "impurities": 0.05,
+        "assay": 94.3,
+        "particle size d10": 2.48,
+        "particle size d50": 55.3,
+        "particle size d90": 187.677
+      }
+    },
+    {
+      "id": "api:58",
+      "name": "Active ingredient lot 58",
+      "properties": {
+        "water": 1.73,
+        "impurities": 0.05,
+        "assay": 94.5,
+        "particle size d10": 1.68,
+        "particle size d50": 29.46,
+        "particle size d90": 145.566
+      }
+    },
+    {
+      "id": "api:59",
+      "name": "Active ingredient lot 59",
+      "properties": {
+        "water": 1.51,
+        "impurities": 0.05,
+        "assay": 94.7,
+        "particle size d10": 2.06,
+        "particle size d50": 45.77,
+        "particle size d90": 182.76
+      }
+    },
+    {
+      "id": "api:6",
+      "name": "Active ingredient lot 6",
+      "properties": {
+        "water": 2.38,
+        "impurities": 0.05,
+        "assay": 93.9,
+        "particle size d10": 1.78,
+        "particle size d50": 35.1,
+        "particle size d90": 155.803
+      }
+    },
+    {
+      "id": "api:60",
+      "name": "Active ingredient lot 60",
+      "properties": {
+        "water": 1.75,
+        "impurities": 0.05,
+        "assay": 94.5,
+        "particle size d10": 1.8,
+        "particle size d50": 26.0,
+        "particle size d90": 121.266
+      }
+    },
+    {
+      "id": "api:61",
+      "name": "Active ingredient lot 61",
+      "properties": {
+        "water": 2.65,
+        "impurities": 0.05,
+        "assay": 93.6,
+        "particle size d10": 3.02,
+        "particle size d50": 62.18,
+        "particle size d90": 200.517
+      }
+    },
+    {
+      "id": "api:62",
+      "name": "Active ingredient lot 62",
+      "properties": {
+        "water": 1.34,
+        "impurities": 0.05,
+        "assay": 94.8,
+        "particle size d10": 1.93,
+        "particle size d50": 40.85,
+        "particle size d90": 159.426
+      }
+    },
+    {
+      "id": "api:63",
+      "name": "Active ingredient lot 63",
+      "properties": {
+        "water": 1.85,
+        "impurities": 0.05,
+        "assay": 94.4,
+        "particle size d10": 2.6,
+        "particle size d50": 57.38,
+        "particle size d90": 191.534
+      }
+    },
+    {
+      "id": "api:64",
+      "name": "Active ingredient lot 64",
+      "properties": {
+        "water": 1.43,
+        "impurities": 0.06,
+        "assay": 94.7,
+        "particle size d10": 2.07,
+        "particle size d50": 32.76,
+        "particle size d90": 119.83
+      }
+    },
+    {
+      "id": "api:65",
+      "name": "Active ingredient lot 65",
+      "properties": {
+        "water": 1.74,
+        "impurities": 0.2,
+        "assay": 94.3,
+        "particle size d10": 1.48,
+        "particle size d50": 31.3,
+        "particle size d90": 173.272
+      }
+    },
+    {
+      "id": "api:66",
+      "name": "Active ingredient lot 66",
+      "properties": {
+        "water": 1.71,
+        "impurities": 0.36,
+        "assay": 94.0,
+        "particle size d10": 3.87,
+        "particle size d50": 51.88,
+        "particle size d90": 191.9
+      }
+    },
+    {
+      "id": "api:67",
+      "name": "Active ingredient lot 67",
+      "properties": {
+        "water": 0.9,
+        "impurities": 0.2,
+        "assay": 95.1,
+        "particle size d10": 1.28,
+        "particle size d50": 11.62,
+        "particle size d90": 79.145
+      }
+    },
+    {
+      "id": "api:68",
+      "name": "Active ingredient lot 68",
+      "properties": {
+        "water": 1.29,
+        "impurities": 0.18,
+        "assay": 94.8,
+        "particle size d10": 1.35,
+        "particle size d50": 19.1,
+        "particle size d90": 116.546
+      }
+    },
+    {
+      "id": "api:69",
+      "name": "Active ingredient lot 69",
+      "properties": {
+        "water": 1.58,
+        "impurities": 0.17,
+        "assay": 94.5,
+        "particle size d10": 1.29,
+        "particle size d50": 15.68,
+        "particle size d90": 93.988
+      }
+    },
+    {
+      "id": "api:7",
+      "name": "Active ingredient lot 7",
+      "properties": {
+        "water": 1.81,
+        "impurities": 0.05,
+        "assay": 94.4,
+        "particle size d10": 1.82,
+        "particle size d50": 33.76,
+        "particle size d90": 140.346
+      }
+    },
+    {
+      "id": "api:70",
+      "name": "Active ingredient lot 70",
+      "properties": {
+        "water": 1.89,
+        "impurities": 0.18,
+        "assay": 94.2,
+        "particle size d10": 1.23,
+        "particle size d50": 12.98,
+        "particle size d90": 113.041
+      }
+    },
+    {
+      "id": "api:71",
+      "name": "Active ingredient lot 71",
+      "properties": {
+        "water": 1.77,
+        "impurities": 0.19,
+        "assay": 94.3,
+        "particle size d10": 1.8,
+        "particle size d50": 40.81,
+        "particle size d90": 172.401
+      }
+    },
+    {
+      "id": "api:72",
+      "name": "Active ingredient lot 72",
+      "properties": {
+        "water": 1.95,
+        "impurities": 0.29,
+        "assay": 93.9,
+        "particle size d10": 3.91,
+        "particle size d50": 49.58,
+        "particle size d90": 179.96
+      }
+    },
+    {
+      "id": "api:73",
+      "name": "Active ingredient lot 73",
+      "properties": {
+        "water": 2.37,
+        "impurities": 0.3,
+        "assay": 93.4,
+        "particle size d10": 3.51,
+        "particle size d50": 40.87,
+        "particle size d90": 147.02
+      }
+    },
+    {
+      "id": "api:74",
+      "name": "Active ingredient lot 74",
+      "properties": {
+        "water": 2.26,
+        "impurities": 0.28,
+        "assay": 93.6,
+        "particle size d10": 3.88,
+        "particle size d50": 45.7,
+        "particle size d90": 162.13
+      }
+    },
+    {
+      "id": "api:75",
+      "name": "Active ingredient lot 75",
+      "properties": {
+        "water": 2.31,
+        "impurities": 0.31,
+        "assay": 93.5,
+        "particle size d10": 4.11,
+        "particle size d50": 47.98,
+        "particle size d90": 167.8
+      }
+    },
+    {
+      "id": "api:76",
+      "name": "Active ingredient lot 76",
+      "properties": {
+        "water": 2.34,
+        "impurities": 0.28,
+        "assay": 93.5,
+        "particle size d10": 3.15,
+        "particle size d50": 39.09,
+        "particle size d90": 137.74
+      }
+    },
+    {
+      "id": "api:77",
+      "name": "Active ingredient lot 77",
+      "properties": {
+        "water": 0.77,
+        "impurities": 0.17,
+        "assay": 95.3,
+        "particle size d10": 1.35,
+        "particle size d50": 30.19,
+        "particle size d90": 153.069
+      }
+    },
+    {
+      "id": "api:78",
+      "name": "Active ingredient lot 78",
+      "properties": {
+        "water": 1.8,
+        "impurities": 0.2,
+        "assay": 94.3,
+        "particle size d10": 1.39,
+        "particle size d50": 24.48,
+        "particle size d90": 146.959
+      }
+    },
+    {
+      "id": "api:79",
+      "name": "Active ingredient lot 79",
+      "properties": {
+        "water": 1.29,
+        "impurities": 0.21,
+        "assay": 94.8,
+        "particle size d10": 1.61,
+        "particle size d50": 37.64,
+        "particle size d90": 157.004
+      }
+    },
+    {
+      "id": "api:8",
+      "name": "Active ingredient lot 8",
+      "properties": {
+        "water": 2.04,
+        "impurities": 0.05,
+        "assay": 94.2,
+        "particle size d10": 2.65,
+        "particle size d50": 54.96,
+        "particle size d90": 171.579
+      }
+    },
+    {
+      "id": "api:80",
+      "name": "Active ingredient lot 80",
+      "properties": {
+        "water": 1.1,
+        "impurities": 0.2,
+        "assay": 94.9,
+        "particle size d10": 1.67,
+        "particle size d50": 34.78,
+        "particle size d90": 153.9
+      }
+    },
+    {
+      "id": "api:81",
+      "name": "Active ingredient lot 81",
+      "properties": {
+        "water": 1.51,
+        "impurities": 0.18,
+        "assay": 94.6,
+        "particle size d10": 1.48,
+        "particle size d50": 24.9,
+        "particle size d90": 135.0
+      }
+    },
+    {
+      "id": "api:82",
+      "name": "Active ingredient lot 82",
+      "properties": {
+        "water": 0.59,
+        "impurities": 0.16,
+        "assay": 95.5,
+        "particle size d10": 1.36,
+        "particle size d50": 27.48,
+        "particle size d90": 156.908
+      }
+    },
+    {
+      "id": "api:83",
+      "name": "Active ingredient lot 83",
+      "properties": {
+        "water": 1.69,
+        "impurities": 0.2,
+        "assay": 94.4,
+        "particle size d10": 1.48,
+        "particle size d50": 31.17,
+        "particle size d90": 153.658
+      }
+    },
+    {
+      "id": "api:84",
+      "name": "Active ingredient lot 84",
+      "properties": {
+        "water": 1.27,
+        "impurities": 0.19,
+        "assay": 94.8,
+        "particle size d10": 1.65,
+        "particle size d50": 28.59,
+        "particle size d90": 150.553
+      }
+    },
+    {
+      "id": "api:85",
+      "name": "Active ingredient lot 85",
+      "properties": {
+        "water": 2.05,
+        "impurities": 0.38,
+        "assay": 93.5,
+        "particle size d10": 3.73,
+        "particle size d50": 47.28,
+        "particle size d90": 180.33
+      }
+    },
+    {
+      "id": "api:86",
+      "name": "Active ingredient lot 86",
+      "properties": {
+        "water": 1.68,
+        "impurities": 0.36,
+        "assay": 94.1,
+        "particle size d10": 2.86,
+        "particle size d50": 33.83,
+        "particle size d90": 123.98
+      }
+    },
+    {
+      "id": "api:87",
+      "name": "Active ingredient lot 87",
+      "properties": {
+        "water": 1.28,
+        "impurities": 0.4,
+        "assay": 94.4,
+        "particle size d10": 3.03,
+        "particle size d50": 41.12,
+        "particle size d90": 162.48
+      }
+    },
+    {
+      "id": "api:88",
+      "name": "Active ingredient lot 88",
+      "properties": {
+        "water": 1.28,
+        "impurities": 0.35,
+        "assay": 94.4,
+        "particle size d10": 3.03,
+        "particle size d50": 41.12,
+        "particle size d90": 162.48
+      }
+    },
+    {
+      "id": "api:89",
+      "name": "Active ingredient lot 89",
+      "properties": {
+        "water": 1.18,
+        "impurities": 0.32,
+        "assay": 94.5,
+        "particle size d10": 3.72,
+        "particle size d50": 51.09,
+        "particle size d90": 187.53
+      }
+    },
+    {
+      "id": "api:9",
+      "name": "Active ingredient lot 9",
+      "properties": {
+        "water": 1.68,
+        "impurities": 0.05,
+        "assay": 94.4,
+        "particle size d10": 1.27,
+        "particle size d50": 13.62,
+        "particle size d90": 118.705
+      }
+    },
+    {
+      "id": "api:90",
+      "name": "Active ingredient lot 90",
+      "properties": {
+        "water": 0.94,
+        "impurities": 0.17,
+        "assay": 95.1,
+        "particle size d10": 2.03,
+        "particle size d50": 32.39,
+        "particle size d90": 152.375
+      }
+    },
+    {
+      "id": "api:91",
+      "name": "Active ingredient lot 91",
+      "properties": {
+        "water": 1.29,
+        "impurities": 0.18,
+        "assay": 94.8,
+        "particle size d10": 1.55,
+        "particle size d50": 24.07,
+        "particle size d90": 136.302
+      }
+    },
+    {
+      "id": "api:92",
+      "name": "Active ingredient lot 92",
+      "properties": {
+        "water": 1.11,
+        "impurities": 0.18,
+        "assay": 95.0,
+        "particle size d10": 1.77,
+        "particle size d50": 34.03,
+        "particle size d90": 163.837
+      }
+    },
+    {
+      "id": "api:93",
+      "name": "Active ingredient lot 93",
+      "properties": {
+        "water": 1.14,
+        "impurities": 0.17,
+        "assay": 94.9,
+        "particle size d10": 2.15,
+        "particle size d50": 46.31,
+        "particle size d90": 177.55
+      }
+    },
+    {
+      "id": "api:98",
+      "name": "Active ingredient lot 98",
+      "properties": {
+        "water": 0.0,
+        "impurities": 0.13,
+        "assay": 94.9,
+        "particle size d10": 1.55,
+        "particle size d50": 48.52,
+        "particle size d90": 174.065
+      }
+    },
+    {
+      "id": "lactose:1",
+      "name": "Lactose lot 1",
+      "properties": {
+        "water": 0.07,
+        "sieve 0.045": 18.0,
+        "sieve 0.15": 52.0,
+        "sieve 0.25": 84.0
+      }
+    },
+    {
+      "id": "lactose:10",
+      "name": "Lactose lot 10",
+      "properties": {
+        "water": 0.05,
+        "sieve 0.045": 17.0,
+        "sieve 0.15": 50.0,
+        "sieve 0.25": 83.0
+      }
+    },
+    {
+      "id": "lactose:11",
+      "name": "Lactose lot 11",
+      "properties": {
+        "water": 0.06,
+        "sieve 0.045": 18.0,
+        "sieve 0.15": 49.0,
+        "sieve 0.25": 81.0
+      }
+    },
+    {
+      "id": "lactose:12",
+      "name": "Lactose lot 12",
+      "properties": {
+        "water": 0.05,
+        "sieve 0.045": 17.0,
+        "sieve 0.15": 47.0,
+        "sieve 0.25": 82.0
+      }
+    },
+    {
+      "id": "lactose:13",
+      "name": "Lactose lot 13",
+      "properties": {
+        "water": 0.05,
+        "sieve 0.045": 19.0,
+        "sieve 0.15": 51.0,
+        "sieve 0.25": 81.0
+      }
+    },
+    {
+      "id": "lactose:14",
+      "name": "Lactose lot 14",
+      "properties": {
+        "water": 0.05,
+        "sieve 0.045": 19.0,
+        "sieve 0.15": 52.0,
+        "sieve 0.25": 83.0
+      }
+    },
+    {
+      "id": "lactose:15",
+      "name": "Lactose lot 15",
+      "properties": {
+        "water": 0.05,
+        "sieve 0.045": 16.0,
+        "sieve 0.15": 44.0,
+        "sieve 0.25": 80.0
+      }
+    },
+    {
+      "id": "lactose:16",
+      "name": "Lactose lot 16",
+      "properties": {
+        "water": 0.08,
+        "sieve 0.045": 18.0,
+        "sieve 0.15": 51.0,
+        "sieve 0.25": 83.0
+      }
+    },
+    {
+      "id": "lactose:17",
+      "name": "Lactose lot 17",
+      "properties": {
+        "water": 0.06,
+        "sieve 0.045": 17.0,
+        "sieve 0.15": 51.0,
+        "sieve 0.25": 82.0
+      }
+    },
+    {
+      "id": "lactose:18",
+      "name": "Lactose lot 18",
+      "properties": {
+        "water": 0.05,
+        "sieve 0.045": 19.0,
+        "sieve 0.15": 52.0,
+        "sieve 0.25": 81.0
+      }
+    },
+    {
+      "id": "lactose:19",
+      "name": "Lactose lot 19",
+      "properties": {
+        "water": 0.0495,
+        "sieve 0.045": 18.0,
+        "sieve 0.15": 50.0,
+        "sieve 0.25": 81.0
+      }
+    },
+    {
+      "id": "lactose:2",
+      "name": "Lactose lot 2",
+      "properties": {
+        "water": 0.05,
+        "sieve 0.045": 17.0,
+        "sieve 0.15": 50.0,
+        "sieve 0.25": 82.0
+      }
+    },
+    {
+      "id": "lactose:20",
+      "name": "Lactose lot 20",
+      "properties": {
+        "water": 0.05,
+        "sieve 0.045": 17.0,
+        "sieve 0.15": 51.0,
+        "sieve 0.25": 83.0
+      }
+    },
+    {
+      "id": "lactose:21",
+      "name": "Lactose lot 21",
+      "properties": {
+        "water": 0.069,
+        "sieve 0.045": 19.0,
+        "sieve 0.15": 52.0,
+        "sieve 0.25": 83.0
+      }
+    },
+    {
+      "id": "lactose:22",
+      "name": "Lactose lot 22",
+      "properties": {
+        "water": 0.08,
+        "sieve 0.045": 17.0,
+        "sieve 0.15": 50.0,
+        "sieve 0.25": 82.0
+      }
+    },
+    {
+      "id": "lactose:3",
+      "name": "Lactose lot 3",
+      "properties": {
+        "water": 0.05,
+        "sieve 0.045": 17.0,
+        "sieve 0.15": 49.0,
+        "sieve 0.25": 81.0
+      }
+    },
+    {
+      "id": "lactose:4",
+      "name": "Lactose lot 4",
+      "properties": {
+        "water": 0.0499,
+        "sieve 0.045": 19.0,
+        "sieve 0.15": 53.0,
+        "sieve 0.25": 85.0
+      }
+    },
+    {
+      "id": "lactose:5",
+      "name": "Lactose lot 5",
+      "properties": {
+        "water": 0.05,
+        "sieve 0.045": 17.0,
+        "sieve 0.15": 50.0,
+        "sieve 0.25": 82.0
+      }
+    },
+    {
+      "id": "lactose:6",
+      "name": "Lactose lot 6",
+      "properties": {
+        "water": 0.055,
+        "sieve 0.045": 15.0,
+        "sieve 0.15": 49.0,
+        "sieve 0.25": 82.0
+      }
+    },
+    {
+      "id": "lactose:7",
+      "name": "Lactose lot 7",
+      "properties": {
+        "water": 0.0498,
+        "sieve 0.045": 17.0,
+        "sieve 0.15": 51.0,
+        "sieve 0.25": 82.0
+      }
+    },
+    {
+      "id": "lactose:8",
+      "name": "Lactose lot 8",
+      "properties": {
+        "water": 0.06,
+        "sieve 0.045": 17.0,
+        "sieve 0.15": 50.0,
+        "sieve 0.25": 83.0
+      }
+    },
+    {
+      "id": "lactose:9",
+      "name": "Lactose lot 9",
+      "properties": {
+        "water": 0.05,
+        "sieve 0.045": 19.0,
+        "sieve 0.15": 53.0,
+        "sieve 0.25": 86.0
+      }
+    },
+    {
+      "id": "smcc:1",
+      "name": "Microcrystalline cellulose lot 1",
+      "properties": {
+        "water": 4.251,
+        "tapped density": 0.45,
+        "bulk density": 0.33,
+        "particle size d50": 112.141
+      }
+    },
+    {
+      "id": "smcc:10",
+      "name": "Microcrystalline cellulose lot 10",
+      "properties": {
+        "water": 4.361,
+        "tapped density": 0.45,
+        "bulk density": 0.31,
+        "particle size d50": 116.091
+      }
+    },
+    {
+      "id": "smcc:11",
+      "name": "Microcrystalline cellulose lot 11",
+      "properties": {
+        "water": 4.595,
+        "tapped density": 0.45,
+        "bulk density": 0.33,
+        "particle size d50": 126.084
+      }
+    },
+    {
+      "id": "smcc:12",
+      "name": "Microcrystalline cellulose lot 12",
+      "properties": {
+        "water": 4.595,
+        "tapped density": 0.45,
+        "bulk density": 0.33,
+        "particle size d50": 126.084
+      }
+    },
+    {
+      "id": "smcc:13",
+      "name": "Microcrystalline cellulose lot 13",
+      "properties": {
+        "water": 4.595,
+        "tapped density": 0.43,
+        "bulk density": 0.31,
+        "particle size d50": 120.008
+      }
+    },
+    {
+      "id": "smcc:14",
+      "name": "Microcrystalline cellulose lot 14",
+      "properties": {
+        "water": 4.481,
+        "tapped density": 0.45,
+        "bulk density": 0.32,
+        "particle size d50": 124.841
+      }
+    },
+    {
+      "id": "smcc:15",
+      "name": "Microcrystalline cellulose lot 15",
+      "properties": {
+        "water": 4.569,
+        "tapped density": 0.43,
+        "bulk density": 0.31,
+        "particle size d50": 121.829
+      }
+    },
+    {
+      "id": "smcc:16",
+      "name": "Microcrystalline cellulose lot 16",
+      "properties": {
+        "water": 4.353,
+        "tapped density": 0.42,
+        "bulk density": 0.32,
+        "particle size d50": 118.373
+      }
+    },
+    {
+      "id": "smcc:17",
+      "name": "Microcrystalline cellulose lot 17",
+      "properties": {
+        "water": 4.644,
+        "tapped density": 0.45,
+        "bulk density": 0.32,
+        "particle size d50": 121.223
+      }
+    },
+    {
+      "id": "smcc:18",
+      "name": "Microcrystalline cellulose lot 18",
+      "properties": {
+        "water": 4.445,
+        "tapped density": 0.45,
+        "bulk density": 0.33,
+        "particle size d50": 119.557
+      }
+    },
+    {
+      "id": "smcc:2",
+      "name": "Microcrystalline cellulose lot 2",
+      "properties": {
+        "water": 4.719,
+        "tapped density": 0.43,
+        "bulk density": 0.33,
+        "particle size d50": 126.114
+      }
+    },
+    {
+      "id": "smcc:3",
+      "name": "Microcrystalline cellulose lot 3",
+      "properties": {
+        "water": 4.718,
+        "tapped density": 0.45,
+        "bulk density": 0.34,
+        "particle size d50": 111.443
+      }
+    },
+    {
+      "id": "smcc:4",
+      "name": "Microcrystalline cellulose lot 4",
+      "properties": {
+        "water": 4.586,
+        "tapped density": 0.45,
+        "bulk density": 0.35,
+        "particle size d50": 126.824
+      }
+    },
+    {
+      "id": "smcc:5",
+      "name": "Microcrystalline cellulose lot 5",
+      "properties": {
+        "water": 4.664,
+        "tapped density": 0.45,
+        "bulk density": 0.33,
+        "particle size d50": 115.116
+      }
+    },
+    {
+      "id": "smcc:6",
+      "name": "Microcrystalline cellulose lot 6",
+      "properties": {
+        "water": 4.307,
+        "tapped density": 0.45,
+        "bulk density": 0.32,
+        "particle size d50": 117.669
+      }
+    },
+    {
+      "id": "smcc:7",
+      "name": "Microcrystalline cellulose lot 7",
+      "properties": {
+        "water": 4.44,
+        "tapped density": 0.45,
+        "bulk density": 0.32,
+        "particle size d50": 117.721
+      }
+    },
+    {
+      "id": "smcc:8",
+      "name": "Microcrystalline cellulose lot 8",
+      "properties": {
+        "water": 4.542,
+        "tapped density": 0.45,
+        "bulk density": 0.32,
+        "particle size d50": 118.459
+      }
+    },
+    {
+      "id": "smcc:9",
+      "name": "Microcrystalline cellulose lot 9",
+      "properties": {
+        "water": 4.386,
+        "tapped density": 0.45,
+        "bulk density": 0.34,
+        "particle size d50": 122.547
+      }
+    },
+    {
+      "id": "starch:1",
+      "name": "Starch lot 1",
+      "properties": {
+        "water": 3.012,
+        "pH": 4.4
+      }
+    },
+    {
+      "id": "starch:10",
+      "name": "Starch lot 10",
+      "properties": {
+        "water": 2.406,
+        "pH": 4.6
+      }
+    },
+    {
+      "id": "starch:11",
+      "name": "Starch lot 11",
+      "properties": {
+        "water": 2.638,
+        "pH": 4.5
+      }
+    },
+    {
+      "id": "starch:12",
+      "name": "Starch lot 12",
+      "properties": {
+        "water": 2.187,
+        "pH": 4.4
+      }
+    },
+    {
+      "id": "starch:13",
+      "name": "Starch lot 13",
+      "properties": {
+        "water": 2.187,
+        "pH": 4.4
+      }
+    },
+    {
+      "id": "starch:14",
+      "name": "Starch lot 14",
+      "properties": {
+        "water": 2.557,
+        "pH": 4.3
+      }
+    },
+    {
+      "id": "starch:15",
+      "name": "Starch lot 15",
+      "properties": {
+        "water": 1.787,
+        "pH": 4.4
+      }
+    },
+    {
+      "id": "starch:16",
+      "name": "Starch lot 16",
+      "properties": {
+        "water": 2.463,
+        "pH": 4.5
+      }
+    },
+    {
+      "id": "starch:17",
+      "name": "Starch lot 17",
+      "properties": {
+        "water": 2.463,
+        "pH": 4.5
+      }
+    },
+    {
+      "id": "starch:2",
+      "name": "Starch lot 2",
+      "properties": {
+        "water": 2.605,
+        "pH": 4.4
+      }
+    },
+    {
+      "id": "starch:3",
+      "name": "Starch lot 3",
+      "properties": {
+        "water": 3.167,
+        "pH": 4.8
+      }
+    },
+    {
+      "id": "starch:4",
+      "name": "Starch lot 4",
+      "properties": {
+        "water": 3.589,
+        "pH": 4.8
+      }
+    },
+    {
+      "id": "starch:5",
+      "name": "Starch lot 5",
+      "properties": {
+        "water": 1.886,
+        "pH": 4.4
+      }
+    },
+    {
+      "id": "starch:6",
+      "name": "Starch lot 6",
+      "properties": {
+        "water": 1.826,
+        "pH": 4.4
+      }
+    },
+    {
+      "id": "starch:7",
+      "name": "Starch lot 7",
+      "properties": {
+        "water": 2.803,
+        "pH": 4.4
+      }
+    },
+    {
+      "id": "starch:8",
+      "name": "Starch lot 8",
+      "properties": {
+        "water": 3.517,
+        "pH": 4.6
+      }
+    },
+    {
+      "id": "starch:9",
+      "name": "Starch lot 9",
+      "properties": {
+        "water": 3.94,
+        "pH": 4.6
+      }
+    }
+  ]
 }

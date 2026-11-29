@@ -13,8 +13,12 @@
    and node), the model's typical error on all it forecasts, and on those both forecast the typical error and share
    over at r 0.8, model against baseline.
 
-   py -m simulation.learning_curve <dataset>|all    writes the dataset's section of
-                                                    data/prospectingclaude/learning-curve.txt"""
+   With "forward" (2026-11-28): the latest third of the projects by filing tested, each N drawn only from the
+   projects finished before the first of them, so no later project forecasts an earlier one (MIMIC left out, its
+   dates shifted).
+
+   py -m simulation.learning_curve <dataset>|all [forward]    writes the dataset's section of
+                                                              data/prospectingclaude/learning-curve.txt"""
 
 import contextlib
 import random
@@ -46,13 +50,27 @@ def given_folds(folds):
         preparation.folds = cut
 
 
-def run(dataset, metric):
+def run(dataset, metric, forward=False):
     M = business.load_model(dataset)
     kept = preparation.projects(M, preparation.settings(dataset))
     own = records_by_project(M["trace"])
     small = len(kept) < 2 * TESTED
     tested = kept if small else [kept[k * len(kept) // TESTED] for k in range(TESTED)]
     pool = [p for p in kept if p not in set(tested)]
+    if forward:                                          # the latest third tested, the past finished before them
+        times = preparation.step_times(M)
+        filed = preparation.filed(M)
+        ended = {}
+        for (p, _), (_, e) in times.items():
+            ended[p] = max(ended.get(p, e), e)
+        by_filing = sorted((p for p in kept if p in filed and p in ended), key=lambda p: filed[p])
+        late = by_filing[2 * len(by_filing) // 3:]
+        tested = late if len(late) <= TESTED else [late[k * len(late) // TESTED] for k in range(TESTED)]
+        cutoff = min(filed[p] for p in tested)
+        pool = [p for p in by_filing if ended[p].date() < cutoff]
+        small = False
+        print(f"{dataset} {metric}, forward: {len(tested)} of the latest third tested, filed from {cutoff}; "
+              f"{len(pool)} projects finished before then to draw the past from", flush=True)
     most = len(kept) - 1 if small else len(pool)
     ns = [n for n in NS if n < most] + [most]
     rng = random.Random(0)
@@ -81,12 +99,13 @@ def run(dataset, metric):
               f"{len(projects)}; the model on all it forecast {pct(alone)}; on both: {both}", flush=True)
 
 
-def main(which):
+def main(which, forward=False):
     for dataset, metric in RUNS:
-        if which in ("all", dataset):
-            with across("learning-curve.txt", dataset, [d for d, _ in RUNS]):
-                run(dataset, metric)
+        if which in ("all", dataset) and not (forward and dataset == "mimic-iv"):    # MIMIC's dates are shifted
+            key = f"{dataset} forward" if forward else dataset
+            with across("learning-curve.txt", key, [d for d, _ in RUNS]):
+                run(dataset, metric, forward)
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "all")
+    main(sys.argv[1] if len(sys.argv) > 1 else "all", "forward" in sys.argv[2:])

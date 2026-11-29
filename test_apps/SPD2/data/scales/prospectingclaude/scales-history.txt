@@ -5,15 +5,18 @@ evaluation-duration-short-history: scales duration, 500 projects tested
   over at r 0.8 (nominal 0.20): model 0.56, baseline 0.58
   over at r 0.9 (nominal 0.10): model 0.48, baseline 0.52
   step answer (n 233): model 37%, plain 42%, over at r 0.5 / 0.8 0.62 / 0.34
-  step close (n 500): model 106%, plain 100%, over at r 0.5 / 0.8 0.76 / 0.60
+  step close (n 500): model 105%, plain 100%, over at r 0.5 / 0.8 0.76 / 0.60
   step complaint (n 500): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
-  step mtd (n 134): model 36%, plain 33%, over at r 0.5 / 0.8 0.63 / 0.41
-  step mtd-response (n 66): model 40%, plain 27%, over at r 0.5 / 0.8 0.65 / 0.40
+  step mtd (n 134): model 36%, plain 32%, over at r 0.5 / 0.8 0.63 / 0.41
+  step mtd-response (n 66): model 38%, plain 26%, over at r 0.5 / 0.8 0.65 / 0.40
   step mtd-ruling (n 66): model 205%, plain 167%, over at r 0.5 / 0.8 0.83 / 0.59
-  step settlement (n 79): model 174%, plain 120%, over at r 0.5 / 0.8 0.80 / 0.80
+  step settlement (n 79): model 169%, plain 114%, over at r 0.5 / 0.8 0.80 / 0.80
   step sj (n 37): model 805%, plain 805%, over at r 0.5 / 0.8 1.00 / 1.00
   step sj-response (n 22): model -, plain -, over at r 0.5 / 0.8 - / -
   step sj-ruling (n 26): model -, plain -, over at r 0.5 / 0.8 - / -
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.56
+      check baseline: exceeded at r 0.8 in 0.58
 
 Over at r 0.8 by block, learning from the last half-year only (model / baseline, cases closed):
   2015 H2: 0.54 / 0.53 (378)

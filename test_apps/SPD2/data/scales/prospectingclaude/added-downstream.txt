@@ -1,24 +1,42 @@
 == close -> node:dismissal-motion
-scales: who did close -> node:dismissal-motion, 13137 projects, 38 agents with 20+
-  share of its variation between agents: 0.5%, shuffled as high 0 of 200; persistence: rank correlation 0.10 (29 agents)
-  quarter adding least -0.06, quarter adding most 0.03; mean duration with it 312, without 180; within like projects +81 with it
-  cascade: the quarter adding most in the first half (7 agents), in the second half +6 additions against the median agent over 1646 projects, about +469 duration downstream (within like projects; an association, at most what bringing them to the median would save)
+scales: who did close -> node:dismissal-motion, 13406 projects, 43 agents with 20+
+  share of its variation between agents: 0.6%, shuffled as high 1 of 200; persistence: rank correlation 0.04 (34 agents)
+  quarter adding least -0.07, quarter adding most 0.04; mean duration with it 317, without 182; within like projects +83 with it
+  cascade: the quarter adding most in the first half (8 agents), in the second half +12 additions against the median agent over 1421 projects, about +992 duration downstream (within like projects; an association, at most what bringing them to the median would save)
 
 == close -> node:judgment-motion
-scales: who did close -> node:judgment-motion, 13137 projects, 38 agents with 20+
-  share of its variation between agents: 0.6%, shuffled as high 0 of 200; persistence: rank correlation 0.44 (29 agents)
-  quarter adding least -0.04, quarter adding most 0.02; mean duration with it 642, without 189; within like projects +373 with it
-  cascade: the quarter adding most in the first half (7 agents), in the second half +11 additions against the median agent over 1794 projects, about +4,289 duration downstream (within like projects; an association, at most what bringing them to the median would save)
+scales: who did close -> node:judgment-motion, 13406 projects, 43 agents with 20+
+  share of its variation between agents: 0.6%, shuffled as high 0 of 200; persistence: rank correlation 0.09 (34 agents)
+  quarter adding least -0.04, quarter adding most 0.02; mean duration with it 651, without 192; within like projects +380 with it
+  cascade: the quarter adding most in the first half (8 agents), in the second half -5 additions against the median agent over 1480 projects, about -1,814 duration downstream (within like projects; an association, at most what bringing them to the median would save)
 
 == close -> node:conference
-scales: who did close -> node:conference, 13137 projects, 38 agents with 20+
-  share of its variation between agents: 4.0%, shuffled as high 0 of 200; persistence: rank correlation 0.76 (29 agents)
-  quarter adding least -0.05, quarter adding most 0.20; mean duration with it 405, without 184; within like projects +148 with it
-  cascade: the quarter adding most in the first half (7 agents), in the second half +41 additions against the median agent over 1345 projects, about +6,156 duration downstream (within like projects; an association, at most what bringing them to the median would save)
+scales: who did close -> node:conference, 13406 projects, 43 agents with 20+
+  share of its variation between agents: 7.4%, shuffled as high 0 of 200; persistence: rank correlation 0.72 (34 agents)
+  quarter adding least -0.05, quarter adding most 0.35; mean duration with it 405, without 185; within like projects +149 with it
+  cascade: the quarter adding most in the first half (8 agents), in the second half +53 additions against the median agent over 527 projects, about +7,823 duration downstream (within like projects; an association, at most what bringing them to the median would save)
 
 == close -> steps
-scales: who did close -> steps, 13137 projects, 38 agents with 20+
-  share of its variation between agents: 0.9%, shuffled as high 0 of 200; persistence: rank correlation 0.18 (29 agents)
-  quarter adding least -0.21, quarter adding most 0.27; each one more goes with +91.9 duration within like projects
-  cascade: the quarter adding most in the first half (7 agents), in the second half -1 additions against the median agent over 1534 projects, about -73 duration downstream (within like projects; an association, at most what bringing them to the median would save)
+scales: who did close -> steps, 13406 projects, 43 agents with 20+
+  share of its variation between agents: 1.7%, shuffled as high 0 of 200; persistence: rank correlation 0.30 (34 agents)
+  quarter adding least -0.21, quarter adding most 0.56; each one more goes with +93.1 duration within like projects
+  cascade: the quarter adding most in the first half (8 agents), in the second half +49 additions against the median agent over 810 projects, about +4,574 duration downstream (within like projects; an association, at most what bringing them to the median would save)
+
+== complaint -> node:dismissal-motion
+scales: who did complaint -> node:dismissal-motion, 14947 projects, 109 agents with 20+
+  share of its variation between agents: 5.0%, shuffled as high 0 of 200; persistence: rank correlation 0.30 (62 agents)
+  quarter adding least -0.13, quarter adding most 0.09; mean duration with it 490, without 268; within like projects +137 with it
+  cascade: the quarter adding most in the first half (15 agents), in the second half +24 additions against the median agent over 1021 projects, about +3,337 duration downstream (within like projects; an association, at most what bringing them to the median would save)
+
+== complaint -> node:conference
+scales: who did complaint -> node:conference, 14947 projects, 109 agents with 20+
+  share of its variation between agents: 7.0%, shuffled as high 0 of 200; persistence: rank correlation 0.42 (62 agents)
+  quarter adding least -0.08, quarter adding most 0.08; mean duration with it 591, without 275; within like projects +221 with it
+  cascade: the quarter adding most in the first half (15 agents), in the second half +29 additions against the median agent over 370 projects, about +6,397 duration downstream (within like projects; an association, at most what bringing them to the median would save)
+
+== complaint -> node:judgment-motion
+scales: who did complaint -> node:judgment-motion, 14947 projects, 109 agents with 20+
+  share of its variation between agents: 2.1%, shuffled as high 1 of 200; persistence: rank correlation 0.27 (62 agents)
+  quarter adding least -0.04, quarter adding most 0.03; mean duration with it 915, without 269; within like projects +552 with it
+  cascade: the quarter adding most in the first half (15 agents), in the second half +12 additions against the median agent over 863 projects, about +6,833 duration downstream (within like projects; an association, at most what bringing them to the median would save)
 

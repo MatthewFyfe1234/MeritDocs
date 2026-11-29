@@ -26,6 +26,7 @@ Usage:
 """
 
 import csv
+import sys
 from collections import Counter
 from datetime import datetime
 
@@ -126,28 +127,49 @@ def read_batches():
     return batches
 
 
+# The lots are generic inputs, not made for the batch and consumed by it: materials, named on the steps' records,
+# their laboratory results the lot's own properties, kept in resources.json (2026-11-27; specification nodes before,
+# their results descriptors, which as such made the waste forecasts worse: simulation.pharma_lots). With "nodes",
+# the earlier form, for that comparison. The press is the steps' tool, the job its operator's.
+LOT_NODES = False
+PRESS = {"id": "press", "name": "Tablet press"}
+
+
 def derive():
     batches = read_batches()
-    process = chain([("start-up", "Start-up", "TP", "Tablet press"), ("production", "Production", "TP", "Tablet press")],
+    process = chain([("start-up", "Start-up", "PO", "Press operator"), ("production", "Production", "PO", "Press operator")],
                     ["Batch materials", "Press set up", "Tablets"], METRICS, basis="data")
+    children = [(node, name, STEPS, [{"name": d, "kind": "numerical"} for d, _ in ds], [])
+                for node, name, _, ds in LOTS] if LOT_NODES else []
     spec = specification(("batch", "Batch", STEPS,
                           [{"name": "code", "kind": "categorical"}, {"name": "strength", "kind": "categorical"},
                            {"name": "tablets", "kind": "numerical"}, {"name": "opens campaign", "kind": "categorical"}],
-                          [(node, name, STEPS, [{"name": d, "kind": "numerical"} for d, _ in ds], [])
-                           for node, name, _, ds in LOTS]))
+                          children))
     selections = {i: instance(i, "batch", {"code": b["code"], "strength": b["strength"], "tablets": b["size"],
                                           "opens campaign": "yes" if b.get("opens") else "no"},
-                              [instance(i, node, {d: b["values"][(node, d)] for d, _ in ds}) for node, _, _, ds in LOTS])
+                              [instance(i, node, {d: b["values"][(node, d)] for d, _ in ds}) for node, _, _, ds in LOTS]
+                              if LOT_NODES else [])
                   for i, b in batches.items()}
+    lot_id = lambda node, b: f"{node}:{b['lots'][node]}"
+    materials = {}
+    for b in batches.values():
+        for node, name, _, ds in LOTS:
+            materials.setdefault(lot_id(node, b), {"id": lot_id(node, b), "name": f"{name} {b['lots'][node]}",
+                                                   "properties": {d: b["values"][(node, d)] for d, _ in ds}})
     trace = []
     for i, b in batches.items():
         up, prod = round(b["start-up"] * TICK, 3), round(b["production"] * TICK, 3)
-        trace += [record(i, "start-up", b["first"], "hours", up),
-                  record(i, "start-up", b["first"], "waste", b["start-up waste"]),
-                  record(i, "production", b["first"], "hours", prod),
-                  record(i, "production", b["first"], "waste", b["waste"] - b["start-up waste"])]
-    build(DATASET_ID, process, spec, selections, trace, lambda a: a, records=RECORDS)
+        used = None if LOT_NODES else [lot_id(node, b) for node, *_ in LOTS]
+        press = [PRESS["id"]]
+        trace += [record(i, "start-up", b["first"], "hours", up, tools=press, materials=used),
+                  record(i, "start-up", b["first"], "waste", b["start-up waste"], tools=press, materials=used),
+                  record(i, "production", b["first"], "hours", prod, tools=press, materials=used),
+                  record(i, "production", b["first"], "waste", b["waste"] - b["start-up waste"], tools=press,
+                         materials=used)]
+    build(DATASET_ID, process, spec, selections, trace, lambda a: a, tools=[PRESS],
+          materials=[] if LOT_NODES else sorted(materials.values(), key=lambda m: m["id"]), records=RECORDS)
 
 
 if __name__ == "__main__":
+    LOT_NODES = sys.argv[1:] == ["nodes"]
     derive()

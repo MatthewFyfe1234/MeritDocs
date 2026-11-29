@@ -1,32 +1,32 @@
-== red cells and the haemoglobin (lab): 1771 stays with an order read before and after, 1000 tested; median change +1.15, median dose 1.2 units of 300 mL
-  forward, median absolute error: dose and level before 0.58 (over at r 0.8 0.21) | dose only 0.59 (0.20) | textbook 0.63 | plain median 0.65
-  inverse, target 8: 646 on the wrong side, a dose found for 636; as forecast 76% (reached 67%), above 0%, below 24% (reached 45%)
+== red cells and the haemoglobin (lab): 1743 stays with an order read before and after, 1000 tested; median change +1.10, median dose 1.2 units of 300 mL
+  forward, median absolute error: dose and level before 0.56 (over at r 0.8 0.21) | dose only 0.62 (0.19) | textbook 0.63 | plain median 0.60 (each case's own left out)
+  inverse, target 8: 618 on the wrong side, a dose found for 605; as forecast 75% (reached 69%), above 0%, below 25% (reached 46%)
 
-== magnesium sulfate and the magnesium (lab): 3498 stays with an order read before and after, 1000 tested; median change +0.50, median dose 2.0 units of 1 grams
-  forward, median absolute error: dose and level before 0.19 (over at r 0.8 0.21) | dose only 0.24 (0.22) | textbook 0.26 | plain median 0.30
-  inverse, target 2: 828 on the wrong side, a dose found for 828; as forecast 25% (reached 79%), above 72% (reached 91%), below 3% (reached 63%)
+== magnesium sulfate and the magnesium (lab): 3453 stays with an order read before and after, 1000 tested; median change +0.50, median dose 2.0 units of 1 grams
+  forward, median absolute error: dose and level before 0.19 (over at r 0.8 0.20) | dose only 0.22 (0.20) | textbook 0.26 | plain median 0.20 (each case's own left out)
+  inverse, target 2: 838 on the wrong side, a dose found for 837; as forecast 22% (reached 81%), above 75% (reached 90%), below 3% (reached 78%)
 
-== potassium chloride and the potassium (lab): 4391 stays with an order read before and after, 1000 tested; median change +0.30, median dose 2.0 units of 10 mEq
-  forward, median absolute error: dose and level before 0.28 (over at r 0.8 0.20) | dose only 0.29 (0.20) | textbook 0.30 | plain median 0.30
-  inverse, target 4: 630 on the wrong side, a dose found for 297; as forecast 6% (reached 39%), above 94% (reached 67%), below 0%
+== potassium chloride and the potassium (lab): 4345 stays with an order read before and after, 1000 tested; median change +0.30, median dose 2.0 units of 10 mEq
+  forward, median absolute error: dose and level before 0.28 (over at r 0.8 0.19) | dose only 0.30 (0.20) | textbook 0.30 | plain median 0.30 (each case's own left out)
+  inverse, target 4: 643 on the wrong side, a dose found for 320; as forecast 7% (reached 50%), above 93% (reached 63%), below 0%
 
-== calcium gluconate and the calcium (lab): 1907 stays with an order read before and after, 1000 tested; median change +0.50, median dose 2.0 units of 1 grams
-  forward, median absolute error: dose and level before 0.28 (over at r 0.8 0.20) | dose only 0.30 (0.20) | textbook 0.30 | plain median 0.30
-  inverse, target 8.5: 843 on the wrong side, a dose found for 104; as forecast 10% (reached 40%), above 68% (reached 68%), below 22% (reached 52%)
+== calcium gluconate and the calcium (lab): 1878 stays with an order read before and after, 1000 tested; median change +0.50, median dose 2.0 units of 1 grams
+  forward, median absolute error: dose and level before 0.29 (over at r 0.8 0.20) | dose only 0.30 (0.20) | textbook 0.30 | plain median 0.30 (each case's own left out)
+  inverse, target 8.5: 844 on the wrong side, a dose found for 92; as forecast 7% (reached 67%), above 71% (reached 69%), below 23% (reached 62%)
 
-== insulin (Humalog) and the glucose (lab): 1868 stays with an order read before and after, 1000 tested; median change -4.00, median dose 2.0 units of 2 units
-  forward, median absolute error: dose and level before 34.55 (over at r 0.8 0.20) | dose only 40.82 (0.20) | textbook 47.00 | plain median 41.00
-  inverse, target 180: 480 on the wrong side, a dose found for 111; as forecast 40% (reached 61%), above 58% (reached 52%), below 3% (reached 33%)
+== insulin (Humalog) and the glucose (lab): 1854 stays with an order read before and after, 1000 tested; median change -7.00, median dose 2.0 units of 2 units
+  forward, median absolute error: dose and level before 35.46 (over at r 0.8 0.20) | dose only 40.12 (0.18) | textbook 45.00 | plain median 40.00 (each case's own left out)
+  inverse, target 180: 494 on the wrong side, a dose found for 120; as forecast 38% (reached 67%), above 60% (reached 51%), below 2% (reached 33%)
 
-== metoprolol and the heart rate (vital): 1947 stays with an order read before and after, 1000 tested; median change -7.00, median dose 1.0 units of 5 mg
-  forward, median absolute error: dose and level before 8.44 (over at r 0.8 0.20) | dose only 8.89 (0.23) | textbook 8.00 | plain median 8.00
-  inverse, target 100: 610 on the wrong side, a dose found for 344; as forecast 60% (reached 55%), above 1% (reached 25%), below 39% (reached 35%)
+== metoprolol and the heart rate (vital): 1934 stays with an order read before and after, 1000 tested; median change -7.00, median dose 1.0 units of 5 mg
+  forward, median absolute error: dose and level before 8.88 (over at r 0.8 0.22) | dose only 8.37 (0.21) | textbook 8.75 | plain median 8.00 (each case's own left out)
+  inverse, target 100: 609 on the wrong side, a dose found for 351; as forecast 68% (reached 56%), above 1% (reached 0%), below 31% (reached 30%)
 
-== hydralazine and the MAP (vital): 839 stays with an order read before and after, 839 tested; median change -11.00, median dose 1.0 units of 10 mg
-  forward, median absolute error: dose and level before 7.05 (over at r 0.8 0.20) | dose only 7.90 (0.20) | textbook 9.00 | plain median 8.00
-  inverse, target 100: 205 on the wrong side, a dose found for 191; as forecast 75% (reached 72%), above 8% (reached 75%), below 16% (reached 26%)
+== hydralazine and the MAP (vital): 837 stays with an order read before and after, 837 tested; median change -11.00, median dose 1.0 units of 10 mg
+  forward, median absolute error: dose and level before 7.07 (over at r 0.8 0.21) | dose only 7.94 (0.21) | textbook 9.00 | plain median 8.00 (each case's own left out)
+  inverse, target 100: 203 on the wrong side, a dose found for 190; as forecast 78% (reached 70%), above 8% (reached 80%), below 14% (reached 27%)
 
-== labetalol and the MAP (vital): 193 stays with an order read before and after, 193 tested; median change -11.00, median dose 1.0 units of 10 mg
-  forward, median absolute error: dose and level before 12.10 (over at r 0.8 0.24) | dose only 12.40 (0.24) | textbook 15.00 | plain median 11.00
-  inverse, target 100: 136 on the wrong side, a dose found for 65; as forecast 80% (reached 56%), above 18% (reached 50%), below 2% (reached 100%)
+== labetalol and the MAP (vital): 186 stays with an order read before and after, 186 tested; median change -12.00, median dose 1.0 units of 10 mg
+  forward, median absolute error: dose and level before 12.22 (over at r 0.8 0.20) | dose only 11.77 (0.21) | textbook 15.12 | plain median 12.00 (each case's own left out)
+  inverse, target 100: 131 on the wrong side, a dose found for 59; as forecast 81% (reached 54%), above 17% (reached 50%), below 2% (reached 100%)
 

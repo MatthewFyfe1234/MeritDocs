@@ -16,7 +16,6 @@ data/pharma/source/
 data/levy/source/
 # The blueprint projects' GitHub histories, and the token that fetches them: never committed
 data/etp/source/
-data/rust/source/
 # MIMIC-IV, credentialed: never committed (PhysioNet data use agreement)
 data/mimic-iv/source/
 # MIMIC-IV built data, patient-level and under the same agreement: only the write-ups, the dataset's settings, its
@@ -27,6 +26,8 @@ data/mimic-iv/*
 !data/mimic-iv/master_process.json
 !data/mimic-iv/master_specification.json
 !data/mimic-iv/prospectingclaude/
+# The run queue's logs (simulation/mimic_iv/queue.ps1), each run's progress and errors
+data/mimic-iv/prospectingclaude/*.err
 # Built datasets, rebuilt by the importers: too large to commit, except those already committed
 data/*/trace.json
 data/*/selections.json

@@ -5,7 +5,8 @@
 
    typical       the median |actual - forecast| / forecast at r 0.5, as reported (scoring.error)
    by actual     the median |actual - forecast| / actual at r 0.5, the paper's open choice of divisor
-   pinball       the mean quantile score over r 0.5, 0.8 and 0.9, as a share of the actual (scoring.pinball), a
+   pinball       the mean quantile score over r 0.5, 0.8 and 0.9, on the log scale (scoring.pinball; until
+                 2026-11-28 divided by the actual, which was not proper), a
                  proper score: lower better, sharpness and calibration together
    intervals     the bootstrap 95% interval of the model's difference from the baseline in each, and in the share
                  over at r 0.8, the projects resampled 1,000 times (scoring.interval): a difference whose interval
@@ -17,13 +18,14 @@
    py -m simulation.proper_scores <dataset>|all     writes the dataset's section of data/prospectingclaude/proper-scores.txt"""
 
 import json
+import math
 import statistics as st
 import sys
 
 from simulation import across, results
 from simulation.descriptors import RUNS
 from simulation.progress import Progress
-from simulation.scoring import beyond, error, interval, pinball
+from simulation.scoring import FLOOR, beyond, error, interval, pinball
 
 RS = ("0.5", "0.8", "0.9")
 
@@ -36,7 +38,11 @@ def measures(ps):
     by_actual = [abs(a - f["0.5"]) / a for a, f in ps if a > 0]
     scored = [pinball(a, f[r], float(r)) for a, f in ps for r in RS]
     scored = [s for s in scored if s is not None]
+    # the median |log(actual / forecast)| at r 0.5: symmetric, a forecast twice too high costing what one half as
+    # high does, and unsaturated where the typical error runs past 100% (the blueprint proofs; 2026-11-28)
+    logged = [abs(math.log(a / max(f["0.5"], FLOOR * a))) for a, f in ps if a > 0]
     return {"typical": typical, "by actual": st.median(by_actual) if by_actual else None,
+            "log error": st.median(logged) if logged else None,
             "pinball": st.mean(scored) if scored else None,
             "over 0.8": st.mean(beyond(a, f["0.8"]) for a, f in ps)}
 
@@ -61,9 +67,9 @@ def score(dataset, path):
         return
     m = measures([(a, f) for a, f, _ in cases])
     b = measures([(a, g) for a, _, g in cases])
-    show = lambda k, x: "-" if x is None else f"{x:.2f}" if k in ("pinball", "over 0.8") else "inf" \
+    show = lambda k, x: "-" if x is None else f"{x:.2f}" if k in ("pinball", "over 0.8", "log error") else "inf" \
         if x == float("inf") else f"{100 * x:.0f}%"
-    for k in ("typical", "by actual", "pinball", "over 0.8"):
+    for k in ("typical", "by actual", "log error", "pinball", "over 0.8"):
         lo_hi = interval(cases, difference(k))
         gap = "-" if lo_hi is None else (f"{100 * lo_hi[0]:+.0f} to {100 * lo_hi[1]:+.0f} points"
                                           if k in ("typical", "by actual") else f"{lo_hi[0]:+.3f} to {lo_hi[1]:+.3f}")
@@ -71,10 +77,11 @@ def score(dataset, path):
 
 
 def main(which):
-    runs = [(d, metric) for d, metric, _ in RUNS if which in ("all", d)]
+    every = [(d, metric) for d, metric, _ in RUNS] + [("etp", "turnaround")]   # the blueprint proofs (2026-11-28)
+    runs = [(d, metric) for d, metric in every if which in ("all", d)]
     bar = Progress("proper scores", len(runs))
     for dataset, metric in runs:
-        with across("proper-scores.txt", dataset, [d for d, *_ in RUNS]):
+        with across("proper-scores.txt", dataset, [d for d, _ in every]):
             for name in (f"evaluation-{metric}.json", f"descriptors-on-{metric}.json"):
                 path = results(dataset) / name
                 if path.is_file():

@@ -1,52 +1,77 @@
-dslib-housing cost: the amount still to come after k steps done, typical error (median |actual -
+dslib-construction cost: the amount still to come after k steps done, typical error (median |actual -
 forecast| / forecast at r 0.5) and share over the forecast at r 0.8 (nominal 0.20); n checkpoints.
-  after 1 done (n 16): model 5% (0.31) | adjusted 6% (0.19) | dependent - | baseline 6% (0.27)
+  left out: 0 projects whose steps overlapped (16 kept); the whole-project forecast exhausted (no sample beyond the amount spent, scored as nothing still to come, a miss) at 0 checkpoints
+  after 1 done (n 11): model 5% (0.27) | adjusted 6% (0.27) | dependent - | baseline 6% (0.27) | remaining -
       paired: the model's median closer in 7, the baseline's in 4, tied 0; sign test p 0.549
-  after 2 done (n 16): model 5% (0.31) | adjusted 6% (0.31) | dependent - | baseline 7% (0.27)
+  after 2 done (n 11): model 5% (0.27) | adjusted 5% (0.27) | dependent - | baseline 7% (0.27) | remaining -
       paired: the model's median closer in 7, the baseline's in 4, tied 0; sign test p 0.549
-  after 3 done (n 16): model 6% (0.25) | adjusted 4% (0.00) | dependent - | baseline 7% (0.27)
+  after 3 done (n 11): model 5% (0.27) | adjusted 3% (0.00) | dependent - | baseline 7% (0.27) | remaining -
       paired: the model's median closer in 7, the baseline's in 4, tied 0; sign test p 0.549
-  after 4 done (n 15): model 5% (0.27) | adjusted 4% (0.07) | dependent - | baseline 7% (0.27)
+  after 4 done (n 11): model 5% (0.27) | adjusted 4% (0.00) | dependent - | baseline 7% (0.27) | remaining -
       paired: the model's median closer in 7, the baseline's in 4, tied 0; sign test p 0.549
-  after 5 done (n 15): model 5% (0.27) | adjusted 5% (0.07) | dependent - | baseline 7% (0.27)
+  after 5 done (n 11): model 4% (0.27) | adjusted 3% (0.00) | dependent - | baseline 7% (0.27) | remaining -
       paired: the model's median closer in 7, the baseline's in 4, tied 0; sign test p 0.549
-  after 6 done (n 15): model 4% (0.27) | adjusted 5% (0.07) | dependent - | baseline 7% (0.27)
+  after 6 done (n 11): model 4% (0.27) | adjusted 4% (0.00) | dependent - | baseline 7% (0.27) | remaining -
       paired: the model's median closer in 7, the baseline's in 4, tied 0; sign test p 0.549
-  after 7 done (n 15): model 5% (0.27) | adjusted 3% (0.07) | dependent - | baseline 8% (0.27)
+  after 7 done (n 11): model 5% (0.27) | adjusted 2% (0.00) | dependent - | baseline 8% (0.27) | remaining -
       paired: the model's median closer in 7, the baseline's in 4, tied 0; sign test p 0.549
-  after 8 done (n 15): model 5% (0.27) | adjusted 4% (0.07) | dependent - | baseline 8% (0.27)
+  after 8 done (n 11): model 5% (0.27) | adjusted 2% (0.00) | dependent - | baseline 8% (0.27) | remaining -
       paired: the model's median closer in 7, the baseline's in 4, tied 0; sign test p 0.549
-  after 9 done (n 15): model 4% (0.27) | adjusted 3% (0.13) | dependent - | baseline 8% (0.27)
-      paired: the model's median closer in 9, the baseline's in 2, tied 0; sign test p 0.0654
-  after 10 done (n 15): model 4% (0.27) | adjusted 4% (0.07) | dependent - | baseline 9% (0.27)
+  after 9 done (n 11): model 4% (0.27) | adjusted 3% (0.09) | dependent - | baseline 8% (0.27) | remaining -
       paired: the model's median closer in 8, the baseline's in 3, tied 0; sign test p 0.227
-  after 11 done (n 15): model 4% (0.27) | adjusted 3% (0.07) | dependent - | baseline 9% (0.27)
+  after 10 done (n 11): model 4% (0.27) | adjusted 3% (0.09) | dependent - | baseline 9% (0.27) | remaining -
+      paired: the model's median closer in 8, the baseline's in 3, tied 0; sign test p 0.227
+  after 11 done (n 11): model 4% (0.27) | adjusted 3% (0.00) | dependent - | baseline 9% (0.27) | remaining -
       paired: the model's median closer in 9, the baseline's in 2, tied 0; sign test p 0.0654
-  after 12 done (n 15): model 4% (0.27) | adjusted 3% (0.13) | dependent - | baseline 9% (0.27)
+  after 12 done (n 11): model 3% (0.27) | adjusted 3% (0.09) | dependent - | baseline 9% (0.27) | remaining -
       paired: the model's median closer in 9, the baseline's in 2, tied 0; sign test p 0.0654
-  after 13 done (n 15): model 4% (0.27) | adjusted 3% (0.07) | dependent - | baseline 10% (0.27)
+  after 13 done (n 11): model 3% (0.27) | adjusted 3% (0.00) | dependent - | baseline 10% (0.27) | remaining -
       paired: the model's median closer in 9, the baseline's in 2, tied 0; sign test p 0.0654
-  after 14 done (n 15): model 4% (0.27) | adjusted 3% (0.13) | dependent - | baseline 10% (0.27)
+  after 14 done (n 11): model 3% (0.27) | adjusted 2% (0.00) | dependent - | baseline 10% (0.27) | remaining -
       paired: the model's median closer in 9, the baseline's in 2, tied 0; sign test p 0.0654
-  after 15 done (n 15): model 4% (0.27) | adjusted 3% (0.07) | dependent - | baseline 11% (0.27)
+  after 15 done (n 11): model 3% (0.27) | adjusted 2% (0.00) | dependent - | baseline 11% (0.27) | remaining -
       paired: the model's median closer in 9, the baseline's in 2, tied 0; sign test p 0.0654
-  after 16 done (n 15): model 4% (0.27) | adjusted 3% (0.07) | dependent - | baseline 11% (0.27)
+  after 16 done (n 11): model 3% (0.27) | adjusted 2% (0.00) | dependent - | baseline 11% (0.27) | remaining -
       paired: the model's median closer in 10, the baseline's in 1, tied 0; sign test p 0.0117
-  after 17 done (n 15): model 4% (0.27) | adjusted 5% (0.07) | dependent - | baseline 12% (0.27)
+  after 17 done (n 11): model 3% (0.27) | adjusted 2% (0.00) | dependent - | baseline 12% (0.27) | remaining -
       paired: the model's median closer in 9, the baseline's in 2, tied 0; sign test p 0.0654
-  after 18 done (n 15): model 6% (0.27) | adjusted 5% (0.20) | dependent - | baseline 13% (0.27)
+  after 18 done (n 11): model 3% (0.27) | adjusted 3% (0.00) | dependent - | baseline 13% (0.27) | remaining -
       paired: the model's median closer in 9, the baseline's in 2, tied 0; sign test p 0.0654
-  after 19 done (n 15): model 6% (0.33) | adjusted 4% (0.20) | dependent - | baseline 16% (0.27)
+  after 19 done (n 11): model 5% (0.36) | adjusted 3% (0.09) | dependent - | baseline 16% (0.27) | remaining -
       paired: the model's median closer in 9, the baseline's in 2, tied 0; sign test p 0.0654
-  after 20 done (n 15): model 6% (0.40) | adjusted 6% (0.20) | dependent - | baseline 18% (0.27)
+  after 20 done (n 11): model 6% (0.45) | adjusted 5% (0.18) | dependent - | baseline 18% (0.27) | remaining -
       paired: the model's median closer in 9, the baseline's in 2, tied 0; sign test p 0.0654
-  after 21 done (n 15): model 7% (0.40) | adjusted 7% (0.20) | dependent - | baseline 20% (0.27)
+  after 21 done (n 11): model 6% (0.45) | adjusted 6% (0.18) | dependent - | baseline 20% (0.27) | remaining -
       paired: the model's median closer in 9, the baseline's in 2, tied 0; sign test p 0.0654
-  after 22 done (n 14): model 6% (0.29) | adjusted 5% (0.07) | dependent - | baseline 26% (0.27)
+  after 22 done (n 11): model 6% (0.27) | adjusted 4% (0.00) | dependent - | baseline 26% (0.27) | remaining -
       paired: the model's median closer in 9, the baseline's in 2, tied 0; sign test p 0.0654
-  after 23 done (n 14): model 5% (0.14) | adjusted 3% (0.07) | dependent - | baseline 36% (0.18)
+  after 23 done (n 11): model 3% (0.09) | adjusted 2% (0.00) | dependent - | baseline 36% (0.18) | remaining -
       paired: the model's median closer in 10, the baseline's in 1, tied 0; sign test p 0.0117
-  after 24 done (n 5): model 11% (0.40) | adjusted 4% (0.20) | dependent - | baseline 54% (0.33)
+  after 24 done (n 3): model 0% (0.33) | adjusted 4% (0.00) | dependent - | baseline 54% (0.33) | remaining -
       paired: the model's median closer in 3, the baseline's in 0, tied 0; sign test p 0.25
-  after 25 done (n 1): model 829% (1.00) | adjusted 808% (1.00) | dependent - | baseline -
+  after 25 done (n 1): model 829% (1.00) | adjusted 816% (1.00) | dependent - | baseline - | remaining -
       paired: the model's median closer in 0, the baseline's in 0, tied 0; sign test p 1
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check adjusted after 3: rarely exceeded at r 0.8 (0.00)
+      check adjusted after 4: rarely exceeded at r 0.8 (0.00)
+      check adjusted after 5: rarely exceeded at r 0.8 (0.00)
+      check adjusted after 6: rarely exceeded at r 0.8 (0.00)
+      check adjusted after 7: rarely exceeded at r 0.8 (0.00)
+      check adjusted after 8: rarely exceeded at r 0.8 (0.00)
+      check adjusted after 9: rarely exceeded at r 0.8 (0.09)
+      check adjusted after 10: rarely exceeded at r 0.8 (0.09)
+      check adjusted after 11: rarely exceeded at r 0.8 (0.00)
+      check adjusted after 12: rarely exceeded at r 0.8 (0.09)
+      check adjusted after 13: rarely exceeded at r 0.8 (0.00)
+      check adjusted after 14: rarely exceeded at r 0.8 (0.00)
+      check adjusted after 15: rarely exceeded at r 0.8 (0.00)
+      check adjusted after 16: rarely exceeded at r 0.8 (0.00)
+      check adjusted after 17: rarely exceeded at r 0.8 (0.00)
+      check adjusted after 18: rarely exceeded at r 0.8 (0.00); typical error 3% against 2% at the checkpoint before
+      check adjusted after 19: rarely exceeded at r 0.8 (0.09)
+      check adjusted after 22: rarely exceeded at r 0.8 (0.00)
+      check model after 23: rarely exceeded at r 0.8 (0.09)
+      check adjusted after 23: rarely exceeded at r 0.8 (0.00)
+      check adjusted after 24: rarely exceeded at r 0.8 (0.00)
+      check model after 25: exceeded at r 0.8 in 1.00; typical error 829%; typical error 829% against 0% at the checkpoint before
+      check adjusted after 25: exceeded at r 0.8 in 1.00; typical error 816%; typical error 816% against 4% at the checkpoint before

@@ -91,26 +91,64 @@ SYNONYMS = {
 # The structural phases, whose activities are each taken as the phase's one step
 PHASES = {"voorbereiding": "voorbereiding", "funderingen": "funderingen", "ruwbouw": "ruwbouw",
           "dakwerken": "dakwerken", "buitenschrijnwerk": "buitenschrijnwerk", "omgevingswerken": "omgevingswerken"}
-# What the client buys: (node, name, its steps, children). A node necessitates the same steps in every project
-# selecting it, so steps the projects take or leave independently sit on nodes of their own; a project selects a
-# node where any of its steps, or its children's, appear in its schedule.
+# What the client buys (2026-11-28): the house, its components beneath it, and beneath a component the systems or
+# works that deliver part of it where a house takes or leaves them on their own (underfloor heating, solar panels,
+# the surveys; the estate's services installed in more fixes than the single houses', the extra fixes a system of
+# their own): (node, name, its steps, children). A node
+# necessitates the same steps in every house selecting it; a house selects a node where any of its steps, or its
+# children's, appear in its schedule. Each node carries the planned cost of each of its own steps, informing that
+# step alone (Descriptor.steps), so the components need not split into a node per step to carry their plans (each
+# step its own "<step>-work" node until 2026-11-28).
 SPECIFICATION = ("house", "House", [], [
     ("structure", "Structure", ["preparation", "foundations", "shell", "odd-jobs"], [
-        ("envelope", "Roof, envelope and site", ["roof", "exterior-joinery", "airtightness", "services-prep", "site"],
-         []),
+        ("service-openings", "Service openings", ["services-prep"], []),
     ]),
-    ("finishing", "Finishing", ["vent-1", "vent-finish", "plumb-1", "plumb-finish", "elec-1", "elec-finish", "plaster",
-                                "floor-insulation", "screed", "flooring", "joinery", "stairs"], [
-        ("estate-phases", "Estate finishing phases", ["vent-2", "plumb-2", "plumb-3", "elec-2", "roof-insulation",
-                                                      "plaster-finish", "floor-finish", "joinery-survey",
-                                                      "kitchen-survey", "utilities"], []),
-        ("water-connection", "Water connection", ["water"], []),
-        ("kitchen-node", "Kitchen", ["kitchen"], []),
+    ("envelope", "Envelope", ["roof", "exterior-joinery", "airtightness"], []),
+    ("plot", "Plot", ["site"], []),
+    ("ventilation", "Ventilation", ["vent-1", "vent-finish"], [
+        ("ventilation-phased", "Installed in three fixes", ["vent-2"], []),
+    ]),
+    ("plumbing", "Sanitary and heating", ["plumb-1", "plumb-finish"], [
+        ("plumbing-phased", "Installed in four fixes", ["plumb-2", "plumb-3"], []),
         ("underfloor-heating", "Underfloor heating", ["underfloor"], []),
-        ("solar-node", "Solar", ["solar"], []),
-        ("painting-node", "Painting", ["painting"], []),
     ]),
+    ("electrics", "Electrics", ["elec-1", "elec-finish"], [
+        ("electrics-phased", "Installed in three fixes", ["elec-2"], []),
+        ("solar-panels", "Solar panels", ["solar"], []),
+    ]),
+    ("connections", "Utility connections", ["water"], [
+        ("utilities-opened", "Utilities opened", ["utilities"], []),
+    ]),
+    ("walls", "Walls and ceilings", ["plaster"], [
+        ("plaster-finished", "Plaster finishing", ["plaster-finish"], []),
+        ("roof-insulation", "Roof insulation", ["roof-insulation"], []),
+    ]),
+    ("floors", "Floors", ["floor-insulation", "screed", "flooring"], [
+        ("floor-finished", "Floor finishing", ["floor-finish"], []),
+    ]),
+    ("joinery", "Interior joinery", ["joinery", "stairs"], [
+        ("joinery-surveyed", "Joinery survey", ["joinery-survey"], []),
+    ]),
+    ("kitchen", "Kitchen", ["kitchen"], [
+        ("kitchen-surveyed", "Kitchen survey", ["kitchen-survey"], []),
+    ]),
+    ("painting", "Painting", ["painting"], []),
 ])
+
+# What each step makes, the product its arcs carry (named by its step, "Electrics, phase 1 done", until 2026-11-28)
+PRODUCT = {"preparation": "Prepared site", "foundations": "Foundations", "shell": "Shell", "roof": "Roof",
+           "exterior-joinery": "Windows and outer doors", "solar": "Solar panels", "services-prep": "Service openings",
+           "vent-1": "Ventilation ducts", "plumb-1": "Pipework", "elec-1": "Wiring", "water": "Water connection",
+           "roof-insulation": "Insulated roof", "plaster": "Plastered walls", "airtightness": "Airtight shell",
+           "kitchen-survey": "Kitchen measurements", "plumb-2": "Pipework, second phase",
+           "vent-2": "Ventilation, second phase", "floor-insulation": "Insulated floor",
+           "underfloor": "Underfloor heating", "screed": "Screed", "joinery-survey": "Joinery measurements",
+           "elec-2": "Wiring, second phase", "utilities": "Live utilities", "plumb-3": "Pipework, third phase",
+           "flooring": "Floor covering", "stairs": "Stairs", "joinery": "Inner doors and joinery",
+           "kitchen": "Fitted kitchen", "vent-finish": "Ventilation system", "elec-finish": "Electrical installation",
+           "plumb-finish": "Sanitary and heating installation", "floor-finish": "Finished floors",
+           "plaster-finish": "Finished plaster", "painting": "Painted surfaces", "odd-jobs": "Snagged house",
+           "site": "Finished plot"}
 
 
 def norm(name):
@@ -189,32 +227,41 @@ def derive():
     last = {s for acts in houses.values() for s in {a["step"] for a in acts}
             if not any(u == s and v in {a["step"] for a in acts} for u, v in joined)}
     name = {s: n for s, n, _ in STEPS.values()}
-    arcs = ([{"product": f"{name[u]} done", "src": u, "tgt": v, "basis": "data" if (u, v) in links else "reasoned"}
+    if sorted(PRODUCT) != sorted(ids):
+        raise ValueError("PRODUCT must name every step's product once")
+    arcs = ([{"product": PRODUCT[u], "src": u, "tgt": v, "basis": "data" if (u, v) in links else "reasoned"}
              for u, v in sorted(joined)]
             + [{"product": "House to build", "src": None, "tgt": s, "basis": "reasoned"} for s in ids if s not in fed]
-            + [{"product": f"{name[s]} handed over", "src": s, "tgt": None, "basis": "reasoned"} for s in ids
-               if s in last])
+            + [{"product": PRODUCT[s], "src": s, "tgt": None, "basis": "reasoned"} for s in ids if s in last])
     process = {"jobs": [{"id": j, "name": n} for j, n in JOBS.items()],
                "steps": [{"id": s, "name": n, "job": j} for s, n, j in STEPS.values()],
                "arcs": arcs,
                "metrics": [{"name": "cost", "kind": "numerical"}, {"name": "duration", "kind": "numerical"}]}
 
-    cost = [{"name": "planned cost", "kind": "numerical"}]
+    plan_of = lambda s: f"planned cost, {s}"            # a step's planned cost, on the node bringing it
 
     def spec(node):
-        """A group node, its steps each on a node of its own beneath it, bound to the step's planned cost."""
+        """A node, its steps and each one's planned cost, informing that step alone; the house its total."""
         id, n, steps, children = node
-        return {"id": id, "name": n, "steps": [], "descriptors": cost if id == "house" else [],
-                "children": [{"id": f"{s}-work", "name": name[s], "steps": [s], "descriptors": cost, "children": []}
-                             for s in steps] + [spec(c) for c in children]}
+        own = [{"name": plan_of(s), "kind": "numerical", "steps": [s]} for s in steps]
+        return {"id": id, "name": n, "steps": list(steps),
+                "descriptors": [{"name": "planned cost", "kind": "numerical"}] if id == "house" else own,
+                "children": [spec(c) for c in children]}
 
     def selected(code, planned, node, values=None):
+        """The node's instance where any of its steps or its children's are in the house's schedule, each of its
+           steps' planned cost bound (0 for one the schedule lacks, counted in short)."""
         id, _, steps, children = node
-        kids = ([instance(code, f"{s}-work", {"planned cost": round(planned[s], 2)}) for s in steps if s in planned]
-                + [k for c in children if (k := selected(code, planned, c))])
-        if not kids and values is None:
+        kids = [k for c in children if (k := selected(code, planned, c))]
+        if values is None and not kids and not any(s in planned for s in steps):
             return None
-        return instance(code, id, values, kids)
+        for s in steps:
+            if s not in planned:
+                short.append((code, s))
+        return instance(code, id, values if values is not None else
+                        {plan_of(s): round(planned.get(s, 0), 2) for s in steps}, kids)
+
+    short = []
 
     selections = {}
     for code, acts in houses.items():
@@ -222,6 +269,7 @@ def derive():
         for a in acts:
             planned[a["step"]] = planned.get(a["step"], 0) + a["planned"]
         selections[code] = selected(code, planned, SPECIFICATION, {"planned cost": round(sum(planned.values()), 2)})
+    print(f"steps a selected node brings that the house's schedule lacks: {short}")
     trace = []
     for code, acts in houses.items():
         for a in acts:

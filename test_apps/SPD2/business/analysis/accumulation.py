@@ -121,17 +121,23 @@ def accumulate(ordered, own, products, ops, order=None):
     supply = {v: [(u, products.get((u, v), ops.extend_identity)) for u, w in ordered.precedence if w == v]
                  + ([(OUTSIDE, products[(OUTSIDE, v)])] if (OUTSIDE, v) in products else [])
               for v in order}
-    for k in range(runs):
-        here = {OUTSIDE: ops.extend_identity}
-        for v in order:
-            merged = ops.merge_identity
-            for u, y in supply[v]:
-                merged = ops.merge(merged, ops.extend(here[u], y))
-            here[v] = ops.extend(merged, own[v][k])
-            X[v].append(here[v])
-        merged = ops.merge_identity
-        for (u, w), y in products.items():
-            if w is OUTSIDE:
-                merged = ops.merge(merged, ops.extend(here[u], y))
-        project_value.append(merged)
+    # step by step across every run at once (2026-11-28; before, run by run): the same operations on each run,
+    # in the same order, so the same values; time's extend and merge (TIME) as + and max written out
+    fast = ops is TIME
+    X[OUTSIDE] = [ops.extend_identity] * runs
+    leaving = [(u, y) for (u, w), y in products.items() if w is OUTSIDE]
+    for v in order + [OUTSIDE]:
+        merged = [ops.merge_identity] * runs
+        for u, y in (supply[v] if v is not OUTSIDE else leaving):
+            if fast:
+                merged = [c if (c := b + y) > a else a for a, b in zip(merged, X[u])]   # max(a, c), exactly
+            else:
+                merged = [ops.merge(a, ops.extend(b, y)) for a, b in zip(merged, X[u])]
+        if v is OUTSIDE:
+            project_value = merged
+        elif fast:
+            X[v] = [a + b for a, b in zip(merged, own[v])]
+        else:
+            X[v] = [ops.extend(a, b) for a, b in zip(merged, own[v])]
+    del X[OUTSIDE]
     return X, project_value

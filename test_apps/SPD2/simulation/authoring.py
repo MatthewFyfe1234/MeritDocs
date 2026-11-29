@@ -22,13 +22,13 @@ from simulation.scoring import error, shown
 from simulation.trust import spearman
 
 # (dataset, metric, step, the descriptor: (node, name), or ("count", node) for the number of its instances)
-CASES = [("dslib-it", "duration", "technical-design", ("count", "designed-component")),
-         ("dslib-it", "duration", "coding", ("count", "coded-component")),
-         ("dslib-it", "duration", "test-execution", ("count", "tested-component")),
+CASES = [("dslib-it", "duration", "technical-design", ("count", "component-design")),
+         ("dslib-it", "duration", "coding", ("count", "component-code")),
+         ("dslib-it", "duration", "test-execution", ("count", "component-tests")),
          ("bpic2012", "work", "leads", ("application", "amount")),
          ("bpic2012", "work", "offers", ("application", "amount")),
-         ("dslib-construction", "cost", "underfloor", ("underfloor-work", "planned cost")),
-         ("dslib-construction", "cost", "roof-insulation", ("roof-insulation-work", "planned cost"))]
+         ("dslib-construction", "cost", "underfloor", ("underfloor-heating", "planned cost, underfloor")),
+         ("dslib-construction", "cost", "roof-insulation", ("roof-insulation", "planned cost, roof-insulation"))]
 
 
 def value(s, i, S, mu, key):

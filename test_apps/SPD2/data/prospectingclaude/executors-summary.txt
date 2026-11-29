@@ -10,6 +10,9 @@ Weighted executors at k = 20: per step and band of past records with 30+ cases
       complete     100-+   pooled 23% own 26% mix 25%
       validate     20-100  pooled 47% own 32% mix 35%
       validate     100-+   pooled 44% own 45% mix 45%
+  not read, etp: agent's past records 5-20: pooled - | own - | both - | w5 - | w20 - | w50 -
+  not read, etp: agent's past records 20-100: pooled - | own - | both - | w5 - | w20 - | w50 -
+  not read, etp: agent's past records 100-+: pooled - | own - | both - | w5 - | w20 - | w50 -
   not read, hot: agent's past records 20-100: pooled - | own - | both - | w5 - | w20 - | w50 -
   not read, hot: agent's past records 100-+: pooled - | own - | both - | w5 - | w20 - | w50 -
   not read, hot: agent's past records 5-20: pooled - | own - | both - | w5 - | w20 - | w50 -
@@ -22,22 +25,20 @@ Weighted executors at k = 20: per step and band of past records with 30+ cases
   not read, mimic-iv: agent's past records 100-+: pooled - | own - | both - | w5 - | w20 - | w50 -
   not read, mimic-iv: agent's past records 20-100: pooled - | own - | both - | w5 - | w20 - | w50 -
   not read, mimic-iv: agent's past records 100-+: pooled - | own - | both - | w5 - | w20 - | w50 -
-  not read, mimic-iv: agent's past records 100-+: pooled - | own - | both - | w5 - | w20 - | w50 -
-  mimic-iv       14 cells: mix as good as the better 12, beats both 5
-      ed           0-5     pooled 34% own 39% mix 34%
-      ed           5-20    pooled 33% own 39% mix 33%
-      ed           20-100  pooled 34% own 37% mix 36%
-      pre-op       5-20    pooled 62% own 57% mix 55%
-      pre-op       20-100  pooled 58% own 63% mix 58%
-      pre-op       100-+   pooled 51% own 58% mix 59%
-      ward-before  0-5     pooled 95% own 93% mix 87%
-      ward         0-5     pooled 44% own 60% mix 44%
-      ward         5-20    pooled 43% own 54% mix 45%
-      ward         20-100  pooled 33% own 31% mix 31%
-      ward         100-+   pooled 27% own 27% mix 26%
-      icu          0-5     pooled 56% own 67% mix 54%
-      icu          5-20    pooled 51% own 63% mix 55%
-      icu          20-100  pooled 52% own 55% mix 51%
+  mimic-iv       13 cells: mix as good as the better 11, beats both 4
+      ed           0-5     pooled 37% own 46% mix 35%
+      ed           5-20    pooled 33% own 36% mix 33%
+      ed           20-100  pooled 34% own 32% mix 32%
+      pre-op       20-100  pooled 65% own 63% mix 60%
+      pre-op       100-+   pooled 52% own 62% mix 61%
+      ward-before  0-5     pooled 85% own 95% mix 84%
+      ward         0-5     pooled 47% own 61% mix 48%
+      ward         5-20    pooled 45% own 54% mix 45%
+      ward         20-100  pooled 41% own 39% mix 40%
+      ward         100-+   pooled 24% own 23% mix 23%
+      icu          0-5     pooled 49% own 71% mix 49%
+      icu          5-20    pooled 46% own 53% mix 49%
+      icu          20-100  pooled 51% own 51% mix 50%
   not read, moodle: agent's past records 0-5: pooled - | own - | both - | w5 - | w20 - | w50 -
   moodle         14 cells: mix as good as the better 12, beats both 2
       develop      0-5     pooled 100% own 100% mix 99%
@@ -79,4 +80,4 @@ Weighted executors at k = 20: per step and band of past records with 30+ cases
       final        0-5     pooled 133% own 194% mix 139%
       final        5-20    pooled 85% own 77% mix 74%
       final        20-100  pooled 69% own 58% mix 62%
-  all: 51 cells, mix as good as the better of the two in 40, beats both in 15
+  all: 50 cells, mix as good as the better of the two in 39, beats both in 14

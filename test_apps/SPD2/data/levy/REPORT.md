@@ -4,6 +4,22 @@ Source: Production Analysis with Process Mining Technology (Levy 2014, 4TU.Resea
 production reports exported from its ERP, January to March 2012: 225 work orders and 4,543 reports, all kept, 155
 orders whole within the export.
 
+## Record quality
+
+From trust-*.txt in data/prospectingclaude/.
+
+- Production reports entered in the ERP at the machine, start and completion to the minute.
+- Hours unbunched.
+- Of the 209 orders with two or more steps, 103 had a step begun before one the derived process puts ahead of it
+  (191 of 2,317 pairs, 8%), most of them the finisher's laser marking against the grinding (17 orders each against
+  flat and round grinding, many more the same day) and laser marking before final inspection (118 against 9;
+  order-levy.txt).
+- The reports typed in at the machine, the order a finding, not used to reorder the steps.
+- 49% of a worker's reports overlap another of their own, nearly all on another order (a machine or station holding
+  two orders, or a worker minding two machines, each order's time real).
+- Reports nested or repeated on the same order and step count 1.5% of the hours twice, and merging them leaves the
+  forecasts as they were (36%; levy-merged.txt).
+
 ## Preparation
 
 What any use of the data would need, before the model.
@@ -32,18 +48,6 @@ The importer (importers/import_levy.py) reads Production_Data.csv in data/levy/s
 - Columns: part from "Part Desc.", quantity from "Work Order Qty", worker from "Worker ID".
 - Checks: no report completed before it started, and every activity name maps to an operation, so none is dropped.
 
-### Record quality
-
-From trust-*.txt in data/prospectingclaude/: production reports entered in the ERP at the machine, start and
-completion to the minute, hours unbunched. Of the 209 orders with two or more steps, 103 had a step begun before one
-the derived process puts ahead of it (191 of 2,317 pairs, 8%), most of them the finisher's laser marking against the
-grinding (17 orders each against flat and round grinding, many more the same day) and laser marking before final
-inspection (118 against 9; order-levy.txt); the reports typed in at the machine, the order a finding, not used to
-reorder the steps. 49% of a worker's reports overlap another of their own, nearly all on another order (a machine or
-station holding two orders, or a worker minding two machines, each order's time real); reports nested or repeated on
-the same order and step count 1.5% of the hours twice, and merging them leaves the forecasts as they were (36%;
-levy-merged.txt).
-
 ## Configuration
 
 The data expressed in the model's objects, by judgment where the source is silent.
@@ -69,11 +73,11 @@ packed parts alone leave. Each product is named after the operation that makes i
 
 ### Specification and selections
 
-- master_specification.json: what a work order specifies. The work order, with its quantity, necessitating final
-  inspection and packing; the part, its type a categorical descriptor (13 types, a type made in fewer than 3 orders
-  grouped as "other part", 44 orders), necessitating nothing itself; the part's features, each necessitating the
-  operation that makes it: machined (machining and its check), marked, flat ground, heat treated, lapped, round
-  ground; and a version change, necessitating the fixes.
+- master_specification.json: what a work order specifies. The ordered parts, with their quantity, necessitating
+  final inspection and packing; the part, its type a categorical descriptor (13 types, a type made in fewer than 3
+  orders grouped as "other part", 44 orders), necessitating nothing itself; the part's features, each necessitating
+  the operation that makes it: its machined form (machining and its check), laser marking, flat-ground faces,
+  hardening, lapped faces, round-ground diameters; and a revision of the part's version, necessitating the fixes.
 - selections.json: one per order, its quantity, its part and type, and each feature any of whose operations its
   records hold. The source records the operations, not the features, so the features are read back from the
   operations and the mapping is partly circular. An order whose records lack an operation its selection brings,
@@ -126,8 +130,8 @@ tables are in RESULTS.md.
 
 | Item | Status | Note |
 |---|---|---|
-| Calibration | ✓ | 0.22 over at r 0.8 on the 155 scored orders; the baseline 0.31. |
-| Steps against the whole project | ✓ | 36% against 41%. |
+| Calibration | ✓ | 0.21 over at r 0.8 on the 125 orders both forecast (the model 150); the baseline 0.31. |
+| Steps against the whole project | ✓ | 33% against 41%, on the 125 orders both forecast. |
 | Transfer to sparse project types | ☐ | Rare parts from the others. |
 | Executor-specific forecasts | ☐ | Workers, and machines as tools. |
 | Context after binding | ☐ | |

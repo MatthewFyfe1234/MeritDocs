@@ -1,6 +1,7 @@
 """DSLIB IT: exploratory tests, run through simulation.prospecting (py -m simulation.prospecting dslib-...)."""
 
 import json
+import math
 import statistics as st
 from collections import defaultdict
 from datetime import datetime
@@ -23,6 +24,7 @@ def periods():
                   records) times the share of its planned cost not yet earned (the period's EV over the step's
                   activities' baseline cost)
           EVM     the workbook's own EAC at PF = 1, CPI, SCI(t), 0.8 CPI + 0.2 SPI(t)
+          own     the model scaled by the project's own record so far (see own_record)
        The projects whose actuals copy the plan (the final cost equal to the baseline's) scored apart. Duration is not
        compared: the trace holds working hours a step, the EAC(t) a calendar finish, with no calendar between them."""
     import re
@@ -30,7 +32,11 @@ def periods():
     from business.analysis.forecasting import percentile
     from importers.import_dslib import PROJECTS, SOURCE, classify, slug
     from importers.xlsx import workbook
+    import preparation
     M = business.load_model("dslib-it")
+    began = {}                                       # each project's first step's start, for fitting on earlier ones
+    for (p, _), (s, _) in preparation.step_times(M).items():
+        began[p] = min(began.get(p, s), s)
     names = {"PF=1": "EAC (PF=1)", "CPI": "EAC (PF=CPI)", "SCI(t)": "EAC (PF=SCI(t))",
              "0.8 CPI + 0.2 SPI(t)": "EAC (PF=0.8*CPI+0.2*SPI(t))"}
     by_period = {}
@@ -62,11 +68,16 @@ def periods():
                 planned[s] = planned.get(s, 0) + float(r[10] or 0)
                 earned[s] = earned.get(s, 0) + float(r[22] or 0)
             n = min(len(f) for f in forecast.values())
-            left = [ac + sum(forecast[s][j] * max(0.0, 1 - earned.get(s, 0) / planned[s])
-                             for s in forecast if planned.get(s)) for j in range(n)]
+            rest = [sum(forecast[s][j] * max(0.0, 1 - earned.get(s, 0) / planned[s])
+                        for s in forecast if planned.get(s)) for j in range(n)]
+            left = [ac + x for x in rest]
+            # the own record: the actual cost so far against the model's forecast of the work earned so far
+            at_earned = sum(percentile(forecast[s], 0.5) * min(1.0, earned.get(s, 0) / planned[s])
+                            for s in forecast if planned.get(s))
+            record = max(-3.0, min(3.0, math.log(ac / at_earned))) if ac > 0 and at_earned > 0 else 0.0
             evm = {name: float(row[head.index(col)]) for name, col in names.items()}
             by_period.setdefault(k + 1, []).append((final, percentile(left, 0.5), evm, percentile(left, 0.8), copies,
-                                                    code))
+                                                    code, ac, rest, record, began.get(code)))
     print("DSLIB IT, final cost forecast at each tracking period: typical error as a share of the final cost; model "
           "closer than EAC (PF=CPI) / that closer; over at r 0.8")
     for label, keep in (("all projects", lambda x: True), ("actuals not copying the plan", lambda x: not x[4])):
@@ -81,6 +92,88 @@ def periods():
             over = sum(x[0] > x[3] for x in xs) / len(xs)
             print(f"  period {k} ({len(xs)} projects): " + " | ".join(cells) + f"; {wins} / {len(xs) - wins}; "
                   f"over {over:.2f}")
+            own_record(k, xs, percentile)
+
+
+FIT_LEAST = 3                                    # earlier projects at the period before b is fitted (13 in all)
+
+
+def own_record(k, xs, percentile):
+    """The model scaled by the project's own record (simulation.own_record): L the log of the actual cost so far over
+       the model's forecast of the work earned, the rest times exp(L) (full), exp(b L) with b fitted on the projects
+       begun before this one at the period, FIT_LEAST or more, else 0 (fitted), exp(L k / (k + 2)) (evidence); and a
+       placebo, fitted on another project's L at random."""
+    import random
+    y = [math.log(max(x[0] - x[6], 1e-9) / percentile(x[7], 0.5)) if percentile(x[7], 0.5) > 0 else 0.0 for x in xs]
+    own = [x[8] for x in xs]
+    placebo = own[:]
+    random.Random(0).shuffle(placebo)
+
+    def fit(L):
+        def b(j):
+            before = [i for i, x in enumerate(xs) if x[9] is not None and xs[j][9] is not None and x[9] < xs[j][9]]
+            sxx = sum(L[i] ** 2 for i in before)
+            if len(before) < FIT_LEAST or sxx <= 1e-12:
+                return 0.0
+            return max(0.0, min(1.5, sum(L[i] * y[i] for i in before) / sxx))
+        return b
+    b = fit(own)
+    cells = []
+    for name, f, L in (("full", lambda j: 1.0, own), ("fitted", b, own), ("evidence", lambda j: k / (k + 2), own),
+                       ("placebo fitted", fit(placebo), placebo)):
+        fc = [(x[0], x[6] + percentile(x[7], 0.5) * math.exp(f(j) * L[j]),
+               x[6] + percentile(x[7], 0.8) * math.exp(f(j) * L[j])) for j, x in enumerate(xs)]
+        err = st.median(abs(a - m) / a for a, m, _ in fc)
+        wins = sum(abs(a - m) < abs(a - x[2]["CPI"]) for (a, m, _), x in zip(fc, xs))
+        cells.append(f"{name} {err:.1%}, over {sum(a > m8 for a, _, m8 in fc) / len(fc):.2f}, closer than CPI {wins}")
+    print(f"    own record: " + " | ".join(cells) + f"; b {st.mean(b(j) for j in range(len(xs))):.2f}, fitted for "
+          f"{sum(b(j) > 0 for j in range(len(xs)))}")
+
+
+def level_of_effort():
+    """Project management as level of effort (added 2026-11-28): since the rebuild it runs alongside the work, not
+       ahead of it; if so its hours follow the work it accompanies. Per project, its hours against the other steps'
+       hours summed, the project's span in days (first record to last) and the project's planned duration (the
+       root's; project management has no plan of its own): rank correlations; and
+       each project's project management forecast, leave-one-out, from the other projects as their median, as their
+       median ratio to the other work times this project's, and to the span likewise. The other work and the span
+       are known only at the end, so those two are bounds on what following them could give, not forecasts."""
+    import business
+    import preparation
+    from simulation.scoring import spearman
+    M = business.load_model("dslib-it")
+    hours, other = defaultdict(float), defaultdict(float)
+    for r in M["trace"]:
+        if r.metric == "duration":
+            (hours if r.step == "project-management" else other)[r.project] += r.value
+    times = preparation.step_times(M)
+    span = {}
+    for (p, _), (s, e) in times.items():
+        a, b = span.get(p, (s, e))
+        span[p] = (min(a, s), max(b, e))
+    days = {p: max(1.0, (e - s).days) for p, (s, e) in span.items()}
+    planned = {}
+    for i, S in M["selections"].items():
+        for x in S.instances.values():
+            for k, v in x.values.items():
+                if "planned duration" in k and x.node == M["T"].root:
+                    planned[i] = float(v)
+    ps = sorted(p for p in hours if other.get(p) and p in days)
+    print(f"DSLIB IT project management as level of effort: {len(ps)} projects; its share of the hours median "
+          f"{st.median(hours[p] / (hours[p] + other[p]) for p in ps):.0%}")
+    pairs = {"the other work's hours": other, "the span in days": days, "the project's planned duration": planned}
+    for name, x in pairs.items():
+        qs = [p for p in ps if p in x]
+        if len(qs) >= 5:
+            print(f"  rank correlation with {name}: {spearman([hours[p] for p in qs], [x[p] for p in qs]):+.2f} "
+                  f"({len(qs)} projects)")
+    err = lambda a, f: abs(a - f) / f if f > 0 else float("inf")
+    arms = {"median of the others": lambda p, rest: st.median(hours[q] for q in rest),
+            "ratio to the other work (bound)": lambda p, rest: st.median(hours[q] / other[q] for q in rest) * other[p],
+            "ratio to the span (bound)": lambda p, rest: st.median(hours[q] / days[q] for q in rest) * days[p]}
+    for name, f in arms.items():
+        e = [err(hours[p], f(p, [q for q in ps if q != p])) for p in ps]
+        print(f"  {name}: typical error {st.median(e):.0%}")
 
 
 def gates():

@@ -85,6 +85,12 @@
     {
       "product": "Patient admitted to ICU",
       "src": null,
+      "tgt": "ventilate",
+      "basis": "data"
+    },
+    {
+      "product": "Patient admitted to ICU",
+      "src": null,
       "tgt": "icu",
       "basis": "data"
     },
@@ -109,6 +115,12 @@
     {
       "product": "Patient for ICU",
       "src": "ed",
+      "tgt": "ventilate",
+      "basis": "data"
+    },
+    {
+      "product": "Patient for ICU",
+      "src": "ed",
       "tgt": "icu",
       "basis": "data"
     },
@@ -116,6 +128,12 @@
       "product": "Patient for a ward",
       "src": "ed",
       "tgt": "ward",
+      "basis": "data"
+    },
+    {
+      "product": "Deteriorating patient",
+      "src": "ward-before",
+      "tgt": "ventilate",
       "basis": "data"
     },
     {
@@ -146,6 +164,18 @@
       "product": "Extubated patient",
       "src": "ventilate",
       "tgt": "icu",
+      "basis": "data"
+    },
+    {
+      "product": "Patient stepped down",
+      "src": "ventilate",
+      "tgt": "ward",
+      "basis": "data"
+    },
+    {
+      "product": "Patient leaving the ICU",
+      "src": "ventilate",
+      "tgt": null,
       "basis": "data"
     },
     {

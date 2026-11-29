@@ -1,15 +1,20 @@
 Type: alikeness (lower is more alike) | gain at k 10 (own steps' error less pooled; above 0, transfer helps)
-  msha Metal: 0.77 | +0.02
-  msha Nonmetal: 0.13 | +0.04
-  msha Coal: 1.39 | +0.10
-  sf-buildings additions alterations or repairs: 1.49 | -2.15
+  msha Metal: 0.77 | +0.09
+  msha Nonmetal: 0.13 | +0.14
+  not read, sf-buildings: k 10: only 0 of the type's own projects left to train on, reported as k 10
+  not read, sf-buildings: k 10: only 0 of the type's own projects left to train on, reported as k 10
+  not read, sf-buildings: k 10: only 0 of the type's own projects left to train on, reported as k 10
+  sf-buildings additions alterations or repairs: 1.49 | -2.23
+  not read, hot: k 10: only 8 of the type's own projects left to train on, reported as k 10
+  not read, hot: k   10, scored on the 200 every arm forecast: steps pooled inf (0.20, forecast 200) | step
+  not read, hot: k 10: only 0 of the type's own projects left to train on, reported as k 10
   hot 9838: 0.90 | -0.13
-  hot 10881: 1.39 | -0.15
+  hot 10881: 1.39 | -0.12
   hot 7588: 0.82 | -0.12
-  levy Ballnut: 0.28 | -0.09
-  levy Cable Head: 0.23 | -0.05
-  levy Spur Gear: 0.27 | +0.12
-  pharma 1: 0.73 | -0.39
-  pharma 21: 0.64 | -0.27
-  pharma 15: 0.36 | -0.75
-Rank correlation, alikeness against gain, 13 types: -0.37
+  levy Ballnut: 0.28 | -0.14
+  levy Cable Head: 0.23 | -0.24
+  levy Spur Gear: 0.27 | -0.10
+  pharma 1: 0.73 | +0.00
+  pharma 21: 0.64 | +0.00
+  pharma 15: 0.36 | -0.36
+Rank correlation, alikeness against gain, 12 types: -0.25

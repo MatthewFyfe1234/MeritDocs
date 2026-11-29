@@ -1,0 +1,53 @@
+wahis days: the amount still to come after k steps done, typical error (median |actual -
+forecast| / forecast at r 0.5) and share over the forecast at r 0.8 (nominal 0.20); n checkpoints.
+  left out: 0 projects whose steps overlapped (9640 kept); the whole-project forecast exhausted (no sample beyond the amount spent, scored as nothing still to come, a miss) at 213 checkpoints
+  after 1 done (n 227): model 126% (0.67) | adjusted 126% (0.67) | dependent - | baseline 112% (0.66) | remaining -
+      paired: the model's median closer in 100, the baseline's in 114, tied 13; sign test p 0.374
+  after 2 done (n 227): model 131% (0.67) | adjusted 131% (0.67) | dependent - | baseline 118% (0.63) | remaining -
+      paired: the model's median closer in 101, the baseline's in 110, tied 16; sign test p 0.582
+  after 3 done (n 226): model 150% (0.64) | adjusted 150% (0.64) | dependent - | baseline 106% (0.62) | remaining -
+      paired: the model's median closer in 111, the baseline's in 99, tied 16; sign test p 0.448
+  after 4 done (n 203): model inf% (0.49) | adjusted inf% (0.49) | dependent - | baseline 100% (0.30) | remaining -
+      paired: the model's median closer in 127, the baseline's in 56, tied 20; sign test p 1.62e-07
+  after 5 done (n 202): model inf% (0.48) | adjusted inf% (0.48) | dependent - | baseline 100% (0.19) | remaining -
+      paired: the model's median closer in 143, the baseline's in 26, tied 33; sign test p 8.94e-21
+  after 6 done (n 197): model inf% (0.50) | adjusted inf% (0.50) | dependent - | baseline 100% (0.10) | remaining -
+      paired: the model's median closer in 157, the baseline's in 0, tied 40; sign test p 1.09e-47
+  after 7 done (n 115): model inf% (0.50) | adjusted inf% (0.50) | dependent - | baseline 100% (0.16) | remaining -
+      paired: the model's median closer in 78, the baseline's in 0, tied 37; sign test p 6.62e-24
+  after 8 done (n 99): model inf% (0.50) | adjusted inf% (0.50) | dependent - | baseline 100% (0.14) | remaining -
+      paired: the model's median closer in 72, the baseline's in 0, tied 27; sign test p 4.24e-22
+  after 9 done (n 54): model inf% (0.50) | adjusted inf% (0.50) | dependent - | baseline 100% (0.15) | remaining -
+      paired: the model's median closer in 38, the baseline's in 0, tied 16; sign test p 7.28e-12
+  after 10 done (n 17): model inf% (0.50) | adjusted inf% (0.50) | dependent - | baseline inf% (0.26) | remaining -
+      paired: the model's median closer in 8, the baseline's in 0, tied 9; sign test p 0.00781
+  after 11 done (n 1): model inf% (0.50) | adjusted inf% (0.50) | dependent - | baseline 100% (0.00) | remaining -
+      paired: the model's median closer in 1, the baseline's in 0, tied 0; sign test p 1
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model after 1: exceeded at r 0.8 in 0.67
+      check adjusted after 1: exceeded at r 0.8 in 0.67
+      check baseline after 1: exceeded at r 0.8 in 0.66
+      check model after 2: exceeded at r 0.8 in 0.67
+      check adjusted after 2: exceeded at r 0.8 in 0.67
+      check baseline after 2: exceeded at r 0.8 in 0.63
+      check model after 3: exceeded at r 0.8 in 0.64
+      check adjusted after 3: exceeded at r 0.8 in 0.64
+      check baseline after 3: exceeded at r 0.8 in 0.62
+      check model after 4: typical error inf%; typical error inf% against 150% at the checkpoint before
+      check adjusted after 4: typical error inf%; typical error inf% against 150% at the checkpoint before
+      check model after 5: typical error inf%
+      check adjusted after 5: typical error inf%
+      check model after 6: typical error inf%
+      check adjusted after 6: typical error inf%
+      check model after 7: typical error inf%
+      check adjusted after 7: typical error inf%
+      check model after 8: typical error inf%
+      check adjusted after 8: typical error inf%
+      check model after 9: typical error inf%
+      check adjusted after 9: typical error inf%
+      check model after 10: typical error inf%
+      check adjusted after 10: typical error inf%
+      check baseline after 10: typical error inf%; typical error inf% against 100% at the checkpoint before
+      check model after 11: typical error inf%
+      check adjusted after 11: typical error inf%
+      check baseline after 11: rarely exceeded at r 0.8 (0.00)

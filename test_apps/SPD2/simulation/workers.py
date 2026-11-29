@@ -25,7 +25,7 @@ import sys
 from datetime import datetime, timezone
 
 import business
-from simulation import across
+from simulation import across, evaluation
 
 RUNS = [("levy", "hours"), ("lade", "minutes"), ("hot", "work"), ("msha", "hours"), ("sf-buildings", "days"),
         ("bpic2012", "work"), ("moodle", "work"), ("scales", "duration"), ("wahis", "days"), ("mimic-iv", "duration")]
@@ -123,12 +123,11 @@ def handover(dataset, recs, M, say):
 
 def handover_like(dataset, recs, M, say):
     """As handover, comparing an agent's steps after their own against after another's only within like projects,
-       those with the same categorical descriptors, so that an agent kept on the simpler kinds of case does not read
-       as continuity."""
+       those with the same categorical descriptors of those the metric uses, so that an agent kept on the simpler
+       kinds of case does not read as continuity."""
     kinds = {(x.id, d.name): d.kind for x in M["T"].nodes.values() for d in x.descriptors}
-    like = {i: tuple(sorted((x.node, d, str(v)) for x in S.instances.values() for d, v in x.values.items()
-                            if kinds.get((x.node, d)) == "categorical"))
-            for i, S in M["selections"].items()}
+    uses = evaluation.case_mix(M, dict(RUNS)[dataset])
+    like = {i: evaluation.like(S, kinds, uses) for i, S in M["selections"].items()}
     by = {}
     for r in recs:
         by.setdefault(r[0], []).append(r)

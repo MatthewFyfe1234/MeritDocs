@@ -1,0 +1,37 @@
+
+hour-band: {'evening': 16013, 'morning': 23372, 'night': 10298, 'afternoon': 40056}
+
+evaluation-duration-hour-band: mimic-iv duration, 500 projects tested
+  whole project: model 37%, baseline 37%, scored on 499 (forecast: model 499, baseline 499, both 499)
+  over at r 0.5 (nominal 0.50): model 0.49, baseline 0.48
+  over at r 0.8 (nominal 0.20): model 0.18, baseline 0.21
+  over at r 0.9 (nominal 0.10): model 0.10, baseline 0.11
+  step discharge (n 454): model 41%, plain 45%, over at r 0.5 / 0.8 0.46 / 0.15
+  step ed (n 354): model 33%, plain 37%, over at r 0.5 / 0.8 0.47 / 0.21
+  step icu (n 261): model 53%, plain 54%, over at r 0.5 / 0.8 0.52 / 0.22
+  step operate (n 107): model 52%, plain 43%, over at r 0.5 / 0.8 0.58 / 0.29
+  step pre-op (n 107): model 49%, plain 90%, over at r 0.5 / 0.8 0.44 / 0.14
+  step ventilate (n 147): model 49%, plain 70%, over at r 0.5 / 0.8 0.56 / 0.25
+  step ward (n 473): model 43%, plain 46%, over at r 0.5 / 0.8 0.47 / 0.20
+  step ward-before (n 34): model 83%, plain 88%, over at r 0.5 / 0.8 0.41 / 0.18
+
+hour-band-placebo: {'afternoon': 40056, 'night': 10298, 'morning': 23372, 'evening': 16013}
+
+evaluation-duration-hour-band-placebo: mimic-iv duration, 500 projects tested
+  whole project: model 38%, baseline 37%, scored on 499 (forecast: model 499, baseline 499, both 499)
+  over at r 0.5 (nominal 0.50): model 0.48, baseline 0.48
+  over at r 0.8 (nominal 0.20): model 0.18, baseline 0.21
+  over at r 0.9 (nominal 0.10): model 0.10, baseline 0.11
+  step discharge (n 454): model 43%, plain 45%, over at r 0.5 / 0.8 0.48 / 0.17
+  step ed (n 354): model 36%, plain 37%, over at r 0.5 / 0.8 0.48 / 0.22
+  step icu (n 261): model 56%, plain 54%, over at r 0.5 / 0.8 0.53 / 0.22
+  step operate (n 107): model 54%, plain 43%, over at r 0.5 / 0.8 0.63 / 0.31
+  step pre-op (n 107): model 57%, plain 90%, over at r 0.5 / 0.8 0.47 / 0.16
+  step ventilate (n 147): model 55%, plain 70%, over at r 0.5 / 0.8 0.58 / 0.23
+  step ward (n 473): model 44%, plain 46%, over at r 0.5 / 0.8 0.46 / 0.19
+  step ward-before (n 34): model 91%, plain 88%, over at r 0.5 / 0.8 0.50 / 0.18
+
+mimic-iv, whole project: typical error, each run on what it forecast | on the 499 projects every run forecast, with the share over at r 0.8
+  none: 499 of 500 forecast, 37% | 37%, 0.19
+  hour-band: 499 of 500 forecast, 37% | 37%, 0.18
+  hour-band-placebo: 499 of 500 forecast, 38% | 38%, 0.18

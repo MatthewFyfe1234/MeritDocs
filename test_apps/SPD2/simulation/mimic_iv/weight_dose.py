@@ -67,7 +67,7 @@ def main(limit=1000):
     creat = levels().filter(pl.col("name") == "creatinine").select("hadm_id", "time", "value").sort("time")
     lines = []
     say = lambda s="": (print(s, flush=True), lines.append(s))
-    weight = {i: x.values["weight"] for i, sel in S.items() for x in sel.instances.values() if x.node == "patient"}
+    weight = {i: x.values["weight"] for i, sel in S.items() for x in sel.instances.values() if x.node == "patient" and "weight" in x.values}
     for drug in ("vancomycin", "enoxaparin"):
         first = rx.filter(pl.col("name") == drug).group_by("hadm_id").agg(pl.all().sort_by("time").first())
         first = first.with_columns(pl.col("time").str.to_datetime().cast(pl.Datetime("us"))).sort("time")
@@ -79,7 +79,7 @@ def main(limit=1000):
             dose, per = number(dose), number(per)
             p = stays[r["hadm_id"]]
             s = step_at(spans, p, str(r["time"])[:19])
-            if unit != "mg" or dose is None or s is None or (drug == "vancomycin" and route != "IV"):
+            if unit != "mg" or dose is None or s is None or p not in weight or (drug == "vancomycin" and route != "IV"):
                 continue
             rows.append((p, s, str(r["time"]), dose, dose * per if per else None, r["creatinine"]))
         trace = []
@@ -166,10 +166,10 @@ def heparin(limit=1000):
                        & (pl.col("rateuom") == "units/hour"))
              .with_columns(pl.col("hadm_id").cast(pl.Int64), pl.col("rate").cast(pl.Float64))
              .filter(pl.col("rate") > 0).sort("starttime").group_by("hadm_id").first())
+    weight = {i: x.values["weight"] for i, sel in S.items() for x in sel.instances.values() if x.node == "patient" and "weight" in x.values}
     rows = [(stays[h], t, r) for h, t, r in zip(first["hadm_id"], first["starttime"], first["rate"])
-            if h in stays and stays[h] in icu]
+            if h in stays and stays[h] in icu and stays[h] in weight]
     trace = [Record(p, "icu", t, None, None, None, "heparin rate", r) for p, t, r in rows]
-    weight = {i: x.values["weight"] for i, sel in S.items() for x in sel.instances.values() if x.node == "patient"}
     tested = rows if len(rows) <= limit else [rows[k * len(rows) // limit] for k in range(limit)]
     out = {"no descriptor": [], "weight": []}
     memo = {k: {} for k in out}

@@ -24,6 +24,7 @@ from datetime import datetime
 
 import business
 from simulation import across
+from simulation.evaluation import case_mix
 from simulation.descriptors import RUNS
 
 MIN = 20
@@ -67,12 +68,19 @@ def split(M):
     return out
 
 
-def describe(inst, T, cuts):
+def read(M):
+    """The descriptors the forecasts read, over every metric (simulation.evaluation.case_mix); None, all, where a
+       metric names none."""
+    sets = [case_mix(M, m) for m in M["G"].metrics]
+    return None if any(u is None for u in sets) else set().union(*sets)
+
+
+def describe(inst, T, cuts, used=None):
     vals = []
     for i in inst:
         for d in T.nodes[i.node].descriptors:
             v = i.values.get(d.name)
-            if v is None:
+            if v is None or (used is not None and (i.node, d.name) not in used):
                 continue
             if d.kind == "numerical":
                 c = cuts.get((i.node, d.name))
@@ -87,6 +95,7 @@ def describe(inst, T, cuts):
 def run(dataset, say):
     M = business.load_model(dataset)
     T = M["T"]
+    reads = read(M)
     cut = split(M)
     if dataset == "mimic-iv":
         learn = [p for p in cut if zlib.crc32(p.encode()) % 2 == 0]
@@ -114,7 +123,7 @@ def run(dataset, say):
     for p in learn:
         now, later, inst, _ = cut[p]
         candidates |= later
-        for k, table in ((now, by_sel), ((now, describe(inst, T, cuts)), by_desc)):
+        for k, table in ((now, by_sel), ((now, describe(inst, T, cuts, reads)), by_desc)):
             e = table.setdefault(k, [0, {}])
             e[0] += 1
             for y in later:
@@ -131,7 +140,7 @@ def run(dataset, say):
     for p in test:
         now, later, inst, _ = cut[p]
         s = by_sel.get(now)
-        d = by_desc.get((now, describe(inst, T, cuts)))
+        d = by_desc.get((now, describe(inst, T, cuts, reads)))
         used["projects"] += 1
         used["selection"] += bool(s and s[0] >= MIN)
         used["descriptors"] += bool(d and d[0] >= MIN)

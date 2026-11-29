@@ -10,8 +10,12 @@
    The type is a categorical descriptor, given as node.name. Prints each forecast's typical error at r 0.5 and share
    over at r 0.8, by k.
 
-   py -m simulation.transfer <dataset> <node.descriptor> <metric> <type> [<type> ...] [--out=<name>]
-       with --out, written to data/<dataset>/prospectingclaude/<name> as well"""
+   py -m simulation.transfer <dataset> <node.descriptor> <metric> <type> [<type> ...] [--out=<name>] [--half] [--mix]
+       with --out, written to data/<dataset>/prospectingclaude/<name> as well; with --half, at most half of a type's
+       projects tested, so a type of fewer than 2 x TESTED keeps half to train on; with --mix, the steps mixed beside
+       the other forecasts (MIX); with --forward (2026-11-28), the type's latest projects tested and every project
+       trained on, of the type or the others, finished before the first of them, so no later project forecasts an
+       earlier one"""
 
 import random
 import statistics as st
@@ -21,12 +25,14 @@ import business
 import preparation
 from business.analysis.forecasting import percentile
 from simulation.evaluation import baseline, whole
-from simulation.progress import Progress
+from simulation.progress import Progress, records_by_project
 from simulation.scoring import beyond, error
 
 TESTED = 200
 KS = (10, 30, 100, 400)
 MIX, MIX_K = False, 20       # steps mixed: the type's own records and every type's, own's share h / (h + MIX_K)
+HALF = False                 # at most half a type's projects tested, the rest kept to train on (--half)
+FORWARD = False              # the type's latest projects tested, trained only on what finished before (--forward)
 
 
 def mixed_rows(M, S, metric, test, trained, uses, kind, target, done, bar):
@@ -64,21 +70,36 @@ def transfer(dataset_id, descriptor, metric, target):
     S = M["selections"]
     key = tuple(descriptor.split(".", 1))
     kind = lambda i: next((x.values.get(key[1]) for x in S[i].instances.values() if x.node == key[0]), None)
-    done = {}
+    done, own = {}, records_by_project(M["trace"])     # each project's delivery reads only its own records
     for i in preparation.projects(M, preparation.settings(dataset_id)):
-        d = business.delivered(M, i)
+        d = business.delivered({**M, "trace": own.get(i, [])}, i)
         if metric in d.value:
             done[i] = d.value[metric]
     kinds = {(x.id, d.name): d.kind for x in M["T"].nodes.values() for d in x.descriptors}
-    pooled_uses = {metric: {k for k in kinds if k != key} | set(M["T"].nodes)}
+    given = M["uses"].get(metric)                      # what the forecast reads (dataset.json), all where none given
+    read = (set(kinds) | set(M["T"].nodes)) if given is None else set(given) | {key}
+    pooled_uses = {metric: read - {key}}
     drop = lambda info: ({k: v for k, v in info[0].items() if k != key}, info[1])
-    inputs = {i: whole(S[i]) for i in done}
+    inputs = {i: whole(S[i], read) for i in done}
 
     rng = random.Random(0)
     own = sorted(i for i in done if kind(i) == target)
     rng.shuffle(own)
-    test, spare = own[:TESTED], own[TESTED:]
+    tested = min(TESTED, len(own) // 2) if HALF else TESTED   # half: a small type keeps half its projects to train on
+    test, spare = own[:tested], own[tested:]
     others = [i for i in done if kind(i) != target]
+    if FORWARD:                                          # the type's latest tested, everything trained on finished first
+        filed = preparation.filed(M)
+        ended = {}
+        for (p, _), (_, e) in preparation.step_times(M).items():
+            ended[p] = max(ended.get(p, e), e)
+        by_filing = sorted((i for i in own if i in filed), key=lambda i: filed[i])
+        test = by_filing[-tested:]
+        cutoff = min(filed[i] for i in test)
+        before = lambda i: i in ended and ended[i].date() < cutoff
+        spare = sorted((i for i in own if before(i)), key=lambda i: filed[i], reverse=True)   # the latest first
+        others = [i for i in others if before(i)]
+        print(f"  forward: tested from {cutoff}, trained on what finished before", flush=True)
     print(f"\n{target}: {len(own)} projects, testing {len(test)}, other types {len(others)}", flush=True)
     out = {}
     # each k: the two step arms, the steps mixed if MIX, and the baselines, each over the projects tested
@@ -89,8 +110,9 @@ def transfer(dataset_id, descriptor, metric, target):
             print(f"  k {k}: only {len(train)} of the type's own projects left to train on, reported as k {k}",
                   flush=True)
         rows = {"steps pooled": [], "steps by type": [], "whole by type": [], "whole pooled": []}
-        for name, trained, uses in (("steps pooled", train | set(others), pooled_uses), ("steps by type", train, None)):
-            Mk = {**M, "trace": [r for r in M["trace"] if r.project in trained], "uses": uses or {}}
+        for name, trained, uses in (("steps pooled", train | set(others), pooled_uses),
+                                    ("steps by type", train, {metric: read})):
+            Mk = {**M, "trace": [r for r in M["trace"] if r.project in trained], "uses": uses}
             memo = {}
             for i in test:
                 s = business.offer(Mk, S, i, 0.5, memo=memo).samples.get(metric)
@@ -124,7 +146,8 @@ if __name__ == "__main__":
     import contextlib
     from simulation import results
     from simulation.prospecting import Tee
-    args = [a for a in sys.argv[1:] if not a.startswith("--out=")]
+    args = [a for a in sys.argv[1:] if not a.startswith("--out=") and a not in ("--half", "--mix", "--forward")]
+    HALF, MIX, FORWARD = "--half" in sys.argv[1:], "--mix" in sys.argv[1:], "--forward" in sys.argv[1:]
     out = next((a[6:] for a in sys.argv[1:] if a.startswith("--out=")), None)
     dataset, descriptor, metric = args[:3]
     # with --out=<name>, printed to data/<dataset>/prospectingclaude/<name> as well

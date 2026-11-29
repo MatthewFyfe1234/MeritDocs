@@ -1,23 +1,23 @@
 consults in the first 48 hours on the ward
-15067 stays with a destination: Home health care 6190, Skilled nursing facility 3867, Home 3380, Chronic/long term acute care 526, Rehab 450, Hospice 337, Died 86, Acute hospital 66, Against advice 62, Other facility 44, Psych facility 29, Assisted living 28, Healthcare facility 2
+16945 stays with a destination: Home health care 6904, Skilled nursing facility 4363, Home 3811, Chronic/long term acute care 572, Rehab 530, Hospice 373, Died 107, Acute hospital 86, Against advice 69, Other facility 51, Psych facility 38, Assisted living 38, Healthcare facility 3
 by the skillsets consulted on the ward, the share going home:
-  rehabilitation (n 6290): 0.07, skilled nursing 0.32
-  none (n 4435): 0.43, skilled nursing 0.16
-  specialist (n 1064): 0.41, skilled nursing 0.12
-  rehabilitation+social (n 650): 0.14, skilled nursing 0.36
-  rehabilitation+specialist (n 509): 0.10, skilled nursing 0.39
-  social (n 484): 0.43, skilled nursing 0.13
-  nursing+rehabilitation (n 404): 0.05, skilled nursing 0.37
-  nursing (n 317): 0.25, skilled nursing 0.30
+  rehabilitation (n 7071): 0.07, skilled nursing 0.32
+  none (n 4899): 0.43, skilled nursing 0.17
+  specialist (n 1245): 0.42, skilled nursing 0.11
+  rehabilitation+social (n 721): 0.13, skilled nursing 0.36
+  rehabilitation+specialist (n 602): 0.10, skilled nursing 0.38
+  social (n 549): 0.44, skilled nursing 0.12
+  nursing+rehabilitation (n 442): 0.05, skilled nursing 0.38
+  nursing (n 353): 0.24, skilled nursing 0.30
 
 500 stays forecast. Brier score: base rate | descriptors | descriptors and the skillsets consulted
-  Home health care (44% took it): 0.248 | 0.226 (skill +0.09) | 0.226 (skill +0.09)
-    calibration, with the skillsets: 0.2-0.3: forecast 0.28, took 0.35 (n 91) | 0.3-0.5: forecast 0.35, took 0.37 (n 282) | 0.5-1.0: forecast 0.68, took 0.71 (n 119)
-  Skilled nursing facility (20% took it): 0.164 | 0.164 (skill +0.00) | 0.155 (skill +0.05)
-    calibration, with the skillsets: 0.0-0.1: forecast 0.09, took 0.08 (n 62) | 0.1-0.2: forecast 0.18, took 0.12 (n 136) | 0.2-0.3: forecast 0.24, took 0.19 (n 138) | 0.3-0.5: forecast 0.39, took 0.32 (n 156)
-  Home (23% took it): 0.179 | 0.168 (skill +0.06) | 0.154 (skill +0.14)
-    calibration, with the skillsets: 0.0-0.1: forecast 0.04, took 0.07 (n 164) | 0.1-0.2: forecast 0.13, took 0.12 (n 114) | 0.2-0.3: forecast 0.23, took 0.31 (n 13) | 0.3-0.5: forecast 0.37, took 0.39 (n 152) | 0.5-1.0: forecast 0.57, took 0.49 (n 57)
-  Chronic/long term acute care (4% took it): 0.037 | 0.036 (skill +0.01) | 0.036 (skill +0.00)
-  Rehab (3% took it): 0.031 | 0.031 (skill +0.01) | 0.031 (skill +0.00)
-  Hospice (3% took it): 0.031 | 0.031 (skill +0.01) | 0.028 (skill +0.09)
-  the likeliest destination taken: always Home health care 44% | descriptors 44% | with the skillsets 48%
+  Home health care (43% took it): 0.246 | 0.221 (skill +0.10) | 0.216 (skill +0.12)
+    calibration, with the skillsets: 0.2-0.3: forecast 0.27, took 0.25 (n 95) | 0.3-0.5: forecast 0.35, took 0.39 (n 279) | 0.5-1.0: forecast 0.68, took 0.70 (n 120)
+  Skilled nursing facility (25% took it): 0.187 | 0.186 (skill +0.00) | 0.180 (skill +0.04)
+    calibration, with the skillsets: 0.0-0.1: forecast 0.07, took 0.00 (n 18) | 0.1-0.2: forecast 0.15, took 0.18 (n 176) | 0.2-0.3: forecast 0.23, took 0.22 (n 131) | 0.3-0.5: forecast 0.40, took 0.37 (n 175)
+  Home (22% took it): 0.171 | 0.155 (skill +0.09) | 0.137 (skill +0.20)
+    calibration, with the skillsets: 0.0-0.1: forecast 0.04, took 0.03 (n 158) | 0.1-0.2: forecast 0.12, took 0.11 (n 132) | 0.2-0.3: forecast 0.23, took 0.38 (n 13) | 0.3-0.5: forecast 0.38, took 0.40 (n 125) | 0.5-1.0: forecast 0.56, took 0.50 (n 72)
+  Chronic/long term acute care (3% took it): 0.025 | 0.025 (skill +0.01) | 0.025 (skill +0.00)
+  Rehab (3% took it): 0.029 | 0.029 (skill -0.00) | 0.029 (skill +0.01)
+  Hospice (3% took it): 0.025 | 0.025 (skill +0.00) | 0.022 (skill +0.13)
+  the likeliest destination taken: always Home health care 43% | descriptors 43% | with the skillsets 51%

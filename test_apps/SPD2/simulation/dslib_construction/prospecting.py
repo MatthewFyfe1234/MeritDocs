@@ -67,15 +67,11 @@ def evm():
           model      from the activities still to do (business.offer's step samples, summed)
           plan       the planned cost still to do, BAC - EV
           EVM        the planned cost still to do over the cost performance so far, (BAC - EV) / CPI, CPI = EV / AC
-       with the planned cost of each activity as the import binds it (its node's "planned cost"), EV the planned cost
+       with the planned cost of each activity as the import binds it (simulation.plans), EV the planned cost
        of the activities done and AC their actual cost. Typical error, and the houses where each is the closer."""
     M = business.load_model("dslib-construction")
-    planned = {}
-    for i, sel in M["selections"].items():
-        for x in sel.instances.values():
-            if x.node.endswith("-work") and "planned cost" in x.values:
-                s = x.node[:-len("-work")]
-                planned.setdefault(i, {})[s] = planned.get(i, {}).get(s, 0) + x.values["planned cost"]
+    from simulation.plans import step_plans
+    planned = {i: step_plans(sel, M["T"], M["mu"], "planned cost") for i, sel in M["selections"].items()}
     rows = unfolding.unfolding("dslib-construction", "cost")
     # each house's steps in the order done and their actual costs, to rebuild EV and AC at each checkpoint
     done = {}
@@ -85,7 +81,7 @@ def evm():
             done[r.project][r.step][1] += r.value
             done[r.project][r.step][0] = min(done[r.project][r.step][0], r.time)
     scored = {}
-    for k, actual, f, i in rows:
+    for k, actual, f, i, *_ in rows:
         if i not in planned or not f.get("model"):
             continue
         order = sorted(done[i], key=lambda s: (done[i][s][0], s))

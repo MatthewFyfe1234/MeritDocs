@@ -19,6 +19,12 @@ def context():
     common("sf-buildings", SAVED)
 
 
+def placebos():
+    """The month against four placebos (simulation.placebo, salts 0 to 3), on the permits every run forecast."""
+    from simulation.prospecting import common
+    common("sf-buildings", {**SAVED, **{f"placebo{s}": f"evaluation-days-placebo{s}.json" for s in (1, 2, 3)}})
+
+
 def coarse():
     """The season in place of the month, and both with the fallback."""
     coarser("sf-buildings", "days", STEPS, "month", "season", "evaluation-days", 300, SAVED)

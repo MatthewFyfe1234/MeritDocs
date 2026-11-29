@@ -1,0 +1,11 @@
+scales duration, contexts off, on the 379 projects every arm's model and the baseline forecast: typical error, ratio error, over at r 0.8
+  as is, as is                   model 57%, 77%, 0.40; baseline 53%, 71%, 0.42
+  as is, calibrated              model 51%, 71%, 0.31; baseline 50%, 63%, 0.31
+  bound, as is                   model 47%, 65%, 0.26; baseline 53%, 71%, 0.42
+  bound, calibrated              model 48%, 64%, 0.32; baseline 50%, 63%, 0.31
+  bound + fallback, as is        model 47%, 65%, 0.26; baseline 53%, 71%, 0.42
+  bound + fallback, calibrated   model 48%, 64%, 0.32; baseline 50%, 63%, 0.31
+bound + fallback, calibrated, project by project (ratio error):
+  against the baseline calibrated: closer on 209, further on 168, sign test p 0.039
+  against the baseline as it is: closer on 196, further on 181, sign test p 0.471
+  against the model as it is: closer on 225, further on 153, sign test p 0.000

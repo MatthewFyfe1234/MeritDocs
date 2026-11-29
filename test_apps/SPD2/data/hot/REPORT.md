@@ -4,6 +4,14 @@ Source: HOT Tasking Manager, the Humanitarian OpenStreetMap Team's public API: s
 2018 to 2023, 2,486 tasks, all kept (Laos dam collapse 208, Goma 233, Typhoon Ulysses 1,547, Mogadishu 246, Uganda
 Ebola 197, Hurricane Otis 55).
 
+## Record quality
+
+From trust-*.txt in data/prospectingclaude/.
+
+- Locks logged by the Tasking Manager, none typed in.
+- No step begun before one feeding it.
+- Work exceeds the time elapsed in 5 of 4,972 steps.
+
 ## Preparation
 
 ### The cut
@@ -19,15 +27,13 @@ Fixed before any forecast was run on the dataset:
   bulk import, its mapping locks near zero minutes; it was replaced by the rule above before any forecast.
 - Chosen as the one candidate found where workers choose their tasks themselves, random task selection being off in
   every project. Not chosen by how well it forecasts.
-- Record quality (trust-*.txt in data/prospectingclaude/): locks logged by the Tasking Manager, none typed in; no
-  step begun before one feeding it; work exceeds the time elapsed in 5 of 4,972 steps.
 
 ### The transformation
 
 The importer (importers/import_hot.py) fetches the projects into data/hot/source/ and writes:
 
-1. master_specification.json: the task, with its HOT project (categorical) and area in square kilometres, computed
-   from its outline (numerical).
+1. master_specification.json: the mapped area a task delivers, with its HOT project (categorical) and area in
+   square kilometres, computed from its outline (numerical); one node, as the source records no parts.
 2. master_process.json: two jobs, two steps, map then validate.
 3. resources.json: 1,063 agents, the volunteers who locked a task in its first pass, numbered; their names are not
    kept.
@@ -88,10 +94,10 @@ tables are in RESULTS.md.
 
 | Item | Status | Note |
 |---|---|---|
-| Calibration | ✓ | Whole task 0.20 over at r 0.8; mapping runs over too often (0.34). |
-| Steps against the whole project | ✓ | 57% against 62%. |
+| Calibration | ✗ | Forward, each week learning only from steps already ended, 0.58 over at r 0.8 on the 50 of 500 tasks the model forecasts (the baseline 0.78): a project's first week has no past of its own. Leave-one-out 0.19. Before the folds' leak was fixed, 0.20. |
+| Steps against the whole project | ✗ | Forward both fail (147% against 1,034%, on 50 tasks); leave-one-out level (68% against 67%). |
 | Transfer to sparse project types | ✗ | Projects map different things: a project's own tasks forecast it better (44-71% against 68-91%). |
-| Executor-specific forecasts | ✓ | Validators: 71% pooled, 57% own (20-100 past records). |
+| Executor-specific forecasts | ☐ | Too few validations come before each week to say; before the leak was fixed, validators 71% pooled, 57% own (20-100 past records). |
 | Context after binding | ☐ | |
 | Executor ranking stability | – | Projects too short and volunteers too transient. |
 | Exposure predicting performance | ☐ | |

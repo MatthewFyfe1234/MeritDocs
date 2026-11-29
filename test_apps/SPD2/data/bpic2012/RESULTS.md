@@ -3,7 +3,7 @@
 Work and turnaround, hours. Forward folds of one month by first scheduled work, November 2011 to March 2012, 500
 applications tested in all, each forecast from the records ended before its month. Typical error:
 the median of |actual - forecast| / forecast at r 0.5. Over: the share over the forecast at r, against 1 - r. Full
-output in evaluation-work.txt, evaluation-turnaround.txt, executors.txt, executors-weighted.txt and
+output in evaluation-work.json, evaluation-turnaround.json, executors-weighted.txt and
 executor-trends.txt in prospectingclaude/.
 
 ## Whole project, against the whole-project baseline
@@ -11,14 +11,18 @@ executor-trends.txt in prospectingclaude/.
 | | Work: model | Work: baseline | Turnaround: model | Turnaround: baseline |
 |---|---|---|---|---|
 | Typical error | 49% | 47% | 67% | 60% |
+| Ratio error (over and under alike) | 67% | 64% | 99% | 87% |
 | Over at r 0.5 (nominal 0.50) | 0.55 | 0.56 | 0.56 | 0.57 |
 | Over at r 0.8 (nominal 0.20) | 0.28 | 0.24 | 0.30 | 0.27 |
 | Over at r 0.9 (nominal 0.10) | 0.14 | 0.12 | 0.19 | 0.17 |
 
+The 500 are spaced evenly through the applications eligible, so the figures carry the sample's variation: on every
+application, no sample (7,801; attribution-loans-every.txt), turnaround 70% against 65%, over at r 0.8 0.31 and
+0.27; on 500 shifted half a step, none of them the same, 68% against 66% (attribution-sample-swing.txt).
+
 Baseline forecast, each step from its own past records alone (no descriptors or context), accumulated along the
 process (descriptors-off-turnaround.json, 500 forecast): turnaround 65%, over at r 0.5 / 0.8 / 0.9 0.57 / 0.30 /
-0.19. Before the rerun the model matched the baseline and was near calibrated (61% against 59%, 0.24 over at r 0.8);
-with the past only the records ended before each month, both run long more often and the model falls behind.
+0.19. With the past only the records ended before each month, both run long, and the model is behind.
 
 ## Steps, against the plain median of the step's past records
 
@@ -34,10 +38,25 @@ Work, scaled by the amount requested.
 
 ## Context
 
-Before the rerun, the hour a work item was scheduled, read from the record's time (evaluation-work-hour.txt): worse, the whole
-application 47% to 57% and every step worse (leads 60% to 78%); each hour leaves too few like items, and the hour
-does not bear on the work. Left out of dataset.json. The saved runs on the same applications (bpic-context.txt): 45%
-without, 47% with the hour.
+The hour a work item was scheduled, read from the record's time, as context for its work, with the fallback
+(bpic-context.txt, rerun 2026-11-29 at the main settings, 500 applications): worse, the whole application 56% against
+49% without; each hour leaves too few
+like items, and the hour does not bear on the work. Left out of dataset.json.
+
+The hour as context with the fallback against four placebos, the hours shuffled among each step's own records
+(bpic-hour.txt, 500 applications): the whole application 59% against 67% without and 64-68% for the placebos (0.29-0.33
+over at r 0.8); leads 82% against 93-94%; the other steps within a point or two of the placebos. The hour's gain is
+beyond chance. Mixed in rather than filtered (mixed-contexts.txt, by h / (h + 20) as for agents): 57%, its placebo
+mixed alike 68%, against 59% filtered and 67% without.
+
+The hour within each staff member's own steps (within-agent.txt; the share of a step's log turnaround the hour
+explains among one staff member's steps, against shuffles within them, 0.3-0.9%): leads 28.6%, completion 5.8%,
+validation 4.0%, offers 0.4% and incomplete files 0.7% (both within chance). Across everyone, leads 32.1%: the hour,
+not who works then.
+
+The ladder of gains, leave-one-out (ladder.txt, 500 applications, turnaround): the whole application 98%, its steps
+60%, with the descriptors 58%, the hour 50%, the staff member mixed in 54%, and only where they have five or more
+records at the step 54%; the whole application with the descriptors 55%; 0.23-0.24 over at r 0.8.
 
 Turnaround with the fallback, on the same 500 applications (bpic-contexts.txt, rerun): load 66%, the staff member's
 day 59%, the last 30 days 59% (0.27 over at r 0.8), against 67% without; time elapsed 64% reads earlier steps' timing
@@ -81,39 +100,23 @@ Not tested: one kind of application.
 
 ## Further tests
 
-What the completer adds downstream (added-downstream.txt): the incomplete-file follow-up in 14% of applications for
-the quarter of completers drawing fewest, 30% for the quarter drawing most (1.0% of the variation, rank correlation
-0.17); offers 60% against 78% (1.4%, 0.37). Small.
+### Running steps as at least this long
 
-Effects across the network (downstream.txt): who completed the application and the offer follow-up's work, done by
-others: persistent (rank correlation 0.53 between halves of the dates), 4.7% of its variation between completers (no
-shuffle of 200 as high), the forecast unchanged (68% to 69%). Who handled the lead and the completion: weak (0.22,
-2.1%).
+Each step running at a month's start entered its past at least as long as it had run, its value drawn from the
+step's ended values that long or longer (simulation/running_bound.py, running-bound.txt; per-domain.txt, arms declared
+in advance), on all 500 applications: the model 67% to 61% (0.30 to 0.26 over at r 0.8), but the ratio error, over
+and under alike, barely moves (99% to 98%) and application by application it is a coin toss (closer in 249 against
+247). The baseline stays ahead (60%, ratio error 87%; closer than the bounded model in 282 against 217, p 0.004). The
+typical error's gain is the forecasts running less high, not running closer.
 
-Forecasting during progress: the turnaround still to come after k steps done, 500 applications
-(unfolding-turnaround-paired.txt), each checkpoint on the applications every arm forecast. Each cell: typical error
-(over at r 0.8).
-
-| Steps done | n | Model | Adjusted by the application's own record | Baseline | Closer: model / baseline |
-|---|---|---|---|---|---|
-| 1 | 296 | 47% (0.33) | 96% (0.41) | 45% (0.31) | 142 / 154 (p 0.52) |
-| 2 | 184 | 49% (0.25) | 86% (0.27) | 56% (0.20) | 114 / 70 (p 0.001) |
-| 3 | 97 | 74% (0.18) | 89% (0.26) | 80% (0.06) | 69 / 28 (p < 0.001) |
-| 4 | 18 | 104% (0.22) | 93% (0.11) | 88% (0.11) | 13 / 5 (p 0.10) |
-
-The model is closer more often from two steps on, though after four its typical error is higher; it runs long at the
-first checkpoint (0.33 over at r 0.8), as the baseline does.
+### Agents on a step
 
 Staff on a step (bpic-teams.txt): a work item is worked by one member of staff at a time, so several on a step are
 handovers. Each adds little work but much elapsed time; completing the application, large amounts: one 0.19 hours of
 work and 1 hour elapsed, two 0.26 and 12, four or more 0.43 and 151, the work per person falling (0.19 to 0.08). An
 association: a file passes on partly because it waits on the customer.
 
-Time elapsed in forecasting during progress (unfolding-turnaround-dependent-paired.txt, 1,500 applications): each
-step still to do forecast as depending on the time spent before it, level for two steps, then a few points better
-(after three 79% against the model's 83%, after four 92% against 95%), both behind the baseline's typical error
-there (77%, 92%). The same run has the model closer than the whole application from two steps on, 324 against 242,
-then 220 against 92, then 50 against 23 (all p < 0.01).
+### The handovers from the source's sessions
 
 The handovers from the source's sessions (bpic-handovers.txt, each a START and its COMPLETE by one member of staff):
 - During a step's progress: the time still to come after the 1st, 2nd or 3rd session, forecast from earlier applications
@@ -125,10 +128,22 @@ The handovers from the source's sessions (bpic-handovers.txt, each a START and i
   by someone else is the item gone back to the queue (a customer not reached, called again days later by whoever is
   on), so the handover marks the waiting more than it causes it.
 
+### Each context with and without the descriptors
+
 Each context with and without the descriptors (coupled-turnaround.txt, 500 applications): none 65%, the hour 53%,
 the staff member 62%; the descriptors 67%, with the hour 59%, with the staff member 65%; all 0.30-0.33 over at r 0.8.
 The hour is untied to the amount (Cramer's V 0.05) and sharpens the forecast either way, most at completion (164% to
 97%) and leads (91% to 74%); the staff member adds a few points.
+
+### The spread around the forecast
+
+The spread around the forecast (simulation/modality.py, modality.txt; each step's work, log errors leave-one-out on
+400 applications, tested for a second mode holding 5% or more of the records): the offers' follow-up has one (a tenth
+logged in seconds, 0.004 hours against 0.17), with nothing and with the descriptors, gone with the staff member, who
+tells its records apart (Cramer's V 0.64, no shuffle as high): some staff log the call at once. A random label also
+removes it, the mode borderline. The other four steps unimodal.
+
+### Work and waiting apart
 
 Work and waiting apart (elapsed.txt): leads 94% waiting, validation 86%, completion 34% (63% between sessions), the
 offers wholly after the work; the work 0-4%. Forecast through the model (500 steps): the wait 100% (0.19 over at r
@@ -136,11 +151,50 @@ offers wholly after the work; the work 0-4%. Forecast through the model (500 ste
 between the halves of the dates (+0.56, 41 staff; work +0.69); as context they sharpen the wait a little (100% to
 96%) and worsen the work (50% to 87%, 0.37 over at r 0.8). Each wait goes to whoever took the item from the queue.
 
-The spread around the forecast (simulation/modality.py, modality.txt; each step's work, log errors leave-one-out on
-400 applications, tested for a second mode holding 5% or more of the records): the offers' follow-up has one (a tenth
-logged in seconds, 0.004 hours against 0.17), with nothing and with the descriptors, gone with the staff member, who
-tells its records apart (Cramer's V 0.64, no shuffle as high): some staff log the call at once. A random label also
-removes it, the mode borderline. The other four steps unimodal.
+### What the upstream agent adds downstream
+
+What the completer adds downstream (added-downstream.txt): the incomplete-file follow-up in 14% of applications for
+the quarter of completers drawing fewest, 30% for the quarter drawing most (1.0% of the variation, rank correlation
+0.17); offers 60% against 78% (1.4%, 0.37). Small.
+
+### Forecasting during progress
+
+Forecasting during progress: the turnaround still to come after k steps done, 500 applications
+(unfolding-turnaround-paired.txt), each checkpoint on the applications every arm forecast. Each cell: typical error
+(over at r 0.8).
+
+| Steps done | n | Model | Adjusted by the application's own record | Baseline | Closer: model / baseline |
+|---|---|---|---|---|---|
+| 1 | 296 | 47% (0.33) | 96% (0.41) | 45% (0.31) | 142 / 154 (p 0.52) |
+| 2 | 186 | 49% (0.25) | 86% (0.27) | 56% (0.20) | 115 / 71 (p 0.002) |
+| 3 | 99 | 74% (0.17) | 88% (0.25) | 81% (0.08) | 70 / 29 (p < 0.001) |
+| 4 | 20 | 104% (0.25) | 95% (0.20) | 92% (0.20) | 15 / 5 (p 0.04) |
+
+The model is closer more often from two steps on, though after four its typical error is higher; it runs long at the
+first checkpoint (0.33 over at r 0.8), as the baseline does.
+
+### Time elapsed in forecasting during progress
+
+Time elapsed in forecasting during progress (unfolding-turnaround-dependent-paired.txt, 1,500 applications): each
+step still to do forecast as depending on the time spent before it, level for two steps, then a few points better
+(after three 80% against the model's 83%, after four 92% against 96%), both behind the baseline's typical error
+there (77%, 92%). The same run has the model closer than the whole application from two steps on, 327 against 244,
+then 223 against 94, then 55 against 23 (all p < 0.001).
+
+### The project's own record
+
+The application's own record so far, gentler than the adjustment above (own-record.txt): how far its done steps ran
+over their forecasts carried into the rest by a share fitted on the applications begun before it (20 or more). The
+share fitted is 0.06 after one step, 0.10 after two, 0.30 after three; the error 51%, 50%, 75% against the model's
+47%, 49%, 74%, a placebo (another application's record) level with it (140 against 136 after one step, 43 against
+31 after three); after four, 20 applications, too few to fit. The record carries nothing.
+
+### Effects across the network
+
+Effects across the network (downstream.txt): who completed the application and the offer follow-up's work, done by
+others: persistent (rank correlation 0.53 between halves of the dates), 4.7% of its variation between completers (no
+shuffle of 200 as high), the forecast unchanged (the second half from the first, 67% to 68%). Who handled the lead and the completion: weak (0.22,
+2.1%).
 
 ## Reading
 

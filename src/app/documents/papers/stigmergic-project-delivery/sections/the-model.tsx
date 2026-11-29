@@ -46,7 +46,7 @@ export function TheModel() {
       <p>
         <strong>Descriptor <Rev minor><M>{"(D)"}</M></Rev>.</strong> An attribute attached to a node of the master specification,{' '}
         <Rev minor>either</Rev> numerical or categorical. <Rev minor>A node&rsquo;s descriptors are written</Rev> <M>{"D = (d_1, \\dots, d_k)"}</M>; on an instance
-        each takes a value. <Rev>Where <M>{"D"}</M> appears in a forecast, it stands for those bound
+        each <Rev minor>may take</Rev> a value. <Rev>Where <M>{"D"}</M> appears in a forecast, it stands for those bound
         values.</Rev> <Rev>A descriptor&rsquo;s value may be derived from others, as a stud count from a width
         and a spacing.</Rev>
       </p>

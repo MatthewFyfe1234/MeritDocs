@@ -3,6 +3,15 @@
 Source: DataSF, the Department of Building Inspection's Building Permits, Building Permits Contacts and Building
 Inspections: permits filed in 2017 and 2018 and inspected through to their final inspection, 27,874 kept.
 
+## Record quality
+
+From trust-*.txt in data/prospectingclaude/.
+
+- Dates of filing, issue and inspection recorded by the department.
+- Days unbunched.
+- No step begun before one feeding it.
+- Permits missing a descriptor in the source are left out: units 1,668, stories 558, estimated cost 66.
+
 ## Preparation
 
 ### The cut
@@ -15,24 +24,28 @@ Fixed before any forecast was run on the dataset:
   passed inspection of that stage.
 - Chosen as construction recorded stage by stage by an authority, across thousands of projects and contractors. Not
   chosen by how well it forecasts.
-- Record quality (trust-*.txt in data/prospectingclaude/): dates of filing, issue and inspection recorded by the
-  department, days unbunched; no step begun before one feeding it.
 
 ### The transformation
 
 The importer (importers/import_sf_buildings.py) reads the files in data/sf-buildings/source/ and writes:
 
-1. master_specification.json: the permit, with its type, owner-builder or not (categorical), estimated cost, stories
-   and units (numerical), and a node for each construction stage it may reach.
+1. master_specification.json: the permitted works, with the permit's type, owner-builder or not (categorical),
+   estimated cost, stories and units (numerical), and a node for each part of the building it may reach: the site
+   set-up (the start-work inspection), the foundation, the frame, the walls and ceilings (close-in). Added 2026-11-27, the rest of what
+   the permit states at filing, categorical, "None" where blank: the proposed construction type, occupancy and use,
+   whether a structural notification was required, and whether it is an accessory dwelling unit (cached in
+   data/sf-buildings/source/permit-fields.json).
 2. master_process.json: six steps: review, then start work, foundation, frame, close in, final; 17 arcs, the moves
-   the permits make between stages.
+   the permits make between stages. Each job's steps are chained in turn (2026-11-22), so a job is held and run as one
+   sequence.
 3. resources.json: the contractors, numbered; their names are not kept.
 4. selections.json: one per permit, the stages it reached as instances.
 5. trace.json: one record per step and metric; every date in order, by the cut.
    - days: review from filing to issue; each stage from the stage before (or the issue) to its first passed
      inspection.
    - failed: the inspections of a stage failed before it passed.
-6. dataset.json: days accumulate along paths.
+6. dataset.json: days accumulate along paths; the forecasts read the five descriptors read before the fields were
+   added (uses), so earlier results stand; the fields' worth is tested apart (RESULTS.md).
 
 Not done: the inspectors, as agents of the inspections; a permit's revisions; the trades (electrical, plumbing),
 under permits of their own.
@@ -50,10 +63,9 @@ up to 300 permits a quarter; the first quarter is history only.
 4. The contractor named on the permit is taken as doing all of its construction; an owner-builder's permit names
    none.
 5. Review is the city's queue, not the permit's work.
-6. Permits missing a descriptor in the source are left out: units 1,668, stories 558, estimated cost 66.
-7. Only finished work is kept, a final inspection passed: the latest permits lean to the quick ones, most in the
+6. Only finished work is kept, a final inspection passed: the latest permits lean to the quick ones, most in the
    last forward fold, where calibration is then optimistic.
-8. No tools or materials.
+7. No tools or materials.
 
 ## Mapping assumptions
 
@@ -84,8 +96,8 @@ tables are in RESULTS.md.
 
 | Item | Status | Note |
 |---|---|---|
-| Calibration | ✓ | Whole permit 0.24 over at r 0.8, against the baseline's 0.33. |
-| Steps against the whole project | ✓ | 64% against 73%. |
+| Calibration | ✗ | Forward 0.53 over at r 0.8 (baseline 0.58): each quarter's past holds only the permits already finished, the quick ones. Leave-one-out 0.22. |
+| Steps against the whole project | ✗ | Forward both fail (98% against 107%, on 461 of 500); during progress the steps closer permit by permit after review (281 against 106), level on typical error. |
 | Transfer to sparse project types | ✗ | Types are different work: 117% to 268% from the other types, 49% to 62% from their own. |
 | Executor-specific forecasts | ✓ | Close in, 5-20 past permits: 61% pooled, 52% own. |
 | Context after binding | ☐ | |

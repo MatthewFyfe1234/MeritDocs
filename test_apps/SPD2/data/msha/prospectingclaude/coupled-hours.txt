@@ -3,6 +3,11 @@ office against the descriptors: Cramer's V over all steps (by step)
   inspection.commodity: 0.60 (inspect 0.60)
   inspection.mine type: 0.39 (inspect 0.39)
   inspection.employees: 0.28 (inspect 0.28)
+  violation.negligence: 0.22 (inspect 0.22)
+  violation.injury: 0.21 (inspect 0.21)
+  violation.standard: 0.15 (inspect 0.15)
+  violation.likelihood: 0.11 (inspect 0.11)
+  violation.citation type: 0.08 (inspect 0.08)
 
 evaluation-hours-cd-none: msha hours, 500 projects tested
   whole project: model 41%, baseline 37%, scored on 500 (forecast: model 500, baseline 500, both 500)
@@ -10,6 +15,8 @@ evaluation-hours-cd-none: msha hours, 500 projects tested
   over at r 0.8 (nominal 0.20): model 0.05, baseline 0.17
   over at r 0.9 (nominal 0.10): model 0.01, baseline 0.09
   step inspect (n 500): model 41%, plain 49%, over at r 0.5 / 0.8 0.27 / 0.05
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: rarely exceeded at r 0.8 (0.05)
 
 evaluation-hours-cd-none-nodesc: msha hours, 500 projects tested
   whole project: model 49%, baseline 48%, scored on 500 (forecast: model 500, baseline 500, both 500)
@@ -17,6 +24,8 @@ evaluation-hours-cd-none-nodesc: msha hours, 500 projects tested
   over at r 0.8 (nominal 0.20): model 0.06, baseline 0.19
   over at r 0.9 (nominal 0.10): model 0.01, baseline 0.09
   step inspect (n 500): model 49%, plain 49%, over at r 0.5 / 0.8 0.26 / 0.06
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: rarely exceeded at r 0.8 (0.06)
 
 cd-office: {'oM5641': 464, 'oM5671': 669, 'oC0905': 102, 'oC0403': 124, 'oM3871': 589, 'oC0401': 118, 'oM7821': 777, 'oC0801': 163, 'oC0701': 193, 'oM3611': 583, 'oC0507': 66, 'oC0704': 125, 'oM3661': 636, 'oM5611': 1008, 'oM7651': 684, 'oC0301': 40, 'oC0803': 33, 'oM2851': 875, 'oC1201': 353, 'oC0907': 14, 'oC0204': 208, 'oM2651': 789, 'oC0501': 294, 'oM3651': 219, 'oM3811': 298, 'oC0202': 107, 'oM5861': 701, 'oC0710': 155, 'oC0305': 192, 'oM5852': 537, 'oM3851': 412, 'oM5631': 570, 'oC0802': 117, 'oM6861': 379, 'oM4671': 865, 'oM3631': 610, 'oC0304': 100, 'oC0502': 200, 'oC1203': 271, 'oC1002': 28, 'oM5871': 688, 'oM3821': 720, 'oM3861': 744, 'oC0402': 108, 'oC0201': 89, 'oM2621': 1183, 'oM4631': 788, 'oC0504': 214, 'oC0303': 55, 'oM4861': 779, 'oC1001': 67, 'oM6851': 618, 'oM6651': 836, 'oM7841': 497, 'oM6621': 611, 'oM2881': 1170, 'oM7831': 743, 'oM7641': 611, 'oC1101': 57, 'oC0904': 115, 'oM4821': 1191, 'oC0205': 156, 'oM2861': 1105, 'oM4651': 692, 'oC0703': 62, 'oC0902': 49, 'oM2641': 686, 'oM5851': 546, 'oC0406': 159, 'oM6642': 861, 'oM5651': 546, 'oC0906': 45, 'oC0300': 5, 'oC0702': 138, 'oM2681': 541, 'oM7611': 716, 'oM4641': 658, 'oC0206': 189, 'oM6862': 367, 'oM6821': 379, 'oM7861': 279, 'oC0208': 491, 'oM7851': 368, 'oM6831': 273, 'oC1103': 44, 'oC1003': 59, 'oM4661': 532, 'oC0712': 1, 'oC0711': 96, 'oC1200': 10, 'oC0200': 4, 'oM7000': 2, 'oC0500': 1, 'oM6000': 1, 'oC0506': 1, 'oM3000': 5, 'oC1100': 1, 'oC0901': 80, 'oC0700': 1, 'oC0400': 1, 'oC1005': 1, 'oM2000': 5, 'oM4000': 1}
 
@@ -26,10 +35,15 @@ evaluation-hours-cd-office: msha hours, 500 projects tested
   over at r 0.8 (nominal 0.20): model 0.08, baseline 0.17
   over at r 0.9 (nominal 0.10): model 0.02, baseline 0.09
   step inspect (n 500): model 38%, plain 49%, over at r 0.5 / 0.8 0.28 / 0.08
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: rarely exceeded at r 0.8 (0.08)
 
 msha, whole project: typical error, each run on what it forecast | on the 500 projects every run forecast, with the share over at r 0.8
   none: 500 of 500 forecast, 41% | 41%, 0.05
   cd-office: 500 of 500 forecast, 38% | 38%, 0.08
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check none: rarely exceeded at r 0.8 (0.05)
+      check cd-office: rarely exceeded at r 0.8 (0.08)
 
 cd-office-nodesc: {'oM5641': 464, 'oM5671': 669, 'oC0905': 102, 'oC0403': 124, 'oM3871': 589, 'oC0401': 118, 'oM7821': 777, 'oC0801': 163, 'oC0701': 193, 'oM3611': 583, 'oC0507': 66, 'oC0704': 125, 'oM3661': 636, 'oM5611': 1008, 'oM7651': 684, 'oC0301': 40, 'oC0803': 33, 'oM2851': 875, 'oC1201': 353, 'oC0907': 14, 'oC0204': 208, 'oM2651': 789, 'oC0501': 294, 'oM3651': 219, 'oM3811': 298, 'oC0202': 107, 'oM5861': 701, 'oC0710': 155, 'oC0305': 192, 'oM5852': 537, 'oM3851': 412, 'oM5631': 570, 'oC0802': 117, 'oM6861': 379, 'oM4671': 865, 'oM3631': 610, 'oC0304': 100, 'oC0502': 200, 'oC1203': 271, 'oC1002': 28, 'oM5871': 688, 'oM3821': 720, 'oM3861': 744, 'oC0402': 108, 'oC0201': 89, 'oM2621': 1183, 'oM4631': 788, 'oC0504': 214, 'oC0303': 55, 'oM4861': 779, 'oC1001': 67, 'oM6851': 618, 'oM6651': 836, 'oM7841': 497, 'oM6621': 611, 'oM2881': 1170, 'oM7831': 743, 'oM7641': 611, 'oC1101': 57, 'oC0904': 115, 'oM4821': 1191, 'oC0205': 156, 'oM2861': 1105, 'oM4651': 692, 'oC0703': 62, 'oC0902': 49, 'oM2641': 686, 'oM5851': 546, 'oC0406': 159, 'oM6642': 861, 'oM5651': 546, 'oC0906': 45, 'oC0300': 5, 'oC0702': 138, 'oM2681': 541, 'oM7611': 716, 'oM4641': 658, 'oC0206': 189, 'oM6862': 367, 'oM6821': 379, 'oM7861': 279, 'oC0208': 491, 'oM7851': 368, 'oM6831': 273, 'oC1103': 44, 'oC1003': 59, 'oM4661': 532, 'oC0712': 1, 'oC0711': 96, 'oC1200': 10, 'oC0200': 4, 'oM7000': 2, 'oC0500': 1, 'oM6000': 1, 'oC0506': 1, 'oM3000': 5, 'oC1100': 1, 'oC0901': 80, 'oC0700': 1, 'oC0400': 1, 'oC1005': 1, 'oM2000': 5, 'oM4000': 1}
 
@@ -39,13 +53,23 @@ evaluation-hours-cd-office-nodesc: msha hours, 500 projects tested
   over at r 0.8 (nominal 0.20): model 0.05, baseline 0.19
   over at r 0.9 (nominal 0.10): model 0.01, baseline 0.09
   step inspect (n 500): model 49%, plain 49%, over at r 0.5 / 0.8 0.23 / 0.05
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: rarely exceeded at r 0.8 (0.05)
 
 msha, whole project: typical error, each run on what it forecast | on the 500 projects every run forecast, with the share over at r 0.8
   none: 500 of 500 forecast, 49% | 49%, 0.06
   cd-office-nodesc: 500 of 500 forecast, 49% | 49%, 0.05
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check none: rarely exceeded at r 0.8 (0.06)
+      check cd-office-nodesc: rarely exceeded at r 0.8 (0.05)
 
 msha, whole project: typical error, each run on what it forecast | on the 500 projects every run forecast, with the share over at r 0.8
   none: 500 of 500 forecast, 49% | 49%, 0.06
   office: 500 of 500 forecast, 49% | 49%, 0.05
   descriptors: 500 of 500 forecast, 41% | 41%, 0.05
   descriptors and office: 500 of 500 forecast, 38% | 38%, 0.08
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check none: rarely exceeded at r 0.8 (0.06)
+      check office: rarely exceeded at r 0.8 (0.05)
+      check descriptors: rarely exceeded at r 0.8 (0.05)
+      check descriptors and office: rarely exceeded at r 0.8 (0.08)

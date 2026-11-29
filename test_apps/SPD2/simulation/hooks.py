@@ -40,6 +40,81 @@ def forecasting(wrap):
         project.distribution = forecast
 
 
+@contextlib.contextmanager
+def descriptor_fallback(descriptor, least=1):
+    """Where a categorical descriptor's value has no past match, so the step (or the whole project, for the
+       baseline) gets no forecast, forecast it again without that descriptor: the descriptor separates like work
+       where its value has a past, and leaves no project without the forecast it would have without it. least:
+       the baseline also drops it where fewer than this many past projects match, as a context falls back below 20
+       (the steps' forecasts only where none match)."""
+    from simulation import evaluation
+
+    def wrap(forecast):
+        def tried(s, m, i, trace, selections, mu, T, context=None, **kw):
+            samples = forecast(s, m, i, trace, selections, mu, T, context, **kw)
+            uses = kw.get("uses")
+            if samples is None and uses and descriptor in uses:
+                samples = forecast(s, m, i, trace, selections, mu, T, context, **{**kw, "uses": uses - {descriptor}})
+            return samples
+        return tried
+
+    drop = lambda info: ({k: v for k, v in info[0].items() if k != descriptor}, info[1])
+    base = evaluation.baseline
+
+    def baseline(info, others, kinds, *a, **kw):
+        few = least > 1 and descriptor in info[0] and evaluation.matches(info, others, kinds) < least
+        samples = None if few else base(info, others, kinds, *a, **kw)
+        if samples is None and descriptor in info[0]:
+            samples = base(drop(info), [(drop(x), y) for x, y in others], kinds, *a, **kw)
+        return samples
+    evaluation.baseline = baseline
+    try:
+        with forecasting(wrap):
+            yield
+    finally:
+        evaluation.baseline = base
+
+
+@contextlib.contextmanager
+def seeded(n):
+    """Every random draw from seed n rather than 0 (2026-11-28): each step's distribution (its seed) and the
+       whole-project baseline (its seed), the only draws a forecast makes, so a run's Monte Carlo spread can be read."""
+    from simulation import evaluation
+    base = evaluation.baseline
+
+    def wrap(forecast):
+        def drawn(s, m, i, trace, selections, mu, T, context=None, **kw):
+            return forecast(s, m, i, trace, selections, mu, T, context, **{**kw, "seed": n})
+        return drawn
+
+    def reseeded(info, others, kinds, samples=evaluation.SAMPLES, seed=0, *rest, **kw):
+        return base(info, others, kinds, samples, n, *rest, **kw)
+    evaluation.baseline = reseeded
+    try:
+        with forecasting(wrap):
+            yield
+    finally:
+        evaluation.baseline = base
+
+
+@contextlib.contextmanager
+def finished_only():
+    """Each fold's past cut to the records of the projects finished by then (Fold.closed), as the whole-project
+       baseline learns: the model then has no records of projects still running, so a comparison under it is on the
+       same information."""
+    import dataclasses
+    import preparation
+    original = preparation.folds
+
+    def folds(M, given):
+        return [dataclasses.replace(f, past=[r for r in f.past if r.project in f.closed]) for f in original(M, given)]
+    preparation.folds = folds
+    try:
+        yield
+    finally:
+        preparation.folds = original
+
+
 def mixed(own, every, w, rng):
     """Samples drawn from own with probability w, else from every."""
     return [rng.choice(own) if rng.random() < w else rng.choice(every) for _ in range(len(every))]

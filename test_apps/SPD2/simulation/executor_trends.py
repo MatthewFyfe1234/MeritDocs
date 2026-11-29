@@ -2,7 +2,7 @@
 as they do more of it, and do users keep their places?
 
 Performance is each record's value against what its task should take: the step's median among the records of
-projects with the same categorical descriptors, so a user moving to harder work does not hide a change. Only records
+projects with the same categorical descriptors, of those the metric uses, so a user moving to harder work does not hide a change. Only records
 one agent made alone count.
 
    trend      within each user with at least MIN records at the step, in time order: log performance against
@@ -24,16 +24,10 @@ import sys
 from collections import defaultdict
 
 import business
-from simulation import results, section
+from simulation import evaluation, results, section
 from simulation.scoring import spearman
 
 MIN = 10
-
-
-def categorical(selection, kinds):
-    """A project's categorical descriptor values, as a key."""
-    return tuple(sorted((x.node, d, str(v)) for x in selection.instances.values()
-                        for d, v in x.values.items() if kinds.get((x.node, d)) == "categorical"))
 
 
 def main(dataset_id, metric, steps, adjust=False):
@@ -41,7 +35,7 @@ def main(dataset_id, metric, steps, adjust=False):
     ADJUST = adjust
     M = business.load_model(dataset_id)
     kinds = {(x.id, d.name): d.kind for x in M["T"].nodes.values() for d in x.descriptors}
-    key = {i: categorical(S, kinds) for i, S in M["selections"].items()}
+    key = {i: evaluation.like(S, kinds, evaluation.case_mix(M, metric)) for i, S in M["selections"].items()}
     rows = defaultdict(list)                             # step: [(time, agent, value, stratum)]
     for r in M["trace"]:
         if r.metric == metric and r.step in steps and r.agents and len(r.agents) == 1 and r.time and r.value > 0:

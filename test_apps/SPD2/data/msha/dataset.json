@@ -3,6 +3,10 @@
   "description": "MSHA's regular safety and health inspections of US mines begun in 2017 and 2018, each a project: the inspection, with the hours its field office logged, and for each violation cited, its abatement by the operator, its assessment and its final order.",
   "importer": "importers.import_msha",
   "operators": {"days": "time"},
+  "uses": {"days": ["inspection.mine type", "inspection.commodity", "inspection.employees", "inspection.active sections",
+                    "violation.significant and substantial", "inspection", "violation"],
+           "hours": ["inspection.mine type", "inspection.commodity", "inspection.employees",
+                     "inspection.active sections", "violation.significant and substantial", "inspection", "violation"]},
   "preparation": {"years": [2017, 2018], "folds": {"kind": "time", "months": 3}},
   "credit": {
     "source": "Mine Safety and Health Administration, Open Government Data sets",

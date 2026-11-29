@@ -3,6 +3,16 @@
 Source: MSHA's Open Government Data sets (inspections, violations, assessed violations, mines, quarterly
 employment): regular safety and health inspections (E01) of US mines begun in 2017 and 2018, 36,709 kept.
 
+## Record quality
+
+From trust-*.txt in data/prospectingclaude/.
+
+- Dates entered by MSHA's staff.
+- Days bunch on multiples of 5 (33%, against 20% by chance), the abatement deadlines inspectors set.
+- 296 of 26,645 inspections (1.1%) have a step begun before one feeding it.
+- Employees are the quarter before's, averaged over the mine's subunits; inspections with none recorded (4.0%) are
+  left out.
+
 ## Preparation
 
 ### The cut
@@ -16,9 +26,6 @@ Fixed before any forecast was run on the dataset:
   1,536 with no employees recorded).
 - Chosen as a document-control process run the same way across thousands of mines and offices. Not chosen by how
   well it forecasts.
-- Record quality (trust-*.txt in data/prospectingclaude/): dates entered by MSHA's staff; days bunch on multiples of
-  5 (33%, against 20% by chance), the abatement deadlines inspectors set; 296 of 26,645 inspections (1.1%) have a
-  step begun before one feeding it.
 
 ### The transformation
 
@@ -26,7 +33,11 @@ The importer (importers/import_msha.py) reads the tables in data/msha/source/ an
 
 1. master_specification.json: the inspection, with its mine's type and commodity (categorical), employees in the
    quarter before and active sections (numerical); a violation node for each violation cited, with whether it is
-   significant and substantial.
+   significant and substantial. Added 2026-11-27, what each violation records of what must be put right,
+   categorical, "None" where blank: the standard cited, grouped by its part and its section's subject (56.14
+   machinery, 75.4 combustible materials), the inspector's gravity (likelihood, injury), the negligence and the
+   citation's type (cached in data/msha/source/violation-fields.json). Cited during the inspection, all of it is
+   read back: known before the abatement, not before the inspection.
 2. master_process.json: four steps in three jobs: inspect (the inspecting office), abate (the operator), assess and
    final order (Assessments); seven arcs.
 3. resources.json: the field offices and the operators cited, by number: organisations, not people; the assessment
@@ -38,7 +49,8 @@ The importer (importers/import_msha.py) reads the tables in data/msha/source/ an
      abatements are, during the inspection (107,533 violations, against 39,588 abated after). No date in the cut is
      out of order.
    - hours: the inspection's hours logged, all inspectors.
-6. dataset.json: days accumulate along paths.
+6. dataset.json: days accumulate along paths; the forecasts read the descriptors read before the violations' fields
+   were added (uses), so earlier results stand; the fields' worth is tested apart (RESULTS.md).
 
 Not done: each violation's own steps (a project's steps run to its last violation); the inspectors themselves (only
 their office is recorded); penalties as a metric.
@@ -54,11 +66,9 @@ it, up to 300 inspections a quarter; the first quarter is history only.
 2. Most abatements are done the day they are cited: the abate step has no time to forecast.
 3. The office, not the inspector, is recorded: executors are offices.
 4. Violations are cited during the inspection, so knowing them before it is a stretch for forecasting its hours.
-5. Employees are the quarter before's, averaged over the mine's subunits; inspections with none recorded (4.0%) are
-   left out.
-6. Only finished work is kept, every violation through to a final order: the latest inspections lean to the quick
+5. Only finished work is kept, every violation through to a final order: the latest inspections lean to the quick
    ones, most in the last forward fold, where calibration is then optimistic.
-7. No tools or materials.
+6. No tools or materials.
 
 ## Mapping assumptions
 
@@ -88,8 +98,8 @@ tables are in RESULTS.md.
 
 | Item | Status | Note |
 |---|---|---|
-| Calibration | ✓ | Days 0.15 over at r 0.8; hours forecast too high (0.06). |
-| Steps against the whole project | ✗ | Days 19% against 18%; hours 38% against 36%. |
+| Calibration | ✓ | Days 0.24 over at r 0.8 (baseline 0.31), on the reimport's sample (0.21 and 0.30 on the sample before); hours forecast too high (0.09). |
+| Steps against the whole project | ✗ | Days 16% against 15%; hours 41% against 37%. During progress the steps lead from the second step (14% against 17%). |
 | Transfer to sparse project types | ✓ | Coal with 10 of its own: 52% from the other commodities, 62% from its own. |
 | Executor-specific forecasts | ✓ | Offices with 100+ past inspections: 35% pooled, 31% own. |
 | Context after binding | ☐ | |
