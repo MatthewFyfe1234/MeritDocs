@@ -1,0 +1,50 @@
+{
+ "rs": [
+  0.5,
+  0.8,
+  0.9
+ ],
+ "metric": "first unit",
+ "settings": {
+  "per_fold": null,
+  "cap": 500,
+  "contexts": true,
+  "preparation": {
+   "folds": {
+    "kind": "others"
+   },
+   "sample": 1500,
+   "score": "steps"
+  }
+ },
+ "projects": [],
+ "summary": {},
+ "typical": {},
+ "folds": [],
+ "steps": {},
+ "categorical": {
+  "emergency-physician-emergency-medicine-5": {
+   "n": 500,
+   "values": {
+    "Ward": {
+     "share": 0.762,
+     "brier": {
+      "model": 0.43098520032,
+      "baseline": 0.18257898666737918
+     }
+    },
+    "ICU": {
+     "share": 0.238,
+     "brier": {
+      "model": 0.43098520032,
+      "baseline": 0.18257898666737915
+     }
+    }
+   },
+   "likeliest": {
+    "model": 0.27,
+    "baseline": 0.762
+   }
+  }
+ }
+}

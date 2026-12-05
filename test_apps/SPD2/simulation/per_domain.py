@@ -40,6 +40,10 @@ CHOSEN = {  # dataset: (metric, per fold, techniques, the plan's descriptor)
     "pharma": ("hours", None, {"fallback"}, None),
     "hot": ("work", None, {"fallback", "calibrate"}, None),
     "etp": ("turnaround", None, {"bound", "calibrate"}, None),
+    # 2026-12-01, by the same rule: no plan, leave-one-out (no running steps to bound), its spread at nominal (0.19
+    # over at r 0.8), so only the fallback, as the machine shop's
+    "mimic-iv": ("duration", None, {"fallback"}, None),
+    "mimic-iv-hospital": ("duration", None, {"fallback"}, None),    # the same, fixed before its first run
 }
 RS = (0.5, 0.8)
 LEAST = 30

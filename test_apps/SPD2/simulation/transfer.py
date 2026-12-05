@@ -64,12 +64,62 @@ def mixed_rows(M, S, metric, test, trained, uses, kind, target, done, bar):
     return rows
 
 
+def transfer_steps(M, key, kind, metric, target):
+    """The step arms for a dataset scored by step (dataset.json "score": "steps", 2026-12-02; mimic-iv-hospital, no
+       admission recorded whole): each recorded step of the type's TESTED projects forecast from k of the type's own
+       others alone, or from those and every other type's (the type not read), scored on the cases both forecast. No
+       whole-project baseline, as no project is whole."""
+    import importlib
+    project = importlib.import_module("business.project")
+    S, mu, T = M["selections"], M["mu"], M["T"]
+    own_records = records_by_project(M["trace"])
+    have = [i for i in S if any(r.metric == metric for r in own_records.get(i, []))]
+    given = M["uses"].get(metric)
+    kinds = {(x.id, d.name) for x in T.nodes.values() for d in x.descriptors}
+    read = (kinds | set(T.nodes)) if given is None else set(given) | {key}
+    rng = random.Random(0)
+    own = sorted(i for i in have if kind(i) == target)
+    rng.shuffle(own)
+    test, spare = own[:TESTED], own[TESTED:]
+    others = [i for i in have if kind(i) != target]
+    print(f"\n{target}: {len(own)} projects with records, testing {len(test)}, other types {len(others)}", flush=True)
+    bar = Progress(f"{target}", len(KS) * 2 * len(test))
+    out = {}
+    for k in KS:
+        train = set(spare[:k])
+        rows = {}
+        for name, trained, uses in (("steps pooled", train | set(others), read - {key}),
+                                    ("steps by type", train, read)):
+            past, memo, got = [r for r in M["trace"] if r.project in trained], {}, []
+            for i in test:
+                bar.step()
+                for key_ in [m for m in memo if m[0] == "records"]:
+                    del memo[key_]
+                for r in own_records[i]:
+                    if r.metric == metric:
+                        f = project.distribution(r.step, metric, i, past, S, mu, T, uses=uses, memo=memo)
+                        got.append((r.value, (percentile(f, 0.5), percentile(f, 0.8)) if f else None))
+            rows[name] = got
+        every = [j for j in range(len(rows["steps pooled"])) if all(rs[j][1] is not None for rs in rows.values())]
+        out[k] = {}
+        for name, rs in rows.items():
+            g = [rs[j] for j in every]
+            out[k][name] = (st.median(error(a, f[0]) for a, f in g) if g else None,
+                            sum(beyond(a, f[1]) for a, f in g) / len(g) if g else None, sum(f is not None for _, f in rs))
+        print(f"  k {k:4}, on the {len(every)} step records both forecast: " + " | ".join(
+            f"{n} {'-' if e is None else f'{e:.2f}'} ({'-' if o is None else f'{o:.2f}'}, forecast {c})"
+            for n, (e, o, c) in out[k].items()), flush=True)
+    return out
+
+
 def transfer(dataset_id, descriptor, metric, target):
     """{k: {forecast: (typical error, share over at r 0.8, n)}} for one target type."""
     M = business.load_model(dataset_id)
     S = M["selections"]
     key = tuple(descriptor.split(".", 1))
     kind = lambda i: next((x.values.get(key[1]) for x in S[i].instances.values() if x.node == key[0]), None)
+    if preparation.settings(dataset_id).get("score") == "steps":
+        return transfer_steps(M, key, kind, metric, target)
     done, own = {}, records_by_project(M["trace"])     # each project's delivery reads only its own records
     for i in preparation.projects(M, preparation.settings(dataset_id)):
         d = business.delivered({**M, "trace": own.get(i, [])}, i)

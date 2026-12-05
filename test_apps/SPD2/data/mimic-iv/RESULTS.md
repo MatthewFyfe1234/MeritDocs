@@ -27,8 +27,8 @@ prior admissions, dialysis before and the arrival labs added), 499 stays: the ba
 points each time: the draws move the figures under half a point, so the lead is the baseline's (seeds.txt).
 
 During progress (unfolding-duration-paired-merged-discharge-remaining.txt, 1,500 stays): after two or more steps
-the model forecasts the time still to come well ahead of the whole-stay baseline (after three, 25% against 36%), and
-level with the remaining steps forecast whole (23% against 25%; closer in 226 against 240): the lead is knowing
+the model forecasts the time still to come well ahead of the whole-stay baseline (after three, 25% against 35%), and
+level with the remaining steps forecast whole (23% against 25%; closer in 220 against 246): the lead is knowing
 which steps remain, not the steps forecast one by one. Steps run long together hardly at all (correlated.txt, 1,411
 stays: the fitted correlation 0.01; independent, together and fitted all 38%).
 
@@ -54,10 +54,10 @@ scale 0.19 each, on the rebuild; typical error -3 to +2 points, proper-scores.tx
 The billing group sharpens the ward (40% against 46%) and pre-op carries the most (48% against 90%); the ward before
 intensive care, how long a patient stays on a ward before deteriorating, is barely forecastable (87%).
 
-Pre-op's gain is the planned admission (preop-planned.txt, 2026-11-28, leave-one-out, 106 workups): with nothing 88%,
-the admission (planned or not) alone 46%, every descriptor but the admission 92%, every descriptor 48%; the plain
+Pre-op's gain is the planned admission (preop-planned.txt, rerun 2026-11-30, leave-one-out, 107 workups): with nothing 90%,
+the admission (planned or not) alone 58%, every descriptor but the admission 89%, every descriptor 59%; the plain
 median 90%. Pre-op runs to leaving for theatre, so it is mostly the wait for a theatre slot (REPORT.md, Limitations):
-a planned patient's workup a median of 8 hours (1,436 stays), an unplanned one's 62 (2,951). The descriptors' lead
+a planned patient's workup a median of 8 hours (1,611 stays), an unplanned one's 61 (3,385). The descriptors' lead
 here is elective against urgent surgery, the hospital's scheduling, not the patient's condition.
 
 The ward split again at the doctor's last discharge order (18,469 stays; the discharge step from the order to leaving,
@@ -73,10 +73,10 @@ with and without it (coupled-duration.txt, below).
 
 Each context at every step for the whole stay, with and without the descriptors, on the same 500 stays, with the
 fallback to everyone's records where fewer than 20 past stays share the value (coupled-duration.txt, rerun): beside
-the descriptors none 38% (over at r 0.8 0.18); the hour each step began 36%; the attributed caregiver 37% (0.19); the
-service holding the patient (medicine, cardiac surgery...) 37%; the ventilator's make 38%; the propofol dose in thirds
-38%. The hour two points, the rest a point or none. Without the descriptors: none 43% (0.22); the hour 41%, the
-caregiver 39%, the service 37%; the make 44% and the propofol dose 43%. Load cannot be read: the dates are shifted per patient, so stays
+the descriptors none 37% (over at r 0.8 0.19); the hour each step began 36%; the attributed caregiver 37% (0.20); the
+service holding the patient (medicine, cardiac surgery...) 38%; the ventilator's make 38%; the propofol dose in thirds
+38%. The hour a point, the rest none or a point worse. Without the descriptors: none 43% (0.22); the hour 41%, the
+caregiver 39%, the service 37%; the make 43% and the propofol dose 43%. Load cannot be read: the dates are shifted per patient, so stays
 cannot be lined up in time. The ICU nurse and the hour overlap little (Cramer's V 0.17 over 7,578 ICU stays of the 184 nurses with 20 or more;
 simulation.mimic_iv.overlap, mimic-overlap.txt).
 
@@ -84,7 +84,7 @@ The caregiver and the service are tied to the admission (Cramer's V 0.52 and 0.5
 services specialising by it), so without descriptors they recover most of the descriptors' six points, and add
 nothing beside them; the hour is tied to the planned admission at pre-op (0.80, elective surgery in the morning). For forecasting the tie does not
 matter; it means MIMIC cannot attribute an effect to a caregiver apart from the case type. The caregiver's own
-records pooled with everyone's (coupled-duration-pooled.txt) the same: 43% to 39% without the descriptors, 38% to 37%
+records pooled with everyone's (coupled-duration-pooled.txt) the same: 43% to 38% without the descriptors, 37% each
 beside them.
 
 The hour within each caregiver's own steps (within-agent.txt; the share of a step's log duration the hour explains
@@ -104,7 +104,7 @@ before surgery 50% (filtered 51%, without 48%), surgery 31% (32%, 27%), discharg
 alike 67% before surgery and 41% at surgery. Mixing costs less than mixing noise, but does not make the hour pay.
 
 The skillsets consulted in the ward's first 24 hours as context for its hours still to come (rehabilitation, social
-work, palliative, nursing, specialists; 500 stays still on the ward then; consults.txt, rerun): 48% against everyone's 51%, a little.
+work, palliative, nursing, specialists; 500 stays still on the ward then; consults.txt, rerun): 49% against everyone's 52%, a little.
 The ED's admit order (disciplines admit): placed during the ED stay in 3,005 of 14,952, a median 0.8 hours before
 leaving, so there is little boarding to split off.
 
@@ -174,7 +174,7 @@ admission.
 At admission strictly (admission.txt, 300 stays): the course of care (intensive care, wards, ventilation after
 surgery) not known in advance, the model forecast as a mix over the courses past stays of the same case type,
 admission and ED arrival took, weighted by how often they took them; the baseline on what is known at admission only.
-On the rebuild of 2026-11-28 (299 stays): model 42%, baseline 40%, both calibrated (0.22 and 0.21 over at r 0.8);
+Rerun 2026-11-30 (299 stays): model 41%, baseline 40%, both calibrated (0.22 and 0.21 over at r 0.8);
 with the course known, 40% against 37%, the baseline ahead there too.
 
 ### Numeric descriptors scaling a quantity
@@ -185,13 +185,15 @@ weight a descriptor fitted by least squares:
 | Dose | Orders tested | No descriptor | Weight | Weight and creatinine before |
 |---|---|---|---|---|
 | Enoxaparin, mg | 794 | 20 (0.16) | 15 (0.20) | |
-| Heparin, first ICU infusion, units an hour | 1,000 | 247 (0.17) | 205 (0.19) | |
+| Heparin, first ICU infusion, units an hour | 1,000 | 208 (0.17) | 208 (0.19) | |
 | Vancomycin, first dose, mg | 1,000 | 0 (0.15) | 55 (0.19) | |
 | Vancomycin, daily, mg | 719 | 1,000 (0.17) | 593 (0.19) | 442 (0.19) |
 
 Rerun 2026-11-29, the weight on the patient. Enoxaparin's dose follows the weight (50, 70, 80, 100 mg by quarter of
-weight, forecast 59, 67, 74, 88), and heparin's rate (900 to 1,401 units an hour, forecast 955 to 1,319;
-weight-dose-heparin.txt, 1,000 of 1,420 stays). Vancomycin's
+weight, forecast 59, 67, 74, 88), and heparin's rate (900 to 1,345 units an hour, forecast 942 to 1,334;
+weight-dose-heparin.txt, 1,000 of 1,420 stays), though on the rerun without the rates above 5,000 units an hour
+(2026-11-30) the weight no longer narrows the typical error (208 each; 247 to 205 before, the impossible rates
+inflating the plain forecast's misses). Vancomycin's
 first dose is 1,000 mg for nearly all; its daily dose follows the kidneys, not the weight. Age alone on the
 destination: no skill at all (0.00), as the model's categorical forecast matches on categorical descriptors only.
 
@@ -236,7 +238,7 @@ dose and level before against the plain median; all calibrated (0.18-0.24 over a
 | Calcium after calcium gluconate | 1,000 | 0.29 | 0.30 | 0.30 |
 | Heart rate after metoprolol | 1,000 | 8.9 | 8.4 | 8.0 |
 | MAP after labetalol | 186 | 12.2 | 11.8 | 12.0 |
-| Next PTT after a heparin rate | 1,000 | 17.2 | 20.9 (no rate: 17.8) | 21.7 |
+| Next PTT after a heparin rate | 1,000 | 17.2 | 21.3 (no rate: 17.9) | 22.2 |
 | MAP fall after propofol | 1,000 | 7.3 | 8.3 | 8.0 |
 | MAP after norepinephrine (with the trend before) | 809 | 6.5 | 8.1 | 8.0 |
 | Potassium over a haemodialysis run (hours as dose) | 329 | 0.29 | 0.52 | 0.50 |
@@ -269,7 +271,7 @@ change compared either side (a line each side): heparin's rate is cut at a PTT o
 below, -11% from it), and the next PTT's change drops there by 6 (3 to 9), the cut's own effect; magnesium,
 potassium, calcium and red cells show no step (median 2 g, 20 mEq, 2 g, 1 unit either side), so nothing to read. The
 same patient at different doses (each patient's means taken out): effects near zero (magnesium +0.004 per gram,
-potassium +0.002 per 10 mEq, heparin +3.4 per unit of log rate), well under the textbook; a dose raised within a stay
+potassium +0.002 per 10 mEq, heparin +6.6 per unit of log rate), well under the textbook; a dose raised within a stay
 follows what changed in it.
 
 ### Given against not given
@@ -321,13 +323,13 @@ the patient left for theatre. The other six steps unimodal throughout.
 ### Steps that wait on others
 
 When a step fed by several paths is ready (converging-duration.txt, rerun): 1,157 such steps, the model, sampling each
-path, 43% against 44% for the critical path of medians, and calibrated where the medians run late (0.19 over at r
-0.8 against 0.55): the merge bias avoided.
+path, 43% against 45% for the critical path of medians, and calibrated where the medians run late (0.19 over at r
+0.8 against 0.56): the merge bias avoided.
 
 ### A job's steps added up
 
 Job totals (jobs-duration.txt, 807 jobs of two steps): the steps summed as independent, over at r 0.5 / 0.8 / 0.9
-0.46 / 0.18 / 0.10, nominal; as if running long together 0.51 / 0.18 / 0.07, much the same.
+0.48 / 0.19 / 0.10, nominal; as if running long together 0.52 / 0.19 / 0.09, much the same.
 
 ### What the upstream agent adds downstream
 
@@ -424,27 +426,53 @@ descriptors | with the skillsets:
 
 | Destination | Took it | Descriptors | With the skillsets | Consults up to the order |
 |---|---|---|---|---|
-| Home health care | 43% | +0.10 | +0.12 | +0.14 |
-| Home | 22% | +0.09 | +0.20 | +0.31 |
-| Skilled nursing facility | 25% | 0.00 | +0.04 | +0.05 |
-| Hospice | 3% | 0.00 | +0.13 | +0.17 |
+| Home health care | 43% | +0.10 | +0.12 | +0.13 |
+| Home | 22% | +0.09 | +0.20 | +0.25 |
+| Skilled nursing facility | 25% | 0.00 | +0.04 | +0.08 |
+| Hospice | 3% | 0.00 | +0.13 | +0.09 |
 
-Rerun on the rebuild (16,945 stays); the last column, the consults up to the order, from before it. The likeliest
-destination taken 43% from the descriptors, 51% with the skillsets. Calibrated: home forecast 0.38 taken 0.40, 0.04
+Rerun on the rebuild (16,945 stays; the consults up to the order on the stays reaching it, where the shares taken
+differ a little). The likeliest destination taken 43% from the descriptors, 51% with the skillsets, 52% with the
+consults up to the order. Calibrated: home forecast 0.38 taken 0.40, 0.04
 taken 0.03; skilled nursing near (0.40 against 0.37).
 A rehabilitation consult by 48 hours: 7% go home, against 43% with none. About half the gain up to the order was the
 decision itself (a palliative consult is largely the hospice decision); the rest is known two days in.
 
 The heparin rate set at an adjustment, forecast when it is decided, from the state then, against the rate prescribed
-(responses-heparin-rate.txt, rerun on the rebuild, 1,000 of 7,116 adjustments): the descriptors carry it once
-the weight is read (rerun with it on the patient), 288 units an hour off against the plain median's 329; the
-previous rate adds little (285), the PTT before nothing (300; both 297); calibrated (0.21 over at r 0.8).
+(responses-heparin-rate.txt, rerun 2026-11-30 without the rates above 5,000 units an hour, 1,000 of 7,087
+adjustments): the descriptors alone 281 units an hour off against the plain median's 316; the previous rate carries
+it (90), the PTT before nothing alone (277), both 75; calibrated (0.19-0.20 over at r 0.8). The rate left as it was
+(heparin-check.txt, every adjustment the test could read): 90-109 units an hour off in each group, against 286-398
+for the group's median, whether the adjustment falls during ventilation or not; on the same 1,000, keeping the rate
+85 off against the model's 75, but closer in 523 against 477 (sign test p 0.16). So the model, given the previous
+rate and the PTT, is level with keeping the rate. Against the published weight-based nomogram (Raschke 1993, the
+rate changed by set units per kilogram an hour in each band of the PTT; simulation/responses.py heparin-rate, on
+the same 1,000): the nomogram 102 units an hour off, the model closer in 559 against 441 (sign test p 0.0002). The
+unit's prescribers change the rate less than the nomogram would; the model forecasts their practice, not the rate
+that is right. Before the cut it was far behind (285 with the previous rate): 29
+rates up to 192,000 units an hour flattened the fit on the previous rate (slope 0.015, 0.89 without them).
 
 The ventilator's type and mode and CRRT's mode within the unit (tools.txt, rerun): no sharper (ventilation 69% by the
 unit, 69% with the type, 68% with the mode; CRRT 68% each), though the medians differ (Hamilton 34 hours against
 Drager's 26).
 
 Decisions, doses, endpoints, tools and device exposure: OPTIONS.md.
+
+### The hospital model's care tree as the specification
+
+The sepsis stays mimic-iv-hospital samples (1,000), leave-one-out among them, contexts off, with whether each stay
+reached each care-tree node a numerical descriptor on the patient (simulation/mimic_iv/care_tree.py; care-tree.txt,
+care-tree-24h.txt; a node bringing no step serves none, so is read nowhere):
+
+| | Model (ratio error) | Baseline | Against as is, stay by stay |
+|---|---|---|---|
+| As is | 45% (60%) | 47% | |
+| The nodes the whole stay reaches (93) | 37% (51%) | 42% | closer 268, further 218, p 0.03 |
+| The nodes reached in its first 24 hours (65) | 47% (74%) | 56% | closer 234, further 260, p 0.26 |
+
+The gain is hindsight: a long stay reaches many nodes, so the whole stay's tree tells its length. Known within a day
+the tree adds nothing (the ICU 61% to 79%), but at the emergency department, under way when those nodes are known
+(38% to 34%). The care settings in this model's selections are known in advance alike (Reading).
 
 ## Reading
 
@@ -461,4 +489,4 @@ Decisions, doses, endpoints, tools and device exposure: OPTIONS.md.
 - For time, MIMIC is as good as its case type and care settings make it: no context, caregiver, service or consult
   sharpens the stay, and the numeric descriptors (age, weight, grafts) add nothing (42% with them alone, as without).
 - Other metrics carry what time does not: the skillsets consulted forecast where a patient goes, two days into the
-  ward; the weight scales enoxaparin's dose and heparin's rate; the glucose insulin's.
+  ward; the weight scales enoxaparin's dose (heparin's rate follows it, the forecast no closer); the glucose insulin's.

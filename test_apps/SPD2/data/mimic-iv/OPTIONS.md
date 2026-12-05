@@ -27,9 +27,9 @@ is dosed by (within 48 hours), and the previous dose (simulation/mimic_iv/decisi
 - Later decisions are mostly the dose kept: the previous dose beats a forecast of the dose itself.
 - The adjustment, the new rate over the previous, forecasts where it is the decision
   (simulation/mimic_iv/adjustments.py, adjustments.txt):
-  - Heparin by PTT, 39,688 decisions: where the rate changed, 9% against 16% for keeping it; direction right 85%;
+  - Heparin by PTT, 39,491 decisions: where the rate changed, 9% against 16% for keeping it; direction right 85%;
     whether it changes, skill 0.17. Decisions as forecast reached the PTT range more often than those departing from
-    it, in most bands; at a low PTT (45), going above the forecast did better (55% against 45%).
+    it, in most bands; at a low PTT (45), going above the forecast did better (55% against 44%).
   - Insulin by glucose: 33% against 40%, direction right 65%. Outcomes confounded: the glucose trend is not in the
     state.
 
@@ -108,8 +108,8 @@ each episode's tool, the one charted most during it, half the patients training.
 
 A caregiver's own past decisions against everyone's (simulation/mimic_iv/practitioners.py, practitioners.txt).
 
-- Heparin: own 6%, pooled 6%; outcome gaps between caregivers hold weakly across halves of patients (0.31).
-- Insulin: own 37%, pooled 39%; outcome gaps hold moderately (0.51).
+- Heparin: own 6%, pooled 6%; outcome gaps between caregivers hold weakly across halves of patients (0.30).
+- Insulin: own 37%, pooled 39%; outcome gaps hold moderately (0.52).
 
 ## Not forecastable, or not worth it
 

@@ -15,14 +15,15 @@ def periods():
                      times the share of its planned cost not yet earned (from the period's sheet, EV over the
                      baseline cost of the step's activities)
           EVM        the workbook's own: EAC at PF = 1 (AC + BAC - EV), PF = CPI, PF = SCI(t), PF = 0.8 CPI + 0.2 SPI(t)
-       Typical error as a share of the final cost, by period, and the houses where the model is the closer."""
+       Typical error as a share of the final cost, by period, and the houses where the model is the closer; then the
+       model and the reference class pooled over every period (unfolding.at_periods)."""
     import re
     from importers.import_dslib_construction import PROJECTS, SOURCE, norm, step_of
     from importers.xlsx import workbook
     M = business.load_model("dslib-construction")
     names = {"PF=1": "EAC (PF=1)", "CPI": "EAC (PF=CPI)", "SCI(t)": "EAC (PF=SCI(t))",
              "0.8 CPI + 0.2 SPI(t)": "EAC (PF=0.8*CPI+0.2*SPI(t))"}
-    by_period = {}
+    by_period, unforecast = {}, []
     for code in PROJECTS:
         i = next(p for p in M["selections"] if p.startswith(code) or code in p)
         sheets, rows = workbook(next(SOURCE.glob(f"{code}*.xlsx")))
@@ -38,6 +39,9 @@ def periods():
         past = {**M, "trace": [r for r in M["trace"] if r.project != i]}
         offered = business.offer(past, M["selections"], i, 0.5)
         forecast = {s: v.get("cost") for s, v in offered.step_samples.items() if v.get("cost")}
+        if not forecast:                                 # no step forecast from the others (2026-12-02): not scored
+            unforecast.append(code)
+            continue
         for k, (tp, row) in enumerate(zip(tps[:-1], overview)):        # the last period is the outcome
             acts = {str(r[0]): r for r in rows(tp)[3:] if r and r[0] is not None and str(r[0]) in step}
             ac = float(row[head.index("Actual Cost (AC)")])
@@ -50,15 +54,115 @@ def periods():
             left = [ac + sum(forecast[s][j] * max(0.0, 1 - earned.get(s, 0) / planned[s])
                              for s in forecast if planned.get(s)) for j in range(n)]
             evm = {name: float(row[head.index(col)]) for name, col in names.items()}
-            by_period.setdefault(k + 1, []).append((final, percentile(left, 0.5), evm, percentile(left, 0.8)))
+            by_period.setdefault(k + 1, []).append((final, percentile(left, 0.5), evm, percentile(left, 0.8), i, ac))
     print("Final cost forecast at each tracking period: typical error as a share of the final cost; model closer than "
-          "EAC (PF=CPI) / that closer; over at r 0.8")
+          "EAC (PF=CPI) / that closer; over at r 0.8"
+          + (f"; no step forecast, not scored: {', '.join(unforecast)}" if unforecast else ""))
     for k, xs in sorted(by_period.items()):
         err = lambda f: st.median(abs(a - f(x)) / a for x in xs for a in [x[0]])
         cells = [f"model {err(lambda x: x[1]):.1%}"] + [f"{n} {err(lambda x, n=n: x[2][n]):.1%}" for n in names]
         wins = sum(abs(x[0] - x[1]) < abs(x[0] - x[2]["CPI"]) for x in xs)
         over = sum(x[0] > x[3] for x in xs) / len(xs)
         print(f"  period {k} ({len(xs)} houses): " + " | ".join(cells) + f"; {wins} / {len(xs) - wins}; over {over:.2f}")
+    # pooled over the periods, with the reference class beside (2026-12-02; unfolding.at_periods)
+    print("\n".join(unfolding.at_periods(M, "cost", [(x[4], k, x[0], x[1], x[3], x[5])
+                                                     for k, xs in sorted(by_period.items()) for x in xs])))
+
+
+def earned_schedule_planned():
+    """earned_schedule with the plan: each step's planned duration informing its duration forecast, as its planned
+       cost does (the importer's "planned duration" descriptors, kept out of dataset.json's uses)."""
+    earned_schedule(planned=True)
+
+
+def earned_schedule(planned=False):
+    """The final duration forecast at each of Vanhoucke's own tracking periods (each workbook's Tracking Overview,
+       its status dates), against the final actual duration (the project's actual duration at the last period),
+       in the workbooks' working days:
+          model      the working days elapsed, plus the longest path through the derived process of each step's
+                     remaining duration: its forecast (business.offer, every other project's records) times the
+                     share of its activities' baseline duration not yet completed (the period's sheet)
+          ES         the workbook's own earned schedule forecasts, EAC(t)-ES at PF = 1, PF = SPI(t), PF = SCI(t),
+                     each a date, taken as the working days elapsed plus the weekdays from the status date to it
+       Typical error as a share of the final duration, by period; the projects where the model is the closer
+       than each; over at r 0.8."""
+    import re
+    from datetime import date, timedelta
+    from business.analysis.accumulation import accumulate, add_job_orders, product_values
+    from business.analysis.forecasting import product_value
+    from importers.import_dslib import HOURS_A_DAY, hours
+    from importers.import_dslib_construction import PROJECTS, SOURCE, norm, step_of
+    from importers.xlsx import workbook
+    from simulation.progress import Progress
+
+    def weekdays(a, b):                                  # Excel serials, a's day to b's, Monday to Friday
+        d, end, n = date(1899, 12, 30) + timedelta(days=int(float(a))), \
+            date(1899, 12, 30) + timedelta(days=int(float(b))), 0
+        while d < end:
+            d += timedelta(days=1)
+            n += d.weekday() < 5
+        return n
+
+    M = business.load_model("dslib-construction")
+    if planned:
+        plan = {(x.id, d.name) for x in M["T"].nodes.values() for d in x.descriptors
+                if d.name.startswith("planned duration")}
+        if not plan:
+            raise ValueError("no planned duration descriptors: reimport dslib-construction")
+        M["uses"] = {**M["uses"], "duration": set(M["uses"]["duration"]) | plan}
+        print(f"with the plan: {len(plan)} planned duration descriptors informing duration")
+    ops = M["operators"]["duration"]
+    names = {"PF=1": "EAC(t)-ES (PF=1)", "SPI(t)": "EAC(t)-ES (PF=SPI(t))", "SCI(t)": "EAC(t)-ES (PF=SCI(t))"}
+    by_period, unforecast = {}, []
+    bar = Progress("projects", len(PROJECTS))
+    for code in PROJECTS:
+        bar.step()
+        i = next(p for p in M["selections"] if p.startswith(code) or code in p)
+        sheets, rows = workbook(next(SOURCE.glob(f"{code}*.xlsx")))
+        schedule = [r for r in rows("Baseline Schedule")[2:] if r and r[0] is not None and r[2]]
+        codes = [str(r[2]) for r in schedule]
+        phase = {str(r[2]): norm(r[1]) for r in schedule if str(r[2]).count(".") == 1}
+        step = {str(r[0]): step_of(norm(r[1]), phase.get(".".join(str(r[2]).split(".")[:2])))
+                for r in schedule if not any(c.startswith(str(r[2]) + ".") for c in codes)}
+        overview = [r for r in rows("Tracking Overview")[2:] if r and r[0]]
+        head = rows("Tracking Overview")[1]
+        tps = [s for s in sheets if s.startswith("Project Control") or re.fullmatch(r"TP\d+", s)]
+        final = hours(rows(tps[-1])[3][12]) / HOURS_A_DAY
+        past = {**M, "trace": [r for r in M["trace"] if r.project != i]}
+        offered = business.offer(past, M["selections"], i, 0.5)
+        process = offered.process
+        forecast = {s: v.get("duration") for s, v in offered.step_samples.items()}
+        if not final or not all(forecast.get(s) for s in process.steps):
+            unforecast.append(code)                      # a step with no forecast from the others: not scored
+            continue
+        products = product_values(process, M["G"], "duration", ops,
+                                  lambda e: product_value(e, "duration", i, M["selections"], M["mu"]))
+        ordered = add_job_orders(process, M["G"])
+        for k, (tp, row) in enumerate(zip(tps[:-1], overview)):        # the last period is the outcome
+            acts = [r for r in rows(tp)[3:] if r and r[0] is not None and str(r[0]) in step]
+            planned, done = {}, {}
+            for r in acts:
+                s, d = step[str(r[0])], hours(r[4])
+                planned[s] = planned.get(s, 0) + d
+                done[s] = done.get(s, 0) + d * float(r[20] or 0)
+            left = {s: [y * max(0.0, 1 - done.get(s, 0) / planned[s]) if planned.get(s) else y for y in ys]
+                    for s, ys in forecast.items() if s in process.steps}
+            runs = accumulate(ordered, left, products, ops)[1]
+            elapsed = hours(rows(tp)[3][12]) / HOURS_A_DAY
+            model = [elapsed + x / HOURS_A_DAY for x in runs]
+            status = row[head.index("Status date")]
+            es = {n: elapsed + weekdays(status, row[head.index(col)]) for n, col in names.items()}
+            by_period.setdefault(k + 1, []).append((final, percentile(model, 0.5), es, percentile(model, 0.8)))
+    print("Final duration forecast at each tracking period, working days: typical error as a share of the final "
+          "duration; projects where the model is closer than EAC(t)-ES at PF = 1, SPI(t), SCI(t); over at r 0.8"
+          + (f"; no step forecast, not scored: {', '.join(unforecast)}" if unforecast else ""))
+    for k, xs in sorted(by_period.items()):
+        err = lambda f: st.median(abs(x[0] - f(x)) / x[0] for x in xs)
+        cells = [f"model {err(lambda x: x[1]):.1%}"] + [f"{n} {err(lambda x, n=n: x[2][n]):.1%}" for n in names]
+        wins = [sum(abs(x[0] - x[1]) < abs(x[0] - x[2][n]) for x in xs) for n in names]
+        over = sum(x[0] > x[3] for x in xs) / len(xs)
+        print(f"  period {k} ({len(xs)} projects): " + " | ".join(cells)
+              + f"; closer {' / '.join(map(str, wins))} of {len(xs)}; over {over:.2f}")
 
 
 def evm():

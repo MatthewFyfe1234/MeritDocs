@@ -107,7 +107,9 @@ step's ended values that long or longer (simulation/running_bound.py, running-bo
 in advance), on all 500 applications: the model 67% to 61% (0.30 to 0.26 over at r 0.8), but the ratio error, over
 and under alike, barely moves (99% to 98%) and application by application it is a coin toss (closer in 249 against
 247). The baseline stays ahead (60%, ratio error 87%; closer than the bounded model in 282 against 217, p 0.004). The
-typical error's gain is the forecasts running less high, not running closer.
+typical error's gain is the forecasts running less high, not running closer. Given running applications as a lower
+bound too (simulation/baseline_bound.py, baseline-bound.txt), the baseline 57% (ratio error 85%), closer than the
+bounded model in 289 applications against 211 (p 0.001).
 
 ### Agents on a step
 

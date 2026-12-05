@@ -1,0 +1,50 @@
+{
+ "rs": [
+  0.5,
+  0.8,
+  0.9
+ ],
+ "metric": "readmitted",
+ "settings": {
+  "per_fold": 0,
+  "cap": 500,
+  "contexts": false,
+  "preparation": {
+   "folds": {
+    "kind": "others"
+   },
+   "sample": 1500,
+   "score": "steps"
+  }
+ },
+ "projects": [],
+ "summary": {},
+ "typical": {},
+ "folds": [],
+ "steps": {},
+ "categorical": {
+  "discharge-coordinator-patient-access-bed-management-2": {
+   "n": 487,
+   "values": {
+    "No": {
+     "share": 0.8357289527720739,
+     "brier": {
+      "model": 0.13200781689938398,
+      "baseline": 0.1376500193727028
+     }
+    },
+    "Yes": {
+     "share": 0.16427104722792607,
+     "brier": {
+      "model": 0.13200781689938398,
+      "baseline": 0.1376500193727028
+     }
+    }
+   },
+   "likeliest": {
+    "model": 0.8357289527720739,
+    "baseline": 0.8357289527720739
+   }
+  }
+ }
+}

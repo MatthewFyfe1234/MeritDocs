@@ -136,7 +136,9 @@ stage's ended values that long or longer (simulation/running_bound.py; forward-c
 advance), on the 461 permits every arm forecast: the model 98% to 75% (ratio error 164% to 113%, 0.53 to 0.40 over
 at r 0.8) against the baseline's 107%. Calibrated on earlier folds as well, no further gain (78%); the baseline
 calibrated alike 82% (ratio error 145% against the model's 117%), the model closer on 261 permits against 199 (p
-0.004). As above, the running permits only the steps can use.
+0.004). Given running permits as a lower bound too (simulation/baseline_bound.py, baseline-bound.txt), the baseline
+reaches 81% (ratio error 131%, 0.47 over at r 0.8) against the bounded model's 75% (113%, 0.40), the model closer in
+268 permits against 192 (p < 0.001): the lead holds on equal terms, the steps' own.
 
 ### The whole-project baseline's reference class
 

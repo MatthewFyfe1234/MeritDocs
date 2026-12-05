@@ -28,8 +28,8 @@ export const paper: PaperConfig = {
       specification while also forecasting outcomes<Rev>, determining agent eligibility and supporting project
       control</Rev>. We <Rev>propose and formalise</Rev> Stigmergic Project
       Delivery (SPD). <Rev>Building on the concept of an operational domain (all the operations its projects might entail), the model derives a project&rsquo;s process from its specification, which
-      remains dynamic during execution. A trace left within that process by earlier projects, attributed to the specific agents, tools and
-      materials involved, drives risk-aware forecasting and control, by the same mechanism, and enables stigmergic coordination</Rev>.{' '}
+      remains dynamic during execution. A trace left within that process by earlier projects, attributed to the specific resources
+      involved, drives risk-aware forecasting and control by one mechanism, and enables stigmergic coordination</Rev>.{' '}
       <Rev>The plan, its forecasts and the record of execution all refer to the same steps by construction,
       because the specification is mapped to the process.</Rev> <Rev>SPD can thereby take over work that project management performs by hand.</Rev>{' '}
       <Rev>We position SPD against prior work on deriving process from a specification, project scheduling,

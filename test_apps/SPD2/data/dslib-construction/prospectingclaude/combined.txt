@@ -1,14 +1,14 @@
-dslib-construction cost, leave-one-out, 10 arms declared in advance, on the 16 projects every arm forecast: typical error, ratio error, over at r 0.8; then calibrated (jackknife)
-  as is                        forecast 16: 5%, 6%, 0.31 | calibrated 4%, 4%, 0.19
-  ratio                        forecast 16: 6%, 6%, 0.31 | calibrated 2%, 2%, 0.19
-  plan M2                      forecast 16: 4%, 4%, 0.25 | calibrated 4%, 4%, 0.19
-  ratio + plan M2              forecast 16: 4%, 4%, 0.31 | calibrated 2%, 2%, 0.19
-  ratio + plan M5              forecast 16: 3%, 3%, 0.31 | calibrated 2%, 2%, 0.19
-  ratio + robust               forecast 16: 5%, 6%, 0.31 | calibrated 3%, 3%, 0.19
-  ratio + robust + plan M2     forecast 16: 4%, 4%, 0.31 | calibrated 2%, 2%, 0.19
-  ratio + fallback + plan M2   forecast 16: 4%, 4%, 0.31 | calibrated 2%, 2%, 0.19
-  log + ratio + plan M2        forecast 16: 5%, 5%, 0.25 | calibrated 3%, 3%, 0.19
-  cost only + ratio + plan M2  forecast 16: 5%, 5%, 0.31 | calibrated 3%, 3%, 0.19
+dslib-construction cost, leave-one-out, 10 arms declared in advance, on the 24 projects every arm forecast: typical error, ratio error, over at r 0.8; then calibrated (jackknife)
+  as is                        forecast 24: 5%, 5%, 0.38 | calibrated 4%, 4%, 0.21
+  ratio                        forecast 24: 4%, 4%, 0.33 | calibrated 4%, 4%, 0.21
+  plan M2                      forecast 24: 3%, 3%, 0.33 | calibrated 3%, 3%, 0.21
+  ratio + plan M2              forecast 24: 3%, 3%, 0.33 | calibrated 3%, 3%, 0.21
+  ratio + plan M5              forecast 24: 2%, 2%, 0.29 | calibrated 2%, 2%, 0.21
+  ratio + robust               forecast 24: 5%, 5%, 0.33 | calibrated 4%, 4%, 0.21
+  ratio + robust + plan M2     forecast 24: 3%, 3%, 0.33 | calibrated 3%, 3%, 0.21
+  ratio + fallback + plan M2   forecast 24: 3%, 3%, 0.33 | calibrated 3%, 3%, 0.21
+  log + ratio + plan M2        forecast 24: 4%, 4%, 0.17 | calibrated 4%, 4%, 0.21
+  cost only + ratio + plan M2  forecast 24: 22%, 22%, 0.29 | calibrated 8%, 9%, 0.25
 ratio + plan M2, project by project:
-  against the model as it is (6% ratio error, typical 5%): closer on 12, further on 4, sign test p 0.08
-  against the scaled plan (2% ratio error, typical 2%): closer on 4, further on 12, sign test p 0.08
+  against the model as it is (5% ratio error, typical 5%): closer on 17, further on 7, sign test p 0.06
+  against the scaled plan (2% ratio error, typical 2%): closer on 6, further on 18, sign test p 0.02

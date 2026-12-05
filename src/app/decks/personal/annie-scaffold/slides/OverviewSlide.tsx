@@ -4,6 +4,7 @@ import { infectionsIn, systems } from '../data';
 import type { SystemId } from '../data';
 import { systemHeat, useScaffold } from '../store';
 import { Flag } from 'lucide-react';
+import { useT } from '../i18n';
 import { HEAT, REVIEW, ReviewFlag, StagePill, StatusPill } from '../components';
 
 // Node geometry in SVG units (viewBox 500 × 320). Environmental and nutritional are in the list only, not on the map.
@@ -26,6 +27,7 @@ const edgeStyle = { stroke: 'var(--slide-primary)', strokeWidth: 1.4, opacity: 0
 
 function Graph() {
   const s = useScaffold();
+  const t = useT();
   const hub = nodes.immune;
 
   return (
@@ -58,9 +60,9 @@ function Graph() {
       <path d={`M 22 ${nodes.vector.cy + nodes.vector.h / 2} Q 2 170 ${nodes.nervous.cx - nodes.nervous.w / 2} ${nodes.nervous.cy - 6}`}
         stroke="var(--slide-accent)" strokeWidth="1.2" strokeDasharray="4 3" fill="none" opacity="0.6" />
       <text x="16" y="168" fontSize="8.5" fontStyle="italic" fill="var(--slide-accent)" opacity="0.8">
-        <tspan x="16">Bartonella,</tspan>
-        <tspan x="16" dy="10">neuroborreliosis</tspan>
-        <tspan x="16" dy="10">straddle both</tspan>
+        <tspan x="16">{t('Bartonella,')}</tspan>
+        <tspan x="16" dy="10">{t('neuroborreliosis')}</tspan>
+        <tspan x="16" dy="10">{t('straddle both')}</tspan>
       </text>
 
       {systems.filter(sys => onMap(sys.id)).map(sys => {
@@ -83,11 +85,11 @@ function Graph() {
               fill={c.fill} stroke={c.stroke} strokeWidth={sys.role === 'hub' ? 2 : 1.2} />
             {sys.lines.map((line, i) => (
               <text key={i} x={n.cx} y={top + i * lineH} textAnchor="middle" fontSize="10.5" fontWeight="700" fill={c.text}>
-                {line}
+                {t(line)}
               </text>
             ))}
             <text x={n.cx} y={y + n.h - 5} textAnchor="middle" fontSize="7.5" fill={c.text} opacity="0.7">
-              {count} candidate{count === 1 ? '' : 's'}
+              {count} {t(count === 1 ? 'candidate' : 'candidates')}
             </text>
             {ruledOut && (
               <line x1={x + 6} y1={n.cy} x2={x + n.w - 6} y2={n.cy} stroke={c.stroke} strokeWidth="1.5" />
@@ -100,6 +102,7 @@ function Graph() {
 }
 
 function Legend() {
+  const t = useT();
   const swatch = (fill: string, stroke: string, extra?: CSSProperties) => (
     <span className="inline-block w-3 h-2.5 rounded-sm" style={{ backgroundColor: fill, border: `1px solid ${stroke}`, ...extra }} />
   );
@@ -115,17 +118,18 @@ function Legend() {
   return (
     <div className="flex flex-wrap gap-x-3 gap-y-1 text-[8.5px] shrink-0" style={{ color: 'var(--slide-text)' }}>
       {items.map(it => (
-        <span key={it.label} className="inline-flex items-center gap-1">{it.el}{it.label}</span>
+        <span key={it.label} className="inline-flex items-center gap-1">{it.el}{t(it.label)}</span>
       ))}
     </div>
   );
 }
 
 export function OverviewSlide() {
+  const t = useT();
   return (
     <SlideLayout
-      title="System Map and Status"
-      subtitle="Arrows: dysfunction in A drives or worsens B. Node colour shows the worst outstanding status among that system's infections."
+      title={t('System Map and Status')}
+      subtitle={t("Arrows: dysfunction in A drives or worsens B. Node colour shows the worst outstanding status among that system's infections.")}
     >
       <div className="flex-1 min-h-0 flex gap-5">
         {/* Left: dependency graph */}
@@ -143,11 +147,11 @@ export function OverviewSlide() {
                 <div key={id} className="break-inside-avoid mb-3">
                   <div className="text-[11px] font-bold uppercase tracking-wider pb-0.5 mb-1"
                     style={{ color: 'var(--slide-primary)', borderBottom: '1px solid var(--slide-border-primary)' }}>
-                    {sys.label}
+                    {t(sys.label)}
                   </div>
                   {infectionsIn(id).map(inf => (
                     <div key={inf.id} className="flex items-center gap-1 py-[2.5px]">
-                      <span className="flex-1 truncate text-[12px]" style={{ color: 'var(--slide-text)' }}>{inf.name}</span>
+                      <span className="flex-1 truncate text-[12px]" style={{ color: 'var(--slide-text)' }}>{t(inf.name)}</span>
                       <ReviewFlag inf={inf} />
                       <StatusPill inf={inf} />
                       <StagePill inf={inf} />

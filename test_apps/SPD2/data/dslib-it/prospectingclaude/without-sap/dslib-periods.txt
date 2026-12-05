@@ -1,0 +1,33 @@
+DSLIB IT, final cost forecast at each tracking period: typical error as a share of the final cost; model closer than EAC (PF=CPI) / that closer; over at r 0.8
+
+all projects
+  period 1 (14 projects): model 33.6% | PF=1 31.1% | CPI 15.2% | SCI(t) 271.0% | 0.8 CPI + 0.2 SPI(t) 25.5%; 4 / 10; over 0.36
+    own record: full 19.8%, over 0.21, closer than CPI 6 | fitted 29.6%, over 0.29, closer than CPI 4 | evidence 29.0%, over 0.29, closer than CPI 5 | placebo fitted 33.6%, over 0.36, closer than CPI 4; b 0.14, fitted for 8
+  period 2 (13 projects): model 19.5% | PF=1 13.2% | CPI 12.8% | SCI(t) 27.4% | 0.8 CPI + 0.2 SPI(t) 12.4%; 5 / 8; over 0.46
+    own record: full 17.2%, over 0.31, closer than CPI 5 | fitted 17.0%, over 0.38, closer than CPI 5 | evidence 12.1%, over 0.31, closer than CPI 7 | placebo fitted 18.7%, over 0.38, closer than CPI 5; b 0.15, fitted for 5
+  period 3 (8 projects): model 8.7% | PF=1 5.2% | CPI 8.6% | SCI(t) 10.5% | 0.8 CPI + 0.2 SPI(t) 8.5%; 3 / 5; over 0.50
+    own record: full 12.4%, over 0.50, closer than CPI 3 | fitted 10.6%, over 0.38, closer than CPI 3 | evidence 12.3%, over 0.62, closer than CPI 4 | placebo fitted 8.7%, over 0.50, closer than CPI 3; b 0.73, fitted for 5
+  period 4 (3 projects): model 10.9% | PF=1 2.4% | CPI 3.0% | SCI(t) 6.6% | 0.8 CPI + 0.2 SPI(t) 3.6%; 0 / 3; over 0.67
+    own record: full 6.9%, over 0.33, closer than CPI 0 | fitted 10.9%, over 0.67, closer than CPI 0 | evidence 1.8%, over 0.67, closer than CPI 1 | placebo fitted 10.9%, over 0.67, closer than CPI 0; b 0.00, fitted for 0
+  period 5 (2 projects): model 1.7% | PF=1 2.6% | CPI 1.6% | SCI(t) 2.6% | 0.8 CPI + 0.2 SPI(t) 2.0%; 1 / 1; over 0.00
+    own record: full 1.9%, over 0.00, closer than CPI 1 | fitted 1.7%, over 0.00, closer than CPI 1 | evidence 1.9%, over 0.00, closer than CPI 1 | placebo fitted 1.7%, over 0.00, closer than CPI 1; b 0.00, fitted for 0
+
+pooled over every tracking period (40 project-periods):
+  model            typical error / actual 19.9%, / forecast 21.7%; over at r 0.8 0.42
+  reference class  none: the whole-project forecast matches no other project here
+
+actuals not copying the plan
+  period 1 (13 projects): model 29.7% | PF=1 35.7% | CPI 13.3% | SCI(t) 137.8% | 0.8 CPI + 0.2 SPI(t) 23.5%; 4 / 9; over 0.31
+    own record: full 16.5%, over 0.15, closer than CPI 6 | fitted 23.7%, over 0.23, closer than CPI 5 | evidence 23.8%, over 0.23, closer than CPI 5 | placebo fitted 29.7%, over 0.31, closer than CPI 4; b 0.26, fitted for 10
+  period 2 (12 projects): model 18.3% | PF=1 14.4% | CPI 14.8% | SCI(t) 24.6% | 0.8 CPI + 0.2 SPI(t) 12.7%; 5 / 7; over 0.42
+    own record: full 16.2%, over 0.25, closer than CPI 5 | fitted 14.6%, over 0.33, closer than CPI 7 | evidence 11.4%, over 0.25, closer than CPI 7 | placebo fitted 13.3%, over 0.33, closer than CPI 5; b 0.22, fitted for 8
+  period 3 (7 projects): model 5.7% | PF=1 6.9% | CPI 8.8% | SCI(t) 11.9% | 0.8 CPI + 0.2 SPI(t) 9.4%; 3 / 4; over 0.43
+    own record: full 11.3%, over 0.43, closer than CPI 3 | fitted 10.1%, over 0.43, closer than CPI 2 | evidence 11.5%, over 0.57, closer than CPI 4 | placebo fitted 5.0%, over 0.43, closer than CPI 3; b 0.36, fitted for 4
+  period 4 (2 projects): model 23.2% | PF=1 1.6% | CPI 7.3% | SCI(t) 7.8% | 0.8 CPI + 0.2 SPI(t) 6.5%; 0 / 2; over 0.50
+    own record: full 23.3%, over 0.50, closer than CPI 0 | fitted 23.2%, over 0.50, closer than CPI 0 | evidence 23.3%, over 0.50, closer than CPI 0 | placebo fitted 23.2%, over 0.50, closer than CPI 0; b 0.00, fitted for 0
+  period 5 (2 projects): model 1.7% | PF=1 2.6% | CPI 1.6% | SCI(t) 2.6% | 0.8 CPI + 0.2 SPI(t) 2.0%; 1 / 1; over 0.00
+    own record: full 1.9%, over 0.00, closer than CPI 1 | fitted 1.7%, over 0.00, closer than CPI 1 | evidence 1.9%, over 0.00, closer than CPI 1 | placebo fitted 1.7%, over 0.00, closer than CPI 1; b 0.00, fitted for 0
+
+pooled over every tracking period (36 project-periods):
+  model            typical error / actual 19.1%, / forecast 20.2%; over at r 0.8 0.36
+  reference class  none: the whole-project forecast matches no other project here

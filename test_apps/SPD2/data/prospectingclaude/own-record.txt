@@ -263,204 +263,218 @@ hot turnaround: the rest forecast after k steps done, by the project's own recor
     paired, fitted recent: against the model closer in 3, further in 12; sign test p 0.0352 | against the placebo closer in 6, further in 15; sign test p 0.0784
 
 == dslib-construction
-dslib-construction cost: 0 projects whose steps overlapped left out, 16 kept
+dslib-construction cost: 0 projects whose steps overlapped left out, 24 kept
 dslib-construction cost: the rest forecast after k steps done, by the project's own record so far; typical error (share over at r 0.8), n checkpoints; b fitted on the projects begun earlier, 20 or more
-  after 1 done (n 16, 0 with b fitted): model 5% (0.25)
-    last    full 5% (0.19) | fitted 5% (0.25) | fading 5% (0.31) | evidence 5% (0.25); b 0.00
-    mean    full 5% (0.19) | fitted 5% (0.25) | fading 5% (0.25) | evidence 5% (0.25); b 0.00
-    recent  full 5% (0.19) | fitted 5% (0.25) | fading 5% (0.25) | evidence 5% (0.25); b 0.00
-    trend   full 5% (0.19) | fitted 5% (0.25) | fading 5% (0.31) | evidence 5% (0.25); b 0.00
-    placebo fitted 5% (0.25); b 0.00
+  after 1 done (n 22, 0 with b fitted): model 5% (0.41)
+    last    full 5% (0.32) | fitted 5% (0.41) | fading 5% (0.41) | evidence 5% (0.32); b 0.00
+    mean    full 5% (0.32) | fitted 5% (0.41) | fading 5% (0.41) | evidence 5% (0.32); b 0.00
+    recent  full 5% (0.32) | fitted 5% (0.41) | fading 5% (0.41) | evidence 5% (0.32); b 0.00
+    trend   full 5% (0.32) | fitted 5% (0.41) | fading 5% (0.41) | evidence 5% (0.32); b 0.00
+    placebo fitted 5% (0.41); b 0.00
     paired, fitted mean: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
     paired, fitted recent: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
-  after 2 done (n 16, 0 with b fitted): model 5% (0.25)
-    last    full 5% (0.25) | fitted 5% (0.25) | fading 5% (0.25) | evidence 6% (0.31); b 0.00
-    mean    full 6% (0.31) | fitted 5% (0.25) | fading 5% (0.25) | evidence 6% (0.31); b 0.00
-    recent  full 6% (0.31) | fitted 5% (0.25) | fading 5% (0.31) | evidence 6% (0.31); b 0.00
-    trend   full 6% (0.12) | fitted 5% (0.25) | fading 5% (0.31) | evidence 5% (0.25); b 0.00
-    placebo fitted 5% (0.25); b 0.00
+  after 2 done (n 21, 0 with b fitted): model 5% (0.33)
+    last    full 6% (0.19) | fitted 5% (0.33) | fading 5% (0.38) | evidence 6% (0.33); b 0.00
+    mean    full 7% (0.33) | fitted 5% (0.33) | fading 6% (0.29) | evidence 6% (0.33); b 0.00
+    recent  full 6% (0.24) | fitted 5% (0.33) | fading 6% (0.33) | evidence 6% (0.33); b 0.00
+    trend   full 8% (0.19) | fitted 5% (0.33) | fading 5% (0.29) | evidence 6% (0.19); b 0.00
+    placebo fitted 5% (0.33); b 0.00
     paired, fitted mean: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
     paired, fitted recent: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
-  after 3 done (n 16, 0 with b fitted): model 6% (0.25)
-    last    full 6% (0.19) | fitted 6% (0.25) | fading 6% (0.25) | evidence 5% (0.19); b 0.00
-    mean    full 4% (0.19) | fitted 6% (0.25) | fading 6% (0.25) | evidence 5% (0.19); b 0.00
-    recent  full 5% (0.19) | fitted 6% (0.25) | fading 6% (0.25) | evidence 5% (0.31); b 0.00
-    trend   full 11% (0.19) | fitted 6% (0.25) | fading 6% (0.25) | evidence 5% (0.19); b 0.00
-    placebo fitted 6% (0.25); b 0.00
+  after 3 done (n 20, 0 with b fitted): model 6% (0.30)
+    last    full 8% (0.20) | fitted 6% (0.30) | fading 6% (0.35) | evidence 5% (0.15); b 0.00
+    mean    full 5% (0.05) | fitted 6% (0.30) | fading 6% (0.30) | evidence 6% (0.20); b 0.00
+    recent  full 5% (0.10) | fitted 6% (0.30) | fading 6% (0.35) | evidence 5% (0.10); b 0.00
+    trend   full 11% (0.20) | fitted 6% (0.30) | fading 6% (0.30) | evidence 6% (0.20); b 0.00
+    placebo fitted 6% (0.30); b 0.00
     paired, fitted mean: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
     paired, fitted recent: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
-  after 4 done (n 15, 0 with b fitted): model 5% (0.27)
-    last    full 17% (0.47) | fitted 5% (0.27) | fading 5% (0.27) | evidence 9% (0.33); b 0.00
-    mean    full 3% (0.07) | fitted 5% (0.27) | fading 5% (0.27) | evidence 2% (0.07); b 0.00
-    recent  full 8% (0.20) | fitted 5% (0.27) | fading 5% (0.27) | evidence 6% (0.20); b 0.00
-    trend   full 18% (0.47) | fitted 5% (0.27) | fading 5% (0.27) | evidence 12% (0.33); b 0.00
-    placebo fitted 5% (0.27); b 0.00
+  after 4 done (n 19, 0 with b fitted): model 5% (0.32)
+    last    full 11% (0.37) | fitted 5% (0.32) | fading 5% (0.37) | evidence 10% (0.37); b 0.00
+    mean    full 5% (0.05) | fitted 5% (0.32) | fading 5% (0.32) | evidence 3% (0.05); b 0.00
+    recent  full 8% (0.26) | fitted 5% (0.32) | fading 5% (0.32) | evidence 5% (0.16); b 0.00
+    trend   full 12% (0.42) | fitted 5% (0.32) | fading 5% (0.32) | evidence 8% (0.42); b 0.00
+    placebo fitted 5% (0.32); b 0.00
     paired, fitted mean: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
     paired, fitted recent: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
-  after 5 done (n 15, 0 with b fitted): model 4% (0.27)
-    last    full 16% (0.53) | fitted 4% (0.27) | fading 4% (0.27) | evidence 10% (0.53); b 0.00
-    mean    full 6% (0.27) | fitted 4% (0.27) | fading 4% (0.27) | evidence 3% (0.13); b 0.00
-    recent  full 14% (0.47) | fitted 4% (0.27) | fading 5% (0.27) | evidence 8% (0.47); b 0.00
-    trend   full 28% (0.53) | fitted 4% (0.27) | fading 4% (0.27) | evidence 18% (0.53); b 0.00
-    placebo fitted 4% (0.27); b 0.00
+  after 5 done (n 19, 0 with b fitted): model 5% (0.21)
+    last    full 14% (0.47) | fitted 5% (0.21) | fading 5% (0.21) | evidence 9% (0.47); b 0.00
+    mean    full 5% (0.21) | fitted 5% (0.21) | fading 5% (0.21) | evidence 3% (0.11); b 0.00
+    recent  full 11% (0.42) | fitted 5% (0.21) | fading 5% (0.21) | evidence 7% (0.32); b 0.00
+    trend   full 20% (0.47) | fitted 5% (0.21) | fading 5% (0.21) | evidence 14% (0.42); b 0.00
+    placebo fitted 5% (0.21); b 0.00
     paired, fitted mean: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
     paired, fitted recent: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
-  after 6 done (n 15, 0 with b fitted): model 5% (0.27)
-    last    full 4% (0.27) | fitted 5% (0.27) | fading 5% (0.27) | evidence 4% (0.20); b 0.00
-    mean    full 6% (0.20) | fitted 5% (0.27) | fading 5% (0.27) | evidence 2% (0.13); b 0.00
-    recent  full 8% (0.40) | fitted 5% (0.27) | fading 4% (0.27) | evidence 4% (0.20); b 0.00
-    trend   full 17% (0.53) | fitted 5% (0.27) | fading 4% (0.27) | evidence 11% (0.53); b 0.00
-    placebo fitted 5% (0.27); b 0.00
+  after 6 done (n 18, 0 with b fitted): model 6% (0.28)
+    last    full 5% (0.22) | fitted 6% (0.28) | fading 6% (0.22) | evidence 6% (0.28); b 0.00
+    mean    full 6% (0.28) | fitted 6% (0.28) | fading 6% (0.28) | evidence 4% (0.22); b 0.00
+    recent  full 8% (0.28) | fitted 6% (0.28) | fading 6% (0.22) | evidence 5% (0.22); b 0.00
+    trend   full 16% (0.39) | fitted 6% (0.28) | fading 6% (0.22) | evidence 10% (0.39); b 0.00
+    placebo fitted 6% (0.28); b 0.00
     paired, fitted mean: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
     paired, fitted recent: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
-  after 7 done (n 15, 0 with b fitted): model 5% (0.27)
-    last    full 13% (0.40) | fitted 5% (0.27) | fading 5% (0.27) | evidence 11% (0.40); b 0.00
-    mean    full 3% (0.13) | fitted 5% (0.27) | fading 5% (0.27) | evidence 2% (0.13); b 0.00
-    recent  full 5% (0.40) | fitted 5% (0.27) | fading 5% (0.27) | evidence 6% (0.40); b 0.00
-    trend   full 4% (0.33) | fitted 5% (0.27) | fading 5% (0.27) | evidence 2% (0.27); b 0.00
-    placebo fitted 5% (0.27); b 0.00
-    paired, fitted mean: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
-    paired, fitted recent: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
-  after 8 done (n 15, 0 with b fitted): model 5% (0.27)
-    last    full 4% (0.20) | fitted 5% (0.27) | fading 5% (0.27) | evidence 4% (0.33); b 0.00
-    mean    full 2% (0.13) | fitted 5% (0.27) | fading 5% (0.27) | evidence 2% (0.13); b 0.00
-    recent  full 5% (0.47) | fitted 5% (0.27) | fading 5% (0.27) | evidence 5% (0.47); b 0.00
-    trend   full 4% (0.27) | fitted 5% (0.27) | fading 5% (0.27) | evidence 3% (0.27); b 0.00
-    placebo fitted 5% (0.27); b 0.00
-    paired, fitted mean: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
-    paired, fitted recent: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
-  after 9 done (n 15, 0 with b fitted): model 5% (0.27)
-    last    full 35% (0.73) | fitted 5% (0.27) | fading 4% (0.27) | evidence 27% (0.67); b 0.00
-    mean    full 8% (0.47) | fitted 5% (0.27) | fading 4% (0.27) | evidence 7% (0.33); b 0.00
-    recent  full 28% (0.73) | fitted 5% (0.27) | fading 4% (0.27) | evidence 23% (0.73); b 0.00
-    trend   full 29% (0.80) | fitted 5% (0.27) | fading 4% (0.27) | evidence 22% (0.80); b 0.00
-    placebo fitted 5% (0.27); b 0.00
-    paired, fitted mean: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
-    paired, fitted recent: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
-  after 10 done (n 15, 0 with b fitted): model 4% (0.27)
-    last    full 5% (0.33) | fitted 4% (0.27) | fading 4% (0.27) | evidence 5% (0.27); b 0.00
-    mean    full 4% (0.33) | fitted 4% (0.27) | fading 4% (0.27) | evidence 3% (0.33); b 0.00
-    recent  full 8% (0.53) | fitted 4% (0.27) | fading 4% (0.27) | evidence 7% (0.40); b 0.00
-    trend   full 23% (0.73) | fitted 4% (0.27) | fading 4% (0.27) | evidence 17% (0.67); b 0.00
-    placebo fitted 4% (0.27); b 0.00
-    paired, fitted mean: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
-    paired, fitted recent: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
-  after 11 done (n 15, 0 with b fitted): model 4% (0.27)
-    last    full 12% (0.33) | fitted 4% (0.27) | fading 4% (0.27) | evidence 10% (0.33); b 0.00
-    mean    full 6% (0.47) | fitted 4% (0.27) | fading 4% (0.27) | evidence 5% (0.33); b 0.00
-    recent  full 7% (0.40) | fitted 4% (0.27) | fading 4% (0.27) | evidence 8% (0.33); b 0.00
-    trend   full 13% (0.67) | fitted 4% (0.27) | fading 4% (0.27) | evidence 11% (0.60); b 0.00
-    placebo fitted 4% (0.27); b 0.00
-    paired, fitted mean: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
-    paired, fitted recent: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
-  after 12 done (n 15, 0 with b fitted): model 3% (0.27)
-    last    full 10% (0.27) | fitted 3% (0.27) | fading 4% (0.27) | evidence 10% (0.27); b 0.00
-    mean    full 6% (0.33) | fitted 3% (0.27) | fading 4% (0.27) | evidence 5% (0.33); b 0.00
-    recent  full 4% (0.27) | fitted 3% (0.27) | fading 4% (0.27) | evidence 3% (0.27); b 0.00
-    trend   full 14% (0.47) | fitted 3% (0.27) | fading 4% (0.27) | evidence 12% (0.47); b 0.00
-    placebo fitted 3% (0.27); b 0.00
-    paired, fitted mean: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
-    paired, fitted recent: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
-  after 13 done (n 15, 0 with b fitted): model 4% (0.27)
-    last    full 7% (0.20) | fitted 4% (0.27) | fading 4% (0.27) | evidence 6% (0.13); b 0.00
-    mean    full 6% (0.33) | fitted 4% (0.27) | fading 4% (0.27) | evidence 5% (0.20); b 0.00
-    recent  full 6% (0.20) | fitted 4% (0.27) | fading 4% (0.27) | evidence 7% (0.20); b 0.00
-    trend   full 6% (0.47) | fitted 4% (0.27) | fading 3% (0.27) | evidence 5% (0.40); b 0.00
-    placebo fitted 4% (0.27); b 0.00
-    paired, fitted mean: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
-    paired, fitted recent: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
-  after 14 done (n 15, 0 with b fitted): model 4% (0.27)
-    last    full 10% (0.27) | fitted 4% (0.27) | fading 4% (0.27) | evidence 9% (0.20); b 0.00
-    mean    full 6% (0.33) | fitted 4% (0.27) | fading 4% (0.27) | evidence 4% (0.20); b 0.00
-    recent  full 9% (0.20) | fitted 4% (0.27) | fading 4% (0.27) | evidence 8% (0.20); b 0.00
-    trend   full 4% (0.33) | fitted 4% (0.27) | fading 4% (0.27) | evidence 4% (0.33); b 0.00
-    placebo fitted 4% (0.27); b 0.00
-    paired, fitted mean: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
-    paired, fitted recent: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
-  after 15 done (n 15, 0 with b fitted): model 4% (0.27)
-    last    full 4% (0.27) | fitted 4% (0.27) | fading 4% (0.27) | evidence 4% (0.27); b 0.00
-    mean    full 4% (0.27) | fitted 4% (0.27) | fading 4% (0.27) | evidence 6% (0.20); b 0.00
-    recent  full 5% (0.27) | fitted 4% (0.27) | fading 4% (0.27) | evidence 4% (0.27); b 0.00
-    trend   full 5% (0.20) | fitted 4% (0.27) | fading 4% (0.27) | evidence 4% (0.20); b 0.00
-    placebo fitted 4% (0.27); b 0.00
-    paired, fitted mean: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
-    paired, fitted recent: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
-  after 16 done (n 15, 0 with b fitted): model 4% (0.27)
-    last    full 5% (0.27) | fitted 4% (0.27) | fading 3% (0.27) | evidence 4% (0.27); b 0.00
-    mean    full 7% (0.20) | fitted 4% (0.27) | fading 4% (0.27) | evidence 6% (0.13); b 0.00
-    recent  full 5% (0.13) | fitted 4% (0.27) | fading 4% (0.27) | evidence 4% (0.13); b 0.00
-    trend   full 5% (0.13) | fitted 4% (0.27) | fading 4% (0.27) | evidence 5% (0.13); b 0.00
-    placebo fitted 4% (0.27); b 0.00
-    paired, fitted mean: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
-    paired, fitted recent: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
-  after 17 done (n 15, 0 with b fitted): model 4% (0.27)
-    last    full 6% (0.47) | fitted 4% (0.27) | fading 4% (0.27) | evidence 6% (0.47); b 0.00
-    mean    full 6% (0.20) | fitted 4% (0.27) | fading 4% (0.27) | evidence 4% (0.13); b 0.00
-    recent  full 4% (0.20) | fitted 4% (0.27) | fading 4% (0.27) | evidence 4% (0.20); b 0.00
-    trend   full 11% (0.27) | fitted 4% (0.27) | fading 4% (0.27) | evidence 9% (0.27); b 0.00
-    placebo fitted 4% (0.27); b 0.00
-    paired, fitted mean: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
-    paired, fitted recent: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
-  after 18 done (n 15, 0 with b fitted): model 6% (0.27)
-    last    full 8% (0.53) | fitted 6% (0.27) | fading 5% (0.27) | evidence 7% (0.53); b 0.00
-    mean    full 6% (0.20) | fitted 6% (0.27) | fading 6% (0.27) | evidence 6% (0.20); b 0.00
-    recent  full 6% (0.33) | fitted 6% (0.27) | fading 5% (0.27) | evidence 5% (0.33); b 0.00
-    trend   full 8% (0.40) | fitted 6% (0.27) | fading 6% (0.27) | evidence 7% (0.27); b 0.00
+  after 7 done (n 15, 0 with b fitted): model 6% (0.27)
+    last    full 14% (0.40) | fitted 6% (0.27) | fading 6% (0.27) | evidence 12% (0.40); b 0.00
+    mean    full 3% (0.13) | fitted 6% (0.27) | fading 6% (0.27) | evidence 1% (0.13); b 0.00
+    recent  full 5% (0.27) | fitted 6% (0.27) | fading 6% (0.27) | evidence 5% (0.33); b 0.00
+    trend   full 3% (0.27) | fitted 6% (0.27) | fading 6% (0.27) | evidence 4% (0.27); b 0.00
     placebo fitted 6% (0.27); b 0.00
     paired, fitted mean: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
     paired, fitted recent: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
-  after 19 done (n 15, 0 with b fitted): model 6% (0.33)
-    last    full 11% (0.53) | fitted 6% (0.33) | fading 6% (0.33) | evidence 10% (0.53); b 0.00
-    mean    full 7% (0.27) | fitted 6% (0.33) | fading 6% (0.33) | evidence 5% (0.27); b 0.00
-    recent  full 6% (0.47) | fitted 6% (0.33) | fading 6% (0.33) | evidence 6% (0.47); b 0.00
-    trend   full 4% (0.33) | fitted 6% (0.33) | fading 6% (0.33) | evidence 4% (0.27); b 0.00
-    placebo fitted 6% (0.33); b 0.00
+  after 8 done (n 15, 0 with b fitted): model 6% (0.27)
+    last    full 5% (0.20) | fitted 6% (0.27) | fading 6% (0.27) | evidence 5% (0.20); b 0.00
+    mean    full 3% (0.13) | fitted 6% (0.27) | fading 6% (0.27) | evidence 2% (0.13); b 0.00
+    recent  full 6% (0.40) | fitted 6% (0.27) | fading 6% (0.27) | evidence 6% (0.33); b 0.00
+    trend   full 4% (0.40) | fitted 6% (0.27) | fading 6% (0.27) | evidence 4% (0.40); b 0.00
+    placebo fitted 6% (0.27); b 0.00
     paired, fitted mean: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
     paired, fitted recent: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
-  after 20 done (n 15, 0 with b fitted): model 7% (0.40)
-    last    full 14% (0.20) | fitted 7% (0.40) | fading 6% (0.40) | evidence 13% (0.20); b 0.00
-    mean    full 9% (0.20) | fitted 7% (0.40) | fading 7% (0.40) | evidence 8% (0.20); b 0.00
-    recent  full 7% (0.27) | fitted 7% (0.40) | fading 7% (0.40) | evidence 7% (0.27); b 0.00
-    trend   full 6% (0.20) | fitted 7% (0.40) | fading 6% (0.40) | evidence 5% (0.20); b 0.00
-    placebo fitted 7% (0.40); b 0.00
+  after 9 done (n 15, 0 with b fitted): model 4% (0.27)
+    last    full 70% (0.67) | fitted 4% (0.27) | fading 4% (0.27) | evidence 53% (0.67); b 0.00
+    mean    full 11% (0.47) | fitted 4% (0.27) | fading 4% (0.27) | evidence 8% (0.27); b 0.00
+    recent  full 34% (0.60) | fitted 4% (0.27) | fading 4% (0.27) | evidence 26% (0.60); b 0.00
+    trend   full 33% (0.67) | fitted 4% (0.27) | fading 4% (0.27) | evidence 24% (0.67); b 0.00
+    placebo fitted 4% (0.27); b 0.00
     paired, fitted mean: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
     paired, fitted recent: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
-  after 21 done (n 15, 0 with b fitted): model 7% (0.40)
-    last    full 8% (0.33) | fitted 7% (0.40) | fading 7% (0.40) | evidence 8% (0.33); b 0.00
-    mean    full 10% (0.20) | fitted 7% (0.40) | fading 6% (0.40) | evidence 9% (0.20); b 0.00
-    recent  full 7% (0.20) | fitted 7% (0.40) | fading 7% (0.40) | evidence 7% (0.20); b 0.00
-    trend   full 6% (0.20) | fitted 7% (0.40) | fading 7% (0.40) | evidence 6% (0.20); b 0.00
-    placebo fitted 7% (0.40); b 0.00
+  after 10 done (n 15, 0 with b fitted): model 4% (0.27)
+    last    full 5% (0.33) | fitted 4% (0.27) | fading 4% (0.27) | evidence 5% (0.33); b 0.00
+    mean    full 6% (0.33) | fitted 4% (0.27) | fading 4% (0.27) | evidence 5% (0.27); b 0.00
+    recent  full 14% (0.53) | fitted 4% (0.27) | fading 4% (0.27) | evidence 10% (0.53); b 0.00
+    trend   full 23% (0.67) | fitted 4% (0.27) | fading 4% (0.27) | evidence 18% (0.67); b 0.00
+    placebo fitted 4% (0.27); b 0.00
     paired, fitted mean: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
     paired, fitted recent: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
-  after 22 done (n 14, 0 with b fitted): model 7% (0.29)
-    last    full 7% (0.43) | fitted 7% (0.29) | fading 6% (0.29) | evidence 6% (0.36); b 0.00
-    mean    full 6% (0.21) | fitted 7% (0.29) | fading 6% (0.29) | evidence 5% (0.21); b 0.00
-    recent  full 3% (0.21) | fitted 7% (0.29) | fading 6% (0.29) | evidence 3% (0.21); b 0.00
-    trend   full 3% (0.07) | fitted 7% (0.29) | fading 6% (0.29) | evidence 3% (0.07); b 0.00
-    placebo fitted 7% (0.29); b 0.00
+  after 11 done (n 15, 0 with b fitted): model 4% (0.33)
+    last    full 13% (0.47) | fitted 4% (0.33) | fading 4% (0.33) | evidence 9% (0.47); b 0.00
+    mean    full 8% (0.53) | fitted 4% (0.33) | fading 5% (0.33) | evidence 6% (0.47); b 0.00
+    recent  full 13% (0.60) | fitted 4% (0.33) | fading 4% (0.33) | evidence 10% (0.53); b 0.00
+    trend   full 26% (0.67) | fitted 4% (0.33) | fading 4% (0.33) | evidence 21% (0.67); b 0.00
+    placebo fitted 4% (0.33); b 0.00
     paired, fitted mean: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
     paired, fitted recent: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
-  after 23 done (n 14, 0 with b fitted): model 5% (0.14)
-    last    full 4% (0.07) | fitted 5% (0.14) | fading 5% (0.14) | evidence 3% (0.07); b 0.00
-    mean    full 4% (0.07) | fitted 5% (0.14) | fading 5% (0.14) | evidence 4% (0.07); b 0.00
-    recent  full 5% (0.07) | fitted 5% (0.14) | fading 5% (0.14) | evidence 4% (0.07); b 0.00
-    trend   full 4% (0.07) | fitted 5% (0.14) | fading 5% (0.14) | evidence 4% (0.07); b 0.00
-    placebo fitted 5% (0.14); b 0.00
+  after 12 done (n 15, 0 with b fitted): model 4% (0.33)
+    last    full 13% (0.40) | fitted 4% (0.33) | fading 4% (0.33) | evidence 11% (0.40); b 0.00
+    mean    full 8% (0.53) | fitted 4% (0.33) | fading 3% (0.33) | evidence 7% (0.40); b 0.00
+    recent  full 11% (0.73) | fitted 4% (0.33) | fading 3% (0.33) | evidence 9% (0.67); b 0.00
+    trend   full 20% (0.67) | fitted 4% (0.33) | fading 4% (0.33) | evidence 15% (0.67); b 0.00
+    placebo fitted 4% (0.33); b 0.00
     paired, fitted mean: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
     paired, fitted recent: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
-  after 24 done: 5 checkpoints, too few
+  after 13 done (n 15, 0 with b fitted): model 3% (0.27)
+    last    full 5% (0.07) | fitted 3% (0.27) | fading 3% (0.27) | evidence 5% (0.07); b 0.00
+    mean    full 8% (0.47) | fitted 3% (0.27) | fading 3% (0.27) | evidence 6% (0.40); b 0.00
+    recent  full 6% (0.13) | fitted 3% (0.27) | fading 3% (0.27) | evidence 5% (0.07); b 0.00
+    trend   full 13% (0.60) | fitted 3% (0.27) | fading 3% (0.27) | evidence 11% (0.60); b 0.00
+    placebo fitted 3% (0.27); b 0.00
+    paired, fitted mean: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
+    paired, fitted recent: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
+  after 14 done (n 15, 0 with b fitted): model 3% (0.27)
+    last    full 8% (0.07) | fitted 3% (0.27) | fading 3% (0.27) | evidence 7% (0.07); b 0.00
+    mean    full 7% (0.47) | fitted 3% (0.27) | fading 3% (0.27) | evidence 6% (0.33); b 0.00
+    recent  full 7% (0.13) | fitted 3% (0.27) | fading 3% (0.27) | evidence 6% (0.13); b 0.00
+    trend   full 11% (0.40) | fitted 3% (0.27) | fading 3% (0.27) | evidence 9% (0.47); b 0.00
+    placebo fitted 3% (0.27); b 0.00
+    paired, fitted mean: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
+    paired, fitted recent: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
+  after 15 done (n 15, 0 with b fitted): model 3% (0.20)
+    last    full 4% (0.27) | fitted 3% (0.20) | fading 3% (0.20) | evidence 3% (0.20); b 0.00
+    mean    full 7% (0.20) | fitted 3% (0.20) | fading 3% (0.27) | evidence 5% (0.20); b 0.00
+    recent  full 5% (0.13) | fitted 3% (0.20) | fading 3% (0.20) | evidence 5% (0.13); b 0.00
+    trend   full 8% (0.53) | fitted 3% (0.20) | fading 3% (0.13) | evidence 7% (0.47); b 0.00
+    placebo fitted 3% (0.20); b 0.00
+    paired, fitted mean: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
+    paired, fitted recent: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
+  after 16 done (n 15, 0 with b fitted): model 3% (0.27)
+    last    full 6% (0.33) | fitted 3% (0.27) | fading 3% (0.20) | evidence 4% (0.27); b 0.00
+    mean    full 6% (0.33) | fitted 3% (0.27) | fading 3% (0.27) | evidence 5% (0.20); b 0.00
+    recent  full 4% (0.07) | fitted 3% (0.27) | fading 3% (0.27) | evidence 3% (0.07); b 0.00
+    trend   full 11% (0.47) | fitted 3% (0.27) | fading 3% (0.27) | evidence 9% (0.47); b 0.00
+    placebo fitted 3% (0.27); b 0.00
+    paired, fitted mean: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
+    paired, fitted recent: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
+  after 17 done (n 15, 0 with b fitted): model 3% (0.33)
+    last    full 7% (0.40) | fitted 3% (0.33) | fading 3% (0.33) | evidence 6% (0.40); b 0.00
+    mean    full 7% (0.40) | fitted 3% (0.33) | fading 3% (0.33) | evidence 6% (0.40); b 0.00
+    recent  full 5% (0.20) | fitted 3% (0.33) | fading 3% (0.33) | evidence 4% (0.20); b 0.00
+    trend   full 8% (0.40) | fitted 3% (0.33) | fading 3% (0.33) | evidence 7% (0.40); b 0.00
+    placebo fitted 3% (0.33); b 0.00
+    paired, fitted mean: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
+    paired, fitted recent: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
+  after 18 done (n 15, 0 with b fitted): model 4% (0.33)
+    last    full 11% (0.47) | fitted 4% (0.33) | fading 4% (0.33) | evidence 10% (0.47); b 0.00
+    mean    full 7% (0.47) | fitted 4% (0.33) | fading 5% (0.33) | evidence 6% (0.47); b 0.00
+    recent  full 6% (0.40) | fitted 4% (0.33) | fading 4% (0.33) | evidence 5% (0.27); b 0.00
+    trend   full 9% (0.47) | fitted 4% (0.33) | fading 4% (0.33) | evidence 8% (0.40); b 0.00
+    placebo fitted 4% (0.33); b 0.00
+    paired, fitted mean: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
+    paired, fitted recent: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
+  after 19 done (n 15, 0 with b fitted): model 5% (0.40)
+    last    full 14% (0.60) | fitted 5% (0.40) | fading 5% (0.40) | evidence 13% (0.60); b 0.00
+    mean    full 6% (0.40) | fitted 5% (0.40) | fading 5% (0.40) | evidence 6% (0.40); b 0.00
+    recent  full 9% (0.60) | fitted 5% (0.40) | fading 5% (0.40) | evidence 9% (0.60); b 0.00
+    trend   full 8% (0.33) | fitted 5% (0.40) | fading 5% (0.40) | evidence 6% (0.33); b 0.00
+    placebo fitted 5% (0.40); b 0.00
+    paired, fitted mean: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
+    paired, fitted recent: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
+  after 20 done (n 15, 0 with b fitted): model 6% (0.40)
+    last    full 14% (0.27) | fitted 6% (0.40) | fading 6% (0.47) | evidence 13% (0.27); b 0.00
+    mean    full 9% (0.33) | fitted 6% (0.40) | fading 6% (0.40) | evidence 8% (0.33); b 0.00
+    recent  full 6% (0.33) | fitted 6% (0.40) | fading 6% (0.40) | evidence 6% (0.27); b 0.00
+    trend   full 3% (0.27) | fitted 6% (0.40) | fading 6% (0.40) | evidence 3% (0.27); b 0.00
+    placebo fitted 6% (0.40); b 0.00
+    paired, fitted mean: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
+    paired, fitted recent: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
+  after 21 done (n 14, 0 with b fitted): model 7% (0.36)
+    last    full 7% (0.36) | fitted 7% (0.36) | fading 7% (0.29) | evidence 7% (0.36); b 0.00
+    mean    full 8% (0.29) | fitted 7% (0.36) | fading 7% (0.29) | evidence 7% (0.29); b 0.00
+    recent  full 6% (0.29) | fitted 7% (0.36) | fading 7% (0.36) | evidence 6% (0.21); b 0.00
+    trend   full 4% (0.21) | fitted 7% (0.36) | fading 7% (0.29) | evidence 4% (0.21); b 0.00
+    placebo fitted 7% (0.36); b 0.00
+    paired, fitted mean: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
+    paired, fitted recent: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
+  after 22 done (n 14, 0 with b fitted): model 6% (0.21)
+    last    full 5% (0.29) | fitted 6% (0.21) | fading 6% (0.21) | evidence 5% (0.29); b 0.00
+    mean    full 6% (0.29) | fitted 6% (0.21) | fading 6% (0.21) | evidence 5% (0.29); b 0.00
+    recent  full 4% (0.29) | fitted 6% (0.21) | fading 6% (0.21) | evidence 4% (0.29); b 0.00
+    trend   full 3% (0.21) | fitted 6% (0.21) | fading 6% (0.21) | evidence 3% (0.21); b 0.00
+    placebo fitted 6% (0.21); b 0.00
+    paired, fitted mean: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
+    paired, fitted recent: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
+  after 23 done (n 14, 0 with b fitted): model 4% (0.14)
+    last    full 4% (0.07) | fitted 4% (0.14) | fading 4% (0.14) | evidence 4% (0.07); b 0.00
+    mean    full 5% (0.14) | fitted 4% (0.14) | fading 4% (0.14) | evidence 4% (0.14); b 0.00
+    recent  full 4% (0.07) | fitted 4% (0.14) | fading 4% (0.14) | evidence 4% (0.07); b 0.00
+    trend   full 4% (0.07) | fitted 4% (0.14) | fading 4% (0.14) | evidence 4% (0.07); b 0.00
+    placebo fitted 4% (0.14); b 0.00
+    paired, fitted mean: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
+    paired, fitted recent: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
+  after 24 done: 4 checkpoints, too few
   after 25 done: 1 checkpoints, too few
 
 == dslib-it
-dslib-it duration: 14 projects whose steps overlapped left out, 0 kept
+dslib-it duration: 16 projects whose steps overlapped left out, 0 kept
 dslib-it duration: no checkpoints
 
 == dslib-it-time
-dslib-it duration: 0 projects with a step untimed left out, 14 kept; median span 158 days, 0:00:00
+dslib-it duration: 0 projects with a step untimed left out, 16 kept; median span 160 days, 0:00:00
 dslib-it-time duration: the rest forecast at a time into the project, by the project's own record so far; typical error (share over at r 0.8), n checkpoints; b fitted on the projects begun earlier, 20 or more
-  at 0.25 of the median span: 7 checkpoints, too few
-  at 0.5 of the median span: 6 checkpoints, too few
+  at 0.25 of the median span (n 12, 0 with b fitted): model 39% (0.25)
+    last    full 58% (0.50) | fitted 39% (0.25) | fading 39% (0.25) | evidence 40% (0.33); b 0.00
+    mean    full 62% (0.42) | fitted 39% (0.25) | fading 40% (0.25) | evidence 37% (0.33); b 0.00
+    recent  full 65% (0.42) | fitted 39% (0.25) | fading 39% (0.25) | evidence 41% (0.33); b 0.00
+    trend   full 87% (0.42) | fitted 39% (0.25) | fading 39% (0.25) | evidence 63% (0.33); b 0.00
+    placebo fitted 39% (0.25); b 0.00
+    paired, fitted mean: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
+    paired, fitted recent: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
+  at 0.5 of the median span (n 11, 0 with b fitted): model 44% (0.27)
+    last    full 79% (0.55) | fitted 44% (0.27) | fading 42% (0.27) | evidence 48% (0.45); b 0.00
+    mean    full 71% (0.45) | fitted 44% (0.27) | fading 43% (0.27) | evidence 30% (0.36); b 0.00
+    recent  full 75% (0.45) | fitted 44% (0.27) | fading 43% (0.27) | evidence 29% (0.45); b 0.00
+    trend   full 95% (0.55) | fitted 44% (0.27) | fading 44% (0.27) | evidence 79% (0.45); b 0.00
+    placebo fitted 44% (0.27); b 0.00
+    paired, fitted mean: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
+    paired, fitted recent: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
   at 1 of the median span: 5 checkpoints, too few
 
 == msha-time

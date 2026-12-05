@@ -1,7 +1,10 @@
 {
   "id": "issue",
   "name": "Change",
-  "steps": [],
+  "steps": [
+    "integrate",
+    "test"
+  ],
   "descriptors": [
     {
       "name": "type",
@@ -29,7 +32,7 @@
       "children": [
         {
           "id": "development",
-          "name": "Written in the tracker",
+          "name": "Code",
           "steps": [
             "develop"
           ],
@@ -50,10 +53,7 @@
     {
       "id": "component",
       "name": "Component",
-      "steps": [
-        "integrate",
-        "test"
-      ],
+      "steps": [],
       "descriptors": [
         {
           "name": "component",

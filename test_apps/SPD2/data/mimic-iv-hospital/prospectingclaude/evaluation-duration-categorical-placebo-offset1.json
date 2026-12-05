@@ -1,0 +1,786 @@
+{
+ "rs": [
+  0.5,
+  0.8,
+  0.9
+ ],
+ "metric": "duration",
+ "settings": {
+  "per_fold": 0,
+  "cap": 500,
+  "contexts": true,
+  "preparation": {
+   "folds": {
+    "kind": "others"
+   },
+   "sample": 1500,
+   "score": "steps"
+  }
+ },
+ "projects": [],
+ "summary": {},
+ "typical": {},
+ "folds": [],
+ "steps": {
+  "bed-manager-patient-access-bed-management-4": {
+   "n": 469,
+   "summary": {
+    "0.5": {
+     "nominal": 0.5,
+     "slack": 0.04714045207910317,
+     "model": 0.48444444444444446,
+     "baseline": 0.4622222222222222
+    },
+    "0.8": {
+     "nominal": 0.19999999999999996,
+     "slack": 0.03771236166328253,
+     "model": 0.2311111111111111,
+     "baseline": 0.19111111111111112
+    },
+    "0.9": {
+     "nominal": 0.09999999999999998,
+     "slack": 0.028284271247461898,
+     "model": 0.1622222222222222,
+     "baseline": 0.12222222222222222
+    }
+   },
+   "typical": {
+    "model": 0.4860853335609926,
+    "baseline": 0.4361506411990693
+   },
+   "ratio": {
+    "model": 0.6451436691836971,
+    "baseline": 0.6377052936797755
+   },
+   "forecast": {
+    "model": 450,
+    "baseline": 469,
+    "both": 450
+   }
+  },
+  "cardiac-surgeon-cardiac-surgery-2": {
+   "n": 63,
+   "summary": {
+    "0.5": {
+     "nominal": 0.5,
+     "slack": 0.1336306209562122,
+     "model": 0.44642857142857145,
+     "baseline": 0.48214285714285715
+    },
+    "0.8": {
+     "nominal": 0.19999999999999996,
+     "slack": 0.10690449676496974,
+     "model": 0.30357142857142855,
+     "baseline": 0.17857142857142858
+    },
+    "0.9": {
+     "nominal": 0.09999999999999998,
+     "slack": 0.08017837257372731,
+     "model": 0.23214285714285715,
+     "baseline": 0.08928571428571429
+    }
+   },
+   "typical": {
+    "model": 0.49766566990892047,
+    "baseline": 0.35288717149842014
+   },
+   "ratio": {
+    "model": 0.6960633929554082,
+    "baseline": 0.4089898464763654
+   },
+   "forecast": {
+    "model": 56,
+    "baseline": 63,
+    "both": 56
+   }
+  },
+  "critical-care-nurse-critical-care-3": {
+   "n": 155,
+   "summary": {
+    "0.5": {
+     "nominal": 0.5,
+     "slack": 0.08421519210665189,
+     "model": 0.44680851063829785,
+     "baseline": 0.425531914893617
+    },
+    "0.8": {
+     "nominal": 0.19999999999999996,
+     "slack": 0.06737215368532151,
+     "model": 0.23404255319148937,
+     "baseline": 0.14893617021276595
+    },
+    "0.9": {
+     "nominal": 0.09999999999999998,
+     "slack": 0.050529115263991134,
+     "model": 0.2198581560283688,
+     "baseline": 0.06382978723404255
+    }
+   },
+   "typical": {
+    "model": 0.6324040958306795,
+    "baseline": 0.758225093953979
+   },
+   "ratio": {
+    "model": 0.9342948717948718,
+    "baseline": 1.3949155218695721
+   },
+   "forecast": {
+    "model": 141,
+    "baseline": 155,
+    "both": 141
+   }
+  },
+  "critical-care-nurse-critical-care-4": {
+   "n": 158,
+   "summary": {
+    "0.5": {
+     "nominal": 0.5,
+     "slack": 0.08362420100070908,
+     "model": 0.527972027972028,
+     "baseline": 0.5804195804195804
+    },
+    "0.8": {
+     "nominal": 0.19999999999999996,
+     "slack": 0.06689936080056726,
+     "model": 0.34265734265734266,
+     "baseline": 0.23426573426573427
+    },
+    "0.9": {
+     "nominal": 0.09999999999999998,
+     "slack": 0.05017452060042544,
+     "model": 0.2692307692307692,
+     "baseline": 0.13286713286713286
+    }
+   },
+   "typical": {
+    "model": 1.0,
+    "baseline": 1.0
+   },
+   "ratio": {
+    "model": 6.844177761110068,
+    "baseline": 6.712082262210798
+   },
+   "forecast": {
+    "model": 143,
+    "baseline": 158,
+    "both": 143
+   }
+  },
+  "emergency-physician-emergency-medicine-5": {
+   "n": 330,
+   "summary": {
+    "0.5": {
+     "nominal": 0.5,
+     "slack": 0.05607721540920443,
+     "model": 0.5377358490566038,
+     "baseline": 0.5628930817610063
+    },
+    "0.8": {
+     "nominal": 0.19999999999999996,
+     "slack": 0.04486177232736354,
+     "model": 0.2578616352201258,
+     "baseline": 0.2389937106918239
+    },
+    "0.9": {
+     "nominal": 0.09999999999999998,
+     "slack": 0.03364632924552265,
+     "model": 0.16666666666666666,
+     "baseline": 0.10377358490566038
+    }
+   },
+   "typical": {
+    "model": 0.8401361959454452,
+    "baseline": 0.8549276540738888
+   },
+   "ratio": {
+    "model": 1.6628327913210856,
+    "baseline": 1.9404136435660075
+   },
+   "forecast": {
+    "model": 318,
+    "baseline": 330,
+    "both": 318
+   }
+  },
+  "general-physician-general-medicine-1": {
+   "n": 30,
+   "summary": {
+    "0.5": {
+     "nominal": 0.5,
+     "slack": 0.2773500981126146,
+     "model": 0.38461538461538464,
+     "baseline": 0.38461538461538464
+    },
+    "0.8": {
+     "nominal": 0.19999999999999996,
+     "slack": 0.22188007849009164,
+     "model": 0.23076923076923078,
+     "baseline": 0.3076923076923077
+    },
+    "0.9": {
+     "nominal": 0.09999999999999998,
+     "slack": 0.1664100588675687,
+     "model": 0.23076923076923078,
+     "baseline": 0.07692307692307693
+    }
+   },
+   "typical": {
+    "model": 0.9698427345728703,
+    "baseline": 0.9966249954879618
+   },
+   "ratio": {
+    "model": 7.883656509695292,
+    "baseline": 9.005637419749313
+   },
+   "forecast": {
+    "model": 13,
+    "baseline": 30,
+    "both": 13
+   }
+  },
+  "general-physician-general-medicine-2": {
+   "n": 214,
+   "summary": {
+    "0.5": {
+     "nominal": 0.5,
+     "slack": 0.07124704998790964,
+     "model": 0.49746192893401014,
+     "baseline": 0.5228426395939086
+    },
+    "0.8": {
+     "nominal": 0.19999999999999996,
+     "slack": 0.05699763999032771,
+     "model": 0.27918781725888325,
+     "baseline": 0.27918781725888325
+    },
+    "0.9": {
+     "nominal": 0.09999999999999998,
+     "slack": 0.04274822999274578,
+     "model": 0.19796954314720813,
+     "baseline": 0.1065989847715736
+    }
+   },
+   "typical": {
+    "model": 0.6887595163457233,
+    "baseline": 0.7360591227565025
+   },
+   "ratio": {
+    "model": 1.164502164502165,
+    "baseline": 1.2566601689408707
+   },
+   "forecast": {
+    "model": 197,
+    "baseline": 214,
+    "both": 197
+   }
+  },
+  "general-physician-general-medicine-5": {
+   "n": 212,
+   "summary": {
+    "0.5": {
+     "nominal": 0.5,
+     "slack": 0.07254762501100116,
+     "model": 0.5368421052631579,
+     "baseline": 0.5578947368421052
+    },
+    "0.8": {
+     "nominal": 0.19999999999999996,
+     "slack": 0.05803810000880093,
+     "model": 0.24736842105263157,
+     "baseline": 0.22631578947368422
+    },
+    "0.9": {
+     "nominal": 0.09999999999999998,
+     "slack": 0.0435285750066007,
+     "model": 0.16842105263157894,
+     "baseline": 0.08947368421052632
+    }
+   },
+   "typical": {
+    "model": 0.9183282095711286,
+    "baseline": 0.8415931177358965
+   },
+   "ratio": {
+    "model": 2.0136497151913213,
+    "baseline": 1.5334991959223425
+   },
+   "forecast": {
+    "model": 190,
+    "baseline": 212,
+    "both": 190
+   }
+  },
+  "general-surgeon-general-surgery-2": {
+   "n": 15,
+   "summary": {
+    "0.5": {
+     "nominal": 0.5,
+     "slack": 0.408248290463863,
+     "model": 0.3333333333333333,
+     "baseline": 0.5
+    },
+    "0.8": {
+     "nominal": 0.19999999999999996,
+     "slack": 0.3265986323710904,
+     "model": 0.3333333333333333,
+     "baseline": 0.16666666666666666
+    },
+    "0.9": {
+     "nominal": 0.09999999999999998,
+     "slack": 0.2449489742783178,
+     "model": 0.3333333333333333,
+     "baseline": 0.16666666666666666
+    }
+   },
+   "typical": {
+    "model": 0.922250009166707,
+    "baseline": 0.3534267266306774
+   },
+   "ratio": {
+    "model": 6.982270644166142,
+    "baseline": 0.6433253278352313
+   },
+   "forecast": {
+    "model": 6,
+    "baseline": 15,
+    "both": 6
+   }
+  },
+  "general-surgeon-general-surgery-5": {
+   "n": 11,
+   "summary": {
+    "0.5": {
+     "nominal": 0.5,
+     "slack": 0.3779644730092272,
+     "model": 0.2857142857142857,
+     "baseline": 0.42857142857142855
+    },
+    "0.8": {
+     "nominal": 0.19999999999999996,
+     "slack": 0.30237157840738177,
+     "model": 0.2857142857142857,
+     "baseline": 0.0
+    },
+    "0.9": {
+     "nominal": 0.09999999999999998,
+     "slack": 0.2267786838055363,
+     "model": 0.2857142857142857,
+     "baseline": 0.0
+    }
+   },
+   "typical": {
+    "model": 0.6625216782632316,
+    "baseline": 0.9233054359546111
+   },
+   "ratio": {
+    "model": 1.9631532919023926,
+    "baseline": 2.2420596012716523
+   },
+   "forecast": {
+    "model": 7,
+    "baseline": 11,
+    "both": 7
+   }
+  },
+  "haematologist-haematology-oncology-2": {
+   "n": 5,
+   "summary": {
+    "0.5": {
+     "nominal": 0.5,
+     "slack": 0.5,
+     "model": 0.5,
+     "baseline": 0.5
+    },
+    "0.8": {
+     "nominal": 0.19999999999999996,
+     "slack": 0.39999999999999997,
+     "model": 0.25,
+     "baseline": 0.25
+    },
+    "0.9": {
+     "nominal": 0.09999999999999998,
+     "slack": 0.3,
+     "model": 0.25,
+     "baseline": 0.0
+    }
+   },
+   "typical": {
+    "model": 1.2386029043318403,
+    "baseline": 0.5166706217370669
+   },
+   "ratio": {
+    "model": 2.76767807261321,
+    "baseline": 0.5166706217370669
+   },
+   "forecast": {
+    "model": 4,
+    "baseline": 5,
+    "both": 4
+   }
+  },
+  "neurologist-neurology-4": {
+   "n": 66,
+   "summary": {
+    "0.5": {
+     "nominal": 0.5,
+     "slack": 0.12598815766974242,
+     "model": 0.5396825396825397,
+     "baseline": 0.5555555555555556
+    },
+    "0.8": {
+     "nominal": 0.19999999999999996,
+     "slack": 0.10079052613579392,
+     "model": 0.2698412698412698,
+     "baseline": 0.25396825396825395
+    },
+    "0.9": {
+     "nominal": 0.09999999999999998,
+     "slack": 0.07559289460184544,
+     "model": 0.23809523809523808,
+     "baseline": 0.1111111111111111
+    }
+   },
+   "typical": {
+    "model": 0.8064205944869935,
+    "baseline": 0.8473360209670258
+   },
+   "ratio": {
+    "model": 1.814957736126424,
+    "baseline": 1.2040453821170773
+   },
+   "forecast": {
+    "model": 63,
+    "baseline": 66,
+    "both": 63
+   }
+  },
+  "neurosurgeon-neurosurgery-2": {
+   "n": 7,
+   "summary": {
+    "0.5": {
+     "nominal": 0.5,
+     "slack": 0.4472135954999579,
+     "model": 0.8,
+     "baseline": 0.6
+    },
+    "0.8": {
+     "nominal": 0.19999999999999996,
+     "slack": 0.3577708763999663,
+     "model": 0.8,
+     "baseline": 0.6
+    },
+    "0.9": {
+     "nominal": 0.09999999999999998,
+     "slack": 0.2683281572999747,
+     "model": 0.8,
+     "baseline": 0.4
+    }
+   },
+   "typical": {
+    "model": 1.4386498403527448,
+    "baseline": 1.8265073947667805
+   },
+   "ratio": {
+    "model": 1.6303406738189343,
+    "baseline": 1.8265073947667805
+   },
+   "forecast": {
+    "model": 5,
+    "baseline": 7,
+    "both": 5
+   }
+  },
+  "neurosurgeon-neurosurgery-5": {
+   "n": 4,
+   "summary": {
+    "0.5": {
+     "nominal": 0.5,
+     "slack": 0.7071067811865476,
+     "model": 1.0,
+     "baseline": 1.0
+    },
+    "0.8": {
+     "nominal": 0.19999999999999996,
+     "slack": 0.565685424949238,
+     "model": 0.5,
+     "baseline": 0.5
+    },
+    "0.9": {
+     "nominal": 0.09999999999999998,
+     "slack": 0.42426406871192845,
+     "model": 0.5,
+     "baseline": 0.5
+    }
+   },
+   "typical": {
+    "model": 6.6214128384854485,
+    "baseline": 3.388598249824397
+   },
+   "ratio": {
+    "model": 6.621412838485448,
+    "baseline": 3.3885982498243976
+   },
+   "forecast": {
+    "model": 2,
+    "baseline": 4,
+    "both": 2
+   }
+  },
+  "orthopaedic-surgeon-orthopaedics-4": {
+   "n": 34,
+   "summary": {
+    "0.5": {
+     "nominal": 0.5,
+     "slack": 0.1796053020267749,
+     "model": 0.6129032258064516,
+     "baseline": 0.5161290322580645
+    },
+    "0.8": {
+     "nominal": 0.19999999999999996,
+     "slack": 0.1436842416214199,
+     "model": 0.25806451612903225,
+     "baseline": 0.0967741935483871
+    },
+    "0.9": {
+     "nominal": 0.09999999999999998,
+     "slack": 0.10776318121606493,
+     "model": 0.16129032258064516,
+     "baseline": 0.0967741935483871
+    }
+   },
+   "typical": {
+    "model": 0.9769646763771963,
+    "baseline": 0.9936038034088543
+   },
+   "ratio": {
+    "model": 8.269789602173542,
+    "baseline": 3.3686688920445818
+   },
+   "forecast": {
+    "model": 31,
+    "baseline": 34,
+    "both": 31
+   }
+  },
+  "psychiatrist-psychiatry-addiction-1": {
+   "n": 15,
+   "summary": {
+    "0.5": {
+     "nominal": 0.5,
+     "slack": 0.3535533905932738,
+     "model": 0.375,
+     "baseline": 0.25
+    },
+    "0.8": {
+     "nominal": 0.19999999999999996,
+     "slack": 0.282842712474619,
+     "model": 0.375,
+     "baseline": 0.125
+    },
+    "0.9": {
+     "nominal": 0.09999999999999998,
+     "slack": 0.21213203435596423,
+     "model": 0.375,
+     "baseline": 0.0
+    }
+   },
+   "typical": {
+    "model": 1.0,
+    "baseline": 1.0
+   },
+   "ratio": {
+    "model": Infinity,
+    "baseline": 51.846524142559424
+   },
+   "forecast": {
+    "model": 8,
+    "baseline": 15,
+    "both": 8
+   }
+  },
+  "psychiatrist-psychiatry-addiction-2": {
+   "n": 66,
+   "summary": {
+    "0.5": {
+     "nominal": 0.5,
+     "slack": 0.125,
+     "model": 0.484375,
+     "baseline": 0.515625
+    },
+    "0.8": {
+     "nominal": 0.19999999999999996,
+     "slack": 0.09999999999999999,
+     "model": 0.234375,
+     "baseline": 0.140625
+    },
+    "0.9": {
+     "nominal": 0.09999999999999998,
+     "slack": 0.075,
+     "model": 0.15625,
+     "baseline": 0.046875
+    }
+   },
+   "typical": {
+    "model": 0.5422443713406073,
+    "baseline": 0.45936203026845385
+   },
+   "ratio": {
+    "model": 0.9057527159174952,
+    "baseline": 0.5073793279835064
+   },
+   "forecast": {
+    "model": 64,
+    "baseline": 66,
+    "both": 64
+   }
+  },
+  "vascular-surgeon-vascular-surgery-1": {
+   "n": 16,
+   "summary": {
+    "0.5": {
+     "nominal": 0.5,
+     "slack": 0.2672612419124244,
+     "model": 0.5,
+     "baseline": 0.5
+    },
+    "0.8": {
+     "nominal": 0.19999999999999996,
+     "slack": 0.21380899352993948,
+     "model": 0.5,
+     "baseline": 0.5
+    },
+    "0.9": {
+     "nominal": 0.09999999999999998,
+     "slack": 0.16035674514745463,
+     "model": 0.5,
+     "baseline": 0.5
+    }
+   },
+   "typical": {
+    "model": Infinity,
+    "baseline": Infinity
+   },
+   "ratio": {
+    "model": 0.0,
+    "baseline": 0.0
+   },
+   "forecast": {
+    "model": 14,
+    "baseline": 16,
+    "both": 14
+   }
+  },
+  "vascular-surgeon-vascular-surgery-2": {
+   "n": 2,
+   "summary": {
+    "0.5": {
+     "nominal": 0.5,
+     "slack": 0.7071067811865476,
+     "model": 0.5,
+     "baseline": 1.0
+    },
+    "0.8": {
+     "nominal": 0.19999999999999996,
+     "slack": 0.565685424949238,
+     "model": 0.5,
+     "baseline": 0.5
+    },
+    "0.9": {
+     "nominal": 0.09999999999999998,
+     "slack": 0.42426406871192845,
+     "model": 0.5,
+     "baseline": 0.5
+    }
+   },
+   "typical": {
+    "model": 2.1857636770974533,
+    "baseline": 11.105723080996986
+   },
+   "ratio": {
+    "model": 3.3838889435040724,
+    "baseline": 11.105723080996988
+   },
+   "forecast": {
+    "model": 2,
+    "baseline": 2,
+    "both": 2
+   }
+  },
+  "vascular-surgeon-vascular-surgery-4": {
+   "n": 3,
+   "summary": {
+    "0.5": {
+     "nominal": 0.5,
+     "slack": 1.0,
+     "model": null,
+     "baseline": null
+    },
+    "0.8": {
+     "nominal": 0.19999999999999996,
+     "slack": 0.7999999999999999,
+     "model": null,
+     "baseline": null
+    },
+    "0.9": {
+     "nominal": 0.09999999999999998,
+     "slack": 0.6,
+     "model": null,
+     "baseline": null
+    }
+   },
+   "typical": {
+    "model": null,
+    "baseline": null
+   },
+   "ratio": {
+    "model": null,
+    "baseline": null
+   },
+   "forecast": {
+    "model": 0,
+    "baseline": 3,
+    "both": 0
+   }
+  }
+ },
+ "every_step": {
+  "summary": {
+   "0.5": {
+    "nominal": 0.5,
+    "slack": 0.024154307519818494,
+    "model": 0.5043757292882147,
+    "baseline": 0.5128354725787632
+   },
+   "0.8": {
+    "nominal": 0.19999999999999996,
+    "slack": 0.019323446015854794,
+    "model": 0.2631271878646441,
+    "baseline": 0.21674445740956827
+   },
+   "0.9": {
+    "nominal": 0.09999999999999998,
+    "slack": 0.014492584511891097,
+    "model": 0.19457409568261377,
+    "baseline": 0.10793465577596266
+   }
+  },
+  "typical": {
+   "model": 0.7120675154703855,
+   "baseline": 0.70638866421225
+  },
+  "ratio": {
+   "model": 1.1843185679468944,
+   "baseline": 1.1247061402755527
+  },
+  "forecast": {
+   "model": 1714,
+   "baseline": 1875,
+   "both": 1714
+  },
+  "paired": {
+   "closer": 769,
+   "further": 895,
+   "p": 0.0021816934479571334
+  }
+ }
+}

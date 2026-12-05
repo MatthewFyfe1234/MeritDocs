@@ -91,6 +91,14 @@ on its own (transfer-coal.txt), borrows well with 10 of its own and is better on
 
 ## Further tests
 
+### Running steps as at least this long
+
+Each step running at a quarter's start entered the model's past at least as long as it had run, and each inspection
+still open the baseline's alike (simulation/running_bound.py, simulation/baseline_bound.py, baseline-bound.txt), on
+all 500 inspections, days: the model 16% to 17% (ratio error 18% to 20%), calibration better (0.21 to 0.17 over at r
+0.8); the baseline 15% to 17% (17% to 20%, 0.30 to 0.27); bounded, level, the model closer in 257 inspections against
+243 (p 0.56).
+
 ### The spread around the forecast
 
 The spread around the forecast (simulation/modality.py, modality.txt; days, log errors leave-one-out on 400

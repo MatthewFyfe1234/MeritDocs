@@ -234,6 +234,30 @@ def declare(dataset_id, records):
     path.write_bytes(text.replace("\n", eol).encode("utf-8"))
 
 
+def declare_uses(dataset_id, metric, keys):
+    """dataset.json's uses for one metric set to keys ("node.descriptor" and node ids), written by the importer where
+       the list names every node (2026-12-02, mimic-iv-hospital's duration), so it cannot go stale on a rebuild: one
+       line, the first entry of "uses", replaced where it is there; the hand-written rest kept as it is."""
+    import json
+    from business import dataset_dir
+    path = dataset_dir(dataset_id) / "dataset.json"
+    raw = path.read_bytes().decode("utf-8")
+    eol = "\r\n" if "\r\n" in raw else "\n"
+    text = raw.replace("\r\n", "\n")
+    if json.loads(text).get("uses", {}).get(metric) == keys:
+        return
+    line = f'           {json.dumps(metric)}: {json.dumps(keys, ensure_ascii=False)},'
+    own = re.compile(r'^\s+' + re.escape(json.dumps(metric)) + r': \[.*\],?$', re.M)
+    if own.search(text):
+        text = own.sub(lambda m: line, text, count=1)
+    elif '"uses": {' in text:
+        text = text.replace('"uses": {', '"uses": {\n' + line, 1)
+    else:
+        raise ValueError(f"{path}: no uses to add {metric!r} to")
+    json.loads(text)                                    # still valid
+    path.write_bytes(text.replace("\n", eol).encode("utf-8"))
+
+
 def process_from_moves(stages, made, product, metrics):
     """G's JSON: the stages, [(step, name, job, job name)], in order, each in its job, and an arc for each move made
        (see moves), in that order, each carrying product[the step it leaves] (product[None] for what comes in)."""

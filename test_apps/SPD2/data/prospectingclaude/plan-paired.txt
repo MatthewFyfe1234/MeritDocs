@@ -1,9 +1,9 @@
 The model against the planner's forecast corrected for bias, project by project
-dslib-it (13 projects; the plan: planned duration, scaled by the others' median ratio of actual to planned):
-  typical error: model 27%, the scaled plan 31%
-  closer: the model on 6, the plan on 7, tied 0; sign test p 1.00
-  the model less the plan, resampled over projects: -26% to +21% (95%)
-dslib-construction (16 projects; the plan: planned cost, scaled by the others' median ratio of actual to planned):
+dslib-it (15 projects; the plan: planned duration, scaled by the others' median ratio of actual to planned):
+  typical error: model 33%, the scaled plan 39%
+  closer: the model on 7, the plan on 8, tied 0; sign test p 1.00
+  the model less the plan, resampled over projects: -28% to +16% (95%)
+dslib-construction (24 projects; the plan: planned cost, scaled by the others' median ratio of actual to planned):
   typical error: model 5%, the scaled plan 2%
-  closer: the model on 4, the plan on 12, tied 0; sign test p 0.08
-  the model less the plan, resampled over projects: +3% to +10% (95%)
+  closer: the model on 5, the plan on 19, tied 0; sign test p 0.01
+  the model less the plan, resampled over projects: +1% to +4% (95%)

@@ -17,6 +17,9 @@ same.
 | Over at r 0.8 (nominal 0.20) | 0.22 | 0.22 |
 | Over at r 0.9 (nominal 0.10) | 0.14 | 0.15 |
 
+On every batch, no sample (evaluation-hours-every.json, the 794 both forecast): 5% each, ratio error 5% each, over
+at r 0.8 0.23 against 0.24.
+
 Baseline forecast, each step from its own past records alone (no descriptors or context), accumulated along the
 process (descriptors-off-hours.json, 500 forecast): 45%, over at r 0.5 / 0.8 / 0.9 0.65 / 0.20 / 0.11.
 

@@ -72,6 +72,19 @@ def order(dataset_id):
                 a, b = first[(i, u)][:10], first[(i, v)][:10]
                 counts[(u, v)][0 if a < b else 1 if a == b else 2] += 1
     rows = sorted(((c[2], u, v, c) for (u, v), c in counts.items() if c[2]), reverse=True)
+    # how far each kind of arc agrees with the records, so masters can be compared (2026-11-30): the importer's
+    # reasoned arcs against the schedules' own links, and the pairs bridged over a skipped step
+    kinds = defaultdict(lambda: [0, 0, 0, 0])
+    for (u, v), c in counts.items():
+        k = kinds[basis.get((u, v), "bridged")]
+        k[0] += 1
+        for n in range(3):
+            k[n + 1] += c[n]
+    print(f"{dataset_id}: by the arc's basis, pairs of steps, then project pairs agree / same day / against "
+          "(against as a share of those not the same day)")
+    for b, (n, agree, level, against) in sorted(kinds.items()):
+        share = against / (agree + against) if agree + against else 0
+        print(f"  {b:9} {n:4} pairs: {agree} / {level} / {against} ({share:.0%})")
     print(f"{dataset_id}: ordered pairs with a step begun first against the order, agree / same day / against, basis")
     for _, u, v, c in rows:
         print(f"  {u} -> {v}: {c[0]} / {c[1]} / {c[2]} ({basis.get((u, v), 'bridged')})")

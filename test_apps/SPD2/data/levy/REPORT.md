@@ -11,9 +11,11 @@ From trust-*.txt in data/prospectingclaude/.
 - Production reports entered in the ERP at the machine, start and completion to the minute.
 - Hours unbunched.
 - Of the 209 orders with two or more steps, 103 had a step begun before one the derived process puts ahead of it
-  (191 of 2,317 pairs, 8%), most of them the finisher's laser marking against the grinding (17 orders each against
-  flat and round grinding, many more the same day) and laser marking before final inspection (118 against 9;
-  order-levy.txt).
+  (191 of 2,317 pairs, 8%, by the steps' start times; trust-gates.txt), most of them the finisher's laser marking
+  against the grinding (17 orders each against flat and round grinding, many more the same day) and laser marking
+  before final inspection (118 against 9; order-levy.txt). By day, as the order check reads them, 99 pairs against
+  and 329 begun the same day (5% of those not the same day; order-levy.txt): the two counts differ in grain, a step
+  begun hours earlier the same day counting against in the first and level in the second.
 - The reports typed in at the machine, the order a finding, not used to reorder the steps.
 - 49% of a worker's reports overlap another of their own, nearly all on another order (a machine or station holding
   two orders, or a worker minding two machines, each order's time real).

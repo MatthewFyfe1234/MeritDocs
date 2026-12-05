@@ -1,0 +1,102 @@
+{
+ "rs": [
+  0.5,
+  0.8,
+  0.9
+ ],
+ "metric": "tests per day",
+ "settings": {
+  "per_fold": 0,
+  "cap": 500,
+  "contexts": false,
+  "preparation": {
+   "folds": {
+    "kind": "others"
+   },
+   "sample": 1500,
+   "score": "steps"
+  }
+ },
+ "projects": [],
+ "summary": {},
+ "typical": {},
+ "folds": [],
+ "steps": {
+  "biomedical-scientist-laboratory-medicine-2": {
+   "n": 500,
+   "summary": {
+    "0.5": {
+     "nominal": 0.5,
+     "slack": 0.045175395145262566,
+     "model": 0.41020408163265304,
+     "baseline": 0.49387755102040815
+    },
+    "0.8": {
+     "nominal": 0.19999999999999996,
+     "slack": 0.03614031611621005,
+     "model": 0.20204081632653062,
+     "baseline": 0.19795918367346937
+    },
+    "0.9": {
+     "nominal": 0.09999999999999998,
+     "slack": 0.027105237087157535,
+     "model": 0.13673469387755102,
+     "baseline": 0.11428571428571428
+    }
+   },
+   "typical": {
+    "model": 0.2848348859186631,
+    "baseline": 0.3499854354791727
+   },
+   "ratio": {
+    "model": 0.3499720647900034,
+    "baseline": 0.42761433148849415
+   },
+   "forecast": {
+    "model": 490,
+    "baseline": 500,
+    "both": 490
+   }
+  }
+ },
+ "every_step": {
+  "summary": {
+   "0.5": {
+    "nominal": 0.5,
+    "slack": 0.045175395145262566,
+    "model": 0.41020408163265304,
+    "baseline": 0.49387755102040815
+   },
+   "0.8": {
+    "nominal": 0.19999999999999996,
+    "slack": 0.03614031611621005,
+    "model": 0.20204081632653062,
+    "baseline": 0.19795918367346937
+   },
+   "0.9": {
+    "nominal": 0.09999999999999998,
+    "slack": 0.027105237087157535,
+    "model": 0.13673469387755102,
+    "baseline": 0.11428571428571428
+   }
+  },
+  "typical": {
+   "model": 0.2848348859186631,
+   "baseline": 0.3499854354791727
+  },
+  "ratio": {
+   "model": 0.3499720647900034,
+   "baseline": 0.42761433148849415
+  },
+  "forecast": {
+   "model": 490,
+   "baseline": 500,
+   "both": 490
+  },
+  "paired": {
+   "closer": 281,
+   "further": 209,
+   "p": 0.0013155869724618323
+  }
+ }
+}

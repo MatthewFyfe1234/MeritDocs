@@ -1,0 +1,23 @@
+﻿start simulation.downstream mimic-iv duration ed ward-before random
+done simulation.downstream mimic-iv duration ed ward-before random (exit 0, 0.2 min)
+start simulation.downstream mimic-iv duration ed ward random
+done simulation.downstream mimic-iv duration ed ward random (exit 0, 0.3 min)
+start simulation.downstream mimic-iv duration pre-op ward random
+done simulation.downstream mimic-iv duration pre-op ward random (exit 0, 0.5 min)
+start simulation.downstream mimic-iv duration ed icu,ward random
+done simulation.downstream mimic-iv duration ed icu,ward random (exit 0, 0.7 min)
+start simulation.downstream mimic-iv duration icu ward random fair
+done simulation.downstream mimic-iv duration icu ward random fair (exit 0, 0.7 min)
+start simulation.downstream mimic-iv duration ed ward random fair
+done simulation.downstream mimic-iv duration ed ward random fair (exit 0, 0.8 min)
+start simulation.attribution dslib-hours
+done simulation.attribution dslib-hours (exit 0, 0.2 min)
+start simulation.attribution loans-every
+done simulation.attribution loans-every (exit 0, 66.5 min)
+start simulation.attribution sample-swing
+done simulation.attribution sample-swing (exit 0, 8.8 min)
+start simulation.client_context mimic-iv
+done simulation.client_context mimic-iv (exit 0, 13.2 min)
+start simulation.contracts moodle
+done simulation.contracts moodle (exit 0, 5.3 min)
+start simulation.workers exposure

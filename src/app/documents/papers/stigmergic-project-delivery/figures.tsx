@@ -160,6 +160,7 @@ export function ForecastFigure() {
   const newX = 8.2;
   const fY = trend(newX);
   const spread = 1.3;
+  const qY = fY + 0.84; // the bar read at r = 0.8, its ends taken as the 10th and 90th percentiles
   return (
     <svg viewBox={FIG_VIEWBOX} style={{ width: FIG_WIDTH_PCT, height: 'auto', display: 'block', margin: '0 auto' }}>
       <line x1={64} y1={40} x2={64} y2={178} stroke="#444" strokeWidth={1} />
@@ -168,7 +169,7 @@ export function ForecastFigure() {
       <text x={242} y={198} fontSize={12} fontWeight={600} fill="#8a6d4a" textAnchor="middle" className="paper-rev-svg-minor">descriptor d</text>
 
       <circle cx={80} cy={30} r={3} fill="#666" />
-      <text x={88} y={33} fontSize={9.5} fill="#444">history</text>
+      <text x={88} y={33} fontSize={9.5} fill="#444" className="paper-rev-svg-minor">records</text>
       <circle cx={150} cy={30} r={3} fill="#157f8f" />
       <text x={158} y={33} fontSize={9.5} fill="#157f8f">forecast</text>
 
@@ -183,8 +184,11 @@ export function ForecastFigure() {
       <line x1={px(newX)} y1={py(fY - spread)} x2={px(newX)} y2={py(fY + spread)} stroke="#157f8f" strokeWidth={1.5} />
       <line x1={px(newX) - 4} y1={py(fY - spread)} x2={px(newX) + 4} y2={py(fY - spread)} stroke="#157f8f" strokeWidth={1.5} />
       <line x1={px(newX) - 4} y1={py(fY + spread)} x2={px(newX) + 4} y2={py(fY + spread)} stroke="#157f8f" strokeWidth={1.5} />
-      <circle cx={px(newX)} cy={py(fY)} r={4} fill="#157f8f" />
-      <text x={px(newX) + 8} y={py(fY) + 3} fontSize={9.5} fontWeight={700} fill="#157f8f" textAnchor="start">forecast y</text>
+      <circle cx={px(newX)} cy={py(fY)} r={3} fill="#fff" stroke="#157f8f" strokeWidth={1.2} />
+      <circle cx={px(newX)} cy={py(qY)} r={4} fill="#157f8f" />
+      <text x={px(newX) + 8} y={py(qY) + 3} fontSize={9.5} fontWeight={700} fill="#157f8f" textAnchor="start" className="paper-rev-svg-minor">
+        forecast Q<tspan fontSize={7} dy={2}>r</tspan>
+      </text>
     </svg>
   );
 }
@@ -230,8 +234,11 @@ export function AnaesthesiaForecastFigure() {
       <line x1={px(proposed)} y1={py(fY - spread)} x2={px(proposed)} y2={py(fY + spread)} stroke="#157f8f" strokeWidth={1.5} />
       <line x1={px(proposed) - 4} y1={py(fY - spread)} x2={px(proposed) + 4} y2={py(fY - spread)} stroke="#157f8f" strokeWidth={1.5} />
       <line x1={px(proposed) - 4} y1={py(fY + spread)} x2={px(proposed) + 4} y2={py(fY + spread)} stroke="#157f8f" strokeWidth={1.5} />
-      <circle cx={px(proposed)} cy={py(fY)} r={4} fill="#157f8f" />
-      <text x={px(proposed) + 8} y={py(fY) + 3} fontSize={9.5} fontWeight={700} fill="#157f8f" textAnchor="start">forecast</text>
+      <circle cx={px(proposed)} cy={py(fY)} r={3} fill="#fff" stroke="#157f8f" strokeWidth={1.2} />
+      <circle cx={px(proposed)} cy={py(fY + 0.84)} r={4} fill="#157f8f" />
+      <text x={px(proposed) + 8} y={py(fY + 0.84) + 3} fontSize={9.5} fontWeight={700} fill="#157f8f" textAnchor="start" className="paper-rev-svg-minor">
+        forecast Q<tspan fontSize={7} dy={2}>r</tspan>
+      </text>
     </svg>
   );
 }
@@ -311,7 +318,7 @@ export function FrameDiagram({ widthMm, sheathed, fill }: { widthMm: number; she
         <text x={originX + w + 14} y={top + 14} fontSize={9.5} fill="#a3824f">sheathing</text>
       )}
       <text x={originX + w / 2} y={143} textAnchor="middle" fontSize={9.5} fill="#666">
-        {memberCounts(widthMm).studCount} studs @ 600mm centres
+        {memberCounts(widthMm).studCount} studs @ 600mm spacing
       </text>
     </svg>
   );
@@ -445,7 +452,7 @@ export function MasterMapFigure() {
       <line x1={248} y1={125} x2={248} y2={157} stroke="#157f8f" strokeWidth={1} strokeDasharray="4 2" markerEnd="url(#mapPr)" />
       <text x={254} y={143} fontSize={7.5} fill="#157f8f" textAnchor="start">framing members</text>
       <path d="M336,125 V145 H512 V157" stroke="#cfcfcf" strokeWidth={1} strokeDasharray="4 2" fill="none" markerEnd="url(#mapF)" />
-      <text x={424} y={142} fontSize={7.5} fill="#bbb" textAnchor="middle">sheathing panels</text>
+      <text x={424} y={142} fontSize={7.5} fill="#bbb" textAnchor="middle">sheathing boards</text>
 
       {/* Products crossing the process boundary: the specification in, the panel out. */}
       <line {...specIn} stroke="#157f8f" strokeWidth={1} strokeDasharray="4 2" markerEnd="url(#mapPr)" />

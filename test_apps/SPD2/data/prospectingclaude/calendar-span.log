@@ -1,0 +1,27 @@
+﻿start simulation.calendar_span dslib-it
+start simulation.calendar_span dslib-construction
+start simulation.calendar_span levy
+start simulation.calendar_span pharma
+start simulation.calendar_span hot
+start simulation.calendar_span moodle
+done simulation.calendar_span hot (exit 0, 0.2 min)
+done simulation.calendar_span levy (exit 0, 0.2 min)
+done simulation.calendar_span dslib-it (exit 0, 0.2 min)
+done simulation.calendar_span moodle (exit 0, 0.2 min)
+done simulation.calendar_span pharma (exit 0, 0.2 min)
+done simulation.calendar_span dslib-construction (exit 0, 0.2 min)
+start simulation.calendar_span bpic2012
+start simulation.calendar_span scales
+start simulation.calendar_span sf-buildings
+start simulation.calendar_span msha
+start simulation.calendar_span wahis
+start simulation.calendar_span lade
+done simulation.calendar_span wahis (exit 0, 0.2 min)
+done simulation.calendar_span msha (exit 0, 0.2 min)
+done simulation.calendar_span lade (exit 0, 0.2 min)
+done simulation.calendar_span scales (exit 0, 0.2 min)
+done simulation.calendar_span sf-buildings (exit 0, 0.2 min)
+done simulation.calendar_span bpic2012 (exit 0, 0.2 min)
+start simulation.calendar_span mimic-iv
+done simulation.calendar_span mimic-iv (exit 0, 0.2 min)
+all done

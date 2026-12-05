@@ -161,7 +161,7 @@ fetch("/api/datasets")
       tab.addEventListener("click", () => show(d.id));
       tabs.append(tab);
     }
-    tabs.append(el("span", "credit"));
+    document.body.append(el("span", "credit"));     // above the tabs, so a long credit cannot make them taller
     document.fonts.ready.then(() => tabs.querySelectorAll(".tab").forEach(fitTab));
     const [wanted, project] = decodeURIComponent(location.hash.slice(1)).split("/");
     if (list.some(d => d.id === wanted)) show(wanted, project ?? null);

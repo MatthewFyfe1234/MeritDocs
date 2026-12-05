@@ -1,0 +1,97 @@
+{
+ "rs": [
+  0.5,
+  0.8,
+  0.9
+ ],
+ "metric": "tests per day",
+ "settings": {
+  "per_fold": null,
+  "cap": 500,
+  "contexts": false,
+  "preparation": {
+   "folds": {
+    "kind": "others"
+   },
+   "sample": 1500,
+   "score": "steps"
+  }
+ },
+ "projects": [],
+ "summary": {},
+ "typical": {},
+ "folds": [],
+ "steps": {
+  "biomedical-scientist-laboratory-medicine-2": {
+   "n": 500,
+   "summary": {
+    "0.5": {
+     "nominal": 0.5,
+     "slack": 0.044721359549995794,
+     "model": 0.522,
+     "baseline": 0.522
+    },
+    "0.8": {
+     "nominal": 0.19999999999999996,
+     "slack": 0.03577708763999663,
+     "model": 0.208,
+     "baseline": 0.208
+    },
+    "0.9": {
+     "nominal": 0.09999999999999998,
+     "slack": 0.02683281572999747,
+     "model": 0.11,
+     "baseline": 0.108
+    }
+   },
+   "typical": {
+    "model": 0.3717733172895038,
+    "baseline": 0.37022328046196895
+   },
+   "ratio": {
+    "model": 0.4221000893992146,
+    "baseline": 0.4228987425545997
+   },
+   "forecast": {
+    "model": 500,
+    "baseline": 500,
+    "both": 500
+   }
+  }
+ },
+ "every_step": {
+  "summary": {
+   "0.5": {
+    "nominal": 0.5,
+    "slack": 0.044721359549995794,
+    "model": 0.522,
+    "baseline": 0.522
+   },
+   "0.8": {
+    "nominal": 0.19999999999999996,
+    "slack": 0.03577708763999663,
+    "model": 0.208,
+    "baseline": 0.208
+   },
+   "0.9": {
+    "nominal": 0.09999999999999998,
+    "slack": 0.02683281572999747,
+    "model": 0.11,
+    "baseline": 0.108
+   }
+  },
+  "typical": {
+   "model": 0.3717733172895038,
+   "baseline": 0.37022328046196895
+  },
+  "ratio": {
+   "model": 0.4221000893992146,
+   "baseline": 0.4228987425545997
+  },
+  "forecast": {
+   "model": 500,
+   "baseline": 500,
+   "both": 500
+  }
+ }
+}

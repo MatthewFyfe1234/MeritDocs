@@ -13,13 +13,18 @@ Tests:
    heparin        MIMIC-IV: the next PTT after a heparin rate is set, depending on the rate, the PTT before and the
                   previous rate; inverse, the rate whose forecast lands nearest the range's middle, against the rate
                   set, and the share reaching the range
+   heparin-rate   MIMIC-IV: the rate set at an adjustment, depending on the PTT before and the previous rate, against
+                  keeping the rate and the weight-based nomogram on the same cases, paired
    norepinephrine MIMIC-IV: the change in MAP within the hour after norepinephrine starts, depending on the rate, the
                   MAP before and its trend over the hour before that
    doses          MIMIC-IV: the state of the product setting the material, each material's first dose in a stay
                   (as responses_model) depending on the level before it
+   moodle-queue   Moodle: the turnaround at peer review, integration and testing, depending on how many issues are
+                  already waiting at the step when the issue joins it
    pharma        tablet batches: each step's waste, depending on the hours the step took
    levy           machine shop: each step's rejected parts, depending on the hours the step took"""
 
+import math
 import statistics as st
 import sys
 from datetime import datetime, timedelta
@@ -31,16 +36,20 @@ from business.analysis.forecasting import DEPENDS, distribution, percentile
 from business.analysis.trace import Record
 from simulation import results
 from simulation.progress import Progress
-from simulation.scoring import beyond
+from simulation.scoring import beyond, sign_test
 
 SAMPLES = 2000
 
 
-def forward(M, cases, metric, base, sets, limit, say, inverse=None, test=None):
+def forward(M, cases, metric, base, sets, limit, say, inverse=None, test=None, kept=None, rules=None):
     """cases: [(project, step, time, {dependency: value}, y)]. Each set in sets, a tuple of dependency names, is
        forecast at the case's values; () is the base descriptors alone. inverse(case, forecast at values), if given,
        is called per case with a function reading the full set's forecast median at other values. test(case), if
-       given, picks the cases tested, all the cases still learnt from."""
+       given, picks the cases tested, all the cases still learnt from. kept, a dependency's name, if given: that
+       value carried over as the forecast (the rate kept); rules, {name: rule(case) -> forecast or None}, plain rules:
+       each scored on the same cases, and each case paired against the full set's median, which is closer
+       (2026-11-30). A case's values may hold more than the dependencies, for a rule to read."""
+    rules = {**({f"the {kept} kept": lambda case: case[3][kept]} if kept else {}), **(rules or {})}
     names = sorted({d for s in sets for d in s})
     # each case a point of its own: a project with several cases at a step (a stay's adjustments, its filters) would
     # otherwise be one point, its values summed. Each case is named apart, sharing its project's selection, and is
@@ -55,7 +64,7 @@ def forward(M, cases, metric, base, sets, limit, say, inverse=None, test=None):
         trace.append(Record(c, s, t, None, None, None, metric, y))
     pool = [(c, case) for c, case in zip(ids, cases) if not test or test(case)]
     tested = pool if len(pool) <= limit else [pool[k * len(pool) // limit] for k in range(limit)]
-    memo, rows = {}, []
+    memo, rows, carried = {}, [], {name: [] for name in rules}
     bar = Progress(metric, len(tested))
     for c, case in tested:
         bar.step()
@@ -69,6 +78,10 @@ def forward(M, cases, metric, base, sets, limit, say, inverse=None, test=None):
                                    uses=base | {(DEPENDS, d) for d in ds}, samples=SAMPLES, memo=shared, **kw))
         if all(fs):
             rows.append((y, fs, p))
+            for name, rule in rules.items():
+                f = rule(case)
+                if f is not None:
+                    carried[name].append((y, f, percentile(fs[-1], 0.5)))
             if inverse:
                 full = sets[-1]
                 read = lambda **v: (lambda f: percentile(f, 0.5) if f else None)(distribution(
@@ -100,6 +113,16 @@ def forward(M, cases, metric, base, sets, limit, say, inverse=None, test=None):
     errs = [abs(y - plains[p]) for y, _, p in rows if plains[p] is not None]
     say(f"  {len(rows)} of {len(cases)} cases tested; median {metric} {plain:+.2f}; median absolute error (over at r "
         f"0.8): " + " | ".join(cells) + f" | plain median {st.median(errs):.2f} (the project's own cases left out)")
+    for name, got in carried.items():
+        if not got:
+            say(f"  {name}: no case it applies to")
+            continue
+        model, plain = [abs(y - m) for y, _, m in got], [abs(y - f) for y, f, _ in got]
+        wins = sum(a < b for a, b in zip(model, plain))
+        losses = sum(a > b for a, b in zip(model, plain))
+        say(f"  {name}, on the same {len(got)} cases: {st.median(plain):.2f} off, against "
+            f"{' + '.join(sets[-1])} {st.median(model):.2f}; that forecast closer in {wins}, {name} in "
+            f"{losses}, tied {len(got) - wins - losses}; sign test p {sign_test(wins, losses):.3g}")
 
 
 # --- MIMIC-IV --------------------------------------------------------------------------------------------------------
@@ -250,12 +273,29 @@ def heparin_rate(limit, say):
     d = (state(icu_decisions().filter(pl.col("decision") == "heparin infusion start"), timed_labs(), patients())
          .filter(pl.col("previous").is_not_null() & pl.col("value").is_not_null() & pl.col("dose").is_not_null()
                  & pl.col("hadm_id").is_in(list(stays))))
-    cases = [(stays[r["hadm_id"]], "icu", str(r["time"]), {"PTT before": r["value"], "previous rate": r["previous"]},
-              r["dose"]) for r in d.iter_rows(named=True)]
+    cases = [(stays[r["hadm_id"]], "icu", str(r["time"]),
+              {"PTT before": r["value"], "previous rate": r["previous"], "weight": r["weight"]}, r["dose"])
+             for r in d.iter_rows(named=True)]
     say("== heparin, the rate set at an adjustment, forecast when it is decided")
     forward(M, cases, "heparin rate", base, [(), ("previous rate",), ("PTT before",), ("PTT before", "previous rate")],
-            limit, say)
+            limit, say, kept="previous rate", rules={"the weight-based nomogram": nomogram})
     return "mimic-iv"
+
+
+# The weight-based heparin nomogram (Raschke et al., Annals of Internal Medicine 1993): the rate changed by the PTT
+# before, in units per kilogram an hour, by band of the PTT in seconds; above 90, held an hour and lowered. The rule
+# the bedside follows where no other is set, the published one, its bands in seconds as published (2026-11-30). A
+# stay whose weight is not recorded has no nomogram rate.
+NOMOGRAM = [(35, +4), (46, +2), (71, 0), (91, -2), (float("inf"), -3)]   # (PTT below, change per kg an hour)
+
+
+def nomogram(case):
+    """The rate the nomogram sets from the case's PTT before, previous rate and weight; None without a weight."""
+    deps = case[3]
+    if not deps.get("weight") or deps.get("previous rate") is None or deps.get("PTT before") is None:
+        return None
+    change = next(c for below, c in NOMOGRAM if deps["PTT before"] < below)
+    return max(0.0, deps["previous rate"] + change * deps["weight"])
 
 
 def norepinephrine(limit, say):
@@ -326,8 +366,43 @@ def levy(limit, say):
     return within_step("levy", "rejected", "hours", {("part", "type"), ("order", "quantity")}, limit, say)
 
 
+def moodle_queue(limit, say):
+    """The queue a step joins (2026-11-30): an issue's turnaround at peer review, integration and testing is 96-98%
+       waiting, so how many issues are already waiting there when it becomes ready, known at that moment, is the
+       likeliest thing to tell it apart. Each record dates the step's start, when the issue joined the queue, and its
+       wait the hours to its work beginning; the queue an issue joins, the others waiting at the step then. The
+       turnaround forecast from the issue's type and priority alone, and with the queue, against the plain median."""
+    import bisect
+    M = business.load_model("moodle")
+    rec = {}
+    for r in M["trace"]:
+        if r.metric in ("turnaround", "wait") and r.time:
+            rec.setdefault((r.project, r.step), {})[r.metric] = r
+    base = {("issue", "type"), ("issue", "priority")}
+    for s in ("peer-review", "integrate", "test"):
+        at = [(datetime.fromisoformat(str(d["turnaround"].time)[:19]), d) for (p, q), d in rec.items()
+              if q == s and len(d) == 2]
+        starts = sorted(t for t, _ in at)
+        ends = sorted(t + timedelta(hours=d["wait"].value or 0) for t, d in at)
+        cases = []
+        for (p, q), d in rec.items():
+            if q != s or len(d) != 2:
+                continue
+            t = datetime.fromisoformat(str(d["turnaround"].time)[:19])
+            waiting = bisect.bisect_right(starts, t) - bisect.bisect_right(ends, t) - 1   # the others, not itself
+            n = max(0, waiting)                 # and on a log scale, the waits skewed (2026-11-30; dependencies
+            cases.append((p, s, d["turnaround"].time, {"queue": n, "log queue": math.log1p(n)},   # fit as numbers)
+                          d["turnaround"].value))
+        queues = sorted(c[3]["queue"] for c in cases)
+        say(f"== {s}: the turnaround depending on the queue it joins ({len(cases)} issues; queue median "
+            f"{queues[len(queues) // 2]}, 90th {queues[9 * len(queues) // 10]})")
+        forward(M, cases, "turnaround", base, [(), ("queue",), ("log queue",)], limit, say)
+    return "moodle"
+
+
 TESTS = {"tools": tools, "propofol": propofol, "heparin": heparin, "norepinephrine": norepinephrine,
-         "doses": doses, "pharma": pharma, "levy": levy, "ventilation": ventilation, "heparin-rate": heparin_rate}
+         "doses": doses, "pharma": pharma, "levy": levy, "ventilation": ventilation, "heparin-rate": heparin_rate,
+         "moodle-queue": moodle_queue}
 
 
 def main(test, limit=1000):

@@ -1,0 +1,10 @@
+dslib-it duration, leave-one-out, 6 arms declared in advance, on the 13 projects every arm forecast: typical error, ratio error, over at r 0.8; then calibrated (jackknife)
+  as is                        forecast 13: 29%, 40%, 0.23 | calibrated 38%, 38%, 0.23
+  shared factor                forecast 13: 29%, 40%, 0.23 | calibrated 38%, 38%, 0.23
+  one past project             forecast 13: 29%, 40%, 0.23 | calibrated 46%, 46%, 0.23
+  ratio + plan M2              forecast 14: 20%, 23%, 0.15 | calibrated 27%, 36%, 0.23
+  ratio + plan M2 + shared factor forecast 14: 21%, 23%, 0.15 | calibrated 27%, 35%, 0.23
+  ratio + plan M2 + one past project forecast 14: 21%, 23%, 0.08 | calibrated 28%, 35%, 0.23
+ratio + plan M2 + one past project, project by project:
+  against the model as it is (40% ratio error, typical 29%): closer on 8, further on 5, sign test p 0.58
+  against the scaled plan (36% ratio error, typical 32%): closer on 8, further on 5, sign test p 0.58

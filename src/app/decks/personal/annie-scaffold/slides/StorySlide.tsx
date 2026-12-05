@@ -1,4 +1,5 @@
 import { SlideLayout } from '@/components/slides/SlideLayout';
+import { useT } from '../i18n';
 
 // Annie's story, 2007 to 2026, from her dated answers and blood tests (28 Nov 2026).
 // Filled marks: month known. Hollow: year only. Dashed: date uncertain.
@@ -39,8 +40,13 @@ const lanes: Lane[] = [
   },
   {
     name: 'Diagnosis, moves',
-    rows: 2,
+    rows: 3,
     points: [
+      { at: yr(2014, 9), row: 2, label: 'MRI, DaTscan, PET: normal', pos: 'left', approx: true },
+      { at: yr(2018), row: 2, label: 'Repeat MRIs', pos: 'right', approx: true },
+      { at: yr(2022), row: 2, approx: true },
+      { at: yr(2025), row: 2, approx: true },
+      { at: yr(2026), row: 2, approx: true },
       { at: yr(2014, 9), row: 0, label: 'Treated as Parkinson\'s (USA)', pos: 'right' },
       { at: yr(2015, 7), row: 1, label: 'Moves to Bulgaria (~2015)', pos: 'right', approx: true },
       { at: yr(2025, 7), row: 1, label: 'Lyme confirmed (Borrelia centre, Romania)', pos: 'left' },
@@ -106,11 +112,12 @@ const label = (text: string, pos: Pos, x0: number, x1: number, y: number, light 
 };
 
 function LaneG({ lane, top }: { lane: Lane; top: number }) {
+  const t = useT();
   const rowY = (r: number) => top + PAD + r * ROW_H + ROW_H / 2;
   return (
     <g>
       <line x1={0} x2={W} y1={top} y2={top} stroke="var(--slide-border)" />
-      <text x={0} y={top + PAD + 11} fontSize="10.5" fontWeight="700" fill={INK}>{lane.name}</text>
+      <text x={0} y={top + PAD + 11} fontSize="10.5" fontWeight="700" fill={INK}>{t(lane.name)}</text>
       {lane.bars?.map(b => {
         const c = b.problem ? PROBLEM : INK;
         const xs = x(b.from), xu = b.uncertainTo ? x(b.uncertainTo) : xs, xe = x(b.to), y = rowY(b.row);
@@ -118,7 +125,7 @@ function LaneG({ lane, top }: { lane: Lane; top: number }) {
           <g key={b.label}>
             {b.uncertainTo && <rect x={xs} y={y - 6} width={xu - xs} height={12} rx={3} fill="none" stroke={c} strokeDasharray="3 2" />}
             <rect x={xu} y={y - 6} width={Math.max(2, xe - xu)} height={12} rx={3} fill={c} opacity={0.85} />
-            {label(b.label, b.pos, b.pos === 'inside' ? xu : xs, xe, y, b.pos === 'inside')}
+            {label(t(b.label), b.pos, b.pos === 'inside' ? xu : xs, xe, y, b.pos === 'inside')}
           </g>
         );
       })}
@@ -130,7 +137,7 @@ function LaneG({ lane, top }: { lane: Lane; top: number }) {
             {p.diamond
               ? <rect x={cx - 4} y={y - 4} width={8} height={8} transform={`rotate(45 ${cx} ${y})`} fill={fill} stroke={c} strokeWidth={1.5} />
               : <circle cx={cx} cy={y} r={4.5} fill={fill} stroke={c} strokeWidth={1.5} />}
-            {p.label && label(p.label, p.pos ?? 'right', cx - 2, cx + 2, y)}
+            {p.label && label(t(p.label),p.pos ?? 'right', cx - 2, cx + 2, y)}
           </g>
         );
       })}
@@ -139,6 +146,7 @@ function LaneG({ lane, top }: { lane: Lane; top: number }) {
 }
 
 function Axis() {
+  const t = useT();
   const ticks = [2007, 2010, 2013, 2016, 2019, 2022, 2023, 2024, 2025, 2026];
   return (
     <g>
@@ -151,7 +159,7 @@ function Axis() {
       ))}
       {/* Scale break */}
       <line x1={x(BREAK)} x2={x(BREAK)} y1={0} y2={AXIS_Y} stroke="var(--slide-text-muted)" strokeDasharray="2 4" opacity={0.5} />
-      <text x={x(BREAK) + 4} y={AXIS_Y - 4} fontSize="8.5" fontStyle="italic" fill="var(--slide-text-muted)">scale widens</text>
+      <text x={x(BREAK) + 4} y={AXIS_Y - 4} fontSize="8.5" fontStyle="italic" fill="var(--slide-text-muted)">{t('scale widens')}</text>
     </g>
   );
 }
@@ -163,10 +171,11 @@ const points = [
 ];
 
 export function StorySlide() {
+  const t = useT();
   return (
     <SlideLayout
-      title="The Story, 2007 to 2026"
-      subtitle="From Annie's dates and blood tests. Filled: month known. Hollow: year only. Dashed: date uncertain. Orange: problems."
+      title={t('The Story, 2007 to 2026')}
+      subtitle={t("From Annie's dates and blood tests. Filled: month known. Hollow: year only. Dashed: date uncertain. Orange: problems.")}
     >
       <div className="flex-1 min-h-0 flex flex-col gap-3">
         <svg viewBox={`0 0 ${W} ${H}`} className="w-full block">
@@ -178,13 +187,12 @@ export function StorySlide() {
           <ul className="flex-1 flex flex-col gap-1">
             {points.map(p => (
               <li key={p} className="text-[11px] leading-snug pl-3 relative" style={{ color: 'var(--slide-text)' }}>
-                <span className="absolute left-0" style={{ color: INK }}>•</span>{p}
+                <span className="absolute left-0" style={{ color: INK }}>•</span>{t(p)}
               </li>
             ))}
           </ul>
           <p className="w-[36%] text-[10px] leading-snug" style={{ color: 'var(--slide-text-muted)' }}>
-            Still to ask: the dates of the MRI, DaTscan and PET (all normal), and which test confirmed Lyme.
-            Acupuncture (Italy) is undated.
+            {t('Still to ask: the Lyme immunoblot report (which bands, IgM or IgG).')}
           </p>
         </div>
       </div>

@@ -47,6 +47,24 @@ def evaluate(dataset_id, name, metric, per_fold=None, contexts=True):
     """Runs the evaluation, saves it as <name>.json and prints its summary."""
     e = evaluation.evaluation(dataset_id, per_fold=per_fold, metric=metric, contexts=contexts)
     (results(dataset_id) / f"{name}.json").write_text(json.dumps(e, indent=1, default=str), encoding="utf-8")
+    if "categorical" in e:                               # a categorical metric scored by step (categorical_scores)
+        print(f"\n{name}: {dataset_id} {e['metric']}, scored by step: likeliest taken, model / base rate; Brier")
+        for s, v in e["categorical"].items():
+            print(f"  step {s} (n {v['n']}): {v['likeliest']['model']:.0%} / {v['likeliest']['baseline']:.0%}; "
+                  + ", ".join(f"{value} {b['brier']['model']:.3f} / {b['brier']['baseline']:.3f}"
+                              for value, b in v["values"].items()))
+        return e
+    if "every_step" in e:                                # scored by step (evaluation.by_steps): no whole project
+        a = e["every_step"]
+        print(f"\n{name}: {dataset_id} {e['metric']}, scored by step")
+        print(f"  every step (n {a['forecast']['both']}): model {pct(a['typical'].get('model'))}, plain "
+              f"{pct(a['typical'].get('baseline'))}, over at r 0.8 {two(a['summary'][0.8]['model'])} / "
+              f"{two(a['summary'][0.8]['baseline'])}" + (f"; closer than the plain {a['paired']['closer']}, further "
+              f"{a['paired']['further']}, sign test p {a['paired']['p']:.3f}" if "paired" in a else ""))
+        for s, v in e["steps"].items():
+            print(f"  step {s} (n {v['n']}): model {pct(v['typical'].get('model'))}, plain "
+                  f"{pct(v['typical'].get('baseline'))}, over at r 0.8 {two(v['summary'][0.8]['model'])}")
+        return e
     print(f"\n{name}: {dataset_id} {e['metric']}, {len(e['projects'])} projects tested")
     c = e["forecast"]
     print(f"  whole project: model {pct(e['typical'].get('model'))}, baseline {pct(e['typical'].get('baseline'))}, "
@@ -181,7 +199,8 @@ PREFIXES = {"levy": ("levy", "levy"), "pharma": ("pharma", "pharma"), "lade": ("
 # The tasks across datasets, which no dataset's folder holds: (dataset or None, "module:function" in simulation)
 TASKS = {**{f"trust-{t}": (None, f"trust:{t}") for t in ("gates", "rounding", "consistency", "deliveries")},
          **{f"order-{d}": (d, (lambda d: lambda: importlib.import_module("simulation.trust").order(d))(d))
-            for d in ("levy", "mimic-iv", "msha", "dslib-construction", "dslib-it")},
+            for d in ("levy", "mimic-iv", "msha", "dslib-construction", "dslib-it", "wahis", "moodle", "bpic2012",
+                      "sf-buildings", "scales", "hot", "pharma", "lade", "etp", "mimic-iv-hospital")},   # every dataset
          **{f"hardening-{t}": (None, f"hardening:{t.replace('-', '_')}") for t in ("executors-k", "transfer-alike")}}
 
 

@@ -1,11 +1,13 @@
-"""Imports the DSLIB construction dataset: one contractor's houses in DSLIB (C2016-11 to C2016-26, submitted
-together), from DSLIB's construction projects, and writes the model's JSON files.
+"""Imports the DSLIB construction dataset: one contractor's residential buildings in DSLIB (C2016-11 to C2016-34,
+submitted together), from DSLIB's construction projects, and writes the model's JSON files.
 
-The cut: the series whose activities repeat across projects: four single houses built whole (C2016-11 to 14), the
-structural work of a fifth (C2016-15), and the finishing works of eleven houses of one estate (C2016-16 to 26), 24
-activities in every estate house. DSLIB grades their project and tracking data green for authenticity. The estate's
-durations ran to plan, in fixed five-day slots; every project's costs were tracked and deviate, so cost is the
-metric forecast. Left out: the same contractor's care centre (C2016-27 to 34), whose activities do not repeat.
+The cut: the contractor's whole submission: four single houses built whole (C2016-11 to 14), the structural work of
+a fifth (C2016-15), the finishing works of eleven houses of one estate (C2016-16 to 26), 24 activities in every
+estate house, and an apartment building in eight work packages (C2016-27 to 34: its foundations, three of structural
+work and four of finishing works, as DSLIB names them), taken as C2016-15 is. DSLIB grades their project and tracking
+data green for authenticity. The estate's durations ran to plan, in fixed five-day slots; every project's costs were
+tracked and deviate, so cost is the metric forecast. Until 2026-12-02 the apartment building was left out, as its
+activities were thought not to repeat; they repeat block by block and floor by floor, and land on the houses' steps.
 
 Each project is on one shared master process: a step per kind of activity, in its trade's job. The estate's
 activities are the steps; the single houses' finishing activities are taken as the estate's by SYNONYMS, and their
@@ -30,7 +32,8 @@ from importers.xlsx import workbook
 DATASET_ID = "dslib-construction"
 RECORDS = records_as("start", "duration", None)        # dated at the activity's actual start; working hours
 SOURCE = DATA / DATASET_ID / "source" / "Excel"
-PROJECTS = [f"C2016-{n}" for n in range(11, 27)]
+PROJECTS = [f"C2016-{n}" for n in range(11, 35)]
+APARTMENTS = [f"C2016-{n}" for n in range(27, 35)]   # the apartment building's work packages; the rest houses
 
 
 # Each activity as the schedules name it: (step id, name, job)
@@ -88,9 +91,33 @@ SYNONYMS = {
     "pv panelen": "zonne-energie", "zonneboiler": "zonne-energie", "zonnepanelen": "zonne-energie",
     "schilderwerken": "schilderwerken", "rest": "karweien",
 }
-# The structural phases, whose activities are each taken as the phase's one step
+# The apartment building's activities (2026-12-02), each taken as one of the houses', matched in order after
+# SYNONYMS, a unit's suffix ("0a", "1 b") dropped: the structural work's at its phase's step, as the single houses'
+# are (the sewerage under the raft and the levelling concrete with the foundations); the finishing works' by trade,
+# the light partitions and lowered ceilings with the plastering (as the houses' plasterboard is), the levelling fills
+# with the screed, the tiles with the flooring, the soft floor covering as its finishing, the fitted furniture with
+# the joinery, the cleaning with the odd jobs (as the houses' "rest" is)
+APARTMENT = [
+    (r"(betonnen|betonneren) paalkoppen.*|plaatsen riolering onder radier.*|fijnnivelleren en zuiverheidsbeton.*"
+     r"|vlechten, storten, pollieren kelder vloerplaat.*", "funderingen"),
+    (r"kelderwand.*|binnenwanden in beton.*|kolommen.*|balken/liggers.*|predallen \+ opstort.*|welfsels \+ opstort.*"
+     r"|ontkisten kelder.*|uitvoeren van metselwerken kelder|wanden.*|afdek .*|dragend metselwerk.*|platen tpg.*",
+     "ruwbouw"),
+    (r"opkuis.*", "karweien"),
+    (r"pleisterwerken (wanden|plafonds)|lichte scheidingswanden|verlaagde plafonds", "f1 pleister"),
+    (r"gespoten pu isolai?t?i?e en uitvullingen", "vloerisolatie"),
+    (r"vloer uitvullingen", "chape"),
+    (r"plaatsen (keramische|keramsiche) tegels|plaatsen faience", "vloerwerken"),
+    (r"zachte vloerbekleding", "afw vloer"),
+    (r"binnenmeubilair", "binnenschrijnwerk"),
+    (r"schilderwerken wanden en plafonds", "schilderwerken"),
+]
+# The structural phases, whose activities are each taken as the phase's one step; the apartment building's
+# foundations package's two phases (2026-12-02), its demolition of the house on the plot and its sheet piling
+# with the foundations
 PHASES = {"voorbereiding": "voorbereiding", "funderingen": "funderingen", "ruwbouw": "ruwbouw",
-          "dakwerken": "dakwerken", "buitenschrijnwerk": "buitenschrijnwerk", "omgevingswerken": "omgevingswerken"}
+          "dakwerken": "dakwerken", "buitenschrijnwerk": "buitenschrijnwerk", "omgevingswerken": "omgevingswerken",
+          "voorbereidende werken": "voorbereiding", "afbraak, realisatie bouwput en beschoeiing": "funderingen"}
 # What the client buys (2026-11-28): the house, its components beneath it, and beneath a component the systems or
 # works that deliver part of it where a house takes or leaves them on their own (underfloor heating, solar panels,
 # the surveys; the estate's services installed in more fixes than the single houses', the extra fixes a system of
@@ -99,8 +126,17 @@ PHASES = {"voorbereiding": "voorbereiding", "funderingen": "funderingen", "ruwbo
 # children's, appear in its schedule. Each node carries the planned cost of each of its own steps, informing that
 # step alone (Descriptor.steps), so the components need not split into a node per step to carry their plans (each
 # step its own "<step>-work" node until 2026-11-28).
-SPECIFICATION = ("house", "House", [], [
-    ("structure", "Structure", ["preparation", "foundations", "shell", "odd-jobs"], [
+SPECIFICATION = ("building", "Residential building", [], [
+    # the odd jobs a node of their own (2026-12-02): the apartment building's finishing packages end with cleaning,
+    # taken as the odd jobs, which under the structure would bring a finishing package the structure's steps
+    ("small-works", "Small works", ["odd-jobs"], []),
+    # the structure's work, the stairs and the floor insulation each a node of their own (2026-12-02): the apartment
+    # building's packages do one part of the structure each, and its finishing packages no stairs and not always the
+    # floor insulation, so a node bringing all would bring a package steps it does not run
+    ("structure", "Structure", [], [
+        ("site-prepared", "Site preparation", ["preparation"], []),
+        ("foundation", "Foundations", ["foundations"], []),
+        ("shell-built", "Shell", ["shell"], []),
         ("service-openings", "Service openings", ["services-prep"], []),
     ]),
     ("envelope", "Envelope", ["roof", "exterior-joinery", "airtightness"], []),
@@ -123,10 +159,12 @@ SPECIFICATION = ("house", "House", [], [
         ("plaster-finished", "Plaster finishing", ["plaster-finish"], []),
         ("roof-insulation", "Roof insulation", ["roof-insulation"], []),
     ]),
-    ("floors", "Floors", ["floor-insulation", "screed", "flooring"], [
+    ("floors", "Floors", ["screed", "flooring"], [
+        ("floor-insulated", "Floor insulation", ["floor-insulation"], []),
         ("floor-finished", "Floor finishing", ["floor-finish"], []),
     ]),
-    ("joinery", "Interior joinery", ["joinery", "stairs"], [
+    ("joinery", "Interior joinery", ["joinery"], [
+        ("staircase", "Stairs", ["stairs"], []),
         ("joinery-surveyed", "Joinery survey", ["joinery-survey"], []),
     ]),
     ("kitchen", "Kitchen", ["kitchen"], [
@@ -137,7 +175,7 @@ SPECIFICATION = ("house", "House", [], [
 
 # What each step makes, the product its arcs carry (named by its step, "Electrics, phase 1 done", until 2026-11-28)
 PRODUCT = {"preparation": "Prepared site", "foundations": "Foundations", "shell": "Shell", "roof": "Roof",
-           "exterior-joinery": "Windows and outer doors", "solar": "Solar panels", "services-prep": "Service openings",
+           "exterior-joinery": "Enclosed house", "solar": "Solar panels", "services-prep": "Service openings",
            "vent-1": "Ventilation ducts", "plumb-1": "Pipework", "elec-1": "Wiring", "water": "Water connection",
            "roof-insulation": "Insulated roof", "plaster": "Plastered walls", "airtightness": "Airtight shell",
            "kitchen-survey": "Kitchen measurements", "plumb-2": "Pipework, second phase",
@@ -147,7 +185,7 @@ PRODUCT = {"preparation": "Prepared site", "foundations": "Foundations", "shell"
            "flooring": "Floor covering", "stairs": "Stairs", "joinery": "Inner doors and joinery",
            "kitchen": "Fitted kitchen", "vent-finish": "Ventilation system", "elec-finish": "Electrical installation",
            "plumb-finish": "Sanitary and heating installation", "floor-finish": "Finished floors",
-           "plaster-finish": "Finished plaster", "painting": "Painted surfaces", "odd-jobs": "Snagged house",
+           "plaster-finish": "Finished plaster", "painting": "Painted surfaces", "odd-jobs": "Small works",
            "site": "Finished plot"}
 
 
@@ -156,15 +194,18 @@ def norm(name):
 
 
 def step_of(name, phase):
-    """An activity's step id: its name's synonym (SYNONYMS), else its structural phase's (PHASES), else its own."""
-    key = SYNONYMS.get(name) or PHASES.get(phase) or name
+    """An activity's step id: its name's synonym (SYNONYMS, then APARTMENT), else its structural phase's (PHASES),
+       else its own."""
+    unit = re.sub(r" \d ?[ab]$", "", name)
+    key = (SYNONYMS.get(name) or next((k for p, k in APARTMENT if re.fullmatch(p, unit)), None)
+           or PHASES.get(phase) or (unit if unit in STEPS else name))
     if key not in STEPS:
         raise ValueError(f"no step for the activity {name!r} in the phase {phase!r}")
     return STEPS[key][0]
 
 
 def read_house(code):
-    """A house's activities, [{step, preds, start, hours, cost, planned}], the actuals from the last tracking
+    """A house's activities, [{step, preds, start, hours, cost, planned, planned hours}], the actuals from the last tracking
        period, each with its step and the steps of the activities linked before it."""
     path = next(SOURCE.glob(f"{code}*.xlsx"))
     sheets, rows = workbook(path)
@@ -187,9 +228,49 @@ def read_house(code):
             "start": moment(cell(11)) if cell(11) else None,
             "hours": hours(cell(12)) if cell(12) else None,
             "cost": float(cell(18)) if cell(18) is not None else None,
-            "planned": float(r[13] or 0)})
+            "planned": float(r[13] or 0),
+            "planned hours": hours(r[7])})
     return acts
 
+
+# The schedules' links between trades that pass no product (2026-11-30): a link stays where the later trade works on,
+# or needs, the earlier one's product (the plaster covers the wiring), and goes where it only orders the work (the
+# garden needs no electrics). Decided from the trades alone, before any forecast was read.
+NOT_PASSED = {("elec-1", "water"), ("elec-finish", "odd-jobs"), ("elec-finish", "painting"),
+              ("elec-finish", "plaster-finish"), ("elec-finish", "site"), ("flooring", "odd-jobs"),
+              ("flooring", "vent-finish"), ("joinery", "kitchen"), ("kitchen-survey", "floor-insulation"),
+              ("odd-jobs", "site"), ("painting", "odd-jobs"), ("plumb-2", "vent-2"), ("vent-finish", "floor-finish"),
+              ("vent-finish", "plumb-finish"), ("water", "painting"), ("water", "site"),
+              ("plaster", "screed"),                   # the wet trades' sequence: the screed abuts the plaster
+              ("plumb-1", "elec-1"),                   # trade sequence only
+              ("vent-finish", "plaster-finish")}       # finishing order only
+# Kept, re-judged 2026-11-30 before any figure was read: the enclosed house is a product, the roof keeping the weather
+# out and the windows and outer doors closing the openings, and the interior trades are worked in it, dry. So the
+# roof passes the roof to the windows, which close a roofed shell, and the windows pass the enclosed house to
+# services preparation, the first interior trade. The airtightness step seals the finished envelope after the
+# plastering, so it makes no enclosure the interior trades need.
+# What those steps are worked from instead (reasoned): the windows go into the shell's openings, services preparation
+# drills through its walls, the floor insulation is laid on the slab, the first-fix cables and ducts run in the
+# shell's walls and floors
+PASSED = {("shell", "exterior-joinery"), ("shell", "services-prep"), ("foundations", "floor-insulation"),
+          ("shell", "elec-1"), ("shell", "vent-1"),
+          # and, re-judged 2026-11-30 (they were left fed by nothing): painting covers the plastered walls; the site
+          # works (omgevingswerken, the drive, paths and garden, last in every house that runs them) are laid around
+          # the built house; the water connection is made to it
+          ("plaster", "painting"), ("shell", "site"), ("shell", "water"),
+          # and (2026-11-30, the next pass): roof insulation insulates the roof; plastering and the floors are worked
+          # in the enclosed house, dry (to the floors' first step, a skipped one passing it on down the trade)
+          ("roof", "roof-insulation"), ("exterior-joinery", "plaster"), ("exterior-joinery", "floor-insulation")}
+# Steps the house also comes into from outside: 11 of the 16 schedules begin after the structure, the shell and roof
+# built outside the tracked work, so their first fixes, water connection and roof insulation are worked from a shell
+# and roof no step of theirs makes
+FROM_OUTSIDE = {"elec-1", "vent-1", "water", "roof-insulation"}
+# Out of their trade's chain, passing nothing to its next step: the solar panels, mounted on the roof, are not what
+# the first-fix wiring is worked from (2026-11-30; until then the electrics' chain put them ahead of it)
+OFF_CHAIN = {"solar"}
+# Delivered, so leaving the process whatever else they feed: the finished installations and the panels (2026-11-30;
+# the electrics' finishing passed only to the sanitary finishing, so never left)
+DELIVERED = {"elec-finish", "solar"}
 
 # Every step in one order the schedules mostly agree with: the structure, then the finishing in the estate's
 # order. A schedule's link backwards in it, which would make the process cyclic, is left out (counted).
@@ -203,7 +284,8 @@ SEQUENCE = ["preparation", "foundations", "shell", "roof", "exterior-joinery", "
 def derive():
     """The steps in their trades' jobs: within a trade, each step passing its product to the next in SEQUENCE
        (data where the schedules link them, reasoned where they do not), a project's skipped step passing it on
-       down the line; between trades, an arc for each link the schedules record (data); into each step nothing
+       down the line; between trades, an arc for each link the schedules record (data) bar those passing no
+       product (NOT_PASSED), and what those steps are worked from instead (PASSED, reasoned); into each step nothing
        feeds and out of each step that feeds nothing (reasoned). The specification as given, each house selecting
        the nodes whose steps its schedule holds; one record per activity tracked and metric."""
     houses = {code: read_house(code) for code in PROJECTS}
@@ -217,11 +299,14 @@ def derive():
     job = {s: j for s, _, j in STEPS.values()}
     chain = set()                                        # each trade's steps in turn
     for j in JOBS:
-        order = [s for s in SEQUENCE if job[s] == j]
+        order = [s for s in SEQUENCE if job[s] == j and s not in OFF_CHAIN]
         chain |= set(zip(order, order[1:]))
     skipped = {(u, v) for u, v in links if job[u] == job[v] and (u, v) not in chain}
     print(f"schedule links within a trade left out, jumping its next step: {sorted(skipped)}")
-    joined = chain | {(u, v) for u, v in links if job[u] != job[v]}
+    unknown = (NOT_PASSED | PASSED) - {(u, v) for u in ids for v in ids}
+    if unknown or NOT_PASSED - links:
+        raise ValueError(f"NOT_PASSED and PASSED must name recorded links and steps: {sorted(unknown | (NOT_PASSED - links))}")
+    joined = chain | {(u, v) for u, v in links if job[u] != job[v] and (u, v) not in NOT_PASSED} | PASSED
     fed = {v for _, v in joined}
     # a step that ends some house's work, none of the house's other steps joined after it, hands it over
     last = {s for acts in houses.values() for s in {a["step"] for a in acts}
@@ -231,44 +316,60 @@ def derive():
         raise ValueError("PRODUCT must name every step's product once")
     arcs = ([{"product": PRODUCT[u], "src": u, "tgt": v, "basis": "data" if (u, v) in links else "reasoned"}
              for u, v in sorted(joined)]
-            + [{"product": "House to build", "src": None, "tgt": s, "basis": "reasoned"} for s in ids if s not in fed]
-            + [{"product": PRODUCT[s], "src": s, "tgt": None, "basis": "reasoned"} for s in ids if s in last])
+            + [{"product": "House to build", "src": None, "tgt": s, "basis": "reasoned"} for s in ids
+               if s not in fed or s in FROM_OUTSIDE]
+            + [{"product": PRODUCT[s], "src": s, "tgt": None, "basis": "reasoned"} for s in ids
+               if s in last or s in DELIVERED])
     process = {"jobs": [{"id": j, "name": n} for j, n in JOBS.items()],
                "steps": [{"id": s, "name": n, "job": j} for s, n, j in STEPS.values()],
                "arcs": arcs,
                "metrics": [{"name": "cost", "kind": "numerical"}, {"name": "duration", "kind": "numerical"}]}
 
     plan_of = lambda s: f"planned cost, {s}"            # a step's planned cost, on the node bringing it
+    hours_of = lambda s: f"planned duration, {s}"       # a step's planned working hours, likewise
 
     def spec(node):
-        """A node, its steps and each one's planned cost, informing that step alone; the house its total."""
+        """A node, its steps and each one's planned cost and planned duration, informing that step alone; the
+           building its totals and its kind, a house or the apartment building. The kind is for the transfer test
+           only, kept out of the forecasts (dataset.json's uses): matching on it left the apartment building's
+           foundations and finishing packages too few others to forecast from, and the nodes a package selects
+           already tell the packages apart (2026-12-02). The planned durations are for the earned schedule test
+           with the plan only (simulation.dslib_construction.prospecting), kept out of uses likewise (2026-12-02)."""
         id, n, steps, children = node
-        own = [{"name": plan_of(s), "kind": "numerical", "steps": [s]} for s in steps]
+        own = ([{"name": plan_of(s), "kind": "numerical", "steps": [s]} for s in steps]
+               + [{"name": hours_of(s), "kind": "numerical", "steps": [s]} for s in steps])
         return {"id": id, "name": n, "steps": list(steps),
-                "descriptors": [{"name": "planned cost", "kind": "numerical"}] if id == "house" else own,
+                "descriptors": [{"name": "planned cost", "kind": "numerical"},
+                                {"name": "planned duration", "kind": "numerical"},
+                                {"name": "building", "kind": "categorical"}] if id == "building" else own,
                 "children": [spec(c) for c in children]}
 
-    def selected(code, planned, node, values=None):
+    def selected(code, planned, hours, node, values=None):
         """The node's instance where any of its steps or its children's are in the house's schedule, each of its
-           steps' planned cost bound (0 for one the schedule lacks, counted in short)."""
+           steps' planned cost and duration bound (0 for one the schedule lacks, counted in short)."""
         id, _, steps, children = node
-        kids = [k for c in children if (k := selected(code, planned, c))]
+        kids = [k for c in children if (k := selected(code, planned, hours, c))]
         if values is None and not kids and not any(s in planned for s in steps):
             return None
         for s in steps:
             if s not in planned:
                 short.append((code, s))
         return instance(code, id, values if values is not None else
-                        {plan_of(s): round(planned.get(s, 0), 2) for s in steps}, kids)
+                        {**{plan_of(s): round(planned.get(s, 0), 2) for s in steps},
+                         **{hours_of(s): round(hours.get(s, 0), 2) for s in steps}}, kids)
 
     short = []
 
     selections = {}
     for code, acts in houses.items():
-        planned = {}
+        planned, hours = {}, {}
         for a in acts:
             planned[a["step"]] = planned.get(a["step"], 0) + a["planned"]
-        selections[code] = selected(code, planned, SPECIFICATION, {"planned cost": round(sum(planned.values()), 2)})
+            hours[a["step"]] = hours.get(a["step"], 0) + a["planned hours"]
+        selections[code] = selected(code, planned, hours, SPECIFICATION, {
+            "planned cost": round(sum(planned.values()), 2),
+            "planned duration": round(sum(hours.values()), 2),
+            "building": "apartment building" if code in APARTMENTS else "house"})
     print(f"steps a selected node brings that the house's schedule lacks: {short}")
     trace = []
     for code, acts in houses.items():

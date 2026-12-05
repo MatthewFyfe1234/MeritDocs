@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { Flag } from 'lucide-react';
 import { STAGES, STATUSES } from './data';
+import { useT } from './i18n';
 import type { Burden, BurdenRange, Consensus, Infection, Stage, Status } from './data';
 import { attemptedOf, setComment, setStage, setStatus, stageOf, statusOf, toggleAttempted, useScaffold } from './store';
 
@@ -48,6 +49,7 @@ function PillSelect<T extends string>({ value, options, onChange, style }: {
   onChange: (v: T) => void;
   style: CSSProperties;
 }) {
+  const t = useT();
   return (
     <select
       value={value}
@@ -55,7 +57,7 @@ function PillSelect<T extends string>({ value, options, onChange, style }: {
       className={`${pillBase} appearance-none text-[11px] px-2 py-[3px] cursor-pointer outline-none text-center`}
       style={style}
     >
-      {options.map(o => <option key={o} value={o} style={{ color: '#252525', backgroundColor: '#fff', textDecoration: 'none' }}>{o}</option>)}
+      {options.map(o => <option key={o} value={o} style={{ color: '#252525', backgroundColor: '#fff', textDecoration: 'none' }}>{t(o)}</option>)}
     </select>
   );
 }

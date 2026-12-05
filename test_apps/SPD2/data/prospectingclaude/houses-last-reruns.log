@@ -1,0 +1,7 @@
+﻿start simulation.plan_paired
+start simulation.correlated dslib-construction
+start simulation.own_record dslib-construction
+done simulation.plan_paired (exit 0, 0.2 min)
+done simulation.correlated dslib-construction (exit 0, 0.3 min)
+done simulation.own_record dslib-construction (exit 0, 0.8 min)
+all done

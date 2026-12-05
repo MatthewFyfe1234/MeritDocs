@@ -1,0 +1,51 @@
+﻿start simulation.added_downstream mimic-iv duration ed node:intensive random
+start simulation.mimic_iv.admission
+start simulation.mimic_iv.disciplines consults
+done simulation.added_downstream mimic-iv duration ed node:intensive random (exit 0, 0.3 min)
+start simulation.mimic_iv.disciplines destination
+done simulation.mimic_iv.disciplines consults (exit 0, 6 min)
+start simulation.converging mimic-iv duration
+done simulation.mimic_iv.disciplines destination (exit 0, 9.5 min)
+start simulation.mimic_iv.filters
+done simulation.mimic_iv.filters (exit 0, 1 min)
+start simulation.mimic_iv.filters matched
+done already running (8600) (exit , 114.2 min)
+start simulation.mimic_iv.filters telemetry
+done simulation.mimic_iv.filters matched (exit 0, 1 min)
+start simulation.mimic_iv.habit
+done simulation.mimic_iv.filters telemetry (exit 0, 2 min)
+start simulation.jobs mimic-iv duration
+done simulation.converging mimic-iv duration (exit 0, 11.2 min)
+start simulation.prospecting mimic-overlap
+done simulation.prospecting mimic-overlap (exit 1, 0.2 min)
+start simulation.modality mimic-iv
+done already running (25376) (exit , 26.5 min)
+start simulation.modality mimic-iv pre-op
+done simulation.mimic_iv.habit (exit 0, 12.7 min)
+start simulation.mimic_iv.preop_planned
+done simulation.jobs mimic-iv duration (exit 0, 13.7 min)
+start simulation.mimic_iv.progress_check
+done simulation.mimic_iv.admission (exit 0, 27 min)
+done simulation.modality mimic-iv pre-op (exit 0, 2.7 min)
+start simulation.mimic_iv.stimulus
+start simulation.mimic_iv.tools
+done simulation.mimic_iv.tools (exit 0, 0.7 min)
+start simulation.mimic_iv.treated
+done simulation.mimic_iv.progress_check (exit 0, 6.5 min)
+start simulation.mimic_iv.ventilation_check
+done simulation.mimic_iv.ventilation_check (exit 0, 0.2 min)
+start simulation.unfolding mimic-iv duration 1500
+done simulation.mimic_iv.treated (exit 0, 16.9 min)
+start simulation.unfolding mimic-iv duration 1500 dependent
+done simulation.unfolding mimic-iv duration 1500 (exit 0, 21.7 min)
+start simulation.unfolding mimic-iv duration 1500 paired
+done simulation.modality mimic-iv (exit 0, 40.4 min)
+start simulation.unfolding mimic-iv duration 1500 paired merge=discharge:ward
+done simulation.mimic_iv.preop_planned (exit 0, 36.6 min)
+start simulation.unfolding mimic-iv duration 1500 paired merge=discharge:ward remaining
+done simulation.mimic_iv.stimulus (exit 0, 41.6 min)
+done simulation.unfolding mimic-iv duration 1500 paired merge=discharge:ward (exit 0, 14.5 min)
+done simulation.unfolding mimic-iv duration 1500 paired (exit 0, 17.9 min)
+done simulation.unfolding mimic-iv duration 1500 paired merge=discharge:ward remaining (exit 0, 18 min)
+done simulation.unfolding mimic-iv duration 1500 dependent (exit 0, 212.4 min)
+all done

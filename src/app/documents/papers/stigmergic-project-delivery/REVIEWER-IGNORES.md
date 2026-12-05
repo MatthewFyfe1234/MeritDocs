@@ -4,14 +4,13 @@ Check a review against this list before triaging. Each point is decided, with th
 
 ## Known to-dos, tracked in NOTES
 
-- Empty evaluation, blank Limits, Conclusion "TODO": the Section 5 rewrite.
-- ⋆ as both source and sink, the negative-scan loop: open decisions.
-- MIMIC date-shifting, build gaps, demo without notes: Section 5 items.
+- Loops within a project: folded into a step's value, recorded through metrics such as rework time (Section 3.2, Repeated work).
 - The clinical example's dosing: a NOTES item.
 
 ## Decided
 
-- A step serves every instance, with no per-instance records: the model doesn't decipher which instance a record belongs to, and an instance arriving after its step has run is Section 6's "too late" case.
+- ⋆ as both source and sink: one terminal standing for outside the process at either end, the standard dummy start/end construction (Master process).
+- A step serves every instance, with no per-instance records: the model doesn't decipher which instance a record belongs to, and an instance arriving after its step has run is a late change (Section 6, Changes during execution).
 - No caveat on the extension contribution ("completed steps and their records stay valid"): limitations don't go in the contributions, and the records do stay valid.
 - Step-level forecasting isn't a named contribution: a step isn't a universal unit; the distinction is the reference class at the operation, with records attributed.
 - Condition nested under anatomy in the example, a descriptor in MIMIC: the nesting is the intended shape, and MIMIC records diagnoses only at discharge, without anatomy (Section 5 says so).

@@ -16,10 +16,12 @@
    dates are real, each block of projects on the records dated before it, the baseline learning only from
    the projects whole by then, the model from every step recorded by then.
 
-   py -m simulation.evaluation <dataset> [metric] [per_fold] [nocontext]
+   py -m simulation.evaluation <dataset> [metric] [per_fold] [nocontext] [offset=<n>] [sample=<n>|all]
        runs it and saves the result in data/<dataset>/prospectingclaude/evaluation-<metric>.json
-       (evaluation-<metric>-nocontext.json with contexts off), printing the summary"""
+       (evaluation-<metric>-nocontext.json with contexts off, -offset<n> with an offset, -sample<n> with the
+       preparation's sample replaced), printing the summary"""
 
+import importlib
 import json
 import math
 import random
@@ -34,6 +36,9 @@ from simulation.progress import CAP, Memo, Progress, plan, records_by_project
 from simulation.scoring import beyond, error, ratio_error
 
 RS = (0.5, 0.8, 0.9)
+OFFSET = 0      # the tested projects' offset in the cap's spacing (progress.plan): 1 or 2 a replication on others
+SAMPLE = None   # the preparation's sample replaced (sample=<n>, or sample=all for every project): where the sample holds
+                # fewer of a metric's records than the cap, an offset tests the same projects
 
 
 def evaluation(dataset_id, rs=RS, given=None, per_fold=None, metric=None, contexts=True, cap=CAP):
@@ -48,6 +53,10 @@ def evaluation(dataset_id, rs=RS, given=None, per_fold=None, metric=None, contex
        business.offer), to compare against forecasts without."""
     M = business.load_model(dataset_id)
     given = preparation.settings(dataset_id) if given is None else given
+    if SAMPLE is not None:
+        given = {**given, "sample": SAMPLE or None}
+    if given.get("score") == "steps":
+        return by_steps(M, given, rs, per_fold, metric, contexts, cap, OFFSET)
     done, recorded = {}, {}
     own = records_by_project(M["trace"])
     for i in preparation.projects(M, given):
@@ -71,7 +80,7 @@ def evaluation(dataset_id, rs=RS, given=None, per_fold=None, metric=None, contex
                 at[rec.step] = t
 
     projects, folds, steps = [], [], []
-    planned = plan(preparation.folds(M, given), lambda i: i in done and metric in done[i], per_fold, cap)
+    planned = plan(preparation.folds(M, given), lambda i: i in done and metric in done[i], per_fold, cap, OFFSET)
     bar = Progress(f"{dataset_id} {metric}", sum(len(c) for _, c in planned))
     memo = Memo()
     last, at, ordered = None, None, None                 # read once for each past (2026-11-28): leave-one-out folds
@@ -122,6 +131,108 @@ def evaluation(dataset_id, rs=RS, given=None, per_fold=None, metric=None, contex
     settings = {"per_fold": per_fold, "cap": cap, "contexts": contexts, "preparation": given}
     return {"rs": list(rs), "metric": metric, "settings": settings, "projects": projects, **scores(projects, rs),
             "folds": folds, "steps": by_step(steps, rs)}
+
+
+def by_steps(M, given, rs, per_fold, metric, contexts, cap, offset=0):
+    """The evaluation for a dataset whose projects cannot be scored whole (dataset.json's preparation "score": "steps",
+       2026-12-01: mimic-iv-hospital, whose admissions all run steps the data does not time, and the model offers a
+       project's forecast only where every step has one). Each project with a record of the metric is held out in
+       its fold, as evaluation plans them, and each step it has a record of forecast from the fold's past at that
+       step (business.project.distribution, so the tests' hooks and trials apply; in its context once ready, where
+       contexts are on) and scored as the evaluation's step table is, against the plain one, the step's past values
+       without descriptors. No whole project is scored: projects, summary and typical are empty, steps holds the
+       scores, and every_step them all together."""
+    project = importlib.import_module("business.project")
+    from business.analysis.forecasting import CONTEXTS, in_context
+    own = records_by_project(M["trace"])
+    metric = metric or sorted({r.metric for r in M["trace"]})[0]
+    uses = M["uses"].get(metric)
+    have = {i for i in preparation.projects(M, given) if any(r.metric == metric for r in own.get(i, []))}
+    planned = plan(preparation.folds(M, given), lambda i: i in have, per_fold, cap, offset)
+    bar = Progress(f"{M.get('id', '')} {metric}, steps", sum(len(c) for _, c in planned))
+    S, mu, T = M["selections"], M["mu"], M["T"]
+    named = M.get("contexts", {}) if contexts else {}
+    categorical = M["G"].metrics[metric].kind == "categorical"   # scored by its values' shares (categorical_scores)
+    depends = M["G"].metrics[metric].depends                 # a metric read at another's value (2026-12-02)
+    tested, last, memo, at = [], None, {}, {}
+    for fold, chosen in planned:
+        if fold.past is not last:
+            last, memo, at = fold.past, {}, {}
+            for r in fold.past:
+                if r.metric == metric and categorical:
+                    at.setdefault(r.step, {})[r.project] = r.value
+                elif r.metric == metric:
+                    at.setdefault(r.step, {}).setdefault(r.project, 0)
+                    at[r.step][r.project] += r.value
+        for i in chosen:
+            bar.step()
+            for key in [k for k in memo if k[0] == "records"]:
+                del memo[key]                            # the records each forecast read, per project
+            for r in own[i]:
+                if r.metric != metric:
+                    continue
+                context = None
+                if r.step in named:
+                    t = preparation.began(M, i, r.step) or r.time
+                    context = in_context(named[r.step], CONTEXTS[named[r.step]](t)) if t else None
+                level = None
+                if depends:                              # a dependent metric read at the value it depends on at the
+                    level = next((x.value for x in own[i] if x.step == r.step and x.metric == depends), None)
+                    if level is None:
+                        continue
+                f = project.distribution(r.step, metric, i, fold.past, S, mu, T, context, uses=uses, memo=memo,
+                                         depends=depends, at=level)
+                if categorical:                          # the values' shares, the model's and the step's past's
+                    others = [y for p, y in at.get(r.step, {}).items() if p != i]
+                    tested.append({"project": i, "step": r.step, "actual": r.value,
+                                   "model": {v: f.count(v) / len(f) for v in set(f)} if f else None,
+                                   "baseline": {v: others.count(v) / len(others) for v in set(others)} if others
+                                   else None})
+                    continue
+                plain = sorted(y for p, y in at.get(r.step, {}).items() if p != i)
+                tested.append({"project": i, "fold": fold.name, "step": r.step, "actual": r.value,
+                               "model": {q: None if not f else percentile(f, q) for q in rs},
+                               "baseline": {q: plain[min(len(plain) - 1, int(q * len(plain)))] if plain else None
+                                            for q in rs}})
+    settings = {"per_fold": per_fold, "cap": cap, "contexts": contexts, "preparation": given}
+    if categorical:
+        return {"rs": list(rs), "metric": metric, "settings": settings, "projects": [], "summary": {}, "typical": {},
+                "folds": [], "steps": {}, "categorical": categorical_scores(tested)}
+    return {"rs": list(rs), "metric": metric, "settings": settings, "projects": [], "summary": {}, "typical": {},
+            "folds": [], "steps": by_step(tested, rs), "every_step": {**scores(tested, rs), "paired": paired(tested)}}
+
+
+def paired(tested):
+    """The model against the plain one case by case, on the cases both forecast (2026-12-01): how many the model's
+       median is closer to on ratio error (over and under alike), how many further, and the sign test's p."""
+    from simulation.scoring import sign_test
+    both = [t for t in tested if t["model"].get(0.5) is not None and t["baseline"].get(0.5) is not None]
+    closer = sum(ratio_error(t["actual"], t["model"][0.5]) < ratio_error(t["actual"], t["baseline"][0.5]) for t in both)
+    further = sum(ratio_error(t["actual"], t["model"][0.5]) > ratio_error(t["actual"], t["baseline"][0.5]) for t in both)
+    return {"closer": closer, "further": further, "p": sign_test(closer, further)}
+
+
+def categorical_scores(tested, least=50):
+    """{step: {n, values: {value: {share, brier: {model, baseline}}}, likeliest: {model, baseline}}}: a categorical
+       metric's forecasts by step, on the cases both forecast, for each value taken by least or more: the share taking
+       it and the Brier score (the mean squared gap between the forecast share and taking it) of the model and of the
+       base rate, the step's past values' shares; and how often each one's likeliest value is the one taken."""
+    out = {}
+    for s in sorted({t["step"] for t in tested}):
+        ts = [t for t in tested if t["step"] == s and t["model"] and t["baseline"]]
+        if not ts:
+            continue
+        taken = {}
+        for t in ts:
+            taken[t["actual"]] = taken.get(t["actual"], 0) + 1
+        brier = lambda t, kind, v: (t[kind].get(v, 0) - (t["actual"] == v)) ** 2
+        top = lambda d: max(d, key=d.get)
+        out[s] = {"n": len(ts),
+                  "values": {v: {"share": n / len(ts), "brier": {k: sum(brier(t, k, v) for t in ts) / len(ts)
+                                                                for k in ("model", "baseline")}}
+                             for v, n in sorted(taken.items(), key=lambda kv: -kv[1]) if n >= least},
+                  "likeliest": {k: sum(top(t[k]) == t["actual"] for t in ts) / len(ts) for k in ("model", "baseline")}}
+    return out
 
 
 def by_step(tested, rs):
@@ -290,15 +401,33 @@ def main(dataset_id, metric=None, per_fold=None, contexts=True):
     """Runs the evaluation, saves it beside the dataset and prints its summary: the typical errors over all and by
        step, and the share over at each r, the model's and the baseline's."""
     e = evaluation(dataset_id, per_fold=per_fold, metric=metric, contexts=contexts)
-    path = results(dataset_id) / f"evaluation-{e['metric']}{'' if contexts else '-nocontext'}.json"
+    path = results(dataset_id) / (f"evaluation-{e['metric']}{'' if contexts else '-nocontext'}"
+                                  f"{f'-offset{OFFSET}' if OFFSET else ''}"
+                                  f"{'' if SAMPLE is None else '-sample' + str(SAMPLE or 'all')}.json")
     path.write_text(json.dumps(e, indent=1, default=str), encoding="utf-8")
     pct = lambda x: "-" if x is None else f"{100 * x:.0f}%"
     over = lambda x: "-" if x is None else f"{x:.2f}"
-    print(f"{dataset_id} {e['metric']}: {len(e['projects'])} projects tested, saved in {path.name}")
-    c = e["forecast"]
-    print(f"  whole project: model {pct(e['typical'].get('model'))}, baseline {pct(e['typical'].get('baseline'))}, "
-          f"scored on {c['both'] if c['baseline'] else c['model']} (forecast: model {c['model']}, baseline "
-          f"{c['baseline']}, both {c['both']}, of {len(e['projects'])})")
+    if "categorical" in e:                               # a categorical metric scored by step (categorical_scores)
+        print(f"{dataset_id} {e['metric']}: scored by step, saved in {path.name}; Brier score, model against the base "
+              f"rate, and how often the likeliest value is taken")
+        for s, v in e["categorical"].items():
+            print(f"  step {s} (n {v['n']}): likeliest taken, model {v['likeliest']['model']:.0%}, base rate "
+                  f"{v['likeliest']['baseline']:.0%}")
+            for value, b in v["values"].items():
+                print(f"    {value} ({b['share']:.0%}): {b['brier']['model']:.3f} against {b['brier']['baseline']:.3f}")
+    elif "every_step" in e:                              # scored by step (by_steps)
+        a = e["every_step"]
+        print(f"{dataset_id} {e['metric']}: scored by step, saved in {path.name}")
+        print(f"  every step (n {a['forecast']['both']}): model {pct(a['typical'].get('model'))}, plain "
+              f"{pct(a['typical'].get('baseline'))}, over at r 0.8 {over(a['summary'][0.8]['model'])} / "
+              f"{over(a['summary'][0.8]['baseline'])}; closer than the plain {a['paired']['closer']}, further "
+              f"{a['paired']['further']}, sign test p {a['paired']['p']:.3f}")
+    else:
+        print(f"{dataset_id} {e['metric']}: {len(e['projects'])} projects tested, saved in {path.name}")
+        c = e["forecast"]
+        print(f"  whole project: model {pct(e['typical'].get('model'))}, baseline {pct(e['typical'].get('baseline'))}, "
+              f"scored on {c['both'] if c['baseline'] else c['model']} (forecast: model {c['model']}, baseline "
+              f"{c['baseline']}, both {c['both']}, of {len(e['projects'])})")
     for r, v in e["summary"].items():
         print(f"  over at r {r} (nominal {v['nominal']:.2f}): model {over(v['model'])}, baseline {over(v['baseline'])}")
     for s, v in e["steps"].items():
@@ -307,5 +436,9 @@ def main(dataset_id, metric=None, per_fold=None, contexts=True):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None, int(sys.argv[3]) if len(sys.argv) > 3 else None,
-         contexts=not (len(sys.argv) > 4 and sys.argv[4] == "nocontext"))
+    OFFSET = next((int(a.split("=", 1)[1]) for a in sys.argv[1:] if a.startswith("offset=")), 0)
+    SAMPLE = next((0 if a.split("=", 1)[1] == "all" else int(a.split("=", 1)[1]) for a in sys.argv[1:]
+                   if a.startswith("sample=")), None)
+    args = [a for a in sys.argv[1:] if not a.startswith(("offset=", "sample="))]
+    main(args[0], args[1] if len(args) > 1 else None, int(args[2]) if len(args) > 2 else None,
+         contexts=not (len(args) > 3 and args[3] == "nocontext"))

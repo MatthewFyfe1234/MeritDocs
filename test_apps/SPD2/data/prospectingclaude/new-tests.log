@@ -1,0 +1,17 @@
+﻿start simulation.rework
+start simulation.mimic_iv.heparin_check
+start simulation.baseline_bound sf-buildings
+start simulation.baseline_bound wahis
+done simulation.mimic_iv.heparin_check (exit 0, 0.3 min)
+start simulation.baseline_bound bpic2012
+done simulation.rework (exit 0, 0.5 min)
+start simulation.baseline_bound moodle
+done simulation.baseline_bound wahis (exit 0, 1.7 min)
+start simulation.baseline_bound msha
+done simulation.baseline_bound bpic2012 (exit 0, 2.7 min)
+start simulation.mimic_iv.disciplines destination-to-order
+done simulation.baseline_bound sf-buildings (exit 0, 4.7 min)
+done simulation.baseline_bound moodle (exit 0, 6.3 min)
+done simulation.mimic_iv.disciplines destination-to-order (exit 0, 4.5 min)
+done simulation.baseline_bound msha (exit 0, 6.3 min)
+all done

@@ -1,54 +1,124 @@
 {
-  "id": "house",
-  "name": "House",
+  "id": "building",
+  "name": "Residential building",
   "steps": [],
   "descriptors": [
     {
       "name": "planned cost",
       "kind": "numerical"
+    },
+    {
+      "name": "planned duration",
+      "kind": "numerical"
+    },
+    {
+      "name": "building",
+      "kind": "categorical"
     }
   ],
   "children": [
     {
-      "id": "structure",
-      "name": "Structure",
+      "id": "small-works",
+      "name": "Small works",
       "steps": [
-        "preparation",
-        "foundations",
-        "shell",
         "odd-jobs"
       ],
       "descriptors": [
-        {
-          "name": "planned cost, preparation",
-          "kind": "numerical",
-          "steps": [
-            "preparation"
-          ]
-        },
-        {
-          "name": "planned cost, foundations",
-          "kind": "numerical",
-          "steps": [
-            "foundations"
-          ]
-        },
-        {
-          "name": "planned cost, shell",
-          "kind": "numerical",
-          "steps": [
-            "shell"
-          ]
-        },
         {
           "name": "planned cost, odd-jobs",
           "kind": "numerical",
           "steps": [
             "odd-jobs"
           ]
+        },
+        {
+          "name": "planned duration, odd-jobs",
+          "kind": "numerical",
+          "steps": [
+            "odd-jobs"
+          ]
         }
       ],
+      "children": []
+    },
+    {
+      "id": "structure",
+      "name": "Structure",
+      "steps": [],
+      "descriptors": [],
       "children": [
+        {
+          "id": "site-prepared",
+          "name": "Site preparation",
+          "steps": [
+            "preparation"
+          ],
+          "descriptors": [
+            {
+              "name": "planned cost, preparation",
+              "kind": "numerical",
+              "steps": [
+                "preparation"
+              ]
+            },
+            {
+              "name": "planned duration, preparation",
+              "kind": "numerical",
+              "steps": [
+                "preparation"
+              ]
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "foundation",
+          "name": "Foundations",
+          "steps": [
+            "foundations"
+          ],
+          "descriptors": [
+            {
+              "name": "planned cost, foundations",
+              "kind": "numerical",
+              "steps": [
+                "foundations"
+              ]
+            },
+            {
+              "name": "planned duration, foundations",
+              "kind": "numerical",
+              "steps": [
+                "foundations"
+              ]
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "shell-built",
+          "name": "Shell",
+          "steps": [
+            "shell"
+          ],
+          "descriptors": [
+            {
+              "name": "planned cost, shell",
+              "kind": "numerical",
+              "steps": [
+                "shell"
+              ]
+            },
+            {
+              "name": "planned duration, shell",
+              "kind": "numerical",
+              "steps": [
+                "shell"
+              ]
+            }
+          ],
+          "children": []
+        },
         {
           "id": "service-openings",
           "name": "Service openings",
@@ -58,6 +128,13 @@
           "descriptors": [
             {
               "name": "planned cost, services-prep",
+              "kind": "numerical",
+              "steps": [
+                "services-prep"
+              ]
+            },
+            {
+              "name": "planned duration, services-prep",
               "kind": "numerical",
               "steps": [
                 "services-prep"
@@ -97,6 +174,27 @@
           "steps": [
             "airtightness"
           ]
+        },
+        {
+          "name": "planned duration, roof",
+          "kind": "numerical",
+          "steps": [
+            "roof"
+          ]
+        },
+        {
+          "name": "planned duration, exterior-joinery",
+          "kind": "numerical",
+          "steps": [
+            "exterior-joinery"
+          ]
+        },
+        {
+          "name": "planned duration, airtightness",
+          "kind": "numerical",
+          "steps": [
+            "airtightness"
+          ]
         }
       ],
       "children": []
@@ -110,6 +208,13 @@
       "descriptors": [
         {
           "name": "planned cost, site",
+          "kind": "numerical",
+          "steps": [
+            "site"
+          ]
+        },
+        {
+          "name": "planned duration, site",
           "kind": "numerical",
           "steps": [
             "site"
@@ -139,6 +244,20 @@
           "steps": [
             "vent-finish"
           ]
+        },
+        {
+          "name": "planned duration, vent-1",
+          "kind": "numerical",
+          "steps": [
+            "vent-1"
+          ]
+        },
+        {
+          "name": "planned duration, vent-finish",
+          "kind": "numerical",
+          "steps": [
+            "vent-finish"
+          ]
         }
       ],
       "children": [
@@ -151,6 +270,13 @@
           "descriptors": [
             {
               "name": "planned cost, vent-2",
+              "kind": "numerical",
+              "steps": [
+                "vent-2"
+              ]
+            },
+            {
+              "name": "planned duration, vent-2",
               "kind": "numerical",
               "steps": [
                 "vent-2"
@@ -182,6 +308,20 @@
           "steps": [
             "plumb-finish"
           ]
+        },
+        {
+          "name": "planned duration, plumb-1",
+          "kind": "numerical",
+          "steps": [
+            "plumb-1"
+          ]
+        },
+        {
+          "name": "planned duration, plumb-finish",
+          "kind": "numerical",
+          "steps": [
+            "plumb-finish"
+          ]
         }
       ],
       "children": [
@@ -206,6 +346,20 @@
               "steps": [
                 "plumb-3"
               ]
+            },
+            {
+              "name": "planned duration, plumb-2",
+              "kind": "numerical",
+              "steps": [
+                "plumb-2"
+              ]
+            },
+            {
+              "name": "planned duration, plumb-3",
+              "kind": "numerical",
+              "steps": [
+                "plumb-3"
+              ]
             }
           ],
           "children": []
@@ -219,6 +373,13 @@
           "descriptors": [
             {
               "name": "planned cost, underfloor",
+              "kind": "numerical",
+              "steps": [
+                "underfloor"
+              ]
+            },
+            {
+              "name": "planned duration, underfloor",
               "kind": "numerical",
               "steps": [
                 "underfloor"
@@ -250,6 +411,20 @@
           "steps": [
             "elec-finish"
           ]
+        },
+        {
+          "name": "planned duration, elec-1",
+          "kind": "numerical",
+          "steps": [
+            "elec-1"
+          ]
+        },
+        {
+          "name": "planned duration, elec-finish",
+          "kind": "numerical",
+          "steps": [
+            "elec-finish"
+          ]
         }
       ],
       "children": [
@@ -262,6 +437,13 @@
           "descriptors": [
             {
               "name": "planned cost, elec-2",
+              "kind": "numerical",
+              "steps": [
+                "elec-2"
+              ]
+            },
+            {
+              "name": "planned duration, elec-2",
               "kind": "numerical",
               "steps": [
                 "elec-2"
@@ -279,6 +461,13 @@
           "descriptors": [
             {
               "name": "planned cost, solar",
+              "kind": "numerical",
+              "steps": [
+                "solar"
+              ]
+            },
+            {
+              "name": "planned duration, solar",
               "kind": "numerical",
               "steps": [
                 "solar"
@@ -302,6 +491,13 @@
           "steps": [
             "water"
           ]
+        },
+        {
+          "name": "planned duration, water",
+          "kind": "numerical",
+          "steps": [
+            "water"
+          ]
         }
       ],
       "children": [
@@ -314,6 +510,13 @@
           "descriptors": [
             {
               "name": "planned cost, utilities",
+              "kind": "numerical",
+              "steps": [
+                "utilities"
+              ]
+            },
+            {
+              "name": "planned duration, utilities",
               "kind": "numerical",
               "steps": [
                 "utilities"
@@ -337,6 +540,13 @@
           "steps": [
             "plaster"
           ]
+        },
+        {
+          "name": "planned duration, plaster",
+          "kind": "numerical",
+          "steps": [
+            "plaster"
+          ]
         }
       ],
       "children": [
@@ -349,6 +559,13 @@
           "descriptors": [
             {
               "name": "planned cost, plaster-finish",
+              "kind": "numerical",
+              "steps": [
+                "plaster-finish"
+              ]
+            },
+            {
+              "name": "planned duration, plaster-finish",
               "kind": "numerical",
               "steps": [
                 "plaster-finish"
@@ -370,6 +587,13 @@
               "steps": [
                 "roof-insulation"
               ]
+            },
+            {
+              "name": "planned duration, roof-insulation",
+              "kind": "numerical",
+              "steps": [
+                "roof-insulation"
+              ]
             }
           ],
           "children": []
@@ -380,18 +604,10 @@
       "id": "floors",
       "name": "Floors",
       "steps": [
-        "floor-insulation",
         "screed",
         "flooring"
       ],
       "descriptors": [
-        {
-          "name": "planned cost, floor-insulation",
-          "kind": "numerical",
-          "steps": [
-            "floor-insulation"
-          ]
-        },
         {
           "name": "planned cost, screed",
           "kind": "numerical",
@@ -405,9 +621,47 @@
           "steps": [
             "flooring"
           ]
+        },
+        {
+          "name": "planned duration, screed",
+          "kind": "numerical",
+          "steps": [
+            "screed"
+          ]
+        },
+        {
+          "name": "planned duration, flooring",
+          "kind": "numerical",
+          "steps": [
+            "flooring"
+          ]
         }
       ],
       "children": [
+        {
+          "id": "floor-insulated",
+          "name": "Floor insulation",
+          "steps": [
+            "floor-insulation"
+          ],
+          "descriptors": [
+            {
+              "name": "planned cost, floor-insulation",
+              "kind": "numerical",
+              "steps": [
+                "floor-insulation"
+              ]
+            },
+            {
+              "name": "planned duration, floor-insulation",
+              "kind": "numerical",
+              "steps": [
+                "floor-insulation"
+              ]
+            }
+          ],
+          "children": []
+        },
         {
           "id": "floor-finished",
           "name": "Floor finishing",
@@ -417,6 +671,13 @@
           "descriptors": [
             {
               "name": "planned cost, floor-finish",
+              "kind": "numerical",
+              "steps": [
+                "floor-finish"
+              ]
+            },
+            {
+              "name": "planned duration, floor-finish",
               "kind": "numerical",
               "steps": [
                 "floor-finish"
@@ -431,8 +692,7 @@
       "id": "joinery",
       "name": "Interior joinery",
       "steps": [
-        "joinery",
-        "stairs"
+        "joinery"
       ],
       "descriptors": [
         {
@@ -443,14 +703,38 @@
           ]
         },
         {
-          "name": "planned cost, stairs",
+          "name": "planned duration, joinery",
           "kind": "numerical",
           "steps": [
-            "stairs"
+            "joinery"
           ]
         }
       ],
       "children": [
+        {
+          "id": "staircase",
+          "name": "Stairs",
+          "steps": [
+            "stairs"
+          ],
+          "descriptors": [
+            {
+              "name": "planned cost, stairs",
+              "kind": "numerical",
+              "steps": [
+                "stairs"
+              ]
+            },
+            {
+              "name": "planned duration, stairs",
+              "kind": "numerical",
+              "steps": [
+                "stairs"
+              ]
+            }
+          ],
+          "children": []
+        },
         {
           "id": "joinery-surveyed",
           "name": "Joinery survey",
@@ -460,6 +744,13 @@
           "descriptors": [
             {
               "name": "planned cost, joinery-survey",
+              "kind": "numerical",
+              "steps": [
+                "joinery-survey"
+              ]
+            },
+            {
+              "name": "planned duration, joinery-survey",
               "kind": "numerical",
               "steps": [
                 "joinery-survey"
@@ -483,6 +774,13 @@
           "steps": [
             "kitchen"
           ]
+        },
+        {
+          "name": "planned duration, kitchen",
+          "kind": "numerical",
+          "steps": [
+            "kitchen"
+          ]
         }
       ],
       "children": [
@@ -495,6 +793,13 @@
           "descriptors": [
             {
               "name": "planned cost, kitchen-survey",
+              "kind": "numerical",
+              "steps": [
+                "kitchen-survey"
+              ]
+            },
+            {
+              "name": "planned duration, kitchen-survey",
               "kind": "numerical",
               "steps": [
                 "kitchen-survey"
@@ -514,6 +819,13 @@
       "descriptors": [
         {
           "name": "planned cost, painting",
+          "kind": "numerical",
+          "steps": [
+            "painting"
+          ]
+        },
+        {
+          "name": "planned duration, painting",
           "kind": "numerical",
           "steps": [
             "painting"

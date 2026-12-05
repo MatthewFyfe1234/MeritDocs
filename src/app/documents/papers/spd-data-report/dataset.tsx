@@ -12,6 +12,35 @@ const stages: Stage[] = ['Plan', 'Forecasting & risk', 'Control'];
 const isStaged = (f: unknown): f is Partial<Record<Stage, ReactNode>> =>
   !!f && typeof f === 'object' && !('$$typeof' in f) && !Array.isArray(f);
 
+/** What the sources do not record that the model would use, coded for the source reports to cite, in the order of
+    how much each limits the tests. */
+export const GAPS = {
+  G1: ['Descriptors', 'Several sources record attributes that serve as descriptors, but in none are they comprehensive.'],
+  G2: ['Steps', 'Most sources time the work at one step per job, so none gives a job broken into steps as the paper’s conventions set out.'],
+  G3: ['Products', 'Few sources record the products steps pass on, so most arcs are inferred from the order in which steps occur, or reasoned.'],
+  G4: ['Exposure', 'In nearly all sources an agent’s count of executions starts with the data rather than with their first work, and no source records a criterion in force.'],
+  G5: ['Timing', 'Some sources date the work only by day or week, so neither the order of steps begun close together nor contexts such as the hour can be read.'],
+  G6: ['Telemetry', 'Some records are made by machine (the tablet press’s count, the bedside monitors’ vitals in intensive care), but in no source comprehensively: agents, tools and materials are not recorded by tag or sensor as they are used.'],
+  G7: ['Extension', 'Selections deepen during execution, but what drove each extension goes unrecorded.'],
+  G8: ['Self-selection', 'Agents self-select in some sources (the mapping’s volunteers, Moodle’s Developers), but none records a choice made against a contract’s forecasts.'],
+} as const;
+export type GapId = keyof typeof GAPS;
+
+/** Authoring in its four parts, each a paragraph or more, in this order in every report. */
+export type Authoring = {
+  /** The master process in figures: the way it was taken (M1-M4), its steps and jobs, its arcs given and reasoned,
+      and what was left out, with counts. */
+  process?: ReactNode;
+  /** The master specification and selections in figures: what the nodes are, what binds them as descriptors, the way
+      selections were inferred (S1-S3), and the distinct selections and processes. */
+  specification?: ReactNode;
+  /** The judgements specific to the domain, those a reader in the field would question. */
+  choices?: ReactNode;
+  /** The master against the records: steps begun before one the process puts ahead of them, and why the arcs stand. */
+  records?: ReactNode;
+};
+const isAuthoring = (a: unknown): a is Authoring => isStaged(a);
+
 export type Dataset = {
   name: string;
   /** A highlight for the source's column in the central tables: grey for the simulation. */
@@ -24,14 +53,19 @@ export type Dataset = {
   quality?: ReactNode;
   /** The cut, fixed before any forecast was run, and everything done to the data before modelling, to the records. */
   preparation?: ReactNode;
-  /** The master built over the source: steps, jobs, arcs and their basis, the specification, what was left out; then the model's form. */
-  authoring?: ReactNode;
+  /** The master built over the source, in four parts in a fixed order (see Authoring), or one block (the older form). */
+  authoring?: ReactNode | Authoring;
   /** How the forecasts were tested and scored, where the source departs from or adds to the central report's: the
       folds, the forecasts compared, and the target where it can be read more than one way. */
   scoring?: ReactNode;
   /** What the checklist shows for this source, in a few paragraphs: the figures, the reasons and what is specific to
       it; by stage, each under its part of the checklist, or as one block after the whole (the older form). */
   findings?: ReactNode | Partial<Record<Stage, ReactNode>>;
+  /** About five descriptors the source does not record but the model would use, as a table: each known before the
+      project starts, the node it would be bound to, and the steps it would inform. Untested. */
+  wanted?: ReactNode;
+  /** The gaps the source has, by their codes in the coverage report (GAPS). */
+  gaps?: GapId[];
   /** Long reference lists, after the bibliography, each under its own heading. */
   appendix?: ReactNode;
   checklist: DatasetChecklist;
@@ -64,11 +98,26 @@ export function makeReport(d: Dataset): PaperConfig {
         {d.source ?? todo('What the source is, its size, and why it was chosen, citing the source and its maintainers as its licence or terms ask.')}
         <h3>Record quality</h3>
         {d.quality ?? todo('Captured by a tool or typed in; round numbers against chance; steps begun before one that feeds them; agents recorded at two things at once, where timed.')}
+        <h3>What the source does not record</h3>
+        {d.gaps ? (
+          <p>
+            The source lacks, as the coverage report codes them (its Section 2.1):{' '}
+            {d.gaps.map(g => `${g}, ${GAPS[g][0]}`).join('; ')}.
+          </p>
+        ) : todo('The gaps the source has, by their codes in the coverage report (G1-G8).')}
+        {d.wanted ?? todo('About five descriptors the source does not record but the model would use, as a table: each known before the project starts, the node it would be bound to, and the steps it would inform.')}
         <h3>Preparation</h3>
         {d.preparation ?? todo('The cut, fixed before any forecast was run, and everything done to the data before modelling: names matched or grouped, values cleaned or grouped, and how each row of the source becomes its records, each metric measured and attributed; which time each metric measures (work, a step’s elapsed time, waiting, time between steps), and what is assumed where the source blurs them.')}
         <h2>Method</h2>
         <h3>Authoring the master</h3>
-        {d.authoring ?? todo('Steps, jobs and arcs, and the basis of each; the specification; what was left out; then the model’s form: master process, master specification, agents, selections and records.')}
+        {isAuthoring(d.authoring) ? (
+          <>
+            {d.authoring.process ?? todo('The master process in figures: the way it was taken (M1-M4), its steps and jobs, its arcs given and reasoned, and what was left out, with counts.')}
+            {d.authoring.specification ?? todo('The master specification and selections in figures: what the nodes are, what binds them as descriptors, the way selections were inferred (S1-S3), and the distinct selections and processes.')}
+            {d.authoring.choices ?? todo('The judgements specific to the domain, those a reader in the field would question.')}
+            {d.authoring.records ?? todo('The master against the records: steps begun before one the process puts ahead of them, and why the arcs stand.')}
+          </>
+        ) : d.authoring ?? todo('The master in four parts: the process in figures, the specification and selections in figures, the choices specific to the domain, and the master against the records.')}
         <h3>Forecasting and scoring</h3>
         {d.scoring ?? todo('How the forecasts were tested (forward in time or leave-one-out, and why), the forecasts the model is set against, the projects scored and any not forecast, and the target where it can be read more than one way; the definitions as in the central report.')}
         <h2>Findings</h2>
@@ -82,7 +131,7 @@ export function makeReport(d: Dataset): PaperConfig {
         )) : (
           <>
             <Checklist entries={withDerived(d)} />
-            {d.findings ?? todo('What the checklist shows for this source: the forecasting from the step baseline on, the context, control, and what is specific to the source, with the figures and their reasons.')}
+            {d.findings ?? todo('What the checklist shows for this source: the forecasting from the process baseline on, the context, control, and what is specific to the source, with the figures and their reasons.')}
           </>
         )}
         <Bibliography />

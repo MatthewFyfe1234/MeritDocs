@@ -1,0 +1,85 @@
+== dslib-it
+dslib-it duration: the actual elapsed along paths against the span, first start to last end; typical error at r 0.5, share over at r 0.8
+  as built: 16 projects; the actual along paths / the span: median 0.31 (10th 0.12, 90th 2.43), under 0.9 in 81%
+    model (15): against the span 122%, over at r 0.8 0.60; against the actual along paths 31%, 0.13
+  the saved evaluation at git HEAD: 14 projects; the actual along paths / the span: median 0.26 (10th 0.12, 90th 0.76), under 0.9 in 93%
+    model (13): against the span 204%, over at r 0.8 0.77; against the actual along paths 28%, 0.23
+
+== dslib-construction
+dslib-construction duration: the actual elapsed along paths against the span, first start to last end; typical error at r 0.5, share over at r 0.8
+  as built: 24 projects; the actual along paths / the span: median 0.92 (10th 0.78, 90th 1.90), under 0.9 in 46%
+    model (24): against the span 25%, over at r 0.8 0.46; against the actual along paths 8%, 0.12
+    baseline (15): against the span 28%, over at r 0.8 0.73; against the actual along paths 14%, 0.37
+  the saved evaluation at git HEAD: 16 projects; the actual along paths / the span: median 1.00 (10th 1.00, 90th 1.16), under 0.9 in 0%
+    model (16): against the span 9%, over at r 0.8 0.06; against the actual along paths 9%, 0.12
+    baseline (11): against the span 11%, over at r 0.8 0.32; against the actual along paths 11%, 0.32
+
+== levy
+levy hours: the actual elapsed along paths against the span, first start to last end; typical error at r 0.5, share over at r 0.8
+  as built: 155 projects; the actual along paths / the span: median 0.12 (10th 0.05, 90th 0.32), under 0.9 in 100%
+    model (150): against the span 741%, over at r 0.8 0.97; against the actual along paths 35%, 0.23
+    baseline (125): against the span 899%, over at r 0.8 0.97; against the actual along paths 41%, 0.31
+
+== pharma
+pharma hours: the actual elapsed along paths against the span, first start to last end; typical error at r 0.5, share over at r 0.8
+  as built: 500 projects; the actual along paths / the span: median 1.09 (10th 1.04, 90th 1.27), under 0.9 in 0%
+    model (468): against the span 12%, over at r 0.8 0.10; against the actual along paths 5%, 0.22
+    baseline (468): against the span 12%, over at r 0.8 0.10; against the actual along paths 5%, 0.22
+
+== hot
+hot work: the actual elapsed along paths against the span, first start to last end; typical error at r 0.5, share over at r 0.8
+  as built: 500 projects; the actual along paths / the span: median 0.00 (10th 0.00, 90th 0.02), under 0.9 in 100%
+    model (50): against the span 51681%, over at r 0.8 1.00; against the actual along paths 145%, 0.58
+    baseline (50): against the span 214750%, over at r 0.8 1.00; against the actual along paths 879%, 0.78
+
+== moodle
+moodle turnaround: the actual elapsed along paths against the span, first start to last end; typical error at r 0.5, share over at r 0.8
+  as built: 500 projects; the actual along paths / the span: median 0.87 (10th 0.17, 90th 1.00), under 0.9 in 53%
+    model (500): against the span 78%, over at r 0.8 0.38; against the actual along paths 60%, 0.24
+    baseline (500): against the span 85%, over at r 0.8 0.44; against the actual along paths 62%, 0.27
+  the saved evaluation at git HEAD: 500 projects; the actual along paths / the span: median 0.87 (10th 0.17, 90th 1.00), under 0.9 in 53%
+    model (500): against the span 78%, over at r 0.8 0.38; against the actual along paths 60%, 0.24
+    baseline (500): against the span 85%, over at r 0.8 0.44; against the actual along paths 62%, 0.27
+
+== bpic2012
+bpic2012 turnaround: the actual elapsed along paths against the span, first start to last end; typical error at r 0.5, share over at r 0.8
+  as built: 500 projects; the actual along paths / the span: median 1.00 (10th 1.00, 90th 1.08), under 0.9 in 0%
+    model (500): against the span 64%, over at r 0.8 0.28; against the actual along paths 67%, 0.30
+    baseline (500): against the span 58%, over at r 0.8 0.26; against the actual along paths 60%, 0.27
+
+== scales
+scales duration: the actual elapsed along paths against the span, first start to last end; typical error at r 0.5, share over at r 0.8
+  as built: 499 projects; the actual along paths / the span: median 1.00 (10th 1.00, 90th 1.00), under 0.9 in 0%
+    model (450): against the span 56%, over at r 0.8 0.43; against the actual along paths 56%, 0.43
+    baseline (378): against the span 53%, over at r 0.8 0.42; against the actual along paths 53%, 0.42
+
+== sf-buildings
+sf-buildings days: the actual elapsed along paths against the span, first start to last end; typical error at r 0.5, share over at r 0.8
+  as built: 499 projects; the actual along paths / the span: median 1.00 (10th 1.00, 90th 1.00), under 0.9 in 0%
+    model (484): against the span 102%, over at r 0.8 0.56; against the actual along paths 102%, 0.56
+    baseline (460): against the span 107%, over at r 0.8 0.58; against the actual along paths 107%, 0.58
+
+== msha
+msha days: the actual elapsed along paths against the span, first start to last end; typical error at r 0.5, share over at r 0.8
+  as built: 500 projects; the actual along paths / the span: median 1.01 (10th 1.00, 90th 1.01), under 0.9 in 0%
+    model (500): against the span 17%, over at r 0.8 0.20; against the actual along paths 16%, 0.21
+    baseline (500): against the span 15%, over at r 0.8 0.29; against the actual along paths 15%, 0.30
+
+== wahis
+wahis days: the actual elapsed along paths against the span, first start to last end; typical error at r 0.5, share over at r 0.8
+  as built: 492 projects; the actual along paths / the span: median 1.00 (10th 1.00, 90th 1.00), under 0.9 in 0%
+    model (336): against the span 58%, over at r 0.8 0.42; against the actual along paths 58%, 0.42
+    baseline (258): against the span 75%, over at r 0.8 0.57; against the actual along paths 75%, 0.57
+
+== lade
+lade minutes: the actual elapsed along paths against the span, first start to last end; typical error at r 0.5, share over at r 0.8
+  as built: 499 projects; the actual along paths / the span: median 1.00 (10th 1.00, 90th 1.00), under 0.9 in 0%
+    model (415): against the span 31%, over at r 0.8 0.19; against the actual along paths 31%, 0.19
+    baseline (415): against the span 31%, over at r 0.8 0.19; against the actual along paths 31%, 0.19
+
+== mimic-iv
+mimic-iv duration: the actual elapsed along paths against the span, first start to last end; typical error at r 0.5, share over at r 0.8
+  as built: 500 projects; the actual along paths / the span: median 1.00 (10th 1.00, 90th 1.00), under 0.9 in 0%
+    model (499): against the span 37%, over at r 0.8 0.19; against the actual along paths 37%, 0.19
+    baseline (499): against the span 37%, over at r 0.8 0.22; against the actual along paths 37%, 0.22
+

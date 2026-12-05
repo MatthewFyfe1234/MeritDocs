@@ -244,3 +244,14 @@ def explore(dataset_id, metric, unit, per_fold, none_file, names, days=None, lab
                 evaluate(dataset_id, f"evaluation-{metric}-recent{days}", metric, per_fold, contexts=False)
             runs[f"last {days} days"] = f"evaluation-{metric}-recent{days}.json"
     common(dataset_id, runs)
+
+
+if __name__ == "__main__":
+    # py -m simulation.contexting <dataset> <metric> <none file> <context> [<context> ...]     (2026-12-02) each a
+    # builder (BUILDERS) or a label read from the step's first record (labels: hour, weekday, month, year, week, agent,
+    # tool), run with the fallback against the saved run with no context (none file, in prospectingclaude/)
+    import sys
+    dataset, metric, none_file, names = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4:]
+    M0 = business.load_model(dataset)
+    explore(dataset, metric, None, None, none_file, [n for n in names if n in BUILDERS],
+            labels={n: labels(M0, metric, n) for n in names if n not in BUILDERS})

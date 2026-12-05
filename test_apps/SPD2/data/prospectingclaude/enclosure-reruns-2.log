@@ -1,0 +1,67 @@
+﻿start simulation.prospecting housing-evm
+start simulation.prospecting housing-periods
+start simulation.prospecting order-dslib-construction
+start simulation.prospecting trust-gates
+start simulation.lags
+start simulation.draws dslib-construction
+start simulation.converging dslib-construction duration
+start simulation.plan_mix dslib-construction
+done simulation.prospecting order-dslib-construction (exit 0, 0.2 min)
+done simulation.lags (exit 0, 0.2 min)
+start simulation.per_domain dslib-construction
+start simulation.claims dslib-construction
+done simulation.converging dslib-construction duration (exit 0, 0.3 min)
+start simulation.master_sensitivity dslib-construction
+done simulation.claims dslib-construction (exit 0, 0.5 min)
+done simulation.prospecting housing-periods (exit 0, 0.7 min)
+start simulation.at_start dslib-construction
+start simulation.delivered_inputs dslib-construction
+done simulation.prospecting housing-evm (exit 0, 1.2 min)
+done simulation.per_domain dslib-construction (exit 0, 1 min)
+start simulation.learning_curve dslib-construction
+start simulation.node_presence dslib-construction
+done simulation.draws dslib-construction (exit 0, 1.3 min)
+start simulation.authoring
+done simulation.node_presence dslib-construction (exit 0, 0.3 min)
+done simulation.plan_mix dslib-construction (exit 0, 1.5 min)
+done simulation.delivered_inputs dslib-construction (exit 0, 0.8 min)
+start simulation.derivations
+start simulation.cold_start dslib-construction
+start simulation.dslib_it.combined dslib-construction
+done simulation.authoring (exit 0, 1.2 min)
+done simulation.master_sensitivity dslib-construction (exit 0, 2.2 min)
+done simulation.learning_curve dslib-construction (exit 0, 1.3 min)
+start simulation.dslib_it.combined dslib-construction graph
+start simulation.dslib_it.combined dslib-construction corr
+start simulation.jobs dslib-construction cost
+done simulation.prospecting trust-gates (exit 0, 2.7 min)
+start simulation.reissue dslib-construction
+done simulation.jobs dslib-construction cost (exit 0, 0.3 min)
+start simulation.unfolding dslib-construction cost
+done simulation.at_start dslib-construction (exit 0, 3.2 min)
+start simulation.unfolding dslib-construction cost paired
+done simulation.unfolding dslib-construction cost (exit 0, 1.2 min)
+start simulation.unfolding dslib-construction cost dependent
+done simulation.cold_start dslib-construction (exit 0, 2.8 min)
+start simulation.unfolding dslib-construction cost paired remaining
+done simulation.reissue dslib-construction (exit 0, 2 min)
+done simulation.unfolding dslib-construction cost paired (exit 0, 0.8 min)
+start simulation.flat_baseline dslib-construction
+start simulation.proper_scores dslib-construction
+done simulation.proper_scores dslib-construction (exit 0, 0.2 min)
+done simulation.flat_baseline dslib-construction (exit 0, 0.2 min)
+done simulation.unfolding dslib-construction cost paired remaining (exit 0, 0.5 min)
+start simulation.plan_paired
+start simulation.correlated dslib-construction
+start simulation.own_record dslib-construction
+done simulation.derivations (exit 0, 3.5 min)
+done simulation.plan_paired (exit 0, 0.2 min)
+start simulation.calendar_span dslib-construction
+done simulation.calendar_span dslib-construction (exit 0, 0.2 min)
+done simulation.unfolding dslib-construction cost dependent (exit 0, 1.2 min)
+done simulation.dslib_it.combined dslib-construction graph (exit 0, 2.7 min)
+done simulation.dslib_it.combined dslib-construction (exit 0, 4 min)
+done simulation.correlated dslib-construction (exit 0, 1 min)
+done simulation.dslib_it.combined dslib-construction corr (exit 0, 3.3 min)
+done simulation.own_record dslib-construction (exit 0, 3 min)
+all done

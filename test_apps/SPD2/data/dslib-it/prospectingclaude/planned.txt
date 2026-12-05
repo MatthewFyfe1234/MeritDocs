@@ -1,82 +1,85 @@
 
-evaluation-duration-planned-before: dslib-it duration, 14 projects tested
-  whole project: model 58%, baseline -, scored on 13 (forecast: model 13, baseline 0, both 0)
-  over at r 0.5 (nominal 0.50): model 0.38, baseline -
-  over at r 0.8 (nominal 0.20): model 0.23, baseline -
-  over at r 0.9 (nominal 0.10): model 0.23, baseline -
-  step analysis-conceptual-design (n 6): model 90%, plain 90%, over at r 0.5 / 0.8 0.60 / 0.20
-  step bug-fixing (n 8): model 60%, plain 60%, over at r 0.5 / 0.8 0.57 / 0.29
-  step business-analysis (n 8): model 259%, plain 259%, over at r 0.5 / 0.8 0.50 / 0.25
-  step coding (n 13): model 84%, plain 86%, over at r 0.5 / 0.8 0.42 / 0.25
-  step deploy-to-production (n 3): model 33%, plain 33%, over at r 0.5 / 0.8 0.33 / 0.33
-  step design-integration-mapping (n 2): model 0%, plain 0%, over at r 0.5 / 0.8 0.50 / 0.50
+evaluation-duration-planned-before: dslib-it duration, 16 projects tested
+  whole project: model 58%, baseline -, scored on 15 (forecast: model 15, baseline 0, both 0)
+  over at r 0.5 (nominal 0.50): model 0.27, baseline -
+  over at r 0.8 (nominal 0.20): model 0.13, baseline -
+  over at r 0.9 (nominal 0.10): model 0.13, baseline -
+  step analysis-conceptual-design (n 8): model 930%, plain 930%, over at r 0.5 / 0.8 0.57 / 0.29
+  step bug-fixing (n 10): model 133%, plain 133%, over at r 0.5 / 0.8 0.56 / 0.22
+  step business-analysis (n 10): model 92%, plain 92%, over at r 0.5 / 0.8 0.50 / 0.20
+  step coding (n 15): model 81%, plain 96%, over at r 0.5 / 0.8 0.43 / 0.21
+  step deploy-to-production (n 4): model 60%, plain 60%, over at r 0.5 / 0.8 0.50 / 0.25
+  step design-integration-mapping (n 3): model 0%, plain 94%, over at r 0.5 / 0.8 0.67 / 0.33
   step design-isp-design (n 1): model -, plain -, over at r 0.5 / 0.8 - / -
-  step project-management (n 14): model 39%, plain 39%, over at r 0.5 / 0.8 0.50 / 0.23
+  step kick-off (n 16): model inf%, plain inf%, over at r 0.5 / 0.8 0.53 / 0.53
+  step project-management (n 16): model 69%, plain 69%, over at r 0.5 / 0.8 0.53 / 0.20
   step requirements (n 4): model 101%, plain 101%, over at r 0.5 / 0.8 0.50 / 0.25
-  step technical-assembly-test (n 4): model 1400%, plain 1400%, over at r 0.5 / 0.8 0.67 / 0.33
-  step technical-design (n 11): model 93%, plain 90%, over at r 0.5 / 0.8 0.55 / 0.36
-  step test-coordination (n 7): model 79%, plain 76%, over at r 0.5 / 0.8 0.33 / 0.33
-  step test-execution (n 10): model 90%, plain 56%, over at r 0.5 / 0.8 0.44 / 0.11
+  step technical-assembly-test (n 5): model 800%, plain 247%, over at r 0.5 / 0.8 0.75 / 0.25
+  step technical-design (n 13): model 86%, plain 68%, over at r 0.5 / 0.8 0.46 / 0.23
+  step test-coordination (n 9): model 72%, plain 72%, over at r 0.5 / 0.8 0.50 / 0.25
+  step test-execution (n 12): model 96%, plain 67%, over at r 0.5 / 0.8 0.45 / 0.18
   step test-ict-regression-testing (n 1): model -, plain -, over at r 0.5 / 0.8 - / -
-  step test-preparation (n 8): model 83%, plain 83%, over at r 0.5 / 0.8 0.43 / 0.14
-  step uat-support (n 3): model 433%, plain 144%, over at r 0.5 / 0.8 0.50 / 0.50
-  step user-interface-design (n 3): model 90%, plain 90%, over at r 0.5 / 0.8 0.33 / 0.33
-  step validation-and-support (n 7): model 68%, plain 68%, over at r 0.5 / 0.8 0.67 / 0.33
+  step test-preparation (n 9): model 86%, plain 77%, over at r 0.5 / 0.8 0.38 / 0.25
+  step uat-support (n 4): model 200%, plain 200%, over at r 0.5 / 0.8 0.67 / 0.33
+  step user-interface-design (n 4): model 128%, plain 128%, over at r 0.5 / 0.8 0.50 / 0.25
+  step validation-and-support (n 8): model 92%, plain 92%, over at r 0.5 / 0.8 0.57 / 0.29
 
-evaluation-duration-planned-cost: dslib-it duration, 14 projects tested
-  whole project: model 27%, baseline -, scored on 13 (forecast: model 13, baseline 0, both 0)
-  over at r 0.5 (nominal 0.50): model 0.38, baseline -
-  over at r 0.8 (nominal 0.20): model 0.31, baseline -
-  over at r 0.9 (nominal 0.10): model 0.31, baseline -
-  step analysis-conceptual-design (n 6): model 11%, plain 90%, over at r 0.5 / 0.8 0.60 / 0.40
-  step bug-fixing (n 8): model 52%, plain 60%, over at r 0.5 / 0.8 0.57 / 0.29
-  step business-analysis (n 8): model 35%, plain 259%, over at r 0.5 / 0.8 0.50 / 0.25
-  step coding (n 13): model 61%, plain 86%, over at r 0.5 / 0.8 0.42 / 0.25
-  step deploy-to-production (n 3): model 33%, plain 33%, over at r 0.5 / 0.8 0.33 / 0.33
-  step design-integration-mapping (n 2): model 0%, plain 0%, over at r 0.5 / 0.8 0.50 / 0.50
+evaluation-duration-planned-cost: dslib-it duration, 16 projects tested
+  whole project: model 33%, baseline -, scored on 15 (forecast: model 15, baseline 0, both 0)
+  over at r 0.5 (nominal 0.50): model 0.33, baseline -
+  over at r 0.8 (nominal 0.20): model 0.20, baseline -
+  over at r 0.9 (nominal 0.10): model 0.13, baseline -
+  step analysis-conceptual-design (n 8): model 90%, plain 930%, over at r 0.5 / 0.8 0.57 / 0.29
+  step bug-fixing (n 10): model 54%, plain 133%, over at r 0.5 / 0.8 0.44 / 0.33
+  step business-analysis (n 10): model 40%, plain 92%, over at r 0.5 / 0.8 0.50 / 0.20
+  step coding (n 15): model 89%, plain 96%, over at r 0.5 / 0.8 0.50 / 0.29
+  step deploy-to-production (n 4): model 60%, plain 60%, over at r 0.5 / 0.8 0.50 / 0.25
+  step design-integration-mapping (n 3): model 0%, plain 94%, over at r 0.5 / 0.8 0.67 / 0.33
   step design-isp-design (n 1): model -, plain -, over at r 0.5 / 0.8 - / -
-  step project-management (n 14): model 42%, plain 39%, over at r 0.5 / 0.8 0.38 / 0.23
+  step kick-off (n 16): model 100%, plain inf%, over at r 0.5 / 0.8 0.47 / 0.20
+  step project-management (n 16): model 32%, plain 69%, over at r 0.5 / 0.8 0.47 / 0.20
   step requirements (n 4): model 101%, plain 101%, over at r 0.5 / 0.8 0.50 / 0.25
-  step technical-assembly-test (n 4): model 1400%, plain 1400%, over at r 0.5 / 0.8 0.67 / 0.33
-  step technical-design (n 11): model 63%, plain 90%, over at r 0.5 / 0.8 0.45 / 0.27
-  step test-coordination (n 7): model 49%, plain 76%, over at r 0.5 / 0.8 0.33 / 0.17
-  step test-execution (n 10): model 76%, plain 56%, over at r 0.5 / 0.8 0.44 / 0.11
+  step technical-assembly-test (n 5): model 110%, plain 247%, over at r 0.5 / 0.8 0.75 / 0.50
+  step technical-design (n 13): model 22%, plain 68%, over at r 0.5 / 0.8 0.54 / 0.31
+  step test-coordination (n 9): model 67%, plain 72%, over at r 0.5 / 0.8 0.50 / 0.25
+  step test-execution (n 12): model 67%, plain 67%, over at r 0.5 / 0.8 0.45 / 0.27
   step test-ict-regression-testing (n 1): model -, plain -, over at r 0.5 / 0.8 - / -
-  step test-preparation (n 8): model 91%, plain 83%, over at r 0.5 / 0.8 0.29 / 0.29
-  step uat-support (n 3): model 433%, plain 144%, over at r 0.5 / 0.8 0.50 / 0.50
-  step user-interface-design (n 3): model 90%, plain 90%, over at r 0.5 / 0.8 0.33 / 0.33
-  step validation-and-support (n 7): model 51%, plain 68%, over at r 0.5 / 0.8 0.50 / 0.17
+  step test-preparation (n 9): model 94%, plain 77%, over at r 0.5 / 0.8 0.38 / 0.25
+  step uat-support (n 4): model 200%, plain 200%, over at r 0.5 / 0.8 0.67 / 0.33
+  step user-interface-design (n 4): model 128%, plain 128%, over at r 0.5 / 0.8 0.50 / 0.25
+  step validation-and-support (n 8): model 38%, plain 92%, over at r 0.5 / 0.8 0.43 / 0.29
 
-evaluation-duration-planned-both: dslib-it duration, 14 projects tested
-  whole project: model 28%, baseline -, scored on 13 (forecast: model 13, baseline 0, both 0)
-  over at r 0.5 (nominal 0.50): model 0.38, baseline -
-  over at r 0.8 (nominal 0.20): model 0.23, baseline -
-  over at r 0.9 (nominal 0.10): model 0.15, baseline -
-  step analysis-conceptual-design (n 6): model 80%, plain 90%, over at r 0.5 / 0.8 0.40 / 0.00
-  step bug-fixing (n 8): model 38%, plain 60%, over at r 0.5 / 0.8 0.57 / 0.29
-  step business-analysis (n 8): model 34%, plain 259%, over at r 0.5 / 0.8 0.50 / 0.25
-  step coding (n 13): model 63%, plain 86%, over at r 0.5 / 0.8 0.33 / 0.25
-  step deploy-to-production (n 3): model 33%, plain 33%, over at r 0.5 / 0.8 0.33 / 0.33
-  step design-integration-mapping (n 2): model 0%, plain 0%, over at r 0.5 / 0.8 0.50 / 0.50
+evaluation-duration-planned-both: dslib-it duration, 16 projects tested
+  whole project: model 31%, baseline -, scored on 15 (forecast: model 15, baseline 0, both 0)
+  over at r 0.5 (nominal 0.50): model 0.20, baseline -
+  over at r 0.8 (nominal 0.20): model 0.13, baseline -
+  over at r 0.9 (nominal 0.10): model 0.13, baseline -
+  step analysis-conceptual-design (n 8): model 77%, plain 930%, over at r 0.5 / 0.8 0.29 / 0.29
+  step bug-fixing (n 10): model 80%, plain 133%, over at r 0.5 / 0.8 0.44 / 0.44
+  step business-analysis (n 10): model 41%, plain 92%, over at r 0.5 / 0.8 0.50 / 0.30
+  step coding (n 15): model 98%, plain 96%, over at r 0.5 / 0.8 0.57 / 0.29
+  step deploy-to-production (n 4): model 60%, plain 60%, over at r 0.5 / 0.8 0.50 / 0.25
+  step design-integration-mapping (n 3): model 0%, plain 94%, over at r 0.5 / 0.8 0.67 / 0.33
   step design-isp-design (n 1): model -, plain -, over at r 0.5 / 0.8 - / -
-  step project-management (n 14): model 47%, plain 39%, over at r 0.5 / 0.8 0.46 / 0.23
+  step kick-off (n 16): model inf%, plain inf%, over at r 0.5 / 0.8 0.60 / 0.33
+  step project-management (n 16): model 40%, plain 69%, over at r 0.5 / 0.8 0.47 / 0.20
   step requirements (n 4): model 101%, plain 101%, over at r 0.5 / 0.8 0.50 / 0.25
-  step technical-assembly-test (n 4): model 1400%, plain 1400%, over at r 0.5 / 0.8 0.67 / 0.33
-  step technical-design (n 11): model 45%, plain 90%, over at r 0.5 / 0.8 0.36 / 0.18
-  step test-coordination (n 7): model 58%, plain 76%, over at r 0.5 / 0.8 0.17 / 0.17
-  step test-execution (n 10): model 73%, plain 56%, over at r 0.5 / 0.8 0.44 / 0.33
+  step technical-assembly-test (n 5): model 800%, plain 247%, over at r 0.5 / 0.8 0.75 / 0.25
+  step technical-design (n 13): model 44%, plain 68%, over at r 0.5 / 0.8 0.46 / 0.38
+  step test-coordination (n 9): model 32%, plain 72%, over at r 0.5 / 0.8 0.38 / 0.25
+  step test-execution (n 12): model 65%, plain 67%, over at r 0.5 / 0.8 0.45 / 0.36
   step test-ict-regression-testing (n 1): model -, plain -, over at r 0.5 / 0.8 - / -
-  step test-preparation (n 8): model 91%, plain 83%, over at r 0.5 / 0.8 0.29 / 0.29
-  step uat-support (n 3): model 433%, plain 144%, over at r 0.5 / 0.8 0.50 / 0.50
-  step user-interface-design (n 3): model 90%, plain 90%, over at r 0.5 / 0.8 0.33 / 0.33
-  step validation-and-support (n 7): model 39%, plain 68%, over at r 0.5 / 0.8 0.33 / 0.17
+  step test-preparation (n 9): model 94%, plain 77%, over at r 0.5 / 0.8 0.38 / 0.25
+  step uat-support (n 4): model 200%, plain 200%, over at r 0.5 / 0.8 0.67 / 0.33
+  step user-interface-design (n 4): model 128%, plain 128%, over at r 0.5 / 0.8 0.50 / 0.25
+  step validation-and-support (n 8): model 33%, plain 92%, over at r 0.5 / 0.8 0.43 / 0.29
 
-dslib-it, whole project: typical error, each run on what it forecast | on the 13 projects every run forecast, with the share over at r 0.8
-  before: 13 of 14 forecast, 58% | 58%, 0.23
-  cost: 13 of 14 forecast, 27% | 27%, 0.31
-  both: 13 of 14 forecast, 28% | 28%, 0.23
+dslib-it, whole project: typical error, each run on what it forecast | on the 15 projects every run forecast, with the share over at r 0.8
+  before: 15 of 16 forecast, 58% | 58%, 0.13
+  cost: 15 of 16 forecast, 33% | 33%, 0.20
+  both: 15 of 16 forecast, 31% | 31%, 0.13
 
-The plan as the baseline, on the 13 projects the runs forecast (typical error)
-  the model with the planned cost: 27%
-  the planned cost, scaled by the others' ratio: 31%; on a line through them: 38%
-  the planned duration, scaled by the others' ratio: 31%; on a line through them: 38%
+The plan as the baseline, on the 15 projects the runs forecast (typical error)
+  the model with the planned cost: 33%
+  the planned cost, scaled by the others' ratio: 39%; on a line through them: 24%
+  the planned duration, scaled by the others' ratio: 39%; on a line through them: 21%

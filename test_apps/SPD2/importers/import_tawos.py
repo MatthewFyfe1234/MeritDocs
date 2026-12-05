@@ -41,8 +41,9 @@ REQUIRED = {"integrate", "test"}                 # every code change is integrat
 PRODUCT = {None: "Issue", "develop": "Patch", "peer-review": "Reviewed patch", "integrate": "Integrated change",
            "test": "Tested change"}
 
-# What an issue takes on: (id, name, steps, descriptors, children). Every issue is integrated and tested, brought by
-# the components it lands in (every issue has one), the issue carrying its descriptors alone; the weekday it joins the integration and testing queues, which Moodle runs in weekly cycles, is read from the
+# What an issue takes on: (id, name, steps, descriptors, children). Every issue is integrated and tested once, the
+# whole change, so the issue brings both (2026-11-30; before, the components it lands in, each instance in the paper's
+# terms bringing its own, though 26% of issues have two or more and the records one of each); the weekday it joins the integration and testing queues, which Moodle runs in weekly cycles, is read from the
 # trace as context (dataset.json contexts). The planned size, the story points, on the issue, bound where it was
 # estimated (901 of 16,400) and unbound elsewhere (2026-11-29, a descriptor may go unbound; before, on an optional
 # node of its own), read at integration and testing as before. Its parts (2026-11-28): the code change, the patch, every issue's, with two optional parts beneath it,
@@ -50,15 +51,17 @@ PRODUCT = {None: "Issue", "develop": "Patch", "peer-review": "Reviewed patch", "
 # without development logged in 6,867 issues, and development went unreviewed in the records in 1,520; where
 # development is not selected, the patch enters at peer review from outside the tracked work); and each component of
 # Moodle the issue is filed against (the tracker's Issue_Component), one instance each, its name a descriptor, as the
-# Lean modules are in the blueprint proofs.
-SPECIFICATION = ("issue", "Change", [],
+# Lean modules are in the blueprint proofs, bringing no step (its name informed integration and testing before, and
+# added nothing: 63-64% against 64% then, 64% each since, new-descriptors.txt). The patch's code is "Code", a part of what is made, not
+# how it was logged (until 2026-11-30 "Written in the tracker").
+SPECIFICATION = ("issue", "Change", ["integrate", "test"],
                  [{"name": "type", "kind": "categorical"}, {"name": "priority", "kind": "categorical"},
                   {"name": "story points", "kind": "numerical", "steps": ["integrate", "test"]}], [
     ("code-change", "Patch", [], [], [
-        ("development", "Written in the tracker", ["develop"], [], []),
+        ("development", "Code", ["develop"], [], []),
         ("review", "Review", ["peer-review"], [], []),
     ]),
-    ("component", "Component", ["integrate", "test"], [{"name": "component", "kind": "categorical"}], []),
+    ("component", "Component", [], [{"name": "component", "kind": "categorical"}], []),
 ])
 NODE = {"develop": "development", "peer-review": "review"}
 PARTS = SOURCE.parent / "moodle-parts.json"      # each issue's components and story points, read from the dump once
@@ -213,8 +216,11 @@ def derive():
                 trace += [record(i, s, start, "turnaround", hours(start, end, 2), who),
                           record(i, s, start, "work", hours(work, end, 2), who),
                           record(i, s, start, "wait", hours(waiting, work, 2) if waiting else 0, who)]
-    build(DATASET_ID,
-          process_from_moves([(s, name, j, job_name[j]) for s, name, j, _, _ in STAGES], made, PRODUCT, METRICS),
+    process = process_from_moves([(s, name, j, job_name[j]) for s, name, j, _, _ in STAGES], made, PRODUCT, METRICS)
+    for a in process["arcs"]:                    # what comes in past development is a patch, not the issue (2026-11-30)
+        if a["src"] is None and a["tgt"] != "develop":
+            a["product"] = PRODUCT["develop"]
+    build(DATASET_ID, process,
           specification(SPECIFICATION),
           {i: instance(i, "issue", values(i, c), children(i, c)) for i, c in cases.items()},
           trace,

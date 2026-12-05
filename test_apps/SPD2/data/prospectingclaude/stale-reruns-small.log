@@ -1,0 +1,69 @@
+﻿start simulation.cold_start dslib-it
+start simulation.dslib_it.combined dslib-it corr
+start simulation.dslib_it.combined dslib-it graph
+start simulation.converging dslib-it duration
+start simulation.descriptors dslib-it
+start simulation.prospecting dslib-gates
+done simulation.prospecting dslib-gates (exit 0, 0.2 min)
+done simulation.cold_start dslib-it (exit 0, 0.2 min)
+done simulation.converging dslib-it duration (exit 0, 0.2 min)
+done simulation.descriptors dslib-it (exit 0, 0.2 min)
+start simulation.prospecting dslib-level-of-effort
+start simulation.prospecting dslib-periods
+start simulation.prospecting dslib-plan
+start simulation.prospecting dslib-teams
+done simulation.prospecting dslib-plan (exit 0, 0.2 min)
+done simulation.prospecting dslib-periods (exit 0, 0.2 min)
+done simulation.prospecting dslib-level-of-effort (exit 0, 0.2 min)
+done simulation.prospecting dslib-teams (exit 0, 0.2 min)
+done simulation.dslib_it.combined dslib-it corr (exit 0, 0.3 min)
+done simulation.dslib_it.combined dslib-it graph (exit 0, 0.3 min)
+start simulation.jobs dslib-it duration
+start simulation.master_sensitivity each dslib-it
+start simulation.prospecting order-dslib-it
+start simulation.dslib_it.planned
+start simulation.reissue dslib-it
+start simulation.unfolding dslib-it duration paired
+done simulation.dslib_it.planned (exit 0, 0.2 min)
+done simulation.unfolding dslib-it duration paired (exit 0, 0.2 min)
+done simulation.reissue dslib-it (exit 0, 0.2 min)
+done simulation.prospecting order-dslib-it (exit 0, 0.2 min)
+done simulation.jobs dslib-it duration (exit 0, 0.2 min)
+start simulation.coupled moodle
+start simulation.descriptors moodle
+start simulation.elapsed moodle
+start simulation.executor_trends moodle turnaround develop,peer-review,integrate,test adjusted
+start simulation.executors moodle turnaround develop,peer-review,integrate,test
+done simulation.executor_trends moodle turnaround develop,peer-review,integrate,test adjusted (exit 0, 0.2 min)
+start simulation.modality moodle
+done simulation.master_sensitivity each dslib-it (exit 0, 4 min)
+start simulation.prospecting moodle-fair
+done simulation.elapsed moodle (exit 0, 6.5 min)
+start simulation.unfolding moodle turnaround 500 paired
+done simulation.modality moodle (exit 0, 13.9 min)
+start simulation.coupled wahis
+done simulation.unfolding moodle turnaround 500 paired (exit 0, 9.5 min)
+start simulation.descriptors wahis
+done simulation.descriptors moodle (exit 0, 18.5 min)
+start simulation.jobs wahis days
+done simulation.prospecting moodle-fair (exit 0, 16.5 min)
+start simulation.modality wahis
+done simulation.modality wahis (exit 0, 2.3 min)
+start simulation.per_domain wahis
+done simulation.descriptors wahis (exit 0, 8.2 min)
+start simulation.running_bound wahis
+done simulation.per_domain wahis (exit 0, 7 min)
+start simulation.transfer wahis outbreak.country days ITA POL CAN --out=transfer-country.txt
+done simulation.running_bound wahis (exit 0, 6.5 min)
+start simulation.unfolding_others wahis
+done simulation.coupled moodle (exit 0, 31.4 min)
+start simulation.unfolding wahis days 500 paired
+done simulation.unfolding wahis days 500 paired (exit 0, 4.2 min)
+start simulation.prospecting wahis-measures
+done simulation.unfolding_others wahis (exit 0, 6.2 min)
+done simulation.coupled wahis (exit 0, 23.4 min)
+done simulation.prospecting wahis-measures (exit 0, 9 min)
+done simulation.jobs wahis days (exit 0, 32.9 min)
+done simulation.executors moodle turnaround develop,peer-review,integrate,test (exit 0, 66.7 min)
+done simulation.transfer wahis outbreak.country days ITA POL CAN --out=transfer-country.txt (exit 0, 43.9 min)
+all done

@@ -1,0 +1,366 @@
+{
+  "id": "delivered-solution",
+  "name": "Delivered solution",
+  "steps": [
+    "kick-off",
+    "project-management"
+  ],
+  "descriptors": [
+    {
+      "name": "planned cost",
+      "kind": "numerical"
+    },
+    {
+      "name": "planned duration",
+      "kind": "numerical"
+    }
+  ],
+  "children": [
+    {
+      "id": "validated-solution",
+      "name": "Validated solution",
+      "steps": [
+        "validation-and-support"
+      ],
+      "descriptors": [
+        {
+          "name": "planned cost",
+          "kind": "numerical"
+        },
+        {
+          "name": "planned duration",
+          "kind": "numerical"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "production-release",
+      "name": "Production release",
+      "steps": [
+        "deploy-to-production"
+      ],
+      "descriptors": [
+        {
+          "name": "planned cost",
+          "kind": "numerical"
+        },
+        {
+          "name": "planned duration",
+          "kind": "numerical"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "requirements-specification",
+      "name": "Requirements specification",
+      "steps": [
+        "requirements"
+      ],
+      "descriptors": [
+        {
+          "name": "planned cost",
+          "kind": "numerical"
+        },
+        {
+          "name": "planned duration",
+          "kind": "numerical"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "functional-analysis",
+      "name": "Functional analysis",
+      "steps": [],
+      "descriptors": [],
+      "children": [
+        {
+          "id": "business-analysis",
+          "name": "Business analysis",
+          "steps": [
+            "business-analysis"
+          ],
+          "descriptors": [
+            {
+              "name": "planned cost",
+              "kind": "numerical"
+            },
+            {
+              "name": "planned duration",
+              "kind": "numerical"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "conceptual-design",
+          "name": "Conceptual design",
+          "steps": [
+            "analysis-conceptual-design"
+          ],
+          "descriptors": [
+            {
+              "name": "planned cost",
+              "kind": "numerical"
+            },
+            {
+              "name": "planned duration",
+              "kind": "numerical"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "design-documents",
+      "name": "Design documents",
+      "steps": [],
+      "descriptors": [],
+      "children": [
+        {
+          "id": "user-interface-design",
+          "name": "User interface design",
+          "steps": [
+            "user-interface-design"
+          ],
+          "descriptors": [
+            {
+              "name": "planned cost",
+              "kind": "numerical"
+            },
+            {
+              "name": "planned duration",
+              "kind": "numerical"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "integration-mapping",
+          "name": "Integration mapping",
+          "steps": [
+            "design-integration-mapping"
+          ],
+          "descriptors": [
+            {
+              "name": "planned cost",
+              "kind": "numerical"
+            },
+            {
+              "name": "planned duration",
+              "kind": "numerical"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "isp-design",
+          "name": "ISP design",
+          "steps": [
+            "design-isp-design"
+          ],
+          "descriptors": [
+            {
+              "name": "planned cost",
+              "kind": "numerical"
+            },
+            {
+              "name": "planned duration",
+              "kind": "numerical"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "component",
+      "name": "Component",
+      "steps": [],
+      "descriptors": [],
+      "children": [
+        {
+          "id": "component-design",
+          "name": "Component design",
+          "steps": [
+            "technical-design"
+          ],
+          "descriptors": [
+            {
+              "name": "planned cost",
+              "kind": "numerical"
+            },
+            {
+              "name": "planned duration",
+              "kind": "numerical"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "component-code",
+          "name": "Component code",
+          "steps": [
+            "coding"
+          ],
+          "descriptors": [
+            {
+              "name": "planned cost",
+              "kind": "numerical"
+            },
+            {
+              "name": "planned duration",
+              "kind": "numerical"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "component-tests",
+          "name": "Component tests",
+          "steps": [
+            "test-execution"
+          ],
+          "descriptors": [
+            {
+              "name": "planned cost",
+              "kind": "numerical"
+            },
+            {
+              "name": "planned duration",
+              "kind": "numerical"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "information-system",
+      "name": "Information system",
+      "steps": [],
+      "descriptors": [],
+      "children": [
+        {
+          "id": "assembled-build",
+          "name": "Assembled build",
+          "steps": [
+            "technical-assembly-test"
+          ],
+          "descriptors": [
+            {
+              "name": "planned cost",
+              "kind": "numerical"
+            },
+            {
+              "name": "planned duration",
+              "kind": "numerical"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "fixes",
+          "name": "Fixes",
+          "steps": [
+            "bug-fixing"
+          ],
+          "descriptors": [
+            {
+              "name": "planned cost",
+              "kind": "numerical"
+            },
+            {
+              "name": "planned duration",
+              "kind": "numerical"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "regression-tests",
+          "name": "Regression tests",
+          "steps": [
+            "test-ict-regression-testing"
+          ],
+          "descriptors": [
+            {
+              "name": "planned cost",
+              "kind": "numerical"
+            },
+            {
+              "name": "planned duration",
+              "kind": "numerical"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "acceptance-tests",
+          "name": "Acceptance tests",
+          "steps": [
+            "uat-support"
+          ],
+          "descriptors": [
+            {
+              "name": "planned cost",
+              "kind": "numerical"
+            },
+            {
+              "name": "planned duration",
+              "kind": "numerical"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "test-documentation",
+      "name": "Test documentation",
+      "steps": [],
+      "descriptors": [],
+      "children": [
+        {
+          "id": "test-plan",
+          "name": "Test plan",
+          "steps": [
+            "test-coordination"
+          ],
+          "descriptors": [
+            {
+              "name": "planned cost",
+              "kind": "numerical"
+            },
+            {
+              "name": "planned duration",
+              "kind": "numerical"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "test-cases",
+          "name": "Test cases",
+          "steps": [
+            "test-preparation"
+          ],
+          "descriptors": [
+            {
+              "name": "planned cost",
+              "kind": "numerical"
+            },
+            {
+              "name": "planned duration",
+              "kind": "numerical"
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ]
+}

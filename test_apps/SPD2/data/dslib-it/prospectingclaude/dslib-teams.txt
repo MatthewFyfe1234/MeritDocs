@@ -1,17 +1,22 @@
-dslib-it duration: 113 steps of a project with agents; by kind {'alone': 60, 'handover': 33, 'together': 20}
+dslib-it duration: 152 steps of a project with agents; by kind {'alone': 82, 'handover': 35, 'together': 35}
 
-  coding: 13, with 2+ agents 11
+  coding: 15, with 2+ agents 13
     handover: 1: - | 2: - | 3: - | 4+: -
-    together: 1: - | 2: - | 3: - | 4+: -
+    together: 1: - | 2: - | 3: - | 4+: n 5 effort 291.00 per agent 72.75 elapsed 1552.00
+
+  technical-design: 13, with 2+ agents 10
+    handover: 1: - | 2: - | 3: - | 4+: -
+    together: 1: - | 2: - | 3: - | 4+: n 5 effort 141.00 per agent 35.25 elapsed 1203.00
 
 The team as known in advance: each step's effort, leave-one-out, as the median effort per agent at the step times the team, against the plain median effort at the step (typical error)
-  analysis-conceptual-design (n 6, teams [1, 1, 1, 2, 3, 5]): plain 85%, by team 79%
-  bug-fixing (n 8, teams [1, 1, 2, 2, 2, 2, 3, 4]): plain 77%, by team 102%
-  business-analysis (n 8, teams [1, 1, 1, 1, 1, 2, 2, 3]): plain 259%, by team 138%
-  coding (n 13, teams [1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5]): plain 77%, by team 69%
-  project-management (n 14, teams [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2]): plain 39%, by team 57%
-  technical-design (n 11, teams [1, 1, 1, 2, 2, 2, 3, 4, 4, 4, 5]): plain 98%, by team 58%
-  test-coordination (n 7, teams [1, 1, 1, 1, 1, 1, 2]): plain 71%, by team 65%
-  test-execution (n 10, teams [1, 1, 1, 1, 1, 2, 2, 4, 4, 5]): plain 47%, by team 57%
-  test-preparation (n 8, teams [1, 1, 1, 1, 1, 1, 1, 2]): plain 84%, by team 63%
-  validation-and-support (n 7, teams [2, 2, 2, 2, 3, 5, 7]): plain 46%, by team 91%
+  analysis-conceptual-design (n 8, teams [1, 1, 1, 1, 2, 3, 5, 8]): plain 515%, by team 152%
+  bug-fixing (n 10, teams [1, 1, 2, 2, 2, 2, 3, 4, 5, 8]): plain 115%, by team 66%
+  business-analysis (n 10, teams [1, 1, 1, 1, 1, 1, 2, 2, 3, 3]): plain 92%, by team 86%
+  coding (n 15, teams [1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 7, 9]): plain 94%, by team 95%
+  project-management (n 16, teams [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 4]): plain 55%, by team 59%
+  technical-assembly-test (n 5, teams [1, 1, 1, 1, 3]): plain 89%, by team 89%
+  technical-design (n 13, teams [1, 1, 1, 2, 2, 2, 3, 4, 4, 4, 4, 5, 6]): plain 95%, by team 63%
+  test-coordination (n 9, teams [1, 1, 1, 1, 1, 1, 1, 2, 3]): plain 62%, by team 57%
+  test-execution (n 12, teams [1, 1, 1, 1, 1, 2, 2, 4, 4, 4, 5, 10]): plain 62%, by team 76%
+  test-preparation (n 9, teams [1, 1, 1, 1, 1, 1, 1, 2, 4]): plain 86%, by team 73%
+  validation-and-support (n 8, teams [2, 2, 2, 2, 3, 4, 5, 7]): plain 68%, by team 81%

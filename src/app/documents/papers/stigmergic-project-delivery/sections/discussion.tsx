@@ -1,4 +1,4 @@
-import { Cite, Eq, M, Rev } from '@/components/paper';
+import { Cite, Rev } from '@/components/paper';
 
 export function Discussion() {
   return (
@@ -12,31 +12,27 @@ export function Discussion() {
           <strong>Reduced overhead</strong> across estimating and project management. Conventionally an estimator
           reads the specification and prices the work from it, and a planner turns it into a schedule. Here the
           forecast is read from the specification directly, its association with delivery learned through the trace,
-          and the process follows from it by derivation. Much of the management role remains. The model informs but does
+          and the process follows from it by derivation. Much of the management role remains. Turning forecasts into costs and dates, with rates, availability and
+          calendars, as estimating does, is a direct extension the model leaves for now. The model informs but does
           not make the decisions of baseline scheduling under finite resources, time/cost trade-offs and the corrective
           actions project control calls for. Management also sets the policy the model reads (the tolerated risk, the
-          eligibility criteria and the pool of agents), handles what the model leaves out, such as deselection and the response to rework, and
+          eligibility criteria and the pool of agents), handles what the model leaves out, and
           carries the wider work of leading a project, among its stakeholders and suppliers.
         </p>
       </Rev>
       <Rev block>
         <p>
-          <strong>Carbon accounting</strong> follows from the metrics the trace records. A project&rsquo;s carbon is
-          the total over its steps:
-        </p>
-        <Eq gloss="A project's carbon sums, over its steps, a workspace baseline on the step's time, a quantity for each action and the carbon embodied in its material.">{"X_{\\mathrm{carbon}}(N_{\\hat{T}}) = \\sum\\nolimits_{s \\in N_{\\hat{T}}} \\bigl(\\, \\beta\\, y_{\\mathrm{time}}(s) + \\kappa\\, y_{\\mathrm{actions}}(s) + \\varepsilon\\, y_{\\mathrm{material}}(s) \\,\\bigr)"}</Eq>
-        <p>
-          Here <M>{"\\beta"}</M>, <M>{"\\kappa"}</M> and <M>{"\\varepsilon"}</M> are given factors for the workspace
-          baseline per unit of time, the carbon per action (a single use of one of a tool&rsquo;s functions, such as a
-          nail fired) and the carbon per unit of material. Through the baseline a slower execution
-          costs carbon as well as time. A project&rsquo;s carbon can be forecast before work starts and read from its own records as it proceeds,
-          attributed to the steps, tools and materials that produced it.
+          <strong>Modular operations</strong> give the repetition Flyvbjerg seeks in replicable modules of project
+          design, because it drives learning <Cite id="flyvbjerg2021" />. SPD finds it in the operations instead,
+          where it occurs far more often, down to the step, and persists across a much wider range of
+          product variation. It looks to the agents and tools with demonstrated capability at those operations, so a
+          product can vary and still be delivered by those shown able to deliver it. A project need not then standardise its product to gain from repetition.
         </p>
       </Rev>
       <Rev block>
         <p>
-          <strong>Forecasting the process.</strong> Extension adds steps as findings arrive, but the trace also records
-          which nodes have followed which across past projects, so the likelihood of a further selection can be
+          <strong>Forecasting the process</strong>, beyond extending it as findings arrive, draws on the
+          trace&rsquo;s record of which nodes have followed which across past projects, so the likelihood of a further selection can be
           read from it, given the current selection and its descriptors, where stochastic networks give their branches
           probabilities in advance <Cite id="pritsker1966" />. A forecast could then cover the processes a project may
           yet take rather than only the one selected so far, as when a clinician gives an 80% chance that a finding is
@@ -45,42 +41,128 @@ export function Discussion() {
       </Rev>
       <Rev block>
         <p>
-          <strong>Modularity of operations.</strong> Flyvbjerg argues for replicable modules in project design, because
-          repetition drives learning <Cite id="flyvbjerg2021" />. SPD finds that repetition in the operations instead,
-          where it occurs far more often, down to the step, and persists across a much wider range of
-          product variation. It looks to the agents and tools with demonstrated capability at those operations, so a
-          product can vary and still be delivered by those shown able to deliver it. A project need not then standardise its product to gain from repetition.
+          <strong>Schedule risk analysis</strong> can draw its distributions from the trace, each step&rsquo;s under
+          its own descriptors and context. Monte Carlo sampling over the derived process can then draw the context
+          itself, shared factors such as the weather first, as driver-based schedule risk analysis
+          does <Cite id="hulett2009" />, then the agents, tools and materials each job might take, and even the
+          selection&rsquo;s further extensions, preserving the correlation independence leaves out. The same
+          simulation gives each step&rsquo;s sensitivity <Cite id="vanhoucke2015" />, and by extension each
+          resource&rsquo;s.
         </p>
       </Rev>
       <Rev block>
         <p>
-          <strong>Aligned objectives.</strong> Because each record is attributed to those who produced it, and each
-          contract states what is expected before work begins, compensation can be pegged more closely to
-          contribution, bringing a worker&rsquo;s objectives closer to their employer&rsquo;s. Pay tied to recorded measures
-          has known costs, such as effort shifting to what is recorded <Cite id="holmstrom1991" />. Attribution does not itself
-          establish responsibility, <Rev minor>separating the effects of agent, tool and material being what lets the two be told apart</Rev>, and tying pay to forecasts sharpens the risk, taken up
-          below, that they become targets. Records attributed to individuals also raise concerns of surveillance. Ownership is
+          <strong>Carbon accounting</strong> follows from the metrics the trace records. A project&rsquo;s carbon
+          sums, over its steps, a workspace baseline on each step&rsquo;s time, a quantity per action, such as a nail
+          fired, and the carbon embodied in its material. It can be forecast before work starts and read from the
+          records as work proceeds, attributed to the steps, tools and materials that produced it, a slower execution
+          costing carbon as well as time.
+        </p>
+      </Rev>
+      <Rev block>
+        <p>
+          <strong>Artificial agents</strong> that perform steps are recorded like any other, so one can be
+          compared with a human agent in its place against a fixed process, on the same steps, descriptors and
+          metrics. Benchmarks of whole tasks <Cite id="mazeika2025" /> cannot show where in the work an agent falls
+          short, while the process, with the metrics and outputs each step should give, lets activity
+          logs <Cite id="chan2024" /> be read and a failure located. An AI that a person uses
+          to perform a step is instead a tool, recorded against the steps it is used in. A new model version has no
+          history of its own, and so starts from a given forecast, as Section 3 sets out.
+        </p>
+      </Rev>
+      <Rev block>
+        <p>
+          <strong>Aligned objectives</strong> follow because each record is attributed to those who produced it,
+          and each contract states what is expected before work begins, so compensation can be pegged more closely
+          to contribution, bringing a worker&rsquo;s objectives closer to their employer&rsquo;s. Pay tied to recorded measures
+          has known costs, such as effort shifting to what is recorded <Cite id="holmstrom1991" />. Attribution separates the
+          effects of agent, tool and material, so the value each contributes can be identified, and so rewarded, in
+          any individual context. Tying pay to forecasts sharpens the risk, taken up below, that they become
+          targets. Records attributed to individuals also raise concerns of surveillance. Ownership is
           the lever here, since a record an agent holds serves as a credential rather than a means of watching them,
           though custody of the trace lies outside the model and is not explored here.
         </p>
       </Rev>
       <Rev block>
         <p>
-          <strong>A shared instrument.</strong> Where the master and trace are open to read, they can serve as one
-          reporting tool across an organisation: for setting pay, for seeing shortages of resources and how they are
+          <strong>A shared instrument</strong> for reporting across an organisation forms where the master and
+          trace are open to read: for setting pay, for seeing shortages of resources and how they are
           trending, and for workers seeing where they can improve.
         </p>
       </Rev>
       <Rev block>
         <p>
-          <strong>Artificial agents.</strong> An AI that performs steps is recorded as an agent like any other, so it can
-          be compared with a human agent in its place against a fixed process, on the same steps, descriptors and
-          metrics. Benchmarks of whole tasks <Cite id="mazeika2025" /> cannot show where in the work an agent falls
-          short. The process also narrows the black box. It does not explain the model, but it requires a comprehensible
-          footprint, the metrics each step should record and the outputs it should produce, against which activity
-          logs <Cite id="chan2024" /> can be read and a failure located. An AI that a person uses
-          to perform a step is instead a tool, recorded against the steps it is used in. A new model version has no
-          history of its own, and so starts from a given forecast, as Section 3 sets out.
+          <strong>An open specification</strong> follows from separating what is specified from who delivers it. A master
+          held in common, against which a client states their requirements, would let the work go directly to those
+          the trace shows able to do it, without a contractor between them to translate and allocate it. Its upkeep
+          would be open to those who do the work.
+        </p>
+      </Rev>
+      <Rev block>
+        <h3>Implementation</h3>
+        <p>
+          Many implementation concerns, considered below, fall outside the management of individual projects. Beyond them, the
+          model covers only the master and the trace, the minimum the method needs.
+        </p>
+      </Rev>
+      <Rev block>
+        <p>
+          <strong>Authoring the master</strong> has a cost, but since the master represents work that already
+          exists, known to those who do it, authoring it forms a shared understanding of how that work is undertaken,
+          of value in itself. It could be initialised from existing logs, with clustering expected to group records into steps and
+          jobs, and process discovery to order them <Cite id="vanderaalst2016" />. The specification, the checking of
+          the mapping, the naming of what is found, and any steps or rare variants that leave little record would
+          still fall to its authors. Where the master is wrong, those who do the work can, in principle, see it, because
+          the process and products it derives will not match the work as it is done, and the error is corrected in
+          one place. Whether an organisation&rsquo;s culture allows the master to be kept collaboratively, and how
+          that might be fostered, is an open question.
+        </p>
+      </Rev>
+      <p>
+        <Rev minor><strong>Changes during execution</strong></Rev><Rev>, including selection, deselection or
+        descriptor modification once work is in motion, come with no safeguards in the model. A late change can force rework, and a deselection can leave completed work with no place in the process,
+        though its records, and so what it cost, still stand. Which descriptors lock once the steps they scale have
+        run, and which changes are reworked instead, is left to an implementation, though it may later be brought
+        into the model.</Rev>
+      </p>
+      <Rev block>
+        <p>
+          <strong>Correlated deviations</strong>, where a project departs far or one way from its forecast, point to
+          a source its steps share that the specification or trace does not record. Until it is found, forecasts
+          made before those steps run understate the risk <Cite id="vandorp1999" />, most in a contract, whose steps
+          share their agent, though where paths converge the maximum is instead
+          conservative <Cite id="kleindorfer1971" />. Investigating the cause after the fact, and recording it as a
+          descriptor or context, lets later forecasts carry it, and the simulation set out among the implications
+          preserves the correlation meanwhile.
+        </p>
+      </Rev>
+      <Rev block>
+        <p>
+          <strong>Market dynamics</strong> follow from agents claiming contracts, a market for steps in which
+          incentives decide how agents come to be eligible for demanding work, and whether they take it up. By default a contract goes to whichever eligible
+          agent claims it first, and nothing rewards taking a hard job over an easier one, so hard jobs may go
+          unclaimed. Floors also exclude newcomers, who cannot gain the exposure a step requires but by credited
+          exposure, outside the model. A contract could also carry a range of its forecast, rather than the
+          baseline alone, with reward rising toward its better end. How contracts might reward taking up hard jobs, and gaining
+          eligibility for them, is a matter for the organisations or markets that offer contracts, and unexplored
+          here.
+        </p>
+      </Rev>
+      <Rev block>
+        <p>
+          <strong>Forecasts as targets</strong> come under the pressures any measure does once decisions rest on
+          it <Cite id="campbell1979" />. Once a forecast is a term of a binding contract, work may expand to meet it
+          where agents are paid for their time, the Parkinson effect <Cite id="gutierrez1991" />, and the trace
+          absorb the longer durations, so that later forecasts drift. Paid for what they deliver, agents gain instead
+          by finishing early, though effort may then shift away from what goes unrecorded, as noted above.
+        </p>
+      </Rev>
+      <Rev block>
+        <p>
+          <strong>Integrity of records</strong> rests on sources independent of the agent&rsquo;s own account, such
+          as telemetry or metered materials, against which progress can be read from what a step should receive and
+          produce. Records wrong but consistent within a project can be checked across projects, against an
+          agent&rsquo;s working hours or pay.
         </p>
       </Rev>
       <Rev block>
@@ -88,114 +170,48 @@ export function Discussion() {
       </Rev>
       <Rev block>
         <p>
-          <strong>Configuring the master.</strong> The master has to be authored, kept
-          current and, if traces are to pool across organisations, agreed between them, and the clinical build of
-          Section 5 shows that work to be substantial. It could be initialised from existing logs, with clustering expected to group
-          records into steps and jobs, and process discovery to order them <Cite id="vanderaalst2016" />. The
-          specification, the checking of the mapping, the naming of what is found and any steps that leave no record
-          would still fall to its authors. Rare variants, which a master exists partly to hold, would also tend to be lost
-          or to confuse the result. Where the master is wrong, everything derived from it is
-          consistently wrong, but the error shows, and is corrected, in one place rather than across artefacts
-          reconciled by hand.
+          <strong>The project unit</strong> bounds both worked examples, production in the timber-frame panel
+          and maintenance in the care of a patient&rsquo;s health, each with a specification of its own. Production taken a batch or unit at a time fits it, as in Section 5&rsquo;s tablets and
+          machine shop, but continuous production, with no unit to bound a project, has not been generalised to or
+          tested.
         </p>
       </Rev>
       <Rev block>
         <p>
-          <strong>Project unit.</strong> The worked examples apply the model to production, in the wall-frame panel,
-          and to maintenance, in the care of a patient&rsquo;s health, each a project unit with a specification of its
-          own. The model has not been generalised to, or tested within, continuous production. Nor does a
-          specification yet persist across projects. One intended extension is to the whole lifecycle, the
-          specification of a new build becoming the backbone of every maintenance project after it, and a
-          patient&rsquo;s specification following them through life. A single model of state delivery would then let
-          the effect of one project inform another, as skipped maintenance in a forest bears on later wildfire.
+          <strong>Specifications as subjects of many processes</strong> are not yet modelled. Each master specification is
+          currently served by one master process. One intended extension is a master specification shared by every process
+          its instances are subject to, so that a building&rsquo;s selection carries from its construction into every
+          maintenance project after it, a person&rsquo;s into a hospital stay, a course of physiotherapy or a
+          driving course, or a forest&rsquo;s poor maintenance bears on a later wildfire, the effect of one project
+          informing another.
         </p>
       </Rev>
-      <p>
-        <Rev minor><strong>Changes during execution.</strong></Rev> <Rev>Selection or deselection comes with no safeguards in the
-        model where work is already in motion. A late selection can force rework, as can a new instance whose steps have already run, and a deselection can leave completed work with no
-        place in the process. Limiting or appropriately
-        handling such changes is the job of extensions to the model or of an implementation.</Rev>
-      </p>
       <Rev block>
         <p>
-          <strong>Product definition.</strong> The master names its products without specifying them, so what form a
+          <strong>Product definition</strong> lies outside the master, which names its products without
+          specifying them, so what form a
           cutting list should take rests on the tacit understanding of those doing the work, and an
           agent without that understanding, an AI in particular, may need it stated. Product templating, with a
           check of conformance, would extend the model to do so without changing its structure.
         </p>
       </Rev>
       <p>
-        <Rev minor><strong>Granularity of the contract.</strong></Rev> A job is offered and taken whole, by one agent.{' '}
+        <Rev minor><strong>The granularity of the contract</strong> is the whole job, offered to and taken by an
+        agent</Rev>
         <Rev>
-          The model does not allow for the division of a job&rsquo;s steps among agents, one agent taking some of its steps and another
-          the rest, nor for parallel workflows within a job. It passes a job from one agent to another partway
-          through only where an extension adds steps, or instances at them, its holder is not eligible for. Its remit is to establish who is eligible and to forecast execution metrics, not the division
-          of labour, or trade-offs and priorities between jobs. Forecasts can still be conditioned on a named agent
-          at any step, so a user dividing the labour, or deciding how many agents to deploy, can draw on them, but
-          that decision lies outside the model, whose unit of offer is the whole job. Across jobs, steps
-          run concurrently wherever the process allows.
+          {' '}or team. Choosing a team&rsquo;s size, from the forecasts the model gives at each size (the modes of
+          multi-mode scheduling), how a team divides its work, and handing a job on partway fall to an
+          implementation.
         </Rev>
       </p>
       <Rev block>
         <p>
-          <strong>Process recursion.</strong> Work repeated until a condition is met, and rework, fold into a
-          step&rsquo;s value (Section 3.2). Folding loses the order of passes that alternate with other steps, so the
-          critical path through them is only approximate.
-        </p>
-      </Rev>
-      <p>
-        <Rev minor><strong>Independence of forecasts.</strong></Rev> Per-step distributions combine into a job&rsquo;s forecasts, and on to the project, under the assumption that
-        the steps are independent. <Rev>The independence assumed is given the descriptors and context the forecast
-        conditions on. A shared property of the product, such as a hard material or tight tolerances, scales every
-        step it bears on through the descriptors, leaving their remaining variation independent, so errors that still
-        correlate within a project point to a shared source the specification or trace does not record. Where steps
-        share such a source, an upstream step, one agent, one material batch or the weather, their values are
-        positively correlated, and the effect depends on how they combine. Summed,
-        correlated values spread more widely than independent ones, so independence understates the risk and the
-        forecast at any tolerated risk is optimistic, a problem schedule risk analysis has also recognised
-        in activity durations <Cite id="vandorp1999" />. This is greatest within a job, whose steps share their agent by
-        construction, so the contract&rsquo;s forecast, the one an agent commits to, is where independence most
-        understates the risk. Where paths converge, by contrast, treating correlated paths as independent overstates
-        their maximum, so the forecast there is conservative <Cite id="kleindorfer1971" />. Taking that maximum over
-        distributions rather than point estimates already avoids the merge bias of the latter <Cite id="maccrimmon1964" />.
-        Monte Carlo sampling at the source level is the route past both, carrying a shared source through the paths
-        it touches so their correlation is preserved. Where a shared factor such as the weather is recorded, it can
-        be drawn first, then each step from its records under it, as driver-based schedule risk analysis
-        does <Cite id="hulett2009" />. The same simulation over the derived process would give schedule risk
-        analysis&rsquo;s measures of each activity&rsquo;s and resource&rsquo;s sensitivity <Cite id="vanhoucke2015" />,
-        drawn from recorded performance rather than estimates.</Rev> That route needs a trace attributed at the source level. <Rev>Sampled
-        through the paths of one source, sharing their upstream steps, it was better calibrated than independence
-        but further off.</Rev> Independence can fail from the specification side too, where co-selected nodes interact, a roof with
-        both a turret and a bay window being harder than either alone. The forecast captures this by conditioning on
-        the combination where the trace holds such records, but those grow sparse as combinations multiply, and
-        without them it falls back to an additive approximation that under-predicts interacting selections.
-      </p>
-      <Rev block>
-        <p>
-          <strong>Contention.</strong> By default, a contract goes to whichever eligible agent claims it first, who
-          need not be the best placed to take it. An agent with a scarce skill may take up a simple job and so be
-          tied up when a job only they can do arrives. A policy within the eligible pool, ranking by experience,
-          balancing load or reserving scarce skills, can guard against this, but the choice of policy lies outside
-          the model. Whether any policy allocates better than the default, including where agents contend for the
-          same jobs, is untested and left for future work. Floors also exclude newcomers, who cannot gain at a step the experience
-          its floor requires, and credited experience, which lies outside the model, is the only way past them. Where work cannot wait for a claim, as in the acute care of Section 4, allocation
-          falls to rosters and the like, and the model supplies forecasts and eligibility alone.
-        </p>
-      </Rev>
-      <Rev block>
-        <p>
-          <strong>The trace in use.</strong> Self-selection biases the trace. Agents take the jobs they expect to do
-          well, so forecasts conditioned on an agent, and the premise that exposure predicts performance, are
-          confounded much as dosing is in Section 4. Forecasts informing a dose would also bring software into
-          regulation as a medical device. Random assignment, as of judges to cases, removes the
-          confounding. Allocating a share of work, as a check on choice, would
-          reveal the bias in use. The contract&rsquo;s forecast also pools over
-          agents, so those faster than the pool gain by claiming and slower ones overrun, and claims sort agents in
-          ways the forecast does not reflect. Forecasts can also become targets <Cite id="campbell1979" />. Once a
-          forecast is a term of a binding contract, work may expand to meet it <Cite id="gutierrez1991" /> and the
-          trace absorb the longer durations, so that later forecasts drift. <Rev>Reading progress against what a step
-          should receive and produce needs records independent of the agent&rsquo;s own account, such as telemetry or
-          metered materials, and cannot detect records that are wrong but consistent.</Rev> The model does not guard against any of these.
+          <strong>Self-selection</strong> biases the trace. Agents choose their jobs, for pay, ease or any other
+          reason, so forecasts conditioned on an agent, and the premise that exposure predicts performance, are
+          confounded much as dosing is in Section 4. Random assignment, as of judges to cases, removes the
+          confounding, and allocating a share of work, as a check on choice, would reveal the bias in use. The
+          contract&rsquo;s forecast also pools over agents, so those faster than the pool gain by claiming and slower
+          ones overrun, and claims sort agents in ways the forecast does not reflect.
         </p>
       </Rev>
     </>

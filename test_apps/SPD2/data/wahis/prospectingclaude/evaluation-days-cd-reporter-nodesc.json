@@ -5,6 +5,21 @@
   0.9
  ],
  "metric": "days",
+ "settings": {
+  "per_fold": 300,
+  "cap": 500,
+  "contexts": true,
+  "preparation": {
+   "years": [
+    2017,
+    2024
+   ],
+   "folds": {
+    "kind": "time",
+    "months": 6
+   }
+  }
+ },
  "projects": [
   {
    "project": "50374",
@@ -7531,6 +7546,10 @@
   "model": 0.626453488372093,
   "baseline": 0.8798701298701299
  },
+ "ratio": {
+  "model": 1.0666666666666664,
+  "baseline": 2.152680652680653
+ },
  "forecast": {
   "model": 500,
   "baseline": 500,
@@ -7566,6 +7585,10 @@
     "model": 5.105263157894737,
     "baseline": 5.105263157894737
    },
+   "ratio": {
+    "model": 7.473684210526315,
+    "baseline": 7.473684210526315
+   },
    "forecast": {
     "model": 27,
     "baseline": 27,
@@ -7597,6 +7620,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 15,
@@ -7630,6 +7657,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 15,
       "baseline": 15,
@@ -7661,6 +7692,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 13,
@@ -7694,6 +7729,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 15,
       "baseline": 15,
@@ -7725,6 +7764,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 15,
@@ -7758,6 +7801,10 @@
       "model": 5.105263157894737,
       "baseline": 5.105263157894737
      },
+     "ratio": {
+      "model": 7.473684210526315,
+      "baseline": 7.473684210526315
+     },
      "forecast": {
       "model": 27,
       "baseline": 27,
@@ -7789,6 +7836,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 13,
@@ -7822,6 +7873,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 26,
       "baseline": 26,
@@ -7853,6 +7908,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 5,
@@ -7886,6 +7945,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 24,
       "baseline": 24,
@@ -7918,6 +7981,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 3,
       "baseline": 3,
@@ -7949,6 +8016,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 11,
@@ -7987,6 +8058,10 @@
     "model": 1.5416666666666667,
     "baseline": 1.9583333333333333
    },
+   "ratio": {
+    "model": 2.125,
+    "baseline": 2.125
+   },
    "forecast": {
     "model": 21,
     "baseline": 21,
@@ -8018,6 +8093,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 20,
@@ -8051,6 +8130,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 20,
       "baseline": 20,
@@ -8082,6 +8165,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 17,
@@ -8115,6 +8202,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 20,
       "baseline": 20,
@@ -8146,6 +8237,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 17,
@@ -8179,6 +8274,10 @@
       "model": 1.5416666666666667,
       "baseline": 1.9583333333333333
      },
+     "ratio": {
+      "model": 2.125,
+      "baseline": 2.125
+     },
      "forecast": {
       "model": 21,
       "baseline": 21,
@@ -8210,6 +8309,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 14,
@@ -8243,6 +8346,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 18,
       "baseline": 18,
@@ -8274,6 +8381,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 11,
@@ -8307,6 +8418,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 7,
       "baseline": 7,
@@ -8339,6 +8454,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 9,
       "baseline": 9,
@@ -8370,6 +8489,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 1,
@@ -8408,6 +8531,10 @@
     "model": 1.0441176470588236,
     "baseline": 0.9444444444444444
    },
+   "ratio": {
+    "model": 1.9852941176470589,
+    "baseline": 1.5416666666666667
+   },
    "forecast": {
     "model": 16,
     "baseline": 16,
@@ -8439,6 +8566,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 15,
@@ -8472,6 +8603,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 15,
       "baseline": 15,
@@ -8503,6 +8638,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 15,
@@ -8536,6 +8675,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 13,
       "baseline": 13,
@@ -8567,6 +8710,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 12,
@@ -8600,6 +8747,10 @@
       "model": 1.0441176470588236,
       "baseline": 0.9428571428571428
      },
+     "ratio": {
+      "model": 1.9852941176470589,
+      "baseline": 1.6142857142857143
+     },
      "forecast": {
       "model": 16,
       "baseline": 16,
@@ -8631,6 +8782,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 14,
@@ -8664,6 +8819,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 14,
       "baseline": 14,
@@ -8695,6 +8854,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 8,
@@ -8728,6 +8891,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 5,
       "baseline": 5,
@@ -8760,6 +8927,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 7,
       "baseline": 7,
@@ -8791,6 +8962,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 7,
@@ -8829,6 +9004,10 @@
     "model": 0.8333333333333334,
     "baseline": 0.8333333333333334
    },
+   "ratio": {
+    "model": 5.0,
+    "baseline": 5.0
+   },
    "forecast": {
     "model": 9,
     "baseline": 9,
@@ -8860,6 +9039,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 9,
@@ -8893,6 +9076,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 9,
       "baseline": 9,
@@ -8924,6 +9111,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 9,
@@ -8957,6 +9148,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 8,
       "baseline": 8,
@@ -8988,6 +9183,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 9,
@@ -9021,6 +9220,10 @@
       "model": 0.8333333333333334,
       "baseline": 0.8333333333333334
      },
+     "ratio": {
+      "model": 5.0,
+      "baseline": 5.0
+     },
      "forecast": {
       "model": 9,
       "baseline": 9,
@@ -9052,6 +9255,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 8,
@@ -9085,6 +9292,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 8,
       "baseline": 8,
@@ -9116,6 +9327,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 7,
@@ -9149,6 +9364,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 3,
       "baseline": 3,
@@ -9180,6 +9399,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 1,
@@ -9213,6 +9436,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 2,
       "baseline": 2,
@@ -9244,6 +9471,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 4,
@@ -9282,6 +9513,10 @@
     "model": 0.7227564102564102,
     "baseline": 0.8717948717948718
    },
+   "ratio": {
+    "model": 3.1190476190476186,
+    "baseline": 5.106227106227106
+   },
    "forecast": {
     "model": 6,
     "baseline": 6,
@@ -9313,6 +9548,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 5,
@@ -9346,6 +9585,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 5,
       "baseline": 5,
@@ -9377,6 +9620,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 2,
@@ -9410,6 +9657,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 5,
       "baseline": 5,
@@ -9441,6 +9692,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 6,
@@ -9474,6 +9729,10 @@
       "model": 0.7227564102564102,
       "baseline": 0.8717948717948718
      },
+     "ratio": {
+      "model": 3.1190476190476186,
+      "baseline": 5.106227106227106
+     },
      "forecast": {
       "model": 6,
       "baseline": 6,
@@ -9505,6 +9764,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 2,
@@ -9538,6 +9801,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 6,
       "baseline": 6,
@@ -9569,6 +9836,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 5,
@@ -9602,6 +9873,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 4,
       "baseline": 4,
@@ -9633,6 +9908,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 3,
@@ -9671,6 +9950,10 @@
     "model": 0.868421052631579,
     "baseline": 0.8717948717948718
    },
+   "ratio": {
+    "model": 6.600000000000001,
+    "baseline": 6.800000000000002
+   },
    "forecast": {
     "model": 42,
     "baseline": 42,
@@ -9702,6 +9985,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 42,
@@ -9735,6 +10022,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 37,
       "baseline": 37,
@@ -9766,6 +10057,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 36,
@@ -9799,6 +10094,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 34,
       "baseline": 34,
@@ -9830,6 +10129,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 2,
@@ -9863,6 +10166,10 @@
       "model": 0.868421052631579,
       "baseline": 0.8717948717948718
      },
+     "ratio": {
+      "model": 6.600000000000001,
+      "baseline": 6.800000000000002
+     },
      "forecast": {
       "model": 42,
       "baseline": 42,
@@ -9894,6 +10201,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 6,
@@ -9927,6 +10238,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 34,
       "baseline": 34,
@@ -9958,6 +10273,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 11,
@@ -9991,6 +10310,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 36,
       "baseline": 36,
@@ -10023,6 +10346,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 6,
       "baseline": 6,
@@ -10054,6 +10381,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 36,
@@ -10092,6 +10423,10 @@
     "model": 0.28156626506024096,
     "baseline": 0.5178571428571428
    },
+   "ratio": {
+    "model": 0.33000000000000007,
+    "baseline": 0.5892857142857143
+   },
    "forecast": {
     "model": 42,
     "baseline": 42,
@@ -10123,6 +10458,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 41,
@@ -10156,6 +10495,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 38,
       "baseline": 38,
@@ -10187,6 +10530,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 21,
@@ -10220,6 +10567,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 35,
       "baseline": 35,
@@ -10251,6 +10602,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 23,
@@ -10284,6 +10639,10 @@
       "model": 0.28156626506024096,
       "baseline": 0.5178571428571428
      },
+     "ratio": {
+      "model": 0.33000000000000007,
+      "baseline": 0.5892857142857143
+     },
      "forecast": {
       "model": 42,
       "baseline": 42,
@@ -10315,6 +10674,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 33,
@@ -10348,6 +10711,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 30,
       "baseline": 30,
@@ -10379,6 +10746,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 22,
@@ -10412,6 +10783,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 30,
       "baseline": 30,
@@ -10443,6 +10818,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 4,
@@ -10476,6 +10855,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 17,
       "baseline": 17,
@@ -10507,6 +10890,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 28,
@@ -10545,6 +10932,10 @@
     "model": 0.603448275862069,
     "baseline": 0.7758620689655172
    },
+   "ratio": {
+    "model": 0.7993295019157088,
+    "baseline": 1.0689655172413792
+   },
    "forecast": {
     "model": 42,
     "baseline": 42,
@@ -10576,6 +10967,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 40,
@@ -10609,6 +11004,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 38,
       "baseline": 38,
@@ -10640,6 +11039,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 22,
@@ -10673,6 +11076,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 29,
       "baseline": 29,
@@ -10704,6 +11111,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 9,
@@ -10737,6 +11148,10 @@
       "model": 0.603448275862069,
       "baseline": 0.7758620689655172
      },
+     "ratio": {
+      "model": 0.7993295019157088,
+      "baseline": 1.0689655172413792
+     },
      "forecast": {
       "model": 42,
       "baseline": 42,
@@ -10768,6 +11183,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 29,
@@ -10801,6 +11220,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 30,
       "baseline": 30,
@@ -10832,6 +11255,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 16,
@@ -10865,6 +11292,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 31,
       "baseline": 31,
@@ -10896,6 +11327,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 1,
@@ -10929,6 +11364,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 15,
       "baseline": 15,
@@ -10960,6 +11399,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 28,
@@ -10998,6 +11441,10 @@
     "model": 0.8125,
     "baseline": 0.7272727272727273
    },
+   "ratio": {
+    "model": 1.25,
+    "baseline": 2.0000000000000004
+   },
    "forecast": {
     "model": 43,
     "baseline": 43,
@@ -11029,6 +11476,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 39,
@@ -11062,6 +11513,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 39,
       "baseline": 39,
@@ -11093,6 +11548,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 28,
@@ -11126,6 +11585,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 30,
       "baseline": 30,
@@ -11157,6 +11620,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 17,
@@ -11190,6 +11657,10 @@
       "model": 0.8125,
       "baseline": 0.7272727272727273
      },
+     "ratio": {
+      "model": 1.25,
+      "baseline": 2.0000000000000004
+     },
      "forecast": {
       "model": 43,
       "baseline": 43,
@@ -11221,6 +11692,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 5,
@@ -11254,6 +11729,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 28,
       "baseline": 28,
@@ -11285,6 +11764,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 11,
@@ -11318,6 +11801,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 21,
       "baseline": 21,
@@ -11349,6 +11836,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 2,
@@ -11382,6 +11873,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 5,
       "baseline": 5,
@@ -11413,6 +11908,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 32,
@@ -11451,6 +11950,10 @@
     "model": 2.0,
     "baseline": 2.258064516129032
    },
+   "ratio": {
+    "model": 2.0500000000000003,
+    "baseline": 2.887096774193548
+   },
    "forecast": {
     "model": 42,
     "baseline": 42,
@@ -11482,6 +11985,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 41,
@@ -11515,6 +12022,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 41,
       "baseline": 41,
@@ -11546,6 +12057,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 17,
@@ -11579,6 +12094,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 35,
       "baseline": 35,
@@ -11610,6 +12129,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 8,
@@ -11643,6 +12166,10 @@
       "model": 2.0,
       "baseline": 2.258064516129032
      },
+     "ratio": {
+      "model": 2.0500000000000003,
+      "baseline": 2.887096774193548
+     },
      "forecast": {
       "model": 42,
       "baseline": 42,
@@ -11674,6 +12201,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 8,
@@ -11707,6 +12238,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 35,
       "baseline": 35,
@@ -11738,6 +12273,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 14,
@@ -11771,6 +12310,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 34,
       "baseline": 34,
@@ -11803,6 +12346,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 4,
       "baseline": 4,
@@ -11834,6 +12381,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 37,
@@ -11872,6 +12423,10 @@
     "model": 0.4013929618768328,
     "baseline": 0.921875
    },
+   "ratio": {
+    "model": 0.4821428571428571,
+    "baseline": 1.6666666666666665
+   },
    "forecast": {
     "model": 42,
     "baseline": 42,
@@ -11903,6 +12458,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 21,
@@ -11936,6 +12495,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 21,
       "baseline": 21,
@@ -11967,6 +12530,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 20,
@@ -12000,6 +12567,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 16,
       "baseline": 16,
@@ -12031,6 +12602,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 11,
@@ -12064,6 +12639,10 @@
       "model": 0.4013929618768328,
       "baseline": 0.921875
      },
+     "ratio": {
+      "model": 0.4821428571428571,
+      "baseline": 1.6666666666666665
+     },
      "forecast": {
       "model": 42,
       "baseline": 42,
@@ -12095,6 +12674,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 10,
@@ -12128,6 +12711,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 21,
       "baseline": 21,
@@ -12159,6 +12746,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 20,
@@ -12192,6 +12783,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 16,
       "baseline": 16,
@@ -12224,6 +12819,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 4,
       "baseline": 4,
@@ -12255,6 +12854,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 21,
@@ -12293,6 +12896,10 @@
     "model": 0.43977272727272726,
     "baseline": 1.0694444444444444
    },
+   "ratio": {
+    "model": 0.5176263219741482,
+    "baseline": 1.9583333333333337
+   },
    "forecast": {
     "model": 42,
     "baseline": 42,
@@ -12324,6 +12931,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 15,
@@ -12357,6 +12968,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 16,
       "baseline": 16,
@@ -12388,6 +13003,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 14,
@@ -12421,6 +13040,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 16,
       "baseline": 16,
@@ -12452,6 +13075,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 8,
@@ -12485,6 +13112,10 @@
       "model": 0.43977272727272726,
       "baseline": 1.0694444444444444
      },
+     "ratio": {
+      "model": 0.5176263219741482,
+      "baseline": 1.9583333333333337
+     },
      "forecast": {
       "model": 42,
       "baseline": 42,
@@ -12516,6 +13147,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 3,
@@ -12549,6 +13184,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 16,
       "baseline": 16,
@@ -12580,6 +13219,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 14,
@@ -12613,6 +13256,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 12,
       "baseline": 12,
@@ -12644,6 +13291,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 13,
@@ -12682,6 +13333,10 @@
     "model": 0.5,
     "baseline": 0.8536585365853658
    },
+   "ratio": {
+    "model": 0.5241935483870968,
+    "baseline": 1.6341463414634148
+   },
    "forecast": {
     "model": 42,
     "baseline": 42,
@@ -12713,6 +13368,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 20,
@@ -12746,6 +13405,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 20,
       "baseline": 20,
@@ -12777,6 +13440,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 19,
@@ -12810,6 +13477,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 20,
       "baseline": 20,
@@ -12841,6 +13512,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 15,
@@ -12874,6 +13549,10 @@
       "model": 0.5,
       "baseline": 0.85
      },
+     "ratio": {
+      "model": 0.5241935483870968,
+      "baseline": 1.7
+     },
      "forecast": {
       "model": 42,
       "baseline": 42,
@@ -12905,6 +13584,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 1,
@@ -12938,6 +13621,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 19,
       "baseline": 19,
@@ -12969,6 +13656,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 19,
@@ -13002,6 +13693,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 18,
       "baseline": 18,
@@ -13034,6 +13729,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 1,
       "baseline": 1,
@@ -13065,6 +13764,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 20,
@@ -13103,6 +13806,10 @@
     "model": 0.5917312661498708,
     "baseline": 0.8536585365853658
    },
+   "ratio": {
+    "model": 1.104968944099379,
+    "baseline": 2.041208791208791
+   },
    "forecast": {
     "model": 42,
     "baseline": 42,
@@ -13134,6 +13841,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 8,
@@ -13167,6 +13878,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 8,
       "baseline": 8,
@@ -13198,6 +13913,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 7,
@@ -13231,6 +13950,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 8,
       "baseline": 8,
@@ -13262,6 +13985,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 8,
@@ -13295,6 +14022,10 @@
       "model": 0.5917312661498708,
       "baseline": 0.8571428571428572
      },
+     "ratio": {
+      "model": 1.104968944099379,
+      "baseline": 2.1153846153846154
+     },
      "forecast": {
       "model": 42,
       "baseline": 42,
@@ -13326,6 +14057,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 3,
@@ -13359,6 +14094,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 7,
       "baseline": 7,
@@ -13390,6 +14129,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 7,
@@ -13423,6 +14166,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 4,
       "baseline": 4,
@@ -13455,6 +14202,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 1,
       "baseline": 1,
@@ -13486,6 +14237,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 8,
@@ -13524,6 +14279,10 @@
     "model": 0.42743445692883897,
     "baseline": 0.8809523809523809
    },
+   "ratio": {
+    "model": 0.454227297844907,
+    "baseline": 2.682900432900433
+   },
    "forecast": {
     "model": 42,
     "baseline": 42,
@@ -13555,6 +14314,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 26,
@@ -13588,6 +14351,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 26,
       "baseline": 26,
@@ -13619,6 +14386,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 26,
@@ -13652,6 +14423,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 26,
       "baseline": 26,
@@ -13683,6 +14458,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 11,
@@ -13716,6 +14495,10 @@
       "model": 0.42743445692883897,
       "baseline": 0.8837209302325582
      },
+     "ratio": {
+      "model": 0.454227297844907,
+      "baseline": 2.6871035940803383
+     },
      "forecast": {
       "model": 42,
       "baseline": 42,
@@ -13747,6 +14530,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 1,
@@ -13780,6 +14567,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 26,
       "baseline": 26,
@@ -13811,6 +14602,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 26,
@@ -13844,6 +14639,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 26,
       "baseline": 26,
@@ -13876,6 +14675,10 @@
       "model": Infinity,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 1,
       "baseline": 1,
@@ -13907,6 +14710,10 @@
      "typical": {
       "model": Infinity,
       "baseline": Infinity
+     },
+     "ratio": {
+      "model": 0.0,
+      "baseline": 0.0
      },
      "forecast": {
       "model": 26,
@@ -13944,6 +14751,10 @@
     "model": Infinity,
     "baseline": Infinity
    },
+   "ratio": {
+    "model": 0.0,
+    "baseline": 0.0
+   },
    "forecast": {
     "model": 357,
     "baseline": 357,
@@ -13975,6 +14786,10 @@
    "typical": {
     "model": Infinity,
     "baseline": Infinity
+   },
+   "ratio": {
+    "model": 0.0,
+    "baseline": 0.0
    },
    "forecast": {
     "model": 348,
@@ -14008,6 +14823,10 @@
     "model": Infinity,
     "baseline": Infinity
    },
+   "ratio": {
+    "model": 0.0,
+    "baseline": 0.0
+   },
    "forecast": {
     "model": 266,
     "baseline": 266,
@@ -14039,6 +14858,10 @@
    "typical": {
     "model": Infinity,
     "baseline": Infinity
+   },
+   "ratio": {
+    "model": 0.0,
+    "baseline": 0.0
    },
    "forecast": {
     "model": 310,
@@ -14072,6 +14895,10 @@
     "model": Infinity,
     "baseline": Infinity
    },
+   "ratio": {
+    "model": 0.0,
+    "baseline": 0.0
+   },
    "forecast": {
     "model": 171,
     "baseline": 171,
@@ -14103,6 +14930,10 @@
    "typical": {
     "model": 0.626453488372093,
     "baseline": 0.8823366555924695
+   },
+   "ratio": {
+    "model": 1.0666666666666664,
+    "baseline": 2.1666666666666665
    },
    "forecast": {
     "model": 500,
@@ -14136,6 +14967,10 @@
     "model": Infinity,
     "baseline": Infinity
    },
+   "ratio": {
+    "model": 0.0,
+    "baseline": 0.0
+   },
    "forecast": {
     "model": 150,
     "baseline": 150,
@@ -14167,6 +15002,10 @@
    "typical": {
     "model": Infinity,
     "baseline": Infinity
+   },
+   "ratio": {
+    "model": 0.0,
+    "baseline": 0.0
    },
    "forecast": {
     "model": 318,
@@ -14200,6 +15039,10 @@
     "model": Infinity,
     "baseline": Infinity
    },
+   "ratio": {
+    "model": 0.0,
+    "baseline": 0.0
+   },
    "forecast": {
     "model": 196,
     "baseline": 196,
@@ -14231,6 +15074,10 @@
    "typical": {
     "model": Infinity,
     "baseline": Infinity
+   },
+   "ratio": {
+    "model": 0.0,
+    "baseline": 0.0
    },
    "forecast": {
     "model": 271,
@@ -14264,6 +15111,10 @@
     "model": Infinity,
     "baseline": Infinity
    },
+   "ratio": {
+    "model": 0.0,
+    "baseline": 0.0
+   },
    "forecast": {
     "model": 8,
     "baseline": 8,
@@ -14296,6 +15147,10 @@
     "model": Infinity,
     "baseline": Infinity
    },
+   "ratio": {
+    "model": 0.0,
+    "baseline": 0.0
+   },
    "forecast": {
     "model": 75,
     "baseline": 75,
@@ -14327,6 +15182,10 @@
    "typical": {
     "model": Infinity,
     "baseline": Infinity
+   },
+   "ratio": {
+    "model": 0.0,
+    "baseline": 0.0
    },
    "forecast": {
     "model": 275,

@@ -1,15 +1,15 @@
 == dslib-it
 dslib-it duration, at most 300 projects; each variant scored on the as built actual
-  as built: 28%, over at r 0.8 0.23 (13 scored on the target, as built on them 28%; against its own actual 28%)
-  links, 18 of 37 reasoned arcs between steps dropped (3 draws): 21%-28%, over at r 0.8 0.23 (13 scored on the target, as built on them 28%; against its own actual 32%-40%)
-  grain, each job one step (1 arcs against the jobs' order dropped): 62%, over at r 0.8 0.00 (6 scored on the target, as built on them 24%; against its own actual 59%)
-  order, each job's steps chained at random (3 draws, 3 tried): 30%-36%, over at r 0.8 0.23 (13 scored on the target, as built on them 28%; against its own actual 28%-33%)
+  as built: 31%, over at r 0.8 0.13 (15 scored on the target, as built on them 31%; against its own actual 31%)
+  links, 18 of 36 reasoned arcs between steps dropped (3 draws): 28%-38%, over at r 0.8 0.13 (15 scored on the target, as built on them 31%; against its own actual 31%-39%)
+  grain, each job one step (1 arcs against the jobs' order dropped): 60%, over at r 0.8 0.12 (8 scored on the target, as built on them 31%; against its own actual 51%)
+  order, each job's steps chained at random (2 draws, 68 tried): 32%-39%, over at r 0.8 0.07-0.13 (15 scored on the target, as built on them 31%; against its own actual 31%)
 
 == dslib-construction
 dslib-construction duration, at most 300 projects; each variant scored on the as built actual
-  as built: 9%, over at r 0.8 0.12 (16 scored on the target, as built on them 9%; against its own actual 9%)
-  links, 8 of 16 reasoned arcs between steps dropped (3 draws): 6%-9%, over at r 0.8 0.12 (16 scored on the target, as built on them 9%; against its own actual 8%-9%)
-  grain, each job one step (17 arcs against the jobs' order dropped): 17%, over at r 0.8 0.07 (14 scored on the target, as built on them 8%; against its own actual 7%)
+  as built: 8%, over at r 0.8 0.12 (24 scored on the target, as built on them 8%; against its own actual 8%)
+  links, 12 of 25 reasoned arcs between steps dropped (3 draws): 8%-10%, over at r 0.8 0.12 (24 scored on the target, as built on them 8%; against its own actual 8%-9%)
+  grain, each job one step (9 arcs against the jobs' order dropped): 23%, over at r 0.8 0.16 (19 scored on the target, as built on them 7%; against its own actual 11%)
   order: no random chain kept the process acyclic
 
 == levy

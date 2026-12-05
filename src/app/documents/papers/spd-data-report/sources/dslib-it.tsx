@@ -41,63 +41,79 @@ export const dslibIt: Source = {
     name: 'DSLIB IT', slug: 'DSLIB-IT', doc: 'spd-data-dslib-it', modes: ['plans', 'ran'],
     checklist: {
       ...built('14', 18),
-      ...assigned('The schedules assign each activity’s team.'),
-      floors: none('Employees are lettered per project.'),
-      forecasting: { status: 'tested', error: 61, over: 0.23, note: 'Wide; 3 of 13 over, within chance.' },
-      descriptors: { status: 'tested', error: 28, over: 0.23, note: 'Each activity’s planned cost carries the gain.' },
+      ...assigned('Agents are assigned to each step before the work.'),
+      floors: none('Agents are identified within each project only.'),
+      forecasting: { status: 'tested', error: 61, over: 0.23, ref: 85, na: ['from'], note: 'Wide; 3 of 13 over, within chance.' },
+      descriptors: { status: 'tested', error: 29, over: 0.23, from: 61, na: ['ref'], note: 'Each step’s planned cost carries the gain; no two projects select the same nodes, so no reference class matches on them.' },
       unimodal: none('Too few records per step.'),
       'descriptors-categorical': none('None recorded.'),
       materials: none('None recorded.'),
       dependent: none('Cost is hours times a rate, so depends on duration alone.'),
-      'context-agent': none('Employees are lettered per project.'),
+      'context-agent': none('Agents are identified within each project only.'),
       'context-hour': none('Dated by day.'),
-      'exposure-level': none('Employees are lettered per project.'),
-      pooled: none('Employees are lettered per project.'),
+      'exposure-level': none('Agents are identified within each project only.'),
+      pooled: none('Agents are identified within each project only.'),
       transfer: none('One kind of project.'),
       contracts: { status: 'tested', note: 'Job totals a little narrow, 0.28 over at r = 0.8.' },
-      extension: none('Schedules are fixed at the baseline.'),
-      'extension-effects': none('Schedules are fixed at the baseline.'),
+      extension: none('Each project’s steps are fixed by its plan before the work.'),
+      'extension-effects': none('Each project’s steps are fixed by its plan before the work.'),
       reissue: { status: 'partial', note: 'Re-issued contracts nearer calibration, on few jobs.' },
-      reforecast: { status: 'partial', note: 'No whole-project forecast to compare.' },
-      'earned-value': { status: 'tested', note: 'Behind at the first period, 21% against 13%; level after.' },
-      downstream: none('Employees are lettered per project.'),
+      reforecast: none('No checkpoints step by step, every project’s steps overlapping.'),
+      downstream: none('Agents are identified within each project only.'),
       'progress-outputs': none('No products recorded.'),
       'progress-telemetry': none('None recorded.'),
       deviations: none('Too few projects.'),
-      'job-whole': none('Employees are lettered per project.'),
+      'job-whole': none('Agents are identified within each project only.'),
       'context-spread': none('No context recorded.'),
-      'context-apart': none('Employees are lettered per project.'),
-      merge: { status: 'partial', note: 'Paths sampled, as close as the medians (43%) and better calibrated (0.23 against 0.31 over).' },
-      'sum-percentiles': { status: 'tested', note: 'Summed percentiles too cautious; accumulated, near calibrated.' },
+      'context-apart': none('Agents are identified within each project only.'),
+      merge: { status: 'partial', error: 46, over: 0.24, from: 47, na: ['ref'], note: 'Converging steps, paths sampled; without it, the critical path of medians (0.42 over).' },
+      'sum-percentiles': { status: 'tested', over: 0.31, na: ['error', 'from', 'ref'], note: 'Accumulated; the steps’ r = 0.8 values summed come 1.17 times larger (0.23 over).' },
       'next-node': none('Too few projects.'),
+      selfselect: none('Agents are assigned to each step before the work.'),
+      thinning: { status: 'tested', error: 25, from: 29, na: ['ref'], note: 'From 10 past projects, forecasting 24 of 28; without it, from all 13; the reference class forecast none.' },
+      selection: { status: 'partial', error: 29, na: ['from', 'ref'], note: 'No reference class to match; against the plan scaled by past overruns, 32%, not clear project by project.' },
+      'metric-kind': none('Both metrics are amounts.'),
+      'context-tool': none('Not recorded.'),
+      'context-material': none('Not recorded.'),
+      'context-other': none('Started by tracking week only.'),
+      'cold-start': { status: 'not shown', error: 40, over: 0.24, from: 70, na: ['ref'], note: 'Across the steps, the plan mixed with one project’s records; without it, the records alone; the plan alone 40% (0.31) beats the records from 1 to 10 projects, the mix no closer, though better calibrated.' },
+      'along-paths': { status: 'tested', error: 29, over: 0.23, from: 53, na: ['ref'], note: 'Duration along the process; without it, the steps’ sum (0.15 over).' },
+      correlated: { status: 'partial', error: 47, over: 0.25, from: 46, na: ['ref'], note: 'Job totals, steps as running together; without it, as unrelated (0.28 over).' },
+      interaction: { status: 'not shown', na: ['error', 'over', 'from', 'ref'], note: 'No link between a project’s error and its distinct nodes (+0.05).' },
     },
     findings: {
+      Plan: (
+        <p>
+          Each job&rsquo;s contract, its steps added as unrelated, gives totals a little narrow (0.28 over at{' '}
+          <em>r</em> = 0.8, on 36 jobs).
+        </p>
+      ),
       'Forecasting & risk': (
       <>
         <p>
-          The step baseline, each step from its past records with neither descriptors nor context, is wide (61% on 13
-          projects, 3 of them over at <em>r</em> = 0.8, against 2.6 expected). The count of systems gains little on
-          the whole project (58%, 0.23): a system&rsquo;s share of the work varies widely, and where an activity
-          names no system the fit reads that as no work, though it means the design was not split. Each
-          activity&rsquo;s planned cost, from the baseline schedule, takes the whole project to 27% (0.31), or 28%
+          The process baseline, each step from its past records with neither descriptors nor context, is wide (61% on 13
+          projects, 3 of them over at <em>r</em> = 0.8, against 2.6 expected). The count of Component instances gains little on the whole project
+          (63%, 0.23): a Component&rsquo;s share of the work varies widely, and where a project brings none the fit
+          reads that as no work, though it means the design was not split. Each step&rsquo;s planned cost, from the
+          plan made before the work, takes the whole project to 27% (0.31), or 29%
           with the planned duration too (0.23), level with the plan scaled by the other projects&rsquo; ratio of
-          actual to planned (31%). These are on the duration accumulated along the master&rsquo;s paths, which moves
+          actual to planned (32%). These are on the duration accumulated along the master&rsquo;s paths, which moves
           with the arcs; on the total hours worked, which no arc touches, the model with the planned work is 43%
-          (0.25), on 12 projects. The whole project, forecast from its own past totals, is wider still (84%). In 19
+          (0.31), on 13 projects. The reference class forecast, with nothing to match on, is wider still (85%). In 19
           of 113 steps every actual equals its plan, and those steps are forecast no better than the rest.
         </p>
         <p>
-          The schedules assign employees to each activity beforehand, so the team is known before the work. A
-          step&rsquo;s hours forecast as the hours per employee times the team does better where the team does the
-          work (technical design 58% against 98%, coding 69% against 77%) and worse where it does not (project
-          management 57% against 39%). Employees are lettered within each project, so no one&rsquo;s record carries
-          across projects, and no test of the agent can be made.
+          Agents are assigned to each step before the work, so the team is known in advance. A step&rsquo;s hours
+          forecast as the hours per agent times the team does better where the team does the work (Technical
+          design 58% against 98%, Coding 69% against 77%) and worse where it does not (Project management 57% against
+          39%). Agents are identified within each project only, so no agent&rsquo;s record carries across projects,
+          and no test of the agent can be made.
         </p>
         <p>
-          A job&rsquo;s steps, added as unrelated, give totals a little narrow for a contract (0.28 over at <em>r</em>
-          = 0.8, on 29 jobs), and adding them as running long together does no better. Where several paths meet,
-          sampling each path is as close as the critical path of medians (43% each) and better calibrated (0.23
-          against 0.31 over at <em>r</em> = 0.8).
+          Adding a job&rsquo;s steps as running long together does a little better than as unrelated (0.25 over at{' '}
+          <em>r</em> = 0.8, against 0.28). Where several
+          paths meet, sampling each path is as close as the critical path of medians (46% against 47%) and better
+          calibrated (0.24 against 0.42 over at <em>r</em> = 0.8).
         </p>
       </>
       ),
@@ -109,17 +125,36 @@ export const dslibIt: Source = {
           0.8, against 59% for the contract offered when the job began, on 27 jobs.
         </p>
         <p>
-          During progress, the final cost was forecast at DSLIB&rsquo;s tracking periods and set against the
-          workbooks&rsquo; own earned value forecasts. Both start from the cost spent so far: earned value adds the
+          During progress, the final cost was forecast at each project&rsquo;s tracking periods and set against
+          the earned value forecasts recorded with it. Both start from the cost spent so far: earned value adds the
           plan&rsquo;s remaining cost, scaled by the project&rsquo;s performance so far; the model adds a forecast of
           each step still to do, read from the other projects&rsquo; records. Earned value is the closer at the first period, 13% by the cost
           performance index against 21%; the two are level after, 15% against 18% at the second and 9% against 8% at
-          the third (13, 12 and 7 projects). With
+          the third (13, 12 and 7 projects). Over all the periods together (36 forecasts), the model&rsquo;s typical
+          error is 19%, but it runs over its forecast at <em>r</em> = 0.8 in half of them, too narrow. No reference
+          class forecast can be made, as no project matches another. With
           fourteen projects of one kind, the results are indicative only.
         </p>
       </>
       ),
     },
+    gaps: ['G1', 'G3', 'G4', 'G5', 'G6', 'G7', 'G8'],
+    wanted: (
+      <Figure table caption="Examples of key descriptors (G1) the schedules do not record, each known before a project starts, with the node it would be bound to and the steps it would inform.">
+        <table>
+          <thead>
+            <tr><th>Descriptor</th><th>Kind</th><th>Node</th><th>Steps it would inform</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Number of users</td><td>numerical</td><td>Delivered solution</td><td>Requirements, Test execution, Deploy to production</td></tr>
+            <tr><td>Number of screens</td><td>numerical</td><td>User interface design</td><td>User interface design, Coding, Test preparation</td></tr>
+            <tr><td>Number of systems it connects to</td><td>numerical</td><td>Integration mapping</td><td>Integration (mapping), Coding, Technical assembly test</td></tr>
+            <tr><td>Records to migrate</td><td>numerical</td><td>Component</td><td>Coding, Test execution</td></tr>
+            <tr><td>New system or change to an existing one</td><td>categorical</td><td>Delivered solution</td><td>Business analysis, Technical design, Regression testing</td></tr>
+          </tbody>
+        </table>
+      </Figure>
+    ),
     source: (
       <p>
         DSLIB v3.4 <Cite id="batselier2015" />, a library of real projects&rsquo; schedules, holds 31 IT projects,
@@ -132,8 +167,8 @@ export const dslibIt: Source = {
         <p>
           Fourteen of the 31 projects were used (C2015-10 to 16 and 18 to 24): they follow one organisation&rsquo;s
           template, so the same work carries similar names across them; the other seventeen describe their work too differently for it to be
-          matched with confidence. Minor variations in the activities&rsquo; names  across the projects used were  aligned, as
-          listed in the Appendix.
+          matched with confidence, and how far they fit the master is tested in Appendix B. Minor variations in the activities&rsquo; names  across the projects used were  aligned, as
+          listed in Appendix A.
         </p>
         <Figure caption="How often the matched activities recur across the fourteen projects used.">
           <RepeatsChart rows={DSLIB_IT_REPEATS} of={14} />
@@ -143,60 +178,71 @@ export const dslibIt: Source = {
           hp&rdquo;), each was taken at the step for its kind of work, once for each system. Each activity gives one record at its step: its actual duration, in working hours at 8 hours a day, and its
           actual cost, both from the last tracking period. The duration is the activity&rsquo;s elapsed working time,
           from its start to its end, not the effort spent on it. It is attributed to the first employee assigned to it. An
-          activity named more than once in a project gives several records at its step.
+          activity named more than once in a project gives several records at its step: 504 records in all,
+          28 of them the kick-off&rsquo;s, the two activities with no actuals (C2015-19) giving none, and 126
+          agents, one per employee per project.
         </p>
       </>
     ),
-    authoring: (
-      <>
+    authoring: {
+      process: (
         <p>
           The master process was taken from the projects&rsquo; schedules (M3, as the coverage report labels
-          it). The steps were taken as the schedules&rsquo; activities, matched across projects, not steps
-          broken down as the paper sets out; the data fixed the granularity.
+          it): 19 steps in 6 jobs, with duration and cost as metrics. The steps were taken as the schedules&rsquo;
+          activities, matched across projects, not steps broken down as the paper sets out (the data fixed the
+          granularity), with a Kick-off step added at the start of the Project management job, taking no time. Two of the steps
+          occur in only one project. Jobs were inferred from the activity names, as no roles are recorded. Of the 60
+          arcs, 13 are links the schedules record and 47 were reasoned. Left out were post go-live support, as
+          aftercare, and three links that run against the order the other arcs give, such as validation to design
+          in C2015-19, which would close a cycle in the master.
         </p>
+      ),
+      specification: (
         <p>
-          The schedules record only some arcs (what DSLIB calls links), so 47 of the 59 were reasoned from the
-          projects&rsquo; template and how IT delivery depends (design before build, test what is built). Within a
-          job, each step passes its product to the next in the job&rsquo;s order, a step a project skips passing it
-          on. Between jobs, the design deliverables are each worked from the analysis, test preparation and test
-          coordination from the design, test execution runs the cases on the build, and bug fixing&rsquo;s fixes pass
-          into the release. Jobs were inferred from the activity names, as no roles are recorded. Three recorded arcs,
-          running from a later step back to an earlier one, were left out, as the process cannot loop. Post go-live
-          support was left out as aftercare.
+          The specification was inferred from the activities recorded: the Delivered solution and its parts, each
+          system an instance of Component. Each step is brought by one node, bound to the planned cost and duration of its activities from the
+          baseline schedule, a system&rsquo;s node to that system&rsquo;s; the solution is bound to the
+          project&rsquo;s total planned cost and duration. Each project&rsquo;s selection was read back from the
+          steps that ran (S2): 14 distinct selections, deriving 14 distinct processes.
         </p>
+      ),
+      choices: (
+        <>
+          <p>
+            The arcs were reasoned from the projects&rsquo; template and how IT delivery depends (design before
+            build, test what is built). Kick-off takes the Request and passes the Scope and plan to the work; the
+            schedules&rsquo; two links from project management, to Conceptual design and Technical design, tie their
+            dates to it and are kept as its own. Business analysis passes on in turn, and the design documents
+            (Technical design, Integration (mapping), User interface design and ISP design) are each worked from it,
+            not from one another. Test coordination&rsquo;s Test plan comes before Test preparation&rsquo;s Test
+            cases, and Test execution runs the cases on the build. Defects found in Technical assembly test and Test
+            execution pass to Bug fixing, and its Fixes to Regression testing, then to UAT support and Deploy to
+            production.
+          </p>
+          <p>
+            Project management was taken as level of effort, running alongside the work from Kick-off to the
+            handover. It passes on no product the work is done from, so its Project direction leaves the process at
+            the end. Validation and support is fed by Kick-off alone, as what it validates is not recorded.
+          </p>
+        </>
+      ),
+      records: (
         <p>
-          Project management was taken as level of effort, running alongside the work from the request to the
-          handover. It passes on no product the work is done from, so it lies on no path; its two links in the
-          schedules, to conceptual and technical design, tie their dates to the kick-off and were left out.
-        </p>
-        <p>
-          In 10 of 14 projects a step begins before one the process puts ahead of it, in 34 pairs: 24 against our
-          assumptions (19 against the order we reasoned, 5 where a skipped step was bridged) and 10 against links the
-          schedules record, mostly test and fix cycles overlapping and analysis running into design; only 2 are within
-          one system. Only starts can be compared, as no delivery of a product is recorded, mostly one or two weeks
+          In 10 of 14 projects a step begins before one the process puts ahead of it, in 31 of 195 pairs: 24 against the
+          master&rsquo;s reasoning (19 against the order reasoned, 5 where a skipped step was bridged) and 7 against links the
+          schedules record, mostly Test execution and Bug fixing overlapping and Business analysis running into the
+          design steps; only 2 are within one Component. Only starts can be compared, as no delivery of a product is recorded, mostly one or two weeks
           apart. A recorded start may not be when the work began, and an early start may be work on early parts of its
           input, so the arcs are kept, as they reflect how the work depends, and the conflicts are reported as
           findings.
         </p>
-        <p>
-          The specification was built from the activities recorded: the delivered solution and its parts, each system an instance of its
-          part. Each step is brought by one node, bound to the planned cost and duration of its activities from the
-          baseline schedule, a system&rsquo;s node to that system&rsquo;s; the solution is bound to the
-          project&rsquo;s total planned cost and duration.
-        </p>
-        <p>
-          The data was transformed into the model&rsquo;s form: a master process of 18 steps in 6 jobs, with
-          duration and cost as metrics; a master specification of the delivered solution and its parts; 126 agents,
-          one per employee per project; a selection per project, read back from the steps that ran (S2); and 476 records of actual duration and cost. Two
-          activities with no actuals (C2015-19) have no record, and two of the 18 steps occur in only one project.
-        </p>
-      </>
-    ),
+      ),
+    },
     scoring: (
       <p>
         Each project was forecast from the other thirteen&rsquo;s records, leave-one-out, as fourteen projects are too
         few to split in time; C2015-22 is not forecast, as one of its steps occurs in no other project. The model is
-        set against the step baseline, the model with neither descriptors nor context, and each step against the
+        set against the process baseline, the model with neither descriptors nor context, and each step against the
         plain median of its past records. The reference
         class forecast has nothing to match on, as no two projects select the same nodes, so the plan scaled by the
         other projects&rsquo; ratio of actual to planned stands in for it. A project&rsquo;s duration is accumulated
@@ -221,15 +267,15 @@ export const dslibIt: Source = {
             remove.
           </li>
           <li>
-            <strong>No context of time.</strong> The work is dated by day, so neither the hour nor two things at
-            once can be read.
+            <strong>No context of time.</strong> Nine in ten activities start on a Monday, so the hour and the
+            weekday cannot be read, nor which of two steps began first within a week.
           </li>
         </ul>
       </>
     ),
     appendix: (
       <>
-        <h2>Appendix: Activity synonyms</h2>
+        <h2>Appendix A: Activity synonyms</h2>
         <p>Each step, and the activity names matched to it.</p>
         <ul>
           <li><strong>Business analysis:</strong> analysis - business analysis, analysis - functioneel, analysis - support by code &amp; test, analyse, analyse aia.</li>
@@ -250,6 +296,18 @@ export const dslibIt: Source = {
           Activities split by system are taken at technical design, coding or test execution, once for each
           system: AIA, data, DMS, DWH, ESB, extra fields, HP, iPad, ISP, MF, OMS, personal page, progress,
           distribution channel, stored procedures and TGL.
+        </p>
+        <h2>Appendix B: The projects left out</h2>
+        <p>
+          The seventeen IT projects not used were mapped onto the master afterwards, to see how far the same steps
+          recur. Each activity was taken as an existing step, a new step where the work has none, or not placed
+          where its name does not say what work it is, every judgement recorded, the master unchanged. The SAP
+          implementation was declared beforehand as not expected to fit.
+        </p>
+        <p className="paper-todo">
+          Table: per project, the share of activities and of planned cost at an existing step, at a new step and
+          not placed, the SAP implementation on its own line; one line on what share of the work lands on an
+          existing step.
         </p>
       </>
     ),

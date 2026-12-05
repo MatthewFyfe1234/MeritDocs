@@ -15,9 +15,10 @@ import time
 CAP = 500
 
 
-def plan(folds, eligible, per_fold=None, cap=CAP):
+def plan(folds, eligible, per_fold=None, cap=CAP, offset=0):
     """[(fold, [project])]: each fold's tested projects that are eligible, at most per_fold of them, and at
-       most cap over all, evenly spaced."""
+       most cap over all, evenly spaced; offset (2026-12-01) shifts the cap's spacing by that many, so a run with
+       offset 1 tests the projects between those of offset 0, a replication on others."""
     chosen = []
     for fold in folds:
         c = [i for i in fold.tested if eligible(i)]
@@ -26,7 +27,7 @@ def plan(folds, eligible, per_fold=None, cap=CAP):
         chosen.append((fold, c))
     pairs = [(k, i) for k, (_, c) in enumerate(chosen) for i in c]
     if cap and len(pairs) > cap:                         # evenly spaced over all the folds' projects together
-        kept = {pairs[k * len(pairs) // cap] for k in range(cap)}
+        kept = {pairs[(k * len(pairs) // cap + offset) % len(pairs)] for k in range(cap)}
         chosen = [(fold, [i for i in c if (k, i) in kept]) for k, (fold, c) in enumerate(chosen)]
     return chosen
 

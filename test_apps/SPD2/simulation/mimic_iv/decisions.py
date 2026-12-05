@@ -30,6 +30,14 @@ ICU = [("norepinephrine start", "Norepinephrine", "mcg/kg/min", "lactate", 1),
        ("insulin infusion start", "Insulin - Regular", "units/hour", "glucose", 50),
        ("heparin infusion start", "Heparin Sodium", "units/hour", "ptt", 15),
        ("furosemide infusion start", "Furosemide (Lasix)", "mg/hour", "creatinine", 0.5)]
+# A rate no infusion runs at, left out as a record's error (2026-11-30): heparin at 29 of some 7,000 adjustments
+# recorded at 5,000 to 192,000 units an hour, where an infusion runs at about 1,000; those few flattened every fit on
+# the rate before (heparin-check.txt). The others from dose-scan.txt, each set well above the highest dose given in
+# practice, so only the impossible goes: propofol to about 200 mcg/kg/min in anaesthesia (records to 135,794);
+# norepinephrine to about 3 in refractory shock (to 359); an insulin infusion rarely beyond 50 units an hour even in
+# severe resistance (to 3,013); furosemide's infusion to about 160 mg an hour (to 3,000)
+CEILING = {"Heparin Sodium": 5000, "Propofol": 300, "Norepinephrine": 5, "Insulin - Regular": 150,
+           "Furosemide (Lasix)": 250}
 # Ward orders: (name, prescriptions drug, unit, lab, lab band width)
 WARD = [("vancomycin order", "Vancomycin", "mg", "creatinine", 0.5), ("warfarin order", "Warfarin", "mg", "inr", 0.5),
         ("potassium chloride order", "Potassium Chloride", "mEq", "potassium", 0.3),
@@ -50,7 +58,8 @@ def icu_decisions():
     out = []
     for name, label, unit, lab, width in ICU:
         ids = items.filter(pl.col("label") == label)["itemid"].to_list()
-        e = (ev.filter(pl.col("itemid").is_in(ids) & (pl.col("rateuom") == unit) & (pl.col("rate") > 0))
+        e = (ev.filter(pl.col("itemid").is_in(ids) & (pl.col("rateuom") == unit) & (pl.col("rate") > 0)
+                       & (pl.col("rate") <= CEILING.get(label, float("inf"))))
              .sort("starttime").group_by("orderid").first()          # an order's first rate: where it was started
              .select("hadm_id", pl.col("starttime").str.to_datetime().alias("time"), pl.col("rate").alias("dose"),
                      pl.col("patientweight").alias("weight"), "caregiver_id")

@@ -5,20 +5,36 @@ import { MealsSlide } from './slides/MealsSlide';
 import { ThyroidSlide } from './slides/ThyroidSlide';
 import { TriedSlide } from './slides/TriedSlide';
 import { StrategiesSlide } from './slides/StrategiesSlide';
+import { InvestigationsSlide } from './slides/InvestigationsSlide';
+import { TestsSlide } from './slides/TestsSlide';
+import { LangProvider } from './i18n';
+import type { Lang } from './i18n';
 
 // System tables, SpectrumSlide and SequencingSlide are out of the deck for now.
 // Bring a system back with <SystemSlide system="..." /> if tests confirm something there.
+// Both languages render the same slides; bg.ts holds the Bulgarian text.
+
+const slides = (lang: Lang) => [
+  ['story', <StorySlide />],
+  ['meals', <MealsSlide />],
+  ['symptoms', <SymptomSlide />],
+  ['tests', <TestsSlide />],
+  ['tried', <TriedSlide />],
+  ['overview', <OverviewSlide />],
+  ['investigations', <InvestigationsSlide />],
+  ['strategies', <StrategiesSlide />],
+  // Appendix
+  ['thyroid', <ThyroidSlide />],
+].map(([key, slide]) => <LangProvider key={key as string} lang={lang}>{slide}</LangProvider>);
 
 export const deck = {
   title: 'Annie: Strategy Scaffold',
   exportFilename: 'Annie-Strategy-Scaffold.pdf',
-  slides: [
-    <StorySlide key="story" />,
-    <OverviewSlide key="overview" />,
-    <SymptomSlide key="symptoms" />,
-    <MealsSlide key="meals" />,
-    <ThyroidSlide key="thyroid" />,
-    <TriedSlide key="tried" />,
-    <StrategiesSlide key="strategies" />,
-  ],
+  slides: slides('en'),
+};
+
+export const deckBg = {
+  title: 'Ани: стратегическа рамка',
+  exportFilename: 'Ani-Strategicheska-Ramka.pdf',
+  slides: slides('bg'),
 };

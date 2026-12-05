@@ -1,0 +1,385 @@
+project,activity,outcome,step,reason
+C2011-13,offerte,new,Procurement,quotation
+C2011-13,re:sondering(sverslag)?,new,Soil investigation,soil testing
+C2011-13,re:(orientatiestudie|detailstudie|extra vergunningen),new,Design and permits,studies and permits
+C2011-13,financieel plan,new,Project management,financial plan
+C2011-13,roads and hardstands,existing,Site works,access roads and crane pads around the works
+C2011-13,contracten,new,Procurement,contracting
+C2011-13,order material,new,Procurement,ordering
+C2011-13,mark nmp pipe,new,Setting out,marking out
+C2011-13,re:(settlement on construction site|mobilisation to site),existing,Preparation,setting up the site
+C2011-13,re:(foundation|setting concrete) \d,existing,Foundations,the turbines' foundations
+C2011-13,re:(installation|stressing|injection of) tower,new,Turbine and substation assembly,erecting a turbine tower
+C2011-13,finish,not placed,,the work is not said
+C2011-13,re:wec \d,not placed,,a turbine's name; the work is not said
+C2011-13,building of the cabin,new,Grid connection,the substation cabin
+C2011-13,re:(excavation for cables|laying of cables to wec \d|lay cable|electrical connection to turbines),new,Cable laying,cabling
+C2011-13,re:(sheet test|test of cables|ready to energize),new,Testing and commissioning,testing and energising
+C2011-14,"re:(\d+e bouwlaag.*|\de verdieping (kamers|trap|traps|tegen).*|gelijkvloers (kamer|trap).*|gelijkvloerse bouwlaag.*|kamers.*|kelders?|kelder \+ koel en vriescel|conferentie.*|herstelling conferentieruimtes|lobby|inkomhal|overloop|kantoor|valiesruimte|doorgang.*|connection rooms.*|none activity\d+|data|gas|installeren van proefkamer)",not placed,,a floor room or zone; the work in it is not said
+C2011-14,isoleren,existing,Roof insulation,insulation; where not said; an existing step whichever; taken as the roof's
+C2011-14,rf behandeling dakgebinte en vloer,new,Fire protection,fire-retardant treatment
+C2011-14,reinigen d.m.v. verzadigde stoom,new,Stone restoration,steam cleaning the facade
+C2011-14,herstel natuursteen dorpels,new,Stone restoration,repairing stone
+C2011-14,plaatsing natuursteen + buitenschrijnwerk,new,Facade,natural stone cladding with the windows; the first named
+C2011-14,vervangen elastische voegen,existing,Airtightness,renewing the sealant joints
+C2011-14,renovatie + verwijderen voegen,existing,Shell,repointing
+C2011-14,verwijderen kraan,new,Cranes and hoists,removing the crane
+C2011-14,aanpassing liftschachten,new,Lifts,adapting lift shafts
+C2011-14,afzeilen + afschermen ramen,existing,Odd jobs,protecting the windows
+C2011-12,"re:(v0|v1|v2|vi) ?-?(masonry)",existing,Shell,masonry on a floor
+C2011-12,re:(v0|v1|v2|vi) ?(electricity),existing,"Electrics, phase 1",electrics on a floor; the fix not said
+C2011-12,re:(v0|v1|v2|vi) ?(heating|sanitary),existing,"Sanitary and heating, phase 1",services on a floor; the fix not said
+C2011-12,re:(v0|v1|v2) ?(floors|flooring|polierbeton),existing,Flooring,floors on a floor
+C2011-12,re:(v1|v2) ?(drying )?screed,existing,Screed,screed on a floor
+C2011-12,construction leave,not placed,,the work is not said
+C2011-12,techniques,not placed,,services; the trade not said
+C2011-12,re:concrete (vaults i|volt ii),existing,Shell,concrete vaults
+C2011-12,re:steelframe i+,existing,Shell,steel frame
+C2011-12,preparation contractor,existing,Preparation,preparing the site
+C2012-02,re:montage \(kraan .*\),existing,Shell,erecting the structure
+C2012-02,delven paalkoppen + sleuven + riolering + zuivering,existing,Foundations,pile heads and trenches; the first named
+C2012-02,re:(plaatsen )?leidingen,not placed,,pipes for what is not said
+C2012-02,re:(perslucht|pigged pipe|plaatsen pompen|plaatsen tanks|plaatsen zwenkarm|plaatsten filter|plaatsen rack|weegsysteem|pi.ce magn.tique|automatisering),new,Process installation,the plant's process equipment
+C2012-02,herassen + vergaderkeet,existing,Preparation,site huts
+C2012-02,inrichting verstiaire,existing,Interior joinery,fitting out the changing room
+C2012-02,nivelleren binnen,existing,Preparation,levelling
+C2012-02,plaatsen isolatiepanelen,new,Facade,insulated cladding panels
+C2012-02,ondervloer goot gieten,existing,Shell,casting the floor channel
+C2012-02,vloeren binnen en buiten,existing,Flooring,floors
+C2012-04,"re:(clearing site|clearing subbase and topsoil removal|topsoil removal and (clearing subbase|subbase clearing)|containers placement|containers removal)",existing,Preparation,clearing and setting up the site
+C2012-04,"re:(fences removal|network connections removal|demolitions)",new,Demolition,removing what is there
+C2012-04,rubbles removal,new,Cleaning,removing rubble
+C2012-04,re:pegging (and fence|road),new,Setting out,setting out
+C2012-04,"re:(digging|levelling ground|carrying remaining soil|embankments|road embankments|making of embankments|terracing|coverage and shaping slopes|alternative road system|paving|guardrails pouring|road signals pouring|sound barriers)",new,Road works,the road's earthworks and furniture
+C2012-04,"re:(catch water drains|longitudinal drains \(ditches\)|draining trenches|manhole covers)",new,Sewerage,drainage
+C2012-04,re:(pouring piles frameworks and drilling|piles concrete aging),existing,Foundations,piles
+C2012-04,"re:(culverts|culverts concrete aging|cascades pouring|placement formworks and concrete casting|pouring prefabricated beams?|making of (plinths|pylons|shoulders|slabs?) .*|retaining walls .*|(plinths|pylons|shoulders|slab's|slabs) concrete aging|plinths excavation)",new,Civil structures,the road's concrete structures
+C2012-04,connection to network service,existing,"Opening electricity, gas and water",utility connection
+C2012-05,re:dredging i+,new,Marine works,dredging
+C2012-05,"preparation, mobilization, temporary roadworks",existing,Preparation,setting up the site
+C2012-05,re:(construction of temporary .*|consruction of support facilities),new,Temporary works,temporary platforms and piers
+C2012-05,pile driving for main,existing,Foundations,piling
+C2012-05,re:preparation for approach building (north|south),existing,Preparation,preparing the works
+C2012-05,re:(approach building (north|south)|building main span|construction of abutment (north|south)),new,Civil structures,the bridge's structure
+C2012-05,re:(demolition of excisting tbz bridge|staged demoli?tion of parts (north|south)),new,Demolition,demolishing the old bridge
+C2012-07,"re:(conceptuele engineering|studie netwerkbeheerder|opvolging netstudie|predesign opstellen|rapport ta (predesign|design)|design|inhoud bekijken|aftoetsen bij gemeente|afspraak (vastleggen )?studiebureau|beslissing zelf opstellen of studiebureau|kadasterplan opvragen|plan tekenen|documentatie verzamelen|definitieve gegevens ingeven|indienen|ontvankelijkheidsverklaring|goedkeuring (bouwvergunning|milieuvergunning|spv)|milieuvergunning (opstellen|indienen)|(voorbereiden )?infovergadering milieuvergunning|beslissingsvergadering plannen|vergadering|plan hertekenen|e-schema doorsturen|zonering opvragen|afspraak keuringsbureau|zoneringsplan / explosieanalyse opstellen|risico zone - plan hertekenen|stabiliteitsstudie|verantwoordelijkheidsbepaling|voorstudie fundering|keuze fundering|controle gegevens studiebureau|vooronderzoek montagesysteem|bepalen zone afh montagesysteem, stabiliteit|intekening bekabeling op plan|bepalen fundering|omvormer (merk selecteren|type kiezen)|cabines type, grootte, etc|transfo's: type, grootte, etc|berekening kabelsectie|type kabel|type connector afh panelen|kabelsecties|kabeltraject|controle stabiliteit transport|intekening plan|controle locatie eigenaar|controle plan ter plaatse|indienen investment porposal)",new,Design and permits,design studies and permits
+C2012-07,re:(grondindrukking|grondsamenstelling/stevigheid),new,Soil investigation,soil properties
+C2012-07,"re:(selectiecriteria opstellen|3 lev contacteren|contacteren aannemers|plaatsbezoek aannemers|overleg cofely technisch / financieel|overkopen cabine|start onderhandelfase|beslissingsfase|onderaannemer|installateur|aanvraag levercontract electriciteitsleverancier|opvolging electriciteitsleverancier|opstellen materiaallijst)",new,Procurement,choosing and contracting suppliers
+C2012-07,"re:(opstellen cost control|organisatie \(werfleider.*|logistiek|bepalen uitvoeringsperiode|serienummers in xls|nummering inverters)",new,Project management,organising the works
+C2012-07,logistiek: transport / hijswerken,new,Transport,transport and lifting
+C2012-07,monitoring,not placed,,the work is not said
+C2012-07,bewaking,new,Security systems,guarding the site
+C2012-07,re:(diepte|behuizing type: schapen|extra|veld [34]|dc),not placed,,the work is not said
+C2012-07,"re:(zonnepanelen|montagesysteem|omvormers|hs cabine .*|eertse cabine .*|step up transfo's|connector|telecontrolekast|anti retoer wkk|string controllers)",not placed,,a component; the work on it is not said
+C2012-07,fundering,existing,Foundations,foundations
+C2012-07,extra ophoging van de weg,existing,Site works,raising the access road
+C2012-07,re:(werfinrichting|werfuitrusting|niveleren),existing,Preparation,setting up the site
+C2012-07,re:(grondwerken( \+ fundering)?|afwerken grondwerken),existing,Foundations,earthworks for the foundations
+C2012-07,grondwerken baan koffer,existing,Site works,the access road's bed
+C2012-07,uitzetten landmeter,new,Setting out,setting out
+C2012-07,re:(plaatsen (ms|glasvezel) kabel|bekabeling ac|krimpkous plaatsen \+ pe buis correct zetten),new,Cable laying,grid-side cabling
+C2012-07,re:(plaatsing funderingen groep \d|plaatsen betonsokkel \+ aarding),existing,Foundations,the panels' foundations
+C2012-07,"re:(montage draagstructuren groep \d|plaatsing panelen groep \d|dc bekabeling.*|bekabeling dc|plaatsing kabelbuizen van sb tot omvormers|plaatsing omvormerstations|modules plaatsen in sb \+ hebs kast|sensoren plaatsen)",existing,Solar,installing the solar panels and their wiring
+C2012-07,"re:(opbouw cabine|plaatsing meetstation|koppeling meetstation aan omvormerstations|inlussing kopcabine|verbinding van meetstation met ms kabine|afspraak gst plaatsen electriciteitsdistributeur|vervangen cellen ms station|plaatsen gst)",new,Grid connection,connecting to the grid
+C2012-07,re:(componenttesten en functietesten|inbedrijfname en opstart),new,Testing and commissioning,testing and starting up
+C2012-07,re:(herkeuring|keuring groene stroom|oplevering|as built voor de klant),new,Inspection and handover,inspection and handover
+C2012-07,re:(deur omvormercabine klemt|vervangen ventilatoren),existing,Odd jobs,small repairs
+C2012-07,groenonderhoud,existing,Site works,planting upkeep
+C2012-08,"re:(purchas.*|purshase of tubulars|continious delivery of pin-piles|delivery of pin-piles.*|delivery of pipes to be drilled|delivery of rock on halve maan site)",new,Procurement,buying and delivering materials
+C2012-08,"re:(manufacturing in karlskrona sweden|production in karlskrona sweden|fabrication of pre-piling template|blades by lm denmark|gearboxes by .*|generators by vem germany|towers by .*)",new,Fabrication,manufacturing components
+C2012-08,"re:(transport.*|.*-ostend.*|.*ostend/antwerp.*|mobili[sz]ation of .*|mobilizing rock dumping vessel|loading jack up transport and installation platform.*|preparation for upcoming transport)",new,Transport,transport and vessels
+C2012-08,"re:(turbine\d+: drive 4 pin-piles.*|ots: drive 4 pin-piles.*|dredging and cleaning of pin-piles.*|grouting of foundation.*|installation of (the )?jacket foundations?.*|installation of (jacket foundation of )?ots.*|installation of ots foundation|final jacket assembly.*|construction of jacket foundation for ots|install pin-pile covers on the piles.*)",existing,Foundations,piled foundations
+C2012-08,"re:(commissioning of wind turbines.*|reliability tests.*|wet trials|factory acceptance tests on land cables|electrical commissioning tests.*|testing 24 hours connection.*)",new,Testing and commissioning,testing
+C2012-08,"re:(.*cable.*|burial of cables|.*grapnel.*|directional drillings on land|pulling welded pipe in through drilling hole|welding pipes together|gosa mattresses.*|landfall cable pull|survey of burial depths|second remedial burial pass if necessary|complete connection of cable conductors and fibre optics|making joint between sea cable and land cable|final hang off of the cables.*|terminations of infield cables.*)",new,Cable laying,cabling
+C2012-08,"re:(rock dumping.*|dredging to widen shipping lane.*|seabed preparations)",new,Marine works,seabed works
+C2012-08,"re:(offshore assembly of wind turbines.*|assembly of .*|erection of .*|construction of roof deck|internal finishings|installation of transformer equipment)",new,Turbine and substation assembly,assembling turbines and the substation
+C2012-08,preparation of the onshore site,existing,Preparation,setting up the site
+C2012-08,transportation of template and mounting on jack up platform buzzard,new,Transport,transport
+C2012-10,preparation work,existing,Preparation,setting up the site
+C2012-10,earthworks and digging,existing,Foundations,earthworks
+C2012-10,re:(formwork and steel placement|concrete shell pour|mount shuttering),existing,Shell,the pool's concrete shell
+C2012-10,"re:(lay pipes|connect pipes|mount pumps|connect pumps|mount filter unit|connect filtering system|mount water inlets/outlets|chemical treatment|fill with water)",new,Pool installation,the pool's water system
+C2012-10,lay tiles,existing,Flooring,tiling
+C2012-10,internal finishing works of construction,not placed,,finishing; the trade not said
+C2012-10,surrounding design works,existing,Site works,surroundings
+C2012-11,"re:(alarm buttons|annulation system|door configuration|door security control|gate configuration|gate security control|higher capacity middle entry gates|(left|right|middle) (entry|exit) gates|sas-g install|std-g install|service entry|special switches|validation system)",new,Gate system installation,the metro's access gates
+C2012-11,positioning cables,new,Cable laying,cabling
+C2012-11,partitions,not placed,,which partitions and what work is not said
+C2012-11,re:(setup and testing|commissioning),new,Testing and commissioning,testing
+C2012-16,re:(foundation ug|drying foundation .*|additional part foundation for aspiration filters),existing,Foundations,machine foundations
+C2012-16,"re:(electric cable for .*|electrical cables for trafo .*|electrical installation|low-voltage distribution system \(nshv\)|tranformer|installation of central cabinet)",new,Plant electrical installation,the plant's power
+C2012-16,"re:(closing (roof|wall) wholes|roof whole for aspiration \d|wall wholes? for .*)",existing,Services preparation,openings through walls and roof for services
+C2012-16,railings around ugs,new,Metalwork,railings
+C2012-16,re:test installation (cold|with material),new,Testing and commissioning,testing
+C2012-16,re:a|uc 150. m-875|ug 208 msl. m-\d+,not placed,,a code; the work is not said
+C2012-16,"re:(.*conveyor.*|.*screen.*|.*magnet.*|windsifter|eddy current separator|filter eco-var|aspiration .*|air pressure for .*|boxes for particular product|drying boxes for particular product|hopper for uc|[fn]e-chutes|connection .*|steel constructions? for .*|loading viration channel for eddy current|giving through conveyor .*)",new,Process installation,the plant's process equipment
+C2013-03,"re:(verdiep (\+\d+|glk)|kpl \d|definitief|boven schachten|technische lokaal \+10)",not placed,,a floor or code; the work is not said
+C2013-03,re:(piste renigingsmachine op dak|renigingsmachine),new,Building maintenance unit,the facade cleaning machine
+C2013-03,re:kgl1 (- werflift montage|werflift),new,Cranes and hoists,site hoist
+C2013-04,keukentoren in werkdagen (admin bedienden),not placed,,the work is not said
+C2013-04,re:productie (prefabwanden.*|deuvelkoppelplaten),new,Fabrication,producing precast elements
+C2013-06,"re:(bekleding kernen|machines techn. ruimtes|technieken (aansluiten|in vals plafond|in vloer)|afregelen niveaus.*|auditorium - verder te detailleren|verhoorkamer)",not placed,,the work or the trade is not said
+C2013-06,installatie gevelreiniging,new,Building maintenance unit,facade cleaning installation
+C2013-06,vlottende vloeren,existing,Screed,floating floors
+C2013-12,elektrische windzeilen,existing,Exterior joinery,the barn's wind curtains close its openings
+C2014-01,"re:(sous-sol -\d|rez|etage \+\d+.*|montage|d.montage|finitions|techniques (hors sol|sous-sols)|parach.vements.*|r.serve pour intemp.ries et al.as)",not placed,,a level or finishing; the work or trade is not said
+C2014-01,re:etanch.it.s?.*,existing,Roof,waterproofing to weathertight
+C2014-01,parements,new,Facade,facade cladding
+C2014-01,unités terminales,existing,"Ventilation, finishing",terminal units of the air system
+C2015-04,schrijnwerk,existing,Interior joinery,joinery; inside or out not said; taken as interior in an apartment fit-out
+C2015-06,re:schrijnwerk( deel \d)?,existing,Interior joinery,joinery; inside or out not said; taken as interior in an apartment fit-out
+C2015-35,sanitaire installaties,existing,"Sanitary and heating, phase 1",sanitary installation; the fix not said
+C2015-35,voltooiing,not placed,,the work is not said
+C2023-14,opmeten + plaatsen keuken,existing,Kitchen,measuring and fitting the kitchen; the fitting the larger part
+C2023-14,opmeten + plaatsen trap,existing,Stairs,measuring and fitting the stairs
+C2023-14,re:opmeten \+ plaatsen (ramen .*|van horren),existing,Exterior joinery,measuring and fitting windows
+C2023-14,opmeten + plaatsenarduinplint,new,Sills,stone plinth
+C2023-14,opmeten en plaatsen binnendeuren en glazen deur,existing,Interior joinery,doors
+C2023-14,"reguliere ventilatie, elektriciteit, hellingschape, roofing",existing,"Ventilation, phase 1",several trades; the first named
+C2023-14,"re:gas en elektriciteit: leidingen.*",existing,"Opening electricity, gas and water",bringing in gas and electricity
+C2023-14,binnen brengen proximus,new,Telecom connection,telecom line
+C2023-14,luchtdichtheidstest + keuring riolering,existing,Airtightness,airtightness test
+C2023-14,afleveren epb en pid,new,Inspection and handover,energy and safety files at handover
+C2023-14,opspuiten buitenschrijnwerk,existing,Painting,spraying the joinery
+C2019-01,"re:(aankoop grond|maken compromis aankoop grond.*|betalen kosten notaris)",new,Procurement,buying the land
+C2019-01,"re:(aanvraag plannen architect|wachten op plannen appartementen door architect|aanvragen stedenbouwkundige vergunning|wachten op goedkeuring vergunning|aanstellen epb verslaggever|afleveren ass build dossier van epb verslaggever|aanvragen verkeersverbod voor sloopwerken \+ akkoord)",new,Design and permits,plans and permits
+C2019-01,"re:afkoppelen nutsvoorzieningen.*",existing,Preparation,disconnecting utilities before demolition
+C2019-01,re:aanbrengen chappe .*,existing,Screed,screed
+C2019-01,verder plaatsen van bedrading verlichting voor het dakgeheel,existing,"Electrics, phase 2",second fix wiring
+C2019-01,"re:distributienetwerk: ondergrondse aansluitingen.*",existing,"Opening electricity, gas and water",utility connections and meters
+C2019-01,bekleden traptreden met keramische tegels,existing,Flooring,tiling the stair treads
+C2019-01,re:plaatsen van houten koppelkepers .*,existing,Roof,rafters
+C2019-01,uitwerken velux,existing,Roof,roof windows
+C2019-01,plaatsen van gevelelementen + dakbalkons met bovenbewapening,existing,Shell,precast facade elements and balconies
+C2019-01,opmetsen borstwering tweede verdiep,existing,Shell,masonry parapet
+C2019-01,dichtkleven van de isolatie,existing,Airtightness,taping the insulation
+C2019-01,plaatsen osb platen op de zolder,existing,Interior joinery,boarding the attic
+C2019-01,plaatsen van balkonleuningen,new,Metalwork,railings
+C2019-12,placing saves in basement through elevator hole,not placed,,the work is not said
+C2019-12,finishing elevator floor,existing,Flooring,floor finish
+C2019-12,covering stairway in natural stone,existing,Flooring,stone floor finish
+C2019-12,floor drilling for parapet,new,Metalwork,fixing the parapet
+C2019-12,"re:(contacting .*|meeting technicians)",new,Procurement,engaging firms
+C2019-12,re:(fire/theft/access|seris security installation),new,Security systems,security systems
+C2019-12,isolation walls,existing,Shell,wall insulation
+C2019-12,logo front wall,new,Facade,facade signage
+C2019-12,aluminum front wall finishing,new,Facade,facade finish
+C2019-12,construction parking lot,existing,Site works,parking
+C2019-12,gas stove installation,existing,Kitchen,kitchen appliance
+C2019-12,electricity check,new,Inspection and handover,inspection
+C2019-12,plumbing,existing,"Sanitary and heating, phase 1",plumbing; the fix not said
+C2019-10,re:(previous activities|adding a plug|1st layer|2nd layer),not placed,,the work is not said
+C2019-10,parement delivery,new,Procurement,facing brick delivery
+C2019-10,joints chimney-not present + harrows joinery,existing,Shell,masonry joints
+C2019-10,torques,existing,Roof,rafters
+C2019-10,re:(measurement of joinery|measurement port),new,"Exterior joinery, survey",measuring windows and gate
+C2019-10,re:(placement of joinery|placement of the gate|additional installation smart windows),existing,Exterior joinery,windows and gate
+C2019-10,connection version,existing,"Opening electricity, gas and water",utility connections
+C2019-10,request for quotations,new,Procurement,quotations
+C2019-10,"re:green inspection \(\d\)",new,Inspection and handover,inspection
+C2019-10,compaction of the walk-in shower places,existing,"Sanitary and heating, finishing",sealing the shower
+C2016-38,re:(floor basement|pier and beam/joist basement),existing,Shell,the basement's floor structure
+C2016-39,re:(floor basement|pier and beam/joist basement),existing,Shell,the basement's floor structure
+C2016-38,inner window sills,existing,Interior joinery,window boards
+C2016-39,inner window sills,existing,Interior joinery,window boards
+C2016-36,outdoor stairs and parapets,existing,Shell,outdoor stairs and parapets
+C2016-36,indoor doors and windows,existing,Interior joinery,inside doors and windows
+C2016-36,screed and company floor,existing,Screed,screed
+C2013-07,re:(voorafgaande activiteiten|1-ste laag|2-de laag),not placed,,the work is not said
+C2013-07,opstop voegen,existing,Plastering,filling joints
+C2013-07,parement levering,new,Procurement,facing brick delivery
+C2013-07,verdichting inloopdouche plaatsen,existing,"Sanitary and heating, finishing",sealing the shower
+C2013-07,re:(opmeting schrijnwerk|opmeting poort),new,"Exterior joinery, survey",measuring windows and gate
+C2013-07,re:(plaatsing schrijnwerk|plaatsing poort),existing,Exterior joinery,windows and gate
+C2013-07,uitvoering aansluitingen,existing,"Opening electricity, gas and water",utility connections
+C2013-08,stabilisé,not placed,,a material; the work is not said
+C2013-08,re:afwerking \((intern|extern)\),not placed,,finishing; the trade not said
+C2013-08,re:schrijnwerk \((levering|plaatsing)\),existing,Exterior joinery,the timber house's windows
+C2013-08,glas,existing,Exterior joinery,glazing
+C2013-08,muurisolatie,existing,Shell,the timber frame's wall insulation
+C2013-08,pur,existing,Floor insulation,sprayed insulation under the screed
+C2013-08,"sanitair - ventilatie (eerste fase)",existing,"Sanitary and heating, phase 1",several trades; the first named
+C2013-08,"sanitair - ventilatie (tweede fase)",existing,"Sanitary and heating, phase 2",several trades; the first named
+C2011-10,moving tanks,not placed,,the work is not said
+C2011-10,re:masonry draining .*,existing,Shell,masonry
+C2011-10,sanitary (foundations),existing,"Sanitary and heating, phase 1",drain pipes under the house
+C2011-10,isolated screen,existing,Floor insulation,insulated screed
+C2011-10,re:screed( \(clean up\))?,existing,Screed,screed
+C2011-10,re:painting( part 1| \(clean up\)),existing,Painting,painting
+C2011-10,"re:sanitary phase 2 .*",existing,"Sanitary and heating, phase 2",second fix
+C2011-10,re:electricity phase 2 .*,existing,"Electrics, phase 2",second fix
+C2011-10,re:ventilation phase 2 .*,existing,"Ventilation, phase 2",second fix
+C2011-10,re:carpentry inside( \(clean up\))?,existing,Interior joinery,interior joinery
+C2011-10,total clean up,new,Cleaning,cleaning
+C2011-01,re:(uitgraven \+ plaatsen|aanlsuiten extra materiaal|uitvoeren afwerking),not placed,,the work is not said
+C2011-01,re:plaatsen (warmeluchtblazers|ontvochtigers),existing,Odd jobs,temporary drying
+C2011-01,plaatsen aardingslus,existing,"Electrics, phase 1",earthing loop
+C2011-01,re:(plaatsen|verwijderen) verhardingsweg,existing,Preparation,temporary site road
+C2011-04,decoratieve elementen,not placed,,the work is not said
+C2011-04,re:(herstelling gereinigde elementen natuursteen|restauratie blauwe hardteen|zandstralen .*),new,Stone restoration,cleaning and restoring stone
+C2011-08,bescherming van de onderfundering,existing,Site works,protecting the paving's subbase
+C2011-08,keerwand,new,Civil structures,retaining wall
+C2011-08,besproeiingspomp voor voetbalvelden,existing,Site works,pitch irrigation
+C2011-08,grondverzet,existing,Site works,earthmoving for the grounds
+C2011-08,geschikt maken zate ophoging/baanbed uitgraving,existing,Site works,preparing the paving's bed
+C2011-08,betonnen trappen + houten traptredes,existing,Stairs,stairs
+C2012-03,eerste fase dak + ontmanteling,existing,Roof,roof work with stripping; the first named
+C2012-03,ruwbouw + rioleringswerken,existing,Shell,structure with sewerage; the first named
+C2012-03,toestellen en aansluitingen,existing,"Sanitary and heating, finishing",fitting the appliances
+C2012-06,re:(leidingen gelijksvloers|onder vezelcementplaten),not placed,,the work is not said
+C2012-06,aanbrengen druklaag op potten en balken + uitzetten bous,existing,Shell,structural topping
+C2012-06,plaatsen houten roostering (2e verdiep),existing,Shell,timber floor joists
+C2012-06,bouwputten en sleuven graven (zowel voor funderingszolen en rioleringen),existing,Foundations,excavation; the foundations first named
+C2012-06,steiger als vluchtweg voor bestaande lokalen plaatsen,new,Scaffolding,scaffold
+C2012-06,afvoer alle puin,new,Cleaning,removing rubble
+C2014-08,valleidingen in schachten,existing,"Sanitary and heating, phase 1",downpipes in shafts
+C2014-08,leidingen technieken,not placed,,services pipework; the trade not said
+C2014-08,afwerken elektriciteit en sanitair,existing,"Electrics, finishing",several trades; the first named
+C2015-30,electriciteitsnet + toebehoren,existing,"Opening electricity, gas and water",electricity network
+C2015-30,clv,not placed,,a code; the work is not said
+C2015-30,andere afwerkingen,not placed,,finishing; the trade not said
+C2015-30,venstertabletten + faience,existing,Interior joinery,window boards; the first named
+C2015-30,tegels buiten,existing,Site works,outside paving
+C2015-31,buitenverdichting,not placed,,the work is not said
+C2015-31,re:binnendeuren .* - ramen,existing,Interior joinery,inner doors and windows
+C2015-31,re:vast meubilair .* faience,existing,Interior joinery,fixed furniture; the first named
+C2015-31,buitenafsluiting,existing,Exterior joinery,closing the envelope
+C2015-31,re:(bovenbouw|onderbouw) - (isolatie|metselwerk),existing,Shell,the structure
+C2015-31,buitentrappen,existing,Shell,outside stairs
+C2015-32,binnenzetten bouwmaterialen,new,Logistics,moving materials in
+C2015-32,gevelmetselwerk + blauwe hardsteen,existing,Shell,facade masonry; the first named
+C2015-32,re:(montage kraan|afbreken torenkraan),new,Cranes and hoists,tower crane
+C2015-32,verwarming helling,existing,"Sanitary and heating, phase 1",heating the ramp
+C2015-32,in orde brengen punten voor voorlopige oplevering,new,Inspection and handover,snagging
+C2015-32,aanvraag verslag bom.be,new,Design and permits,bomb survey report
+C2019-02,"re:technieken voor chape fase[12]",not placed,,services; the trade not said
+C2019-02,"re:afwerken diversen .*",existing,Odd jobs,sundry finishing
+C2019-02,"binnenschrijnwerk (deuren, trappen, keukens)",existing,Interior joinery,interior joinery
+C2023-01,vochtinjecties,new,Damp proofing,damp injection
+C2023-01,"re:timmer- & binnenschrijnwerk \(dakconstructie.*",existing,Roof,roof carpentry
+C2023-01,"re:timmer- & binnenschrijnwerk \((deuren \+ trap|lichte wanden)\)",existing,Interior joinery,carpentry inside
+C2023-01,isolatiewerken,existing,Roof insulation,insulation; where not said; an existing step whichever; taken as the roof's
+C2023-01,sanitaire wanden,existing,"Sanitary and heating, phase 1",sanitary frames in the walls
+C2023-01,sanitair & elektriciteit in lichte wanden,existing,"Sanitary and heating, phase 1",several trades; the first named
+C2023-04,"alles metselwerken ruwbouw prefab terassen",existing,Shell,masonry and structure
+C2023-04,ballustrades/ terrassen,new,Metalwork,balustrades
+C2023-04,"re:plaatsen technieken ventilatie, elektr, sanitair",existing,"Ventilation, phase 1",several trades; the first named
+C2023-04,"re:afwerking technieken: electr, water,sanitair",existing,"Electrics, finishing",several trades; the first named
+C2023-04,plaatsen schrijnwerk,existing,Exterior joinery,windows in the structure phase
+C2023-04,plaatsbeschrijving,new,Design and permits,condition survey
+C2023-08,opstart technieken,new,Testing and commissioning,starting up the services
+C2023-08,opmeten dorpels,new,Sills,measuring sills
+C2023-08,opmeting lift,new,Lifts,measuring the lift
+C2023-08,elektriciteit fase 3 + verlichting,existing,"Electrics, finishing",third fix and lighting
+C2023-08,plaatsing anohid deuprofielen,existing,Interior joinery,door profiles
+C2012-17,re:(test jointing|choosing joint type|jointing),existing,Shell,pointing the brickwork
+C2019-19,re:(testing & choosing joint type|jointing),existing,Shell,pointing the brickwork
+C2012-17,calculations,new,Design and permits,structural calculations
+C2019-19,calculations,new,Design and permits,structural calculations
+C2012-17,moving of furniture,new,Moving in,moving furniture in
+C2019-19,moving of furniture,new,Moving in,moving furniture in
+C2012-17,carpenting,existing,Interior joinery,carpentry in the finishing
+C2019-19,carpenting,existing,Interior joinery,carpentry in the finishing
+C2012-17,configurating underfloor heating,existing,Underfloor heating,underfloor heating
+C2019-19,configuration heating system,existing,"Sanitary and heating, finishing",setting up the heating
+*,re:(afwerking|finitions|uitvoeren afwerking|internal finishings?|finishing works?),not placed,,finishing; the trade not said
+*,techniques,not placed,,services; the trade not said
+*,basement floor,existing,Shell,the basement's floor structure
+*,construction first floor,existing,Shell,the structure
+*,construction ground level,existing,Shell,the structure
+*,building first floor,existing,Shell,the structure
+*,building groundfloor,existing,Shell,the structure
+*,air treatment finishing,existing,"Ventilation, finishing",ventilation finishing
+*,trap en leuningen,existing,Stairs,stairs and their railings
+*,aansluiten plinten tegen de binnendeuren en keuken,existing,Interior joinery,skirting
+*,"metselwerken, wapening, dorpels",existing,Shell,masonry; the first named
+*,aanvulling afbraak jongveestal,existing,Foundations,backfilling
+*,gevels inbegrepen natuursteen (start = landmeter),new,Facade,facade with natural stone
+*,plaatsen onderdak + inwerken van dakvlakvensters,existing,Roof,underlay and roof windows
+*,vloergoten + verhoogde vloer + bekabeling,existing,Flooring,raised floor
+*,poorten en afsluitingen,existing,Site works,gates and fences
+*,parking,not placed,,a zone; the work is not said
+*,re:(montage|démontage|data|extra|a|definitief|voltooiing|finish),not placed,,the work is not said
+*,re:(stelling|steiger|scaffold|hefsteigers|afbouw steigers).*,new,Scaffolding,scaffolding
+*,bekisten plaat (met tafels) deels met stelling 8m hoog,existing,Shell,formwork for a slab
+*,re:bestelling (projectleiders|technisch bureau),new,Procurement,ordering
+*,herstelling liften,new,Lifts,repairing the lifts
+*,herstelling metselwerk,existing,Shell,repairing masonry
+*,herstelling parket gelijkvloerse + 1e bouwlaag,existing,Flooring,repairing parquet
+*,uitvoeren herstellingen bestaande funderingen op staal,existing,Foundations,repairing foundations
+*,re:(stelling|steiger|scaffold|hefsteigers|afbouw steigers|plaatsing stelling|verwijderen stelling).*,new,Scaffolding,scaffolding
+*,re:.*(stelling |stelling$|stellingen|steiger).*,new,Scaffolding,scaffolding
+*,"helling, dampscherm, definitief",existing,Roof,roof falls and vapour barrier
+*,re:ma.onneries .*,existing,Shell,masonry
+*,plaatsen stalen ligger,existing,Shell,steel beam
+*,plaatsen aardingslus,existing,"Electrics, phase 1",earthing loop
+*,sluiten technische schachten,existing,Shell,closing the shafts
+*,re:.*(torenkraan|werflift|snelopbouwkraan).*,new,Cranes and hoists,cranes and hoists
+*,"re:(.*opkuis.*|.*cleaning.*|cleaning up|einde opkuisen|afwerking opdoen \+ reinigen woning|verwijdering pui ?n en afval)",new,Cleaning,cleaning
+*,"re:.*(oplevering|keuring|inspection|receptie|r.ception|overhandiging sleutels).*",new,Inspection and handover,inspection and handover
+*,"re:.*(sondering|soil research|soil analyses).*",new,Soil investigation,soil investigation
+*,"re:.*(vergunning|permit|architect|plannen|studie|epb|plaatsbeschrijving|technische bespreking).*",new,Design and permits,design and permits
+*,"re:.*(offerte|quotation|contract|aankoop|notaris|bestelling|levering|delivery|hire contractor).*",new,Procurement,procurement
+*,"re:.*(landmeter|aftekenen|uitzetten|inplanting|staking).*",new,Setting out,setting out
+*,"re:.*(afbraak|afbreken|sloop|slopen|demolit|d.molition|ontmanteling|asbest|opbraak|uitbreken|verwijderen (bestrating|hydranten|binnendeuren)).*",new,Demolition,demolition and stripping
+*,"re:.*(opmeting|opmeten|measurement of|measurement|measuring) .*(keuken|kitchen).*",existing,"Kitchen, survey",measuring for the kitchen
+*,"re:.*(opmeting|opmeten|measurement of|measurement|measuring) .*(binnenschrijnwerk|interior|trap|stairs|zoldertrap|badmeubel|vanity).*",existing,"Interior joinery, survey",measuring for the joinery
+*,"re:.*(opmeting|opmeten|measurement of|measurement|measuring) .*(schrijnwerk|poort|ramen|windows|exterior|garagepoort).*",new,"Exterior joinery, survey",measuring for the windows; the master surveys only inside
+*,"re:binnenschrijnwerk deuren - opmeting",existing,"Interior joinery, survey",measuring for the doors
+*,"re:buitenschrijnwerk - - opmeting",new,"Exterior joinery, survey",measuring for the windows; the master surveys only inside
+*,"re:.*(werfinrichting|werfinstallatie|inrichten werf|inrichting van de werf|installation de chantier|pr.paration du chantier|site preparation|organization construction site|site layout|preparation work|clearing|rooien|opruimen struiken|voorbereidende|voorbereidingen|temporary facilities|temporary offices|werfborden|hekkens \+ zeilen|placing fences around site|stofvrije|werfketens|rijplaten|werfuitrusting|afgraven teelaarde).*",existing,Preparation,setting up the site
+*,inrichting,existing,Preparation,setting up the site
+*,"re:.*(riool|riolering|sewer|sewage|drainage|drainering|afvoergoot|regenwater|regenput|regenafvoer|inspectieput|septische|kunststofputten|valse putten|putrand|ontvangtoestellen|pvc-buizen|aansluiten in bestaande put|verbindings-, las-).*",new,Sewerage,sewerage and drainage
+*,plaatsen rooster,new,Sewerage,gully grating
+*,"re:.*(fundering|foundation|fundation|paalkop|palen|paalfundering|pile|secanspalen|berlinerwand|trekankers|beschoeiing|bemaling|bouwput|uitgrav|graven|excavat|grondwerk|ground works|earthworks|aanvull|wederaanvulling|zuiverheidsbeton|mager beton|radier|plaatfundering|liftput|vorstrand|sleuven).*",existing,Foundations,foundations and their earthworks
+*,"re:.*(slijpen|boren gaten|boren van openingen|doorvoer|doorsteken).*",existing,Services preparation,chasing and openings for services
+*,"re:.*(aansluiting water|watermaatschappij|farys).*",existing,Water connection,water connection
+*,"re:.*(fluvius|nutsvoorzieningen|gas connection).*",existing,"Opening electricity, gas and water",utility connection
+*,"re:.*(lift|elevator).*",new,Lifts,lifts
+*,"re:.*(zonne|solar|pv panelen).*",existing,Solar,solar panels
+*,"re:.*(vloerverwarming|underfloor|heating under title floor).*",existing,Underfloor heating,underfloor heating
+*,"re:.*(isolatie chap|isolatie chape|chap/pure|chape/pure|vloerisolatie|floor insulation|pur \+ chape|eps chape|gespoten pu|pur isolation|plaasten van pur|isolatie chappe).*",existing,Floor insulation,floor insulation
+*,"re:.*(dakisolatie|isolatie zolder|roof insulation|isoleren van het dakgebindte|isolatieplaten op de platforms).*",existing,Roof insulation,roof insulation
+*,"re:.*(luchtdicht|airtight).*",existing,Airtightness,airtightness
+*,"re:.*(beton.*trap|prefab.*trap|prefabtrap|buitentrappen).*",existing,Shell,concrete stairs
+*,"re:.*(leuning|railing|balustrade|ballustrade|borstwering|parapet|smeedwerk|metaalconstructies|levenslijn|doorvalbeveiliging|wandelbrug).*",new,Metalwork,railings and metalwork
+*,"re:.*(schilder|painting|paintwork|anti-graffiti|houtbehandeling).*",existing,Painting,painting
+*,"re:.*(dorpel|sill|arduin|blauwe hardsteen|blauwe hardteen|dekstenen|coping).*",new,Sills,sills and stone
+*,"re:.*(buitenschrijnwerk|buitendeuren|buitenramen|outer doors|entrance doors|exterior joinery|exterior carpentry|carpentry outside|menuiseries|placing windows|outside windows|plaatsen ramen|ramen en deuren|garagepoort|poort|placement of the gate|horren|velux|dakvlakvensters|vernieuwen ramen).*",existing,Exterior joinery,windows and outer doors
+*,"re:.*(opmeting|opmeten) .*",existing,"Interior joinery, survey",measuring for the joinery
+*,"re:.*((afwerk|afwerking|finish|finishing).*(elektr|electr)|verlichting|lighting|schakelaars|led lamps).*",existing,"Electrics, finishing",electrics finishing
+*,"re:.*(elektr|electr).*(fase 2|phase 2|tweede fase|deel 2).*",existing,"Electrics, phase 2",second fix
+*,"re:.*(elektr|electr|omleggen elektrische kabel).*",existing,"Electrics, phase 1",electrics; the fix not said taken at the first
+*,"re:.*((afwerk|afwerking|finish|finishing).*(sanit|cv|central heating)|sanitaire toestellen|plaatsen sanitaire|\bbad\b|baden|douche|bathtub|shower|bathroom install|installation (of )?bathroom|convectoren|sanitair plaatsen).*",existing,"Sanitary and heating, finishing",fixtures and finishing
+*,"re:.*(sanit|verwarming|heating|cv|plumbing).*(fase 3|phase 3).*",existing,"Sanitary and heating, phase 3",third fix
+*,"re:.*(sanit|verwarming|heating|cv|plumbing).*(fase 2|phase 2|tweede fase|deel 2).*",existing,"Sanitary and heating, phase 2",second fix
+*,"re:.*(sanit|verwarming|heating|cv doorvoer|cv-|cv |plumbing|leidingen centrale|radiator).*",existing,"Sanitary and heating, phase 1",services; the fix not said taken at the first
+*,"re:.*((afwerk|afwerking|finish|finishing).*(ventil|air treatment)|ventillatie-units).*",existing,"Ventilation, finishing",ventilation finishing
+*,"re:.*ventil.*(fase 2|phase 2|tweede fase).*",existing,"Ventilation, phase 2",second fix
+*,"re:.*(ventil|verlucht|hvac|air treatment).*",existing,"Ventilation, phase 1",ventilation; the fix not said taken at the first
+*,"re:.*(chape|chap|chapes|chappe|screed|dekvloer|uitvul).*",existing,Screed,screed
+*,"re:.*(keuken|kitchen).*",existing,Kitchen,kitchen
+*,"re:.*(binnenschrijnwerk|binnendeuren|deuren|doors|inner joinery|interior joinery|installation of interior joinery|meubilair|meubel|furniture|maatwerk|plinten|plintjes|venstertabletten|interior design|glass walls|fire resistant door|vanity unit).*",existing,Interior joinery,interior joinery and fitted furniture
+*,"re:.*(trap|stair).*",existing,Stairs,stairs
+*,"re:.*(buitenpleister|buitenbepleistering|gevelbepleister|stuck werken buiten|gevelbekleding|siding|facade|gevels?( |$)|gevel \d.*|gevelrenovatie|renovatie gevel.*|bekleding frontons|gk strook gevel).*",new,Facade,facade cladding and rendering
+*,"re:.*(pleister|plaster|stuc|stuck|plakwerk|gyproc|gypro|gyplat|g-plat|gips|drywall|vals plafond|verlaagde plafonds|suspended ceiling|false ceiling|plafonds|lichte scheidingswanden|binnenplaatafwerking|uitplamuren|traceren plafond|structuur vp|dichtleggen vp|latwerk voor).*",existing,Plastering,plastering drywall and ceilings
+*,binnenwanden,existing,Plastering,inner partitions
+*,"re:.*(vloerpla|draagvloer|betonvloer|betonplaat|werkvloeren|helling - vloer|gelijkvloers? (blok|dragend|en garages)|boven gelijkvloers|snelbouw gelijkvloers|appartementen gelijkvloers|wanden gelijkvloers).*",existing,Shell,the structure; a floor slab or the ground floor's structure
+*,tweede fase metselwerk en vloer,existing,Shell,masonry; the first named
+*,dakverdichting boven trapzalen,existing,Roof,roofing over the stairwells
+*,flooring downstairs+bathroom upstairs toilet upstairs,existing,Flooring,floor finishes
+*,plaster work indoors,existing,Plastering,plastering
+*,buitenspouwbladen +isolatie 2e verdiep (isolatie/hout/zink),existing,Shell,cavity walls
+*,opmetsen resterende muren tweede verdiep en puntgevels,existing,Shell,masonry
+*,wachtgevel,existing,Shell,party wall
+*,cementbetonverhardingen,existing,Site works,concrete paving
+*,"re:trottoirbanden .*",existing,Site works,kerbs and gutters
+*,"re:.*(stortklaar beton dak|metselwerk dak|staal dak|dakplaat|dakplan).*",existing,Shell,the roof slab is the structure's
+*,"re:.*(dak|roof|pannen|zink|goot|goten|gutter|onderdak|spanten|koppels|kapconstructie|kroonlijst|leien|membranen|koepels|hellingsbeton|afleiders).*",existing,Roof,roof
+*,"re:.*((?<!gelijk)vloer|floor|bevloering|tegel|tiling|tiles|faience|parket|laminaat|laminated|tapijt|linoleum|vloerbekleding|vloerbekelding|natuursteen inkomhal|polybeton|gietvloer|stenen vloeren|epoxy).*",existing,Flooring,floor and wall finishes
+*,"re:.*(ruwbouw|metsel|metsen|masonry|brickwork|beton|concrete|wapening|wapenen|bewapening|bekist|kimmen|lijmen|predal|welfsel|gewelven|kolom|balken|liggers|balk|wanden|wand$|muur|muren|spouw|steelframe|staalconstructie|staal|steel|prefab|structuur|structural|strucural|carcass|opgaand|opgaande|afdek|schoren|doka|terrassen en luifels|schoorsteen|voeg|jointing|pointing|i-profielen|potten|houten kit|waterdicht|waterkerende|dilatatie|ontkisten|uitharden|kelder|basement|ground level|first floor|groundfloor|first level|wachtgevel|construction (ground|first)|aanlag pvc-folie|parement|building of|inbinden|ringbalk|kernen|dichtbetonneren|gieten druklaag|druklaag|platen tpg|pl. werkvloeren|helling - vloer|polieren).*",existing,Shell,the structure
+*,"re:.*(tuin|garden|buitenaanleg|omgevingswerken|abords|groen|beplanting|verharding|bestrating|klinkers|omheining|afsluiting|hekkens|fietsen|fietsrek|petanque|markeringen|terras|terrace|courtyard|surrounding|stoep|trottoirbanden|borduren|tuinberging).*",existing,Site works,site works
+*,"re:.*(brievenbussen|karwei|finishing up|ontvochtigers|warmeluchtblazers).*",existing,Odd jobs,small works
+*,"re:.*(brandbestrijding|brandbeveiliging|rf behandeling).*",new,Fire protection,fire protection
+*,"re:.*(security installation|fire/theft/access).*",new,Security systems,security systems
+*,"re:.*(liftinstallatie).*",new,Lifts,lifts

@@ -44,6 +44,49 @@ def summed(lists, rng):
     return [sum(rng.choice(xs) for xs in lists) for _ in range(SAMPLES)]
 
 
+def at_periods(M, metric, rows):
+    """The model and the reference class pooled over a dataset's tracking periods (2026-12-02; the checklist's
+       Against earned value row): rows, [(project, period, final, model median, model at r 0.8, spent so far)] from
+       a periods test (simulation.dslib_it, dslib_construction). The reference class at each, the steps completed
+       rows' baseline: the whole project's forecast (evaluation.baseline) from the other projects' final values,
+       leave-one-out, its samples at or beyond what is spent so far (none beyond: what is spent). Typical error both
+       ways, / actual as the periods tables give it, / forecast as the other tests do; over at r 0.8; n; and the
+       project-periods where each is closer, with the sign test. Lines to print."""
+    own = records_by_project(M["trace"])
+    done = {i: d.value[metric] for i in M["selections"]
+            for d in [business.delivered({**M, "trace": own.get(i, [])}, i)] if metric in d.value}
+    kinds = {(x.id, d.name): d.kind for x in M["T"].nodes.values() for d in x.descriptors}
+    uses = M["uses"].get(metric)
+    info = {p: whole(M["selections"][p], uses) for p in done}
+    samples = {}
+    bar = Progress(f"reference class at the periods", len(rows))
+    every, scored = [], []
+    for p, period, final, m5, m8, spent in rows:
+        bar.step()
+        if p not in samples:
+            samples[p] = baseline(info[p], [(info[q], done[q]) for q in sorted(done) if q != p], kinds) or [] \
+                if p in info else []
+        reached = [x for x in samples[p] if x >= spent] or ([spent] if samples[p] else [])
+        every.append((final, m5, m8))
+        if reached:
+            scored.append((final, m5, m8, percentile(reached, 0.5), percentile(reached, 0.8)))
+
+    def line(name, xs, k):
+        return (f"  {name:16} typical error / actual {st.median(abs(x[0] - x[k]) / x[0] for x in xs):.1%}, "
+                f"/ forecast {st.median(error(x[0], x[k]) for x in xs):.1%}; over at r 0.8 "
+                f"{sum(beyond(x[0], x[k + 1]) for x in xs) / len(xs):.2f}")
+    out = [f"\npooled over every tracking period ({len(every)} project-periods):", line("model", every, 1)]
+    if not scored:
+        return out + ["  reference class  none: the whole-project forecast matches no other project here"]
+    closer = sum(abs(x[0] - x[1]) < abs(x[0] - x[3]) for x in scored)
+    further = sum(abs(x[0] - x[1]) > abs(x[0] - x[3]) for x in scored)
+    return out + [f"  on the {len(scored)} the reference class forecasts (the whole project from the other projects' "
+                  f"final costs, at or beyond the cost so far):", line("model", scored, 1),
+                  line("reference class", scored, 3),
+                  f"  the model closer in {closer}, the reference class in {further}, sign test p "
+                  f"{sign_test(closer, further):.3f}"]
+
+
 def with_elapsed(trace, order, values, metric):
     """The trace with a record of "elapsed" at each step of each project in order: the project's amount of the
        metric over its steps before this one."""

@@ -44,13 +44,14 @@ body {
   padding: 6px 14px;
   margin-bottom: -1px;
   cursor: pointer;
-  flex: none;                     /* its width fixed once fitted (see main.js), whatever the credit beside it */
+  flex: none;                     /* its width fixed once fitted (see main.js) */
   line-height: 1.25;
 }
 .tab:hover { color: var(--text); }
-/* The selected dataset's source, credited beside the tabs (clear of the Dialog button), in the space they leave */
-.credit { flex: 1 1 0; min-width: 0; text-align: right; padding-right: 96px; align-self: center; font-size: 11px;
-          color: var(--lane-label); }
+/* The selected dataset's source, credited on one line in the margin above the tabs (2026-12-01; beside them, a long
+   credit wrapped and made every tab tall), right-aligned with the page, above the Dialog button */
+.credit { position: absolute; top: 9px; right: 32px; max-width: calc(100% - 64px); font-size: 11px;
+          white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--lane-label); }
 .credit a { color: inherit; }
 .tab[aria-selected="true"] { color: var(--text); background: var(--panel); border-color: var(--border); }
 .row { display: grid; gap: 10px; min-height: 0; }

@@ -1,0 +1,9 @@
+﻿start simulation.mimic_iv.dose_scan
+start simulation.responses heparin-rate
+start simulation.flat_baseline dslib-construction
+start simulation.prospecting trust-gates
+done simulation.flat_baseline dslib-construction (exit 0, 0.2 min)
+done simulation.mimic_iv.dose_scan (exit 0, 1 min)
+done simulation.prospecting trust-gates (exit 0, 1.5 min)
+done simulation.responses heparin-rate (exit 0, 25.9 min)
+all done

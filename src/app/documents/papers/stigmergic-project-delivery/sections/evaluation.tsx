@@ -9,12 +9,12 @@ export function Evaluation() {
         <p>
           <strong>The mechanisms behave as specified.</strong> The model&rsquo;s principal mechanisms are worked through in
           Section 3.3 and Section 4, where they can be followed by hand: derivation and its extension, forecasting
-          and its combination over a job, at their centres, eligibility, and the contract and its handover. Product
-          lags, categorical metrics, the reading of a job&rsquo;s forecast at <M>{"r"}</M> and the recomputed
+          and its combination over a job, at their centres, eligibility, and the contract and its handover. Products&rsquo;
+          values on arcs, categorical metrics, the reading of a job&rsquo;s forecast at <M>{"r"}</M> and the recomputed
           forecasts of a re-issued contract are specified but not worked.
         </p>
         <p>
-          <strong>The data it needs <Rev minor>is</Rev> largely recorded already.</strong> Apart from the trace, the model&rsquo;s
+          <strong>The data it needs is largely recorded already.</strong> Apart from the trace, the model&rsquo;s
           inputs are held in systems an organisation typically keeps: agents and their qualifications in human resources
           and learning systems, their availability in workforce management, materials in inventory and supply-chain
           systems, tools in asset maintenance systems and the master specification in product configuration. The
@@ -30,13 +30,14 @@ export function Evaluation() {
           objects, its master inferred from the source&rsquo;s workflow, the rules the work follows, the projects&rsquo;
           own plans or the order the projects take, and each project&rsquo;s selection fixed, read back from the steps
           that ran, or extended by findings. Each step is forecast from its past records, accumulated along the
-          project&rsquo;s process, and scored against the whole project&rsquo;s forecast from past projects&rsquo;
+          project&rsquo;s process by Monte Carlo sampling, and scored against the whole project&rsquo;s forecast from past projects&rsquo;
           totals, a reference class forecast. The typical error is the median absolute difference between the actual
           value and the forecast at <M>{"r"}</M> = 0.5, as a share of the forecast, and a forecast is calibrated where
           the share of projects over it at <M>{"r"}</M> = 0.8 is within chance of 0.20. Forecasts are tested forward
-          in time where the dates are real, and leave-one-out otherwise. Five sources&rsquo; reports are verified,
-          DSLIB IT and DSLIB housing <Cite id="batselier2015" />, MIMIC-IV <Cite id="johnson2024mimic" />, a
-          machine shop <Cite id="levy2014" /> and blueprint proofs in Lean <Cite id="etp-blueprints" />. Each source&rsquo;s report, and a central report combining them, are
+          in time where the dates are real, and leave-one-out otherwise. Four sources&rsquo; reports are verified,
+          DSLIB IT and DSLIB construction <Cite id="batselier2015" />, a machine shop <Cite id="levy2014" /> and
+          Moodle <Cite id="tawosi2022" />, and those for MIMIC-IV <Cite id="johnson2024mimic" /> and blueprint proofs in
+          Lean <Cite id="etp-blueprints" /> are preliminary. Each source&rsquo;s report, and a central report combining them, are
           supplementary material.
         </p>
 
@@ -55,36 +56,42 @@ export function Evaluation() {
         </p>
         <h4>Forecasting and risk</h4>
         <p>
-          The forecasts are calibrated within chance leave-one-out in MIMIC-IV, the houses, the machine shop and DSLIB
+          The forecasts are calibrated within chance leave-one-out in MIMIC-IV, DSLIB construction, the machine shop and DSLIB
           IT, and forward in time in the pickups, the tablets and the mines&rsquo; days; the mines&rsquo; hours run
           cautious. Forward in time, the past holds only the projects already ended, so the long ones are missing
-          from it and the rest run over, a little in Moodle and the loans, much in the courts, the outbreaks, the
-          permits and the mapping, the whole-project forecast as far off or further; leave-one-out, each is near
+          from it and the rest run over, a little in Moodle and the loans, much in the courts, the outbreaks, SF
+          buildings and the mapping, the reference class forecast as far off or further; leave-one-out, each is near
           calibrated. The steps learn also from the finished steps of projects still running: learning only from
-          finished projects, as the whole-project forecast must, would take the permits from 104% to 135% and the
-          mines from 0.25 to 0.31 over at <M>{"r"}</M> = 0.8. Descriptors help where they drive the work (tablet production 3% against the plain
-          median&rsquo;s 53%, the machine shop&rsquo;s round grinding 44% against 70%, MIMIC-IV&rsquo;s pre-operative
-          workup 48% against 90%) and hurt where they do not, as the loans&rsquo; amount.
+          finished projects, as the reference class forecast must, would take SF buildings from 104% to 135% and the
+          mines from 0.25 to 0.31 over at <M>{"r"}</M> = 0.8. Where paths converge, sampling them
+          brings DSLIB construction to 0.19 over, against 0.31 for the critical path of medians, and DSLIB IT to
+          0.24, against 0.42. Descriptors help where they drive the work (the tablets&rsquo; Production 3% against the plain
+          median&rsquo;s 53%, the machine shop&rsquo;s Round grinding 44% against 70%, MIMIC-IV&rsquo;s Bedside care
+          and samples 47% against 77%, by case type) and hurt where they do not, as the loans&rsquo; amount. Steps in fewer than five
+          projects forecast erratically, sometimes exactly and sometimes several times off: 6 of 14 are off by more
+          than 100%, against 1 of 13 in five to nine; nearly all are DSLIB&rsquo;s. Standard statistical techniques
+          in place of the fit add little, a point or two either way, except where a plan carries what the records
+          lack, as DSLIB construction&rsquo;s plan scaled by past overruns, and pooling with everyone&rsquo;s records
+          hurts where projects are few and unlike, DSLIB IT 29% to 46%.
         </p>
         <p>
-          Context alone helps where it bears on the work or stands for it. <Rev>MIMIC-IV&rsquo;s hour takes its
-          pre-operative workup from 90% to 44%, its service ventilation from 71% to 50%, and its caregiver discharge
-          from 45% to 41%</Rev>, the machine shop&rsquo;s worker from 52% to 50%,
-          Moodle&rsquo;s weekday its testing from 80% to 55% and the loans&rsquo; hour from 65% to 53%. The last two
-          hold within each worker&rsquo;s own records, so are the time&rsquo;s, not who works then. Elsewhere the hour
-          and the season differ within a worker&rsquo;s records, but too little to sharpen the forecast. Added to the
-          descriptors, a context mostly adds nothing, as caregivers and workers follow the case. The mines&rsquo;
+          Context alone helps where it bears on the work or stands for it. MIMIC-IV&rsquo;s hour takes the
+          neurologist&rsquo;s Discharge or transfer to 53%, against 91% for its placebo, Moodle&rsquo;s weekday its Testing from 80% to 55% and the loans&rsquo; hour
+          their leads to 82%, against 93% for its placebos. The last two
+          hold within each agent&rsquo;s own records, so are the time&rsquo;s, not who works then. Elsewhere the hour
+          and the season differ within an agent&rsquo;s records, but too little to sharpen the forecast. Added to the
+          descriptors, a context mostly adds nothing, as agents follow the case. The mines&rsquo;
           offices (41% to 38% in hours) add only alongside them, and the courts&rsquo; judges, assigned at random,
-          nothing. Criteria on performance admit agents who overrun less in nine of the ten sources that name
-          agents.
+          nothing. Criteria on performance admit agents who overrun less in eight of the nine sources that test
+          them.
         </p>
         <h4>Control</h4>
         <p>
           Forecasts updated as steps complete beat the whole project&rsquo;s given the time or cost so far in eight of
-          nine sources, in some only late, the machine shop most (32% against 53% after one operation, closer in 82
-          orders against 32). Against earned value, the model is level on the houses and holds mid-build, where the cost performance
+          nine sources, in some only late, the machine shop most (32% against 53% after one step, closer in 82
+          projects against 32). Against earned value, the model is level on DSLIB construction and holds mid-way, where the cost performance
           index carries early overruns forward. On DSLIB IT, forecast from thirteen unlike projects, it is behind at
-          the first period (30% against 12%) and level after. Telemetry sharpens the forecast where it counts toward a
+          the first period (21% against 13%) and level after. Telemetry sharpens the forecast where it counts toward a
           known end, as the tablet press&rsquo;s output against the batch size, and deviations read across a project
           foreshadow its overrun better than a single step&rsquo;s.
         </p>
@@ -110,8 +117,8 @@ export function Evaluation() {
             inferred from the order in which steps occur, or reasoned.
           </li>
           <li>
-            <strong>Extension by findings.</strong> Selections deepen during execution, but the finding that drove each
-            extension goes unrecorded.
+            <strong>Extension.</strong> Selections deepen during execution, but what drove each extension goes
+            unrecorded.
           </li>
           <li>
             <strong>Telemetry.</strong> Some records are made by machine (the tablet press&rsquo;s count, the bedside

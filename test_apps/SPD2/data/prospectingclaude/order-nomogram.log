@@ -1,0 +1,31 @@
+﻿start simulation.responses heparin-rate
+start simulation.prospecting order-levy
+start simulation.prospecting order-mimic-iv
+start simulation.prospecting order-msha
+start simulation.prospecting order-dslib-construction
+start simulation.prospecting order-dslib-it
+done simulation.prospecting order-mimic-iv (exit 0, 0.2 min)
+done simulation.prospecting order-dslib-construction (exit 0, 0.2 min)
+done simulation.prospecting order-msha (exit 0, 0.2 min)
+done simulation.prospecting order-levy (exit 0, 0.2 min)
+done simulation.prospecting order-dslib-it (exit 0, 0.2 min)
+start simulation.prospecting order-wahis
+start simulation.prospecting order-moodle
+start simulation.prospecting order-bpic2012
+start simulation.prospecting order-sf-buildings
+start simulation.prospecting order-scales
+done simulation.prospecting order-scales (exit 0, 0.2 min)
+done simulation.prospecting order-sf-buildings (exit 0, 0.2 min)
+done simulation.prospecting order-wahis (exit 0, 0.2 min)
+done simulation.prospecting order-bpic2012 (exit 0, 0.2 min)
+done simulation.prospecting order-moodle (exit 0, 0.2 min)
+start simulation.prospecting order-hot
+start simulation.prospecting order-pharma
+start simulation.prospecting order-lade
+start simulation.prospecting order-etp
+done simulation.prospecting order-etp (exit 0, 0.2 min)
+done simulation.prospecting order-hot (exit 0, 0.2 min)
+done simulation.prospecting order-pharma (exit 0, 0.2 min)
+done simulation.prospecting order-lade (exit 0, 0.2 min)
+done simulation.responses heparin-rate (exit 0, 14.3 min)
+all done

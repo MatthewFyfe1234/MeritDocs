@@ -13,6 +13,7 @@ Usage:
     py -m importers.import_dslib fetch  fetch DSLIB's release, its IT projects into data/dslib-it/source/, its
                                         construction projects into data/dslib-construction/source/
     py -m importers.import_dslib        (re)import data/dslib-it/ from it
+    py -m importers.import_dslib without=C2015-26   the same without those projects, for a run without them
 """
 
 import re
@@ -38,20 +39,69 @@ SOURCE = DATA / DATASET_ID / "source" / "Excel"
 HOURS_A_DAY = 8                                  # the schedules' working days, as the project cards state
 
 # The client's IT projects (C2015-10 to C2015-26) on its phase template; C2015-12's functions, named in Dutch,
-# are its subsystems, as the others' are. Left out: C2015-17, its design and build off the template ("BPA",
-# "CDM", "GP - ESB"); C2015-26, an SAP build of 251 activities; C2015-25 is another client's event.
-PROJECTS = ["C2015-10", "C2015-11", "C2015-12", "C2015-13", "C2015-14", "C2015-15", "C2015-16", "C2015-18",
-            "C2015-19", "C2015-20", "C2015-21", "C2015-22", "C2015-23", "C2015-24"]
+# are its subsystems, as the others' are. C2015-25 is another client's event. Until 2026-12-02 C2015-17 (its design
+# and build named by system, "BPA", "CDM", "classic - auto") and C2015-26 (a build on SAP, 214 activities) were left
+# out; their phases place their activities (PHASED), so they are in, C2015-26 also tested without (py -m
+# importers.import_dslib without=C2015-26).
+PROJECTS = ["C2015-10", "C2015-11", "C2015-12", "C2015-13", "C2015-14", "C2015-15", "C2015-16", "C2015-17",
+            "C2015-18", "C2015-19", "C2015-20", "C2015-21", "C2015-22", "C2015-23", "C2015-24", "C2015-26"]
 
 # The job of a step, matched in order against its name (or the name's activity-type prefix).
 # Inferred: the dataset records no roles, only anonymous employees per project.
 JOBS = [
-    ("PM", "Project management", ["project management", "validation and support"]),
+    ("PM", "Project management", ["kick-off", "project management", "validation and support"]),
     ("BA", "Business analysis", ["requirements", "analysis"]),
     ("DS", "Design", ["design"]),
     ("DV", "Development", ["development", "coding", "bug fixing", "technical assembly"]),
     ("TS", "Testing", ["test", "uat"]),
     ("OP", "Operations", ["deploy"]),
+]
+
+# The activities of the projects whose names do not follow the template, placed by the phases above them in the
+# schedule (2026-12-02): (project, phase path, name, step, subsystem), matched in order on the lower-cased path of the
+# phases beneath the project and the activity's name; the subsystem the activity's own name, or the phase it is in
+# ("weekly file", "account statement"), or none. Unmatched names are classified as the others' are (classify).
+# C2015-17 designs and builds each system or product line ("BPA", "classic - auto") as a subsystem; C2015-26 builds
+# each file or function on SAP (ABAP, Java, interfaces) as a subsystem, its technical design, code and unit tests
+# per subsystem, its governance validations with project management, its service handover (manual, service level,
+# CMDB, the as-built documents) with the deployment, where the handover lands (SERVICE; a step of its own until review
+# the same day, which only C2015-26 ran, so it could not be forecast from the others, and every project's testing
+# passed through it)
+SERVICE = "deploy to production"
+PHASED = [
+    ("C2015-17", r"supporting tasks", r".*", "project management", None),
+    ("C2015-17", r"analysis", r"analysis - (business analysis|i/o services)", "business analysis", None),
+    ("C2015-17", r"analysis", r"analysis - (datamodel|solution concept)", "analysis - conceptual design", None),
+    ("C2015-17", r"design", r"sad/interface design|web - user interface design", "user interface design", None),
+    ("C2015-17", r"design", r"web - user interface integratie", "design - integration (mapping)", None),
+    ("C2015-17", r"design", r".*", "technical design", "name"),
+    ("C2015-17", r"build", r"gp - technical assembly test", "technical assembly test", None),
+    ("C2015-17", r"build", r".*", "coding", "name"),
+    ("C2015-17", r"test ict", r"bugfixing", "bug fixing", None),
+    ("C2015-17", r"ondersteuning", r".*", "validation and support", None),
+    ("C2015-26", r"define.*", r"kick-off meeting|project charter \(scope definition\)", "kick-off", None),
+    ("C2015-26", r"define.*", r".*", "project management", None),
+    ("C2015-26", r"design > blueprint set", r"functional analysis.*", "business analysis", None),
+    ("C2015-26", r"design > blueprint set", r"architecture analysis", "analysis - conceptual design", None),
+    ("C2015-26", r"design.*", r".*", "project management", None),
+    ("C2015-26", r"build > preparation it test strategy", r".*", "test coordination", None),
+    ("C2015-26", r"build > service preparation", r"service manual draft", SERVICE, None),
+    ("C2015-26", r"build > (service preparation|build phase - validation)", r".*", "project management", None),
+    ("C2015-26", r"build > .*", r"build/technical design|design|spec .*", "technical design", "phase"),
+    ("C2015-26", r"build > .*", r"(business )?ut.*", "test execution", "phase"),
+    ("C2015-26", r"build > .*", r"deployment", "deploy to production", None),
+    ("C2015-26", r"build > .*", r".*", "coding", "phase"),
+    ("C2015-26", r"implement > certificates", r".*", "deploy to production", None),
+    ("C2015-26", r"implement > integration testing.*", r"defect.*", "bug fixing", None),
+    ("C2015-26", r"implement > (integration testing.*|p2p testing)", r".*", "test execution", None),
+    ("C2015-26", r"implement > business acceptance testing.*", r".*", "uat support", None),
+    ("C2015-26", r"implement > service preparation", r"sla review|service budget agreement|production handbook"
+                                                     r"|service manual", SERVICE, None),
+    ("C2015-26", r"implement > deploy on production", r"pin testing.*", "deploy to production", None),
+    ("C2015-26", r"implement.*", r".*", "project management", None),
+    ("C2015-26", r"close > hand-over preparation", r".*", SERVICE, None),
+    ("C2015-26", r"close > hand-over", r"service manual|cmdb check", SERVICE, None),
+    ("C2015-26", r"close.*", r".*", "project management", None),
 ]
 
 # What the client agrees to buy: (name, dataset activities and milestones it comes from, children).
@@ -64,7 +114,7 @@ JOBS = [
 # assembly, fixes, test cases, test plan, regression and acceptance tests. Until 2026-11-28 a subsystem's design,
 # code and tests were three nodes apart, each under a different parent, and an empty handover node stood for two
 # milestones.
-SPECIFICATION = ("Delivered solution", ["project management", "go live"], [
+SPECIFICATION = ("Delivered solution", ["kick-off", "project management", "go live"], [
     ("Validated solution", ["validation and support"]),
     ("Production release", ["deploy to production"]),
     ("Requirements specification", ["requirements", "requirements validated"]),
@@ -85,14 +135,18 @@ SPECIFICATION = ("Delivered solution", ["project management", "go live"], [
     ("Information system", ["ict test completed"], [
         ("Assembled build", ["technical assembly test"]),
         ("Fixes", ["bug fixing"]),
-        ("Test cases", ["test preparation"]),
-        ("Test plan", ["test coordination"]),
         ("Regression tests", ["test ict - regression testing"]),
         ("Acceptance tests", ["uat support", "uat completed"]),
     ]),
+    # testing's own deliverables, beside the system rather than parts of it (2026-11-30)
+    ("Test documentation", [], [
+        ("Test plan", ["test coordination"]),
+        ("Test cases", ["test preparation"]),
+    ]),
 ])
 
-# What each milestone stands for, named as a thing: a product a step passes on through it
+# The milestones, each named as a thing (what it stands for); a link through one carries its source step's own
+# product (MADE), not the milestone's name
 PRODUCTS = {
     "go live": "Live system",
     "requirements validated": "Validated requirements",
@@ -108,11 +162,11 @@ PRODUCTS = {
 
 # The steps of each job, in the order they are worked and drawn, each passing its product to the next (WITHIN).
 JOB_ORDER = [
-    ["project management", "validation and support"],
+    ["kick-off", "project management", "validation and support"],
     ["requirements", "business analysis", "analysis - conceptual design"],
     ["technical design", "design - integration (mapping)", "user interface design", "design - isp design"],
     ["coding", "technical assembly test", "bug fixing"],
-    ["test preparation", "test coordination", "test execution", "test ict - regression testing", "uat support"],
+    ["test coordination", "test preparation", "test execution", "test ict - regression testing", "uat support"],
     ["deploy to production"],
 ]
 
@@ -123,6 +177,7 @@ SYNONYMS = {
     "design - technical design": "technical design",
     "design - user interface design": "user interface design",
     "development - bugfixing": "bug fixing",
+    "bugfixing": "bug fixing",
     "development - bugfixing and support": "bug fixing",
     "development - build isp": "coding",
     "development - coding": "coding",
@@ -196,7 +251,8 @@ COMPONENT_NODES = {"technical design": "Component design", "coding": "Component 
 
 # What each step makes, the product its arcs carry where no milestone names it (each step's "<step> output" until
 # 2026-11-28)
-MADE = {"project management": "Project direction", "validation and support": "Validated build",
+MADE = {"kick-off": "Scope and plan", "project management": "Project direction",
+        "validation and support": "Validation reports",
         "requirements": "Requirements", "business analysis": "Business analysis",
         "analysis - conceptual design": "Conceptual design", "technical design": "Technical design",
         "design - integration (mapping)": "Integration mapping", "user interface design": "User interface design",
@@ -210,40 +266,60 @@ MADE = {"project management": "Project direction", "validation and support": "Va
 # before them all (see derive_process).
 PHASE_ORDER = ["BA", "DS", "DV", "TS", "OP"]
 
-# Project management is level-of-effort work: it runs alongside the project from the request to the handover, its
-# hours (7% to 26% of each project's) spread over the whole, passing no product the work is done from. So it is fed
-# by the request and hands its output out at the end, ahead of no step: as a predecessor its hours would sit at the
-# head of every path. The schedules' links from it (to conceptual and technical design) anchor dates to the kick-off,
-# a level-of-effort activity's links, not a product passed, and are left out (LEVEL).
-LEVEL = {"project management"}
+# Project management hands the work the agreed scope and plan at kick-off, then runs alongside it to the handover
+# (2026-11-30). The schedules record it as one level-of-effort activity over the whole project (7% to 26% of each
+# project's hours), so an arc from it would put its whole span ahead of the work. What it hands over is taken apart
+# as a kick-off step: no schedule records one, so it is dated at the project's first recorded work, with no duration
+# or cost (project management's recording begins weeks or months after the work in C2015-16, -20 and -24). The kick-off takes the request and passes the scope and plan to project management's ongoing work and to the
+# analysts (KICK_OFF); the schedules' links from project management (to conceptual and technical design), which tie
+# those steps' dates to the kick-off, are taken as the kick-off's (LEVEL). Project management's product leaves the
+# process at closure: an arc into the release would put its whole span ahead of it.
+# Validation and support is the same kind of work: in the schedules' "supporting tasks" phase beside project
+# management, linked from it, recurring through the project (up to seven times in C2015-12, beginning before design
+# there and in C2015-19), not the business's validation of the delivered solution. So it is level-of-effort too, fed
+# by the kick-off, its product leaving at closure (2026-11-30; before, fed by coding and, briefly, feeding bug fixing).
+LEVEL = {"project management", "validation and support"}
+KICK_OFF = "kick-off"
+KICKS_OFF = [(KICK_OFF, "requirements"), (KICK_OFF, "business analysis"), (KICK_OFF, "validation and support")]
 
 # Within a job, each step passes its product to the next, in JOB_ORDER, a project's skipped step passing it on
 # down the line: one agent works a job's steps in turn. Not from a level-of-effort step.
-WITHIN = [(u, v) for job in JOB_ORDER for u, v in zip(job, job[1:]) if u not in LEVEL]
+# Not in the design job (2026-11-30): its documents are each worked from the analysis (ENTRY), not from one another,
+# and the records' order among them varies (UI design before integration mapping, integration before technical design)
+WITHIN = [(u, v) for job in JOB_ORDER if job is not JOB_ORDER[2] for u, v in zip(job, job[1:]) if u not in LEVEL]
 
 # The steps of a job that the previous phase's steps feed: the first, but every design deliverable, each worked from
 # the analysis.
 ENTRY = {"DS": JOB_ORDER[2]}
 
-# Validation and support checks the built work, coming after coding in the projects' dates. Reasoned: the
-# schedules link it only to project management. The bugs it finds reach bug fixing as found, so it does not
-# hold bug fixing back.
-VALIDATES = [("coding", "validation and support")]
-
 # Into testing, whose steps take different inputs, in place of each development step feeding the first testing
-# step: test preparation writes the cases from the design, test execution runs them on the build. Bug fixing works on
-# what the assembly test and validation find, as they find it, so runs alongside testing, its fixes going into the
-# release. Reasoned from how the work depends, not from the records' order (typed in after the fact).
-TESTING = ([(u, v) for u in JOB_ORDER[2] for v in ("test preparation", "test coordination")]
+# step: the test plan is drawn up from the design, then the cases written to it (test coordination before test
+# preparation, as in three projects' dates), and test execution runs them on the build. Test execution passes the
+# defects it finds to bug fixing, whose fixes go to the regression tests, the retest (2026-11-30; before, the assembly
+# test fed bug fixing and bug fixing fed test execution, fixes ahead of the testing that finds the defects, against
+# three projects' dates). Reasoned from how the work depends, not from the records' order (typed in after the fact).
+TESTING = ([(u, v) for u in JOB_ORDER[2] for v in ("test coordination", "test preparation")]
            + [("coding", "test execution"), ("technical assembly test", "test execution"),
-              ("bug fixing", "deploy to production")])
+              ("test execution", "bug fixing"), ("bug fixing", "test ict - regression testing")])
+# What the tests pass to bug fixing: the defects found. The assembly test is a test too, and in C2015-11 and C2015-19,
+# with no testing step, the only source of bug fixing's work (a product passes only through skipped steps of its
+# receiving step's job)
+FOUND = {("test execution", "bug fixing"): "Defects found", ("technical assembly test", "bug fixing"): "Defects found"}
+# The schedules' links that pass no product, left out: a link stays where the later step works on, or needs, the
+# earlier one's product. C2015-13 schedules bug fixing after test preparation, a date link: bug fixing works on the
+# defects testing finds, not the test cases (2026-11-30)
+NOT_PASSED = {("test preparation", "bug fixing")}
 
-# Every step in one order the reasoned arcs agree with: project management, then the phases, validation and
-# support between building and bug fixing. A schedule's link backwards in it, which the reasoned arcs would close
-# into a cycle, is left out.
-SEQUENCE = (JOB_ORDER[0][:1] + [n for job in JOB_ORDER[1:3] for n in job]
-            + ["coding", "technical assembly test", "validation and support", "bug fixing"]
-            + [n for job in JOB_ORDER[4:] for n in job])
+# Every step in one order the reasoned arcs agree with: the kick-off and the supporting work, the phases, bug fixing
+# after test execution and before the regression tests. A schedule's link backwards in it, which the reasoned arcs
+# would close into a cycle, is left out.
+SEQUENCE = (JOB_ORDER[0] + [n for job in JOB_ORDER[1:3] for n in job] + ["coding", "technical assembly test"]
+            + JOB_ORDER[4][:3] + ["bug fixing"] + JOB_ORDER[4][3:] + JOB_ORDER[5])
+
+# What leaves the process: the production release, the project's delivery, and the supporting work's products at
+# closure (2026-11-30; before, every step ending some project's work, though the derivation passes a skipped step's
+# inputs on to its output)
+LEAVES = ["deploy to production"]
 
 # Not delivery steps: post go-live support is aftercare, to be recorded as metrics against the steps it
 # follows, not modelled as a step
@@ -312,19 +388,33 @@ def read_project(path):
     tracking = [s for s in sheets if s.startswith("Project Control") or re.fullmatch(r"TP\d+", s)]
     actual = {r[0]: r for r in rows(tracking[-1])[3:] if r and r[0] is not None}
     cell = lambda r, k: r[k] if len(r) > k else None
+    project = path.stem.split(" ")[0]
+    wbs = {str(r[2]): norm(r[1]) for r in schedule}
+
+    def placed(r):
+        """The step and subsystem of a row: by its phases for a project in PHASED (a milestone aside), else by its
+           name (classify)."""
+        if hours(r[7]) != 0:
+            code = str(r[2]).split(".")
+            path = " > ".join(wbs.get(".".join(code[:k]), "") for k in range(2, len(code)))
+            for p, phase, name, step, sub in PHASED:
+                if p == project and re.fullmatch(phase, path) and re.fullmatch(name, norm(r[1])):
+                    return step, {"name": norm(r[1]), "phase": path.split(" > ")[-1], None: None}[sub]
+        return classify(r[1])
+
+    named = {r[0]: placed(r) for r in schedule}
     acts = []
     for r in schedule:
-        if str(r[2]).count(".") < 2:
+        if str(r[2]).count(".") < 2 or any(c.startswith(str(r[2]) + ".") for c in wbs):
             continue                                     # the project and its phases, not activities
         a = actual.get(r[0], [])
-        name, component = classify(r[1])
+        name, component = named[r[0]]
         acts.append({
             "id": r[0],
             "name": name,
             "component": component,
             "milestone": hours(r[7]) == 0,
-            "preds": [classify(by_id[m.group()][1])[0] for m in re.finditer(r"\d+", str(r[3] or ""))
-                      if m.group() in by_id],
+            "preds": [named[m.group()][0] for m in re.finditer(r"\d+", str(r[3] or "")) if m.group() in by_id],
             "employee": (str(cell(r, 8) or "").split(";")[0].strip() or None),
             "start": moment(cell(a, 11)) if cell(a, 11) else None,
             "hours": hours(cell(a, 12)),
@@ -363,10 +453,18 @@ def fetch():
                     path.write_bytes(z.read(name))
 
 
-def derive():
+def derive(without=()):
+    """without: projects left out, for a run without them (the SAP build's sensitivity, 2026-12-02)."""
     projects = {path.stem.split(" ")[0]: read_project(path) for path in sorted(SOURCE.glob("*.xlsx"))
-                if path.stem.split(" ")[0] in PROJECTS}
-    every = {a["name"]: a["milestone"] for acts in projects.values() for a in acts if a["name"] not in EXCLUDED}
+                if path.stem.split(" ")[0] in PROJECTS and path.stem.split(" ")[0] not in without}
+    for acts in projects.values():                       # the kick-off, at the project's first recorded work (KICK_OFF),
+        pm = next((a for a in acts if a["name"] == "project management"), None)   # where the schedule has none
+        if pm and not any(a["name"] == KICK_OFF for a in acts):
+            first = min(a["start"] for a in acts if a["start"] and not a["milestone"])
+            acts.append({**pm, "id": f"{pm['id']}-kick-off", "name": KICK_OFF, "component": None, "milestone": False,
+                         "preds": [], "start": first, "hours": 0.0, "cost": 0.0, "planned hours": 0.0,
+                         "planned cost": 0.0})
+    every ={a["name"]: a["milestone"] for acts in projects.values() for a in acts if a["name"] not in EXCLUDED}
     steps = sorted(n for n, milestone in every.items() if not milestone)
     ordered = [n for job in JOB_ORDER for n in job]
     if sorted(ordered) != steps or any(len({job_of(n) for n in job}) != 1 for job in JOB_ORDER):
@@ -419,8 +517,8 @@ def derive_process(projects, steps):
        where a schedule links the steps, "reasoned" where this importer adds the link.
 
        Within a job, each step passes its product to the next (WITHIN, reasoned). Between jobs, a link the schedules
-       record carries a product, named after the milestone it passes through, or the producing step's
-       output where it is direct (data). Between phases, each step of one passes its work to the next's
+       record carries its source step's product (MADE), through a milestone or direct (data; until 2026-11-30 named
+       after the milestone, which merged several steps' products under one name). Between phases, each step of one passes its work to the next's
        entry steps in PHASE_ORDER, its first or as ENTRY gives, and into testing by step (TESTING)
        (reasoned), so the link holds whichever steps a project runs, a path passing through skipped steps
        of the receiving job. The request comes in from outside to every step nothing feeds, project management
@@ -431,18 +529,21 @@ def derive_process(projects, steps):
        its product goes on to later steps."""
     arcs = []
     for u, v in WITHIN:
-        arcs.append({"product": MADE[u], "src": slug(u), "tgt": slug(v), "basis": "reasoned"})
+        arcs.append({"product": FOUND.get((u, v), MADE[u]), "src": slug(u), "tgt": slug(v), "basis": "reasoned"})
     backwards = []
     for (u, v), via in sorted(links(projects, steps).items(), key=lambda kv: (kv[0][0], kv[0][1] or "")):
         if v is not None and job_of(u) != job_of(v) and SEQUENCE.index(u) > SEQUENCE.index(v):
             backwards.append((u, v))
         elif v is None:
             continue                     # reaching go live through milestones, a checklist: the product goes on
-        elif u in LEVEL:
-            continue                     # a level-of-effort step's link anchors dates, passes no product (LEVEL)
-        elif job_of(u) != job_of(v):
-            arcs.append({"product": PRODUCTS.get(via, MADE[u]), "src": slug(u), "tgt": slug(v),
-                         "basis": "data"})
+        elif u in LEVEL:                 # ties the step's dates to the kick-off: the kick-off's link (LEVEL)
+            if job_of(v) != job_of(u) and (slug(KICK_OFF), slug(v)) not in {(a["src"], a["tgt"]) for a in arcs}:
+                arcs.append({"product": MADE[KICK_OFF], "src": slug(KICK_OFF), "tgt": slug(v), "basis": "data"})
+        elif (u, v) in NOT_PASSED:
+            continue                     # a date link, no product passed (NOT_PASSED)
+        elif job_of(u) != job_of(v):                    # what its source step makes, not the milestone it passes
+            arcs.append({"product": FOUND.get((u, v), MADE[u]), "src": slug(u), "tgt": slug(v),   # (2026-11-30;
+                         "basis": "data"})       # FOUND's name on a schedule's link too, 2026-12-02)
     print(f"schedule links left out, backwards in SEQUENCE: {backwards}")
     linked = {(a["src"], a["tgt"]) for a in arcs}
     first = {job_of(job[0]): job[0] for job in JOB_ORDER}   # each job's first step
@@ -455,41 +556,31 @@ def derive_process(projects, steps):
                     arcs.append({"product": MADE[u], "src": slug(u), "tgt": slug(v), "basis": "reasoned"})
     for u, v in TESTING:
         if (slug(u), slug(v)) not in linked:
+            arcs.append({"product": FOUND.get((u, v), MADE[u]), "src": slug(u), "tgt": slug(v), "basis": "reasoned"})
+    for u, v in KICKS_OFF:
+        if (slug(u), slug(v)) not in {(a["src"], a["tgt"]) for a in arcs}:
             arcs.append({"product": MADE[u], "src": slug(u), "tgt": slug(v), "basis": "reasoned"})
-    for u, v in VALIDATES:
-        arcs.append({"product": MADE[u], "src": slug(u), "tgt": slug(v), "basis": "reasoned"})
     fed = {a["tgt"] for a in arcs}
-    reached = {}                                         # the milestone each step's product reaches first
-    for acts in projects.values():
-        for a in acts:
-            if a["milestone"] and a["name"] in PRODUCTS:
-                for u in a["preds"]:
-                    reached.setdefault(u, a["name"])
-    for n in steps:                                      # the request comes in to every step nothing feeds, project
-        if slug(n) not in fed:                           # management among them, which leaves at the end
-            arcs.append({"product": INTO, "src": None, "tgt": slug(n), "basis": "reasoned"})
-    if "technical design" in steps and slug("technical design") in fed:   # and to technical design, which a project
-        arcs.append({"product": INTO, "src": None,                      # may run with no recorded analysis before
-                     "tgt": slug("technical design"), "basis": "reasoned"})   # it (2026-11-29; C2015-10)
-    for n in LEVEL & set(steps):
-        arcs.append({"product": MADE[n], "src": slug(n), "tgt": None, "basis": "reasoned"})
+    for n in steps:                                      # the request comes in to every step nothing feeds: the
+        if slug(n) not in fed:                           # kick-off (2026-11-30; before, requirements and technical
+            arcs.append({"product": INTO, "src": None, "tgt": slug(n), "basis": "reasoned"})   # design apart)
     process = {
         "jobs": [{"id": j, "name": name} for j, name, _ in JOBS],
         "steps": [{"id": slug(n), "name": label(n), "job": job_of(n)} for n in [s for job in JOB_ORDER for s in job]],
         "arcs": arcs,
         "metrics": [{"name": "duration", "kind": "numerical"}, {"name": "cost", "kind": "numerical"}],
     }
-    # a step that ends some project's work, its product reaching none of the project's other steps, hands the
-    # solution over, out of the process; every other step's product goes on to a later step
+    # what leaves: the release and the supporting work's products (LEAVES, LEVEL), and the product of a step that
+    # ends some project's work, reaching none of its other steps: 11 projects run no release, and a product passes
+    # only through skipped steps of its receiving step's job, so cannot reach the outside through the release
     G = read_master_process(process)
     ends = set()
     for acts in projects.values():
         taken = {slug(a["name"]) for a in acts if a["name"] in steps}
         ends |= {s for s in taken if not any(e.src == s and reaches(e, v, taken, G) for e in G.arcs for v in taken)}
-    for n in steps:
-        if slug(n) in ends and n not in LEVEL:           # a level-of-effort step leaves already (LEVEL)
-            arcs.append({"product": PRODUCTS.get(reached.get(n), MADE[n]), "src": slug(n), "tgt": None,
-                         "basis": "reasoned"})
+    for n in [s for s in LEAVES + sorted(LEVEL) if s in steps] + [s for s in steps if slug(s) in ends]:
+        if (slug(n), None) not in {(a["src"], a["tgt"]) for a in arcs}:
+            arcs.append({"product": MADE[n], "src": slug(n), "tgt": None, "basis": "reasoned"})
     return process
 
 
@@ -587,4 +678,7 @@ def derive_trace(projects):
 
 
 if __name__ == "__main__":
-    fetch() if sys.argv[1:] == ["fetch"] else derive()
+    if sys.argv[1:] == ["fetch"]:
+        fetch()
+    else:
+        derive([p for a in sys.argv[1:] if a.startswith("without=") for p in a.split("=", 1)[1].split(",")])

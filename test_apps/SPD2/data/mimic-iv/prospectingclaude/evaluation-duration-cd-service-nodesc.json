@@ -5,6 +5,17 @@
   0.9
  ],
  "metric": "duration",
+ "settings": {
+  "per_fold": null,
+  "cap": 500,
+  "contexts": true,
+  "preparation": {
+   "folds": {
+    "kind": "others"
+   },
+   "sample": 1500
+  }
+ },
  "projects": [
   {
    "project": "cabg-20000147",
@@ -7531,6 +7542,10 @@
   "model": 0.3717098438345547,
   "baseline": 0.46990427436192683
  },
+ "ratio": {
+  "model": 0.48863016199897125,
+  "baseline": 0.5793711339838155
+ },
  "forecast": {
   "model": 500,
   "baseline": 500,
@@ -7564,6 +7579,10 @@
     "model": 0.4372585928714614,
     "baseline": 0.4497354497354497
    },
+   "ratio": {
+    "model": 0.5718232044198894,
+    "baseline": 0.5619834710743801
+   },
    "forecast": {
     "model": 454,
     "baseline": 454,
@@ -7595,6 +7614,10 @@
    "typical": {
     "model": 0.3604019658987947,
     "baseline": 0.36622073578595316
+   },
+   "ratio": {
+    "model": 0.4425951921389718,
+    "baseline": 0.43405275779376495
    },
    "forecast": {
     "model": 354,
@@ -7628,6 +7651,10 @@
     "model": 0.5215212264150942,
     "baseline": 0.5431290898274839
    },
+   "ratio": {
+    "model": 0.7634716261325705,
+    "baseline": 0.7400356930398573
+   },
    "forecast": {
     "model": 261,
     "baseline": 261,
@@ -7659,6 +7686,10 @@
    "typical": {
     "model": 0.4364035087719299,
     "baseline": 0.42569269521410585
+   },
+   "ratio": {
+    "model": 0.4941860465116279,
+    "baseline": 0.6196473551637278
    },
    "forecast": {
     "model": 107,
@@ -7692,6 +7723,10 @@
     "model": 0.6549067315490672,
     "baseline": 0.9032405294386124
    },
+   "ratio": {
+    "model": 1.6132075471698117,
+    "baseline": 2.9072212065813523
+   },
    "forecast": {
     "model": 107,
     "baseline": 107,
@@ -7723,6 +7758,10 @@
    "typical": {
     "model": 0.5026226832964215,
     "baseline": 0.7071729957805907
+   },
+   "ratio": {
+    "model": 0.8115015974440893,
+    "baseline": 1.7367205542725173
    },
    "forecast": {
     "model": 147,
@@ -7756,6 +7795,10 @@
     "model": 0.4301300881242131,
     "baseline": 0.46519656977391693
    },
+   "ratio": {
+    "model": 0.5499252367502909,
+    "baseline": 0.6124972154154602
+   },
    "forecast": {
     "model": 473,
     "baseline": 473,
@@ -7787,6 +7830,10 @@
    "typical": {
     "model": 0.8630146449295385,
     "baseline": 0.8774436090225564
+   },
+   "ratio": {
+    "model": 2.6925553044312043,
+    "baseline": 3.4759904232732532
    },
    "forecast": {
     "model": 34,

@@ -28,16 +28,15 @@ Fixed before any forecast was run on the dataset:
 
 The importer (importers/import_tawos.py) reads the source in data/moodle/source/ and writes:
 
-1. master_specification.json: the change an issue asks for, with its type and priority as categorical descriptors.
-   Beneath it:
-   - the patch, every issue's, with two optional parts, written in the tracker (development) and its review (peer
-     review), each where the tracker records it (a patch reached review without development logged in 6,867
-     issues; where development is not selected, the patch enters at peer review from outside the tracked work);
+1. master_specification.json: the change an issue asks for, with its type and priority as categorical descriptors
+   and its story points, bound where it was estimated (901 issues) and unbound elsewhere, read at integration and
+   testing. The change brings integration review and testing, once each, acting on the whole change (2026-11-30;
+   before, each component brought them). Beneath it:
+   - the patch, every issue's, with two optional parts, its code (development) and its review (peer review), each
+     where the tracker records it (a patch reached review without development logged in 6,867 issues; where
+     development is not selected, the patch enters at peer review from outside the tracked work, as a patch);
    - a component node for each Moodle component the issue is filed against (every issue has one), named as a
-     categorical descriptor, bringing integration and testing;
-   - an estimate node carrying the story points where the issue was estimated (901 issues; an instance binds every
-     descriptor of its node, so the story points cannot sit on the issue), also bringing integration and testing,
-     so its value reaches their forecasts.
+     categorical descriptor, bringing no step.
 2. master_process.json: four jobs, four steps, one shared process in the workflow's order.
    - Developer: development. Peer reviewer: peer review. Integrator: integration review. Tester: testing.
 3. resources.json: 236 agents, those who moved an issue into each "in progress" status, by their anonymised TAWOS
@@ -71,7 +70,9 @@ block is history only.
 3. An issue left "in progress" while its agent works on others counts the whole time.
 4. Agents are anonymised per project, so experience is followed within Moodle only.
 5. Who moved an issue into a status is taken as who did the stage; a lead may move it for someone else.
-6. 68% of issues are self-assigned; the assigned rest are self-selection's comparison, not its test.
+6. Of the developments with a recorded assignment to their developer, 5,188 are self-assigned and 382 assigned by
+   another, the comparison self-selection's outcome and bias are read against (RESULTS, Self-assigned against
+   assigned work); few assigned, so those figures rest on some 300 issues.
 7. Integration is done by 16 people, so its experience varies little between agents.
 8. No size descriptor for most issues: story points on 5% of them; otherwise type, priority and component only.
 9. Only finished work is kept, stages still in progress dropped: the latest issues lean to the quick ones, most in
@@ -97,7 +98,7 @@ tables are in RESULTS.md.
 |---|---|---|
 | Specification to process mapping | ✓ | 4 distinct processes, each issue's recorded steps its derived steps. |
 | Extension | ✓ | Every step and order kept in 16,400 of 16,400. |
-| Contracts and self-selection | ✓ | A step after the same person's previous step in the issue takes 0.40 times as long, faster for 70%. |
+| Contracts and self-selection | ✓ | A step after the same person's previous step in the issue takes 0.40 times as long, faster for 70%. Self-assigned development runs over 11 points less than assigned, within like issues (0.19 against 0.30 over at r 0.8); forecasts from the self-assigned alone run assigned work a little short (1.10 against 1.04). Choice by speed not shown (51%). |
 | Eligibility, floors and experience | ✓ | A floor on performance with its risk admits steadier people (spread 30 against 125 times). |
 | Accumulation along paths | ✓ | Turnaround, by the time operators; the steps run in turn. |
 | Dependent metrics | – | Turnaround, work and wait measured apart; none set during the work. |

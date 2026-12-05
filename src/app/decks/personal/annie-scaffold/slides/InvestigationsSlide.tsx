@@ -1,0 +1,120 @@
+import { SlideLayout } from '@/components/slides/SlideLayout';
+import { useT } from '../i18n';
+
+// Further investigations, scored by importance (how much the result could change treatment)
+// and ease from Varna (cost, travel, waiting). Researched 1 Dec 2026; see the chat for sources.
+
+type Level = 'high' | 'medium' | 'low';
+type Ease = 'easy' | 'medium' | 'hard';
+
+type State = 'to do' | 'part done' | 'to ask';
+
+interface Inv { name: string; why: string; where: string; importance: Level; ease: Ease; state: State; result?: string }
+
+const STATE_STYLE: Record<State, { bg: string; fg: string; muted?: boolean }> = {
+  'to do':     { bg: 'var(--slide-primary)', fg: '#fff' },
+  'part done': { bg: '#e0ecfb', fg: '#1d4ed8' },
+  'to ask':    { bg: '#fdecc8', fg: '#92400e' },
+};
+
+const items: Inv[] = [
+  { name: 'Movement-disorder neurologist', importance: 'high', ease: 'easy', state: 'to do',
+    why: 'With a normal DaTscan the work-up is an examination, mainly for dystonia',
+    where: 'Varna (e.g. Prof. Deleva) or St. Naum, Sofia' },
+  { name: 'Wilson\'s disease screen', importance: 'high', ease: 'easy', state: 'to ask', result: 'Annie: "no". Tested negative, or not done?',
+    why: 'Onset at about 27 with a movement disorder. Rare, but treatable',
+    where: 'Blood ceruloplasmin, 24 h urine copper, eye check' },
+  { name: 'Measured levodopa test', importance: 'high', ease: 'medium', state: 'to do',
+    why: 'Movement scored before and after a known prescription dose. Mucuna content varies widely',
+    where: 'With the neurologist' },
+  { name: 'Genetic panel', importance: 'high', ease: 'medium', state: 'part done', result: 'Histamine and MTHFR genes tested, not parkinsonism genes',
+    why: 'Dystonia and parkinsonism genes, incl. dopa-responsive dystonia (GCH1)',
+    where: 'Specialist referral, cost' },
+  { name: 'Thyroid recheck', importance: 'medium', ease: 'easy', state: 'to do',
+    why: 'TSH, FT4, FT3 and antibodies every few months; antibodies rising',
+    where: 'Any lab' },
+  { name: 'Stand test (POTS)', importance: 'low', ease: 'easy', state: 'to do',
+    why: 'Pulse lying, then standing for 10 min',
+    where: 'Home or GP' },
+  { name: 'Glucose during a crash', importance: 'low', ease: 'easy', state: 'to do',
+    why: 'Rules blood sugar in or out',
+    where: 'Pharmacy finger-prick meter' },
+  { name: 'SIBO breath test, with methane', importance: 'medium', ease: 'medium', state: 'to do', result: 'Annie thinks it likely; not yet tested',
+    why: 'Methane-type overgrowth causes constipation',
+    where: 'Gastroenterology; check the lab measures methane' },
+];
+
+const LEVELS: Level[] = ['high', 'medium', 'low'];
+// Only columns that hold something: done and declined tests are on the Tests to Date slide
+const EASES: Ease[] = (['easy', 'medium', 'hard'] as Ease[]).filter(e => items.some(i => i.ease === e));
+const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
+
+function Card({ i }: { i: Inv }) {
+  const t = useT();
+  const st = STATE_STYLE[i.state];
+  return (
+    <div className="rounded-md px-2.5 py-1.5 flex flex-col gap-0.5"
+      style={{ backgroundColor: 'var(--slide-bg-card)', border: '1px solid var(--slide-border-primary)', opacity: st.muted ? 0.6 : 1 }}>
+      <div className="flex items-start justify-between gap-1.5">
+        <span className="text-[12px] font-bold leading-tight" style={{ color: 'var(--slide-primary)' }}>{t(i.name)}</span>
+        <span className="text-[8px] font-bold uppercase tracking-wide rounded-full px-1.5 py-[2px] leading-none whitespace-nowrap shrink-0"
+          style={{ backgroundColor: st.bg, color: st.fg }}>{t(i.state)}</span>
+      </div>
+      {i.result && <span className="text-[10.5px] font-semibold leading-snug" style={{ color: 'var(--slide-text)' }}>{t(i.result)}</span>}
+      <span className="text-[10.5px] leading-snug" style={{ color: 'var(--slide-text)' }}>{t(i.why)}</span>
+      <span className="text-[10px] leading-snug" style={{ color: 'var(--slide-text-muted)' }}>{t(i.where)}</span>
+    </div>
+  );
+}
+
+export function InvestigationsSlide() {
+  const t = useT();
+  return (
+    <SlideLayout
+      title={t('Further Investigations')}
+      subtitle={t('Open tests only. Importance: how much the result could change treatment. Ease: cost, travel and waiting from Varna. Start top left.')}
+    >
+      <div className="flex-1 min-h-0 flex flex-col">
+        <div className="flex-1 min-h-0 grid gap-2"
+          style={{ gridTemplateColumns: `90px repeat(${EASES.length}, minmax(0, 1fr))`, gridTemplateRows: 'auto 1.6fr 1fr 1fr' }}>
+          {/* Column headings */}
+          <div className="text-[9px] font-bold uppercase tracking-wider self-end" style={{ color: 'var(--slide-text-muted)' }}>
+            {t('Importance')} ↓ {t('Ease')} →
+          </div>
+          {EASES.map(e => (
+            <div key={e} className="text-[10px] font-bold uppercase tracking-wider pb-0.5"
+              style={{ color: 'var(--slide-primary)', borderBottom: '1px solid var(--slide-border-primary)' }}>
+              {t(cap(e))}
+            </div>
+          ))}
+
+          {/* Rows */}
+          {LEVELS.map(l => (
+            <div key={l} className="contents">
+              <div className="text-[10px] font-bold uppercase tracking-wider pt-1" style={{ color: 'var(--slide-primary)' }}>
+                {t(cap(l))}
+              </div>
+              {EASES.map(e => {
+                const cell = items.filter(i => i.importance === l && i.ease === e);
+                const start = l === 'high' && e === 'easy';
+                return (
+                  <div key={e} className="rounded-md p-1.5 grid gap-1.5 content-start"
+                    style={{
+                      backgroundColor: start ? 'var(--slide-bg-primary-muted)' : 'var(--slide-bg-muted)',
+                      border: start ? '1.5px solid var(--slide-primary)' : undefined,
+                      gridTemplateColumns: e === 'hard' ? '1fr' : 'repeat(2, minmax(0, 1fr))',
+                    }}>
+                    {cell.map(i => <Card key={i.name} i={i} />)}
+                  </div>
+                );
+              })}
+            </div>
+          ))}
+        </div>
+        <p className="text-[9.5px] mt-1.5 shrink-0" style={{ color: 'var(--slide-text-muted)' }}>
+          {t('Not listed: a repeat DaTscan. The last was normal in 2014-15. Bulgaria ran short of the tracer in Mar 2026, and the specialist review may make it unnecessary.')}
+        </p>
+      </div>
+    </SlideLayout>
+  );
+}

@@ -1,0 +1,102 @@
+{
+ "rs": [
+  0.5,
+  0.8,
+  0.9
+ ],
+ "metric": "insulin dose 2",
+ "settings": {
+  "per_fold": 0,
+  "cap": 500,
+  "contexts": false,
+  "preparation": {
+   "folds": {
+    "kind": "others"
+   },
+   "sample": 1500,
+   "score": "steps"
+  }
+ },
+ "projects": [],
+ "summary": {},
+ "typical": {},
+ "folds": [],
+ "steps": {
+  "ward-nurse-inpatient-care-2": {
+   "n": 323,
+   "summary": {
+    "0.5": {
+     "nominal": 0.5,
+     "slack": 0.05707301455353496,
+     "model": 0.48697068403908794,
+     "baseline": 0.47068403908794787
+    },
+    "0.8": {
+     "nominal": 0.19999999999999996,
+     "slack": 0.04565841164282797,
+     "model": 0.25895765472312704,
+     "baseline": 0.19218241042345277
+    },
+    "0.9": {
+     "nominal": 0.09999999999999998,
+     "slack": 0.034243808732120976,
+     "model": 0.19381107491856678,
+     "baseline": 0.07003257328990228
+    }
+   },
+   "typical": {
+    "model": 0.7147869800344174,
+    "baseline": 0.3333333333333333
+   },
+   "ratio": {
+    "model": 1.4404263762631695,
+    "baseline": 0.5
+   },
+   "forecast": {
+    "model": 307,
+    "baseline": 323,
+    "both": 307
+   }
+  }
+ },
+ "every_step": {
+  "summary": {
+   "0.5": {
+    "nominal": 0.5,
+    "slack": 0.05707301455353496,
+    "model": 0.48697068403908794,
+    "baseline": 0.47068403908794787
+   },
+   "0.8": {
+    "nominal": 0.19999999999999996,
+    "slack": 0.04565841164282797,
+    "model": 0.25895765472312704,
+    "baseline": 0.19218241042345277
+   },
+   "0.9": {
+    "nominal": 0.09999999999999998,
+    "slack": 0.034243808732120976,
+    "model": 0.19381107491856678,
+    "baseline": 0.07003257328990228
+   }
+  },
+  "typical": {
+   "model": 0.7147869800344174,
+   "baseline": 0.3333333333333333
+  },
+  "ratio": {
+   "model": 1.4404263762631695,
+   "baseline": 0.5
+  },
+  "forecast": {
+   "model": 307,
+   "baseline": 323,
+   "both": 307
+  },
+  "paired": {
+   "closer": 101,
+   "further": 201,
+   "p": 9.015326337058416e-09
+  }
+ }
+}

@@ -1,0 +1,55 @@
+﻿Get-Process : Cannot find a process with the process identifier 20400.
+At C:\workspace\SlideMaker\test_apps\SPD2\simulation\mimic_iv\queue.ps1:7 char:60
++ ... Also) { $running["already running ($p)"] = Get-Process -Id $p }   # t ...
++                                                ~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (20400:Int32) [Get-Process], ProcessCommandException
+    + FullyQualifiedErrorId : NoProcessFoundForGivenId,Microsoft.PowerShell.Commands.GetProcessCommand
+ 
+start simulation.prospecting housing-evm
+start simulation.prospecting housing-periods
+start simulation.lags
+start simulation.draws dslib-construction
+start simulation.converging dslib-construction duration
+done simulation.lags (exit 0, 0.2 min)
+start simulation.plan_mix dslib-construction
+done simulation.prospecting housing-periods (exit 0, 0.3 min)
+done simulation.converging dslib-construction duration (exit 0, 0.3 min)
+Cannot find an overload for "op_Subtraction" and the argument count: "2".
+At C:\workspace\SlideMaker\test_apps\SPD2\simulation\mimic_iv\queue.ps1:13 char:46
++ ... xitCode), $([math]::Round(((Get-Date) - $p.StartTime).TotalMinutes, 1 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodException
+    + FullyQualifiedErrorId : MethodCountCouldNotFindBest
+ 
+done already running (25544) (exit ,  min)
+start simulation.per_domain dslib-construction
+start simulation.descriptors dslib-construction
+start simulation.descriptors dslib-construction kinds
+done simulation.draws dslib-construction (exit 0, 0.5 min)
+start simulation.claims dslib-construction
+done simulation.prospecting housing-evm (exit 0, 0.7 min)
+start simulation.master_sensitivity dslib-construction
+done simulation.descriptors dslib-construction kinds (exit 0, 0.5 min)
+done simulation.plan_mix dslib-construction (exit 0, 0.7 min)
+done simulation.claims dslib-construction (exit 0, 0.3 min)
+done simulation.per_domain dslib-construction (exit 0, 0.5 min)
+done simulation.descriptors dslib-construction (exit 0, 0.5 min)
+start simulation.partial all
+start simulation.full_sample pharma hours
+start simulation.full_sample wahis days
+start simulation.full_sample scales duration
+start simulation.full_sample moodle turnaround
+done simulation.master_sensitivity dslib-construction (exit 0, 0.8 min)
+done simulation.full_sample pharma hours (exit 0, 1.5 min)
+done simulation.partial all (exit 0, 20.9 min)
+done simulation.full_sample scales duration (exit 0, 21.5 min)
+Cannot find an overload for "op_Subtraction" and the argument count: "2".
+At C:\workspace\SlideMaker\test_apps\SPD2\simulation\mimic_iv\queue.ps1:13 char:46
++ ... xitCode), $([math]::Round(((Get-Date) - $p.StartTime).TotalMinutes, 1 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodException
+    + FullyQualifiedErrorId : MethodCountCouldNotFindBest
+ 
+done already running (26452) (exit ,  min)
+done simulation.full_sample wahis days (exit 0, 35.2 min)
+done simulation.full_sample moodle turnaround (exit 0, 92.1 min)

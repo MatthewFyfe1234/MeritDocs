@@ -12,8 +12,11 @@ forecast replaced by that one for each arm:
             unscaled
    robust   ROBUST: the fit reweighted against outliers (Huber)
    recency  RECENCY: past projects weighted by their age at the project's filing, a half-life of two fold blocks
+   ridge    RIDGE = 1: each input's coefficient shrunk towards none in units of its spread, as dslib_it/combined.py
+   bagging  BAG = 50: the fit refitted on 50 resamples of the points, as dslib_it/combined.py (2026-12-01: these two
+            beyond the DSLIB sources)
 
-   py -m simulation.fit_variants <dataset> <set>     set fallback, ratio, robust or recency, each against the model
+   py -m simulation.fit_variants <dataset> <set>     set fallback, ratio, robust, recency, ridge or bagging, each against the model
                                                      as it is; writes fit-<set>.txt
 
 Each dataset's main evaluation, contexts off, at its usual settings; every arm scored on the projects every arm's
@@ -33,7 +36,8 @@ from simulation.scoring import error, ratio_error
 RUNS = {"bpic2012": ("turnaround", 300), "wahis": ("days", 300), "msha": ("hours", 300), "levy": ("hours", None),
         "pharma": ("hours", None), "dslib-it": ("duration", None), "moodle": ("turnaround", 200),
         "scales": ("duration", 300), "sf-buildings": ("days", 300), "hot": ("work", None), "lade": ("minutes", 500),
-        "dslib-construction": ("cost", None), "etp": ("turnaround", None)}
+        "dslib-construction": ("cost", None), "etp": ("turnaround", None), "mimic-iv": ("duration", None),
+        "mimic-iv-hospital": ("duration", None)}
 ARMS = ("as is", "widen", "shrink", "both")
 
 
@@ -50,7 +54,8 @@ def arm(name, dataset):
     base = evaluation.baseline
     widen, shrink = name in ("widen", "both"), name in ("shrink", "both")
     switches = {"WIDEN": widen, "SHRINK_K": 20 if shrink else None, "STEP_FALLBACK": name == "fallback",
-                "RATIO_FALLBACK": name == "ratio", "ROBUST": name == "robust"}
+                "RATIO_FALLBACK": name == "ratio", "ROBUST": name == "robust",
+                "RIDGE": 1.0 if name == "ridge" else None, "BAG": 50 if name == "bagging" else None}
     if name == "recency":
         switches["RECENCY"] = {"times": preparation.filed(business.load_model(dataset)), "half": half_life(dataset)}
     if widen:
@@ -69,12 +74,28 @@ def median(v):
 
 def main(dataset, arms="main"):
     metric, per_fold = RUNS[dataset]
-    runs = {}
+    runs, stepped = {}, {}
     for name in ARMS if arms == "main" else ("as is", arms):
         print(f"{dataset}: arm {name}", file=sys.stderr, flush=True)
         with arm(name, dataset):
             e = evaluation.evaluation(dataset, per_fold=per_fold, metric=metric, contexts=False)
         runs[name] = {p["project"]: p for p in e["projects"]}
+        if "every_step" in e:                            # scored by step (evaluation.by_steps, 2026-12-02)
+            stepped[name] = e["every_step"]
+    if stepped:
+        pct = lambda x: "-" if x is None else "miss" if x == float("inf") else f"{100 * x:.0f}%"
+        lines = [f"{dataset} {metric}, contexts off, scored by step (every recorded step against the plain median):",
+                 f"  {'arm':8} {'typical m / plain':>18}  {'ratio m / plain':>16}  {'over r 0.8':>10}  closer / further"]
+        for name, a in stepped.items():
+            p = a["paired"]
+            lines.append(f"  {name:8} {pct(a['typical']['model']):>8} / {pct(a['typical']['baseline']):<7}  "
+                         f"{pct(a['ratio']['model']):>6} / {pct(a['ratio']['baseline']):<7}  "
+                         f"{a['summary'][0.8]['model']:>10.2f}  {p['closer']} / {p['further']}, p {p['p']:.3f}")
+        text = "\n".join(lines)
+        print(text, flush=True)
+        name = "fit-variants.txt" if arms == "main" else f"fit-{arms}.txt"
+        (results(dataset) / name).write_text(text + "\n", encoding="utf-8")
+        return
     has = lambda p, kind: p[kind].get(0.5) is not None
     based = any(has(p, "baseline") for ps in runs.values() for p in ps.values())   # DSLIB IT has none: the model alone
     common = sorted(set.intersection(*({q for q, p in ps.items() if has(p, "model") and (has(p, "baseline") or not based)}

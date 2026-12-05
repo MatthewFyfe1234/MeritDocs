@@ -18,6 +18,7 @@ data/levy/source/
 data/etp/source/
 # MIMIC-IV, credentialed: never committed (PhysioNet data use agreement)
 data/mimic-iv/source/
+data/mimic-iv-hospital/source/
 # MIMIC-IV built data, patient-level and under the same agreement: only the write-ups, the dataset's settings, its
 # master process and specification, and the test results committed
 data/mimic-iv/*
@@ -26,6 +27,13 @@ data/mimic-iv/*
 !data/mimic-iv/master_process.json
 !data/mimic-iv/master_specification.json
 !data/mimic-iv/prospectingclaude/
+data/mimic-iv-hospital/*
+!data/mimic-iv-hospital/*.md
+!data/mimic-iv-hospital/dataset.json
+!data/mimic-iv-hospital/master_process.json
+!data/mimic-iv-hospital/master_specification.json
+!data/mimic-iv-hospital/prospectingclaude/
+data/mimic-iv-hospital/prospectingclaude/*.err
 # The run queue's logs (simulation/mimic_iv/queue.ps1), each run's progress and errors
 data/mimic-iv/prospectingclaude/*.err
 # Built datasets, rebuilt by the importers: too large to commit, except those already committed

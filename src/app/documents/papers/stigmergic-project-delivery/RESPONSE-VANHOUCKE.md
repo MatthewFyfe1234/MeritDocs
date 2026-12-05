@@ -1,5 +1,6 @@
 # Response to Vanhoucke
 
+- it's taken a while to get my head into the related work and framing involved in demonstrating concepts int this way, so i hope i still have your patience. Also, the notation is new to me, and I'm still absorbing it to some extent, but outside of the Accumulation definition, I think things are in good order
 - Be upfront: forecasting and scheduling are not my home literature, and are his. SPD supplies the structure and trace such methods need, not a method of its own.
 - LLM use: LLMs were used for the prior art exploration, for the figures, illustrations and table, data prospecting, and during the construction of the paper. This version has been fully revised by me. My earlier revisions were lighter, and outside the abstract and Sections 1 to 4 the version you reviewed had less of my own review. LLM models were found to be very useful for drawing figures, exploring related work and for triangulating the paper. The models were not found to be useful for the writing itself, apart from at the templating stage. All illustrations are generated, all writing is hand written or thoroughly curated
 - Self-selection: it is the default, with system selection (e.g. ranking by experience) a bolt-on policy. The contribution enables stigmergic coordination (action, agent, medium, trace). The real test is allocation from the trace vs without it, now future work.
@@ -14,8 +15,9 @@
 - Job splitting / parallel: the wording was ambiguous, not misread. Both are within-job and out of scope.
 - Management overhead: plausible but never made explicit. It now is (Section 6).
 - Project control (not raised by him, but his field): new paragraph in Section 6 on step-level actual vs expected, citing his integrated control and Measuring Time books. Control in SPD is forecasting by the same mechanism as execution proceeds, recorded values replacing forecasts; it is now a named contribution, and the reflections on trace-based control are in Section 6.
-- ∅ in Eq. (12): the empty context is now introduced in the Forecast definition, where every past record at a step counts; the Project equation pools over the eligible agents.
+- ∅ in Eq. (12): the empty context is now introduced in the Context definition, conditioning on nothing so every record counts; the Project equation pools over the eligible agents.
 - Wanted to highlight a contribution which i felt wasnt clear in the earlier review - alignment
+- the work isn't focussed on forecasting accuracy/fine grained domain representation as it is on demonstration of mechanisms
 - the demo code validates all data on initialisation, to keep the code very to the point. All error handling is isolated, in business/checks.py, which checks the conditions the model places on a dataset once, before it is read, so the rest of the business layer can assume them
 - the MIMIC dates are shifted per patient, so a caregiver's records can't be put in order and exposure can't build up to be tested; forecasting still holds, calibrated on 20,775 stays
 - Some choices may look more elaborate than the paper needs, such as distinguishing agents, tools and materials, where forecasting treats them alike. They serve parts of the wider platform outside the paper's scope (contracts and eligibility, wear, material flows), and are kept so the paper's model stays a faithful subset of it. Where any choice looks unnecessary, I'd welcome the flag, and will either justify or simplify it.

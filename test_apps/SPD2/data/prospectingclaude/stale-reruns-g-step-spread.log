@@ -1,0 +1,11 @@
+﻿start simulation.step_spread dslib-it
+done simulation.step_spread dslib-it (exit 0, 0.2 min)
+start simulation.step_spread dslib-construction
+done simulation.step_spread dslib-construction (exit 0, 0.2 min)
+start simulation.step_spread moodle
+done simulation.step_spread moodle (exit 0, 0.3 min)
+start simulation.step_spread wahis
+done simulation.step_spread wahis (exit 0, 0.2 min)
+start simulation.step_spread mimic-iv
+done simulation.step_spread mimic-iv (exit 0, 0.5 min)
+all done

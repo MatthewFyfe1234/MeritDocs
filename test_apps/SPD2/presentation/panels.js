@@ -36,7 +36,8 @@ function typeCard(name, id, instances) {
 // Agents, under each job they are qualified for (an agent may appear under several). With a project
 // shown, the jobs with no steps in it are faded, and once it is offered, so are the agents not in Elig(j).
 // Once a job's contract is taken, the agent holding it is marked, and in a replay everyone else recorded
-// on the job.
+// on the job. A job no agent is qualified for is left out, and the count of those noted (2026-12-01: a dataset whose
+// records name agents at only some steps, mimic-iv-hospital, else lists dozens of empty skillsets).
 export function renderAgents(M) {
   const view = state.view;
   const body = document.querySelector("#agents .body");
@@ -44,8 +45,10 @@ export function renderAgents(M) {
   if (!agents.length) return body.replaceChildren(el("div", "empty", "No agents in this dataset"));
   const types = el("div", "types");
   const inProject = j => !view || [...view.steps].some(s => M.G.steps[s].job === j);
+  let unstaffed = 0;
   for (const job of Object.values(M.G.jobs)) {
     const qualified = agents.filter(a => a.qualifications.includes(job.id));
+    if (!qualified.length) { unstaffed++; continue; }
     const elig = view?.eligible?.[job.id];
     const card = typeCard(job.name, job.id, qualified.map(a => {
       const faded = elig !== undefined && !elig.includes(a.id);
@@ -63,7 +66,10 @@ export function renderAgents(M) {
     if (!inProject(job.id)) card.classList.add("faded");
     types.append(card);
   }
-  body.replaceChildren(types);
+  const note = unstaffed
+    ? [el("div", "empty", `${unstaffed} skillset${unstaffed > 1 ? "s" : ""} with no agent in the records, not shown`)]
+    : [];
+  body.replaceChildren(types, ...note);
 }
 
 export function renderResources(M) {

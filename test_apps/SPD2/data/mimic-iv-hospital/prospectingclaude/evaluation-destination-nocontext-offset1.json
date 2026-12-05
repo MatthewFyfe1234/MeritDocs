@@ -1,0 +1,57 @@
+{
+ "rs": [
+  0.5,
+  0.8,
+  0.9
+ ],
+ "metric": "destination",
+ "settings": {
+  "per_fold": 0,
+  "cap": 500,
+  "contexts": false,
+  "preparation": {
+   "folds": {
+    "kind": "others"
+   },
+   "sample": 1500,
+   "score": "steps"
+  }
+ },
+ "projects": [],
+ "summary": {},
+ "typical": {},
+ "folds": [],
+ "steps": {},
+ "categorical": {
+  "discharge-coordinator-patient-access-bed-management-2": {
+   "n": 500,
+   "values": {
+    "Home": {
+     "share": 0.346,
+     "brier": {
+      "model": 0.20144892116,
+      "baseline": 0.2264333244005469
+     }
+    },
+    "Home health care": {
+     "share": 0.32,
+     "brier": {
+      "model": 0.1995918801,
+      "baseline": 0.2178073993017864
+     }
+    },
+    "Skilled nursing facility": {
+     "share": 0.182,
+     "brier": {
+      "model": 0.14046151926,
+      "baseline": 0.14892022255530885
+     }
+    }
+   },
+   "likeliest": {
+    "model": 0.448,
+    "baseline": 0.346
+   }
+  }
+ }
+}

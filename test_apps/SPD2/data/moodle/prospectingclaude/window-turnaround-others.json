@@ -5,6 +5,21 @@
   0.9
  ],
  "metric": "turnaround",
+ "settings": {
+  "per_fold": null,
+  "cap": null,
+  "contexts": false,
+  "preparation": {
+   "years": [
+    2011,
+    2018
+   ],
+   "folds": {
+    "kind": "time",
+    "months": 6
+   }
+  }
+ },
  "projects": [
   {
    "project": "MDL-25883",
@@ -7531,6 +7546,10 @@
   "model": 0.6277981259383232,
   "baseline": 0.5916292842652529
  },
+ "ratio": {
+  "model": 1.0772068527819518,
+  "baseline": 1.1174156701872002
+ },
  "forecast": {
   "model": 500,
   "baseline": 500,
@@ -7564,6 +7583,10 @@
     "model": 0.9458180484225972,
     "baseline": 0.946917808219178
    },
+   "ratio": {
+    "model": 7.142857142857168,
+    "baseline": 7.226984126984128
+   },
    "forecast": {
     "model": 212,
     "baseline": 212,
@@ -7595,6 +7618,10 @@
    "typical": {
     "model": 0.7146813024732271,
     "baseline": 0.7144921093576351
+   },
+   "ratio": {
+    "model": 1.2841999053413649,
+    "baseline": 1.2855054271786117
    },
    "forecast": {
     "model": 500,
@@ -7628,6 +7655,10 @@
     "model": 0.9799677642182824,
     "baseline": 0.9794762915782025
    },
+   "ratio": {
+    "model": 5.305949008498585,
+    "baseline": 5.212042502951593
+   },
    "forecast": {
     "model": 393,
     "baseline": 393,
@@ -7659,6 +7690,10 @@
    "typical": {
     "model": 0.8054427784243836,
     "baseline": 0.8085729499467519
+   },
+   "ratio": {
+    "model": 1.2631711680701312,
+    "baseline": 1.272364217252396
    },
    "forecast": {
     "model": 500,

@@ -19,6 +19,9 @@ Rerun with each fold's past the records ended before it (evaluation-duration.jso
 | Over at r 0.8 (nominal 0.20) | 0.40 | 0.42 |
 | Over at r 0.9 (nominal 0.10) | 0.28 | 0.33 |
 
+On every case, no sample (evaluation-duration-every.json, the 6,037 both forecast, the model 7,152 of 7,781): 56%
+against 55%, ratio error 74% against 72%, over at r 0.8 0.40 against 0.43.
+
 Baseline forecast, each step from its own past records alone (no descriptors or context), accumulated along the
 process (descriptors-off-duration.json, 494 cases): 60%, over at r 0.5 / 0.8 / 0.9 0.68 / 0.44 / 0.34.
 
@@ -157,8 +160,11 @@ Each step running at a fold's start entered its past at least as long as it had 
 ended values that long or longer (simulation/running_bound.py; forward-combined.txt, arms declared in advance), on
 the 379 cases every arm forecast: the model 57% to 47% (ratio error 77% to 65%, 0.40 to 0.26 over at r 0.8), ahead of
 the baseline's 53%. Calibrated on earlier folds as well, no further gain (48%); the baseline calibrated alike 50%
-(ratio error 63% against the model's 64%), the model closer on 209 cases against 168 (p 0.04). The baseline learns
-from finished cases only, so cannot take running ones as a lower bound: the window again.
+(ratio error 63% against the model's 64%), the model closer on 209 cases against 168 (p 0.04). Given running cases as a
+lower bound too (simulation/baseline_bound.py, baseline-bound.txt: each case begun before the half-year and not
+finished entering the baseline's past at least as long as it had run), the baseline reaches 50% (ratio error 63%,
+0.28 over at r 0.8) against the bounded model's 47% (65%, 0.26), closer in 186 cases against 172 (p 0.49): level.
+The courts' forward gain was the bound, open to either forecast, not the steps.
 
 ### The judges
 

@@ -40,7 +40,9 @@ LaTeX (a sparse clone, read only); it writes:
    only where the delivery is read back ("delivered"): nothing known when a task is posted selects it, the word
    being in most issues' template.
 2. master_process.json: four steps, the claimant's draft, awaiting review (reviewers), revision under review (the
-   claimant) and the merge (the merger), in two jobs, the claimant's and the reviewers'.
+   claimant) and the merge (the merger), in two jobs, the claimant's and the reviewers'. Where several reviewed a
+   proof, awaiting review is attributed to the first to review, the revision after it to the claimant, and the merge
+   to whoever merged it.
 3. resources.json: 92 contributors, numbered, no account names kept; tools, the AI prover's label (aristotle) and
    the blueprint lemmas the tasks draw on.
 4. selections.json: one per task.

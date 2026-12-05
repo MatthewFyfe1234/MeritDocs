@@ -4,20 +4,20 @@ pre-op (400 tested)
   nothing: 400; multimodal (bootstrap share 0.00, critical bandwidth 1.43, spread sd 2.13)
     the smaller mode, below -5.28: 22 records (6%), median actual 0.02 against 37.7
   descriptors: 400; multimodal (bootstrap share 0.00, critical bandwidth 1.68, spread sd 2.01)
-    the smaller mode, below -5.85: 22 records (6%), median actual 0.02 against 37.7
-  descriptors and service: 400; multimodal (bootstrap share 0.00, critical bandwidth 1.72, spread sd 2.00)
-    the smaller mode, below -5.83: 22 records (6%), median actual 0.02 against 37.7
-  descriptors and hour: 399; multimodal (bootstrap share 0.00, critical bandwidth 1.53, spread sd 1.94)
-    the smaller mode, below -5.44: 21 records (5%), median actual 0.02 against 37.7
-  descriptors and through the ED: 400; multimodal (bootstrap share 0.00, critical bandwidth 1.67, spread sd 1.98)
+    the smaller mode, below -5.84: 22 records (6%), median actual 0.02 against 37.7
+  descriptors and service: 399; multimodal (bootstrap share 0.00, critical bandwidth 1.72, spread sd 2.01)
+    the smaller mode, below -5.84: 22 records (6%), median actual 0.02 against 37.5
+  descriptors and hour: 395; multimodal (bootstrap share 0.00, critical bandwidth 1.58, spread sd 1.93)
+    the smaller mode, below -5.54: 21 records (5%), median actual 0.02 against 38.2
+  descriptors and through the ED: 400; multimodal (bootstrap share 0.00, critical bandwidth 1.66, spread sd 1.97)
+    the smaller mode, below -5.65: 22 records (6%), median actual 0.02 against 37.7
+  descriptors and placebo: 400; multimodal (bootstrap share 0.00, critical bandwidth 1.67, spread sd 2.02)
     the smaller mode, below -5.81: 22 records (6%), median actual 0.02 against 37.7
-  descriptors and placebo: 400; multimodal (bootstrap share 0.00, critical bandwidth 1.67, spread sd 2.01)
-    the smaller mode, below -5.81: 22 records (6%), median actual 0.02 against 37.7
-  without the descriptors, the sides of the antimode (-5.28) by its value: Cramer's V 0.22 (shuffles as high 0.24); with it multimodal
-  without service, the sides of the antimode (-5.85) by its value: Cramer's V 0.14 (shuffles as high 0.07); with it multimodal
-  without hour, the sides of the antimode (-5.85) by its value: Cramer's V 0.30 (shuffles as high 0.00); with it multimodal
-  without through the ED, the sides of the antimode (-5.85) by its value: Cramer's V 0.09 (shuffles as high 0.09); with it multimodal
-  without placebo, the sides of the antimode (-5.85) by its value: Cramer's V 0.13 (shuffles as high 0.08); with it multimodal
+  without the descriptors, the sides of the antimode (-5.28) by its value: Cramer's V 0.30 (shuffles as high 0.00); with it multimodal
+  without service, the sides of the antimode (-5.84) by its value: Cramer's V 0.14 (shuffles as high 0.06); with it multimodal
+  without hour, the sides of the antimode (-5.84) by its value: Cramer's V 0.30 (shuffles as high 0.00); with it multimodal
+  without through the ED, the sides of the antimode (-5.84) by its value: Cramer's V 0.09 (shuffles as high 0.09); with it multimodal
+  without placebo, the sides of the antimode (-5.84) by its value: Cramer's V 0.13 (shuffles as high 0.08); with it multimodal
 
 Steps multimodal, by setting
   nothing: 1 of 1
@@ -26,7 +26,7 @@ Steps multimodal, by setting
   descriptors and hour: 1 of 1
   descriptors and through the ED: 1 of 1
   descriptors and placebo: 1 of 1
-  a multimodal spread's sides told apart by the descriptors: 0 of 1
+  a multimodal spread's sides told apart by the descriptors: 1 of 1
   a multimodal spread's sides told apart by service: 0 of 1
   a multimodal spread's sides told apart by hour: 1 of 1
   a multimodal spread's sides told apart by through the ED: 0 of 1

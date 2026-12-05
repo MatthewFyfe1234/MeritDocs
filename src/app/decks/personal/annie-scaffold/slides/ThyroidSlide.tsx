@@ -1,4 +1,5 @@
 import { SlideLayout } from '@/components/slides/SlideLayout';
+import { useLang, useT } from '../i18n';
 
 // Annie's thyroid blood tests, Nov 2025 to Nov 2026 (from her spreadsheet).
 // One axis per measure: TSH, FT4 and FT3 have different scales, so they get separate panels on a shared time axis.
@@ -44,14 +45,15 @@ function MistakeBand({ h }: { h: number }) {
 }
 
 function Panel({ title, vals, lo, hi, max, h = 104 }: { title: string; vals: number[]; lo: number; hi: number; max: number; h?: number }) {
+  const t = useT();
   const top = 6, bottom = h - 6;
   const y = (v: number) => top + (1 - v / max) * (bottom - top);
   const path = vals.map((v, i) => `${i === 0 ? 'M' : 'L'} ${x(dates[i])} ${y(v)}`).join(' ');
   return (
     <div className="flex flex-col">
       <div className="flex items-baseline gap-2">
-        <span className="text-[11px] font-bold" style={{ color: INK }}>{title}</span>
-        <span className="text-[9px]" style={{ color: 'var(--slide-text-muted)' }}>normal {lo} to {hi}</span>
+        <span className="text-[11px] font-bold" style={{ color: INK }}>{t(title)}</span>
+        <span className="text-[9px]" style={{ color: 'var(--slide-text-muted)' }}>{t('normal')} {lo} {t('to')} {hi}</span>
       </div>
       <svg viewBox={`0 0 ${W} ${h}`} className="w-full block">
         <MistakeBand h={h} />
@@ -78,11 +80,12 @@ function Panel({ title, vals, lo, hi, max, h = 104 }: { title: string; vals: num
 }
 
 function DoseStrip({ h = 46 }: { h?: number }) {
+  const t = useT();
   const max = 6, top = 4, bottom = h - 2;
   const y = (v: number) => top + (1 - v / max) * (bottom - top);
   return (
     <div className="flex flex-col">
-      <span className="text-[11px] font-bold" style={{ color: INK }}>Thyrozol, tablets per day</span>
+      <span className="text-[11px] font-bold" style={{ color: INK }}>{t('Thyrozol, tablets per day')}</span>
       <svg viewBox={`0 0 ${W} ${h}`} className="w-full block">
         <MistakeBand h={h} />
         <line x1={PL} x2={W - PR} y1={bottom} y2={bottom} stroke="var(--slide-border)" />
@@ -102,6 +105,7 @@ function DoseStrip({ h = 46 }: { h?: number }) {
 }
 
 function TimeAxis() {
+  const locale = useLang() === 'bg' ? 'bg-BG' : 'en-GB';
   const ticks = ['2025-11-01', '2026-01-01', '2026-03-01', '2026-05-01', '2026-07-01', '2026-09-01', '2026-11-01'];
   return (
     <svg viewBox={`0 0 ${W} 16`} className="w-full block">
@@ -109,7 +113,7 @@ function TimeAxis() {
         const tt = new Date(t).getTime();
         return (
           <text key={t} x={x(tt)} y={11} textAnchor="middle" fontSize="9.5" fill="var(--slide-text-muted)">
-            {new Date(tt).toLocaleDateString('en-GB', { month: 'short', year: '2-digit' })}
+            {new Date(tt).toLocaleDateString(locale, { month: 'short', year: '2-digit' })}
           </text>
         );
       })}
@@ -126,10 +130,11 @@ const shows = [
 ];
 
 export function ThyroidSlide() {
+  const t = useT();
   return (
     <SlideLayout
-      title="Thyroid, Nov 2025 to Nov 2026"
-      subtitle="Blood tests. Shaded band: normal range. Orange points: outside range. Dashed box: medication taken by mistake."
+      title={t('Thyroid, Nov 2025 to Nov 2026')}
+      subtitle={t('Blood tests. Shaded band: normal range. Orange points: outside range. Dashed box: medication taken by mistake.')}
     >
       <div className="flex-1 min-h-0 flex gap-6">
         {/* Charts on a shared time axis */}
@@ -143,30 +148,30 @@ export function ThyroidSlide() {
 
         <div className="flex-1 flex flex-col gap-4 min-h-0">
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-wider" style={{ color: INK }}>What it shows</span>
+            <span className="text-[10px] font-bold uppercase tracking-wider" style={{ color: INK }}>{t('What it shows')}</span>
             <ul className="flex flex-col gap-1.5 mt-1.5">
               {shows.map(s => (
                 <li key={s} className="text-[11px] leading-snug pl-3 relative" style={{ color: 'var(--slide-text)' }}>
-                  <span className="absolute left-0" style={{ color: INK }}>•</span>{s}
+                  <span className="absolute left-0" style={{ color: INK }}>•</span>{t(s)}
                 </li>
               ))}
             </ul>
           </div>
 
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-wider" style={{ color: INK }}>Antibodies</span>
+            <span className="text-[10px] font-bold uppercase tracking-wider" style={{ color: INK }}>{t('Antibodies')}</span>
             <table className="w-full mt-1.5 text-[10.5px]" style={{ color: 'var(--slide-text)' }}>
               <thead>
                 <tr style={{ color: 'var(--slide-text-muted)', borderBottom: '1px solid var(--slide-border)' }}>
-                  <th className="text-left font-semibold py-0.5">Date</th>
+                  <th className="text-left font-semibold py-0.5">{t('Date')}</th>
                   <th className="text-right font-semibold py-0.5">TPO (&lt;{TPO_MAX})</th>
-                  <th className="text-right font-semibold py-0.5">Thyroglobulin (&lt;{TG_MAX})</th>
+                  <th className="text-right font-semibold py-0.5">{t('Thyroglobulin')} (&lt;{TG_MAX})</th>
                 </tr>
               </thead>
               <tbody>
                 {antibodies.map(a => (
                   <tr key={a.date} style={{ borderBottom: '1px solid var(--slide-border)' }}>
-                    <td className="py-0.5">{a.date}</td>
+                    <td className="py-0.5">{t(a.date)}</td>
                     <td className={`text-right py-0.5 ${a.tpo > TPO_MAX ? 'font-bold' : ''}`}>{a.tpo}</td>
                     <td className={`text-right py-0.5 ${a.tg > TG_MAX ? 'font-bold' : ''}`}>{a.tg}</td>
                   </tr>
@@ -174,15 +179,15 @@ export function ThyroidSlide() {
               </tbody>
             </table>
             <p className="text-[9.5px] mt-1" style={{ color: 'var(--slide-text-muted)' }}>
-              Bold: above normal. TRAb negative (&lt;0.8) in Jul and Aug, which argues against Graves' disease.
+              {t("Bold: above normal. TRAb negative (<0.8) in Jul and Aug, which argues against Graves' disease.")}
             </p>
           </div>
 
           <div className="rounded-md px-3 py-2" style={{ border: '1px dashed var(--slide-accent)' }}>
             <span className="text-[8px] font-bold uppercase tracking-wider rounded-sm px-1.5 py-[2px] leading-none"
-              style={{ border: '1px dashed var(--slide-accent)', color: 'var(--slide-accent)' }}>suspected</span>
+              style={{ border: '1px dashed var(--slide-accent)', color: 'var(--slide-accent)' }}>{t('suspected')}</span>
             <p className="text-[11px] leading-snug mt-1.5" style={{ color: 'var(--slide-text)' }}>
-              Rising antibodies suggest autoimmune thyroiditis (Hashimoto's), which can slowly make the thyroid underactive. Recheck every few months.
+              {t("Rising antibodies suggest autoimmune thyroiditis (Hashimoto's), which can slowly make the thyroid underactive. Recheck every few months.")}
             </p>
           </div>
         </div>

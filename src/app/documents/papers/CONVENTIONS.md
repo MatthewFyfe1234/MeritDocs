@@ -4,8 +4,7 @@ Applies to every paper under `src/app/documents/papers/`. A paper's own `NOTES.m
 
 ## Prose
 
-- Write plain, compact academic prose. State the claim and its support, nothing more. No rhetorical turns, no
-  addressing the reader, no signposting, no flourishes.
+- Write plain, compact academic prose. State the claim and its support, nothing more. No rhetorical turns, no addressing the reader, no signposting, no flourishes.
 - Say what something is. Don't pad with what it isn't.
 - Draft close to the author's own words. When in doubt, cut.
 - Don't answer objections nobody in the paper has raised. Keep such replies for reviewers.
@@ -16,8 +15,7 @@ Applies to every paper under `src/app/documents/papers/`. A paper's own `NOTES.m
 
 ## Lists and asides
 
-- Put an inline list or gloss in brackets where commas would blur the sentence: "four fixed steps (Mark Out, Lay Out,
-  Nail Frame and Stack Panel)", not "four fixed steps, Mark Out, Lay Out, Nail Frame and Stack Panel".
+- Put an inline list or gloss in brackets where commas would blur the sentence: "four fixed steps (Mark Out, Lay Out, Nail Frame and Stack Panel)", not "four fixed steps, Mark Out, Lay Out, Nail Frame and Stack Panel".
 - Treat a secondary aside with a citation the same way: "(in the spirit of cardinality-based extensions [4])".
 - Mark a list that isn't exhaustive: "and so on" or "and the like".
 
@@ -48,18 +46,13 @@ Applies to every paper under `src/app/documents/papers/`. A paper's own `NOTES.m
 - Don't state a result as a proposition unless it proves something the definitions don't already say.
 - Keep notation only where it is used. Don't formalise an aside.
 - Limitations of the model go in Limitations, not in the contributions.
-- Give parallel objects parallel definitions, in the same order: what it breaks down, how its parts relate, its
-  notation with the symbol for a single member ("a single one written $x$"), and what each member has.
+- Give parallel objects parallel definitions, in the same order: what it breaks down, how its parts relate, its notation with the symbol for a single member ("a single one written $x$"), and what each member has.
 - Place an attribute's definition straight after the object it belongs to, as Descriptor after the specification.
-- Mark an instance with a hat: $\hat{x}$ is an instance of $x$, and $\hat{T}$ of $T$. Keep hats off metrics,
-  forecasts and other quantities, where readers take a hat to mean an estimate ($\hat{y}$).
-- Mark another object of the same kind with a prime, instance or not: $i'$ is another project, $\hat{T}'$ another
-  selection.
+- Mark an instance with a hat: $\hat{x}$ is an instance of $x$, and $\hat{T}$ of $T$. Keep hats off metrics, forecasts and other quantities, where readers take a hat to mean an estimate ($\hat{y}$).
+- Mark another object of the same kind with a prime, instance or not: $i'$ is another project, $\hat{T}'$ another selection.
 - Before introducing a symbol, check it isn't already in use, including in figures and examples.
-- Declare every symbol in the prose once and only once, at or before its first use in an equation ("written
-  $X$"). Don't re-declare it in a later definition; refer to it by name.
-- Keep a verb to one sense: "bound" for a value given on an instance, "carry" for a product on an arc, "typed" for
-  products. Inside the definitions, avoid "define" for what the model does (use "specify").
+- Declare every symbol in the prose once and only once, at or before its first use in an equation ("written $X$"). Don't re-declare it in a later definition; refer to it by name.
+- Keep a verb to one sense: "bound" for a value given on an instance, "carry" for a product on an arc, "typed" for products. Inside the definitions, avoid "define" for what the model does (use "specify").
 - Write the model's master objects at the level of the domain, not of a project.
 
 ## Claims and citations
@@ -73,11 +66,9 @@ Applies to every paper under `src/app/documents/papers/`. A paper's own `NOTES.m
 
 ### Local copies of sources
 
-- Save every source you download to a `sources/` folder in the paper's own directory. Check for a copy there before
-  downloading it again.
+- Save every source you download to a `sources/` folder in the paper's own directory. Check for a copy there before downloading it again.
 - Name the file by its citation key: `reijers2003.pdf`.
-- If the copy isn't the cited version, add what it is to the name: `flyvbjerg2021-summary.pdf`, `iec62264-preview.pdf`.
-  Give a source with no citation key a descriptive name.
+- If the copy isn't the cited version, add what it is to the name: `flyvbjerg2021-summary.pdf`, `iec62264-preview.pdf`. Give a source with no citation key a descriptive name.
 - Check the first page against the reference before filing the copy.
 
 ## Figures
@@ -85,9 +76,7 @@ Applies to every paper under `src/app/documents/papers/`. A paper's own `NOTES.m
 - Figures and text must agree. A change to one means checking the other.
 - Redesign one figure and confirm it before changing its siblings.
 - Numbers, labels and terms in a figure match the text and tables.
-- In specification and process figures, draw a mapping as leaving its node horizontally, running along a trunk and then an in-lane channel, and entering a
-  step at its top-left. Products enter at the top-centre or side. Products crossing the process boundary flow downward
-  across the edge of the lanes. Shared routing lives in the paper's `figure-routing.ts`.
+- In specification and process figures, draw a mapping as leaving its node horizontally, running along a trunk and then an in-lane channel, and entering a step at its top-left. Products enter at the top-centre or side. Products crossing the process boundary flow downward across the edge of the lanes. Shared routing lives in the paper's `figure-routing.ts`.
 - Draw unselected elements faded: `#f6f6f6` fill, `#cfcfcf` dashed stroke, `#bbb` text, `#dedede` mappings.
 - Keep worked numbers illustrative but not suspiciously exact: recorded values shouldn't match forecasts perfectly.
 
@@ -106,12 +95,10 @@ Set `revisions: true` in the paper's config. Deletions aren't marked. Text insid
 
 ## JSX pitfalls
 
-- JSX drops whitespace across a line break next to a tag. Where a line ends in text or a closing tag and the next begins
-  with a tag, keep them on one line or add `{' '}`.
+- JSX drops whitespace across a line break next to a tag. Where a line ends in text or a closing tag and the next begins with a tag, keep them on one line or add `{' '}`.
 - In SVG `<text>`, build a label as one template string, because separate text nodes can overlap when rendered.
 - To search `sections/` with a glob, use the directory as the path. A glob with a `sections/` prefix can fail silently.
-- In a LaTeX string, keep the space after `\\ ` (a spaced backslash) when editing. Losing it turns `\\ \\bigl` into
-  `\\\\bigl`, which KaTeX renders as a line break followed by the literal text "bigl".
+- In a LaTeX string, keep the space after `\\ ` (a spaced backslash) when editing. Losing it turns `\\ \\bigl` into `\\\\bigl`, which KaTeX renders as a line break followed by the literal text "bigl".
 - Split a long equation over lines with `aligned` rather than let it overflow the column.
 
 ## NOTES.md
@@ -125,5 +112,4 @@ Set `revisions: true` in the paper's config. Deletions aren't marked. Text insid
 - "Ok" approves the point agreed, not extras. Ask about those separately.
 - When condensing or rewriting, keep every settled decision and its wording.
 - Say so when you disagree. Honest disagreement is wanted, and agreement for its own sake is not.
-- Triage external reviews against what is already decided. Don't reopen a settled point because a reviewer raises it.
-  A paper's `REVIEWER-IGNORES.md` lists its settled points; check it first, and add to it when a point is settled.
+- Triage external reviews against what is already decided. Don't reopen a settled point because a reviewer raises it. A paper's `REVIEWER-IGNORES.md` lists its settled points; check it first, and add to it when a point is settled.

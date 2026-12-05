@@ -18,6 +18,10 @@ Full output in evaluation-days.json in prospectingclaude/.
 
 Model and baseline on the 263 outbreaks both forecast (the model 342 of 500).
 
+On every outbreak, no sample (evaluation-days-every.json, the 5,247 both forecast, the model 7,088 of 9,366): 76%
+against 100%, ratio error 123% against 163%, over at r 0.8 0.50 against 0.61. Both are further off than on the
+sample, the model's lead the same.
+
 Baseline forecast, each step from its own past records alone (no descriptors or context), accumulated along the
 process (descriptors-off-days.json, 500 outbreaks): 88%, over at r 0.8 0.24.
 
@@ -85,8 +89,10 @@ step's ended values that long or longer (simulation/running_bound.py, running-bo
 forecast: the model 56% to 50% (ratio error 97% to 83%, 0.41 to 0.33 over at r 0.8) against the baseline's 81%.
 With calibration on earlier folds and the whole step where nothing matches as well (per-domain.txt, arms declared in
 advance): all 500 outbreaks forecast, 53% (ratio error 77%, 0.22 over at r 0.8) against the baseline calibrated
-alike, 67% (143%, 0.25); closer than it in 142 outbreaks against 99 (p 0.007). The baseline learns from finished
-outbreaks only, so cannot take running ones as a lower bound; part of the lead is the steps' use of partial records.
+alike, 67% (143%, 0.25); closer than it in 142 outbreaks against 99 (p 0.007). Given running outbreaks as a lower bound
+too (simulation/baseline_bound.py, baseline-bound.txt), the baseline reaches 66% (ratio error 103%, 0.39 over at r
+0.8) against the bounded model's 50% (83%, 0.33), the model closer in 130 outbreaks against 101 (p 0.07): the lead
+mostly holds on equal terms.
 
 ### Each context with and without the descriptors
 

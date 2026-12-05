@@ -1,0 +1,102 @@
+{
+ "rs": [
+  0.5,
+  0.8,
+  0.9
+ ],
+ "metric": "tests per day",
+ "settings": {
+  "per_fold": 0,
+  "cap": 500,
+  "contexts": false,
+  "preparation": {
+   "folds": {
+    "kind": "others"
+   },
+   "sample": 1500,
+   "score": "steps"
+  }
+ },
+ "projects": [],
+ "summary": {},
+ "typical": {},
+ "folds": [],
+ "steps": {
+  "biomedical-scientist-laboratory-medicine-2": {
+   "n": 500,
+   "summary": {
+    "0.5": {
+     "nominal": 0.5,
+     "slack": 0.04512936824065242,
+     "model": 0.38085539714867617,
+     "baseline": 0.45010183299389
+    },
+    "0.8": {
+     "nominal": 0.19999999999999996,
+     "slack": 0.036103494592521934,
+     "model": 0.17515274949083504,
+     "baseline": 0.17922606924643583
+    },
+    "0.9": {
+     "nominal": 0.09999999999999998,
+     "slack": 0.02707762094439145,
+     "model": 0.1079429735234216,
+     "baseline": 0.0835030549898167
+    }
+   },
+   "typical": {
+    "model": 0.2557920848499843,
+    "baseline": 0.340809787357996
+   },
+   "ratio": {
+    "model": 0.3031678740074648,
+    "baseline": 0.3941159335857851
+   },
+   "forecast": {
+    "model": 491,
+    "baseline": 500,
+    "both": 491
+   }
+  }
+ },
+ "every_step": {
+  "summary": {
+   "0.5": {
+    "nominal": 0.5,
+    "slack": 0.04512936824065242,
+    "model": 0.38085539714867617,
+    "baseline": 0.45010183299389
+   },
+   "0.8": {
+    "nominal": 0.19999999999999996,
+    "slack": 0.036103494592521934,
+    "model": 0.17515274949083504,
+    "baseline": 0.17922606924643583
+   },
+   "0.9": {
+    "nominal": 0.09999999999999998,
+    "slack": 0.02707762094439145,
+    "model": 0.1079429735234216,
+    "baseline": 0.0835030549898167
+   }
+  },
+  "typical": {
+   "model": 0.2557920848499843,
+   "baseline": 0.340809787357996
+  },
+  "ratio": {
+   "model": 0.3031678740074648,
+   "baseline": 0.3941159335857851
+  },
+  "forecast": {
+   "model": 491,
+   "baseline": 500,
+   "both": 491
+  },
+  "paired": {
+   "closer": 289,
+   "further": 202,
+   "p": 0.0001000406465387353
+  }
+ }
+}

@@ -1,0 +1,29 @@
+﻿Get-Process : Cannot find a process with the process identifier 28280.
+At C:\workspace\SlideMaker\test_apps\SPD2\simulation\mimic_iv\queue.ps1:7 char:60
++ ... Also) { $running["already running ($p)"] = Get-Process -Id $p }   # t ...
++                                                ~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (28280:Int32) [Get-Process], ProcessCommandException
+    + FullyQualifiedErrorId : NoProcessFoundForGivenId,Microsoft.PowerShell.Commands.GetProcessCommand
+ 
+start simulation.workers handover
+start simulation.workers handover-like
+done simulation.workers handover-like (exit 0, 1.2 min)
+done simulation.workers handover (exit 0, 1.2 min)
+start simulation.workers newcomers
+start simulation.workers selection
+done simulation.workers selection (exit 0, 0.2 min)
+start simulation.prospecting hardening-executors-k
+done simulation.prospecting hardening-executors-k (exit 0, 0.2 min)
+start simulation.prospecting hardening-transfer-alike
+done simulation.workers newcomers (exit 0, 0.5 min)
+start simulation.ladder moodle
+done simulation.prospecting hardening-transfer-alike (exit 0, 0.3 min)
+start simulation.overlap
+done simulation.overlap (exit 0, 0.7 min)
+start simulation.risk
+done simulation.risk (exit 0, 0.7 min)
+start simulation.risk_context
+done simulation.risk_context (exit 0, 1.8 min)
+start simulation.prospecting trust-deliveries
+done simulation.prospecting trust-deliveries (exit 0, 0.5 min)
+done simulation.ladder moodle (exit 0, 49.4 min)

@@ -10,13 +10,13 @@ import sys
 
 from simulation import evaluation, fit_trials, results
 from simulation.descriptors import RUNS
+from simulation.progress import CAP                  # the evaluation's own, as the other trials (2026-12-01; before, 300)
 from simulation.scoring import beyond, error
-
-CAP = 300
 
 
 def main(dataset):
-    metric, per_fold = next((m, p) for d, m, p in RUNS if d == dataset)
+    from simulation.fit_variants import RUNS as TRIALS         # a dataset the descriptor runs leave out (the blueprints)
+    metric, per_fold = next(((m, p) for d, m, p in RUNS if d == dataset), TRIALS.get(dataset, (None, None)))
     runs = {}
     for label, on in (("as it is", False), ("on the logs", True)):
         with fit_trials.trial(LOG_FIT=on):

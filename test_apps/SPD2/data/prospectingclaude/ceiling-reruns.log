@@ -1,0 +1,11 @@
+﻿start simulation.mimic_iv.decisions
+start simulation.mimic_iv.adjustments
+start simulation.mimic_iv.practitioners
+start simulation.responses norepinephrine
+start simulation.mimic_iv.weight_dose heparin
+done simulation.mimic_iv.practitioners (exit 0, 0.7 min)
+done simulation.mimic_iv.adjustments (exit 0, 0.7 min)
+done simulation.mimic_iv.weight_dose heparin (exit 0, 1 min)
+done simulation.mimic_iv.decisions (exit 0, 1.2 min)
+done simulation.responses norepinephrine (exit 0, 1.5 min)
+all done

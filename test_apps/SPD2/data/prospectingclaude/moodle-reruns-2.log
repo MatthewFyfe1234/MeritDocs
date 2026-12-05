@@ -1,0 +1,99 @@
+﻿start simulation.baseline_bound moodle
+start simulation.coupled moodle
+start simulation.elapsed moodle
+start simulation.executor_trends moodle turnaround develop,peer-review,integrate,test adjusted
+start simulation.executors moodle turnaround develop,peer-review,integrate,test
+start simulation.modality moodle
+start simulation.prospecting moodle-contexts
+start simulation.prospecting moodle-fair
+done simulation.executor_trends moodle turnaround develop,peer-review,integrate,test adjusted (exit 0, 0.3 min)
+start simulation.prospecting moodle-month
+done simulation.elapsed moodle (exit 0, 4 min)
+start simulation.unfolding moodle turnaround 500 paired
+done simulation.modality moodle (exit 0, 9.2 min)
+start simulation.at_start moodle
+done simulation.unfolding moodle turnaround 500 paired (exit 0, 6.8 min)
+done simulation.prospecting moodle-fair (exit 0, 10.8 min)
+start simulation.claims moodle
+start simulation.contracts moodle
+done simulation.baseline_bound moodle (exit 0, 13.2 min)
+start simulation.correlated moodle
+done simulation.contracts moodle (exit 0, 6.3 min)
+start simulation.finished_only moodle
+done simulation.claims moodle (exit 0, 6.8 min)
+start simulation.flat_baseline moodle
+done simulation.flat_baseline moodle (exit 0, 0.3 min)
+start simulation.floors moodle
+done simulation.floors moodle (exit 0, 0.2 min)
+start simulation.workers exposure
+done simulation.workers exposure (exit 0, 0.7 min)
+done simulation.prospecting moodle-month (exit 0, 18.5 min)
+start simulation.workers handover
+start simulation.workers handover-like
+done simulation.correlated moodle (exit 0, 6.5 min)
+start simulation.workers newcomers
+done simulation.coupled moodle (exit 0, 20 min)
+start simulation.workers selection
+done simulation.workers handover (exit 0, 1.3 min)
+done simulation.workers selection (exit 0, 0.2 min)
+done simulation.workers handover-like (exit 0, 1.3 min)
+start simulation.ladder moodle
+start simulation.mixed_contexts moodle
+start simulation.new_descriptors moodle
+done simulation.workers newcomers (exit 0, 0.7 min)
+start simulation.next_nodes moodle
+done simulation.next_nodes moodle (exit 0, 0.2 min)
+start simulation.own_record moodle
+done simulation.prospecting moodle-contexts (exit 0, 22 min)
+start simulation.proper_scores moodle
+done simulation.proper_scores moodle (exit 0, 1.3 min)
+start simulation.risk_model moodle
+done simulation.finished_only moodle (exit 0, 9.5 min)
+start simulation.seeds moodle
+done simulation.own_record moodle (exit 0, 6.3 min)
+start simulation.step_spread moodle
+done simulation.step_spread moodle (exit 0, 0.7 min)
+start simulation.two_contexts moodle
+done simulation.seeds moodle (exit 0, 19.9 min)
+start simulation.window moodle
+done simulation.executors moodle turnaround develop,peer-review,integrate,test (exit 0, 52.7 min)
+start simulation.within_agent moodle
+done simulation.within_agent moodle (exit 0, 0.3 min)
+start simulation.calendar_span moodle
+done simulation.calendar_span moodle (exit 0, 0.2 min)
+start simulation.derivations
+done simulation.risk_model moodle (exit 0, 30.9 min)
+start simulation.authoring
+done simulation.at_start moodle (exit 0, 45.2 min)
+start simulation.plan_paired
+done simulation.plan_paired (exit 0, 0.2 min)
+start simulation.attribution dslib-hours
+done simulation.attribution dslib-hours (exit 0, 0.2 min)
+start simulation.attribution loans-every
+done simulation.authoring (exit 0, 0.7 min)
+start simulation.attribution sample-swing
+done simulation.derivations (exit 0, 1.8 min)
+start simulation.prospecting hardening-executors-k
+done simulation.prospecting hardening-executors-k (exit 0, 0.2 min)
+start simulation.prospecting hardening-transfer-alike
+done simulation.prospecting hardening-transfer-alike (exit 0, 0.3 min)
+start simulation.overlap
+done simulation.overlap (exit 0, 1 min)
+start simulation.risk
+done simulation.risk (exit 0, 1.2 min)
+start simulation.risk_context
+done simulation.two_contexts moodle (exit 0, 31.2 min)
+start simulation.prospecting trust-deliveries
+done simulation.risk_context (exit 0, 1.3 min)
+start simulation.wellformed
+done simulation.prospecting trust-deliveries (exit 0, 0.8 min)
+start simulation.prospecting order-moodle
+done simulation.prospecting order-moodle (exit 0, 0.2 min)
+done simulation.wellformed (exit 0, 1.7 min)
+done simulation.window moodle (exit 0, 19.5 min)
+done simulation.ladder moodle (exit 0, 47.1 min)
+done simulation.attribution sample-swing (exit 0, 19.7 min)
+done simulation.mixed_contexts moodle (exit 0, 61.6 min)
+done simulation.new_descriptors moodle (exit 0, 65.7 min)
+done simulation.attribution loans-every (exit 0, 34.7 min)
+all done

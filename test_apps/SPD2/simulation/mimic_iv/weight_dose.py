@@ -20,6 +20,7 @@ import business
 from business.analysis.forecasting import DEPENDS, distribution, percentile
 from business.analysis.trace import Record
 from simulation import results
+from simulation.mimic_iv.decisions import CEILING
 from simulation.mimic_iv.source import SOURCE, read, stream
 from simulation.progress import Progress
 
@@ -165,7 +166,8 @@ def heparin(limit=1000):
     first = (ev.filter(pl.col("itemid").is_in(ids) & (pl.col("ordercategorydescription") == "Continuous Med")
                        & (pl.col("rateuom") == "units/hour"))
              .with_columns(pl.col("hadm_id").cast(pl.Int64), pl.col("rate").cast(pl.Float64))
-             .filter(pl.col("rate") > 0).sort("starttime").group_by("hadm_id").first())
+             .filter((pl.col("rate") > 0) & (pl.col("rate") <= CEILING["Heparin Sodium"]))
+             .sort("starttime").group_by("hadm_id").first())
     weight = {i: x.values["weight"] for i, sel in S.items() for x in sel.instances.values() if x.node == "patient" and "weight" in x.values}
     rows = [(stays[h], t, r) for h, t, r in zip(first["hadm_id"], first["starttime"], first["rate"])
             if h in stays and stays[h] in icu and stays[h] in weight]

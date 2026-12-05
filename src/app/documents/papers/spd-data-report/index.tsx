@@ -1,14 +1,14 @@
 import { Bibliography, Cite, Figure, type PaperConfig } from '@/components/paper';
 import references from '../references.json';
 import { Legend, Summary, toneStyle } from './checklist';
-import { makeReport } from './dataset';
+import { GAPS, makeReport } from './dataset';
 import type { Source } from './sources/helpers';
 import { dslibIt } from './sources/dslib-it';
-import { dslibHousing } from './sources/dslib-housing';
-import { mimic } from './sources/mimic';
+import { dslibConstruction } from './sources/dslib-construction';
 import { machineShop } from './sources/machine-shop';
+import { moodle } from './sources/moodle';
 import {
-  blueprintProofs, bpic2012, courts, generic, hot, lade, moodle, msha, sfBuildings, tablets, wahis,
+  blueprintProofs, bpic2012, courts, generic, hot, lade, mimic, msha, sfBuildings, tablets, wahis,
 } from './sources/to-follow';
 
 /**
@@ -19,13 +19,15 @@ import {
 
 // In SPD2's order and with its names, so a dataset reads the same in the app, the home page and the reports.
 const sources: Source[] = [
-  generic, dslibIt, dslibHousing, mimic, moodle, bpic2012, courts, sfBuildings, msha, hot, wahis, lade,
+  generic, dslibIt, dslibConstruction, mimic, moodle, bpic2012, courts, sfBuildings, msha, hot, wahis, lade,
   machineShop, tablets, blueprintProofs,
 ];
 
 /** A source whose report is still to follow, in the central report's table. */
 const toFollow = toneStyle.red;
 const nowrap = { whiteSpace: 'nowrap' } as const;
+/** A cell with no figure, n/a or not yet run, in grey as in the checklists. */
+const absent = { color: '#aaa' } as const;
 
 const centralReport: PaperConfig = {
   title: 'SPD data reports: coverage',
@@ -46,8 +48,9 @@ const centralReport: PaperConfig = {
         of this, and no single source includes everything needed to evaluate the model in full.
       </p>
       <p>
-        Section 2 describes the data, and Section 3 how each source&rsquo;s master was authored and its forecasts
-        scored. Section 4 gives the findings across the sources, and Section 5 their limits. Each source has a report of its own, giving its data, how its master was authored, its checklist and
+        Section 2 describes the data and what it lacks, and Section 3 how each source&rsquo;s master was authored
+        and its forecasts scored. Section 4 gives the findings across the sources, and Section 5 the limits of the
+        tests. Each source has a report of its own, giving its data, how its master was authored, its checklist and
         what it shows.
       </p>
 
@@ -61,10 +64,10 @@ const centralReport: PaperConfig = {
           </tr>
         </thead>
         <tbody>
-          <tr><td style={nowrap}>DSLIB IT <Cite id="batselier2015" /></td><td>IT projects</td><td>production</td><td>14</td><td>18</td><td>126</td><td>M3</td><td>S2</td><td>leave-one-out</td></tr>
-          <tr><td style={nowrap}>DSLIB housing <Cite id="batselier2015" /></td><td>house building</td><td>production</td><td>16</td><td>36</td><td>none recorded</td><td>M3</td><td>S2</td><td>leave-one-out</td></tr>
-          <tr><td style={nowrap}>MIMIC-IV <Cite id={['johnson2024mimic', 'johnson2023mimic']} /></td><td>hospital care</td><td>remediation</td><td>20,775</td><td>7</td><td>3,697</td><td>M2, M4</td><td>S2</td><td>leave-one-out</td></tr>
-          <tr style={toFollow}><td>Moodle (TAWOS) <Cite id="tawosi2022" /></td><td>software issues</td><td>remediation</td><td>16,400</td><td>4</td><td>236</td><td>M1, M4</td><td>S2</td><td>half-yearly</td></tr>
+          <tr><td style={nowrap}>DSLIB IT* <Cite id="batselier2015" /></td><td>IT projects</td><td>production</td><td>14</td><td>18</td><td>126</td><td>M3</td><td>S2</td><td>leave-one-out</td></tr>
+          <tr><td style={nowrap}>DSLIB construction* <Cite id="batselier2015" /></td><td>house building</td><td>production</td><td>16</td><td>36</td><td>none recorded</td><td>M3</td><td>S2</td><td>leave-one-out</td></tr>
+          <tr style={toFollow}><td style={nowrap}>MIMIC-IV <Cite id={['johnson2024mimic', 'johnson2023mimic']} /></td><td>hospital care</td><td>remediation</td><td>10,000</td><td>130</td><td>3,336</td><td>M2</td><td>S2</td><td>leave-one-out</td></tr>
+          <tr><td>Moodle (TAWOS) <Cite id="tawosi2022" /></td><td>software issues</td><td>remediation</td><td>16,400</td><td>4</td><td>236</td><td>M1, M4</td><td>S2</td><td>half-yearly</td></tr>
           <tr style={toFollow}><td>Loans (BPIC 2012) <Cite id="vandongen2012" /></td><td>loan processing</td><td>remediation</td><td>9,606</td><td>5</td><td>56</td><td>M1, M4</td><td>S2</td><td>monthly</td></tr>
           <tr style={toFollow}><td>Courts (SCALES) <Cite id="schwartz2024" /></td><td>federal civil cases</td><td>remediation</td><td>14,958</td><td>10</td><td>5,935</td><td>M2, M4</td><td>S2</td><td>half-yearly</td></tr>
           <tr style={toFollow}><td>SF buildings (DBI) <Cite id="datasf-permits" /></td><td>building permits</td><td>production</td><td>27,874</td><td>6</td><td>3,730</td><td>M2</td><td>S2</td><td>quarterly</td></tr>
@@ -74,10 +77,14 @@ const centralReport: PaperConfig = {
           <tr style={toFollow}><td style={nowrap}>Mapping (HOT) <Cite id="hot-tasking" /></td><td>mapping</td><td>production</td><td>2,486</td><td>2</td><td>1,063</td><td>M1</td><td>S1</td><td>weekly</td></tr>
           <tr style={toFollow}><td>Outbreaks (WAHIS) <Cite id="woah-wahis" /></td><td>outbreak response</td><td>remediation</td><td>10,756</td><td>13</td><td>90</td><td>M2</td><td>S2</td><td>half-yearly</td></tr>
           <tr style={toFollow}><td style={nowrap}>Pickups (LaDe) <Cite id="wu2023lade" /></td><td>parcel pickup</td><td>remediation</td><td>31,391</td><td>1</td><td>162</td><td>M1</td><td>S1</td><td>monthly</td></tr>
-          <tr><td style={nowrap}>Blueprint proofs <Cite id="etp-blueprints" /></td><td>mathematical formalisation</td><td>production</td><td>467</td><td>4</td><td>93</td><td>M1</td><td>S2</td><td>monthly</td></tr>
+          <tr style={toFollow}><td style={nowrap}>Blueprint proofs <Cite id="etp-blueprints" /></td><td>mathematical formalisation</td><td>production</td><td>467</td><td>4</td><td>93</td><td>M1</td><td>S2</td><td>monthly</td></tr>
         </tbody>
       </table>
       </Figure>
+      <p>
+        * DSLIB IT and DSLIB construction are the IT and construction projects of DSLIB used here, a subset of
+        each, as their reports explain.
+      </p>
       <p>
         Each cut was fixed before any forecast was run on it, and none was chosen by how well it forecasts. In some
         sources the data was cut to keep only work that repeats. No value was filled in or estimated: names were
@@ -86,6 +93,16 @@ const centralReport: PaperConfig = {
         most, work in the machine shop, and work, waiting and elapsed time apart in Moodle, the loans and the mapping;
         the mines add inspection hours to elapsed days. Each report states which, and what it assumes.
       </p>
+      <h3>What the sources do not record</h3>
+      <p>
+        Each source lacks some of what the model would use. The gaps are coded here for the sources&rsquo; reports
+        to cite; each report also gives examples of the descriptors it lacks.
+      </p>
+      <ul>
+        {(Object.entries(GAPS) as [string, readonly [string, string]][]).map(([id, [name, text]]) => (
+          <li key={id}><strong>{id}, {name}.</strong> {text}</li>
+        ))}
+      </ul>
 
       <h2>Method</h2>
       <h3>Authoring the master</h3>
@@ -144,7 +161,7 @@ const centralReport: PaperConfig = {
       </p>
       <ul>
         <li>
-          <strong>The step baseline.</strong> The model with neither descriptors nor context. Each descriptor and
+          <strong>The process baseline.</strong> The model with neither descriptors nor context. Each descriptor and
           context is added to it alone, to show what it adds.
         </li>
         <li>
@@ -159,8 +176,6 @@ const centralReport: PaperConfig = {
         Only what is known before a project runs is fair to forecast from at its start, as a contract&rsquo;s
         forecast is. A selection read back from the steps that ran states what the project became, so a forecast
         from it knows the project&rsquo;s course in advance, for the model and the reference class forecast alike.
-        Tested for MIMIC-IV, taking that knowledge away costs the model more than the reference class forecast (41% against 39%, from
-        34% against 35%).
       </p>
       <p>
         Each step&rsquo;s forecast is a fit over the matching records, and the paper&rsquo;s structure leaves its
@@ -169,7 +184,7 @@ const centralReport: PaperConfig = {
         logarithm, scaling by a plan&rsquo;s ratio, regularising the fit, robust fitting, weighting past projects
         by similarity, pooling across projects or across steps of the same kind, bagging, calibrating the spread
         on past forecasts, and tuning the steps&rsquo; fits to the project&rsquo;s error.{' '}
-        <span className="paper-unchecked">The DSLIB IT report sets some of them against this implementation.</span>
+        Section 4.2 sets some of them against this implementation in each source.
       </p>
 
       <h3>Scoring the forecasts</h3>
@@ -196,7 +211,7 @@ const centralReport: PaperConfig = {
         Each claim is marked by the most any verified source shows, with the sources that show it in full or in part.
         Each source&rsquo;s report carries the same table, marked for that source, with its figures.
       </p>
-      <Legend />
+      <Legend preliminary />
       <h3>Plan</h3>
       <Figure table breakable caption="The claims at Plan.">
         <Summary datasets={sources} stage="Plan" />
@@ -212,29 +227,60 @@ const centralReport: PaperConfig = {
         <Summary datasets={sources} stage="Forecasting & risk" />
       </Figure>
       <p>
-        The forecasts are calibrated within chance leave-one-out in MIMIC-IV, the houses, the machine shop and DSLIB
+        The forecasts are calibrated within chance leave-one-out in MIMIC-IV, DSLIB construction, the machine shop and DSLIB
         IT, and forward in time in the pickups, the tablets and the mines&rsquo; days; the mines&rsquo; hours run
         cautious. Forward in time, the past holds only the projects already ended, so the long ones are missing from
-        it and the rest run over, a little in Moodle and the loans, much in the courts, the outbreaks, the permits
-        and the mapping, the whole-project forecast as far off or further; leave-one-out, each is near calibrated.
+        it and the rest run over, a little in Moodle and the loans, much in the courts, the outbreaks, SF buildings
+        and the mapping, the reference class forecast as far off or further; leave-one-out, each is near calibrated.
         The steps learn also from the finished steps of projects still running: learning only from finished
-        projects, as the whole-project forecast must, would take the permits from 104% to 135% and the mines from
-        0.25 to 0.31 over at <em>r</em> = 0.8. Descriptors help where they drive the work (tablet production 3% against the plain median&rsquo;s 53%, the
-        machine shop&rsquo;s round grinding 44% against 70%, MIMIC-IV&rsquo;s pre-operative workup 48% against 90%)
-        and hurt where they do not, as the loans&rsquo; amount. Steps in fewer than five projects forecast
+        projects, as the reference class forecast must, would take SF buildings from 104% to 135% and the mines from
+        0.25 to 0.31 over at <em>r</em> = 0.8. Descriptors help where they drive the work (the tablets&rsquo; Production 3% against the plain median&rsquo;s 53%,
+        the machine shop&rsquo;s Round grinding 44% against 70%, MIMIC-IV&rsquo;s Bedside care and samples 47% against 77%, by case type)
+        and hurt where they do not, as the loans&rsquo; amount. In MIMIC-IV the nodes selected add nothing beyond
+        the case type (62% each). Steps in fewer than five projects forecast
         erratically, sometimes exactly and sometimes several times off: 6 of 14 are off by more than 100%, against 1 of
         13 in five to nine; nearly all are DSLIB&rsquo;s.
       </p>
       <p>
-        Context alone helps where it bears on the work or stands for it: MIMIC-IV&rsquo;s caregiver, hour and service
-        take the whole stay from 42% to 39%, 40% and 38%, the machine shop&rsquo;s worker from 52% to 50%,
-        Moodle&rsquo;s weekday its testing from 80% to 55% and the loans&rsquo; hour from 65% to 53%. The last two
-        hold within each worker&rsquo;s own records, so are the time&rsquo;s, not who works then. Elsewhere the hour
-        and the season differ within a worker&rsquo;s records, but too little to sharpen the forecast. Added to the
-        descriptors, a context mostly adds nothing, as caregivers and workers follow the case; the mines&rsquo;
-        offices (41% to 38% in hours) add only alongside them, and the courts&rsquo; judges, assigned at random,
-        nothing. What combining them gains is set out in each source&rsquo;s report. Criteria on performance admit
-        agents who overrun less in nine of the ten sources that name agents.
+        Context alone helps where it bears on the work or stands for it, scored at the step it applies to, once
+        the step is ready: MIMIC-IV&rsquo;s hour takes the neurologist&rsquo;s Discharge or transfer to 53%,
+        against 91% for its placebo, Moodle&rsquo;s
+        weekday its Testing from 80% to 55% and the loans&rsquo; hour their leads to 82%, against 93% for its
+        placebos. The last two hold within each agent&rsquo;s own records, so are the time&rsquo;s, not who
+        works then. Elsewhere the hour and the season differ within an agent&rsquo;s records, but too little to
+        sharpen the forecast. Added to the descriptors, a context mostly adds nothing, as agents follow the case;
+        the mines&rsquo; offices (41% to 38% in hours) add only alongside them, and the courts&rsquo; judges,
+        assigned at random, nothing. The machine shop&rsquo;s contexts are still to be scored at the step. Criteria on performance admit agents who overrun less in eight of the nine sources that test them.
+      </p>
+      <Figure table caption={<>Standard techniques set against the model as built, each declared before it ran: the typical error on the whole project, each source&rsquo;s arms on the same projects (DSLIB IT duration and DSLIB construction cost, leave-one-out; the machine shop hours, leave-one-out; Moodle turnaround, forward in time). ¹ With ratio scaling. ² With ratio scaling and the plan. n/a: the technique cannot apply (no plan recorded, or no order in time); –: not yet run. Both in grey.</>}>
+        <table>
+          <thead>
+            <tr><th>Technique</th><th>DSLIB IT</th><th>DSLIB construction</th><th>Machine shop</th><th>Moodle</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>As built</td><td>29%</td><td>5%</td><td>33%</td><td>60%</td></tr>
+            <tr><td>Ratio scaling</td><td>27%</td><td>6%</td><td>33%</td><td style={absent}>–</td></tr>
+            <tr><td>Plan mixed in</td><td>29%</td><td>4%</td><td style={absent}>n/a</td><td style={absent}>n/a</td></tr>
+            <tr><td>Ratio scaling with the plan</td><td><strong>20%</strong></td><td>4%</td><td style={absent}>n/a</td><td style={absent}>n/a</td></tr>
+            <tr><td>Robust fit</td><td>28%¹</td><td>5%¹</td><td>32%</td><td style={absent}>–</td></tr>
+            <tr><td>Log fit</td><td>32%²</td><td>4%²</td><td style={absent}>–</td><td style={absent}>–</td></tr>
+            <tr><td>Ridge</td><td>28%</td><td>6%</td><td>33%</td><td style={absent}>–</td></tr>
+            <tr><td>Bagging</td><td><strong>20%</strong></td><td>6%</td><td><strong>32%</strong></td><td style={absent}>–</td></tr>
+            <tr><td>Steps run together</td><td>29%</td><td>5%</td><td><strong>32%</strong></td><td>60%</td></tr>
+            <tr><td>Recency weighting</td><td style={absent}>n/a</td><td style={absent}>n/a</td><td style={absent}>n/a</td><td>59%</td></tr>
+            <tr><td>Spread widened</td><td>38%</td><td>5%</td><td>33%</td><td>60%</td></tr>
+            <tr><td>Pooled with everyone&rsquo;s</td><td>46%</td><td>10%</td><td>35%</td><td>60%</td></tr>
+            <tr><td>The plan, scaled by past overruns</td><td>32%</td><td><strong>2%</strong></td><td style={absent}>n/a</td><td style={absent}>n/a</td></tr>
+            <tr><td>Best against as built</td><td>closer on 8, further on 5 (p 0.58)</td><td>closer on 12, further on 4 (p 0.08)</td><td style={absent}>–</td><td style={absent}>–</td></tr>
+          </tbody>
+        </table>
+      </Figure>
+      <p>
+        The standard techniques add little to the model as built, a point or two either way, except where a plan
+        carries what the records lack: DSLIB construction&rsquo;s plan, scaled by past overruns, beats every variant, and on
+        DSLIB IT the plan mixed in with ratio scaling takes the error from 29% to 20%, which thirteen projects cannot
+        tell from chance. Pooling with everyone&rsquo;s records hurts where projects are few and unlike, DSLIB IT
+        29% to 46%.
       </p>
       <h3>Control</h3>
       <Figure table breakable caption="The claims at Control.">
@@ -242,9 +288,9 @@ const centralReport: PaperConfig = {
       </Figure>
       <p>
         Forecasts updated as steps complete beat the whole project&rsquo;s given the time or cost so far in eight of
-        nine sources, in some only late, the machine shop most (32% against 53% after one operation, closer in 82
-        orders against 32).
-        Against earned value, the model is level on the houses and holds mid-build, where the cost performance index
+        nine sources, in some only late, the machine shop most (32% against 53% after one step, closer in 82
+        projects against 32).
+        Against earned value, the model is level on DSLIB construction and holds mid-way, where the cost performance index
         carries early overruns forward; on DSLIB IT, forecast from thirteen unlike projects, it is behind at the first
         period (21% against 13%) and level after. Telemetry sharpens the forecast where it counts toward a known end, as the tablet
         press&rsquo;s output against the batch size, and deviations read across a project foreshadow its overrun
@@ -252,49 +298,17 @@ const centralReport: PaperConfig = {
       </p>
 
       <h2>Limits</h2>
-      <p>What the sources record limits what they can test.</p>
+      <p>How the tests were run limits what they show.</p>
       <ul>
-        <li>
-          <strong>Descriptors.</strong> Several sources record attributes that serve as descriptors, but in none are
-          they comprehensive.
-        </li>
         <li>
           <strong>Confounding.</strong> Contexts follow the case, as where one nurse handles most of one kind of
           case, so their effects are associations, told apart only where assignment is random, as of the
           courts&rsquo; judges.
         </li>
         <li>
-          <strong>Steps within a job.</strong> Most sources time the work at one step per job, so none gives a job
-          broken into steps as the paper&rsquo;s conventions set out.
+          <strong>Round values.</strong> In many sources values bunch on round numbers, so part of the error is the
+          recording&rsquo;s, which no forecast can remove.
         </li>
-        <li>
-          <strong>Products between jobs.</strong> Few sources record what passes between jobs, so most arcs are
-          inferred from the order in which steps occur, or reasoned.
-        </li>
-        <li>
-          <strong>Extension by findings.</strong> Selections deepen during execution, but the finding that drove each
-          extension goes unrecorded.
-        </li>
-        <li>
-          <strong>Telemetry.</strong> Some records are made by machine (the tablet press&rsquo;s count, the bedside
-          monitors&rsquo; vitals in intensive care), but in no source comprehensively: agents, tools and materials
-          are not recorded by tag or sensor as they are used.
-        </li>
-        <li>
-          <strong>Typed-in records.</strong> Many records appear to be typed in after the fact, so their values bunch and
-          their order is weak evidence.
-        </li>
-        <li>
-          <strong>Exposure from the start.</strong> In nearly all sources an agent&rsquo;s count of executions
-          starts with the data rather than with their first work, and no source records a criterion in force.
-        </li>
-        <li>
-          <strong>Choice against a contract.</strong> Agents self-select in some sources (HOT&rsquo;s volunteers,
-          Moodle&rsquo;s developers), but none records a choice made against a contract&rsquo;s forecasts.
-        </li>
-      </ul>
-      <p>How the tests were run limits them too.</p>
-      <ul>
         <li>
           <strong>Contexts&rsquo; cut points.</strong> Thirds, load and time elapsed are set from all the data, a
           small leak.

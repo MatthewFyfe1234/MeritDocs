@@ -1,0 +1,27 @@
+== mimic-iv-hospital
+
+descriptors-categorical-without-case-type-duration: mimic-iv-hospital duration, scored by step
+  every step (n 1857): model 63%, plain 67%, over at r 0.8 0.20 / 0.19; closer than the plain 966, further 829, sign test p 0.001
+  step bed-manager-patient-access-bed-management-4 (n 482): model 46%, plain 49%, over at r 0.8 0.21
+  step cardiac-surgeon-cardiac-surgery-2 (n 84): model 51%, plain 51%, over at r 0.8 0.23
+  step critical-care-nurse-critical-care-3 (n 156): model 66%, plain 77%, over at r 0.8 0.22
+  step critical-care-nurse-critical-care-4 (n 156): model 100%, plain 100%, over at r 0.8 0.20
+  step emergency-physician-emergency-medicine-5 (n 322): model 71%, plain 73%, over at r 0.8 0.20
+  step general-physician-general-medicine-1 (n 18): model 92%, plain 99%, over at r 0.8 0.17
+  step general-physician-general-medicine-2 (n 211): model 58%, plain 62%, over at r 0.8 0.16
+  step general-physician-general-medicine-5 (n 209): model 72%, plain 80%, over at r 0.8 0.17
+  step general-surgeon-general-surgery-2 (n 21): model 55%, plain 37%, over at r 0.8 0.24
+  step general-surgeon-general-surgery-5 (n 17): model 136%, plain 171%, over at r 0.8 0.29
+  step haematologist-haematology-oncology-2 (n 1): model 4%, plain 7%, over at r 0.8 0.00
+  step neurologist-neurology-4 (n 43): model 65%, plain 66%, over at r 0.8 0.23
+  step neurosurgeon-neurosurgery-2 (n 5): model 61%, plain 16%, over at r 0.8 0.20
+  step neurosurgeon-neurosurgery-5 (n 4): model 74%, plain 75%, over at r 0.8 0.25
+  step orthopaedic-surgeon-orthopaedics-2 (n 1): model 99%, plain 99%, over at r 0.8 0.00
+  step orthopaedic-surgeon-orthopaedics-4 (n 49): model 90%, plain 98%, over at r 0.8 0.22
+  step psychiatrist-psychiatry-addiction-1 (n 8): model 100%, plain 100%, over at r 0.8 0.25
+  step psychiatrist-psychiatry-addiction-2 (n 46): model 48%, plain 56%, over at r 0.8 0.11
+  step vascular-surgeon-vascular-surgery-1 (n 21): model inf%, plain inf%, over at r 0.8 0.50
+  step vascular-surgeon-vascular-surgery-2 (n 3): model 87%, plain 64%, over at r 0.8 0.33
+
+mimic-iv-hospital: no project every run forecast
+

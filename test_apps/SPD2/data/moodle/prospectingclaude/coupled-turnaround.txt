@@ -1,19 +1,19 @@
 
 weekday against the descriptors: Cramer's V over all steps (by step)
-  estimate.story points: 0.07 (develop 0.11, integrate 0.11, peer-review 0.11, test 0.18)
+  issue.story points: 0.07 (develop 0.11, integrate 0.11, peer-review 0.11, test 0.18)
   component.component: 0.07 (develop 0.15, integrate 0.13, peer-review 0.10, test 0.09)
   issue.priority: 0.03 (develop 0.04, integrate 0.06, peer-review 0.03, test 0.10)
   issue.type: 0.03 (develop 0.04, integrate 0.10, peer-review 0.03, test 0.05)
 
 evaluation-turnaround-cd-none: moodle turnaround, 500 projects tested
-  whole project: model 60%, baseline 62%, scored on 497 (forecast: model 497, baseline 498, both 497)
-  over at r 0.5 (nominal 0.50): model 0.47, baseline 0.54
-  over at r 0.8 (nominal 0.20): model 0.24, baseline 0.28
+  whole project: model 61%, baseline 62%, scored on 493 (forecast: model 493, baseline 494, both 493)
+  over at r 0.5 (nominal 0.50): model 0.47, baseline 0.53
+  over at r 0.8 (nominal 0.20): model 0.24, baseline 0.27
   over at r 0.9 (nominal 0.10): model 0.14, baseline 0.18
-  step develop (n 212): model 93%, plain 95%, over at r 0.5 / 0.8 0.45 / 0.18
-  step integrate (n 500): model 67%, plain 65%, over at r 0.5 / 0.8 0.40 / 0.16
+  step develop (n 212): model 92%, plain 95%, over at r 0.5 / 0.8 0.45 / 0.18
+  step integrate (n 500): model 67%, plain 66%, over at r 0.5 / 0.8 0.39 / 0.16
   step peer-review (n 393): model 99%, plain 99%, over at r 0.5 / 0.8 0.53 / 0.25
-  step test (n 500): model 77%, plain 79%, over at r 0.5 / 0.8 0.52 / 0.21
+  step test (n 500): model 76%, plain 79%, over at r 0.5 / 0.8 0.51 / 0.21
 
 evaluation-turnaround-cd-none-nodesc: moodle turnaround, 500 projects tested
   whole project: model 60%, baseline 62%, scored on 500 (forecast: model 500, baseline 500, both 500)
@@ -28,18 +28,18 @@ evaluation-turnaround-cd-none-nodesc: moodle turnaround, 500 projects tested
 cd-weekday: {'Tue': 11325, 'Wed': 8317, 'Thu': 7019, 'Fri': 6016, 'Sun': 2137, 'Mon': 15659, 'Sat': 1146}
 
 evaluation-turnaround-cd-weekday: moodle turnaround, 500 projects tested
-  whole project: model 62%, baseline 62%, scored on 497 (forecast: model 497, baseline 498, both 497)
-  over at r 0.5 (nominal 0.50): model 0.50, baseline 0.54
-  over at r 0.8 (nominal 0.20): model 0.26, baseline 0.28
+  whole project: model 62%, baseline 62%, scored on 493 (forecast: model 493, baseline 494, both 493)
+  over at r 0.5 (nominal 0.50): model 0.49, baseline 0.53
+  over at r 0.8 (nominal 0.20): model 0.26, baseline 0.27
   over at r 0.9 (nominal 0.10): model 0.17, baseline 0.18
-  step develop (n 212): model 93%, plain 95%, over at r 0.5 / 0.8 0.45 / 0.19
-  step integrate (n 500): model 58%, plain 65%, over at r 0.5 / 0.8 0.52 / 0.22
-  step peer-review (n 393): model 99%, plain 99%, over at r 0.5 / 0.8 0.54 / 0.28
-  step test (n 500): model 55%, plain 79%, over at r 0.5 / 0.8 0.54 / 0.23
+  step develop (n 212): model 93%, plain 95%, over at r 0.5 / 0.8 0.44 / 0.19
+  step integrate (n 500): model 59%, plain 66%, over at r 0.5 / 0.8 0.50 / 0.22
+  step peer-review (n 393): model 98%, plain 99%, over at r 0.5 / 0.8 0.54 / 0.27
+  step test (n 500): model 55%, plain 79%, over at r 0.5 / 0.8 0.53 / 0.24
 
-moodle, whole project: typical error, each run on what it forecast | on the 497 projects every run forecast, with the share over at r 0.8
-  none: 497 of 500 forecast, 60% | 60%, 0.24
-  cd-weekday: 497 of 500 forecast, 62% | 62%, 0.26
+moodle, whole project: typical error, each run on what it forecast | on the 493 projects every run forecast, with the share over at r 0.8
+  none: 493 of 500 forecast, 61% | 61%, 0.24
+  cd-weekday: 493 of 500 forecast, 62% | 62%, 0.26
 
 cd-weekday-nodesc: {'Tue': 11325, 'Wed': 8317, 'Thu': 7019, 'Fri': 6016, 'Sun': 2137, 'Mon': 15659, 'Sat': 1146}
 
@@ -57,8 +57,8 @@ moodle, whole project: typical error, each run on what it forecast | on the 500 
   none: 500 of 500 forecast, 60% | 60%, 0.24
   cd-weekday-nodesc: 500 of 500 forecast, 58% | 58%, 0.24
 
-moodle, whole project: typical error, each run on what it forecast | on the 497 projects every run forecast, with the share over at r 0.8
+moodle, whole project: typical error, each run on what it forecast | on the 493 projects every run forecast, with the share over at r 0.8
   none: 500 of 500 forecast, 60% | 60%, 0.24
-  weekday: 500 of 500 forecast, 58% | 57%, 0.24
-  descriptors: 497 of 500 forecast, 60% | 60%, 0.24
-  descriptors and weekday: 497 of 500 forecast, 62% | 62%, 0.26
+  weekday: 500 of 500 forecast, 58% | 58%, 0.25
+  descriptors: 493 of 500 forecast, 61% | 61%, 0.24
+  descriptors and weekday: 493 of 500 forecast, 62% | 62%, 0.26

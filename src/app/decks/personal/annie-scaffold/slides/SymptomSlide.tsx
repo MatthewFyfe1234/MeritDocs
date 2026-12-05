@@ -4,6 +4,7 @@ import { SlideLayout } from '@/components/slides/SlideLayout';
 import { infections, SYMPTOM_GROUPS, symptoms, systemOf } from '../data';
 import type { Infection } from '../data';
 import { REVIEW, ReviewFlag } from '../components';
+import { useT } from '../i18n';
 
 // Columns: every condition except the acute short-course infections, in system order
 const acute = ['anaplasma', 'powassan', 'tbe', 'plasmodium'];
@@ -49,10 +50,11 @@ function Mark({ link }: { link?: 'common' | 'possible' }) {
 }
 
 export function SymptomSlide() {
+  const t = useT();
   return (
     <SlideLayout
-      title="Symptoms and Possible Causes"
-      subtitle="Read down a column to see how much of the picture a condition could explain."
+      title={t('Symptoms and Possible Causes')}
+      subtitle={t('Read down a column to see how much of the picture a condition could explain.')}
     >
       <div className="flex-1 min-h-0 flex flex-col">
         <div className="grid" style={grid}>
@@ -62,7 +64,7 @@ export function SymptomSlide() {
             <div key={r.start} className="text-[8px] font-bold uppercase tracking-wide text-center leading-tight px-0.5 pb-0.5"
               style={{ gridColumn: `${r.start + 2} / span ${r.span}`, color: 'var(--slide-primary)', borderLeft: divider(r.start),
                 borderBottom: '1px solid var(--slide-border-primary)' }}>
-              {band[r.system] ?? systemOf(r.system).label}
+              {t(band[r.system] ?? systemOf(r.system).label)}
             </div>
           ))}
 
@@ -72,7 +74,7 @@ export function SymptomSlide() {
             <div key={c.id} className="relative h-[88px]" style={{ borderLeft: divider(i) }}>
               <span className="absolute left-1/2 bottom-1 origin-bottom-left text-[11.5px] font-semibold whitespace-nowrap inline-flex items-center gap-1"
                 style={{ transform: 'rotate(-45deg)', color: c.review ? REVIEW[c.review.kind] : 'var(--slide-text)' }}>
-                {short[c.id] ?? c.name}
+                {t(short[c.id] ?? c.name)}
                 <ReviewFlag inf={c} />
               </span>
             </div>
@@ -83,12 +85,12 @@ export function SymptomSlide() {
             <Fragment key={g}>
               <div className="text-[9px] font-bold uppercase tracking-wider pt-1 pb-0.5"
                 style={{ gridColumn: `1 / span ${columns.length + 1}`, color: 'var(--slide-accent)', borderBottom: '1px solid var(--slide-border)' }}>
-                {g}
+                {t(g)}
               </div>
               {symptoms.filter(s => s.group === g).map(s => (
                 <Fragment key={s.label}>
                   <div className="text-[11px] py-[1.5px] truncate" style={{ color: 'var(--slide-text)', borderBottom: '1px solid var(--slide-border)' }}>
-                    {s.label}
+                    {t(s.label)}
                   </div>
                   {columns.map((c, i) => (
                     <div key={c.id} className="flex items-center justify-center"
@@ -103,15 +105,15 @@ export function SymptomSlide() {
         </div>
       </div>
       <p className="text-[9px] mt-1.5 shrink-0 flex items-center gap-3" style={{ color: 'var(--slide-text-muted)' }}>
-        <span className="inline-flex items-center gap-1"><Mark link="common" /> common cause</span>
-        <span className="inline-flex items-center gap-1"><Mark link="possible" /> possible cause</span>
+        <span className="inline-flex items-center gap-1"><Mark link="common" /> {t('common cause')}</span>
+        <span className="inline-flex items-center gap-1"><Mark link="possible" /> {t('possible cause')}</span>
         <span className="inline-flex items-center gap-1" style={{ color: REVIEW.drop }}>
-          <Flag className="w-2.5 h-2.5" fill={REVIEW.drop} stroke={REVIEW.drop} /> consider dropping
+          <Flag className="w-2.5 h-2.5" fill={REVIEW.drop} stroke={REVIEW.drop} /> {t('consider dropping')}
         </span>
         <span className="inline-flex items-center gap-1" style={{ color: REVIEW.test }}>
-          <Flag className="w-2.5 h-2.5" fill={REVIEW.test} stroke={REVIEW.test} /> worth testing
+          <Flag className="w-2.5 h-2.5" fill={REVIEW.test} stroke={REVIEW.test} /> {t('worth testing')}
         </span>
-        <span>Plausible links for discussion, not a diagnosis. Acute short-course infections left out.</span>
+        <span>{t('Plausible links for discussion, not a diagnosis. Acute short-course infections left out. New right groin pain (Nov 2026) left out, for a GP to check separately.')}</span>
       </p>
     </SlideLayout>
   );

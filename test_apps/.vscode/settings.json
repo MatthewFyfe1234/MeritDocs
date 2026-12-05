@@ -1,0 +1,18 @@
+{
+  // SPD2's data is about 20 GB in 22,000 files (MIMIC's source alone 12 GB): kept out of VS Code's file watching,
+  // search and Python indexing, which held it in memory in every open window. The files stay where they are.
+  "files.watcherExclude": {
+    "**/SPD2/data/*/source/**": true,
+    "**/SPD2/data/**/prospectingclaude/**": true,
+    "**/__pycache__/**": true
+  },
+  "search.exclude": {
+    "**/SPD2/data/*/source/**": true,
+    "**/SPD2/data/**/prospectingclaude/**": true,
+    "**/__pycache__/**": true
+  },
+  "python.analysis.exclude": [
+    "**/SPD2/data/**",
+    "**/__pycache__/**"
+  ]
+}

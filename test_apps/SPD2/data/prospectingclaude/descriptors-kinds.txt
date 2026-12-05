@@ -1,94 +1,96 @@
 == dslib-it
 
-descriptors-numerical-duration: dslib-it duration, 14 projects tested
-  whole project: model 28%, baseline -, scored on 13 (forecast: model 13, baseline 0, both 0)
-  over at r 0.5 (nominal 0.50): model 0.38, baseline -
-  over at r 0.8 (nominal 0.20): model 0.23, baseline -
-  over at r 0.9 (nominal 0.10): model 0.15, baseline -
-  step analysis-conceptual-design (n 6): model 80%, plain 90%, over at r 0.5 / 0.8 0.40 / 0.00
-  step bug-fixing (n 8): model 38%, plain 60%, over at r 0.5 / 0.8 0.57 / 0.29
-  step business-analysis (n 8): model 34%, plain 259%, over at r 0.5 / 0.8 0.50 / 0.25
-  step coding (n 13): model 63%, plain 86%, over at r 0.5 / 0.8 0.33 / 0.25
+descriptors-numerical-duration: dslib-it duration, 15 projects tested
+  whole project: model 38%, baseline -, scored on 14 (forecast: model 14, baseline 0, both 0)
+  over at r 0.5 (nominal 0.50): model 0.43, baseline -
+  over at r 0.8 (nominal 0.20): model 0.21, baseline -
+  over at r 0.9 (nominal 0.10): model 0.21, baseline -
+  step analysis-conceptual-design (n 7): model inf%, plain 515%, over at r 0.5 / 0.8 0.67 / 0.67
+  step bug-fixing (n 9): model 83%, plain 108%, over at r 0.5 / 0.8 0.50 / 0.50
+  step business-analysis (n 9): model 22%, plain 91%, over at r 0.5 / 0.8 0.56 / 0.44
+  step coding (n 14): model 87%, plain 94%, over at r 0.5 / 0.8 0.46 / 0.23
   step deploy-to-production (n 3): model 33%, plain 33%, over at r 0.5 / 0.8 0.33 / 0.33
-  step design-integration-mapping (n 2): model 0%, plain 0%, over at r 0.5 / 0.8 0.50 / 0.50
+  step design-integration-mapping (n 3): model 0%, plain 94%, over at r 0.5 / 0.8 0.67 / 0.33
   step design-isp-design (n 1): model -, plain -, over at r 0.5 / 0.8 - / -
-  step project-management (n 14): model 47%, plain 39%, over at r 0.5 / 0.8 0.46 / 0.23
+  step kick-off (n 15): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step project-management (n 15): model 37%, plain 55%, over at r 0.5 / 0.8 0.43 / 0.29
   step requirements (n 4): model 101%, plain 101%, over at r 0.5 / 0.8 0.50 / 0.25
-  step technical-assembly-test (n 4): model 1400%, plain 1400%, over at r 0.5 / 0.8 0.67 / 0.33
-  step technical-design (n 11): model 45%, plain 90%, over at r 0.5 / 0.8 0.36 / 0.18
-  step test-coordination (n 7): model 58%, plain 76%, over at r 0.5 / 0.8 0.17 / 0.17
-  step test-execution (n 10): model 73%, plain 56%, over at r 0.5 / 0.8 0.44 / 0.33
+  step technical-assembly-test (n 5): model 800%, plain 247%, over at r 0.5 / 0.8 0.75 / 0.25
+  step technical-design (n 12): model 39%, plain 93%, over at r 0.5 / 0.8 0.42 / 0.25
+  step test-coordination (n 8): model 48%, plain 78%, over at r 0.5 / 0.8 0.29 / 0.14
+  step test-execution (n 11): model 76%, plain 62%, over at r 0.5 / 0.8 0.50 / 0.40
   step test-ict-regression-testing (n 1): model -, plain -, over at r 0.5 / 0.8 - / -
-  step test-preparation (n 8): model 91%, plain 83%, over at r 0.5 / 0.8 0.29 / 0.29
+  step test-preparation (n 9): model 94%, plain 77%, over at r 0.5 / 0.8 0.38 / 0.25
   step uat-support (n 3): model 433%, plain 144%, over at r 0.5 / 0.8 0.50 / 0.50
-  step user-interface-design (n 3): model 90%, plain 90%, over at r 0.5 / 0.8 0.33 / 0.33
-  step validation-and-support (n 7): model 39%, plain 68%, over at r 0.5 / 0.8 0.33 / 0.17
+  step user-interface-design (n 4): model 128%, plain 128%, over at r 0.5 / 0.8 0.50 / 0.25
+  step validation-and-support (n 8): model 33%, plain 92%, over at r 0.5 / 0.8 0.43 / 0.29
 
-descriptors-categorical-duration: dslib-it duration, 14 projects tested
-  whole project: model 61%, baseline 85%, scored on 13 (forecast: model 13, baseline 14, both 13)
-  over at r 0.5 (nominal 0.50): model 0.38, baseline 0.54
-  over at r 0.8 (nominal 0.20): model 0.23, baseline 0.23
-  over at r 0.9 (nominal 0.10): model 0.23, baseline 0.15
-  step analysis-conceptual-design (n 6): model 90%, plain 90%, over at r 0.5 / 0.8 0.60 / 0.20
-  step bug-fixing (n 8): model 60%, plain 60%, over at r 0.5 / 0.8 0.57 / 0.29
-  step business-analysis (n 8): model 259%, plain 259%, over at r 0.5 / 0.8 0.50 / 0.25
-  step coding (n 13): model 86%, plain 86%, over at r 0.5 / 0.8 0.50 / 0.25
+descriptors-categorical-duration: dslib-it duration, 15 projects tested
+  whole project: model 59%, baseline 94%, scored on 14 (forecast: model 14, baseline 15, both 14)
+  over at r 0.5 (nominal 0.50): model 0.29, baseline 0.57
+  over at r 0.8 (nominal 0.20): model 0.14, baseline 0.21
+  over at r 0.9 (nominal 0.10): model 0.07, baseline 0.14
+  step analysis-conceptual-design (n 7): model 735%, plain 515%, over at r 0.5 / 0.8 0.67 / 0.33
+  step bug-fixing (n 9): model 151%, plain 108%, over at r 0.5 / 0.8 0.50 / 0.25
+  step business-analysis (n 9): model 420%, plain 91%, over at r 0.5 / 0.8 0.56 / 0.22
+  step coding (n 14): model 94%, plain 94%, over at r 0.5 / 0.8 0.54 / 0.23
   step deploy-to-production (n 3): model 33%, plain 33%, over at r 0.5 / 0.8 0.33 / 0.33
-  step design-integration-mapping (n 2): model 0%, plain 0%, over at r 0.5 / 0.8 0.50 / 0.50
+  step design-integration-mapping (n 3): model 0%, plain 94%, over at r 0.5 / 0.8 0.67 / 0.33
   step design-isp-design (n 1): model -, plain -, over at r 0.5 / 0.8 - / -
-  step project-management (n 14): model 39%, plain 39%, over at r 0.5 / 0.8 0.50 / 0.23
+  step kick-off (n 15): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step project-management (n 15): model 54%, plain 55%, over at r 0.5 / 0.8 0.50 / 0.21
   step requirements (n 4): model 101%, plain 101%, over at r 0.5 / 0.8 0.50 / 0.25
-  step technical-assembly-test (n 4): model 1400%, plain 1400%, over at r 0.5 / 0.8 0.67 / 0.33
-  step technical-design (n 11): model 99%, plain 90%, over at r 0.5 / 0.8 0.45 / 0.27
-  step test-coordination (n 7): model 79%, plain 76%, over at r 0.5 / 0.8 0.33 / 0.33
-  step test-execution (n 10): model 56%, plain 56%, over at r 0.5 / 0.8 0.44 / 0.22
+  step technical-assembly-test (n 5): model 800%, plain 247%, over at r 0.5 / 0.8 0.75 / 0.25
+  step technical-design (n 12): model 93%, plain 93%, over at r 0.5 / 0.8 0.50 / 0.25
+  step test-coordination (n 8): model 78%, plain 78%, over at r 0.5 / 0.8 0.43 / 0.29
+  step test-execution (n 11): model 62%, plain 62%, over at r 0.5 / 0.8 0.50 / 0.30
   step test-ict-regression-testing (n 1): model -, plain -, over at r 0.5 / 0.8 - / -
-  step test-preparation (n 8): model 83%, plain 83%, over at r 0.5 / 0.8 0.43 / 0.14
+  step test-preparation (n 9): model 86%, plain 77%, over at r 0.5 / 0.8 0.38 / 0.25
   step uat-support (n 3): model 433%, plain 144%, over at r 0.5 / 0.8 0.50 / 0.50
-  step user-interface-design (n 3): model 90%, plain 90%, over at r 0.5 / 0.8 0.33 / 0.33
-  step validation-and-support (n 7): model 68%, plain 68%, over at r 0.5 / 0.8 0.67 / 0.33
+  step user-interface-design (n 4): model 128%, plain 128%, over at r 0.5 / 0.8 0.50 / 0.25
+  step validation-and-support (n 8): model 92%, plain 92%, over at r 0.5 / 0.8 0.57 / 0.29
 
-dslib-it, whole project: typical error, each run on what it forecast | on the 13 projects every run forecast, with the share over at r 0.8
-  on: 13 of 14 forecast, 28% | 28%, 0.23
-  numerical: 13 of 14 forecast, 28% | 28%, 0.23
-  categorical: 13 of 14 forecast, 61% | 61%, 0.23
-  off: 13 of 14 forecast, 61% | 61%, 0.23
+dslib-it, whole project: typical error, each run on what it forecast | on the 14 projects every run forecast, with the share over at r 0.8
+  on: 14 of 15 forecast, 38% | 38%, 0.21
+  numerical: 14 of 15 forecast, 38% | 38%, 0.21
+  categorical: 14 of 15 forecast, 59% | 59%, 0.14
+  off: 14 of 15 forecast, 59% | 59%, 0.14
 
 == dslib-construction
 
-descriptors-numerical-duration: dslib-construction duration, 16 projects tested
-  whole project: model 6%, baseline 11%, scored on 11 (forecast: model 16, baseline 11, both 11)
-  over at r 0.5 (nominal 0.50): model 0.36, baseline 0.50
-  over at r 0.8 (nominal 0.20): model 0.09, baseline 0.32
-  over at r 0.9 (nominal 0.10): model 0.09, baseline 0.32
+descriptors-numerical-duration: dslib-construction duration, 24 projects tested
+  whole project: model 7%, baseline 14%, scored on 15 (forecast: model 24, baseline 15, both 15)
+  over at r 0.5 (nominal 0.50): model 0.47, baseline 0.50
+  over at r 0.8 (nominal 0.20): model 0.20, baseline 0.37
+  over at r 0.9 (nominal 0.10): model 0.07, baseline 0.37
   step airtightness (n 4): model 102%, plain 102%, over at r 0.5 / 0.8 0.50 / 0.25
   step elec-1 (n 15): model 1%, plain 0%, over at r 0.5 / 0.8 0.47 / 0.20
   step elec-2 (n 11): model 0%, plain 0%, over at r 0.5 / 0.8 0.73 / 0.36
   step elec-finish (n 15): model 7%, plain 0%, over at r 0.5 / 0.8 0.40 / 0.27
   step exterior-joinery (n 4): model 12%, plain 12%, over at r 0.5 / 0.8 0.50 / 0.25
-  step floor-finish (n 11): model 34%, plain 0%, over at r 0.5 / 0.8 0.45 / 0.27
-  step floor-insulation (n 15): model 1%, plain 0%, over at r 0.5 / 0.8 0.47 / 0.20
-  step flooring (n 15): model 3%, plain 0%, over at r 0.5 / 0.8 0.53 / 0.20
-  step foundations (n 5): model 9%, plain 7%, over at r 0.5 / 0.8 0.60 / 0.60
-  step joinery (n 15): model 3%, plain 0%, over at r 0.5 / 0.8 0.53 / 0.20
+  step floor-finish (n 15): model 21%, plain 50%, over at r 0.5 / 0.8 0.53 / 0.20
+  step floor-insulation (n 17): model 0%, plain 0%, over at r 0.5 / 0.8 0.53 / 0.24
+  step flooring (n 19): model 5%, plain 0%, over at r 0.5 / 0.8 0.47 / 0.21
+  step foundations (n 7): model 7%, plain 12%, over at r 0.5 / 0.8 0.57 / 0.43
+  step joinery (n 19): model 2%, plain 0%, over at r 0.5 / 0.8 0.53 / 0.21
   step joinery-survey (n 11): model 0%, plain 0%, over at r 0.5 / 0.8 0.41 / 0.32
   step kitchen (n 13): model 0%, plain 0%, over at r 0.5 / 0.8 0.46 / 0.31
   step kitchen-survey (n 11): model 0%, plain 0%, over at r 0.5 / 0.8 0.50 / 0.32
-  step odd-jobs (n 5): model 88%, plain 93%, over at r 0.5 / 0.8 0.20 / 0.20
-  step painting (n 2): model 105%, plain 105%, over at r 0.5 / 0.8 0.50 / 0.50
-  step plaster (n 15): model 2%, plain 0%, over at r 0.5 / 0.8 0.53 / 0.27
+  step odd-jobs (n 7): model 84%, plain 38%, over at r 0.5 / 0.8 0.43 / 0.29
+  step painting (n 6): model 28%, plain 40%, over at r 0.5 / 0.8 0.50 / 0.33
+  step plaster (n 19): model 5%, plain 10%, over at r 0.5 / 0.8 0.47 / 0.21
   step plaster-finish (n 11): model 29%, plain 0%, over at r 0.5 / 0.8 0.45 / 0.18
   step plumb-1 (n 15): model 0%, plain 0%, over at r 0.5 / 0.8 0.53 / 0.20
   step plumb-2 (n 11): model 0%, plain 0%, over at r 0.5 / 0.8 0.59 / 0.32
   step plumb-3 (n 11): model 0%, plain 0%, over at r 0.5 / 0.8 0.50 / 0.32
   step plumb-finish (n 15): model 10%, plain 20%, over at r 0.5 / 0.8 0.47 / 0.20
-  step preparation (n 5): model 78%, plain 41%, over at r 0.5 / 0.8 0.40 / 0.20
+  step preparation (n 6): model 68%, plain 50%, over at r 0.5 / 0.8 0.33 / 0.17
   step roof (n 4): model 29%, plain 29%, over at r 0.5 / 0.8 0.50 / 0.25
   step roof-insulation (n 11): model 19%, plain 0%, over at r 0.5 / 0.8 0.55 / 0.18
-  step screed (n 15): model 17%, plain 0%, over at r 0.5 / 0.8 0.47 / 0.20
+  step screed (n 19): model 2%, plain 0%, over at r 0.5 / 0.8 0.53 / 0.21
   step services-prep (n 4): model 10%, plain 10%, over at r 0.5 / 0.8 0.50 / 0.25
-  step shell (n 5): model 15%, plain 15%, over at r 0.5 / 0.8 0.40 / 0.40
-  step site (n 4): model 69%, plain 69%, over at r 0.5 / 0.8 0.50 / 0.25
+  step shell (n 8): model 12%, plain 18%, over at r 0.5 / 0.8 0.50 / 0.25
+  step site (n 2): model 334%, plain 334%, over at r 0.5 / 0.8 0.50 / 0.50
   step solar (n 3): model 0%, plain 80%, over at r 0.5 / 0.8 0.67 / 0.33
   step stairs (n 15): model 19%, plain 0%, over at r 0.5 / 0.8 0.47 / 0.20
   step underfloor (n 6): model 10%, plain 0%, over at r 0.5 / 0.8 0.50 / 0.17
@@ -97,42 +99,40 @@ descriptors-numerical-duration: dslib-construction duration, 16 projects tested
   step vent-2 (n 11): model 0%, plain 0%, over at r 0.5 / 0.8 0.59 / 0.32
   step vent-finish (n 15): model 43%, plain 40%, over at r 0.5 / 0.8 0.47 / 0.27
   step water (n 14): model 3%, plain 0%, over at r 0.5 / 0.8 0.50 / 0.21
-  Checks (scores that may be broken rather than poor; look before writing up):
-      check model: rarely exceeded at r 0.8 (0.09)
 
-descriptors-categorical-duration: dslib-construction duration, 16 projects tested
-  whole project: model 11%, baseline 10%, scored on 16 (forecast: model 16, baseline 16, both 16)
-  over at r 0.5 (nominal 0.50): model 0.44, baseline 0.44
-  over at r 0.8 (nominal 0.20): model 0.12, baseline 0.19
-  over at r 0.9 (nominal 0.10): model 0.06, baseline 0.12
+descriptors-categorical-duration: dslib-construction duration, 24 projects tested
+  whole project: model 30%, baseline 53%, scored on 24 (forecast: model 24, baseline 24, both 24)
+  over at r 0.5 (nominal 0.50): model 0.29, baseline 0.50
+  over at r 0.8 (nominal 0.20): model 0.29, baseline 0.21
+  over at r 0.9 (nominal 0.10): model 0.25, baseline 0.12
   step airtightness (n 4): model 102%, plain 102%, over at r 0.5 / 0.8 0.50 / 0.25
   step elec-1 (n 15): model 0%, plain 0%, over at r 0.5 / 0.8 0.37 / 0.37
   step elec-2 (n 11): model 0%, plain 0%, over at r 0.5 / 0.8 0.50 / 0.50
   step elec-finish (n 15): model 0%, plain 0%, over at r 0.5 / 0.8 0.67 / 0.17
   step exterior-joinery (n 4): model 12%, plain 12%, over at r 0.5 / 0.8 0.50 / 0.25
-  step floor-finish (n 11): model 0%, plain 0%, over at r 0.5 / 0.8 0.68 / 0.18
-  step floor-insulation (n 15): model 0%, plain 0%, over at r 0.5 / 0.8 0.47 / 0.47
-  step flooring (n 15): model 0%, plain 0%, over at r 0.5 / 0.8 0.63 / 0.20
-  step foundations (n 5): model 10%, plain 7%, over at r 0.5 / 0.8 0.60 / 0.20
-  step joinery (n 15): model 0%, plain 0%, over at r 0.5 / 0.8 0.63 / 0.17
+  step floor-finish (n 15): model 50%, plain 50%, over at r 0.5 / 0.8 0.40 / 0.20
+  step floor-insulation (n 17): model 0%, plain 0%, over at r 0.5 / 0.8 0.47 / 0.47
+  step flooring (n 19): model 0%, plain 0%, over at r 0.5 / 0.8 0.71 / 0.21
+  step foundations (n 7): model 12%, plain 12%, over at r 0.5 / 0.8 0.43 / 0.29
+  step joinery (n 19): model 0%, plain 0%, over at r 0.5 / 0.8 0.71 / 0.21
   step joinery-survey (n 11): model 0%, plain 0%, over at r 0.5 / 0.8 0.50 / 0.50
   step kitchen (n 13): model 0%, plain 0%, over at r 0.5 / 0.8 0.58 / 0.58
   step kitchen-survey (n 11): model 0%, plain 0%, over at r 0.5 / 0.8 0.50 / 0.50
-  step odd-jobs (n 5): model 67%, plain 93%, over at r 0.5 / 0.8 0.60 / 0.20
-  step painting (n 2): model 105%, plain 105%, over at r 0.5 / 0.8 0.50 / 0.50
-  step plaster (n 15): model 0%, plain 0%, over at r 0.5 / 0.8 0.50 / 0.20
+  step odd-jobs (n 7): model 29%, plain 38%, over at r 0.5 / 0.8 0.43 / 0.29
+  step painting (n 6): model 40%, plain 40%, over at r 0.5 / 0.8 0.50 / 0.17
+  step plaster (n 19): model 10%, plain 10%, over at r 0.5 / 0.8 0.61 / 0.21
   step plaster-finish (n 11): model 0%, plain 0%, over at r 0.5 / 0.8 0.68 / 0.18
   step plumb-1 (n 15): model 0%, plain 0%, over at r 0.5 / 0.8 0.50 / 0.50
   step plumb-2 (n 11): model 0%, plain 0%, over at r 0.5 / 0.8 0.50 / 0.50
   step plumb-3 (n 11): model 0%, plain 0%, over at r 0.5 / 0.8 0.50 / 0.50
   step plumb-finish (n 15): model 20%, plain 20%, over at r 0.5 / 0.8 0.70 / 0.23
-  step preparation (n 5): model 41%, plain 41%, over at r 0.5 / 0.8 0.40 / 0.20
+  step preparation (n 6): model 50%, plain 50%, over at r 0.5 / 0.8 0.50 / 0.17
   step roof (n 4): model 29%, plain 29%, over at r 0.5 / 0.8 0.50 / 0.25
   step roof-insulation (n 11): model 0%, plain 0%, over at r 0.5 / 0.8 0.36 / 0.36
-  step screed (n 15): model 0%, plain 0%, over at r 0.5 / 0.8 0.60 / 0.20
+  step screed (n 19): model 0%, plain 0%, over at r 0.5 / 0.8 0.68 / 0.21
   step services-prep (n 4): model 10%, plain 10%, over at r 0.5 / 0.8 0.50 / 0.25
-  step shell (n 5): model 18%, plain 15%, over at r 0.5 / 0.8 0.60 / 0.20
-  step site (n 4): model 69%, plain 69%, over at r 0.5 / 0.8 0.50 / 0.25
+  step shell (n 8): model 18%, plain 18%, over at r 0.5 / 0.8 0.50 / 0.25
+  step site (n 2): model 334%, plain 334%, over at r 0.5 / 0.8 0.50 / 0.50
   step solar (n 3): model 0%, plain 80%, over at r 0.5 / 0.8 0.67 / 0.33
   step stairs (n 15): model 0%, plain 0%, over at r 0.5 / 0.8 0.57 / 0.20
   step underfloor (n 6): model 0%, plain 0%, over at r 0.5 / 0.8 0.42 / 0.42
@@ -142,11 +142,11 @@ descriptors-categorical-duration: dslib-construction duration, 16 projects teste
   step vent-finish (n 15): model 40%, plain 40%, over at r 0.5 / 0.8 0.50 / 0.13
   step water (n 14): model 0%, plain 0%, over at r 0.5 / 0.8 0.50 / 0.50
 
-dslib-construction, whole project: typical error, each run on what it forecast | on the 16 projects every run forecast, with the share over at r 0.8
-  on: 16 of 16 forecast, 9% | 9%, 0.12
-  numerical: 16 of 16 forecast, 9% | 9%, 0.12
-  categorical: 16 of 16 forecast, 11% | 11%, 0.12
-  off: 16 of 16 forecast, 11% | 11%, 0.12
+dslib-construction, whole project: typical error, each run on what it forecast | on the 24 projects every run forecast, with the share over at r 0.8
+  on: 24 of 24 forecast, 8% | 8%, 0.12
+  numerical: 24 of 24 forecast, 8% | 8%, 0.12
+  categorical: 24 of 24 forecast, 30% | 30%, 0.29
+  off: 24 of 24 forecast, 30% | 30%, 0.29
 
 == levy
 
@@ -515,4 +515,54 @@ mimic-iv, whole project: typical error, each run on what it forecast | on the 49
   numerical: 500 of 500 forecast, 43% | 43%, 0.22
   categorical: 499 of 500 forecast, 37% | 37%, 0.16
   off: 500 of 500 forecast, 43% | 43%, 0.22
+
+== mimic-iv-hospital
+
+descriptors-numerical-duration: mimic-iv-hospital duration, scored by step
+  every step (n 1810): model 76%, plain 66%, over at r 0.8 0.21 / 0.19; closer than the plain 695, further 1062, sign test p 0.000
+  step bed-manager-patient-access-bed-management-4 (n 482): model 52%, plain 49%, over at r 0.8 0.21
+  step cardiac-surgeon-cardiac-surgery-2 (n 84): model 46%, plain 47%, over at r 0.8 0.30
+  step critical-care-nurse-critical-care-3 (n 156): model 58%, plain 77%, over at r 0.8 0.33
+  step critical-care-nurse-critical-care-4 (n 156): model 100%, plain 100%, over at r 0.8 0.32
+  step emergency-physician-emergency-medicine-5 (n 322): model 96%, plain 73%, over at r 0.8 0.19
+  step general-physician-general-medicine-1 (n 18): model 100%, plain 99%, over at r 0.8 0.06
+  step general-physician-general-medicine-2 (n 211): model 59%, plain 62%, over at r 0.8 0.16
+  step general-physician-general-medicine-5 (n 209): model 96%, plain 80%, over at r 0.8 0.15
+  step general-surgeon-general-surgery-2 (n 21): model 92%, plain 37%, over at r 0.8 0.24
+  step general-surgeon-general-surgery-5 (n 17): model 86%, plain 171%, over at r 0.8 0.18
+  step haematologist-haematology-oncology-2 (n 1): model 20%, plain 7%, over at r 0.8 0.00
+  step neurologist-neurology-4 (n 43): model 78%, plain 66%, over at r 0.8 0.28
+  step neurosurgeon-neurosurgery-2 (n 5): model 67%, plain 16%, over at r 0.8 0.20
+  step neurosurgeon-neurosurgery-5 (n 4): model 91%, plain 75%, over at r 0.8 0.00
+  step orthopaedic-surgeon-orthopaedics-2 (n 1): model 99%, plain 99%, over at r 0.8 0.00
+  step orthopaedic-surgeon-orthopaedics-4 (n 49): model 89%, plain 98%, over at r 0.8 0.20
+  step psychiatrist-psychiatry-addiction-1 (n 8): model 100%, plain 100%, over at r 0.8 0.43
+  step psychiatrist-psychiatry-addiction-2 (n 46): model 54%, plain 58%, over at r 0.8 0.11
+  step vascular-surgeon-vascular-surgery-1 (n 21): model inf%, plain inf%, over at r 0.8 0.50
+  step vascular-surgeon-vascular-surgery-2 (n 3): model 78%, plain 64%, over at r 0.8 0.00
+
+descriptors-categorical-duration: mimic-iv-hospital duration, scored by step
+  every step (n 1855): model 60%, plain 67%, over at r 0.8 0.20 / 0.19; closer than the plain 1003, further 789, sign test p 0.000
+  step bed-manager-patient-access-bed-management-4 (n 482): model 45%, plain 49%, over at r 0.8 0.23
+  step cardiac-surgeon-cardiac-surgery-2 (n 84): model 49%, plain 51%, over at r 0.8 0.21
+  step critical-care-nurse-critical-care-3 (n 156): model 47%, plain 77%, over at r 0.8 0.18
+  step critical-care-nurse-critical-care-4 (n 156): model 100%, plain 100%, over at r 0.8 0.18
+  step emergency-physician-emergency-medicine-5 (n 322): model 67%, plain 73%, over at r 0.8 0.19
+  step general-physician-general-medicine-1 (n 18): model 90%, plain 99%, over at r 0.8 0.22
+  step general-physician-general-medicine-2 (n 211): model 61%, plain 62%, over at r 0.8 0.16
+  step general-physician-general-medicine-5 (n 209): model 70%, plain 80%, over at r 0.8 0.20
+  step general-surgeon-general-surgery-2 (n 21): model 64%, plain 37%, over at r 0.8 0.24
+  step general-surgeon-general-surgery-5 (n 17): model 97%, plain 171%, over at r 0.8 0.29
+  step haematologist-haematology-oncology-2 (n 1): model 4%, plain 7%, over at r 0.8 0.00
+  step neurologist-neurology-4 (n 43): model 65%, plain 66%, over at r 0.8 0.23
+  step neurosurgeon-neurosurgery-2 (n 5): model 35%, plain 12%, over at r 0.8 0.00
+  step neurosurgeon-neurosurgery-5 (n 4): model 71%, plain 71%, over at r 0.8 0.33
+  step orthopaedic-surgeon-orthopaedics-2 (n 1): model 99%, plain 99%, over at r 0.8 0.00
+  step orthopaedic-surgeon-orthopaedics-4 (n 49): model 90%, plain 98%, over at r 0.8 0.24
+  step psychiatrist-psychiatry-addiction-1 (n 8): model 100%, plain 100%, over at r 0.8 0.25
+  step psychiatrist-psychiatry-addiction-2 (n 46): model 48%, plain 56%, over at r 0.8 0.11
+  step vascular-surgeon-vascular-surgery-1 (n 21): model inf%, plain inf%, over at r 0.8 0.50
+  step vascular-surgeon-vascular-surgery-2 (n 3): model 87%, plain 64%, over at r 0.8 0.33
+
+mimic-iv-hospital: no project every run forecast
 

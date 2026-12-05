@@ -65,9 +65,18 @@ export function renderProcess(M) {
   const nodeH = Math.max(34, 8 + 13 * Math.max(...Object.values(text).map(lines => lines.length)));
   const minLaneH = nodeH + 56;                        // room above and below the boxes for the products
   const jobOf = id => M.G.steps[id].job;
+  const suppliers = id => arcs.filter(e => e.tgt === id && e.src !== null).map(e => e.src);
+  // The lanes in the work's order, not the order the jobs are listed in: each job by its first step placed as late as
+  // the products allow, the longest run of steps after it counted back from the end (as early as allowed, a step
+  // needing only the shell, as the houses' site works, would sit among the first); ties keep the listed order
+  const consumers = id => arcs.filter(e => e.src === id && e.tgt !== null).map(e => e.tgt);
+  const height = {};
+  const high = id => height[id] ??= Math.max(0, ...consumers(id).map(v => high(v) + 1));
+  const longest = Math.max(0, ...steps.map(s => high(s.id)));
+  const rank = j => Math.min(Infinity, ...steps.filter(s => s.job === j.id).map(s => longest - high(s.id)));
+  jobs.sort((a, b) => rank(a) - rank(b));
   const lane = Object.fromEntries(jobs.map((j, i) => [j.id, i]));
   const laneOf = id => lane[jobOf(id)];
-  const suppliers = id => arcs.filter(e => e.tgt === id && e.src !== null).map(e => e.src);
 
   const order = [], placed = new Set();
   while (order.length < steps.length) {
@@ -97,6 +106,9 @@ export function renderProcess(M) {
     }
   }
   const straight = (a, b) => column[a] === column[b];
+  // A product between jobs is drawn straight only down one column into a lane below; one for a lane above is
+  // routed through the channels, so every product comes into its step from above
+  const drops = (a, b) => straight(a, b) && laneOf(b) > laneOf(a);
 
   const columns = Math.max(...Object.values(column)) + 1;
   const graphW = Math.max(W - labelW, columns * colW + 80);
@@ -108,7 +120,7 @@ export function renderProcess(M) {
   const rows = {};
   const usesRow = new Map();                             // a row each: a product down one column, or one routed
   for (const e of arcs.filter(e => e.src !== null && e.tgt !== null && jobOf(e.src) !== jobOf(e.tgt))) {
-    if (straight(e.src, e.tgt)) { if (laneOf(e.tgt) > laneOf(e.src)) usesRow.set(e, laneOf(e.src)); }
+    if (drops(e.src, e.tgt)) usesRow.set(e, laneOf(e.src));
     else usesRow.set(e.src + "\u0000" + e.product, laneOf(e.src));
   }
   for (const i of usesRow.values()) rows[i] = (rows[i] ?? 0) + 1;
@@ -344,22 +356,20 @@ export function renderProcess(M) {
          all, some && !all);
   }
 
-  // Between jobs, straight where the steps share a column: down from the producer's bottom into the
-  // consumer's top, or up from its top into the consumer's bottom
+  // Between jobs, straight where the steps share a column and the consumer's lane is below: down from the
+  // producer's bottom into the consumer's top
   const linked = crossing.filter(e => e.src !== null && e.tgt !== null);
-  for (const e of linked.filter(e => straight(e.src, e.tgt))) {
-    const a = pos[e.src], down = pos[e.tgt].lane > a.lane;
-    const y1 = down ? bottom(e.src) : top(e.src), y2 = down ? top(e.tgt) - 2 : bottom(e.tgt) + 2;
-    path("product", `M${a.x},${y1} V${y2}`, "product", tipOf(e), arcState(e), reasoned(e));
-    // labelled on its own row below its producer going down, or halfway going up
-    const at = down ? prodOut(a.lane) + row(a.lane) + 11 : (y1 + y2) / 2;
+  for (const e of linked.filter(e => drops(e.src, e.tgt))) {
+    const a = pos[e.src];
+    path("product", `M${a.x},${bottom(e.src)} V${top(e.tgt) - 2}`, "product", tipOf(e), arcState(e), reasoned(e));
+    const at = prodOut(a.lane) + row(a.lane) + 11;     // labelled on its own row below its producer
     if (!(exits[e.src + "\u0000" + e.product] && arcState(e) === "faded")) label(e.product, a.x + 6, at, "start", fadedArc(e), reasoned(e));
   }
 
   // Otherwise through the channels, grouped by producer and product, so one product needed by several
   // steps is drawn as one line that branches
   const groups = {};
-  for (const e of linked.filter(e => !straight(e.src, e.tgt))) (groups[e.src + "\u0000" + e.product] ??= []).push(e);
+  for (const e of linked.filter(e => !drops(e.src, e.tgt))) (groups[e.src + "\u0000" + e.product] ??= []).push(e);
   for (const group of Object.values(groups)) {
     const src = group[0].src, product = group[0].product;
     const to = group.map(e => e.tgt);

@@ -1,5 +1,12 @@
 Final cost forecast at each tracking period: typical error as a share of the final cost; model closer than EAC (PF=CPI) / that closer; over at r 0.8
-  period 1 (16 houses): model 3.8% | PF=1 1.3% | CPI 2.4% | SCI(t) 6.0% | 0.8 CPI + 0.2 SPI(t) 3.1%; 6 / 10; over 0.31
-  period 2 (16 houses): model 2.4% | PF=1 3.6% | CPI 5.4% | SCI(t) 5.2% | 0.8 CPI + 0.2 SPI(t) 4.2%; 13 / 3; over 0.31
-  period 3 (16 houses): model 1.9% | PF=1 0.7% | CPI 1.4% | SCI(t) 1.4% | 0.8 CPI + 0.2 SPI(t) 1.3%; 10 / 6; over 0.38
-  period 4 (4 houses): model 4.9% | PF=1 0.0% | CPI 0.9% | SCI(t) 0.8% | 0.8 CPI + 0.2 SPI(t) 0.8%; 0 / 4; over 0.25
+  period 1 (24 houses): model 3.5% | PF=1 2.5% | CPI 3.8% | SCI(t) 6.4% | 0.8 CPI + 0.2 SPI(t) 3.5%; 13 / 11; over 0.42
+  period 2 (24 houses): model 1.7% | PF=1 3.0% | CPI 4.0% | SCI(t) 5.3% | 0.8 CPI + 0.2 SPI(t) 3.4%; 16 / 8; over 0.46
+  period 3 (23 houses): model 1.7% | PF=1 1.3% | CPI 1.3% | SCI(t) 1.4% | 0.8 CPI + 0.2 SPI(t) 1.0%; 12 / 11; over 0.48
+  period 4 (4 houses): model 4.0% | PF=1 0.0% | CPI 0.9% | SCI(t) 0.8% | 0.8 CPI + 0.2 SPI(t) 0.8%; 0 / 4; over 0.25
+
+pooled over every tracking period (75 project-periods):
+  model            typical error / actual 1.8%, / forecast 1.8%; over at r 0.8 0.44
+  on the 45 the reference class forecasts (the whole project from the other projects' final costs, at or beyond the cost so far):
+  model            typical error / actual 1.7%, / forecast 1.7%; over at r 0.8 0.40
+  reference class  typical error / actual 12.3%, / forecast 12.3%; over at r 0.8 0.33
+  the model closer in 37, the reference class in 8, sign test p 0.000

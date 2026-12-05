@@ -33,7 +33,7 @@ from simulation.scoring import beyond, error
 MIN = 20
 BINS = [(0, 5), (5, 20), (20, 100), (100, 10 ** 9)]
 WEIGHTS = (5, 20, 50)
-SHIFTED = {"mimic-iv"}                           # dates shifted per patient: no order across projects
+SHIFTED = {"mimic-iv", "mimic-iv-hospital"}                         # dates shifted per patient: no order across projects
 
 
 def executors(dataset_id, metric, steps, per_fold=150, most=None, placebo=False):
@@ -137,15 +137,23 @@ def executors(dataset_id, metric, steps, per_fold=150, most=None, placebo=False)
 
 
 def report(dataset_id, metric, results):
+    def cells(rows):
+        out = []
+        for name, rs in rows.items():
+            err = [error(y, f) for y, f, _ in rs]                         # 0 or less a miss
+            over = sum(beyond(y, f8) for y, _, f8 in rs) / len(rs) if rs else None
+            out.append(f"{name} {st.median(err):.2f} ({over:.2f}, n {len(rs)})" if err else f"{name} -")
+        return " | ".join(out)
+
     for s, bins in results.items():
         print(f"\n{dataset_id} {s} {metric}")
         for b, rows in bins.items():
-            cells = []
+            print(f"  agent's past records {b[0]}-{b[1] if b[1] < 10 ** 9 else '+'}: " + cells(rows))
+        every = {}                                       # every test at the step, whatever the agent's past (2026-11-30)
+        for rows in bins.values():
             for name, rs in rows.items():
-                err = [error(y, f) for y, f, _ in rs]                     # 0 or less a miss
-                over = sum(beyond(y, f8) for y, _, f8 in rs) / len(rs) if rs else None
-                cells.append(f"{name} {st.median(err):.2f} ({over:.2f}, n {len(rs)})" if err else f"{name} -")
-            print(f"  agent's past records {b[0]}-{b[1] if b[1] < 10 ** 9 else '+'}: " + " | ".join(cells))
+                every.setdefault(name, []).extend(rs)
+        print("  over all tests: " + cells(every))
 
 
 if __name__ == "__main__":

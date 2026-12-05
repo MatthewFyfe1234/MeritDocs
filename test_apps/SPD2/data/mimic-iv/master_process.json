@@ -65,151 +65,151 @@
   ],
   "arcs": [
     {
-      "product": "Arriving patient",
+      "product": "Emergency arrival",
       "src": null,
       "tgt": "ed",
       "basis": "data"
     },
     {
-      "product": "Patient admitted to a ward",
+      "product": "Admission to a ward",
       "src": null,
       "tgt": "ward-before",
       "basis": "data"
     },
     {
-      "product": "Admitted patient",
+      "product": "Planned admission",
       "src": null,
       "tgt": "pre-op",
       "basis": "data"
     },
     {
-      "product": "Patient admitted to ICU",
+      "product": "Admission to ICU",
       "src": null,
       "tgt": "ventilate",
       "basis": "data"
     },
     {
-      "product": "Patient admitted to ICU",
+      "product": "Admission to ICU",
       "src": null,
       "tgt": "icu",
       "basis": "data"
     },
     {
-      "product": "Patient admitted to a ward",
+      "product": "Admission to a ward",
       "src": null,
       "tgt": "ward",
       "basis": "data"
     },
     {
-      "product": "Patient for a ward",
+      "product": "ED assessment and admission decision",
       "src": "ed",
       "tgt": "ward-before",
       "basis": "data"
     },
     {
-      "product": "Patient for surgery",
+      "product": "ED assessment and admission decision",
       "src": "ed",
       "tgt": "pre-op",
       "basis": "data"
     },
     {
-      "product": "Patient for ICU",
+      "product": "ED assessment and admission decision",
       "src": "ed",
       "tgt": "ventilate",
       "basis": "data"
     },
     {
-      "product": "Patient for ICU",
+      "product": "ED assessment and admission decision",
       "src": "ed",
       "tgt": "icu",
       "basis": "data"
     },
     {
-      "product": "Patient for a ward",
+      "product": "ED assessment and admission decision",
       "src": "ed",
       "tgt": "ward",
       "basis": "data"
     },
     {
-      "product": "Deteriorating patient",
+      "product": "Ward assessment",
       "src": "ward-before",
       "tgt": "ventilate",
       "basis": "data"
     },
     {
-      "product": "Deteriorating patient",
+      "product": "Ward assessment",
       "src": "ward-before",
       "tgt": "icu",
       "basis": "data"
     },
     {
-      "product": "Patient for theatre",
+      "product": "Pre-operative workup",
       "src": "pre-op",
       "tgt": "operate",
       "basis": "data"
     },
     {
-      "product": "Patient from theatre",
+      "product": "Operative record",
       "src": "operate",
       "tgt": "ventilate",
       "basis": "data"
     },
     {
-      "product": "Patient from theatre",
+      "product": "Operative record",
       "src": "operate",
       "tgt": "icu",
       "basis": "data"
     },
     {
-      "product": "Extubated patient",
+      "product": "Ventilation and weaning record",
       "src": "ventilate",
       "tgt": "icu",
       "basis": "data"
     },
     {
-      "product": "Patient stepped down",
+      "product": "Ventilation and weaning record",
       "src": "ventilate",
       "tgt": "ward",
       "basis": "data"
     },
     {
-      "product": "Patient leaving the ICU",
+      "product": "Ventilation and weaning record",
       "src": "ventilate",
       "tgt": null,
       "basis": "data"
     },
     {
-      "product": "Patient stepped down",
+      "product": "ICU care record",
       "src": "icu",
       "tgt": "ward",
       "basis": "data"
     },
     {
-      "product": "Patient leaving the ICU",
+      "product": "ICU care record",
       "src": "icu",
       "tgt": null,
       "basis": "data"
     },
     {
-      "product": "Patient ready to leave",
+      "product": "Ward care record",
       "src": "ward",
       "tgt": "discharge",
       "basis": "data"
     },
     {
-      "product": "Discharged patient",
+      "product": "Ward care record",
       "src": "ward",
       "tgt": null,
       "basis": "data"
     },
     {
-      "product": "Discharged patient",
+      "product": "Discharge summary",
       "src": "discharge",
       "tgt": null,
       "basis": "data"
     },
     {
-      "product": "Ward patient",
+      "product": "Ward assessment",
       "src": "ward-before",
       "tgt": "ward",
       "basis": "reasoned"

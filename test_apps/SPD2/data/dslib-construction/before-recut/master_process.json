@@ -1,0 +1,730 @@
+{
+  "jobs": [
+    {
+      "id": "ST",
+      "name": "Builder"
+    },
+    {
+      "id": "RO",
+      "name": "Roofing"
+    },
+    {
+      "id": "EJ",
+      "name": "Exterior joinery"
+    },
+    {
+      "id": "SI",
+      "name": "Site works"
+    },
+    {
+      "id": "PA",
+      "name": "Painting"
+    },
+    {
+      "id": "VE",
+      "name": "Ventilation"
+    },
+    {
+      "id": "SH",
+      "name": "Sanitary and heating"
+    },
+    {
+      "id": "EL",
+      "name": "Electrics"
+    },
+    {
+      "id": "PL",
+      "name": "Plastering"
+    },
+    {
+      "id": "FL",
+      "name": "Floors"
+    },
+    {
+      "id": "JO",
+      "name": "Joinery"
+    },
+    {
+      "id": "KI",
+      "name": "Kitchen"
+    },
+    {
+      "id": "UT",
+      "name": "Utilities"
+    }
+  ],
+  "steps": [
+    {
+      "id": "vent-1",
+      "name": "Ventilation, phase 1",
+      "job": "VE"
+    },
+    {
+      "id": "vent-2",
+      "name": "Ventilation, phase 2",
+      "job": "VE"
+    },
+    {
+      "id": "vent-finish",
+      "name": "Ventilation, finishing",
+      "job": "VE"
+    },
+    {
+      "id": "plumb-1",
+      "name": "Sanitary and heating, phase 1",
+      "job": "SH"
+    },
+    {
+      "id": "plumb-2",
+      "name": "Sanitary and heating, phase 2",
+      "job": "SH"
+    },
+    {
+      "id": "plumb-3",
+      "name": "Sanitary and heating, phase 3",
+      "job": "SH"
+    },
+    {
+      "id": "plumb-finish",
+      "name": "Sanitary and heating, finishing",
+      "job": "SH"
+    },
+    {
+      "id": "underfloor",
+      "name": "Underfloor heating",
+      "job": "SH"
+    },
+    {
+      "id": "elec-1",
+      "name": "Electrics, phase 1",
+      "job": "EL"
+    },
+    {
+      "id": "elec-2",
+      "name": "Electrics, phase 2",
+      "job": "EL"
+    },
+    {
+      "id": "elec-finish",
+      "name": "Electrics, finishing",
+      "job": "EL"
+    },
+    {
+      "id": "roof-insulation",
+      "name": "Roof insulation",
+      "job": "PL"
+    },
+    {
+      "id": "plaster",
+      "name": "Plastering",
+      "job": "PL"
+    },
+    {
+      "id": "plaster-finish",
+      "name": "Plastering, finishing",
+      "job": "PL"
+    },
+    {
+      "id": "floor-insulation",
+      "name": "Floor insulation",
+      "job": "FL"
+    },
+    {
+      "id": "screed",
+      "name": "Screed",
+      "job": "FL"
+    },
+    {
+      "id": "flooring",
+      "name": "Flooring",
+      "job": "FL"
+    },
+    {
+      "id": "floor-finish",
+      "name": "Flooring, finishing",
+      "job": "FL"
+    },
+    {
+      "id": "joinery-survey",
+      "name": "Interior joinery, survey",
+      "job": "JO"
+    },
+    {
+      "id": "joinery",
+      "name": "Interior joinery",
+      "job": "JO"
+    },
+    {
+      "id": "stairs",
+      "name": "Stairs",
+      "job": "JO"
+    },
+    {
+      "id": "kitchen-survey",
+      "name": "Kitchen, survey",
+      "job": "KI"
+    },
+    {
+      "id": "kitchen",
+      "name": "Kitchen",
+      "job": "KI"
+    },
+    {
+      "id": "water",
+      "name": "Water connection",
+      "job": "UT"
+    },
+    {
+      "id": "utilities",
+      "name": "Opening electricity, gas and water",
+      "job": "UT"
+    },
+    {
+      "id": "preparation",
+      "name": "Preparation",
+      "job": "ST"
+    },
+    {
+      "id": "foundations",
+      "name": "Foundations",
+      "job": "ST"
+    },
+    {
+      "id": "shell",
+      "name": "Shell",
+      "job": "ST"
+    },
+    {
+      "id": "roof",
+      "name": "Roof",
+      "job": "RO"
+    },
+    {
+      "id": "exterior-joinery",
+      "name": "Exterior joinery",
+      "job": "EJ"
+    },
+    {
+      "id": "site",
+      "name": "Site works",
+      "job": "SI"
+    },
+    {
+      "id": "painting",
+      "name": "Painting",
+      "job": "PA"
+    },
+    {
+      "id": "services-prep",
+      "name": "Services preparation",
+      "job": "SH"
+    },
+    {
+      "id": "airtightness",
+      "name": "Airtightness",
+      "job": "PL"
+    },
+    {
+      "id": "solar",
+      "name": "Solar",
+      "job": "EL"
+    },
+    {
+      "id": "odd-jobs",
+      "name": "Odd jobs",
+      "job": "ST"
+    }
+  ],
+  "arcs": [
+    {
+      "product": "Airtight shell",
+      "src": "airtightness",
+      "tgt": "plaster-finish",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Wiring",
+      "src": "elec-1",
+      "tgt": "elec-2",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Wiring",
+      "src": "elec-1",
+      "tgt": "plaster",
+      "basis": "data"
+    },
+    {
+      "product": "Wiring",
+      "src": "elec-1",
+      "tgt": "roof-insulation",
+      "basis": "data"
+    },
+    {
+      "product": "Wiring, second phase",
+      "src": "elec-2",
+      "tgt": "elec-finish",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Wiring, second phase",
+      "src": "elec-2",
+      "tgt": "utilities",
+      "basis": "data"
+    },
+    {
+      "product": "Electrical installation",
+      "src": "elec-finish",
+      "tgt": "plumb-finish",
+      "basis": "data"
+    },
+    {
+      "product": "Enclosed house",
+      "src": "exterior-joinery",
+      "tgt": "floor-insulation",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Enclosed house",
+      "src": "exterior-joinery",
+      "tgt": "joinery",
+      "basis": "data"
+    },
+    {
+      "product": "Enclosed house",
+      "src": "exterior-joinery",
+      "tgt": "plaster",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Enclosed house",
+      "src": "exterior-joinery",
+      "tgt": "services-prep",
+      "basis": "data"
+    },
+    {
+      "product": "Insulated floor",
+      "src": "floor-insulation",
+      "tgt": "screed",
+      "basis": "data"
+    },
+    {
+      "product": "Insulated floor",
+      "src": "floor-insulation",
+      "tgt": "underfloor",
+      "basis": "data"
+    },
+    {
+      "product": "Floor covering",
+      "src": "flooring",
+      "tgt": "floor-finish",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Floor covering",
+      "src": "flooring",
+      "tgt": "joinery",
+      "basis": "data"
+    },
+    {
+      "product": "Floor covering",
+      "src": "flooring",
+      "tgt": "kitchen",
+      "basis": "data"
+    },
+    {
+      "product": "Floor covering",
+      "src": "flooring",
+      "tgt": "stairs",
+      "basis": "data"
+    },
+    {
+      "product": "Foundations",
+      "src": "foundations",
+      "tgt": "floor-insulation",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Foundations",
+      "src": "foundations",
+      "tgt": "shell",
+      "basis": "data"
+    },
+    {
+      "product": "Joinery measurements",
+      "src": "joinery-survey",
+      "tgt": "stairs",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Fitted kitchen",
+      "src": "kitchen",
+      "tgt": "elec-finish",
+      "basis": "data"
+    },
+    {
+      "product": "Fitted kitchen",
+      "src": "kitchen",
+      "tgt": "vent-finish",
+      "basis": "data"
+    },
+    {
+      "product": "Kitchen measurements",
+      "src": "kitchen-survey",
+      "tgt": "kitchen",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Kitchen measurements",
+      "src": "kitchen-survey",
+      "tgt": "vent-2",
+      "basis": "data"
+    },
+    {
+      "product": "Plastered walls",
+      "src": "plaster",
+      "tgt": "airtightness",
+      "basis": "data"
+    },
+    {
+      "product": "Plastered walls",
+      "src": "plaster",
+      "tgt": "joinery",
+      "basis": "data"
+    },
+    {
+      "product": "Plastered walls",
+      "src": "plaster",
+      "tgt": "kitchen-survey",
+      "basis": "data"
+    },
+    {
+      "product": "Plastered walls",
+      "src": "plaster",
+      "tgt": "painting",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Plastered walls",
+      "src": "plaster",
+      "tgt": "plumb-2",
+      "basis": "data"
+    },
+    {
+      "product": "Plastered walls",
+      "src": "plaster",
+      "tgt": "stairs",
+      "basis": "data"
+    },
+    {
+      "product": "Pipework",
+      "src": "plumb-1",
+      "tgt": "plumb-2",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Pipework, second phase",
+      "src": "plumb-2",
+      "tgt": "floor-insulation",
+      "basis": "data"
+    },
+    {
+      "product": "Pipework, second phase",
+      "src": "plumb-2",
+      "tgt": "underfloor",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Pipework, third phase",
+      "src": "plumb-3",
+      "tgt": "flooring",
+      "basis": "data"
+    },
+    {
+      "product": "Pipework, third phase",
+      "src": "plumb-3",
+      "tgt": "plumb-finish",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Prepared site",
+      "src": "preparation",
+      "tgt": "foundations",
+      "basis": "data"
+    },
+    {
+      "product": "Roof",
+      "src": "roof",
+      "tgt": "exterior-joinery",
+      "basis": "data"
+    },
+    {
+      "product": "Roof",
+      "src": "roof",
+      "tgt": "roof-insulation",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Roof",
+      "src": "roof",
+      "tgt": "solar",
+      "basis": "data"
+    },
+    {
+      "product": "Insulated roof",
+      "src": "roof-insulation",
+      "tgt": "plaster",
+      "basis": "data"
+    },
+    {
+      "product": "Screed",
+      "src": "screed",
+      "tgt": "elec-2",
+      "basis": "data"
+    },
+    {
+      "product": "Screed",
+      "src": "screed",
+      "tgt": "flooring",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Screed",
+      "src": "screed",
+      "tgt": "joinery-survey",
+      "basis": "data"
+    },
+    {
+      "product": "Screed",
+      "src": "screed",
+      "tgt": "plumb-finish",
+      "basis": "data"
+    },
+    {
+      "product": "Service openings",
+      "src": "services-prep",
+      "tgt": "plumb-1",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Service openings",
+      "src": "services-prep",
+      "tgt": "vent-1",
+      "basis": "data"
+    },
+    {
+      "product": "Shell",
+      "src": "shell",
+      "tgt": "elec-1",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Shell",
+      "src": "shell",
+      "tgt": "exterior-joinery",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Shell",
+      "src": "shell",
+      "tgt": "odd-jobs",
+      "basis": "data"
+    },
+    {
+      "product": "Shell",
+      "src": "shell",
+      "tgt": "roof",
+      "basis": "data"
+    },
+    {
+      "product": "Shell",
+      "src": "shell",
+      "tgt": "services-prep",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Shell",
+      "src": "shell",
+      "tgt": "site",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Shell",
+      "src": "shell",
+      "tgt": "vent-1",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Shell",
+      "src": "shell",
+      "tgt": "water",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Stairs",
+      "src": "stairs",
+      "tgt": "joinery",
+      "basis": "data"
+    },
+    {
+      "product": "Underfloor heating",
+      "src": "underfloor",
+      "tgt": "plumb-3",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Underfloor heating",
+      "src": "underfloor",
+      "tgt": "screed",
+      "basis": "data"
+    },
+    {
+      "product": "Live utilities",
+      "src": "utilities",
+      "tgt": "plumb-3",
+      "basis": "data"
+    },
+    {
+      "product": "Ventilation ducts",
+      "src": "vent-1",
+      "tgt": "plumb-1",
+      "basis": "data"
+    },
+    {
+      "product": "Ventilation ducts",
+      "src": "vent-1",
+      "tgt": "vent-2",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Ventilation, second phase",
+      "src": "vent-2",
+      "tgt": "vent-finish",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Water connection",
+      "src": "water",
+      "tgt": "utilities",
+      "basis": "reasoned"
+    },
+    {
+      "product": "House to build",
+      "src": null,
+      "tgt": "vent-1",
+      "basis": "reasoned"
+    },
+    {
+      "product": "House to build",
+      "src": null,
+      "tgt": "elec-1",
+      "basis": "reasoned"
+    },
+    {
+      "product": "House to build",
+      "src": null,
+      "tgt": "roof-insulation",
+      "basis": "reasoned"
+    },
+    {
+      "product": "House to build",
+      "src": null,
+      "tgt": "water",
+      "basis": "reasoned"
+    },
+    {
+      "product": "House to build",
+      "src": null,
+      "tgt": "preparation",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Ventilation system",
+      "src": "vent-finish",
+      "tgt": null,
+      "basis": "reasoned"
+    },
+    {
+      "product": "Pipework",
+      "src": "plumb-1",
+      "tgt": null,
+      "basis": "reasoned"
+    },
+    {
+      "product": "Sanitary and heating installation",
+      "src": "plumb-finish",
+      "tgt": null,
+      "basis": "reasoned"
+    },
+    {
+      "product": "Electrical installation",
+      "src": "elec-finish",
+      "tgt": null,
+      "basis": "reasoned"
+    },
+    {
+      "product": "Finished plaster",
+      "src": "plaster-finish",
+      "tgt": null,
+      "basis": "reasoned"
+    },
+    {
+      "product": "Finished floors",
+      "src": "floor-finish",
+      "tgt": null,
+      "basis": "reasoned"
+    },
+    {
+      "product": "Inner doors and joinery",
+      "src": "joinery",
+      "tgt": null,
+      "basis": "reasoned"
+    },
+    {
+      "product": "Water connection",
+      "src": "water",
+      "tgt": null,
+      "basis": "reasoned"
+    },
+    {
+      "product": "Finished plot",
+      "src": "site",
+      "tgt": null,
+      "basis": "reasoned"
+    },
+    {
+      "product": "Painted surfaces",
+      "src": "painting",
+      "tgt": null,
+      "basis": "reasoned"
+    },
+    {
+      "product": "Airtight shell",
+      "src": "airtightness",
+      "tgt": null,
+      "basis": "reasoned"
+    },
+    {
+      "product": "Solar panels",
+      "src": "solar",
+      "tgt": null,
+      "basis": "reasoned"
+    },
+    {
+      "product": "Small works",
+      "src": "odd-jobs",
+      "tgt": null,
+      "basis": "reasoned"
+    }
+  ],
+  "metrics": [
+    {
+      "name": "cost",
+      "kind": "numerical"
+    },
+    {
+      "name": "duration",
+      "kind": "numerical"
+    }
+  ]
+}

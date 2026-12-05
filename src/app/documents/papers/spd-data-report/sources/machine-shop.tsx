@@ -1,70 +1,71 @@
-import { Cite } from '@/components/paper';
+import { Cite, Figure } from '@/components/paper';
 import { assigned, built, none, type Source } from './helpers';
 
 export const machineShop: Source = {
     name: 'Machine shop (Levy)', slug: 'Machine-Shop', doc: 'spd-data-machine-shop',
     checklist: {
       ...built('225', 10),
-      ...assigned('Orders are assigned, not chosen.'),
-      forecasting: { status: 'tested', error: 52, over: 0.19, note: 'Wide but calibrated.' },
-      descriptors: { status: 'tested', error: 34, over: 0.14, note: 'Quantity carries the gain.' },
+      ...assigned('Projects are assigned, not chosen.'),
+      forecasting: { status: 'tested', error: 52, over: 0.19, na: ['from'], note: 'Wide but calibrated.' },
+      descriptors: { status: 'tested', error: 34, over: 0.14, from: 52, note: 'The quantity of Ordered parts carries the gain.' },
       'descriptors-categorical': {
-        status: 'tested', error: 48,
-        note: 'The part type separates the hours at three steps within similar quantities, but forecasts no better.',
+        status: 'tested', error: 48, from: 52,
+        note: 'The Part’s type alone; it separates the hours at three steps within similar quantities, but adds nothing beside the quantity (35%).',
       },
-      unimodal: { status: 'partial', note: 'Packing’s second mode goes with the quantity; the weekday adds one back.' },
+      unimodal: { status: 'partial', na: ['error', 'over', 'from'], note: 'At Packing, the second mode goes with the quantity; the weekday adds one back.' },
       materials: none('None recorded.'),
-      dependent: none('Orders reject almost no parts.'),
+      dependent: none('Projects reject almost no parts.'),
       'context-agent': {
-        status: 'tested', error: 50, from: 52,
-        note: 'The worker, as workers specialise; nothing beyond the descriptors.',
+        status: 'tested',
+        note: 'At the step, to be run: the agent, as agents specialise, nothing beyond the descriptors on the whole project, read with later steps’ agents in hindsight.',
       },
-      'context-tool': { status: 'tested', error: 51, from: 52, note: 'The machine adds a point.' },
+      'context-tool': { status: 'tested', note: 'At the step, to be run: the tool adds a point on the whole project, read in hindsight.' },
       'context-material': none('None recorded.'),
-      'context-hour': { status: 'tested', error: 53, from: 52, note: 'The shift adds nothing.' },
-      'context-other': {
-        status: 'partial',
-        note: 'Load adds nothing; the weekday, beside the descriptors, 35% to 38%.',
-      },
+      'context-hour': { status: 'not shown', note: 'At the step, to be run: the shift adds nothing on the whole project.' },
+      'context-load': { status: 'not shown', note: 'At the step, to be run: load adds nothing on the whole project.' },
+      'context-weekday': { status: 'not shown', note: 'At the step, to be run: beside the descriptors, worse on the whole project, 35% to 38%.' },
       'exposure-level': none('Three months of records.'),
       pooled: {
-        status: 'partial', error: 49, from: 52, note: 'As the worker alone; beside the descriptors, a point (36% to 35%).',
+        status: 'partial', note: 'At the step, to be run: as the agent alone on the whole project; beside the descriptors, a point (36% to 35%).',
       },
-      transfer: { status: 'tested', note: 'Rare parts forecast from the first orders.' },
+      transfer: { status: 'tested', note: 'A rare Part type forecast from the steps fitted on all types from its first projects, its own catching up by about ten.' },
       'extension-effects': none('No findings recorded.'),
       reissue: { status: 'tested', note: '16% of jobs extended; re-issued, calibrated where the original runs over.' },
-      reforecast: { status: 'tested', note: 'Far ahead of the whole order, calibrated.' },
-      'earned-value': none('No plan recorded.'),
-      downstream: { status: 'partial', note: 'The machinist bears on the final inspection.' },
+      reforecast: { status: 'tested', error: 32, over: 0.17, ref: 53, na: ['from'], note: 'The hours still to come after one step, against the whole project given the hours spent, closer in 82 against 32; calibrated throughout (0.15 to 0.19).' },
+      downstream: { status: 'partial', error: 53, from: 60, note: 'At Final inspection, the agent at Turning and milling, 13.6% of its variation; elsewhere nothing.' },
       'progress-outputs': none('No products recorded.'),
-      'progress-telemetry': none('Parts are reported by workers, not tools.'),
-      deviations: { status: 'tested', note: 'Better read across the order.' },
+      'progress-telemetry': none('Parts are reported by agents, not tools.'),
+      deviations: { status: 'tested', note: 'A summed overrun followed by an overrun 78% of the time, a single step’s 45%.' },
       floors: {
-        status: 'tested', note: 'Criteria on performance admit workers who overrun less; on experience, counted from the export only, no gain.',
+        status: 'tested', over: 0.16, na: ['error', 'from'], note: 'Criteria on performance, admitted agents, against the excluded’s 0.22; on exposure, counted from the export only, no gain.',
       },
       contracts: {
         status: 'tested', note: 'Calibrated (0.19 over at r = 0.8).',
       },
       extension: none('No findings recorded.'),
-      'job-whole': { status: 'tested', note: 'After the same worker’s step, 0.88 times as long.' },
-      thinning: { status: 'tested', note: 'With 90% of each step’s records dropped, 48% to 61%; the whole order no longer forecast.' },
+      'job-whole': { status: 'tested', note: 'After the same agent’s step, 0.88 times as long.' },
+      thinning: { status: 'partial', error: 61, over: 0.34, from: 33, ref: 58, note: 'From 10 past projects, forecasting 138 against the reference class forecast’s 61 (0.38 over); without it, from all; from 30, 40% against 56%; with 90% of records dropped, the whole project 42%, the reference class forecast none.' },
       'context-spread': {
-        status: 'tested', note: 'The worker’s spread persists (+0.66 between halves, against +0.55 for the typical value); the machine’s does not.',
+        status: 'tested', na: ['error', 'over', 'from'], note: 'The agent’s spread persists (+0.66 between halves, against +0.55 for the typical value); the tool’s does not.',
       },
-      'context-apart': none('Workers and machines go together.'),
-      'along-paths': { status: 'tested', note: 'Steps rarely overlap, so the path and the sum agree.' },
-      'sum-percentiles': { status: 'tested', note: 'Summed percentiles too cautious (0.18 over); accumulated, calibrated.' },
-      correlated: { status: 'tested', note: 'Fitted correlation 0.53; as running together 32% and 0.18 over, against 35% and 0.23.' },
-      interaction: { status: 'partial', note: 'Orders with more distinct steps run over more.' },
-      'next-node': { status: 'partial', note: 'No skill (−0.06), a third of orders with a matching past.' },
+      'context-apart': none('Agents and tools go together.'),
+      'along-paths': none('Each project’s route is a chain and its steps rarely overlap, so the path and the sum agree.'),
+      'sum-percentiles': { status: 'tested', over: 0.23, na: ['error', 'from', 'ref'], note: 'Accumulated; the steps’ r = 0.8 values summed 1.10 times larger (0.18 over).' },
+      correlated: { status: 'tested', error: 32, over: 0.18, from: 35, na: ['ref'], note: 'A fitted correlation (0.53), steps as running together; without it, independent (0.23 over).' },
+      interaction: { status: 'partial', na: ['error', 'over', 'from', 'ref'], note: 'Projects with more distinct steps run over more (rank correlation 0.38).' },
+      'next-node': { status: 'not shown', note: 'No skill (−0.06), a third of projects with a matching past.' },
+      selfselect: none('Projects are assigned.'),
+      selection: { status: 'tested', error: 33, over: 0.21, ref: 41, na: ['from'], note: 'With the descriptors, on the 125 projects both forecast; the reference class forecast 0.31 over.' },
+      'metric-kind': none('Both metrics are amounts.'),
+      'cold-start': none('No plan recorded.'),
+      merge: none('Each project’s route is a chain, so no paths meet.'),
     },
     scoring: (
       <p>
-        The 155 orders that lie whole within the export are those scored, each forecast from every other
-        order&rsquo;s records, leave-one-out, three months being too short for blocks in time. Forecast instead by
-        month from earlier orders only, the model&rsquo;s typical error is 36% against 33% and the reference class
-        forecast&rsquo;s 55% against 41%. The model is set against the step baseline, the model with neither
-        descriptors nor context, each operation against the plain median of its past records, and the whole order
+        The 155 projects that lie whole within the export are those scored, each forecast from every other
+        project&rsquo;s records, leave-one-out, three months being too short for blocks in time; they were also
+        forecast by month from earlier projects only. The model is set against the process baseline, the model with neither
+        descriptors nor context, each step against the plain median of its past records, and the whole project
         against the reference class forecast on the same descriptors. The typical error and calibration are as the
         coverage report defines them (its Section 3.4).
       </p>
@@ -72,55 +73,54 @@ export const machineShop: Source = {
     findings: {
       Plan: (
         <p>
-          Each job&rsquo;s contract, forecast from all workers&rsquo; records in the first half of the dates, is
-          calibrated against what its holder did (0.19 over), the inspectors&rsquo; cautious (0.12) and round
+          Each job&rsquo;s contract, forecast from all agents&rsquo; records in the first half of the dates, is
+          calibrated against what its holder did (0.19 over), Quality control&rsquo;s cautious (0.12) and Round
           grinding&rsquo;s optimistic (0.27).
         </p>
       ),
       'Forecasting & risk': (
       <>
         <p>
-          The step baseline, each step from its past records with neither descriptors nor context, is wide but
-          calibrated (52%, 0.19 over at <em>r</em> = 0.8, on the 155 orders scored). The order&rsquo;s
-          quantity carries the gain (34%, 0.14), scaling the operations whose time grows with the batch: turning and
-          milling 36% against the plain median&rsquo;s 56%, round grinding 44% against 70%, lapping 48% against 59%;
-          flat grinding, laser marking and the checks gain little or nothing. The part&rsquo;s type adds nothing to
-          the whole order once quantity is known (35% with both). The whole-order forecast on the same descriptors runs over too often (41%, 0.31).
-          Forecast by month from earlier orders only, the model holds (36%, 0.15) and the whole-order forecast does
-          worse (55%, 0.45). An order&rsquo;s operations tend to run long together (a fitted correlation of 0.53):
-          accumulated as running together, the whole order is forecast at 32% against 35% as independent, and
-          calibrated (0.18 over at <em>r</em> = 0.8, against 0.23).
+          The process baseline, each step from its past records with neither descriptors nor context, is wide but
+          calibrated (52%, 0.19 over at <em>r</em> = 0.8, on the 155 projects scored). The quantity of Ordered parts
+          carries the gain (34%, 0.14), scaling the steps whose time grows with the batch: Turning and milling 36%
+          against the plain median&rsquo;s 56%, Round grinding 44% against 70%, Lapping 48% against 59%; Flat
+          grinding, Laser marking and the checks gain little or nothing. The Part&rsquo;s type adds nothing to the
+          whole project once quantity is known (35% with both). The reference class forecast on the same descriptors
+          runs over too often (41%, 0.31). Forecast by month from earlier projects only, the model holds (36%, 0.15)
+          and the reference class forecast does worse (55%, 0.45). A project&rsquo;s steps tend to run long together
+          (a fitted correlation of 0.53): accumulated as running together, the whole project is forecast at 32%
+          against 35% as independent, and calibrated (0.18 over at <em>r</em> = 0.8, against 0.23).
         </p>
         <p>
-          Alone, against the step baseline, the worker takes the order from 52% to 50% and the machine to 51%; the
-          shift adds nothing. Added to the descriptors, none sharpens the forecast, each leaving it within two points of the
-          descriptors alone: workers specialise, so who did the work says much of the part and quantity the
-          descriptors already carry. The work is paced by the machines, each operation runs on one machine or a few,
-          and with 225 orders in three months, a split leaves few records. A worker&rsquo;s own records help only at the
-          machining check and laser marking, for some workers. Split three ways without falling back to everyone&rsquo;s records, the shift makes the
-          order worse (69%). Measured fairly, who did the machining bears on the final inspection (60% to 53%, 13.6%
-          of its variation), the one place where the time depends on another person&rsquo;s work.
+          The contexts are yet to be scored at the step. On the whole project, read with later steps&rsquo; contexts
+          in hindsight, the agent takes it from 52% to 50% and the tool to 51%, and the shift adds nothing; beside
+          the descriptors, none moves it more than two points, as agents specialise and who did the work says much
+          of the Part and quantity the descriptors already carry. An agent&rsquo;s own records help only at Machining
+          check and Laser marking, for some agents.
         </p>
         <p>
-          Criteria on performance admit workers who overrun less (0.16 over at <em>r</em> = 0.8, against 0.22 for
-          those excluded). With experience counted only from the export&rsquo;s first day, a criterion of 20 reports
-          makes the contracts no better (44% against 38%). A rare part is forecast from the operations fitted on all parts from its first
-          orders, its own catching up by about ten.
+          Criteria on performance admit agents who overrun less (0.16 over at <em>r</em> = 0.8, against 0.22 for
+          those excluded). With exposure counted only from the export&rsquo;s first day, a criterion of 20 records
+          makes the contracts no better (44% against 38%). A rare Part type is forecast from the steps fitted on all
+          types from its first projects, its own catching up by about ten.
         </p>
       </>
       ),
       Control: (
         <p>
-          During progress, the hours still to come after one to six operations are forecast at 32% to 38%, against
-          53% to 93% for the whole order given the hours spent, calibrated (0.15 to 0.19), and closer in 82 orders
-          against 32 after one operation and 58 against 2 after six. The orders take 31 distinct processes, so which
-          operations remain says much of what is left. Pooling each operation across every route, rather than the
-          same route only, keeps the forecast calibrated (0.14 to 0.22 over, against 0.18 to 0.31) and forecasts 18
-          orders the same route cannot. With half an order done, a summed overrun is followed by a final overrun 78%
-          of the time, a single operation&rsquo;s 45%. The order&rsquo;s record so far, over, under or on its
-          forecasts, adds nothing as a context for the operations still to do (33% against 33%, its placebo 35%). Where an order&rsquo;s finishing grows after its job has
-          begun, in 140 of 878 jobs, the contract offered when the job began runs over 75% of the time at <em>r</em> =
-          0.8, and the contract re-issued from the grown selection 24%, near the 20% it allows.
+          During progress, the hours still to come after one to six steps are forecast at 32% to 38%, against 53%
+          to 93% for the whole project given the hours spent, calibrated (0.15 to 0.19), and closer in 82 projects
+          against 32 after one step and 58 against 2 after six. The projects take 31 distinct processes, so which
+          steps remain says much of what is left. Pooling each step across every route, rather than the same route
+          only, keeps the forecast calibrated (0.14 to 0.22 over, against 0.18 to 0.31) and forecasts 18 projects
+          the same route cannot. With half a project done, a summed overrun is followed by a final overrun 78% of the
+          time, a single step&rsquo;s 45%. The project&rsquo;s record so far, over, under or on its forecasts, adds
+          nothing as a context for the steps still to do (33% against 33%, its placebo 35%). Where a
+          project&rsquo;s Finishing grows after its job has begun, in 140 of 878 jobs, the contract offered when the
+          job began runs over 75% of the time at <em>r</em> = 0.8, and the contract re-issued from the grown
+          selection 24%, near the 20% it allows. The agent at Turning and milling bears on Final inspection (60% to
+          53%, 13.6% of its variation), the one place where the time depends on another agent&rsquo;s work.
         </p>
       ),
     },
@@ -149,8 +149,26 @@ export const machineShop: Source = {
         hours from start to completion and the parts it rejected, attributed to the worker it names and to the
         machine where it names one. Summed over an operation&rsquo;s reports, the hours stand for its work, not the
         time the order waited between operations, though a worker&rsquo;s reports overlap where two orders run at
-        once.
+        once. There are 9,086 records, one per report and metric, 49 workers as agents and 27 tools (26 machines
+        and the oven).
       </p>
+    ),
+    gaps: ['G1', 'G3', 'G4', 'G6', 'G7', 'G8'],
+    wanted: (
+      <Figure table caption="Examples of key descriptors (G1) the reports do not record, each known when an order is placed, with the node it would be bound to and the steps it would inform.">
+        <table>
+          <thead>
+            <tr><th>Descriptor</th><th>Kind</th><th>Node</th><th>Steps it would inform</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Part diameter and length</td><td>numerical</td><td>Part</td><td>Turning and milling, Round grinding</td></tr>
+            <tr><td>Tolerance</td><td>numerical</td><td>Part</td><td>Flat grinding, Lapping, Round grinding, Final inspection</td></tr>
+            <tr><td>Faces to grind or lap</td><td>numerical</td><td>Flat-ground faces</td><td>Flat grinding, Lapping</td></tr>
+            <tr><td>Surface finish required</td><td>numerical</td><td>Lapped faces</td><td>Lapping, Final inspection</td></tr>
+            <tr><td>Material</td><td>categorical</td><td>Part</td><td>Turning and milling, Stress relief and nitration</td></tr>
+          </tbody>
+        </table>
+      </Figure>
     ),
     quality: (
       <p>
@@ -160,42 +178,52 @@ export const machineShop: Source = {
         1.5% of the hours twice; merging them left the forecasts unchanged.
       </p>
     ),
-    authoring: (
-      <>
+    authoring: {
+      process: (
         <p>
-          The master process was taken from the order the records take (M4, as the coverage report labels it).
-          The steps were taken as
-          the ten operations, worked in seven jobs, each what one worker does for an order:
-          the inspectors check the machining and make the final inspection (the same worker in 95% of orders with
-          both), the finishers mark, flat grind and lap, and each other operation is its own job. Setup and production
-          were kept in one step, setup being a fixed part of its hours and production growing with the order&rsquo;s
-          quantity.
+          The master process was taken from the order the records take (M4, as the coverage report labels it): 10
+          steps, the operations, in 7 jobs (Machining, Quality control, Heat treatment, Finishing, Round grinding,
+          Fixes and Packing), each what one agent does for a project, with hours and rejected parts as metrics. All 35
+          arcs were reasoned, as the source records which operations an order took, not what each needed. The time
+          orders spend waiting between operations was left out.
         </p>
+      ),
+      specification: (
         <p>
-          The source records which operations an order took, not what each needed, so every arc was reasoned, from
-          how the work depends and the order the records mostly take: turning and milling, its check, stress relief and
-          nitration, the finishers&rsquo; laser marking, flat grinding and lapping in turn, round grinding, fixes,
-          final inspection and packing. Within a job, each step passes its product to the next, a step an order skips
-          passing it on. The time orders spend waiting between operations was left out. The forecasts rest on one of
-          these arcs, final inspection to packing: dropped, packing runs beside the inspection, and the whole order
-          is forecast at 92% against 35% as built. Each of the other 25, dropped alone, moves it two points or less.
+          The specification was taken as what a work order specifies: the Ordered parts, with their quantity,
+          necessitating Final inspection and Packing; the Part, its type a categorical descriptor (13 types); the
+          Part&rsquo;s features, each necessitating the steps that make it, the Machined form (Turning and milling and
+          Machining check), Laser marking, Flat-ground faces, Hardening, Lapped faces and Round-ground diameters; and a
+          Revision, necessitating Fixes and changes. The source records the operations, not the features, so each
+          project&rsquo;s selection was read back from the steps it reached (S2): 31 distinct selections, deriving 31
+          distinct processes.
         </p>
+      ),
+      choices: (
+        <>
+          <p>
+            Quality control holds Machining check and Final inspection (the same agent in 95% of projects with both),
+            Finishing holds Laser marking, Flat grinding and Lapping, and each other step is its own job. Setup and
+            production were kept in one step, setup being a fixed part of its hours and production growing with the
+            quantity.
+          </p>
+          <p>
+            The arcs were reasoned from how the work depends and the order the records mostly take: Turning and
+            milling, Machining check, Stress relief and nitration, Finishing&rsquo;s Laser marking, Flat grinding and
+            Lapping in turn, Round grinding, Fixes and changes, Final inspection and Packing. Within a job, each step
+            passes its product to the next. The forecasts rest on one of these arcs, Final inspection to Packing:
+            dropped, Packing runs beside the inspection, and the whole project is forecast at 92% against 35% as
+            built. Each of the other 25, dropped alone, moves it two points or less.
+          </p>
+        </>
+      ),
+      records: (
         <p>
-          In 103 of the 209 orders with two or more steps, a step began before one the process puts ahead of it (191
-          of 2,317 pairs, 8%), most of them laser marking against the grinding (17 orders each against flat and round
-          grinding, many the same day) and laser marking before final inspection (9 orders, against 118 in order).
+          In 103 of the 209 projects with two or more steps, a step began before one the process puts ahead of it (191
+          of 2,317 pairs, 8%, by start time; by day, 99, with 329 more begun the same day), most of them Laser marking
+          against the grinding (17 projects each against Flat grinding and Round grinding, many the same day) and Laser
+          marking before Final inspection (9 projects, against 118 in order).
         </p>
-        <p>
-          The specification was taken as what a work order specifies: the work order, with its quantity, necessitating final
-          inspection and packing; its part, the part&rsquo;s type a categorical descriptor (13 types); the
-          part&rsquo;s features, each necessitating the operations that make it, machined (turning and milling and
-          its check), marked, flat ground, heat treated, lapped and round ground; and a version change, necessitating
-          the fixes. The source records the operations, not the features, so each order&rsquo;s features were read
-          back from the operations it reached. The data was transformed into the model&rsquo;s form: a master
-          process of 10 steps in 7 jobs and 35 arcs, with hours and rejected parts as metrics; 49 workers as agents
-          and 27 tools (26 machines and the oven); a selection per order, read back from the operations it reached (S2); and 9,086 records, one per report and
-          metric.
-        </p>
-      </>
-    ),
+      ),
+    },
 };

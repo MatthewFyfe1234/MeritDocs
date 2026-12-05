@@ -1,11 +1,11 @@
-dslib-it duration, leave-one-out, 7 arms declared in advance, on the 13 projects every arm forecast: typical error, ratio error, over at r 0.8; then calibrated (jackknife)
-  as is                        forecast 13: 28%, 40%, 0.23 | calibrated 32%, 41%, 0.23
-  ridge                        forecast 13: 32%, 33%, 0.31 | calibrated 31%, 40%, 0.23
-  bagging                      forecast 13: 20%, 20%, 0.08 | calibrated 34%, 38%, 0.23
-  ridge + bagging              forecast 13: 29%, 29%, 0.15 | calibrated 36%, 42%, 0.23
-  ratio + plan M2              forecast 14: 19%, 23%, 0.15 | calibrated 22%, 22%, 0.23
-  ridge + plan M2              forecast 14: 25%, 34%, 0.23 | calibrated 30%, 32%, 0.23
-  ridge + bagging + plan M2    forecast 14: 24%, 25%, 0.15 | calibrated 29%, 34%, 0.23
+dslib-it duration, leave-one-out, 7 arms declared in advance, on the 15 projects every arm forecast: typical error, ratio error, over at r 0.8; then calibrated (jackknife)
+  as is                        forecast 15: 31%, 43%, 0.13 | calibrated 39%, 39%, 0.20
+  ridge                        forecast 15: 30%, 41%, 0.20 | calibrated 47%, 47%, 0.20
+  bagging                      forecast 15: 32%, 48%, 0.07 | calibrated 38%, 50%, 0.20
+  ridge + bagging              forecast 15: 32%, 40%, 0.20 | calibrated 42%, 46%, 0.20
+  ratio + plan M2              forecast 16: 33%, 40%, 0.13 | calibrated 38%, 38%, 0.20
+  ridge + plan M2              forecast 16: 30%, 36%, 0.20 | calibrated 48%, 48%, 0.20
+  ridge + bagging + plan M2    forecast 16: 30%, 33%, 0.13 | calibrated 47%, 47%, 0.20
 ridge + plan M2, project by project:
-  against the model as it is (40% ratio error, typical 28%): closer on 8, further on 5, sign test p 0.58
-  against the scaled plan (31% ratio error, typical 31%): closer on 6, further on 7, sign test p 1.00
+  against the model as it is (43% ratio error, typical 31%): closer on 10, further on 5, sign test p 0.30
+  against the scaled plan (42% ratio error, typical 39%): closer on 8, further on 7, sign test p 1.00

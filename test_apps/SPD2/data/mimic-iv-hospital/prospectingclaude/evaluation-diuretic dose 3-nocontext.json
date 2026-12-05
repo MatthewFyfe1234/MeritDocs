@@ -1,0 +1,102 @@
+{
+ "rs": [
+  0.5,
+  0.8,
+  0.9
+ ],
+ "metric": "diuretic dose 3",
+ "settings": {
+  "per_fold": 0,
+  "cap": 500,
+  "contexts": false,
+  "preparation": {
+   "folds": {
+    "kind": "others"
+   },
+   "sample": 1500,
+   "score": "steps"
+  }
+ },
+ "projects": [],
+ "summary": {},
+ "typical": {},
+ "folds": [],
+ "steps": {
+  "ward-nurse-inpatient-care-2": {
+   "n": 380,
+   "summary": {
+    "0.5": {
+     "nominal": 0.5,
+     "slack": 0.05184758473652126,
+     "model": 0.478494623655914,
+     "baseline": 0.3803763440860215
+    },
+    "0.8": {
+     "nominal": 0.19999999999999996,
+     "slack": 0.041478067789217005,
+     "model": 0.2567204301075269,
+     "baseline": 0.21236559139784947
+    },
+    "0.9": {
+     "nominal": 0.09999999999999998,
+     "slack": 0.031108550841912753,
+     "model": 0.1935483870967742,
+     "baseline": 0.0913978494623656
+    }
+   },
+   "typical": {
+    "model": 0.5,
+    "baseline": 0.5
+   },
+   "ratio": {
+    "model": 0.7611816859778588,
+    "baseline": 1.0
+   },
+   "forecast": {
+    "model": 372,
+    "baseline": 380,
+    "both": 372
+   }
+  }
+ },
+ "every_step": {
+  "summary": {
+   "0.5": {
+    "nominal": 0.5,
+    "slack": 0.05184758473652126,
+    "model": 0.478494623655914,
+    "baseline": 0.3803763440860215
+   },
+   "0.8": {
+    "nominal": 0.19999999999999996,
+    "slack": 0.041478067789217005,
+    "model": 0.2567204301075269,
+    "baseline": 0.21236559139784947
+   },
+   "0.9": {
+    "nominal": 0.09999999999999998,
+    "slack": 0.031108550841912753,
+    "model": 0.1935483870967742,
+    "baseline": 0.0913978494623656
+   }
+  },
+  "typical": {
+   "model": 0.5,
+   "baseline": 0.5
+  },
+  "ratio": {
+   "model": 0.7611816859778588,
+   "baseline": 1.0
+  },
+  "forecast": {
+   "model": 372,
+   "baseline": 380,
+   "both": 372
+  },
+  "paired": {
+   "closer": 144,
+   "further": 191,
+   "p": 0.011849539330445257
+  }
+ }
+}

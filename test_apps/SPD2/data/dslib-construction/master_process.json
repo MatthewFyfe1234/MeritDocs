@@ -261,12 +261,6 @@
       "basis": "data"
     },
     {
-      "product": "Wiring",
-      "src": "elec-1",
-      "tgt": "water",
-      "basis": "data"
-    },
-    {
       "product": "Wiring, second phase",
       "src": "elec-2",
       "tgt": "elec-finish",
@@ -281,43 +275,37 @@
     {
       "product": "Electrical installation",
       "src": "elec-finish",
-      "tgt": "odd-jobs",
-      "basis": "data"
-    },
-    {
-      "product": "Electrical installation",
-      "src": "elec-finish",
-      "tgt": "painting",
-      "basis": "data"
-    },
-    {
-      "product": "Electrical installation",
-      "src": "elec-finish",
-      "tgt": "plaster-finish",
-      "basis": "data"
-    },
-    {
-      "product": "Electrical installation",
-      "src": "elec-finish",
       "tgt": "plumb-finish",
       "basis": "data"
     },
     {
-      "product": "Electrical installation",
-      "src": "elec-finish",
-      "tgt": "site",
-      "basis": "data"
+      "product": "Enclosed house",
+      "src": "exterior-joinery",
+      "tgt": "floor-insulation",
+      "basis": "reasoned"
     },
     {
-      "product": "Windows and outer doors",
+      "product": "Enclosed house",
       "src": "exterior-joinery",
       "tgt": "joinery",
       "basis": "data"
     },
     {
-      "product": "Windows and outer doors",
+      "product": "Enclosed house",
+      "src": "exterior-joinery",
+      "tgt": "plaster",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Enclosed house",
       "src": "exterior-joinery",
       "tgt": "services-prep",
+      "basis": "data"
+    },
+    {
+      "product": "Finished floors",
+      "src": "floor-finish",
+      "tgt": "painting",
       "basis": "data"
     },
     {
@@ -353,31 +341,19 @@
     {
       "product": "Floor covering",
       "src": "flooring",
-      "tgt": "odd-jobs",
-      "basis": "data"
-    },
-    {
-      "product": "Floor covering",
-      "src": "flooring",
       "tgt": "stairs",
-      "basis": "data"
-    },
-    {
-      "product": "Floor covering",
-      "src": "flooring",
-      "tgt": "vent-finish",
       "basis": "data"
     },
     {
       "product": "Foundations",
       "src": "foundations",
-      "tgt": "shell",
-      "basis": "data"
+      "tgt": "floor-insulation",
+      "basis": "reasoned"
     },
     {
-      "product": "Inner doors and joinery",
-      "src": "joinery",
-      "tgt": "kitchen",
+      "product": "Foundations",
+      "src": "foundations",
+      "tgt": "shell",
       "basis": "data"
     },
     {
@@ -401,12 +377,6 @@
     {
       "product": "Kitchen measurements",
       "src": "kitchen-survey",
-      "tgt": "floor-insulation",
-      "basis": "data"
-    },
-    {
-      "product": "Kitchen measurements",
-      "src": "kitchen-survey",
       "tgt": "kitchen",
       "basis": "reasoned"
     },
@@ -417,21 +387,15 @@
       "basis": "data"
     },
     {
-      "product": "Snagged house",
-      "src": "odd-jobs",
-      "tgt": "site",
-      "basis": "data"
-    },
-    {
-      "product": "Painted surfaces",
-      "src": "painting",
-      "tgt": "odd-jobs",
+      "product": "Plastered walls",
+      "src": "plaster",
+      "tgt": "airtightness",
       "basis": "data"
     },
     {
       "product": "Plastered walls",
       "src": "plaster",
-      "tgt": "airtightness",
+      "tgt": "floor-insulation",
       "basis": "data"
     },
     {
@@ -449,25 +413,19 @@
     {
       "product": "Plastered walls",
       "src": "plaster",
+      "tgt": "painting",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Plastered walls",
+      "src": "plaster",
       "tgt": "plumb-2",
       "basis": "data"
     },
     {
       "product": "Plastered walls",
       "src": "plaster",
-      "tgt": "screed",
-      "basis": "data"
-    },
-    {
-      "product": "Plastered walls",
-      "src": "plaster",
       "tgt": "stairs",
-      "basis": "data"
-    },
-    {
-      "product": "Pipework",
-      "src": "plumb-1",
-      "tgt": "elec-1",
       "basis": "data"
     },
     {
@@ -487,12 +445,6 @@
       "src": "plumb-2",
       "tgt": "underfloor",
       "basis": "reasoned"
-    },
-    {
-      "product": "Pipework, second phase",
-      "src": "plumb-2",
-      "tgt": "vent-2",
-      "basis": "data"
     },
     {
       "product": "Pipework, third phase",
@@ -521,6 +473,12 @@
     {
       "product": "Roof",
       "src": "roof",
+      "tgt": "roof-insulation",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Roof",
+      "src": "roof",
       "tgt": "solar",
       "basis": "data"
     },
@@ -540,7 +498,7 @@
       "product": "Screed",
       "src": "screed",
       "tgt": "flooring",
-      "basis": "reasoned"
+      "basis": "data"
     },
     {
       "product": "Screed",
@@ -569,6 +527,18 @@
     {
       "product": "Shell",
       "src": "shell",
+      "tgt": "elec-1",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Shell",
+      "src": "shell",
+      "tgt": "exterior-joinery",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Shell",
+      "src": "shell",
       "tgt": "odd-jobs",
       "basis": "data"
     },
@@ -579,9 +549,27 @@
       "basis": "data"
     },
     {
-      "product": "Solar panels",
-      "src": "solar",
-      "tgt": "elec-1",
+      "product": "Shell",
+      "src": "shell",
+      "tgt": "services-prep",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Shell",
+      "src": "shell",
+      "tgt": "site",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Shell",
+      "src": "shell",
+      "tgt": "vent-1",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Shell",
+      "src": "shell",
+      "tgt": "water",
       "basis": "reasoned"
     },
     {
@@ -627,33 +615,9 @@
       "basis": "reasoned"
     },
     {
-      "product": "Ventilation system",
-      "src": "vent-finish",
-      "tgt": "floor-finish",
-      "basis": "data"
-    },
-    {
-      "product": "Ventilation system",
-      "src": "vent-finish",
-      "tgt": "plaster-finish",
-      "basis": "data"
-    },
-    {
-      "product": "Ventilation system",
-      "src": "vent-finish",
-      "tgt": "plumb-finish",
-      "basis": "data"
-    },
-    {
       "product": "Water connection",
       "src": "water",
-      "tgt": "painting",
-      "basis": "data"
-    },
-    {
-      "product": "Water connection",
-      "src": "water",
-      "tgt": "site",
+      "tgt": "odd-jobs",
       "basis": "data"
     },
     {
@@ -665,12 +629,54 @@
     {
       "product": "House to build",
       "src": null,
+      "tgt": "vent-1",
+      "basis": "reasoned"
+    },
+    {
+      "product": "House to build",
+      "src": null,
+      "tgt": "elec-1",
+      "basis": "reasoned"
+    },
+    {
+      "product": "House to build",
+      "src": null,
+      "tgt": "roof-insulation",
+      "basis": "reasoned"
+    },
+    {
+      "product": "House to build",
+      "src": null,
+      "tgt": "water",
+      "basis": "reasoned"
+    },
+    {
+      "product": "House to build",
+      "src": null,
       "tgt": "preparation",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Ventilation system",
+      "src": "vent-finish",
+      "tgt": null,
+      "basis": "reasoned"
+    },
+    {
+      "product": "Pipework",
+      "src": "plumb-1",
+      "tgt": null,
       "basis": "reasoned"
     },
     {
       "product": "Sanitary and heating installation",
       "src": "plumb-finish",
+      "tgt": null,
+      "basis": "reasoned"
+    },
+    {
+      "product": "Electrical installation",
+      "src": "elec-finish",
       "tgt": null,
       "basis": "reasoned"
     },
@@ -693,8 +699,26 @@
       "basis": "reasoned"
     },
     {
+      "product": "Foundations",
+      "src": "foundations",
+      "tgt": null,
+      "basis": "reasoned"
+    },
+    {
+      "product": "Shell",
+      "src": "shell",
+      "tgt": null,
+      "basis": "reasoned"
+    },
+    {
       "product": "Finished plot",
       "src": "site",
+      "tgt": null,
+      "basis": "reasoned"
+    },
+    {
+      "product": "Painted surfaces",
+      "src": "painting",
       "tgt": null,
       "basis": "reasoned"
     },
@@ -705,7 +729,13 @@
       "basis": "reasoned"
     },
     {
-      "product": "Snagged house",
+      "product": "Solar panels",
+      "src": "solar",
+      "tgt": null,
+      "basis": "reasoned"
+    },
+    {
+      "product": "Small works",
       "src": "odd-jobs",
       "tgt": null,
       "basis": "reasoned"

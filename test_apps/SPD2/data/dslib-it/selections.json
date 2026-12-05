@@ -538,6 +538,12 @@
         "id": "C2015-12-information-system",
         "node": "information-system",
         "values": {},
+        "children": []
+      },
+      {
+        "id": "C2015-12-test-documentation",
+        "node": "test-documentation",
+        "values": {},
         "children": [
           {
             "id": "C2015-12-test-cases",
@@ -654,6 +660,22 @@
               "planned duration": 16.0
             },
             "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-13-test-documentation",
+        "node": "test-documentation",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-13-test-plan",
+            "node": "test-plan",
+            "values": {
+              "planned cost": 675.0,
+              "planned duration": 9.0
+            },
+            "children": []
           },
           {
             "id": "C2015-13-test-cases",
@@ -661,15 +683,6 @@
             "values": {
               "planned cost": 600.0,
               "planned duration": 8.0
-            },
-            "children": []
-          },
-          {
-            "id": "C2015-13-test-plan",
-            "node": "test-plan",
-            "values": {
-              "planned cost": 675.0,
-              "planned duration": 9.0
             },
             "children": []
           }
@@ -786,6 +799,22 @@
               "planned duration": 31.0
             },
             "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-14-test-documentation",
+        "node": "test-documentation",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-14-test-plan",
+            "node": "test-plan",
+            "values": {
+              "planned cost": 675.0,
+              "planned duration": 9.0
+            },
+            "children": []
           },
           {
             "id": "C2015-14-test-cases",
@@ -793,15 +822,6 @@
             "values": {
               "planned cost": 3225.0,
               "planned duration": 43.0
-            },
-            "children": []
-          },
-          {
-            "id": "C2015-14-test-plan",
-            "node": "test-plan",
-            "values": {
-              "planned cost": 675.0,
-              "planned duration": 9.0
             },
             "children": []
           }
@@ -888,14 +908,21 @@
         "values": {},
         "children": [
           {
-            "id": "C2015-15-test-cases",
-            "node": "test-cases",
+            "id": "C2015-15-acceptance-tests",
+            "node": "acceptance-tests",
             "values": {
-              "planned cost": 2550.0,
-              "planned duration": 34.0
+              "planned cost": 2850.0,
+              "planned duration": 38.0
             },
             "children": []
-          },
+          }
+        ]
+      },
+      {
+        "id": "C2015-15-test-documentation",
+        "node": "test-documentation",
+        "values": {},
+        "children": [
           {
             "id": "C2015-15-test-plan",
             "node": "test-plan",
@@ -906,11 +933,11 @@
             "children": []
           },
           {
-            "id": "C2015-15-acceptance-tests",
-            "node": "acceptance-tests",
+            "id": "C2015-15-test-cases",
+            "node": "test-cases",
             "values": {
-              "planned cost": 2850.0,
-              "planned duration": 38.0
+              "planned cost": 2550.0,
+              "planned duration": 34.0
             },
             "children": []
           }
@@ -1062,13 +1089,683 @@
               "planned duration": 104.0
             },
             "children": []
-          },
+          }
+        ]
+      },
+      {
+        "id": "C2015-16-test-documentation",
+        "node": "test-documentation",
+        "values": {},
+        "children": [
           {
             "id": "C2015-16-test-plan",
             "node": "test-plan",
             "values": {
               "planned cost": 750.0,
               "planned duration": 10.0
+            },
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "C2015-17": {
+    "id": "C2015-17-delivered-solution",
+    "node": "delivered-solution",
+    "values": {
+      "planned cost": 273030.0,
+      "planned duration": 3581.0
+    },
+    "children": [
+      {
+        "id": "C2015-17-validated-solution",
+        "node": "validated-solution",
+        "values": {
+          "planned cost": 17400.0,
+          "planned duration": 232.0
+        },
+        "children": []
+      },
+      {
+        "id": "C2015-17-functional-analysis",
+        "node": "functional-analysis",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-17-business-analysis",
+            "node": "business-analysis",
+            "values": {
+              "planned cost": 25125.0,
+              "planned duration": 335.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-17-conceptual-design",
+            "node": "conceptual-design",
+            "values": {
+              "planned cost": 13215.0,
+              "planned duration": 175.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-17-design-documents",
+        "node": "design-documents",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-17-user-interface-design",
+            "node": "user-interface-design",
+            "values": {
+              "planned cost": 6900.0,
+              "planned duration": 92.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-17-integration-mapping",
+            "node": "integration-mapping",
+            "values": {
+              "planned cost": 1350.0,
+              "planned duration": 18.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-17-component-bpa",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-17-component-bpa-component-design",
+            "node": "component-design",
+            "values": {
+              "planned cost": 825.0,
+              "planned duration": 11.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-17-component-cdm",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-17-component-cdm-component-design",
+            "node": "component-design",
+            "values": {
+              "planned cost": 750.0,
+              "planned duration": 10.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-17-component-classic",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-17-component-classic-component-design",
+            "node": "component-design",
+            "values": {
+              "planned cost": 3525.0,
+              "planned duration": 47.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-17-component-classic-annuleren",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-17-component-classic-annuleren-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 1425.0,
+              "planned duration": 19.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-17-component-classic-arbeidsongeval",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-17-component-classic-arbeidsongeval-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 5475.0,
+              "planned duration": 73.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-17-component-classic-auto",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-17-component-classic-auto-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 6900.0,
+              "planned duration": 92.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-17-component-classic-bo",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-17-component-classic-bo-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 6225.0,
+              "planned duration": 83.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-17-component-classic-bo-leeg-gezin",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-17-component-classic-bo-leeg-gezin-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 675.0,
+              "planned duration": 9.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-17-component-classic-brand",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-17-component-classic-brand-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 1275.0,
+              "planned duration": 17.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-17-component-classic-cleansing",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-17-component-classic-cleansing-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 5700.0,
+              "planned duration": 76.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-17-component-classic-cleansing-data",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-17-component-classic-cleansing-data-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 5625.0,
+              "planned duration": 75.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-17-component-classic-cleansing-voorbereiding",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-17-component-classic-cleansing-voorbereiding-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 4500.0,
+              "planned duration": 60.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-17-component-classic-inhoud",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-17-component-classic-inhoud-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 4050.0,
+              "planned duration": 54.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-17-component-classic-leden",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-17-component-classic-leden-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 600.0,
+              "planned duration": 8.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-17-component-classic-ui",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-17-component-classic-ui-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 1275.0,
+              "planned duration": 17.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-17-component-classic-ui-detail",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-17-component-classic-ui-detail-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 450.0,
+              "planned duration": 6.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-17-component-classic-varia",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-17-component-classic-varia-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 3750.0,
+              "planned duration": 50.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-17-component-classic-voltooien",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-17-component-classic-voltooien-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 1425.0,
+              "planned duration": 19.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-17-component-dashboard-bo",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-17-component-dashboard-bo-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 450.0,
+              "planned duration": 6.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-17-component-dashboard-ui",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-17-component-dashboard-ui-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 9750.0,
+              "planned duration": 130.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-17-component-get-nb",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-17-component-get-nb-component-design",
+            "node": "component-design",
+            "values": {
+              "planned cost": 2325.0,
+              "planned duration": 31.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-17-component-get-nb-esb",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-17-component-get-nb-esb-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 1800.0,
+              "planned duration": 24.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-17-component-gp-classic",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-17-component-gp-classic-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 7275.0,
+              "planned duration": 97.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-17-component-gp-esb",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-17-component-gp-esb-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 1200.0,
+              "planned duration": 16.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-17-component-po-bpa",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-17-component-po-bpa-component-design",
+            "node": "component-design",
+            "values": {
+              "planned cost": 525.0,
+              "planned duration": 7.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-17-component-po-cdm",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-17-component-po-cdm-component-design",
+            "node": "component-design",
+            "values": {
+              "planned cost": 375.0,
+              "planned duration": 5.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-17-component-po-classic",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-17-component-po-classic-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 3000.0,
+              "planned duration": 40.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-17-component-quote-bpa",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-17-component-quote-bpa-component-design",
+            "node": "component-design",
+            "values": {
+              "planned cost": 675.0,
+              "planned duration": 9.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-17-component-quote-cdm",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-17-component-quote-cdm-component-design",
+            "node": "component-design",
+            "values": {
+              "planned cost": 825.0,
+              "planned duration": 11.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-17-component-quote-esb",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-17-component-quote-esb-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 975.0,
+              "planned duration": 13.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-17-component-quote-nb",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-17-component-quote-nb-component-design",
+            "node": "component-design",
+            "values": {
+              "planned cost": 525.0,
+              "planned duration": 7.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-17-component-validated",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-17-component-validated-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 0.0,
+              "planned duration": 0.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-17-component-web",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-17-component-web-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 7800.0,
+              "planned duration": 104.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-17-component",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-17-component-component-tests",
+            "node": "component-tests",
+            "values": {
+              "planned cost": 38025.0,
+              "planned duration": 507.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-17-information-system",
+        "node": "information-system",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-17-assembled-build",
+            "node": "assembled-build",
+            "values": {
+              "planned cost": 225.0,
+              "planned duration": 3.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-17-fixes",
+            "node": "fixes",
+            "values": {
+              "planned cost": 31800.0,
+              "planned duration": 424.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-17-test-documentation",
+        "node": "test-documentation",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-17-test-plan",
+            "node": "test-plan",
+            "values": {
+              "planned cost": 5475.0,
+              "planned duration": 73.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-17-test-cases",
+            "node": "test-cases",
+            "values": {
+              "planned cost": 15375.0,
+              "planned duration": 205.0
             },
             "children": []
           }
@@ -1458,10 +2155,17 @@
               "planned duration": 4.0
             },
             "children": []
-          },
+          }
+        ]
+      },
+      {
+        "id": "C2015-21-test-documentation",
+        "node": "test-documentation",
+        "values": {},
+        "children": [
           {
-            "id": "C2015-21-test-cases",
-            "node": "test-cases",
+            "id": "C2015-21-test-plan",
+            "node": "test-plan",
             "values": {
               "planned cost": 300.0,
               "planned duration": 4.0
@@ -1469,8 +2173,8 @@
             "children": []
           },
           {
-            "id": "C2015-21-test-plan",
-            "node": "test-plan",
+            "id": "C2015-21-test-cases",
+            "node": "test-cases",
             "values": {
               "planned cost": 300.0,
               "planned duration": 4.0
@@ -1579,24 +2283,6 @@
             "children": []
           },
           {
-            "id": "C2015-22-test-cases",
-            "node": "test-cases",
-            "values": {
-              "planned cost": 3075.0,
-              "planned duration": 41.0
-            },
-            "children": []
-          },
-          {
-            "id": "C2015-22-test-plan",
-            "node": "test-plan",
-            "values": {
-              "planned cost": 750.0,
-              "planned duration": 10.0
-            },
-            "children": []
-          },
-          {
             "id": "C2015-22-regression-tests",
             "node": "regression-tests",
             "values": {
@@ -1611,6 +2297,31 @@
             "values": {
               "planned cost": 6450.0,
               "planned duration": 86.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-22-test-documentation",
+        "node": "test-documentation",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-22-test-plan",
+            "node": "test-plan",
+            "values": {
+              "planned cost": 750.0,
+              "planned duration": 10.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-22-test-cases",
+            "node": "test-cases",
+            "values": {
+              "planned cost": 3075.0,
+              "planned duration": 41.0
             },
             "children": []
           }
@@ -1819,6 +2530,22 @@
               "planned duration": 122.0
             },
             "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-23-test-documentation",
+        "node": "test-documentation",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-23-test-plan",
+            "node": "test-plan",
+            "values": {
+              "planned cost": 2850.0,
+              "planned duration": 38.0
+            },
+            "children": []
           },
           {
             "id": "C2015-23-test-cases",
@@ -1826,15 +2553,6 @@
             "values": {
               "planned cost": 1875.0,
               "planned duration": 25.0
-            },
-            "children": []
-          },
-          {
-            "id": "C2015-23-test-plan",
-            "node": "test-plan",
-            "values": {
-              "planned cost": 2850.0,
-              "planned duration": 38.0
             },
             "children": []
           }
@@ -1971,6 +2689,22 @@
             "children": []
           },
           {
+            "id": "C2015-24-acceptance-tests",
+            "node": "acceptance-tests",
+            "values": {
+              "planned cost": 750.0,
+              "planned duration": 10.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-24-test-documentation",
+        "node": "test-documentation",
+        "values": {},
+        "children": [
+          {
             "id": "C2015-24-test-cases",
             "node": "test-cases",
             "values": {
@@ -1978,13 +2712,529 @@
               "planned duration": 8.0
             },
             "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "C2015-26": {
+    "id": "C2015-26-delivered-solution",
+    "node": "delivered-solution",
+    "values": {
+      "planned cost": 458112.36,
+      "planned duration": 5052.0
+    },
+    "children": [
+      {
+        "id": "C2015-26-production-release",
+        "node": "production-release",
+        "values": {
+          "planned cost": 31730.44,
+          "planned duration": 238.0
+        },
+        "children": []
+      },
+      {
+        "id": "C2015-26-functional-analysis",
+        "node": "functional-analysis",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-26-business-analysis",
+            "node": "business-analysis",
+            "values": {
+              "planned cost": 71064.32,
+              "planned duration": 704.0
+            },
+            "children": []
           },
           {
-            "id": "C2015-24-acceptance-tests",
+            "id": "C2015-26-conceptual-design",
+            "node": "conceptual-design",
+            "values": {
+              "planned cost": 24090.0,
+              "planned duration": 200.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-26-component-account-statement",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-26-component-account-statement-component-design",
+            "node": "component-design",
+            "values": {
+              "planned cost": 7829.12,
+              "planned duration": 104.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-26-component-account-statement-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 3602.24,
+              "planned duration": 40.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-26-component-account-statement-component-tests",
+            "node": "component-tests",
+            "values": {
+              "planned cost": 3613.44,
+              "planned duration": 32.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-26-component-authorization-check",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-26-component-authorization-check-component-design",
+            "node": "component-design",
+            "values": {
+              "planned cost": 1204.48,
+              "planned duration": 16.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-26-component-authorization-check-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 12977.24,
+              "planned duration": 140.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-26-component-authorization-check-component-tests",
+            "node": "component-tests",
+            "values": {
+              "planned cost": 1204.48,
+              "planned duration": 16.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-26-component-brm",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-26-component-brm-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 3613.44,
+              "planned duration": 48.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-26-component-current-saldo",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-26-component-current-saldo-component-design",
+            "node": "component-design",
+            "values": {
+              "planned cost": 903.36,
+              "planned duration": 12.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-26-component-current-saldo-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 1500.0,
+              "planned duration": 16.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-26-component-current-saldo-component-tests",
+            "node": "component-tests",
+            "values": {
+              "planned cost": 1539.68,
+              "planned duration": 20.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-26-component-duplicates",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-26-component-duplicates-component-design",
+            "node": "component-design",
+            "values": {
+              "planned cost": 1204.48,
+              "planned duration": 16.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-26-component-duplicates-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 2250.0,
+              "planned duration": 24.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-26-component-duplicates-component-tests",
+            "node": "component-tests",
+            "values": {
+              "planned cost": 1806.72,
+              "planned duration": 24.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-26-component-feedback",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-26-component-feedback-component-design",
+            "node": "component-design",
+            "values": {
+              "planned cost": 9033.6,
+              "planned duration": 164.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-26-component-feedback-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 12451.68,
+              "planned duration": 134.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-26-component-feedback-component-tests",
+            "node": "component-tests",
+            "values": {
+              "planned cost": 7829.12,
+              "planned duration": 164.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-26-component-list",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-26-component-list-component-design",
+            "node": "component-design",
+            "values": {
+              "planned cost": 602.24,
+              "planned duration": 8.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-26-component-list-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 375.0,
+              "planned duration": 4.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-26-component-list-component-tests",
+            "node": "component-tests",
+            "values": {
+              "planned cost": 602.24,
+              "planned duration": 8.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-26-component-migration-program",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-26-component-migration-program-component-design",
+            "node": "component-design",
+            "values": {
+              "planned cost": 4817.92,
+              "planned duration": 64.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-26-component-migration-program-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 1500.0,
+              "planned duration": 16.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-26-component-migration-program-component-tests",
+            "node": "component-tests",
+            "values": {
+              "planned cost": 1204.48,
+              "planned duration": 16.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-26-component-monitoring-and-reporting",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-26-component-monitoring-and-reporting-component-design",
+            "node": "component-design",
+            "values": {
+              "planned cost": 2408.96,
+              "planned duration": 32.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-26-component-monitoring-and-reporting-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 22058.4,
+              "planned duration": 192.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-26-component-monitoring-and-reporting-component-tests",
+            "node": "component-tests",
+            "values": {
+              "planned cost": 6761.2,
+              "planned duration": 40.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-26-component-monthly-file",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-26-component-monthly-file-component-design",
+            "node": "component-design",
+            "values": {
+              "planned cost": 2710.08,
+              "planned duration": 36.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-26-component-monthly-file-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 2704.5,
+              "planned duration": 30.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-26-component-monthly-file-component-tests",
+            "node": "component-tests",
+            "values": {
+              "planned cost": 2804.38,
+              "planned duration": 68.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-26-component-performance-report",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-26-component-performance-report-component-design",
+            "node": "component-design",
+            "values": {
+              "planned cost": 1204.48,
+              "planned duration": 16.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-26-component-performance-report-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 1806.72,
+              "planned duration": 24.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-26-component-performance-report-component-tests",
+            "node": "component-tests",
+            "values": {
+              "planned cost": 1806.72,
+              "planned duration": 24.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-26-component-send-dms-file-via-e-mail",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-26-component-send-dms-file-via-e-mail-component-design",
+            "node": "component-design",
+            "values": {
+              "planned cost": 3009.69,
+              "planned duration": 146.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-26-component-send-dms-file-via-e-mail-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 10707.1,
+              "planned duration": 126.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-26-component-send-dms-file-via-e-mail-component-tests",
+            "node": "component-tests",
+            "values": {
+              "planned cost": 6090.68,
+              "planned duration": 76.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-26-component-weekly-file",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-26-component-weekly-file-component-design",
+            "node": "component-design",
+            "values": {
+              "planned cost": 3312.32,
+              "planned duration": 60.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-26-component-weekly-file-component-code",
+            "node": "component-code",
+            "values": {
+              "planned cost": 8463.6,
+              "planned duration": 88.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-26-component-weekly-file-component-tests",
+            "node": "component-tests",
+            "values": {
+              "planned cost": 10942.56,
+              "planned duration": 144.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-26-component",
+        "node": "component",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-26-component-component-tests",
+            "node": "component-tests",
+            "values": {
+              "planned cost": 34598.8,
+              "planned duration": 506.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-26-information-system",
+        "node": "information-system",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-26-fixes",
+            "node": "fixes",
+            "values": {
+              "planned cost": 12767.52,
+              "planned duration": 160.0
+            },
+            "children": []
+          },
+          {
+            "id": "C2015-26-acceptance-tests",
             "node": "acceptance-tests",
             "values": {
-              "planned cost": 750.0,
-              "planned duration": 10.0
+              "planned cost": 48360.32,
+              "planned duration": 600.0
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "C2015-26-test-documentation",
+        "node": "test-documentation",
+        "values": {},
+        "children": [
+          {
+            "id": "C2015-26-test-plan",
+            "node": "test-plan",
+            "values": {
+              "planned cost": 3011.2,
+              "planned duration": 40.0
             },
             "children": []
           }

@@ -1,0 +1,97 @@
+{
+ "rs": [
+  0.5,
+  0.8,
+  0.9
+ ],
+ "metric": "doses per day",
+ "settings": {
+  "per_fold": null,
+  "cap": 500,
+  "contexts": false,
+  "preparation": {
+   "folds": {
+    "kind": "others"
+   },
+   "sample": 1500,
+   "score": "steps"
+  }
+ },
+ "projects": [],
+ "summary": {},
+ "typical": {},
+ "folds": [],
+ "steps": {
+  "ward-nurse-inpatient-care-2": {
+   "n": 500,
+   "summary": {
+    "0.5": {
+     "nominal": 0.5,
+     "slack": 0.044721359549995794,
+     "model": 0.51,
+     "baseline": 0.514
+    },
+    "0.8": {
+     "nominal": 0.19999999999999996,
+     "slack": 0.03577708763999663,
+     "model": 0.192,
+     "baseline": 0.192
+    },
+    "0.9": {
+     "nominal": 0.09999999999999998,
+     "slack": 0.02683281572999747,
+     "model": 0.094,
+     "baseline": 0.092
+    }
+   },
+   "typical": {
+    "model": 0.4230599688435247,
+    "baseline": 0.42238003367900756
+   },
+   "ratio": {
+    "model": 0.5328930444995129,
+    "baseline": 0.5351812366737739
+   },
+   "forecast": {
+    "model": 500,
+    "baseline": 500,
+    "both": 500
+   }
+  }
+ },
+ "every_step": {
+  "summary": {
+   "0.5": {
+    "nominal": 0.5,
+    "slack": 0.044721359549995794,
+    "model": 0.51,
+    "baseline": 0.514
+   },
+   "0.8": {
+    "nominal": 0.19999999999999996,
+    "slack": 0.03577708763999663,
+    "model": 0.192,
+    "baseline": 0.192
+   },
+   "0.9": {
+    "nominal": 0.09999999999999998,
+    "slack": 0.02683281572999747,
+    "model": 0.094,
+    "baseline": 0.092
+   }
+  },
+  "typical": {
+   "model": 0.4230599688435247,
+   "baseline": 0.42238003367900756
+  },
+  "ratio": {
+   "model": 0.5328930444995129,
+   "baseline": 0.5351812366737739
+  },
+  "forecast": {
+   "model": 500,
+   "baseline": 500,
+   "both": 500
+  }
+ }
+}

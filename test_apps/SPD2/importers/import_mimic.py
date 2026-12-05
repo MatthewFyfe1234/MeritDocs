@@ -70,36 +70,21 @@ AGENTS = {
     "discharge": "the provider placing the discharge order (case management and transport are not recorded)",
 }
 
-# The product passing on each move between steps, or into or out of the process (None)
-PRODUCTS = {
-    (None, "ed"): "Arriving patient",
-    (None, "pre-op"): "Admitted patient",
-    (None, "icu"): "Patient admitted to ICU",
-    (None, "ward"): "Patient admitted to a ward",
-    (None, "ward-before"): "Patient admitted to a ward",
-    ("ed", "ward-before"): "Patient for a ward",
-    ("ward-before", "icu"): "Deteriorating patient",
-    ("ward-before", "ward"): "Ward patient",
-    ("ed", None): "Patient leaving the ED",
-    ("ed", "pre-op"): "Patient for surgery",
-    ("ed", "icu"): "Patient for ICU",
-    ("ed", "ward"): "Patient for a ward",
-    ("pre-op", "operate"): "Patient for theatre",
-    ("operate", "ventilate"): "Patient from theatre",
-    ("operate", "icu"): "Patient from theatre",
-    ("ventilate", "icu"): "Extubated patient",
-    # a medical stay's ventilation, its own step since 2026-11-28
-    (None, "ventilate"): "Patient admitted to ICU",
-    ("ed", "ventilate"): "Patient for ICU",
-    ("ward-before", "ventilate"): "Deteriorating patient",
-    ("ventilate", "ward"): "Patient stepped down",
-    ("ventilate", None): "Patient leaving the ICU",
-    ("icu", "ward"): "Patient stepped down",
-    ("ward", None): "Discharged patient",
-    ("ward", "discharge"): "Patient ready to leave",
-    ("discharge", None): "Discharged patient",
-    ("icu", None): "Patient leaving the ICU",
-}
+# The product on each move between steps, or into or out of the process (None): what its source step makes, recorded
+# against the patient and worked from by the steps after (2026-11-30; before, the patient, named for the move, which
+# makes every move a product). The patient is what the work is done on, as a house is; from outside, what arrives.
+MADE = {"ed": "ED assessment and admission decision", "pre-op": "Pre-operative workup", "operate": "Operative record",
+        "ventilate": "Ventilation and weaning record", "ward-before": "Ward assessment", "icu": "ICU care record",
+        "ward": "Ward care record", "discharge": "Discharge summary"}
+ARRIVES = {"ed": "Emergency arrival", "pre-op": "Planned admission", "icu": "Admission to ICU",
+           "ventilate": "Admission to ICU", "ward": "Admission to a ward", "ward-before": "Admission to a ward"}
+PRODUCTS = {**{(None, v): p for v, p in ARRIVES.items()},
+            **{(u, v): MADE[u] for u, v in [
+                ("ed", "ward-before"), ("ed", None), ("ed", "pre-op"), ("ed", "icu"), ("ed", "ward"),
+                ("ed", "ventilate"), ("ward-before", "icu"), ("ward-before", "ward"), ("ward-before", "ventilate"),
+                ("pre-op", "operate"), ("operate", "ventilate"), ("operate", "icu"), ("ventilate", "icu"),
+                ("ventilate", "ward"), ("ventilate", None), ("icu", "ward"), ("icu", None), ("ward", None),
+                ("ward", "discharge"), ("discharge", None)]}}
 
 # What a case takes on, after the hospital model's anatomy: (id, name, steps, descriptors, children). Its
 # case type, and the care it needs, each care setting a node of its own, as a case may not need it.

@@ -15,6 +15,12 @@ From trust-*.txt in data/prospectingclaude/.
 - The dates are shifted per patient, one random offset into 2100-2200, keeping intervals within a patient and the
   hour of day, losing the weekday and season, and the order of a caregiver's work across patients.
 - Weight is the outpatient reading nearest the admission, however far from it.
+- 29 of 7,116 heparin adjustments record rates above 5,000 units an hour, up to 192,000, beyond any weight-based
+  dose; they flattened the fit on the previous rate. Other infusions' starting rates run likewise far beyond any
+  dose given (propofol to 135,794 mcg/kg/min, norepinephrine to 359, insulin to 3,013 units an hour, furosemide to
+  3,000 mg an hour; dose-scan.txt). The decision tests leave out rates above a ceiling set well above practice
+  (heparin 5,000 units an hour, propofol 300 mcg/kg/min, norepinephrine 5, insulin 150 units an hour, furosemide
+  250 mg an hour; simulation/mimic_iv/decisions.py CEILING).
 
 ## Preparation
 
@@ -27,7 +33,7 @@ Fixed before any forecast was run:
   the care a patient needs selecting which steps run.
 - Left out, and counted: a bypass admission with no theatre or cardiac ICU recorded; an admission with no care
   recorded in the ED, an ICU or a ward; and an admission with a step whose span has no end, or ends before it starts
-  (251), as its path would skip a step it took. 23,350 admissions. The weight is on a node of its own, selected where
+  (251), as its path would skip a step it took. 23,350 admissions. The weight is on the patient, unbound where not
   recorded, so an admission with none stays in (2,575: 609 bypass, 924 renal, 1,042 sepsis).
 
 ### The transformation
@@ -44,8 +50,10 @@ and writes:
    intensive care, after surgery, from extubation, to the last cardiac ICU exit.
 2. The ward split by its input: a patient admitted to a ward who deteriorates there takes "ward care before intensive
    care" (1,565 stays on the rebuild, 1,476 before), so the ward after intensive care is fed by it alone.
-3. master_process.json: 18 arcs, one per move between steps the stays make, each carrying the patient as a product
-   named for the move; one reasoned, the ward before intensive care to the ward after, as each job's steps follow in
+3. master_process.json: 18 arcs, one per move between steps the stays make, each carrying what its source step
+   makes, recorded against the patient and worked from by the steps after (the ED's assessment and admission
+   decision, theatre's operative record, ventilation's weaning record, and so on), the patient being what the work is
+   done on; one reasoned, the ward before intensive care to the ward after, as each job's steps follow in
    turn and no stay moves straight between them.
 4. master_specification.json: the patient (age, planned or unplanned admission, and from earlier stays the prior
    admissions and dependence on dialysis), the weight on a node of its own where recorded, the condition (bypass with
@@ -98,6 +106,10 @@ forecast from every other.
    theatre slot: the hospital's capacity, which the paper's scope leaves out. Its forecast is of that queue, and
    its gain from the descriptors is the planned admission alone (46% against 48% with every descriptor; a planned
    workup a median of 8 hours, an unplanned one 62; RESULTS.md).
+9. The hospital model's finer steps, jobs of 2 to 5 steps, cannot be timed: the data records the first event of a
+   kind (an order, a prescription, a move), not when a step starts and ends, and orders repeat through a stay, so a
+   step's span is one event kind to another, not the step (simulation/mimic_iv/roles_scope.py, 2026-12-01). Cut to
+   the steps it can time, the model keeps only the handoffs between services.
 
 ## Mapping assumptions
 
@@ -123,22 +135,22 @@ tables are in RESULTS.md.
 
 | Item | Status | Note |
 |---|---|---|
-| Specification to process mapping | ✓ | 23 distinct processes from 39 distinct selections, each stay's recorded steps its derived steps. |
-| Extension | ✓ | Every step and order kept in 20,775 of 20,775. |
+| Specification to process mapping | ✓ | 47 distinct processes from 124 distinct selections, each stay's recorded steps its derived steps (derivations.txt, 2026-11-30). |
+| Extension | ✓ | Every step and order kept in 23,350 of 23,350. |
 | Contracts and self-selection | – | Care is assigned, not chosen; job totals calibrated as unrelated (0.20 over at r 0.8). |
 | Eligibility, floors and experience | ✓ | Floors on performance: admitted 0.11 over at r 0.8 against 0.25 excluded. |
 | Accumulation along paths | ✓ | Duration, by the time operators; a stay's care runs in turn, so along paths equals the sum (38% each). |
 | Dependent metrics | ✓ | Fifteen responses from the level before, calibrated; insulin's dose from the glucose. |
-| Numerical descriptors | ✓ | The weight scales enoxaparin's dose (20 to 14 mg off) and heparin's rate; no stay's length. |
+| Numerical descriptors | ✓ | The weight scales enoxaparin's dose (20 to 14 mg off); heparin's rate follows it by quarter, the typical error unchanged (208 each); no stay's length. |
 | Categorical metric | ✓ | The destination from the skillsets consulted by 48 hours: home skill +0.06 to +0.14. |
-| Context in the trace | ✓ | The hour an ED or ICU stay began: ICU 54% to 52%; no context sharpens the whole stay. |
+| Context in the trace | ✓ | The hour each step began: before surgery 54% to 49%, surgery 45% to 42% (rerun 2026-11-30); no context sharpens the whole stay. |
 
 ### Empirical forecasting
 
 | Item | Status | Note |
 |---|---|---|
-| Calibration | ✓ | Whole stay 0.19 over at r 0.8, model and baseline alike (rerun 2026-11-26). |
-| Steps against the whole project | ✓ | Level at admission (37% each); during progress, the discharge folded into the ward, the steps lead from the first step (34% against 39%). |
+| Calibration | ✓ | Whole stay 0.19 over at r 0.8, the baseline 0.22 (rerun 2026-11-30). |
+| Steps against the whole project | ✓ | Level at admission (37% each); during progress, the discharge folded into the ward, the steps level after one step (38% against 40%) and ahead from the second (32% against 42%). |
 | More projects of one series | – | Leave-one-out only, the dates shifted. |
 | Transfer to sparse project types | ✓ | Renal failure from the other types' shared steps 44% from the start; sepsis and bypass not. |
 | Executor-specific forecasts | ✓ | Little gain: ward doctors 48% to 46%, ICU nurses 54% to 52%. |

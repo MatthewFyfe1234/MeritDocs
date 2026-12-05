@@ -4,11 +4,6 @@ Temporary. Open items only; delete each once resolved or moved into the paper. A
 
 ## To do
 
-- MIMIC's destination-to-order.txt is from before its rebuild: rerun it.
-
-## Optional
-
-- partial.py: the whole order is now scored only where the baseline also forecasts, so the machine shop's is read on one order at half dropped; score the model's rates on their own shared projects, the baseline apart.
-- The evaluation's sample: test every project where the time allows.
-- DSLIB housing: many recorded links between trades are scheduling constraints passing nothing ("Electrical installation" to site works); decide which carry a product and mark or drop the rest.
-- DSLIB IT: products named after merged milestones ("Validated design") rather than each step's own; check whether to give each step's product its own arc, so a project lacking a step loses only that step's product.
+- Cross-dataset files with no sections (risk, overlap, attribution, hardening, trust-deliveries) are flagged stale on any dataset's rebuild, though most read few datasets: decide whether each test should state what it read (a "reads:" line reproduce honours) or leave it.
+- mimic-iv-hospital, untried: the selection growing as its tiers are reached (the diagnoses carry no time; a proxy, the first related event); the service holding the patient as a context; acting evidence for Cardiology and Inpatient care in derived_teams (their service and ward doses only); radiology over-brought for psychoses by the generalist's tier.
+- reproduce reads EVALUATION, EVIDENCE, RESULTS and REPORT, not IMPLEMENTATION.md, so the trials' figures there went stale unflagged (2026-12-01): add it.

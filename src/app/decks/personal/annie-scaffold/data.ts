@@ -75,7 +75,7 @@ export const infections: Infection[] = [
       o('Herbal: cryptolepis, Japanese knotweed, Chinese skullcap (weak evidence)', NON, 'contested'),
     ],
     burden: { from: 'moderate' },
-    risk: 'Confirmed Jul 2025 by a Borrelia centre in Romania (test type ?). Gut disruption and Herxheimer. Guidelines advise against extended antibiotics for lingering symptoms.',
+    risk: 'Confirmed Jul 2025 by a Borrelia centre in Romania (blood test, darkfield microscopy, immunoblot; immunoblot bands ?). Gut disruption and Herxheimer. Guidelines advise against extended antibiotics for lingering symptoms.',
   },
   {
     ...base, id: 'miyamotoi', name: 'B. miyamotoi', system: 'vector',
@@ -294,7 +294,7 @@ export const infections: Infection[] = [
       o('Doxycycline, oral', ABX, 'guideline'),
     ],
     burden: { from: 'moderate', to: 'high', note: 'IV' },
-    risk: 'Overlaps the Lyme row. Symptom-driven.',
+    risk: 'Overlaps the Lyme row. Symptom-driven: no lumbar puncture yet, which is how it is confirmed.',
   },
   {
     ...base, id: 'parkinsonism', name: 'Parkinsonism', system: 'nervous',
@@ -306,7 +306,7 @@ export const infections: Infection[] = [
       o('Treat underlying driver', NON, 'guideline'),
     ],
     burden: { from: 'none' },
-    risk: 'MRI, DaTscan and PET all normal, so Parkinson\'s disease is unlikely. Reported: onset 2007-08 on the left side (weakness, shaking finger, later dragging foot), softer voice, less facial expression. Neurologist should know about the mucuna.',
+    risk: 'MRI, DaTscan and PET all normal (2014-15; MRIs repeated 2018 to 2026), so Parkinson\'s disease is unlikely. Reported: onset 2007-08 on the left side (weakness, shaking finger, later dragging foot), softer voice, less facial expression. Neurologist should know about the mucuna.',
   },
   {
     ...base, id: 'pots', name: 'POTS / dysautonomia', system: 'nervous',
@@ -350,7 +350,7 @@ export const infections: Infection[] = [
       o('Iron replacement if low', NON, 'guideline'),
     ],
     burden: { from: 'none' },
-    risk: 'B12 and vitamin D tested normal. Ferritin is a cheap blood test, and low iron also worsens POTS and restless legs.',
+    risk: 'B12 very high (about Oct 2026), vitamin D normal, ferritin normal at the low end. Low iron also worsens POTS and restless legs.',
     review: { kind: 'test', note: 'Worth testing: ferritin' },
   },
 ];
@@ -384,7 +384,8 @@ export const symptoms: Symptom[] = [
   sx('Shuffling steps',       'Nerves / movement', ['parkinsonism'], []),
   sx('Falls / near-falls',    'Nerves / movement', ['parkinsonism'], ['pots', 'neuroborreliosis']),
   sx('Stiffness',            'Nerves / movement', ['parkinsonism'], ['borrelia', 'neuroborreliosis', 'thyroid']),
-  sx('Tension',               'Nerves / movement', [], ['parkinsonism', 'thyroid']),
+  sx('Left arm / shoulder pain', 'Nerves / movement', ['parkinsonism'], ['neuroborreliosis']),
+  sx('Tension',             'Nerves / movement', [], ['parkinsonism', 'thyroid']),
   sx('Burning',               'Nerves / movement', ['neuroborreliosis', 'bartonella', 'sfn'], ['borrelia', 'mcas']),
   sx('Pins and needles',      'Nerves / movement', ['neuroborreliosis', 'sfn'], ['bartonella', 'borrelia', 'thyroid']),
   sx('Dizziness',             'Nerves / movement', ['mcas', 'pots'], ['babesia', 'thyroid', 'neuroborreliosis', 'histamine', 'sfn', 'deficiency']),

@@ -1,27 +1,52 @@
 dslib-construction cost: the amount still to come after k steps done, typical error (median |actual -
 forecast| / forecast at r 0.5) and share over the forecast at r 0.8 (nominal 0.20); n checkpoints.
-  after 1 done (n 16): model 5% (0.31) | adjusted 6% (0.19) | dependent - | baseline 6% (0.27)
-  after 2 done (n 16): model 5% (0.31) | adjusted 6% (0.31) | dependent - | baseline 7% (0.27)
-  after 3 done (n 16): model 6% (0.25) | adjusted 4% (0.00) | dependent - | baseline 7% (0.27)
-  after 4 done (n 15): model 5% (0.27) | adjusted 4% (0.07) | dependent - | baseline 7% (0.27)
-  after 5 done (n 15): model 5% (0.27) | adjusted 5% (0.07) | dependent - | baseline 7% (0.27)
-  after 6 done (n 15): model 4% (0.27) | adjusted 5% (0.07) | dependent - | baseline 7% (0.27)
-  after 7 done (n 15): model 5% (0.27) | adjusted 3% (0.07) | dependent - | baseline 8% (0.27)
-  after 8 done (n 15): model 5% (0.27) | adjusted 4% (0.07) | dependent - | baseline 8% (0.27)
-  after 9 done (n 15): model 4% (0.27) | adjusted 3% (0.13) | dependent - | baseline 8% (0.27)
-  after 10 done (n 15): model 4% (0.27) | adjusted 4% (0.07) | dependent - | baseline 9% (0.27)
-  after 11 done (n 15): model 4% (0.27) | adjusted 3% (0.07) | dependent - | baseline 9% (0.27)
-  after 12 done (n 15): model 4% (0.27) | adjusted 3% (0.13) | dependent - | baseline 9% (0.27)
-  after 13 done (n 15): model 4% (0.27) | adjusted 3% (0.07) | dependent - | baseline 10% (0.27)
-  after 14 done (n 15): model 4% (0.27) | adjusted 3% (0.13) | dependent - | baseline 10% (0.27)
-  after 15 done (n 15): model 4% (0.27) | adjusted 3% (0.07) | dependent - | baseline 11% (0.27)
-  after 16 done (n 15): model 4% (0.27) | adjusted 3% (0.07) | dependent - | baseline 11% (0.27)
-  after 17 done (n 15): model 4% (0.27) | adjusted 5% (0.07) | dependent - | baseline 12% (0.27)
-  after 18 done (n 15): model 6% (0.27) | adjusted 5% (0.20) | dependent - | baseline 13% (0.27)
-  after 19 done (n 15): model 6% (0.33) | adjusted 4% (0.20) | dependent - | baseline 16% (0.27)
-  after 20 done (n 15): model 6% (0.40) | adjusted 6% (0.20) | dependent - | baseline 18% (0.27)
-  after 21 done (n 15): model 7% (0.40) | adjusted 7% (0.20) | dependent - | baseline 20% (0.27)
-  after 22 done (n 14): model 6% (0.29) | adjusted 5% (0.07) | dependent - | baseline 26% (0.27)
-  after 23 done (n 14): model 5% (0.14) | adjusted 3% (0.07) | dependent - | baseline 36% (0.18)
-  after 24 done (n 5): model 11% (0.40) | adjusted 4% (0.20) | dependent - | baseline 54% (0.33)
-  after 25 done (n 1): model 829% (1.00) | adjusted 808% (1.00) | dependent - | baseline -
+  left out: 0 projects whose steps overlapped (24 kept); the whole-project forecast exhausted (no sample beyond the amount spent, scored as nothing still to come, a miss) at 1 checkpoints
+  after 1 done (n 13): model 5% (0.31) | adjusted 6% (0.23) | dependent - | baseline 12% (0.31) | remaining -
+  after 2 done (n 13): model 5% (0.23) | adjusted 6% (0.23) | dependent - | baseline 12% (0.31) | remaining -
+  after 3 done (n 13): model 5% (0.31) | adjusted 2% (0.00) | dependent - | baseline 12% (0.31) | remaining -
+  after 4 done (n 13): model 4% (0.31) | adjusted 3% (0.08) | dependent - | baseline 13% (0.31) | remaining -
+  after 5 done (n 13): model 4% (0.31) | adjusted 4% (0.00) | dependent - | baseline 13% (0.31) | remaining -
+  after 6 done (n 13): model 5% (0.38) | adjusted 5% (0.15) | dependent - | baseline 14% (0.31) | remaining -
+  after 7 done (n 11): model 6% (0.27) | adjusted 4% (0.00) | dependent - | baseline 8% (0.27) | remaining -
+  after 8 done (n 11): model 6% (0.27) | adjusted 2% (0.00) | dependent - | baseline 8% (0.27) | remaining -
+  after 9 done (n 11): model 4% (0.27) | adjusted 3% (0.00) | dependent - | baseline 8% (0.27) | remaining -
+  after 10 done (n 11): model 4% (0.27) | adjusted 3% (0.00) | dependent - | baseline 9% (0.27) | remaining -
+  after 11 done (n 11): model 3% (0.27) | adjusted 3% (0.00) | dependent - | baseline 9% (0.27) | remaining -
+  after 12 done (n 11): model 4% (0.27) | adjusted 3% (0.00) | dependent - | baseline 9% (0.27) | remaining -
+  after 13 done (n 11): model 3% (0.27) | adjusted 2% (0.00) | dependent - | baseline 10% (0.27) | remaining -
+  after 14 done (n 11): model 3% (0.27) | adjusted 1% (0.00) | dependent - | baseline 10% (0.27) | remaining -
+  after 15 done (n 11): model 3% (0.18) | adjusted 3% (0.00) | dependent - | baseline 11% (0.27) | remaining -
+  after 16 done (n 11): model 3% (0.27) | adjusted 1% (0.00) | dependent - | baseline 11% (0.27) | remaining -
+  after 17 done (n 11): model 3% (0.27) | adjusted 2% (0.00) | dependent - | baseline 12% (0.27) | remaining -
+  after 18 done (n 11): model 2% (0.27) | adjusted 2% (0.00) | dependent - | baseline 13% (0.27) | remaining -
+  after 19 done (n 11): model 5% (0.36) | adjusted 3% (0.09) | dependent - | baseline 16% (0.27) | remaining -
+  after 20 done (n 11): model 6% (0.36) | adjusted 5% (0.18) | dependent - | baseline 18% (0.27) | remaining -
+  after 21 done (n 11): model 6% (0.36) | adjusted 6% (0.18) | dependent - | baseline 20% (0.27) | remaining -
+  after 22 done (n 11): model 6% (0.18) | adjusted 4% (0.00) | dependent - | baseline 26% (0.27) | remaining -
+  after 23 done (n 11): model 3% (0.09) | adjusted 3% (0.00) | dependent - | baseline 36% (0.18) | remaining -
+  after 24 done (n 3): model 0% (0.33) | adjusted 1% (0.00) | dependent - | baseline 54% (0.33) | remaining -
+  after 25 done (n 1): model 931% (1.00) | adjusted 926% (1.00) | dependent - | baseline - | remaining -
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check adjusted after 3: rarely exceeded at r 0.8 (0.00)
+      check adjusted after 4: rarely exceeded at r 0.8 (0.08)
+      check adjusted after 5: rarely exceeded at r 0.8 (0.00)
+      check adjusted after 7: rarely exceeded at r 0.8 (0.00)
+      check adjusted after 8: rarely exceeded at r 0.8 (0.00)
+      check adjusted after 9: rarely exceeded at r 0.8 (0.00)
+      check adjusted after 10: rarely exceeded at r 0.8 (0.00)
+      check adjusted after 11: rarely exceeded at r 0.8 (0.00)
+      check adjusted after 12: rarely exceeded at r 0.8 (0.00)
+      check adjusted after 13: rarely exceeded at r 0.8 (0.00)
+      check adjusted after 14: rarely exceeded at r 0.8 (0.00)
+      check adjusted after 15: rarely exceeded at r 0.8 (0.00)
+      check adjusted after 16: rarely exceeded at r 0.8 (0.00)
+      check adjusted after 17: rarely exceeded at r 0.8 (0.00)
+      check adjusted after 18: rarely exceeded at r 0.8 (0.00)
+      check model after 19: typical error 5% against 2% at the checkpoint before
+      check adjusted after 19: rarely exceeded at r 0.8 (0.09)
+      check adjusted after 22: rarely exceeded at r 0.8 (0.00)
+      check model after 23: rarely exceeded at r 0.8 (0.09)
+      check adjusted after 23: rarely exceeded at r 0.8 (0.00)
+      check adjusted after 24: rarely exceeded at r 0.8 (0.00)
+      check model after 25: exceeded at r 0.8 in 1.00; typical error 931%; typical error 931% against 0% at the checkpoint before
+      check adjusted after 25: exceeded at r 0.8 in 1.00; typical error 926%; typical error 926% against 1% at the checkpoint before

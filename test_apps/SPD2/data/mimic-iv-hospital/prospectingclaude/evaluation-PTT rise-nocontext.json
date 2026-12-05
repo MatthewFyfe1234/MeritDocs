@@ -1,0 +1,102 @@
+{
+ "rs": [
+  0.5,
+  0.8,
+  0.9
+ ],
+ "metric": "PTT rise",
+ "settings": {
+  "per_fold": 0,
+  "cap": 500,
+  "contexts": false,
+  "preparation": {
+   "folds": {
+    "kind": "others"
+   },
+   "sample": 1500,
+   "score": "steps"
+  }
+ },
+ "projects": [],
+ "summary": {},
+ "typical": {},
+ "folds": [],
+ "steps": {
+  "critical-care-nurse-critical-care-4": {
+   "n": 25,
+   "summary": {
+    "0.5": {
+     "nominal": 0.5,
+     "slack": 0.23570226039551584,
+     "model": 0.2777777777777778,
+     "baseline": 0.2222222222222222
+    },
+    "0.8": {
+     "nominal": 0.19999999999999996,
+     "slack": 0.18856180831641264,
+     "model": 0.2222222222222222,
+     "baseline": 0.1111111111111111
+    },
+    "0.9": {
+     "nominal": 0.09999999999999998,
+     "slack": 0.1414213562373095,
+     "model": 0.2222222222222222,
+     "baseline": 0.05555555555555555
+    }
+   },
+   "typical": {
+    "model": 0.9265686142688346,
+    "baseline": 0.8623595505617978
+   },
+   "ratio": {
+    "model": 3.7275510204081628,
+    "baseline": 3.706126270733012
+   },
+   "forecast": {
+    "model": 18,
+    "baseline": 25,
+    "both": 18
+   }
+  }
+ },
+ "every_step": {
+  "summary": {
+   "0.5": {
+    "nominal": 0.5,
+    "slack": 0.23570226039551584,
+    "model": 0.2777777777777778,
+    "baseline": 0.2222222222222222
+   },
+   "0.8": {
+    "nominal": 0.19999999999999996,
+    "slack": 0.18856180831641264,
+    "model": 0.2222222222222222,
+    "baseline": 0.1111111111111111
+   },
+   "0.9": {
+    "nominal": 0.09999999999999998,
+    "slack": 0.1414213562373095,
+    "model": 0.2222222222222222,
+    "baseline": 0.05555555555555555
+   }
+  },
+  "typical": {
+   "model": 0.9265686142688346,
+   "baseline": 0.8623595505617978
+  },
+  "ratio": {
+   "model": 3.7275510204081628,
+   "baseline": 3.706126270733012
+  },
+  "forecast": {
+   "model": 18,
+   "baseline": 25,
+   "both": 18
+  },
+  "paired": {
+   "closer": 5,
+   "further": 8,
+   "p": 0.5810546875
+  }
+ }
+}

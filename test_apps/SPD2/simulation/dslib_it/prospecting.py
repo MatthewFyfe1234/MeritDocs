@@ -25,6 +25,7 @@ def periods():
                   activities' baseline cost)
           EVM     the workbook's own EAC at PF = 1, CPI, SCI(t), 0.8 CPI + 0.2 SPI(t)
           own     the model scaled by the project's own record so far (see own_record)
+       Then the model and the reference class pooled over every period (unfolding.at_periods).
        The projects whose actuals copy the plan (the final cost equal to the baseline's) scored apart. Duration is not
        compared: the trace holds working hours a step, the EAC(t) a calendar finish, with no calendar between them."""
     import re
@@ -93,6 +94,11 @@ def periods():
             print(f"  period {k} ({len(xs)} projects): " + " | ".join(cells) + f"; {wins} / {len(xs) - wins}; "
                   f"over {over:.2f}")
             own_record(k, xs, percentile)
+        # pooled over the periods, with the reference class beside (2026-12-02; unfolding.at_periods)
+        from simulation import unfolding
+        print("\n".join(unfolding.at_periods(M, "cost", [(x[5], k, x[0], x[1], x[3], x[6])
+                                                         for k, xs in sorted(by_period.items())
+                                                         for x in xs if keep(x)])))
 
 
 FIT_LEAST = 3                                    # earlier projects at the period before b is fitted (13 in all)

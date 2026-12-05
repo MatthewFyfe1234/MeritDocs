@@ -1,0 +1,8 @@
+﻿start simulation.moodle.self_selection
+start simulation.tally moodle
+done simulation.moodle.self_selection (exit 1, 3.5 min)
+done simulation.tally moodle (exit 0, 24 min)
+all done
+start simulation.tally count
+done simulation.tally count (exit 0, 0.2 min)
+all done

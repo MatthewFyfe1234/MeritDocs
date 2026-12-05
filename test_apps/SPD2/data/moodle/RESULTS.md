@@ -16,6 +16,9 @@ descriptor), context (the same weekday as context in the trace). Full output in 
 | Over at r 0.8 (nominal 0.20) | 0.24 / 0.27 | 0.25 / 0.27 | 0.25 / 0.27 |
 | Over at r 0.9 (nominal 0.10) | 0.14 / 0.18 | 0.15 / 0.19 | 0.15 / 0.18 |
 
+On every issue, no sample (evaluation-turnaround-every.json, all 13,614 forecast by both, contexts off): 60%
+against 63%, ratio error 102% against 112%, over at r 0.8 0.24 against 0.28; the sample's reading holds.
+
 The whole issue's figure is the one without context (evaluation-turnaround-nocontext.json): the context column
 reads integration's and testing's weekdays from when they became ready, unknown when the issue opens. The
 descriptor setting is from before the rerun. Baseline forecast, each step from its own past records alone (no
@@ -23,10 +26,11 @@ descriptors or context), accumulated along the process (descriptors-off-turnarou
 r 0.5 / 0.8 / 0.9 0.48 / 0.24 / 0.14; type and priority add nothing.
 
 The issue's components and story points, added to the specification 2026-11-27 (new-descriptors.txt; leave-one-out
-on 500 issues, dataset.json's uses still reading nothing): the components counted 64%, named 63%, the story points
-(on the 5% of issues estimated) 64%, the components named with the story points 63%, against 64% reading nothing;
-0.23-0.25 over at r 0.8. The components a node each, bringing integration and testing, so they count among the
-selection's nodes (8 distinct selections, 4 before; derivations.txt).
+on 500 issues, dataset.json's uses still reading nothing; rerun 2026-11-30): the components counted, named, the
+story points (on the 5% of issues estimated) and the components named with the story points 64% each, as reading
+nothing; 0.25 over at r 0.8. The components a node each, carrying their names and, since 2026-11-30, no step:
+integration and testing act on the whole change, so the issue brings them, once each (before, each component
+instance brought them, though 26% of issues have two or more and the records one of each).
 
 ## Steps, against the plain median of the step's past records
 
@@ -84,9 +88,9 @@ cycle (domain-specific: weeks to the next release, under 4 the freeze) and the l
 59-62% against 60%. The baseline on the model's information alone
 (moodle-fair.txt, rerun): with the weekday 59% against 62%, without 60% against 62%, the baseline's calibration 0.27.
 
-The weekday with and without the descriptors (coupled-turnaround.txt, 497 issues, the descriptors the issue's type
-and priority; rerun 2026-11-28 with the components added to the specification and left out here, unchanged): none 60%,
-the weekday 57%, the descriptors 60%, both 62%; integration 66%, 52%, 67%, 58%; testing 80%, 55%, 77%, 55%. The
+The weekday with and without the descriptors (coupled-turnaround.txt, 493 issues, the descriptors the issue's type
+and priority; rerun 2026-11-30 with the story points on the issue): none 61%, the weekday 58%, the descriptors 61%,
+both 62%; integration 66%, 52%, 67%, 59%; testing 80%, 55%, 76%, 55%. The
 weekday is untied to the issue's type and priority (Cramer's V 0.03) and sharpens testing by the same either way, the
 release's weekly cycle, which the descriptors do not touch; integration a little less beside them, and the whole
 issue, reading later steps' weekdays early, two points worse.
@@ -102,7 +106,7 @@ a queue, so a wait is not shown to be its agent's own.
 The spread around the forecast (simulation/modality.py, modality.txt; each step's log errors, leave-one-out on 400
 issues, tested for a second mode holding 5% or more of the records): development has one with nothing accounted for
 (40% of issues far longer, 74 hours against 0.7), gone with the descriptors, which tell its records apart (Cramer's V
-0.19, shuffles as high 0.03); testing has one with nothing and with the descriptors (8% passing at once, 0.01 hours
+0.26, no shuffle as high); testing has one with nothing and with the descriptors (8% passing at once, 0.01 hours
 against 19), gone with the weekday, a random weekday leaving it, though the weekday does not tell its sides apart
 beyond shuffles (Cramer's V 0.12, shuffles as high 0.28). Review and integration unimodal throughout.
 
@@ -121,6 +125,18 @@ The person's own past records against everyone's, and the two mixed with own's s
 | Test | 20-100 | 70% | 67% | 66% (k 20) | 361 |
 | Test | 100+ | 85% | 82% | 82% | 1,491 |
 
+Over at r 0.8, at integration and testing (rerun 2026-11-30): own records run over more often where they are closer,
+integration with 100+ past records 0.20 against everyone's 0.15, 20-100 0.30 against 0.23; testing 0.20-0.22 own
+against 0.19-0.24 everyone's, level. The tester's own record sharpens testing, a few points to thirteen, at little
+cost to calibration; the integrator's barely, and runs over more.
+
+Over all tests, whatever the agent's past (executors-weighted.txt, the all-tests row, 2026-11-30): integration
+everyone's 69% (0.15 over at r 0.8), own 70% (0.20), mixed at k 20 69% (0.20), on 2,129; testing everyone's 82%
+(0.19), own 77% (0.22), mixed 78% (0.21), on 2,000; development and peer review within two points either way. The
+agent's own record gains 4-5 points at testing and nothing at integration, and costs a few points of calibration at
+both. As context on the main forward run, mixed in at h / (h + 20) (two-contexts.txt): integration 67% to 68%, 0.16
+to 0.23; testing 76% to 73%, 0.21 to 0.24.
+
 Development and stability (executor-trends.txt, each month adjusted):
 
 | Step | People | Per doubling of own experience (95% interval) | Getting quicker | Rank correlation, halves |
@@ -135,6 +151,14 @@ Development and stability (executor-trends.txt, each month adjusted):
 Not tested: one project.
 
 ## Further tests
+
+### Running steps as at least this long
+
+Each step running at a half-year's start entered the model's past at least as long as it had run, and each issue still
+open the baseline's alike (simulation/running_bound.py, simulation/baseline_bound.py, baseline-bound.txt), on all 500
+issues: the bound moves neither, the model 60% (ratio error 105%, 0.23 over at r 0.8) against the baseline's 62%
+(111%, 0.27), the model closer in 282 issues against 218 (p 0.005). Issues finish quickly against the six-month
+blocks, so few are running at a block's start.
 
 ### Forecasting during progress
 
@@ -164,6 +188,33 @@ about the steps after it; carried in, it does slight harm.
 Effects across the network (downstream.txt): the developer and the review, done by another, measured fairly (each
 reviewer's own tendency taken out, developers whose issues reached 3+ reviewers): 5.5% of the review's variation
 between developers (no shuffle of 200 as high), rank correlation 0.51 between halves of the dates.
+
+### Self-assigned against assigned work
+
+Self-assigned against assigned development (simulation/moodle/self_selection.py, self-selection.txt, 2026-11-30):
+the change log records each assignment and who made it, so a development is self-assigned where its developer last
+assigned it to themselves before starting (5,188), assigned where another did (382). On the main forward run over
+every issue, the self-assigned issues come in under their forecast (median actual 0.85 times the forecast median,
+0.19 over at r 0.8), the assigned over it (1.04, 0.30); within like issues (the same type and priority, 14 strata,
+299 assigned issues) the self-assigned run over 11 points less. The assigned forecast from the self-assigned
+records alone run a little short (actual 1.10 times the forecast, 0.32 over), against the full past (1.04, 0.30) and
+a random past as large (1.04, 0.28): the choosers' records make the work look a little faster than assigned work is,
+on 307 assigned issues.
+
+### The time of day
+
+The hour each step became ready, as context at each step against a placebo shuffled among the step's issues
+(evaluation-turnaround-tally-hour.json, its placebo; tally.txt, rerun 2026-11-30): the hour helps at none of the 4
+steps, nor its placebo; the weekday at 3, its placebo at none.
+
+### The queue a step joins
+
+The issues already waiting at a step when an issue joins it (responses-moodle-queue.txt, 2026-11-30; a median of 21
+at peer review, 16 at integration, 7 at testing), known then, as a metric the turnaround depends on, against the
+issue's type and priority alone, median absolute error in hours on 1,000 issues a step: peer review 68 against 36,
+integration 35 against 32, testing 13.0 against 13.3; on a log scale 72, 39, 12.7. Worse at review and integration,
+a fraction of an hour at testing. The queue's length does not set the wait; the weekly cycle, which the weekday
+carries, does.
 
 ## Reading
 

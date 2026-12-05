@@ -1,0 +1,15 @@
+﻿start simulation.proper_scores dslib-construction
+start simulation.flat_baseline dslib-construction
+done simulation.flat_baseline dslib-construction (exit 0, 0.2 min)
+done simulation.proper_scores dslib-construction (exit 0, 0.2 min)
+start simulation.at_start dslib-construction
+start simulation.delivered_inputs dslib-construction
+done simulation.delivered_inputs dslib-construction (exit 0, 0.5 min)
+start simulation.learning_curve dslib-construction
+done simulation.learning_curve dslib-construction (exit 0, 0.5 min)
+start simulation.node_presence dslib-construction
+done simulation.at_start dslib-construction (exit 0, 1.2 min)
+start simulation.authoring
+done simulation.node_presence dslib-construction (exit 0, 0.3 min)
+done simulation.authoring (exit 0, 0.5 min)
+all done

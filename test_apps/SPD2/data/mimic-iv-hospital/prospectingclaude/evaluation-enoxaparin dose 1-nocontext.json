@@ -1,0 +1,102 @@
+{
+ "rs": [
+  0.5,
+  0.8,
+  0.9
+ ],
+ "metric": "enoxaparin dose 1",
+ "settings": {
+  "per_fold": 0,
+  "cap": 500,
+  "contexts": false,
+  "preparation": {
+   "folds": {
+    "kind": "others"
+   },
+   "sample": 1500,
+   "score": "steps"
+  }
+ },
+ "projects": [],
+ "summary": {},
+ "typical": {},
+ "folds": [],
+ "steps": {
+  "ward-nurse-inpatient-care-2": {
+   "n": 107,
+   "summary": {
+    "0.5": {
+     "nominal": 0.5,
+     "slack": 0.09950371902099892,
+     "model": 0.4900990099009901,
+     "baseline": 0.5099009900990099
+    },
+    "0.8": {
+     "nominal": 0.19999999999999996,
+     "slack": 0.07960297521679913,
+     "model": 0.2722772277227723,
+     "baseline": 0.2376237623762376
+    },
+    "0.9": {
+     "nominal": 0.09999999999999998,
+     "slack": 0.059702231412599345,
+     "model": 0.20297029702970298,
+     "baseline": 0.13366336633663367
+    }
+   },
+   "typical": {
+    "model": 0.19904652018509347,
+    "baseline": 0.25
+   },
+   "ratio": {
+    "model": 0.24789478206881954,
+    "baseline": 0.33333333333333326
+   },
+   "forecast": {
+    "model": 101,
+    "baseline": 107,
+    "both": 101
+   }
+  }
+ },
+ "every_step": {
+  "summary": {
+   "0.5": {
+    "nominal": 0.5,
+    "slack": 0.09950371902099892,
+    "model": 0.4900990099009901,
+    "baseline": 0.5099009900990099
+   },
+   "0.8": {
+    "nominal": 0.19999999999999996,
+    "slack": 0.07960297521679913,
+    "model": 0.2722772277227723,
+    "baseline": 0.2376237623762376
+   },
+   "0.9": {
+    "nominal": 0.09999999999999998,
+    "slack": 0.059702231412599345,
+    "model": 0.20297029702970298,
+    "baseline": 0.13366336633663367
+   }
+  },
+  "typical": {
+   "model": 0.19904652018509347,
+   "baseline": 0.25
+  },
+  "ratio": {
+   "model": 0.24789478206881954,
+   "baseline": 0.33333333333333326
+  },
+  "forecast": {
+   "model": 101,
+   "baseline": 107,
+   "both": 101
+  },
+  "paired": {
+   "closer": 37,
+   "further": 52,
+   "p": 0.13736797135565199
+  }
+ }
+}

@@ -1,11 +1,11 @@
-dslib-construction cost, leave-one-out, 7 arms declared in advance, on the 16 projects every arm forecast: typical error, ratio error, over at r 0.8; then calibrated (jackknife)
-  as is                        forecast 16: 5%, 6%, 0.31 | calibrated 4%, 4%, 0.19
-  ridge                        forecast 16: 6%, 6%, 0.31 | calibrated 3%, 3%, 0.19
-  bagging                      forecast 16: 6%, 6%, 0.25 | calibrated 4%, 4%, 0.19
-  ridge + bagging              forecast 16: 6%, 6%, 0.25 | calibrated 4%, 4%, 0.19
-  ratio + plan M2              forecast 16: 4%, 4%, 0.31 | calibrated 2%, 2%, 0.19
-  ridge + plan M2              forecast 16: 4%, 5%, 0.31 | calibrated 3%, 3%, 0.19
-  ridge + bagging + plan M2    forecast 16: 5%, 5%, 0.25 | calibrated 3%, 3%, 0.19
+dslib-construction cost, leave-one-out, 7 arms declared in advance, on the 24 projects every arm forecast: typical error, ratio error, over at r 0.8; then calibrated (jackknife)
+  as is                        forecast 24: 5%, 5%, 0.38 | calibrated 4%, 4%, 0.21
+  ridge                        forecast 24: 7%, 7%, 0.46 | calibrated 7%, 7%, 0.25
+  bagging                      forecast 24: 4%, 4%, 0.21 | calibrated 4%, 4%, 0.21
+  ridge + bagging              forecast 24: 7%, 7%, 0.42 | calibrated 8%, 8%, 0.25
+  ratio + plan M2              forecast 24: 3%, 3%, 0.33 | calibrated 3%, 3%, 0.21
+  ridge + plan M2              forecast 24: 7%, 7%, 0.46 | calibrated 5%, 5%, 0.21
+  ridge + bagging + plan M2    forecast 24: 7%, 7%, 0.42 | calibrated 6%, 6%, 0.21
 ridge + plan M2, project by project:
-  against the model as it is (6% ratio error, typical 5%): closer on 11, further on 5, sign test p 0.21
-  against the scaled plan (2% ratio error, typical 2%): closer on 5, further on 11, sign test p 0.21
+  against the model as it is (5% ratio error, typical 5%): closer on 10, further on 14, sign test p 0.54
+  against the scaled plan (2% ratio error, typical 2%): closer on 3, further on 21, sign test p 0.00

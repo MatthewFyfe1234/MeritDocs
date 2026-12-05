@@ -28,7 +28,7 @@ import { deck as clientFeaturesUk } from './decks/client/client-features/uk';
 import { deck as clientFeaturesIe } from './decks/client/client-features/ie';
 import { deck as clientMiniDemo } from './decks/client/client-mini-demo';
 import { deck as clientInnovateUk } from './decks/client/client-innovate-uk';
-import { deck as annieScaffold } from './decks/personal/annie-scaffold';
+import { deck as annieScaffold, deckBg as annieScaffoldBg } from './decks/personal/annie-scaffold';
 import { presentationFolder, businessCard, flyer, modelPaperTemplate, stigmergicProjectDelivery, stigmergicCoordination, attributedContribution, spdDataReports } from './documents';
 import { PresentationDeck } from './components/PresentationDeck';
 import { NotesDeck } from './components/NotesDeck';
@@ -106,6 +106,7 @@ const decks: Record<string, DeckConfig> = {
   'client-mini-demo':       clientMiniDemo,
   'client-innovate-uk':     clientInnovateUk,
   'annie-scaffold':         annieScaffold,
+  'annie-scaffold-bg':      annieScaffoldBg,
 };
 
 const documents = {
@@ -163,6 +164,7 @@ const deckGroups = [
     label: 'Personal',
     entries: [
       { key: 'annie-scaffold', deck: annieScaffold },
+      { key: 'annie-scaffold-bg', deck: annieScaffoldBg },
     ],
   },
 ];

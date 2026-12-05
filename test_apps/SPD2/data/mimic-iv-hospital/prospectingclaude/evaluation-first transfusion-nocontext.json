@@ -1,0 +1,102 @@
+{
+ "rs": [
+  0.5,
+  0.8,
+  0.9
+ ],
+ "metric": "first transfusion",
+ "settings": {
+  "per_fold": 0,
+  "cap": 500,
+  "contexts": false,
+  "preparation": {
+   "folds": {
+    "kind": "others"
+   },
+   "sample": 1500,
+   "score": "steps"
+  }
+ },
+ "projects": [],
+ "summary": {},
+ "typical": {},
+ "folds": [],
+ "steps": {
+  "critical-care-nurse-critical-care-4": {
+   "n": 134,
+   "summary": {
+    "0.5": {
+     "nominal": 0.5,
+     "slack": 0.08980265101338746,
+     "model": 0.4717741935483871,
+     "baseline": 0.43548387096774194
+    },
+    "0.8": {
+     "nominal": 0.19999999999999996,
+     "slack": 0.07184212081070995,
+     "model": 0.2661290322580645,
+     "baseline": 0.1935483870967742
+    },
+    "0.9": {
+     "nominal": 0.09999999999999998,
+     "slack": 0.053881590608032465,
+     "model": 0.1814516129032258,
+     "baseline": 0.10483870967741936
+    }
+   },
+   "typical": {
+    "model": 0.5,
+    "baseline": 0.4057724957555178
+   },
+   "ratio": {
+    "model": 0.7586021641834954,
+    "baseline": 0.682857142857143
+   },
+   "forecast": {
+    "model": 124,
+    "baseline": 134,
+    "both": 124
+   }
+  }
+ },
+ "every_step": {
+  "summary": {
+   "0.5": {
+    "nominal": 0.5,
+    "slack": 0.08980265101338746,
+    "model": 0.4717741935483871,
+    "baseline": 0.43548387096774194
+   },
+   "0.8": {
+    "nominal": 0.19999999999999996,
+    "slack": 0.07184212081070995,
+    "model": 0.2661290322580645,
+    "baseline": 0.1935483870967742
+   },
+   "0.9": {
+    "nominal": 0.09999999999999998,
+    "slack": 0.053881590608032465,
+    "model": 0.1814516129032258,
+    "baseline": 0.10483870967741936
+   }
+  },
+  "typical": {
+   "model": 0.5,
+   "baseline": 0.4057724957555178
+  },
+  "ratio": {
+   "model": 0.7586021641834954,
+   "baseline": 0.682857142857143
+  },
+  "forecast": {
+   "model": 124,
+   "baseline": 134,
+   "both": 124
+  },
+  "paired": {
+   "closer": 58,
+   "further": 66,
+   "p": 0.5297694043652672
+  }
+ }
+}

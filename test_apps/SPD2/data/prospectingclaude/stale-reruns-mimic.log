@@ -1,0 +1,4 @@
+﻿start simulation.executors mimic-iv duration ed,pre-op,ward-before,ward,icu 150 1500
+start simulation.coupled mimic-iv
+done simulation.executors mimic-iv duration ed,pre-op,ward-before,ward,icu 150 1500 (exit 0, 101 min)
+start simulation.coupled mimic-iv pooled

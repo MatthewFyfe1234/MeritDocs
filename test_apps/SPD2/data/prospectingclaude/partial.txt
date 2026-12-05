@@ -5,15 +5,15 @@ partial-0-hours: levy hours, 155 projects tested
   over at r 0.5 (nominal 0.50): model 0.42, baseline 0.50
   over at r 0.8 (nominal 0.20): model 0.21, baseline 0.31
   over at r 0.9 (nominal 0.10): model 0.11, baseline 0.27
-  step final-qc (n 155): model 65%, plain 69%, over at r 0.5 / 0.8 0.53 / 0.18
-  step fix (n 4): model 301%, plain 74%, over at r 0.5 / 0.8 0.50 / 0.50
-  step flat-grinding (n 52): model 64%, plain 66%, over at r 0.5 / 0.8 0.48 / 0.26
+  step final-qc (n 155): model 64%, plain 69%, over at r 0.5 / 0.8 0.53 / 0.18
+  step fix (n 4): model 195%, plain 68%, over at r 0.5 / 0.8 0.50 / 0.50
+  step flat-grinding (n 52): model 63%, plain 66%, over at r 0.5 / 0.8 0.48 / 0.26
   step heat (n 6): model 66%, plain 3234%, over at r 0.5 / 0.8 0.60 / 0.40
-  step lapping (n 108): model 48%, plain 59%, over at r 0.5 / 0.8 0.52 / 0.25
-  step laser (n 134): model 57%, plain 57%, over at r 0.5 / 0.8 0.50 / 0.26
-  step machining (n 136): model 36%, plain 56%, over at r 0.5 / 0.8 0.53 / 0.23
+  step lapping (n 108): model 47%, plain 58%, over at r 0.5 / 0.8 0.52 / 0.25
+  step laser (n 134): model 57%, plain 56%, over at r 0.5 / 0.8 0.50 / 0.26
+  step machining (n 136): model 36%, plain 55%, over at r 0.5 / 0.8 0.53 / 0.23
   step machining-qc (n 136): model 63%, plain 53%, over at r 0.5 / 0.8 0.48 / 0.22
-  step packing (n 155): model 11%, plain 0%, over at r 0.5 / 0.8 0.50 / 0.21
+  step packing (n 155): model 10%, plain 0%, over at r 0.5 / 0.8 0.50 / 0.21
   step round-grinding (n 93): model 44%, plain 70%, over at r 0.5 / 0.8 0.54 / 0.26
 
 partial-50-hours: levy hours, 155 projects tested
@@ -22,52 +22,58 @@ partial-50-hours: levy hours, 155 projects tested
   over at r 0.8 (nominal 0.20): model 0.00, baseline 0.00
   over at r 0.9 (nominal 0.10): model 0.00, baseline 0.00
   step final-qc (n 155): model 67%, plain 70%, over at r 0.5 / 0.8 0.53 / 0.22
-  step fix (n 4): model 94%, plain 74%, over at r 0.5 / 0.8 0.50 / 0.25
-  step flat-grinding (n 52): model 66%, plain 68%, over at r 0.5 / 0.8 0.62 / 0.40
+  step fix (n 4): model 78%, plain 68%, over at r 0.5 / 0.8 0.50 / 0.25
+  step flat-grinding (n 52): model 62%, plain 67%, over at r 0.5 / 0.8 0.62 / 0.40
   step heat (n 6): model 66%, plain 3900%, over at r 0.5 / 0.8 0.67 / 0.67
-  step lapping (n 108): model 52%, plain 59%, over at r 0.5 / 0.8 0.57 / 0.24
-  step laser (n 134): model 48%, plain 52%, over at r 0.5 / 0.8 0.46 / 0.27
+  step lapping (n 108): model 52%, plain 58%, over at r 0.5 / 0.8 0.57 / 0.24
+  step laser (n 134): model 47%, plain 51%, over at r 0.5 / 0.8 0.46 / 0.27
   step machining (n 136): model 42%, plain 52%, over at r 0.5 / 0.8 0.54 / 0.24
   step machining-qc (n 136): model 56%, plain 55%, over at r 0.5 / 0.8 0.50 / 0.24
   step packing (n 155): model 9%, plain 0%, over at r 0.5 / 0.8 0.51 / 0.23
   step round-grinding (n 93): model 57%, plain 70%, over at r 0.5 / 0.8 0.52 / 0.21
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: rarely exceeded at r 0.8 (0.00)
+      check baseline: rarely exceeded at r 0.8 (0.00)
 
 partial-75-hours: levy hours, 155 projects tested
   whole project: model 27%, baseline 6%, scored on 1 (forecast: model 132, baseline 1, both 1)
   over at r 0.5 (nominal 0.50): model 0.00, baseline 0.00
   over at r 0.8 (nominal 0.20): model 0.00, baseline 0.00
   over at r 0.9 (nominal 0.10): model 0.00, baseline 0.00
-  step final-qc (n 155): model 73%, plain 69%, over at r 0.5 / 0.8 0.56 / 0.23
-  step fix (n 4): model 75%, plain 74%, over at r 0.5 / 0.8 0.50 / 0.50
-  step flat-grinding (n 52): model 68%, plain 66%, over at r 0.5 / 0.8 0.66 / 0.46
-  step heat (n 6): model 140%, plain 140%, over at r 0.5 / 0.8 1.00 / 1.00
+  step final-qc (n 155): model 72%, plain 69%, over at r 0.5 / 0.8 0.56 / 0.23
+  step fix (n 4): model 75%, plain 55%, over at r 0.5 / 0.8 0.50 / 0.50
+  step flat-grinding (n 52): model 67%, plain 65%, over at r 0.5 / 0.8 0.66 / 0.46
+  step heat (n 6): model 80%, plain 80%, over at r 0.5 / 0.8 1.00 / 1.00
   step lapping (n 108): model 76%, plain 73%, over at r 0.5 / 0.8 0.63 / 0.32
   step laser (n 134): model 57%, plain 56%, over at r 0.5 / 0.8 0.49 / 0.31
-  step machining (n 136): model 50%, plain 54%, over at r 0.5 / 0.8 0.49 / 0.34
-  step machining-qc (n 136): model 62%, plain 55%, over at r 0.5 / 0.8 0.50 / 0.20
+  step machining (n 136): model 48%, plain 54%, over at r 0.5 / 0.8 0.49 / 0.34
+  step machining-qc (n 136): model 62%, plain 54%, over at r 0.5 / 0.8 0.50 / 0.20
   step packing (n 155): model 10%, plain 0%, over at r 0.5 / 0.8 0.60 / 0.23
   step round-grinding (n 93): model 64%, plain 72%, over at r 0.5 / 0.8 0.47 / 0.31
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: rarely exceeded at r 0.8 (0.00)
+      check baseline: rarely exceeded at r 0.8 (0.00)
 
 partial-90-hours: levy hours, 155 projects tested
   whole project: model 42%, baseline -, scored on 112 (forecast: model 112, baseline 0, both 0)
   over at r 0.5 (nominal 0.50): model 0.51, baseline -
   over at r 0.8 (nominal 0.20): model 0.39, baseline -
   over at r 0.9 (nominal 0.10): model 0.33, baseline -
-  step final-qc (n 155): model 60%, plain 63%, over at r 0.5 / 0.8 0.35 / 0.22
+  step final-qc (n 155): model 59%, plain 62%, over at r 0.5 / 0.8 0.35 / 0.22
   step fix (n 4): model -, plain -, over at r 0.5 / 0.8 - / -
-  step flat-grinding (n 52): model 75%, plain 69%, over at r 0.5 / 0.8 0.52 / 0.52
-  step heat (n 6): model 140%, plain 140%, over at r 0.5 / 0.8 1.00 / 1.00
+  step flat-grinding (n 52): model 73%, plain 63%, over at r 0.5 / 0.8 0.52 / 0.52
+  step heat (n 6): model 80%, plain 80%, over at r 0.5 / 0.8 1.00 / 1.00
   step lapping (n 108): model 77%, plain 63%, over at r 0.5 / 0.8 0.51 / 0.35
-  step laser (n 134): model 74%, plain 56%, over at r 0.5 / 0.8 0.57 / 0.38
+  step laser (n 134): model 73%, plain 56%, over at r 0.5 / 0.8 0.57 / 0.38
   step machining (n 136): model 57%, plain 53%, over at r 0.5 / 0.8 0.65 / 0.58
   step machining-qc (n 136): model 61%, plain 51%, over at r 0.5 / 0.8 0.42 / 0.24
   step packing (n 155): model 7%, plain 0%, over at r 0.5 / 0.8 0.46 / 0.13
-  step round-grinding (n 93): model 114%, plain 70%, over at r 0.5 / 0.8 0.64 / 0.50
-levy hours: each step's records dropped at random
-   0% dropped: 155 projects tested whole, error 33%, over r 0.8 0.21; steps (979 forecasts) error 48%, over r 0.8 0.23
-  50% dropped: 155 projects tested whole, error 36%, over r 0.8 0.00; steps (979 forecasts) error 48%, over r 0.8 0.25
-  75% dropped: 155 projects tested whole, error 27%, over r 0.8 0.00; steps (979 forecasts) error 56%, over r 0.8 0.29
-  90% dropped: 155 projects tested whole, error 42%, over r 0.8 0.39; steps (975 forecasts) error 61%, over r 0.8 0.34
+  step round-grinding (n 93): model 112%, plain 70%, over at r 0.5 / 0.8 0.64 / 0.50
+levy hours: each step's records dropped at random; the model on the 112 projects it forecasts at every rate, the baseline on what it can still forecast
+   0% dropped: model 34%, over r 0.8 0.20; baseline 41%, over r 0.8 0.31, on 125 of 155; steps (979 forecasts) error 47%, over r 0.8 0.23
+  50% dropped: model 34%, over r 0.8 0.20; baseline 6%, over r 0.8 0.00, on 1 of 155; steps (979 forecasts) error 47%, over r 0.8 0.25
+  75% dropped: model 38%, over r 0.8 0.24; baseline 6%, over r 0.8 0.00, on 1 of 155; steps (979 forecasts) error 55%, over r 0.8 0.29
+  90% dropped: model 42%, over r 0.8 0.39; baseline -, over r 0.8 -, on 0 of 155; steps (975 forecasts) error 60%, over r 0.8 0.34
 
 == pharma
 
@@ -76,7 +82,7 @@ partial-0-hours: pharma hours, 500 projects tested
   over at r 0.5 (nominal 0.50): model 0.49, baseline 0.49
   over at r 0.8 (nominal 0.20): model 0.22, baseline 0.22
   over at r 0.9 (nominal 0.10): model 0.14, baseline 0.15
-  step production (n 500): model 3%, plain 53%, over at r 0.5 / 0.8 0.45 / 0.23
+  step production (n 500): model 3%, plain 52%, over at r 0.5 / 0.8 0.45 / 0.23
   step start-up (n 500): model 19%, plain 20%, over at r 0.5 / 0.8 0.54 / 0.25
 
 partial-50-hours: pharma hours, 500 projects tested
@@ -101,12 +107,12 @@ partial-90-hours: pharma hours, 500 projects tested
   over at r 0.8 (nominal 0.20): model 0.31, baseline 0.31
   over at r 0.9 (nominal 0.10): model 0.25, baseline 0.31
   step production (n 500): model 6%, plain 23%, over at r 0.5 / 0.8 0.47 / 0.34
-  step start-up (n 500): model 20%, plain 19%, over at r 0.5 / 0.8 0.52 / 0.23
-pharma hours: each step's records dropped at random
-   0% dropped: 500 projects tested whole, error 5%, over r 0.8 0.22; steps (1000 forecasts) error 11%, over r 0.8 0.24
-  50% dropped: 500 projects tested whole, error 5%, over r 0.8 0.22; steps (1000 forecasts) error 12%, over r 0.8 0.23
-  75% dropped: 500 projects tested whole, error 5%, over r 0.8 0.19; steps (1000 forecasts) error 12%, over r 0.8 0.22
-  90% dropped: 500 projects tested whole, error 6%, over r 0.8 0.31; steps (1000 forecasts) error 13%, over r 0.8 0.29
+  step start-up (n 500): model 20%, plain 18%, over at r 0.5 / 0.8 0.52 / 0.23
+pharma hours: each step's records dropped at random; the model on the 342 projects it forecasts at every rate, the baseline on what it can still forecast
+   0% dropped: model 4%, over r 0.8 0.20; baseline 5%, over r 0.8 0.22, on 468 of 500; steps (1000 forecasts) error 11%, over r 0.8 0.24
+  50% dropped: model 5%, over r 0.8 0.22; baseline 6%, over r 0.8 0.30, on 418 of 500; steps (1000 forecasts) error 12%, over r 0.8 0.23
+  75% dropped: model 5%, over r 0.8 0.21; baseline 8%, over r 0.8 0.32, on 298 of 500; steps (1000 forecasts) error 12%, over r 0.8 0.22
+  90% dropped: model 7%, over r 0.8 0.27; baseline 74%, over r 0.8 0.31, on 191 of 500; steps (1000 forecasts) error 13%, over r 0.8 0.29
 
 == sf-buildings
 
@@ -117,49 +123,60 @@ partial-0-days: sf-buildings days, 500 projects tested
   over at r 0.9 (nominal 0.10): model 0.47, baseline 0.49
   step close (n 144): model 80%, plain 81%, over at r 0.5 / 0.8 0.53 / 0.30
   step final (n 500): model 120%, plain 137%, over at r 0.5 / 0.8 0.75 / 0.52
-  step foundation (n 78): model 119%, plain 112%, over at r 0.5 / 0.8 0.74 / 0.54
+  step foundation (n 78): model 106%, plain 101%, over at r 0.5 / 0.8 0.74 / 0.54
   step frame (n 181): model 80%, plain 83%, over at r 0.5 / 0.8 0.67 / 0.37
   step review (n 500): model 235%, plain inf%, over at r 0.5 / 0.8 0.57 / 0.33
   step start (n 17): model 350%, plain 257%, over at r 0.5 / 0.8 0.76 / 0.59
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.53
+      check baseline: exceeded at r 0.8 in 0.58
 
 partial-50-days: sf-buildings days, 500 projects tested
-  whole project: model 96%, baseline 105%, scored on 434 (forecast: model 485, baseline 434, both 434)
+  whole project: model 95%, baseline 104%, scored on 434 (forecast: model 485, baseline 434, both 434)
   over at r 0.5 (nominal 0.50): model 0.74, baseline 0.76
   over at r 0.8 (nominal 0.20): model 0.52, baseline 0.58
   over at r 0.9 (nominal 0.10): model 0.46, baseline 0.50
   step close (n 144): model 79%, plain 81%, over at r 0.5 / 0.8 0.55 / 0.33
   step final (n 500): model 114%, plain 131%, over at r 0.5 / 0.8 0.75 / 0.52
-  step foundation (n 78): model 95%, plain 82%, over at r 0.5 / 0.8 0.75 / 0.54
+  step foundation (n 78): model 93%, plain 81%, over at r 0.5 / 0.8 0.75 / 0.54
   step frame (n 181): model 78%, plain 81%, over at r 0.5 / 0.8 0.67 / 0.39
   step review (n 500): model 201%, plain inf%, over at r 0.5 / 0.8 0.57 / 0.34
   step start (n 17): model 272%, plain 285%, over at r 0.5 / 0.8 0.76 / 0.65
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.52
+      check baseline: exceeded at r 0.8 in 0.58
 
 partial-75-days: sf-buildings days, 500 projects tested
   whole project: model 90%, baseline 86%, scored on 382 (forecast: model 479, baseline 382, both 382)
   over at r 0.5 (nominal 0.50): model 0.72, baseline 0.70
   over at r 0.8 (nominal 0.20): model 0.50, baseline 0.53
   over at r 0.9 (nominal 0.10): model 0.42, baseline 0.46
-  step close (n 144): model 81%, plain 85%, over at r 0.5 / 0.8 0.55 / 0.32
+  step close (n 144): model 79%, plain 84%, over at r 0.5 / 0.8 0.55 / 0.32
   step final (n 500): model 103%, plain 126%, over at r 0.5 / 0.8 0.75 / 0.52
-  step foundation (n 78): model 98%, plain 119%, over at r 0.5 / 0.8 0.78 / 0.50
+  step foundation (n 78): model 97%, plain 111%, over at r 0.5 / 0.8 0.78 / 0.50
   step frame (n 181): model 75%, plain 81%, over at r 0.5 / 0.8 0.67 / 0.37
   step review (n 500): model 294%, plain inf%, over at r 0.5 / 0.8 0.58 / 0.34
-  step start (n 17): model 90%, plain 241%, over at r 0.5 / 0.8 0.69 / 0.56
+  step start (n 17): model 87%, plain 218%, over at r 0.5 / 0.8 0.69 / 0.56
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.50
+      check baseline: exceeded at r 0.8 in 0.53
 
 partial-90-days: sf-buildings days, 500 projects tested
-  whole project: model 89%, baseline 101%, scored on 252 (forecast: model 471, baseline 252, both 252)
+  whole project: model 89%, baseline 100%, scored on 252 (forecast: model 471, baseline 252, both 252)
   over at r 0.5 (nominal 0.50): model 0.68, baseline 0.69
   over at r 0.8 (nominal 0.20): model 0.46, baseline 0.52
   over at r 0.9 (nominal 0.10): model 0.39, baseline 0.47
   step close (n 144): model 85%, plain 86%, over at r 0.5 / 0.8 0.54 / 0.37
   step final (n 500): model 101%, plain 133%, over at r 0.5 / 0.8 0.74 / 0.52
   step foundation (n 78): model 67%, plain 71%, over at r 0.5 / 0.8 0.68 / 0.46
-  step frame (n 181): model 82%, plain 83%, over at r 0.5 / 0.8 0.66 / 0.36
+  step frame (n 181): model 82%, plain 82%, over at r 0.5 / 0.8 0.66 / 0.36
   step review (n 500): model 171%, plain inf%, over at r 0.5 / 0.8 0.57 / 0.32
   step start (n 17): model 207%, plain 250%, over at r 0.5 / 0.8 0.67 / 0.60
-sf-buildings days: each step's records dropped at random
-   0% dropped: 500 projects tested whole, error 98%, over r 0.8 0.53; steps (1420 forecasts) error 154%, over r 0.8 0.41
-  50% dropped: 500 projects tested whole, error 96%, over r 0.8 0.52; steps (1420 forecasts) error 137%, over r 0.8 0.42
-  75% dropped: 500 projects tested whole, error 90%, over r 0.8 0.50; steps (1420 forecasts) error 164%, over r 0.8 0.42
-  90% dropped: 500 projects tested whole, error 89%, over r 0.8 0.46; steps (1420 forecasts) error 121%, over r 0.8 0.41
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check baseline: exceeded at r 0.8 in 0.52
+sf-buildings days: each step's records dropped at random; the model on the 471 projects it forecasts at every rate, the baseline on what it can still forecast
+   0% dropped: model 98%, over r 0.8 0.54; baseline 107%, over r 0.8 0.58, on 461 of 500; steps (1420 forecasts) error 153%, over r 0.8 0.41
+  50% dropped: model 96%, over r 0.8 0.54; baseline 104%, over r 0.8 0.58, on 434 of 500; steps (1420 forecasts) error 137%, over r 0.8 0.42
+  75% dropped: model 94%, over r 0.8 0.55; baseline 86%, over r 0.8 0.53, on 382 of 500; steps (1420 forecasts) error 164%, over r 0.8 0.42
+  90% dropped: model 94%, over r 0.8 0.54; baseline 100%, over r 0.8 0.52, on 252 of 500; steps (1420 forecasts) error 121%, over r 0.8 0.41
 

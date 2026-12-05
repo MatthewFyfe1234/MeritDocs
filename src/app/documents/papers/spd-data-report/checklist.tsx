@@ -1,10 +1,12 @@
 import type { CSSProperties, ReactNode } from 'react';
 
-/** A highlight for a row or column: red for one still in question, grey for one set apart (the simulation). */
-export type Tone = 'red' | 'grey';
+/** A highlight for a row or column: red for one still in question, grey for one set apart (the simulation), blue for
+    a comparison with another method. */
+export type Tone = 'red' | 'grey' | 'blue';
 export const toneStyle: Record<Tone, CSSProperties> = {
   red: { color: '#b3261e' },
   grey: { color: '#8a8a8a' },
+  blue: { color: '#3d7fc9' },
 };
 const tone = (t?: Tone) => (t ? toneStyle[t] : undefined);
 
@@ -14,14 +16,20 @@ export type Stage = (typeof stages)[number];
 
 const PLAN = 'Plan', RISK = 'Forecasting & risk', CONTROL = 'Control';
 const DESCRIPTORS = 'With descriptors', CONTEXT = 'With context', MIXED = 'Mixed context',
-  EXTENSION = 'Extension', PROGRESS = 'During progress', CONTRACTS = 'Contracts', ACCUMULATION = 'Accumulation';
+  EXTENSION = 'Extension', CONTRACTS = 'Contracts', ACCUMULATION = 'Accumulation';
+/** Where Forecasting & risk's figures are scored: the whole project, or the step a row names. */
+const PROJECT = 'Tested at project level', STEP = 'Tested at step level',
+  DURING = 'Tested at project level, during progress', UNSCORED = 'The selection as it grows, and warnings';
+/** The levels whose rows carry the figure columns. */
+const SCORED = new Set([PROJECT, STEP, DURING]);
 
 /** The concepts and claims every source is checked against, by stage; rows sharing a group sit indented under it.
-    Forecasting runs from the step baseline, with neither descriptors nor context, through each added in turn, to mixed
-    contexts, each context a forecast filtered on it; a sub row sits under the row before it. tone 'red' marks a row
-    still in question. */
+    Forecasting runs from the process baseline, with neither descriptors nor context, through each added in turn, to mixed
+    contexts, each context a forecast filtered on it; a sub row sits under the row before it. */
 export const checklist: readonly {
   id: string; stage: Stage; group?: string; sub?: true; name: string; claim: string; tone?: Tone;
+  /** In Forecasting & risk, where the rows' figures are scored, set on the first row of each. */
+  level?: string;
   /** A row standing for the rest of an open-ended group, its claim shown as it is, never as a gap to fill. */
   open?: true;
 }[] = [
@@ -33,15 +41,21 @@ export const checklist: readonly {
   { id: 'selfselect-choice', stage: PLAN, group: CONTRACTS, sub: true, name: 'Choice', claim: 'Agents shown a contract’s forecasts take the work they are best placed for.' },
   { id: 'selfselect-outcome', stage: PLAN, group: CONTRACTS, sub: true, name: 'Outcome', claim: 'Self-selected work goes better than assigned work.' },
   { id: 'selfselect-bias', stage: PLAN, group: CONTRACTS, sub: true, name: 'Bias in the trace', claim: 'Self-selection biases the trace towards agents’ strengths.' },
-  { id: 'forecasting', stage: RISK, name: 'Step baseline', claim: 'Forecasts accumulated from each step’s past records, with no descriptors or context, are calibrated at the risk level set.' },
+  { id: 'forecasting', stage: RISK, level: PROJECT, name: 'Process baseline', claim: 'Forecasts accumulated from each step’s past records, with no descriptors or context, are calibrated at the risk level set.' },
   { id: 'thinning', stage: RISK, name: 'Less history needed', claim: 'Forecasts built from each step’s records need fewer past projects than forecasts of the whole project.' },
-  { id: 'selection', stage: RISK, name: 'Against reference class forecasting', claim: 'Forecasts built from each step’s records are more accurate than forecasts of the whole project from past projects’ totals.' },
+  { id: 'selection', stage: RISK, name: 'Against reference class forecasting', claim: 'Forecasts built from each step’s records are more accurate than forecasts of the whole project from past projects’ totals.', tone: 'blue' },
   { id: 'metric-kind', stage: RISK, name: 'Any kind of metric', claim: 'The model forecasts any metric the trace records, numerical or categorical, a category as its distribution over the categories.' },
   { id: 'descriptors', stage: RISK, group: DESCRIPTORS, name: 'Numerical descriptors', claim: 'Metrics of a step scale with associated numerical descriptor values.' },
   { id: 'descriptors-categorical', stage: RISK, group: DESCRIPTORS, name: 'Categorical descriptors', claim: 'Metrics of a step differ with associated categorical descriptor values.' },
   { id: 'materials', stage: RISK, group: DESCRIPTORS, name: 'Materials', claim: 'A product’s state before a step forecasts the materials the step uses, and their quantity.' },
   { id: 'dependent', stage: RISK, group: DESCRIPTORS, name: 'Dependent metrics', claim: 'A metric is forecast at the quantity of another it depends on (a dose and its response).' },
-  { id: 'context-agent', stage: RISK, group: CONTEXT, name: 'Agent', claim: '' },
+  { id: 'transfer', stage: RISK, name: 'Transfer', claim: 'Steps shared across project types let a sparse type be forecast from the records of others.' },
+  { id: 'along-paths', stage: RISK, group: ACCUMULATION, name: 'Along the path', claim: 'Elapsed values accumulated along the process forecast better than the steps’ sum, where steps overlap.' },
+  { id: 'merge', stage: RISK, group: ACCUMULATION, name: 'At a merge', claim: 'At a step fed by several paths, the maximum taken over their distributions forecasts better than the critical path of medians.' },
+  { id: 'sum-percentiles', stage: RISK, group: ACCUMULATION, name: 'A percentile of a sum', claim: 'Accumulating distributions is calibrated where summing the steps’ percentiles is too cautious.' },
+  { id: 'correlated', stage: RISK, group: ACCUMULATION, name: 'Steps running together', claim: 'Where a project’s steps run long together, accumulating them as dependent is calibrated where accumulating them as independent is too narrow.' },
+  { id: 'interaction', stage: RISK, group: ACCUMULATION, name: 'Co-selected nodes', claim: 'Co-selected nodes interact, so the additive forecast under-predicts them.' },
+  { id: 'context-agent', stage: RISK, level: STEP, group: CONTEXT, name: 'Agent', claim: '' },
   { id: 'context-tool', stage: RISK, group: CONTEXT, name: 'Tool', claim: '' },
   { id: 'context-material', stage: RISK, group: CONTEXT, name: 'Material', claim: '' },
   { id: 'context-hour', stage: RISK, group: CONTEXT, name: 'Time of day', claim: '' },
@@ -50,45 +64,53 @@ export const checklist: readonly {
   { id: 'context-apart', stage: RISK, group: CONTEXT, name: 'Attribution', claim: 'The trace separates the effects of agent, tool and material.' },
   { id: 'exposure-level', stage: RISK, group: CONTEXT, name: 'Effects of exposure', claim: 'A context’s typical value and spread at a step change with its exposure, as an agent learns or a tool wears.' },
   { id: 'pooled', stage: RISK, group: MIXED, name: 'Cross-dimensional forecasts', claim: 'A step’s forecast draws on every context its records share (agent, tool, certificate, district), each weighted by what its records tell.' },
-  { id: 'transfer', stage: RISK, group: MIXED, name: 'Transfer', claim: 'Steps shared across project types let a sparse type be forecast from the records of others.' },
   { id: 'cold-start', stage: RISK, group: MIXED, name: 'Given forecasts and the first records', claim: 'Where the trace is thin, a given forecast mixed with the first projects’ records beats either alone.' },
   { id: 'unimodal', stage: RISK, name: 'Unimodal spread', claim: 'Once a step’s descriptors and context are accounted for, its spread around the forecast is unimodal; a spread still multimodal marks an incomplete relationship.' },
-  { id: 'along-paths', stage: RISK, group: ACCUMULATION, name: 'Along the path', claim: 'Elapsed values accumulated along the process forecast better than the steps’ sum, where steps overlap.' },
-  { id: 'merge', stage: RISK, group: ACCUMULATION, name: 'At a merge', claim: 'At a step fed by several paths, the maximum taken over their distributions forecasts better than the critical path of medians.' },
-  { id: 'sum-percentiles', stage: RISK, group: ACCUMULATION, name: 'A percentile of a sum', claim: 'Accumulating distributions is calibrated where summing the steps’ percentiles is too cautious.' },
-  { id: 'correlated', stage: RISK, group: ACCUMULATION, name: 'Steps running together', claim: 'Where a project’s steps run long together, accumulating them as dependent is calibrated where accumulating them as independent is too narrow.' },
-  { id: 'interaction', stage: RISK, group: ACCUMULATION, tone: 'red', name: 'Co-selected nodes', claim: 'Co-selected nodes interact, so the additive forecast under-predicts them.' },
   { id: 'floors', stage: RISK, name: 'Eligibility criteria', claim: 'Criteria on an agent’s recorded exposure or performance admit agents who overrun less.' },
-  { id: 'extension', stage: CONTROL, group: EXTENSION, name: 'Selections deepen', claim: 'Selections deepen during execution, and earlier records stay valid.' },
+  { id: 'reforecast', stage: CONTROL, level: DURING, name: 'Steps completed', claim: 'Forecasts of the final duration or cost (EAC), updated as steps complete, are more accurate than one for the whole project.' },
+  { id: 'progress-outputs', stage: CONTROL, name: 'Outputs delivered', claim: 'The outputs delivered show which inputs a step fed by several paths still waits on, sharpening its forecast.' },
+  { id: 'progress-telemetry', stage: CONTROL, name: 'Telemetry', claim: 'Telemetry within a step reads its progress from the work itself, sharpening the forecast of what remains.' },
+  { id: 'downstream', stage: CONTROL, level: STEP, name: 'Earlier steps’ context', claim: 'The context of an earlier step in the project (who did it, with what) bears on a later step’s forecast.' },
+  { id: 'extension', stage: CONTROL, level: UNSCORED, group: EXTENSION, name: 'Selections deepen', claim: 'Selections deepen during execution, and earlier records stay valid.' },
   { id: 'reissue', stage: CONTROL, group: EXTENSION, name: 'Contracts re-issued', claim: 'Where extension changes a job’s steps, its contract re-offered from the grown selection is calibrated where the original runs over.' },
   { id: 'next-node', stage: CONTROL, group: EXTENSION, name: 'Likelihood of a further node', claim: 'The trace gives the likelihood of a further selection, given the current selection and its descriptors.' },
   { id: 'extension-effects', stage: CONTROL, group: EXTENSION, name: 'Effects on extension', claim: 'An agent’s findings or decisions extend the selection, adding steps downstream.' },
-  { id: 'reforecast', stage: CONTROL, group: PROGRESS, name: 'Steps completed', claim: 'Forecasts of the final duration or cost (EAC), updated as steps complete, are more accurate than one for the whole project.' },
-  { id: 'earned-value', stage: CONTROL, group: PROGRESS, name: 'Against earned value', claim: 'Forecasts of the final cost at each tracking period come near earned value’s, read from other projects’ records rather than the project’s own performance.' },
-  { id: 'downstream', stage: CONTROL, group: PROGRESS, name: 'Earlier steps’ context', claim: 'The context of an earlier step in the project (who did it, with what) bears on a later step’s forecast.' },
-  { id: 'progress-outputs', stage: CONTROL, group: PROGRESS, name: 'Outputs delivered', claim: 'The outputs delivered show which inputs a step fed by several paths still waits on, sharpening its forecast.' },
-  { id: 'progress-telemetry', stage: CONTROL, group: PROGRESS, name: 'Telemetry', claim: 'Telemetry within a step reads its progress from the work itself, sharpening the forecast of what remains.' },
   { id: 'deviations', stage: CONTROL, name: 'Deviations', claim: 'Deviations are better read at the job or project level than at the step.' },
 ];
 
 /** A group's claim, given once on its heading row where its rows share one. */
 const groupClaims: Record<string, string> = {
-  [CONTEXT]: 'Forecasts filtered on each context recorded in the trace, without the descriptors, are more accurate than the step baseline, for whichever metric the source forecasts.',
+  [CONTEXT]: 'Forecasts filtered on each context recorded in the trace, without the descriptors, are more accurate than the process baseline, for whichever metric the source forecasts.',
 };
 
-/** The checklist's rows under each stage, a group's name given before its first row. */
+/** The checklist's rows under each stage, a level's and a group's name given before its first row. */
 const byStage = stages.map(stage => ({
   stage,
   rows: checklist.filter(t => t.stage === stage).map((t, i, rows) => ({
-    ...t, opensGroup: t.group && t.group !== rows[i - 1]?.group ? t.group : undefined,
+    ...t, opensLevel: t.level, inLevel: rows.slice(0, i + 1).reverse().find(r => r.level)?.level,
+    opensGroup: t.group && t.group !== rows[i - 1]?.group ? t.group : undefined,
   })),
 }));
+/** A further context's row name, from its key: context-weekday reads Weekday. */
+const contextName = (key: string) => {
+  const s = key.replace(/^context-/, '').replace(/-/g, ' ');
+  return s.charAt(0).toUpperCase() + s.slice(1);
+};
+/** A level's heading row, across the table. */
+const levelRow = (level: string, key: string) => (
+  <tr key={key}>
+    <td colSpan={3} style={{ ...groupRule, borderTop: '1px solid #777', fontWeight: 600, fontSize: '9pt' }}>{level}</td>
+  </tr>
+);
 
 /** A stage's heading row opens with a strong rule, a group's with a light one. */
 const stageRule: CSSProperties = { borderTop: '1.5px solid #444', paddingTop: '2mm' };
 const groupRule: CSSProperties = { borderTop: '0.5px solid #bbb' };
 /** The status column, ruled either side so the table holds together down its length. */
-const statusCol: CSSProperties = { textAlign: 'center', borderLeft: '0.5px solid #bbb', borderRight: '0.5px solid #bbb' };
+/** The mark centred across the column and level with the first line of the row's text. */
+const statusCol: CSSProperties = {
+  textAlign: 'center', verticalAlign: 'top', borderLeft: '0.5px solid #bbb', borderRight: '0.5px solid #bbb',
+};
 
 /** A row's name cell, indented under its group, and further under the row before it. */
 const nameCell = (t: { name: string; group?: string; sub?: true }) => (
@@ -97,49 +119,76 @@ const nameCell = (t: { name: string; group?: string; sub?: true }) => (
 
 export type TestId = string;
 
-export type Status = 'tested' | 'partial' | 'not testable' | 'not yet run';
+export type Status = 'tested' | 'partial' | 'not shown' | 'not testable';
 
-/** A row's status and note; in Forecasting & risk, also its typical error (%) and share over at r = 0.8, its change
-    read against the forecast it builds on: the step baseline's, or from where it builds on another (the descriptors
-    alone, for a context), unless the row is scored on another basis (base: false). */
+/** A row's status and note; in Forecasting & risk, also its typical error (%) and share over at r = 0.8 (at the level
+    its heading gives, a step row naming its step in the note), and, from the same run and projects, the typical error
+    without the row's factor (from) and the reference class forecast's (ref). A figure is given only where both sides
+    come from one run; a best band goes in the note, never a cell. */
 export type ChecklistEntry = {
   status: Status; note: ReactNode; error?: number; over?: number; from?: number; base?: false;
+  ref?: number;
+  /** The figure columns that cannot apply to the row, shown n/a: the row is the baseline (from), or is tested by
+      another measure than a typical error. The reference class at step level is n/a without saying so. A column
+      left empty otherwise shows –, a figure that could be given and is not. */
+  na?: readonly Figure[];
 };
+type Figure = 'error' | 'over' | 'from' | 'ref';
 
 /** Forecasting & risk's note cell: the figures, then the note, in fixed columns down the stage. */
-const figuresGrid: CSSProperties = { display: 'grid', gridTemplateColumns: '12mm 12mm 14mm 1fr', columnGap: '2mm' };
+const figuresGrid: CSSProperties = {
+  display: 'grid', gridTemplateColumns: '11mm 11mm 11mm 12mm 1fr', columnGap: '1.5mm',
+};
 const figure: CSSProperties = { textAlign: 'center' };
+/** Whatever is absent, greyed alike so the figures and the rows tested stand out: a row the source cannot test, a
+    figure that cannot apply, a figure not given. */
+const absent: CSSProperties = { color: '#aaa' };
+const untestable = absent;
+/** A figure column's heading in the header bar: small, and its lines kept apart where it wraps. */
+const figureHead: CSSProperties = { ...figure, fontSize: '8pt', fontWeight: 400, lineHeight: 1.2 };
 /** The checklist runs over several pages, so it breaks between rows rather than starting on a fresh page. */
 const breakable: CSSProperties = { breakInside: 'auto' };
 
-/** Typical error against the step baseline's, in points. */
-const againstBase = (error?: number, base?: number) =>
-  error === undefined || base === undefined ? '' : error === base ? '0' : `${error > base ? '+' : '−'}${Math.abs(error - base)}`;
+const pct = (n?: number) => (n === undefined ? '' : `${n}%`);
 export type DatasetChecklist = Partial<Record<TestId, ChecklistEntry>>;
 
 /** The same column widths for every status table: the item, its status, and the note taking the rest. */
 const columns = (
   <colgroup>
-    <col style={{ width: '24%' }} />
+    <col style={{ width: 'calc(24% - 10px)' }} />
     <col style={{ width: '6%' }} />
     <col />
   </colgroup>
 );
 
-const mark: Record<Status, string> = { tested: '●', partial: '◐', 'not testable': '✕', 'not yet run': '○' };
+/** Shown: tested and borne out. In part: at some steps or for some agents. Not shown: tested, not borne out. Not
+    testable: the source cannot test it. */
+const glyph = (inner: ReactNode) => (
+  <svg viewBox="0 0 10 10" width="0.75em" height="0.75em"
+    style={{ display: 'inline-block', width: '0.75em', height: '0.75em', margin: 0, verticalAlign: '-0.05em' }}
+    fill="none" stroke="currentColor" strokeWidth={1.2}>{inner}</svg>
+);
+/** Drawn, not typed, so every mark is the same size whatever the font. */
+const mark: Record<Status, ReactNode> = {
+  tested: glyph(<circle cx={5} cy={5} r={4.2} fill="currentColor" />),
+  partial: glyph(<><circle cx={5} cy={5} r={4.2} /><path d="M5 0.8 A4.2 4.2 0 0 0 5 9.2 Z" fill="currentColor" stroke="none" /></>),
+  'not shown': glyph(<circle cx={5} cy={5} r={4.2} />),
+  'not testable': glyph(<path d="M1.5 1.5 L8.5 8.5 M8.5 1.5 L1.5 8.5" />),
+};
+const label: Record<Status, string> = { tested: 'shown', partial: 'in part', 'not shown': 'not shown', 'not testable': 'not testable' };
 
 /** The summary status of a set of entries, those not testable left aside (one item a source cannot test does not
-    make the whole untestable): tested if all the rest are tested, partial if any is tested or partial, not yet run
+    make the whole untestable): tested if all the rest are tested, partial if any is tested or partial, not shown
     otherwise, and absent where none is left. */
 function summary(entries: ChecklistEntry[], note: string): ChecklistEntry | undefined {
   const rest = entries.filter(e => e.status !== 'not testable');
   if (!rest.length) return undefined;
   const status: Status = rest.every(e => e.status === 'tested') ? 'tested'
-    : rest.some(e => e.status === 'tested' || e.status === 'partial') ? 'partial' : 'not yet run';
+    : rest.some(e => e.status === 'tested' || e.status === 'partial') ? 'partial' : 'not shown';
   return { status, note };
 }
 
-/** A source's checklist with its Step baseline row derived from its factor entries, and a row per context from
+/** A source's checklist with its Process baseline row derived from its factor entries, and a row per context from
     its context entries, so each status is entered once, unless the source gives the row itself. */
 export function withDerived(
   d: { checklist: DatasetChecklist; factors?: Entries<FactorId>; contexts?: Entries<ContextId> },
@@ -154,42 +203,63 @@ export function withDerived(
 /** One dataset's checklist: a row per test, with its status and a one-line note (the result, or why not). Given a
     stage, only that stage's rows, its heading left to the text around the table. */
 export function Checklist({ entries, stage: only }: { entries: DatasetChecklist; stage?: Stage }) {
-  const base = entries.forecasting?.error;
-  /** What a group's changes are read against: the forecast its rows build on, as the first scored row gives it. */
-  const groupFrom = (rows: readonly { id: string; group?: string }[], group: string) => {
-    const e = rows.filter(r => r.group === group).map(r => entries[r.id])
-      .find(x => x?.error !== undefined && x.base !== false);
-    const from = e?.from ?? base;
-    return from === undefined || !e ? undefined : `against ${from}%`;
-  };
-  const note = (t: (typeof checklist)[number], e?: ChecklistEntry) => {
-    const text = e?.note ?? (t.open ? t.claim : <span className="paper-todo">{t.claim}</span>);
-    if (t.stage !== RISK || (t.open && !e)) return text;
-    const dash = e ? '–' : '';
+  const note = (t: (typeof checklist)[number] & { inLevel?: string }, e?: ChecklistEntry) => {
+    const atStep = t.inLevel === STEP;
+    const text = e?.note ?? (t.open ? '' : <span className="paper-todo">{t.claim}</span>);
+    if (!t.inLevel || !SCORED.has(t.inLevel) || (t.open && !e)) return text;
+    /** A figure, or, in grey with the other things absent, n/a where it cannot apply and – where it could be given
+        and is not; nothing for an untestable row. */
+    const cell = (f: Figure, value?: string) => {
+      if (value !== undefined) return value;
+      if (!e || e.status === 'not testable') return '';
+      return e.na?.includes(f) || (f === 'ref' && atStep)
+        ? <span style={{ ...absent, fontSize: '7.5pt' }}>n/a</span>
+        : <span style={absent}>–</span>;
+    };
     return (
       <div style={figuresGrid}>
-        <span style={figure}>{e?.error === undefined ? dash : `${e.error}%`}</span>
-        <span style={figure}>{e?.over === undefined ? dash : e.over.toFixed(2)}</span>
-        <span style={figure}>
-          {t.id === 'forecasting' || e?.base === false || e?.error === undefined ? dash : againstBase(e.error, e.from ?? base)}
-        </span>
+        <span style={figure}>{cell('error', e?.error === undefined ? undefined : pct(e.error))}</span>
+        <span style={figure}>{cell('over', e?.over === undefined ? undefined : e.over.toFixed(2))}</span>
+        <span style={figure}>{cell('from', e?.from === undefined ? undefined : pct(e.from))}</span>
+        <span style={figure}>{cell('ref', e?.ref === undefined ? undefined : pct(e.ref))}</span>
         <span>{text}</span>
       </div>
     );
   };
+  type Row = (typeof byStage)[number]['rows'][number];
+  const row = (t: Row, e?: ChecklistEntry) => (
+    <tr key={t.id} style={{ ...tone(t.tone), ...(e?.status === 'not testable' && untestable) }}>
+      {nameCell(t)}
+      <td style={statusCol}>{e ? mark[e.status] : ''}</td>
+      <td>{note(t, e)}</td>
+    </tr>
+  );
+  /** The source's contexts beyond those the checklist names, each a row of its own in place of the open row. */
+  const named = new Set(checklist.map(c => c.id));
+  const extraContexts = Object.keys(entries).filter(k => k.startsWith('context-') && !named.has(k));
   return (
     <table style={breakable}>
       {columns}
       <thead>
         <tr>
-          <th>Test</th>
-          <th style={statusCol}>Status</th>
-          <th>Note</th>
+          <th style={{ verticalAlign: 'bottom' }}>Test</th>
+          <th style={{ ...statusCol, verticalAlign: 'bottom' }}>Status</th>
+          <th style={{ verticalAlign: 'bottom' }}>
+            {only === RISK || only === CONTROL ? (
+              <div style={{ ...figuresGrid, alignItems: 'end' }}>
+                <span style={figureHead}>Typical error</span>
+                <span style={figureHead}>Over at <em>r</em> 0.8</span>
+                <span style={figureHead}>Without it</span>
+                <span style={figureHead}>Reference class</span>
+                <span>Note</span>
+              </div>
+            ) : 'Note'}
+          </th>
         </tr>
       </thead>
       <tbody>
         {byStage.filter(s => !only || s.stage === only).map(({ stage, rows }) => [
-          (!only || stage === RISK) && <tr key={stage}>
+          !only && <tr key={stage}>
             <td style={stageRule}>{!only && <strong>{stage}</strong>}</td>
             <td style={{ ...stageRule, ...statusCol }} />
             <td style={stageRule}>
@@ -197,7 +267,8 @@ export function Checklist({ entries, stage: only }: { entries: DatasetChecklist;
                 <div style={{ ...figuresGrid, fontSize: '8pt', color: '#666' }}>
                   <span style={figure}>Typical error</span>
                   <span style={figure}>Over at <em>r</em> 0.8</span>
-                  <span style={figure}>Change</span>
+                  <span style={figure}>Without it</span>
+                  <span style={figure}>Reference class</span>
                   <span />
                 </div>
               )}
@@ -206,6 +277,7 @@ export function Checklist({ entries, stage: only }: { entries: DatasetChecklist;
           ...rows.flatMap(t => {
             const e = entries[t.id];
             return [
+              t.opensLevel && levelRow(t.opensLevel, `level-${t.id}`),
               t.opensGroup && (
                 <tr key={t.opensGroup}>
                   <td style={groupRule}><em>{t.opensGroup}</em></td>
@@ -213,21 +285,17 @@ export function Checklist({ entries, stage: only }: { entries: DatasetChecklist;
                   <td style={groupRule}>
                     {t.stage === RISK ? (
                       <div style={figuresGrid}>
-                        <span /><span />
-                        <span style={{ ...figure, fontSize: '8pt', color: '#666' }}>
-                          {groupFrom(rows, t.opensGroup) ?? ''}
-                        </span>
-                        <span className="paper-todo">{groupClaims[t.opensGroup] ?? ''}</span>
+                        <span /><span /><span /><span /><span />
                       </div>
-                    ) : groupClaims[t.opensGroup] && <span className="paper-todo">{groupClaims[t.opensGroup]}</span>}
+                    ) : null}
                   </td>
                 </tr>
               ),
-              <tr key={t.id} style={tone(t.tone)}>
-                {nameCell(t)}
-                <td style={statusCol}>{e ? mark[e.status] : ''}</td>
-                <td>{note(t, e)}</td>
-              </tr>,
+              ...(t.id === 'context-other' ? [
+                // The open row stands for the source's further contexts: one row for each it tested.
+                ...extraContexts.map(k => row({ ...t, id: k, name: contextName(k), open: undefined }, entries[k])),
+                ...(e ? [row(t, e)] : []),
+              ] : [row(t, e)]),
             ];
           }),
         ])}
@@ -235,6 +303,7 @@ export function Checklist({ entries, stage: only }: { entries: DatasetChecklist;
     </table>
   );
 }
+
 
 type Source = {
   name: string; tone?: Tone; checklist: DatasetChecklist; factors?: Entries<FactorId>; contexts?: Entries<ContextId>;
@@ -248,18 +317,25 @@ type Source = {
 export function Summary({ datasets, stage: only }: { datasets: Source[]; stage?: Stage }) {
   const named = datasets.filter(d => d.tone !== 'grey');
   const verified = named.filter(d => d.findings !== undefined);
-  const across = (id: string) => {
-    const by = (s: Status) => verified.filter(d => withDerived(d)[id]?.status === s).map(d => d.name);
+  const preliminary = named.filter(d => d.findings === undefined);
+  const across = (id: string, among: Source[]) => {
+    const by = (s: Status) => among.filter(d => withDerived(d)[id]?.status === s).map(d => d.name);
     const tested = by('tested'), partial = by('partial');
     const status: Status | undefined = tested.length ? 'tested' : partial.length ? 'partial'
-      : by('not yet run').length ? 'not yet run' : by('not testable').length ? 'not testable' : undefined;
+      : by('not shown').length ? 'not shown' : by('not testable').length ? 'not testable' : undefined;
     return { status, tested, partial };
   };
-  const line = (text: string) => <div style={{ fontSize: '8.5pt', color: '#555' }}>{text}</div>;
+  const line = (text: string, style?: CSSProperties) =>
+    <div style={{ fontSize: '8.5pt', color: '#555', ...style }}>{text}</div>;
   const sources = (label: string, names: string[]) =>
     !names.length ? null : line(names.length === verified.length
       ? `${label === 'Shown in' ? label : `${label} in`} all verified sources.`
       : `${label}: ${names.join(', ')}.`);
+  /** The sources whose reports are to follow, in red: preliminary, unverified. */
+  const toFollow = (p: { tested: string[]; partial: string[] }) =>
+    !p.tested.length && !p.partial.length ? null : line(
+      `Preliminary, report to follow: ${[...p.tested, ...p.partial.map(n => `${n} (in part)`)].join(', ')}.`,
+      toneStyle.red);
   return (
     <table style={breakable}>
       {columns}
@@ -280,8 +356,11 @@ export function Summary({ datasets, stage: only }: { datasets: Source[]; stage?:
             </tr>
           ),
           ...rows.flatMap(t => {
-            const a = across(t.id);
+            const a = across(t.id, verified);
+            const p = across(t.id, preliminary);
+            const shown = a.status === 'tested' || a.status === 'partial';
             return [
+              t.opensLevel && levelRow(t.opensLevel, `level-${t.id}`),
               t.opensGroup && (
                 <tr key={t.opensGroup}>
                   <td style={groupRule}><em>{t.opensGroup}</em></td>
@@ -291,11 +370,16 @@ export function Summary({ datasets, stage: only }: { datasets: Source[]; stage?:
               ),
               <tr key={t.id} style={tone(t.tone)}>
                 {nameCell(t)}
-                <td style={statusCol}>{a.status ? mark[a.status] : ''}</td>
+                <td style={statusCol}>
+                  {shown || !p.status || p.status === 'not testable' || p.status === 'not shown'
+                    ? (a.status ? mark[a.status] : '')
+                    : <span style={toneStyle.red}>{mark[p.status]}</span>}
+                </td>
                 <td>
                   {t.claim}
                   {sources('Shown in', a.tested)}
                   {sources('In part', a.partial)}
+                  {toFollow(p)}
                 </td>
               </tr>,
             ];
@@ -373,10 +457,28 @@ export const modes = [
 
 export type ModeId = (typeof modes)[number]['id'];
 
-export function Legend() {
+/** The marks, and, in the central report (preliminary), what red means there, as in its table of sources: a source
+    whose report is to follow. */
+export function Legend({ preliminary }: { preliminary?: boolean }) {
   return (
     <p>
-      {(Object.keys(mark) as Status[]).map(s => `${mark[s]} ${s}`).join('   ')}
+      {(Object.keys(mark) as Status[]).map(s => (
+        <span key={s} style={{ marginRight: '1.2em', whiteSpace: 'nowrap' }}>{mark[s]} {label[s]}</span>
+      ))}
+      {!preliminary && (
+        <>
+          <br />
+          In the figures, n/a: cannot apply; –: not yet given; <span style={absent}>grey</span>: absent, or a row the
+          source cannot test.
+        </>
+      )}
+      <br />
+      <span style={toneStyle.blue}>Blue</span>: a comparison with another method.
+      {preliminary && (
+        <>
+          {' '}<span style={toneStyle.red}>Red</span>: from a source whose report is to follow, preliminary and unverified.
+        </>
+      )}
     </p>
   );
 }

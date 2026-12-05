@@ -1,0 +1,57 @@
+{
+ "rs": [
+  0.5,
+  0.8,
+  0.9
+ ],
+ "metric": "first antibiotic",
+ "settings": {
+  "per_fold": 0,
+  "cap": 500,
+  "contexts": false,
+  "preparation": {
+   "folds": {
+    "kind": "others"
+   },
+   "sample": 1500,
+   "score": "steps"
+  }
+ },
+ "projects": [],
+ "summary": {},
+ "typical": {},
+ "folds": [],
+ "steps": {},
+ "categorical": {
+  "ward-nurse-inpatient-care-2": {
+   "n": 499,
+   "values": {
+    "Cefazolin": {
+     "share": 0.40681362725450904,
+     "brier": {
+      "model": 0.10407258292585171,
+      "baseline": 0.24146291068338624
+     }
+    },
+    "Ceftriaxone": {
+     "share": 0.12625250501002003,
+     "brier": {
+      "model": 0.09178957971943888,
+      "baseline": 0.11053110965042512
+     }
+    },
+    "Vancomycin": {
+     "share": 0.12224448897795591,
+     "brier": {
+      "model": 0.10456208965931864,
+      "baseline": 0.1085659298921592
+     }
+    }
+   },
+   "likeliest": {
+    "model": 0.5150300601202404,
+    "baseline": 0.40681362725450904
+   }
+  }
+ }
+}
