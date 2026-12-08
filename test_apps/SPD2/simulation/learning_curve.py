@@ -36,7 +36,7 @@ NS, TESTED, DRAWS = (10, 30, 100, 300, 1000, 3000), 200, 2
 # (dataset, metric), as in simulation.descriptors
 RUNS = [("dslib-it", "duration"), ("dslib-construction", "duration"), ("levy", "hours"), ("pharma", "hours"),
         ("hot", "work"), ("moodle", "turnaround"), ("bpic2012", "turnaround"), ("scales", "duration"),
-        ("sf-buildings", "days"), ("msha", "days"), ("wahis", "days"), ("lade", "minutes"), ("mimic-iv", "duration")]
+        ("sf-buildings", "days"), ("msha", "days"), ("wahis", "days"), ("lade", "minutes")]
 
 
 @contextlib.contextmanager

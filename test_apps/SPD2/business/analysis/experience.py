@@ -1,6 +1,8 @@
-"""Exposure n_c(s), an agent's experience n_a(s), and eligibility Elig(j)."""
+"""Exposure n_c(s), an agent's experience n_a(s), measured in a descriptor n_c,d(s), and eligibility
+   Elig(j, T-hat), with criteria, here floors lambda_x,d on exposure."""
 
-from business.structure.derivation import served
+EXECUTIONS = "executions"                        # a floor's measure where it counts the agent's executions of the
+                                                 # step, the projects its records there name it, not a descriptor
 
 
 def exposure(trace, steps, context, credited=None, recorded=None, bound=None, selections=None, mu=None):
@@ -11,10 +13,11 @@ def exposure(trace, steps, context, credited=None, recorded=None, bound=None, se
        {step: amount}, for exposure gained outside the trace, such as a hired tool's prior wear or an
        agent's previous role. Its extent in the trace is measured in one of:
          recorded   a metric's name: its values, once per record;
-         bound      a numerical descriptor of a node, (node id, name): its values on the instances of
-                    that node the step served (those s serves in a record's project i, and their
-                    ancestors), once per project. selections gives each project's selection by its
-                    id, and mu the mapping.
+         bound      a numerical descriptor d, by its name, or (node id, name) where a floor names it,
+                    n_c,d^tau(s): d's values on the instances that necessitate s, s in mu(x), whichever
+                    nodes carry d, each instance once, summed over P_c(s), the projects whose records at s
+                    name c (2026-12-07; before, one named node's instances, their ancestors' included).
+                    selections gives each project's selection by its id, and mu the mapping.
        Which is measured is a modelling choice the paper leaves open."""
     steps = {steps} if isinstance(steps, str) else set(steps)
     credited = credited or {}
@@ -24,11 +27,11 @@ def exposure(trace, steps, context, credited=None, recorded=None, bound=None, se
         if recorded is not None:
             total += sum(r.value for r in records if r.metric == recorded)
         else:
-            node, name = bound
+            name = bound[1] if isinstance(bound, tuple) else bound
             total += sum(x.values[name]                  # an instance leaving it unbound adds none
                          for i in {r.project for r in records}
-                         for x in served(s, selections[i], mu)
-                         if x.node == node and name in x.values)
+                         for x in selections[i].instances.values()
+                         if s in mu.steps[x.node] and name in x.values)
     return total
 
 
@@ -42,17 +45,36 @@ def experience(trace, a, steps, credited=None, **quantity):
 
 
 def floors_at(s, i, floors, selections, mu):
-    """The floors applying at step s in project i, each lambda_x as ((x, descriptor), floor): those set
-       on a node x the project selects whose mapping includes s. floors gives each floored node's
-       (descriptor, floor) by the node's id; a node without one imposes nothing."""
+    """The floors applying at step s in project i, each lambda_x,d as ((x, d), floor): those set on a node x
+       the project selects whose mapping includes s. floors gives each floored node's (descriptor, floor)
+       by the node's id, one a node; a descriptor with no floor set has lambda_x,d = 0, imposing nothing.
+       A floor on exposure is the one kind of criterion Lambda this implementation sets; others, such as a
+       floor on performance, the agent's forecast at the step in its place, are an implementation's to
+       set."""
     nodes = {x.node for x in selections[i].instances.values()}
     return [((x, floors[x][0]), floors[x][1]) for x in sorted(nodes) if x in floors and s in mu.steps[x]]
 
 
 def measures(s, floors, mu):
     """What experience at step s is measured in: executions, None, and, as eligibility reads it, the
-       descriptor of each floor set on a node whose mapping includes s, (node id, name)."""
-    return [None] + [(x, floors[x][0]) for x in sorted(floors) if s in mu.steps[x]]
+       descriptor of each floor set on a node whose mapping includes s, (node id, name), a floor on
+       executions adding none."""
+    return [None] + [(x, floors[x][0]) for x in sorted(floors) if s in mu.steps[x] and floors[x][0] != EXECUTIONS]
+
+
+def executed(s, trace, memo=None):
+    """The projects in which each agent executed step s, those whose records at s name it, {agent: {project}}, read
+       once a memo where one is given (one memo, one trace)."""
+    named = None if memo is None else memo.get(("agents", s))
+    if named is None:
+        named = {}
+        for r in trace:
+            if r.step == s and r.agents:
+                for a in r.agents:
+                    named.setdefault(a, set()).add(r.project)
+        if memo is not None:
+            memo[("agents", s)] = named
+    return named
 
 
 def amount(trace, a, s, measure, selections, mu):
@@ -96,17 +118,23 @@ def experience_table(agents, steps, trace, floors, credited, selections, mu):
     return table
 
 
-def eligible(j, project, i, G, agents, trace, floors, credited, selections, mu):
-    """Elig(j): the agents qualified for job j whose experience clears every floor applying at each step
-       of j in project i, its process project (its steps N_T-hat).
+def eligible(j, project, i, G, agents, trace, floors, credited, selections, mu, memo=None):
+    """Elig(j, T-hat): the agents a with j in Qual(a) whose experience n_a,d(s) reaches every floor
+       lambda_x,d applying at each step of j in project i, its process project (its steps N_T-hat).
 
-       At each step, experience is measured in each applying floor's descriptor, its node's own (see
-       floors_at), with what is credited by hand, credited by (agent id, step id)."""
+       At each step, experience is measured in each applying floor's descriptor (see floors_at, exposure),
+       or, for a floor on EXECUTIONS, in the projects whose records at the step name the agent, the extent
+       of its records there (2026-12-07), with n-tilde_a(s), credited by (agent id, step id). memo, for the
+       trace, keeps each step's executions once read (see executed)."""
     steps = [s for s in project.steps if G.steps[s].job == j]
 
+    def reach(a, s, d):
+        if d[1] == EXECUTIONS:
+            return len(executed(s, trace, memo).get(a, ())) + credited.get((a, s), 0)
+        return experience(trace, a, s, credited, bound=d, selections=selections, mu=mu)
+
     def clears(a, s):
-        return all(experience(trace, a, s, credited, bound=d, selections=selections, mu=mu) >= value
-                   for d, value in floors_at(s, i, floors, selections, mu))
+        return all(reach(a, s, d) >= value for d, value in floors_at(s, i, floors, selections, mu))
 
     return {a.id for a in agents.values()
             if j in a.qualifications and all(clears(a.id, s) for s in steps)}

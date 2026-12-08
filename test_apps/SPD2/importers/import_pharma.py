@@ -13,7 +13,9 @@ time series, a reading every 10 seconds:
 
 Each step's hours are its readings counted, 10 seconds each: the press's time with stops kept as recorded (weekends
 and holidays as zero speed), gaps for shift changes and calibration removed at source. Its waste is the tablets
-rejected over it. The time series give no operator or press, so records name no agents or tools.
+rejected over it. The time series give no operator or press, so records name no agents or tools. The tablets pressed
+(2026-12-05), the good counted (in thousands) and the rejected, stand for the material the batch uses, its tablets to
+make the minimum derivable from its descriptors: the start-up's its rejects, the production's the rest.
 
 A batch missing from the time series, or with a laboratory value missing for a descriptor, is left out and counted:
 a missing value read as zero would distort the fit on it. Four of the files write times as "ddmmyyyy HH:MM", and
@@ -37,10 +39,11 @@ DATASET_ID = "pharma"
 RECORDS = records_as("start", "hours", 1)              # each step dated at the batch's start, in hours
 SOURCE = DATA / DATASET_ID / "source"
 SERIES = SOURCE / "process" / "Process"
-CACHE = SOURCE / "batches-v2.json"
+CACHE = SOURCE / "batches-v3.json"              # v3: the good tablets counted (2026-12-05)
 TICK = 10 / 3600                                 # hours a reading stands for
 
-METRICS = [{"name": "hours", "kind": "numerical"}, {"name": "waste", "kind": "numerical"}]
+METRICS = [{"name": "hours", "kind": "numerical"}, {"name": "waste", "kind": "numerical"},
+           {"name": "tablets pressed", "kind": "numerical"}]
 
 # Each lot's laboratory results kept as descriptors: (node, name, the lot's column, [(descriptor, column)])
 LOTS = [
@@ -86,19 +89,21 @@ def dated(text, start):
 
 
 def read_series():
-    """Each batch's readings summed: {batch: {campaign, code, first, start-up and production hours and waste}}."""
+    """Each batch's readings summed: {batch: {campaign, code, first, start-up and production hours and waste, the
+       good tablets made}}, the press's counters running totals (produced in thousands)."""
     batches = {}
     for path in sorted(SERIES.glob("*.csv"), key=lambda p: int(p.stem)):
         with open(path, encoding="utf-8") as f:
             for r in csv.DictReader(f, delimiter=";"):
                 b = batches.setdefault(r["batch"], {"campaign": f"{r['code']}-{r['campaign']}", "code": r["code"],
                                                     "first": None, "started": False, "start-up": 0, "production": 0,
-                                                    "start-up waste": 0.0, "waste": 0.0})
+                                                    "start-up waste": 0.0, "waste": 0.0, "made": 0.0})
                 b["first"] = b["first"] or r["timestamp"]              # in the file's order, as written
                 if not b["started"] and (number(r["produced"]) or 0) > 0:
                     b["started"], b["start-up waste"] = True, number(r["waste"]) or 0.0
                 b["production" if b["started"] else "start-up"] += 1
                 b["waste"] = max(b["waste"], number(r["waste"]) or 0.0)
+                b["made"] = max(b["made"], (number(r["produced"]) or 0.0) * 1000)
     return batches
 
 
@@ -165,7 +170,11 @@ def derive():
                   record(i, "start-up", b["first"], "waste", b["start-up waste"], tools=press, materials=used),
                   record(i, "production", b["first"], "hours", prod, tools=press, materials=used),
                   record(i, "production", b["first"], "waste", b["waste"] - b["start-up waste"], tools=press,
-                         materials=used)]
+                         materials=used),
+                  record(i, "start-up", b["first"], "tablets pressed", b["start-up waste"], tools=press,
+                         materials=used),
+                  record(i, "production", b["first"], "tablets pressed",
+                         b["made"] + b["waste"] - b["start-up waste"], tools=press, materials=used)]
     build(DATASET_ID, process, spec, selections, trace, lambda a: a, tools=[PRESS],
           materials=[] if LOT_NODES else sorted(materials.values(), key=lambda m: m["id"]), records=RECORDS)
 

@@ -107,6 +107,31 @@ thinner.
 The spread around the forecast (simulation/modality.py, modality.txt; days, log errors leave-one-out on 400
 outbreaks): resolution, the one step with 150 or more records above zero, unimodal in every setting.
 
+### Criteria on performance, newcomers set aside and placebos
+
+Floors set at the cut, everything read through the model (floors.txt, 2026-12-07; days, 1 step, 4,000 second-half
+reports against the model's forecast, which already reads the kind of outbreak, so floors-like.txt is the same): the
+r 0.8 floor admits 1.03 times the forecast and 0.36 over its r 0.8, against 1.85 and 0.47, within chance (18 placebo
+draws of 50 as high, -0.33 to +0.40 resampling 14 and 13 reporters); too few reporters for the level floor. The
+experience floor admits the slower (1.28 and 0.42 against 0.60 and 0.11), within chance too (47 draws).
+
+### Deviations, the certain overruns set aside
+
+Half an outbreak's steps done (claims.txt; 224, 45% overrunning): a flag raised on 6%, every one already past the
+whole's r 0.8; the rest raise none.
+
+### Allocation, contracts and attribution
+
+The top pick by the model's forecast in each eligible reporter's context did none of the 879 jobs scored
+(allocation.txt, 2026-12-07). Contracts identical either way (contracts-eligible.txt,
+-floor5). Within the week and like outbreaks no cell has two agents (within-week.txt).
+
+### Checks on chance (2026-12-05)
+
+Criteria (floors.txt, 2026-12-07): the r 0.8 floor +0.10 in overruns, 18 placebo draws of 50 as high, -0.33 to +0.40
+resampling 14 and 13 reporters, not shown; the experience floor -0.30 (47 draws), none. Against the model's forecast,
+which reads the kind of outbreak, the gap before (+0.20 and +0.18) is gone: the floor picked the kind of outbreak.
+
 ## Reading
 
 - Forward in time the model beats the baseline (56% against 81%); both run under long outbreaks (0.41 and 0.56 over

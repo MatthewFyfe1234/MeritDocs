@@ -6,19 +6,8 @@ r 0.8 (nominal 0.20).
 
    py -m simulation.responses <test> [cases]    writes data/<dataset>/prospectingclaude/responses-<test>.txt
 
-Tests:
-   tools          MIMIC-IV: haemodialysis and CRRT, the change in creatinine, urea, potassium and phosphate over a
-                  run, depending on its hours and the level before
-   propofol       MIMIC-IV: the fall in MAP after propofol starts, depending on the dose and the MAP before
-   heparin        MIMIC-IV: the next PTT after a heparin rate is set, depending on the rate, the PTT before and the
-                  previous rate; inverse, the rate whose forecast lands nearest the range's middle, against the rate
-                  set, and the share reaching the range
-   heparin-rate   MIMIC-IV: the rate set at an adjustment, depending on the PTT before and the previous rate, against
-                  keeping the rate and the weight-based nomogram on the same cases, paired
-   norepinephrine MIMIC-IV: the change in MAP within the hour after norepinephrine starts, depending on the rate, the
-                  MAP before and its trend over the hour before that
-   doses          MIMIC-IV: the state of the product setting the material, each material's first dose in a stay
-                  (as responses_model) depending on the level before it
+Tests (the first MIMIC-IV's, on its stays, removed with it 2026-12-05; mimic-iv-hospital's responses are its
+importer's, scored by the evaluation):
    moodle-queue   Moodle: the turnaround at peer review, integration and testing, depending on how many issues are
                   already waiting at the step when the issue joins it
    pharma        tablet batches: each step's waste, depending on the hours the step took
@@ -28,8 +17,6 @@ import math
 import statistics as st
 import sys
 from datetime import datetime, timedelta
-
-import polars as pl
 
 import business
 from business.analysis.forecasting import DEPENDS, distribution, percentile
@@ -125,220 +112,7 @@ def forward(M, cases, metric, base, sets, limit, say, inverse=None, test=None, k
             f"{losses}, tied {len(got) - wins - losses}; sign test p {sign_test(wins, losses):.3g}")
 
 
-# --- MIMIC-IV --------------------------------------------------------------------------------------------------------
-
-def mimic():
-    M = business.load_model("mimic-iv")
-    with_icu = {r.project for r in M["trace"] if r.step == "icu"}
-    return M, {int(p.rsplit("-", 1)[1]): p for p in with_icu}, {("patient", "age"), ("patient", "weight")}
-
-
-def maps():
-    from simulation.mimic_iv.source import vitals
-    return (vitals().filter(pl.col("name").is_in(["MAP (arterial)", "MAP (cuff)"]))
-            .select("hadm_id", pl.col("time").str.to_datetime().cast(pl.Datetime("us")), "value").sort("time"))
-
-
-def tools(limit, say):
-    from simulation.mimic_iv.source import episodes, more_labs, timed_labs
-    M, stays, base = mimic()
-    labs = pl.concat([timed_labs().select("hadm_id", pl.col("lab").alias("name"),
-                                          pl.col("time").cast(pl.Datetime("us")), "value"),
-                      more_labs().select("hadm_id", "name", pl.col("time").str.to_datetime().cast(pl.Datetime("us")),
-                                         "value")])
-    for tool in ("Hemodialysis", "Dialysis - CRRT"):
-        ep = (episodes(tool).filter(pl.col("hadm_id").is_in(list(stays)))
-              .with_columns(pl.col("start").cast(pl.Datetime("us")), pl.col("end").cast(pl.Datetime("us"))))
-        ep = ep.sort("start").group_by("hadm_id").agg(pl.all().first())          # the stay's first run
-        for lab in ("creatinine", "urea", "potassium", "phosphate"):
-            v = labs.filter(pl.col("name") == lab).select("hadm_id", pl.col("time").alias("t"), "value").sort("t")
-            o = (ep.sort("start").join_asof(v.rename({"t": "bt", "value": "before"}), left_on="start", right_on="bt",
-                                            by="hadm_id", strategy="backward", tolerance=timedelta(hours=24))
-                 .sort("end").join_asof(v.rename({"t": "at", "value": "after"}), left_on="end", right_on="at",
-                                        by="hadm_id", strategy="forward", tolerance=timedelta(hours=24))
-                 .drop_nulls(["before", "after"]))
-            cases = [(stays[r["hadm_id"]], "icu", str(r["start"]), {"hours": r["hours"], "before": r["before"]},
-                      r["after"] - r["before"]) for r in o.iter_rows(named=True)]
-            say(f"== {tool}, the change in {lab} over the stay's first run (median {o['hours'].median():.1f} hours)")
-            forward(M, cases, f"{lab} change", base, [(), ("hours",), ("before",), ("hours", "before")], limit, say)
-    return "mimic-iv"
-
-
-def propofol(limit, say):
-    M, _, base = mimic()
-    m = maps()
-    rec = {}
-    for r in M["trace"]:
-        if r.metric in ("MAP fall", "propofol dose"):
-            rec.setdefault((r.project, r.step), {})[r.metric] = r
-    rows = [(p, s, d["MAP fall"].time, d["propofol dose"].value, d["MAP fall"].value)
-            for (p, s), d in rec.items() if len(d) == 2]
-    df = (pl.DataFrame(rows, schema=["project", "step", "time", "dose", "fall"], orient="row")
-          .with_columns(pl.col("project").str.split("-").list.last().cast(pl.Int64).alias("hadm_id"),
-                        pl.col("time").str.to_datetime().cast(pl.Datetime("us")).alias("t")).sort("t")
-          .join_asof(m.rename({"time": "mt", "value": "before"}), left_on="t", right_on="mt", by="hadm_id",
-                     strategy="backward", tolerance=timedelta(hours=1)).drop_nulls("before"))
-    cases = [(r["project"], r["step"], r["time"], {"dose": r["dose"], "MAP before": r["before"]}, r["fall"])
-             for r in df.iter_rows(named=True)]
-    say("== propofol, the fall in MAP within the hour after it starts")
-    forward(M, cases, "MAP fall", base, [(), ("dose",), ("MAP before",), ("dose", "MAP before")], limit, say)
-    return "mimic-iv"
-
-
-def ventilation(limit, say):
-    """Telemetry within a step: the ventilation after bypass, from arriving from theatre to extubation. At each
-       checkpoint hours in, the stays still ventilated: the hours left forecast from the other stays at the same
-       checkpoint, knowing only the time elapsed (the base descriptors), then also the ventilator's settings and the
-       sedation charted in the two hours before (the latest FiO2, PEEP, RASS and breathing rate)."""
-    from simulation.mimic_iv.source import vitals
-    M, _, base = mimic()
-    vent = {r.project: (r.time, r.value) for r in M["trace"]
-            if r.step == "ventilate" and r.metric == "duration" and r.time and r.value}
-    names = {"FiO2": "FiO2", "PEEP": "PEEP", "sedation (RASS)": "RASS", "respiratory rate": "breathing rate"}
-    hadm = {int(p.split("-")[1]): p for p in vent}
-    v = (vitals().filter(pl.col("hadm_id").is_in(list(hadm)) & pl.col("name").is_in(list(names)))
-         .with_columns(pl.col("time").str.to_datetime().cast(pl.Datetime("us"))))
-    readings = {}
-    for h, n, t, x in v.select("hadm_id", "name", "time", "value").iter_rows():
-        readings.setdefault(hadm[h], []).append((t, names[n], x))
-    for p in readings:
-        readings[p].sort()
-    say(f"== ventilation after bypass, the hours left at each checkpoint ({len(vent)} stays ventilated)")
-    for c in (2, 4, 6, 8):
-        cases = []
-        for p, (t0, hours) in vent.items():
-            if hours <= c:
-                continue
-            start = datetime.fromisoformat(t0)
-            at, since = start + timedelta(hours=c), start + timedelta(hours=c - 2)
-            last = {}
-            for t, n, x in readings.get(p, []):
-                if since < t <= at:
-                    last[n] = x
-            if len(last) == len(names):
-                cases.append((p, "ventilate", t0, last, hours - c))
-        say(f"-- {c} hours in: {len(cases)} stays still ventilated with every reading")
-        if len(cases) >= 30:
-            forward(M, cases, "hours left", base, [(), ("FiO2", "PEEP"), ("RASS", "breathing rate"),
-                                                   ("FiO2", "PEEP", "RASS", "breathing rate")], limit, say)
-    return "mimic-iv"
-
-
-def heparin(limit, say):
-    from simulation.mimic_iv.decisions import icu_decisions, state
-    from simulation.mimic_iv.source import patients, timed_labs
-    M, stays, base = mimic()
-    labs = timed_labs()
-    d = (state(icu_decisions().filter(pl.col("decision") == "heparin infusion start"), labs, patients())
-         .filter(pl.col("previous").is_not_null() & pl.col("value").is_not_null()
-                 & pl.col("hadm_id").is_in(list(stays))))
-    nxt = (labs.filter(pl.col("lab") == "ptt").select("hadm_id", pl.col("time").alias("nt"), pl.col("value").alias("next"))
-           .sort("nt"))
-    d = (d.sort("time").join_asof(nxt, left_on="time", right_on="nt", by="hadm_id", strategy="forward",
-                                  tolerance=timedelta(hours=12)).drop_nulls("next")
-         .sort("time").group_by("hadm_id").agg(pl.all().first()))                 # the stay's first adjustment
-    cases = [(stays[r["hadm_id"]], "icu", str(r["time"]),
-              {"rate": r["dose"], "PTT before": r["value"], "previous rate": r["previous"]}, r["next"])
-             for r in d.iter_rows(named=True)]
-    out = []
-
-    def inverse(case, read):
-        _, _, _, deps, y = case
-        grid = [deps["previous rate"] * (0.5 + 0.1 * k) for k in range(11)]
-        meds = [(abs(m - 80), g) for g in grid for m in [read(rate=g)] if m is not None]
-        if meds:
-            best = min(meds)[1]
-            given = deps["rate"]
-            kind = "as forecast" if abs(given / best - 1) <= 0.1 else "above" if given > best else "below"
-            out.append((kind, 60 <= y <= 100))
-
-    say("== heparin, the next PTT within 12 hours of a rate set, the stay's first adjustment")
-    forward(M, cases, "PTT next", base, [(), ("PTT before",), ("rate", "PTT before"),
-                                         ("rate", "PTT before", "previous rate")], limit, say, inverse)
-    if out:
-        say("  inverse, the rate whose forecast median lands nearest 80 (from half to one and a half the previous): "
-            + ", ".join(f"{k} {sum(1 for x, _ in out if x == k) / len(out):.0%} (in range "
-                        f"{sum(ok for x, ok in out if x == k) / max(1, sum(1 for x, _ in out if x == k)):.0%})"
-                        for k in ("as forecast", "above", "below")))
-    return "mimic-iv"
-
-
-def heparin_rate(limit, say):
-    """The product's state setting a material, through the model: the heparin rate set at each adjustment, forecast
-       when it is decided from the patient's state then (the PTT before, the rate before), against the rate the
-       prescriber set. The stay's other adjustments are left out of its forecast, as the stay is the project."""
-    from simulation.mimic_iv.decisions import icu_decisions, state
-    from simulation.mimic_iv.source import patients, timed_labs
-    M, stays, base = mimic()
-    d = (state(icu_decisions().filter(pl.col("decision") == "heparin infusion start"), timed_labs(), patients())
-         .filter(pl.col("previous").is_not_null() & pl.col("value").is_not_null() & pl.col("dose").is_not_null()
-                 & pl.col("hadm_id").is_in(list(stays))))
-    cases = [(stays[r["hadm_id"]], "icu", str(r["time"]),
-              {"PTT before": r["value"], "previous rate": r["previous"], "weight": r["weight"]}, r["dose"])
-             for r in d.iter_rows(named=True)]
-    say("== heparin, the rate set at an adjustment, forecast when it is decided")
-    forward(M, cases, "heparin rate", base, [(), ("previous rate",), ("PTT before",), ("PTT before", "previous rate")],
-            limit, say, kept="previous rate", rules={"the weight-based nomogram": nomogram})
-    return "mimic-iv"
-
-
-# The weight-based heparin nomogram (Raschke et al., Annals of Internal Medicine 1993): the rate changed by the PTT
-# before, in units per kilogram an hour, by band of the PTT in seconds; above 90, held an hour and lowered. The rule
-# the bedside follows where no other is set, the published one, its bands in seconds as published (2026-11-30). A
-# stay whose weight is not recorded has no nomogram rate.
-NOMOGRAM = [(35, +4), (46, +2), (71, 0), (91, -2), (float("inf"), -3)]   # (PTT below, change per kg an hour)
-
-
-def nomogram(case):
-    """The rate the nomogram sets from the case's PTT before, previous rate and weight; None without a weight."""
-    deps = case[3]
-    if not deps.get("weight") or deps.get("previous rate") is None or deps.get("PTT before") is None:
-        return None
-    change = next(c for below, c in NOMOGRAM if deps["PTT before"] < below)
-    return max(0.0, deps["previous rate"] + change * deps["weight"])
-
-
-def norepinephrine(limit, say):
-    from simulation.mimic_iv.decisions import icu_decisions
-    M, stays, base = mimic()
-    m = maps()
-    d = (icu_decisions().filter(pl.col("decision") == "norepinephrine start")
-         .with_columns(pl.col("hadm_id").cast(pl.Int64), pl.col("time").cast(pl.Datetime("us")))
-         .filter(pl.col("hadm_id").is_in(list(stays))).sort("time").group_by("hadm_id").agg(pl.all().first())
-         .sort("time"))
-    d = d.join_asof(m.rename({"time": "bt", "value": "before"}), left_on="time", right_on="bt", by="hadm_id",
-                    strategy="backward", tolerance=timedelta(minutes=60))
-    d = (d.with_columns((pl.col("bt") - timedelta(minutes=60)).alias("back")).sort("back")
-         .join_asof(m.rename({"time": "et", "value": "earlier"}), left_on="back", right_on="et", by="hadm_id",
-                    strategy="backward", tolerance=timedelta(minutes=60)))
-    after = (d.select("hadm_id", "time").join(m, on="hadm_id", suffix="_m")
-             .filter((pl.col("time_m") > pl.col("time") + timedelta(minutes=15))
-                     & (pl.col("time_m") <= pl.col("time") + timedelta(minutes=60)))
-             .group_by("hadm_id").agg(pl.col("value").median().alias("after")))
-    d = d.join(after, on="hadm_id").drop_nulls(["before", "earlier", "after"])
-    cases = [(stays[r["hadm_id"]], "icu", str(r["time"]),
-              {"rate": r["dose"], "MAP before": r["before"], "trend": r["before"] - r["earlier"]},
-              r["after"] - r["before"]) for r in d.iter_rows(named=True)]
-    say("== norepinephrine, the change in MAP (median 15-60 minutes after the start, against the last before)")
-    forward(M, cases, "MAP change", base, [(), ("rate",), ("MAP before", "trend"), ("rate", "MAP before", "trend")],
-            limit, say)
-    return "mimic-iv"
-
-
-def doses(limit, say):
-    from simulation.mimic_iv.responses_model import MATERIALS, cases as orders_with, levels
-    M, stays, base = mimic()
-    all_levels = levels()
-    for name, label, unit, per, level, kind, *_ in MATERIALS:
-        o = orders_with(label, unit, per, level, kind, all_levels, stays)
-        cases = [(stays[r["hadm_id"]], "icu", str(r["time"]), {f"{level} before": r["before"]}, r["units"])
-                 for r in o.iter_rows(named=True)]
-        say(f"== {name}: the dose given (units of {per:g} {unit}), depending on the {level} before")
-        forward(M, cases, "dose", base, [(), (f"{level} before",)], limit, say)
-    return "mimic-iv"
-
-
-# --- Other datasets --------------------------------------------------------------------------------------------------
+# --- The datasets --------------------------------------------------------------------------------------------------
 
 def within_step(dataset, metric, by, base, limit, say):
     M = business.load_model(dataset)
@@ -400,9 +174,7 @@ def moodle_queue(limit, say):
     return "moodle"
 
 
-TESTS = {"tools": tools, "propofol": propofol, "heparin": heparin, "norepinephrine": norepinephrine,
-         "doses": doses, "pharma": pharma, "levy": levy, "ventilation": ventilation, "heparin-rate": heparin_rate,
-         "moodle-queue": moodle_queue}
+TESTS = {"pharma": pharma, "levy": levy, "moodle-queue": moodle_queue}
 
 
 def main(test, limit=1000):

@@ -40,7 +40,8 @@ inspection, and still nothing gained: the count of violations already carries wh
 ## Context
 
 Load (how many other inspections were open at the step then) and the last 90 days only, with the fallback, on the
-same inspections (msha-contexts.txt, rerun): load 17%, the last 90 days 19% (over at r 0.8 0.21-0.22), against 16%.
+same inspections (msha-contexts.txt, rerun 2026-12-07): load 15%, the last 90 days 17% (over at r 0.8 0.26 and
+0.23), against 16% (0.21): load a point sharper, at a cost in calibration.
 
 The abatement deadline the inspector set, as a descriptor (msha-deadline.txt, rerun): most fall on the inspection day
 itself (median 0 days). Abatement, 366 inspections: 1.5 days typical error with it and without, both calibrated
@@ -55,9 +56,9 @@ and size. Days 0.21-0.24 over at r 0.8, hours 0.05-0.08.
 The month within each office's own inspections (within-agent.txt, days): 1.0% of the log days at inspection (0.0%
 for shuffles within the office), against 4.3% across everyone and 52% for the office itself; abatement within chance.
 
-The ladder of gains, leave-one-out (ladder.txt, 500 inspections, days): the whole inspection 21%, its steps 17%, with
-the descriptors 17%, the month 17%, the office mixed in 18%, and only where it has five or more records 17%; the whole
-inspection with the descriptors 15%.
+The ladder of gains, leave-one-out (ladder.txt, 500 inspections, days, 2026-12-07): the whole inspection 21%, its
+steps 17%, with the descriptors 14%, the month 17%, the office mixed in 16%, and only where it has five or more
+executions 16%; the whole inspection with the descriptors 15%; 0.14-0.22 over at r 0.8.
 
 ## Executors
 
@@ -71,8 +72,9 @@ share h / (h + k), best k shown; each arm on the same inspections.
 | 20-100 | 35% | 33% | 31% (k 5) | 363 |
 | 100+ | 36% | 32% | 31% (k 50) | 539 |
 
-Development and stability (executor-trends.txt, each month adjusted): 89 offices; per doubling of their own experience
-+0.0% (95% interval -0.8% to +1.0%), 53% getting quicker; rank correlation between halves 0.87.
+Development and stability (executor-trends.txt, each month adjusted; against the model's forecast, 2026-12-07): 89
+offices; per doubling of their own experience +0.2% (95% interval -0.5% to +1.0%), 43% getting quicker; rank
+correlation between halves 0.83.
 
 ## Transfer
 
@@ -118,8 +120,8 @@ under 2 employees), from the forecast's additive spread, not the violations.
 
 ### A job's steps added up
 
-A job's steps added up as unrelated (jobs-days.txt, 500 inspections): 351 assessment jobs, typical error 14%; over
-its r 0.8 too often (0.30), adding them as if they ran long together a little better (0.27). The jobs run long more
+A job's steps added up as unrelated (jobs-days.txt, 1,000 inspections, 2026-12-07): 708 assessment jobs, typical
+error 14%; over its r 0.8 too often (0.29), adding them as if they ran long together a little better (0.27). The jobs run long more
 than either way of combining their steps allows, as the assessment and final order do alone (0.24, 0.27).
 
 ### What the upstream agent adds downstream
@@ -131,16 +133,68 @@ about 5 days more downstream.
 
 ### Forecasting during progress, leave-one-out
 
-Leave-one-out (unfolding-days-paired-others.txt, the same inspections): after one step the whole inspection is
-closer (195 against 130, p < 0.001; 15% against 17%), level after two, the steps well ahead after three (19% against
-27%, closer in 213 of 325, p < 0.001), the model better calibrated throughout (0.13-0.18 against 0.16-0.19).
+Leave-one-out (unfolding-days-paired-others.txt, rerun 2026-12-07, the same inspections): after one step the whole
+inspection is closer (194 against 131, p < 0.001; 15% against 17%), level after two, the steps well ahead after three
+(19% against 27%, closer in 214 of 325, p < 0.001), the model better calibrated after one step (0.14 against 0.19),
+level after.
 
 ### Forecasting during progress, forward in time
 
 Forecasting during progress forward in time (unfolding-days-paired.txt, inspections whose steps did not overlap): the days still to
-come after k steps done, model against the whole inspection given the days spent. After one step 13% against 15%
-(0.23 against 0.36 over at r 0.8; closer in 173 against 151, p 0.2); after two 14% against 17% (0.27, 0.36; 200
-against 124, p < 0.001); after three 18% against 28% (0.29, 0.35; 227 against 96, p < 0.001).
+come after k steps done, model against the whole inspection given the days spent (rerun 2026-12-07). After one step
+13% against 15% (0.23 against 0.36 over at r 0.8; closer in 171 against 153, p 0.3); after two 14% against 17% (0.27,
+0.36; 200 against 124, p < 0.001); after three 18% against 28% (0.29, 0.35; 226 against 97, p < 0.001).
+
+### Criteria on performance, newcomers set aside and placebos
+
+Floors set at the cut, everything read through the model (floors.txt, 2026-12-07; hours, 4,000 second-half
+inspections against the model's forecast, which already reads the kind of inspection, so floors-like.txt is the
+same): the level floor admits offices 0.86 times the forecast and 0.13 over its r 0.8, against 1.13 and 0.27; the r
+0.8 floor the same (0.85 and 0.13 against 1.12 and 0.27). The experience floor gains nothing (0.99 and 0.21 against
+1.02 and 0.21): its large gap before was the kind of inspection, which the forecast now reads.
+
+### Deviations, the certain overruns set aside
+
+With half an inspection's steps done (claims.txt, 2026-12-07; 366 inspections, 26% overrunning): the summed flag
+followed by an overrun 56% of the time, a single step's 38%; leaving out the 7 already past the whole's r 0.8, 52% and
+35% (25% overrunning). The warning holds. Earlier, at a third of the steps (366 inspections, 26% overrunning): a flag
+followed by an overrun 35% of the time, little above the base.
+
+### Allocation from the trace, read back
+
+The top pick by the model's forecast in each eligible office's context did 22 of 1,500 inspections scored
+(allocation.txt, 2026-12-07): 0.77 times the forecast and 0.05 over its r 0.8, against the others' 1.00 and 0.20, in
+the one like-case group; 6 of 50 placebo picks as quick, the interval resampling 86 offices 0.69 to 0.99. Suggestive,
+on 22 inspections.
+
+### Contracts over the eligible agents
+
+Rerun 2026-12-07, 527 jobs in 300 inspections (73 before): identical either way, 100%, the
+inspecting office 43%, the operator 250% (contracts-eligible.txt); with a floor of five, 100% either way (0.25 and
+0.27 over at r 0.8), the office 43% against 45%, the operator 250% against 261%, closer on 188, further on 186
+(contracts-eligible-floor5.txt).
+
+### Attribution within the week and like inspections
+
+Each inspection's hours against the model's forecast, then against its cell's median, the same ISO week and kind of
+inspection (within-week.txt, rerun 2026-12-07; 36,402 inspections, 103 offices): 12.3% of the variation between
+offices, beyond every shuffle, their order holding across the halves (+0.82, shuffled +0.02); their medians 0.89-1.10
+times their cells'. Assessment and the operator's steps have no usable cells.
+
+### Contracts re-issued after extension
+
+Of 1,240 jobs begun in 500 inspections (reissue.txt, rerun 2026-12-07 with the model's own test of extension, through
+a job's steps, their instances, inputs or outputs), the grown selection touched 298 (24%), every one the inspecting
+office's (none changed a job's steps in the run before): the original contract 86% off, over at r 0.8 0.53; re-issued
+29%, 0.28; closer in 237 of 298.
+
+### Checks on chance (2026-12-05)
+
+- Deviations, clean (claims.txt): with the outcome the steps still to come over their own r 0.8, the flag follows the
+  base (half done: 27% against 25%; a third: 25% against 26%): no warning ahead of time shown.
+- Criteria (floors.txt, 2026-12-07): the level and r 0.8 floors +0.14 in overruns, no placebo draw of 50 as high,
+  +0.09 to +0.18 resampling offices (42 and 41 each side); the experience floor +0.00 (26 draws), none.
+- Persistence within the week (within-week.txt, 2026-12-07): offices +0.82 on 80, none of 200 shuffles as high.
 
 ## Reading
 

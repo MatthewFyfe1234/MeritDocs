@@ -30,6 +30,39 @@ def machines():
         executors.report("levy", "hours", executors.executors("levy", "hours", STEPS, 150))
 
 
+def machines_4_5():
+    """The same part on machine 4 and machine 5 (both turning and milling, at machining), within like orders: the
+       part's type and the order's quantity within a doubling (2026-12-05). Each record naming one of the two
+       against its cell's median, log; per cell with both machines, the difference of their medians; pooled as the
+       median over cells (machine 5 against 4, as a ratio), the cells where 5 is quicker, and the sign test."""
+    import math
+    import business
+    M = business.load_model("levy")
+    S = M["selections"]
+    kind = lambda i: (next(x.values["type"] for x in S[i].instances.values() if x.node == "part"),
+                      int(math.log2(max(1, next(x.values["quantity"] for x in S[i].instances.values()
+                                                if x.node == "order")))))
+    four, five = "machine-4-turning-milling", "machine-5-turning-milling"
+    cells = {}
+    for r in M["trace"]:
+        if r.step == "machining" and r.metric == "hours" and r.value and r.value > 0 and r.tools \
+                and len(r.tools) == 1 and set(r.tools) & {four, five} and r.project in S:
+            cells.setdefault(kind(r.project), {four: [], five: []})[next(iter(r.tools))].append(math.log(r.value))
+    both = {k: v for k, v in cells.items() if v[four] and v[five]}
+    print(f"Machining hours, machine 5 against machine 4 within like orders (part type, quantity within a doubling): "
+          f"{sum(len(v[four]) for v in cells.values())} records on 4, {sum(len(v[five]) for v in cells.values())} on 5, "
+          f"{len(cells)} cells, {len(both)} with both")
+    if not both:
+        return
+    diffs = {k: st.median(v[five]) - st.median(v[four]) for k, v in both.items()}
+    quicker = sum(d < 0 for d in diffs.values())
+    slower = sum(d > 0 for d in diffs.values())
+    print(f"  machine 5 / machine 4, median over cells: {math.exp(st.median(diffs.values())):.2f} times; 5 quicker in "
+          f"{quicker} cells, slower in {slower} (sign test p {sign_test(quicker, slower):.3f})")
+    for k, d in sorted(diffs.items(), key=lambda kv: -len(both[kv[0]][four]) - len(both[kv[0]][five]))[:10]:
+        print(f"    {k[0]}, quantity 2^{k[1]}: {math.exp(d):.2f} (n {len(both[k][four])} on 4, {len(both[k][five])} on 5)")
+
+
 def setup():
     """Per order and step, the setup (S) and production (D) reports' hours, each fitted on the order's quantity:
        a setup that does not grow with quantity is a fixed cost the model's intercept takes."""
@@ -161,6 +194,107 @@ def context_labels(M):
     return {"worker": labels(M, "hours", "agent"), "machine": labels(M, "hours", "tool"),
             "shift": {k: shift_of(r.time) for k, r in first_records(M, "hours").items()},
             "weekday": labels(M, "hours", "weekday")}
+
+
+def shift_check():
+    """The one context hit in forty (2026-12-05): the shift at the machining check, 55% against 63% with no context
+       (contexts_steps), one placebo draw. Checked again on each half of the orders by date apart, with 20 placebo
+       draws: each order's machining-check hours forecast leave-one-out (business.analysis.forecasting.distribution,
+       the dataset's uses) from the orders sharing its shift (the step's first record's), the step's records alone
+       where fewer than 20 share it, against no context and against the shifts shuffled among the step's orders.
+       Typical error at r 0.5 and over at r 0.8, and how many placebo draws do as well as the shift."""
+    import random
+    import business
+    from business.analysis.forecasting import distribution, percentile, recorded_value
+    from simulation.progress import Progress, records_by_project
+    M = business.load_model("levy")
+    S, mu, T, uses = M["selections"], M["mu"], M["T"], M["uses"].get("hours")
+    step = "machining-qc"
+    shift = {k: shift_of(r.time) for k, r in context_labels_first(M).items() if k[1] == step}
+    own = records_by_project(M["trace"])
+    orders = sorted((r.time, p) for (p, s), r in context_labels_first(M).items() if s == step)
+    rng = random.Random(0)
+    draws = []
+    for _ in range(20):
+        vals = list(shift.values())
+        rng.shuffle(vals)
+        draws.append(dict(zip(shift.keys(), vals)))
+
+    def forecast(i, labels):
+        value = labels.get((i, step))
+        sharing = sum(1 for (p, s), v in labels.items() if v == value and p != i)
+        ctx = (lambda r, value=value: labels.get((r.project, r.step)) == value) if sharing >= 20 else None
+        return distribution(step, "hours", i, M["trace"], S, mu, T, context=ctx, uses=uses)
+
+    half = len(orders) // 2
+    print(f"The shift at the machining check, each half of the orders apart ({len(orders)} orders; shifts "
+          f"{dict((v, list(shift.values()).count(v)) for v in set(shift.values()))}): typical error at r 0.5 (over at "
+          f"r 0.8); placebos as good as the shift")
+    for name, part in (("first half", orders[:half]), ("second half", orders[half:])):
+        rows = {"none": [], "shift": [], **{d: [] for d in range(len(draws))}}
+        bar = Progress(name, len(part))
+        for _, i in part:
+            bar.step()
+            a = recorded_value(own.get(i, []), step, i, "hours")
+            if not a:
+                continue
+            fs = {"none": distribution(step, "hours", i, M["trace"], S, mu, T, uses=uses), "shift": forecast(i, shift)}
+            fs.update({d: forecast(i, labels) for d, labels in enumerate(draws)})
+            if any(f is None for f in fs.values()):
+                continue
+            for k, f in fs.items():
+                rows[k].append((a, percentile(f, 0.5), percentile(f, 0.8)))
+        score = lambda rs: (st.median(error(a, m) for a, m, _ in rs), st.mean(beyond(a, h) for a, _, h in rs))
+        none, sh = score(rows["none"]), score(rows["shift"])
+        plac = [score(rows[d])[0] for d in range(len(draws))]
+        print(f"  {name} (n {len(rows['shift'])}): none {none[0]:.0%} ({none[1]:.2f}) | the shift {sh[0]:.0%} "
+              f"({sh[1]:.2f}) | placebos {min(plac):.0%}-{max(plac):.0%}, as good as the shift in "
+              f"{sum(p <= sh[0] for p in plac)} of {len(plac)}")
+
+
+def context_labels_first(M):
+    from simulation.contexting import first_records
+    return first_records(M, "hours")
+
+
+def contexts_steps():
+    """Each context scored at the step it applies to, forecast once the step is ready, as the other sources' contexts
+       are (2026-12-05): the worker, the machine, the shift, the weekday and the load, each with the fallback to
+       everyone's records below 20 past orders sharing the value (simulation.contexting.explore), and beside each a
+       placebo, its values shuffled among the step's orders. Per step, each one's typical error and share over at
+       r 0.8 against no context, on steps with 30 or more orders; a hit 2 points or more below no context."""
+    import json
+    import business
+    from simulation import results
+    from simulation.contexting import BUILDERS, explore
+    from simulation.material_context import shuffled
+    M = business.load_model("levy")
+    built = {**context_labels(M), "load": BUILDERS["load"](M, "hours", "hours")}
+    labels = {}
+    for name, values in built.items():
+        labels[f"step-{name}"] = values
+        labels[f"step-{name}-placebo"] = shuffled(values)
+    evaluate("levy", "evaluation-hours-step-none", "hours", None, contexts=False)
+    explore("levy", "hours", "hours", None, "evaluation-hours-step-none.json", [], labels=labels)
+    d = results("levy")
+    none = json.loads((d / "evaluation-hours-step-none.json").read_text(encoding="utf-8"))["steps"]
+    print("\nEach context at the step, forecast once ready: typical error (over at r 0.8) against no context; "
+          "steps with 30+ orders; a hit 2 points or more better")
+    for name in built:
+        cells, hits = [], {"": 0, "-placebo": 0}
+        for tag in ("", "-placebo"):
+            steps = json.loads((d / f"evaluation-hours-step-{name}{tag}.json").read_text(encoding="utf-8"))["steps"]
+            for s, v in sorted(steps.items()):
+                m, b = v["typical"].get("model"), none.get(s, {}).get("typical", {}).get("model")
+                if m is None or b is None or v["n"] < 30 or none[s]["n"] < 30:
+                    continue
+                hits[tag] += m <= b - 0.02
+                if not tag:
+                    p = json.loads((d / f"evaluation-hours-step-{name}-placebo.json").read_text(
+                        encoding="utf-8"))["steps"].get(s, {}).get("typical", {}).get("model")
+                    cells.append(f"{s} {m:.0%} ({v['summary']['0.8']['model']:.2f}) against {b:.0%}"
+                                 + (f", placebo {p:.0%}" if p is not None else ""))
+        print(f"  {name}: hits {hits['']}, placebo hits {hits['-placebo']}; " + " | ".join(cells))
 
 
 def contexts_whole():

@@ -36,15 +36,6 @@ TARGETS = {
     ("sf-buildings", "sf-coarse.txt"): {**SF, "season": "evaluation-days-season.json",
                                         "month, fallback": "evaluation-days-month-fallback.json",
                                         "season, fallback": "evaluation-days-season-fallback.json"},
-    ("mimic-iv", "mimic-discharge.txt"): {"ward whole": (MIMIC := "descriptors-on-duration.json"),
-                                          "split at the discharge order": "evaluation-duration-discharge.json"},
-    ("mimic-iv", "mimic-make.txt"): {"none": MIMIC, "make": "evaluation-duration-make.json"},
-    ("mimic-iv", "mimic-makeprop.txt"): {"none": MIMIC, "make-propofol": "evaluation-duration-make-propofol.json"},
-    ("mimic-iv", "mimic-hourband.txt"): {"none": MIMIC, "hour-band": "evaluation-duration-hour-band.json",
-                                         "hour-band-placebo": "evaluation-duration-hour-band-placebo.json"},
-    ("mimic-iv", "mimic-pooled.txt"): (POOLED := {"everyone's": MIMIC, "mixed": "evaluation-duration-pooled.json",
-                                                  "own only": "evaluation-duration-own.json"}),
-    ("mimic-iv", "mimic-own.txt"): POOLED,
     ("moodle", "moodle-month.txt"): {"none": "evaluation-turnaround-nocontext.json", **{
         k: f"evaluation-turnaround-{k}.json" for k in ("month", "month-placebo", "week", "week-placebo")}},
 }

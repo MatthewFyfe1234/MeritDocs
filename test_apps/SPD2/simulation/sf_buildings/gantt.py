@@ -18,17 +18,13 @@ import statistics as st
 
 import business
 from simulation import results
+from simulation.scoring import q
 
 STAGES = ["review", "frame", "close", "final"]
 NAMES = {"review": "Review", "frame": "Frame", "close": "Close in", "final": "Final inspection"}
 FEEDS = {"frame": ["review"], "close": ["frame"], "final": ["close"]}
 MIN, LIKE, RUNS = 15, 0.10, 20000
 COLOURS = {"steady": "#2a78d6", "erratic": "#eb6834", "pooled": "#8a8984"}
-
-
-def q(xs, p):
-    xs = sorted(xs)
-    return xs[min(len(xs) - 1, int(p * len(xs)))]
 
 
 def simulate(draw, rng):

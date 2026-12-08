@@ -114,39 +114,40 @@ end, it is forecast worse than the plain median (55%). It grows with the project
 
 ### The cold start, from the plan
 
-From each step's plan alone, before any project of its own (cold-start.txt): the plan given 26% (40% before; 0.38 over
-at r 0.8); the model from k other projects' records 77-94%; the two mixed, the plan's share falling as the past fills
-(M 5), 26% to three projects, 51% at five, 67% at ten. The plan alone is the better forecast of a step from few
+From each step's plan alone, before any project of its own (cold-start.txt, rerun 2026-12-07): the plan given 26%
+(0.38 over at r 0.8); the model from k other projects' records 74-93%; the two mixed, the plan's share falling as the
+past fills (M 5), 26% to three projects, 50% at five, 75% at ten. The plan alone is the better forecast of a step from few
 projects.
 
 ### The fit's trials combined
 
 Ten arms declared before any was run, all reported (combined.txt, simulation/dslib_it/combined.py), on the 15
 projects every arm forecast. Ratio scaling where too few past projects fix a step's fit, with each step's plan mixed in
-at h / (h + 2): 31% to 33% (29% to 20% before), ratio error 43% to 39%; closer than the model as it is on 7 of 15,
-further on 8. The log fit with ratio scaling and the plan 25% (ratio error 25%, 0.07 over at r 0.8, too wide; 41%
-calibrated). Calibrated on the other projects' errors, every arm 0.20 over at r 0.8, the best 28% (the planned cost
+at h / (h + 2): 31% to 34% (29% to 20% before), ratio error 43% to 39%; closer than the model as it is on 8 of 15,
+further on 7. The log fit with ratio scaling and the plan 25% (ratio error 25%, 0.07 over at r 0.8, too wide; 40%
+calibrated). Calibrated on the other projects' errors, every arm 0.20 over at r 0.8, the best 27% (the planned cost
 alone with ratio scaling and the plan). A second set (combined-graph.txt): ridge 30%, bagging 32%, ridge with the plan
 30% (closer on 10 of 15, p 0.30). A third, the steps drawn together (combined-corr.txt): a shared factor and one past
 project change nothing. The gains of the 14 projects (20%) do not hold on the 16: no arm is clearly ahead.
 
 ### Steps that wait on others
 
-When a step that waits on others is ready (converging-duration.txt): 73 such steps (50 before); the model, sampling
-each path, 44% typical error, level with the critical path of medians (44%), but calibrated better, later than its
-forecast at r 0.8 in 0.19 against the medians' 0.32.
+When a step that waits on others is ready (converging-duration.txt, 2026-12-07, through the model's accumulation): 73
+such steps (50 before); the model, sampling each path, 45% typical error, level with the critical path of medians
+(44%), but calibrated better, later than its forecast at r 0.8 in 0.21 against the medians' 0.34.
 
 ### A job's steps added up
 
 A job's steps added up as unrelated (jobs-duration.txt): 45 jobs of two or more steps (36 before); narrow (0.33 over at
-r 0.8, typical error 45%), adding them as if they ran long together a little better (0.31, 48%). Employees are lettered
+r 0.8, typical error 44%), adding them as if they ran long together a little better (0.31, 48%). Employees are lettered
 within each project, so who did the work is missing.
 
 ### Contracts re-issued after extension
 
-Contracts re-issued after extension (reissue.txt, cost): where the job changed once the selection grew, 34 forecast
-(27 before), the original contract 108% off (185%), over at r 0.8 0.65; re-issued 41%, 0.29; closer in 24 of 34 (14 of
-27); most for testing (over at r 0.8 0.78 to 0.22) and project management (0.57 to 0.14).
+Contracts re-issued after extension (reissue.txt, cost; rerun 2026-12-07 with the model's own test of extension,
+through a job's steps, their instances, inputs or outputs): 69 of 79 jobs touched (87%), 65 forecast, the original
+contract 89% off, over at r 0.8 0.51; re-issued 48%, 0.32; closer in 24 of 65; most for testing (over at r 0.8 0.80
+to 0.30) and project management (0.47 to 0.27).
 
 ### The project's own record
 
@@ -193,7 +194,7 @@ project, no two selecting the same nodes.
 
 Whether the work recurs in DSLIB's IT projects not used: each leaf activity of the baseline schedule mapped onto the
 master's steps, an existing step, a new step (real work the master has no step for) or not placed (the name does not
-say the work). Declared before mapping (simulation/dslib_left_out.py): DSLIB's 17 IT projects not used; C2015-26, the
+say the work). Declared before mapping (simulation/dslib_it/left_out.py): DSLIB's 17 IT projects not used; C2015-26, the
 SAP build, expected not to fit and reported apart; milestones (no duration, no cost) left out; the master unchanged.
 On its findings C2015-17 and C2015-26 moved into the dataset (the recut, REPORT.md); the 15 left are mapped here, the
 run on all 17 in before-recut/. Every judgement is in left-out-mapping.csv (a pattern row covering a project's coded
@@ -229,6 +230,44 @@ names, as C2012-09's TD, Code, UTP and UTE), expanded per activity in prospectin
 
 In one line: about two thirds of the left-out IT projects' work lands on an existing step (the median project 68% of
 activities and 64% of cost), the rest mostly installing and running systems.
+
+### Deviations read at the project
+
+With half a project's steps done, duration (claims.txt, rerun on the recut; 15 projects, 13% overrunning their r 0.8
+forecast): a flag where any step exceeds its r 0.8 value is raised on 80% and followed by an overrun 17% of the time,
+catching every overrun; a flag where the steps' sum exceeds its r 0.8 raised on 33%, followed by an overrun 20%,
+catching half. Too few overruns (2) to tell the two apart.
+
+### Continuity
+
+A step after the same employee's own step, against after another's (handover.txt; each step against the model's
+forecast of it, 2026-12-07): no employee with 3 or more of each, too few.
+
+### Contracts over the eligible agents
+
+Each job's contract forecast from the pooled records of the agents eligible for it, against everyone's
+(contracts-eligible.txt): every past record names an agent eligible for its job, the employees' qualifications
+covering every project, so the two are the same records and the same forecasts. Scored forward in time, no job is
+forecast either way: the first half's eight projects leave some step of every job unrecorded.
+
+### Against earned schedule, at the tracking periods
+
+The final duration in working days at each period (earned-schedule.txt, 2026-12-05; through the houses' test, the
+days elapsed and the root's actual duration bridging working hours to the EAC(t)'s finish): the model 50%, 39%, 21%,
+19% and 7% by period, over at r 0.8 0.73, 0.79, 0.56, 0.25, 0.50; earned schedule at PF = 1 16%, 10%, 7%, 9%, 8%
+(SPI(t) 328% and 27% at the first two, far off). Earned schedule at PF = 1 leads until the fifth period (2 projects);
+the project's own record changes little (51%, 39%, 21%, 13%, 4%). C2015-22 not scored: a step with no forecast.
+
+With the plan inside the model (earned-schedule.txt, rerun 2026-12-05; as for the houses, the dated plan's working
+days from the earned schedule to the planned finish times the remaining work's ratio of actual to planned, drawn step
+by step from the other projects): 8.7%, 4.7%, 3.5%, 3.7% and 4.5% by period against PF = 1's 15.5%, 10.1%, 7.1%, 8.8%
+and 8.0%; closer in 11 of 15, 11 of 14, 8 of 9, 3 of 4 and 2 of 2; over at r 0.8 0.13, 0.14, 0.11, 0.25, 0.00. Given
+the plan earned schedule reads, the model leads at every period, its forecasts a little wide.
+
+Step by step or one ratio (2026-12-05): one ratio drawn from every step's pooled gives earned schedule's own figures
+(15.5%, 10.1%, 6.9%, 5.9%, 6.2%; the pooled ratio's median about one), and the step-by-step forecast is closer in 10
+of 15, 11 of 14, 5 of 9, 3 of 4 and 2 of 2. Here the gain is the steps': which work remains, each scaled by its own
+record, not the plan scaled as a whole.
 
 ## Reading
 

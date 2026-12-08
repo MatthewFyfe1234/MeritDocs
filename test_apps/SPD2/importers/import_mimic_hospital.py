@@ -39,7 +39,7 @@ each record of duration, the agent who made the event that ends it
 fluids and blood, the drugs and fluids started in its span (icu/inputevents), as materials.
 
 Usage:
-    py -m importers.import_mimic_hospital        (re)import data/mimic-iv-hospital/ from data/mimic-iv/source/, the
+    py -m importers.import_mimic_hospital        (re)import data/mimic-iv-hospital/ from data/mimic-source/, the
                                                  tree built first into its source/tree/ where it is not there
 """
 
@@ -53,7 +53,7 @@ from importers.common import build, cached, instance, record, records_as, slug, 
 
 DATASET_ID = "mimic-iv-hospital"
 RECORDS = records_as("start", "duration", 1)           # dated at the step's start, in hours
-SOURCE = DATA / "mimic-iv" / "source"
+SOURCE = DATA / "mimic-source"                         # the full MIMIC-IV, as published (moved 2026-12-05)
 TREE = DATA / DATASET_ID / "source" / "tree"            # the hospital model's tree, built by its own builder
 CACHE = DATA / DATASET_ID / "source" / "events.json"    # names admissions: kept out of the repository
 MIN_CASES = 30
@@ -288,9 +288,14 @@ RELEASE = "Bed manager [Patient access & bed management] step 4"      # Release 
 PRINCIPAL = 1       # the principal diagnosis alone (2026-12-02; the first three brought a hypertension's or an
                     # anaemia's specialist into stays they never touched: Cardiology 0.21, Haematology 0.01 precision)
 STEP = lambda job, team, n: f"{job} [{team}] step {n}"
-PATIENT_STEPS = [STEP("Bed manager", "Patient access & bed management", n) for n in (1, 2, 3, 4)] \
+# (2026-12-05) the bed manager's step 1, Check availability, is optional in the source and needs an availability
+# request only the transfer coordinator makes, so it comes with the Transfer route (ROUTE_STEPS), not with every
+# patient; the bed is Allocate bed, step 3. The porter moves every patient to the bed allocated (its step 1 needs a
+# bed allocated, a theatre or a move), so its two steps come with every patient.
+PATIENT_STEPS = [STEP("Bed manager", "Patient access & bed management", n) for n in (2, 3, 4)] \
     + [STEP("Discharge coordinator", "Patient access & bed management", n) for n in (1, 2)] \
-    + [STEP("Clinical coder", "Health records & coding", n) for n in (1, 2, 3)]
+    + [STEP("Clinical coder", "Health records & coding", n) for n in (1, 2, 3)] \
+    + [STEP("Porter", "Patient transport", n) for n in (1, 2)]
 # How the patient arrived, the receptionist's first finding, beside the area at tier 1: each route its own door, as the
 # source's root jobs are (the emergency department's admissions officer and the emergency physician; the transfer
 # coordinator and the main admissions officer)
@@ -298,7 +303,8 @@ ROUTE_STEPS = {
     "Emergency": [STEP("Admissions officer", "Emergency medicine", n) for n in (1, 2)]
     + [STEP("Emergency physician", "Emergency medicine", n) for n in (1, 2, 3, 4, 5)],
     "Transfer": [STEP("Transfer coordinator", "Patient access & bed management", n) for n in (1, 2)]
-    + [STEP("Admissions officer", "Patient access & bed management", n) for n in (1, 2)],
+    + [STEP("Admissions officer", "Patient access & bed management", n) for n in (1, 2)]
+    + [STEP("Bed manager", "Patient access & bed management", 1)],
     "Planned": [STEP("Admissions officer", "Patient access & bed management", n) for n in (1, 2)]}
 # The generalist's tier: the investigations ordered to make the tier 2 call
 AREA_STEPS = [STEP("Biomedical scientist", "Laboratory medicine", n) for n in (1, 2)] \
@@ -757,6 +763,20 @@ def derive():
     old_events = json.load(open(TREE / "node_events.json", encoding="utf-8"))
     names, links, reached, comorbid = clinical_tree(of, links, steps, old_events, tree)
     kept_nodes = set(names)
+    # (2026-12-05) each job a node brings, whole, as the source defines it (authored/job_steps.json): its steps not
+    # optional, and its optional ordering and reviewing steps (named Order or Review), routine for the job wherever it
+    # acts; an optional procedure with no stated trigger (draining ascites, a kidney biopsy) left out, as nothing
+    # recorded says it ran. Before, the jobs came as the tiers listed them, 19 steps of kept jobs missing.
+    spec = json.load(open(HOSPITAL / "authored" / "job_steps.json", encoding="utf-8-sig"))
+
+    def step_def(job, team, n):
+        ss = spec.get("variants", {}).get(f"{job}@{team}", spec["jobs"].get(job, []))
+        return ss[n - 1] if 0 < n <= len(ss) else {}
+    routine = lambda d: not d.get("optional") or d.get("step", "").split(" ")[0] in ("Order", "Review")
+    for p in kept_nodes:
+        present = {(steps[k]["job"], steps[k]["team"]) for k in links.get(p, ()) if k in steps}
+        links[p] = set(links.get(p, ())) | {k for k, s in steps.items() if (s["job"], s["team"]) in present
+                                            and routine(step_def(s["job"], s["team"], s["step"]))}
 
     # every step the kept nodes bring; recorded where the data times both ends
     brings = defaultdict(set)                              # admission: steps
@@ -883,14 +903,14 @@ def derive():
         if nxt in steps:
             out_edges[k].append((nxt, handed(k)))
     sid = {k: slug(f"{steps[k]['job']} {steps[k]['team']} {steps[k]['step']}") for k in kept}
-    # the hospital model's own order: a product passes within a team, or between teams its network contracts
-    # (network.json, either way), and never from a later generation (contract steps from arrival) to an earlier one
-    N = json.load(open(HOSPITAL / "out" / "network.json", encoding="utf-8"))
-    contracts = {(e["source"], e["target"]) for e in N["edges"] if e["type"] == 2}
-    gen = {f"{s['job']} [{s['team']}] step {s['step']}": s.get("generation", 0) for s in P["steps"]}
+    # every product edge the source draws between kept steps (2026-12-05). Before, a product passed only within a team
+    # or between teams its network contracts, and never from a later generation to an earlier: 133 of the source's own
+    # flows dropped. A specific flow (the emergency physician's assessment to the general physician) is better evidence
+    # than a network summary leaving it out; and a generation is the fewest product exchanges from arrival, a distance,
+    # not the order of work (anaesthetising, generation 2, hands the patient to the operation, generation 1). Only an
+    # arc closing a cycle is still dropped (below), as the process is acyclic.
     team = lambda k: steps[k]["team"]
-    allowed = lambda u, v: gen[u] <= gen[v] and (team(u) == team(v) or (team(u), team(v)) in contracts
-                                                  or (team(v), team(u)) in contracts)
+    allowed = lambda u, v: True
     arcs = {}
     for k in kept:
         seen, frontier = {k}, [(t, p, False) for t, p in out_edges[k]]
@@ -909,15 +929,53 @@ def derive():
             elif t in steps and same_job(t):
                 frontier += [(u, handed(k), True) for u, _ in out_edges[t]]   # across a step of its own job no
                                                                               # node brings, with its own product
+    # (2026-12-05) a step the source says takes any one of several inputs (its "requires", a list of alternatives:
+    # the cardiologist's first, a cardiology consult request, an assessment or the porter's move) fed by every kept
+    # step making one of them, where the source's flows give it fewer; an input "kind@Job@Team" made by that job (and
+    # team) alone, "consult_request:cardiology" by any consult request
+    def makes_it(token, k):
+        kind, *at = token.split("@")
+        s = steps[k]
+        if (at and s["job"] != at[0]) or (len(at) > 1 and s["team"] != at[1]):
+            return False
+        made_kinds = step_def(s["job"], s["team"], s["step"]).get("makes") or []
+        return any(m == kind or kind.startswith(m + ":") or (m == "order:*" and kind.startswith("order:"))
+                   for m in made_kinds)
+
+    added = 0
+    for v in kept:
+        for alt in step_def(steps[v]["job"], steps[v]["team"], steps[v]["step"]).get("requires") or []:
+            if not isinstance(alt, list) or len(alt) < 2:
+                continue                                   # one input: the source's own flows carry it
+            for token in alt:
+                for u in kept:
+                    if u != v and (u, v) not in arcs and makes_it(token, u):
+                        kind = token.split("@")[0]
+                        named = next((p for p, _ in made[u].most_common() if any(
+                            x == kind or kind.startswith(x + ":") for x in kinds_of[p])), kind.replace("_", " "))
+                        arcs[(u, v)] = (named, "data")
+                        added += 1
+    print(f"{added} arcs from the alternative inputs a step requires")
     order = {k: i for i, k in enumerate(kept)}
     # the process acyclic: an arc closing a cycle dropped (counted)
     graph = defaultdict(set)
     for u, v in arcs:
         graph[u].add(v)
 
-    def reaches(a, b, seen=None):
-        seen = seen or set()
-        return a == b or any(reaches(c, b, seen | {a}) for c in graph[a] if c not in seen)
+    def reaches(a, b):
+        """Whether b can be reached from a: a search marking each step once (2026-12-05; before, a recursion over
+           every path, whose cost grew with the paths, not the arcs, and never ended once the alternatives' arcs
+           were added)."""
+        seen, frontier = {a}, [a]
+        while frontier:
+            here = frontier.pop()
+            if here == b:
+                return True
+            for c in graph[here]:
+                if c not in seen:
+                    seen.add(c)
+                    frontier.append(c)
+        return False
     dropped = 0
     for (u, v) in sorted(arcs, key=lambda uv: (arcs[uv][1] != "data", order[uv[0]])):
         graph[u].discard(v)
@@ -928,10 +986,26 @@ def derive():
             graph[u].add(v)
     into = {v for _, v in arcs}
     outof = {u for u, _ in arcs}
+    # where a patient arrives (2026-12-05): the first step of each of the source's root jobs (job_steps.json), the
+    # patient coming from outside the hospital, whatever else feeds it (the admissions officer receiving a planned
+    # admission, fed by the source only from the transfer coordinator, whom most admissions do not see)
+    roots = set(json.load(open(HOSPITAL / "authored" / "job_steps.json", encoding="utf-8-sig"))["root_jobs"])
+    arrives = {k for k in kept if steps[k]["job"] in roots and steps[k]["step"] == 1}
+    # what the source sends out of the process (2026-12-05): each output stub from a kept step (process.json's
+    # output_stubs, a lab result, an ECG, an echo, to the record), whatever else the step feeds; before, only a step
+    # with no other arc out had one, so a result whose named readers an admission lacks reached nothing
+    stubs = defaultdict(list)
+    for e in P["output_stubs"]:
+        if e["from"] in kept and e["product"] not in stubs[e["from"]]:
+            stubs[e["from"]].append(e["product"])
     arc_list = [{"product": p, "src": sid[u], "tgt": sid[v], "basis": b} for (u, v), (p, b) in arcs.items()]
     arc_list += [{"product": received[k].most_common(1)[0][0] if received[k] else "Patient", "src": None,
                   "tgt": sid[k], "basis": "data"} for k in kept if k not in into]
+    arc_list += [{"product": "Patient arriving", "src": None, "tgt": sid[k], "basis": "data"}
+                 for k in kept if k in into and k in arrives]
     arc_list += [{"product": handed(k), "src": sid[k], "tgt": None, "basis": "data"} for k in kept if k not in outof]
+    arc_list += [{"product": p, "src": sid[k], "tgt": None, "basis": "data"}
+                 for k in kept if k in outof for p in stubs.get(k, [])]
     print(f"{len(arcs)} arcs between kept steps ({sum(b == 'bridged' for _, b in arcs.values())} bridged), "
           f"{dropped} closing a cycle dropped")
     jobs = {}

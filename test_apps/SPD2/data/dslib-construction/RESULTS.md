@@ -62,9 +62,10 @@ and every project of the other kind trained on). Cost, typical error (over at r 
 | Tested | On | Steps pooled | Steps by kind | Whole by kind | Whole pooled |
 |---|---|---|---|---|---|
 | Apartment packages | 2 of 4 every arm forecast | 2% (0.50), 4 forecast | 32% (1.00) | 32% (1.00) | 32% (1.00) |
-| Houses | 5 of 8 every arm forecast | 7% (0.20), 6 forecast | 6% (0.20) | 6% (0.00) | 6% (0.00) |
+| Houses | 5 of 8 every arm forecast | 7% (0.20), 6 forecast | 6% (0.20) | 2% (0.00) | 2% (0.00) |
 
-The houses lose nothing by the apartment building's records beside them; the apartment packages gain from the houses'
+The houses lose nothing by the apartment building's records beside them (the whole house from its quantities closer
+still, 2% on 5, rerun 2026-12-05); the apartment packages gain from the houses'
 shared steps, though on 2 packages scored that is suggestive only.
 
 ## Further tests
@@ -118,24 +119,25 @@ the correlation fitted between them is 0.00, too few projects to fit it.
 
 ### Contracts re-issued after extension
 
-Contracts re-issued after extension (reissue.txt, cost): 99 of 155 jobs changed (64%; 52% before), the original 62% off
-and over at r 0.8 0.92, re-issued 8% and 0.25, closer in 92. A trade's later steps count as added late where the
+Contracts re-issued after extension (reissue.txt, cost; rerun 2026-12-07 with the model's own test of extension,
+through a job's steps, their instances, inputs or outputs): 132 of 155 jobs touched (85%), the original 52% off and
+over at r 0.8 0.79, re-issued 8% and 0.29, closer in 92; four trades keep their contract (KI, UT, EJ, RO). A trade's later steps count as added late where the
 contractor's plan knew them, so the original is short partly by construction.
 
 ### Forecasting during progress
 
 Forecasting during progress: the cost still to come after k activities done (unfolding-cost-paired.txt; the dependent
-column from unfolding-cost-dependent.txt). Paired: of the projects the baseline can forecast, those where the model's
-median is the closer.
+column from unfolding-cost-dependent.txt; rerun 2026-12-07). Paired: of the projects the baseline can forecast, those
+where the model's median is the closer.
 
 | Activities done | Model | Adjusted by the project's own record | Dependent on the cost so far | Baseline | Paired, model closer |
 |---|---|---|---|---|---|
-| 1 | 5% | 6% | 5% | 12% | 8 of 13 |
+| 1 | 5% | 5% | 5% | 12% | 8 of 13 |
 | 5 | 4% | 4% | 4% | 13% | 9 of 13 |
-| 10 | 4% | 3% | 4% | 9% | 8 of 11 |
-| 15 | 3% | 3% | | 11% | 9 of 11 |
-| 20 | 6% | 5% | | 18% | 9 of 11 |
-| 23 | 3% | 3% | | 36% | 10 of 11 (p 0.01) |
+| 10 | 4% | 3% | 3% | 9% | 8 of 11 |
+| 15 | 3% | 2% | 3% | 11% | 9 of 11 |
+| 20 | 6% | 5% | 2% | 18% | 9 of 11 |
+| 23 | 3% | 3% | 2% | 36% | 10 of 11 (p 0.01) |
 
 The baseline scores only the 11 to 13 projects it forecasts; the apartment packages, each few activities, leave the
 later checkpoints to the houses.
@@ -223,6 +225,33 @@ The plan helps late and hurts mid-build; earned schedule still leads. A step's p
 hours summed, and the model's path runs over the steps alone, where earned schedule extends the project's own dated
 plan, its waits and calendar included.
 
+With the project's own record so far (earned-schedule.txt, rerun 2026-12-05): what is left scaled by the median ratio
+of the finished steps' actual hours to their forecasts, as PF = SPI(t) scales by the pace so far: 15.6%, 8.6%, 5.4%
+and 9.4% by period, no better than the model alone (13.4%, 6.1%, 5.4%, 7.6%), and over at r 0.8 more often (0.43 to
+0.75). The gap to earned schedule is not the project's record; it is the dated plan.
+
+With the plan inside the model (earned-schedule.txt, rerun 2026-12-05): the same dated plan earned schedule uses, its
+working days from the earned schedule to the planned finish (what PF = 1 adds), times the remaining work's ratio of
+actual to planned duration, each step's ratio drawn from the other projects and weighted by its planned hours not
+yet done.
+
+| Period | Projects | Plan inside the model | EAC(t), PF = 1 | Closer / further than PF = 1 | Over at r 0.8: model / PF = 1's date / PF = 1 with the model's spread |
+|---|---|---|---|---|---|
+| 1 | 24 | 1.1% | 1.1% | 20 / 4 | 0.21 / 0.96 / 0.29 |
+| 2 | 24 | 0.4% | 1.1% | 21 / 3 | 0.29 / 0.96 / 0.25 |
+| 3 | 23 | 0.4% | 1.1% | 21 / 2 | 0.35 / 0.96 / 0.74 |
+| 4 | 4 | 1.2% | 0.3% | 1 / 3 | 0.25 / 0.75 / 0.50 |
+
+Given the plan earned schedule reads, the model is closer on nearly every project at the first three periods and
+calibrated near nominal, where earned schedule's single date is overrun almost always. Paired with the model's
+spread, earned schedule's date runs over 0.25-0.29 at the first two periods, 0.74 at the third.
+
+Step by step or one ratio (2026-12-05): the same plan scaled by one ratio drawn from every step's pooled is as close
+or closer (0.2-0.3% against 0.4-1.0% step by step; the step-by-step forecast closer in 11 of 24, 10 of 17, 10 of 12
+by period) but too narrow (0.46-0.48 over at r 0.8, against 0.21-0.35). Here most of the gain is scaling the dated
+plan by the contractor's past overrun; the steps add calibration, not accuracy. (The step-by-step figures move by up
+to 0.3 points from the earlier run, the random draws now shared with the pooled arm.)
+
 ### The master's inferred parts varied
 
 Duration along the paths with the master varied (master-sensitivity.txt): as built 8% (0.12 over at r 0.8); half the
@@ -233,7 +262,7 @@ kept the process acyclic. The steps carry the forecast; the reasoned arcs change
 
 Whether the work recurs in DSLIB's construction projects not used: each leaf activity of the baseline schedule mapped
 onto the master's 36 steps, an existing step, a new step (real work the master has no step for) or not placed (the name
-does not say the work). Declared before mapping (simulation/dslib_left_out.py): every residential project outside the
+does not say the work). Declared before mapping (simulation/dslib_it/left_out.py): every residential project outside the
 sixteen, the contractor's apartment building (C2016-27 to 34) included, never having been mapped; the first five by code of
 each other subtype; milestones left out; the master unchanged. On its findings the apartment building moved into the
 dataset (the recut, REPORT.md); the 30 residential projects left and the 20 of other subtypes are mapped here, the run
@@ -318,6 +347,22 @@ By subtype, pooled, and the median project's share on an existing step:
 
 In one line: the buildings' work lands on an existing step (the median residential and institutional project about
 80% of activities and of cost); the civil and industrial projects' mostly does not (about 20%).
+
+### Well-formedness, project by project
+
+Each project's derived process (wellformed-projects.txt): all 24 well formed, every step with a source. The houses
+once found with vent-1 and floor insulation unfed were on an earlier build; vent-1 now takes its product from outside.
+
+### Deviations read at the project
+
+With half a project's steps done, duration (claims.txt, rerun on the recut; 22 projects, 27% overrunning their r 0.8
+forecast): any step over its r 0.8 raised on 64%, followed by an overrun 29% of the time, catching 67% of overruns;
+the steps' sum over raised on 14%, followed by an overrun 33%, catching 17%. Neither flag much above the 27% base:
+deviations at half-way say little here.
+
+### Contracts over the eligible agents
+
+Not testable: no agents recorded (contracts-eligible.txt).
 
 ## Reading
 

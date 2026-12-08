@@ -44,7 +44,7 @@ forecast earlier ones). Forward, the model learns from every step that had ended
 included, while the baseline needs a project's whole value and so learns only from projects already finished; those
 are the quicker ones, so the baseline is the more pushed towards forecasting short. Run on the finished projects'
 records only, the same information as the baseline, the model loses most of its forward lead where it had one from
-running projects: the building permits 104% to 135% (the baseline 144%) and HOT 147% to 1,034% (the baseline's own
+running projects: the building permits 104% to 135% (the baseline 144%) and HOT 145% to 879% (the baseline's own
 figure, the model then forecasting as the whole task does). Elsewhere it changes by two points or less (Moodle,
 the loans, the civil cases, the mines, the outbreaks, LaDe, the tablets), and the outbreaks' lead holds (96% against
 118%). So the permits' and HOT's forward leads are the partial records; the rest are the step structure.
@@ -89,8 +89,10 @@ independently and summed, though a project slow at one step tends to be slow at 
 where steps run long together (the houses: 0.31 over at r 0.9 summed independently, 0.06 with the steps together;
 the machine shop, with a shared factor fitted on earlier orders, 0.23 and 0.13 at r 0.8 and 0.9 to 0.18 and 0.10);
 and a step's spread comes from its fit's own residuals, which understate it where the points are few. Resampling
-whole folds rather than projects, the margin for chance widens: Moodle's 0.25 is within it (0.20-0.29), the loans'
-0.30 is not (0.23-0.35). And a different 500 projects from the same folds moves a headline error by up to 5 points (the mines' days 16% and 19%).
+whole folds rather than projects, the margin for chance widens: Moodle's 0.24 is within it (0.19-0.28, on the
+contexts-off run), the loans' 0.30 is not (0.23-0.35). And a different 500 projects from the same folds, none in
+common, moves a headline error by up to 9 points for the model and 11 for the baseline (the permits 98% and 89%, the
+baseline 107% and 96%; the mines' days 16% and 18%; 2026-12-05).
 
 Derivation. In every dataset but the machine shop each project's selection derives exactly the steps recorded for it
 (the machine shop 69%, orders whose records stop early or begin late), which shows the objects hold the data, the
@@ -108,7 +110,7 @@ past is long enough: the machine shop's orders, on 31 distinct processes (33% ag
 both forecast, the model 150), and the outbreaks (56% against 81%, on 263 of 500, the model 342). They are level where
 projects are alike and plentiful (MIMIC-IV 37% each, the tablet batches 5% each, the mines' days 16% against
 15%, Moodle 60% against 62%) and behind for the loans (67% against 60%), the civil cases (57% against 53%, on 379
-of 500, the model 451) and the mines' hours (41% against 37%). The building permits (98% against 107%, on 461 of 500) and HOT (147% against 1,034%, on the 50
+of 500, the model 451) and the mines' hours (41% against 37%). The building permits (98% against 107%, on 461 of 500) and HOT (145% against 879%, on the 50
 of 500 tasks the model forecast) fail for both, forward, for the window above. Before the leak in the folds was
 fixed, a quarter of the records each forward block learnt from not yet ended, the permits read 65% against 75% and HOT
 57% against 62%, both calibrated; those figures no longer stand.
@@ -116,8 +118,7 @@ fixed, a quarter of the records each forward block learnt from not yet ended, th
 On the ratio error, over and under alike (rescore.txt, the same projects), the verdicts stand: ahead for the machine
 shop (41% against 51%), the outbreaks (97% against 115%), the permits (164% against 171%) and HOT (177% against
 1,039%); behind for the loans (99% against 87%) and the civil cases (77% against 71%); level for the tablets (5% each)
-and LaDe (33% against 34%). MIMIC-IV, level on the typical error, moves two points ahead (50% against 52%), Moodle stays a little
-ahead (105% against 111%). The mines' hours fall further behind (59% against 45%), the model's median above the actual
+and LaDe (33% against 34%). Moodle stays a little ahead (105% against 111%). The mines' hours fall further behind (59% against 45%), the model's median above the actual
 for 73% of inspections against the baseline's 55%: the typical error had flattered it.
 
 The pinball loss over r 0.5, 0.8 and 0.9, on the log scale so it is proper and no project's size weights it
@@ -138,24 +139,24 @@ worth of knowing what remains, not of forecasting it. Two features of the test f
 being corrected (rerunning 2026-11-28): a checkpoint where the whole-project forecast had no sample beyond the
 amount spent was dropped for every forecast, leaving out its worst cases (now scored as its miss), and projects whose
 steps overlap are left out (now counted in each report). A fourth forecast is added, the remaining steps forecast
-whole from past projects that ran them, so the steps are also compared with a baseline that knows what remains. The steps lead at every checkpoint for the machine shop (32%
-against 53% after one operation, 33% against 93% after six, closer in 82 orders against 32 and up to 58 against 2),
-Moodle's issues (53% against 64% after one step, 65% against 86% after three, closer in 342 against 158 and 147 against
-5) and the tablet batches after start-up (18% against 38%, closer in 544 against 207); from the second step for the
-loan applications (49% against 56%, closer in 115 against 71) and the mines (14% against 17%, closer in 200 against
-124 after two and 227 against 96 after three, on the inspections whose steps did not overlap); and for MIMIC-IV from the first step, with the short discharge
+whole from past projects that ran them, so the steps are also compared with a baseline that knows what remains. The steps lead at every checkpoint for the machine shop (34%
+against 56% after one operation, 41% against 96% after six, closer in 92 orders against 33 and up to 104 against 7),
+Moodle's issues (53% against 64% after one step, 66% against 86% after three, closer in 341 against 159 and 147 against
+5) and the tablet batches after start-up (19% against 41%, closer in 578 against 215); from the second step for the
+loan applications (49% against 56%, closer in 111 against 75) and the mines (14% against 17%, closer in 200 against
+124 after two and 226 against 97 after three, on the inspections whose steps did not overlap); and for MIMIC-IV from the first step, with the short discharge
 step folded into the ward (34% against 39%, then 28% against 34%), both forecasts knowing in advance which care
 settings a stay passes through. The building permits after review are closer permit by permit (281 against 106) but
 level on typical error (100% each); for the civil cases the whole case given the days spent is the closer after one
-and two steps (82% against 61% after two). Leave-one-out, with the long projects in the past, the steps' lead holds
-from the second or third step: the permits (338 against 160 after review), the civil cases from the third (84
-against 47), the loans from the second (121 against 86).
+and two steps (82% against 64% after two). Leave-one-out, with the long projects in the past, the steps' lead holds
+from the second or third step: the permits (338 against 160 after review), the civil cases from the third (85
+against 46), the loans from the second (121 against 86).
 
 The project's own record so far, how far its done steps ran over their forecasts, carries little into the rest:
 scaled by it in full, the forecast is worse almost everywhere (Moodle after one step 53% to 92%); by a share learnt
 from earlier projects, judged against a placebo (another project's record), a little carries for the machine shop's
-first two operations (closer than the placebo in 80 orders against 50) and the building permits after review (267
-against 197), and none for the loans or the civil cases, Moodle's issues slightly worse. Against earned value on
+first two operations (closer than the placebo in 79 orders against 51) and the building permits after review (265
+against 199), and none for the civil cases, Moodle's issues and the loans after two steps slightly worse. Against earned value on
 DSLIB IT, the cost so far against the model's forecast of the work earned brings the first tracking period's error
 from 21% to 14%, against the cost performance index's 13% and the placebo's 17% (13 projects).
 
@@ -173,16 +174,18 @@ forecast from and makes it worse (the month an outbreak began, 56% to 64%). Mixi
 records, rather than filtering on it, does not rescue it.
 
 Agents. Forecasting a step from the agent's own records and the pooled records, mixed in the proportion h / (h + 20)
-for an agent with h past records, is within two points of the better of the two in 40 of 51 steps and bands of past
-records across eight datasets, and better than both in 15; these are counts of point differences, with no interval
-on each, so some of the fifteen will be chance. The agent's own records help where agents differ and have a record at
-the step (the mines' offices, 31-38% against 33-59%; permit contractors with five or more past permits at the final
+for an agent with h past records, is within two points of the better of the two in 31 of 45 steps and bands of past
+records across eight datasets, and better than both in 13; these are counts of point differences, with no interval
+on each, so some of the thirteen will be chance. The agent's own records help where agents differ and have a record
+at the step (the mines' offices, 30-33% against 33-36%; permit contractors with five or more past permits at the final
 inspection, 85% to 72%; Moodle's testers, 77% to 64%), hurt newcomers, and over the whole project add nothing. Agents
 keep their relative speed between the two halves of each dataset's dates (rank correlation 0.5-0.9). Their own speed
-changes with experience in four of twenty-one steps, against about one expected by chance at the 95% intervals used
-(four or more by chance about 2% of the time): building contractors at the final inspection (5% quicker per doubling
-of their records, 95% interval 3-7%), loan staff handling leads (3%, 0-6%) and Moodle's testers (7%, 0-14%), and the
-judges closing cases slower (2%, 1-4%), the caseload growing; MSHA's field offices do not change (0%, within 1%).
+changes with experience in five of twenty-one steps, and a sixth at the edge, against about one expected by chance at
+the 95% intervals used (five or more by chance under 1% of the time), each step done by one agent against the model's
+forecast of it (2026-12-07): building contractors at the final inspection (5% quicker per doubling of their
+executions, 95% interval 3-8%), loan staff handling leads (5%, 2-9%) and Moodle's testers (7%, 1-15%) quicker;
+Moodle's integrators (6%, 0-9%, 14 people) and the loans' offer follow-up (12%, 5-19%, 10 staff) slower; the judges
+closing cases slower at the edge (2%, 0-3%), the caseload growing; MSHA's field offices do not change (0%, within 1%).
 
 Transfer. A project type with few projects of its own is forecast better from the steps it shares with other types
 where the work is alike (MSHA coal inspections, with ten of their own, 55% from the other commodities against 65% from

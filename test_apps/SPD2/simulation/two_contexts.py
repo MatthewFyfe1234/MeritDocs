@@ -18,7 +18,7 @@ import sys
 
 import business
 from simulation import across
-from simulation.coupled import generic, levy, mimic
+from simulation.coupled import generic, levy
 from simulation.evaluation import case_mix
 from simulation.hooks import forecasting, pooled
 from simulation.prospecting import common, evaluate, model, pct, two
@@ -29,8 +29,7 @@ PAIRS = {"moodle": ("turnaround", 200, ("agent", generic("agent")), ("weekday", 
          "lade": ("minutes", 500, ("courier", generic("agent")), ("hour", generic("hour"))),
          "msha": ("hours", 300, ("office", generic("agent")), ("month", generic("month"))),
          "sf-buildings": ("days", 300, ("contractor", generic("agent")), ("month", generic("month"))),
-         "levy": ("hours", None, ("worker", levy("worker")), ("machine", levy("machine"))),
-         "mimic-iv": ("duration", None, ("caregiver", mimic("agent")), ("hour", mimic("hour")))}
+         "levy": ("hours", None, ("worker", levy("worker")), ("machine", levy("machine")))}
 
 
 def run(dataset):

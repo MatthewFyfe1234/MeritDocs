@@ -7,7 +7,7 @@ prerequisites are the nodes its nodes use; one is open when the task is posted w
 after. The wait on the board (the draft's metric wait) and the work, for tasks with an open prerequisite against
 those with none. PrimeNumberTheorem+'s blueprint carries no \\uses, so only the Equational Theories Project and FLT.
 
-   py -m simulation.etp_dependencies     writes data/etp/prospectingclaude/etp-dependencies.txt"""
+   py -m simulation.etp.dependencies     writes data/etp/prospectingclaude/etp-dependencies.txt"""
 
 import json
 import re

@@ -1,25 +1,36 @@
 """The master specification T = (N, A), its nodes' descriptors, and a project's selection T-hat."""
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
+
+from business.structure.process import evaluate
 
 
 @dataclass
 class Descriptor:
-    """An attribute attached to a node, numerical or categorical. Its value is bound on an instance."""
+    """A descriptor d: an attribute attached to a node of the master specification, numerical or
+       categorical. On an instance it may take a value. A descriptor may be derived from others, by a
+       formula over the descriptors of its instance and the instances above it."""
     name: str
     kind: str                                    # "numerical" or "categorical"
     range: list | None = None                    # [low, high] a new selection's value must lie in, if set
                                                  # (numerical only)
-    steps: frozenset | None = None               # the steps it informs, where named (a part's plan for each of
-                                                 # its steps, say); else every step its node serves
+    steps: frozenset | None = None               # the steps it informs, where named, any step of the master
+                                                 # process; else every step its node serves (see
+                                                 # forecasting.descriptor_values)
+    formula: str | None = None                   # where derived, the formula giving its value (2026-12-07)
 
 
 @dataclass
 class Node:
-    """An element or feature of what a project can deliver: one node of N."""
+    """A part, a feature or a condition of what lies above it in the master specification: one node x of
+       N, with its descriptors and the materials it may require."""
     id: str
     name: str
-    descriptors: list = field(default_factory=list)  # D = (d_1, ..., d_k)
+    descriptors: list = field(default_factory=list)  # D_x = (d_1, ..., d_k)
+    materials: dict = field(default_factory=dict)    # the materials w it may require, applied or embodied by
+                                                     # its steps, {material id: the name of the descriptor
+                                                     # giving its minimum quantity, or None, a minimum of
+                                                     # zero} (2026-12-07)
 
 
 @dataclass
@@ -32,7 +43,8 @@ class MasterSpecification:
 
 @dataclass
 class Instance:
-    """A node instance x-hat: one selection of node x, with its descriptors bound to values."""
+    """A node instance x-hat: one instance of node x in a selection, each of its descriptors taking a value
+       or left unbound."""
     id: str
     node: str                                    # x
     parent: str | None                           # the instance it sits under; None for the root's
@@ -51,8 +63,8 @@ class Selection:
 
 
 def read_master_specification(tree):
-    """Builds T from its nested JSON form, each node {id, name, descriptors, children}, each descriptor
-       {name, kind, range, steps}, range and steps optional.
+    """Builds T from its nested JSON form, each node {id, name, descriptors, materials, children}, each
+       descriptor {name, kind, range, steps, formula}, range, steps, formula and materials optional.
 
        Other fields a dataset's JSON may carry, such as a node's steps (the mapping), are left to their
        own definitions."""
@@ -60,9 +72,9 @@ def read_master_specification(tree):
 
     def add(item, parent):
         descriptors = [Descriptor(d["name"], d["kind"], d.get("range"),
-                                  frozenset(d["steps"]) if "steps" in d else None)
+                                  frozenset(d["steps"]) if "steps" in d else None, d.get("formula"))
                        for d in item.get("descriptors", [])]
-        nodes[item["id"]] = Node(item["id"], item["name"], descriptors)
+        nodes[item["id"]] = Node(item["id"], item["name"], descriptors, dict(item.get("materials", {})))
         if parent is not None:
             relations.add((parent, item["id"]))
         for child in item.get("children", []):
@@ -78,9 +90,35 @@ def trees(forest):
 
 
 def unbound(S, T):
-    """The instances of S whose node's descriptors are not all bound to values. A selection is complete,
-       and can be offered, once there are none."""
-    return [x for x in S.instances.values() if set(x.values) != {d.name for d in T.nodes[x.node].descriptors}]
+    """The instances of S whose node's descriptors, those not derived, are not all bound to values. A
+       selection is complete, and can be offered, once there are none."""
+    return [x for x in S.instances.values()
+            if not {d.name for d in T.nodes[x.node].descriptors if d.formula is None} <= set(x.values)]
+
+
+def with_derived(S, T):
+    """T-hat with each derived descriptor's value, where its instance leaves it unbound, given by its
+       formula over the descriptors of the instance and of the instances above it (see
+       process.evaluate); left unbound where a descriptor the formula reads is (2026-12-07). The selection
+       given is not changed."""
+    if not any(d.formula for x in T.nodes.values() for d in x.descriptors):
+        return S
+    instances = {}
+    for x in S.instances.values():
+        derived = [d for d in T.nodes[x.node].descriptors if d.formula and d.name not in x.values]
+        values = dict(x.values)
+        if derived:
+            D, up = {}, x
+            while up is not None:                        # the instance's own values and those above it
+                for name, v in up.values.items():
+                    D.setdefault((up.node, name), [v])
+                up = S.instances.get(up.parent)
+            for d in derived:
+                if (v := evaluate(d.formula, D)) is not None:
+                    values[d.name] = v
+                    D[(x.node, d.name)] = [v]
+        instances[x.id] = replace(x, values=values)
+    return replace(S, instances=instances)
 
 
 def read_selection(forest):

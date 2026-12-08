@@ -7,8 +7,9 @@ export function Introduction() {
       <p>
         Project planning methods typically separate three functions that ought to inform one another. They
         derive process structure by hand rather than from a specification of the product; they forecast performance
-        from assumed or generic distributions, or from project-level history, rather than from a recorded
-        history of the <Rev minor>resources</Rev> involved; and they coordinate who does the work
+        from assumed or generic distributions, or from <Rev minor>history rarely attributed to both the step and the resource
+        that performed it</Rev>, rather than from a recorded history of the <Rev minor>resources</Rev> involved<Rev minor> at
+        each step of the process</Rev>; and they coordinate who does the work
         through central assignment, <Rev>by judgment</Rev>, rather than letting it fall out of <Rev minor>a trace left by work already done</Rev><Rev>, from sources such as manual records, telemetry and filed documents. Control
         measures progress against a baseline kept apart from the work, rather than being informed by that same trace. Plan, forecast and record then
         have to be reconciled by hand.</Rev>

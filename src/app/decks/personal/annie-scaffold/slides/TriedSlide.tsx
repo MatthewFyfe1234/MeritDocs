@@ -17,12 +17,15 @@ const rows: { issue: string; items: Tried[] }[] = [
   {
     issue: 'Movement (treated as Parkinson\'s)',
     items: [
-      { name: 'Sinemet (carbidopa / levodopa)', when: 'Sep 2014 to ~Jun 2015, USA' },
+      { name: 'Sinemet (carbidopa / levodopa)', when: 'Sep 2014 or early 2015, to summer 2015, USA' },
       { name: 'Pramipexole', when: 'Aug 2015 to 2016, Bulgaria', stopped: 'Switched to mucuna' },
       { name: 'Mucuna', when: 'Jun 2016 to now, doses varied' },
       { name: 'Faecal transplant', when: 'Mar and May 2023, then 2024, 2025; Bulgaria' },
       { name: 'Psilocybin mushrooms', when: '2024, Bulgaria; not done correctly' },
       { name: 'Diazepam, very occasional', when: 'Within the last year, Plovdiv' },
+      { name: 'A dopamine agonist, unnamed', when: 'Reported by her endocrinologist, Jul 2026' },
+      { name: 'Selegan plus', when: 'Jul 2026, 1 month, Plovdiv' },
+      { name: 'Picamilon', when: 'Daily, Aug 2026' },
     ],
   },
   {
@@ -36,6 +39,7 @@ const rows: { issue: string; items: Tried[] }[] = [
     items: [
       { name: 'Antibiotics', when: 'Aug 2025 to Apr 2026, on and off; Bulgaria', followed: 'Digestive problems' },
       { name: 'SOT', when: 'Sep 2026, Greece' },
+      { name: 'Aciclovir, isoprinosine, herbal protocol', when: 'Jul 2025, 10 days, Constanța, Romania' },
     ],
   },
   {
@@ -54,8 +58,11 @@ const rows: { issue: string; items: Tried[] }[] = [
   {
     issue: 'Not yet linked to an issue',
     items: [
-      { name: 'Stem cells', when: 'Nov 2022, Jun 2023, 2024, 2025, Feb 2026, Aug 2026; Romania, Bulgaria and Serbia (3 in Serbia)' },
+      { name: 'Stem cells', when: 'Oct 2022, Jun 2023, Nov 2024, 2025, Feb 2026, Aug 2026; Romania, Bulgaria and Serbia (3 in Serbia)' },
+      { name: 'Chelation (EDTA, DMPS)', when: 'Oct 2022 Slovenia, Nov 2022 Gabrovo, 2024 Sofia' },
+      { name: 'Hyperbaric oxygen, ozone, infusions', when: 'Nov 2022, Gabrovo' },
       { name: 'Acupuncture', when: 'Jun 2025, Italy' },
+      { name: 'Plasmapheresis', when: '2-3 times a year since about 2024' },
     ],
   },
 ];
@@ -111,7 +118,7 @@ export function TriedSlide() {
           </div>
         ))}
         <p className="text-[9.5px] mt-2" style={{ color: 'var(--slide-text-muted)' }}>
-          {t('Given in the USA, Bulgaria, Romania, Serbia, Greece and Italy.')}
+          {t('Given in the USA, Bulgaria, Romania, Serbia, Slovenia, Greece and Italy.')}
         </p>
       </div>
     </SlideLayout>

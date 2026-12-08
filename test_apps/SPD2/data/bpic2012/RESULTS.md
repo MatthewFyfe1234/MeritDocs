@@ -54,9 +54,9 @@ explains among one staff member's steps, against shuffles within them, 0.3-0.9%)
 validation 4.0%, offers 0.4% and incomplete files 0.7% (both within chance). Across everyone, leads 32.1%: the hour,
 not who works then.
 
-The ladder of gains, leave-one-out (ladder.txt, 500 applications, turnaround): the whole application 98%, its steps
-60%, with the descriptors 58%, the hour 50%, the staff member mixed in 54%, and only where they have five or more
-records at the step 54%; the whole application with the descriptors 55%; 0.23-0.24 over at r 0.8.
+The ladder of gains, leave-one-out (ladder.txt, 500 applications, turnaround, 2026-12-07): the whole application
+98%, its steps 59%, with the descriptors 57%, the hour 50%, the staff member mixed in 53%, and only where they have
+five or more executions at the step 53%; the whole application with the descriptors 54%; 0.23-0.24 over at r 0.8.
 
 Turnaround with the fallback, on the same 500 applications (bpic-contexts.txt, rerun): load 66%, the staff member's
 day 59%, the last 30 days 59% (0.27 over at r 0.8), against 67% without; time elapsed 64% reads earlier steps' timing
@@ -65,8 +65,8 @@ early, a look-ahead.
 The window (window.txt): leave-one-out the model is 58% (0.24 over at r 0.8) against the baseline's 55% (0.19), forward
 67% against 60%; forward the error falls by third of the folds (85%, 74%, 47%) as the past fills. Forecasting during
 progress leave-one-out (unfolding-turnaround-paired-others.txt): level after one step, the steps closer after two and
-three (121 against 86, p 0.02; 72 against 43, p 0.009), though behind on typical error after three (89% against
-66%).
+three (121 against 86, p 0.02; 72 against 43, p 0.009), though behind on typical error after three (91% against
+66%; rerun 2026-12-07).
 
 ## Executors
 
@@ -84,15 +84,18 @@ share h / (h + k), best k shown; each arm on the same cases.
 | Validate application | 20-100 | 47% | 32% | 33% (k 5) | 33 |
 | Validate application | 100+ | 44% | 45% | 44% | 87 |
 
-Development and stability (executor-trends.txt, each month adjusted):
+Development and stability (executor-trends.txt, each month adjusted; each step done by one employee against the
+model's forecast of it, 2026-12-07):
 
 | Step | Agents | Per doubling of own experience (95% interval) | Getting quicker | Rank correlation, halves |
 |---|---|---|---|---|
-| Handle leads | 35 | -3.0% (-6.2% to -0.4%) | 66% | 0.86 |
-| Complete application | 44 | +2.4% (-0.1% to +5.1%) | 41% | 0.70 |
-| Follow up offers | 45 | +1.2% (-0.3% to +2.8%) | 40% | 0.85 |
-| Validate application | 18 | -3.2% (-8.4% to +1.8%) | 50% | 0.83 |
-| Follow up incomplete files | 42 | +3.3% (-0.7% to +7.4%) | 45% | 0.82 |
+| Handle leads | 33 | -5.1% (-9.3% to -1.5%) | 64% | 0.70 |
+| Complete application | 34 | -0.6% (-2.5% to +1.5%) | 44% | 0.81 |
+| Follow up offers | 10 | +11.6% (+5.1% to +18.6%) | 20% | too few |
+| Validate application | 6 | -0.8% (-3.7% to +2.4%) | 50% | 0.90 (5) |
+| Follow up incomplete files | 8 | +7.9% (-10.0% to +20.8%) | 38% | too few |
+
+The follow-ups are mostly shared between staff, so few employees remain; the offers' slowing is on 10.
 
 ## Transfer
 
@@ -162,41 +165,92 @@ the quarter of completers drawing fewest, 30% for the quarter drawing most (1.0%
 ### Forecasting during progress
 
 Forecasting during progress: the turnaround still to come after k steps done, 500 applications
-(unfolding-turnaround-paired.txt), each checkpoint on the applications every arm forecast. Each cell: typical error
-(over at r 0.8).
+(unfolding-turnaround-paired.txt, rerun 2026-12-07), each checkpoint on the applications every arm forecast. Each
+cell: typical error (over at r 0.8).
 
 | Steps done | n | Model | Adjusted by the application's own record | Baseline | Closer: model / baseline |
 |---|---|---|---|---|---|
-| 1 | 296 | 47% (0.33) | 96% (0.41) | 45% (0.31) | 142 / 154 (p 0.52) |
-| 2 | 186 | 49% (0.25) | 86% (0.27) | 56% (0.20) | 115 / 71 (p 0.002) |
-| 3 | 99 | 74% (0.17) | 88% (0.25) | 81% (0.08) | 70 / 29 (p < 0.001) |
-| 4 | 20 | 104% (0.25) | 95% (0.20) | 92% (0.20) | 15 / 5 (p 0.04) |
+| 1 | 296 | 46% (0.33) | 95% (0.42) | 45% (0.31) | 145 / 151 (p 0.77) |
+| 2 | 186 | 49% (0.25) | 86% (0.27) | 56% (0.20) | 111 / 75 (p 0.01) |
+| 3 | 99 | 75% (0.17) | 88% (0.25) | 81% (0.08) | 71 / 28 (p < 0.001) |
+| 4 | 20 | 132% (0.30) | 96% (0.20) | 92% (0.20) | 15 / 5 (p 0.04) |
 
-The model is closer more often from two steps on, though after four its typical error is higher; it runs long at the
-first checkpoint (0.33 over at r 0.8), as the baseline does.
+The model is closer more often from two steps on. After four its typical error as a share of the forecast is higher,
+on 20 applications, but in hours it is 46 against the baseline's 128: the model forecasts little time left, and a
+share of a small forecast reads large;
+it runs long at the first checkpoint (0.33 over at r 0.8), as the baseline does.
 
 ### Time elapsed in forecasting during progress
 
-Time elapsed in forecasting during progress (unfolding-turnaround-dependent-paired.txt, 1,500 applications): each
-step still to do forecast as depending on the time spent before it, level for two steps, then a few points better
-(after three 80% against the model's 83%, after four 92% against 96%), both behind the baseline's typical error
-there (77%, 92%). The same run has the model closer than the whole application from two steps on, 327 against 244,
-then 223 against 94, then 55 against 23 (all p < 0.001).
+Time elapsed in forecasting during progress (unfolding-turnaround-dependent-paired.txt, rerun 2026-12-07, 1,500
+applications): each step still to do forecast as depending on the time spent before it, level for two steps, then a
+few points better (after three 79% against the model's 81%, after four 91% against 96%), both behind the baseline's
+typical error after three (77%) and level with it after four (92%). The same run has the model closer than the whole
+application from two steps on, 334 against 237, then 222 against 95, then 55 against 23 (all p < 0.001).
 
 ### The project's own record
 
 The application's own record so far, gentler than the adjustment above (own-record.txt): how far its done steps ran
 over their forecasts carried into the rest by a share fitted on the applications begun before it (20 or more). The
-share fitted is 0.06 after one step, 0.10 after two, 0.30 after three; the error 51%, 50%, 75% against the model's
-47%, 49%, 74%, a placebo (another application's record) level with it (140 against 136 after one step, 43 against
-31 after three); after four, 20 applications, too few to fit. The record carries nothing.
+share fitted is 0.06 after one step, 0.10 after two, 0.30 after three (rerun 2026-12-07); the error 50%, 51%, 75%
+against the model's 46%, 49%, 75%, a placebo (another application's record) level with it after one step (140
+against 136) and after three (41 against 34); after two further than both, the model in 91 applications against 64
+(p 0.04), the placebo in 93 against 62 (p 0.02); after four, 20 applications, too few to fit. The record carries
+nothing, and after two steps does slight harm.
 
 ### Effects across the network
 
-Effects across the network (downstream.txt): who completed the application and the offer follow-up's work, done by
-others: persistent (rank correlation 0.53 between halves of the dates), 4.7% of its variation between completers (no
-shuffle of 200 as high), the forecast unchanged (the second half from the first, 67% to 68%). Who handled the lead and the completion: weak (0.22,
-2.1%).
+Effects across the network (downstream.txt, against the model's forecast of the later steps, 2026-12-07): who
+completed the application and the offer follow-up's work, done by others: 4.3% of its variation between completers
+(no shuffle of 200 as high), weakly persistent (rank correlation 0.24 between halves of the dates), the forecast
+unchanged (the second half from the first, 73% to 72%). Measured fairly, 1.2% (12 shuffles as high), not persistent
+(0.06). Who handled the lead and the completion: weak (0.23, 2.1%).
+
+### Criteria on performance, newcomers set aside and placebos
+
+Floors set at the cut, everything read through the model (floors.txt, 2026-12-07; work, 5 steps, 4,000 second-half
+steps done by one employee, against the model's forecast, which already reads the application, so floors-like.txt
+is the same): the level floor admits 0.71 times the forecast and 0.09 over its r 0.8, against 0.90 and 0.17; the r
+0.8 floor the same. The experience floor a little better (0.80 and 0.13 against 0.88 and 0.18), level among those
+known before the cut (0.80 and 0.14): the newcomers'.
+
+### Deviations, the certain overruns set aside
+
+With half an application's steps done, turnaround (claims.txt; 331 applications, 26% overrunning): the summed flag
+followed by an overrun 45%, a single step's 35%; leaving out the 5 already past the whole's r 0.8, 40% and 30% (25%
+overrunning). A modest warning. Earlier, at a third of the steps (214 applications, 20% overrunning): a flag
+followed by an overrun 16% of the time, none.
+
+### Allocation from the trace, read back
+
+Each second-half job done by one employee alone (work), the eligible at the cut (5 or more executions, the model's
+count) ranked by the model's forecast in each one's context (allocation.txt, 2026-12-07; 1,500 jobs drawn, 1,390
+scored): the top pick did 42, 0.71 times the model's forecast and 0.05 over its r 0.8, against the others' 0.81 and
+0.12; within like applications 0.84 times, quicker in 2 of 4 groups; 5 of 50 placebo picks as quick, the interval
+resampling 40 employees 0.50 to 1.15. The pick read at r 0.8 did 57 jobs, 0.62 times the forecast and 0.02 over,
+within like applications 0.70 times, quicker in all 4 groups (p 0.13). Suggestive only.
+
+### Contracts over the eligible agents
+
+89% against 91% (contracts-eligible.txt; 666 jobs), the application completer's worse (228% against 165%); with a floor
+of five, 89% against 90%, closer on 297, further on 369.
+
+### Attribution within the week and like applications
+
+Each step done by one employee, as a ratio to the model's forecast of it, against its cell's median, the same ISO
+week and kind of application (within-week.txt, 2026-12-07; about 40 employees a job): 8-56% of the variation between
+employees at each job, beyond every shuffle; their order holding across the halves at completing the application
+(+0.79 on 21) and handling the lead (+0.62 on 19), shuffled about 0; the offer and incomplete-file follow-ups too few
+in both halves.
+
+### Checks on chance (2026-12-05)
+
+- Deviations, clean (claims.txt): the outcome the steps still to come over their own r 0.8; half done, the summed flag
+  followed 40% of the time against a 33% base; a third done, 16% against 22%. Weak.
+- Criteria (floors.txt, 2026-12-07): the level and r 0.8 floors +0.09 each, no placebo draw of 50 as high, +0.04 to
+  +0.13 resampling about 58 employee-steps each side; the experience floor +0.05 (2 draws; -0.02 to +0.13).
+- Persistence within the week (within-week.txt, 2026-12-07): completers +0.79 on 21 and lead handlers +0.62 on 19,
+  none of 200 shuffles as high; the validators' +0.90 on 5, 11 of 200, not shown.
 
 ## Reading
 

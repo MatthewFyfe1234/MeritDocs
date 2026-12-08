@@ -2,23 +2,22 @@
 project's derived process is ready when the last of them is done. Its readiness, from the project's start, is
 forecast two ways and set against when it was ready by the project's records:
 
-   model     each step's duration drawn from its forecast samples (business.offer's step samples), each step done
-             at the latest of its predecessors plus its duration, path by path, sample by sample: the converging
-             step ready at the latest of its predecessors, the maximum taken over samples, as accumulation does
-   medians   each step at its median, done at the latest of its predecessors plus it: the critical path of medians,
-             which ignores that the latest of several uncertain paths is later than the latest of their medians
+   model     each step's forecast samples (business.offer's step samples) accumulated by the model along G_T-hat^J,
+             a job's steps in turn (business.analysis.accumulation: along, accumulate, arriving), run by run: the
+             converging step ready when the values arriving at it are merged
+   medians   the same accumulation with each step at its median: the critical path of medians, which ignores that
+             the latest of several uncertain paths is later than the latest of their medians
 
 Scored by the share of converging steps ready later than the forecast at r (for the medians, the one forecast),
 against 1 - r, and the typical error at r 0.5. The metric is a duration accumulated by the time operators.
 
-When a step "was ready" is rebuilt from its predecessors' recorded durations along the process, not read from the
-records' times, so waiting between steps does not count, and the forecasts are scored against the process's own
-timing of the records: reading it from the records would be sound only where a system timed the work as it
-happened, not where the actuals were typed in afterwards (DSLIB).
+When a step "was ready" is the model's Delivery (business.delivered, arrived): the recorded durations accumulated
+the same way, not read from the records' times, so waiting between steps does not count, and the forecasts are
+scored against the process's own timing of the records: reading it from the records would be sound only where a
+system timed the work as it happened, not where the actuals were typed in afterwards (DSLIB).
 
    py -m simulation.converging <dataset> <metric> [projects]   writes data/<dataset>/converging-<metric>.txt"""
 
-import random
 import statistics as st
 import sys
 
@@ -27,39 +26,29 @@ from simulation import results
 from simulation.progress import Memo, Progress, records_by_project
 from simulation.scoring import beyond, error
 import preparation
-from business.analysis.forecasting import percentile
+from business.analysis.accumulation import accumulate, along, arriving, product_values
+from business.analysis.forecasting import percentile, product_value
 from business.structure.derivation import derive
+from business.structure.process import OUTSIDE
 
-SAMPLES = 1000
 RS = (0.5, 0.8, 0.9)
 
 
-def finish_times(order, preds, duration):
-    """Each step's finish, its predecessors' latest plus its duration, steps in an order respecting preds."""
-    done = {}
-    for s in order:
-        done[s] = max((done[u] for u in preds[s]), default=0.0) + duration(s)
-    return done
-
-
-def topological(steps, preds):
-    out, seen = [], set()
-    def visit(s):
-        if s in seen:
-            return
-        seen.add(s)
-        for u in preds[s]:
-            visit(u)
-        out.append(s)
-    for s in sorted(steps):
-        visit(s)
-    return out
+def readiness(steps, path, own, products, ops):
+    """When each of steps can start, for each run of own, {step: [value]}: the model's accumulation along
+       path, G_T-hat^J (business.analysis.accumulation), the values arriving at the step merged."""
+    X, _ = accumulate(path, own, products, ops)
+    runs = len(next(iter(own.values())))
+    here = [{OUTSIDE: ops.extend_identity, **{u: X[u][k] for u in X}} for k in range(runs)]
+    return {v: [arriving(v, path, h, products, ops) for h in here] for v in steps}
 
 
 def main(dataset_id, metric, limit=None):
     M = business.load_model(dataset_id)
     given = preparation.settings(dataset_id)
-    rng = random.Random(0)
+    ops, G = M["operators"].get(metric), M["G"]
+    if ops is None:
+        sys.exit(f"{dataset_id} {metric}: not accumulated along paths (dataset.json operators)")
     tested = []
     for fold in preparation.folds(M, given):
         tested += [(fold, i) for i in fold.tested]
@@ -71,7 +60,7 @@ def main(dataset_id, metric, limit=None):
     for n, (fold, i) in enumerate(tested):
         bar.step()
         d = business.delivered({**M, "trace": own_records.get(i, [])}, i)
-        process = derive(M["selections"][i], M["mu"], M["G"])
+        process = derive(M["selections"][i], M["mu"], G)
         if not d.recorded or len(d.recorded) != len(process.steps) or not all(metric in v for v in d.recorded.values()):
             continue
         preds = {s: sorted(u for u, v in process.precedence if v == s) for s in process.steps}
@@ -82,13 +71,15 @@ def main(dataset_id, metric, limit=None):
         own = {s: offered.step_samples.get(s, {}).get(metric) for s in process.steps}
         if any(not o for o in own.values()):
             continue
-        order = topological(process.steps, preds)
-        actual = finish_times(order, preds, lambda s: d.recorded[s][metric])
-        medians = finish_times(order, preds, lambda s: percentile(own[s], 0.5))
-        draws = [finish_times(order, preds, lambda s: rng.choice(own[s])) for _ in range(SAMPLES)]
+        path = along(process, G, ops)
+        products = product_values(process, G, metric, ops,
+                                  lambda e: product_value(e, metric, i, M["selections"], M["mu"]))
+        forecast = readiness(converging, path, own, products, ops)
+        medians = readiness(converging, path, {s: [percentile(own[s], 0.5)] for s in process.steps}, products, ops)
         for v in converging:
-            ready = lambda done: max(done[u] for u in preds[v])
-            rows.append((len(preds[v]), ready(actual), [ready(x) for x in draws], ready(medians)))
+            actual = d.arrived.get(metric, {}).get(v)
+            if actual is not None:
+                rows.append((len(preds[v]), actual, forecast[v], medians[v][0]))
     lines = [f"{dataset_id} {metric}: {len(rows)} converging steps (two or more predecessors), when each was ready",
              "against its forecast; share later than the forecast at r 0.5 / 0.8 / 0.9 (nominal 0.50 / 0.20 / 0.10)",
              "and typical error at r 0.5; the medians give one forecast, scored at each r alike"]

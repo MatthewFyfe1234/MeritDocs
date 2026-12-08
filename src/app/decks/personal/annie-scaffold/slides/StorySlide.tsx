@@ -42,14 +42,16 @@ const lanes: Lane[] = [
     name: 'Diagnosis, moves',
     rows: 3,
     points: [
-      { at: yr(2014, 9), row: 2, label: 'MRI, DaTscan, PET: normal', pos: 'left', approx: true },
+      { at: yr(2014, 9), row: 2, label: 'MRI, PET normal; DaTscan borderline', pos: 'left', approx: true },
       { at: yr(2018), row: 2, label: 'Repeat MRIs', pos: 'right', approx: true },
       { at: yr(2022), row: 2, approx: true },
       { at: yr(2025), row: 2, approx: true },
       { at: yr(2026), row: 2, approx: true },
       { at: yr(2014, 9), row: 0, label: 'Treated as Parkinson\'s (USA)', pos: 'right' },
       { at: yr(2015, 7), row: 1, label: 'Moves to Bulgaria (~2015)', pos: 'right', approx: true },
-      { at: yr(2025, 7), row: 1, label: 'Lyme confirmed (Borrelia centre, Romania)', pos: 'left' },
+      { at: yr(2025, 7), row: 1, label: 'Lyme screening test positive (Romania)', pos: 'left' },
+      { at: yr(2026, 5), row: 1, label: 'Confirmatory tests negative', pos: 'right' },
+      { at: yr(2026, 8), row: 0, label: 'Neurologist: "tremor, unspecified"', pos: 'left' },
     ],
   },
   {
@@ -70,9 +72,9 @@ const lanes: Lane[] = [
       { from: yr(2025, 8), to: yr(2026, 4), row: 3, label: 'Antibiotics', pos: 'left' },
     ],
     points: [
-      { at: yr(2022, 11), row: 1, label: 'Stem cells', pos: 'left', diamond: true },
+      { at: yr(2022, 10), row: 1, label: 'Stem cells', pos: 'left', diamond: true },
       { at: yr(2023, 6), row: 1, diamond: true },
-      { at: yr(2024), row: 1, diamond: true, approx: true },
+      { at: yr(2024, 11), row: 1, diamond: true },
       { at: yr(2025), row: 1, diamond: true, approx: true },
       { at: yr(2026, 2), row: 1, diamond: true },
       { at: yr(2026, 8), row: 1, diamond: true },
@@ -165,7 +167,7 @@ function Axis() {
 }
 
 const points = [
-  'Symptoms began in 2007-08, on the left side. Parkinson\'s treatment began in 2014, Lyme was confirmed in Jul 2025, about 17 years after onset.',
+  'Symptoms began in 2007-08, on the left side. Parkinson\'s treatment began in 2014. A Lyme screening test was positive in Jul 2025; confirmatory tests in 2026 were negative.',
   'From 2022 many treatments overlap, so any change can\'t be put down to one of them.',
   'Digestive problems followed the 2025-26 antibiotics. The thyroid episode followed medication taken by mistake.',
 ];
@@ -192,7 +194,7 @@ export function StorySlide() {
             ))}
           </ul>
           <p className="w-[36%] text-[10px] leading-snug" style={{ color: 'var(--slide-text-muted)' }}>
-            {t('Still to ask: the Lyme immunoblot report (which bands, IgM or IgG).')}
+            {t('Records date the onset between 2006 and 2009. A first MRI in 2011 was normal.')}
           </p>
         </div>
       </div>

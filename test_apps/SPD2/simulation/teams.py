@@ -16,7 +16,8 @@ making the job bigger. An association: work that runs long collects people as we
 
 Where the team is set before the work starts (DSLIB IT, the schedule assigning employees to each activity), the
 team as information known in advance: each step's effort forecast, leave-one-out, as the median effort per agent at
-the step times the team, against the plain median effort at the step.
+the step times the team, against the plain median effort at the step. Both comparators: a contract binds one agent,
+so the model has no team to forecast from.
 
    simulation.teams.main(dataset, metric, unit, elapsed=None, kind=None, size=None, planned=False)"""
 

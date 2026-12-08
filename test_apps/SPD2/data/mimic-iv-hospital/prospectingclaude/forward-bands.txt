@@ -1,0 +1,10 @@
+mimic-iv-hospital duration, forward between anchor year groups: each later group's recorded steps forecast from the earlier groups' records alone, beside leave-one-out on the same steps; typical error model / plain median, over at r 0.8, closer / further than the plain
+  admissions by group: 2008 - 2010 4244, 2011 - 2013 2105, 2014 - 2016 1728, 2017 - 2019 1355, 2020 - 2022 568
+  2011 - 2013 from 1 earlier group(s), forward (n 911 steps, 300 admissions): 73% / plain 64%, over 0.30, closer 357 / further 553 (p 0.000)
+  2011 - 2013 from 1 earlier group(s), leave-one-out (n 911 steps, 300 admissions): 78% / plain 64%, over 0.26, closer 339 / further 571 (p 0.000)
+  2014 - 2016 from 2 earlier group(s), forward (n 918 steps, 300 admissions): 77% / plain 69%, over 0.32, closer 372 / further 546 (p 0.000)
+  2014 - 2016 from 2 earlier group(s), leave-one-out (n 918 steps, 300 admissions): 77% / plain 69%, over 0.29, closer 366 / further 552 (p 0.000)
+  2017 - 2019 from 3 earlier group(s), forward (n 1055 steps, 300 admissions): 75% / plain 75%, over 0.35, closer 457 / further 595 (p 0.000)
+  2017 - 2019 from 3 earlier group(s), leave-one-out (n 1055 steps, 300 admissions): 72% / plain 75%, over 0.30, closer 469 / further 584 (p 0.000)
+  2020 - 2022 from 4 earlier group(s), forward (n 1024 steps, 300 admissions): 80% / plain 74%, over 0.33, closer 456 / further 566 (p 0.001)
+  2020 - 2022 from 4 earlier group(s), leave-one-out (n 1024 steps, 300 admissions): 80% / plain 74%, over 0.32, closer 461 / further 561 (p 0.002)

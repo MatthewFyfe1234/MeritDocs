@@ -6,11 +6,14 @@ accumulate along paths), source/ (the raw data, if any), and the model's JSON fi
 
 list_datasets()        the datasets, as [{id, name, credit}]
 load_model(id)         one dataset's model, checked (see checks) and read
-load_derivation(id, i) project i's process, derived from its selection
-load_project(id, i, r) project i of a dataset (see project)
-offer(M, selections, i, r)  project i offered from a loaded model
-delivered(M, i, order) project i's recorded values, accumulated (see delivery)
-experience(M)          each agent's experience so far at each step
+load_derivation(id, i) project i's process G_T-hat, derived from its selection
+load_project(id, i, r) project i of a dataset as offered, an Offer (see project.project)
+offer(M, selections, i, r)  project i's Offer from a loaded model, at time t given what is committed
+delivered(M, i, order) project i's recorded values, accumulated (see project.delivery)
+experience(M)          each agent's experience n_a(s) so far at each step
+
+A project as the model holds it, Project_i = (T-hat, {(C(j), a_j)}, tau_i), is project.Project (see
+project.holding); its Offer and Delivery are derived from it.
 """
 
 import json
@@ -26,7 +29,7 @@ from business.structure.derivation import derive
 from business.structure.mapping import read_mapping
 from business.structure.process import evaluate, read_master_process
 from business.structure.resources import read_resources
-from business.structure.specification import read_master_specification, read_selection
+from business.structure.specification import read_master_specification, read_selection, with_derived
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 PARTS = ["master_specification", "master_process", "resources", "selections", "trace", "floors",
@@ -44,7 +47,7 @@ def dataset_dir(dataset_id):
 
 # The order the datasets are listed in: the generic one, Vanhoucke's, the hospital, software, then cases handled
 # in an office, construction and manufacturing, then work in the field. Any not listed follow, by id.
-ORDER = ["generic", "dslib-it", "dslib-construction", "mimic-iv", "moodle", "bpic2012", "scales", "sf-buildings", "levy",
+ORDER = ["generic", "dslib-it", "dslib-construction", "mimic-iv-hospital", "moodle", "bpic2012", "scales", "sf-buildings", "levy",
          "pharma", "msha", "hot", "wahis", "lade"]
 
 
@@ -89,21 +92,26 @@ def _read_model(dataset_id, path):
     agents, tools, materials = read_resources(parts.get("resources", {}))
     settings = read(path / "dataset.json")
     G = read_master_process(parts["master_process"])
+    T = read_master_specification(parts["master_specification"])
     return {
-        "T": read_master_specification(parts["master_specification"]),
+        "id": dataset_id,                                # the dataset it was read from
+        "T": T,
         "G": G,
         "mu": read_mapping(parts["master_specification"]),
         "agents": agents,
         "tools": tools,
         "materials": materials,
-        "selections": {i: read_selection(tree) for i, tree in parts.get("selections", {}).items()},
+        "selections": {i: with_derived(read_selection(tree), T)            # derived descriptors' values filled
+                       for i, tree in parts.get("selections", {}).items()},
         "trace": read_trace(parts.get("trace", [])),
         "floors": {x: (f["descriptor"], f["floor"]) for x, f in parts.get("floors", {}).items()},
-        "credited": parts.get("credited", {}),           # n-tilde_a(s): {agent: {step: amount}}
+        "credited": parts.get("credited", {}),           # n-tilde_a(s), exposure credited by hand: {agent: {step: amount}}
         "given": parts.get("given", {}),                 # given forecasts: {step: {metric: value}}
         "operators": {m: OPERATORS[name] for m, name in settings.get("operators", {}).items()},
         "uses": read_uses(settings.get("uses", {}), G),
         "contexts": settings.get("contexts", {}),        # {step: context name} (see CONTEXTS)
+        "least": settings.get("least", 1),               # the past projects a context needs, the wider one's
+                                                         # forecast below it (see project.in_context_or_wider)
         "records": settings.get("records", {}),          # how the importer dates the records (importers.common.records_as)
     }
 
@@ -128,18 +136,23 @@ def load_derivation(dataset_id, i):
 
 
 def load_project(dataset_id, i, r):
-    """Project i of a dataset, read at the r-percentile."""
+    """Project i of a dataset as offered, its Offer, read at the tolerated risk 1 - r."""
     M = load_model(dataset_id)
     return offer(M, M["selections"], i, r)
 
 
-def offer(M, selections, i, r, memo=None, ready=None, holders=None):
-    """Project i offered from a loaded model M, its selection among selections (a new project's
-       included), read at the r-percentile, with the dataset's floors, credited experience, given
-       forecasts and contexts, each step with a context forecast in it once ready, ready giving when
-       its steps became ready, {step: time}, and holders each job's contract holder once taken, {job:
-       agent}. A given forecast is a number, or a formula over descriptors read at the step's values in
-       this project, D(s, i), as an estimate that scales with size."""
+def offer(M, selections, i, r, memo=None, ready=None, holders=None, committed=None, step_contexts=None, least=1,
+          weigh=None):
+    """Project i's Offer from a loaded model M, its selection among selections (a new project's
+       included), read at the tolerated risk 1 - r, with the dataset's floors lambda_x,d, credited exposure
+       n-tilde_a(s), given forecasts and contexts, each step with a context c forecast in it once ready,
+       ready giving when its steps became ready, {step: time}, holders each job's contract holder a_j
+       once taken, {job: agent}, and committed the values recorded at the steps complete, K_t, {step:
+       {metric: value}}, for the project's forecasts at time t, X_m^t, and step_contexts further
+       contexts read from the trace at a step, filtered with a fallback below least past projects or
+       weighted against the wider context at h / (h + weigh) (see project.project). A given
+       forecast is a number, or a formula over descriptors read at the step's values in this project,
+       D(s, i), as an estimate that scales with size."""
     credited = {(a, s): n for a, steps in M["credited"].items() for s, n in steps.items()}
     given = {}
     for s, metrics in M["given"].items():
@@ -150,12 +163,14 @@ def offer(M, selections, i, r, memo=None, ready=None, holders=None):
                 given[(s, m)] = y
     return project(i, r, M["T"], M["G"], M["mu"], selections, M["agents"], M["trace"],
                    floors=M["floors"], credited=credited, given=given, operators=M["operators"],
-                   uses=M["uses"], memo=memo, contexts=M["contexts"], ready=ready, holders=holders)
+                   uses=M["uses"], memo=memo, contexts=M["contexts"], ready=ready, holders=holders,
+                   committed=committed, step_contexts=step_contexts, least=max(least, M.get("least", 1)),
+                   weigh=weigh)
 
 
 def delivered(M, i, order=None, holders=None):
-    """Project i's Delivery from a loaded model M: its records, accumulated with the dataset's
-       operators, its steps executed in order, each job's steps by its contract holder where holders
+    """Project i's Delivery from a loaded model M: its records tau_i, accumulated with the dataset's
+       operators, its steps executed in order, each job's steps by its contract holder a_j where holders
        gives them, {job: agent}."""
     process = derive(M["selections"][i], M["mu"], M["G"])
     return delivery(i, process, M["G"], M["mu"], M["selections"], M["trace"], M["operators"], order,

@@ -18,7 +18,7 @@ import polars as pl
 
 from business import DATA
 
-SOURCE = DATA / "mimic-iv" / "source"
+SOURCE = DATA / "mimic-source"                   # the full MIMIC-IV, as published (moved 2026-12-05)
 CACHE = SOURCE / "cache"
 SEVERITY = re.compile(r"\s+W(/O)?\s+(MCC|CC|CC/MCC|MV.*|O\.R\..*|CARD CATH.*|COMPLICATING.*)$")
 

@@ -4,28 +4,32 @@ at the step within the export (so from the export's first day, mid-career). The 
 not ones the sources record. The dates split in half by each project's first record; the first half is the past.
 
    contract   each second-half job held by an agent at or above the floor, its contract forecast (business.offer,
-              read at r 0.5 and r 0.8) from the past records of agents at or above the floor at the time (floored),
-              against everyone's (pooled): does forecasting from the eligible agents' records fit what they then do?
+              read at r 0.5 and r 0.8) with the floor set in the model, on executions, HOT's histories credited by
+              hand, so Elig(j) and the contract in its context are the model's (floored), against everyone's
+              (pooled): does forecasting in the eligible agents' context fit what they then do?
    known      each second-half step done by one agent, scored for those at or above the floor (admitted) and below it
-              (excluded) against two forecasts of the step: everyone's past records (pooled), and those mixed with the
-              agent's own, their share h / (h + K) for h past records of the agent at the step (agent): does the
-              floor's advantage remain once the forecast knows the agent?
+              (excluded) against two forecasts of the step: everyone's past records (pooled), and the model's forecast
+              in the agent's context, its own records mixed with everyone's at h / (h + K) (agent): does the floor's
+              advantage remain once the forecast knows the agent?
+
+   (2026-12-07: the floor, the agent's mix and the machine shop's experience now the model's, before kept here.)
 
    Typical error at r 0.5 and the share over r 0.8 (nominal 0.20).
 
    py -m simulation.floors_known hot|levy      writes data/<dataset>/prospectingclaude/floors-known.txt"""
 
 import bisect
-import random
 import statistics as st
 import sys
 
 import business
+from business.analysis.experience import amount
 from business.analysis.forecasting import distribution, recorded_value
+from business.project import agent_samples
 from business.structure.derivation import derive
 from simulation import results
 from simulation.progress import Progress, records_by_project
-from simulation.scoring import beyond, error
+from simulation.scoring import beyond, error, q
 
 K, SAMPLES, CAP = 20, 2000, 300
 FLOORS = {"hot": (10, 50), "levy": (20, 100)}
@@ -49,19 +53,15 @@ def hot_exposure(M):
 
 
 def within_exposure(M):
-    """exposure(agent, step, time): the agent's earlier records at the step in the trace."""
-    seen = {}
-    for r in M["trace"]:
-        if r.agents and r.time:
-            for a in r.agents:
-                seen.setdefault((a, r.step), set()).add((r.project, r.time))
-    times = {k: sorted(t for _, t in v) for k, v in seen.items()}
-    return lambda a, s, t: bisect.bisect_left(times.get((a, s), []), t)
+    """exposure(agent, step, time): the agent's executions of the step before the time, the model's count
+       (business.analysis.experience.amount over the records begun before it; 2026-12-07, before, counted here)."""
+    timed = sorted((str(r.time), k) for k, r in enumerate(M["trace"]) if r.time)
+    keys = [t for t, _ in timed]
 
-
-def q(xs, p):
-    xs = sorted(xs)
-    return xs[min(len(xs) - 1, int(p * len(xs)))]
+    def exposure(a, s, t):
+        before = [M["trace"][k] for _, k in timed[:bisect.bisect_left(keys, str(t))]]
+        return amount(before, a, s, None, M["selections"], M["mu"])
+    return exposure
 
 
 def run(dataset):
@@ -84,16 +84,25 @@ def run(dataset):
     later = sorted(i for i, t in began.items() if t >= cut and i in S)
     if len(later) > CAP:
         later = [later[k * len(later) // CAP] for k in range(CAP)]
-    rng = random.Random(0)
     lines = [f"{dataset} {metric}, floors on experience ({'from the first task' if dataset == 'hot' else 'from the export'}"
              f"'s first day); typical error (share over r 0.8, nominal 0.20)"]
-    by_agent = {}
+    # the floor as the model sets one (2026-12-07; before, the trace thinned here to the agents above it): on
+    # executions, on every node that brings a step, with HOT's histories beyond the trace credited by hand, n-tilde,
+    # as at the cut; Elig(j) and the contract in its context are then the model's
+    in_past = {}
     for r in past:
-        if r.metric == metric and r.agents and len(r.agents) == 1:
-            by_agent.setdefault((next(iter(r.agents)), r.step), []).append(r)
+        for a in (r.agents or ()):
+            in_past.setdefault((a, r.step), set()).add(r.project)
+    credited = {}
+    if dataset == "hot":
+        cut_time = min((r.time for r in M["trace"] if r.time and began.get(r.project, "") >= cut), default=None)
+        for (a, s), ps in in_past.items():
+            beyond_trace = (exposure(a, s, cut_time) or 0) - len(ps) if cut_time else 0
+            if beyond_trace > 0:
+                credited.setdefault(a, {})[s] = beyond_trace
     for floor in FLOORS[dataset]:
-        eligible = lambda r: r.agents and len(r.agents) == 1 and (exposure(next(iter(r.agents)), r.step, r.time) or 0) >= floor
-        floored_past = [r for r in past if r.metric != metric or eligible(r)]
+        floored = {**M, "trace": past, "credited": credited,
+                   "floors": {x: ("executions", floor) for x, ss in mu.steps.items() if ss}}
         bar = Progress(f"{dataset} floor {floor}", len(later))
         contract = {"pooled": [], "floored": []}
         known = {(who, kind): [] for who in ("admitted", "excluded") for kind in ("pooled", "agent")}
@@ -101,8 +110,9 @@ def run(dataset):
         for i in later:
             bar.step()
             steps = derive(S[i], mu, G).steps
-            offers = {(kind, r): business.offer({**M, "trace": tr}, S, i, r, memo=mm)
-                      for kind, tr, mm in (("pooled", past, memo_p), ("floored", floored_past, memo_f))
+            offers = {(kind, r): business.offer(model_, S, i, r, memo=mm)
+                      for kind, model_, mm in (("pooled", {**M, "trace": past, "floors": {}}, memo_p),
+                                               ("floored", floored, memo_f))
                       for r in (0.5, 0.8)}
             for j in {G.steps[s].job for s in steps}:
                 js = [s for s in steps if G.steps[s].job == j]
@@ -132,12 +142,10 @@ def run(dataset):
                                       memo=memo_p)
                 if pooled is None:
                     continue
-                mine = by_agent.get((a, s), [])
-                alone = distribution(s, metric, i, mine, S, mu, T, uses=M["uses"].get(metric), samples=SAMPLES) \
-                    if mine else None
-                h = len({r.project for r in mine})
-                agent = pooled if alone is None else [rng.choice(alone) if rng.random() < h / (h + K)
-                                                      else rng.choice(pooled) for _ in range(SAMPLES)]
+                # the agent's own records mixed with everyone's at h / (h + K), the model's (2026-12-07; before,
+                # mixed here by hand)
+                agent = agent_samples(s, metric, a, pooled, i, past, S, mu, T, None, memo_p, K,
+                                      uses=M["uses"].get(metric), samples=SAMPLES)
                 who = "admitted" if e >= floor else "excluded"
                 for kind, f in (("pooled", pooled), ("agent", agent)):
                     known[(who, kind)].append((y, q(f, 0.5), q(f, 0.8)))

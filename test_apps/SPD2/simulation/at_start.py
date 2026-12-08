@@ -1,6 +1,6 @@
 """Forecasting from what is known at the start: the provided selection (the root's instance and its descriptors) and
 not the nodes added after it, which the main evaluation reads back from the steps that ran and gives both forecasts
-in advance. As simulation.mimic_iv.admission, generalised.
+in advance. First tried on the first MIMIC-IV (removed 2026-12-05), generalised.
 
    model      a mix of the model's forecasts (business.offer) over the courses past projects took: each course the
               nodes below the root in a past project of the same categorical root values (all past projects where

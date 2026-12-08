@@ -29,14 +29,6 @@ def generic(kind):
     return lambda M, metric: labels(M, metric, kind)
 
 
-def mimic(name):
-    def build(M, metric):
-        from simulation.mimic_iv import wholestay as w
-        return {"hour": w.hour_labels, "agent": w.agent_labels, "service": w.service_labels, "make": w.make_labels,
-                "propofol": w.propofol_labels}[name](M)
-    return build
-
-
 def levy(name):
     def build(M, metric):
         from simulation.levy.prospecting import context_labels
@@ -48,7 +40,6 @@ def levy(name):
 RUNS = {"moodle": (["turnaround"], 200, {"weekday": generic("weekday")}),
         "msha": (["days", "hours"], 300, {"office": generic("agent")}),
         "lade": (["minutes"], 500, {"hour": generic("hour"), "courier": generic("agent")}),
-        "mimic-iv": (["duration"], None, {n: mimic(n) for n in ("hour", "agent", "service", "make", "propofol")}),
         "levy": (["hours"], None, {n: levy(n) for n in ("worker", "machine", "shift", "weekday")}),
         "sf-buildings": (["days"], 300, {"month": generic("month"), "contractor": generic("agent")}),
         "bpic2012": (["turnaround"], 300, {"hour": generic("hour"), "staff": generic("agent")}),
@@ -57,7 +48,7 @@ RUNS = {"moodle": (["turnaround"], 200, {"weekday": generic("weekday")}),
         "pharma": (["hours"], None, {"weekday": generic("weekday")})}
 
 # The context that names who did the work, for the pooled part: each agent's own records mixed with everyone's
-AGENT = {"levy": "worker", "mimic-iv": "agent", "msha": "office", "lade": "courier", "sf-buildings": "contractor",
+AGENT = {"levy": "worker", "msha": "office", "lade": "courier", "sf-buildings": "contractor",
          "bpic2012": "staff", "wahis": "reporter", "hot": "mapper"}
 
 

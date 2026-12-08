@@ -16,8 +16,10 @@ forecast replaced by that one for each arm:
    bagging  BAG = 50: the fit refitted on 50 resamples of the points, as dslib_it/combined.py (2026-12-01: these two
             beyond the DSLIB sources)
 
-   py -m simulation.fit_variants <dataset> <set>     set fallback, ratio, robust, recency, ridge or bagging, each against the model
-                                                     as it is; writes fit-<set>.txt
+   py -m simulation.fit_variants <dataset> <set> [kind=categorical|numerical]     set fallback, ratio, robust, recency,
+                                                     ridge or bagging, each against the model as it is; writes
+                                                     fit-<set>[-<kind>].txt; with kind, both arms reading only the
+                                                     descriptors of that kind
 
 Each dataset's main evaluation, contexts off, at its usual settings; every arm scored on the projects every arm's
 model and the baseline forecast, with how many the model forecast in each arm. Typical error, ratio error (over and
@@ -31,12 +33,14 @@ import sys
 import business
 import preparation
 from simulation import evaluation, fit_trials, results
-from simulation.scoring import error, ratio_error
+from simulation.descriptors import of_kind
+from simulation.hooks import model
+from simulation.scoring import error, median, ratio_error
 
 RUNS = {"bpic2012": ("turnaround", 300), "wahis": ("days", 300), "msha": ("hours", 300), "levy": ("hours", None),
         "pharma": ("hours", None), "dslib-it": ("duration", None), "moodle": ("turnaround", 200),
         "scales": ("duration", 300), "sf-buildings": ("days", 300), "hot": ("work", None), "lade": ("minutes", 500),
-        "dslib-construction": ("cost", None), "etp": ("turnaround", None), "mimic-iv": ("duration", None),
+        "dslib-construction": ("cost", None), "etp": ("turnaround", None),
         "mimic-iv-hospital": ("duration", None)}
 ARMS = ("as is", "widen", "shrink", "both")
 
@@ -67,17 +71,16 @@ def arm(name, dataset):
         evaluation.baseline = base
 
 
-def median(v):
-    v, n = sorted(v), len(v)
-    return None if not n else v[n // 2] if n % 2 else (v[n // 2 - 1] + v[n // 2]) / 2
-
-
-def main(dataset, arms="main"):
+def main(dataset, arms="main", *rest):
     metric, per_fold = RUNS[dataset]
+    # kind=categorical|numerical (2026-12-05): every arm reading only the descriptors of that kind
+    # (simulation.descriptors.of_kind), as the descriptors' runs do, so a variant is tried where the kind gains
+    kind = next((a.split("=", 1)[1] for a in rest if a.startswith("kind=")), None)
     runs, stepped = {}, {}
     for name in ARMS if arms == "main" else ("as is", arms):
         print(f"{dataset}: arm {name}", file=sys.stderr, flush=True)
-        with arm(name, dataset):
+        reading = model(uses=of_kind(metric, kind)) if kind else contextlib.nullcontext()
+        with arm(name, dataset), reading:
             e = evaluation.evaluation(dataset, per_fold=per_fold, metric=metric, contexts=False)
         runs[name] = {p["project"]: p for p in e["projects"]}
         if "every_step" in e:                            # scored by step (evaluation.by_steps, 2026-12-02)
@@ -93,7 +96,7 @@ def main(dataset, arms="main"):
                          f"{a['summary'][0.8]['model']:>10.2f}  {p['closer']} / {p['further']}, p {p['p']:.3f}")
         text = "\n".join(lines)
         print(text, flush=True)
-        name = "fit-variants.txt" if arms == "main" else f"fit-{arms}.txt"
+        name = ("fit-variants" if arms == "main" else f"fit-{arms}") + (f"-{kind}" if kind else "") + ".txt"
         (results(dataset) / name).write_text(text + "\n", encoding="utf-8")
         return
     has = lambda p, kind: p[kind].get(0.5) is not None
@@ -107,8 +110,8 @@ def main(dataset, arms="main"):
     for name, ps in runs.items():
         n = sum(has(p, "model") for p in ps.values())
         row = []
-        for kind in ("model", "baseline"):
-            pairs = [(ps[q]["actual"], ps[q][kind]) for q in common if has(ps[q], kind)]
+        for side in ("model", "baseline"):
+            pairs = [(ps[q]["actual"], ps[q][side]) for q in common if has(ps[q], side)]
             row.append((median([error(a, f[0.5]) for a, f in pairs]), median([ratio_error(a, f[0.5]) for a, f in pairs]),
                         sum(a > f[0.8] for a, f in pairs) / len(pairs) if pairs else None))
         (mt, mr, mo), (bt, br, bo) = row
@@ -117,9 +120,9 @@ def main(dataset, arms="main"):
                      f"{two(mo):>7} / {two(bo):<5}")
     text = "\n".join(lines)
     print(text, flush=True)
-    name = "fit-variants.txt" if arms == "main" else f"fit-{arms}.txt"
+    name = ("fit-variants" if arms == "main" else f"fit-{arms}") + (f"-{kind}" if kind else "") + ".txt"
     (results(dataset) / name).write_text(text + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:3])
+    main(*sys.argv[1:])

@@ -20,15 +20,10 @@ from business.analysis.forecasting import distribution, recorded_value, served
 from simulation import across
 from simulation.descriptors import RUNS
 from simulation.progress import Memo, Progress, plan, records_by_project
-from simulation.scoring import beyond, error
+from simulation.scoring import beyond, error, q
 
 FALLBACK, SAMPLES, CAP = 20, 2000, 300
-DATASETS = ("dslib-it", "dslib-construction", "levy", "bpic2012", "scales", "sf-buildings", "msha", "wahis", "mimic-iv")
-
-
-def q(xs, p):
-    xs = sorted(xs)
-    return xs[min(len(xs) - 1, int(p * len(xs)))]
+DATASETS = ("dslib-it", "dslib-construction", "levy", "bpic2012", "scales", "sf-buildings", "msha", "wahis")
 
 
 def run(dataset, metric, say):

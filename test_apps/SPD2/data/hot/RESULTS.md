@@ -9,7 +9,7 @@ executor-trends.txt, transfer.txt, selection.txt and unfolding-turnaround.txt in
 
 | | Model | Baseline |
 |---|---|---|
-| Typical error | 147% | 1034% |
+| Typical error | 145% | 879% |
 | Ratio error (over and under alike) | 177% | 1039% |
 | Over at r 0.5 (nominal 0.50) | 0.84 | 0.86 |
 | Over at r 0.8 (nominal 0.20) | 0.58 | 0.78 |
@@ -23,8 +23,8 @@ context), accumulated along the process (descriptors-off-work.json, 500 tasks): 
 
 | Step | n | Model / plain | Over at r 0.5 / 0.8 |
 |---|---|---|---|
-| Map | 500 | 99% / 196% | 0.74 / 0.50 |
-| Validate | 500 | 477% / 81% | 0.92 / 0.92 |
+| Map | 500 | 97% / 195% | 0.74 / 0.50 |
+| Validate | 500 | 470% / 81% | 0.92 / 0.92 |
 
 Validation with the descriptors fails: forecast far too short in nine tasks of ten, where without them it is 86%
 against the plain median's 85% (0.25 over at r 0.8). It is the test window (window.txt): forecast leave-one-out, so
@@ -56,12 +56,16 @@ own's share h / (h + k), best k shown; each arm on the same cases.
 
 With only the records ended before each week, nearly every validation has five or fewer before it.
 
-Development and stability (executor-trends.txt, each month adjusted):
+Development and stability (executor-trends.txt, each month adjusted; each step done by one volunteer against the
+model's forecast of it, 2026-12-07):
 
 | Step | Volunteers | Per doubling of own experience (95% interval) | Getting quicker | Rank correlation, halves |
 |---|---|---|---|---|
-| Map | 185 | +1.8% (-4.3% to +8.8%) | 44% | 0.54 |
-| Validate | 30 | +3.7% (-5.4% to +15.2%) | 60% | 0.89 |
+| Map | 29 | -3.0% (-22.2% to +16.5%) | 62% | too few |
+| Validate | 28 | -12.3% (-23.5% to +6.3%) | 71% | 0.60 (6) |
+
+About half the mapped tasks pass through several mappers (1,325 of 2,486), and few of the rest's mappers have enough
+tasks, so 29 volunteers remain where there were 185.
 
 ## Transfer
 
@@ -78,10 +82,11 @@ tested, the rest kept to train on; transfer-half.txt; steps, at 100 of its own o
 
 Each project's own tasks are better from 10 to 30 of them. Over at r 0.8: own 0.16-0.25, the others 0.03-0.30.
 
-The two mixed at each step, the project's own share h / (h + 20) (transfer-half-mix.txt): from 30 of its own within 1
-to 6 points of its own (9838 76% against 95% own at 30, better; 10881 45%; 7588 63%; 4944 73%; 13893 54%), below the
-others' in every project, 0.11-0.28 over at r 0.8. At 10 of its own Laos (4944) mixed reaches 347%, the others'
-forecasts there near zero.
+The two mixed at each step, the project's own share h / (h + 20) (transfer-half-mix.txt, rerun 2026-12-07): from 30
+of its own within 1 to 5 points of its own in three projects (10881 46% against 44%; 7588 63% against 58%; 13893 53%
+against 54%), better in one (9838 75% against 95%), 15 points worse in Laos (4944, 72% against 57%); below the
+others' in every project, 0.12-0.28 over at r 0.8. At 10 of its own Laos mixed reaches 361%, the others' forecasts
+there near zero.
 
 ## Further tests
 
@@ -106,8 +111,8 @@ faster of those who looked at a task took it: who looked is not recorded.
 
 ### The model on the same records as the baseline
 
-The model on the same records as the baseline (finished-only.txt, 2026-11-28): cut to the finished tasks' records,
-the model on the 50 tasks gives 1,034%, the baseline's own figure, against 147% with every ended step: its forward
+The model on the same records as the baseline (finished-only.txt, rerun 2026-12-05): cut to the finished tasks'
+records, the model on the 50 tasks gives 879%, the baseline's own figure, against 145% with every ended step: its forward
 lead is entirely the records of tasks still open, which only the steps can use.
 
 ### The validation's outcome as a categorical metric
@@ -158,22 +163,78 @@ Floors on experience against forecasts that know the agent (floors-known.txt, re
 
 ### Forecasting during progress
 
-Forecasting during progress (unfolding-turnaround-paired.txt, rerun): after mapping, validation's turnaround, 40
-tasks; model 1117%, baseline 1025%, both over their r 0.8 in 0.95, the window again; validation's wait for a volunteer forecasts poorly either way.
+Forecasting during progress (unfolding-turnaround-paired.txt, rerun 2026-12-07, unchanged): after mapping, validation's
+turnaround, 235 tasks; model 1441%, baseline 1865%, the model closer in 158 against 77 (p < 0.001), but both over their
+r 0.8 in 0.96-0.97, the window again; validation's wait for a volunteer forecasts poorly either way.
 The task's own record so far (own-record.txt, 50 tasks): the model 1322%, the record worse fitted on the tasks before
 (1395%) and in full (2529%); not read, the forecast already failing.
 
 ### Effects across the network
 
-Effects across the network (downstream.txt): who mapped a task and its validation, done by another volunteer: 16.8%
-of the validator's work's variation lies between mappers, 29.9% of validation's turnaround (no shuffle of 200 as
-high); not persistent or forecastable, few mappers active in both halves of the dates (4). Measured fairly, each
-validator's own tendency taken out and only mappers whose tasks reached 3+ validators compared: 11.9% of the
-validator's work between mappers (no shuffle as high).
+Effects across the network (downstream.txt, against the model's forecast of the validation, 2026-12-07): who mapped
+a task and its validation, done by another volunteer: 20.8% of the validator's work's variation lies between mappers,
+30.6% of validation's turnaround (no shuffle of 200 as high); not persistent or forecastable (85% either way), few
+mappers active in both halves of the dates. Measured fairly, each validator's own tendency taken out and only mappers
+whose tasks reached 3+ validators compared: 16.9% of the validator's work between mappers (no shuffle as high).
+
+### Criteria on performance, newcomers set aside and placebos
+
+Floors set at the cut, everything read through the model (floors.txt, 2026-12-07; work, 2 steps, 1,552 second-half
+steps done by one volunteer, against the model's forecast, which already reads the task, so floors-like.txt is the
+same): the floors pick the wrong volunteers. The level floor admits mappers 12.4 times the forecast and 0.92 over its
+r 0.8, against the excluded's 2.08 and 0.46; the r 0.8 floor 8.2 and 0.85 against 2.3 and 0.50; experience 4.3 and
+0.70 against 3.3 and 0.58. Volunteers who looked quick at the cut ran slow after it; the forecast itself runs far
+short here (everyone 0.62 over its r 0.8).
+
+### Deviations, the certain overruns set aside
+
+With half a task's steps done (claims.txt; 50 tasks, 58% overrunning): a flag followed by an overrun 96% of the time;
+leaving out the 24 already past the whole task's r 0.8 (26 tasks, 19% overrunning), raised on 4% and never followed by
+an overrun. The warning is the certain overruns.
+
+### Allocation from the trace, read back
+
+The top pick by the model's forecast in each eligible volunteer's context (5 or more executions, the model's count)
+did none of the 254 jobs scored; a random pick 13 (allocation.txt, 2026-12-07).
+
+### Contracts over the eligible agents
+
+Identical either way (contracts-eligible.txt; 358 jobs). With a floor of five earlier records at the job, the
+eligible agents' forecast further on 251 jobs, closer on 107 (contracts-eligible-floor5.txt).
+
+### Attribution within the week and like tasks
+
+Each step done by one volunteer, as a ratio to the model's forecast of it, against its cell's median, the same ISO
+week and kind of task (within-week.txt, 2026-12-07; 200 shuffles within cells): the validators 22% of the variation
+between them, beyond every shuffle, their order not shown to hold across the halves (+0.30 on 5, shuffled -0.07); the
+mappers 45% between them, beyond every shuffle, too few with records in both halves.
+
+### Contention under self-selection
+
+A task locked for mapping by two or more mappers before it was mapped, one letting it go and another taking it, against
+one mapper (simulation.hot.prospecting.contention; 2,486 tasks, 1,325 with 2 or more): 1.57 times their like tasks'
+hours against 0.60, invalidated 46% against 10%; within like tasks (same project, area within a doubling; 24 cells)
+3.15 times, slower in 22 (p < 0.001), invalidated 6 points more. A lock let go may be a mapper stopping and another
+finishing rather than a contest, and a hard task may be let go because it is hard.
+
+Whether the task was hard before the contest (2026-12-05): the first mapper's hours before letting it go, against a
+single mapper's whole job on like tasks: 0.10 hours against 0.07 overall, within like tasks 0.55 times (shorter in 15
+of 24 cells, longer in 9, p 0.31). The first mapper let go well short of a whole job, so the task had not yet proved
+long when it changed hands; here the slowness comes with the handover, not before it. Whether the let-go marks a hard
+task the first mapper saw at a glance is not recorded.
+
+### Checks on chance (2026-12-05)
+
+- Deviations, clean (claims.txt): 50 tasks, 92% running over in their later step: nothing to read.
+- Criteria (floors.txt, 2026-12-07): the level and r 0.8 floors -0.45 and -0.35 in overruns, the admitted worse,
+  -0.79 to -0.29 and -0.75 to -0.02 resampling (8 and 4, 7 and 5 volunteers); the experience floor -0.11 (39 draws of
+  50 as high), none.
+- Persistence within the week (within-week.txt, 2026-12-07): validators +0.30 on 5, 49 of 200 shuffles as high, not
+  shown (+0.77 on 6 before, 13 of 200).
 
 ## Reading
 
-- With each week's past only the records ended before it, the whole task fails with the descriptors (147% on the
+- With each week's past only the records ended before it, the whole task fails with the descriptors (145% on the
   50 tasks they forecast), validation's descriptor fit forecasting far too short; without them 120%, level with the
   baseline. It is the test window: leave-one-out 68% against 67%, calibrated.
 - Mapping is forecast far better than the plain median, from the task's project and area (99% against 196%), but

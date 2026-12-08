@@ -1,17 +1,21 @@
 bpic2012 turnaround: the amount still to come after k steps done, typical error (median |actual -
 forecast| / forecast at r 0.5) and share over the forecast at r 0.8 (nominal 0.20); n checkpoints.
   left out: 0 projects whose steps overlapped (9606 kept); the whole-project forecast exhausted (no sample beyond the amount spent, scored as nothing still to come, a miss) at 6 checkpoints
-  after 1 done (n 296): model 47% (0.33) | adjusted 96% (0.41) | dependent - | baseline 45% (0.31) | remaining 46% (0.30)
-      paired: the model's median closer in 142, the baseline's in 154, tied 0; sign test p 0.523
-      paired, the remaining steps whole: the model's median closer in 131, theirs in 165; sign test p 0.0549
+  after 1 done (n 296): model 46% (0.33) | adjusted 95% (0.42) | dependent - | baseline 45% (0.31) | remaining 46% (0.30)
+      typical error in turnaround: model 114.43 | adjusted 312.48 | baseline 125.66 | remaining 119.16
+      paired: the model's median closer in 145, the baseline's in 151, tied 0; sign test p 0.771
+      paired, the remaining steps whole: the model's median closer in 138, theirs in 158; sign test p 0.269
   after 2 done (n 186): model 49% (0.25) | adjusted 86% (0.27) | dependent - | baseline 56% (0.20) | remaining 51% (0.22)
-      paired: the model's median closer in 115, the baseline's in 71, tied 0; sign test p 0.00155
-      paired, the remaining steps whole: the model's median closer in 77, theirs in 109; sign test p 0.0228
-  after 3 done (n 99): model 74% (0.17) | adjusted 88% (0.25) | dependent - | baseline 81% (0.08) | remaining 77% (0.22)
-      paired: the model's median closer in 70, the baseline's in 29, tied 0; sign test p 4.61e-05
-      paired, the remaining steps whole: the model's median closer in 44, theirs in 55; sign test p 0.315
-  after 4 done (n 20): model 104% (0.25) | adjusted 95% (0.20) | dependent - | baseline 92% (0.20) | remaining 123% (0.30)
+      typical error in turnaround: model 76.89 | adjusted 216.22 | baseline 99.10 | remaining 71.00
+      paired: the model's median closer in 111, the baseline's in 75, tied 0; sign test p 0.0101
+      paired, the remaining steps whole: the model's median closer in 78, theirs in 108; sign test p 0.0332
+  after 3 done (n 99): model 75% (0.17) | adjusted 88% (0.25) | dependent - | baseline 81% (0.08) | remaining 77% (0.22)
+      typical error in turnaround: model 38.92 | adjusted 42.10 | baseline 124.70 | remaining 40.35
+      paired: the model's median closer in 71, the baseline's in 28, tied 0; sign test p 1.83e-05
+      paired, the remaining steps whole: the model's median closer in 48, theirs in 51; sign test p 0.841
+  after 4 done (n 20): model 132% (0.30) | adjusted 96% (0.20) | dependent - | baseline 92% (0.20) | remaining 123% (0.30)
+      typical error in turnaround: model 46.08 | adjusted 37.07 | baseline 127.97 | remaining 48.30
       paired: the model's median closer in 15, the baseline's in 5, tied 0; sign test p 0.0414
-      paired, the remaining steps whole: the model's median closer in 11, theirs in 9; sign test p 0.824
+      paired, the remaining steps whole: the model's median closer in 12, theirs in 8; sign test p 0.503
   Checks (scores that may be broken rather than poor; look before writing up):
       check baseline after 3: rarely exceeded at r 0.8 (0.08)

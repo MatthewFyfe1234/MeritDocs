@@ -20,7 +20,7 @@ import business
 from simulation import evaluation, fit_trials, hooks, results
 from simulation.plan_mix import mix
 from simulation.prospecting import model
-from simulation.scoring import error, ratio_error
+from simulation.scoring import error, median, ratio_error
 
 DATASET, METRIC, PLANNED = "dslib-it", "duration", "planned duration"     # or the houses' (main's argument)
 HOUSES = ("dslib-construction", "cost", "planned cost")
@@ -69,11 +69,6 @@ def arm(switches, m, descriptors):
         if m is not None:
             stack.enter_context(hooks.forecasting(mix(METRIC, PLANNED, m)))
         yield
-
-
-def median(v):
-    v, n = sorted(v), len(v)
-    return None if not n else v[n // 2] if n % 2 else (v[n // 2 - 1] + v[n // 2]) / 2
 
 
 def scored(rows):

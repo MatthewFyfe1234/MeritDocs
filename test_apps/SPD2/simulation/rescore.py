@@ -11,14 +11,9 @@ import re
 
 from business import DATA
 from simulation import results
-from simulation.scoring import error, ratio_error
+from simulation.scoring import error, median, ratio_error
 
 MAIN = re.compile(r"^evaluation-[a-z]+(-nocontext)?\.json$")
-
-
-def median(values):
-    v, n = sorted(values), len(values)
-    return None if not n else v[n // 2] if n % 2 else (v[n // 2 - 1] + v[n // 2]) / 2
 
 
 def rescored(path):

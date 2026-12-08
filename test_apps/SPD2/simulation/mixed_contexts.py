@@ -15,15 +15,14 @@ from collections import defaultdict
 import business
 from business.analysis import forecasting
 from simulation import across
-from simulation.coupled import generic, mimic
+from simulation.coupled import generic
 from simulation.hooks import forecasting as wrapped, pooled
 from simulation.prospecting import common, evaluate, fallback, model
 
 # dataset: (metric, projects a fold, [(context name, builder)])
 RUNS = {"moodle": ("turnaround", 200, [("month", generic("month")), ("week", generic("week")),
                                         ("weekday", generic("weekday"))]),
-        "bpic2012": ("turnaround", 300, [("hour", generic("hour"))]),
-        "mimic-iv": ("duration", None, [("hour", mimic("hour"))])}
+        "bpic2012": ("turnaround", 300, [("hour", generic("hour"))])}
 
 
 def shuffled(labels, seed=0):

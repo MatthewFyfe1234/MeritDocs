@@ -25,14 +25,9 @@ from business.structure.derivation import derive
 from simulation import evaluation, results
 from simulation.progress import Progress, records_by_project
 from simulation.running_bound import RUNS, bounded, cutoff
-from simulation.scoring import error, ratio_error, sign_test
+from simulation.scoring import error, median, ratio_error, sign_test
 
 RS = (0.5, 0.8)
-
-
-def median(v):
-    v, n = sorted(v), len(v)
-    return None if not n else v[n // 2] if n % 2 else (v[n // 2 - 1] + v[n // 2]) / 2
 
 
 def finished(M, given, metric):

@@ -10,7 +10,8 @@ change to the model that alters what it computes shows at once, whatever the dat
    descriptor steps  a descriptor naming the step it informs is read at that step and not at its node's other step
    fallback        with no past record at a step, no forecast, unless one is given, which is then taken
    resampling      with too few past records to fit, the forecast is the past values resampled
-   checks          a cyclic process, and a descriptor informing a step its node does not bring, are rejected
+   checks          a cyclic process, and a derived descriptor reading one not on its node or above it, are
+                   rejected
 
    py -m simulation.known_answers      prints each check, passed or failed; exits 1 if any fails"""
 
@@ -130,8 +131,10 @@ def checks():
             check_master_process(bad)
         except ValueError:
             rejected += 1
+    # a derived descriptor reading one on neither its node nor above it (2026-12-07; before, a descriptor
+    # informing a step outside its node's subtree, which the paper now allows, D(s, i) taking any instance)
     wrong = {**SPEC, "children": [{**SPEC["children"][0], "descriptors": [{"name": "p", "kind": "numerical",
-                                                                         "steps": ["c"]}]}]}
+                                                                         "formula": "2 * nowhere"}]}]}
     try:
         check_master_specification(wrong)
     except ValueError:

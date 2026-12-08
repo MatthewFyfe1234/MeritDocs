@@ -35,7 +35,7 @@ from pathlib import Path
 from business import DATA
 
 HOSPITAL = Path(r"C:\workspace\viewer\models\hospital")      # the hospital model, read only
-SOURCE = DATA / "mimic-iv" / "source"                          # the full MIMIC-IV, as published
+SOURCE = DATA / "mimic-source"                                 # the full MIMIC-IV, as published (moved 2026-12-05)
 OUT = DATA / "mimic-iv-hospital"                               # the model it scopes (mimic-iv-roles dropped, 2026-12-01)
 TREE_OUT = OUT / "source" / "tree"
 TOP = 5
@@ -63,8 +63,15 @@ def group_of(description):
 
 
 def table(rel):
+    """A MIMIC table's rows, streamed, with a line every EVERY rows so a long read shows progress (2026-12-05)."""
     with gzip.open(SOURCE / f"{rel}.csv.gz", "rt", encoding="utf-8", newline="") as f:
-        yield from csv.DictReader(f)
+        for n, row in enumerate(csv.DictReader(f), 1):
+            if n % EVERY == 0:
+                print(f"  {rel}: {n:,} rows read", file=sys.stderr, flush=True)
+            yield row
+
+
+EVERY = 5_000_000
 
 
 def choose():

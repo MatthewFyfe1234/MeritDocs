@@ -71,14 +71,6 @@ RUNS = {
         **{f"and {f}": (SF_NOW + [("permit", f)], [("permit", f)]) for f in SF_NEW},
         "and all five": (SF_NOW + [("permit", f) for f in SF_NEW], [("permit", f) for f in SF_NEW]),
     }),
-    "mimic-iv": ("duration", {
-        "now": (MIMIC_NOW, []),
-        "and prior admissions": (MIMIC_NOW + [("patient", "prior admissions")], []),
-        "and on dialysis": (MIMIC_NOW + [("patient", "on dialysis")], [("patient", "on dialysis")]),
-        "and the lab at arrival": (MIMIC_NOW + MIMIC_SEVERITY, []),
-        "and all": (MIMIC_NOW + [("patient", "prior admissions"), ("patient", "on dialysis")] + MIMIC_SEVERITY,
-                    [("patient", "on dialysis")]),
-    }),
 }
 
 

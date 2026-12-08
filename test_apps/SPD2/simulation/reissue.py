@@ -1,18 +1,20 @@
 """Contracts re-issued after extension: a job's contract offered from the selection known when the job began, against
 the contract re-offered from the selection as it grew, both scored on what the job's steps came to. Where the
-selection grows after a job has begun (a node added once its work started), the job's derived steps can change, and
-the model re-issues its contract.
+selection grows after a job has begun (a node added once its work started), the extension can touch the job (its
+steps, an instance mapping to them, its inputs or outputs: business.project.extends), and the model re-issues its
+contract.
 
 For each project, leave-one-out (every other project's records), and each job it ran: the selection when the job
 began, every instance whose steps' first record came before the job's first (and those with no steps, the
 structure), and the full selection. Each offered (business.offer), the job's contract read at r 0.5 and 0.8. Reports
-how often the grown selection changes the job's steps at all; and where it does, the original and re-issued
+how often the grown selection touches the job; and where it does, the original and re-issued
 contracts' typical error (|actual - forecast| / forecast at r 0.5) and share over at r 0.8.
 
 The re-issued contract is offered from the final selection, nodes added after the job ended among them, so it knows
 more than a re-issue during the job could: an upper bound on what re-issuing gains.
 
-   py -m simulation.reissue levy|dslib-it|dslib-construction      writes data/<dataset>/prospectingclaude/reissue.txt"""
+   py -m simulation.reissue <dataset of METRIC>      writes data/<dataset>/prospectingclaude/reissue.txt (at most CAP
+                                                     projects, evenly spaced, where a source has more)"""
 
 import json
 import statistics as st
@@ -20,6 +22,7 @@ import sys
 
 import business
 from business import DATA
+from business.project import extends
 from business.structure.derivation import derive
 from business.structure.specification import read_selection
 from simulation import results
@@ -27,7 +30,10 @@ from simulation.derivations import flatten, partial
 from simulation.progress import Progress
 from simulation.scoring import beyond, error
 
-METRIC = {"levy": "hours", "dslib-it": "cost", "dslib-construction": "cost"}
+METRIC = {"levy": "hours", "dslib-it": "cost", "dslib-construction": "cost",
+          # the sources whose selections grow in execution (2026-12-05), at most CAP projects evenly spaced
+          "msha": "days", "scales": "duration", "mimic-iv-hospital": "duration"}
+CAP = 500
 
 
 def main(dataset):
@@ -45,8 +51,12 @@ def main(dataset):
             k = (r.project, job_of.get(r.step))
             actual[k] = actual.get(k, 0.0) + r.value
     rows, changed, jobs = [], 0, 0
-    bar = Progress(f"{dataset} re-issue", len(M["selections"]))
-    for i, S in M["selections"].items():
+    ids = sorted(M["selections"])
+    if len(ids) > CAP:
+        ids = [ids[k * len(ids) // CAP] for k in range(CAP)]
+    bar = Progress(f"{dataset} re-issue", len(ids))
+    for i in ids:
+        S = M["selections"][i]
         bar.step()
         inst = flatten(trees[i])
         start = lambda x: min((first[(i, s)] for s in mu.steps.get(x["node"], ()) if (i, s) in first), default=None)
@@ -59,9 +69,8 @@ def main(dataset):
                 continue
             keep = {x["id"] for x, _ in inst if start(x) is None or start(x) <= began}
             S0 = read_selection(partial(trees[i], keep))
-            then = derive(S0, mu, G)
             jobs += 1
-            if {s for s in then.steps if job_of[s] == j} == {s for s in full.steps if job_of[s] == j}:
+            if not extends(j, S0, S, mu, G):
                 continue
             changed += 1
             early = {r: business.offer(past, {**M["selections"], i: S0}, i, r).contracts for r in (0.5, 0.8)}
@@ -69,7 +78,7 @@ def main(dataset):
             if None in (f(early, 0.5), f(early, 0.8), f(whole, 0.5), f(whole, 0.8)):
                 continue
             rows.append((actual[(i, j)], f(early, 0.5), f(early, 0.8), f(whole, 0.5), f(whole, 0.8), j))
-    lines = [f"{dataset} {metric}: {jobs} jobs begun; the selection grown after the job began changed its steps in "
+    lines = [f"{dataset} {metric}: {jobs} jobs begun; the selection grown after the job began touched the job in "
              f"{changed} ({changed / max(1, jobs):.0%})"]
     if rows:
         err = lambda k: st.median(error(a[0], a[k]) for a in rows)                 # 0 or less a miss

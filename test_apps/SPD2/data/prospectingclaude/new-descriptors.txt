@@ -58,19 +58,6 @@ sf-buildings days, leave-one-out on 500; on the 500 every variant forecast, typi
   and ADU: model 64% (0.22), baseline 59% (0.21)
   and all five: model 57% (0.22), baseline 61% (0.22)
 
-== mimic-iv
-  now done, 499 forecast
-  and prior admissions done, 499 forecast
-  and on dialysis done, 499 forecast
-  and the lab at arrival done, 499 forecast
-  and all done, 499 forecast
-mimic-iv duration, leave-one-out on 500; on the 499 every variant forecast, typical error (share over at r 0.8):
-  now: model 37% (0.19), baseline 37% (0.22)
-  and prior admissions: model 37% (0.20), baseline 35% (0.23)
-  and on dialysis: model 38% (0.18), baseline 37% (0.22)
-  and the lab at arrival: model 37% (0.19), baseline 37% (0.23)
-  and all: model 37% (0.19), baseline 37% (0.24)
-
 == sf-buildings forward
   now done, 484 forecast
   and use done, 484 forecast

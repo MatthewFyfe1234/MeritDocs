@@ -28,7 +28,7 @@ const suspects: { title: string; fits: string; against: string; lead?: boolean }
   {
     title: 'Levodopa "off" period',
     fits: 'Morning off eased by mucuna. Crash is mostly movement. Unpredictable response. Large meals worse (slower stomach emptying, protein competes with levodopa).',
-    against: 'Normal DaTscan: off periods usually need dopamine loss. Not yet tested by changing mucuna timing.',
+    against: 'DaTscan (2015) showed only an early reduction; off periods usually come with clear dopamine loss. Not yet tested by changing mucuna timing.',
   },
   {
     title: 'Thyroid swing',
@@ -38,7 +38,7 @@ const suspects: { title: string; fits: string; against: string; lead?: boolean }
   {
     title: 'Food reaction (histamine / MCAS / SIBO)',
     fits: 'Any meal triggers it. Loose stools after meals. Reacts to medicines.',
-    against: 'Crash is mainly movement, not skin or gut. No flushing or hives.',
+    against: 'Crash is mainly movement, not skin or gut. No flushing or hives. Tryptase normal within an hour of a crash; DAO normal (Apr 2026).',
   },
   {
     title: 'Blood sugar swing',

@@ -85,7 +85,8 @@ def handovers():
     """1. The handovers so far as the step unfolds: at the end of each of its first sessions, the time still to come
           in the step forecast as the median of earlier applications at the same session and elapsed band, then also
           at the same number of handovers so far; trained on the first 60% of applications by when the step was
-          scheduled, tested on the rest.
+          scheduled, tested on the rest. A comparator: the model reads no progress within a step (as
+          simulation.telemetry).
        2. Whether a handover adds the delay or marks it: the gap from a session's end to the next session's start,
           when the same member of staff takes it up against someone else, within like sessions (the step, the
           session's place, the elapsed band and the hour the session ended)."""

@@ -21,3 +21,4 @@ Check a review against this list before triaging. Each point is decided, with th
 - Jørgensen dropped: about estimation accuracy, not who does the work.
 - "Section 3.n" references: headings are numbered in the rendered paper, though text extracts drop the numbers.
 - Vanhoucke's account and both PBWD contrasts in the derivation paragraph: kept deliberately (likely reviewers).
+- Paper length (about 12,000 words) and cutting the Discussion by half: the length is justified; 10,000 was a rule of thumb, not a venue limit.

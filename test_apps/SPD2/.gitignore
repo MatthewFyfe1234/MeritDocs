@@ -16,17 +16,12 @@ data/pharma/source/
 data/levy/source/
 # The blueprint projects' GitHub histories, and the token that fetches them: never committed
 data/etp/source/
-# MIMIC-IV, credentialed: never committed (PhysioNet data use agreement)
-data/mimic-iv/source/
+# MIMIC-IV, credentialed: never committed (PhysioNet data use agreement); the full tables and their caches in
+# data/mimic-source/ since the first mimic-iv was removed (2026-12-05)
+data/mimic-source/
 data/mimic-iv-hospital/source/
 # MIMIC-IV built data, patient-level and under the same agreement: only the write-ups, the dataset's settings, its
 # master process and specification, and the test results committed
-data/mimic-iv/*
-!data/mimic-iv/*.md
-!data/mimic-iv/dataset.json
-!data/mimic-iv/master_process.json
-!data/mimic-iv/master_specification.json
-!data/mimic-iv/prospectingclaude/
 data/mimic-iv-hospital/*
 !data/mimic-iv-hospital/*.md
 !data/mimic-iv-hospital/dataset.json
@@ -34,11 +29,12 @@ data/mimic-iv-hospital/*
 !data/mimic-iv-hospital/master_specification.json
 !data/mimic-iv-hospital/prospectingclaude/
 data/mimic-iv-hospital/prospectingclaude/*.err
-# The run queue's logs (simulation/mimic_iv/queue.ps1), each run's progress and errors
-data/mimic-iv/prospectingclaude/*.err
 # Built datasets, rebuilt by the importers: too large to commit, except those already committed
 data/*/trace.json
 data/*/selections.json
 !data/generic/*.json
 !data/dslib-it/*.json
 !data/mimic-common/*.json
+
+# The model's forecasts kept between tests (simulation.agent_view.Cache), rebuilt when a dataset or the code changes
+data/*/cache/

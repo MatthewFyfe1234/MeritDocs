@@ -1,46 +1,42 @@
 == dslib-it
-dslib-it duration: 2 steps with 30+ records in groups of 10+, too few
+dslib-it duration: 0 steps with 30+ projects forecast, too few
 
 == dslib-construction
-dslib-construction duration: 1 steps with 30+ records in groups of 10+, too few
+dslib-construction duration: 0 steps with 30+ projects forecast, too few
 
 == levy
-levy hours: 8 steps; spread net of descriptors (interquartile range as a ratio) from 1.00 (packing) to 4.06 (final-qc), median 3.23
-  differ: chance spreads the steps as widely in 3 of 200 deals (p 0.020); persist: rank correlation between halves +0.86 over 8 steps
+levy hours: 8 steps; spread around the model's forecast (interquartile range as a ratio) from 1.43 (packing) to 5.18 (final-qc), median 2.93
+  differ: chance spreads the steps as widely in 0 of 200 deals (p 0.005); persist: rank correlation between halves +0.40 over 8 steps
 
 == pharma
-pharma hours: 2 steps with 30+ records in groups of 10+, too few
+pharma hours: 2 steps with 30+ projects forecast, too few
 
 == hot
-hot work: 2 steps with 30+ records in groups of 10+, too few
+hot work: 2 steps with 30+ projects forecast, too few
 
 == moodle
-moodle turnaround: 4 steps; spread net of descriptors (interquartile range as a ratio) from 5.57 (integrate) to 67.70 (develop), median 16.48
+moodle turnaround: 4 steps; spread around the model's forecast (interquartile range as a ratio) from 5.70 (integrate) to 83.03 (develop), median 17.27
   differ: chance spreads the steps as widely in 0 of 200 deals (p 0.005); persist: rank correlation between halves +1.00 over 4 steps
 
 == bpic2012
-bpic2012 turnaround: 5 steps; spread net of descriptors (interquartile range as a ratio) from 2.55 (offers) to 41.17 (leads), median 20.66
+bpic2012 turnaround: 5 steps; spread around the model's forecast (interquartile range as a ratio) from 2.51 (offers) to 41.10 (leads), median 18.29
   differ: chance spreads the steps as widely in 0 of 200 deals (p 0.005); persist: rank correlation between halves +0.90 over 5 steps
 
 == scales
-scales duration: 9 steps; spread net of descriptors (interquartile range as a ratio) from 1.68 (sj-response) to 6.91 (mtd-ruling), median 2.00
+scales duration: 9 steps; spread around the model's forecast (interquartile range as a ratio) from 1.84 (sj-response) to 7.50 (mtd-ruling), median 2.07
   differ: chance spreads the steps as widely in 0 of 200 deals (p 0.005); persist: rank correlation between halves +0.97 over 9 steps
 
 == sf-buildings
-sf-buildings days: 6 steps; spread net of descriptors (interquartile range as a ratio) from 4.32 (frame) to 8.98 (start), median 5.50
-  differ: chance spreads the steps as widely in 0 of 200 deals (p 0.005); persist: rank correlation between halves +1.00 over 6 steps
+sf-buildings days: 6 steps; spread around the model's forecast (interquartile range as a ratio) from 4.59 (frame) to 18.80 (review), median 5.58
+  differ: chance spreads the steps as widely in 0 of 200 deals (p 0.005); persist: rank correlation between halves +0.83 over 6 steps
 
 == msha
-msha days: 4 steps; spread net of descriptors (interquartile range as a ratio) from 1.30 (finalise) to 3.66 (abate), median 1.94
+msha days: 4 steps; spread around the model's forecast (interquartile range as a ratio) from 1.44 (finalise) to 6.21 (abate), median 1.91
   differ: chance spreads the steps as widely in 0 of 200 deals (p 0.005); persist: rank correlation between halves +1.00 over 4 steps
 
 == wahis
-wahis days: 1 steps with 30+ records in groups of 10+, too few
+wahis days: 1 steps with 30+ projects forecast, too few
 
 == lade
-lade minutes: 1 steps with 30+ records in groups of 10+, too few
-
-== mimic-iv
-mimic-iv duration: 8 steps; spread net of descriptors (interquartile range as a ratio) from 1.82 (operate) to 14.90 (ward-before), median 2.75
-  differ: chance spreads the steps as widely in 0 of 200 deals (p 0.005); persist: rank correlation between halves +1.00 over 8 steps
+lade minutes: 1 steps with 30+ projects forecast, too few
 

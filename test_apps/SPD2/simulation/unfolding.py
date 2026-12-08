@@ -1,9 +1,11 @@
 """Forecasting during progress: after each step a project has done, in the order it did them, the amount still
 to come forecast three ways and scored against what came.
 
-   model      the steps still to do, each forecast as at the start (business.offer's step samples), summed
-   adjusted   the same, scaled by the project's own record so far: the median ratio of its done steps' actual
-              values to their forecasts, as earned value scales the rest of a project by its performance so far
+   model      the steps still to do, each forecast as at the start (business.offer's step samples), their total as
+              the model accumulates it (business.analysis.accumulation.total, X_m over the steps still to do)
+   adjusted   a comparator, not the model: the same, scaled by the project's own record so far, the median ratio of
+              its done steps' actual values to their forecasts, as earned value scales the rest of a project by its
+              performance so far
    baseline   the whole project's forecast (see evaluation.baseline), from the matching projects whose value
               reached at least what this one has spent so far, less what it has spent: what the whole-project
               view can use mid-course, the amount spent, not which steps are done
@@ -18,6 +20,7 @@ overlapped (their recorded values summing to more than its whole) is left out, a
 are by how many steps are done; the last step is never a checkpoint, nothing being left after it.
 
    py -m simulation.unfolding <dataset> <metric> [projects] [dependent] [paired] [merge=<step>:<into>] [remaining]
+       [timeleft: only the checkpoints with something still to come, -timeleft]
        writes data/<dataset>/unfolding-<metric>[-dependent][-paired].txt; projects: at most this many tested, evenly
        spaced; paired: at each checkpoint, how often the model's median is closer to the actual than the baseline's,
        with a sign test"""
@@ -30,6 +33,7 @@ import sys
 import business
 from simulation import results
 import preparation
+from business.analysis.accumulation import total
 from business.analysis.forecasting import DEPENDS, distribution, percentile
 from business.structure.derivation import derive
 from simulation.evaluation import baseline, whole
@@ -39,9 +43,10 @@ from simulation.scoring import beyond, checked, error, sign_test
 SAMPLES = 1000
 
 
-def summed(lists, rng):
-    """Samples of a sum of independent quantities, each given by its samples."""
-    return [sum(rng.choice(xs) for xs in lists) for _ in range(SAMPLES)]
+def summed(lists, rng=None):
+    """The model's total over a set of steps, X_m(S), each step given by its samples, summed sample by sample
+       (business.analysis.accumulation.total; 2026-12-07, before, resampled here). rng is no longer read."""
+    return total(dict(enumerate(lists)), range(len(lists)))
 
 
 def at_periods(M, metric, rows):
@@ -249,7 +254,9 @@ def unfolding(dataset_id, metric, limit=None, dependent=False, merge=None, by_ti
     return out
 
 
-def report(dataset_id, metric, rows, dependent=False, paired=False, tag=""):
+def report(dataset_id, metric, rows, dependent=False, paired=False, tag="", timeleft=False):
+    if timeleft:                                         # 2026-12-05: only checkpoints with something still to come;
+        rows = [row for row in rows if row[1] > 0]       # a step left taking nothing is won by a forecast of 0
     """Each arm scored on the checkpoints every arm present forecast, so no arm gains by leaving out the hard ones.
        tag: added to the file's name, for a run tested another way (simulation.unfolding_others)."""
     lines = [f"{dataset_id} {metric}: the amount still to come after k steps done, typical error (median |actual -",
@@ -272,6 +279,12 @@ def report(dataset_id, metric, rows, dependent=False, paired=False, tag=""):
                 checks.append(checked(f"{name} after {k}", st.median(err), over, err_before=last.get(name)))
                 last[name] = st.median(err)
         lines.append(f"  after {k} done (n {len(part)}): " + " | ".join(cells))
+        # in the metric's own units (2026-12-05): where a step still to do takes nothing at its median (most
+        # revisions), the forecast is rightly 0 and a share of it cannot score it
+        units = [f"{name} {st.median(abs(a - percentile(f[name], 0.5)) for a, f in part):.2f}"
+                 for name in ARMS if part and all(f.get(name) for _, f in part)]
+        if units:
+            lines.append(f"      typical error in {metric}: " + " | ".join(units))
         checks.append(checked(f"after {k}", n=len(part), before=before))
         before = len(part)
         if paired:
@@ -300,5 +313,7 @@ if __name__ == "__main__":
     dependent, paired = "dependent" in sys.argv[3:], "paired" in sys.argv[3:]
     merge = next((tuple(a[6:].split(":")) for a in sys.argv[3:] if a.startswith("merge=")), None)
     remaining = "remaining" in sys.argv[3:]
+    timeleft = "timeleft" in sys.argv[3:]
     report(dataset, metric, unfolding(dataset, metric, limit, dependent=dependent, merge=merge, remaining=remaining),
-           dependent, paired, tag=(f"-merged-{merge[0]}" if merge else "") + ("-remaining" if remaining else ""))
+           dependent, paired, tag=(f"-merged-{merge[0]}" if merge else "") + ("-remaining" if remaining else "")
+           + ("-timeleft" if timeleft else ""), timeleft=timeleft)

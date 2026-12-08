@@ -4,7 +4,11 @@
    forecasting(wrap)      the step forecast (business.project.distribution) replaced by wrap(the forecast)
    credible(own, every, h, k, rng)
                           samples mixed from a group's own forecast and everyone's, own's share h / (h + k) for h of
-                          the group's records: the credibility weight the executor, transfer and pooled tests share"""
+                          the group's records, by the model's own rule (business.project.mix): the weighting the
+                          executor, transfer and pooled tests share
+
+   A hook varies what the model is given, or runs a variant of it across an evaluation; the business rationale
+   (fits, contexts, weighting, accumulation, eligibility) is always the model's, in business/."""
 
 import contextlib
 import importlib
@@ -115,14 +119,12 @@ def finished_only():
         preparation.folds = original
 
 
-def mixed(own, every, w, rng):
-    """Samples drawn from own with probability w, else from every."""
-    return [rng.choice(own) if rng.random() < w else rng.choice(every) for _ in range(len(every))]
-
-
 def credible(own, every, h, k, rng):
-    """own and every mixed at own's share h / (h + k); every alone where own is empty or h is 0."""
-    return mixed(own, every, h / (h + k), rng) if own and h else every
+    """own and every mixed at own's share h / (h + k), every alone where own is empty or h is 0: the model's own
+       weighting of a context's parts (business.project.mix; 2026-12-07, before, a rule kept here), rng giving
+       the draw's seed."""
+    from business.project import mix
+    return mix(own or None, every, h, k, rng.random())
 
 
 def pooled(labels, metric, k=20, alone=False, seed=0, least=1):

@@ -1,5 +1,5 @@
 
-load: {'high': 26092, 'mid': 25918, 'low': 25823}
+load: {'low': 25823, 'mid': 25918, 'high': 26092}
 
 evaluation-days-load: sf-buildings days, 500 projects tested
   whole project: model 187%, baseline 107%, scored on 461 (forecast: model 485, baseline 461, both 461)
@@ -16,7 +16,7 @@ evaluation-days-load: sf-buildings days, 500 projects tested
       check model: exceeded at r 0.8 in 0.71; typical error 187%
       check baseline: exceeded at r 0.8 in 0.58
 
-elapsed: {'high': 16742, 'low': 43940, 'mid': 17151}
+elapsed: {'low': 43940, 'high': 16742, 'mid': 17151}
 
 evaluation-days-elapsed: sf-buildings days, 500 projects tested
   whole project: model 92%, baseline 107%, scored on 461 (forecast: model 485, baseline 461, both 461)

@@ -8,6 +8,7 @@ import { WorkedExamples } from './sections/worked-examples';
 import { Evaluation } from './sections/evaluation';
 import { Discussion } from './sections/discussion';
 import { Conclusion } from './sections/conclusion';
+import { Appendix } from './sections/appendix';
 
 /** Draft. Started from model-paper-template. Content lives in ./sections/*; shared figures in ./figures. */
 export const paper: PaperConfig = {
@@ -46,6 +47,7 @@ export const paper: PaperConfig = {
       <Evaluation />
       <Discussion />
       <Conclusion />
+      <Appendix />
       {/* Unnumbered, as References is: the declaration most publishers ask for, placed above the references */}
       <Rev block>
         <section className="paper-bibliography">

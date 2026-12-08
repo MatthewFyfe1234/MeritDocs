@@ -176,6 +176,92 @@ carries none): 110 tasks linked to blueprint nodes by the labels and Lean names 
 longer (the Equational Theories Project 11 hours against 40, FLT 18 against 105). Tasks are posted once what they build
 on is in place, so the wait on the board is not waiting on other proofs.
 
+## Contracts over the eligible agents
+
+Each job's contract, turnaround, forecast from the pooled records of the agents eligible for it, against everyone's
+(contracts-eligible.txt; 234 second-half projects, 446 jobs; work is recorded at the draft alone, so not by job):
+222% either way, 0.54 over at r 0.8 either way, the eligible agents' closer on 3 jobs, further on none. Nearly every
+contributor is eligible, so the records are nearly everyone's. Forward in time the contracts run far over (the
+claimant's 100%, the reviewer's 537%), more than the whole project (0.38 over).
+
+## Deviations read at the project
+
+With half a task's steps done, turnaround (claims.txt; 344 tasks, 38% overrunning their r 0.8 forecast): a flag
+where any step exceeds its r 0.8 value is raised on 51% and followed by an overrun 70% of the time; a flag where the
+steps' sum exceeds its r 0.8 raised on 36%, followed by an overrun 98%, both catching 92% of overruns.
+
+Most of that is built in (rerun 2026-12-05): in 119 tasks the time so far had already passed the whole task's r 0.8,
+the overrun certain. Of the other 225 (5% overrunning), the summed flag is raised on 2% and followed by an overrun
+half the time, a single step's on 24% and 4%, each catching 17% of overruns. Too few overruns remain to show a
+warning ahead of time. At a third of the steps likewise: the 102 already past left out, 242 tasks, 12% overrunning, a
+flag raised on 6%, followed by an overrun half the time.
+
+## Forecasting during progress
+
+The turnaround still to come after each step done (unfolding-turnaround-paired.txt, rerun 2026-12-07; 449 tasks, 344
+checkpoints at each): the model's median closer than the whole-project forecast given the time so far in 237 against
+107 after one step, 276 against 68 after two, 293 against 3 after three (p < 0.001 each). In hours, the typical error 7.7 against
+20.6 after one, 1.0 against 27.0 after two, 0.0 against 27.3 after three. As a share of the forecast the errors
+break (192% after one, infinite after three): the step left last mostly takes no time (392 of 449 revisions), so
+the model rightly forecasts nothing, which a share of the forecast cannot score.
+
+Scored only where time remains (unfolding-turnaround-paired-timeleft.txt, rerun 2026-12-07): after one and two steps
+every checkpoint has time to come (the merge still ahead), so those results stand as above, the first checkpoint
+the model's clearest (7.7 hours against 20.6, closer in 237 of 344, 0.37 over at r 0.8 against 0.22). After three,
+63 tasks have time left: the model closer in 54, the baseline in 3 (0.0 hours against 34.0 typical), but as a share
+of its forecast 254% off and 0.48 over at r 0.8, its forecasts of the small time left too low. The model's gain is
+knowing which steps remain; it forecasts their size poorly once only the short ones are left.
+
+## Allocation from the trace, read back
+
+Each draft, the work read from commits, the eligible contributors at the cut (5 or more executions, the model's
+count) ranked by the model's forecast in each one's context (allocation.txt, 2026-12-07; 223 second-half jobs done by
+one contributor, 14 scored): the top pick claimed none of the 14, nor did a random pick. Contributors who claim a task are not the ones the trace ranks first,
+so whether that goes better cannot be read: a null.
+
+## Criteria on performance
+
+Floors set at the cut, everything read through the model (floors.txt, 2026-12-07; turnaround, 3 steps with 4 or more
+contributors known at the cut and at work after it; 681 second-half steps done by one contributor, against the
+model's forecast, which already reads the project and size, so floors-like.txt is the same): an experience floor
+(the model's count of executions at or above the median) admits contributors 1.96 times the forecast, 0.39 over its
+r 0.8, against the excluded's 2.34 and 0.47, within chance (11 placebo draws of 50 as high). Among the contributors
+known before the cut, those the floor excludes are the quicker (0.14 and 0.22 over, 41 steps). The level and r 0.8
+floors find too few contributors with enough executions. Experience does not pick the better contributors.
+
+## Continuity
+
+A step after the same contributor's own step in the task, against after another's (handover.txt; each step against
+the model's forecast of it, 2026-12-07): 3 contributors with 3 or more of each, too few.
+
+## Exposure
+
+Turnaround at the draft per doubling of a contributor's own drafts, against the model's forecast (executor-trends.txt,
+2026-12-07): 10 contributors, 27% quicker per doubling, 70% getting quicker, the interval wide (-55% to +21%), so not
+shown.
+
+## A job's steps added up, and who drafted at the merge
+
+The claimant's two steps (draft and revision) added up (jobs-turnaround.txt, 2026-12-05; 688 jobs): as unrelated,
+over at r 0.8 in 0.36; as if they ran long together, 0.39 and twice the error; neither calibrated, the forward
+overrun. Who drafted, at the merge done by the reviewer (downstream.txt, against the model's forecast of the merge,
+2026-12-07): 12.9% of the merge's variation between drafters, 10 shuffles of 200 as high, one drafter in both halves;
+the forecast with the drafter level (94% against 93%).
+
+## Attribution within the week and like tasks
+
+Each step done by one contributor, as a ratio to the model's forecast of it, against its cell's median, the same ISO
+week, project and size (within-week.txt, 2026-12-07; 200 shuffles within cells): claimants 31% of the variation
+between them, beyond every shuffle (410 steps, 76 claimants, too few in both halves); reviewers 2.2%, 15 shuffles of
+200 reaching it.
+
+## Checks on chance (2026-12-05)
+
+- Deviations, clean (claims.txt): the outcome the steps still to come over their own r 0.8; half done, the summed flag
+  followed 36% of the time against a 28% base; a third done, 52% against 37%. Some warning, small.
+- Criteria (floors.txt, 2026-12-07): the experience floor +0.08 in overruns, 11 placebo draws of 50 as high, -0.20 to
+  +0.34 resampling contributors (11 admitted, 29 excluded), not shown.
+
 ## Reading
 
 - On a score that does not saturate, the log scale, both forecasts are a median factor of about five off and level

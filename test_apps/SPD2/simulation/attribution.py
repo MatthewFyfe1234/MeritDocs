@@ -28,7 +28,7 @@ def shifted():
        number from each fold, evenly spaced, none of them the projects first drawn."""
     original = evaluation.plan
 
-    def plan(folds, eligible, per_fold=None, cap=progress.CAP):
+    def plan(folds, eligible, per_fold=None, cap=progress.CAP, offset=0):     # offset unused: this is the shift
         def spaced(c, n):
             return [c[(k * len(c) + len(c) // 2) // n] for k in range(n)]
         chosen = []

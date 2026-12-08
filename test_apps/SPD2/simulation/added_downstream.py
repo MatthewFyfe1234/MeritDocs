@@ -20,6 +20,9 @@ unit of the outcome, within strata (least squares on both against their strata's
 quarter of agents adding most in the first half of the dates, their excess over the median agent in the second half,
 times that slope: an association, at most what bringing them to the median would save.
 
+A comparator throughout: the model forecasts no further selection (simulation.next_nodes), so what a project goes on
+to include has no forecast of the model's to measure against, and like projects' mean stands in for one.
+
    py -m simulation.added_downstream <dataset> <metric> <upstream step> <outcome> [random]
        writes its section of data/<dataset>/added-downstream.txt, keeping the others"""
 

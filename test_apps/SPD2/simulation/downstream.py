@@ -1,18 +1,21 @@
 """Effects across the network: does who did an earlier step change how a later step goes, done by others?
 
 For each project, the agent who did the upstream step alone, and the downstream value: the metric at the downstream
-steps named (summed where several, as for the rest of a project), against what it usually is for projects with the
-same categorical descriptors, of those the metric uses (the median in that stratum), as a log ratio. Three checks over the upstream agents:
+steps named (summed where several, as for the rest of a project), against the model's forecast of it, leave-one-out
+(the steps' samples summed, simulation.agent_view expected_totals; 2026-12-07, before, the median of projects with the
+same categorical descriptors), as a log ratio. Three checks over the upstream agents:
 
    persistence   the agents with at least MIN projects in each half (of the dates, or a random half where the dates
                  are shifted), ranked by their median downstream ratio in each half: the rank correlation between
                  halves, whether the same agents keep producing long or short downstream steps
-   forecast      each second-half project's downstream value forecast as its stratum's median, against that times
+   forecast      each second-half project's downstream value forecast by the model from the first half's records,
+                 against that times
                  its upstream agent's first-half ratio, weighted by how many first-half projects the agent had
-                 (share h / (h + K)): typical error, median |actual - forecast| / forecast
+                 (share h / (h + K)): typical error, median |actual - forecast| / forecast. A comparator: the
+                 model has no context for an earlier step's agent, so the weighting mirrors its own by hand
    share         the share of the downstream ratios' variation lying between upstream agents (agents with MIN or
-                 more projects), against the same with the agents shuffled within strata, 200 times: how often a
-                 shuffle reaches it
+                 more projects), against the same with the agents shuffled within strata (projects with the same
+                 categorical descriptors), 200 times: how often a shuffle reaches it
 
 An association: work is not handed out at random, so an agent who takes harder projects looks to slow the steps after.
 
@@ -35,6 +38,7 @@ from collections import defaultdict
 
 import business
 from simulation import evaluation, results, section
+from simulation.agent_view import expected_totals
 from simulation.scoring import shown
 from simulation.scoring import between, spearman
 
@@ -70,13 +74,10 @@ def main(dataset_id, metric, upstream, downstream, random_halves=False, by=None,
             value[(r.project, r.step)] += r.value
     rows = []                                            # (time, upstream agent, log ratio, project)
     totals = {i: sum(value[(i, s)] for s in downstream) for i in agent if all((i, s) in value for s in downstream)}
-    by_stratum = defaultdict(list)
+    exp = expected_totals(M, metric, sorted(totals), downstream, f"{dataset_id} downstream, the model's forecast")
     for i, y in totals.items():
-        by_stratum[stratum[i]].append(y)
-    expected = {k: st.median(v) for k, v in by_stratum.items()}
-    for i, y in totals.items():
-        if y > 0 and expected[stratum[i]] > 0 and (not fair or i in after):
-            rows.append((time[i], agent[i], math.log(y / expected[stratum[i]]), i))
+        if y > 0 and i in exp and (not fair or i in after):
+            rows.append((time[i], agent[i], math.log(y / exp[i]), i))
     if fair:                                             # the downstream agent's own tendency taken out
         own = defaultdict(list)
         for _, _, y, i in rows:
@@ -101,22 +102,23 @@ def main(dataset_id, metric, upstream, downstream, random_halves=False, by=None,
     both = [a for a in med[0] if len(med[0][a]) >= MIN and len(med[1].get(a, [])) >= MIN]
     rho = spearman([st.median(med[0][a]) for a in both], [st.median(med[1][a]) for a in both]) if len(both) >= 5 \
         else None
-    # the forecast of the second half from the first alone: each stratum's median and each upstream agent's tendency
-    # fitted on the first half's projects, so nothing scored is fitted on
-    early = defaultdict(list)
-    for _, _, _, i in halves[0]:
-        early[stratum[i]].append(totals[i])
-    expected_first = {k: st.median(v) for k, v in early.items() if v}
+    # the forecast of the second half from the first alone: the model's forecast from the first half's records (each
+    # first-half project's leave-one-out within it) and each upstream agent's tendency fitted on the first half's
+    # projects, so nothing scored is fitted on
+    learnt = {i for *_, i in halves[0]}
+    expected_first = expected_totals(M, metric, sorted(i for *_, i in rows), downstream,
+                                     f"{dataset_id} downstream, from the first half",
+                                     trace=[r for r in M["trace"] if r.project in learnt])
     lean = defaultdict(list)
     for _, a, _, i in halves[0]:
-        e = expected_first.get(stratum[i])
-        if e and e > 0 and totals[i] > 0:
+        e = expected_first.get(i)
+        if e and totals[i] > 0:
             lean[a].append(math.log(totals[i] / e))
     errs_pooled, errs_agent = [], []
     for _, a, _, i in halves[1]:
-        e = expected_first.get(stratum[i])
-        if not e or e <= 0:
-            continue                                     # a kind of project the first half never saw
+        e = expected_first.get(i)
+        if not e:
+            continue                                     # no forecast from the first half
         past = lean.get(a, [])
         w = len(past) / (len(past) + K)
         f = e * math.exp(w * st.mean(past)) if past else e

@@ -1,26 +1,26 @@
 == dslib-it
 
-evaluation-duration.json: 0 of 14 projects both forecast
+evaluation-duration.json: 0 of 16 projects both forecast
   too few to score
 
-descriptors-on-duration.json: 0 of 14 projects both forecast
+descriptors-on-duration.json: 0 of 16 projects both forecast
   too few to score
 
 == dslib-construction
 
-evaluation-duration.json: 11 of 16 projects both forecast
-  typical: model 6%, baseline 14%; model less baseline, 95% -9 to +6 points
-  by actual: model 7%, baseline 12%; model less baseline, 95% -8 to +6 points
-  log error: model 0.06, baseline 0.13; model less baseline, 95% -0.079 to +0.057
-  pinball: model 0.03, baseline 0.02; model less baseline, 95% -0.009 to +0.014
-  over 0.8: model 0.27, baseline 0.32; model less baseline, 95% -0.273 to +0.182
+evaluation-duration.json: 15 of 24 projects both forecast
+  typical: model 7%, baseline 14%; model less baseline, 95% -9 to +6 points
+  by actual: model 7%, baseline 12%; model less baseline, 95% -9 to +7 points
+  log error: model 0.07, baseline 0.13; model less baseline, 95% -0.084 to +0.063
+  pinball: model 0.03, baseline 0.03; model less baseline, 95% -0.029 to +0.030
+  over 0.8: model 0.20, baseline 0.37; model less baseline, 95% -0.433 to +0.100
 
-descriptors-on-duration.json: 11 of 16 projects both forecast
-  typical: model 6%, baseline 14%; model less baseline, 95% -9 to +6 points
-  by actual: model 7%, baseline 12%; model less baseline, 95% -8 to +6 points
-  log error: model 0.06, baseline 0.13; model less baseline, 95% -0.079 to +0.057
-  pinball: model 0.03, baseline 0.02; model less baseline, 95% -0.009 to +0.014
-  over 0.8: model 0.27, baseline 0.32; model less baseline, 95% -0.273 to +0.182
+descriptors-on-duration.json: 15 of 24 projects both forecast
+  typical: model 7%, baseline 14%; model less baseline, 95% -9 to +6 points
+  by actual: model 7%, baseline 12%; model less baseline, 95% -9 to +7 points
+  log error: model 0.07, baseline 0.13; model less baseline, 95% -0.084 to +0.063
+  pinball: model 0.03, baseline 0.03; model less baseline, 95% -0.029 to +0.030
+  over 0.8: model 0.20, baseline 0.37; model less baseline, 95% -0.433 to +0.100
 
 == levy
 
@@ -182,22 +182,6 @@ descriptors-on-minutes.json: 416 of 500 projects both forecast
   pinball: model 0.16, baseline 0.16; model less baseline, 95% -0.000 to +0.000
   over 0.8: model 0.19, baseline 0.19; model less baseline, 95% -0.007 to +0.007
 
-== mimic-iv
-
-evaluation-duration.json: 499 of 500 projects both forecast
-  typical: model 38%, baseline 37%; model less baseline, 95% -2 to +3 points
-  by actual: model 39%, baseline 40%; model less baseline, 95% -3 to +2 points
-  log error: model 0.40, baseline 0.42; model less baseline, 95% -0.041 to +0.024
-  pinball: model 0.19, baseline 0.19; model less baseline, 95% -0.025 to +0.007
-  over 0.8: model 0.17, baseline 0.21; model less baseline, 95% -0.064 to -0.018
-
-descriptors-on-duration.json: 499 of 500 projects both forecast
-  typical: model 38%, baseline 37%; model less baseline, 95% -2 to +3 points
-  by actual: model 39%, baseline 40%; model less baseline, 95% -3 to +2 points
-  log error: model 0.40, baseline 0.42; model less baseline, 95% -0.041 to +0.019
-  pinball: model 0.18, baseline 0.19; model less baseline, 95% -0.025 to +0.007
-  over 0.8: model 0.18, baseline 0.21; model less baseline, 95% -0.060 to -0.018
-
 == etp
 
 evaluation-turnaround.json: 344 of 344 projects both forecast
@@ -208,4 +192,3 @@ evaluation-turnaround.json: 344 of 344 projects both forecast
   over 0.8: model 0.38, baseline 0.43; model less baseline, 95% -0.076 to -0.026
 
 descriptors-on-turnaround.json: not saved
-

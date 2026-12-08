@@ -83,14 +83,14 @@ rerun, each arm on the same cases):
 No judge has 100 or more past closes in the rerun, so the earlier gain for the busiest judges (77% to 65%) is not
 reproduced; the judge's own records add nothing at any level.
 
-Development and stability (executor-trends.txt, each month adjusted):
+Development and stability (executor-trends.txt, each month adjusted; against the model's forecast, 2026-12-07):
 
 | Step | Judges | Per doubling of own experience (95% interval) | Getting quicker | Rank correlation, halves |
 |---|---|---|---|---|
-| Motion-to-dismiss ruling | 31 | -0.7% (-7.3% to +5.5%) | 48% | 0.56 |
-| Summary-judgment ruling | 19 | +1.4% (-7.5% to +10.5%) | 68% | too few |
-| Answer | 80 | +0.3% (-1.5% to +3.1%) | 42% | 0.52 |
-| Close | 51 | +2.3% (+0.6% to +3.9%) | 37% | 0.63 |
+| Motion-to-dismiss ruling | 31 | -3.3% (-10.4% to +3.4%) | 55% | 0.66 |
+| Summary-judgment ruling | 18 | +2.2% (-7.8% to +12.8%) | 56% | too few |
+| Answer | 80 | +0.5% (-1.3% to +3.3%) | 41% | 0.43 |
+| Close | 51 | +1.8% (+0.0% to +3.4%) | 41% | 0.66 |
 
 Unadjusted, close looked +10.8% per doubling: time, not the judges, the caseload growing over the years.
 
@@ -149,9 +149,9 @@ baseline 84% on 263 cases): the early overrun is a past holding only the cases t
 The window (window.txt): forecast leave-one-out, so the long cases are in the past, both are calibrated and level (42%
 each, 0.23 and 0.22 over at r 0.8), against 57% and 53% forward with 0.40-0.42; forward the overrun falls by third of
 the folds (0.51, 0.41, 0.30) as the past fills. Forecasting during progress leave-one-out
-(unfolding-duration-paired-others.txt): the whole case given the days spent closer after one step (255 against 211,
-p 0.05), level after two, the steps closer after three (84 against 47, p 0.002) and ahead after four (45% against
-68%), both near calibrated (0.16-0.30). So the courts' forward loss after one and two steps is partly the window, and
+(unfolding-duration-paired-others.txt, rerun 2026-12-07): the whole case given the days spent closer after one step
+(259 against 207, p 0.02), level after two, the steps closer after three (85 against 46, p < 0.001) and ahead after
+four (46% against 68%) and five (36% against 75%, 20 against 5), both near calibrated (0.08-0.30). So the courts' forward loss after one and two steps is partly the window, and
 the steps' lead returns late in a case.
 
 ### Running steps as at least this long
@@ -172,8 +172,9 @@ The judges (scales-judges.txt; the judge closing the case as the agent, through 
 downstream). District judges are assigned at random, so differences between them are not the cases'. Settlement
 conferences (13,406 cases, like cases compared): the quarter of judges holding them least 5 points below like cases,
 the most 35 above, persistent between halves (0.72), 7.4% of the variation; motions to dismiss ruled at the judge's own
-pace (17.3% of the variation, persistent 0.62), though knowing the judge does not sharpen that forecast (84% to 85%); whether a motion to dismiss or for
-summary judgment is filed, under 1%; the defendant's answer untouched (1%, within chance). The closing judge included
+pace (14.7% of the variation, persistent 0.61, against the model's forecast, 2026-12-07), though knowing the judge
+does not sharpen that forecast (83% either way); whether a motion to dismiss or for summary judgment is filed, under
+1%; the defendant's answer barely (1.0%, 13 shuffles of 200 as high, not persistent). The closing judge included
 magistrates where the parties consented, not assigned at random. On district judges alone, rerun
 (scales-district.txt; the 12 magistrates' cases and the 1,531 reassigned left out, 13,137 cases, 38 judges with 20 or
 more): settlement conferences 4.0% of the variation (no shuffle of 200 as high), persistent (0.76), the quarter of
@@ -190,9 +191,9 @@ gone with the descriptors.
 
 ### Steps that wait on others
 
-When a step that waits on others is ready (converging-duration.txt): 7,517 steps with two or more predecessors; the
-model, sampling each path, about as accurate as each step at its median (37% against 38%), both too early, the more
-so the more paths converge (0.27 over at r 0.8 with two, 0.48 with four, 0.59 with six). A contested case is slow on
+When a step that waits on others is ready (converging-duration.txt, rerun 2026-12-07): 7,517 steps with two or more
+predecessors; the model, sampling each path, about as accurate as each step at its median (37% against 38%), both too
+early, the more so the more paths converge (0.26 over at r 0.8 with two, 0.48 with four, 0.59 with six). A contested case is slow on
 every track at once, and nothing in the data says which cases are.
 
 ### What the upstream agent adds downstream
@@ -206,33 +207,94 @@ settlement conference 7.0%, none of 200 as high, 0.42, 591 days against 275; sum
 ### Forecasting during progress
 
 Forecasting during progress: the days still to come after k steps done, 500 cases
-(unfolding-duration-paired.txt), each checkpoint on the cases every arm forecast. Each cell: typical error (over at r
-0.8).
+(unfolding-duration-paired.txt, rerun 2026-12-07), each checkpoint on the cases every arm forecast. Each cell:
+typical error (over at r 0.8).
 
 | Steps done | n | Model | Adjusted by the case's own record | Baseline | Closer: model / baseline |
 |---|---|---|---|---|---|
-| 1 | 399 | 56% (0.39) | 56% (0.39) | 55% (0.42) | 156 / 208 (35 tied, p 0.007) |
-| 2 | 209 | 82% (0.50) | 86% (0.49) | 61% (0.48) | 86 / 122 (p 0.015) |
-| 3 | 53 | 71% (0.28) | 76% (0.30) | 56% (0.26) | 26 / 27 |
-| 4 | 11 | 67% (0.36) | 76% (0.45) | 63% (0.36) | 5 / 6 |
+| 1 | 399 | 56% (0.39) | 56% (0.39) | 55% (0.42) | 151 / 204 (44 tied, p 0.006) |
+| 2 | 215 | 82% (0.49) | 89% (0.47) | 64% (0.50) | 91 / 122 (p 0.04) |
+| 3 | 69 | 72% (0.30) | 80% (0.30) | 80% (0.43) | 38 / 31 |
+| 4 | 14 | 73% (0.43) | 74% (0.43) | 72% (0.50) | 8 / 6 |
 
 The baseline is the closer after one and two steps, and level after.
 
 ### Time elapsed in forecasting during progress
 
-Time elapsed in forecasting during progress (unfolding-duration-dependent-paired.txt, before the rerun, 1,500 cases):
-each step still to do forecast as depending on the time spent before it is worse than the model at every checkpoint
-(after one step 56% against 54%, after three 74% against 61%).
+Time elapsed in forecasting during progress (unfolding-duration-dependent-paired.txt, rerun 2026-12-07, 1,500 cases):
+each step still to do forecast as depending on the time spent before it is level with the model after one step (57%
+each) and worse after (after two 84% against 81%, after three 74% against 65%).
 
 ### The project's own record
 
 The case's own record so far (own-record.txt, 500 cases): how far its done steps ran over their forecasts carried
 into the rest by a share fitted on the cases begun before it (20 or more). After one step the record reads even in
-every case, so even taken in full it leaves the forecast as it was; after two a share of 0.61 fitted, the error 81%
-against the model's 82%, closer than a placebo in 128 against 127; after three worse than the model case by case
-(further in 32 against 16, p 0.03). At a time into the case instead of after k steps (own-record.txt, scales-time,
-every case, steps overlapping included): at the median case's span 155% against the model's 160%, level with a
-placebo (189 against 171). The record carries nothing.
+every case, so even taken in full it leaves the forecast as it was; after two a share of 0.61 fitted (rerun
+2026-12-07), the error 82% against the model's 81%, closer than a placebo in 130 against 126; after three worse than
+the model case by case (further in 30 against 13, p 0.01), not than the placebo (41 against 38). At a time into the
+case instead of after k steps (own-record.txt, scales-time, every case, steps overlapping included): at the median
+case's span 159% against the model's 165% and a placebo's 167%, but level case by case with both (closer than the
+model in 185 against 170, than the placebo in 205 against 212). The record carries nothing.
+
+### Criteria on performance, newcomers set aside and placebos
+
+Floors set at the cut, everything read through the model (floors.txt, 2026-12-07; duration, 9 steps, 4,000
+second-half steps done by one agent, against the model's forecast, which already reads the kind of case, so
+floors-like.txt is the same): the r 0.8 floor admits 1.05 times the forecast and 0.21 over its r 0.8, against 1.13
+and 0.28; the level floor quicker (1.01 against 1.22) but barely fewer overruns (0.23 against 0.26). The experience
+floor gains nothing.
+
+### Deviations, the certain overruns set aside
+
+With half a case's steps done (claims.txt; 451 cases, 43% overrunning): the summed flag followed by an overrun 86% of
+the time; leaving out the 53 already past the whole's r 0.8 (398, 35% overrunning), 75%, a single step's 72%, each
+catching a third of overruns. The warning holds. Earlier, at a third of the steps (274 cases, 53% overrunning): a
+flag followed by an overrun 74% of the time, catching 24%.
+
+### Allocation from the trace, read back
+
+Each second-half job done by one agent alone, the eligible at the cut (5 or more executions, the model's count)
+ranked by the model's forecast in each one's context (allocation.txt, 2026-12-07; 1,500 jobs drawn, 1,011 scored):
+the top pick did 18, 0.98 times the model's forecast against the others' 1.04; within like cases 1.13 times, quicker
+in 2 of 4 groups; 33 of 50 placebo picks as quick, the interval resampling 88 agents 0.79 to 2.41. The pick read at r
+0.8 did 23 jobs, 1.37 times the forecast. Nothing shown: the gain before (0.52 times, against like cases' medians)
+does not hold against the model's forecast.
+
+### Contracts over the eligible agents
+
+89% either way (contracts-eligible.txt; 773 jobs); with a floor of five, 90% against 92%, closer on 75, further on 91.
+
+### Contracts re-issued after extension
+
+Each job's contract from the selection known when the job began against the contract re-offered from the grown one
+(reissue.txt, rerun 2026-12-07 with the model's own test of extension, through a job's steps, their instances,
+inputs or outputs; 500 cases, 1,333 jobs): the grown selection touched 413 (31%); there the original contract runs
+over its r 0.8 in 0.55, the re-issued in 0.38, closer in 86 of 411; the plaintiff's attorney 0.59 to 0.45 (284), the
+defence attorney 0.49 to 0.21 (111). The typical error is unreadable either way (infinite, forecasts of zero days).
+
+### A job's steps added up
+
+Jobs of two or more steps (jobs-duration.txt, 2026-12-07; 300 jobs): added as unrelated, over at r 0.8 in 0.36,
+typical error 44%; as if they ran long together, 0.34 and 47%; both too narrow, the courts' forward overrun (Forecasting during progress).
+
+### Attribution within the week and like cases
+
+Each step done by one agent, as a ratio to the model's forecast of it, against its cell's median, the same ISO week
+and kind of case (within-week.txt, 2026-12-07; 200 shuffles within cells). District judges, assigned at random: 2.8%
+of the variation between them, beyond every shuffle, their order holding across the halves weakly (+0.32 on 33,
+shuffled -0.00, 13 shuffles of 200 as high), their medians within 2% of their cells' (1.00-1.02): judges differ, by
+very little. Magistrate judges 16% between them (+0.06); defence attorneys 39% (+0.55 on 5, 45 shuffles of 194
+reaching it); plaintiffs' attorneys 70%, within the shuffles (96 of 200), too few in both halves.
+
+### Checks on chance (2026-12-05)
+
+- Deviations, clean (claims.txt): the outcome the steps still to come over their own r 0.8; half done, a flag followed
+  34% of the time against a 32% base; a third done, 64% against 52%. Weak at half-way, some warning earlier.
+- Criteria (floors.txt, 2026-12-07): the r 0.8 floor +0.07, 1 placebo draw of 50 as high, +0.02 to +0.11 resampling
+  agents (44 and 42); the level floor +0.02 (10 draws) and the experience floor +0.01 (7 draws), not shown.
+- Persistence within the week (within-week.txt, 2026-12-07): district judges +0.32 on 33, 13 of 200 shuffles as high
+  (p about 0.07, +0.43 and p 0.03 before), not shown; defence attorneys +0.55 on 5, 45 of 194, and magistrate judges
+  +0.06 on 6, 90 of 200, not shown.
 
 ## Reading
 

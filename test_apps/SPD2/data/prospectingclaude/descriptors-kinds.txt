@@ -480,89 +480,65 @@ lade, whole project: typical error, each run on what it forecast | on the 416 pr
   categorical: 416 of 500 forecast, 47% | 47%, 0.15
   off: 416 of 500 forecast, 47% | 47%, 0.16
 
-== mimic-iv
-
-descriptors-numerical-duration: mimic-iv duration, 500 projects tested
-  whole project: model 43%, baseline 37%, scored on 500 (forecast: model 500, baseline 500, both 500)
-  over at r 0.5 (nominal 0.50): model 0.50, baseline 0.48
-  over at r 0.8 (nominal 0.20): model 0.22, baseline 0.21
-  over at r 0.9 (nominal 0.10): model 0.11, baseline 0.11
-  step discharge (n 454): model 45%, plain 45%, over at r 0.5 / 0.8 0.48 / 0.17
-  step ed (n 354): model 35%, plain 37%, over at r 0.5 / 0.8 0.48 / 0.22
-  step icu (n 261): model 55%, plain 54%, over at r 0.5 / 0.8 0.54 / 0.23
-  step operate (n 107): model 40%, plain 43%, over at r 0.5 / 0.8 0.50 / 0.25
-  step pre-op (n 107): model 90%, plain 90%, over at r 0.5 / 0.8 0.43 / 0.18
-  step ventilate (n 147): model 74%, plain 71%, over at r 0.5 / 0.8 0.54 / 0.24
-  step ward (n 473): model 47%, plain 47%, over at r 0.5 / 0.8 0.49 / 0.20
-  step ward-before (n 34): model 84%, plain 88%, over at r 0.5 / 0.8 0.50 / 0.24
-
-descriptors-categorical-duration: mimic-iv duration, 500 projects tested
-  whole project: model 37%, baseline 40%, scored on 499 (forecast: model 499, baseline 500, both 499)
-  over at r 0.5 (nominal 0.50): model 0.48, baseline 0.48
-  over at r 0.8 (nominal 0.20): model 0.16, baseline 0.21
-  over at r 0.9 (nominal 0.10): model 0.10, baseline 0.11
-  step discharge (n 454): model 44%, plain 45%, over at r 0.5 / 0.8 0.47 / 0.17
-  step ed (n 354): model 37%, plain 37%, over at r 0.5 / 0.8 0.49 / 0.23
-  step icu (n 261): model 53%, plain 54%, over at r 0.5 / 0.8 0.51 / 0.20
-  step operate (n 107): model 47%, plain 43%, over at r 0.5 / 0.8 0.63 / 0.29
-  step pre-op (n 107): model 58%, plain 90%, over at r 0.5 / 0.8 0.48 / 0.17
-  step ventilate (n 147): model 51%, plain 70%, over at r 0.5 / 0.8 0.57 / 0.22
-  step ward (n 473): model 42%, plain 46%, over at r 0.5 / 0.8 0.47 / 0.18
-  step ward-before (n 34): model 88%, plain 88%, over at r 0.5 / 0.8 0.44 / 0.18
-
-mimic-iv, whole project: typical error, each run on what it forecast | on the 499 projects every run forecast, with the share over at r 0.8
-  on: 499 of 500 forecast, 37% | 37%, 0.19
-  numerical: 500 of 500 forecast, 43% | 43%, 0.22
-  categorical: 499 of 500 forecast, 37% | 37%, 0.16
-  off: 500 of 500 forecast, 43% | 43%, 0.22
-
 == mimic-iv-hospital
 
 descriptors-numerical-duration: mimic-iv-hospital duration, scored by step
-  every step (n 1810): model 76%, plain 66%, over at r 0.8 0.21 / 0.19; closer than the plain 695, further 1062, sign test p 0.000
-  step bed-manager-patient-access-bed-management-4 (n 482): model 52%, plain 49%, over at r 0.8 0.21
-  step cardiac-surgeon-cardiac-surgery-2 (n 84): model 46%, plain 47%, over at r 0.8 0.30
-  step critical-care-nurse-critical-care-3 (n 156): model 58%, plain 77%, over at r 0.8 0.33
-  step critical-care-nurse-critical-care-4 (n 156): model 100%, plain 100%, over at r 0.8 0.32
-  step emergency-physician-emergency-medicine-5 (n 322): model 96%, plain 73%, over at r 0.8 0.19
-  step general-physician-general-medicine-1 (n 18): model 100%, plain 99%, over at r 0.8 0.06
-  step general-physician-general-medicine-2 (n 211): model 59%, plain 62%, over at r 0.8 0.16
-  step general-physician-general-medicine-5 (n 209): model 96%, plain 80%, over at r 0.8 0.15
-  step general-surgeon-general-surgery-2 (n 21): model 92%, plain 37%, over at r 0.8 0.24
-  step general-surgeon-general-surgery-5 (n 17): model 86%, plain 171%, over at r 0.8 0.18
-  step haematologist-haematology-oncology-2 (n 1): model 20%, plain 7%, over at r 0.8 0.00
-  step neurologist-neurology-4 (n 43): model 78%, plain 66%, over at r 0.8 0.28
-  step neurosurgeon-neurosurgery-2 (n 5): model 67%, plain 16%, over at r 0.8 0.20
-  step neurosurgeon-neurosurgery-5 (n 4): model 91%, plain 75%, over at r 0.8 0.00
-  step orthopaedic-surgeon-orthopaedics-2 (n 1): model 99%, plain 99%, over at r 0.8 0.00
-  step orthopaedic-surgeon-orthopaedics-4 (n 49): model 89%, plain 98%, over at r 0.8 0.20
-  step psychiatrist-psychiatry-addiction-1 (n 8): model 100%, plain 100%, over at r 0.8 0.43
-  step psychiatrist-psychiatry-addiction-2 (n 46): model 54%, plain 58%, over at r 0.8 0.11
-  step vascular-surgeon-vascular-surgery-1 (n 21): model inf%, plain inf%, over at r 0.8 0.50
-  step vascular-surgeon-vascular-surgery-2 (n 3): model 78%, plain 64%, over at r 0.8 0.00
+  every step (n 2012): model 78%, plain 73%, over at r 0.8 0.23 / 0.20; closer than the plain 815, further 1121, sign test p 0.000
+  step bed-manager-patient-access-bed-management-4 (n 474): model 48%, plain 48%, over at r 0.8 0.23
+  step cardiac-surgeon-cardiac-surgery-2 (n 82): model 50%, plain 45%, over at r 0.8 0.32
+  step cardiac-surgeon-cardiac-surgery-4 (n 87): model 100%, plain 100%, over at r 0.8 0.27
+  step critical-care-nurse-critical-care-3 (n 151): model 60%, plain 73%, over at r 0.8 0.28
+  step critical-care-nurse-critical-care-4 (n 153): model 100%, plain 100%, over at r 0.8 0.36
+  step critical-care-nurse-critical-care-5 (n 72): model 100%, plain 100%, over at r 0.8 0.36
+  step emergency-physician-emergency-medicine-5 (n 325): model 95%, plain 76%, over at r 0.8 0.20
+  step general-physician-general-medicine-1 (n 27): model 99%, plain 99%, over at r 0.8 0.15
+  step general-physician-general-medicine-2 (n 216): model 64%, plain 67%, over at r 0.8 0.19
+  step general-physician-general-medicine-5 (n 213): model 96%, plain 85%, over at r 0.8 0.18
+  step general-surgeon-general-surgery-2 (n 18): model 94%, plain 51%, over at r 0.8 0.28
+  step general-surgeon-general-surgery-3 (n 2): model 42%, plain 49%, over at r 0.8 0.50
+  step general-surgeon-general-surgery-5 (n 17): model 71%, plain 67%, over at r 0.8 0.18
+  step haematologist-haematology-oncology-2 (n 3): model 20%, plain 17%, over at r 0.8 0.33
+  step haematologist-haematology-oncology-5 (n 3): model inf%, plain 56%, over at r 0.8 0.00
+  step intensivist-critical-care-5 (n 131): model 81%, plain 94%, over at r 0.8 0.27
+  step neurologist-neurology-4 (n 45): model 77%, plain 72%, over at r 0.8 0.27
+  step neurosurgeon-neurosurgery-2 (n 5): model 348%, plain 66%, over at r 0.8 0.60
+  step neurosurgeon-neurosurgery-5 (n 5): model 111%, plain 80%, over at r 0.8 0.20
+  step orthopaedic-surgeon-orthopaedics-2 (n 2): model 126%, plain 210%, over at r 0.8 0.50
+  step orthopaedic-surgeon-orthopaedics-4 (n 50): model 85%, plain 99%, over at r 0.8 0.20
+  step psychiatrist-psychiatry-addiction-1 (n 10): model 100%, plain 100%, over at r 0.8 0.22
+  step psychiatrist-psychiatry-addiction-2 (n 47): model 51%, plain 53%, over at r 0.8 0.17
+  step vascular-surgeon-vascular-surgery-1 (n 16): model inf%, plain inf%, over at r 0.8 0.50
+  step vascular-surgeon-vascular-surgery-2 (n 16): model 79%, plain 35%, over at r 0.8 0.25
+  step vascular-surgeon-vascular-surgery-4 (n 17): model 92%, plain 100%, over at r 0.8 0.24
 
 descriptors-categorical-duration: mimic-iv-hospital duration, scored by step
-  every step (n 1855): model 60%, plain 67%, over at r 0.8 0.20 / 0.19; closer than the plain 1003, further 789, sign test p 0.000
-  step bed-manager-patient-access-bed-management-4 (n 482): model 45%, plain 49%, over at r 0.8 0.23
-  step cardiac-surgeon-cardiac-surgery-2 (n 84): model 49%, plain 51%, over at r 0.8 0.21
-  step critical-care-nurse-critical-care-3 (n 156): model 47%, plain 77%, over at r 0.8 0.18
-  step critical-care-nurse-critical-care-4 (n 156): model 100%, plain 100%, over at r 0.8 0.18
-  step emergency-physician-emergency-medicine-5 (n 322): model 67%, plain 73%, over at r 0.8 0.19
-  step general-physician-general-medicine-1 (n 18): model 90%, plain 99%, over at r 0.8 0.22
-  step general-physician-general-medicine-2 (n 211): model 61%, plain 62%, over at r 0.8 0.16
-  step general-physician-general-medicine-5 (n 209): model 70%, plain 80%, over at r 0.8 0.20
-  step general-surgeon-general-surgery-2 (n 21): model 64%, plain 37%, over at r 0.8 0.24
-  step general-surgeon-general-surgery-5 (n 17): model 97%, plain 171%, over at r 0.8 0.29
-  step haematologist-haematology-oncology-2 (n 1): model 4%, plain 7%, over at r 0.8 0.00
-  step neurologist-neurology-4 (n 43): model 65%, plain 66%, over at r 0.8 0.23
-  step neurosurgeon-neurosurgery-2 (n 5): model 35%, plain 12%, over at r 0.8 0.00
-  step neurosurgeon-neurosurgery-5 (n 4): model 71%, plain 71%, over at r 0.8 0.33
-  step orthopaedic-surgeon-orthopaedics-2 (n 1): model 99%, plain 99%, over at r 0.8 0.00
-  step orthopaedic-surgeon-orthopaedics-4 (n 49): model 90%, plain 98%, over at r 0.8 0.24
-  step psychiatrist-psychiatry-addiction-1 (n 8): model 100%, plain 100%, over at r 0.8 0.25
-  step psychiatrist-psychiatry-addiction-2 (n 46): model 48%, plain 56%, over at r 0.8 0.11
-  step vascular-surgeon-vascular-surgery-1 (n 21): model inf%, plain inf%, over at r 0.8 0.50
-  step vascular-surgeon-vascular-surgery-2 (n 3): model 87%, plain 64%, over at r 0.8 0.33
+  every step (n 2182): model 68%, plain 75%, over at r 0.8 0.21 / 0.20; closer than the plain 1120, further 959, sign test p 0.000
+  step bed-manager-patient-access-bed-management-4 (n 474): model 44%, plain 48%, over at r 0.8 0.24
+  step cardiac-surgeon-cardiac-surgery-2 (n 82): model 48%, plain 47%, over at r 0.8 0.22
+  step cardiac-surgeon-cardiac-surgery-4 (n 87): model 100%, plain 100%, over at r 0.8 0.17
+  step critical-care-nurse-critical-care-3 (n 151): model 55%, plain 72%, over at r 0.8 0.15
+  step critical-care-nurse-critical-care-4 (n 153): model 100%, plain 100%, over at r 0.8 0.19
+  step critical-care-nurse-critical-care-5 (n 72): model 100%, plain 100%, over at r 0.8 0.22
+  step emergency-physician-emergency-medicine-5 (n 325): model 71%, plain 76%, over at r 0.8 0.20
+  step general-physician-general-medicine-1 (n 27): model 96%, plain 99%, over at r 0.8 0.23
+  step general-physician-general-medicine-2 (n 216): model 64%, plain 67%, over at r 0.8 0.21
+  step general-physician-general-medicine-5 (n 213): model 82%, plain 85%, over at r 0.8 0.22
+  step general-surgeon-general-surgery-2 (n 18): model 74%, plain 51%, over at r 0.8 0.18
+  step general-surgeon-general-surgery-3 (n 2): model 76%, plain 49%, over at r 0.8 0.00
+  step general-surgeon-general-surgery-5 (n 17): model 55%, plain 101%, over at r 0.8 0.25
+  step haematologist-haematology-oncology-2 (n 3): model 150%, plain 17%, over at r 0.8 0.00
+  step haematologist-haematology-oncology-5 (n 3): model 99%, plain 56%, over at r 0.8 0.00
+  step intensivist-critical-care-5 (n 131): model 87%, plain 91%, over at r 0.8 0.20
+  step neurologist-neurology-4 (n 45): model 72%, plain 72%, over at r 0.8 0.24
+  step neurosurgeon-neurosurgery-2 (n 5): model 65%, plain 41%, over at r 0.8 0.25
+  step neurosurgeon-neurosurgery-5 (n 5): model 72%, plain 75%, over at r 0.8 0.00
+  step orthopaedic-surgeon-orthopaedics-2 (n 2): model 221%, plain 210%, over at r 0.8 0.50
+  step orthopaedic-surgeon-orthopaedics-4 (n 50): model 85%, plain 99%, over at r 0.8 0.24
+  step psychiatrist-psychiatry-addiction-1 (n 10): model 100%, plain 100%, over at r 0.8 0.20
+  step psychiatrist-psychiatry-addiction-2 (n 47): model 44%, plain 52%, over at r 0.8 0.13
+  step vascular-surgeon-vascular-surgery-1 (n 16): model inf%, plain inf%, over at r 0.8 0.50
+  step vascular-surgeon-vascular-surgery-2 (n 16): model 33%, plain 35%, over at r 0.8 0.19
+  step vascular-surgeon-vascular-surgery-4 (n 17): model 90%, plain 100%, over at r 0.8 0.29
 
 mimic-iv-hospital: no project every run forecast
 

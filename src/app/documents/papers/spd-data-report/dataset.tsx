@@ -26,6 +26,14 @@ export const GAPS = {
 } as const;
 export type GapId = keyof typeof GAPS;
 
+/** How the tests were run limits what they show, coded for the source reports to cite, each a limit that applies
+    only where a source does what it names. */
+export const LIMITS = {
+  L1: ['Confounding', 'Where a context travels with the work or with another context, the records cannot tell their effects apart.'],
+  L2: ['Round values', 'Values bunch on round numbers, so part of the error is the recording’s, which no forecast can remove.'],
+  L3: ['Short windows', 'Forward folds learn only from projects already ended, so long-running projects run long against both forecasts.'],} as const;
+export type LimitId = keyof typeof LIMITS;
+
 /** Authoring in its four parts, each a paragraph or more, in this order in every report. */
 export type Authoring = {
   /** The master process in figures: the way it was taken (M1-M4), its steps and jobs, its arcs given and reasoned,
@@ -66,9 +74,13 @@ export type Dataset = {
   wanted?: ReactNode;
   /** The gaps the source has, by their codes in the coverage report (GAPS). */
   gaps?: GapId[];
+  /** The limits on the source's tests, by their codes in the coverage report (LIMITS). */
+  limits?: LimitId[];
   /** Long reference lists, after the bibliography, each under its own heading. */
   appendix?: ReactNode;
   checklist: DatasetChecklist;
+  /** A report drafted but its results not manually validated: kept with the unverified sources. */
+  unverified?: true;
   /** The forecasting factors tested (see factors in checklist.tsx). */
   factors?: Entries<FactorId>;
   /** The contexts forecasts were conditioned on (see contexts in checklist.tsx). */
@@ -91,7 +103,7 @@ export function makeReport(d: Dataset): PaperConfig {
       <>
         <h2>Introduction</h2>
         <p>
-          This report sets out the evidence from {d.name} in support of the claims of the SPD paper.  Section 2 describes the data and its preparation, Section 3 the method and Section 4 the findings, by stage of dynamic scheduling.
+          This report sets out evidence from {d.name} in support of the claims of the SPD paper.  Section 2 describes the data and its preparation, Section 3 the method and Section 4 the findings, by stage of dynamic scheduling.
         </p>
         <h2>The data</h2>
         <h3>Source</h3>
@@ -101,7 +113,7 @@ export function makeReport(d: Dataset): PaperConfig {
         <h3>What the source does not record</h3>
         {d.gaps ? (
           <p>
-            The source lacks, as the coverage report codes them (its Section 2.1):{' '}
+            The source lacks, as the coverage report codes them (its Section 2.3):{' '}
             {d.gaps.map(g => `${g}, ${GAPS[g][0]}`).join('; ')}.
           </p>
         ) : todo('The gaps the source has, by their codes in the coverage report (G1-G8).')}
@@ -120,6 +132,12 @@ export function makeReport(d: Dataset): PaperConfig {
         ) : d.authoring ?? todo('The master in four parts: the process in figures, the specification and selections in figures, the choices specific to the domain, and the master against the records.')}
         <h3>Forecasting and scoring</h3>
         {d.scoring ?? todo('How the forecasts were tested (forward in time or leave-one-out, and why), the forecasts the model is set against, the projects scored and any not forecast, and the target where it can be read more than one way; the definitions as in the central report.')}
+        {d.limits ? (
+          <p>
+            The findings are limited, as the coverage report codes it (its Section 5):{' '}
+            {d.limits.map(l => `${l}, ${LIMITS[l][0]}`).join('; ')}.
+          </p>
+        ) : todo('The limits on the tests, by their codes in the coverage report (L1-L3).')}
         <h2>Findings</h2>
         <Legend />
         {isStaged(d.findings) ? stages.map(stage => (

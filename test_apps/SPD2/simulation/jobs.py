@@ -1,9 +1,11 @@
-"""Do forecasts combined under independence hold at the job? For each job of several steps in a project, its steps'
-forecasts (business.offer's step samples) are combined two ways and set against the job's recorded total:
+"""Do forecasts combined under independence hold at the job? For each job of several steps in a project, the job's
+forecast is set against its recorded total two ways:
 
-   independent   the steps' samples drawn independently and summed: the model's assumption
-   together      the steps' samples summed rank by rank (the k-th smallest of each), as if the steps ran long or
-                 short together: the opposite assumption
+   independent   the model's own: the distribution behind the contract's phi(j) (business.offer's job samples),
+                 the steps' samples accumulated as independent, in the eligible agents' context
+   together      an extension the model does not make: the steps' samples summed rank by rank (the k-th smallest
+                 of each), as if the steps ran long or short together (2026-12-07; before, independent was
+                 resampled here from the step samples rather than read from the model)
 
 Scored by the share of jobs over the forecast at r, against 1 - r, and the typical error at r 0.5. Where the steps
 of a job tend to run long together, the independent sum understates the spread and is exceeded too often at high r.
@@ -13,7 +15,6 @@ job's steps run one after another.
    py -m simulation.jobs <dataset> <metric> [projects]     writes data/<dataset>/jobs-<metric>.txt
    py -m simulation.jobs <dataset> <metric> others [n]     leave-one-out on n projects (1000), jobs-<metric>-others.txt"""
 
-import random
 import statistics as st
 import sys
 
@@ -33,7 +34,6 @@ def main(dataset_id, metric, limit=None, tag=""):
     M = business.load_model(dataset_id)
     G = M["G"]
     given = preparation.settings(dataset_id)
-    rng = random.Random(0)
     tested = []
     for fold in preparation.folds(M, given):
         tested += [(fold, i) for i in fold.tested]
@@ -57,10 +57,10 @@ def main(dataset_id, metric, limit=None, tag=""):
             if len(ss) < 2 or not all(metric in d.recorded[s] for s in ss):
                 continue
             own = [offered.step_samples.get(s, {}).get(metric) for s in ss]
-            if any(not o for o in own):
+            independent = (offered.job_samples or {}).get(j, {}).get(metric)
+            if any(not o for o in own) or not independent:
                 continue
             actual = sum(d.recorded[s][metric] for s in ss)
-            independent = [sum(rng.choice(o) for o in own) for _ in range(SAMPLES)]
             ranked = [sorted(o) for o in own]
             together = [sum(o[k * len(o) // SAMPLES] for o in ranked) for k in range(SAMPLES)]
             rows.append((len(ss), actual, {"independent": independent, "together": together}))

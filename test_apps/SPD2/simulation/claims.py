@@ -27,7 +27,8 @@ import sys
 
 import business
 import preparation
-from business.analysis.forecasting import percentile
+from business.analysis.accumulation import total
+from business.analysis.forecasting import level, overrun, percentile
 from business.structure.derivation import derive
 from simulation import across
 from simulation.descriptors import RUNS
@@ -74,19 +75,19 @@ def collect(dataset, metric, per_fold, cap=CAP, medians=False):
             steps = {s: o.step_samples.get(s, {}).get(metric) for s in done[i][1]}
             if not path or not all(steps.values()):
                 continue
-            n = min(len(v) for v in steps.values())
-            total = [sum(v[k] for v in steps.values()) for k in range(n)]
+            summed = total(steps, steps)                 # the model's total over the steps, X_m(N_T-hat)
             order = sorted(done[i][1], key=lambda s: (ready.get(i, {}).get(s) or "", s))
             packed = ((lambda v: array("d", [percentile(v, 0.5)])) if medians
                       else (lambda v: array("d", v)))    # the same samples in a quarter of the memory
             rows.append({"project": i, "actual": done[i][0], "recorded": done[i][1], "path": packed(path),
-                         "steps": {s: packed(v) for s, v in steps.items()}, "total": packed(total),
+                         "steps": {s: packed(v) for s, v in steps.items()}, "total": packed(summed),
                          "order": order, "nodes": len(nodes[i]), "alike": sets[nodes[i]] - 1})
     return M, rows
 
 
 def report(dataset, metric, rows, timed, say):
     say(f"{dataset} {metric}: {len(rows)} projects")
+    better = business.load_model(dataset)["G"].metrics[metric].better     # which way overruns (business)
     if not rows:
         return
     # correlation
@@ -132,33 +133,63 @@ def report(dataset, metric, rows, timed, say):
     say(f"  percentiles: totals over the r 0.8 of the sum {st.mean(beyond(a, f) for a, f in zip(tot, of_sum)):.2f}, over the "
         f"sum of r 0.8s {st.mean(beyond(a, f) for a, f in zip(tot, sum_of)):.2f} (nominal 0.20); the sum of r 0.8s "
         f"{st.median(f / max(EPS, g) for f, g in zip(sum_of, of_sum)):.2f} times the r 0.8 of the sum (median)")
-    # warning
-    flags = []
-    for r in rows:
-        k = len(r["order"]) // 2
-        if k < 1 or len(r["order"]) < 2:
+    # warning, at half the steps done and (2026-12-05) at a third, the earlier the more use
+    for share, label in ((2, "half"), (3, "a third of")):
+        flags = []
+        for r in rows:
+            k = len(r["order"]) // share
+            if k < 1 or len(r["order"]) < 2:
+                continue
+            first = r["order"][:k]
+            # the model's own reading (2026-12-07; before, summed and compared here): a step deviates where its
+            # record lies beyond its forecast at the tolerated risk (business overrun, the metric's direction), and
+            # a set of steps' forecast is the model's total over them, X_m(S)
+            beyond_r = lambda y, f: overrun(y, percentile(f, level(R, better)), better)
+            part = total(r["steps"], first)
+            step_flag = any(beyond_r(r["recorded"][s], r["steps"][s]) for s in first)
+            proj_flag = beyond_r(sum(r["recorded"][s] for s in first), part)
+            outcome = beyond_r(sum(r["recorded"].values()), r["total"])
+            past = beyond_r(sum(r["recorded"][s] for s in first), r["total"])   # the overrun already certain
+            # the clean outcome (2026-12-05): the steps still to come over their own summed forecast at r, no flagged
+            # step inside it, so a flag cannot contain its own outcome
+            rest = r["order"][k:]
+            clean = bool(rest) and beyond_r(sum(r["recorded"][s] for s in rest), total(r["steps"], rest))
+            flags.append((step_flag, proj_flag, outcome, past, clean))
+        if len(flags) < 10:
             continue
-        first = r["order"][:k]
-        n = min(len(r["steps"][s]) for s in first)
-        part = [sum(r["steps"][s][j] for s in first) for j in range(n)]
-        step_flag = any(r["recorded"][s] > percentile(r["steps"][s], R) for s in first)
-        proj_flag = sum(r["recorded"][s] for s in first) > percentile(part, R)
-        outcome = sum(r["recorded"].values()) > percentile(r["total"], R)
-        flags.append((step_flag, proj_flag, outcome))
-    if len(flags) >= 10:
         base = st.mean(f[2] for f in flags)
-        def cell(k):
+
+        def cell(k, flags=flags):
             hit = [f for f in flags if f[k]]
             caught = sum(1 for f in flags if f[k] and f[2]) / max(1, sum(1 for f in flags if f[2]))
             return (f"raised {len(hit) / len(flags):.0%}, followed by an overrun {st.mean(f[2] for f in hit) if hit else float('nan'):.0%}"
                     f", catching {caught:.0%} of overruns")
-        say(f"  warning, half the steps done ({len(flags)} projects, overruns {base:.0%}): any step over: {cell(0)}; "
+        say(f"  warning, {label} the steps done ({len(flags)} projects, overruns {base:.0%}): any step over: {cell(0)}; "
             f"their sum over: {cell(1)}")
+        # 2026-12-05: where the time so far is already past the whole project's r 0.8, the overrun is certain, so
+        # the flag foretells nothing; the same read on the projects not yet past it
+        kept = [f for f in flags if not f[3]]
+        if len(kept) >= 10:
+            say(f"  warning, {label} the steps done, the {len(flags) - len(kept)} already past the whole's r 0.8 left out "
+                f"({len(kept)} projects, overruns {st.mean(f[2] for f in kept):.0%}): any step over: {cell(0, kept)}; "
+                f"their sum over: {cell(1, kept)}")
+        # the clean test: the outcome is the steps still to come over their own forecast, none of the flagged inside
+        clean = [(f[0], f[1], f[4]) for f in flags]
+        if len(clean) >= 10:
+            base = st.mean(c[2] for c in clean)
+            def follow(k):
+                hit = [c for c in clean if c[k]]
+                caught = sum(1 for c in clean if c[k] and c[2]) / max(1, sum(1 for c in clean if c[2]))
+                return (f"raised {len(hit) / len(clean):.0%}, followed {st.mean(c[2] for c in hit) if hit else float('nan'):.0%}"
+                        f", catching {caught:.0%}")
+            say(f"  warning, {label} the steps done, clean: the steps still to come over their own r 0.8 ({len(clean)} "
+                f"projects, {base:.0%} of them): any step over: {follow(0)}; their sum over: {follow(1)}")
 
 
 def main(which):
-    names = [d for d, *_ in RUNS]
-    for dataset, metric, per_fold in RUNS:
+    runs = RUNS + [("etp", "turnaround", 300)]          # the blueprint proofs, verified (2026-12-05)
+    names = [d for d, *_ in runs]
+    for dataset, metric, per_fold in runs:
         if dataset == "lade" or not (which in ("all", dataset) or
                                      (which.endswith("+") and names.index(dataset) >= names.index(which[:-1]))):
             continue

@@ -21,8 +21,20 @@ R = 0.8
 FILES = {"moodle": "evaluation-turnaround.json", "bpic2012": "evaluation-turnaround.json",
          "scales": "evaluation-duration.json", "sf-buildings": "evaluation-days.json", "msha": "evaluation-days.json",
          "wahis": "evaluation-days.json", "hot": "evaluation-work.json", "lade": "evaluation-minutes.json",
-         "pharma": "evaluation-hours.json", "levy": "evaluation-hours.json", "mimic-iv": "evaluation-duration.json",
+         "pharma": "evaluation-hours.json", "levy": "evaluation-hours.json",
          "dslib-it": "evaluation-duration.json", "dslib-construction": "evaluation-cost.json"}
+
+
+CONTEXTS_ON = {"moodle", "sf-buildings", "lade"}     # whose evaluation-<metric>.json has contexts on
+
+
+def contexts_off(dataset, name):
+    """The run with contexts off where one is saved (descriptors-on-<metric>.json, as proper_scores reads it), else
+       the named run (2026-12-05): a whole-project forecast reading later steps' contexts from when they became ready
+       carries hindsight, and for Moodle, the permits and LaDe evaluation-<metric>.json has contexts on."""
+    from simulation import results
+    off = name.replace("evaluation-", "descriptors-on-")
+    return off if (results(dataset) / off).is_file() else name
 
 
 def interval(by_fold, rng, draws=1000):
@@ -73,6 +85,8 @@ def main():
              f"forecast: the share, the binomial margin (independent projects), and the 95% interval resampling folds"]
     rng = random.Random(0)
     for dataset, name in FILES.items():
+        if dataset in CONTEXTS_ON:
+            name = contexts_off(dataset, name)
         path = results(dataset) / name
         if not path.exists():
             lines.append(f"  {dataset}: no {name}")

@@ -39,16 +39,32 @@ def section(path, key, text, order=()):
     """text written as the section key of the file at path, replacing any earlier one and keeping the others (each
        headed "== key"), in the order given, the rest after in the order they were written: a test run several ways
        into one file, so a rerun replaces its own part rather than adding to the file. Text before any heading, as
-       files appended to before, is not kept."""
-    sections, current = {}, None
-    if path.exists():
-        for line in path.read_text(encoding="utf-8").splitlines(keepends=True):
-            if line.startswith(HEAD):
-                current = line[len(HEAD):].strip()
-                sections[current] = ""
-            elif current:
-                sections[current] += line
-    sections[key] = text.rstrip("\n") + "\n\n"
-    rank = {d: i for i, d in enumerate(order)}
-    keys = sorted(sections, key=lambda d: rank.get(d, len(rank)))
-    path.write_text("".join(f"{HEAD}{d}\n{sections[d]}" for d in keys), encoding="utf-8")
+       files appended to before, is not kept. A lock file held while it reads and writes (2026-12-07), so tests run
+       side by side cannot drop one another's sections."""
+    import os
+    import time
+    lock = path.with_name(path.name + ".lock")
+    for _ in range(6000):                                # up to ten minutes
+        try:
+            os.close(os.open(lock, os.O_CREAT | os.O_EXCL))
+            break
+        except FileExistsError:
+            time.sleep(0.1)
+    try:
+        sections, current = {}, None
+        if path.exists():
+            for line in path.read_text(encoding="utf-8").splitlines(keepends=True):
+                if line.startswith(HEAD):
+                    current = line[len(HEAD):].strip()
+                    sections[current] = ""
+                elif current:
+                    sections[current] += line
+        sections[key] = text.rstrip("\n") + "\n\n"
+        rank = {d: i for i, d in enumerate(order)}
+        keys = sorted(sections, key=lambda d: rank.get(d, len(rank)))
+        path.write_text("".join(f"{HEAD}{d}\n{sections[d]}" for d in keys), encoding="utf-8")
+    finally:
+        try:
+            os.remove(lock)
+        except OSError:
+            pass

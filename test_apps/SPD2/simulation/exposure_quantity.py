@@ -18,6 +18,7 @@ import statistics as st
 import sys
 
 import business
+from business.analysis.experience import exposure
 from simulation import across
 from simulation.risk import q
 from simulation.scoring import beyond
@@ -32,20 +33,17 @@ RUNS = [("hot", "work", ("task", "area")), ("levy", "hours", ("order", "quantity
 
 def run(dataset, metric, key, say):
     M = business.load_model(dataset)
-    size = {}
-    for p, S in M["selections"].items():
-        v = [i.values.get(key[1]) for i in S.instances.values() if i.node == key[0]]
-        try:
-            size[p] = sum(float(x) for x in v if x is not None)
-        except (TypeError, ValueError):
-            pass
+    # each record's addition to its agent's exposure at the step, as the model counts it (2026-12-07; before, the
+    # descriptor summed here on the named node's instances): n_a,d over that one record, the descriptor's values on
+    # the instances that necessitate the step (business.analysis.experience.exposure)
+    adds = lambda r: exposure([r], r.step, lambda _: True, bound=key[1], selections=M["selections"], mu=M["mu"])
     recs = []
     for r in M["trace"]:
         if r.metric == metric and isinstance(r.value, (int, float)) and r.value > 0 and r.agents \
-                and len(r.agents) == 1 and size.get(r.project) is not None:
+                and len(r.agents) == 1 and r.project in M["selections"]:
             t = when(r.time)
             if t is not None:
-                recs.append((r.step, next(iter(r.agents)), t, r.value, size[r.project]))
+                recs.append((r.step, next(iter(r.agents)), t, r.value, adds(r)))
     med = {}
     for s, a, t, v, z in recs:
         med.setdefault(s, []).append(v)
@@ -69,6 +67,10 @@ def run(dataset, metric, key, say):
     say(f"{dataset} {metric}, experience as {key[0]} {key[1]}: {len(recs)} records with one agent")
     if len(res) < 100:
         say("  too few")
+        return
+    if not any(z for *_, z in recs):
+        say(f"  no quantity counted: {key[0]}.{key[1]} is on no instance that necessitates these steps, so the model's "
+            f"exposure by it is zero")
         return
     say(f"  trend, against the agent's own median ({len(res)} records): rank correlation with the quantity worked "
         f"before {spearman(res, qty):+.3f}, with the count before {spearman(res, cnt):+.3f}")

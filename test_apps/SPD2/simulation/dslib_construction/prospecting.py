@@ -75,8 +75,11 @@ def earned_schedule_planned():
     earned_schedule(planned=True)
 
 
-def earned_schedule(planned=False):
-    """The final duration forecast at each of Vanhoucke's own tracking periods (each workbook's Tracking Overview,
+def earned_schedule(planned=False, dataset="dslib-construction"):
+    """dataset: DSLIB construction, or DSLIB IT likewise (2026-12-05; simulation.dslib_it.prospecting.earned_schedule),
+       its activities mapped to steps as its importer maps them.
+
+       The final duration forecast at each of Vanhoucke's own tracking periods (each workbook's Tracking Overview,
        its status dates), against the final actual duration (the project's actual duration at the last period),
        in the workbooks' working days:
           model      the working days elapsed, plus the longest path through the derived process of each step's
@@ -91,8 +94,22 @@ def earned_schedule(planned=False):
     from business.analysis.accumulation import accumulate, add_job_orders, product_values
     from business.analysis.forecasting import product_value
     from importers.import_dslib import HOURS_A_DAY, hours
-    from importers.import_dslib_construction import PROJECTS, SOURCE, norm, step_of
     from importers.xlsx import workbook
+    if dataset == "dslib-construction":
+        from importers.import_dslib_construction import PROJECTS, SOURCE, norm, step_of
+
+        def steps_of(schedule, code, M):
+            codes = [str(r[2]) for r in schedule]
+            phase = {str(r[2]): norm(r[1]) for r in schedule if str(r[2]).count(".") == 1}
+            return {str(r[0]): step_of(norm(r[1]), phase.get(".".join(str(r[2]).split(".")[:2])))
+                    for r in schedule if not any(c.startswith(str(r[2]) + ".") for c in codes)}
+    else:
+        from importers.import_dslib import PROJECTS, SOURCE, classify, slug
+
+        def steps_of(schedule, code, M):                 # as simulation.dslib_it.prospecting.periods maps them
+            recorded = {r.step for r in M["trace"] if r.project == code}
+            step = {str(r[0]): slug(classify(r[1])[0]) for r in schedule if str(r[2]).count(".") >= 2}
+            return {a: s for a, s in step.items() if s in recorded}
     from simulation.progress import Progress
 
     def weekdays(a, b):                                  # Excel serials, a's day to b's, Monday to Friday
@@ -103,7 +120,7 @@ def earned_schedule(planned=False):
             n += d.weekday() < 5
         return n
 
-    M = business.load_model("dslib-construction")
+    M = business.load_model(dataset)
     if planned:
         plan = {(x.id, d.name) for x in M["T"].nodes.values() for d in x.descriptors
                 if d.name.startswith("planned duration")}
@@ -114,16 +131,37 @@ def earned_schedule(planned=False):
     ops = M["operators"]["duration"]
     names = {"PF=1": "EAC(t)-ES (PF=1)", "SPI(t)": "EAC(t)-ES (PF=SPI(t))", "SCI(t)": "EAC(t)-ES (PF=SCI(t))"}
     by_period, unforecast = {}, []
+    # the plan inside the model (2026-12-05): each step's ratio of actual to planned duration in the other projects
+    # (the trace's hours over the step's planned duration bound on its node, simulation.plans), to scale the dated
+    # plan's remaining time as earned schedule does, waits and calendar included. Drawn here from the other projects'
+    # ratios, as the model's resampling would draw a ratio metric, but no ratio is a metric of the trace, so it is a
+    # gap computed in the test, not the model's forecast (IMPLEMENTATION.md, Gaps the tests report)
+    import random
+    from simulation.plans import step_plans
+    rng = random.Random(0)
+    took_all, plan_all = {}, {}
+    for r in M["trace"]:
+        if r.metric == "duration" and isinstance(r.value, (int, float)):
+            took_all[(r.project, r.step)] = took_all.get((r.project, r.step), 0) + r.value
+    for p, sel in M["selections"].items():
+        for s, v in (step_plans(sel, M["T"], M["mu"], "planned duration") or {}).items():
+            if v:
+                plan_all[(p, s)] = v
+    ratio_of = {}
+    for (p, s), v in plan_all.items():
+        if took_all.get((p, s)):
+            ratio_of.setdefault(s, []).append((p, took_all[(p, s)] / v))
     bar = Progress("projects", len(PROJECTS))
     for code in PROJECTS:
         bar.step()
-        i = next(p for p in M["selections"] if p.startswith(code) or code in p)
+        i = next((p for p in M["selections"] if p.startswith(code) or code in p), None)
+        if i is None:
+            continue
         sheets, rows = workbook(next(SOURCE.glob(f"{code}*.xlsx")))
+        planned_end = rows("Baseline Schedule")[2][6]   # the root's baseline end
+        ratios = {s: [x for q_, x in v if q_ != i] for s, v in ratio_of.items()}
         schedule = [r for r in rows("Baseline Schedule")[2:] if r and r[0] is not None and r[2]]
-        codes = [str(r[2]) for r in schedule]
-        phase = {str(r[2]): norm(r[1]) for r in schedule if str(r[2]).count(".") == 1}
-        step = {str(r[0]): step_of(norm(r[1]), phase.get(".".join(str(r[2]).split(".")[:2])))
-                for r in schedule if not any(c.startswith(str(r[2]) + ".") for c in codes)}
+        step = steps_of(schedule, i, M)
         overview = [r for r in rows("Tracking Overview")[2:] if r and r[0]]
         head = rows("Tracking Overview")[1]
         tps = [s for s in sheets if s.startswith("Project Control") or re.fullmatch(r"TP\d+", s)]
@@ -140,29 +178,72 @@ def earned_schedule(planned=False):
         ordered = add_job_orders(process, M["G"])
         for k, (tp, row) in enumerate(zip(tps[:-1], overview)):        # the last period is the outcome
             acts = [r for r in rows(tp)[3:] if r and r[0] is not None and str(r[0]) in step]
-            planned, done = {}, {}
+            planned, done, took = {}, {}, {}
             for r in acts:
                 s, d = step[str(r[0])], hours(r[4])
                 planned[s] = planned.get(s, 0) + d
                 done[s] = done.get(s, 0) + d * float(r[20] or 0)
+                took[s] = took.get(s, 0) + (hours(r[12]) if r[12] else 0)
             left = {s: [y * max(0.0, 1 - done.get(s, 0) / planned[s]) if planned.get(s) else y for y in ys]
                     for s, ys in forecast.items() if s in process.steps}
             runs = accumulate(ordered, left, products, ops)[1]
             elapsed = hours(rows(tp)[3][12]) / HOURS_A_DAY
             model = [elapsed + x / HOURS_A_DAY for x in runs]
+            # the project's own record so far (2026-12-05): its finished steps' actual hours over their forecasts'
+            # medians, the median ratio scaling what is left, as earned schedule's PF = SPI(t) scales by the pace
+            own = [took[s] / percentile(forecast[s], 0.5) for s in process.steps
+                   if planned.get(s) and done.get(s, 0) >= planned[s] and took.get(s) and percentile(forecast[s], 0.5) > 0]
+            factor = st.median(own) if own else 1.0
+            adjusted = [elapsed + factor * x / HOURS_A_DAY for x in runs]
             status = row[head.index("Status date")]
             es = {n: elapsed + weekdays(status, row[head.index(col)]) for n, col in names.items()}
-            by_period.setdefault(k + 1, []).append((final, percentile(model, 0.5), es, percentile(model, 0.8)))
+            # the plan inside: the dated plan's working days from the earned schedule to the planned finish (PD - ES,
+            # what PF = 1 adds), times the remaining work's ratio of actual to planned, sampled step by step from the
+            # other projects and weighted by each step's planned hours not yet done; a step with no ratio taken at 1
+            earned = row[head.index("Earned Schedule (ES)")]
+            plan_left = weekdays(earned, planned_end) if float(earned) < float(planned_end) else 0
+            weight = {s: planned[s] - done.get(s, 0) for s in planned if planned[s] - done.get(s, 0) > 0}
+            total = sum(weight.values())
+            draws = []
+            for _ in range(400):
+                draws.append(sum(w * (rng.choice(ratios[s]) if ratios.get(s) else 1.0) for s, w in weight.items())
+                             / total if total else 1.0)
+            inside = [elapsed + plan_left * x for x in draws]
+            # one ratio (2026-12-05): the same plan scaled by a ratio drawn from every step's pooled, not step by
+            # step, so the steps' part in the gain is read apart from scaling the plan at all
+            pooled = [x for ys in ratios.values() for x in ys]
+            one = [elapsed + plan_left * rng.choice(pooled) for _ in range(400)] if pooled else inside
+            # earned schedule's date with the model's spread: PF = 1's time left times the model's r 0.8 over r 0.5
+            spread = percentile(runs, 0.8) / percentile(runs, 0.5) if percentile(runs, 0.5) > 0 else 1.0
+            es80 = elapsed + (es["PF=1"] - elapsed) * spread
+            by_period.setdefault(k + 1, []).append((final, percentile(model, 0.5), es, percentile(model, 0.8),
+                                                    percentile(adjusted, 0.5), percentile(adjusted, 0.8),
+                                                    percentile(inside, 0.5), percentile(inside, 0.8), es80,
+                                                    percentile(one, 0.5), percentile(one, 0.8)))
     print("Final duration forecast at each tracking period, working days: typical error as a share of the final "
           "duration; projects where the model is closer than EAC(t)-ES at PF = 1, SPI(t), SCI(t); over at r 0.8"
           + (f"; no step forecast, not scored: {', '.join(unforecast)}" if unforecast else ""))
     for k, xs in sorted(by_period.items()):
         err = lambda f: st.median(abs(x[0] - f(x)) / x[0] for x in xs)
-        cells = [f"model {err(lambda x: x[1]):.1%}"] + [f"{n} {err(lambda x, n=n: x[2][n]):.1%}" for n in names]
+        cells = [f"model {err(lambda x: x[1]):.1%}", f"adjusted by its own record {err(lambda x: x[4]):.1%}"] \
+            + [f"{n} {err(lambda x, n=n: x[2][n]):.1%}" for n in names]
         wins = [sum(abs(x[0] - x[1]) < abs(x[0] - x[2][n]) for x in xs) for n in names]
         over = sum(x[0] > x[3] for x in xs) / len(xs)
+        over_adj = sum(x[0] > x[5] for x in xs) / len(xs)
         print(f"  period {k} ({len(xs)} projects): " + " | ".join(cells)
-              + f"; closer {' / '.join(map(str, wins))} of {len(xs)}; over {over:.2f}")
+              + f"; closer {' / '.join(map(str, wins))} of {len(xs)}; over {over:.2f}, adjusted {over_adj:.2f}")
+        inside_closer = sum(abs(x[0] - x[6]) < abs(x[0] - x[2]["PF=1"]) for x in xs)
+        inside_further = sum(abs(x[0] - x[6]) > abs(x[0] - x[2]["PF=1"]) for x in xs)
+        print(f"      the plan inside the model {err(lambda x: x[6]):.1%} (over at r 0.8 "
+              f"{sum(x[0] > x[7] for x in xs) / len(xs):.2f}) against PF = 1 {err(lambda x: x[2]['PF=1']):.1%}: closer "
+              f"in {inside_closer}, further in {inside_further}; PF = 1 over its own date "
+              f"{sum(x[0] > x[2]['PF=1'] for x in xs) / len(xs):.2f}, over with the model's spread "
+              f"{sum(x[0] > x[8] for x in xs) / len(xs):.2f}")
+        steps_closer = sum(abs(x[0] - x[6]) < abs(x[0] - x[9]) for x in xs)
+        steps_further = sum(abs(x[0] - x[6]) > abs(x[0] - x[9]) for x in xs)
+        print(f"      one ratio pooled over the steps {err(lambda x: x[9]):.1%} (over at r 0.8 "
+              f"{sum(x[0] > x[10] for x in xs) / len(xs):.2f}); step by step closer in {steps_closer}, further in "
+              f"{steps_further}")
 
 
 def evm():

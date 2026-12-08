@@ -31,7 +31,7 @@ SAMPLES = 1000
 LEAST = 20
 RUNS = {"levy": ("hours", None, None), "moodle": ("turnaround", 500, None), "bpic2012": ("turnaround", 500, None),
         "scales": ("duration", 500, None), "sf-buildings": ("days", 500, None),
-        "mimic-iv": ("duration", 1500, ("discharge", "ward")), "dslib-construction": ("cost", None, None)}
+        "dslib-construction": ("cost", None, None)}
 
 
 def score_at(samples, actual):

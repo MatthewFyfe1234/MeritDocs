@@ -37,10 +37,11 @@ export const checklist: readonly {
   { id: 'derivation', stage: PLAN, name: 'Derivation', claim: 'Each project’s selection derives the steps and order its records show.' },
   { id: 'contracts', stage: PLAN, group: CONTRACTS, name: 'Generation', claim: 'Each job’s contract is generated from the process and the trace.' },
   { id: 'job-whole', stage: PLAN, group: CONTRACTS, name: 'Continuity', claim: 'A step goes faster when the agent who did the step before it carries on.' },
-  { id: 'selfselect', stage: PLAN, group: CONTRACTS, name: 'Self-selection', claim: '' },
+  { id: 'selfselect', stage: PLAN, group: CONTRACTS, name: 'Self-selection', claim: 'Agents take work from the contracts offered rather than being assigned it.' },
   { id: 'selfselect-choice', stage: PLAN, group: CONTRACTS, sub: true, name: 'Choice', claim: 'Agents shown a contract’s forecasts take the work they are best placed for.' },
   { id: 'selfselect-outcome', stage: PLAN, group: CONTRACTS, sub: true, name: 'Outcome', claim: 'Self-selected work goes better than assigned work.' },
   { id: 'selfselect-bias', stage: PLAN, group: CONTRACTS, sub: true, name: 'Bias in the trace', claim: 'Self-selection biases the trace towards agents’ strengths.' },
+  { id: 'allocation', stage: PLAN, group: CONTRACTS, name: 'Allocation from the trace', claim: 'The eligible agent the trace ranks first for a job does it better than the others eligible.' },
   { id: 'forecasting', stage: RISK, level: PROJECT, name: 'Process baseline', claim: 'Forecasts accumulated from each step’s past records, with no descriptors or context, are calibrated at the risk level set.' },
   { id: 'thinning', stage: RISK, name: 'Less history needed', claim: 'Forecasts built from each step’s records need fewer past projects than forecasts of the whole project.' },
   { id: 'selection', stage: RISK, name: 'Against reference class forecasting', claim: 'Forecasts built from each step’s records are more accurate than forecasts of the whole project from past projects’ totals.', tone: 'blue' },
@@ -55,11 +56,11 @@ export const checklist: readonly {
   { id: 'sum-percentiles', stage: RISK, group: ACCUMULATION, name: 'A percentile of a sum', claim: 'Accumulating distributions is calibrated where summing the steps’ percentiles is too cautious.' },
   { id: 'correlated', stage: RISK, group: ACCUMULATION, name: 'Steps running together', claim: 'Where a project’s steps run long together, accumulating them as dependent is calibrated where accumulating them as independent is too narrow.' },
   { id: 'interaction', stage: RISK, group: ACCUMULATION, name: 'Co-selected nodes', claim: 'Co-selected nodes interact, so the additive forecast under-predicts them.' },
-  { id: 'context-agent', stage: RISK, level: STEP, group: CONTEXT, name: 'Agent', claim: '' },
-  { id: 'context-tool', stage: RISK, group: CONTEXT, name: 'Tool', claim: '' },
-  { id: 'context-material', stage: RISK, group: CONTEXT, name: 'Material', claim: '' },
-  { id: 'context-hour', stage: RISK, group: CONTEXT, name: 'Time of day', claim: '' },
-  { id: 'context-other', stage: RISK, group: CONTEXT, open: true, name: '…', claim: 'Weekday, deadline, client, contract, agent certification.' },
+  { id: 'context-agent', stage: RISK, level: STEP, group: CONTEXT, name: 'Agent', claim: 'A step’s metric differs with the agent who does it.' },
+  { id: 'context-tool', stage: RISK, group: CONTEXT, name: 'Tool', claim: 'A step’s metric differs with the tool it is done with.' },
+  { id: 'context-material', stage: RISK, group: CONTEXT, name: 'Material', claim: 'A step’s metric differs with the material it uses.' },
+  { id: 'context-hour', stage: RISK, group: CONTEXT, name: 'Time of day', claim: 'A step’s metric differs with the hour it is done.' },
+  { id: 'context-other', stage: RISK, group: CONTEXT, open: true, name: '…', claim: 'A step’s metric differs with other contexts, such as the weekday, a deadline, the client, the contract or the agent’s certification.' },
   { id: 'context-spread', stage: RISK, group: CONTEXT, name: 'A context’s own spread', claim: 'A context changes the spread of a step’s metric, and the change persists over time.' },
   { id: 'context-apart', stage: RISK, group: CONTEXT, name: 'Attribution', claim: 'The trace separates the effects of agent, tool and material.' },
   { id: 'exposure-level', stage: RISK, group: CONTEXT, name: 'Effects of exposure', claim: 'A context’s typical value and spread at a step change with its exposure, as an agent learns or a tool wears.' },
@@ -79,9 +80,7 @@ export const checklist: readonly {
 ];
 
 /** A group's claim, given once on its heading row where its rows share one. */
-const groupClaims: Record<string, string> = {
-  [CONTEXT]: 'Forecasts filtered on each context recorded in the trace, without the descriptors, are more accurate than the process baseline, for whichever metric the source forecasts.',
-};
+const groupClaims: Record<string, string> = {};
 
 /** The checklist's rows under each stage, a level's and a group's name given before its first row. */
 const byStage = stages.map(stage => ({
@@ -309,6 +308,8 @@ type Source = {
   name: string; tone?: Tone; checklist: DatasetChecklist; factors?: Entries<FactorId>; contexts?: Entries<ContextId>;
   /** A source's report is written, so its results verified, once its findings are. */
   findings?: unknown;
+  /** A report drafted but its results not manually validated: kept with the unverified sources. */
+  unverified?: true;
 };
 
 /** The claims across the verified sources (those whose report is written): each row's claim, marked by the best
@@ -316,26 +317,39 @@ type Source = {
     its heading left to the text around the table. */
 export function Summary({ datasets, stage: only }: { datasets: Source[]; stage?: Stage }) {
   const named = datasets.filter(d => d.tone !== 'grey');
-  const verified = named.filter(d => d.findings !== undefined);
-  const preliminary = named.filter(d => d.findings === undefined);
+  const verified = named.filter(d => d.findings !== undefined && !d.unverified);
+  const preliminary = named.filter(d => d.findings === undefined || d.unverified);
+  const rowIds = new Set(checklist.map(c => c.id));
+  /** A source's status on a row; on the open row, the best of its further contexts, those the checklist does not
+      name (weekday, deadline and the like). */
+  const statusOf = (d: Source, id: string): Status | undefined => {
+    const entries = withDerived(d);
+    if (id !== 'context-other') return entries[id]?.status;
+    const found = Object.entries(entries)
+      .filter(([k]) => k.startsWith('context-') && !rowIds.has(k)).map(([, e]) => e?.status);
+    return (['tested', 'partial', 'not shown', 'not testable'] as Status[]).find(s => found.includes(s));
+  };
   const across = (id: string, among: Source[]) => {
-    const by = (s: Status) => among.filter(d => withDerived(d)[id]?.status === s).map(d => d.name);
+    const by = (s: Status) => among.filter(d => statusOf(d, id) === s).map(d => d.name);
     const tested = by('tested'), partial = by('partial');
     const status: Status | undefined = tested.length ? 'tested' : partial.length ? 'partial'
       : by('not shown').length ? 'not shown' : by('not testable').length ? 'not testable' : undefined;
     return { status, tested, partial };
   };
-  const line = (text: string, style?: CSSProperties) =>
-    <div style={{ fontSize: '8.5pt', color: '#555', ...style }}>{text}</div>;
-  const sources = (label: string, names: string[]) =>
-    !names.length ? null : line(names.length === verified.length
-      ? `${label === 'Shown in' ? label : `${label} in`} all verified sources.`
-      : `${label}: ${names.join(', ')}.`);
-  /** The sources whose reports are to follow, in red: preliminary, unverified. */
-  const toFollow = (p: { tested: string[]; partial: string[] }) =>
-    !p.tested.length && !p.partial.length ? null : line(
-      `Preliminary, report to follow: ${[...p.tested, ...p.partial.map(n => `${n} (in part)`)].join(', ')}.`,
-      toneStyle.red);
+  const line = (text: ReactNode, style?: CSSProperties) =>
+    <div style={{ fontSize: '7.5pt', color: '#888', marginTop: '0.5mm', ...style }}>{text}</div>;
+  const red = (n: ReactNode) => <span style={toneStyle.red}>{n}</span>;
+  /** One line for a label (Shown in, In part): the validated sources with that status, then, in red, the
+      unvalidated ones, so the two never take two lines. */
+  const sourcesLine = (label: string, val: string[], unv: string[]) => {
+    if (!val.length && !unv.length) return null;
+    const allVal = verified.length > 0 && val.length === verified.length;
+    const allUnv = preliminary.length > 0 && unv.length === preliminary.length;
+    if (allVal && allUnv) return line(<>{label} all validated and {red('unvalidated')} sources.</>);
+    const v = allVal ? 'all validated sources' : val.join(', ');
+    const u = allUnv ? 'all unvalidated sources' : unv.join(', ');
+    return line(<>{label} {v}{v && u ? ' and ' : ''}{u ? red(u) : ''}.</>);
+  };
   return (
     <table style={breakable}>
       {columns}
@@ -377,9 +391,8 @@ export function Summary({ datasets, stage: only }: { datasets: Source[]; stage?:
                 </td>
                 <td>
                   {t.claim}
-                  {sources('Shown in', a.tested)}
-                  {sources('In part', a.partial)}
-                  {toFollow(p)}
+                  {sourcesLine('Shown in', a.tested, p.tested)}
+                  {sourcesLine('In part in', a.partial, p.partial)}
                 </td>
               </tr>,
             ];
@@ -457,26 +470,20 @@ export const modes = [
 
 export type ModeId = (typeof modes)[number]['id'];
 
-/** The marks, and, in the central report (preliminary), what red means there, as in its table of sources: a source
-    whose report is to follow. */
+/** The marks; in the central report (preliminary), without the figures' notes. What red means is said once, in
+    the central report's Section 2.1, as it is for the draft only. */
 export function Legend({ preliminary }: { preliminary?: boolean }) {
   return (
     <p>
       {(Object.keys(mark) as Status[]).map(s => (
         <span key={s} style={{ marginRight: '1.2em', whiteSpace: 'nowrap' }}>{mark[s]} {label[s]}</span>
       ))}
+      <span style={{ whiteSpace: 'nowrap' }}><span style={toneStyle.blue}>{glyph(<circle cx={5} cy={5} r={4.2} fill="currentColor" />)}</span> a comparison with another method</span>
       {!preliminary && (
         <>
           <br />
           In the figures, n/a: cannot apply; –: not yet given; <span style={absent}>grey</span>: absent, or a row the
           source cannot test.
-        </>
-      )}
-      <br />
-      <span style={toneStyle.blue}>Blue</span>: a comparison with another method.
-      {preliminary && (
-        <>
-          {' '}<span style={toneStyle.red}>Red</span>: from a source whose report is to follow, preliminary and unverified.
         </>
       )}
     </p>

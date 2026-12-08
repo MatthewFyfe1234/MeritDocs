@@ -38,7 +38,7 @@ from simulation.descriptors import RUNS
 from simulation.prospecting import model
 
 CAP, DRAWS = 300, 3
-DATASETS = ("dslib-it", "dslib-construction", "levy", "pharma", "scales", "sf-buildings", "msha", "mimic-iv")
+DATASETS = ("dslib-it", "dslib-construction", "levy", "pharma", "scales", "sf-buildings", "msha")
 
 
 def acyclic(steps, arcs):
@@ -118,7 +118,7 @@ def order(G, rng):
 # How each dates its records and in what unit is read from the importer's declaration (dataset.json "records",
 # preparation.step_times); MIMIC's value sums a step's stays, so start plus value can fall short of the end where a
 # step was split. The machine shop's and tablets' hours are work, not the project's elapsed time, so not listed.
-SPAN = {("scales", "duration"), ("sf-buildings", "days"), ("msha", "days"), ("mimic-iv", "duration")}
+SPAN = {("scales", "duration"), ("sf-buildings", "days"), ("msha", "days")}
 
 
 def spans(dataset, metric):

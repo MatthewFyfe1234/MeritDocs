@@ -20,8 +20,9 @@
    every project (see judge). This reads them and the schedules and writes the counts and shares of activities and
    planned cost, and every activity with its judgement (prospectingclaude/left-out-activities.csv).
 
-   py -m simulation.dslib_left_out names <dataset>     the left-out projects' leaf activities, for mapping
-   py -m simulation.dslib_left_out report <dataset>    the outcomes per project and summarised, from the CSV"""
+   py -m simulation.dslib_it.left_out names <dataset>     the left-out projects' leaf activities, for mapping
+   py -m simulation.dslib_it.left_out report <dataset>    the outcomes per project and summarised, from the CSV
+   (for both DSLIB datasets; moved here from simulation/dslib_left_out.py, 2026-12-05)"""
 
 import csv
 import re

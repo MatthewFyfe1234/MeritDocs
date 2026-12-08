@@ -5,6 +5,17 @@
   0.9
  ],
  "metric": "hours",
+ "settings": {
+  "per_fold": null,
+  "cap": null,
+  "contexts": false,
+  "preparation": {
+   "folds": {
+    "kind": "time",
+    "months": 3
+   }
+  }
+ },
  "projects": [
   {
    "project": "100",
@@ -7531,6 +7542,10 @@
   "model": 0.040326096806966895,
   "baseline": 0.039705326037982706
  },
+ "ratio": {
+  "model": 0.04121215457154026,
+  "baseline": 0.04116037822673968
+ },
  "forecast": {
   "model": 496,
   "baseline": 496,
@@ -7564,6 +7579,10 @@
     "model": 0.029076746423939155,
     "baseline": 0.5073362425331349
    },
+   "ratio": {
+    "model": 0.029757864890409103,
+    "baseline": 0.6165093470091935
+   },
    "forecast": {
     "model": 496,
     "baseline": 500,
@@ -7595,6 +7614,10 @@
    "typical": {
     "model": 0.17935483870967742,
     "baseline": 0.19354838709677422
+   },
+   "ratio": {
+    "model": 0.2038376577840112,
+    "baseline": 0.22432859399684046
    },
    "forecast": {
     "model": 496,

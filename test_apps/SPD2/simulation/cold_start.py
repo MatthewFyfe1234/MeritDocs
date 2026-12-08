@@ -6,8 +6,9 @@
 
    plan       the planned work alone, the given forecast
    model      the step's forecast through the model from the k projects' records, the plan given where they have none
-   mixed      the two mixed, the model's samples taken with chance k / (k + M), the plan's otherwise, for M in MIX:
-              the given forecast and the trace weighted by the records known, as an agent's own record is
+   mixed      the two mixed by the model's weighting of a context against a wider one (business.project.mix), the
+              trace at its share k / (k + M), the plan otherwise, for M in MIX: the given forecast drawn on where
+              the records are few, as the paper has it
 
    Scored on the step's recorded value: the typical error (median |actual - forecast| / forecast at r 0.5) and the
    share over the forecast at r 0.8 (nominal 0.20; the plan, a single value, read at both).
@@ -20,7 +21,8 @@ import statistics as st
 import sys
 
 import business
-from business.analysis.forecasting import distribution, recorded_value
+from business.analysis.forecasting import distribution, percentile, recorded_value
+from business.project import mix
 from simulation import results
 from simulation.plans import step_plans
 from simulation.progress import Progress, records_by_project
@@ -66,11 +68,11 @@ def main(dataset="dslib-construction"):
                     if f is None:
                         continue
                     rows[k]["plan"].append((y, plan, plan))
-                    q = lambda xs, p: sorted(xs)[min(len(xs) - 1, int(p * len(xs)))]
-                    rows[k]["model"].append((y, q(f, 0.5), q(f, 0.8)))
-                    for m in MIX:
-                        mixed = [x if rng.random() < k / (k + m) else plan for x in f[:2000]]
-                        rows[k][f"mixed, M {m}"].append((y, q(mixed, 0.5), q(mixed, 0.8)))
+                    rows[k]["model"].append((y, percentile(f, 0.5), percentile(f, 0.8)))
+                    for m in MIX:                        # the model's weighting (business.project.mix, 2026-12-07;
+                        given = [plan] * len(f)          # before, mixed here by hand): the trace against the plan
+                        mixed = mix(f, given, k, m, f"cold|{i}|{s}|{k}")
+                        rows[k][f"mixed, M {m}"].append((y, percentile(mixed, 0.5), percentile(mixed, 0.8)))
     lines = [f"{dataset} {metric} at each step, from k other projects' records, the plan ({planned}) given where "
              "there are none: typical error (share over r 0.8, nominal 0.20)"]
     for k in ks:

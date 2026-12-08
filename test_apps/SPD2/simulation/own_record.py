@@ -1,6 +1,7 @@
-"""The project's own record so far as a context for the rest: after k steps done (simulation.unfolding's
-checkpoints), how far its done steps ran over or under their forecasts, carried into the forecast of the steps still
-to do. Each done step's log ratio, l = log((actual + e) / (forecast median + e)), e a twentieth of the dataset's
+"""The project's own record so far carried into the rest, a comparator applied to the model's forecast, not the model:
+after k steps done (simulation.unfolding's checkpoints), how far its done steps ran over or under their forecasts
+scales the forecast of the steps still to do, as earned value's performance factor scales a plan. The model's own
+way, the record as a context it matches on, is simulation.own_record_context. Each done step's log ratio, l = log((actual + e) / (forecast median + e)), e a twentieth of the dataset's
 median step forecast so a step near nothing reads as near even. The signal read from them:
 
    last       the latest done step's l: re-forecasting from the previous step
@@ -23,7 +24,8 @@ record's only where it beats the placebo: a forecast running long or short throu
 
 Every arm scored on the same checkpoints: typical error (median |actual - forecast| / forecast at r 0.5) and the
 share over at r 0.8 (nominal 0.20); paired, the fitted mean and recent against the model and against the placebo,
-with a sign test. The runs named "-time" take their checkpoints at a time into the project, not after k steps
+with a sign test. Two checks on the fit, the mean signal (2026-12-07): b from earlier projects allowed below 0, and
+b from every other project, later ones included. The runs named "-time" take their checkpoints at a time into the project, not after k steps
 (simulation.unfolding, by_time), so projects whose steps overlap stay in.
 
    py -m simulation.own_record <run>|all     writes the run's section of data/prospectingclaude/own-record.txt"""
@@ -42,7 +44,6 @@ RUNS = {
     "moodle": ("moodle", "turnaround", 500, None, False),
     "bpic2012": ("bpic2012", "turnaround", 500, None, False),
     "levy": ("levy", "hours", None, None, False),
-    "mimic-iv": ("mimic-iv", "duration", 1500, ("discharge", "ward"), False),
     "scales": ("scales", "duration", 500, None, False),
     "sf-buildings": ("sf-buildings", "days", 500, None, False),
     "hot": ("hot", "turnaround", 500, None, False),
@@ -78,8 +79,8 @@ def clamp(x, lo, hi):
     return max(lo, min(hi, x))
 
 
-def earlier_fits(ids, start, L, y):
-    """{i: b} for each project, b fitted (least squares through 0 of y on L, clamped to [0, 1.5]) on the projects
+def earlier_fits(ids, start, L, y, lo=0):
+    """{i: b} for each project, b fitted (least squares through 0 of y on L, clamped to [lo, 1.5]) on the projects
        begun strictly before it at the same checkpoint, 0 where fewer than MIN_FIT, or its start unknown."""
     timed = sorted((i for i in ids if start.get(i) is not None), key=lambda i: start[i])
     out, sxy, sxx, n, j = {i: 0.0 for i in ids}, 0.0, 0.0, 0, 0
@@ -89,7 +90,19 @@ def earlier_fits(ids, start, L, y):
             sxx += L[timed[j]] ** 2
             n, j = n + 1, j + 1
         if n >= MIN_FIT and sxx > 1e-12:
-            out[i] = clamp(sxy / sxx, 0, 1.5)
+            out[i] = clamp(sxy / sxx, lo, 1.5)
+    return out
+
+
+def other_fits(ids, L, y):
+    """{i: b} for each project, b fitted as earlier_fits but on every other project at the checkpoint, later ones
+       included, and either sign (clamped to [-1.5, 1.5]): a check on the fit, not a forecast, as it reads projects
+       not yet begun (2026-12-07)."""
+    sxy, sxx = sum(L[i] * y[i] for i in ids), sum(L[i] ** 2 for i in ids)
+    out = {}
+    for i in ids:
+        xy, xx = sxy - L[i] * y[i], sxx - L[i] ** 2
+        out[i] = clamp(xy / xx, -1.5, 1.5) if len(ids) - 1 >= MIN_FIT and xx > 1e-12 else 0.0
     return out
 
 
@@ -156,6 +169,14 @@ def run(name):
             own = [arm(s, "fitted", r) for r in part]
             print(f"    paired, fitted {s}: against the model {paired(part, own, model)} | against the placebo "
                   f"{paired(part, own, placebo)}", flush=True)
+        # checks on the fit (2026-12-07), the mean signal: b from earlier projects allowed below 0, so a record
+        # running against the rest can show; and b from every other project, later ones included, so a fit drifting
+        # over time can show (not a forecast: it reads projects not yet begun)
+        for label_, b in (("earlier, either sign", earlier_fits(ids, start, L["mean"], y, lo=-1.5)),
+                          ("every other project", other_fits(ids, L["mean"], y))):
+            check = [[x * math.exp(b[r[3]] * L["mean"][r[3]]) for x in r[2]["model"]] for r in part]
+            print(f"    check, {label_}: {score(check)}; b {st.mean(b[i] for i in ids):.2f}; against the model "
+                  f"{paired(part, check, model)}", flush=True)
 
 
 def main(which):

@@ -15,19 +15,11 @@ import statistics as st
 
 import business
 from simulation import results
-from simulation.scoring import error, typical
+from simulation.scoring import error, sign_test, typical
 
 RUNS = {"dslib-it": ("evaluation-duration-planned-cost.json", "planned duration"),   # the planner's estimate of hours
         "dslib-construction": ("evaluation-cost.json", "planned cost")}
 DRAWS = 2000
-
-
-def sign_test(wins, losses):
-    """Two-sided exact binomial p of wins against losses at even odds."""
-    n, k = wins + losses, min(wins, losses)
-    if not n:
-        return 1.0
-    return min(1.0, 2 * sum(math.comb(n, j) for j in range(k + 1)) / 2 ** n)
 
 
 def run(dataset, saved, planned):

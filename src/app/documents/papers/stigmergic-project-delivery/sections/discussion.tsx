@@ -107,6 +107,17 @@ export function Discussion() {
       </Rev>
       <Rev block>
         <p>
+          <strong>The data it needs is largely recorded already.</strong> Apart from the trace, the model&rsquo;s
+          inputs are held in systems an organisation typically keeps: agents and their qualifications in human resources
+          and learning systems, their availability in workforce management, materials in inventory and supply-chain
+          systems, tools in asset maintenance systems and the master specification in product configuration. The
+          trace is the one input recorded for each project. In manufacturing, execution systems record much of it.
+          Elsewhere it may be logged by hand, or read from the signals of software, tools and vehicles, as the wall
+          frame&rsquo;s nail gun is read.
+        </p>
+      </Rev>
+      <Rev block>
+        <p>
           <strong>Authoring the master</strong> has a cost, but since the master represents work that already
           exists, known to those who do it, authoring it forms a shared understanding of how that work is undertaken,
           of value in itself. It could be initialised from existing logs, with clustering expected to group records into steps and
@@ -171,7 +182,7 @@ export function Discussion() {
       <Rev block>
         <p>
           <strong>The project unit</strong> bounds both worked examples, production in the timber-frame panel
-          and maintenance in the care of a patient&rsquo;s health, each with a specification of its own. Production taken a batch or unit at a time fits it, as in Section 5&rsquo;s tablets and
+          and maintenance in the care of a patient&rsquo;s health, each with a specification of its own. Production taken a batch or unit at a time fits it, as in the data reports&rsquo; tablets and
           machine shop, but continuous production, with no unit to bound a project, has not been generalised to or
           tested.
         </p>

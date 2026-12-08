@@ -70,7 +70,8 @@ export const sticknotes: StickNotesConfig = {
         <Row sym={"S"}>a set of steps ({<M>{"S_j"}</M>} a job&rsquo;s)</Row>
         <Row sym={"E"}>a set of products</Row>
         <Row sym={"\\mathrm{Qual}"}>qualifications: an agent&rsquo;s skillsets, a tool&rsquo;s functions</Row>
-        <Row sym={"F(s)"}>the tool functions a step requires ({<M>{"F(j)"}</M>} a job&rsquo;s)</Row>        <Row sym={"\\tau"}>the trace ({<M>{"\\tau_i"}</M>} project i&rsquo;s records)</Row>
+        <Row sym={"F(s)"}>the tool functions a step requires ({<M>{"F(j)"}</M>} a job&rsquo;s)</Row>
+        <Row sym={"\\tau"}>the trace ({<M>{"\\tau_i"}</M>} project i&rsquo;s records)</Row>
         <Row sym={"\\mathrm{Elig}"}>the agents eligible for a job</Row>
         <Row sym={"I_c(s, m)"}>the projects with records of a metric at a step matching a context</Row>
         <Row sym={"P_c(s)"}>the projects whose records at a step name a context</Row>
@@ -114,11 +115,13 @@ export const sticknotes: StickNotesConfig = {
         <Row sym={"\\otimes"}>extending along a path</Row>
         <Row sym={"C"}>a contract</Row>
         <Row sym={"\\varphi"}>a contract&rsquo;s forecasts</Row>
-        <Row sym={"\\mathrm{Project}_i"}>a project&rsquo;s selection, contracts and records</Row>
+        <Row sym={"\\mathrm{Project}_i"}>a project&rsquo;s selection, contracts with the agents they bind, and records</Row>
+        <Row sym={"a_j"}>the agent a contract binds, {<M>{"\\bot"}</M>} until taken</Row>
 
         <GroupLabel>Specific to this model: control as work proceeds</GroupLabel>
         <Row sym={"t"}>a time</Row>
-        <Row sym={"K_t"}>the steps completed by a time</Row>
+        <Row sym={"\\hat{T}_t"}>the selection at a time</Row>
+        <Row sym={"K_t"}>the steps complete by a time</Row>
         <Row sym={"^{t}"}>at a time, recorded values standing in for forecasts</Row>
 
         <GroupLabel>Pronunciation</GroupLabel>

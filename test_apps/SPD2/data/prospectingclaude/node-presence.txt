@@ -1,37 +1,39 @@
 == dslib-it
-dslib-it duration, at most 300 projects, 15 optional nodes
-  coding (13 forecast, 15 nodes tried): best acceptance-tests, 81% to 81%, over at r 0.8 0.23 to 0.23 (n 13); 0 nodes gain 2 points or more, worst validated-solution 81% to 81%
-  kick-off (14 forecast, 15 nodes tried): best acceptance-tests, inf% to inf%, over at r 0.8 0.50 to 0.50 (n 14); 0 nodes gain 2 points or more, worst validated-solution inf% to inf%
-  project-management (14 forecast, 15 nodes tried): best acceptance-tests, 46% to 46%, over at r 0.8 0.21 to 0.21 (n 14); 0 nodes gain 2 points or more, worst validated-solution 46% to 46%
-  technical-design (11 forecast, 14 nodes tried): best acceptance-tests, 45% to 45%, over at r 0.8 0.27 to 0.27 (n 11); 0 nodes gain 2 points or more, worst validated-solution 45% to 45%
-  test-execution (10 forecast, 14 nodes tried): best acceptance-tests, 76% to 76%, over at r 0.8 0.40 to 0.40 (n 10); 0 nodes gain 2 points or more, worst validated-solution 76% to 76%
+dslib-it duration, at most 300 projects, 16 optional nodes
+  bug-fixing (10 forecast, 15 nodes tried): best acceptance-tests, 84% to 84%, over at r 0.8 0.40 to 0.40 (n 10); 0 nodes gain 2 points or more, worst validated-solution 84% to 84%
+  business-analysis (10 forecast, 15 nodes tried): best acceptance-tests, 41% to 41%, over at r 0.8 0.30 to 0.30 (n 10); 0 nodes gain 2 points or more, worst validated-solution 41% to 41%
+  coding (15 forecast, 16 nodes tried): best acceptance-tests, 101% to 101%, over at r 0.8 0.33 to 0.33 (n 15); 0 nodes gain 2 points or more, worst validated-solution 101% to 101%
+  kick-off (16 forecast, 16 nodes tried): best acceptance-tests, inf% to inf%, over at r 0.8 0.31 to 0.31 (n 16); 0 nodes gain 2 points or more, worst validated-solution inf% to inf%
+  project-management (16 forecast, 16 nodes tried): best acceptance-tests, 36% to 36%, over at r 0.8 0.25 to 0.25 (n 16); 0 nodes gain 2 points or more, worst validated-solution 36% to 36%
+  technical-design (13 forecast, 15 nodes tried): best acceptance-tests, 44% to 44%, over at r 0.8 0.38 to 0.38 (n 13); 0 nodes gain 2 points or more, worst validated-solution 44% to 44%
+  test-execution (12 forecast, 15 nodes tried): best acceptance-tests, 72% to 72%, over at r 0.8 0.42 to 0.42 (n 12); 0 nodes gain 2 points or more, worst validated-solution 72% to 72%
 
 == dslib-construction
-dslib-construction duration, at most 300 projects, 18 optional nodes
-  elec-1 (15 forecast, 18 nodes tried): best connections, 1% to 1%, over at r 0.8 0.20 to 0.20 (n 15); 0 nodes gain 2 points or more, worst ventilation-phased 1% to 1%
-  elec-2 (11 forecast, 17 nodes tried): best connections, 0% to 0%, over at r 0.8 0.36 to 0.36 (n 11); 0 nodes gain 2 points or more, worst ventilation-phased 0% to 0%
-  elec-finish (15 forecast, 18 nodes tried): best connections, 7% to 7%, over at r 0.8 0.27 to 0.27 (n 15); 0 nodes gain 2 points or more, worst ventilation-phased 7% to 7%
-  floor-finish (11 forecast, 17 nodes tried): best connections, 35% to 35%, over at r 0.8 0.27 to 0.27 (n 11); 0 nodes gain 2 points or more, worst ventilation-phased 35% to 35%
-  floor-insulation (15 forecast, 18 nodes tried): best connections, 1% to 1%, over at r 0.8 0.20 to 0.20 (n 15); 0 nodes gain 2 points or more, worst ventilation-phased 1% to 1%
-  flooring (15 forecast, 18 nodes tried): best connections, 3% to 3%, over at r 0.8 0.20 to 0.20 (n 15); 0 nodes gain 2 points or more, worst ventilation-phased 3% to 3%
-  joinery (15 forecast, 18 nodes tried): best connections, 3% to 3%, over at r 0.8 0.20 to 0.20 (n 15); 0 nodes gain 2 points or more, worst ventilation-phased 3% to 3%
-  joinery-survey (11 forecast, 17 nodes tried): best connections, 0% to 0%, over at r 0.8 0.32 to 0.32 (n 11); 0 nodes gain 2 points or more, worst ventilation-phased 0% to 0%
-  kitchen (13 forecast, 17 nodes tried): best connections, 0% to 0%, over at r 0.8 0.31 to 0.31 (n 13); 0 nodes gain 2 points or more, worst ventilation-phased 0% to 0%
-  kitchen-survey (11 forecast, 16 nodes tried): best connections, 0% to 0%, over at r 0.8 0.32 to 0.32 (n 11); 0 nodes gain 2 points or more, worst ventilation-phased 0% to 0%
-  plaster (15 forecast, 18 nodes tried): best connections, 2% to 2%, over at r 0.8 0.27 to 0.27 (n 15); 0 nodes gain 2 points or more, worst ventilation-phased 2% to 2%
-  plaster-finish (11 forecast, 17 nodes tried): best connections, 29% to 29%, over at r 0.8 0.27 to 0.27 (n 11); 0 nodes gain 2 points or more, worst ventilation-phased 29% to 29%
-  plumb-1 (15 forecast, 18 nodes tried): best connections, 0% to 0%, over at r 0.8 0.27 to 0.27 (n 15); 0 nodes gain 2 points or more, worst ventilation-phased 0% to 0%
-  plumb-2 (11 forecast, 17 nodes tried): best connections, 0% to 0%, over at r 0.8 0.32 to 0.32 (n 11); 0 nodes gain 2 points or more, worst ventilation-phased 0% to 0%
-  plumb-3 (11 forecast, 17 nodes tried): best connections, 0% to 0%, over at r 0.8 0.41 to 0.41 (n 11); 0 nodes gain 2 points or more, worst ventilation-phased 0% to 0%
-  plumb-finish (15 forecast, 18 nodes tried): best connections, 10% to 10%, over at r 0.8 0.20 to 0.20 (n 15); 0 nodes gain 2 points or more, worst ventilation-phased 10% to 10%
-  roof-insulation (11 forecast, 17 nodes tried): best connections, 19% to 19%, over at r 0.8 0.18 to 0.18 (n 11); 0 nodes gain 2 points or more, worst ventilation-phased 19% to 19%
-  screed (15 forecast, 18 nodes tried): best connections, 23% to 23%, over at r 0.8 0.20 to 0.20 (n 15); 0 nodes gain 2 points or more, worst ventilation-phased 23% to 23%
-  stairs (15 forecast, 18 nodes tried): best connections, 19% to 19%, over at r 0.8 0.20 to 0.20 (n 15); 0 nodes gain 2 points or more, worst ventilation-phased 19% to 19%
-  utilities (11 forecast, 16 nodes tried): best electrics-phased, 24% to 24%, over at r 0.8 0.27 to 0.27 (n 11); 0 nodes gain 2 points or more, worst ventilation-phased 24% to 24%
-  vent-1 (15 forecast, 18 nodes tried): best connections, 0% to 0%, over at r 0.8 0.20 to 0.20 (n 15); 0 nodes gain 2 points or more, worst ventilation-phased 0% to 0%
-  vent-2 (11 forecast, 17 nodes tried): best connections, 0% to 0%, over at r 0.8 0.32 to 0.32 (n 11); 0 nodes gain 2 points or more, worst utilities-opened 0% to 0%
-  vent-finish (15 forecast, 18 nodes tried): best connections, 43% to 43%, over at r 0.8 0.27 to 0.27 (n 15); 0 nodes gain 2 points or more, worst ventilation-phased 43% to 43%
-  water (14 forecast, 17 nodes tried): best electrics-phased, 3% to 3%, over at r 0.8 0.21 to 0.21 (n 14); 0 nodes gain 2 points or more, worst ventilation-phased 3% to 3%
+dslib-construction duration, at most 300 projects, 29 optional nodes
+  elec-1 (15 forecast, 28 nodes tried): best connections, 1% to 1%, over at r 0.8 0.20 to 0.20 (n 15); 0 nodes gain 2 points or more, worst walls 1% to 1%
+  elec-2 (11 forecast, 27 nodes tried): best connections, 0% to 0%, over at r 0.8 0.36 to 0.36 (n 11); 0 nodes gain 2 points or more, worst walls 0% to 0%
+  elec-finish (15 forecast, 28 nodes tried): best connections, 7% to 7%, over at r 0.8 0.27 to 0.27 (n 15); 0 nodes gain 2 points or more, worst walls 7% to 7%
+  floor-finish (15 forecast, 27 nodes tried): best connections, 21% to 21%, over at r 0.8 0.20 to 0.20 (n 15); 0 nodes gain 2 points or more, worst walls 21% to 21%
+  floor-insulation (17 forecast, 27 nodes tried): best connections, 0% to 0%, over at r 0.8 0.24 to 0.24 (n 17); 0 nodes gain 2 points or more, worst walls 0% to 0%
+  flooring (19 forecast, 28 nodes tried): best connections, 5% to 5%, over at r 0.8 0.21 to 0.21 (n 19); 0 nodes gain 2 points or more, worst walls 5% to 5%
+  joinery (19 forecast, 28 nodes tried): best connections, 2% to 2%, over at r 0.8 0.21 to 0.21 (n 19); 0 nodes gain 2 points or more, worst walls 2% to 2%
+  joinery-survey (11 forecast, 27 nodes tried): best connections, 0% to 0%, over at r 0.8 0.32 to 0.32 (n 11); 0 nodes gain 2 points or more, worst walls 0% to 0%
+  kitchen (13 forecast, 28 nodes tried): best connections, 0% to 0%, over at r 0.8 0.31 to 0.31 (n 13); 0 nodes gain 2 points or more, worst walls 0% to 0%
+  kitchen-survey (11 forecast, 27 nodes tried): best connections, 0% to 0%, over at r 0.8 0.32 to 0.32 (n 11); 0 nodes gain 2 points or more, worst walls 0% to 0%
+  plaster (19 forecast, 28 nodes tried): best connections, 5% to 5%, over at r 0.8 0.21 to 0.21 (n 19); 0 nodes gain 2 points or more, worst ventilation-phased 5% to 5%
+  plaster-finish (11 forecast, 27 nodes tried): best connections, 29% to 29%, over at r 0.8 0.27 to 0.27 (n 11); 0 nodes gain 2 points or more, worst ventilation-phased 29% to 29%
+  plumb-1 (15 forecast, 28 nodes tried): best connections, 0% to 0%, over at r 0.8 0.27 to 0.27 (n 15); 0 nodes gain 2 points or more, worst walls 0% to 0%
+  plumb-2 (11 forecast, 27 nodes tried): best connections, 0% to 0%, over at r 0.8 0.32 to 0.32 (n 11); 0 nodes gain 2 points or more, worst walls 0% to 0%
+  plumb-3 (11 forecast, 27 nodes tried): best connections, 0% to 0%, over at r 0.8 0.41 to 0.41 (n 11); 0 nodes gain 2 points or more, worst walls 0% to 0%
+  plumb-finish (15 forecast, 28 nodes tried): best connections, 10% to 10%, over at r 0.8 0.20 to 0.20 (n 15); 0 nodes gain 2 points or more, worst walls 10% to 10%
+  roof-insulation (11 forecast, 27 nodes tried): best connections, 19% to 19%, over at r 0.8 0.18 to 0.18 (n 11); 0 nodes gain 2 points or more, worst ventilation-phased 19% to 19%
+  screed (19 forecast, 28 nodes tried): best connections, 2% to 2%, over at r 0.8 0.21 to 0.21 (n 19); 0 nodes gain 2 points or more, worst walls 2% to 2%
+  stairs (15 forecast, 27 nodes tried): best connections, 19% to 19%, over at r 0.8 0.20 to 0.20 (n 15); 0 nodes gain 2 points or more, worst walls 19% to 19%
+  utilities (11 forecast, 27 nodes tried): best electrics, 24% to 24%, over at r 0.8 0.27 to 0.27 (n 11); 0 nodes gain 2 points or more, worst walls 24% to 24%
+  vent-1 (15 forecast, 28 nodes tried): best connections, 0% to 0%, over at r 0.8 0.20 to 0.20 (n 15); 0 nodes gain 2 points or more, worst walls 0% to 0%
+  vent-2 (11 forecast, 27 nodes tried): best connections, 0% to 0%, over at r 0.8 0.32 to 0.32 (n 11); 0 nodes gain 2 points or more, worst walls 0% to 0%
+  vent-finish (15 forecast, 28 nodes tried): best connections, 43% to 43%, over at r 0.8 0.27 to 0.27 (n 15); 0 nodes gain 2 points or more, worst walls 43% to 43%
+  water (14 forecast, 28 nodes tried): best electrics, 3% to 3%, over at r 0.8 0.21 to 0.21 (n 14); 0 nodes gain 2 points or more, worst walls 3% to 3%
 
 == levy
 levy hours, at most 300 projects, 5 optional nodes
@@ -90,15 +92,3 @@ wahis days, at most 300 projects, 14 optional nodes
   trace (141 forecast, 12 nodes tried): best cull, inf% to inf%, over at r 0.8 0.50 to 0.50 (n 141); 0 nodes gain 2 points or more, worst zone-area inf% to inf%
   wildlife (36 forecast, 13 nodes tried): best contacts, inf% to inf%, over at r 0.8 0.50 to 0.50 (n 35); 0 nodes gain 2 points or more, worst zone-area inf% to inf%
   zone (160 forecast, 12 nodes tried): best contacts, inf% to inf%, over at r 0.8 0.50 to 0.50 (n 159); 0 nodes gain 2 points or more, worst wildlife inf% to inf%
-
-== mimic-iv
-mimic-iv duration, at most 300 projects, 13 optional nodes
-  discharge (271 forecast, 12 nodes tried): best ventilation, 42% to 41%, over at r 0.8 0.13 to 0.14 (n 271); 0 nodes gain 2 points or more, worst creatinine-at-arrival 42% to 42%
-  ed (209 forecast, 12 nodes tried): best lactate-at-arrival, 33% to 33%, over at r 0.8 0.23 to 0.22 (n 209); 0 nodes gain 2 points or more, worst intensive 33% to 35%
-  icu (161 forecast, 12 nodes tried): best lactate-at-arrival, 50% to 50%, over at r 0.8 0.16 to 0.17 (n 161); 0 nodes gain 2 points or more, worst ventilation 50% to 55%
-  operate (65 forecast, 11 nodes tried): best weighing, 57% to 54%, over at r 0.8 0.29 to 0.31 (n 65); 1 nodes gain 2 points or more, worst discharge-planning 57% to 58%
-  pre-op (65 forecast, 11 nodes tried): best creatinine-at-arrival, 57% to 57%, over at r 0.8 0.11 to 0.11 (n 65); 0 nodes gain 2 points or more, worst ventilation 57% to 61%
-  ventilate (90 forecast, 12 nodes tried): best bypass, 48% to 48%, over at r 0.8 0.20 to 0.20 (n 90); 0 nodes gain 2 points or more, worst emergency 48% to 51%
-  ward (284 forecast, 13 nodes tried): best ventilation, 42% to 40%, over at r 0.8 0.20 to 0.20 (n 283); 0 nodes gain 2 points or more, worst lactate-at-arrival 42% to 42%
-  ward-before (24 forecast, 13 nodes tried): best weighing, 84% to 76%, over at r 0.8 0.21 to 0.21 (n 24); 3 nodes gain 2 points or more, worst discharge-planning 84% to 92%
-

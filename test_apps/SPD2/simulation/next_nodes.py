@@ -14,7 +14,8 @@ chance it is selected later:
                  in thirds of the learnt values), at least MIN of them, else the selection's
 
 scored by the Brier score, as skill against the base rate (1 - score / base rate's score), over every pair and over the
-pairs whose base rate lies between 0.05 and 0.95.
+pairs whose base rate lies between 0.05 and 0.95. All three are comparators: the model forecasts no extension, so this
+reads what one could add.
 
    py -m simulation.next_nodes <dataset>|all     writes the dataset's section of data/prospectingclaude/next-nodes.txt"""
 

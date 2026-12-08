@@ -19,15 +19,12 @@ const STATE_STYLE: Record<State, { bg: string; fg: string; muted?: boolean }> = 
 
 const items: Inv[] = [
   { name: 'Movement-disorder neurologist', importance: 'high', ease: 'easy', state: 'to do',
-    why: 'With a normal DaTscan the work-up is an examination, mainly for dystonia',
+    why: 'Review the borderline 2015 DaTscan, examine for dystonia, ask about Hashimoto\'s encephalopathy',
     where: 'Varna (e.g. Prof. Deleva) or St. Naum, Sofia' },
-  { name: 'Wilson\'s disease screen', importance: 'high', ease: 'easy', state: 'to ask', result: 'Annie: "no". Tested negative, or not done?',
-    why: 'Onset at about 27 with a movement disorder. Rare, but treatable',
-    where: 'Blood ceruloplasmin, 24 h urine copper, eye check' },
   { name: 'Measured levodopa test', importance: 'high', ease: 'medium', state: 'to do',
     why: 'Movement scored before and after a known prescription dose. Mucuna content varies widely',
     where: 'With the neurologist' },
-  { name: 'Genetic panel', importance: 'high', ease: 'medium', state: 'part done', result: 'Histamine and MTHFR genes tested, not parkinsonism genes',
+  { name: 'Genetic panel', importance: 'high', ease: 'medium', state: 'part done', result: 'Histamine, G6PD, folate and clotting genes tested, not parkinsonism genes',
     why: 'Dystonia and parkinsonism genes, incl. dopa-responsive dystonia (GCH1)',
     where: 'Specialist referral, cost' },
   { name: 'Thyroid recheck', importance: 'medium', ease: 'easy', state: 'to do',
@@ -39,9 +36,19 @@ const items: Inv[] = [
   { name: 'Glucose during a crash', importance: 'low', ease: 'easy', state: 'to do',
     why: 'Rules blood sugar in or out',
     where: 'Pharmacy finger-prick meter' },
-  { name: 'SIBO breath test, with methane', importance: 'medium', ease: 'medium', state: 'to do', result: 'Annie thinks it likely; not yet tested',
+  { name: 'SIBO breath test, with methane', importance: 'medium', ease: 'medium', state: 'to ask', result: 'Ordered Jun 2026 by her gastroenterologist. Done?',
     why: 'Methane-type overgrowth causes constipation',
     where: 'Gastroenterology; check the lab measures methane' },
+  { name: 'H. pylori: treatment and cure test', importance: 'medium', ease: 'easy', state: 'to ask', result: 'Stool test positive Apr 2026. Breath test ordered Jun 2026. Treated?',
+    why: 'Guidelines treat it when found, then test for cure',
+    where: 'Gastroenterologist, Varna' },
+  { name: 'Bone density follow-up', importance: 'medium', ease: 'easy', state: 'to do',
+    result: 'Forearm in the osteoporosis range, Mar 2025 and Jul 2026',
+    why: 'Hip worsening and weight down to 50 kg. Calcium, vitamin D and PTH, then a treatment decision',
+    where: 'Endocrinologist' },
+  { name: 'Repeat DaTscan', importance: 'medium', ease: 'hard', state: 'to do',
+    why: '2015 showed an early reduction. A repeat shows whether it has changed. The neurologist decides',
+    where: 'Nuclear medicine, Varna; tracer short in Mar 2026' },
 ];
 
 const LEVELS: Level[] = ['high', 'medium', 'low'];
@@ -111,9 +118,6 @@ export function InvestigationsSlide() {
             </div>
           ))}
         </div>
-        <p className="text-[9.5px] mt-1.5 shrink-0" style={{ color: 'var(--slide-text-muted)' }}>
-          {t('Not listed: a repeat DaTscan. The last was normal in 2014-15. Bulgaria ran short of the tracer in Mar 2026, and the specialist review may make it unnecessary.')}
-        </p>
       </div>
     </SlideLayout>
   );

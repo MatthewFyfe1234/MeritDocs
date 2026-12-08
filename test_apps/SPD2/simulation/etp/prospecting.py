@@ -1,6 +1,7 @@
-"""The blueprint proofs, a batch of exploratory tests, each leave-one-out (every other task's records), each step's
-forecast formed as business.project forms it, with the project, size and module names and the descriptor fallback
-(simulation.etp_specification). The tasks are the 449 delivered.
+"""The blueprint proofs: exploratory tests, run through simulation.prospecting (py -m simulation.prospecting etp-<test>),
+one at a time (moved here from simulation/etp_tests.py, 2026-12-05). Each leave-one-out (every other task's records),
+each step's forecast formed as business.project forms it, with the project, size and module names and the descriptor
+fallback (simulation.etp.specification). The tasks are the 449 delivered.
 
    contexts      the draft's wait on the board, each task forecast from the past tasks sharing its context's value,
                  with the fallback (fewer than 20 past tasks sharing it: none) and a placebo (the values shuffled
@@ -27,14 +28,12 @@ forecast formed as business.project forms it, with the project, size and module 
    domain        the domain's own contexts on the draft's work and effort: AI-assisted, familiar with the module,
                  the claimant's experience, summer, the weekday claimed; each with a placebo
 
-   py -m simulation.etp_tests [contexts|...|hours|domain|all]
-       writes data/etp/prospectingclaude/etp-<test>.txt"""
+   py -m simulation.prospecting etp-<test>      writes data/etp/prospectingclaude/etp-<test>.txt"""
 
 import json
 import math
 import random
 import statistics as st
-import sys
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta
 
@@ -42,7 +41,7 @@ import business
 from business.analysis.forecasting import percentile
 from importers import import_etp as E
 from simulation import results
-from simulation.etp_specification import NAMES
+from simulation.etp.specification import NAMES
 from simulation.hooks import descriptor_fallback
 from simulation.progress import Progress
 from simulation.prospecting import pct, two
@@ -649,12 +648,3 @@ def domain():
                              f" {dict(Counter(given.values()))}")
     write("domain", lines)
 
-
-if __name__ == "__main__":
-    which = sys.argv[1] if len(sys.argv) > 1 else "all"
-    for name, run in (("contexts", contexts), ("metrics", metrics), ("quality", quality), ("selection", selection),
-                      ("misformalised", misformalised), ("chosen", chosen), ("referenced", referenced),
-                      ("cold", cold), ("hours", hours), ("domain", domain), ("sittings", sittings),
-                      ("specialise", specialise)):
-        if which in ("all", name):
-            run()

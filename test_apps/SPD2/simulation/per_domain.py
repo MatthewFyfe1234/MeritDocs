@@ -24,7 +24,7 @@ import preparation
 from simulation import evaluation, fit_trials, hooks, results
 from simulation.plan_mix import mix
 from simulation.running_bound import bounded
-from simulation.scoring import error, ratio_error, sign_test
+from simulation.scoring import error, median, ratio_error, sign_test
 
 CHOSEN = {  # dataset: (metric, per fold, techniques, the plan's descriptor)
     "dslib-it": ("duration", None, {"ratio", "plan", "fallback"}, "planned duration"),
@@ -42,7 +42,6 @@ CHOSEN = {  # dataset: (metric, per fold, techniques, the plan's descriptor)
     "etp": ("turnaround", None, {"bound", "calibrate"}, None),
     # 2026-12-01, by the same rule: no plan, leave-one-out (no running steps to bound), its spread at nominal (0.19
     # over at r 0.8), so only the fallback, as the machine shop's
-    "mimic-iv": ("duration", None, {"fallback"}, None),
     "mimic-iv-hospital": ("duration", None, {"fallback"}, None),    # the same, fixed before its first run
 }
 RS = (0.5, 0.8)
@@ -58,11 +57,6 @@ def combination(dataset, metric, chosen, planned):
         if "plan" in chosen:
             stack.enter_context(hooks.forecasting(mix(metric, planned, 2)))
         yield
-
-
-def median(v):
-    v, n = sorted(v), len(v)
-    return None if not n else v[n // 2] if n % 2 else (v[n // 2 - 1] + v[n // 2]) / 2
 
 
 def calibrated(ps, kind, dataset):

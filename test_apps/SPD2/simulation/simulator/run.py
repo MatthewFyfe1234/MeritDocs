@@ -1,7 +1,8 @@
 """Running one project: its selection offered by the model, its contracts taken, and its steps executed and
    recorded, wave by wave or all at once, until it is delivered. Between waves the selection may grow,
    the paper's extension. A project part-way through is in progress: its selection and records so far are
-   saved, and who holds each contract is kept in the dataset's runs.json, the simulation's own state."""
+   saved, and each contract's holder a_j and its forecasts as agreed are kept in the dataset's runs.json,
+   the simulation's own state, so the project's (C(j), a_j) carry over between waves."""
 
 import json
 import random
@@ -10,7 +11,7 @@ import business
 from business.analysis.forecasting import descriptor_values
 from business.analysis.trace import read_trace
 from business.checks import check_extension
-from business.project import delivery, reissue, take
+from business.project import Binding, Contract, delivery, reissue, take
 from business.structure.derivation import derive, late, leaving
 from business.structure.specification import read_selection
 from simulation.simulator.builder import change
@@ -33,7 +34,9 @@ def saved(dataset_id, part, empty):
 
 
 def runs(dataset_id):
-    """The projects in progress, {project: {"taken": {job: agent}}}: who holds each contract taken."""
+    """The projects in progress, {project: {"taken": {job: agent}, "agreed": {job: {metric: value}}}}: who
+       holds each contract taken, a_j, and its forecasts phi(j) as agreed, which stand until an extension
+       touches the job (business.project.reissue)."""
     path = business.dataset_dir(dataset_id) / "runs.json"
     return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
 
@@ -94,10 +97,11 @@ def advance(dataset_id, tree, project, r, to_end, keep_open=False):
 
        A new project is offered by the model and its contracts taken, each by an agent the policy picks
        among those the model makes eligible. A project in progress may come with its selection grown, an
-       extension: the steps it necessitates join the process, a contract already held is re-issued to
-       the same agent, with its forecasts recomputed and eligibility checked at the added steps, and a
-       job new to the project is offered as usual. Where the holder is not eligible at the added steps,
-       the job's remaining steps are handed over to an agent the policy picks among those eligible.
+       extension: the steps it necessitates join the process, a contract already held stands as agreed
+       unless the extension touches its job, when it is re-issued to the same agent, its forecasts phi(j)
+       recomputed and eligibility checked at the added steps, and a job new to the project is offered as
+       usual. Where the holder is not in Elig(j, T-hat'), the job's remaining steps are handed over to an
+       agent the policy picks among those eligible.
 
        A wave is the steps ready to execute that can start soonest, together: each step's values drawn
        from the world, its own seed keeping a run reproducible, and recorded with the agent holding its
@@ -133,12 +137,17 @@ def advance(dataset_id, tree, project, r, to_end, keep_open=False):
     seeded = lambda *what: random.Random(":".join(map(str, (world.seed, project, *what))))
 
     holders = state.get(project, {}).get("taken", {})
+    agreed = state.get(project, {}).get("agreed", {})    # phi(j) as agreed; absent in a run saved before
+    before = M["selections"][project] if project in state else None      # 2026-12-07, recomputed then
+    after = read_selection(tree)
     taken = {}
     for j in sorted(offered.contracts):
         held = holders.get(j)
-        if held is not None and (kept := reissue(j, held, offered)) is not None:
-            taken[j] = kept
-            continue
+        if held is not None:
+            terms = Binding(Contract(j, [], [], agreed.get(j, offered.contracts[j].forecasts)), held)
+            if (kept := reissue(j, terms, offered, before if j in agreed else None, after, M["mu"], G)) is not None:
+                taken[j] = kept
+                continue
         others = [t.agent for t in taken.values()] + ([held] if held else [])
         agent = self_select(offered.eligible[j] - {held}, seeded("contract", j, held), others)
         if agent is None:
@@ -180,7 +189,7 @@ def advance(dataset_id, tree, project, r, to_end, keep_open=False):
     done = len(delivered.recorded) == len(process.steps) and not keep_open
     state.pop(project, None)
     if not done:
-        state[project] = {"taken": held}
+        state[project] = {"taken": held, "agreed": {j: t.contract.forecasts for j, t in taken.items()}}
     save_runs(dataset_id, state)
 
     for s in executed_now:

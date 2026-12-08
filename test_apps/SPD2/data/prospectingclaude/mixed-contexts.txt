@@ -17,16 +17,16 @@ mixed-turnaround-month-mixed: moodle turnaround, 500 projects tested
   over at r 0.9 (nominal 0.10): model 0.15, baseline 0.18
   step develop (n 212): model 96%, plain 95%, over at r 0.5 / 0.8 0.47 / 0.19
   step integrate (n 500): model 68%, plain 65%, over at r 0.5 / 0.8 0.41 / 0.16
-  step peer-review (n 393): model 99%, plain 99%, over at r 0.5 / 0.8 0.52 / 0.25
+  step peer-review (n 393): model 99%, plain 99%, over at r 0.5 / 0.8 0.53 / 0.25
   step test (n 500): model 84%, plain 80%, over at r 0.5 / 0.8 0.54 / 0.23
 
 mixed-turnaround-month-mixed-placebo: moodle turnaround, 500 projects tested
   whole project: model 61%, baseline 62%, scored on 500 (forecast: model 500, baseline 500, both 500)
-  over at r 0.5 (nominal 0.50): model 0.48, baseline 0.56
+  over at r 0.5 (nominal 0.50): model 0.47, baseline 0.56
   over at r 0.8 (nominal 0.20): model 0.23, baseline 0.27
   over at r 0.9 (nominal 0.10): model 0.14, baseline 0.18
   step develop (n 212): model 95%, plain 95%, over at r 0.5 / 0.8 0.45 / 0.19
-  step integrate (n 500): model 67%, plain 65%, over at r 0.5 / 0.8 0.39 / 0.15
+  step integrate (n 500): model 66%, plain 65%, over at r 0.5 / 0.8 0.39 / 0.15
   step peer-review (n 393): model 99%, plain 99%, over at r 0.5 / 0.8 0.53 / 0.25
   step test (n 500): model 80%, plain 80%, over at r 0.5 / 0.8 0.52 / 0.21
 
@@ -46,19 +46,19 @@ mixed-turnaround-week-mixed: moodle turnaround, 500 projects tested
   over at r 0.8 (nominal 0.20): model 0.23, baseline 0.27
   over at r 0.9 (nominal 0.10): model 0.15, baseline 0.18
   step develop (n 212): model 97%, plain 95%, over at r 0.5 / 0.8 0.46 / 0.20
-  step integrate (n 500): model 68%, plain 65%, over at r 0.5 / 0.8 0.40 / 0.16
+  step integrate (n 500): model 68%, plain 65%, over at r 0.5 / 0.8 0.41 / 0.16
   step peer-review (n 393): model 99%, plain 99%, over at r 0.5 / 0.8 0.53 / 0.27
   step test (n 500): model 83%, plain 80%, over at r 0.5 / 0.8 0.53 / 0.23
 
 mixed-turnaround-week-mixed-placebo: moodle turnaround, 500 projects tested
-  whole project: model 61%, baseline 62%, scored on 500 (forecast: model 500, baseline 500, both 500)
+  whole project: model 60%, baseline 62%, scored on 500 (forecast: model 500, baseline 500, both 500)
   over at r 0.5 (nominal 0.50): model 0.47, baseline 0.56
-  over at r 0.8 (nominal 0.20): model 0.23, baseline 0.27
+  over at r 0.8 (nominal 0.20): model 0.24, baseline 0.27
   over at r 0.9 (nominal 0.10): model 0.14, baseline 0.18
-  step develop (n 212): model 95%, plain 95%, over at r 0.5 / 0.8 0.46 / 0.20
+  step develop (n 212): model 95%, plain 95%, over at r 0.5 / 0.8 0.45 / 0.20
   step integrate (n 500): model 66%, plain 65%, over at r 0.5 / 0.8 0.39 / 0.16
   step peer-review (n 393): model 99%, plain 99%, over at r 0.5 / 0.8 0.53 / 0.26
-  step test (n 500): model 83%, plain 80%, over at r 0.5 / 0.8 0.52 / 0.21
+  step test (n 500): model 82%, plain 80%, over at r 0.5 / 0.8 0.52 / 0.21
 
 mixed-turnaround-week-filtered: moodle turnaround, 500 projects tested
   whole project: model 61%, baseline 62%, scored on 500 (forecast: model 500, baseline 500, both 500)
@@ -75,8 +75,8 @@ mixed-turnaround-weekday-mixed: moodle turnaround, 500 projects tested
   over at r 0.5 (nominal 0.50): model 0.51, baseline 0.56
   over at r 0.8 (nominal 0.20): model 0.24, baseline 0.27
   over at r 0.9 (nominal 0.10): model 0.15, baseline 0.18
-  step develop (n 212): model 95%, plain 95%, over at r 0.5 / 0.8 0.43 / 0.17
-  step integrate (n 500): model 50%, plain 65%, over at r 0.5 / 0.8 0.51 / 0.19
+  step develop (n 212): model 95%, plain 95%, over at r 0.5 / 0.8 0.42 / 0.17
+  step integrate (n 500): model 51%, plain 65%, over at r 0.5 / 0.8 0.51 / 0.19
   step peer-review (n 393): model 99%, plain 99%, over at r 0.5 / 0.8 0.53 / 0.26
   step test (n 500): model 55%, plain 80%, over at r 0.5 / 0.8 0.54 / 0.23
 
@@ -85,9 +85,9 @@ mixed-turnaround-weekday-mixed-placebo: moodle turnaround, 500 projects tested
   over at r 0.5 (nominal 0.50): model 0.48, baseline 0.56
   over at r 0.8 (nominal 0.20): model 0.23, baseline 0.27
   over at r 0.9 (nominal 0.10): model 0.14, baseline 0.18
-  step develop (n 212): model 94%, plain 95%, over at r 0.5 / 0.8 0.46 / 0.19
+  step develop (n 212): model 93%, plain 95%, over at r 0.5 / 0.8 0.46 / 0.19
   step integrate (n 500): model 65%, plain 65%, over at r 0.5 / 0.8 0.39 / 0.16
-  step peer-review (n 393): model 99%, plain 99%, over at r 0.5 / 0.8 0.53 / 0.26
+  step peer-review (n 393): model 99%, plain 99%, over at r 0.5 / 0.8 0.52 / 0.26
   step test (n 500): model 80%, plain 80%, over at r 0.5 / 0.8 0.52 / 0.21
 
 mixed-turnaround-weekday-filtered: moodle turnaround, 500 projects tested
@@ -106,7 +106,7 @@ moodle, whole project: typical error, each run on what it forecast | on the 500 
   month mixed placebo: 500 of 500 forecast, 61% | 61%, 0.23
   month filtered: 500 of 500 forecast, 61% | 61%, 0.23
   week mixed: 500 of 500 forecast, 61% | 61%, 0.23
-  week mixed placebo: 500 of 500 forecast, 61% | 61%, 0.23
+  week mixed placebo: 500 of 500 forecast, 60% | 60%, 0.24
   week filtered: 500 of 500 forecast, 61% | 61%, 0.24
   weekday mixed: 500 of 500 forecast, 58% | 58%, 0.24
   weekday mixed placebo: 500 of 500 forecast, 60% | 60%, 0.23
@@ -129,23 +129,23 @@ mixed-turnaround-hour-mixed: bpic2012 turnaround, 500 projects tested
   whole project: model 57%, baseline 60%, scored on 500 (forecast: model 500, baseline 500, both 500)
   over at r 0.5 (nominal 0.50): model 0.55, baseline 0.57
   over at r 0.8 (nominal 0.20): model 0.31, baseline 0.27
-  over at r 0.9 (nominal 0.10): model 0.21, baseline 0.17
+  over at r 0.9 (nominal 0.10): model 0.20, baseline 0.17
   step complete (n 393): model 98%, plain 171%, over at r 0.5 / 0.8 0.58 / 0.31
   step incomplete (n 103): model 100%, plain 100%, over at r 0.5 / 0.8 0.53 / 0.25
-  step leads (n 242): model 80%, plain 91%, over at r 0.5 / 0.8 0.50 / 0.18
+  step leads (n 242): model 79%, plain 91%, over at r 0.5 / 0.8 0.50 / 0.19
   step offers (n 272): model 38%, plain 37%, over at r 0.5 / 0.8 0.55 / 0.26
-  step validate (n 183): model 53%, plain 51%, over at r 0.5 / 0.8 0.47 / 0.28
+  step validate (n 183): model 53%, plain 51%, over at r 0.5 / 0.8 0.46 / 0.28
 
 mixed-turnaround-hour-mixed-placebo: bpic2012 turnaround, 500 projects tested
-  whole project: model 67%, baseline 60%, scored on 500 (forecast: model 500, baseline 500, both 500)
+  whole project: model 68%, baseline 60%, scored on 500 (forecast: model 500, baseline 500, both 500)
   over at r 0.5 (nominal 0.50): model 0.55, baseline 0.57
   over at r 0.8 (nominal 0.20): model 0.30, baseline 0.27
-  over at r 0.9 (nominal 0.10): model 0.19, baseline 0.17
-  step complete (n 393): model 99%, plain 171%, over at r 0.5 / 0.8 0.57 / 0.29
-  step incomplete (n 103): model 100%, plain 100%, over at r 0.5 / 0.8 0.53 / 0.25
-  step leads (n 242): model 93%, plain 91%, over at r 0.5 / 0.8 0.48 / 0.20
+  over at r 0.9 (nominal 0.10): model 0.20, baseline 0.17
+  step complete (n 393): model 99%, plain 171%, over at r 0.5 / 0.8 0.57 / 0.30
+  step incomplete (n 103): model 99%, plain 100%, over at r 0.5 / 0.8 0.53 / 0.26
+  step leads (n 242): model 94%, plain 91%, over at r 0.5 / 0.8 0.48 / 0.20
   step offers (n 272): model 35%, plain 37%, over at r 0.5 / 0.8 0.53 / 0.26
-  step validate (n 183): model 53%, plain 51%, over at r 0.5 / 0.8 0.48 / 0.26
+  step validate (n 183): model 53%, plain 51%, over at r 0.5 / 0.8 0.47 / 0.26
 
 mixed-turnaround-hour-filtered: bpic2012 turnaround, 500 projects tested
   whole project: model 59%, baseline 60%, scored on 500 (forecast: model 500, baseline 500, both 500)
@@ -161,70 +161,6 @@ mixed-turnaround-hour-filtered: bpic2012 turnaround, 500 projects tested
 bpic2012, whole project: typical error, each run on what it forecast | on the 500 projects every run forecast, with the share over at r 0.8
   none: 500 of 500 forecast, 67% | 67%, 0.30
   hour mixed: 500 of 500 forecast, 57% | 57%, 0.31
-  hour mixed placebo: 500 of 500 forecast, 67% | 67%, 0.30
+  hour mixed placebo: 500 of 500 forecast, 68% | 68%, 0.30
   hour filtered: 500 of 500 forecast, 59% | 59%, 0.33
-
-== mimic-iv
-
-mixed-duration-none: mimic-iv duration, 500 projects tested
-  whole project: model 37%, baseline 37%, scored on 499 (forecast: model 499, baseline 499, both 499)
-  over at r 0.5 (nominal 0.50): model 0.48, baseline 0.48
-  over at r 0.8 (nominal 0.20): model 0.19, baseline 0.22
-  over at r 0.9 (nominal 0.10): model 0.10, baseline 0.11
-  step discharge (n 454): model 43%, plain 45%, over at r 0.5 / 0.8 0.48 / 0.17
-  step ed (n 354): model 35%, plain 37%, over at r 0.5 / 0.8 0.48 / 0.23
-  step icu (n 261): model 54%, plain 54%, over at r 0.5 / 0.8 0.53 / 0.23
-  step operate (n 107): model 45%, plain 43%, over at r 0.5 / 0.8 0.55 / 0.29
-  step pre-op (n 107): model 54%, plain 90%, over at r 0.5 / 0.8 0.49 / 0.17
-  step ventilate (n 147): model 52%, plain 70%, over at r 0.5 / 0.8 0.55 / 0.22
-  step ward (n 473): model 43%, plain 46%, over at r 0.5 / 0.8 0.47 / 0.19
-  step ward-before (n 34): model 86%, plain 88%, over at r 0.5 / 0.8 0.50 / 0.18
-
-mixed-duration-hour-mixed: mimic-iv duration, 500 projects tested
-  whole project: model 36%, baseline 37%, scored on 499 (forecast: model 499, baseline 499, both 499)
-  over at r 0.5 (nominal 0.50): model 0.48, baseline 0.48
-  over at r 0.8 (nominal 0.20): model 0.20, baseline 0.22
-  over at r 0.9 (nominal 0.10): model 0.11, baseline 0.11
-  step discharge (n 454): model 41%, plain 45%, over at r 0.5 / 0.8 0.48 / 0.16
-  step ed (n 354): model 33%, plain 37%, over at r 0.5 / 0.8 0.49 / 0.22
-  step icu (n 261): model 53%, plain 54%, over at r 0.5 / 0.8 0.53 / 0.25
-  step operate (n 107): model 42%, plain 43%, over at r 0.5 / 0.8 0.51 / 0.22
-  step pre-op (n 107): model 51%, plain 90%, over at r 0.5 / 0.8 0.40 / 0.18
-  step ventilate (n 147): model 54%, plain 70%, over at r 0.5 / 0.8 0.55 / 0.22
-  step ward (n 473): model 42%, plain 46%, over at r 0.5 / 0.8 0.47 / 0.19
-  step ward-before (n 34): model 88%, plain 88%, over at r 0.5 / 0.8 0.41 / 0.15
-
-mixed-duration-hour-mixed-placebo: mimic-iv duration, 500 projects tested
-  whole project: model 37%, baseline 37%, scored on 499 (forecast: model 499, baseline 499, both 499)
-  over at r 0.5 (nominal 0.50): model 0.47, baseline 0.48
-  over at r 0.8 (nominal 0.20): model 0.20, baseline 0.22
-  over at r 0.9 (nominal 0.10): model 0.11, baseline 0.11
-  step discharge (n 454): model 43%, plain 45%, over at r 0.5 / 0.8 0.48 / 0.17
-  step ed (n 354): model 36%, plain 37%, over at r 0.5 / 0.8 0.48 / 0.22
-  step icu (n 261): model 57%, plain 54%, over at r 0.5 / 0.8 0.53 / 0.25
-  step operate (n 107): model 50%, plain 43%, over at r 0.5 / 0.8 0.54 / 0.23
-  step pre-op (n 107): model 60%, plain 90%, over at r 0.5 / 0.8 0.45 / 0.20
-  step ventilate (n 147): model 52%, plain 70%, over at r 0.5 / 0.8 0.58 / 0.21
-  step ward (n 473): model 41%, plain 46%, over at r 0.5 / 0.8 0.46 / 0.20
-  step ward-before (n 34): model 92%, plain 88%, over at r 0.5 / 0.8 0.38 / 0.21
-
-mixed-duration-hour-filtered: mimic-iv duration, 500 projects tested
-  whole project: model 36%, baseline 37%, scored on 499 (forecast: model 499, baseline 499, both 499)
-  over at r 0.5 (nominal 0.50): model 0.48, baseline 0.48
-  over at r 0.8 (nominal 0.20): model 0.20, baseline 0.22
-  over at r 0.9 (nominal 0.10): model 0.11, baseline 0.11
-  step discharge (n 454): model 41%, plain 45%, over at r 0.5 / 0.8 0.47 / 0.17
-  step ed (n 354): model 33%, plain 37%, over at r 0.5 / 0.8 0.49 / 0.22
-  step icu (n 261): model 53%, plain 54%, over at r 0.5 / 0.8 0.53 / 0.25
-  step operate (n 107): model 42%, plain 43%, over at r 0.5 / 0.8 0.51 / 0.21
-  step pre-op (n 107): model 49%, plain 90%, over at r 0.5 / 0.8 0.40 / 0.18
-  step ventilate (n 147): model 52%, plain 70%, over at r 0.5 / 0.8 0.54 / 0.21
-  step ward (n 473): model 42%, plain 46%, over at r 0.5 / 0.8 0.47 / 0.19
-  step ward-before (n 34): model 91%, plain 88%, over at r 0.5 / 0.8 0.47 / 0.18
-
-mimic-iv, whole project: typical error, each run on what it forecast | on the 499 projects every run forecast, with the share over at r 0.8
-  none: 499 of 500 forecast, 37% | 37%, 0.19
-  hour mixed: 499 of 500 forecast, 36% | 36%, 0.20
-  hour mixed placebo: 499 of 500 forecast, 37% | 37%, 0.20
-  hour filtered: 499 of 500 forecast, 36% | 36%, 0.20
 

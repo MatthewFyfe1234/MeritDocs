@@ -1,12 +1,12 @@
 import { Cite, Figure } from '@/components/paper';
 import { assigned, built, none, type Source } from './helpers';
 
-/** DSLIB IT: the number of the fourteen projects each matched activity occurs in, from trace.json. */
+/** DSLIB IT: the number of the sixteen projects each matched activity occurs in, from trace.json. */
 const DSLIB_IT_REPEATS: [string, number][] = [
-  ['Project management', 14], ['Coding', 13], ['Technical design', 11], ['Test execution', 10],
-  ['Business analysis', 8], ['Bug fixing', 8], ['Test preparation', 8], ['Validation and support', 7],
-  ['Test coordination', 7], ['Conceptual design', 6], ['Requirements', 4], ['Technical assembly test', 4],
-  ['Deploy to production', 3], ['UAT support', 3], ['User interface design', 3], ['Integration (mapping)', 2],
+  ['Project management', 16], ['Coding', 15], ['Technical design', 13], ['Test execution', 12],
+  ['Business analysis', 10], ['Bug fixing', 10], ['Test preparation', 9], ['Test coordination', 9],
+  ['Validation and support', 8], ['Conceptual design', 8], ['Technical assembly test', 5], ['Requirements', 4],
+  ['Deploy to production', 4], ['UAT support', 4], ['User interface design', 4], ['Integration (mapping)', 3],
   ['ISP design', 1], ['Regression testing', 1],
 ];
 
@@ -40,11 +40,11 @@ function RepeatsChart({ rows, of }: { rows: [string, number][]; of: number }) {
 export const dslibIt: Source = {
     name: 'DSLIB IT', slug: 'DSLIB-IT', doc: 'spd-data-dslib-it', modes: ['plans', 'ran'],
     checklist: {
-      ...built('14', 18),
+      ...built('16', 19),
       ...assigned('Agents are assigned to each step before the work.'),
       floors: none('Agents are identified within each project only.'),
-      forecasting: { status: 'tested', error: 61, over: 0.23, ref: 85, na: ['from'], note: 'Wide; 3 of 13 over, within chance.' },
-      descriptors: { status: 'tested', error: 29, over: 0.23, from: 61, na: ['ref'], note: 'Each step’s planned cost carries the gain; no two projects select the same nodes, so no reference class matches on them.' },
+      forecasting: { status: 'tested', error: 72, over: 0.13, ref: 81, na: ['from'], note: 'Wide; a reference class of every other project, unmatched, wider still.' },
+      descriptors: { status: 'tested', error: 31, over: 0.13, from: 72, na: ['ref'], note: 'Each step’s planned cost and duration carry the gain, the forecasts a little wide; without the SAP build 38% and calibrated (0.21). No two projects select the same nodes, so no reference class matches on them.' },
       unimodal: none('Too few records per step.'),
       'descriptors-categorical': none('None recorded.'),
       materials: none('None recorded.'),
@@ -54,91 +54,104 @@ export const dslibIt: Source = {
       'exposure-level': none('Agents are identified within each project only.'),
       pooled: none('Agents are identified within each project only.'),
       transfer: none('One kind of project.'),
-      contracts: { status: 'tested', note: 'Job totals a little narrow, 0.28 over at r = 0.8.' },
+      contracts: { status: 'tested', note: 'Job totals a little narrow, 0.33 over at r = 0.8 on 45 jobs; from the eligible agents’ records the same, every employee qualified for every project.' },
       extension: none('Each project’s steps are fixed by its plan before the work.'),
       'extension-effects': none('Each project’s steps are fixed by its plan before the work.'),
-      reissue: { status: 'partial', note: 'Re-issued contracts nearer calibration, on few jobs.' },
-      reforecast: none('No checkpoints step by step, every project’s steps overlapping.'),
+      reissue: none('Each project’s steps are fixed by its plan before the work.'),
+      reforecast: { status: 'partial', error: 9, over: 0.13, na: ['from', 'ref'], note: 'At the tracking periods, not step by step (every project’s steps overlap): the final duration with the dated plan, against earned schedule’s 16% at the first period, closer in 10 of 15, with hindsight of the other projects; no reference class forecast, no project matching another.' },
       downstream: none('Agents are identified within each project only.'),
       'progress-outputs': none('No products recorded.'),
       'progress-telemetry': none('None recorded.'),
-      deviations: none('Too few projects.'),
-      'job-whole': none('Agents are identified within each project only.'),
+      deviations: none('Too few overruns (2) to tell the flags apart.'),
+      'job-whole': none('Within a project, 3 employees with three or more steps after their own and after another’s, too few.'),
       'context-spread': none('No context recorded.'),
       'context-apart': none('Agents are identified within each project only.'),
-      merge: { status: 'partial', error: 46, over: 0.24, from: 47, na: ['ref'], note: 'Converging steps, paths sampled; without it, the critical path of medians (0.42 over).' },
-      'sum-percentiles': { status: 'tested', over: 0.31, na: ['error', 'from', 'ref'], note: 'Accumulated; the steps’ r = 0.8 values summed come 1.17 times larger (0.23 over).' },
+      merge: { status: 'not shown', error: 44, over: 0.19, from: 44, na: ['ref'], note: 'The 73 converging steps, paths sampled; without it, the critical path of medians, as close and about as often over (0.30 against 0.32, at the median).' },
+      'sum-percentiles': { status: 'not shown', over: 0.13, na: ['error', 'from', 'ref'], note: 'Accumulated; the steps’ r = 0.8 values summed come 1.10 times larger, but as often over (0.13).' },
       'next-node': none('Too few projects.'),
       selfselect: none('Agents are assigned to each step before the work.'),
-      thinning: { status: 'tested', error: 25, from: 29, na: ['ref'], note: 'From 10 past projects, forecasting 24 of 28; without it, from all 13; the reference class forecast none.' },
-      selection: { status: 'partial', error: 29, na: ['from', 'ref'], note: 'No reference class to match; against the plan scaled by past overruns, 32%, not clear project by project.' },
+      thinning: { status: 'tested', error: 48, from: 31, na: ['ref'], note: 'With the descriptors, from 10 past projects, forecasting 30 of 32; without it, from all 15; the reference class forecast none.' },
+      allocation: none('Agents are identified within each project only.'),
+      selection: { status: 'partial', error: 31, over: 0.13, na: ['from', 'ref'], note: 'No reference class to match; against the plan scaled by past overruns, 39% against the model’s 33% with the planned cost, level project by project (8 of 15).' },
       'metric-kind': none('Both metrics are amounts.'),
       'context-tool': none('Not recorded.'),
       'context-material': none('Not recorded.'),
       'context-other': none('Started by tracking week only.'),
-      'cold-start': { status: 'not shown', error: 40, over: 0.24, from: 70, na: ['ref'], note: 'Across the steps, the plan mixed with one project’s records; without it, the records alone; the plan alone 40% (0.31) beats the records from 1 to 10 projects, the mix no closer, though better calibrated.' },
-      'along-paths': { status: 'tested', error: 29, over: 0.23, from: 53, na: ['ref'], note: 'Duration along the process; without it, the steps’ sum (0.15 over).' },
-      correlated: { status: 'partial', error: 47, over: 0.25, from: 46, na: ['ref'], note: 'Job totals, steps as running together; without it, as unrelated (0.28 over).' },
-      interaction: { status: 'not shown', na: ['error', 'over', 'from', 'ref'], note: 'No link between a project’s error and its distinct nodes (+0.05).' },
+      'cold-start': { status: 'partial', error: 26, over: 0.31, from: 77, na: ['ref'], note: 'Across the steps, the plan mixed with one project’s records; without it, the records alone (0.46 over); the plan alone 26% (0.38): the mix as close as the plan and better calibrated, the records far behind to 10 projects.' },
+      'along-paths': { status: 'tested', error: 31, over: 0.13, from: 36, na: ['ref'], note: 'Duration along the process; without it, the steps’ sum (0.13 over).' },
+      correlated: { status: 'partial', error: 48, over: 0.31, from: 45, na: ['ref'], note: 'Job totals, steps as running together; without it, as unrelated (0.33 over), on 45 jobs.' },
+      interaction: { status: 'not shown', na: ['error', 'over', 'from', 'ref'], note: 'No link between a project’s error and its distinct nodes (+0.11).' },
     },
     findings: {
       Plan: (
         <p>
-          Each job&rsquo;s contract, its steps added as unrelated, gives totals a little narrow (0.28 over at{' '}
-          <em>r</em> = 0.8, on 36 jobs).
+          Each job&rsquo;s contract, its steps added as unrelated, gives totals a little narrow (0.33 over at{' '}
+          <em>r</em> = 0.8, on 45 jobs).
         </p>
       ),
       'Forecasting & risk': (
       <>
         <p>
-          The process baseline, each step from its past records with neither descriptors nor context, is wide (61% on 13
-          projects, 3 of them over at <em>r</em> = 0.8, against 2.6 expected). The count of Component instances gains little on the whole project
-          (63%, 0.23): a Component&rsquo;s share of the work varies widely, and where a project brings none the fit
+          The process baseline, each step from its past records with neither descriptors nor context, is wide (72% on 15
+          projects, 0.13 over at <em>r</em> = 0.8). The count of Component instances gains little on the whole project
+          (58%): a Component&rsquo;s share of the work varies widely, and where a project brings none the fit
           reads that as no work, though it means the design was not split. Each step&rsquo;s planned cost, from the
-          plan made before the work, takes the whole project to 27% (0.31), or 29%
-          with the planned duration too (0.23), level with the plan scaled by the other projects&rsquo; ratio of
-          actual to planned (32%). These are on the duration accumulated along the master&rsquo;s paths, which moves
-          with the arcs; on the total hours worked, which no arc touches, the model with the planned work is 43%
-          (0.31), on 13 projects. The reference class forecast, with nothing to match on, is wider still (85%). In 19
-          of 113 steps every actual equals its plan, and those steps are forecast no better than the rest.
+          plan made before the work, takes the whole project to 33%, or 31% with the planned duration too (0.13 over,
+          a little wide), level with the plan scaled by the other projects&rsquo; ratio of actual to planned (39%,
+          closer on 8 of 15). The SAP build (C2015-26) swings the figures: unlike the client&rsquo;s other projects, it
+          is itself forecast far off (149%), but its records bring the others closer, and without it the model is 38%
+          and calibrated (0.21). These are on the duration accumulated along the master&rsquo;s paths, which moves
+          with the arcs; on the total hours worked, which no arc touches, the model with the planned work is 35%
+          (0.13). A reference class of every other project, as there is nothing to match on, is wider still (81%). In 26 of 137 steps
+          every actual equals its plan, and those steps are forecast worse than the rest (105% against 59%), so the
+          copied actuals do not flatter the results.
         </p>
         <p>
           Agents are assigned to each step before the work, so the team is known in advance. A step&rsquo;s hours
           forecast as the hours per agent times the team does better where the team does the work (Technical
-          design 58% against 98%, Coding 69% against 77%) and worse where it does not (Project management 57% against
-          39%). Agents are identified within each project only, so no agent&rsquo;s record carries across projects,
+          design 63% against 95%, Bug fixing 66% against 115%) and worse where it does not (Test execution 76% against
+          62%); Coding is level (95% against 94%). Agents are identified within each project only, so no agent&rsquo;s record carries across projects,
           and no test of the agent can be made.
         </p>
         <p>
-          Adding a job&rsquo;s steps as running long together does a little better than as unrelated (0.25 over at{' '}
-          <em>r</em> = 0.8, against 0.28). Where several
-          paths meet, sampling each path is as close as the critical path of medians (46% against 47%) and better
-          calibrated (0.24 against 0.42 over at <em>r</em> = 0.8).
+          Adding a job&rsquo;s steps as running long together does a little better than as unrelated (0.31 over at{' '}
+          <em>r</em> = 0.8, against 0.33, on 45 jobs). Where several paths meet, at 73 steps, sampling each path is
+          no better than the critical path of medians (44% each, over the median forecast 0.30 against 0.32).
         </p>
       </>
       ),
       Control: (
       <>
         <p>
-          Where a job&rsquo;s steps grow after it has begun, as read from when each step&rsquo;s
-          work started, its contract re-issued from the grown selection runs over 30% of the time at <em>r</em> =
-          0.8, against 59% for the contract offered when the job began, on 27 jobs.
+          In the comparisons during progress the model has hindsight. The projects overlap, so the other
+          projects&rsquo; final results, which it reads, were mostly not known at the time, where earned value and
+          earned schedule read only the project so far.
         </p>
         <p>
           During progress, the final cost was forecast at each project&rsquo;s tracking periods and set against
           the earned value forecasts recorded with it. Both start from the cost spent so far: earned value adds the
           plan&rsquo;s remaining cost, scaled by the project&rsquo;s performance so far; the model adds a forecast of
-          each step still to do, read from the other projects&rsquo; records. Earned value is the closer at the first period, 13% by the cost
-          performance index against 21%; the two are level after, 15% against 18% at the second and 9% against 8% at
-          the third (13, 12 and 7 projects). Over all the periods together (36 forecasts), the model&rsquo;s typical
-          error is 19%, but it runs over its forecast at <em>r</em> = 0.8 in half of them, too narrow. No reference
-          class forecast can be made, as no project matches another. With
-          fourteen projects of one kind, the results are indicative only.
+          each step still to do, read from the other projects&rsquo; records. Earned value is the closer at the first two periods, 13% by the cost
+          performance index against 28%, and 10% against 16%; the model is ahead at the third, 6% against 8% (15, 14
+          and 9 projects). Over all the periods together (44 forecasts), the model&rsquo;s typical error is 18%, but
+          it runs over its forecast at <em>r</em> = 0.8 in a third of them, too narrow. No matched reference class
+          forecast can be made, as no two projects select the same nodes. With sixteen projects of one kind, the results are indicative
+          only.
+        </p>
+        <p>
+          The final duration was set against earned schedule at the same periods. Without the plan, earned schedule
+          leads until the last period (16% against 50% at the first). Given the dated plan it extends, the remaining
+          planned days scaled by each step&rsquo;s ratio of actual to planned duration, read from the other
+          projects, the model leads at every period: 8.7%, 4.1%, 5.7%, 3.8% and 4.2% against 15.5%, 10.1%, 7.1%,
+          8.8% and 8.0%, closer in 10 of 15 projects at the first, a little wide (0.13 over at <em>r</em> = 0.8).
+          The gain is mostly the steps&rsquo;: one ratio pooled over every step gives earned schedule&rsquo;s own
+          figures at the first two periods and 5.9% to 6.9% after, and step by step, which work remains and each one&rsquo;s own record, is closer on most projects.
         </p>
       </>
       ),
     },
     gaps: ['G1', 'G3', 'G4', 'G5', 'G6', 'G7', 'G8'],
+    limits: ['L1', 'L2'],
     wanted: (
       <Figure table caption="Examples of key descriptors (G1) the schedules do not record, each known before a project starts, with the node it would be bound to and the steps it would inform.">
         <table>
@@ -158,28 +171,33 @@ export const dslibIt: Source = {
     source: (
       <p>
         DSLIB v3.4 <Cite id="batselier2015" />, a library of real projects&rsquo; schedules, holds 31 IT projects,
-        each a workbook of activities with planned and actual durations and costs. The source was chosen because it
-    is built for project management research and records each activity&rsquo;s actual values against its plan.
+        each a workbook of activities with planned and actual durations and costs, tracked over several periods.
+        The source was chosen because it is built for project management research, records each activity&rsquo;s
+        actual values against its plan, and carries the library&rsquo;s own earned value and earned schedule
+        forecasts at each tracking period, so the model can be set against the established methods on the same
+        projects.
       </p>
     ),
     preparation: (
       <>
         <p>
-          Fourteen of the 31 projects were used (C2015-10 to 16 and 18 to 24): they follow one organisation&rsquo;s
-          template, so the same work carries similar names across them; the other seventeen describe their work too differently for it to be
-          matched with confidence, and how far they fit the master is tested in Appendix B. Minor variations in the activities&rsquo; names  across the projects used were  aligned, as
+          Sixteen of the 31 projects were used (C2015-10 to 24 and C2015-26): they follow one organisation&rsquo;s
+          template, so the same work carries similar names across them. C2015-17 and C2015-26, the SAP build, joined
+          the fourteen first used once mapping the projects left out showed nearly all their work lands on a step.
+          The other fifteen describe their work too differently for it to be matched with confidence, and how far
+          they fit the master is tested in Appendix B. Minor variations in the activities&rsquo; names  across the projects used were  aligned, as
           listed in Appendix A.
         </p>
-        <Figure caption="How often the matched activities recur across the fourteen projects used.">
-          <RepeatsChart rows={DSLIB_IT_REPEATS} of={14} />
+        <Figure caption="How often the matched activities recur across the sixteen projects used.">
+          <RepeatsChart rows={DSLIB_IT_REPEATS} of={16} />
         </Figure>
         <p>
           Where a project splits an activity by the system it works on (&ldquo;design - dwh&rdquo;, &ldquo;design -
           hp&rdquo;), each was taken at the step for its kind of work, once for each system. Each activity gives one record at its step: its actual duration, in working hours at 8 hours a day, and its
           actual cost, both from the last tracking period. The duration is the activity&rsquo;s elapsed working time,
           from its start to its end, not the effort spent on it. It is attributed to the first employee assigned to it. An
-          activity named more than once in a project gives several records at its step: 504 records in all,
-          28 of them the kick-off&rsquo;s, the two activities with no actuals (C2015-19) giving none, and 126
+          activity named more than once in a project gives several records at its step: 548 records in all,
+          17 of them the kick-off&rsquo;s, the two activities with no actuals (C2015-19) giving none, and 167
           agents, one per employee per project.
         </p>
       </>
@@ -191,8 +209,8 @@ export const dslibIt: Source = {
           it): 19 steps in 6 jobs, with duration and cost as metrics. The steps were taken as the schedules&rsquo;
           activities, matched across projects, not steps broken down as the paper sets out (the data fixed the
           granularity), with a Kick-off step added at the start of the Project management job, taking no time. Two of the steps
-          occur in only one project. Jobs were inferred from the activity names, as no roles are recorded. Of the 60
-          arcs, 13 are links the schedules record and 47 were reasoned. Left out were post go-live support, as
+          occur in only one project. Jobs were inferred from the activity names, as no roles are recorded. Of the 64
+          arcs, 19 are links the schedules record and 45 were reasoned. Left out were post go-live support, as
           aftercare, and three links that run against the order the other arcs give, such as validation to design
           in C2015-19, which would close a cycle in the master.
         </p>
@@ -203,7 +221,7 @@ export const dslibIt: Source = {
           system an instance of Component. Each step is brought by one node, bound to the planned cost and duration of its activities from the
           baseline schedule, a system&rsquo;s node to that system&rsquo;s; the solution is bound to the
           project&rsquo;s total planned cost and duration. Each project&rsquo;s selection was read back from the
-          steps that ran (S2): 14 distinct selections, deriving 14 distinct processes.
+          steps that ran (S1): 16 distinct selections, deriving 16 distinct processes.
         </p>
       ),
       choices: (
@@ -228,8 +246,8 @@ export const dslibIt: Source = {
       ),
       records: (
         <p>
-          In 10 of 14 projects a step begins before one the process puts ahead of it, in 31 of 195 pairs: 24 against the
-          master&rsquo;s reasoning (19 against the order reasoned, 5 where a skipped step was bridged) and 7 against links the
+          In 12 of 16 projects a step begins before one the process puts ahead of it, in 42 of 283 pairs: 25 against the
+          master&rsquo;s reasoning (19 against the order reasoned, 6 where a skipped step was bridged) and 17 against links the
           schedules record, mostly Test execution and Bug fixing overlapping and Business analysis running into the
           design steps; only 2 are within one Component. Only starts can be compared, as no delivery of a product is recorded, mostly one or two weeks
           apart. A recorded start may not be when the work began, and an early start may be work on early parts of its
@@ -240,14 +258,14 @@ export const dslibIt: Source = {
     },
     scoring: (
       <p>
-        Each project was forecast from the other thirteen&rsquo;s records, leave-one-out, as fourteen projects are too
+        Each project was forecast from the other fifteen&rsquo;s records, leave-one-out, as sixteen projects are too
         few to split in time; C2015-22 is not forecast, as one of its steps occurs in no other project. The model is
         set against the process baseline, the model with neither descriptors nor context, and each step against the
         plain median of its past records. The reference
         class forecast has nothing to match on, as no two projects select the same nodes, so the plan scaled by the
         other projects&rsquo; ratio of actual to planned stands in for it. A project&rsquo;s duration is accumulated
         along the master&rsquo;s paths, so it moves with the arcs; it is also scored as the total hours worked, the
-        steps summed, which no arc touches. The typical error and calibration are as the coverage report defines them (its Section 3.4).
+        steps summed, which no arc touches. The typical error and calibration are as the coverage report defines them (its Section 3.3).
       </p>
     ),
     quality: (
@@ -299,15 +317,41 @@ export const dslibIt: Source = {
         </p>
         <h2>Appendix B: The projects left out</h2>
         <p>
-          The seventeen IT projects not used were mapped onto the master afterwards, to see how far the same steps
-          recur. Each activity was taken as an existing step, a new step where the work has none, or not placed
+          The seventeen IT projects first left out were mapped onto the master afterwards, to see how far the same
+          steps recur. Each activity was taken as an existing step, a new step where the work has none, or not placed
           where its name does not say what work it is, every judgement recorded, the master unchanged. The SAP
-          implementation was declared beforehand as not expected to fit.
+          implementation was declared beforehand as not expected to fit. By their phases nearly all the work of
+          C2015-17 and the SAP implementation (C2015-26) lands on a step, so both joined the projects used; the
+          fifteen still left out are below.
         </p>
-        <p className="paper-todo">
-          Table: per project, the share of activities and of planned cost at an existing step, at a new step and
-          not placed, the SAP implementation on its own line; one line on what share of the work lands on an
-          existing step.
+        <Figure table caption="The fifteen projects left out, mapped onto the master: activities, with their share of the project's activities and of its planned cost (three projects plan no cost).">
+          <table>
+            <thead>
+              <tr><th>Project</th><th>Activities</th><th>Existing step</th><th>New step</th><th>Not placed</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>C2011-05</td><td>21</td><td>4 (19%, 5%)</td><td>14 (67%, 94%)</td><td>3 (14%, 1%)</td></tr>
+              <tr><td>C2011-07</td><td>49</td><td>22 (45%, 25%)</td><td>23 (47%, 74%)</td><td>4 (8%, 1%)</td></tr>
+              <tr><td>C2011-09</td><td>41</td><td>30 (73%, 28%)</td><td>11 (27%, 72%)</td><td>0</td></tr>
+              <tr><td>C2012-01</td><td>21</td><td>11 (52%, 80%)</td><td>0</td><td>10 (48%, 20%)</td></tr>
+              <tr><td>C2012-09</td><td>265</td><td>265 (100%, 100%)</td><td>0</td><td>0</td></tr>
+              <tr><td>C2015-28</td><td>20</td><td>19 (95%, 96%)</td><td>1 (5%, 4%)</td><td>0</td></tr>
+              <tr><td>C2016-08</td><td>99</td><td>86 (87%, 91%)</td><td>13 (13%, 9%)</td><td>0</td></tr>
+              <tr><td>C2016-09</td><td>113</td><td>96 (85%, 86%)</td><td>16 (14%, 13%)</td><td>1 (1%, 1%)</td></tr>
+              <tr><td>C2016-43</td><td>49</td><td>24 (49%, &ndash;)</td><td>19 (39%, &ndash;)</td><td>6 (12%, &ndash;)</td></tr>
+              <tr><td>C2018-01</td><td>22</td><td>13 (59%, &ndash;)</td><td>1 (5%, &ndash;)</td><td>8 (36%, &ndash;)</td></tr>
+              <tr><td>C2018-07</td><td>10</td><td>7 (70%, 81%)</td><td>3 (30%, 19%)</td><td>0</td></tr>
+              <tr><td>C2023-02</td><td>55</td><td>28 (51%, 33%)</td><td>21 (38%, 55%)</td><td>6 (11%, 12%)</td></tr>
+              <tr><td>C2023-03</td><td>76</td><td>55 (72%, &ndash;)</td><td>15 (20%, &ndash;)</td><td>6 (8%, &ndash;)</td></tr>
+              <tr><td>C2023-05</td><td>63</td><td>4 (6%, 6%)</td><td>37 (59%, 46%)</td><td>22 (35%, 48%)</td></tr>
+              <tr><td>C2024-03</td><td>143</td><td>97 (68%, 49%)</td><td>35 (24%, 46%)</td><td>11 (8%, 5%)</td></tr>
+            </tbody>
+          </table>
+        </Figure>
+        <p>
+          About two thirds of the work lands on an existing step: the median project 68% of its activities and 64% of
+          its planned cost. Most of the new work is installing and running systems (infrastructure, hardware,
+          training, procurement and data migration), which the client&rsquo;s software projects did not do.
         </p>
       </>
     ),

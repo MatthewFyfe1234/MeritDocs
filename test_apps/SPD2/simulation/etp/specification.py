@@ -12,9 +12,9 @@ The modules are those the dataset holds: as imported, those the issue names (kno
 "delivered" (2026-11-29), those the delivering pull request changed (importers.import_etp.READ_BACK), an upper bound
 read after the fact, the dataset imported so into a scratch folder for the run, data/ unchanged.
 
-   py -m simulation.etp_specification                       writes data/etp/prospectingclaude/etp-specification.txt
-   py -m simulation.etp_specification named                 the same, as etp-specification-named.txt
-   py -m simulation.etp_specification delivered <scratch>   the modules the delivery changed, etp-specification-delivered.txt"""
+   py -m simulation.etp.specification                       writes data/etp/prospectingclaude/etp-specification.txt
+   py -m simulation.etp.specification named                 the same, as etp-specification-named.txt
+   py -m simulation.etp.specification delivered <scratch>   the modules the delivery changed, etp-specification-delivered.txt"""
 
 import contextlib
 

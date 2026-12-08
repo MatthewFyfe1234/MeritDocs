@@ -12,7 +12,10 @@ from simulation import across, evaluation
 from simulation.hooks import seeded
 
 SEEDS = (0, 1, 2)
-RUNS = {"levy": "hours", "moodle": "turnaround", "msha": "days", "scales": "duration", "mimic-iv": "duration"}
+RUNS = {"levy": "hours", "moodle": "turnaround", "msha": "days", "scales": "duration"}
+# the headline runs' projects a fold (simulation.descriptors.RUNS), so the seeds are tried on the headline's own
+# projects (2026-12-05; before, no limit a fold, so other projects)
+PER_FOLD = {"levy": None, "moodle": 200, "msha": 300, "scales": 300}
 
 
 def run(dataset):
@@ -20,7 +23,7 @@ def run(dataset):
     rows = []
     for n in SEEDS:
         with seeded(n):
-            e = evaluation.evaluation(dataset, metric=metric, contexts=False)
+            e = evaluation.evaluation(dataset, metric=metric, contexts=False, per_fold=PER_FOLD[dataset])
         t, o = e["typical"], e["summary"][0.8]
         rows.append((n, t["model"], t["baseline"], o["model"], o["baseline"]))
         print(f"  seed {n} done", flush=True)

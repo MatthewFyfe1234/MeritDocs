@@ -1,4 +1,6 @@
-"""Four tests of agents' work, over every record naming one agent: each record's log ratio to its step's median.
+"""Four tests of agents' work, over every project step done by one agent: its log ratio to the model's forecast of it,
+leave-one-out (simulation.agent_view expected; 2026-12-07, before, each record's ratio to its step's median), so what
+is found is beyond what the model forecasts. "Record" below is such a project step, dated by its first record.
 
    newcomers     agents first recorded after the first quarter of the dates, at a step where they have 20+ records:
                  the change from their first 10 records to their next 10 (median log ratio), against agents recorded
@@ -11,13 +13,15 @@
                  the medians; median over them, and the share where continuing is faster.
    selection     where agents choose their work (HOT's tasks, Moodle's issues; the machine shop's assigned orders as a
                  control): an agent's advantage on a kind of work (the project's first categorical descriptor) is
-                 their median on it less their median overall, first half of their records, each record taken
-                 against everyone's median for its kind at its step, so an easy kind is no one's advantage; in the
+                 their median on it less their median overall, first half of their records, each record's ratio
+                 taken less everyone's median ratio for its kind at its step, so a kind the model's forecast
+                 leaves easy (its descriptor not among those the metric uses) is no one's advantage; in the
                  second half,
                  whether they pick kinds where they were faster more than picking in proportion to the kinds'
                  shares would, and whether the advantage holds.
 
-   py -m simulation.workers <test>|all     writes data/prospectingclaude/<test>.txt, a section per dataset"""
+   py -m simulation.workers <test>|all [dataset]     writes data/prospectingclaude/<test>.txt, a section per dataset;
+                                                     with a dataset, that one alone"""
 
 import math
 import statistics as st
@@ -26,11 +30,14 @@ from datetime import datetime, timezone
 
 import business
 from simulation import across, evaluation
+from simulation.agent_view import expected, units
 
 RUNS = [("levy", "hours"), ("lade", "minutes"), ("hot", "work"), ("msha", "hours"), ("sf-buildings", "days"),
-        ("bpic2012", "work"), ("moodle", "work"), ("scales", "duration"), ("wahis", "days"), ("mimic-iv", "duration")]
+        ("bpic2012", "work"), ("moodle", "work"), ("scales", "duration"), ("wahis", "days"),
+        ("etp", "turnaround"), ("dslib-it", "duration"),  # the verified sources not run before (2026-12-05)
+        ("mimic-iv-hospital", "duration")]
 CHOSEN = ["hot", "moodle", "levy"]
-SHIFTED = {"mimic-iv"}
+SHIFTED = {"mimic-iv", "mimic-iv-hospital"}
 
 
 def when(t):
@@ -42,19 +49,12 @@ def when(t):
 
 
 def records(dataset, metric):
+    """Each project step done by one agent, dated, with its log ratio to the model's forecast (simulation.agent_view
+       units and expected): (project, step, agent, time, log ratio)."""
     M = business.load_model(dataset)
-    recs = []
-    for r in M["trace"]:
-        if r.metric == metric and isinstance(r.value, (int, float)) and r.value > 0 and r.agents \
-                and len(r.agents) == 1:
-            t = when(r.time)
-            if t is not None:
-                recs.append((r.project, r.step, next(iter(r.agents)), t, r.value))
-    med = {}
-    for p, s, a, t, v in recs:
-        med.setdefault(s, []).append(v)
-    med = {s: st.median(v) for s, v in med.items()}
-    return M, [(p, s, a, t, math.log(v / med[s])) for p, s, a, t, v in recs]
+    recs = [(p, s, a, t, v) for p, s, a, t, v in units(M, metric) if when(t) is not None]
+    exp = expected(M, metric, [(p, s) for p, s, *_ in recs], f"{dataset} expected")
+    return M, [(p, s, a, when(t), math.log(v / exp[(p, s)])) for p, s, a, t, v in recs if (p, s) in exp]
 
 
 def newcomers(dataset, recs, M, say):
@@ -97,8 +97,9 @@ def exposure(dataset, recs, M, say):
                 if lim is None or gap < lim:
                     out[b].append(r[4] - c)
                     break
+    cells = [f"{b} {math.exp(st.median(d)):.2f} ({len(d)})" for b, d in out.items() if len(d) >= 30]
     say(f"{dataset}: against the agent's own median at the step, by the time since their last record there: " +
-        "; ".join(f"{b} {math.exp(st.median(d)):.2f} ({len(d)})" for b, d in out.items() if len(d) >= 30))
+        ("; ".join(cells) if cells else "too few"))
 
 
 def handover(dataset, recs, M, say):
@@ -211,9 +212,11 @@ TESTS = {"newcomers": newcomers, "exposure": exposure, "handover": handover, "ha
          "selection": selection}
 
 
-def main(which):
+def main(which, only=None):
     names = [d for d, _ in RUNS]
     for dataset, metric in RUNS:
+        if only and dataset != only:
+            continue
         tests = [t for t in TESTS if which in ("all", t)
                  and not (t in ("newcomers", "exposure") and dataset in SHIFTED)
                  and not (t == "selection" and dataset not in CHOSEN)]
@@ -233,4 +236,4 @@ def main(which):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None)

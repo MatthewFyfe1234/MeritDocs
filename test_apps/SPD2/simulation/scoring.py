@@ -184,6 +184,20 @@ def interval(cases, measure, draws=1000, level=0.95, seed=0):
     return at((1 - level) / 2), at((1 + level) / 2)
 
 
+def q(xs, p):
+    """The p-quantile of xs, the value at that rank (no interpolation), as the tests read a spread (2026-12-05: the
+       one copy, before rewritten in nine files)."""
+    xs = sorted(xs)
+    return xs[min(len(xs) - 1, int(p * len(xs)))]
+
+
+def median(v):
+    """The median of v, the two middle values averaged where even; None where empty (the one copy, before in nine
+       files)."""
+    v, n = sorted(v), len(v)
+    return None if not n else v[n // 2] if n % 2 else (v[n // 2 - 1] + v[n // 2]) / 2
+
+
 def sign_test(wins, losses):
     """Two-sided p of a split at least this uneven between wins and losses if each were a coin toss; the
        normal approximation past 1,000."""

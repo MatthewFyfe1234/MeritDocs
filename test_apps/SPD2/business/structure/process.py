@@ -9,39 +9,44 @@ OUTSIDE = None                                   # the star: source or target ou
 
 @dataclass
 class Step:
-    """A possible step of delivery: one step s of N_s."""
+    """The smallest unit of work the model forecasts: one step s of N_s, requiring a set of tool functions
+       F(s), the operations it needs performed."""
     id: str
     name: str
     job: str                                     # J(s), the id of its job
+    functions: frozenset = frozenset()           # F(s), the tool functions it requires (2026-12-07)
 
 
 @dataclass
 class Job:
-    """The steps one trade or role performs, its skillset: one job of N_j."""
+    """A group of steps that define one skillset, such as a trade's or a role's: one job j of N_j."""
     id: str
     name: str
 
 
 @dataclass
 class Metric:
-    """A measured quantity m shared across the master process, numerical or categorical. A step's values
-       y are recorded in the trace, against the step executed, and a product's are given by a function
-       of descriptors."""
+    """A recorded property m applicable across the master process's steps and products, and the materials
+       and tools they use, numerical or categorical. A step's values y are recorded in the trace, against
+       the step executed, and a product's are given by a function of descriptors, psi_m,e."""
     name: str
     kind: str                                    # "numerical" or "categorical"
     steps: set | None = None                     # the steps it is measured at, None for every step
     depends: str | None = None                   # the metric it depends on during execution, whose value
                                                  # at the step joins the descriptors in its fit, as a fall
                                                  # in blood pressure on the dose given
+    better: str = "less"                         # "less" (time, cost) or "more" (a yield): which way is
+                                                 # overrun, so read at Q_r or Q_1-r (2026-12-07)
 
 
 @dataclass
 class Arc:
-    """One arc e of A_sp: carries a product from src(e) to tgt(e), either possibly OUTSIDE."""
+    """One arc e of A_sp: carries a product from src(e) to tgt(e), either possibly the star, OUTSIDE."""
     product: str
-    src: str | None
-    tgt: str | None
-    formulas: dict                               # {metric name: the function of descriptors giving y_m(e)}
+    src: str | None                              # src(e)
+    tgt: str | None                              # tgt(e)
+    formulas: dict                               # psi_m,e, {metric name: the function of descriptors giving
+                                                 # y_m(e)}
 
 
 @dataclass
@@ -57,13 +62,16 @@ class MasterProcess:
 
 
 def read_master_process(data):
-    """Builds G from its JSON form, {jobs: [{id, name}], steps: [{id, name, job}], arcs: [{product, src,
-       tgt, formulas}], metrics: [{name, kind, steps, depends}]}, with src or tgt null for OUTSIDE, and
-       formulas, a metric's steps and what it depends on optional."""
+    """Builds G from its JSON form, {jobs: [{id, name}], steps: [{id, name, job, functions}], arcs: [{product,
+       src, tgt, formulas}], metrics: [{name, kind, steps, depends, better}]}, with src or tgt null for
+       OUTSIDE, and a step's functions, formulas, a metric's steps, what it depends on and which way is
+       better optional."""
     jobs = {item["id"]: Job(item["id"], item["name"]) for item in data["jobs"]}
-    steps = {item["id"]: Step(item["id"], item["name"], item["job"]) for item in data["steps"]}
+    steps = {item["id"]: Step(item["id"], item["name"], item["job"], frozenset(item.get("functions", [])))
+             for item in data["steps"]}
     metrics = {item["name"]: Metric(item["name"], item["kind"],
-                                    set(item["steps"]) if "steps" in item else None, item.get("depends"))
+                                    set(item["steps"]) if "steps" in item else None, item.get("depends"),
+                                    item.get("better", "less"))
                for item in data.get("metrics", [])}
     arcs = [Arc(a["product"], a["src"], a["tgt"], a.get("formulas", {})) for a in data["arcs"]]
     return MasterProcess(steps, arcs, metrics, jobs)

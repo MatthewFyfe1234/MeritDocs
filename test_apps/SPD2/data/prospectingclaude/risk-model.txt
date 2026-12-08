@@ -1,7 +1,7 @@
 == levy
 levy hours: 939 project steps with one agent, around the model's forecast; 11 agents at a step with 10+ in each half
   persistence: rank correlation between halves, spread against the step's typical +0.07, level -0.38
-  mixed, over r 0.8 (nominal 0.20): steadiest third: everyone's 0.11, own 0.15, mixed 0.12 | most erratic third: everyone's 0.11, own 0.11, mixed 0.11
+  mixed, over r 0.8 (nominal 0.20): steadiest third: everyone's 0.18, own 0.23, mixed 0.19 (n 57; own fell back to everyone's in 4%) | most erratic third: everyone's 0.17, own 0.17, mixed 0.18 (n 105; own fell back to everyone's in 1%)
   commitment: agents of a like level (2 comparisons): the most erratic's r 0.8 1.69 times the steadiest's in the first half, 0.91 times in the second; borne out in 50%
 
 == lade
@@ -14,10 +14,9 @@ hot work: 467 project steps with one agent, around the model's forecast; 2 agent
 
 == msha
 msha days: 2367 project steps with one agent, around the model's forecast; 43 agents at a step with 10+ in each half
-  persistence: rank correlation between halves, spread against the step's typical +0.14, level +0.58
-  mixed, over r 0.8 (nominal 0.20): steadiest third: everyone's 0.26, own 0.33, mixed 0.30 | most erratic third: everyone's 0.27, own 0.21, mixed 0.23
-  commitment: agents of a like level (11 comparisons): the most erratic's r 0.8 2.17 times the steadiest's in the first half, 1.14 times in the second; borne out in 64%
-  floor, the realised r 0.8 of the second half against the forecast (median over agents): on the r 0.8 forecast admitted 1.82, excluded 2.02; on the level alone admitted 1.72, excluded 2.11
+  persistence: rank correlation between halves, spread against the step's typical +0.16, level +0.69
+  mixed, over r 0.8 (nominal 0.20): steadiest third: everyone's 0.23, own 0.27, mixed 0.27 (n 1006; own fell back to everyone's in 1%) | most erratic third: everyone's 0.26, own 0.26, mixed 0.26 (n 956; own fell back to everyone's in 0%)
+  commitment: agents of a like level (11 comparisons): the most erratic's r 0.8 1.85 times the steadiest's in the first half, 1.47 times in the second; borne out in 82%
 
 == sf-buildings
 sf-buildings days: 2649 project steps with one agent, around the model's forecast; 0 agents at a step with 10+ in each half
@@ -26,35 +25,24 @@ sf-buildings days: 2649 project steps with one agent, around the model's forecas
 == bpic2012
 bpic2012 turnaround: 2507 project steps with one agent, around the model's forecast; 26 agents at a step with 10+ in each half
   persistence: rank correlation between halves, spread against the step's typical +0.28, level +0.53
-  mixed, over r 0.8 (nominal 0.20): steadiest third: everyone's 0.21, own 0.25, mixed 0.24 | most erratic third: everyone's 0.22, own 0.15, mixed 0.17
+  mixed, over r 0.8 (nominal 0.20): steadiest third: everyone's 0.21, own 0.25, mixed 0.24 (n 731; own fell back to everyone's in 0%) | most erratic third: everyone's 0.26, own 0.27, mixed 0.26 (n 615; own fell back to everyone's in 0%)
   commitment: agents of a like level (7 comparisons): the most erratic's r 0.8 5.61 times the steadiest's in the first half, 1.60 times in the second; borne out in 57%
-  floor, the realised r 0.8 of the second half against the forecast (median over agents): on the r 0.8 forecast admitted 7.66, excluded 12.97; on the level alone admitted 9.96, excluded 9.97
 
 == moodle
 moodle turnaround: 9500 project steps with one agent, around the model's forecast; 45 agents at a step with 10+ in each half
   persistence: rank correlation between halves, spread against the step's typical +0.36, level +0.43
-  mixed, over r 0.8 (nominal 0.20): steadiest third: everyone's 0.20, own 0.34, mixed 0.30 | most erratic third: everyone's 0.22, own 0.34, mixed 0.31
+  mixed, over r 0.8 (nominal 0.20): steadiest third: everyone's 0.19, own 0.33, mixed 0.21 (n 1000; own fell back to everyone's in 4%) | most erratic third: everyone's 0.22, own 0.28, mixed 0.28 (n 365; own fell back to everyone's in 0%)
   commitment: agents of a like level (18 comparisons): the most erratic's r 0.8 1.56 times the steadiest's in the first half, 1.05 times in the second; borne out in 56%
-  floor, the realised r 0.8 of the second half against the forecast (median over agents): on the r 0.8 forecast admitted 2.66, excluded 11.67; on the level alone admitted 2.66, excluded 10.13
 
 == scales
 scales duration: 2717 project steps with one agent, around the model's forecast; 25 agents at a step with 10+ in each half
   persistence: rank correlation between halves, spread against the step's typical -0.37, level +0.26
-  mixed, over r 0.8 (nominal 0.20): steadiest third: everyone's 0.33, own 0.39, mixed 0.37 | most erratic third: everyone's 0.25, own 0.19, mixed 0.24
+  mixed, over r 0.8 (nominal 0.20): steadiest third: everyone's 0.25, own 0.27, mixed 0.27 (n 706; own fell back to everyone's in 8%) | most erratic third: everyone's 0.22, own 0.25, mixed 0.25 (n 534; own fell back to everyone's in 7%)
   commitment: agents of a like level (11 comparisons): the most erratic's r 0.8 2.28 times the steadiest's in the first half, 0.83 times in the second; borne out in 45%
-  floor, the realised r 0.8 of the second half against the forecast (median over agents): on the r 0.8 forecast admitted 3.51, excluded 3.33; on the level alone admitted 3.24, excluded 3.88
 
 == wahis
 wahis days: 2226 project steps with one agent, around the model's forecast; 16 agents at a step with 10+ in each half
   persistence: rank correlation between halves, spread against the step's typical +0.13, level -0.17
-  mixed, over r 0.8 (nominal 0.20): steadiest third: everyone's 0.01, own 0.17, mixed 0.11 | most erratic third: everyone's 0.10, own 0.12, mixed 0.12
+  mixed, over r 0.8 (nominal 0.20): steadiest third: everyone's 0.16, own 0.16, mixed 0.16 (n 1510; own fell back to everyone's in 0%) | most erratic third: everyone's 0.36, own 0.36, mixed 0.36 (n 617; own fell back to everyone's in 0%)
   commitment: agents of a like level (8 comparisons): the most erratic's r 0.8 2.56 times the steadiest's in the first half, 0.78 times in the second; borne out in 50%
-  floor, the realised r 0.8 of the second half against the forecast (median over agents): on the r 0.8 forecast admitted 1.97, excluded 1.37; on the level alone admitted 2.14, excluded 1.11
-
-== mimic-iv
-mimic-iv duration: 5610 project steps with one agent, around the model's forecast; 15 agents at a step with 10+ in each half
-  persistence: rank correlation between halves, spread against the step's typical -0.58, level +0.27
-  mixed, over r 0.8 (nominal 0.20): steadiest third: everyone's 0.16, own 0.14, mixed 0.14 | most erratic third: everyone's 0.13, own 0.15, mixed 0.13
-  commitment: agents of a like level (6 comparisons): the most erratic's r 0.8 1.07 times the steadiest's in the first half, 0.95 times in the second; borne out in 33%
-  floor, the realised r 0.8 of the second half against the forecast (median over agents): on the r 0.8 forecast admitted 1.47, excluded 1.58; on the level alone admitted 1.49, excluded 1.40
 

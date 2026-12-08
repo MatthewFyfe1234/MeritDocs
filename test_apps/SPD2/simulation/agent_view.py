@@ -1,0 +1,250 @@
+"""Agents' work as the model forecasts it, for the tests of criteria, allocation and an agent's risk (2026-12-07).
+The dates are cut in half by the records' times (random halves of the projects where the dates are shifted by
+project); what is known at the cut is the first half's records whose steps had ended by then. Each second-half step,
+or job, done by one agent alone is forecast through the model from that past:
+
+   everyone    the step's forecast with every agent's records (business distribution, the empty context)
+   agent       the forecast in a named agent's context, its own records mixed with everyone's at its share
+               h / (h + k) (business.project.agent_samples), for the agent who did it or any other
+
+and an agent's exposure at the cut is the model's count of its executions of the step (business.analysis.experience
+.experience_table). The tests set their criteria and rankings on these, so the business rationale (the fit, the descriptors,
+the context and its weighting, exposure) is the model's, and only the criterion, an implementation's choice, is
+theirs.
+
+For the descriptive tests over the whole record (2026-12-07): units, every project step done by one agent, and the
+model's forecast of each, leave-one-out (readings, expected, expected_totals), the expected value they measure an
+agent, a week or a context against, so what they find is beyond what the model already forecasts."""
+
+import hashlib
+import json
+import os
+import time
+import zlib
+
+import business
+import preparation
+from business import DATA
+from business.analysis.accumulation import total
+from business.analysis.experience import experience_table
+from business.analysis.forecasting import distribution, percentile
+from business.project import CONTEXT_K, agent_samples
+from simulation.progress import Progress
+
+SHIFTED = {"mimic-iv-hospital"}                          # dates shifted by patient: random halves of the projects
+
+
+class View:
+    """A dataset cut in half: the model, the metric, the past at the cut and each second-half piece of work done by one
+       agent alone, (project, steps, agent, value)."""
+
+    def __init__(self, dataset, metric, job=False, cap=None):
+        self.M = M = business.load_model(dataset)
+        self.metric, self.memo = metric, {}
+        G, S = M["G"], M["selections"]
+        times = preparation.step_times(M)
+        start = {}
+        for (p, _), (a, _) in times.items():
+            start[p] = min(start.get(p, a), a)
+        if dataset in SHIFTED:
+            self.first = lambda p: zlib.crc32(p.encode()) % 2 == 0
+            ended = lambda r: self.first(r.project)
+        else:
+            cut = sorted(start.values())[len(start) // 2]
+            self.first = lambda p: p in start and start[p] < cut
+            ended = lambda r: (r.project, r.step) in times and times[(r.project, r.step)][1] < cut
+        self.past = [r for r in M["trace"] if self.first(r.project) and ended(r)]
+        units = {}                                       # (project, step or job): [records]
+        for r in M["trace"]:
+            if r.metric == metric and isinstance(r.value, (int, float)) and r.project in S:
+                units.setdefault((r.project, G.steps[r.step].job if job else r.step), []).append(r)
+        self.work = []                                   # second half: (project, steps, agent, value)
+        for (i, _), rs in sorted(units.items()):
+            agents = {a for r in rs for a in (r.agents or ())}
+            if self.first(i) or len(agents) != 1 or any(not r.agents for r in rs):
+                continue
+            value = sum(r.value for r in rs)
+            if value > 0:
+                self.work.append((i, tuple(sorted({r.step for r in rs})), next(iter(agents)), value))
+        if cap and len(self.work) > cap:
+            self.work = [self.work[k * len(self.work) // cap] for k in range(cap)]
+
+    def forecast(self, i, steps, agent=None, k=CONTEXT_K):
+        """The forecast of the steps' total in project i from the past at the cut, sample by sample: everyone's, or
+           in the named agent's context, weighted at h / (h + k) (k 0, the agent's records alone wherever it has
+           any); None where any step has none."""
+        M, m = self.M, self.metric
+        found = []
+        for s in steps:
+            every = distribution(s, m, i, self.past, M["selections"], M["mu"], M["T"], uses=M["uses"].get(m),
+                                 memo=self.memo)
+            if every is None:
+                return None
+            found.append(every if agent is None else
+                         agent_samples(s, m, agent, every, i, self.past, M["selections"], M["mu"], M["T"], None,
+                                       self.memo, k, uses=M["uses"].get(m)))
+        return total(dict(enumerate(found)), range(len(found)))
+
+    def exposure(self, agent, steps):
+        """The agent's executions of the steps at the cut, the model's count (business.analysis.experience, its
+           table of every agent's experience at the cut, read once), the least over the steps."""
+        if not hasattr(self, "table"):
+            M = self.M
+            self.table = experience_table(M["agents"], M["G"].steps, self.past, {}, {}, M["selections"], M["mu"])
+        return min(self.table.get(agent, {}).get(s, {}).get("executions", 0) for s in steps)
+
+    def agents(self, steps):
+        """The agents with any execution of every one of the steps at the cut."""
+        if not hasattr(self, "table"):
+            self.exposure(None, steps)
+        return {a for a, at in self.table.items() if all(at.get(s, {}).get("executions") for s in steps)}
+
+
+def units(M, metric, steps=None, field="agents"):
+    """Every project step done by one agent alone (or with one tool, field "tools"; every project step, its agent
+       None, with field None), over the whole record, [(project, step, agent, time, value)]: y_m(s, i), the step's
+       records combined, the unit the model forecasts; time its first record's (str, '' where none); value above
+       zero."""
+    found = {}
+    for r in M["trace"]:
+        if r.metric == metric and isinstance(r.value, (int, float)) and r.project in M["selections"] \
+                and (steps is None or r.step in steps):
+            found.setdefault((r.project, r.step), []).append(r)
+    out = []
+    for (i, s), rs in sorted(found.items()):
+        agents = {a for r in rs for a in (getattr(r, field) or ())} if field else {None}
+        if len(agents) != 1 or (field and any(not getattr(r, field) for r in rs)):
+            continue
+        value = sum(r.value for r in rs)
+        if value > 0:
+            out.append((i, s, next(iter(agents)), min((str(r.time) for r in rs if r.time), default=""), value))
+    return out
+
+
+KEPT = (0.2, 0.5, 0.8)                                   # the levels the cache keeps
+
+
+def _fingerprint(dataset):
+    """The dataset's build and the shared forecasting code (simulation.reproduce's), so a cache made before either
+       changed is not read."""
+    from simulation import reproduce
+    h = hashlib.sha256(reproduce.fingerprint(DATA / dataset).encode())
+    for f in reproduce.code_files():
+        h.update(f.read_bytes())
+    return h.hexdigest()
+
+
+class Cache:
+    """The model's forecasts already worked out for a dataset, in data/<dataset>/cache/<name>.json (2026-12-07): the
+       same forecast whichever test asks, so the next test reads it while the dataset's build and the forecasting
+       code stand. Off (nothing read or kept) for a model M copied with another trace. New values are merged in
+       under a lock every SAVE of them and at the end, so tests side by side keep each other's."""
+
+    SAVE = 2000
+
+    def __init__(self, M, name):
+        dataset = M.get("id")
+        self.on = dataset is not None and M is business.load_model(dataset)
+        self.known, self.new = {}, {}
+        if self.on:
+            self.fp, self.path = _fingerprint(dataset), DATA / dataset / "cache" / f"{name}.json"
+            self.known = self._read()
+
+    def _read(self):
+        if not self.path.is_file():
+            return {}
+        kept = json.loads(self.path.read_text(encoding="utf-8"))
+        return kept["values"] if kept.get("fingerprint") == self.fp else {}
+
+    def get(self, k):
+        return self.known.get(k, self.new.get(k, ...))
+
+    def put(self, k, v):
+        if self.on:
+            self.new[k] = v
+            if len(self.new) >= self.SAVE:
+                self.save()
+
+    def save(self):
+        if not (self.on and self.new):
+            return
+        self.path.parent.mkdir(exist_ok=True)
+        lock = self.path.with_name(self.path.name + ".lock")
+        for _ in range(6000):                            # up to ten minutes
+            try:
+                os.close(os.open(lock, os.O_CREAT | os.O_EXCL))
+                break
+            except FileExistsError:
+                time.sleep(0.1)
+        try:
+            values = self._read()
+            values.update(self.new)
+            self.path.write_text(json.dumps({"fingerprint": self.fp, "values": values}), encoding="utf-8")
+            self.known, self.new = values, {}
+        finally:
+            os.remove(lock)
+
+
+def readings(M, metric, keys, rs, label=None, samples=201):
+    """The model's forecast at each (project, step) of keys read at each r of rs, leave-one-out: every other
+       project's records, everyone's (the empty context), the descriptors the dataset says the metric uses (business
+       distribution), {key: (value at each r)}, a key without a forecast, or with a median of zero, left out. Each
+       kept read at KEPT (see Cache)."""
+    if not set(rs) <= set(KEPT):
+        raise ValueError(f"readings at {rs}: only {KEPT} are kept")
+    cache = Cache(M, f"expected-{metric}-{samples}")
+    memo, out = {}, {}
+    bar = Progress(label or f"expected {metric}", len(keys))
+    for i, s in keys:
+        bar.step()
+        k = f"{i}|{s}"
+        v = cache.get(k)
+        if v is ...:
+            f = distribution(s, metric, i, M["trace"], M["selections"], M["mu"], M["T"], uses=M["uses"].get(metric),
+                             samples=samples, memo=memo)
+            v = [percentile(f, r) for r in KEPT] if f else None
+            cache.put(k, v)
+        if v and v[KEPT.index(0.5)] > 0:
+            out[(i, s)] = tuple(v[KEPT.index(r)] for r in rs)
+    cache.save()
+    return out
+
+
+def expected_totals(M, metric, projects, steps, label=None, trace=None, samples=201):
+    """The model's forecast of the steps' total in each of projects, its median, {project: median}: each step's
+       samples leave-one-out (business distribution, as readings), summed sample by sample (business total); from
+       trace where given, such as the records of the first half of the dates, else every record. A project without a
+       forecast at every step left out. Kept (see Cache) where it is from every record."""
+    cache = Cache(M if trace is None else {}, f"totals-{metric}-{samples}")
+    trace, memo, out = trace if trace is not None else M["trace"], {}, {}
+    bar = Progress(label or f"expected {metric}", len(projects))
+    for i in projects:
+        bar.step()
+        k = f"{i}|{'+'.join(steps)}"
+        m = cache.get(k)
+        if m is ...:
+            found = [distribution(s, metric, i, trace, M["selections"], M["mu"], M["T"], uses=M["uses"].get(metric),
+                                  samples=samples, memo=memo) for s in steps]
+            m = percentile(total(dict(enumerate(found)), range(len(found))), 0.5) if all(found) else None
+            cache.put(k, m)
+        if m and m > 0:
+            out[i] = m
+    cache.save()
+    return out
+
+
+def expected(M, metric, keys, label=None, samples=201):
+    """The model's forecast at each (project, step) of keys, its median, leave-one-out (see readings), {key: median}.
+       The expected value the descriptive tests measure an agent, a week or a context against, so what they find is
+       beyond what the model already forecasts (2026-12-07; before, the step's median or the median of like
+       cases)."""
+    return {k: v[0] for k, v in readings(M, metric, keys, (0.5,), label, samples).items()}
+
+
+def read(f, r):
+    """A forecast read at r, None where there is none."""
+    return None if f is None else percentile(f, r)
+
+
+def progress(label, n):
+    return Progress(label, n)

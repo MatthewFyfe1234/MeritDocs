@@ -15,7 +15,7 @@ const short: Record<string, string> = {
   mycoplasma: 'Mycoplasma', chlamydia: 'C. pneumoniae', ureaplasma: 'Ureaplasma',
   herpesviruses: 'EBV / CMV / HHV-6', mcas: 'MCAS', histamine: 'Histamine int.',
   thyroid: 'Thyroid', neuroborreliosis: 'Neuroborreliosis', parkinsonism: 'Parkinsonism',
-  mycotoxins: 'Mycotoxins', pots: 'POTS', sfn: 'Small fibre neur.',
+  mycotoxins: 'Mycotoxins', pots: 'POTS', sfn: 'Small fibre neur.', sreat: 'Hashimoto enceph.', cervical: 'Neck nerves',
   deficiency: 'Iron deficiency',
 };
 

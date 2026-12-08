@@ -21,7 +21,7 @@ On every batch, no sample (evaluation-hours-every.json, the 794 both forecast): 
 at r 0.8 0.23 against 0.24.
 
 Baseline forecast, each step from its own past records alone (no descriptors or context), accumulated along the
-process (descriptors-off-hours.json, 500 forecast): 45%, over at r 0.5 / 0.8 / 0.9 0.65 / 0.20 / 0.11.
+process (descriptors-off-hours.json, 500 forecast): 44%, over at r 0.5 / 0.8 / 0.9 0.65 / 0.20 / 0.11.
 
 
 ## Steps, against the plain median of the step's past records
@@ -29,7 +29,7 @@ process (descriptors-off-hours.json, 500 forecast): 45%, over at r 0.5 / 0.8 / 0
 | Step | n | Model / plain | Over at r 0.5 / 0.8 |
 |---|---|---|---|
 | Start-up | 500 | 19% / 20% | 0.54 / 0.25 |
-| Production | 500 | 3% / 53% | 0.45 / 0.23 |
+| Production | 500 | 3% / 52% | 0.45 / 0.23 |
 
 With the lots' results: start-up 33%, production 33%.
 
@@ -111,9 +111,9 @@ as high), a random weekday leaving it. Start-up unimodal throughout.
 
 ### Forecasting during progress
 
-Forecasting during progress (unfolding-hours-paired.txt): after start-up, the production still to come, 751
-batches: model 18% (0.27 over at r 0.8) against the whole batch given the hours spent, 38% (0.13); the model's median
-closer in 544 against 207 (p < 0.001). The whole-batch view, mid-course, matches batches only by having run at least as
+Forecasting during progress (unfolding-hours-paired.txt, rerun 2026-12-07): after start-up, the production still to
+come, 794 batches: model 19% (0.27 over at r 0.8) against the whole batch given the hours spent, 41% (0.17); the
+model's median closer in 578 against 215 (p < 0.001). The whole-batch view, mid-course, matches batches only by having run at least as
 long, losing the product and size that fix production's time.
 
 ### Progress read from the press's own count
@@ -122,6 +122,28 @@ Progress read from the press's own count (telemetry.txt, rerun): the production 
 half and three quarters of the tablets made, from the press's rate so far against the model's step forecast given
 the hours spent: 3% against 5%, 4% against 7%, 5% against 14%, calibrated (0.16-0.19 over at r 0.8 against
 0.21-0.24), closer in 268, 284 and 327 of about 466 batches.
+
+### Material quantity against its minimum
+
+The tablets pressed (made and rejected) as the material a batch uses, forecast whole on the batch's descriptors,
+its tablets to make taken as the minimum derivable from them (material.txt, evaluation-pressed.json; 936 batches,
+468 forecast): typical error under 0.5% (the baseline likewise), over at r 0.8 0.09 (nominal 0.20; the baseline
+0.19), so too wide. The forecast at r 0.5 sits at or above the minimum for 3 of 468 batches, at r 0.8 for 332. 851 of
+936 batches press fewer tablets than the size, by up to about 4%: the size is not a minimum here but a nominal yield,
+which the press falls short of, so the records below it are the rule, not tells. The test needs a source whose
+minimum is a floor.
+
+### Deviations, the certain overruns set aside
+
+With half a batch's steps done (claims.txt, 2026-12-05; 468 batches, 22% overrunning): a flag followed by an overrun
+73% of the time; leaving out the 45 already past the whole batch's r 0.8 (423, 13% overrunning), 54%, catching 61% of
+overruns. The warning holds.
+
+### Deviations, clean (2026-12-05)
+
+With the outcome the production still to come over its own r 0.8, no flagged step inside it (claims.txt): a start-up
+over its r 0.8 followed 21% of the time against a 25% base. The warning's 54% counted the start-up in its own
+outcome: no warning ahead of time shown.
 
 ## Reading
 

@@ -20,7 +20,7 @@ from simulation.prospecting import common, evaluate, model
 RUNS = [("dslib-it", "duration", None), ("dslib-construction", "duration", None), ("levy", "hours", None),
         ("pharma", "hours", None), ("hot", "work", None), ("moodle", "turnaround", 200),
         ("bpic2012", "turnaround", 300), ("scales", "duration", 300), ("sf-buildings", "days", 300),
-        ("msha", "days", 300), ("wahis", "days", 300), ("lade", "minutes", 500), ("mimic-iv", "duration", None),
+        ("msha", "days", 300), ("wahis", "days", 300), ("lade", "minutes", 500),
         ("mimic-iv-hospital", "duration", None)]
 
 

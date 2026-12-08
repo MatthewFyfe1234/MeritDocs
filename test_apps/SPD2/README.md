@@ -28,11 +28,14 @@ simulation/             the world: runs projects through the model (outside it)
   evaluation.py, ...    the tests that run on any dataset, prospecting.py the exploratory ones and their helpers
   fit_trials.py         the trials of conventional techniques in the fit, swapped in for the model's forecast
                         only while a trial runs (IMPLEMENTATION.md)
-  <dataset>/            tests specific to one dataset (mimic_iv, hot, levy, pharma, lade, dslib_it)
+  <dataset>/            tests specific to one dataset, each a prospecting.py run by name (bpic2012,
+                        dslib_construction, dslib_it, etp, hot, lade, levy, moodle, msha, pharma, scales, sf_buildings,
+                        wahis); mimic_iv holds the readers mimic-iv-hospital's importer uses
 importers/              one per dataset: reads its raw source and writes its JSON files
 data/<dataset>/         one folder per dataset
   dataset.json            its name and importer
-  source/                 the raw data, as obtained
+  source/                 the raw data, as obtained (MIMIC-IV's full tables in data/mimic-source/, credentialed,
+                          never committed)
   *.json                  the files the model reads
   REPORT.md               what the dataset needs to run, and what it cannot support
   RESULTS.md              its test results
@@ -72,10 +75,11 @@ NOTES.md                open items only
   move the model 0 to 3 points and the baseline 0 to 10 (attribution-sample-swing.txt).
 - A comparison on common projects reads saved runs, so it goes stale when one of them is rerun: rerun
   `python -m simulation.recompare` after any main evaluation is rerun.
-- `simulation.reproduce` flags an output made before its dataset's last build. The rebuilds of 2026-11-29 (Moodle's
-  story points and MIMIC's weight moved onto the issue and the patient, arcs added for the outbreaks and DSLIB IT)
-  came after that day's reruns: the main evaluations of Moodle, the outbreaks and DSLIB IT reproduced exactly on
-  them, and MIMIC's moved under a point (its dose and heparin tests rerun), so the flagged outputs stand.
+- `simulation.reproduce` flags an output made before its dataset's last build, or before the last change to the
+  shared forecasting code (since 2026-12-05; `py -m simulation.reproduce accept "<reason>"` records a code change
+  that moves no figure). The rebuilds of 2026-11-29 (Moodle's story points moved onto the issue, arcs added for the
+  outbreaks and DSLIB IT) came after that day's reruns: the main evaluations of Moodle, the outbreaks and DSLIB IT
+  reproduced exactly on them, so the flagged outputs stand.
 
 ## Inside a model file
 
@@ -94,9 +98,10 @@ Each file in `business/` has two parts, divided by a full-width `# -----` line.
 
 ```
 python -m importers.import_dslib
-python -m importers.import_mimic
+python -m importers.import_mimic_hospital
 ```
 
 The first reads DSLIB's IT projects in `data/dslib-it/source/` (`python -m importers.import_dslib fetch`
 downloads the release, its IT projects there and its construction projects to `data/dslib-construction/source/`) and rewrites the JSON files in `data/dslib-it/`. The second reads MIMIC-IV's tables in
-`data/mimic-iv/source/` (credentialed, from PhysioNet, never committed) and rewrites `data/mimic-iv/`.
+`data/mimic-source/` (credentialed, from PhysioNet, never committed) and rewrites `data/mimic-iv-hospital/`. Each
+other dataset's importer is `importers/import_<dataset>.py`, named in its dataset.json.

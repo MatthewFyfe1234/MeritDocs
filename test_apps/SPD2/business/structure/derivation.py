@@ -7,8 +7,8 @@ from business.structure.process import OUTSIDE
 
 @dataclass
 class ProjectProcess:
-    """G_T-hat: a project's steps N_T-hat, ordered wherever a path of the master process joins two of
-       them with none of the project's steps between."""
+    """G_T-hat: a project's steps N_T-hat, ordered wherever u ~> v, a path of the master process leading
+       from u to v with any steps between outside the project and in v's job."""
     steps: set                                   # N_T-hat, the ids of the project's steps
     precedence: set                              # each as (u, v), u before v
 
@@ -23,8 +23,8 @@ def derive(S, mu, G):
        N_T-hat. u precedes v where u ~> v: a path of G joins u to v with any steps between outside N_T-hat
        and in v's job, that is, where some product e of u has e ~> v.
 
-       A selection may grow during execution and is derived again. Growth only adds, so steps already
-       executed stay valid."""
+       A selection may grow during execution, the extension T-hat' of T-hat, and is derived again.
+       Growth only adds, N_T-hat' containing N_T-hat, so steps already complete stay valid."""
     steps = set().union(*(mu.steps[i.node] for i in S.instances.values()))
     precedence = {(e.src, v) for e in G.arcs if e.src in steps
                   for v in steps if reaches(e, v, steps, G)}
@@ -94,7 +94,7 @@ def carried(project, G):
 
 
 def leaving(project, G):
-    """The products the project passes out of the process, e ~> OUTSIDE from one of its steps, each
+    """The products the project passes out of the process, e ~> star (OUTSIDE) from one of its steps, each
        directly, since a path out of the process passes through no step the project skips."""
     return [e for e in G.arcs if e.src in project.steps and reaches(e, OUTSIDE, project.steps, G)]
 

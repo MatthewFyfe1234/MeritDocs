@@ -1,12 +1,13 @@
 """Development in a user, from the trace alone, where the dates are real: does a user's performance at a step change
 as they do more of it, and do users keep their places?
 
-Performance is each record's value against what its task should take: the step's median among the records of
-projects with the same categorical descriptors, of those the metric uses, so a user moving to harder work does not hide a change. Only records
-one agent made alone count.
+Performance is each project step one agent did alone, against what it should take: the model's forecast of it,
+leave-one-out (simulation.agent_view expected; 2026-12-07, before, the median of like projects' records), so a user
+moving to harder work does not hide a change.
 
-   trend      within each user with at least MIN records at the step, in time order: log performance against
-              log2(1 + records before), each user's own level removed (fixed effects), the slopes pooled: the change
+   trend      within each user with at least MIN such steps, in time order: log performance against log2(1 + n), n
+              its executions of the step before, the model's count, with any credited by hand (n-tilde), each
+              user's own level removed (fixed effects), the slopes pooled: the change
               per doubling of their own experience; and the share of users whose own slope is down (quicker).
    ranks      the users with at least MIN records in both halves of the dates, ranked by median performance in each
               half: the rank correlation (Spearman) between halves, whether the quick stay quick.
@@ -24,7 +25,8 @@ import sys
 from collections import defaultdict
 
 import business
-from simulation import evaluation, results, section
+from simulation import results, section
+from simulation.agent_view import expected, units
 from simulation.scoring import spearman
 
 MIN = 10
@@ -34,22 +36,19 @@ def main(dataset_id, metric, steps, adjust=False):
     """adjust: take out each month's common shift."""
     ADJUST = adjust
     M = business.load_model(dataset_id)
-    kinds = {(x.id, d.name): d.kind for x in M["T"].nodes.values() for d in x.descriptors}
-    key = {i: evaluation.like(S, kinds, evaluation.case_mix(M, metric)) for i, S in M["selections"].items()}
-    rows = defaultdict(list)                             # step: [(time, agent, value, stratum)]
-    for r in M["trace"]:
-        if r.metric == metric and r.step in steps and r.agents and len(r.agents) == 1 and r.time and r.value > 0:
-            rows[r.step].append((r.time, next(iter(r.agents)), r.value, key[r.project]))
+    done = [u for u in units(M, metric, set(steps)) if u[3]]
+    exp = expected(M, metric, [(p, s) for p, s, *_ in done], f"{dataset_id} expected")
+    credited = M["credited"]
+    rows = defaultdict(list)                             # step: [(time, agent, log performance)]
+    for p, s, a, t, v in done:
+        if (p, s) in exp:
+            rows[s].append((t, a, math.log(v / exp[(p, s)])))
     lines = [f"{dataset_id} {metric}{', each month adjusted' if ADJUST else ''}"]
     for s in steps:
-        rs = sorted(rows[s])
+        perf = sorted(rows[s])
+        rs = perf
         if len(rs) < 100:
             continue
-        by_stratum = defaultdict(list)
-        for _, _, v, k in rs:
-            by_stratum[k].append(v)
-        expected = {k: st.median(v) for k, v in by_stratum.items()}
-        perf = [(t, a, math.log(v / expected[k])) for t, a, v, k in rs]
         if ADJUST:                                       # each month's shift, common to every user, taken out
             by_month = defaultdict(list)
             for t, _, y in perf:
@@ -63,7 +62,10 @@ def main(dataset_id, metric, steps, adjust=False):
         for a, y in users.items():
             if len(y) < MIN:
                 continue
-            x = [math.log2(1 + k) for k in range(len(y))]
+            # the agent's executions of the step before each, the model's count (projects in which it executed s,
+            # business.analysis.experience amount), with any credited by hand, n-tilde_a(s)
+            prior = credited.get(a, {}).get(s, 0)
+            x = [math.log2(1 + prior + k) for k in range(len(y))]
             mx, my = st.mean(x), st.mean(y)
             sxy = sum((p - mx) * (q - my) for p, q in zip(x, y))
             sxx = sum((v - mx) ** 2 for v in x)

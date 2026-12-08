@@ -26,7 +26,7 @@ from simulation import across
 from simulation.progress import Memo, Progress, plan, records_by_project
 from simulation.scoring import beyond, error
 
-DATASETS = {"dslib-construction": "duration", "dslib-it": "duration", "scales": "duration", "mimic-iv": "duration"}
+DATASETS = {"dslib-construction": "duration", "dslib-it": "duration", "scales": "duration"}
 
 
 def run(dataset, metric, say):

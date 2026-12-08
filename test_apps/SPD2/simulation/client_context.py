@@ -26,7 +26,7 @@ import preparation
 from business.analysis.forecasting import distribution, recorded_value
 from simulation import across
 from simulation.progress import Memo, Progress, plan, records_by_project
-from simulation.scoring import beyond, error
+from simulation.scoring import beyond, error, q
 
 K, SAMPLES, CAP = 20, 2000, 500
 BINS = [(1, 2), (2, 4), (4, 10 ** 9)]
@@ -35,17 +35,6 @@ BINS = [(1, 2), (2, 4), (4, 10 ** 9)]
 def msha_clients():
     from importers import import_msha
     return {e: v["mine"] for e, v in import_msha.extract()["inspections"].items()}
-
-
-def mimic_clients():
-    """Each admission's patient, from the admissions table (the cases keyed by case type and admission)."""
-    import csv
-    import gzip
-    from business import DATA
-    path = DATA / "mimic-iv" / "source" / "hosp" / "admissions.csv.gz"
-    patient = {r["hadm_id"]: r["subject_id"] for r in csv.DictReader(gzip.open(path, "rt"))}
-    M = business.load_model("mimic-iv")
-    return {i: patient[i.split("-", 1)[1]] for i in M["selections"] if i.split("-", 1)[1] in patient}
 
 
 def scales_clients():
@@ -67,13 +56,7 @@ def scales_clients():
 # dataset: (metric, the client of each project, what the client is). A client's past is its projects begun before
 # the one forecast, the dates within a client being comparable even where they are shifted per patient (MIMIC-IV).
 CLIENTS = {"msha": (("days", "hours"), msha_clients, "the mine"),
-           "mimic-iv": (("duration",), mimic_clients, "the patient"),
            "scales": (("duration",), scales_clients, "the first defendant")}
-
-
-def q(xs, p):
-    xs = sorted(xs)
-    return xs[min(len(xs) - 1, int(p * len(xs)))]
 
 
 def run(dataset, metric, client, what, say):

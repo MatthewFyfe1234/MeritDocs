@@ -24,7 +24,8 @@ import sys
 from collections import Counter, defaultdict
 
 import business
-from business.analysis.forecasting import descriptor_values, distribution, percentile
+from business.analysis.forecasting import descriptor_values, percentile
+from business.project import in_context_or_wider
 from simulation import results
 from simulation.contexting import labels
 from simulation.descriptors import Nothing
@@ -33,13 +34,6 @@ from simulation.progress import Progress
 from simulation.scoring import cramers_v
 
 TESTED, LEAST, STEP_LEAST, BOOT, GRID, ALPHA, MASS = 400, 20, 150, 200, 512, 0.05, 0.05
-
-def through_ed(M, metric):
-    """MIMIC: whether the stay came through the ED, known as pre-op begins (pre-op runs from leaving the ED, or from
-       admission, to leaving for theatre)."""
-    ed = {r.project for r in M["trace"] if r.step == "ed"}
-    return {(r.project, r.step): "ed" if r.project in ed else "direct" for r in M["trace"] if r.metric == metric}
-
 
 def contested(M, metric):
     """The mines: whether any of the inspection's violations was contested (ContestedViolations, by citation
@@ -72,10 +66,7 @@ RUNS = {"moodle": ("turnaround", {"weekday": generic("weekday")}),
         "pharma": ("hours", {"weekday": generic("weekday")}),
         "scales": ("duration", {"month": generic("month"), "agent": generic("agent")}),   # the step's, often a lawyer
         "sf-buildings": ("days", {"month": generic("month"), "contractor": generic("agent")}),
-        "wahis": ("days", {"month": generic("month"), "reporter": generic("agent")}),
-        "mimic-iv": ("duration", {**{n: (lambda n: lambda M, metric: getattr(
-            __import__("simulation.mimic_iv.wholestay", fromlist=["x"]), f"{n}_labels")(M))(n)
-            for n in ("service", "hour")}, "through the ED": through_ed})}
+        "wahis": ("days", {"month": generic("month"), "reporter": generic("agent")})}
 
 
 # ---- the modes ---------------------------------------------------------------------------------------------------
@@ -250,14 +241,18 @@ def main(dataset, only=None):
         shuffled = [first.get(k, "?") for k in keys]
         rng.shuffle(shuffled)
         placebo = dict(zip(keys, shuffled))
-        groups = {n: Counter(c.get(k) for k in keys) for n, c in {**ctx, "placebo": placebo}.items()}
+
+        made = {}
 
         def context_of(name, k):
+            """The case's value of the context, one function per value; None where the case has none."""
             c = ctx.get(name, placebo) if name != "placebo" else placebo
             g = c.get(k)
-            if g in (None, "?") or groups[name][g] - 1 < LEAST:
+            if g in (None, "?"):
                 return None
-            return lambda r, c=c, g=g: c.get((r.project, r.step)) == g
+            if (name, g) not in made:
+                made[(name, g)] = lambda r, c=c, g=g: c.get((r.project, r.step)) == g
+            return made[(name, g)]
 
         settings = {"nothing": (Nothing().get(metric), None), "descriptors": (uses, None),
                     **{f"descriptors and {n}": (uses, n) for n in [*ctx, "placebo"]}}
@@ -271,11 +266,8 @@ def main(dataset, only=None):
                 a = max(1e-3, a + rng.random() - 0.5)
             for n, (u, c) in settings.items():
                 cf = context_of(c, k) if c else None
-                f = distribution(s, metric, k[0], trace, S, mu, T, context=cf, uses=u, samples=1001,
-                                 memo=memo[n if cf else ("x" if u is uses else "n")])
-                if f is None and cf:
-                    f = distribution(s, metric, k[0], trace, S, mu, T, uses=u, samples=1001,
-                                     memo=memo["x" if u is uses else "n"])
+                f = in_context_or_wider(s, metric, k[0], trace, S, mu, T, cf, LEAST, memo["x" if u is uses else "n"],
+                                        uses=u, samples=1001)
                 m = percentile(f, 0.5) if f else None
                 if m and m > 0:
                     errors[n][k] = math.log(a / m)

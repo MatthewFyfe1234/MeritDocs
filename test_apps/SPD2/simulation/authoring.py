@@ -18,7 +18,7 @@ import preparation
 from business.analysis.forecasting import descriptor_values, distribution, numbers, recorded_value
 from simulation import across
 from simulation.progress import Memo, Progress, plan, records_by_project
-from simulation.scoring import error, shown
+from simulation.scoring import error, q, shown
 from simulation.trust import spearman
 
 # (dataset, metric, step, the descriptor: (node, name), or ("count", node) for the number of its instances)
@@ -35,11 +35,6 @@ def value(s, i, S, mu, key):
     if key[0] == "count":
         return numbers(s, i, S, mu).get(key[1], 0)
     return sum(descriptor_values(s, i, S, mu).get(key, [0]))
-
-
-def q(xs, p):
-    xs = sorted(xs)
-    return xs[min(len(xs) - 1, int(p * len(xs)))]
 
 
 def check(dataset, metric, step, key, say):

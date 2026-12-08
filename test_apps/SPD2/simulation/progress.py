@@ -17,19 +17,36 @@ CAP = 500
 
 def plan(folds, eligible, per_fold=None, cap=CAP, offset=0):
     """[(fold, [project])]: each fold's tested projects that are eligible, at most per_fold of them, and at
-       most cap over all, evenly spaced; offset (2026-12-01) shifts the cap's spacing by that many, so a run with
-       offset 1 tests the projects between those of offset 0, a replication on others."""
-    chosen = []
-    for fold in folds:
-        c = [i for i in fold.tested if eligible(i)]
-        if per_fold and len(c) > per_fold:
-            c = [c[k * len(c) // per_fold] for k in range(per_fold)]
-        chosen.append((fold, c))
-    pairs = [(k, i) for k, (_, c) in enumerate(chosen) for i in c]
-    if cap and len(pairs) > cap:                         # evenly spaced over all the folds' projects together
-        kept = {pairs[(k * len(pairs) // cap + offset) % len(pairs)] for k in range(cap)}
-        chosen = [(fold, [i for i in c if (k, i) in kept]) for k, (fold, c) in enumerate(chosen)]
-    return chosen
+       most cap over all, evenly spaced. With offset (2026-12-05; before, a shift of the cap's spacing, which below
+       twice the cap retested many of the same projects and below the cap all of them), a replication on others:
+       the projects the plan without offset tests are set aside, and as many tested from the eligible rest, evenly
+       spaced (shifted by the offset, so offsets 1 and 2 differ where the rest allows), fewer where fewer remain;
+       the counts printed, so a replication on few new projects is seen as such."""
+    def pick(fs, avoid=frozenset()):
+        out = []
+        for k, fold in enumerate(fs):
+            c = [i for i in fold.tested if eligible(i) and (k, i) not in avoid]
+            if per_fold and len(c) > per_fold:
+                c = [c[(j * len(c) // per_fold + (offset if avoid else 0)) % len(c)] for j in range(per_fold)]
+            out.append((fold, c))
+        pairs = [(k, i) for k, (_, c) in enumerate(out) for i in c]
+        if cap and len(pairs) > cap:                     # evenly spaced over all the folds' projects together
+            kept = {pairs[(j * len(pairs) // cap + (offset if avoid else 0)) % len(pairs)] for j in range(cap)}
+            out = [(fold, [i for i in c if (k, i) in kept]) for k, (fold, c) in enumerate(out)]
+        return out
+
+    folds = list(folds)
+    base = pick(folds)
+    if not offset:
+        return base
+    first = frozenset((k, i) for k, (_, c) in enumerate(base) for i in c)
+    every = sum(1 for fold in folds for i in fold.tested if eligible(i))
+    other = pick(folds, first)
+    n = sum(len(c) for _, c in other)
+    print(f"replication (offset {offset}): {every} projects eligible, {len(first)} in the main run, {n} others "
+          f"tested, none in both" + (" (fewer than the main run: the rest of the pool)" if n < len(first) else ""),
+          flush=True)
+    return other
 
 
 class Memo:

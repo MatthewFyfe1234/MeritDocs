@@ -5,14 +5,17 @@ step's date (random halves of the projects where the dates are shifted, MIMIC-IV
 
    persistence   agents with at least MIN such steps in each half: the rank correlation between halves of their
                  spread (interquartile range of their log ratios), against that of their level (their median)
-   mixed         the second half forecast at the agent's own level and spread, each mixed with everyone's in the
-                 proportion h / (h + K) for an agent with h first-half records, against everyone's alone and the
-                 agent's own alone: the share over r 0.8, for the steadiest and most erratic thirds
+   mixed         the second half forecast through the model in the agent's context (simulation.agent_view): its own
+                 records alone, and mixed with everyone's at the model's weighting h / (h + K), against everyone's
+                 alone: the share over r 0.8, for the steadiest and most erratic thirds (2026-12-07; before, the
+                 agent's level and spread mixed here by hand), and how often the agent's own records gave no
+                 forecast, so "own" was everyone's (no past project there, or none matching the project's
+                 descriptors)
    commitment    at each step, agents of a like level (within LIKE of each other's median): how far apart their r 0.8
                  values sit (the most erratic over the steadiest, first half), and whether the second half bears it out
-   floor         a floor on performance, the agent's r 0.8 forecast at the step (first half), admitting the half of
-                 agents below the step's median of it, against a floor on the level alone admitting as many: the
-                 realised r 0.8 of the admitted agents' second-half work, against the excluded
+
+   The floor on performance it read before 2026-12-07 is simulation.floors' level and r 0.8 criteria, through the
+   model.
 
    py -m simulation.risk_model <dataset>|all     writes the dataset's section of data/prospectingclaude/risk-model.txt"""
 
@@ -21,25 +24,33 @@ import statistics as st
 import sys
 import zlib
 
-from business.analysis.forecasting import percentile
+from business.analysis.forecasting import distribution, percentile
+from business.project import agents_at, context_of
 from simulation import across
+from simulation.agent_view import View, read
 from simulation.claims import collect
 from simulation.descriptors import RUNS
-from simulation.risk import relative
-from simulation.scoring import beyond, shown
+from simulation.risk import iqr, relative
+from simulation.scoring import beyond, q, shown
 from simulation.trust import spearman
 
 MIN, K, LIKE = 10, 20, 0.15
-AGENTS = ("levy", "lade", "hot", "msha", "sf-buildings", "bpic2012", "moodle", "scales", "wahis", "mimic-iv")
+AGENTS = ("levy", "lade", "hot", "msha", "sf-buildings", "bpic2012", "moodle", "scales", "wahis")
 
 
-def q(xs, p):
-    xs = sorted(xs)
-    return xs[min(len(xs) - 1, int(p * len(xs)))]
-
-
-def iqr(xs):
-    return q(xs, 0.75) - q(xs, 0.25)
+def own_found(view, i, steps, a):
+    """Whether the agent's own records gave a forecast at every one of the steps, as business.project.agent_samples
+       reads them: no past project of the agent at a step, or none matching project i's descriptors there, and the
+       model draws on everyone's alone (2026-12-07)."""
+    M, m = view.M, view.metric
+    for s in steps:
+        if not agents_at(s, view.past, view.memo).get(a, set()) - {i}:
+            return False
+        context = context_of(view.memo, ("agent", a), lambda rec, a=a: bool(rec.agents and a in rec.agents), None)
+        if distribution(s, m, i, view.past, M["selections"], M["mu"], M["T"], context, memo=view.memo,
+                        uses=M["uses"].get(m)) is None:
+            return False
+    return True
 
 
 def run(dataset, metric, per_fold, say):
@@ -65,9 +76,6 @@ def run(dataset, metric, per_fold, say):
     by = {}
     for p in points:
         by.setdefault((p[1], p[0]), ([], []))[0 if first(p) else 1].append(p[4])
-    pooled = {}
-    for (s, _), (a, _) in by.items():
-        pooled.setdefault(s, []).extend(a)
     both = {k: v for k, v in by.items() if len(v[0]) >= MIN and len(v[1]) >= MIN}
     say(f"{dataset} {metric}: {len(points)} project steps with one agent, around the model's forecast; {len(both)} "
         f"agents at a step with {MIN}+ in each half")
@@ -78,27 +86,32 @@ def run(dataset, metric, per_fold, say):
     say(f"  persistence: rank correlation between halves, spread against the step's typical "
         f"{shown(spearman([r0[k] for k in both], [r1[k] for k in both]))}, "
         f"level {shown(spearman([st.median(v[0]) for v in both.values()], [st.median(v[1]) for v in both.values()]))}")
-    # mixed
+    # mixed, through the model (2026-12-07; before, the agent's level and spread mixed by hand): each agent's
+    # second-half steps forecast from the past at the cut with everyone's records, in the agent's context alone (its
+    # records only, k 0), and in its context weighted at h / (h + K), the model's own mix (simulation.agent_view);
+    # the thirds by each agent's first-half spread around the model's forecast, as above
     fitted = {k: v for k, v in by.items() if len(v[0]) >= MIN and v[1]}
     rel = relative({k: (v[0], v[0]) for k, v in fitted.items()}, 0)
     ranked = sorted(fitted, key=lambda k: rel[k])
     third = max(1, len(ranked) // 3)
+    view = View(dataset, metric, cap=4000)
     cells = []
-    for name, keys in (("steadiest third", ranked[:third]), ("most erratic third", ranked[-third:])):
+    for name, keys in (("steadiest third", set(ranked[:third])), ("most erratic third", set(ranked[-third:]))):
         over = {"everyone's": [], "own": [], "mixed": []}
-        for k in keys:
-            a, b = fitted[k]
-            h = len(a)
-            w = h / (h + K)
-            c_own = st.median(a)
-            pq = q(pooled[k[0]], 0.8) - st.median(pooled[k[0]])
-            oq = q(a, 0.8) - c_own
-            limits = {"everyone's": st.median(pooled[k[0]]) + pq, "own": c_own + oq,
-                      "mixed": w * c_own + (1 - w) * st.median(pooled[k[0]]) + w * oq + (1 - w) * pq}
-            for kind, lim in limits.items():
-                over[kind] += [beyond(x, lim) for x in b]
-        cells.append(f"{name}: " + ", ".join(f"{k} {st.mean(v):.2f}" for k, v in over.items()))
-    say("  mixed, over r 0.8 (nominal 0.20): " + " | ".join(cells))
+        fell = []                                        # whether the agent's own records gave no forecast
+        for i, steps, a, y in view.work:
+            if (steps[0], a) not in keys:
+                continue
+            arms = {"everyone's": view.forecast(i, steps), "own": view.forecast(i, steps, a, 0),
+                    "mixed": view.forecast(i, steps, a, K)}
+            if all(f is not None for f in arms.values()):
+                for kind, f in arms.items():
+                    over[kind].append(beyond(y, read(f, 0.8)))
+                fell.append(not own_found(view, i, steps, a))
+        if all(over.values()):
+            cells.append(f"{name}: " + ", ".join(f"{k} {st.mean(v):.2f}" for k, v in over.items())
+                         + f" (n {len(fell)}; own fell back to everyone's in {st.mean(fell):.0%})")
+    say("  mixed, over r 0.8 (nominal 0.20): " + (" | ".join(cells) or "too few"))
     # commitment
     gaps, borne = [], []
     steps = {}
@@ -120,21 +133,8 @@ def run(dataset, metric, per_fold, say):
         say(f"  commitment: agents of a like level ({len(gaps)} comparisons): the most erratic's r 0.8 "
             f"{math.exp(st.median(gaps)):.2f} times the steadiest's in the first half, "
             f"{math.exp(st.median(borne)):.2f} times in the second; borne out in {st.mean(g > 0 for g in borne):.0%}")
-    # floor
-    real, level_real = {"admitted": [], "excluded": []}, {"admitted": [], "excluded": []}
-    for s, vs in steps.items():
-        if len(vs) < 4:
-            continue
-        p80 = [q(v[0], 0.8) for v in vs]
-        lev = [st.median(v[0]) for v in vs]
-        cut, lcut = st.median(p80), st.median(lev)
-        for v, p, l in zip(vs, p80, lev):
-            real["admitted" if p <= cut else "excluded"].append(q(v[1], 0.8))
-            level_real["admitted" if l <= lcut else "excluded"].append(q(v[1], 0.8))
-    if real["admitted"] and real["excluded"]:
-        f = lambda d: f"admitted {math.exp(st.median(d['admitted'])):.2f}, excluded {math.exp(st.median(d['excluded'])):.2f}"
-        say(f"  floor, the realised r 0.8 of the second half against the forecast (median over agents): on the r 0.8 "
-            f"forecast {f(real)}; on the level alone {f(level_real)}")
+    # the floor on performance, read here by hand before 2026-12-07, is simulation.floors' level and r 0.8
+    # criteria, through the model
 
 
 def main(which):

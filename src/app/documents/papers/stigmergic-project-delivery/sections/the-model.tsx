@@ -161,13 +161,14 @@ export function TheModel() {
         <Rev minor><strong>Extension <M>{"(\\hat{T}')"}</M></strong></Rev> <Kind k="recorded" /><strong>.</strong> <Rev>Selection and derivation can continue during
         execution. The selection grows to some <M>{"\\hat{T}' \\supseteq \\hat{T}"}</M>, still a selection, and the
         project&rsquo;s steps to <M>{"N_{\\hat{T}'} \\supseteq N_{\\hat{T}}"}</M>, derived from it as before, while a further instance of a node already selected
-        adds its descriptor values at that node&rsquo;s steps.</Rev>
+        adds its descriptor values at that node&rsquo;s steps. An extension reaching a step already complete is
+        discussed in Section 6.</Rev>
       </p>
 
       <p>
         <strong>Material <Rev minor><M>{"(w)"}</M></Rev></strong> <Kind k="given" /><strong>.</strong> <Rev>What a node may require, applied or embodied by its steps, such as timber, a fastener,
         paint or a dose of a drug</Rev>, written <M>{"w"}</M>. <Rev>Its quantity may have a minimum derivable from the
-        node&rsquo;s descriptors, the remainder forecast from the trace.</Rev>
+        node&rsquo;s descriptors, and is forecast from the trace conditioned on it.</Rev>
       </p>
 
       <p>
@@ -289,7 +290,7 @@ export function TheModel() {
         depends on the value of another, set during execution, that value enters the fit alongside the
         descriptors, and the forecast is read at the value proposed.</Rev> The forecast<Rev>, written{' '}
         <M>{"\\mathrm{forecast}(s, m, r, c)"}</M>, with <M>{"i"}</M> the project being forecast,</Rev> reads off the fit at <Rev>a quantile level</Rev> <M>{"r"}</M>, its <M>{"r"}</M>-percentile <M>{"Q_r"}</M><Rev>, so
-        that <M>{"1 - r"}</M> is the tolerated risk of overrun</Rev>. <Rev>Where the trace gives no fit, it takes a
+        that <M>{"1 - r"}</M> is the tolerated risk of overrun, with <M>{"Q_{1-r}"}</M> read instead for a metric where more is better</Rev>. <Rev>Where the trace gives no fit, it takes a
         given forecast, from a heuristic or an expert&rsquo;s judgement that
         may itself scale with the descriptors.</Rev> A lower tolerance for overrun takes
         a higher percentile, a more conservative value. <Rev>A categorical metric is forecast as its distribution
@@ -317,7 +318,7 @@ export function TheModel() {
           default), such as those between two points of the process, each the start or end of a step, to a step or
           product. From a step&rsquo;s end, its own value is left out, the products it passes on still counting.
           It uses a pair of operators chosen for the metric: <M>{"\\otimes_m"}</M> extends a value along a path, and <M>{"\\oplus_m"}</M> merges the values
-          that converge at the step. Each has an identity for where there is nothing to extend by or merge. The model takes a job&rsquo;s steps to be performed one at a time, so any two
+          that converge at the step. Each has an identity for where there is nothing to extend by or merge. Where an agent&rsquo;s turn bears on the metric, as for time, the model takes a job&rsquo;s steps to be performed one at a time, so any two
           of a job&rsquo;s steps the process leaves unordered are given an order, taken from one ordering of all the project&rsquo;s steps consistent
           with the process. Any such ordering may be chosen, and the values accumulated may differ with it. <M>{"G_{\\hat{T}}^{J}"}</M> is the project&rsquo;s process with these orders added, and
           the steps of <M>{"v"}</M>&rsquo;s job placed just before it are written <M>{"\\mathrm{ord}(v)"}</M>.
@@ -330,14 +331,15 @@ export function TheModel() {
         <Eq gloss="A product's accumulated value is its source step's, or the identity where its source lies outside the set, extended by the product's own.">{"X_m^S(e) = \\begin{cases} X_m^S(\\mathrm{src}(e)) \\otimes_m y_m(e) & \\mathrm{src}(e) \\in S \\\\ y_m(e) & \\text{otherwise} \\end{cases}"}</Eq>
         <p>
           The value accumulated through step <M>{"v"}</M>, written <M>{"X_m^S(v)"}</M>, or <M>{"X_m(v)"}</M> where <M>{"S"}</M> is
-          all the project&rsquo;s steps, merges the accumulated values of the products that reach it and of the steps
-          in <M>{"S"}</M> in <M>{"\\mathrm{ord}(v)"}</M>, and includes <M>{"v"}</M>&rsquo;s own.
+          all the project&rsquo;s steps, merges the accumulated values of the products that reach it, and
+          includes <M>{"v"}</M>&rsquo;s own.
         </p>
-        <Eq gloss="A metric's value accumulated through a step merges the values of the products reaching it and of the steps placed just before it in its job, and extends them by the step's own value.">{"X_m^S(v) = \\Bigl(\\, \\bigoplus\\nolimits_{m}\\ \\bigl(\\, \\bigl\\{\\, X_m^S(e) : e \\rightsquigarrow v \\,\\bigr\\} \\cup \\bigl\\{\\, X_m^S(u) : u \\in \\mathrm{ord}(v) \\cap S \\,\\bigr\\} \\bigr) \\Bigr) \\otimes_m y_m(v)"}</Eq>
+        <Eq gloss="A metric's value accumulated through a step merges the values of the products reaching it, and extends them by the step's own value.">{"X_m^S(v) = \\Bigl(\\, \\bigoplus\\nolimits_{m}\\ \\bigl\\{\\, X_m^S(e) : e \\rightsquigarrow v \\,\\bigr\\} \\Bigr) \\otimes_m y_m(v)"}</Eq>
         <p>
           For time, <M>{"\\otimes_m"}</M> is addition and <M>{"\\oplus_m"}</M> the maximum, with the
           project&rsquo;s start, 0, as its identity, since a step can start
-          only once its last input arrives, so <M>{"X_{\\mathrm{time}}(v)"}</M> is the earliest <M>{"v"}</M> can
+          only once its last input arrives, and the merge also takes in the steps in <M>{"\\mathrm{ord}(v) \\cap S"}</M>,
+          whose agent must finish them first, so <M>{"X_{\\mathrm{time}}(v)"}</M> is the earliest <M>{"v"}</M> can
           finish, and <M>{"X_{\\mathrm{time}}(\\star)"}</M> the length of the critical path. Where converging paths
           share an upstream step, their values are correlated even when the steps are independent, so the maximum
           approximates the merge rather than giving it exactly. Since it takes each job&rsquo;s agent to be free
@@ -363,7 +365,8 @@ export function TheModel() {
         <Rev minor>The contract, written <M>{"C(j)"}</M>, comprises</Rev> <M>{"\\mathrm{in}(j)"}</M>, <M>{"\\mathrm{out}(j)"}</M>, <Rev><M>{"F(j)"}</M></Rev> and
         the forecasts <M>{"\\varphi(j)"}</M>. <Rev minor>For each</Rev><Rev> numerical</Rev><Rev minor> metric, the baseline forecast is its total over the job&rsquo;s steps, read
         at <M>{"r"}</M></Rev><Rev>, a percentile of the sum rather than a sum of the steps&rsquo; percentiles</Rev><Rev>, with the agents in <M>{"\\mathrm{Elig}(j)"}</M> as context, since one of
-        them will do the work.</Rev>
+        them will do the work, drawing on wider context, or given, as for any forecast, where their records are too
+        few.</Rev>
       </p>
 
       <Rev block>
@@ -372,43 +375,57 @@ export function TheModel() {
 
       <p>
         A contract <M>{"C(j)"}</M> is offered to every agent in <M>{"\\mathrm{Elig}(j)"}</M> and becomes binding on
-        whichever self-selects it<Rev>, its forecasts standing as agreed. Where an extension adds steps to a job already taken, or an instance of a node that maps to them, the
+        whichever self-selects it<Rev>, its forecasts standing as agreed. Where an extension adds steps to a job already taken, or an instance of a node that maps to them, or
+        changes its inputs or outputs, the
         contract is re-issued, with <M>{"\\varphi(j)"}</M> recomputed, to the same agent if they are
-        in <M>{"\\mathrm{Elig}(j, \\hat{T}')"}</M>, and offered again to <M>{"\\mathrm{Elig}(j, \\hat{T}')"}</M> otherwise.</Rev>
+        in <M>{"\\mathrm{Elig}(j, \\hat{T}')"}</M>, and offered again to <M>{"\\mathrm{Elig}(j, \\hat{T}')"}</M> otherwise,
+        covering only the job&rsquo;s steps not yet complete, those complete staying with the agent that
+        executed them. Unless offered again, it stays binding on its
+        holder until every step of the job is complete, and until then the job&rsquo;s progress is read against its
+        forecasts.</Rev>
       </p>
 
       <Rev block>
         <p>
           <strong>Execution</strong> <Kind k="derived" inBlock /><strong>.</strong> The running of a project,
-          from initial selection to final delivery. Write <M>{"K_t \\subseteq N_{\\hat{T}}"}</M> for
-          the steps whose records have been committed by time <M>{"t"}</M>. Each step&rsquo;s value at <M>{"t"}</M> is
-          its recorded value if its records are committed, and its distributed value otherwise, conditioned on the
-          context then known:
+          from initial selection to final delivery. A step is complete once its records are committed, any metric
+          not recorded then left unrecorded. Write <M>{"\\hat{T}_t"}</M> for the selection at time <M>{"t"}</M>,
+          and <M>{"K_t \\subseteq N_{\\hat{T}_t}"}</M> for the steps complete by <M>{"t"}</M>. Each step&rsquo;s value at <M>{"t"}</M> is
+          its recorded value if the step is complete and the metric recorded there, and its distributed value
+          otherwise, conditioned on the context then known:
         </p>
-        <Eq gloss="At time t, a step with records committed contributes its recorded value and any other step its distributed value.">{"y_m^{t}(s) = \\begin{cases} y_m(s, i) & s \\in K_t \\\\ y_m(s) & \\text{otherwise} \\end{cases}"}</Eq>
+        <Eq gloss="At time t, a complete step contributes its recorded value for a metric recorded there, and otherwise its distributed value.">{"y_m^{t}(s) = \\begin{cases} y_m(s, i) & s \\in K_t \\wedge y_m(s, i) \\neq \\bot \\\\ y_m(s) & \\text{otherwise} \\end{cases}"}</Eq>
         <p>
           Accumulating these in place of <M>{"y_m(s)"}</M> gives <M>{"X_m^{t}(\\star)"}</M>
-          and <M>{"X_m^{t}(N_{\\hat{T}}, A_{\\hat{T}})"}</M>, the project&rsquo;s forecasts at <M>{"t"}</M>, so the mechanism that
+          and <M>{"X_m^{t}(N_{\\hat{T}_t}, A_{\\hat{T}_t})"}</M>, the project&rsquo;s forecasts at <M>{"t"}</M>, so the mechanism that
           forecasts the project also controls it. A completed step deviates on a numerical metric where its recorded value
-          exceeds its forecast at the tolerated risk,
+          falls beyond its forecast at the tolerated risk, in the context known when the step became ready, above
+          it, or below it for a metric where more is better,
         </p>
-        <Eq gloss="A completed step deviates on a metric where its recorded value exceeds its forecast at the contract's tolerated risk.">{"y_m(s, i) > \\mathrm{forecast}(s, m, r, c)"}</Eq>
+        <Eq gloss="A completed step deviates on a metric where its recorded value falls beyond its forecast at the tolerated risk: above it, or below it where more is better.">{"y_m(s, i) > \\mathrm{forecast}(s, m, r, c) \\quad \\text{or, where more is better,} \\quad y_m(s, i) < \\mathrm{forecast}(s, m, r, c)"}</Eq>
         <p>
           so about a share <M>{"1 - r"}</M> of well-forecast steps deviate by design, and deviation is
-          better read at the job or project level.
+          better read at the job or project level. A project is complete when every step of its selection is, with no
+          further extension expected, <M>{"K_t = N_{\\hat{T}_t}"}</M>.
         </p>
       </Rev>
 
       <p>
-        <Rev minor><strong>Project</strong> <Kind k="derived" inBlock /><strong>.</strong> Agents applying the process a given selection derives, using tools and materials, to bring a product from an initial state to a desired state.</Rev>{' '}
+        <Rev minor><strong>Project</strong> <Kind k="recorded" inBlock /><strong>.</strong> Agents applying the process a given selection derives, using tools and materials, to bring a product from an initial state to a desired state.</Rev>{' '}
         <Rev>That process and context, bundled into contracts, produce records in execution, which drive the
         forecasts of contracts on future projects. In the
-        model&rsquo;s terms, then, a project <M>{"i"}</M> is its selection <M>{"\\hat{T}"}</M>, the contracts of its jobs and
+        model&rsquo;s terms, then, a project <M>{"i"}</M> is its selection <M>{"\\hat{T}"}</M>, the contracts of its jobs, each
+        with the agent <M>{"a_j"}</M> it binds, <M>{"\\bot"}</M> until one takes it, and
         the records <M>{"\\tau_i"}</M> it accumulates in the trace as they are fulfilled:</Rev>
       </p>
 
       <Rev block>
-        <Eq gloss="A project is its selection, the contracts of its jobs, and its records in the trace.">{"\\mathrm{Project}_i = \\bigl(\\, \\hat{T},\\ \\{ C(j) \\},\\ \\tau_i \\,\\bigr)"}</Eq>
+        <Eq gloss="A project is its selection, the contracts of its jobs with the agents they bind, and its records in the trace.">{"\\mathrm{Project}_i = \\bigl(\\, \\hat{T}_t,\\ \\{ (C(j),\\ a_j) \\},\\ \\tau_i \\,\\bigr)"}</Eq>
+        <p>
+          Each part grows during execution: the selection extends, contracts are taken and re-issued, and records
+          accumulate. The holder is the agent bound by a contract, and the records name who did the work, which may
+          include others, such as a crew or the agent who executed steps before a handover.
+        </p>
       </Rev>
 
 
@@ -426,9 +443,10 @@ export function TheModel() {
           complexity descriptor, to which each detail adds a value or which the specifier sets.
         </p>
         <p>
-          <strong>Material quantities</strong> are derived descriptors, as a wall&rsquo;s dimensions give its timber,
-          and the waste above them, from offcuts, damage and rework, is forecast conditioned on them. Where none is
-          derivable, as for a drug titrated to response, the minimum is zero and the whole quantity is forecast.
+          <strong>Material quantities</strong> often have a minimum derivable from the descriptors, as a
+          wall&rsquo;s dimensions give its timber. The quantity used is recorded and forecast whole, conditioned on
+          that minimum, and is expected to exceed it with waste; a quantity below it is a tell. Where none is
+          derivable, as for a drug titrated to response, the minimum is zero.
         </p>
         <p>
           <strong>The master process.</strong> Every step receives its inputs from another step, in its own job or
@@ -552,7 +570,8 @@ export function TheModel() {
       </p>
       <p>
         The form of exposure, the descriptors&rsquo; effect <M>{"\\theta"}</M>, <Rev minor>the fit</Rev><Rev>, how the
-        descriptor values combine where several instances necessitate one step, the operators by which a metric accumulates along paths and the
+        descriptor values combine where several instances necessitate one step, how a step&rsquo;s records combine
+        into its value, how the parts of a context are weighted, the operators by which a metric accumulates along paths and the
         order assumed for a job&rsquo;s steps where the process leaves it open</Rev>{' '}
         are left open as modelling choices.{' '}
         <Rev>

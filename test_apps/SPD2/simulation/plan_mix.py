@@ -13,7 +13,7 @@ import sys
 
 from simulation import evaluation, hooks, results
 from simulation.plans import step_plans
-from simulation.scoring import error, ratio_error
+from simulation.scoring import error, median, ratio_error
 
 # dataset: (the metric forecast, the planned descriptor, the planner's estimate of it)
 RUNS = {"dslib-it": ("duration", "planned duration"), "dslib-construction": ("cost", "planned cost")}
@@ -43,11 +43,6 @@ def mix(metric, planned, m):
             return [y if rng.random() < w else plan for y in f]
         return mixing
     return wrap
-
-
-def median(v):
-    v, n = sorted(v), len(v)
-    return None if not n else v[n // 2] if n % 2 else (v[n // 2 - 1] + v[n // 2]) / 2
 
 
 def main(dataset):

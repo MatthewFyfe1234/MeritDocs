@@ -21,7 +21,7 @@ from datetime import date, datetime
 import business
 import preparation
 from simulation import evaluation, results
-from simulation.scoring import error, ratio_error
+from simulation.scoring import error, median, ratio_error
 
 RUNS = {"bpic2012": ("turnaround", 300), "wahis": ("days", 300), "msha": ("days", 300), "moodle": ("turnaround", 200),
         "scales": ("duration", 300), "sf-buildings": ("days", 300)}
@@ -79,11 +79,6 @@ def bounded(dataset):
         yield
     finally:
         preparation.folds = original
-
-
-def median(v):
-    v, n = sorted(v), len(v)
-    return None if not n else v[n // 2] if n % 2 else (v[n // 2 - 1] + v[n // 2]) / 2
 
 
 def main(dataset):

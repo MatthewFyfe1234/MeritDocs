@@ -5,6 +5,21 @@
   0.9
  ],
  "metric": "days",
+ "settings": {
+  "per_fold": null,
+  "cap": 500,
+  "contexts": false,
+  "preparation": {
+   "years": [
+    2017,
+    2018
+   ],
+   "folds": {
+    "kind": "time",
+    "months": 3
+   }
+  }
+ },
  "projects": [
   {
    "project": "201704032986",
@@ -7531,6 +7546,10 @@
   "model": 1.040169970699956,
   "baseline": 1.441414932392443
  },
+ "ratio": {
+  "model": 1.7138743156132894,
+  "baseline": 1.8825518563122703
+ },
  "forecast": {
   "model": 484,
   "baseline": 455,
@@ -7566,6 +7585,10 @@
     "model": 2.1519696997890456,
     "baseline": 2.5847548563545972
    },
+   "ratio": {
+    "model": 2.4445551608991165,
+    "baseline": 2.5847548563545977
+   },
    "forecast": {
     "model": 82,
     "baseline": 69,
@@ -7598,6 +7621,10 @@
       "model": 1.7121132939409183,
       "baseline": 2.230769230769231
      },
+     "ratio": {
+      "model": 2.0945207431026116,
+      "baseline": 2.6923076923076925
+     },
      "forecast": {
       "model": 19,
       "baseline": 22,
@@ -7627,8 +7654,12 @@
       }
      },
      "typical": {
-      "model": 2.7083705081085587,
-      "baseline": 4.315789473684211
+      "model": 2.6859307301900195,
+      "baseline": 4.131578947368421
+     },
+     "ratio": {
+      "model": 2.7189106465759743,
+      "baseline": 4.131578947368421
      },
      "forecast": {
       "model": 82,
@@ -7659,8 +7690,12 @@
       }
      },
      "typical": {
-      "model": 0.6809052205197702,
+      "model": 0.6573815928333009,
       "baseline": 0.8947368421052632
+     },
+     "ratio": {
+      "model": 0.7595515912336441,
+      "baseline": 1.1111111111111112
      },
      "forecast": {
       "model": 16,
@@ -7691,8 +7726,12 @@
       }
      },
      "typical": {
-      "model": 1.6536618230677596,
-      "baseline": 1.5294117647058822
+      "model": 1.6251650014093513,
+      "baseline": 1.5
+     },
+     "ratio": {
+      "model": 1.752522498676682,
+      "baseline": 1.7352941176470589
      },
      "forecast": {
       "model": 34,
@@ -7723,7 +7762,11 @@
       }
      },
      "typical": {
-      "model": 4.289298356703365,
+      "model": 3.4356742133559015,
+      "baseline": Infinity
+     },
+     "ratio": {
+      "model": 738.7749175925285,
       "baseline": Infinity
      },
      "forecast": {
@@ -7756,6 +7799,10 @@
      },
      "typical": {
       "model": 48.0,
+      "baseline": 9.214285714285714
+     },
+     "ratio": {
+      "model": 47.99999999999999,
       "baseline": 9.214285714285714
      },
      "forecast": {
@@ -7795,6 +7842,10 @@
     "model": 1.552628471137759,
     "baseline": 2.2090080807279455
    },
+   "ratio": {
+    "model": 2.280657607295004,
+    "baseline": 2.6433160659725585
+   },
    "forecast": {
     "model": 105,
     "baseline": 97,
@@ -7826,6 +7877,10 @@
      "typical": {
       "model": 0.6183887596250992,
       "baseline": 0.6
+     },
+     "ratio": {
+      "model": 0.8213172630460797,
+      "baseline": 0.8750000000000002
      },
      "forecast": {
       "model": 31,
@@ -7859,6 +7914,10 @@
       "model": 1.4198566581534697,
       "baseline": 1.6333333333333333
      },
+     "ratio": {
+      "model": 1.9240593446072856,
+      "baseline": 2.533333333333333
+     },
      "forecast": {
       "model": 105,
       "baseline": 107,
@@ -7891,6 +7950,10 @@
       "model": 2.0710331049631083,
       "baseline": 1.625
      },
+     "ratio": {
+      "model": 4.1387691600198835,
+      "baseline": 1.9166666666666665
+     },
      "forecast": {
       "model": 21,
       "baseline": 21,
@@ -7920,8 +7983,12 @@
       }
      },
      "typical": {
-      "model": 0.8733206149825349,
-      "baseline": 0.875
+      "model": 0.8414690658637625,
+      "baseline": 0.8125
+     },
+     "ratio": {
+      "model": 1.254042942790377,
+      "baseline": 1.4375
      },
      "forecast": {
       "model": 40,
@@ -7955,6 +8022,10 @@
       "model": 10.561438581683067,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": Infinity,
+      "baseline": Infinity
+     },
      "forecast": {
       "model": 105,
       "baseline": 107,
@@ -7984,8 +8055,12 @@
       }
      },
      "typical": {
-      "model": 26.545454545454547,
-      "baseline": 32.666666666666664
+      "model": 13.636363636363637,
+      "baseline": 16.666666666666664
+     },
+     "ratio": {
+      "model": 14.606060606060606,
+      "baseline": 17.333333333333332
      },
      "forecast": {
       "model": 4,
@@ -8024,6 +8099,10 @@
     "model": 1.4088311611472444,
     "baseline": 1.6309172488486867
    },
+   "ratio": {
+    "model": 2.290225679778958,
+    "baseline": 2.302585855547955
+   },
    "forecast": {
     "model": 81,
     "baseline": 77,
@@ -8053,8 +8132,12 @@
       }
      },
      "typical": {
-      "model": 0.8211104791672612,
-      "baseline": 0.8888888888888888
+      "model": 0.761338101517844,
+      "baseline": 0.8611111111111112
+     },
+     "ratio": {
+      "model": 1.1986875542179318,
+      "baseline": 1.7777777777777775
      },
      "forecast": {
       "model": 22,
@@ -8088,6 +8171,10 @@
       "model": 1.7421193851406656,
       "baseline": 1.7179487179487178
      },
+     "ratio": {
+      "model": 2.972794970637148,
+      "baseline": 2.7692307692307696
+     },
      "forecast": {
       "model": 81,
       "baseline": 83,
@@ -8117,8 +8204,12 @@
       }
      },
      "typical": {
-      "model": 1.1120054767752197,
-      "baseline": 1.09375
+      "model": 1.002726502572302,
+      "baseline": 0.9375
+     },
+     "ratio": {
+      "model": 2.0072809851143276,
+      "baseline": 1.8750000000000002
      },
      "forecast": {
       "model": 16,
@@ -8152,6 +8243,10 @@
       "model": 0.8174633127023021,
       "baseline": 0.7407407407407407
      },
+     "ratio": {
+      "model": 1.9825923603627,
+      "baseline": 1.4074074074074074
+     },
      "forecast": {
       "model": 25,
       "baseline": 27,
@@ -8184,6 +8279,10 @@
       "model": 16.086083581375455,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": Infinity,
+      "baseline": Infinity
+     },
      "forecast": {
       "model": 81,
       "baseline": 83,
@@ -8213,8 +8312,12 @@
       }
      },
      "typical": {
-      "model": 29.898902699656606,
-      "baseline": 5.666666666666667
+      "model": 15.382961801008149,
+      "baseline": 3.2777777777777777
+     },
+     "ratio": {
+      "model": 15.382961801008143,
+      "baseline": 3.2777777777777777
      },
      "forecast": {
       "model": 2,
@@ -8253,6 +8356,10 @@
     "model": 0.8807004988399811,
     "baseline": 0.9499930765837363
    },
+   "ratio": {
+    "model": 1.4860603648388326,
+    "baseline": 1.5767564887927006
+   },
    "forecast": {
     "model": 80,
     "baseline": 77,
@@ -8282,8 +8389,12 @@
       }
      },
      "typical": {
-      "model": 0.8432888446465459,
+      "model": 0.8158070042349554,
       "baseline": 0.85
+     },
+     "ratio": {
+      "model": 1.8023000981282116,
+      "baseline": 1.625
      },
      "forecast": {
       "model": 18,
@@ -8314,8 +8425,12 @@
       }
      },
      "typical": {
-      "model": 1.2977888528372845,
+      "model": 1.1732340999732398,
       "baseline": 1.288888888888889
+     },
+     "ratio": {
+      "model": 1.7563678946082937,
+      "baseline": 1.9555555555555557
      },
      "forecast": {
       "model": 80,
@@ -8349,6 +8464,10 @@
       "model": 0.5173661290154663,
       "baseline": 0.7058823529411765
      },
+     "ratio": {
+      "model": 0.5173661290154663,
+      "baseline": 0.7058823529411764
+     },
      "forecast": {
       "model": 9,
       "baseline": 9,
@@ -8381,6 +8500,10 @@
       "model": 0.5219733304332131,
       "baseline": 0.5172413793103449
      },
+     "ratio": {
+      "model": 1.0506570851655055,
+      "baseline": 0.9333333333333331
+     },
      "forecast": {
       "model": 35,
       "baseline": 35,
@@ -8410,7 +8533,11 @@
       }
      },
      "typical": {
-      "model": 1.5171584412884591,
+      "model": 1.47862341014737,
+      "baseline": Infinity
+     },
+     "ratio": {
+      "model": Infinity,
       "baseline": Infinity
      },
      "forecast": {
@@ -8444,6 +8571,10 @@
      "typical": {
       "model": 5.889104796777457,
       "baseline": 6.0
+     },
+     "ratio": {
+      "model": 15.157472879844644,
+      "baseline": 5.999999999999999
      },
      "forecast": {
       "model": 3,
@@ -8479,8 +8610,12 @@
     }
    },
    "typical": {
-    "model": 0.9014710789963948,
-    "baseline": 0.9989949729239891
+    "model": 0.889681397391787,
+    "baseline": 0.9552139079140032
+   },
+   "ratio": {
+    "model": 1.3772694750212755,
+    "baseline": 1.4112016329395576
    },
    "forecast": {
     "model": 86,
@@ -8514,6 +8649,10 @@
       "model": 0.8940515179253075,
       "baseline": 0.8571428571428571
      },
+     "ratio": {
+      "model": 2.923839411852893,
+      "baseline": 3.428571428571429
+     },
      "forecast": {
       "model": 17,
       "baseline": 17,
@@ -8543,8 +8682,12 @@
       }
      },
      "typical": {
-      "model": 0.9190237844119897,
-      "baseline": 0.9215686274509803
+      "model": 0.9115997509354994,
+      "baseline": 0.9117647058823529
+     },
+     "ratio": {
+      "model": 1.4976605208147464,
+      "baseline": 1.7244582043343653
      },
      "forecast": {
       "model": 86,
@@ -8575,8 +8718,12 @@
       }
      },
      "typical": {
-      "model": 6.9524150892576015,
-      "baseline": 8.555555555555555
+      "model": 5.841223580210061,
+      "baseline": 7.055555555555555
+     },
+     "ratio": {
+      "model": 5.841223580210061,
+      "baseline": 7.055555555555555
      },
      "forecast": {
       "model": 8,
@@ -8610,6 +8757,10 @@
       "model": 0.5904691486599776,
       "baseline": 0.5806451612903226
      },
+     "ratio": {
+      "model": 0.6843637346574154,
+      "baseline": 0.7096774193548387
+     },
      "forecast": {
       "model": 31,
       "baseline": 31,
@@ -8639,7 +8790,11 @@
       }
      },
      "typical": {
-      "model": 2.0025269974044866,
+      "model": 1.927839341073092,
+      "baseline": Infinity
+     },
+     "ratio": {
+      "model": Infinity,
       "baseline": Infinity
      },
      "forecast": {
@@ -8671,8 +8826,12 @@
       }
      },
      "typical": {
-      "model": 0.7903813357193792,
-      "baseline": 0.8333333333333334
+      "model": 0.7540098186603756,
+      "baseline": 0.4791666666666667
+     },
+     "ratio": {
+      "model": 3.1560621928608397,
+      "baseline": 2.571428571428571
      },
      "forecast": {
       "model": 2,
@@ -8711,6 +8870,10 @@
     "model": 0.6666493653773261,
     "baseline": 0.9293612582807113
    },
+   "ratio": {
+    "model": 1.004832119231292,
+    "baseline": 1.1019016118403862
+   },
    "forecast": {
     "model": 50,
     "baseline": 49,
@@ -8743,6 +8906,10 @@
       "model": 0.6491005256690361,
       "baseline": 0.8571428571428571
      },
+     "ratio": {
+      "model": 1.674131636895238,
+      "baseline": 1.5714285714285716
+     },
      "forecast": {
       "model": 13,
       "baseline": 14,
@@ -8772,8 +8939,12 @@
       }
      },
      "typical": {
-      "model": 0.812709749848216,
-      "baseline": 0.8545454545454545
+      "model": 0.8070081906303724,
+      "baseline": 0.8090909090909091
+     },
+     "ratio": {
+      "model": 1.0012576751811242,
+      "baseline": 0.9909090909090909
      },
      "forecast": {
       "model": 50,
@@ -8804,8 +8975,12 @@
       }
      },
      "typical": {
-      "model": 0.9054726174213021,
-      "baseline": 0.7027027027027027
+      "model": 0.6462457324430555,
+      "baseline": 0.5135135135135136
+     },
+     "ratio": {
+      "model": 0.7684220731621039,
+      "baseline": 0.5913513513513513
      },
      "forecast": {
       "model": 2,
@@ -8839,6 +9014,10 @@
       "model": 0.8457560666612454,
       "baseline": 0.6875
      },
+     "ratio": {
+      "model": 0.9394381677966845,
+      "baseline": 1.0
+     },
      "forecast": {
       "model": 19,
       "baseline": 20,
@@ -8871,6 +9050,10 @@
       "model": 1.0,
       "baseline": Infinity
      },
+     "ratio": {
+      "model": Infinity,
+      "baseline": 0.0
+     },
      "forecast": {
       "model": 50,
       "baseline": 51,
@@ -8902,6 +9085,10 @@
      "typical": {
       "model": 0.7207464137295043,
       "baseline": 1.2592592592592593
+     },
+     "ratio": {
+      "model": 2.580974602171669,
+      "baseline": 3.5
      },
      "forecast": {
       "model": 3,
@@ -8940,6 +9127,10 @@
     "model": null,
     "baseline": null
    },
+   "ratio": {
+    "model": null,
+    "baseline": null
+   },
    "forecast": {
     "model": 0,
     "baseline": 0,
@@ -8972,8 +9163,12 @@
     }
    },
    "typical": {
-    "model": 0.8270354989775057,
-    "baseline": 0.8571428571428571
+    "model": 0.8240729890723835,
+    "baseline": 0.8535714285714285
+   },
+   "ratio": {
+    "model": 1.7004582875466536,
+    "baseline": 1.7
    },
    "forecast": {
     "model": 120,
@@ -9004,8 +9199,12 @@
     }
    },
    "typical": {
-    "model": 1.3803707341287903,
-    "baseline": 1.6153846153846154
+    "model": 1.364284340656104,
+    "baseline": 1.6116138763197587
+   },
+   "ratio": {
+    "model": 1.9337123911264675,
+    "baseline": 2.2435897435897436
    },
    "forecast": {
     "model": 484,
@@ -9036,8 +9235,12 @@
     }
    },
    "typical": {
-    "model": 0.8996977034297298,
+    "model": 0.8965726158995572,
     "baseline": 0.8947368421052632
+   },
+   "ratio": {
+    "model": 1.7383243712580252,
+    "baseline": 1.640625
    },
    "forecast": {
     "model": 72,
@@ -9068,8 +9271,12 @@
     }
    },
    "typical": {
-    "model": 0.7517574306393036,
+    "model": 0.7492931345268621,
     "baseline": 0.75
+   },
+   "ratio": {
+    "model": 1.2150840891152765,
+    "baseline": 1.1657397107897662
    },
    "forecast": {
     "model": 184,
@@ -9100,7 +9307,11 @@
     }
    },
    "typical": {
-    "model": 4.311889413637591,
+    "model": 4.300593885170478,
+    "baseline": Infinity
+   },
+   "ratio": {
+    "model": Infinity,
     "baseline": Infinity
    },
    "forecast": {
@@ -9133,6 +9344,10 @@
    },
    "typical": {
     "model": 5.013831245420275,
+    "baseline": 5.666666666666667
+   },
+   "ratio": {
+    "model": 5.889104796777458,
     "baseline": 5.666666666666667
    },
    "forecast": {

@@ -75,7 +75,7 @@ export const infections: Infection[] = [
       o('Herbal: cryptolepis, Japanese knotweed, Chinese skullcap (weak evidence)', NON, 'contested'),
     ],
     burden: { from: 'moderate' },
-    risk: 'Confirmed Jul 2025 by a Borrelia centre in Romania (blood test, darkfield microscopy, immunoblot; immunoblot bands ?). Gut disruption and Herxheimer. Guidelines advise against extended antibiotics for lingering symptoms.',
+    risk: 'Screening tests (immunofluorescence IgG) positive Jul 2025 and Apr 2026, Romania. Every confirmatory test negative: EliSpot (Germany, Feb 2023); western blots, line blot, microblots and PCR (Romania, May 2026); immunoblot (Sofia, Apr 2026). Darkfield microscopy is not validated. Gut disruption and Herxheimer. Guidelines advise against extended antibiotics for lingering symptoms.',
   },
   {
     ...base, id: 'miyamotoi', name: 'B. miyamotoi', system: 'vector',
@@ -87,7 +87,7 @@ export const infections: Infection[] = [
     risk: 'Very high Herxheimer risk (high bacteremia). Stabilise mast cells before starting.',
   },
   {
-    ...base, id: 'babesia', name: 'Babesia', system: 'vector',
+    ...base, status: 'ruled out', id: 'babesia', name: 'Babesia', system: 'vector',
     options: [
       o('Atovaquone + azithromycin (preferred; azithromycin is an antibiotic)', ABX, 'guideline'),
       o('Clindamycin + quinine (alternative, poorly tolerated)', ABX, 'guideline'),
@@ -95,7 +95,7 @@ export const infections: Infection[] = [
       o('Cryptolepis (weak evidence)', NON, 'contested'),
     ],
     burden: { from: 'moderate' },
-    risk: 'Quinine toxicity. Azithromycin GI cramping.',
+    risk: 'PCR negative Jul 2025 and May 2026 (Romania); antibodies not detected Apr 2026 (Sofia). Quinine toxicity. Azithromycin GI cramping.',
   },
   {
     ...base, id: 'bartonella', name: 'Bartonella', system: 'vector', alsoIn: ['nervous'],
@@ -107,16 +107,17 @@ export const infections: Infection[] = [
       o('Botanicals', NON, 'contested'),
     ],
     burden: { from: 'moderate', to: 'high' },
-    risk: 'Avoid fluoroquinolones (direct mast-cell activation). Rifampin interacts with many drugs, incl. MCAS meds. Tick-borne transmission debated.',
+    risk: 'IgG borderline Jul 2025 and May 2026 (Romania), IgM negative; antibodies negative Apr 2026 (Sofia); PCR negative May 2026. Avoid fluoroquinolones (direct mast-cell activation). Rifampin interacts with many drugs, incl. MCAS meds. Tick-borne transmission debated.',
+    review: { kind: 'drop', note: 'Consider dropping: tests negative or borderline' },
   },
   {
-    ...base, id: 'anaplasma', name: 'Anaplasma', system: 'vector',
+    ...base, status: 'ruled out', id: 'anaplasma', name: 'Anaplasma', system: 'vector',
     options: [
       o('Doxycycline, short course (covers Lyme too)', ABX, 'guideline'),
       o('Rifampin if doxycycline-intolerant', ABX, 'guideline'),
     ],
     burden: { from: 'low', to: 'moderate' },
-    risk: 'Acute: treat promptly. Short course limits gut damage.',
+    risk: 'IgM negative Jul 2025; IgG and IgM microblots and PCR negative May 2026 (Romania). Acute: treat promptly. Short course limits gut damage.',
     review: { kind: 'drop', note: 'Consider dropping: short acute infection' },
   },
   {
@@ -152,7 +153,7 @@ export const infections: Infection[] = [
 
   // ---------------------------------------------------------------- Gut
   {
-    ...base, id: 'hpylori', name: 'H. pylori', system: 'gut',
+    ...base, status: 'confirmed', id: 'hpylori', name: 'H. pylori', system: 'gut',
     options: [
       o('Bismuth quadruple therapy', ABX, 'guideline'),
       o('Vonoprazan + amoxicillin dual therapy (one antibiotic, fewer side effects)', ABX, 'guideline'),
@@ -161,7 +162,7 @@ export const infections: Infection[] = [
       o('Mastic gum (~30% as monotherapy)', NON, 'guideline'),
     ],
     burden: { from: 'high', to: 'moderate', note: 'reducible via dual therapy + probiotic' },
-    risk: 'Classic triple/quad is the heaviest antibiotic exposure on the list. Confirm cure by testing.',
+    risk: 'Stool antigen positive Apr 2026 (Varna), at the end of the Lyme antibiotic courses; gastritis diagnosed. No earlier test found. Breath test ordered Jun 2026, result unknown. Classic triple/quad is the heaviest antibiotic exposure on the list. Confirm cure by testing.',
     flag: 'Biggest antibiotic-sparing lever',
   },
   {
@@ -174,7 +175,7 @@ export const infections: Infection[] = [
       o('Prokinetics for relapse', NON, 'guideline'),
     ],
     burden: { from: 'none', to: 'low', note: 'can be antibiotic-free' },
-    risk: 'High relapse: address motility.',
+    risk: 'Breath test ordered Jun 2026 (gastroenterologist, Varna), result unknown. High relapse: address motility.',
     flag: 'Best fit for Annie\'s constraint',
   },
   {
@@ -185,7 +186,7 @@ export const infections: Infection[] = [
       o('S. boulardii + caprylic acid, mycobiome diet', NON, 'contested'),
     ],
     burden: { from: 'none', note: 'antifungal' },
-    risk: '"Systemic candida" as a symptom driver is contested. Fluconazole: die-off and drug interactions.',
+    risk: 'No Candida in stool, Apr 2026 (Varna). "Systemic candida" as a symptom driver is contested. Fluconazole: die-off and drug interactions.',
   },
   {
     ...base, id: 'parasites', name: 'Parasites (Blastocystis / Giardia)', system: 'gut',
@@ -196,7 +197,8 @@ export const infections: Infection[] = [
       o('Berberine + S. boulardii', NON, 'contested'),
     ],
     burden: { from: 'low', to: 'moderate', note: 'none with nitazoxanide' },
-    risk: 'Treat Blastocystis only if symptomatic. Metronidazole poorly tolerated.',
+    risk: 'Stool tests and stool PCR panel negative, Apr 2026 (Varna). Treat Blastocystis only if symptomatic. Metronidazole poorly tolerated.',
+    review: { kind: 'drop', note: 'Consider dropping: stool tests negative' },
   },
 
   // ---------------------------------------------------------------- Intracellular / respiratory
@@ -210,7 +212,8 @@ export const infections: Infection[] = [
       o('Botanicals (weak evidence)', NON, 'contested'),
     ],
     burden: { from: 'moderate' },
-    risk: 'Avoid fluoroquinolones in MCAS. Beta-lactams useless (no cell wall).',
+    risk: 'IgG and IgM normal Apr 2026 (Sofia); IgG microblot borderline May 2026 (Romania). Avoid fluoroquinolones in MCAS. Beta-lactams useless (no cell wall).',
+    review: { kind: 'drop', note: 'Consider dropping: antibodies normal or borderline' },
   },
   {
     ...base, id: 'chlamydia', name: 'Chlamydia pneumoniae', system: 'intracellular',
@@ -220,18 +223,18 @@ export const infections: Infection[] = [
       o('NAC + sulforaphane + berberine adjuncts', NON, 'contested'),
     ],
     burden: { from: 'moderate', to: 'high', note: 'high only under contested CAP' },
-    risk: 'Avoid long CAP in MCAS: high adverse events, major die-off risk.',
+    risk: 'Antibodies only: IgG and IgA positive Jul 2025, IgA positive May 2026 (Romania), IgG mildly high Apr 2026 (Sofia); IgG microblot negative May 2026. Antibodies are common after past infection. Avoid long CAP in MCAS: high adverse events, major die-off risk.',
   },
   {
-    ...base, id: 'ureaplasma', name: 'Ureaplasma', system: 'intracellular',
+    ...base, status: 'confirmed', id: 'ureaplasma', name: 'Ureaplasma', system: 'intracellular',
     options: [
       o('Doxycycline / azithromycin', ABX, 'guideline'),
       o('Sequential course if refractory', ABX, 'guideline'),
       o('Uva ursi / D-mannose for bladder symptoms', NON, 'contested'),
     ],
     burden: { from: 'moderate' },
-    risk: 'Do not treat asymptomatic carriage (commensal in 40-80% of adults). Rule out interstitial cystitis first.',
-    review: { kind: 'drop', note: 'Consider dropping: commonly carried, no bladder symptoms' },
+    risk: 'PCR positive Feb 2025 (cervical swab) and Apr 2026 (urine); IgG positive 2025-26. Do not treat asymptomatic carriage (commensal in 40-80% of adults). Rule out interstitial cystitis first.',
+    review: { kind: 'drop', note: 'Present, but commonly carried; no bladder symptoms' },
   },
 
   // ---------------------------------------------------------------- Reactivated viruses
@@ -243,7 +246,7 @@ export const infections: Infection[] = [
       o('Monolaurin, L-lysine, quercetin adjuncts', NON, 'contested'),
     ],
     burden: { from: 'none', note: 'antiviral' },
-    risk: 'Antivirals are marrow and kidney toxic. Serology interpretation is debated.',
+    risk: 'EBV IgM negative Jul 2025 and May 2026 (Romania). Aciclovir and isoprinosine given Jul 2025 (Romania). Antivirals are marrow and kidney toxic. Serology interpretation is debated.',
   },
 
   // ---------------------------------------------------------------- Immune / mast cell (hub)
@@ -257,8 +260,8 @@ export const infections: Infection[] = [
       o('Trigger avoidance', NON, 'guideline'),
     ],
     burden: { from: 'none' },
-    risk: 'Stabilising here makes later antimicrobials tolerable. Thin evidence base (few RCTs). Medication fillers can trigger reactions (compounding helps).',
-    flag: 'Foundational: stabilise first',
+    risk: 'Tryptase normal Apr 2026 (10.3), and still normal when taken within an hour of a crash (10.1): no rise, which argues against MCAS. Thin evidence base (few RCTs). Medication fillers can trigger reactions (compounding helps).',
+    review: { kind: 'drop', note: 'Consider dropping: tryptase did not rise in a crash' },
   },
   {
     ...base, id: 'histamine', name: 'Histamine intolerance', system: 'immune',
@@ -268,7 +271,7 @@ export const infections: Infection[] = [
       o('Treat underlying gut', NON, 'contested'),
     ],
     burden: { from: 'none' },
-    risk: 'Overlaps MCAS: same cluster.',
+    risk: 'DAO level normal (14.47; lab: "unlikely") and blood histamine normal, Apr 2026 (Varna). Genetic test: two DAO variants, one copy each, "increased risk"; HNMT normal. Overlaps MCAS.',
     review: { kind: 'drop', note: 'Consider merging into MCAS' },
   },
 
@@ -282,7 +285,7 @@ export const infections: Infection[] = [
       o('Selenium (modest effect on antibodies)', NON, 'contested'),
     ],
     burden: { from: 'none' },
-    risk: 'Normal Nov 2025 and Mar 2026. Overactive Jul 2026 after thyroid medication taken by mistake. Briefly mildly underactive Sep to Nov, normal again 20 Nov 2026. TPO and thyroglobulin antibodies high and rising: suggests autoimmune thyroiditis (Hashimoto\'s).',
+    risk: 'Normal Nov 2025 and Mar 2026. Overactive Jul 2026 after thyroid medication taken by mistake. Briefly mildly underactive Sep to Nov, normal again 20 Nov 2026. TPO and thyroglobulin antibodies high since at least 2011, and rising: suggests autoimmune thyroiditis (Hashimoto\'s).',
     flag: 'Monitor: antibodies rising',
   },
 
@@ -299,14 +302,14 @@ export const infections: Infection[] = [
   {
     ...base, id: 'parkinsonism', name: 'Parkinsonism', system: 'nervous',
     options: [
-      o('Working diagnosis from the neurologist, given normal scans', NON, 'guideline'),
+      o('Working diagnosis from the neurologist, given borderline scans', NON, 'guideline'),
       { ...o('Carbidopa / levodopa (Sinemet), ~6 months: OK, pain stayed', NON, 'guideline'), attempted: true },
       { ...o('Pramipexole, ~1 year', NON, 'guideline'), attempted: true },
       { ...o('Mucuna pruriens (natural levodopa, unstandardised, no carbidopa)', NON, 'contested'), attempted: true },
       o('Treat underlying driver', NON, 'guideline'),
     ],
     burden: { from: 'none' },
-    risk: 'MRI, DaTscan and PET all normal (2014-15; MRIs repeated 2018 to 2026), so Parkinson\'s disease is unlikely. Reported: onset 2007-08 on the left side (weakness, shaking finger, later dragging foot), softer voice, less facial expression. Neurologist should know about the mucuna.',
+    risk: 'MRI normal (2011, Oct 2014; repeats 2018 to 2026 not yet seen). PET normal (Jun 2015, no sign of MSA). DaTscan Jun 2015: early reduction, more on the left, "unconvincing" for Parkinson\'s. Rush 2014: parkinsonism, left-sided. Varna 2015: "clinically probable MSA". Onset recorded as 2006 to 2009, left side. Neurologist, Varna, Aug 2026: "tremor, unspecified"; fine right-sided tremor, worse with emotional tension. Neurologist should know about the mucuna.',
   },
   {
     ...base, id: 'pots', name: 'POTS / dysautonomia', system: 'nervous',
@@ -329,6 +332,25 @@ export const infections: Infection[] = [
     risk: 'Confirmed by skin biopsy. Causes include B12 deficiency, diabetes, Lyme and autoimmunity.',
     review: { kind: 'test', note: 'Worth testing: skin biopsy' },
   },
+  {
+    ...base, id: 'sreat', name: 'Hashimoto\'s encephalopathy', system: 'nervous', alsoIn: ['endocrine'],
+    options: [
+      o('Neurologist review: thyroid antibodies, EEG, MRI', NON, 'guideline'),
+      o('Steroid trial, only once other causes are excluded', NON, 'guideline'),
+    ],
+    burden: { from: 'none', to: 'moderate', note: 'steroids' },
+    risk: 'Raised by a Rush endocrinologist in May 2014 ("steroid-responsive encephalopathy associated with autoimmune thyroiditis"); not followed up in the records seen. Thyroid antibodies high since 2011. EEG Oct 2015: diffuse slowing. Rare, and diagnosed only by excluding other causes.',
+    review: { kind: 'test', note: 'Worth asking the neurologist' },
+  },
+  {
+    ...base, status: 'confirmed', id: 'cervical', name: 'Neck nerve roots (C5-8)', system: 'nervous',
+    options: [
+      o('Physiotherapy', NON, 'guideline'),
+      o('Neuropathic pain medication', NON, 'guideline'),
+    ],
+    burden: { from: 'none' },
+    risk: 'Found Jun 2015 at St Marina, Varna: spondylosis on neck X-ray, C5-8 radiculopathy on EMG. Could explain left arm and shoulder pain; not re-checked since.',
+  },
 
   // ---------------------------------------------------------------- Environmental
   {
@@ -350,8 +372,7 @@ export const infections: Infection[] = [
       o('Iron replacement if low', NON, 'guideline'),
     ],
     burden: { from: 'none' },
-    risk: 'B12 very high (about Oct 2026), vitamin D normal, ferritin normal at the low end. Low iron also worsens POTS and restless legs.',
-    review: { kind: 'test', note: 'Worth testing: ferritin' },
+    risk: 'Iron-deficiency anaemia in May 2017 (Hb 98, low iron). Hb 127 in Apr 2026. Now: B12 very high (about Oct 2026), vitamin D normal, ferritin normal at the low end. Low iron also worsens POTS and restless legs.',
   },
 ];
 
@@ -379,18 +400,18 @@ const sx = (label: string, group: SymptomGroup, common: string[], possible: stri
 });
 
 export const symptoms: Symptom[] = [
-  sx('Motor problems',        'Nerves / movement', ['parkinsonism'], ['neuroborreliosis', 'thyroid']),
-  sx('Tremor at rest',        'Nerves / movement', ['parkinsonism'], []),
+  sx('Motor problems',        'Nerves / movement', ['parkinsonism'], ['neuroborreliosis', 'thyroid', 'sreat']),
+  sx('Tremor at rest',        'Nerves / movement', ['parkinsonism'], ['sreat']),
   sx('Shuffling steps',       'Nerves / movement', ['parkinsonism'], []),
   sx('Falls / near-falls',    'Nerves / movement', ['parkinsonism'], ['pots', 'neuroborreliosis']),
   sx('Stiffness',            'Nerves / movement', ['parkinsonism'], ['borrelia', 'neuroborreliosis', 'thyroid']),
-  sx('Left arm / shoulder pain', 'Nerves / movement', ['parkinsonism'], ['neuroborreliosis']),
+  sx('Left arm / shoulder pain', 'Nerves / movement', ['parkinsonism', 'cervical'], ['neuroborreliosis']),
   sx('Tension',             'Nerves / movement', [], ['parkinsonism', 'thyroid']),
   sx('Burning',               'Nerves / movement', ['neuroborreliosis', 'bartonella', 'sfn'], ['borrelia', 'mcas']),
-  sx('Pins and needles',      'Nerves / movement', ['neuroborreliosis', 'sfn'], ['bartonella', 'borrelia', 'thyroid']),
+  sx('Pins and needles',      'Nerves / movement', ['neuroborreliosis', 'sfn'], ['bartonella', 'borrelia', 'thyroid', 'cervical']),
   sx('Dizziness',             'Nerves / movement', ['mcas', 'pots'], ['babesia', 'thyroid', 'neuroborreliosis', 'histamine', 'sfn', 'deficiency']),
   sx('Light / sound sensitivity', 'Nerves / movement', ['neuroborreliosis'], ['borrelia', 'bartonella', 'babesia', 'mcas']),
-  sx('Headaches',             'Nerves / movement', ['neuroborreliosis'], ['babesia', 'bartonella', 'miyamotoi', 'mcas', 'histamine', 'pots']),
+  sx('Headaches',             'Nerves / movement', ['neuroborreliosis'], ['babesia', 'bartonella', 'miyamotoi', 'mcas', 'histamine', 'pots', 'sreat']),
 
   sx('Constipation',          'Gut', ['sibo', 'parkinsonism', 'thyroid'], ['mcas']),
   sx('Flare after meals',     'Gut', ['mcas', 'histamine', 'sibo'], ['hpylori', 'candida', 'parasites']),
@@ -406,8 +427,8 @@ export const symptoms: Symptom[] = [
   sx('Fatigue',               'General', ['borrelia', 'babesia', 'bartonella', 'neuroborreliosis', 'herpesviruses', 'mcas', 'thyroid', 'parkinsonism', 'pots', 'deficiency'],
                                          ['miyamotoi', 'sibo', 'candida', 'parasites', 'mycoplasma', 'chlamydia', 'mycotoxins']),
   sx('Brain fog',             'General', ['borrelia', 'bartonella', 'neuroborreliosis', 'mcas', 'thyroid', 'pots'],
-                                         ['babesia', 'sibo', 'herpesviruses', 'histamine', 'parkinsonism', 'mycotoxins', 'deficiency']),
-  sx('Depression',            'General', ['bartonella', 'thyroid', 'parkinsonism'], ['borrelia', 'neuroborreliosis', 'mcas', 'deficiency']),
+                                         ['babesia', 'sibo', 'herpesviruses', 'histamine', 'parkinsonism', 'mycotoxins', 'deficiency', 'sreat']),
+  sx('Depression',            'General', ['bartonella', 'thyroid', 'parkinsonism'], ['borrelia', 'neuroborreliosis', 'mcas', 'deficiency', 'sreat']),
   sx('Irritability',          'General', ['bartonella'], ['thyroid', 'mcas', 'neuroborreliosis', 'histamine', 'deficiency']),
   sx('Feeling cold / chills', 'General', ['thyroid'], ['babesia', 'deficiency', 'parkinsonism']),
   sx('Migrating joint pain',  'General', ['borrelia'], ['bartonella', 'babesia', 'mycoplasma']),

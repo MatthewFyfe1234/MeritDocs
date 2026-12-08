@@ -15,8 +15,9 @@
    experience, as the month for an agent active a year or two, is not read as the context's own. Below each step, each
    value's effect within agents, as times the agent's usual.
 
-   With described, each value is first taken against the mean of like cases at the step (the same categorical
-   descriptors), so a context tied to the kind of case (emergency surgery at night) is not read as its own.
+   With described, each value is first taken against the model's forecast of it, leave-one-out (simulation.agent_view
+   expected; 2026-12-07, before, the mean of like cases at the step), so a context tied to the kind of case
+   (emergency surgery at night) is not read as its own, as far as the model's descriptors tell the case.
 
    py -m simulation.within_agent <dataset>|all [context] [by-year] [described]     writes the dataset's section of
                                                              data/prospectingclaude/within-agent.txt (with another
@@ -30,12 +31,13 @@ from collections import defaultdict
 
 import business
 from simulation import across
+from simulation.agent_view import expected
 from simulation.coupled import generic
 
 # dataset: (metric, the context)
 RUNS = {"lade": ("minutes", "hour"), "moodle": ("turnaround", "weekday"), "bpic2012": ("turnaround", "hour"),
         "msha": ("days", "month"), "sf-buildings": ("days", "month"), "hot": ("work", "hour"),
-        "levy": ("hours", "hour"), "mimic-iv": ("duration", "hour")}
+        "levy": ("hours", "hour")}
 MIN = 10
 SHUFFLES = 100
 
@@ -51,24 +53,13 @@ def explained(ys, groups):
     return between / total if total else 0.0
 
 
-def like_cases(M, metric, s, rows):
-    """rows with each log value less the mean of like cases at the step: those with the same categorical
-       descriptors there, every one, whether or not the dataset's forecast reads it (the question is the case mix,
-       not the forecast); a group of fewer than MIN left out."""
-    from business.analysis.forecasting import descriptor_values
-    kinds = {(x.id, d.name): d.kind for x in M["T"].nodes.values() for d in x.descriptors}
-    kind = lambda p: tuple(sorted((k, tuple(sorted(map(str, v)))) for k, v in
-                                  descriptor_values(s, p, M["selections"], M["mu"]).items()
-                                  if kinds.get(k) == "categorical"))
-    groups = defaultdict(list)
-    for row in rows:
-        groups[kind(row[3])].append(row)
-    out = []
-    for g in groups.values():
-        if len(g) >= MIN:
-            m = sum(y for y, *_ in g) / len(g)
-            out += [(y - m, a, c, p) for y, a, c, p in g]
-    return out
+def described_by_model(M, metric, by_step, label):
+    """by_step with each log value less the log of the model's forecast of it, leave-one-out (simulation.agent_view
+       expected; 2026-12-07, before, the mean of like cases at the step, the test's own grouping); a step without a
+       forecast left out."""
+    exp = expected(M, metric, [(p, s) for s, rows in by_step.items() for *_, p in rows], label)
+    return {s: [(y - math.log(exp[(p, s)]), a, c, p) for y, a, c, p in rows if (p, s) in exp]
+            for s, rows in by_step.items()}
 
 
 def run(dataset, other=None, by_year=False, described=False):
@@ -89,11 +80,11 @@ def run(dataset, other=None, by_year=False, described=False):
     for k, v in value.items():
         if k not in several and v > 0 and agents.get(k) is not None and contexts.get(k) is not None:
             by_step[k[1]].append((math.log(v), agents[k], contexts[k], k[0]))
-    if described:                                        # each value against like cases': the case cannot stand in
-        by_step = {s: like_cases(M, metric, s, rows) for s, rows in by_step.items()}
+    if described:                                        # each value against the model's forecast: the case cannot
+        by_step = described_by_model(M, metric, by_step, f"{dataset} expected")   # stand in
     by_step = {s: [(y, a, c) for y, a, c, _ in rows] for s, rows in by_step.items()}
     rng = random.Random(0)
-    what = "the log value, less like cases' mean," if described else "the log value's"
+    what = "the log ratio to the model's forecast's" if described else "the log value's"
     print(f"{dataset} {metric}, the {context} within each agent; at each step: share of {what} variance the "
           f"{context} explains, across everyone | within agents (the placebos' mean, p) | the agent's own share")
     start = time.time()

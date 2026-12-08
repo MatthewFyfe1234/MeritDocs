@@ -17,7 +17,7 @@ import business
 import preparation
 from simulation import results
 from simulation.progress import Progress
-from simulation.scoring import error, ratio_error
+from simulation.scoring import error, median, ratio_error
 
 RUNS = [("bpic2012", "evaluation-turnaround.json"), ("wahis", "evaluation-days-nocontext.json"),
         ("msha", "evaluation-days.json"), ("msha", "evaluation-hours.json"),
@@ -31,11 +31,6 @@ LEAST = 30
 
 def quantile(v, r):
     return v[min(len(v) - 1, int(r * len(v)))]
-
-
-def median(v):
-    v, n = sorted(v), len(v)
-    return None if not n else v[n // 2] if n % 2 else (v[n // 2 - 1] + v[n // 2]) / 2
 
 
 def calibrated(dataset, saved):

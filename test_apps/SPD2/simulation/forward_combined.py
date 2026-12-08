@@ -21,15 +21,10 @@ import business
 import preparation
 from simulation import evaluation, fit_trials, results
 from simulation.running_bound import RUNS, bounded
-from simulation.scoring import error, ratio_error, sign_test
+from simulation.scoring import error, median, ratio_error, sign_test
 
 LEAST, RS = 30, (0.5, 0.8)
 fallback = lambda: fit_trials.trial(STEP_FALLBACK=True)
-
-
-def median(v):
-    v, n = sorted(v), len(v)
-    return None if not n else v[n // 2] if n % 2 else (v[n // 2 - 1] + v[n // 2]) / 2
 
 
 def calibrate(ps, kind, order, closed):

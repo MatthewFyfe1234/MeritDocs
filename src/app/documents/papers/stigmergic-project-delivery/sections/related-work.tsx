@@ -86,7 +86,10 @@ export function RelatedWork() {
           in the resource-constrained project scheduling problem and its variants <Cite id={['hartmann2022', 'artigues2026']} />,
           though multi-skilled variants give workers several skills <Cite id="snauwaert2023" />. ISA-95 <Cite id="iec62264" /> already separates
           personnel, equipment and material. SPD instead separates self-directing agents from tools granted for use and materials embodied
-          in the product.
+          in the product. Where decision makers coordinate shared resources across projects, by
+          negotiation <Cite id={['homberger2007', 'homberger2012']} /> or combinatorial
+          auction <Cite id="confessore2007" />, they are agents in the multi-agent-systems sense, planning projects,
+          rather than the workers.
         </p>
       </Rev>
 
@@ -124,8 +127,10 @@ export function RelatedWork() {
         historical event logs, and has been shown to benefit from resource- and workload-specific
         features<Rev minor> <Cite id="senderovich2017" /></Rev>. <Rev>Digital twins couple a product or building model
         with telemetry to monitor and forecast an asset&rsquo;s state <Cite id={['tao2019', 'boje2020']} />, but model
-        one asset in operation rather than the recurring operations that deliver many.</Rev> <Rev>Similar to reference class forecasting, SPD relates each step&rsquo;s past executions to more granular descriptors of what was delivered, with each record attributed to the
-        resources involved.</Rev>
+        one asset in operation rather than the recurring operations that deliver many.</Rev> <Rev>Like reference class forecasting, SPD forecasts from past cases, but rather than correcting an
+        estimate by the overruns of a class of past projects, it forecasts each step&rsquo;s metrics from its past
+        executions, related to granular descriptors of what was delivered, within a process fixed by its
+        specification, with each record attributed to the resources involved.</Rev>
       </p>
       <Rev block>
         <p>

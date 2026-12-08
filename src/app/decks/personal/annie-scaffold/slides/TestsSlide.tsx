@@ -1,31 +1,45 @@
 import { SlideLayout } from '@/components/slides/SlideLayout';
 import { useT } from '../i18n';
 
-// Every test Annie has had, from her answers and blood test records (Dec 2026).
+// Every test Annie has had, from her answers and records (Dec 2026). Sources: Anita/Records index.txt.
 // Open and part-done tests are on the Further Investigations slide. '?' marks what we still need to ask.
 
 interface Test { test: string; when?: string; where?: string; result?: string; note?: string }
 
 const tests: Test[] = [
-  { test: 'MRI, DaTscan, PET', when: '2014-15', where: 'MRI: Chicago, USA (Oct 2014). DaTscan, PET: Bulgaria', result: 'All normal' },
-  { test: 'Repeat MRIs', when: '2018, 2022, 2025, 2026', where: 'Bulgaria, Italy' },
-  { test: 'Lyme: blood test, darkfield microscopy, immunoblot', when: 'Jul 2025', where: 'Borrelia centre, Romania',
-    result: 'Immunoblot IgG positive, IgM negative', note: 'Darkfield microscopy is not a validated test' },
+  { test: 'Brain MRI', when: '2011, Oct 2014, Jun 2022, Jun 2025', where: 'Bulgaria; Chicago, USA; Varna; Italy',
+    result: 'Normal', note: '2014 and 2025: one tiny nonspecific white-matter spot' },
+  { test: 'Brain MRI, report not found', when: '2018', where: 'Bulgaria' },
+  { test: 'Head CT', when: 'Sep 2026', where: 'Varna', result: 'Normal' },
+  { test: 'PET (FDG)', when: 'Jun 2015', where: 'Varna', result: 'Normal; no sign of MSA' },
+  { test: 'DaTscan', when: 'Jun 2015', where: 'Varna',
+    result: 'Early reduction, more on the left. "Unconvincing" for Parkinson\'s', note: 'Her symptoms are worse on the left of the body, which the right side of the brain controls' },
+  { test: 'EEG', when: 'Oct 2015', where: 'Bulgaria', result: 'Diffuse slowing, both sides' },
+  { test: 'Neck X-ray, EMG', when: 'Jun 2015', where: 'Varna', result: 'Spondylosis; nerve roots C5-8 affected' },
+  { test: 'Wilson\'s screen: copper, ceruloplasmin, urine copper', when: 'Apr 2014', where: 'Chicago, USA',
+    result: 'Not suggestive of Wilson\'s. No copper rings in the eyes (2015)', note: 'Ceruloplasmin at the low end of normal; urine copper low' },
+  { test: 'Lyme: screening and confirmatory tests', when: 'Feb 2023 to May 2026', where: 'Germany; Romania; Sofia',
+    result: 'Positive screening tests (2025-26); every confirmatory test negative (2023, 2026)', note: 'Darkfield microscopy is not a validated test. The Jul 2025 blot pages are missing' },
   { test: 'Thyroid: TSH, FT4, FT3', when: 'Nov 2025 to Nov 2026, 17 tests',
     result: 'Overactive Jul 2026, after medication taken by mistake. Normal on 20 Nov 2026' },
-  { test: 'Thyroid antibodies: TPO, thyroglobulin, TRAb', when: 'Nov 2025 to Aug 2026',
-    result: 'TPO and thyroglobulin high and rising. TRAb negative' },
+  { test: 'Thyroid antibodies: TPO, thyroglobulin, TRAb', when: '2011 to Aug 2026',
+    result: 'TPO and thyroglobulin high since 2011, and rising. TRAb negative' },
+  { test: 'Blood count', when: 'May 2017', where: 'Varna', result: 'Iron-deficiency anaemia (Hb 98). Normal in 2022' },
   { test: 'B12, vitamin D, ferritin', when: 'B12: about Oct 2026', result: 'B12 very high. Vitamin D normal. Ferritin normal, at the low end' },
-  { test: 'Coeliac', result: 'Negative' },
+  { test: 'Bone density (DEXA)', when: 'Mar 2025, Jul 2026', where: 'Varna',
+    result: 'Forearm in the osteoporosis range; spine and hip low. Hip lower in 2026', note: 'Weight 60 kg (Mar 2025), 50 kg (Jul 2026), BMI 17.3' },
+  { test: 'H. pylori (stool)', when: 'Apr 2026', where: 'Varna', result: 'Positive' },
+  { test: 'Coeliac', when: 'Apr 2026', where: 'Varna', result: 'Negative (full panel)' },
   { test: 'FSH (menopause)', result: 'Confirms menopause. Last period about Apr 2026' },
-  { test: 'Genetic tests: histamine, MTHFR', note: 'Not for parkinsonism. Report to send' },
+  { test: 'Genetic tests: histamine, G6PD, folate, clotting', when: '2026', where: 'Sofia',
+    result: 'DAO: two variants, one copy each. HNMT and G6PD normal. MTHFR: one mild variant', note: 'Not for parkinsonism' },
 ];
 
 const Q = () => <span style={{ color: 'var(--slide-accent)' }}>?</span>;
 
 export function TestsSlide() {
   const t = useT();
-  const cell = 'py-1.5 pr-4 align-top text-[11.5px] leading-snug';
+  const cell = 'py-[3px] pr-4 align-top text-[10.5px] leading-tight';
   return (
     <SlideLayout
       title={t('Tests to Date')}
@@ -49,7 +63,7 @@ export function TestsSlide() {
                 <td className={cell}>{r.where ? t(r.where) : <Q />}</td>
                 <td className={cell}>
                   {r.result ? t(r.result) : <Q />}
-                  {r.note && <span className="block text-[10px]" style={{ color: 'var(--slide-text-muted)' }}>{t(r.note)}</span>}
+                  {r.note && <span className="block text-[9.5px]" style={{ color: 'var(--slide-text-muted)' }}>{t(r.note)}</span>}
                 </td>
               </tr>
             ))}

@@ -45,7 +45,7 @@ pickup with the descriptors 31%.
 Cut coarser, or with the fallback to no context where fewer than 20 past pickups share the value (lade-coarse.txt,
 rerun), on the 416 pickups every run forecast: hour bands 30%, the hour with the fallback 29%, against 31% without.
 Further contexts with the fallback (lade-contexts.txt, rerun), on the 415 pickups every run forecast: the courier's
-day, how many pickups they had begun earlier that day, 27% against 30%, calibration held (0.19); load 32%, the last
+day, how many pickups they had begun earlier that day, 27% against 31%, calibration held (0.19); load 32%, the last
 30 days 33%, Chinese holidays 31%.
 
 The hour and the courier with and without the descriptors (coupled-minutes.txt, 416 pickups): none 47%, the hour
@@ -65,8 +65,9 @@ h / (h + k), best k shown; each arm on the same pickups.
 | 20-100 | 32% | 35% | 32% (k 20) | 80 |
 | 100+ | 32% | 34% | 33% | 498 |
 
-Development and stability (executor-trends.txt, each month adjusted): 56 couriers; per doubling of their own
-experience -0.3% (95% interval -3.0% to +2.3%), 55% getting quicker; rank correlation between halves 0.91.
+Development and stability (executor-trends.txt, each month adjusted; against the model's forecast, 2026-12-07): 56
+couriers; per doubling of their own experience -0.7% (95% interval -3.2% to +1.5%), 50% getting quicker; rank
+correlation between halves 0.88.
 
 ## Transfer
 
@@ -88,6 +89,38 @@ The spread around the forecast (simulation/modality.py, modality.txt; log errors
 for a second mode holding 5% or more of the records): one with nothing accounted for (6% of pickups far longer, 1,520
 minutes against 107), gone with the descriptors, which tell its records apart (Cramer's V 0.51, no shuffle as high);
 unimodal with the hour and the courier.
+
+### Criteria on performance, newcomers set aside and placebos
+
+Floors set at the cut, everything read through the model (floors.txt, 2026-12-07; 4,000 second-half pickups against
+the model's forecast, which already reads the kind of pickup, so floors-like.txt is the same): the level floor admits
+couriers 0.83 times the forecast and 0.11 over its r 0.8, against 1.15 and 0.31 excluded; the r 0.8 floor 0.89 and
+0.14 against 0.92 and 0.19, little. The experience floor gains nothing (0.90 and 0.16 against 0.97 and 0.20).
+
+### Allocation from the trace, read back
+
+The top pick by the model's forecast in each eligible courier's context did 16 of 925 pickups scored (allocation.txt,
+2026-12-07): 0.70 times the forecast against the others' 0.89, within like pickups 0.78 times in the one group with
+pickups both ways; 5 of 50 placebo picks as quick, the interval resampling 15 couriers 0.30 to 1.05. Not shown.
+
+### Contracts over the eligible agents
+
+Identical either way, 31% (contracts-eligible.txt; 300 pickups); with a floor of five, 31% either way, closer on 176,
+further on 124 (contracts-eligible-floor5.txt).
+
+### Attribution within the week and like pickups
+
+Each pickup's minutes, as a ratio to the model's forecast of it, against its cell's median, the same ISO week and
+kind of pickup (within-week.txt, 2026-12-07; 31,136 pickups, 161 couriers): 4.9% of the variation between couriers,
+beyond every shuffle, their order holding across the halves (+0.87, shuffled -0.02); their medians 0.82-1.14 times
+their cells'.
+
+### Checks on chance (2026-12-05)
+
+- Criteria (floors.txt, 2026-12-07): the level floor +0.20 in overruns, no placebo draw of 50 as high, +0.16 to +0.24
+  resampling couriers, but on 8 and 7 of them; the r 0.8 floor +0.05 (14 draws) and the experience floor +0.04 (12
+  draws), none.
+- Persistence within the week (within-week.txt, 2026-12-07): couriers +0.87 on 10, 2 of 200 shuffles as high.
 
 ## Reading
 

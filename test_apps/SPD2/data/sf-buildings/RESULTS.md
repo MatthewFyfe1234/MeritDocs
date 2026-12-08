@@ -10,17 +10,17 @@ context), evaluation-days.json (the month), executors-weighted.txt, executor-tre
 
 | | Model | Baseline | Model, month as context |
 |---|---|---|---|
-| Typical error | 98% | 107% | 74% (baseline 80%) |
-| Ratio error (over and under alike) | 164% | 171% | 111% (baseline 116%) |
-| Over at r 0.5 (nominal 0.50) | 0.75 | 0.77 | 0.63 (0.70) |
-| Over at r 0.8 (nominal 0.20) | 0.53 | 0.58 | 0.39 (0.47) |
-| Over at r 0.9 (nominal 0.10) | 0.47 | 0.49 | 0.33 (0.36) |
+| Typical error | 98% | 107% | 99% (baseline 144%) |
+| Ratio error (over and under alike) | 164% | 171% | 167% (baseline 188%) |
+| Over at r 0.5 (nominal 0.50) | 0.75 | 0.77 | 0.73 (0.78) |
+| Over at r 0.8 (nominal 0.20) | 0.53 | 0.58 | 0.53 (0.60) |
+| Over at r 0.9 (nominal 0.10) | 0.47 | 0.49 | 0.47 (0.52) |
 
 Without context on the 461 permits both forecast (the model 485; evaluation-days-nocontext.json, rerun 2026-11-29 on
-the current build); with the month, on the 244 both forecast (the model only 246 of 500, a stage whose month has no
-past records getting none), 84 permits
-a fold, the 500 spaced evenly through those eligible. The month column is the whole permit, which reads each later stage's month
-from when it became ready, unknown at filing: hindsight, so not a gain to count. At the stage, forecast once ready,
+the current build); with the month, on the 455 both forecast (evaluation-days.json, rerun 2026-12-07; 244 before,
+when it read 74% against 80%), 84 permits a fold, the 500 spaced evenly through those eligible. On the permits it now
+forecasts, the month gains nothing over no context (99% against 98%). The month column is the whole permit, which
+reads each later stage's month from when it became ready, unknown at filing: hindsight, so not a gain to count. At the stage, forecast once ready,
 on the reimport: the final inspection 81% with the month against 107% without (three placebos, on the sample before
 the reimport, 97-100%), framing 70% against 79%, review 159% against 186% (placebos 100-201%, too spread to judge),
 foundation worse (93% against 77%). Baseline forecast, each step from its own past
@@ -89,14 +89,14 @@ share h / (h + k), best k shown; each arm on the same cases.
 | Final | 20-100 | 69% | 58% | 59% (k 5) | 86 |
 | Final | 100+ | 67% | 49% | 49% | 15 |
 
-Development and stability (executor-trends.txt, each month adjusted):
+Development and stability (executor-trends.txt, each month adjusted; against the model's forecast, 2026-12-07):
 
 | Step | Contractors | Per doubling of own experience (95% interval) | Getting quicker | Rank correlation, halves |
 |---|---|---|---|---|
-| Foundation | 46 | +2.7% (-4.7% to +11.3%) | 41% | 0.50 |
-| Frame | 159 | -2.1% (-5.3% to +1.8%) | 50% | 0.51 |
-| Close in | 82 | -1.4% (-7.4% to +4.9%) | 55% | 0.56 |
-| Final | 570 | -5.0% (-7.4% to -2.8%) | 55% | 0.68 |
+| Foundation | 46 | +3.8% (-3.6% to +12.5%) | 39% | 0.42 |
+| Frame | 158 | -0.3% (-4.0% to +3.6%) | 47% | 0.47 |
+| Close in | 82 | -2.0% (-7.9% to +4.5%) | 51% | 0.58 |
+| Final | 569 | -5.0% (-7.5% to -2.8%) | 55% | 0.63 |
 
 ## Transfer
 
@@ -115,8 +115,8 @@ Sign erection and demolitions are no longer types in the reimported permits. The
 over-the-counter alterations, so a type of larger work is forecast far too short from them (additions 0.75 over at r
 0.8, wood frame 0.94).
 
-The two mixed at each step, the type's own share h / (h + 20) (transfer-half-mix.txt): wood frame 57-71% (0.41 over
-at r 0.8), new construction 31-36%. Mixing keeps a new type from the others' worst (253%), but stays behind its own
+The two mixed at each step, the type's own share h / (h + 20) (transfer-half-mix.txt, rerun 2026-12-07): wood frame
+54-74% (0.41 over at r 0.8), new construction 31-35%. Mixing keeps a new type from the others' worst (253%), but stays behind its own
 where the others' work differs this much.
 
 ## Further tests
@@ -151,8 +151,8 @@ rerun: 90%, 84%, 88%, 74%, the model 62-70%.)
 ### The ladder of gains
 
 The ladder of gains, leave-one-out (ladder.txt, 500 permits): the whole permit 78%, its stages 68%, with the
-descriptors 64%, the month 62%, the contractor mixed in 60%, and only where they have five or more records at the
-stage 60%; the whole permit with the descriptors 58%; 0.20-0.23 over at r 0.8.
+descriptors 64%, the month 62%, the contractor mixed in 57%, and only where they have five or more executions at the
+stage 58%; the whole permit with the descriptors 58%; 0.20-0.23 over at r 0.8 (2026-12-07).
 
 ### The rest of what the permit states at filing
 
@@ -181,9 +181,9 @@ step, tested for a second mode holding 5% or more of the records): all six stage
 
 ### A job's steps added up
 
-A job's stages added up as unrelated (jobs-days.txt, rerun 2026-11-27, every permit, forward): 12,371 jobs of two or
-more stages; over the forecast at r 0.5 / 0.8 / 0.9 0.79 / 0.60 / 0.51, typical error 102%; added as if they ran long
-together 0.84 / 0.57 / 0.44, 134%. Worse the more stages (over at r 0.8: two 0.57, three 0.62, four 0.77, five 0.88).
+A job's stages added up as unrelated (jobs-days.txt, rerun 2026-12-07, 1,000 permits, forward): 526 jobs of two or
+more stages; over the forecast at r 0.5 / 0.8 / 0.9 0.79 / 0.60 / 0.51, typical error 100%; added as if they ran long
+together 0.84 / 0.56 / 0.44, 128%. Worst at four stages (over at r 0.8: two 0.60, three 0.56, four 0.79).
 Leave-one-out on
 1,000 permits (jobs-days-others.txt, 498 jobs), so the test window does not enter: calibrated, 0.45 / 0.17 / 0.09
 over, 49% typical error, at every number of stages (four 0.20 at r 0.8); together 0.59 / 0.17 / 0.07, 51%. The
@@ -225,16 +225,17 @@ stages (313 against 239, p 0.002), level after three.
 
 ### The project's own record
 
-The permit's own record so far (own-record.txt, 500 permits on the reimport, where the model gives 100%, 117% and
-171% after one, two and three stages, 0.43-0.64 over at r 0.8): how far its done stages ran over their forecasts
-carried into the rest by a share fitted on the permits begun before it, 20 or more (0.33 after review, 0.47 after
-two, 0.61 after three). After review level on typical error (100% each) but closer than a placebo (another permit's
-record) in 267 permits against 197 (p 0.001). After two stages 79% against the model's 117%, closer in 141 against
-103 (p 0.02), but the placebo 82% and as often closer (124 against 120): the gain corrects the forecasts' general
-shortfall, not this permit's. After three 82% against the placebo's 110% and the model's 171%, on 99 permits, but
-not beyond chance permit by permit (42 against 37). Fitted on every other permit, later ones included (the run
-before), after three read 67% against 91%. At a time into the permit, every permit (own-record.txt,
-sf-buildings-time): at the median span 301% against the model's 470%, the placebo 309%. So the permit's own record
+The permit's own record so far (own-record.txt, rerun 2026-12-07, 500 permits, where the model gives 100%, 125% and
+166% after one, two and three stages, 0.43-0.64 over at r 0.8): how far its done stages ran over their forecasts
+carried into the rest by a share fitted on the permits begun before it, 20 or more (0.34 after review, 0.47 after
+two, 0.61 after three). After review level on typical error (100% each) but closer than the model in 259 permits
+against 203 (p 0.01) and than a placebo (another permit's record) in 265 against 199 (p 0.003). After two stages
+80% against the model's 125%, closer in 141 against 103 (p 0.02), but the placebo 82% and as often closer (123
+against 121): the gain corrects the forecasts' general shortfall, not this permit's. After three 82% against the
+placebo's 84% and the model's 166%, on 99 permits, but not beyond chance permit by permit (42 against 37). Fitted on
+every other permit, later ones included (an earlier run), after three read 67% against 91%. At a time into the
+permit, every permit (own-record.txt, sf-buildings-time): at the median span 299% against the model's 478%, the
+placebo 299%. So the permit's own record
 shows only after review, and the larger gains later are the shortfall corrected.
 
 ### The project's own record as a context
@@ -242,11 +243,51 @@ shows only after review, and the larger gains later are the shortfall corrected.
 The permit's own record as a context the model matches on (simulation/own_record_context.py, own-record-context.txt;
 added 2026-11-28): at each stage, how the stages ended before it ran against each stage's usual days, banded under,
 on or over (or "start"), with the fallback below 20 past permits, against the bands shuffled among each stage's
-permits. At the stage, forecast once ready: the final inspection 123% against 138% without and 141% for the
-placebo; foundation 83% against 90% (the placebo 85%); framing worse (80% against 75%, the placebo 81%); the rest
-level. The whole permit (123% against 132%, the placebo 138%) reads later stages' bands at the start, from how the
-earlier stages actually ran, a look-ahead, so not counted. As context, the permit's own record sharpens its final
-inspection beyond the placebo.
+permits. At the stage, forecast once ready (rerun 2026-12-07): the final inspection 128% against 136% without and
+134% for the placebo; foundation level (90% each, the placebo 105%); framing level (74% against 75%, the placebo
+81%); closing worse (93% against 82%, the placebo 88%); the rest level. The whole permit (123% against 132%, the
+placebo 125%) reads later stages' bands at the start, from how the earlier stages actually ran, a look-ahead, so not
+counted. As context, the permit's own record sharpens its final inspection a little beyond the placebo, and costs
+at closing.
+
+### Criteria on performance, newcomers set aside and placebos
+
+Floors set at the cut, everything read through the model (floors.txt, 2026-12-07; days, 5 steps, 4,000 second-half
+stages done by one contractor, against the model's forecast, which already reads the kind of permit, so
+floors-like.txt is the same): the level floor admits 0.91 times the forecast and 0.26 over its r 0.8, against 1.65
+and 0.43; the r 0.8 floor 1.07 and 0.27 against 1.70 and 0.43. The experience floor a little better (1.79 and 0.46
+against 2.05 and 0.50). The forecast runs short at these stages (everyone 0.48 over its r 0.8).
+
+### Deviations, the certain overruns set aside
+
+With half a permit's steps done (claims.txt; 485 permits, 55% overrunning): the summed flag followed by an overrun 81%
+of the time; leaving out the 112 already past the whole's r 0.8 (373, 42% overrunning), 65%, catching 51% of overruns;
+a single step's 60%. The warning holds. Earlier, at a third of the steps (the 35 already past left out; 231 permits,
+53% overrunning): a flag followed by an overrun 66% of the time, catching 57%.
+
+### Allocation from the trace, read back
+
+The top pick by the model's forecast in each eligible contractor's context did 6 of 395 jobs scored (allocation.txt,
+2026-12-07): 0.55 times the forecast, none over its r 0.8, against the others' 1.49 and 0.40; 1 of 50 placebo picks
+as quick, the interval resampling 121 contractors 0.06 to 0.90. Too few jobs to rest on. Contracts over the eligible agents: no job
+forecast both ways (contracts-eligible.txt).
+
+### Attribution within the week and like permits
+
+Each permit step's days against the model's forecast, then against its cell's median, the same ISO week and kind of
+permit (within-week.txt, rerun 2026-12-07; 41,531 steps, 3,721 contractors): 22.6% of the variation between
+contractors, beyond every shuffle, their order holding across the halves (+0.67, shuffled +0.00); their medians
+0.78-1.34 times their cells'. Plan review has no usable cells.
+
+### Checks on chance (2026-12-05)
+
+- Deviations, clean (claims.txt): the outcome the steps still to come over their own r 0.8; half done, the summed
+  flag followed 46% of the time against a 39% base; a third done, 63% against 54%. Modest, smaller than the 65-81%
+  that counted the flagged stages in their own outcome.
+- Criteria (floors.txt, 2026-12-07): the level floor +0.16 and the r 0.8 +0.15 in overruns, 1 and 4 placebo draws of
+  50 as high, +0.03 to +0.33 resampling 46 and 44 contractor-stages; the experience floor +0.04, none as high, +0.01 to
+  +0.08.
+- Persistence within the week (within-week.txt, 2026-12-07): contractors +0.67 on 109, none of 200 shuffles as high.
 
 ## Reading
 
@@ -258,7 +299,7 @@ inspection beyond the placebo.
   the city's queue, not the permit.
 - A contractor's own permits help once it has five or more at the stage, most when mixed with everyone's; with fewer
   they hurt (final inspection 194% own against 133% pooled).
-- Contractors keep their places (0.50-0.68) and get a little quicker at the final stage (-5% per doubling).
+- Contractors keep their places (0.42-0.63) and get a little quicker at the final stage (-5% per doubling).
 - Permit types do not transfer: each is different work.
 - During progress the model is closer permit by permit after review (281 of 387), level after; both run long.
 - Against four placebos the month's gain is within chance (74% against 73-78%).

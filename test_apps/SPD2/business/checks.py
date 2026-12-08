@@ -36,16 +36,31 @@ def nested(tree):
 
 def check_master_specification(tree):
     """T is a tree, each node appearing once, and each descriptor is numerical or categorical, a range,
-       where set, on a numerical one, from a lower number to a higher, and the steps it informs, where named,
-       steps its node or a node beneath it necessitates."""
+       where set, on a numerical one, from a lower number to a higher, a formula, where it is derived, only
+       arithmetic over the descriptors of its node and the nodes above it; and each material a node may
+       require names, for its minimum, a numerical descriptor of the node, or none. The steps a descriptor
+       informs are checked against G (see check_mapping)."""
     once_each([item["id"] for item in nested(tree)], "node")
+    above = {}                                           # each node's descriptors and those of the nodes above it
+
+    def walk(item, inherited):
+        here = inherited | {d["name"] for d in item.get("descriptors", [])}
+        above[item["id"]] = here
+        for child in item.get("children", []):
+            walk(child, here)
+    walk(tree, set())
     for item in nested(tree):
-        below = {s for x in nested(item) for s in x.get("steps", [])}
+        own = {d["name"]: d["kind"] for d in item.get("descriptors", [])}
+        for w, minimum in item.get("materials", {}).items():
+            require(minimum is None or own.get(minimum) == "numerical",
+                    f"node {item['id']!r}, material {w!r}: its minimum is a numerical descriptor of the node, or none")
         for d in item.get("descriptors", []):
             where = f"node {item['id']!r}, descriptor {d['name']!r}"
             require(d["kind"] in KINDS, f"{where}: must be one of {KINDS}")
-            for s in d.get("steps", []):
-                require(s in below, f"{where}: informs {s!r}, which neither its node nor a node beneath it brings")
+            if "formula" in d:
+                check_formula(d["formula"])
+                unknown = {n for _, n in formula_names(d["formula"])} - above[item["id"]]
+                require(not unknown, f"{where}: its formula reads {sorted(unknown)}, not on the node or above it")
             if "range" in d:
                 low_high = d["range"]
                 require(d["kind"] == "numerical", f"{where}: only a numerical descriptor has a range")
@@ -55,17 +70,25 @@ def check_master_specification(tree):
 
 
 def check_master_process(data):
-    """Every step's job is a job, every metric is numerical or categorical, measured at steps, and
-       depends, if on anything, on another numerical metric, every arc runs between steps, OUTSIDE at no
-       more than one end, every formula gives a metric and is only arithmetic, and G is acyclic."""
+    """Every step's job is a job of N_j, its functions F(s), where given, a list of names, every metric is
+       numerical or categorical, measured at steps, depends, if on anything, on another numerical metric,
+       and is better less or more, where said, only if numerical; every arc runs between steps, the star
+       (OUTSIDE) at no more than one end, every formula psi_m,e gives a metric and is only arithmetic, and G
+       is acyclic."""
     jobs, steps = {j["id"] for j in data["jobs"]}, {s["id"] for s in data["steps"]}
     metrics = {m["name"] for m in data.get("metrics", [])}
     once_each([s["id"] for s in data["steps"]], "step")
     for s in data["steps"]:
         require(s["job"] in jobs, f"step {s['id']!r}: {s['job']!r} is not a job")
     kinds = {m["name"]: m["kind"] for m in data.get("metrics", [])}
+    for s in data["steps"]:
+        require(isinstance(s.get("functions", []), list) and all(isinstance(f, str) for f in s.get("functions", [])),
+                f"step {s['id']!r}: its functions are a list of names")
     for m in data.get("metrics", []):
         require(m["kind"] in KINDS, f"metric {m['name']!r}: must be one of {KINDS}")
+        if "better" in m:
+            require(m["better"] in ("less", "more") and m["kind"] == "numerical",
+                    f"metric {m['name']!r}: better is \"less\" or \"more\", on a numerical metric")
         for s in m.get("steps", []):
             require(s in steps, f"metric {m['name']!r}: {s!r} is not a step")
         if "depends" in m:
@@ -122,11 +145,17 @@ def check_reads(formula, s, tree, T, where):
 
 
 def check_mapping(tree, T, G):
-    """Every step a node lists is a step of G, and a product's formula reads only descriptors at its
-       source step, or its target for a product from outside (see check_reads)."""
+    """Every step a node lists, and every step a descriptor informs, is a step of G, and a product's formula
+       reads only descriptors at its source step, or its target for a product from outside (see
+       check_reads)."""
     steps = {item["id"]: set(item.get("steps", [])) for item in nested(tree)}
     for x, ss in steps.items():
         require(ss <= set(G.steps), f"node {x!r}: {sorted(ss - set(G.steps))} are not steps")
+    for item in nested(tree):
+        for d in item.get("descriptors", []):
+            informs = set(d.get("steps", []))
+            require(informs <= set(G.steps),
+                    f"node {item['id']!r}, descriptor {d['name']!r}: informs {sorted(informs - set(G.steps))}, not steps")
     for e in G.arcs:
         s = e.tgt if e.src is OUTSIDE else e.src
         for m, formula in e.formulas.items():
@@ -160,14 +189,16 @@ def check_selection(forest, T):
 
 def check_extension(before, after):
     """An extension only adds: the grown selection, after, keeps every instance of the selection before
-       it, with the same node, parent and values. Both are in the nested JSON form."""
-    def instances(tree):
+       it, with the same node, parent and values. Both are in the nested JSON form, a list of trees or a
+       single tree (2026-12-07; before, a single tree only)."""
+    def instances(forest):
         found = {}
         def walk(item, parent):
             found[item["id"]] = (item["node"], parent, item.get("values", {}))
             for child in item.get("children", []):
                 walk(child, item["id"])
-        walk(tree, None)
+        for tree in trees(forest):
+            walk(tree, None)
         return found
     grown = instances(after)
     for i, kept in instances(before).items():
@@ -188,15 +219,20 @@ def check_ranges(tree, T):
 
 
 def check_resources(data, G):
-    """Each agent's qualifications are jobs of G, so that Q(a) is a subset of N_j."""
+    """Each agent's qualifications are jobs of G, so that Qual(a) is a subset of N_j, and each tool's
+       functions, Qual(g), where given, a list of names."""
     for a in data.get("agents", []):
         unknown = set(a.get("qualifications", [])) - set(G.jobs)
         require(not unknown, f"agent {a['id']!r}: {sorted(unknown)} are not jobs")
+    for g in data.get("tools", []):
+        require(isinstance(g.get("functions", []), list) and all(isinstance(f, str) for f in g.get("functions", [])),
+                f"tool {g['id']!r}: its functions are a list of names")
 
 
 def check_trace(data, G, resources):
-    """Every record names its project, step, metric and value, the step and metric are G's, a
-       numerical metric's value is a number, and the agents, tools and materials it names exist."""
+    """Every record of tau, (i, s, t, w, g, a, m, y), names its project, step, metric and value, the step
+       and metric are G's, a numerical metric's value is a number, and the materials, tools and agents it
+       names exist."""
     known = {field: {x["id"] for x in resources.get(field, [])} for field in ("agents", "tools", "materials")}
     for r in data:
         require(None not in (r.get("project"), r.get("step"), r.get("metric"), r.get("value")),
@@ -211,18 +247,20 @@ def check_trace(data, G, resources):
 
 
 def check_floors(data, T):
-    """Each floor lambda_x is set on a node of T in one of its numerical descriptors, with a numerical
-       value. data gives each floored node's {descriptor, floor} by its id."""
+    """Each floor lambda_x,d is set on a node x of T in one of its numerical descriptors d, or on
+       "executions", the agent's executions of the step, with a numerical value. data gives each floored
+       node's {descriptor, floor} by its id, one floor a node. A floor on exposure is the one kind of
+       criterion this implementation sets."""
     for x, f in data.items():
         require(x in T.nodes, f"floor on {x!r}: not a node of T")
         kinds = {d.name: d.kind for d in T.nodes[x].descriptors}
-        require(kinds.get(f["descriptor"]) == "numerical",
-                f"floor on {x!r}: {f['descriptor']!r} is not a numerical descriptor of the node")
+        require(f["descriptor"] == "executions" or kinds.get(f["descriptor"]) == "numerical",
+                f"floor on {x!r}: {f['descriptor']!r} is not a numerical descriptor of the node, nor executions")
         require(isinstance(f["floor"], (int, float)), f"floor on {x!r}: the floor is a number")
 
 
 def check_credited(data, G, resources):
-    """Experience credited by hand names agents and steps that exist, with numerical amounts."""
+    """Exposure credited by hand, n-tilde_a(s), names agents and steps that exist, with numerical amounts."""
     agents = {a["id"] for a in resources.get("agents", [])}
     for a, steps in data.items():
         require(a in agents, f"credited experience: {a!r} is not an agent")
@@ -258,6 +296,10 @@ def check_dataset(parts):
     for forest in parts.get("selections", {}).values():
         check_selection(forest, T)
     check_resources(parts.get("resources", {}), G)
+    known = {w["id"] for w in parts.get("resources", {}).get("materials", [])}
+    for x in T.nodes.values():                           # the materials a node may require are materials
+        unknown = set(x.materials) - known
+        require(not unknown, f"node {x.id!r}: requires {sorted(unknown)}, not among the materials")
     check_trace(parts.get("trace", []), G, parts.get("resources", {}))
     check_floors(parts.get("floors", {}), T)
     check_credited(parts.get("credited", {}), G, parts.get("resources", {}))

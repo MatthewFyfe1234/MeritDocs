@@ -15,11 +15,13 @@ export const BG: Record<string, string> = {
   'Shaking finger, left hand': 'Треперене на пръст, лява ръка',
   'Periods stop (~Mar 2026)': 'Спиране на менструацията (~март 2026)',
   'Diagnosis, moves': 'Диагнози, преместване',
-  'MRI, DaTscan, PET: normal': 'ЯМР, DaTscan, ПЕТ: нормални',
+  'MRI, PET normal; DaTscan borderline': 'ЯМР, ПЕТ нормални; DaTscan граничен',
   'Repeat MRIs': 'Повторни ЯМР',
   "Treated as Parkinson's (USA)": 'Лекувана като Паркинсон (САЩ)',
   'Moves to Bulgaria (~2015)': 'Преместване в България (~2015)',
-  'Lyme confirmed (Borrelia centre, Romania)': 'Потвърден Лайм (Борелия център, Румъния)',
+  'Lyme screening test positive (Romania)': 'Положителен скринингов тест за Лайм (Румъния)',
+  'Confirmatory tests negative': 'Потвърдителните тестове отрицателни',
+  'Neurologist: "tremor, unspecified"': 'Невролог: „тремор, неуточнен“',
   "Parkinson's medicines": 'Лекарства за Паркинсон',
   'Sinemet': 'Синемет',
   'Pramipexole': 'Прамипексол',
@@ -35,14 +37,14 @@ export const BG: Record<string, string> = {
   'Thyroid hormone by mistake': 'Тиреоиден хормон по грешка',
   'Thyrozol': 'Тирозол',
   'Blood tests: normal, normal, overactive, normal': 'Кръвни изследвания: норма, норма, хипертиреоидизъм, норма',
-  "Symptoms began in 2007-08, on the left side. Parkinson's treatment began in 2014, Lyme was confirmed in Jul 2025, about 17 years after onset.":
-    'Симптомите започват през 2007-08, от лявата страна. Лечението за Паркинсон започва през 2014, а Лайм е потвърден през юли 2025, около 17 години след началото.',
+  "Symptoms began in 2007-08, on the left side. Parkinson's treatment began in 2014. A Lyme screening test was positive in Jul 2025; confirmatory tests in 2026 were negative.":
+    'Симптомите започват през 2007-08, от лявата страна. Лечението за Паркинсон започва през 2014. Скринингов тест за Лайм е положителен през юли 2025; потвърдителните тестове през 2026 са отрицателни.',
   "From 2022 many treatments overlap, so any change can't be put down to one of them.":
     'От 2022 много лечения се застъпват, затова никоя промяна не може да се припише на едно от тях.',
   'Digestive problems followed the 2025-26 antibiotics. The thyroid episode followed medication taken by mistake.':
     'Храносмилателните проблеми следват антибиотиците през 2025-26. Епизодът с щитовидната жлеза следва лекарство, прието по грешка.',
-  'Still to ask: the Lyme immunoblot report (which bands, IgM or IgG).':
-    'Още да се уточни: резултатът от имуноблота за Лайм (кои ленти, IgM или IgG).',
+  'Records date the onset between 2006 and 2009. A first MRI in 2011 was normal.':
+    'Документите датират началото между 2006 и 2009. Първият ЯМР през 2011 е нормален.',
 
   // ---------------------------------------------------------------- Strategies
   'Strategies': 'Стратегии',
@@ -180,6 +182,8 @@ export const BG: Record<string, string> = {
   'Parkinsonism': 'Паркинсонизъм',
   'POTS / dysautonomia': 'POTS / дизавтономия',
   'Small fibre neuropathy': 'Невропатия на тънките влакна',
+  "Hashimoto's encephalopathy": 'Енцефалопатия на Хашимото',
+  'Neck nerve roots (C5-8)': 'Шийни нервни коренчета (C5-8)',
   'Mycotoxins (mould exposure)': 'Микотоксини (излагане на мухъл)',
   'Iron deficiency': 'Желязодефицит',
 
@@ -198,6 +202,8 @@ export const BG: Record<string, string> = {
   'Histamine int.': 'Хистам. непонос.',
   'Mycotoxins': 'Микотоксини',
   'Small fibre neur.': 'Невроп. тънки влакна',
+  'Hashimoto enceph.': 'Енцеф. на Хашимото',
+  'Neck nerves': 'Шийни нерви',
   'Viral': 'Вирусни',
   'Immune': 'Имунни',
   'Endo.': 'Ендокр.',
@@ -273,8 +279,8 @@ export const BG: Record<string, string> = {
   'Levodopa "off" period': 'Период „off“ на леводопата',
   'Morning off eased by mucuna. Crash is mostly movement. Unpredictable response. Large meals worse (slower stomach emptying, protein competes with levodopa).':
     'Сутрешният „off“ се облекчава от мукуна. Сривът е предимно двигателен. Непредсказуем отговор. Обилните хранения са по-лоши (по-бавно изпразване на стомаха, белтъците се конкурират с леводопата).',
-  'Normal DaTscan: off periods usually need dopamine loss. Not yet tested by changing mucuna timing.':
-    'Нормален DaTscan: периодите „off“ обикновено изискват загуба на допамин. Още не е проверено чрез промяна на часа на мукуната.',
+  'DaTscan (2015) showed only an early reduction; off periods usually come with clear dopamine loss. Not yet tested by changing mucuna timing.':
+    'DaTscan (2015) показа само начална редукция; периодите „off“ обикновено съпътстват ясна загуба на допамин. Още не е проверено чрез промяна на часа на мукуната.',
   'Thyroid swing': 'Колебание на щитовидната жлеза',
   'Overactive Jul 2026, briefly underactive Sep to Nov. Thyroid affects tremor, energy and gut speed.':
     'Хипертиреоидизъм през юли 2026, кратко хипотиреоидизъм септ. до ноем. Щитовидната жлеза влияе на тремора, енергията и скоростта на червата.',
@@ -283,8 +289,8 @@ export const BG: Record<string, string> = {
   'Food reaction (histamine / MCAS / SIBO)': 'Реакция към храна (хистамин / MCAS / SIBO)',
   'Any meal triggers it. Loose stools after meals. Reacts to medicines.':
     'Всяко хранене го отключва. Редки изпражнения след хранене. Реагира на лекарства.',
-  'Crash is mainly movement, not skin or gut. No flushing or hives.':
-    'Сривът е главно двигателен, не кожен или чревен. Без зачервяване или копривна треска.',
+  'Crash is mainly movement, not skin or gut. No flushing or hives. Tryptase normal within an hour of a crash; DAO normal (Apr 2026).':
+    'Сривът е главно двигателен, не кожен или чревен. Без зачервяване или копривна треска. Триптазата е нормална до час след срив; DAO нормална (апр. 2026).',
   'Blood sugar swing': 'Колебание на кръвната захар',
   "Large meals worse. Annie's own suspicion.": 'Обилните хранения са по-лоши. Подозрение на самата Ани.',
   'No sweating or hunger during crashes. Never measured.': 'Без изпотяване или глад по време на сривовете. Никога не е измервано.',
@@ -329,8 +335,14 @@ export const BG: Record<string, string> = {
   "What's Been Tried": 'Какво е опитано',
   "By the issue each was aimed at. Measured results only. 'Followed by' means came after, not caused.":
     'По проблема, към който е насочено всяко лечение. Само измерени резултати. „Последвано от“ означава, че е дошло след това, не че е причинено от него.',
-  'Given in the USA, Bulgaria, Romania, Serbia, Greece and Italy.':
-    'Прилагано в САЩ, България, Румъния, Сърбия, Гърция и Италия.',
+  'Given in the USA, Bulgaria, Romania, Serbia, Slovenia, Greece and Italy.':
+    'Прилагано в САЩ, България, Румъния, Сърбия, Словения, Гърция и Италия.',
+  'Aciclovir, isoprinosine, herbal protocol': 'Ацикловир, изопринозин, билков протокол',
+  'Jul 2025, 10 days, Constanța, Romania': 'юли 2025, 10 дни, Констанца, Румъния',
+  'Chelation (EDTA, DMPS)': 'Хелатиране (EDTA, DMPS)',
+  'Oct 2022 Slovenia, Nov 2022 Gabrovo, 2024 Sofia': 'окт. 2022 Словения, ноем. 2022 Габрово, 2024 София',
+  'Hyperbaric oxygen, ozone, infusions': 'Хипербарен кислород, озон, инфузии',
+  'Nov 2022, Gabrovo': 'ноем. 2022, Габрово',
   'When': 'Кога',
   'Measured': 'Измерено',
   'Followed by': 'Последвано от',
@@ -339,7 +351,7 @@ export const BG: Record<string, string> = {
   'Diet': 'Диета',
   'Not yet linked to an issue': 'Още без връзка с проблем',
   'Sinemet (carbidopa / levodopa)': 'Синемет (карбидопа / леводопа)',
-  'Sep 2014 to ~Jun 2015, USA': 'септ. 2014 до ~юни 2015, САЩ',
+  'Sep 2014 or early 2015, to summer 2015, USA': 'септ. 2014 или началото на 2015, до лятото на 2015, САЩ',
   'Aug 2015 to 2016, Bulgaria': 'авг. 2015 до 2016, България',
   'Mucuna': 'Мукуна',
   'Jun 2016 to now, doses varied': 'юни 2016 до сега, различни дози',
@@ -361,10 +373,18 @@ export const BG: Record<string, string> = {
   'Levels normal by late Aug': 'Нормални нива до края на август',
   'Low-histamine, low-FODMAP, gluten-free, no lactose / casein': 'Нискохистаминова, ниско-FODMAP, безглутенова, без лактоза / казеин',
   'Ongoing, loosely followed': 'Текуща, спазва се частично',
-  'Nov 2022, Jun 2023, 2024, 2025, Feb 2026, Aug 2026; Romania, Bulgaria and Serbia (3 in Serbia)':
-    'ноем. 2022, юни 2023, 2024, 2025, февр. 2026, авг. 2026; Румъния, България и Сърбия (3 пъти в Сърбия)',
+  'Oct 2022, Jun 2023, Nov 2024, 2025, Feb 2026, Aug 2026; Romania, Bulgaria and Serbia (3 in Serbia)':
+    'окт. 2022, юни 2023, ноем. 2024, 2025, февр. 2026, авг. 2026; Румъния, България и Сърбия (3 пъти в Сърбия)',
   'Acupuncture': 'Акупунктура',
   'Jun 2025, Italy': 'юни 2025, Италия',
+  'Plasmapheresis': 'Плазмафереза',
+  '2-3 times a year since about 2024': '2-3 пъти годишно от около 2024',
+  'A dopamine agonist, unnamed': 'Допаминов агонист, без посочено име',
+  'Reported by her endocrinologist, Jul 2026': 'Според ендокринолога ѝ, юли 2026',
+  'Selegan plus': 'Селеган плюс',
+  'Jul 2026, 1 month, Plovdiv': 'юли 2026, 1 месец, Пловдив',
+  'Picamilon': 'Пикамилон',
+  'Daily, Aug 2026': 'Ежедневно, авг. 2026',
 
   // ---------------------------------------------------------------- Tests to date
   'Tests to Date': 'Изследвания досега',
@@ -373,24 +393,59 @@ export const BG: Record<string, string> = {
   'Test': 'Изследване',
   'Where': 'Къде',
   'Result': 'Резултат',
-  'MRI, DaTscan, PET': 'ЯМР, DaTscan, ПЕТ',
-  '2014-15': '2014-15',
-  'All normal': 'Всички нормални',
-  'MRI: Chicago, USA (Oct 2014). DaTscan, PET: Bulgaria': 'ЯМР: Чикаго, САЩ (окт. 2014). DaTscan, ПЕТ: България',
-  'Bulgaria, Italy': 'България, Италия',
-  '2018, 2022, 2025, 2026': '2018, 2022, 2025, 2026',
-  'Lyme: blood test, darkfield microscopy, immunoblot': 'Лайм: кръвен тест, микроскопия в тъмно поле, имуноблот',
+  'Brain MRI': 'ЯМР на главен мозък',
+  '2011, Oct 2014, Jun 2022, Jun 2025': '2011, окт. 2014, юни 2022, юни 2025',
+  'Bulgaria; Chicago, USA; Varna; Italy': 'България; Чикаго, САЩ; Варна; Италия',
+  '2014 and 2025: one tiny nonspecific white-matter spot': '2014 и 2025: едно малко неспецифично огнище в бялото вещество',
+  'Brain MRI, report not found': 'ЯМР на главен мозък, без намерен резултат',
+  '2018': '2018',
+  'Head CT': 'КТ на глава',
+  'Sep 2026': 'септ. 2026',
+  'Bone density (DEXA)': 'Костна плътност (DEXA)',
+  'Mar 2025, Jul 2026': 'март 2025, юли 2026',
+  'Forearm in the osteoporosis range; spine and hip low. Hip lower in 2026':
+    'Предмишница в зоната на остеопороза; гръбначен стълб и бедро ниски. Бедрото по-ниско през 2026',
+  'Weight 60 kg (Mar 2025), 50 kg (Jul 2026), BMI 17.3': 'Тегло 60 кг (март 2025), 50 кг (юли 2026), ИТМ 17,3',
+  'H. pylori (stool)': 'H. pylori (фекален тест)',
+  'Apr 2026': 'апр. 2026',
+  'Positive': 'Положителен',
+  'Negative (full panel)': 'Отрицателен (пълен панел)',
+  'PET (FDG)': 'ПЕТ (FDG)',
+  'Jun 2015': 'юни 2015',
+  'Varna': 'Варна',
+  'Normal; no sign of MSA': 'Нормален; без данни за МСА',
+  'DaTscan': 'DaTscan',
+  'Early reduction, more on the left. "Unconvincing" for Parkinson\'s': 'Начална редукция, по-изразена вляво. „Неубедителни“ данни за Паркинсон',
+  'Her symptoms are worse on the left of the body, which the right side of the brain controls':
+    'Симптомите ѝ са по-силни в лявата половина на тялото, която се управлява от дясната половина на мозъка',
+  'EEG': 'ЕЕГ',
+  'Oct 2015': 'окт. 2015',
+  'Diffuse slowing, both sides': 'Дифузна бавновълнова активност, двустранно',
+  'Neck X-ray, EMG': 'Рентген на шията, ЕМГ',
+  'Spondylosis; nerve roots C5-8 affected': 'Спондилоза; засегнати нервни коренчета C5-8',
+  "Wilson's screen: copper, ceruloplasmin, urine copper": 'Скрининг за Уилсън: мед, церулоплазмин, мед в урината',
+  'Apr 2014': 'апр. 2014',
+  'Chicago, USA': 'Чикаго, САЩ',
+  "Not suggestive of Wilson's. No copper rings in the eyes (2015)": 'Без данни за болест на Уилсън. Без медни пръстени в очите (2015)',
+  'Ceruloplasmin at the low end of normal; urine copper low': 'Церулоплазмин в долната граница на нормата; ниска мед в урината',
+  'Blood count': 'Кръвна картина',
+  'May 2017': 'май 2017',
+  'Iron-deficiency anaemia (Hb 98). Normal in 2022': 'Желязодефицитна анемия (Hb 98). Нормална през 2022',
+  'Lyme: screening and confirmatory tests': 'Лайм: скринингови и потвърдителни тестове',
   'Jul 2025': 'юли 2025',
-  'Borrelia centre, Romania': 'Борелия център, Румъния',
-  'Immunoblot IgG positive, IgM negative': 'Имуноблот: IgG положителен, IgM отрицателен',
-  'Darkfield microscopy is not a validated test': 'Микроскопията в тъмно поле не е валидиран тест',
+  'Feb 2023 to May 2026': 'февр. 2023 до май 2026',
+  'Germany; Romania; Sofia': 'Германия; Румъния; София',
+  'Positive screening tests (2025-26); every confirmatory test negative (2023, 2026)':
+    'Положителни скринингови тестове (2025-26); всички потвърдителни тестове отрицателни (2023, 2026)',
+  'Darkfield microscopy is not a validated test. The Jul 2025 blot pages are missing':
+    'Микроскопията в тъмно поле не е валидиран тест. Страниците с блотовете от юли 2025 липсват',
   'Thyroid: TSH, FT4, FT3': 'Щитовидна жлеза: TSH, FT4, FT3',
   'Nov 2025 to Nov 2026, 17 tests': 'ноем. 2025 до ноем. 2026, 17 изследвания',
   'Overactive Jul 2026, after medication taken by mistake. Normal on 20 Nov 2026':
     'Хипертиреоидизъм през юли 2026, след лекарство, прието по грешка. Нормални стойности на 20 ноем. 2026',
   'Thyroid antibodies: TPO, thyroglobulin, TRAb': 'Тиреоидни антитела: TPO, тиреоглобулин, TRAb',
-  'Nov 2025 to Aug 2026': 'ноем. 2025 до авг. 2026',
-  'TPO and thyroglobulin high and rising. TRAb negative': 'TPO и тиреоглобулин високи и покачващи се. TRAb отрицателни',
+  '2011 to Aug 2026': '2011 до авг. 2026',
+  'TPO and thyroglobulin high since 2011, and rising. TRAb negative': 'TPO и тиреоглобулин високи от 2011 и покачващи се. TRAb отрицателни',
   'B12, vitamin D, ferritin': 'B12, витамин D, феритин',
   'B12: about Oct 2026': 'B12: около окт. 2026',
   'B12 very high. Vitamin D normal. Ferritin normal, at the low end': 'B12 много висок. Витамин D нормален. Феритин нормален, в долната граница',
@@ -398,8 +453,12 @@ export const BG: Record<string, string> = {
   'Confirms menopause. Last period about Apr 2026': 'Потвърждава менопауза. Последна менструация около апр. 2026',
   'Coeliac': 'Цьолиакия',
   'Negative': 'Отрицателен',
-  'Genetic tests: histamine, MTHFR': 'Генетични изследвания: хистамин, MTHFR',
-  'Not for parkinsonism. Report to send': 'Не за паркинсонизъм. Резултатът предстои да бъде изпратен',
+  'Genetic tests: histamine, G6PD, folate, clotting': 'Генетични изследвания: хистамин, G6PD, фолати, съсирване',
+  '2026': '2026',
+  'Sofia': 'София',
+  'DAO: two variants, one copy each. HNMT and G6PD normal. MTHFR: one mild variant':
+    'DAO: два варианта, всеки в едно копие. HNMT и G6PD нормални. MTHFR: един лек вариант',
+  'Not for parkinsonism': 'Не за паркинсонизъм',
   'Declined: lumbar puncture (not suggested by her doctors, so neuroborreliosis stays unconfirmed) and skin biopsy.':
     'Отказани: лумбална пункция (не е предложена от лекарите ѝ, затова невроборелиозата остава непотвърдена) и кожна биопсия.',
   'Open tests only. Importance: how much the result could change treatment. Ease: cost, travel and waiting from Varna. Start top left.':
@@ -416,8 +475,10 @@ export const BG: Record<string, string> = {
   'Low': 'Ниско',
   'Easy': 'Лесно',
   'Hard': 'Трудно',
-  'Not listed: a repeat DaTscan. The last was normal in 2014-15. Bulgaria ran short of the tracer in Mar 2026, and the specialist review may make it unnecessary.':
-    'Не е включен: повторен DaTscan. Последният беше нормален през 2014-15. В България имаше недостиг на радиофармацевтика през март 2026, а прегледът при специалист може да го направи ненужен.',
+  'Repeat DaTscan': 'Повторен DaTscan',
+  '2015 showed an early reduction. A repeat shows whether it has changed. The neurologist decides':
+    'През 2015 показа начална редукция. Повторното изследване показва дали има промяна. Неврологът решава',
+  'Nuclear medicine, Varna; tracer short in Mar 2026': 'Нуклеарна медицина, Варна; недостиг на радиофармацевтика през март 2026',
   'to do': 'предстои',
   'part done': 'частично',
   'to ask': 'да се уточни',
@@ -425,21 +486,29 @@ export const BG: Record<string, string> = {
   'declined': 'отказано',
   'IgG positive, IgM negative': 'IgG положителен, IgM отрицателен',
   'Annie: "no". Tested negative, or not done?': 'Ани: „не“. Отрицателен резултат или не е правено?',
-  'Histamine and MTHFR genes tested, not parkinsonism genes': 'Изследвани са гени за хистамин и MTHFR, не за паркинсонизъм',
+  'Histamine, G6PD, folate and clotting genes tested, not parkinsonism genes':
+    'Изследвани са гени за хистамин, G6PD, фолати и съсирване, не за паркинсонизъм',
   'Not suggested by her doctors. Neuroborreliosis stays unconfirmed': 'Не е предложена от лекарите ѝ. Невроборелиозата остава непотвърдена',
   'Normal': 'Нормални',
-  'Annie thinks it likely; not yet tested': 'Ани смята, че е вероятно; още не е изследвано',
+  'Ordered Jun 2026 by her gastroenterologist. Done?': 'Назначен през юни 2026 от гастроентеролога ѝ. Направен ли е?',
+  'H. pylori: treatment and cure test': 'H. pylori: лечение и контролен тест',
+  'Stool test positive Apr 2026. Breath test ordered Jun 2026. Treated?':
+    'Фекален тест положителен през апр. 2026. Дихателен тест назначен през юни 2026. Лекуван ли е?',
+  'Guidelines treat it when found, then test for cure': 'Според указанията се лекува при откриване, после се проверява за излекуване',
+  'Gastroenterologist, Varna': 'Гастроентеролог, Варна',
+  'Bone density follow-up': 'Проследяване на костната плътност',
+  'Forearm in the osteoporosis range, Mar 2025 and Jul 2026': 'Предмишница в границите на остеопороза, март 2025 и юли 2026',
+  'Hip worsening and weight down to 50 kg. Calcium, vitamin D and PTH, then a treatment decision':
+    'Влошаване в тазобедрената става и тегло, спаднало до 50 кг. Калций, витамин D и паратхормон, после решение за лечение',
+  'Endocrinologist': 'Ендокринолог',
   'Lyme immunoblot report': 'Резултат от имуноблота за Лайм',
   'IgG positive, or IgM only? After years of symptoms, IgM alone is often a false positive':
     'Положителен IgG или само IgM? След години симптоми самостоятелният IgM често е фалшиво положителен',
   'Ask the Romanian centre': 'Да се поиска от центъра в Румъния',
   'Movement-disorder neurologist': 'Невролог по двигателни нарушения',
-  'With a normal DaTscan the work-up is an examination, mainly for dystonia':
-    'При нормален DaTscan изследването е клиничен преглед, главно за дистония',
+  "Review the borderline 2015 DaTscan, examine for dystonia, ask about Hashimoto's encephalopathy":
+    'Преглед на граничния DaTscan от 2015, изследване за дистония, въпрос за енцефалопатия на Хашимото',
   'Varna (e.g. Prof. Deleva) or St. Naum, Sofia': 'Варна (напр. проф. Делева) или „Св. Наум“, София',
-  "Wilson's disease screen": 'Скрининг за болест на Уилсън',
-  'Onset at about 27 with a movement disorder. Rare, but treatable': 'Начало около 27 г. с двигателно нарушение. Рядко, но лечимо',
-  'Blood ceruloplasmin, 24 h urine copper, eye check': 'Церулоплазмин в кръвта, мед в 24-часова урина, очен преглед',
   'Measured levodopa test': 'Измерен тест с леводопа',
   'Movement scored before and after a known prescription dose. Mucuna content varies widely':
     'Оценка на движението преди и след известна доза по рецепта. Съдържанието на мукуната варира силно',

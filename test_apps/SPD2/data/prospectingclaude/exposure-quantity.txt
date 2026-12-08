@@ -6,8 +6,8 @@ hot work, experience as task area: 9395 records with one agent
 
 == levy
 levy hours, experience as order quantity: 4534 records with one agent
-  trend, against the agent's own median (4355 records): rank correlation with the quantity worked before -0.029, with the count before -0.013
-  floor by quantity (8 steps): admitted (1849) typical 1.00, over r 0.8 0.20 | excluded (250) typical 0.97, over r 0.8 0.20
+  trend, against the agent's own median (4355 records): rank correlation with the quantity worked before +0.020, with the count before -0.013
+  floor by quantity (8 steps): admitted (1925) typical 1.00, over r 0.8 0.20 | excluded (174) typical 1.00, over r 0.8 0.23
   floor by count (8 steps): admitted (1848) typical 1.00, over r 0.8 0.20 | excluded (251) typical 0.95, over r 0.8 0.20
 
 == msha
@@ -18,13 +18,11 @@ msha hours, experience as inspection employees: 36573 records with one agent
 
 == sf-buildings
 sf-buildings days, experience as permit units: 41857 records with one agent
-  trend, against the agent's own median (19998 records): rank correlation with the quantity worked before +0.033, with the count before +0.048
-  floor by quantity (5 steps): admitted (12546) typical 1.06, over r 0.8 0.21 | excluded (8450) typical 1.30, over r 0.8 0.27
+  trend, against the agent's own median (19998 records): rank correlation with the quantity worked before +0.020, with the count before +0.048
+  floor by quantity (5 steps): admitted (13908) typical 1.07, over r 0.8 0.22 | excluded (7088) typical 1.32, over r 0.8 0.27
   floor by count (5 steps): admitted (14788) typical 1.10, over r 0.8 0.22 | excluded (6208) typical 1.28, over r 0.8 0.28
 
 == bpic2012
 bpic2012 work, experience as application amount: 46618 records with one agent
-  trend, against the agent's own median (46402 records): rank correlation with the quantity worked before +0.003, with the count before +0.004
-  floor by quantity (5 steps): admitted (17567) typical 0.98, over r 0.8 0.19 | excluded (5744) typical 1.13, over r 0.8 0.23
-  floor by count (5 steps): admitted (17695) typical 0.97, over r 0.8 0.19 | excluded (5616) typical 1.13, over r 0.8 0.23
+bpic2012: failed, TypeError: unsupported format string passed to NoneType.__format__
 

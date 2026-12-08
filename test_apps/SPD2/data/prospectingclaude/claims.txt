@@ -1,18 +1,28 @@
 == dslib-it
-dslib-it duration: 13 projects
-  correlation: intraclass correlation of the steps' log errors within projects +0.12 (13 projects with 2+ steps); over r 0.8: steps 0.28, totals 0.31
-  interaction: rank correlation of the project's log error with its distinct nodes +0.05, with how many others select the same nodes -; over r 0.8 for the quarter with most nodes 0.67, the rarest quarter 0.00
-  order: the elapsed value, along paths 29% (over 0.23) against the steps' sum 53% (over 0.15); projects whose steps overlapped 100%
-  percentiles: totals over the r 0.8 of the sum 0.31, over the sum of r 0.8s 0.23 (nominal 0.20); the sum of r 0.8s 1.17 times the r 0.8 of the sum (median)
-  warning, half the steps done (13 projects, overruns 31%): any step over: raised 54%, followed by an overrun 57%, catching 100% of overruns; their sum over: raised 31%, followed by an overrun 50%, catching 50% of overruns
+dslib-it duration: 15 projects
+  correlation: intraclass correlation of the steps' log errors within projects -0.00 (15 projects with 2+ steps); over r 0.8: steps 0.30, totals 0.13
+  interaction: rank correlation of the project's log error with its distinct nodes +0.11, with how many others select the same nodes -; over r 0.8 for the quarter with most nodes 0.33, the rarest quarter 0.00
+  order: the elapsed value, along paths 31% (over 0.13) against the steps' sum 36% (over 0.13); projects whose steps overlapped 100%
+  percentiles: totals over the r 0.8 of the sum 0.13, over the sum of r 0.8s 0.13 (nominal 0.20); the sum of r 0.8s 1.10 times the r 0.8 of the sum (median)
+  warning, half the steps done (15 projects, overruns 13%): any step over: raised 80%, followed by an overrun 17%, catching 100% of overruns; their sum over: raised 33%, followed by an overrun 20%, catching 50% of overruns
+  warning, half the steps done, the 0 already past the whole's r 0.8 left out (15 projects, overruns 13%): any step over: raised 80%, followed by an overrun 17%, catching 100% of overruns; their sum over: raised 33%, followed by an overrun 20%, catching 50% of overruns
+  warning, half the steps done, clean: the steps still to come over their own r 0.8 (15 projects, 20% of them): any step over: raised 80%, followed 25%, catching 100%; their sum over: raised 33%, followed 20%, catching 33%
+  warning, a third of the steps done (15 projects, overruns 13%): any step over: raised 53%, followed by an overrun 12%, catching 50% of overruns; their sum over: raised 33%, followed by an overrun 20%, catching 50% of overruns
+  warning, a third of the steps done, the 0 already past the whole's r 0.8 left out (15 projects, overruns 13%): any step over: raised 53%, followed by an overrun 12%, catching 50% of overruns; their sum over: raised 33%, followed by an overrun 20%, catching 50% of overruns
+  warning, a third of the steps done, clean: the steps still to come over their own r 0.8 (15 projects, 13% of them): any step over: raised 53%, followed 12%, catching 50%; their sum over: raised 33%, followed 20%, catching 50%
 
 == dslib-construction
-dslib-construction duration: 16 projects
-  correlation: intraclass correlation of the steps' log errors within projects +0.05 (16 projects with 2+ steps); over r 0.8: steps 0.25, totals 0.31
-  interaction: rank correlation of the project's log error with its distinct nodes -0.00, with how many others select the same nodes +0.27; over r 0.8 for the quarter with most nodes 0.00, the rarest quarter 0.25
-  order: the elapsed value, along paths 7% (over 0.25) against the steps' sum 43% (over 0.00); projects whose steps overlapped 94%
-  percentiles: totals over the r 0.8 of the sum 0.31, over the sum of r 0.8s 0.06 (nominal 0.20); the sum of r 0.8s 1.09 times the r 0.8 of the sum (median)
-  warning, half the steps done (16 projects, overruns 31%): any step over: raised 69%, followed by an overrun 27%, catching 60% of overruns; their sum over: raised 19%, followed by an overrun 33%, catching 20% of overruns
+dslib-construction duration: 24 projects
+  correlation: intraclass correlation of the steps' log errors within projects +0.05 (22 projects with 2+ steps); over r 0.8: steps 0.25, totals 0.25
+  interaction: rank correlation of the project's log error with its distinct nodes +0.05, with how many others select the same nodes +0.42; over r 0.8 for the quarter with most nodes 0.00, the rarest quarter 0.00
+  order: the elapsed value, along paths 8% (over 0.12) against the steps' sum 35% (over 0.04); projects whose steps overlapped 79%
+  percentiles: totals over the r 0.8 of the sum 0.25, over the sum of r 0.8s 0.04 (nominal 0.20); the sum of r 0.8s 1.09 times the r 0.8 of the sum (median)
+  warning, half the steps done (22 projects, overruns 27%): any step over: raised 64%, followed by an overrun 29%, catching 67% of overruns; their sum over: raised 14%, followed by an overrun 33%, catching 17% of overruns
+  warning, half the steps done, the 0 already past the whole's r 0.8 left out (22 projects, overruns 27%): any step over: raised 64%, followed by an overrun 29%, catching 67% of overruns; their sum over: raised 14%, followed by an overrun 33%, catching 17% of overruns
+  warning, half the steps done, clean: the steps still to come over their own r 0.8 (22 projects, 36% of them): any step over: raised 64%, followed 36%, catching 62%; their sum over: raised 14%, followed 33%, catching 12%
+  warning, a third of the steps done (21 projects, overruns 29%): any step over: raised 48%, followed by an overrun 40%, catching 67% of overruns; their sum over: raised 19%, followed by an overrun 50%, catching 33% of overruns
+  warning, a third of the steps done, the 0 already past the whole's r 0.8 left out (21 projects, overruns 29%): any step over: raised 48%, followed by an overrun 40%, catching 67% of overruns; their sum over: raised 19%, followed by an overrun 50%, catching 33% of overruns
+  warning, a third of the steps done, clean: the steps still to come over their own r 0.8 (21 projects, 33% of them): any step over: raised 48%, followed 40%, catching 57%; their sum over: raised 19%, followed 50%, catching 29%
 
 == levy
 levy hours: 150 projects
@@ -21,6 +31,11 @@ levy hours: 150 projects
   order: the elapsed value, along paths 35% (over 0.23) against the steps' sum 34% (over 0.23); projects whose steps overlapped 0%
   percentiles: totals over the r 0.8 of the sum 0.23, over the sum of r 0.8s 0.18 (nominal 0.20); the sum of r 0.8s 1.10 times the r 0.8 of the sum (median)
   warning, half the steps done (150 projects, overruns 23%): any step over: raised 44%, followed by an overrun 45%, catching 88% of overruns; their sum over: raised 21%, followed by an overrun 78%, catching 74% of overruns
+  warning, half the steps done, the 9 already past the whole's r 0.8 left out (141 projects, overruns 18%): any step over: raised 40%, followed by an overrun 37%, catching 84% of overruns; their sum over: raised 16%, followed by an overrun 70%, catching 64% of overruns
+  warning, half the steps done, clean: the steps still to come over their own r 0.8 (150 projects, 18% of them): any step over: raised 44%, followed 27%, catching 67%; their sum over: raised 21%, followed 34%, catching 41%
+  warning, a third of the steps done (145 projects, overruns 23%): any step over: raised 30%, followed by an overrun 61%, catching 79% of overruns; their sum over: raised 21%, followed by an overrun 77%, catching 71% of overruns
+  warning, a third of the steps done, the 6 already past the whole's r 0.8 left out (139 projects, overruns 20%): any step over: raised 27%, followed by an overrun 55%, catching 75% of overruns; their sum over: raised 18%, followed by an overrun 72%, catching 64% of overruns
+  warning, a third of the steps done, clean: the steps still to come over their own r 0.8 (145 projects, 21% of them): any step over: raised 30%, followed 39%, catching 55%; their sum over: raised 21%, followed 42%, catching 42%
 
 == pharma
 pharma hours: 468 projects
@@ -28,12 +43,16 @@ pharma hours: 468 projects
   order: the elapsed value, along paths 5% (over 0.22) against the steps' sum 5% (over 0.22); projects whose steps overlapped 0%
   percentiles: totals over the r 0.8 of the sum 0.22, over the sum of r 0.8s 0.21 (nominal 0.20); the sum of r 0.8s 1.01 times the r 0.8 of the sum (median)
   warning, half the steps done (468 projects, overruns 22%): any step over: raised 23%, followed by an overrun 73%, catching 78% of overruns; their sum over: raised 23%, followed by an overrun 73%, catching 78% of overruns
+  warning, half the steps done, the 45 already past the whole's r 0.8 left out (423 projects, overruns 13%): any step over: raised 15%, followed by an overrun 54%, catching 61% of overruns; their sum over: raised 15%, followed by an overrun 54%, catching 61% of overruns
+  warning, half the steps done, clean: the steps still to come over their own r 0.8 (468 projects, 25% of them): any step over: raised 23%, followed 21%, catching 20%; their sum over: raised 23%, followed 21%, catching 20%
 
 == hot
 hot work: 50 projects
   correlation: intraclass correlation of the steps' log errors within projects +0.06 (50 projects with 2+ steps); over r 0.8: steps 0.71, totals 0.58
   percentiles: totals over the r 0.8 of the sum 0.58, over the sum of r 0.8s 0.58 (nominal 0.20); the sum of r 0.8s 1.00 times the r 0.8 of the sum (median)
   warning, half the steps done (50 projects, overruns 58%): any step over: raised 50%, followed by an overrun 96%, catching 83% of overruns; their sum over: raised 50%, followed by an overrun 96%, catching 83% of overruns
+  warning, half the steps done, the 24 already past the whole's r 0.8 left out (26 projects, overruns 19%): any step over: raised 4%, followed by an overrun 0%, catching 0% of overruns; their sum over: raised 4%, followed by an overrun 0%, catching 0% of overruns
+  warning, half the steps done, clean: the steps still to come over their own r 0.8 (50 projects, 92% of them): any step over: raised 50%, followed 92%, catching 50%; their sum over: raised 50%, followed 92%, catching 50%
 
 == moodle
 moodle turnaround: 500 projects
@@ -42,6 +61,11 @@ moodle turnaround: 500 projects
   order: the elapsed value, along paths 60% (over 0.24) against the steps' sum 60% (over 0.24); projects whose steps overlapped 0%
   percentiles: totals over the r 0.8 of the sum 0.24, over the sum of r 0.8s 0.23 (nominal 0.20); the sum of r 0.8s 1.05 times the r 0.8 of the sum (median)
   warning, half the steps done (500 projects, overruns 24%): any step over: raised 30%, followed by an overrun 68%, catching 85% of overruns; their sum over: raised 24%, followed by an overrun 81%, catching 82% of overruns
+  warning, half the steps done, the 78 already past the whole's r 0.8 left out (422 projects, overruns 9%): any step over: raised 17%, followed by an overrun 31%, catching 55% of overruns; their sum over: raised 10%, followed by an overrun 45%, catching 48% of overruns
+  warning, half the steps done, clean: the steps still to come over their own r 0.8 (500 projects, 17% of them): any step over: raised 30%, followed 17%, catching 30%; their sum over: raised 24%, followed 18%, catching 27%
+  warning, a third of the steps done (438 projects, overruns 24%): any step over: raised 24%, followed by an overrun 68%, catching 68% of overruns; their sum over: raised 24%, followed by an overrun 68%, catching 68% of overruns
+  warning, a third of the steps done, the 54 already past the whole's r 0.8 left out (384 projects, overruns 13%): any step over: raised 13%, followed by an overrun 34%, catching 34% of overruns; their sum over: raised 13%, followed by an overrun 34%, catching 34% of overruns
+  warning, a third of the steps done, clean: the steps still to come over their own r 0.8 (438 projects, 18% of them): any step over: raised 24%, followed 23%, catching 30%; their sum over: raised 24%, followed 23%, catching 30%
 
 == bpic2012
 bpic2012 turnaround: 500 projects
@@ -50,6 +74,11 @@ bpic2012 turnaround: 500 projects
   order: the elapsed value, along paths 67% (over 0.30) against the steps' sum 67% (over 0.30); projects whose steps overlapped 0%
   percentiles: totals over the r 0.8 of the sum 0.30, over the sum of r 0.8s 0.30 (nominal 0.20); the sum of r 0.8s 1.00 times the r 0.8 of the sum (median)
   warning, half the steps done (331 projects, overruns 26%): any step over: raised 22%, followed by an overrun 35%, catching 29% of overruns; their sum over: raised 16%, followed by an overrun 45%, catching 28% of overruns
+  warning, half the steps done, the 5 already past the whole's r 0.8 left out (326 projects, overruns 25%): any step over: raised 21%, followed by an overrun 30%, catching 24% of overruns; their sum over: raised 15%, followed by an overrun 40%, catching 23% of overruns
+  warning, half the steps done, clean: the steps still to come over their own r 0.8 (331 projects, 33% of them): any step over: raised 22%, followed 32%, catching 21%; their sum over: raised 16%, followed 40%, catching 19%
+  warning, a third of the steps done (214 projects, overruns 20%): any step over: raised 17%, followed by an overrun 16%, catching 14% of overruns; their sum over: raised 17%, followed by an overrun 16%, catching 14% of overruns
+  warning, a third of the steps done, the 0 already past the whole's r 0.8 left out (214 projects, overruns 20%): any step over: raised 17%, followed by an overrun 16%, catching 14% of overruns; their sum over: raised 17%, followed by an overrun 16%, catching 14% of overruns
+  warning, a third of the steps done, clean: the steps still to come over their own r 0.8 (214 projects, 22% of them): any step over: raised 17%, followed 16%, catching 13%; their sum over: raised 17%, followed 16%, catching 13%
 
 == scales
 scales duration: 451 projects
@@ -58,6 +87,11 @@ scales duration: 451 projects
   order: the elapsed value, along paths 56% (over 0.43) against the steps' sum 56% (over 0.43); projects whose steps overlapped 0%
   percentiles: totals over the r 0.8 of the sum 0.43, over the sum of r 0.8s 0.39 (nominal 0.20); the sum of r 0.8s 1.02 times the r 0.8 of the sum (median)
   warning, half the steps done (451 projects, overruns 43%): any step over: raised 26%, followed by an overrun 85%, catching 52% of overruns; their sum over: raised 26%, followed by an overrun 86%, catching 52% of overruns
+  warning, half the steps done, the 53 already past the whole's r 0.8 left out (398 projects, overruns 35%): any step over: raised 16%, followed by an overrun 72%, catching 33% of overruns; their sum over: raised 16%, followed by an overrun 75%, catching 33% of overruns
+  warning, half the steps done, clean: the steps still to come over their own r 0.8 (451 projects, 32% of them): any step over: raised 26%, followed 34%, catching 28%; their sum over: raised 26%, followed 34%, catching 28%
+  warning, a third of the steps done (275 projects, overruns 53%): any step over: raised 17%, followed by an overrun 74%, catching 24% of overruns; their sum over: raised 17%, followed by an overrun 74%, catching 24% of overruns
+  warning, a third of the steps done, the 1 already past the whole's r 0.8 left out (274 projects, overruns 53%): any step over: raised 17%, followed by an overrun 74%, catching 24% of overruns; their sum over: raised 17%, followed by an overrun 74%, catching 24% of overruns
+  warning, a third of the steps done, clean: the steps still to come over their own r 0.8 (275 projects, 52% of them): any step over: raised 17%, followed 64%, catching 21%; their sum over: raised 17%, followed 64%, catching 21%
 
 == sf-buildings
 sf-buildings days: 485 projects
@@ -66,14 +100,24 @@ sf-buildings days: 485 projects
   order: the elapsed value, along paths 102% (over 0.55) against the steps' sum 103% (over 0.55); projects whose steps overlapped 0%
   percentiles: totals over the r 0.8 of the sum 0.55, over the sum of r 0.8s 0.54 (nominal 0.20); the sum of r 0.8s 1.01 times the r 0.8 of the sum (median)
   warning, half the steps done (485 projects, overruns 55%): any step over: raised 52%, followed by an overrun 78%, catching 72% of overruns; their sum over: raised 49%, followed by an overrun 81%, catching 71% of overruns
+  warning, half the steps done, the 112 already past the whole's r 0.8 left out (373 projects, overruns 42%): any step over: raised 37%, followed by an overrun 60%, catching 53% of overruns; their sum over: raised 33%, followed by an overrun 65%, catching 51% of overruns
+  warning, half the steps done, clean: the steps still to come over their own r 0.8 (485 projects, 39% of them): any step over: raised 52%, followed 44%, catching 58%; their sum over: raised 49%, followed 46%, catching 57%
+  warning, a third of the steps done (266 projects, overruns 59%): any step over: raised 53%, followed by an overrun 74%, catching 66% of overruns; their sum over: raised 53%, followed by an overrun 74%, catching 66% of overruns
+  warning, a third of the steps done, the 35 already past the whole's r 0.8 left out (231 projects, overruns 53%): any step over: raised 45%, followed by an overrun 66%, catching 57% of overruns; their sum over: raised 45%, followed by an overrun 66%, catching 57% of overruns
+  warning, a third of the steps done, clean: the steps still to come over their own r 0.8 (266 projects, 54% of them): any step over: raised 53%, followed 63%, catching 62%; their sum over: raised 53%, followed 63%, catching 62%
 
 == msha
 msha days: 500 projects
-  correlation: intraclass correlation of the steps' log errors within projects -0.06 (366 projects with 2+ steps); over r 0.8: steps 0.23, totals 0.22
-  interaction: rank correlation of the project's log error with its distinct nodes +0.34, with how many others select the same nodes +0.34; over r 0.8 for the quarter with most nodes 0.38, the rarest quarter 0.08
-  order: the elapsed value, along paths 16% (over 0.21) against the steps' sum 18% (over 0.18); projects whose steps overlapped 17%
-  percentiles: totals over the r 0.8 of the sum 0.22, over the sum of r 0.8s 0.21 (nominal 0.20); the sum of r 0.8s 1.00 times the r 0.8 of the sum (median)
-  warning, half the steps done (366 projects, overruns 27%): any step over: raised 45%, followed by an overrun 39%, catching 64% of overruns; their sum over: raised 22%, followed by an overrun 59%, catching 48% of overruns
+  correlation: intraclass correlation of the steps' log errors within projects -0.04 (366 projects with 2+ steps); over r 0.8: steps 0.24, totals 0.26
+  interaction: rank correlation of the project's log error with its distinct nodes -0.03, with how many others select the same nodes -0.03; over r 0.8 for the quarter with most nodes 0.37, the rarest quarter 0.24
+  order: the elapsed value, along paths 14% (over 0.25) against the steps' sum 15% (over 0.21); projects whose steps overlapped 17%
+  percentiles: totals over the r 0.8 of the sum 0.26, over the sum of r 0.8s 0.24 (nominal 0.20); the sum of r 0.8s 1.00 times the r 0.8 of the sum (median)
+  warning, half the steps done (366 projects, overruns 26%): any step over: raised 42%, followed by an overrun 38%, catching 62% of overruns; their sum over: raised 21%, followed by an overrun 56%, catching 46% of overruns
+  warning, half the steps done, the 7 already past the whole's r 0.8 left out (359 projects, overruns 25%): any step over: raised 41%, followed by an overrun 35%, catching 59% of overruns; their sum over: raised 20%, followed by an overrun 52%, catching 42% of overruns
+  warning, half the steps done, clean: the steps still to come over their own r 0.8 (366 projects, 25% of them): any step over: raised 42%, followed 23%, catching 39%; their sum over: raised 21%, followed 27%, catching 23%
+  warning, a third of the steps done (366 projects, overruns 26%): any step over: raised 30%, followed by an overrun 35%, catching 41% of overruns; their sum over: raised 30%, followed by an overrun 35%, catching 41% of overruns
+  warning, a third of the steps done, the 3 already past the whole's r 0.8 left out (363 projects, overruns 25%): any step over: raised 29%, followed by an overrun 34%, catching 39% of overruns; their sum over: raised 29%, followed by an overrun 34%, catching 39% of overruns
+  warning, a third of the steps done, clean: the steps still to come over their own r 0.8 (366 projects, 26% of them): any step over: raised 30%, followed 25%, catching 28%; their sum over: raised 30%, followed 25%, catching 28%
 
 == wahis
 wahis days: 342 projects
@@ -81,12 +125,25 @@ wahis days: 342 projects
   order: the elapsed value, along paths 59% (over 0.42) against the steps' sum 59% (over 0.42); projects whose steps overlapped 0%
   percentiles: totals over the r 0.8 of the sum 0.42, over the sum of r 0.8s 0.42 (nominal 0.20); the sum of r 0.8s 1.00 times the r 0.8 of the sum (median)
   warning, half the steps done (224 projects, overruns 45%): any step over: raised 6%, followed by an overrun 100%, catching 13% of overruns; their sum over: raised 6%, followed by an overrun 100%, catching 13% of overruns
+  warning, half the steps done, the 29 already past the whole's r 0.8 left out (195 projects, overruns 36%): any step over: raised 0%, followed by an overrun nan%, catching 0% of overruns; their sum over: raised 0%, followed by an overrun nan%, catching 0% of overruns
+  warning, half the steps done, clean: the steps still to come over their own r 0.8 (224 projects, 39% of them): any step over: raised 6%, followed 0%, catching 0%; their sum over: raised 6%, followed 0%, catching 0%
+  warning, a third of the steps done (220 projects, overruns 45%): any step over: raised 0%, followed by an overrun nan%, catching 0% of overruns; their sum over: raised 0%, followed by an overrun nan%, catching 0% of overruns
+  warning, a third of the steps done, the 18 already past the whole's r 0.8 left out (202 projects, overruns 41%): any step over: raised 0%, followed by an overrun nan%, catching 0% of overruns; their sum over: raised 0%, followed by an overrun nan%, catching 0% of overruns
+  warning, a third of the steps done, clean: the steps still to come over their own r 0.8 (220 projects, 45% of them): any step over: raised 0%, followed nan%, catching 0%; their sum over: raised 0%, followed nan%, catching 0%
 
-== mimic-iv
-mimic-iv duration: 499 projects
-  correlation: intraclass correlation of the steps' log errors within projects -0.07 (497 projects with 2+ steps); over r 0.8: steps 0.20, totals 0.18
-  interaction: rank correlation of the project's log error with its distinct nodes -0.02, with how many others select the same nodes -0.14; over r 0.8 for the quarter with most nodes 0.23, the rarest quarter 0.23
-  order: the elapsed value, along paths 38% (over 0.18) against the steps' sum 38% (over 0.18); projects whose steps overlapped 0%
-  percentiles: totals over the r 0.8 of the sum 0.18, over the sum of r 0.8s 0.17 (nominal 0.20); the sum of r 0.8s 1.02 times the r 0.8 of the sum (median)
-  warning, half the steps done (497 projects, overruns 18%): any step over: raised 34%, followed by an overrun 32%, catching 61% of overruns; their sum over: raised 24%, followed by an overrun 41%, catching 55% of overruns
+== mimic-iv-hospital
+mimic-iv-hospital duration: 0 projects
+
+== etp
+etp turnaround: 344 projects
+  correlation: intraclass correlation of the steps' log errors within projects +0.02 (342 projects with 2+ steps); over r 0.8: steps 0.35, totals 0.38
+  interaction: rank correlation of the project's log error with its distinct nodes -0.02, with how many others select the same nodes -0.02; over r 0.8 for the quarter with most nodes 0.45, the rarest quarter 0.42
+  order: the elapsed value, along paths 96% (over 0.38) against the steps' sum 96% (over 0.38); projects whose steps overlapped 0%
+  percentiles: totals over the r 0.8 of the sum 0.38, over the sum of r 0.8s 0.42 (nominal 0.20); the sum of r 0.8s 0.80 times the r 0.8 of the sum (median)
+  warning, half the steps done (344 projects, overruns 38%): any step over: raised 51%, followed by an overrun 70%, catching 92% of overruns; their sum over: raised 36%, followed by an overrun 98%, catching 92% of overruns
+  warning, half the steps done, the 119 already past the whole's r 0.8 left out (225 projects, overruns 5%): any step over: raised 24%, followed by an overrun 4%, catching 17% of overruns; their sum over: raised 2%, followed by an overrun 50%, catching 17% of overruns
+  warning, half the steps done, clean: the steps still to come over their own r 0.8 (344 projects, 28% of them): any step over: raised 51%, followed 29%, catching 52%; their sum over: raised 36%, followed 36%, catching 45%
+  warning, a third of the steps done (344 projects, overruns 38%): any step over: raised 34%, followed by an overrun 94%, catching 83% of overruns; their sum over: raised 34%, followed by an overrun 94%, catching 83% of overruns
+  warning, a third of the steps done, the 102 already past the whole's r 0.8 left out (242 projects, overruns 12%): any step over: raised 6%, followed by an overrun 50%, catching 24% of overruns; their sum over: raised 6%, followed by an overrun 50%, catching 24% of overruns
+  warning, a third of the steps done, clean: the steps still to come over their own r 0.8 (344 projects, 37% of them): any step over: raised 34%, followed 52%, catching 47%; their sum over: raised 34%, followed 52%, catching 47%
 

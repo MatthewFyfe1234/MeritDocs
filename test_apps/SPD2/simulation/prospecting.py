@@ -5,9 +5,8 @@
    py -m simulation.prospecting <task>
 
    A dataset's task is named <prefix>-<function>, the function in simulation/<dataset>/prospecting.py (PREFIXES):
-   levy-rejected runs simulation/levy/prospecting.py's rejected(), mimic-transfer-mixed-sepsis
-   simulation/mimic_iv/prospecting.py's transfer_mixed_sepsis(). Each function's docstring says what it tests. The
-   tasks across datasets are in TASKS."""
+   levy-rejected runs simulation/levy/prospecting.py's rejected(), etp-contexts simulation/etp/prospecting.py's
+   contexts(). Each function's docstring says what it tests. The tasks across datasets are in TASKS."""
 
 import contextlib
 import importlib
@@ -156,25 +155,10 @@ forecasting.CONTEXTS.update({
 
 def fallback(least=20):
     """A step forecast in its context only where at least least past projects have records there, and without it
-       where the context holds none matching the project's categories: a context then leaves no project without a
-       forecast the plain one would give, nor forecasts on a handful of records."""
-    def wrap(forecast):
-        counts, kept = {}, []
-
-        def thinned(s, m, i, trace, selections, mu, T, context=None, **kw):
-            if context is not None:
-                key = (id(trace), s, m, context)
-                if key not in counts:
-                    kept.append(trace)                   # held, so its id is not reused
-                    counts[key] = {r.project for r in trace if r.step == s and r.metric == m and context(r)}
-                if len(counts[key] - {i}) < least:        # the project forecast not counted among its past
-                    context = None
-            samples = forecast(s, m, i, trace, selections, mu, T, context, **kw)
-            if samples is None and context is not None:  # none in the context matching the project's categories
-                samples = forecast(s, m, i, trace, selections, mu, T, None, **kw)
-            return samples
-        return thinned
-    return hooks.forecasting(wrap)
+       where the context holds none matching the project's categories: the model's own fallback
+       (business.project.in_context_or_wider), given the threshold through the model (2026-12-07; before, the
+       rule kept here as a hook on the forecast)."""
+    return hooks.model(least=least)
 
 
 def coarser(dataset_id, metric, steps, fine, coarse, prefix, per_fold, saved):
@@ -194,12 +178,12 @@ PREFIXES = {"levy": ("levy", "levy"), "pharma": ("pharma", "pharma"), "lade": ("
             "dslib": ("dslib-it", "dslib_it"), "housing": ("dslib-construction", "dslib_construction"),
             "sf": ("sf-buildings", "sf_buildings"), "bpic": ("bpic2012", "bpic2012"), "scales": ("scales", "scales"),
             "moodle": ("moodle", "moodle"), "msha": ("msha", "msha"), "hot": ("hot", "hot"),
-            "wahis": ("wahis", "wahis"), "mimic": ("mimic-iv", "mimic_iv")}
+            "wahis": ("wahis", "wahis"), "etp": ("etp", "etp")}
 
 # The tasks across datasets, which no dataset's folder holds: (dataset or None, "module:function" in simulation)
 TASKS = {**{f"trust-{t}": (None, f"trust:{t}") for t in ("gates", "rounding", "consistency", "deliveries")},
          **{f"order-{d}": (d, (lambda d: lambda: importlib.import_module("simulation.trust").order(d))(d))
-            for d in ("levy", "mimic-iv", "msha", "dslib-construction", "dslib-it", "wahis", "moodle", "bpic2012",
+            for d in ("levy", "msha", "dslib-construction", "dslib-it", "wahis", "moodle", "bpic2012",
                       "sf-buildings", "scales", "hot", "pharma", "lade", "etp", "mimic-iv-hospital")},   # every dataset
          **{f"hardening-{t}": (None, f"hardening:{t.replace('-', '_')}") for t in ("executors-k", "transfer-alike")}}
 

@@ -17,6 +17,14 @@ def teams():
     main("dslib-it", "duration", "hours", planned=True)
 
 
+def earned_schedule():
+    """The final duration in working days at each tracking period, the model against the workbooks' earned schedule
+       EAC(t), as for the houses (simulation.dslib_construction.prospecting.earned_schedule, 2026-12-05): the days
+       elapsed and the root's actual duration bridge the trace's working hours to the EAC(t)'s calendar finish."""
+    from simulation.dslib_construction.prospecting import earned_schedule as run
+    run(dataset="dslib-it")
+
+
 def periods():
     """The final cost forecast at each of Vanhoucke's tracking periods (each workbook's Tracking Overview), against
        the final actual cost (the last period's AC), as for the houses (simulation.dslib_construction.periods):
@@ -143,7 +151,9 @@ def level_of_effort():
        root's; project management has no plan of its own): rank correlations; and
        each project's project management forecast, leave-one-out, from the other projects as their median, as their
        median ratio to the other work times this project's, and to the span likewise. The other work and the span
-       are known only at the end, so those two are bounds on what following them could give, not forecasts."""
+       are known only at the end, so those two are bounds on what following them could give, not forecasts. All
+       three are comparators: the model's metric dependencies are within a step (business.analysis.forecasting,
+       depends), so a step scaled to other steps' work is not the model's to forecast."""
     import business
     import preparation
     from simulation.scoring import spearman

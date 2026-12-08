@@ -1,14 +1,14 @@
 == dslib-it
-dslib-it: 14 projects with dated nodes, 7 learnt from, 7 forecast; 10 select a node after the cut
-  forecast from a matching current selection for 0 of 7 projects, from matching descriptors too for 0
-  Brier skill against the base rate, all pairs (78): given the selection +0.000, given its descriptors too +0.000 (base rate's Brier 0.1910)
-  Brier skill against the base rate, uncertain pairs (77): given the selection +0.000, given its descriptors too +0.000 (base rate's Brier 0.1805)
+dslib-it: 16 projects with dated nodes, 8 learnt from, 8 forecast; 12 select a node after the cut
+  forecast from a matching current selection for 0 of 8 projects, from matching descriptors too for 0
+  Brier skill against the base rate, all pairs (98): given the selection +0.000, given its descriptors too +0.000 (base rate's Brier 0.1930)
+  Brier skill against the base rate, uncertain pairs (96): given the selection +0.000, given its descriptors too +0.000 (base rate's Brier 0.1866)
 
 == dslib-construction
-dslib-construction: 16 projects with dated nodes, 8 learnt from, 8 forecast; 15 select a node after the cut
-  forecast from a matching current selection for 0 of 8 projects, from matching descriptors too for 0
-  Brier skill against the base rate, all pairs (102): given the selection +0.000, given its descriptors too +0.000 (base rate's Brier 0.2987)
-  Brier skill against the base rate, uncertain pairs (102): given the selection +0.000, given its descriptors too +0.000 (base rate's Brier 0.2987)
+dslib-construction: 24 projects with dated nodes, 12 learnt from, 12 forecast; 21 select a node after the cut
+  forecast from a matching current selection for 0 of 12 projects, from matching descriptors too for 0
+  Brier skill against the base rate, all pairs (239): given the selection +0.000, given its descriptors too +0.000 (base rate's Brier 0.2952)
+  Brier skill against the base rate, uncertain pairs (239): given the selection +0.000, given its descriptors too +0.000 (base rate's Brier 0.2952)
 
 == levy
 levy: 225 projects with dated nodes, 112 learnt from, 113 forecast; 152 select a node after the cut
@@ -61,10 +61,3 @@ wahis: 10756 projects with dated nodes, 5378 learnt from, 5378 forecast; 0 selec
 == lade
 lade: 31391 projects with dated nodes, 15695 learnt from, 15696 forecast; 0 select a node after the cut
   forecast from a matching current selection for 15696 of 15696 projects, from matching descriptors too for 15656
-
-== mimic-iv
-mimic-iv: 23350 projects with dated nodes, 11768 learnt from, 11582 forecast; 18920 select a node after the cut
-  forecast from a matching current selection for 11448 of 11582 projects, from matching descriptors too for 11360
-  Brier skill against the base rate, all pairs (33498): given the selection +0.617, given its descriptors too +0.617 (base rate's Brier 0.1112)
-  Brier skill against the base rate, uncertain pairs (30150): given the selection +0.618, given its descriptors too +0.617 (base rate's Brier 0.1235)
-

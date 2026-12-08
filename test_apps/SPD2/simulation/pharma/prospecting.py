@@ -29,6 +29,34 @@ def waste():
         evaluate("pharma", "evaluation-waste", "waste")
 
 
+def material():
+    """The material a batch uses, as the tablets pressed (made and rejected), forecast whole through the evaluation on
+       the batch's descriptors, its tablets to make the minimum derivable from them (2026-12-05). Three checks: the
+       share of batches whose forecast at r 0.5 sits at or above the minimum; the typical error and the share over at
+       r 0.8 (nominal 0.20); and the records below the minimum, counted and listed as tells."""
+    with model(uses={"hours": BATCH, "tablets pressed": BATCH}):
+        e = evaluate("pharma", "evaluation-pressed", "tablets pressed")
+    M = business.load_model("pharma")
+    size = {i: next(x.values["tablets"] for x in sel.instances.values() if x.node == "batch")
+            for i, sel in M["selections"].items()}
+    ps = [p for p in e["projects"] if p["model"].get(0.5) is not None]
+    above = sum(p["model"][0.5] >= size[p["project"]] for p in ps)
+    print(f"\nTablets pressed against the minimum (the batch's tablets to make), {len(ps)} batches forecast:")
+    print(f"  forecast at r 0.5 at or above the minimum: {above} of {len(ps)}; at r 0.8: "
+          f"{sum(p['model'][0.8] >= size[p['project']] for p in ps)}")
+    print(f"  typical error {pct(st.median(error(p['actual'], p['model'][0.5]) for p in ps))}, over at r 0.8 "
+          f"{two(sum(beyond(p['actual'], p['model'][0.8]) for p in ps) / len(ps))} (nominal 0.20); median waste "
+          f"above the minimum {pct(st.median(p['actual'] / size[p['project']] - 1 for p in ps))}")
+    done = {}
+    for r in M["trace"]:
+        if r.metric == "tablets pressed":
+            done[r.project] = done.get(r.project, 0) + r.value
+    below = sorted((i, y, size[i]) for i, y in done.items() if y < size[i])
+    print(f"  records below the minimum (tells): {len(below)} of {len(done)} batches")
+    for i, y, s in below:
+        print(f"    batch {i}: {y:,.0f} pressed against {s:,.0f} to make ({y / s - 1:+.1%})")
+
+
 def opening():
     """The opening batch of a campaign against the rest: start-up, waste and the forecasts' errors."""
     M = business.load_model("pharma")

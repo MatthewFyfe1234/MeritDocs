@@ -76,12 +76,12 @@ forecast: its 4-6% of the spread is less than splitting the past records 12 or 5
 
 Each context mixed in rather than filtered (mixed-contexts.txt): each step forecast from everyone's records mixed
 with those sharing its value by h / (h + 20), against a placebo mixed alike. The weekday mixed 58% (integration 51%,
-testing 55%), filtered 58% (53%, 55%), its placebo 60% (65%, 80%); the month mixed 61% (testing 84%), the week 61%
+testing 55%), filtered 58% (52%, 55%; rerun 2026-12-07), its placebo 60% (65%, 80%); the month mixed 61% (testing 84%), the week 61%
 (83%), against 60% (80%) without. Mixed or filtered, the weekday pays and the month and week do not.
 
-The ladder of gains, leave-one-out (ladder.txt, 500 issues): the whole issue 60%, its steps 64%, with the descriptors
-64%, the weekday 58%, the agent mixed in 65%, the agent only where they have five or more records at the step 65%;
-the whole issue with the descriptors 64%; 0.22-0.25 over at r 0.8.
+The ladder of gains, leave-one-out (ladder.txt, 500 issues, 2026-12-07): the whole issue 59%, its steps 64%, with the
+descriptors 65%, the weekday 58%, the agent mixed in 65%, the agent only where they have five or more executions at
+the step 64%; the whole issue with the descriptors 60%; 0.22-0.25 over at r 0.8.
 
 Further contexts with the fallback (moodle-contexts.txt, rerun): load, the agent's day, time elapsed, the release
 cycle (domain-specific: weeks to the next release, under 4 the freeze) and the last 90 days leave the whole issue at
@@ -137,14 +137,14 @@ agent's own record gains 4-5 points at testing and nothing at integration, and c
 both. As context on the main forward run, mixed in at h / (h + 20) (two-contexts.txt): integration 67% to 68%, 0.16
 to 0.23; testing 76% to 73%, 0.21 to 0.24.
 
-Development and stability (executor-trends.txt, each month adjusted):
+Development and stability (executor-trends.txt, each month adjusted; against the model's forecast, 2026-12-07):
 
 | Step | People | Per doubling of own experience (95% interval) | Getting quicker | Rank correlation, halves |
 |---|---|---|---|---|
-| Develop | 70 | -5.0% (-13.1% to +4.2%) | 49% | 0.20 |
-| Peer review | 77 | -3.0% (-9.4% to +2.9%) | 52% | 0.61 |
-| Integrate | 14 | +4.4% (-1.5% to +8.6%) | 57% | 0.30 |
-| Test | 51 | -6.7% (-14.1% to -0.1%) | 65% | 0.53 |
+| Develop | 70 | -4.8% (-11.8% to +3.7%) | 53% | 0.19 |
+| Peer review | 77 | -4.2% (-10.7% to +1.9%) | 52% | 0.62 |
+| Integrate | 14 | +5.5% (+0.2% to +9.0%) | 36% | 0.30 |
+| Test | 51 | -7.2% (-14.8% to -0.5%) | 67% | 0.52 |
 
 ## Transfer
 
@@ -163,14 +163,14 @@ blocks, so few are running at a block's start.
 ### Forecasting during progress
 
 Forecasting during progress: the turnaround still to come after k steps done, 500 issues
-(unfolding-turnaround-paired.txt), each checkpoint on the issues every arm forecast. Each cell: typical error (over at
-r 0.8).
+(unfolding-turnaround-paired.txt, rerun 2026-12-07), each checkpoint on the issues every arm forecast. Each cell:
+typical error (over at r 0.8).
 
 | Steps done | n | Model | Adjusted by the issue's own record | Baseline | Closer: model / baseline |
 |---|---|---|---|---|---|
-| 1 | 500 | 53% (0.15) | 97% (0.35) | 64% (0.09) | 342 / 158 |
-| 2 | 417 | 62% (0.17) | 90% (0.22) | 79% (0.01) | 359 / 58 |
-| 3 | 152 | 65% (0.17) | 86% (0.30) | 86% (0.01) | 147 / 5 |
+| 1 | 500 | 53% (0.15) | 97% (0.35) | 64% (0.09) | 341 / 159 |
+| 2 | 417 | 62% (0.18) | 90% (0.22) | 79% (0.01) | 359 / 58 |
+| 3 | 152 | 66% (0.16) | 86% (0.30) | 86% (0.01) | 147 / 5 |
 
 Sign test p < 0.001 at each.
 
@@ -178,16 +178,18 @@ Sign test p < 0.001 at each.
 
 The issue's own record so far, gentler than the adjustment above (own-record.txt, the same checkpoints): how far its
 done steps ran over their forecasts carried into the rest by a share fitted on the issues begun before it (20 or
-more). The share fitted is 0.13 after one step, 0.16 after two, 0.22 after three; the error 57%, 64%, 70% against the
-model's 53%, 62%, 65%; after one step the record is further from the actual than the model in 269 issues against 211
-(p 0.009), and than a placebo (another issue's record) in 273 against 207. A step running over says nothing useful
+more). Rerun 2026-12-07: the share fitted is 0.13 after one step, 0.16 after two, 0.23 after three; the error 57%,
+65%, 69% against the model's 53%, 62%, 66%; after one step the record is further from the actual than the model in
+268 issues against 212 (p 0.01), and than a placebo (another issue's record) in 271 against 209. A step running over says nothing useful
 about the steps after it; carried in, it does slight harm.
 
 ### Effects across the network
 
 Effects across the network (downstream.txt): the developer and the review, done by another, measured fairly (each
-reviewer's own tendency taken out, developers whose issues reached 3+ reviewers): 5.5% of the review's variation
-between developers (no shuffle of 200 as high), rank correlation 0.51 between halves of the dates.
+reviewer's own tendency taken out, developers whose issues reached 3+ reviewers; against the model's forecast of the
+review, 2026-12-07): 6.6% of the review's variation between developers (no shuffle of 200 as high), rank correlation
+0.39 between halves of the dates. Knowing the developer does not sharpen the review's forecast (99% pooled, 112% with
+the developer).
 
 ### Self-assigned against assigned work
 
@@ -216,6 +218,110 @@ integration 35 against 32, testing 13.0 against 13.3; on a log scale 72, 39, 12.
 a fraction of an hour at testing. The queue's length does not set the wait; the weekly cycle, which the weekday
 carries, does.
 
+### Criteria on performance, newcomers set aside and a placebo
+
+Floors set at the cut, everything read through the model (floors.txt, 2026-12-07; work, 4 steps, 4,000 second-half
+steps done by one agent, against the model's forecast, which already reads the issue's type and priority, so
+floors-like.txt is the same): the level floor admits 1.04 times the forecast and 0.27 over its r 0.8, against the
+excluded's 4.48 and 0.39; the r 0.8 floor 1.44 and 0.28 against 4.42 and 0.39. The experience floor admits the
+quicker (3.17 against 4.35) but no fewer overruns (0.37 against 0.39); among agents known before the cut 3.90 and
+0.38. The performance floors hold.
+
+### Allocation from the trace, read back
+
+Each second-half job done by one agent alone (work), the eligible agents at the cut (5 or more executions of each of
+the job's steps, the model's count) ranked by the model's forecast for the job in each one's context, the jobs the
+top pick did against those someone else did (allocation.txt, 2026-12-07; 1,500 jobs drawn, 937 scored). The top pick
+did 25: 0.26 times the model's forecast (everyone's), typical error 96%, 0.40 over its r 0.8, against the others' 3.79,
+279% and 0.36 (912 jobs). Within like cases, 2 groups have jobs both ways, the top pick 0.09 times the others in
+both. Quicker typically, with a longer tail. The trace's pick was rarely the one who did the work (under 3% of jobs),
+and an association: who took a job was not set by the trace. The same issues' other jobs, done by others: none to
+compare. By who chose the developer: the top pick did 1 self-assigned development, so the split cannot be read.
+
+The pick read at r 0.8, the contract's risk, rather than the median, did 41 jobs, 0.38 times the forecast and 0.24
+over its r 0.8, within like cases 0.20 times the others (2 groups). By pool size, the effect sits where the top pick
+does the work: pools of 33 eligible or fewer (24 of its 25 jobs).
+
+Against chance (allocation.txt, 2026-12-07): 50 placebo picks, each a random eligible agent for every job, none as
+quick within like cases as the trace's top pick (0.09 times the others); resampling the 27 agents who did the work,
+not the jobs, the 95% interval is 0.04 to 0.20 times. It holds, on 25 jobs in 2 groups.
+
+### Contention under self-selection
+
+A development contested where two or more developers assigned the issue to themselves before it moved into progress
+(simulation/moodle/contention.py, contention.txt, 2026-12-07; 6,634 developments, 5,118 with the model's forecast and
+the developer among the self-assigners, 123 contested). Contested developments take 7.19 times the model's forecast
+(leave-one-out), 0.37 over its r 0.8, against 1.09 and 0.22 uncontested; within like issues (same type and priority,
+11 groups with 3 or more each way) 3.45 times, slower in 9 groups, quicker in 2 (p 0.07). On 18 contested issues in
+the second half where the winner and another claimant both have the model's forecast in their own context, the
+winner is the better ranked in 9 (50%, chance): whoever holds the issue last is not the one the model would pick.
+Where the better ranked did win, 1.08 times the forecast and 0.11 over; where not, 44 times and 0.56 over, on 9
+issues each. The log cannot tell a contest
+from an agreed handover, and a hard issue may be handed on because it is hard, so the slowness may be the cause of
+the contention rather than its effect.
+
+Whether the issue was hard before the contest (2026-12-05): development is an issue's first job, so no job precedes
+the claims; its story points, estimated at planning, are what is known of it before them. Contested issues carry 2.60
+times their like issues' story points, uncontested 1.00 (17 contested with points, 502 uncontested; within like issues
+2 groups, both higher, too few to test). After the contest, the same issues' other jobs (review, integration,
+testing), done by others, run 2.74 times the model's forecast, the uncontested 1.58; within like issues 1.80 times,
+slower in 9 of 11 groups (p 0.07). Both point the same way: the contested issues were the larger and harder ones,
+estimated so before anyone claimed them and slower for everyone after. Hardness goes with the contention; the contest
+is not shown to add to it.
+
+### Attribution within the week and like issues
+
+No weekly rota shows in the records: each week a pool of about three integrators shares the integrations (the
+busiest a median 46%), close to evenly by issue, leaning a little by component (an integrator's issues overlap the
+others' components 0.045 against 0.052 shuffled). Within one week and one kind of issue, who took an issue is near
+chance, a stand-in for random assignment. Each job's work as a ratio to the model's forecast of it, against its
+cell's median, cells of the same ISO week, type, priority and components (simulation/moodle/integrators.py,
+integrators.txt, 2026-12-07; 200 shuffles of the agents within cells):
+
+- Integrators (2,459 records in 879 cells, 16 integrators): 2.5% of the variation lies between them, beyond every
+  shuffle; their medians 0.97-1.18 times their cells' (quartiles). By week, type and priority alone, 2.1%, and their
+  order across the two halves of the dates does not hold (rank correlation -0.29, few integrators). Integrators
+  differ a little, not stably.
+- Testers (2,978 records in 1,121 cells, 55 testers): 9.7% between them, beyond every shuffle; medians 0.86-1.15
+  times their cells'; their order holds across the halves (+0.52, shuffled +0.00). By week, type and priority alone,
+  11.2% and +0.75. Testers differ, stably, with the week and the kind of issue held.
+
+The nearest the verified sources come to random assignment: who tests an issue matters beyond the issue, who
+integrates it hardly.
+
+### Deviations, the certain overruns set aside
+
+With half an issue's steps done (claims.txt, 2026-12-05; 500 issues, 24% overrunning): the summed flag followed by
+an overrun 81% of the time, a single step's 68%. Leaving out the 78 whose time so far already passed the whole
+issue's r 0.8 (422, 9% overrunning): the summed flag 45%, catching 48% of overruns; a single step's 31%, catching 55%.
+Weaker than first read, still five times the base. Earlier, at a third of the steps (the 54 already past left out;
+384 issues, 13% overrunning): a flag followed by an overrun 34% of the time, catching 34%: still useful early.
+
+### Contracts over the eligible agents
+
+Each job's contract, turnaround, forecast from the pooled records of the agents eligible for it, against everyone's
+(contracts-eligible.txt; 300 second-half projects, 1,016 jobs): 85% either way, 0.19 over at r 0.8 either way, job by
+job identical (developer 99%, integrator 63%, peer reviewer 135%, tester 68%). With no floor, every agent who has done
+a job is eligible for it, so their records are everyone's. With a floor of five first-half records at the job
+(contracts-eligible-floor5.txt): 85% either way, 0.19 over either way, job by job within two points; the eligible
+agents' forecast closer on 589 jobs, further on 427 (p < 0.001), by too little to move the typical error.
+
+The general form across sources (within-week.txt, simulation.within_week, the week with type and priority; rerun
+2026-12-07, each issue step against the model's forecast first): developers 10.2% between them (+0.30 across halves),
+peer reviewers 11.0% (+0.56), testers 11.2% (+0.75), integrators 2.1% (-0.29), each beyond every shuffle.
+
+### Checks on chance (2026-12-05)
+
+- Deviations, clean (claims.txt): with the outcome the steps still to come over their own r 0.8, the flag follows the
+  base (half done: 18% against 17%; a third done: 23% against 18%). The 45% against 31% before counted the flagged
+  steps in their own outcome: no warning ahead of time shown.
+- Criteria (floors.txt, 2026-12-07; gap in overruns at r 0.8, excluded less admitted): the level and r 0.8 floors
+  +0.11, 0 and 1 placebo draws of 50 as high, +0.02 to +0.20 resampling agents (about 33 each side); the experience
+  floor +0.02 (19 draws; -0.09 to +0.13), not shown beyond chance.
+- Persistence within the week and like issues (within-week.txt, 2026-12-07; integrators.txt): testers +0.75 on 15, 1
+  of 199 shuffles as high (with components, +0.52 on 13, 7 of 200); peer reviewers +0.56 on 20, none of 200;
+  developers +0.30 on 14, 23 of 199, not shown; integrators -0.29 on 5, not shown.
+
 ## Reading
 
 - The weekday cuts integration's error from 66% to 52% and testing's from 80% to 55%, calibration held.
@@ -232,5 +338,5 @@ carries, does.
 - A developer's code changes how long its review takes, whoever reviews it.
 - The person helps a little where the step forecasts at all: testers (77% to 64% with a handful of past tests),
   integrators (77% to 72%); not development or review, which nothing forecasts.
-- Testers get quicker with experience (7% per doubling, interval just clear of no change); developers and
-  integrators keep their places less than people elsewhere (0.20, 0.30).
+- Testers get quicker with experience (7% per doubling, interval just clear of no change), integrators slower (6%,
+  just clear too, on 14); developers and integrators keep their places less than people elsewhere (0.19, 0.30).

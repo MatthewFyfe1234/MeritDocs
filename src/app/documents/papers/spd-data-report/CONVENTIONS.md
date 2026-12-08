@@ -13,7 +13,8 @@ For the central report and every source report. Prose follows the papers' CONVEN
 ## Codes
 
 - M1-M4, how the master process was taken; S1-S3, how selections were inferred (central report, Sections 3.1-3.2).
-- G1-G8, what the sources do not record (central report, Section 2.1), in the order of how much each limits the tests: Descriptors, Steps, Products, Exposure, Timing, Telemetry, Findings, Self-selection. Each source report lists its codes, then a table of example descriptors (G1).
+- G1-G8, what the sources do not record (central report, Section 2.3), in the order of how much each limits the tests: Descriptors, Steps, Products, Exposure, Timing, Telemetry, Findings, Self-selection. Each source report lists its codes, then a table of example descriptors (G1).
+- L1-L3, the limits of the data and of how it was tested (central report, Section 5): Confounding, Round values, Short windows. Each source report lists those that apply after its scoring. Not in the sources table.
 
 ## Terms
 
