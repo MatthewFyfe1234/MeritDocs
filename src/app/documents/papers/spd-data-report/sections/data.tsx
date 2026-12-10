@@ -12,7 +12,9 @@ export function Data() {
       <h2>The data</h2>
       <h3>Sources</h3>
       <Figure table caption="The sources at a glance. Master process and selection: the ways set out in Sections 3.1 and 3.2; time: Section 2.2. *DSLIB IT and DSLIB construction: names used here for the subsets of DSLIB's software and construction projects used, as their reports explain.">
-      <table>
+      {/* Ten columns: narrower cell padding than the paper's default, so the table fits the page width */}
+      <style>{'.paper-sources th, .paper-sources td { padding-left: 1mm; padding-right: 1mm; }'}</style>
+      <table className="paper-sources">
         <thead>
           <tr>
             <th>Source</th><th>Domain</th><th>Kind</th><th>Project unit</th><th>Projects</th><th>Steps</th><th>Agents</th>

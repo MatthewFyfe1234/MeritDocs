@@ -15,7 +15,7 @@ const isStaged = (f: unknown): f is Partial<Record<Stage, ReactNode>> =>
 /** What the sources do not record that the model would use, coded for the source reports to cite, in the order of
     how much each limits the tests. */
 export const GAPS = {
-  G1: ['Descriptors', 'Several sources record attributes that serve as descriptors, but in none are they comprehensive.'],
+  G1: ['Descriptors', 'Several sources record attributes that serve as descriptors, but in none are they comprehensive, and most describe the whole project, at the root, so every step reads the same values. Below the root, only DSLIB’s planned values and the machine shop’s part features sit on the nodes whose steps they bear on.'],
   G2: ['Steps', 'Most sources time the work at one step per job, so none gives a job broken into steps as the paper’s conventions set out.'],
   G3: ['Products', 'Few sources record the products steps pass on, so most arcs are inferred from the order in which steps occur, or reasoned.'],
   G4: ['Exposure', 'In nearly all sources an agent’s count of executions starts with the data rather than with their first work, and no source records a criterion in force.'],
@@ -30,8 +30,7 @@ export type GapId = keyof typeof GAPS;
     only where a source does what it names. */
 export const LIMITS = {
   L1: ['Confounding', 'Where a context travels with the work or with another context, the records cannot tell their effects apart.'],
-  L2: ['Round values', 'Values bunch on round numbers, so part of the error is the recording’s, which no forecast can remove.'],
-  L3: ['Short windows', 'Forward folds learn only from projects already ended, so long-running projects run long against both forecasts.'],} as const;
+  L2: ['Round values', 'Values bunch on round numbers, so part of the error is the recording’s, which no forecast can remove.'],} as const;
 export type LimitId = keyof typeof LIMITS;
 
 /** Authoring in its four parts, each a paragraph or more, in this order in every report. */
@@ -66,6 +65,8 @@ export type Dataset = {
   /** How the forecasts were tested and scored, where the source departs from or adds to the central report's: the
       folds, the forecasts compared, and the target where it can be read more than one way. */
   scoring?: ReactNode;
+  /** The metric the checklist's figures are on, named above them; a row on another opens its note with it. */
+  metric?: string;
   /** What the checklist shows for this source, in a few paragraphs: the figures, the reasons and what is specific to
       it; by stage, each under its part of the checklist, or as one block after the whole (the older form). */
   findings?: ReactNode | Partial<Record<Stage, ReactNode>>;
@@ -103,7 +104,7 @@ export function makeReport(d: Dataset): PaperConfig {
       <>
         <h2>Introduction</h2>
         <p>
-          This report sets out evidence from {d.name} in support of the claims of the SPD paper.  Section 2 describes the data and its preparation, Section 3 the method and Section 4 the findings, by stage of dynamic scheduling.
+          This report sets out evidence from {d.name} on the claims of the SPD paper. Section 2 describes the data and its preparation, Section 3 the method and Section 4 the findings, by stage of dynamic scheduling.
         </p>
         <h2>The data</h2>
         <h3>Source</h3>
@@ -124,6 +125,7 @@ export function makeReport(d: Dataset): PaperConfig {
         <h3>Authoring the master</h3>
         {isAuthoring(d.authoring) ? (
           <>
+            <p><strong>Note:</strong> the master process is in Appendix A.</p>
             {d.authoring.process ?? todo('The master process in figures: the way it was taken (M1-M4), its steps and jobs, its arcs given and reasoned, and what was left out, with counts.')}
             {d.authoring.specification ?? todo('The master specification and selections in figures: what the nodes are, what binds them as descriptors, the way selections were inferred (S1-S3), and the distinct selections and processes.')}
             {d.authoring.choices ?? todo('The judgements specific to the domain, those a reader in the field would question.')}
@@ -131,24 +133,24 @@ export function makeReport(d: Dataset): PaperConfig {
           </>
         ) : d.authoring ?? todo('The master in four parts: the process in figures, the specification and selections in figures, the choices specific to the domain, and the master against the records.')}
         <h3>Forecasting and scoring</h3>
-        {d.scoring ?? todo('How the forecasts were tested (forward in time or leave-one-out, and why), the forecasts the model is set against, the projects scored and any not forecast, and the target where it can be read more than one way; the definitions as in the central report.')}
+        {d.scoring ?? todo('How the forecasts were tested (forward in time or leave-one-out, and why), any comparison particular to the source (what the reference class forecast matches on, any other method), the projects scored and any left out, and the target where it can be read more than one way; the process baseline, plain median and scores are defined in the central report, not here.')}
         {d.limits ? (
           <p>
             The findings are limited, as the coverage report codes it (its Section 5):{' '}
             {d.limits.map(l => `${l}, ${LIMITS[l][0]}`).join('; ')}.
           </p>
-        ) : todo('The limits on the tests, by their codes in the coverage report (L1-L3).')}
+        ) : todo('The limits on the tests, by their codes in the coverage report (L1-L2).')}
         <h2>Findings</h2>
         <Legend />
         {isStaged(d.findings) ? stages.map(stage => (
           <Fragment key={stage}>
             <h3>{stage}</h3>
-            <Checklist entries={withDerived(d)} stage={stage} />
+            <Checklist entries={withDerived(d)} stage={stage} metric={d.metric} />
             {(d.findings as Partial<Record<Stage, ReactNode>>)[stage]}
           </Fragment>
         )) : (
           <>
-            <Checklist entries={withDerived(d)} />
+            <Checklist entries={withDerived(d)} metric={d.metric} />
             {d.findings ?? todo('What the checklist shows for this source: the forecasting from the process baseline on, the context, control, and what is specific to the source, with the figures and their reasons.')}
           </>
         )}

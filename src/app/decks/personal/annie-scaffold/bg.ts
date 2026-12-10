@@ -36,7 +36,7 @@ export const BG: Record<string, string> = {
   'Thyroid': 'Щитовидна жлеза',
   'Thyroid hormone by mistake': 'Тиреоиден хормон по грешка',
   'Thyrozol': 'Тирозол',
-  'Blood tests: normal, normal, overactive, normal': 'Кръвни изследвания: норма, норма, хипертиреоидизъм, норма',
+  'Blood tests: normal, normal, overactive, normal, normal': 'Кръвни изследвания: норма, норма, хипертиреоидизъм, норма, норма',
   "Symptoms began in 2007-08, on the left side. Parkinson's treatment began in 2014. A Lyme screening test was positive in Jul 2025; confirmatory tests in 2026 were negative.":
     'Симптомите започват през 2007-08, от лявата страна. Лечението за Паркинсон започва през 2014. Скринингов тест за Лайм е положителен през юли 2025; потвърдителните тестове през 2026 са отрицателни.',
   "From 2022 many treatments overlap, so any change can't be put down to one of them.":
@@ -430,7 +430,8 @@ export const BG: Record<string, string> = {
   'Ceruloplasmin at the low end of normal; urine copper low': 'Церулоплазмин в долната граница на нормата; ниска мед в урината',
   'Blood count': 'Кръвна картина',
   'May 2017': 'май 2017',
-  'Iron-deficiency anaemia (Hb 98). Normal in 2022': 'Желязодефицитна анемия (Hb 98). Нормална през 2022',
+  'May 2017 to Dec 2026': 'май 2017 до дек. 2026',
+  'Iron-deficiency anaemia (Hb 98) in 2017. Normal in 2022 and Dec 2026': 'Желязодефицитна анемия (Hb 98) през 2017. Нормална през 2022 и дек. 2026',
   'Lyme: screening and confirmatory tests': 'Лайм: скринингови и потвърдителни тестове',
   'Jul 2025': 'юли 2025',
   'Feb 2023 to May 2026': 'февр. 2023 до май 2026',
@@ -440,9 +441,9 @@ export const BG: Record<string, string> = {
   'Darkfield microscopy is not a validated test. The Jul 2025 blot pages are missing':
     'Микроскопията в тъмно поле не е валидиран тест. Страниците с блотовете от юли 2025 липсват',
   'Thyroid: TSH, FT4, FT3': 'Щитовидна жлеза: TSH, FT4, FT3',
-  'Nov 2025 to Nov 2026, 17 tests': 'ноем. 2025 до ноем. 2026, 17 изследвания',
-  'Overactive Jul 2026, after medication taken by mistake. Normal on 20 Nov 2026':
-    'Хипертиреоидизъм през юли 2026, след лекарство, прието по грешка. Нормални стойности на 20 ноем. 2026',
+  'Nov 2025 to Dec 2026, 18 tests': 'ноем. 2025 до дек. 2026, 18 изследвания',
+  'Overactive Jul 2026, after medication taken by mistake. Normal on 20 Nov and 7 Dec 2026':
+    'Хипертиреоидизъм през юли 2026, след лекарство, прието по грешка. Нормални стойности на 20 ноем. и 7 дек. 2026',
   'Thyroid antibodies: TPO, thyroglobulin, TRAb': 'Тиреоидни антитела: TPO, тиреоглобулин, TRAb',
   '2011 to Aug 2026': '2011 до авг. 2026',
   'TPO and thyroglobulin high since 2011, and rising. TRAb negative': 'TPO и тиреоглобулин високи от 2011 и покачващи се. TRAb отрицателни',

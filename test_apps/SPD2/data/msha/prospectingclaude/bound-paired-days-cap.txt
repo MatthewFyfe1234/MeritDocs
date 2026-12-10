@@ -1,0 +1,6 @@
+msha days: the amount still to come after k steps done, the model with and without the steps running at each fold's start counted, on the checkpoints both forecast; typical error (over at r 0.8)
+  as is: 972 checkpoints forecast
+  bounded: 978 checkpoints forecast
+  after 1 done (n 324): as is 13% (0.23) | bounded 13% (0.19); bounded against as is closer in 153, further in 171, sign test p 0.345
+  after 2 done (n 324): as is 14% (0.27) | bounded 13% (0.23); bounded against as is closer in 164, further in 160, sign test p 0.868
+  after 3 done (n 324): as is 18% (0.29) | bounded 17% (0.27); bounded against as is closer in 172, further in 152, sign test p 0.291

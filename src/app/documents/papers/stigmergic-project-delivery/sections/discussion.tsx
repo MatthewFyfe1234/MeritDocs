@@ -152,8 +152,8 @@ export function Discussion() {
           <strong>Market dynamics</strong> follow from agents claiming contracts, a market for steps in which
           incentives decide how agents come to be eligible for demanding work, and whether they take it up. By default a contract goes to whichever eligible
           agent claims it first, and nothing rewards taking a hard job over an easier one, so hard jobs may go
-          unclaimed. Floors also exclude newcomers, who cannot gain the exposure a step requires but by credited
-          exposure, outside the model. A contract could also carry a range of its forecast, rather than the
+          unclaimed. Floors also exclude newcomers, who cannot gain the exposure a step requires except by exposure
+          credited from outside the trace. A contract could carry a range of its forecast, rather than the
           baseline alone, with reward rising toward its better end. How contracts might reward taking up hard jobs, and gaining
           eligibility for them, is a matter for the organisations or markets that offer contracts, and unexplored
           here.
@@ -185,6 +185,24 @@ export function Discussion() {
           and maintenance in the care of a patient&rsquo;s health, each with a specification of its own. Production taken a batch or unit at a time fits it, as in the data reports&rsquo; tablets and
           machine shop, but continuous production, with no unit to bound a project, has not been generalised to or
           tested.
+        </p>
+      </Rev>
+      <Rev block>
+        <p>
+          <strong>The project&rsquo;s boundary</strong> is fixed by the master, whose terminal stands for outside the
+          process at either end. A project that delivers an intermediate product, as a factory making only panels,
+          or receives one made elsewhere, as a site receiving them, needs a master of its own. A master could
+          instead set the furthest product delivered and the rawest input received, each project choosing its
+          boundary within them.
+        </p>
+      </Rev>
+      <Rev block>
+        <p>
+          <strong>Choosing between processes</strong> for the same product, as offsite construction against
+          traditional, lies above any one project. The model accumulates forecasts within a project&rsquo;s process,
+          and comparing alternative selections by them is not yet modelled. It is one reason the operators of
+          accumulation are left open, since a choice across alternatives takes a minimum where converging paths
+          within a process take a maximum.
         </p>
       </Rev>
       <Rev block>
@@ -221,7 +239,7 @@ export function Discussion() {
           reason, so forecasts conditioned on an agent, and the premise that exposure predicts performance, are
           confounded much as dosing is in Section 4. Random assignment, as of judges to cases, removes the
           confounding, and allocating a share of work, as a check on choice, would reveal the bias in use. The
-          contract&rsquo;s forecast also pools over agents, so those faster than the pool gain by claiming and slower
+          contract&rsquo;s forecast pools over agents, so those faster than the pool gain by claiming and slower
           ones overrun, and claims sort agents in ways the forecast does not reflect.
         </p>
       </Rev>

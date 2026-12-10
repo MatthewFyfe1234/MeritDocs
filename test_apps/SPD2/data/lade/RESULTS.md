@@ -40,7 +40,8 @@ shuffles. The hour is a real difference within a courier, not who works when, th
 
 The ladder of gains, leave-one-out (ladder.txt, 500 pickups): the whole pickup 50%, its one step 50%, with the
 descriptors 31%, the hour 29%, the courier mixed in 29%, and only where they have five or more records 29%; the whole
-pickup with the descriptors 31%.
+pickup with the descriptors 31%. With a 95% interval on each rung's gain, the pickups resampled (2026-12-08): the
+descriptors a gain (-25 to -15 points); the hour and the courier within chance.
 
 Cut coarser, or with the fallback to no context where fewer than 20 past pickups share the value (lade-coarse.txt,
 rerun), on the 416 pickups every run forecast: hour bands 30%, the hour with the fallback 29%, against 31% without.
@@ -119,8 +120,26 @@ their cells'.
 
 - Criteria (floors.txt, 2026-12-07): the level floor +0.20 in overruns, no placebo draw of 50 as high, +0.16 to +0.24
   resampling couriers, but on 8 and 7 of them; the r 0.8 floor +0.05 (14 draws) and the experience floor +0.04 (12
-  draws), none.
+  draws), none. Against the agent's own forecast (2026-12-08): the level floor +0.11, 1 placebo draw of 50 as high,
+  +0.05 to +0.18, the one floor in any source that adds to a forecast knowing the agent; the r 0.8 floor +0.04 (20
+  draws) and the experience floor +0.03 (18), none.
 - Persistence within the week (within-week.txt, 2026-12-07): couriers +0.87 on 10, 2 of 200 shuffles as high.
+
+### Running steps as at least this long
+
+Each pickup running at a month's start entered the model's past at least as long as it had run
+(simulation/running_bound.py, running-bound.txt, 2026-12-08; contexts off, 416 pickups, 5 to 11 added a month):
+unchanged, 28% and 0.19 over at r 0.8 either way. Pickups are short, so few are running at the cut. Likewise the
+learning curve forward (learning-curve-bounded.txt, 30%) and floors (floors-bounded.txt; the level floor +0.11
+against the courier's own forecast, 1 of 50 placebos, as before). With running pickups given to the baseline too
+(simulation/baseline_bound.py, baseline-bound.txt; proper-scores-both.txt): both unchanged and level (closer in 202
+against 189, p 0.54). Under the one rule, capped, and with the past settled (baseline-bound-cap.txt, settled.txt,
+2026-12-09): the same, level.
+
+### Less history needed, with every categorical descriptor
+
+The area type is read already (learning-curve-bounded-cap-categorical.txt, 2026-12-09): as before. From 10, both
+forecast 321 of 400, 50% (0.37 over at r 0.8) against 47% (0.37); from all, 30% (0.12) against 29% (0.12).
 
 ## Reading
 

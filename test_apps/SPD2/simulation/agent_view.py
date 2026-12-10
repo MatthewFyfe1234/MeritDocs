@@ -19,6 +19,8 @@ agent, a week or a context against, so what they find is beyond what the model a
 import hashlib
 import json
 import os
+import random
+import sys
 import time
 import zlib
 
@@ -38,7 +40,9 @@ class View:
     """A dataset cut in half: the model, the metric, the past at the cut and each second-half piece of work done by one
        agent alone, (project, steps, agent, value)."""
 
-    def __init__(self, dataset, metric, job=False, cap=None):
+    def __init__(self, dataset, metric, job=False, cap=None, bounded=False):
+        """With bounded (2026-12-08), the steps running at the cut join the past at least as long as they had run
+           (simulation.running_bound); only the elapsed metric is bounded so, and only where the dates are cut."""
         self.M = M = business.load_model(dataset)
         self.metric, self.memo = metric, {}
         G, S = M["G"], M["selections"]
@@ -54,6 +58,13 @@ class View:
             self.first = lambda p: p in start and start[p] < cut
             ended = lambda r: (r.project, r.step) in times and times[(r.project, r.step)][1] < cut
         self.past = [r for r in M["trace"] if self.first(r.project) and ended(r)]
+        if bounded and dataset not in SHIFTED:
+            from simulation.running_bound import Running
+            later = {p for p in start if not self.first(p)}
+            added = Running(M).added(self.past, cut, later, random.Random(0))
+            print(f"{dataset} {metric}: {len(added)} steps running at the cut added at least as long as they had run",
+                  file=sys.stderr, flush=True)
+            self.past = self.past + added
         units = {}                                       # (project, step or job): [records]
         for r in M["trace"]:
             if r.metric == metric and isinstance(r.value, (int, float)) and r.project in S:

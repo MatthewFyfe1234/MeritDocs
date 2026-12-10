@@ -14,7 +14,7 @@ class Step:
     id: str
     name: str
     job: str                                     # J(s), the id of its job
-    functions: frozenset = frozenset()           # F(s), the tool functions it requires (2026-12-07)
+    functions: frozenset = frozenset()           # F(s), the tool functions it requires
 
 
 @dataclass
@@ -36,7 +36,7 @@ class Metric:
                                                  # at the step joins the descriptors in its fit, as a fall
                                                  # in blood pressure on the dose given
     better: str = "less"                         # "less" (time, cost) or "more" (a yield): which way is
-                                                 # overrun, so read at Q_r or Q_1-r (2026-12-07)
+                                                 # overrun, so read at Q_r or Q_1-r
 
 
 @dataclass
@@ -61,6 +61,14 @@ class MasterProcess:
 # --------------------------------------------------------------------------------------------------
 
 
+# A formula is arithmetic over descriptors, each named alone, d, where only one node at the step has a
+# descriptor of that name, or with its node, x.d. These functions combine a list of values, a single
+# value counting as a list of one
+as_list = lambda v: v if isinstance(v, list) else [v]
+FUNCTIONS = {"max": lambda v: max(as_list(v)), "min": lambda v: min(as_list(v)),
+             "sum": lambda v: sum(as_list(v)), "len": lambda v: len(as_list(v))}
+
+
 def read_master_process(data):
     """Builds G from its JSON form, {jobs: [{id, name}], steps: [{id, name, job, functions}], arcs: [{product,
        src, tgt, formulas}], metrics: [{name, kind, steps, depends, better}]}, with src or tgt null for
@@ -75,14 +83,6 @@ def read_master_process(data):
                for item in data.get("metrics", [])}
     arcs = [Arc(a["product"], a["src"], a["tgt"], a.get("formulas", {})) for a in data["arcs"]]
     return MasterProcess(steps, arcs, metrics, jobs)
-
-
-# A formula is arithmetic over descriptors, each named alone, d, where only one node at the step has a
-# descriptor of that name, or with its node, x.d. These functions combine a list of values, a single
-# value counting as a list of one
-as_list = lambda v: v if isinstance(v, list) else [v]
-FUNCTIONS = {"max": lambda v: max(as_list(v)), "min": lambda v: min(as_list(v)),
-             "sum": lambda v: sum(as_list(v)), "len": lambda v: len(as_list(v))}
 
 
 def formula_names(formula):

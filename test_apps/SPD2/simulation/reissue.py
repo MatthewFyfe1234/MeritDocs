@@ -10,6 +10,9 @@ structure), and the full selection. Each offered (business.offer), the job's con
 how often the grown selection touches the job; and where it does, the original and re-issued
 contracts' typical error (|actual - forecast| / forecast at r 0.5) and share over at r 0.8.
 
+DSLIB's selections are its baseline schedules, every activity planned before the work (PLANNED): there the selection
+when a job began is the whole plan (2026-12-08).
+
 The re-issued contract is offered from the final selection, nodes added after the job ended among them, so it knows
 more than a re-issue during the job could: an upper bound on what re-issuing gains.
 
@@ -34,6 +37,11 @@ METRIC = {"levy": "hours", "dslib-it": "cost", "dslib-construction": "cost",
           # the sources whose selections grow in execution (2026-12-05), at most CAP projects evenly spaced
           "msha": "days", "scales": "duration", "mimic-iv-hospital": "duration"}
 CAP = 500
+# the sources whose selection is the baseline schedule, every activity planned before the work starts
+# (importers.import_dslib, import_dslib_construction: each activity read from the schedule, its actuals from the last
+# tracking period): the selection known when a job begins is the whole plan, so none grows (2026-12-08; before, read
+# from the work begun, which counted the plan's later activities as an extension)
+PLANNED = {"dslib-it", "dslib-construction"}
 
 
 def main(dataset):
@@ -67,8 +75,11 @@ def main(dataset):
             began = min((first[(i, s)] for s in full.steps if job_of[s] == j and (i, s) in first), default=None)
             if began is None or (i, j) not in actual:
                 continue
-            keep = {x["id"] for x, _ in inst if start(x) is None or start(x) <= began}
-            S0 = read_selection(partial(trees[i], keep))
+            if dataset in PLANNED:                       # the baseline schedule's selection, known before the work
+                S0 = S
+            else:
+                keep = {x["id"] for x, _ in inst if start(x) is None or start(x) <= began}
+                S0 = read_selection(partial(trees[i], keep))
             jobs += 1
             if not extends(j, S0, S, mu, G):
                 continue

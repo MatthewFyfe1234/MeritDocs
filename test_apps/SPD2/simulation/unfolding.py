@@ -314,6 +314,11 @@ if __name__ == "__main__":
     merge = next((tuple(a[6:].split(":")) for a in sys.argv[3:] if a.startswith("merge=")), None)
     remaining = "remaining" in sys.argv[3:]
     timeleft = "timeleft" in sys.argv[3:]
-    report(dataset, metric, unfolding(dataset, metric, limit, dependent=dependent, merge=merge, remaining=remaining),
-           dependent, paired, tag=(f"-merged-{merge[0]}" if merge else "") + ("-remaining" if remaining else "")
-           + ("-timeleft" if timeleft else ""), timeleft=timeleft)
+    bounded = "bounded" in sys.argv[3:]                  # the steps running at each fold's start in its past, at least
+    import contextlib                                    # as long as they had run (simulation.running_bound, 2026-12-08)
+    from simulation.running_bound import bounded as bound
+    with bound(dataset) if bounded else contextlib.nullcontext():
+        found = unfolding(dataset, metric, limit, dependent=dependent, merge=merge, remaining=remaining)
+    report(dataset, metric, found, dependent, paired, tag=(f"-merged-{merge[0]}" if merge else "")
+           + ("-remaining" if remaining else "") + ("-timeleft" if timeleft else "") + ("-bounded" if bounded else ""),
+           timeleft=timeleft)

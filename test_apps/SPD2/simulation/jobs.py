@@ -13,7 +13,10 @@ The job's total is the sum of its steps' values: right for a metric totalled ove
 job's steps run one after another.
 
    py -m simulation.jobs <dataset> <metric> [projects]     writes data/<dataset>/jobs-<metric>.txt
-   py -m simulation.jobs <dataset> <metric> others [n]     leave-one-out on n projects (1000), jobs-<metric>-others.txt"""
+   py -m simulation.jobs <dataset> <metric> others [n]     leave-one-out on n projects (1000), jobs-<metric>-others.txt
+   py -m simulation.jobs <dataset> <metric> bounded [projects]     forward, the steps running at each fold's start in
+                                                   its past at least as long as they had run (simulation.running_bound,
+                                                   2026-12-08), jobs-<metric>-bounded.txt"""
 
 import statistics as st
 import sys
@@ -94,7 +97,12 @@ def leave_one_out(dataset_id, metric, n=1000):
 
 
 if __name__ == "__main__":
-    if "others" in sys.argv[3:]:
+    if "bounded" in sys.argv[3:]:                        # the steps running at each fold's start in its past, at
+        from simulation.running_bound import bounded     # least as long as they had run (2026-12-08)
+        args = [a for a in sys.argv[3:] if a != "bounded"]
+        with bounded(sys.argv[1]):
+            main(sys.argv[1], sys.argv[2], int(args[0]) if args else None, tag="-bounded")
+    elif "others" in sys.argv[3:]:
         args = [a for a in sys.argv[3:] if a != "others"]
         leave_one_out(sys.argv[1], sys.argv[2], int(args[0]) if args else 1000)
     else:

@@ -30,8 +30,9 @@ export const checklist: readonly {
   id: string; stage: Stage; group?: string; sub?: true; name: string; claim: string; tone?: Tone;
   /** In Forecasting & risk, where the rows' figures are scored, set on the first row of each. */
   level?: string;
-  /** A row standing for the rest of an open-ended group, its claim shown as it is, never as a gap to fill. */
-  open?: true;
+  /** A row standing for the rest of an open-ended group, its claim shown as it is, never as a gap to fill; in a
+      source, one row in its place for each entry keyed with its prefix that the checklist does not name. */
+  open?: true; prefix?: string;
 }[] = [
   { id: 'build', stage: PLAN, name: 'Authoring', claim: 'The domain translates into SPD’s master objects.' },
   { id: 'derivation', stage: PLAN, name: 'Derivation', claim: 'Each project’s selection derives the steps and order its records show.' },
@@ -42,14 +43,14 @@ export const checklist: readonly {
   { id: 'selfselect-outcome', stage: PLAN, group: CONTRACTS, sub: true, name: 'Outcome', claim: 'Self-selected work goes better than assigned work.' },
   { id: 'selfselect-bias', stage: PLAN, group: CONTRACTS, sub: true, name: 'Bias in the trace', claim: 'Self-selection biases the trace towards agents’ strengths.' },
   { id: 'allocation', stage: PLAN, group: CONTRACTS, name: 'Allocation from the trace', claim: 'The eligible agent the trace ranks first for a job does it better than the others eligible.' },
-  { id: 'forecasting', stage: RISK, level: PROJECT, name: 'Process baseline', claim: 'Forecasts accumulated from each step’s past records, with no descriptors or context, are calibrated at the risk level set.' },
-  { id: 'thinning', stage: RISK, name: 'Less history needed', claim: 'Forecasts built from each step’s records need fewer past projects than forecasts of the whole project.' },
+  { id: 'forecasting', stage: RISK, level: PROJECT, name: 'Process baseline', claim: 'Forecasts accumulated from each step’s past records, with no descriptors or context, are calibrated at the risk level set, and give the error the other factors are measured against.' },
   { id: 'selection', stage: RISK, name: 'Against reference class forecasting', claim: 'Forecasts built from each step’s records are more accurate than forecasts of the whole project from past projects’ totals.', tone: 'blue' },
-  { id: 'metric-kind', stage: RISK, name: 'Any kind of metric', claim: 'The model forecasts any metric the trace records, numerical or categorical, a category as its distribution over the categories.' },
+  { id: 'metric-kind', stage: RISK, open: true, prefix: 'metric-', name: '… (other metrics)', claim: 'The model forecasts any metric the trace records, such as the materials a step uses or the carbon it emits, a category as its distribution over the categories.' },
   { id: 'descriptors', stage: RISK, group: DESCRIPTORS, name: 'Numerical descriptors', claim: 'Metrics of a step scale with associated numerical descriptor values.' },
   { id: 'descriptors-categorical', stage: RISK, group: DESCRIPTORS, name: 'Categorical descriptors', claim: 'Metrics of a step differ with associated categorical descriptor values.' },
   { id: 'materials', stage: RISK, group: DESCRIPTORS, name: 'Materials', claim: 'A product’s state before a step forecasts the materials the step uses, and their quantity.' },
   { id: 'dependent', stage: RISK, group: DESCRIPTORS, name: 'Dependent metrics', claim: 'A metric is forecast at the quantity of another it depends on (a dose and its response).' },
+  { id: 'thinning', stage: RISK, group: DESCRIPTORS, name: 'Less history needed', claim: 'Forecasts built from each step’s records need fewer past projects than forecasts of the whole project.' },
   { id: 'transfer', stage: RISK, name: 'Transfer', claim: 'Steps shared across project types let a sparse type be forecast from the records of others.' },
   { id: 'along-paths', stage: RISK, group: ACCUMULATION, name: 'Along the path', claim: 'Elapsed values accumulated along the process forecast better than the steps’ sum, where steps overlap.' },
   { id: 'merge', stage: RISK, group: ACCUMULATION, name: 'At a merge', claim: 'At a step fed by several paths, the maximum taken over their distributions forecasts better than the critical path of medians.' },
@@ -60,7 +61,7 @@ export const checklist: readonly {
   { id: 'context-tool', stage: RISK, group: CONTEXT, name: 'Tool', claim: 'A step’s metric differs with the tool it is done with.' },
   { id: 'context-material', stage: RISK, group: CONTEXT, name: 'Material', claim: 'A step’s metric differs with the material it uses.' },
   { id: 'context-hour', stage: RISK, group: CONTEXT, name: 'Time of day', claim: 'A step’s metric differs with the hour it is done.' },
-  { id: 'context-other', stage: RISK, group: CONTEXT, open: true, name: '…', claim: 'A step’s metric differs with other contexts, such as the weekday, a deadline, the client, the contract or the agent’s certification.' },
+  { id: 'context-other', stage: RISK, group: CONTEXT, open: true, prefix: 'context-', name: '… (other contexts)', claim: 'A step’s metric differs with other contexts, such as the weekday, a deadline, the client, the contract or the agent’s certification.' },
   { id: 'context-spread', stage: RISK, group: CONTEXT, name: 'A context’s own spread', claim: 'A context changes the spread of a step’s metric, and the change persists over time.' },
   { id: 'context-apart', stage: RISK, group: CONTEXT, name: 'Attribution', claim: 'The trace separates the effects of agent, tool and material.' },
   { id: 'exposure-level', stage: RISK, group: CONTEXT, name: 'Effects of exposure', claim: 'A context’s typical value and spread at a step change with its exposure, as an agent learns or a tool wears.' },
@@ -82,23 +83,31 @@ export const checklist: readonly {
 /** A group's claim, given once on its heading row where its rows share one. */
 const groupClaims: Record<string, string> = {};
 
+/** Each row's code, its stage's letter and its place in the stage (P1, F1, C1), for citing a row in the prose. */
+const stageLetter: Record<Stage, string> = { Plan: 'P', 'Forecasting & risk': 'F', Control: 'C' };
+const codes: Record<string, string> = Object.fromEntries(stages.flatMap(stage =>
+  checklist.filter(t => t.stage === stage).map((t, i) => [t.id, `${stageLetter[stage]}${i + 1}`])));
+/** A row's code by its id, as the prose cites it. */
+export const codeOf = (id: TestId) => codes[id];
+
 /** The checklist's rows under each stage, a level's and a group's name given before its first row. */
 const byStage = stages.map(stage => ({
   stage,
   rows: checklist.filter(t => t.stage === stage).map((t, i, rows) => ({
-    ...t, opensLevel: t.level, inLevel: rows.slice(0, i + 1).reverse().find(r => r.level)?.level,
+    ...t, code: codes[t.id] as string | undefined, opensLevel: t.level,
+    inLevel: rows.slice(0, i + 1).reverse().find(r => r.level)?.level,
     opensGroup: t.group && t.group !== rows[i - 1]?.group ? t.group : undefined,
   })),
 }));
-/** A further context's row name, from its key: context-weekday reads Weekday. */
-const contextName = (key: string) => {
-  const s = key.replace(/^context-/, '').replace(/-/g, ' ');
+/** An open row's further row name, from its key: context-weekday reads Weekday, metric-cost Cost. */
+const extraName = (key: string, prefix: string) => {
+  const s = key.slice(prefix.length).replace(/-/g, ' ');
   return s.charAt(0).toUpperCase() + s.slice(1);
 };
 /** A level's heading row, across the table. */
 const levelRow = (level: string, key: string) => (
   <tr key={key}>
-    <td colSpan={3} style={{ ...groupRule, borderTop: '1px solid #777', fontWeight: 600, fontSize: '9pt' }}>{level}</td>
+    <td colSpan={3} style={{ borderTop: '1px solid #777', borderBottom: groupRule.borderTop, fontWeight: 600, fontSize: '9pt' }}>{level}</td>
   </tr>
 );
 
@@ -111,9 +120,11 @@ const statusCol: CSSProperties = {
   textAlign: 'center', verticalAlign: 'top', borderLeft: '0.5px solid #bbb', borderRight: '0.5px solid #bbb',
 };
 
-/** A row's name cell, indented under its group, and further under the row before it. */
-const nameCell = (t: { name: string; group?: string; sub?: true }) => (
-  <td style={t.sub ? { paddingLeft: '10mm' } : t.group ? { paddingLeft: '5mm' } : undefined}>{t.name}</td>
+/** A row's name cell, its code first, indented under its group, and further under the row before it. */
+const nameCell = (t: { name: string; group?: string; sub?: true; code?: string }) => (
+  <td style={t.sub ? { paddingLeft: '10mm' } : t.group ? { paddingLeft: '5mm' } : undefined}>
+    {t.code && <span style={{ color: '#888', fontSize: '8pt', marginRight: '1.5mm' }}>{t.code}</span>}{t.name}
+  </td>
 );
 
 export type TestId = string;
@@ -121,22 +132,19 @@ export type TestId = string;
 export type Status = 'tested' | 'partial' | 'not shown' | 'not testable';
 
 /** A row's status and note; in Forecasting & risk, also its typical error (%) and share over at r = 0.8 (at the level
-    its heading gives, a step row naming its step in the note), and, from the same run and projects, the typical error
-    without the row's factor (from) and the reference class forecast's (ref). A figure is given only where both sides
-    come from one run; a best band goes in the note, never a cell. */
+    its heading gives, a step row naming its step in the note). A comparison, with the factor's absence or another
+    forecast, goes in the note with its label; a best band goes in the note, never a cell. */
 export type ChecklistEntry = {
-  status: Status; note: ReactNode; error?: number; over?: number; from?: number; base?: false;
-  ref?: number;
-  /** The figure columns that cannot apply to the row, shown n/a: the row is the baseline (from), or is tested by
-      another measure than a typical error. The reference class at step level is n/a without saying so. A column
-      left empty otherwise shows –, a figure that could be given and is not. */
+  status: Status; note: ReactNode; error?: number; over?: number; base?: false;
+  /** The figure columns that cannot apply to the row, shown n/a: the row is tested by another measure than a typical
+      error. A column left empty otherwise shows –, a figure that could be given and is not. */
   na?: readonly Figure[];
 };
-type Figure = 'error' | 'over' | 'from' | 'ref';
+type Figure = 'error' | 'over';
 
 /** Forecasting & risk's note cell: the figures, then the note, in fixed columns down the stage. */
 const figuresGrid: CSSProperties = {
-  display: 'grid', gridTemplateColumns: '11mm 11mm 11mm 12mm 1fr', columnGap: '1.5mm',
+  display: 'grid', gridTemplateColumns: '11mm 11mm 1fr', columnGap: '1.5mm',
 };
 const figure: CSSProperties = { textAlign: 'center' };
 /** Whatever is absent, greyed alike so the figures and the rows tested stand out: a row the source cannot test, a
@@ -151,7 +159,9 @@ const breakable: CSSProperties = { breakInside: 'auto' };
 const pct = (n?: number) => (n === undefined ? '' : `${n}%`);
 export type DatasetChecklist = Partial<Record<TestId, ChecklistEntry>>;
 
-/** The same column widths for every status table: the item, its status, and the note taking the rest. */
+/** The same column widths for every status table: the item, its status, and the note taking the rest. The name's
+    width is set on its heading too, which the browser holds to where the col alone gives way to wide notes. */
+const nameWidth = '41mm';
 const columns = (
   <colgroup>
     <col style={{ width: 'calc(24% - 10px)' }} />
@@ -201,17 +211,26 @@ export function withDerived(
 
 /** One dataset's checklist: a row per test, with its status and a one-line note (the result, or why not). Given a
     stage, only that stage's rows, its heading left to the text around the table. */
-export function Checklist({ entries, stage: only }: { entries: DatasetChecklist; stage?: Stage }) {
+export function Checklist({ entries, stage: only, metric }: { entries: DatasetChecklist; stage?: Stage; metric?: string }) {
+  /** The metric the figures are on, across the figure columns above their headings. */
+  const metricHead = metric && (
+    <span style={{ ...figureHead, gridColumn: '1 / 3', borderBottom: groupRule.borderTop, paddingBottom: '0.5mm' }}>
+      Primary metric: {metric}
+    </span>
+  );
   const note = (t: (typeof checklist)[number] & { inLevel?: string }, e?: ChecklistEntry) => {
-    const atStep = t.inLevel === STEP;
     const text = e?.note ?? (t.open ? '' : <span className="paper-todo">{t.claim}</span>);
-    if (!t.inLevel || !SCORED.has(t.inLevel) || (t.open && !e)) return text;
+    /** In a stage with figure columns, a row without figures keeps its note in the note column, past the empty
+        figure columns, so the notes line up down the table. */
+    const figured = t.stage === RISK || t.stage === CONTROL;
+    const unfigured = <div style={figuresGrid}><span /><span /><span>{text}</span></div>;
+    if (!t.inLevel || !SCORED.has(t.inLevel) || (t.open && !e)) return figured ? unfigured : text;
     /** A figure, or, in grey with the other things absent, n/a where it cannot apply and – where it could be given
         and is not; nothing for an untestable row. */
     const cell = (f: Figure, value?: string) => {
       if (value !== undefined) return value;
       if (!e || e.status === 'not testable') return '';
-      return e.na?.includes(f) || (f === 'ref' && atStep)
+      return e.na?.includes(f)
         ? <span style={{ ...absent, fontSize: '7.5pt' }}>n/a</span>
         : <span style={absent}>–</span>;
     };
@@ -219,8 +238,6 @@ export function Checklist({ entries, stage: only }: { entries: DatasetChecklist;
       <div style={figuresGrid}>
         <span style={figure}>{cell('error', e?.error === undefined ? undefined : pct(e.error))}</span>
         <span style={figure}>{cell('over', e?.over === undefined ? undefined : e.over.toFixed(2))}</span>
-        <span style={figure}>{cell('from', e?.from === undefined ? undefined : pct(e.from))}</span>
-        <span style={figure}>{cell('ref', e?.ref === undefined ? undefined : pct(e.ref))}</span>
         <span>{text}</span>
       </div>
     );
@@ -233,23 +250,23 @@ export function Checklist({ entries, stage: only }: { entries: DatasetChecklist;
       <td>{note(t, e)}</td>
     </tr>
   );
-  /** The source's contexts beyond those the checklist names, each a row of its own in place of the open row. */
+  /** The source's entries beyond those the checklist names under an open row's prefix (further contexts, further
+      metrics), each a row of its own in place of the open row. */
   const named = new Set(checklist.map(c => c.id));
-  const extraContexts = Object.keys(entries).filter(k => k.startsWith('context-') && !named.has(k));
+  const extras = (prefix: string) => Object.keys(entries).filter(k => k.startsWith(prefix) && !named.has(k));
   return (
     <table style={breakable}>
       {columns}
       <thead>
         <tr>
-          <th style={{ verticalAlign: 'bottom' }}>Test</th>
+          <th style={{ verticalAlign: 'bottom', width: nameWidth }}>Test</th>
           <th style={{ ...statusCol, verticalAlign: 'bottom' }}>Status</th>
           <th style={{ verticalAlign: 'bottom' }}>
             {only === RISK || only === CONTROL ? (
               <div style={{ ...figuresGrid, alignItems: 'end' }}>
+                {metricHead}{metricHead && <span />}
                 <span style={figureHead}>Typical error</span>
                 <span style={figureHead}>Over at <em>r</em> 0.8</span>
-                <span style={figureHead}>Without it</span>
-                <span style={figureHead}>Reference class</span>
                 <span>Note</span>
               </div>
             ) : 'Note'}
@@ -264,10 +281,9 @@ export function Checklist({ entries, stage: only }: { entries: DatasetChecklist;
             <td style={stageRule}>
               {stage === RISK && (
                 <div style={{ ...figuresGrid, fontSize: '8pt', color: '#666' }}>
+                  {metricHead}{metricHead && <span />}
                   <span style={figure}>Typical error</span>
                   <span style={figure}>Over at <em>r</em> 0.8</span>
-                  <span style={figure}>Without it</span>
-                  <span style={figure}>Reference class</span>
                   <span />
                 </div>
               )}
@@ -284,15 +300,17 @@ export function Checklist({ entries, stage: only }: { entries: DatasetChecklist;
                   <td style={groupRule}>
                     {t.stage === RISK ? (
                       <div style={figuresGrid}>
-                        <span /><span /><span /><span /><span />
+                        <span /><span /><span />
                       </div>
                     ) : null}
                   </td>
                 </tr>
               ),
-              ...(t.id === 'context-other' ? [
-                // The open row stands for the source's further contexts: one row for each it tested.
-                ...extraContexts.map(k => row({ ...t, id: k, name: contextName(k), open: undefined }, entries[k])),
+              ...(t.prefix ? [
+                // The open row stands for the source's further contexts or metrics: one row for each it tested.
+                ...extras(t.prefix).map((k, n) => row({
+                  ...t, id: k, name: extraName(k, t.prefix!), open: undefined, code: `${t.code}${String.fromCharCode(97 + n)}`,
+                }, entries[k])),
                 ...(e ? [row(t, e)] : []),
               ] : [row(t, e)]),
             ];
@@ -320,13 +338,14 @@ export function Summary({ datasets, stage: only }: { datasets: Source[]; stage?:
   const verified = named.filter(d => d.findings !== undefined && !d.unverified);
   const preliminary = named.filter(d => d.findings === undefined || d.unverified);
   const rowIds = new Set(checklist.map(c => c.id));
-  /** A source's status on a row; on the open row, the best of its further contexts, those the checklist does not
-      name (weekday, deadline and the like). */
+  /** A source's status on a row; on an open row, the best of its own entry and its further contexts or metrics,
+      those the checklist does not name (weekday, deadline, cost and the like). */
   const statusOf = (d: Source, id: string): Status | undefined => {
     const entries = withDerived(d);
-    if (id !== 'context-other') return entries[id]?.status;
+    const prefix = checklist.find(c => c.id === id)?.prefix;
+    if (!prefix) return entries[id]?.status;
     const found = Object.entries(entries)
-      .filter(([k]) => k.startsWith('context-') && !rowIds.has(k)).map(([, e]) => e?.status);
+      .filter(([k]) => k === id || (k.startsWith(prefix) && !rowIds.has(k))).map(([, e]) => e?.status);
     return (['tested', 'partial', 'not shown', 'not testable'] as Status[]).find(s => found.includes(s));
   };
   const across = (id: string, among: Source[]) => {
@@ -355,9 +374,9 @@ export function Summary({ datasets, stage: only }: { datasets: Source[]; stage?:
       {columns}
       <thead>
         <tr>
-          <th>Claim</th>
+          <th style={{ width: nameWidth }}>Claim</th>
           <th style={statusCol}>Status</th>
-          <th>Description</th>
+          <th style={{ textAlign: 'left' }}>Description</th>
         </tr>
       </thead>
       <tbody>
@@ -389,7 +408,7 @@ export function Summary({ datasets, stage: only }: { datasets: Source[]; stage?:
                     ? (a.status ? mark[a.status] : '')
                     : <span style={toneStyle.red}>{mark[p.status]}</span>}
                 </td>
-                <td>
+                <td style={{ textAlign: 'left' }}>
                   {t.claim}
                   {sourcesLine('Shown in', a.tested, p.tested)}
                   {sourcesLine('In part in', a.partial, p.partial)}

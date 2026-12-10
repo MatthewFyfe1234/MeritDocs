@@ -3,6 +3,8 @@ change to the model that alters what it computes shows at once, whatever the dat
 
    accumulation    two steps side by side feeding a third: time along the paths is the longer side plus the third,
                    the steps' sum all three
+   into star       a step that passes nothing on counts in the project's value: one whose product goes on only to
+                   a skipped step, and a tidying step with no outgoing product
    job order       two steps of one job, unordered in the process, run one after the other once the job's order is
                    added; steps of different jobs stay unordered
    skipped step    a step a selection does not bring passes its product on: the path runs through it
@@ -17,7 +19,7 @@ change to the model that alters what it computes shows at once, whatever the dat
 
 import sys
 
-from business.analysis.accumulation import TIME, accumulate, add_job_orders, total
+from business.analysis.accumulation import TIME, accumulate, add_job_orders, product_values, total
 from business.analysis.forecasting import distribution
 from business.analysis.trace import read_trace
 from business.checks import check_master_process, check_master_specification
@@ -64,6 +66,22 @@ def accumulation():
     products = {(OUTSIDE, "a"): 0, (OUTSIDE, "b"): 0, ("a", "c"): 0, ("b", "c"): 0, ("c", OUTSIDE): 0}
     X, value = accumulate(p, own, products, TIME)
     return value == [7.0] and X["c"] == [7.0] and total(own, {"a", "b", "c"}) == [10.0]
+
+
+@check
+def into_star():
+    """X_m(star) takes in each step that passes nothing on. a alone, its product pa going on only to the skipped
+       c (as the generic dataset's i3 and i4): the project's time is a's, 3, not 0. And a tidying step d, fed from
+       outside and passing nothing on, taking 9 beside a-b-c's 7: the project's time is 9."""
+    G = read_master_process(PROCESS)
+    alone = ProjectProcess({"a"}, set())
+    _, skipped = accumulate(alone, {"a": [3.0]}, product_values(alone, G, "t", TIME, lambda e: None), TIME)
+    p = ProjectProcess({"a", "b", "c", "d"}, {("a", "c"), ("b", "c")})
+    own = {"a": [3.0], "b": [5.0], "c": [2.0], "d": [9.0]}
+    products = {(OUTSIDE, "a"): 0, (OUTSIDE, "b"): 0, (OUTSIDE, "d"): 0, ("a", "c"): 0, ("b", "c"): 0,
+                ("c", OUTSIDE): 0}
+    _, tidied = accumulate(p, own, products, TIME)
+    return skipped == [3.0] and tidied == [9.0]
 
 
 @check

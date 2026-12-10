@@ -1,0 +1,8 @@
+sf-buildings days (test), the weekdays calendar 00:00-24:00 Monday to Friday: 1000 project steps with one record, 0% starting outside the calendar; working time a median 0.71 of elapsed; trimmed over 5 times the step's median working time: 13.0% of the records
+  typical error (share over r 0.8), the steps both forecast (n 969): elapsed 73% (0.21), working 73% (0.21)
+  the steps not trimmed (n 840): elapsed 68% (0.13), working 69% (0.13), trimmed 76% (0.25)
+    step close (n 120): elapsed 72% (0.19), working 73% (0.19); not trimmed (n 113): elapsed 68% (0.17), working 70% (0.17), trimmed 67% (0.24)
+    step final (n 446): elapsed 70% (0.18), working 70% (0.18); not trimmed (n 403): elapsed 66% (0.09), working 66% (0.09), trimmed 68% (0.20)
+    step foundation (n 69): elapsed 67% (0.17), working 68% (0.17); not trimmed (n 61): elapsed 63% (0.10), working 64% (0.10), trimmed 72% (0.23)
+    step frame (n 130): elapsed 60% (0.15), working 59% (0.15); not trimmed (n 122): elapsed 58% (0.09), working 58% (0.09), trimmed 58% (0.20)
+    step review (n 189): elapsed 313% (0.36), working 311% (0.37); not trimmed (n 130): elapsed 361% (0.28), working 407% (0.29), trimmed 1726% (0.51)

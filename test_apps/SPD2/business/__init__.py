@@ -1,8 +1,7 @@
 """SPD2 business layer.
 
-Each dataset lives in data/<id>/: dataset.json (its name, its importer if any, and which metrics
-accumulate along paths), source/ (the raw data, if any), and the model's JSON files, PARTS. An importer
-(in importers/) reads its dataset's source and writes the JSON files with write_model().
+Each dataset lives in data/<id>/: dataset.json (its name and settings, such as which metrics accumulate
+along paths) and the model's JSON files, PARTS, written with write_model().
 
 list_datasets()        the datasets, as [{id, name, credit}]
 load_model(id)         one dataset's model, checked (see checks) and read
@@ -59,7 +58,7 @@ def list_datasets():
 
 
 def dataset_info(dataset_id):
-    """A dataset's dataset.json: its name, description, importer, credit and settings."""
+    """A dataset's dataset.json: its name, description, credit and settings."""
     return read(dataset_dir(dataset_id) / "dataset.json")
 
 
@@ -112,7 +111,7 @@ def _read_model(dataset_id, path):
         "contexts": settings.get("contexts", {}),        # {step: context name} (see CONTEXTS)
         "least": settings.get("least", 1),               # the past projects a context needs, the wider one's
                                                          # forecast below it (see project.in_context_or_wider)
-        "records": settings.get("records", {}),          # how the importer dates the records (importers.common.records_as)
+        "records": settings.get("records", {}),          # how the records are dated
     }
 
 

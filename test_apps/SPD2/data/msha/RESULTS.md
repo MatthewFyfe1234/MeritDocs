@@ -58,7 +58,9 @@ for shuffles within the office), against 4.3% across everyone and 52% for the of
 
 The ladder of gains, leave-one-out (ladder.txt, 500 inspections, days, 2026-12-07): the whole inspection 21%, its
 steps 17%, with the descriptors 14%, the month 17%, the office mixed in 16%, and only where it has five or more
-executions 16%; the whole inspection with the descriptors 15%; 0.14-0.22 over at r 0.8.
+executions 16%; the whole inspection with the descriptors 15%; 0.14-0.22 over at r 0.8. With a 95% interval on each
+rung's gain, the inspections resampled (2026-12-08): the steps a gain (-11 to -2 points), the month a small cost (+0.4
+to +4); the descriptors (-5 to +0.2) and the office within chance.
 
 ## Executors
 
@@ -99,7 +101,30 @@ Each step running at a quarter's start entered the model's past at least as long
 still open the baseline's alike (simulation/running_bound.py, simulation/baseline_bound.py, baseline-bound.txt), on
 all 500 inspections, days: the model 16% to 17% (ratio error 18% to 20%), calibration better (0.21 to 0.17 over at r
 0.8); the baseline 15% to 17% (17% to 20%, 0.30 to 0.27); bounded, level, the model closer in 257 inspections against
-243 (p 0.56).
+243 (p 0.56). Rerun 2026-12-08 on the model as aligned (running-bound.txt): the model 14% to 16%, 0.25 to 0.21 over
+at r 0.8, the baseline 15% and 0.30; the bound brings the mines near nominal at two points of typical error.
+
+Both arms bounded on the model as aligned (baseline-bound.txt, 2026-12-08): the model 16% (ratio error 18%, 0.21
+over at r 0.8) against the baseline's 17% (20%, 0.27), the model closer in 265 against 218 (p 0.04). Each against
+itself: the model's bounded median level with as is (224 against 242, p 0.43), the baseline's further (263 against
+204, p 0.007). During progress (simulation/bound_paired.py, bound-paired-days.txt, 324 inspections): 13% either way
+after one and two steps, 0.23 to 0.17 over at r 0.8, but after three the bounded median further in 183 against 141
+(p 0.02). Proper scores with both bounded (proper-scores-both.txt): the model ahead on pinball loss (0.14 against
+0.15) and calibration (0.21 against 0.28), the intervals clear of zero. The bound buys calibration, not closeness.
+
+Under the one rule, capped (baseline-bound-cap.txt, 2026-12-09; see EVIDENCE): the model 14% (0.23 over at r 0.8)
+against the baseline's 17% (0.30), closer in 263 against 220 (p 0.06), pinball 0.14 against 0.16 (the interval
+clear); level with as is, and during progress level at every checkpoint: the cap takes away the harm after three
+steps. The past settled (settled.txt): 14% and 0.22 against 15% and 0.29, level (215 against 182, p 0.11).
+
+The selection as known at filing (simulation/at_filing.py, baseline-bound-cap-filed.txt, 2026-12-09; 21,672 of
+36,709 inspections grew after it), both arms under the rule: the model 1614% against the baseline's 34%, closer in
+169 against 331, pinball 1.48 against 0.38. At filing an inspection holds mostly its first part; the model
+forecasts that step alone.
+
+Re-forecast as the selection grows (simulation/as_known.py, as-known-days-cap.txt, 2026-12-09): the baseline ahead
+at filing (299 against 201), the model from the first step on (182 against 144, 214 against 112, 237 against 89;
+13-18% against 17-29%), by then every part known.
 
 ### The spread around the forecast
 
@@ -122,7 +147,9 @@ under 2 employees), from the forecast's additive spread, not the violations.
 
 A job's steps added up as unrelated (jobs-days.txt, 1,000 inspections, 2026-12-07): 708 assessment jobs, typical
 error 14%; over its r 0.8 too often (0.29), adding them as if they ran long together a little better (0.27). The jobs run long more
-than either way of combining their steps allows, as the assessment and final order do alone (0.24, 0.27).
+than either way of combining their steps allows, as the assessment and final order do alone (0.24, 0.27). With the
+steps running at each fold's start counted at least as long as they had run (jobs-days-bounded.txt, 2026-12-08, 713
+jobs): 0.25, 14%; each job's contract (contracts-bounded.txt) 0.23 against 0.25.
 
 ### What the upstream agent adds downstream
 
@@ -193,8 +220,44 @@ office's (none changed a job's steps in the run before): the original contract 8
 - Deviations, clean (claims.txt): with the outcome the steps still to come over their own r 0.8, the flag follows the
   base (half done: 27% against 25%; a third: 25% against 26%): no warning ahead of time shown.
 - Criteria (floors.txt, 2026-12-07): the level and r 0.8 floors +0.14 in overruns, no placebo draw of 50 as high,
-  +0.09 to +0.18 resampling offices (42 and 41 each side); the experience floor +0.00 (26 draws), none.
+  +0.09 to +0.18 resampling offices (42 and 41 each side); the experience floor +0.00 (26 draws), none. Against the
+  office's own forecast (2026-12-08): the level and r 0.8 floors +0.00 and -0.01, -0.04 to +0.04: the gap is the
+  office's, which a forecast knowing the office carries.
 - Persistence within the week (within-week.txt, 2026-12-07): offices +0.82 on 80, none of 200 shuffles as high.
+
+### Working time against elapsed time
+
+Each step's days read as working days, weekends out (simulation/working_time.py, working-time.txt, 2026-12-08;
+1,000 steps with one record, none starting at a weekend): level, 26% either way, every step within a few points
+(abatement worse, 459% to 492%). Records over five times their step's median trimmed (7%): on those kept 25% to 21%,
+abatement far worse (764%).
+
+### Running steps counted in the other forward tests
+
+The steps running at each cut counted at least as long as they had run (2026-12-08): during progress
+(unfolding-days-paired-bounded.txt), over at r 0.8 after one, two and three steps 0.23, 0.27, 0.29 to 0.17, 0.21,
+0.23, the typical error 13-18% to 13-17%; the learning curve forward at the full past (learning-curve-bounded.txt) 19%
+to 17%, 0.13 to 0.16; floors (floors-bounded.txt) unchanged.
+
+### Less history needed, with every categorical descriptor
+
+The learning curve forward, the running steps capped, with every categorical descriptor read, adding citation type,
+injury, likelihood, negligence and standard to those read already (learning-curve-bounded-cap-categorical.txt,
+2026-12-09; 200 inspections, two draws of 10 past inspections each, against all 19,695).
+
+- From 10: the model and the reference class each forecast 83 of 400 (289 as read before); both 33% (0.51 over at
+  r 0.8).
+- From all: each 139 of 200; the model 18% (0.22), the reference class 18% (0.23).
+- As read before (learning-curve-bounded.txt, uncapped): from 10, both 16% (0.32); from all, 17% (0.16) against 15%
+  (0.18).
+
+The violation's descriptors split the past too finely: fewer forecast, and worse, from 10 and from all.
+
+Capped without them (learning-curve-bounded-cap.txt): from 10, 289 of 400, both 16% (0.32); from all, 16% (0.18)
+against 15% (0.18). With them and the fallback, each dropped where its value has no past, the reference class's where
+fewer than 20 match (learning-curve-bounded-cap-categorical-fallback.txt): every inspection forecast, from 10 the
+model 19% (0.41) against 31% (0.31), from all 18% (0.26) against 16% (0.19). The fallback restores the forecasts;
+the descriptors still make both worse.
 
 ## Reading
 

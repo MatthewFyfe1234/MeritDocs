@@ -166,6 +166,29 @@ finished entering the baseline's past at least as long as it had run), the basel
 0.28 over at r 0.8) against the bounded model's 47% (65%, 0.26), closer in 186 cases against 172 (p 0.49): level.
 The courts' forward gain was the bound, open to either forecast, not the steps.
 
+Each against itself: the model's bounded median closer than as is in 224 cases against 152 (p < 0.001), the
+baseline's in 178 against 153 (p 0.19). During progress (simulation/bound_paired.py, bound-paired-duration.txt):
+after one step 56% to 47% (closer in 275 against 182), after two 81% to 55% (185 against 87), both p < 0.001; later
+level. Capped, a running step counted only while it has run no longer than its step's 90th percentile (-cap files):
+the model 51% (0.32 over at r 0.8) against the baseline's 50% (0.32), level (164 against 178); during progress 49%
+and 61% after one and two steps, closer than as is in 274 against 177 and 195 against 78. The cap keeps the gain,
+a little less calibrated. Proper scores with both bounded (proper-scores-both.txt): level, pinball loss just the
+model's (0.25 against 0.26), capped clearly (0.26 against 0.28). The cap files' headers count the running cases
+before the cap.
+
+The capped bound is the one rule (2026-12-09; see EVIDENCE). The Kaplan-Meier fill (-km): a little further, 47%
+each, 0.25 over at r 0.8, level with the baseline (180 against 185); during progress after two steps 52% against the
+draw's 55%, closer than it in 156 against 101. The past settled (settled.txt, 364 cases): 0.38 to 0.32 over at r
+0.8, the model 53% against the baseline's 50%, the baseline closer in 190 against 152 (p 0.05).
+
+The selection as known at filing (simulation/at_filing.py, baseline-bound-cap-filed.txt, 2026-12-09; 8,685 of
+14,958 cases grew after it), both arms under the rule: the model 98% against the baseline's 55%, closer in 99
+against 285, pinball 0.42 against 0.30. Level on the cases of two steps, which do not grow (49% each), the model
+further behind the more a case grew (four steps 237% against 49%; where-level-cap-filed.txt).
+
+Re-forecast as the selection grows (simulation/as_known.py, as-known-duration-cap.txt, 2026-12-09): the baseline
+ahead at filing (246 against 195), the model after one step (299 against 137), level after two to four.
+
 ### The judges
 
 The judges (scales-judges.txt; the judge closing the case as the agent, through simulation.added_downstream and
@@ -276,6 +299,13 @@ defence attorney 0.49 to 0.21 (111). The typical error is unreadable either way 
 
 Jobs of two or more steps (jobs-duration.txt, 2026-12-07; 300 jobs): added as unrelated, over at r 0.8 in 0.36,
 typical error 44%; as if they ran long together, 0.34 and 47%; both too narrow, the courts' forward overrun (Forecasting during progress).
+With the steps running at each fold's start counted at least as long as they had run (jobs-duration-bounded.txt,
+2026-12-08, 347 jobs): 0.32, 41%; each job's contract (contracts-bounded.txt, 773 jobs) 0.28 against 0.32, 81%
+against 89%. The steps lengthen year on year (drift.txt: 0.87 of their usual value in 2015 to 1.24 in 2020, rank
+correlation +0.10), so a past of earlier years runs short even with the running steps counted. Weighting recent
+cases more, with the running steps counted (fit-recency-bounded.txt, 2026-12-08, 379 cases, whole case): 47% either
+way, 0.28 over at r 0.8 against 0.26; the drift too gentle for recency to take up. What remains is likely the bound
+itself, a running step's value drawn from the steps already ended, still the shorter.
 
 ### Attribution within the week and like cases
 
@@ -291,10 +321,48 @@ reaching it); plaintiffs' attorneys 70%, within the shuffles (96 of 200), too fe
 - Deviations, clean (claims.txt): the outcome the steps still to come over their own r 0.8; half done, a flag followed
   34% of the time against a 32% base; a third done, 64% against 52%. Weak at half-way, some warning earlier.
 - Criteria (floors.txt, 2026-12-07): the r 0.8 floor +0.07, 1 placebo draw of 50 as high, +0.02 to +0.11 resampling
-  agents (44 and 42); the level floor +0.02 (10 draws) and the experience floor +0.01 (7 draws), not shown.
+  agents (44 and 42); the level floor +0.02 (10 draws) and the experience floor +0.01 (7 draws), not shown. Against
+  the agent's own forecast (2026-12-08): every floor -0.02 to +0.00, none.
 - Persistence within the week (within-week.txt, 2026-12-07): district judges +0.32 on 33, 13 of 200 shuffles as high
   (p about 0.07, +0.43 and p 0.03 before), not shown; defence attorneys +0.55 on 5, 45 of 194, and magistrate judges
   +0.06 on 6, 90 of 200, not shown.
+
+### Working time against elapsed time
+
+Each step's days read as working days, weekends out (simulation/working_time.py, working-time.txt, 2026-12-08;
+1,000 steps with one record, 1% dated at a weekend): level, 50% either way, every step within a point. The filings
+are dated by day, so taking weekends out barely moves them.
+
+### Running steps counted in the other forward tests
+
+The steps running at each cut counted at least as long as they had run (simulation/running_bound.py, 2026-12-08):
+
+- During progress (unfolding-duration-paired-bounded.txt, 500 cases): after one step 56% to 49%, 0.39 to 0.28 over
+  at r 0.8; after two 82% to 57% (0.49 to 0.36); after three 72% to 68% (0.30 to 0.19).
+- The learning curve forward, at the full past (learning-curve-bounded.txt): 49% to 43%, 0.37 to 0.25.
+- The case's own record (own-record-bounded.txt): the share that carries after two steps 0.51 to 0.30; no gain over
+  the model either way.
+- Floors (floors-bounded.txt): the experience floor +0.03 against everyone's forecast (no placebo of 50 as high),
+  +0.01 against the agent's (6 of 50); the level and r 0.8 floors none.
+
+### Less history needed, with every categorical descriptor
+
+The learning curve forward, the running steps capped, with every categorical descriptor read, adding class action and
+sub-category to those read already (learning-curve-bounded-cap-categorical.txt, 2026-12-09; 200 cases, two draws of
+10 past cases each, against all 3,780).
+
+- From 10: the model forecasts 98 of 400, the reference class 85, as before; on the 85, 53% (0.58 over at r 0.8)
+  against 57% (0.59), as before.
+- From all: the model 192 of 200, the reference class 175; on the 175, 44% (0.31) against 47% (0.38); before
+  (learning-curve-bounded.txt, uncapped) 43% (0.25) against 47% (0.38).
+
+The two added descriptors change nothing from 10; from all, within the cap's difference.
+
+Capped without them (learning-curve-bounded-cap.txt): the same figures, so they change nothing. With every categorical
+descriptor given the fallback, each dropped where its value has no past, the reference class's where fewer than 20
+match (learning-curve-bounded-cap-categorical-fallback.txt): from 10, the model 308 of 400, the reference class 278;
+on the 278, 85% (0.65) against 64% (0.51). From all, 200 and 193; on the 193, 44% (0.31) against 49% (0.38). The
+fallback forecasts many more cases from 10, the model behind on them; from all, the same errors on more cases.
 
 ## Reading
 

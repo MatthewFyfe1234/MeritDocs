@@ -21,6 +21,8 @@
 
    py -m simulation.master_sensitivity each <dataset>    each reasoned arc dropped alone, writes
                                                          data/<dataset>/prospectingclaude/master-sensitivity-arcs.txt
+   py -m simulation.master_sensitivity effort <dataset>  the time metric read as effort, summed over the steps
+                                                         (2026-12-08), writes master-sensitivity-effort.txt
    py -m simulation.master_sensitivity <dataset>|all [draws]     writes the dataset's section of
                                                          data/prospectingclaude/master-sensitivity.txt"""
 
@@ -246,6 +248,35 @@ def each(dataset):
     (results(dataset) / "master-sensitivity-arcs.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+def effort(dataset):
+    """The metric read as effort rather than time (2026-12-08): the dataset's time operator set aside (the model's
+       operators empty), so a project's value and forecast are the sum over its steps, as cost is, whatever their
+       order; then again with every reasoned arc between steps dropped, which a sum should not feel. Each scored on its
+       own actual, the value as that operator reads it. For a source whose time metric records hours worked (the
+       machine shop's, a median 0.12 of an order's span, calendar-span.txt), whether the forecast holds without
+       resting on the order the importer reasoned."""
+    import business
+    metric, per_fold = next((m, p) for d, m, p in RUNS if d == dataset)
+    G, inferred = business.load_model(dataset)["G"], reasoned(dataset)
+    loose = replace(G, arcs=[a for a in G.arcs if not ((a.src, a.tgt) in inferred and a.src in G.steps
+                                                       and a.tgt in G.steps)])
+    show = lambda s: (f"{100 * s[3]:.0f}% (over at r 0.8 {s[1]:.2f}, {s[2]} projects)" if s[3] is not None
+                      else "no forecast")
+    lines = [f"{dataset} {metric}, at most {CAP} projects, contexts off; typical error against each arm's own actual"]
+    lines.append(f"  time, as built: {show(score(dataset, metric, per_fold))}")
+    print(lines[-1], flush=True)
+    with model(operators={}):
+        lines.append(f"  effort, summed over the steps: {show(score(dataset, metric, per_fold))}")
+        print(lines[-1], flush=True)
+        with model(operators={}, G=loose):
+            lines.append(f"  effort, every reasoned arc between steps dropped: {show(score(dataset, metric, per_fold))}")
+            print(lines[-1], flush=True)
+    with model(G=loose):
+        lines.append(f"  time, every reasoned arc between steps dropped: {show(score(dataset, metric, per_fold))}")
+        print(lines[-1], flush=True)
+    (results(dataset) / "master-sensitivity-effort.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
 def main(which):
     for dataset, metric, per_fold in RUNS:
         if dataset in DATASETS and which in ("all", dataset):
@@ -256,6 +287,8 @@ def main(which):
 if __name__ == "__main__":
     if sys.argv[1] == "each":
         each(sys.argv[2])
+    elif sys.argv[1] == "effort":
+        effort(sys.argv[2])
     else:
         DRAWS = int(sys.argv[2]) if len(sys.argv) > 2 else DRAWS
         main(sys.argv[1])

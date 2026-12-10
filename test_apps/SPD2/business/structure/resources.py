@@ -18,13 +18,7 @@ class Tool:
        one tool g, providing its functions, its qualifications."""
     id: str
     name: str
-    functions: frozenset = frozenset()           # Qual(g), the functions it provides (2026-12-07)
-
-
-def qualified(tool, step):
-    """Whether a tool g is qualified for a step s: Qual(g) and F(s) meet, it providing a function the step
-       requires."""
-    return bool(tool.functions & step.functions)
+    functions: frozenset = frozenset()           # Qual(g), the functions it provides
 
 
 @dataclass
@@ -35,6 +29,12 @@ class Material:
        material's quantity is forecast as a metric of its step)."""
     id: str
     name: str
+
+
+def qualified(tool, step):
+    """Whether a tool g is qualified for a step s: Qual(g) and F(s) meet, it providing a function the step
+       requires."""
+    return bool(tool.functions & step.functions)
 
 
 # --------------------------------------------------------------------------------------------------

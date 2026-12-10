@@ -32,7 +32,7 @@ export const paper: PaperConfig = {
       remains dynamic during execution. A trace left within that process by earlier projects, attributed to the specific resources
       involved, drives risk-aware forecasting and control by one mechanism, and enables stigmergic coordination</Rev>.{' '}
       <Rev>The plan, its forecasts and the record of execution all refer to the same steps by construction,
-      because the specification is mapped to the process.</Rev> <Rev>SPD can thereby take over work that project management performs by hand.</Rev>{' '}
+      because the specification is mapped to the process.</Rev> <Rev>SPD can thereby take over some of the work that project management performs by hand.</Rev>{' '}
       <Rev>We position SPD against prior work on deriving process from a specification, project scheduling,
       forecasting, project control and stigmergic task management</Rev> to identify
       what each leaves unresolved.
@@ -54,9 +54,11 @@ export const paper: PaperConfig = {
           <h2>Declaration of generative AI and AI-assisted technologies in the writing process</h2>
           <p>
             During the preparation of this work the author used large language models (Claude, Anthropic) to draw the
-            figures, to explore related work and to check the paper&rsquo;s consistency, and in drafting at the
-            templating stage. The text was written or thoroughly revised by the author, who takes full responsibility
-            for the content.
+            figures, to explore related work, to find and explore the data sources and to check the paper&rsquo;s consistency, and in drafting at the
+            templating stage. The implementation of the model and the tests behind Section 5 were built with the same
+            models, the implementation&rsquo;s model logic closely curated by the author. Section 5 is itself drafted
+            with them, a temporary placeholder pointing to the data reports. The rest of the text was written or
+            thoroughly revised by the author, who takes full responsibility for the content.
           </p>
         </section>
       </Rev>

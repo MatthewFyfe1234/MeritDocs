@@ -1,4 +1,4 @@
-"""The group fit with a project's point taken out (business.analysis.forecasting._numerical_group, 2026-12-07) against
+"""The group fit with a project's point taken out (business.analysis.fitting.group_samples, 2026-12-07) against
 the refit on every other point it replaced: the same forecasts, leave-one-out, at evenly spaced project steps of a
 dataset, both ways. Reports how many sample lists are identical, the worst relative difference between samples
 where they are not, how many readings at r 0.2, 0.5 and 0.8 agree within 1e-9 (rounding, not a sample drawn in
@@ -16,16 +16,16 @@ from simulation.agent_view import units
 
 def run(M, metric, keys, fast):
     """Each key's samples, the group fit on or off, and the seconds taken."""
-    kept = F._numerical_group
+    kept = F.group_samples                           # forecasting's, where distribution reads it
     if not fast:
-        F._numerical_group = lambda *a, **k: None
+        F.group_samples = lambda *a, **k: None
     memo, out, start = {}, {}, time.time()
     try:
         for i, s in keys:
             out[(i, s)] = F.distribution(s, metric, i, M["trace"], M["selections"], M["mu"], M["T"],
                                          uses=M["uses"].get(metric), samples=201, memo=memo)
     finally:
-        F._numerical_group = kept
+        F.group_samples = kept
     return out, time.time() - start
 
 

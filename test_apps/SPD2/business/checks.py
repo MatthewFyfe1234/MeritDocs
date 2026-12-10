@@ -165,7 +165,7 @@ def check_mapping(tree, T, G):
 def check_selection(forest, T):
     """T-hat is a forest: each tree's top instance is of T's root, each instance appears once and sits
        under an instance of its node's parent, and binds only its node's descriptors, each it binds a numerical
-       one to a number; a descriptor may go unbound, as each may take a value (2026-11-29). forest is a list of
+       one to a number; a descriptor may go unbound, as each may take a value. forest is a list of
        trees, or a single tree."""
     parent_of = {c: p for p, c in T.relations}
     once_each([item["id"] for tree in trees(forest) for item in nested(tree)], "instance")
@@ -190,7 +190,7 @@ def check_selection(forest, T):
 def check_extension(before, after):
     """An extension only adds: the grown selection, after, keeps every instance of the selection before
        it, with the same node, parent and values. Both are in the nested JSON form, a list of trees or a
-       single tree (2026-12-07; before, a single tree only)."""
+       single tree."""
     def instances(forest):
         found = {}
         def walk(item, parent):

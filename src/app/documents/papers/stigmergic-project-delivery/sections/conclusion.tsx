@@ -14,7 +14,7 @@ export function Conclusion() {
           construction.
         </p>
         <p>
-          Built over fourteen sources, the model held each source&rsquo;s data without change to its structure. The
+          Built over 14 sources, the model held each source&rsquo;s data without change to its structure. The
           forecasts made from them are set out in the supplementary data reports. Self-selection against a
           contract&rsquo;s forecasts, and the use of forecasts at the point of care, remain untested on real data.
         </p>

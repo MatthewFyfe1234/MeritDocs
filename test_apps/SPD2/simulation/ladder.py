@@ -13,6 +13,9 @@
    and, beside them, the whole project with the descriptors, the baseline the paper compares against. Leave-one-out
    (simulation.window), so the test window does not enter: an upper bound on a long history, alike for every rung.
 
+   Each rung against the one it adds to, with a 95% interval on the difference, the projects resampled
+   (2026-12-08).
+
    py -m simulation.ladder <dataset>|all     writes the dataset's section of data/prospectingclaude/ladder.txt"""
 
 import sys
@@ -67,6 +70,18 @@ def run(dataset):
         s = evaluation.scores([{"actual": r[i][0], "model": r[i][1], "baseline": none} for i in sorted(shared)],
                               evaluation.RS)
         print(f"  {name}: {pct(s['typical']['model'])} ({two(s['summary'][0.8]['model'])})")
+    # each rung against the one it adds to, and the steps with the descriptors against the whole with them: the
+    # difference in typical error with its 95% interval, the projects resampled (2026-12-08), so a lead of a few
+    # points from one sample is read with its chance
+    from simulation.scoring import error, interval, median
+    names = list(runs)
+    against = [(names[k], names[k - 1]) for k in range(1, 5)] + [(names[5], names[3]),
+                                                                  ("+ desc", "whole, with the descriptors")]
+    for a, b in against:
+        cases = [(runs[a][i][0], runs[a][i][1][0.5], runs[b][i][1][0.5]) for i in sorted(shared)]
+        diff = lambda cs: median([error(y, f) for y, f, _ in cs]) - median([error(y, g) for y, _, g in cs])
+        lo, hi = interval(cases, diff)
+        print(f"  {a} less {b}: {diff(cases):+.1%}, 95% interval {lo:+.1%} to {hi:+.1%}")
 
 
 def main(which):

@@ -1,0 +1,16 @@
+moodle turnaround: the amount still to come after k steps done, typical error (median |actual -
+forecast| / forecast at r 0.5) and share over the forecast at r 0.8 (nominal 0.20); n checkpoints.
+  left out: 0 projects whose steps overlapped (14262 kept); the whole-project forecast exhausted (no sample beyond the amount spent, scored as nothing still to come, a miss) at 3 checkpoints
+  after 1 done (n 500): model 53% (0.15) | adjusted 97% (0.34) | dependent - | baseline 64% (0.09) | remaining -
+      typical error in turnaround: model 41.22 | adjusted 100.56 | baseline 76.81
+      paired: the model's median closer in 342, the baseline's in 158, tied 0; sign test p 1.25e-16
+  after 2 done (n 417): model 62% (0.18) | adjusted 90% (0.22) | dependent - | baseline 79% (0.01) | remaining -
+      typical error in turnaround: model 18.66 | adjusted 41.68 | baseline 93.24
+      paired: the model's median closer in 360, the baseline's in 57, tied 0; sign test p 6.97e-55
+  after 3 done (n 152): model 66% (0.16) | adjusted 85% (0.30) | dependent - | baseline 86% (0.01) | remaining -
+      typical error in turnaround: model 13.71 | adjusted 17.08 | baseline 106.84
+      paired: the model's median closer in 147, the baseline's in 5, tied 0; sign test p 2.29e-37
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check baseline after 1: rarely exceeded at r 0.8 (0.09)
+      check baseline after 2: rarely exceeded at r 0.8 (0.01)
+      check baseline after 3: rarely exceeded at r 0.8 (0.01)

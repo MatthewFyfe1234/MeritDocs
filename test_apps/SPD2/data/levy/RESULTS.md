@@ -1,6 +1,7 @@
 # Machine shop (Levy): forecasting results
 
-Hours on the operations. Leave-one-out over the 155 orders whose records hold every operation their features and
+Hours on the operations, read as effort: an order's hours are the sum over its operations (rerun so 2026-12-08; read
+before as time, added along paths, the figures within two points of these). Leave-one-out over the 155 orders whose records hold every operation their features and
 the order bring (finished by the export's end, begun within it), each forecast from every other order's records. Typical error: the median of |actual - forecast| /
 forecast at r 0.5. Over: the share over the forecast at r, against 1 - r. Full output in evaluation-hours.json and
 levy-*.txt (simulation/prospecting.py) in prospectingclaude/.
@@ -9,11 +10,11 @@ levy-*.txt (simulation/prospecting.py) in prospectingclaude/.
 
 | | Model | Baseline |
 |---|---|---|
-| Typical error | 33% | 41% |
-| Ratio error (over and under alike) | 41% | 51% |
-| Over at r 0.5 (nominal 0.50) | 0.42 | 0.50 |
+| Typical error | 34% | 41% |
+| Ratio error (over and under alike) | 40% | 51% |
+| Over at r 0.5 (nominal 0.50) | 0.43 | 0.50 |
 | Over at r 0.8 (nominal 0.20) | 0.21 | 0.31 |
-| Over at r 0.9 (nominal 0.10) | 0.11 | 0.27 |
+| Over at r 0.9 (nominal 0.10) | 0.12 | 0.27 |
 
 Scored on the 125 orders both forecast (the model 150, the baseline 125). Baseline forecast, each step from its own
 past records alone (no descriptors or context), accumulated along the process (descriptors-off-hours.json, 155
@@ -23,27 +24,27 @@ forecast): 52%, over at r 0.5 / 0.8 / 0.9 0.38 / 0.19 / 0.14.
 
 | Step | n | Model / plain | Over at r 0.5 / 0.8 |
 |---|---|---|---|
-| Machining | 136 | 36% / 56% | 0.53 / 0.23 |
+| Machining | 136 | 36% / 55% | 0.53 / 0.23 |
 | Machining check | 136 | 63% / 53% | 0.48 / 0.22 |
-| Laser marking | 134 | 57% / 57% | 0.50 / 0.26 |
-| Flat grinding | 52 | 64% / 66% | 0.48 / 0.26 |
-| Lapping | 108 | 48% / 59% | 0.52 / 0.25 |
+| Laser marking | 134 | 57% / 56% | 0.50 / 0.26 |
+| Flat grinding | 52 | 63% / 66% | 0.48 / 0.26 |
+| Lapping | 108 | 47% / 58% | 0.52 / 0.25 |
 | Round grinding | 93 | 44% / 70% | 0.54 / 0.26 |
-| Final inspection | 155 | 65% / 69% | 0.53 / 0.18 |
-| Packing | 155 | 11% / 0% | 0.50 / 0.21 |
+| Final inspection | 155 | 64% / 69% | 0.53 / 0.18 |
+| Packing | 155 | 10% / 0% | 0.50 / 0.21 |
 | Heat treatment, fixes | 6 and 4 | too few | |
 
 ## Context
 
 Each context of a step, read where its first report began, for the whole order on the 150 orders every run forecast,
-with the fallback to everyone's records where fewer than 20 past orders share the value (coupled-hours.txt): none
-35% (over at r 0.8 0.23); the worker 37% (0.27); the machine 34% (0.23); the shift 37% (0.21); the weekday 38% (0.25).
-No context sharpens the order. Load, time elapsed and the
-worker's day, with the fallback (levy-contexts.txt, rerun on the re-specification, the 150 orders): 40%, 34%, 35%
-against 36% without (0.22-0.26 over at r 0.8): not supported.
+with the fallback to everyone's records where fewer than 20 past orders share the value (coupled-hours.txt, rerun as
+effort 2026-12-08): none 34% (over at r 0.8 0.23); the worker 36% (0.27); the machine 35% (0.23); the shift 38%
+(0.21); the weekday 38% (0.26). No context sharpens the order. Load, time elapsed and the worker's day, with the
+fallback (levy-contexts.txt, rerun as effort, the 150 orders): 41%, 34%, 36% against 36% without (0.22-0.26 over at
+r 0.8): not supported.
 
 Each context without the descriptors (coupled-hours.txt, the 155 orders): none 52%; the worker 50%; the machine 51%;
-the shift 53%; the weekday 53%; all 0.19-0.21 over at r 0.8. The worker stands in a little for the part and quantity
+the shift 53%; the weekday 53%; all 0.17-0.19 over at r 0.8. The worker stands in a little for the part and quantity
 (tied to them, Cramer's V 0.21 each; the machine 0.16 and 0.14, the shift and weekday 0.04-0.10), and adds nothing
 once they are known. The descriptors are worth 17 points, no context near it.
 The worker's own records pooled with everyone's (coupled-hours-pooled.txt, own's share h / (h + 20)) behave as the
@@ -52,12 +53,17 @@ worker as context: 52% to 49% without the descriptors, 35% to 34% beside them (0
 The hour within each worker's own steps (within-agent.txt): too few workers with ten or more reports at a step (2 to
 10) for shuffles within them to tell; only laser marking beyond them (20.6% against 10.2%, two workers).
 
-The reasoned arcs between steps, each dropped alone (master-sensitivity-arcs.txt): one of 26 carries the order's
-forecast, final inspection to packing (35% to 92%, 0.61 over at r 0.8; 28% against the variant's own actual, as
-packing then no longer follows inspection); every other within two points. That arc against the records, on the 172
-orders with both: packing began after the final inspection began in 122 (71%), before it in 49, on the same day in
-50, and after the inspection had ended in only 63 (37%): the order is mostly borne out, the two steps mostly
-overlapping rather than one after the other.
+The hours are worked hours, not elapsed time: an order's hours are a median 0.12 of its span from first start to last
+end (calendar-span.txt, 2026-12-08; 10th to 90th percentile 0.05 to 0.32), the rest waiting between operations. So
+the forecast is of the order's work, not its duration (against the span 750%).
+
+The reasoned arcs between steps, each dropped alone (master-sensitivity-arcs.txt, 2026-12-08): every one leaves the
+order's forecast at 34% (0.23 over at r 0.8). Half the arcs dropped, or each job's steps chained at random
+(master-sensitivity.txt), 34% too; each job taken as one step 36% (0.27). As effort the forecast does not rest on
+the order reasoned. Read as time, added along paths, the arc from final inspection to packing had carried it (35% to
+92%). That arc against the records, on the 172 orders with both: packing began after the final inspection began in
+122 (71%), before it in 49, on the same day in 50, and after the inspection had ended in only 63 (37%), the two
+steps mostly overlapping (order-levy.txt, to the minute, 2026-12-08: 63 / 60 / 49).
 
 ## Executors
 
@@ -85,12 +91,12 @@ k scored on the orders every arm forecast:
 
 | Part (orders) | k | Scored | Steps, all parts | Steps, own part | Whole, own part | Whole, all parts (part dropped) |
 |---|---|---|---|---|---|---|
-| Ballnut (44) | 2 / 10 | 10 / 28 | 24% / 40% | 41% / 26% | 41% / 40% | 17% / 26% |
-| Cable Head (28) | 2 / 10 | 13 / 14 | 58% / 47% | 69% / 23% | 68% / 25% | 50% / 45% |
-| Spur Gear (21) | 2 / 10 | 2 / 4 | 7% / 25% | 36% / 15% | 290% / 48% | 44% / 38% |
+| Ballnut (44) | 2 / 10 | 10 / 28 | 24% / 36% | 41% / 26% | 41% / 40% | 19% / 26% |
+| Cable Head (28) | 2 / 10 | 13 / 14 | 61% / 47% | 69% / 23% | 69% / 25% | 50% / 45% |
+| Spur Gear (21) | 2 / 10 | 2 / 4 | 8% / 23% | 36% / 15% | 290% / 48% | 13% / 26% |
 
 The steps fitted on all parts are the better from the first orders; the part's own orders catch up by about ten (the
-cable head 23% from its own ten against 47% pooled, the ballnut 26% against 40%). The whole order on quantity alone,
+cable head 23% from its own ten against 47% pooled, the ballnut 26% against 36%). The whole order on quantity alone,
 part dropped, does better for the ballnut, worse for the cable head once ten of its own are known (45% against 25%).
 The spur gear too few to read.
 
@@ -112,16 +118,16 @@ across shifts, more than it shapes it.
 ### Whether the gain is the decomposition
 
 Whether the gain is the decomposition (levy-pooling.txt): each step still to do forecast from orders on the same
-route only, against the model, each step pooled over every order that ran it (rerun on the re-specification, 155
-orders). Pooled is a few points better through five operations (after one 33% against 36%, after four 39% against
-42%), level after six (43% against 42%), closer about as often (66 against 66 after one, 37 against 40 after six, no
-difference beyond chance), and calibrated where same-route overruns early (0.15-0.21 over at r 0.8 against 0.25-0.31
-through four operations). Knowing the route carries most of the gain over the whole order; pooling across routes adds
-the calibration and a few points.
+route only, against the model, each step pooled over every order that ran it (rerun as effort 2026-12-08, 155
+orders). Level after one and two operations (35% against 35%, 36% against 35%), pooled a few points better from three
+to five (after four 38% against 42%, after five 37% against 42%), level after six (43% against 42%), closer about as
+often (65 against 67 after one, 38 against 39 after six, no difference beyond chance), and calibrated where
+same-route overruns early (0.17-0.20 over at r 0.8 against 0.23-0.31 through four operations). Knowing the route
+carries most of the gain over the whole order; pooling across routes adds the calibration and a few points.
 
 ### Rejected parts
 
-Rejected parts (levy-rejected.txt): calibrated, model 0.19 over at r 0.8 against the baseline's 0.31 (0.10 against
+Rejected parts (levy-rejected.txt, rerun 2026-12-08, unchanged): calibrated, model 0.19 over at r 0.8 against the baseline's 0.31 (0.10 against
 0.27 at r 0.9). The typical error is not meaningful: most orders reject none.
 
 ### The part's type within orders of similar quantity
@@ -145,16 +151,16 @@ throughout.
 ### A job's steps added up
 
 A job's steps added up as unrelated (jobs-hours.txt), the inspectors' and finishers' jobs of two or three steps: 248
-jobs (2026-12-07); near calibrated (0.22 over at r 0.8, typical error 45%), and as if they ran long together (0.19,
+jobs (2026-12-08); near calibrated (0.22 over at r 0.8, typical error 46%), and as if they ran long together (0.19,
 49%).
 
 ### Steps running long together
 
-The whole order's operations at the start (correlated.txt, 150 orders, 2026-11-28): summed as the model does, each
-drawn on its own, 35% typical error, over at r 0.5 / 0.8 / 0.9 in 0.45 / 0.23 / 0.13; all at the same quantile 32%,
-0.53 / 0.18 / 0.09; with a shared factor fitted on the orders begun before (a median 0.53), 35%, 0.45 / 0.18 / 0.10.
-An order's operations run long together, about half shared: with the shared factor the sum is calibrated at every r,
-the typical error unchanged.
+The whole order's operations at the start (correlated.txt, 150 orders, 2026-12-08): summed as the model does, each
+drawn on its own, 34% typical error, over at r 0.5 / 0.8 / 0.9 in 0.43 / 0.23 / 0.13; all at the same quantile 32%,
+0.53 / 0.18 / 0.09; with a shared factor fitted on the orders begun before (a median 0.21), 35%, 0.45 / 0.20 / 0.12.
+An order's operations run long together, about a fifth shared: with the shared factor the sum is calibrated at every
+r, the typical error unchanged.
 
 ### Contracts re-issued after extension
 
@@ -195,6 +201,12 @@ in 66 against 42 and than the placebo in 75 against 50 (p 0.03); from three on l
 against 38%, further in 42 against 22, p 0.02). A little of an order's pace carries into its next operations, beyond
 chance and beyond the placebo, and fades.
 
+Checks on the harm after six (2026-12-08): the share fitted on every other order, later ones included, stays 0.47,
+so it is not drift over time; fitted by least absolute deviations, so a few large overruns cannot pull it, the share
+drops to 0.02 and the harm goes (39% against 38%, further in 36 against 28, p 0.38). After one operation the robust
+fit keeps most of the gain (35% against 37%, closer in 75 against 55, p 0.10). The harm after six is a few large
+overruns pulling the fit.
+
 ### The project's own record as a context
 
 As a context the model matches on instead (simulation/own_record_context.py, own-record-context.txt): at each
@@ -203,8 +215,11 @@ fallback below 20 past orders, against the bands shuffled. At the operation (rer
 against 10% (the placebo 11%); lapping 53% against 47% and round grinding 52% against 44%, worse than without but
 better than the placebo (57%, 67%), the shuffled bands costing more than the true ones; laser 63% and flat grinding
 71% against 57% and 63% (the placebo level with without), worse; the rest level; the whole order 34% against 35%
-(the placebo 37%), its later operations' bands a look-ahead. As a band the record does not help; scaled after the
-forecast it helps a little.
+(the placebo 37%), its later operations' bands a look-ahead. Rerun as effort (2026-12-08): the same at each
+operation, the whole order 34% either way (the placebo 36%). Four more shuffles (2026-12-08): packing 8-11%
+against the true bands' 5%, the whole order 35-37% against 34%. Packing's gain holds, but packing runs near 1 hour
+and the plain median reads it at 0%, so the gain corrects an error the model's forecast adds. As a band the record
+does not help; scaled after the forecast it helps a little.
 
 ### Deviations, the certain overruns set aside
 
@@ -285,19 +300,35 @@ now too few: most of their steps pass between shifts, so no one worker did the s
   counted the flagged steps in their own outcome.
 - Criteria (floors.txt): the gap in overruns at r 0.8, excluded less admitted, against 50 placebo draws and an interval
   resampling agents (2026-12-07): the level and r 0.8 floors +0.18 (6 and 8 draws of 50 as high; -0.05 to +0.26), on
-  5 and 4 workers, not shown; the experience floor -0.09 (44 draws), none.
+  5 and 4 workers, not shown; the experience floor -0.09 (44 draws), none. Against the agent's own forecast
+  (2026-12-08): the level and r 0.8 floors +0.06 (23 and 28 draws), none; the experience floor -0.17, the admitted
+  over their own forecast more often.
 - Persistence within the week and like orders (within-week.txt, 2026-12-07): too few workers in both halves at any
   operation, a step being done by one worker alone.
 - The shift at the machining check (shift_check, 20 placebo draws, each half of the orders by date apart): the first
   half 56% against 61% with no context, no placebo as good; the second 52% against 52%, 3 placebos of 20 as good. Not
   the one clear gain: in one half only.
 
+### Working time against elapsed time
+
+Each operation's hours read as working time, Monday to Friday 09:00-17:00 (simulation/working_time.py,
+working-time.txt, 2026-12-08; 472 operations with one record): 59% start outside the calendar, the shop working
+nights and weekends, so working time is a median 0.01 of elapsed and the forecast worse, 56% to 89% (packing 23% to
+89%). An office calendar does not fit the shop.
+
+### Less history needed, with every categorical descriptor
+
+The part's type is read already (learning-curve-bounded-cap-categorical.txt, 2026-12-09), so the run is the forward
+learning curve with the running steps capped. From 10: the model forecasts 32 of 64, the reference class 16; on the
+16, 57% (0.38 over at r 0.8) against 53% (0.38), as before. From all: the model 31 of 32, the reference class 25; on
+the 25, 36% (0.20) against 55% (0.24).
+
 ## Reading
 
-- The model beats the whole-order baseline (33% against 41%) and is calibrated (0.21 over at r 0.8) where the
+- The model beats the whole-order baseline (34% against 41%) and is calibrated (0.21 over at r 0.8) where the
   baseline overruns (0.31): the orders' features bring 31 distinct processes, so which operations an order needs
   matters.
-- The part and quantity sharpen the machining and grinding steps (36% against 56%, 44% against 70%), where time grows
+- The part and quantity sharpen the machining and grinding steps (36% against 55%, 44% against 70%), where time grows
   with the batch; the checks and laser marking gain nothing from them.
 - During progress, the operations still to do forecast what is left far better than the whole order given the
   hours spent (32-38% against 53-94% at every checkpoint), calibrated: the route matters most mid-course.

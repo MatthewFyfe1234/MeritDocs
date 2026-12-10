@@ -3,8 +3,8 @@ export function Introduction() {
     <>
       <h2>Introduction</h2>
       <p>
-        This report summarises evidence in support of the claims of the SPD paper, drawn from real records in fourteen
-        sources, across eleven domains. The sources were chosen to show the model applied across both production (making something new)
+        This report summarises evidence on the claims of the SPD paper, drawn from real records in 14
+        sources, across 11 domains. The sources were chosen to show the model applied across both production (making something new)
         and remediation (bringing something that exists to a desired state), as the paper defines a project (its
         Section 3.1). No domain or source was avoided or set aside for not fitting the model. In each of these domains, work can be read as
         specified and carried out in steps, by agents using tools and materials, as per the paper&rsquo;s model. Each source contains a limited reflection

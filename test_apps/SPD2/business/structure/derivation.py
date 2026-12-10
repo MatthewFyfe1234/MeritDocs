@@ -13,9 +13,6 @@ class ProjectProcess:
     precedence: set                              # each as (u, v), u before v
 
 
-# --------------------------------------------------------------------------------------------------
-
-
 def derive(S, mu, G):
     """Derives G_T-hat from the selection S, the mapping mu and the master process G.
 
@@ -43,14 +40,6 @@ def served(s, S, mu):
     return list(found.values())
 
 
-def between(x, v, steps, G):
-    """Whether a path to v, a step or OUTSIDE, may pass through x: a step outside the project, steps, in
-       v's job, so that a product leaves a job only from the step that makes it. OUTSIDE has no job, so
-       a path out of the process passes through none."""
-    return (x is not OUTSIDE and v is not OUTSIDE and x not in steps
-            and G.steps[x].job == G.steps[v].job)
-
-
 def reaches(e, v, steps, G):
     """e ~> v: a path of G beginning with product e reaches v, a step or OUTSIDE, with any steps between
        outside the project's steps, steps, and in v's job."""
@@ -64,33 +53,6 @@ def reaches(e, v, steps, G):
         seen.add(here)
         frontier += [a.tgt for a in G.arcs if a.src == here]   # a skipped step of v's job: carry on
     return False
-
-
-def carried(project, G):
-    """The arcs of G on a path e ~> v into one of the project's steps: e leaves another of them or comes
-       from outside, through any steps of v's job the project skips, its product passing on through
-       them. A path out of the process is left to leaving."""
-    sources = project.steps | {OUTSIDE}
-
-    def through(starts, v, forward):
-        """The steps a path to v may pass through, reachable from starts, forwards or backwards, through
-           such steps only."""
-        seen, frontier = set(), list(starts)
-        while frontier:
-            here = frontier.pop()
-            for a in G.arcs:
-                near, far = (a.src, a.tgt) if forward else (a.tgt, a.src)
-                if near == here and far not in seen and between(far, v, project.steps, G):
-                    seen.add(far)
-                    frontier.append(far)
-        return seen
-
-    found = set()
-    for v in project.steps:
-        mid = through(sources, v, True) & through([v], v, False)   # reached from a source, leading to v
-        found |= {id(a) for a in G.arcs
-                  if (a.src in sources or a.src in mid) and (a.tgt == v or a.tgt in mid)}
-    return [a for a in G.arcs if id(a) in found]
 
 
 def leaving(project, G):
@@ -143,3 +105,41 @@ def outputs(j, project, G):
     return [e for e in G.arcs
             if e.src in S_j
             and any(reaches(e, v, project.steps, G) for v in (project.steps - S_j) | {OUTSIDE})]
+
+
+# --------------------------------------------------------------------------------------------------
+
+
+def between(x, v, steps, G):
+    """Whether a path to v, a step or OUTSIDE, may pass through x: a step outside the project, steps, in
+       v's job, so that a product leaves a job only from the step that makes it. OUTSIDE has no job, so
+       a path out of the process passes through none."""
+    return (x is not OUTSIDE and v is not OUTSIDE and x not in steps
+            and G.steps[x].job == G.steps[v].job)
+
+
+def carried(project, G):
+    """The arcs of G on a path e ~> v into one of the project's steps, for drawing them: e leaves another of
+       them or comes from outside, through any steps of v's job the project skips, its product passing on
+       through them. A path out of the process is left to leaving."""
+    sources = project.steps | {OUTSIDE}
+
+    def through(starts, v, forward):
+        """The steps a path to v may pass through, reachable from starts, forwards or backwards, through
+           such steps only."""
+        seen, frontier = set(), list(starts)
+        while frontier:
+            here = frontier.pop()
+            for a in G.arcs:
+                near, far = (a.src, a.tgt) if forward else (a.tgt, a.src)
+                if near == here and far not in seen and between(far, v, project.steps, G):
+                    seen.add(far)
+                    frontier.append(far)
+        return seen
+
+    found = set()
+    for v in project.steps:
+        mid = through(sources, v, True) & through([v], v, False)   # reached from a source, leading to v
+        found |= {id(a) for a in G.arcs
+                  if (a.src in sources or a.src in mid) and (a.tgt == v or a.tgt in mid)}
+    return [a for a in G.arcs if id(a) in found]

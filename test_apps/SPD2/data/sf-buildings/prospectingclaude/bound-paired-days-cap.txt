@@ -1,0 +1,7 @@
+sf-buildings days: the amount still to come after k steps done, the model with and without the steps running at each fold's start counted, on the checkpoints both forecast; typical error (over at r 0.8)
+  as is: 877 checkpoints forecast
+  bounded: 890 checkpoints forecast
+  after 1 done (n 484): as is 100% (0.43) | bounded 100% (0.38); bounded closer in 326, further in 158, sign test p 1.74e-14
+  after 2 done (n 264): as is 125% (0.58) | bounded 86% (0.52); bounded closer in 194, further in 70, sign test p 1.2e-14
+  after 3 done (n 99): as is 166% (0.64) | bounded 124% (0.59); bounded closer in 73, further in 26, sign test p 2.48e-06
+  after 4 done (n 26): as is 318% (0.81) | bounded 248% (0.81); bounded closer in 21, further in 5, sign test p 0.00249

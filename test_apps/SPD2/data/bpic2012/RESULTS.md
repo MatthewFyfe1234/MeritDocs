@@ -57,6 +57,8 @@ not who works then.
 The ladder of gains, leave-one-out (ladder.txt, 500 applications, turnaround, 2026-12-07): the whole application
 98%, its steps 59%, with the descriptors 57%, the hour 50%, the staff member mixed in 53%, and only where they have
 five or more executions at the step 53%; the whole application with the descriptors 54%; 0.23-0.24 over at r 0.8.
+With a 95% interval on each rung's gain, the applications resampled (2026-12-08): the steps a gain (-46 to -31
+points), the hour too (-12 to -2); the descriptors and the staff member within chance.
 
 Turnaround with the fallback, on the same 500 applications (bpic-contexts.txt, rerun): load 66%, the staff member's
 day 59%, the last 30 days 59% (0.27 over at r 0.8), against 67% without; time elapsed 64% reads earlier steps' timing
@@ -113,6 +115,44 @@ and under alike, barely moves (99% to 98%) and application by application it is 
 typical error's gain is the forecasts running less high, not running closer. Given running applications as a lower
 bound too (simulation/baseline_bound.py, baseline-bound.txt), the baseline 57% (ratio error 85%), closer than the
 bounded model in 289 applications against 211 (p 0.001).
+
+Each scored against itself, the bound changes neither beyond chance (the model closer than as is in 249 against 247,
+the baseline in 228 against 211, p 0.45). During progress (simulation/bound_paired.py, bound-paired-turnaround.txt,
+601 checkpoints both forecast), level: after one step 46% to 47% (closer in 162 against 134, p 0.12), after two 49%
+to 50% (further in 106 against 80, p 0.07). Proper scores with both arms bounded (proper-scores-both.txt): the
+baseline ahead on pinball loss (0.37 against 0.44, the interval clear of zero) and on the error by the actual (56%
+against 62%).
+
+Under the one rule, capped (baseline-bound-cap.txt, 2026-12-09; see EVIDENCE): the model 61% (0.28 over at r 0.8)
+against the baseline's 58% (0.24), the baseline closer in 286 against 213 (p 0.001), pinball 0.38 against 0.46.
+The Kaplan-Meier fill (-km) and the past settled (settled.txt: 63% against 57%, 288 against 212) alike: an honest
+loss. Where it sits (simulation/where_level.py, where-level.txt): in the 62 applications whose process is
+completion alone, the model 1420% against 135%, the baseline closer in 47; elsewhere level.
+With contexts on (baseline-bound-cap-contexts.txt, 2026-12-09) the same to the application: dataset.json sets no
+context for the loans (the hour left out), so the hour's gain (bpic-hour.txt) is not in it. With no descriptors in
+either arm (baseline-bound-cap-nodesc.txt): the model 61% against the baseline's 99%, closer in 350 against 150,
+pinball 0.44 against 0.60. The baseline's lead is its descriptors: on the application as a whole they are worth 40
+points to it, on the steps nothing.
+
+Which of them (baseline-bound-cap-only-*.txt, where-level-cap-only-*.txt, 2026-12-09): the amount alone leaves the
+baseline at 98%, the model 61% and closer in 343 against 157; the counts of the application's parts alone (leads,
+forms, offers, files, missing items) give the baseline its lead back, 57% against 61%, closer in 297 against 203, and
+in the completion-only applications 143% against 967%, closer in 49 of 62. The baseline matches on which parts an
+application came to have: one with a completion and no offer is one that stopped there, a part known only at the
+end. The selection is read as it ended, in both arms (see the module's limit), and the whole application's class
+turns the hindsight into its forecast more directly than the steps do.
+
+The selection as known at filing (simulation/at_filing.py, baseline-bound-cap-filed.txt, 2026-12-09; the instances
+whose steps had begun by the application's first record, 6,145 of 9,606 applications grew after it), both arms under
+the rule, the baseline's class read at filing too: the model 5597% against the baseline's 93%, closer in 120 against
+380; pinball 1.63 against 0.58. The model forecasts the steps of the parts it is given, at filing mostly completion
+alone; the baseline's class, applications alike at filing, carries what they grew into. Both read the final
+selection before, and the model gained most from it.
+
+Re-forecast as the selection grows (simulation/as_known.py, as-known-turnaround-cap.txt, 2026-12-09; both arms from
+the selection known after k steps, the baseline's class past applications as they were after as many, the rule in
+both): the baseline ahead at filing and after one step (closer in 303 against 197, 194 against 102), level after
+two, the model ahead after three and four (73 against 26, 16 against 4).
 
 ### Agents on a step
 
@@ -198,6 +238,11 @@ against 136) and after three (41 against 34); after two further than both, the m
 (p 0.04), the placebo in 93 against 62 (p 0.02); after four, 20 applications, too few to fit. The record carries
 nothing, and after two steps does slight harm.
 
+Checks on the harm after two (2026-12-08): fitted on every other application, the share is 0.12, still positive;
+fitted by least absolute deviations, 0.01, the error the model's (49% each), yet further in 98 against 68 (p 0.02).
+The sign test counts direction however small the shift, so the harm is real in direction and negligible in size:
+the record barely points the right way.
+
 ### Effects across the network
 
 Effects across the network (downstream.txt, against the model's forecast of the later steps, 2026-12-07): who
@@ -249,8 +294,40 @@ in both halves.
   followed 40% of the time against a 33% base; a third done, 16% against 22%. Weak.
 - Criteria (floors.txt, 2026-12-07): the level and r 0.8 floors +0.09 each, no placebo draw of 50 as high, +0.04 to
   +0.13 resampling about 58 employee-steps each side; the experience floor +0.05 (2 draws; -0.02 to +0.13).
+  Against the agent's own forecast (2026-12-08): the level and r 0.8 floors -0.06 and -0.08, -0.13 to -0.01 and
+  -0.14 to -0.03, the admitted over their own forecast more often; the experience floor +0.00. Nothing beyond a
+  forecast that knows the employee.
 - Persistence within the week (within-week.txt, 2026-12-07): completers +0.79 on 21 and lead handlers +0.62 on 19,
   none of 200 shuffles as high; the validators' +0.90 on 5, 11 of 200, not shown.
+
+### Working time against elapsed time
+
+Each step's turnaround read as working time, Monday to Friday 09:00-17:00, fitted and forecast by the model in
+working time, carried back from the step's actual start and scored against the elapsed record
+(simulation/working_time.py, working-time.txt, 2026-12-08; 1,000 steps with one record, 38% starting outside the
+calendar): the whole 87% to 79%, calibration kept (0.23, 0.22 over at r 0.8); leads 94% to 81%, the incomplete
+files 96% to 92%, the rest level. Records over five times their step's median working time trimmed (10%): on those
+kept 79% elapsed, 70% working, 66% trimmed. On the clock the work keeps (working-time-clocks.txt): the steps' clocks
+within 0 to 4 hours of the records', so the bank keeps one; each agent's own clock 75% on the whole and leads 67%,
+but the step's clock takes leads to 96%, and an agent's clock is fitted on as few as 10 of their records, the one
+scored among them. Fitted on the records begun before the median start alone and scored after it, against three
+placebos each giving every agent another agent's clock at the step (working-time-clocks-past-placebo3.txt,
+2026-12-08, 977 steps): the whole 84% elapsed, 74% on the records' clock, 72% on each agent's own, the placebos
+74-80%; leads 98%, 82%, 80%, the placebos 92-98%. The gain is working time itself; an agent's own clock adds two
+points.
+
+### Running steps counted in the other forward tests
+
+The steps running at each cut counted at least as long as they had run (2026-12-08): during progress
+(unfolding-turnaround-paired-bounded.txt), after one step 46% to 47%, 0.33 to 0.25 over at r 0.8, after four 132% to
+107% (20 applications); the learning curve forward at the full past (learning-curve-bounded.txt) 58% to 54%, 0.25 to
+0.21; the application's own record (own-record-bounded.txt) and floors (floors-bounded.txt) unchanged.
+
+### Less history needed, with every categorical descriptor
+
+No categorical descriptor to add (learning-curve-bounded-cap-categorical.txt, 2026-12-09), so the run is the forward
+learning curve with the running steps capped. From 10: the model forecasts 400 of 400, the reference class 245; on
+the 245, 65% (0.29 over at r 0.8) against 74% (0.47), as before. From all: 57% (0.23) against 51% (0.20).
 
 ## Reading
 

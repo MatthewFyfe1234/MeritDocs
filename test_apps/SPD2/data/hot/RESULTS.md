@@ -228,9 +228,64 @@ task the first mapper saw at a glance is not recorded.
 - Deviations, clean (claims.txt): 50 tasks, 92% running over in their later step: nothing to read.
 - Criteria (floors.txt, 2026-12-07): the level and r 0.8 floors -0.45 and -0.35 in overruns, the admitted worse,
   -0.79 to -0.29 and -0.75 to -0.02 resampling (8 and 4, 7 and 5 volunteers); the experience floor -0.11 (39 draws of
-  50 as high), none.
+  50 as high), none. Against the agent's own forecast (2026-12-08): the level and r 0.8 floors -0.75 and -0.69, worse
+  still; the experience floor +0.01 (19 draws), none.
 - Persistence within the week (within-week.txt, 2026-12-07): validators +0.30 on 5, 49 of 200 shuffles as high, not
   shown (+0.77 on 6 before, 13 of 200).
+
+### Working time against elapsed time
+
+A control: each step's turnaround read as working time, Monday to Friday 09:00-17:00 (simulation/working_time.py,
+working-time.txt, 2026-12-08; 1,000 steps with one record, 62% starting outside the calendar, volunteers working
+when they choose): a little worse, 82% to 85% (mapping 83% to 91%, validation level).
+
+### Running steps as at least this long
+
+Not applicable (running-bound.txt, 2026-12-08): the tasks are forecast in work hours, and a step still running at a
+week's start bounds only its elapsed time, so the forecast is unchanged (135%, 0.58 over at r 0.8). No job has two
+or more steps (jobs-work-bounded.txt).
+
+Turnaround is elapsed, so there the bound applies: during progress (unfolding-turnaround-paired-bounded.txt) after one
+step 1441% to 93% (on 235 tasks, then 50), and in the task's own record (own-record-bounded.txt) 1322% to 92% (on
+50, then 60). On the 50 tasks both forecast (simulation/bound_paired.py, bound-paired-turnaround.txt): 1322% to 93%,
+but 0.96 to 0.00 over at r 0.8 and the bounded median further from the actual in 42 against 8 (p < 0.001). The
+typical error divides by the forecast, so a forecast far too high scores well: as is the forecast runs far short, with
+the bound far long. With weekly folds and tasks left open for months, up to 1,045 running tasks join a fold's past,
+and the bound overshoots. Floors (floors-bounded.txt): none, as before.
+
+Capped, a running step counted only while it has run no longer than its step's 90th percentile, the rest left out as
+backlog (bound-paired-turnaround-cap.txt): on the 50 tasks, 388% and 0.62 over at r 0.8, the bounded median closer
+than as is in 25 against 9 (p 0.009). Both arms given the running tasks (simulation/baseline_bound.py,
+baseline-bound-turnaround[-cap].txt, 112 tasks): uncapped, both overshoot (the model 93%, the baseline 92%, each
+0.01 over at r 0.8), each further than as is (85 against 27, 84 against 28) and the model behind the baseline (further
+in 71 against 41, p 0.006); capped, the model 98% (ratio error 220%, 0.52 over) against the baseline's 1097% (1244%,
+0.65), closer in 93 against 19, and both closer than as is (the model 55 against 22, the baseline 26 against 12).
+Proper scores capped (proper-scores-both.txt): the model ahead on log error (1.16 against 2.60), pinball loss (1.00
+against 1.47) and calibration, the intervals clear of zero. The cap stops the overshoot; the turnaround still runs
+far over at r 0.8. The cap file's header counts the running tasks before the cap.
+
+The capped bound is the one rule (2026-12-09; see EVIDENCE). The Kaplan-Meier fill, uncapped (-km): the same
+overshoot (0.01 over at r 0.8, further than as is in 87 against 25). The past settled (settled[-turnaround].txt, 79
+tasks): the turnaround unchanged; the work hours worse (173% against 147%, further than as is in 40 against 4), the
+recent tasks the ones like those tested.
+
+### Drift and the year
+
+The turnaround by year (drift.txt): 1.4 times usual in 2020 to 3.1 in 2023 (rank correlation +0.23), 2018 and 2019
+erratic. Split: the work itself (metric=work) about three times usual in 2021 and 2022, back in 2023; the waiting
+before a volunteer takes a task up (turnaround less work) level to 2021, then 1.8 and 2.9 times usual in 2022 and
+2023; most tasks in 2020, a few hundred a year after. Against the model's forecast with the descriptors (drift.txt
+"forecast", 3,689 tasks) the trend goes, -0.03: the later tasks are of kinds that take longer. The filing year as a
+numerical input to the fit of the work hours (fit-year.txt, the 50 tasks every arm forecast): 145% to 85%, 0.58 to
+0.54 over at r 0.8; its placebo, the years shuffled, 157% and 0.58. The model forecasts only these 50 of the 500
+tested (fit-year-models.txt, scored without the baseline: the same 50), so it cannot be read on more. A lead, not a
+finding.
+
+### Less history needed, with every categorical descriptor
+
+The project is read already (learning-curve-bounded-cap-categorical.txt, 2026-12-09): as before. From 10, both
+forecast 160 of 400, neither usable (the typical error unbounded, 0.99 over at r 0.8); from all, both 80 of 200,
+1340% (0.84) against 1358% (0.85).
 
 ## Reading
 

@@ -16,7 +16,7 @@ def exposure(trace, steps, context, credited=None, recorded=None, bound=None, se
          bound      a numerical descriptor d, by its name, or (node id, name) where a floor names it,
                     n_c,d^tau(s): d's values on the instances that necessitate s, s in mu(x), whichever
                     nodes carry d, each instance once, summed over P_c(s), the projects whose records at s
-                    name c (2026-12-07; before, one named node's instances, their ancestors' included).
+                    name c.
                     selections gives each project's selection by its id, and mu the mapping.
        Which is measured is a modelling choice the paper leaves open."""
     steps = {steps} if isinstance(steps, str) else set(steps)
@@ -55,6 +55,40 @@ def floors_at(s, i, floors, selections, mu):
     return [((x, floors[x][0]), floors[x][1]) for x in sorted(nodes) if x in floors and s in mu.steps[x]]
 
 
+def eligible(j, project, i, G, agents, trace, floors, credited, selections, mu, memo=None):
+    """Elig(j, T-hat): the agents a with j in Qual(a) whose experience n_a,d(s) reaches every floor
+       lambda_x,d applying at each step of j in project i, its process project (its steps N_T-hat).
+
+       At each step, experience is measured in each applying floor's descriptor (see floors_at, exposure),
+       or, for a floor on EXECUTIONS, in the projects whose records at the step name the agent, the extent
+       of its records there, with n-tilde_a(s), credited by (agent id, step id). memo, for the
+       trace, keeps each step's executions once read (see executed)."""
+    steps = [s for s in project.steps if G.steps[s].job == j]
+
+    def reach(a, s, d):
+        if d[1] == EXECUTIONS:
+            return len(executed(s, trace, memo).get(a, ())) + credited.get((a, s), 0)
+        return experience(trace, a, s, credited, bound=d, selections=selections, mu=mu)
+
+    def clears(a, s):
+        return all(reach(a, s, d) >= value for d, value in floors_at(s, i, floors, selections, mu))
+
+    return {a.id for a in agents.values()
+            if j in a.qualifications and all(clears(a.id, s) for s in steps)}
+
+
+def gained(a, steps, i, trace, floors, selections, mu):
+    """The experience agent a gained in project i at each of the steps, in executions and in each
+       measure eligibility reads it in (see measures), {step: {measure name: amount}}: its exposure in
+       that project's records."""
+    own = [r for r in trace if r.project == i]
+    return {s: {named(m): amount(own, a, s, m, selections, mu) for m in measures(s, floors, mu)}
+            for s in steps}
+
+
+# --------------------------------------------------------------------------------------------------
+
+
 def measures(s, floors, mu):
     """What experience at step s is measured in: executions, None, and, as eligibility reads it, the
        descriptor of each floor set on a node whose mapping includes s, (node id, name), a floor on
@@ -79,9 +113,9 @@ def executed(s, trace, memo=None):
 
 def amount(trace, a, s, measure, selections, mu):
     """Agent a's experience at step s in trace, in one measure (see measures): a floored descriptor's
-       extent, or, for None, the number of projects in which it executed s."""
+       extent, or, for None, the number of projects in which it executed s (see executed)."""
     if measure is None:
-        return len({r.project for r in trace if r.step == s and r.agents is not None and a in r.agents})
+        return len(executed(s, trace).get(a, ()))
     return experience(trace, a, s, bound=measure, selections=selections, mu=mu)
 
 
@@ -90,19 +124,10 @@ def named(measure):
     return "executions" if measure is None else ".".join(measure)
 
 
-def gained(a, steps, i, trace, floors, selections, mu):
-    """The experience agent a gained in project i at each of the steps, in executions and in each
-       measure eligibility reads it in (see measures), {step: {measure name: amount}}: its exposure in
-       that project's records."""
-    own = [r for r in trace if r.project == i]
-    return {s: {named(m): amount(own, a, s, m, selections, mu) for m in measures(s, floors, mu)}
-            for s in steps}
-
-
 def experience_table(agents, steps, trace, floors, credited, selections, mu):
     """Each agent's experience so far at each step it has any, in executions and in each measure
-       eligibility reads it in, the latter with what is credited by hand, {agent: {step: {measure name:
-       amount}}}."""
+       eligibility reads it in, each with what is credited by hand, as eligibility counts it, {agent: {step:
+       {measure name: amount}}}."""
     table = {}
     naming = {}                                          # the records naming each agent, read once
     for r in trace:
@@ -111,30 +136,8 @@ def experience_table(agents, steps, trace, floors, credited, selections, mu):
     for a in agents:
         own = naming.get(a, [])
         for s in steps:
-            amounts = {named(m): amount(own, a, s, m, selections, mu) + (credited.get((a, s), 0) if m else 0)
+            amounts = {named(m): amount(own, a, s, m, selections, mu) + credited.get((a, s), 0)
                        for m in measures(s, floors, mu)}
             if any(amounts.values()):
                 table.setdefault(a, {})[s] = amounts
     return table
-
-
-def eligible(j, project, i, G, agents, trace, floors, credited, selections, mu, memo=None):
-    """Elig(j, T-hat): the agents a with j in Qual(a) whose experience n_a,d(s) reaches every floor
-       lambda_x,d applying at each step of j in project i, its process project (its steps N_T-hat).
-
-       At each step, experience is measured in each applying floor's descriptor (see floors_at, exposure),
-       or, for a floor on EXECUTIONS, in the projects whose records at the step name the agent, the extent
-       of its records there (2026-12-07), with n-tilde_a(s), credited by (agent id, step id). memo, for the
-       trace, keeps each step's executions once read (see executed)."""
-    steps = [s for s in project.steps if G.steps[s].job == j]
-
-    def reach(a, s, d):
-        if d[1] == EXECUTIONS:
-            return len(executed(s, trace, memo).get(a, ())) + credited.get((a, s), 0)
-        return experience(trace, a, s, credited, bound=d, selections=selections, mu=mu)
-
-    def clears(a, s):
-        return all(reach(a, s, d) >= value for d, value in floors_at(s, i, floors, selections, mu))
-
-    return {a.id for a in agents.values()
-            if j in a.qualifications and all(clears(a.id, s) for s in steps)}

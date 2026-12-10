@@ -60,7 +60,8 @@ def gates():
 def order(dataset_id):
     """Each pair of steps the derived processes order (u before v), over the projects with both begun: how often u
        began first (agree), the same day (level), v first (against), and the arc's basis (data, reasoned, or bridged
-       over a skipped step); the pairs with any against, most first."""
+       over a skipped step); the pairs with any against, most first. Then every pair to the minute by the steps'
+       spans: v begun after u ended, while u ran, or before u began (2026-12-08)."""
     M = business.load_model(dataset_id)
     basis = {(a["src"], a["tgt"]): a.get("basis", "?") for a in json.loads(
         (business.dataset_dir(dataset_id) / "master_process.json").read_text(encoding="utf-8"))["arcs"]}
@@ -87,6 +88,21 @@ def order(dataset_id):
         print(f"  {b:9} {n:4} pairs: {agree} / {level} / {against} ({share:.0%})")
     print(f"{dataset_id}: ordered pairs with a step begun first against the order, agree / same day / against, basis")
     for _, u, v, c in rows:
+        print(f"  {u} -> {v}: {c[0]} / {c[1]} / {c[2]} ({basis.get((u, v), 'bridged')})")
+    # every ordered pair to the minute, by the steps' spans (2026-12-08): whether v began once u had ended, as a
+    # handover of u's product reads, while u ran, or before u began; an arc the forecast rests on (the machine shop's
+    # final inspection to packing) checked against the order the records show, a finding where they differ
+    import preparation
+    spans = preparation.step_times(M)
+    fine = defaultdict(lambda: [0, 0, 0])
+    for i, sel in M["selections"].items():
+        for u, v in derive(sel, M["mu"], M["G"]).precedence:
+            if (i, u) in spans and (i, v) in spans:
+                (ua, ue), (va, _) = spans[(i, u)], spans[(i, v)]
+                fine[(u, v)][0 if va >= ue else 1 if va >= ua else 2] += 1
+    print(f"{dataset_id}: every ordered pair to the minute, projects where v began after u ended / while u ran / "
+          f"before u began, basis")
+    for (u, v), c in sorted(fine.items(), key=lambda x: (-x[1][2] - x[1][1], x[0])):
         print(f"  {u} -> {v}: {c[0]} / {c[1]} / {c[2]} ({basis.get((u, v), 'bridged')})")
 
 

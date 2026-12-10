@@ -14,7 +14,7 @@ For the central report and every source report. Prose follows the papers' CONVEN
 
 - M1-M4, how the master process was taken; S1-S3, how selections were inferred (central report, Sections 3.1-3.2).
 - G1-G8, what the sources do not record (central report, Section 2.3), in the order of how much each limits the tests: Descriptors, Steps, Products, Exposure, Timing, Telemetry, Findings, Self-selection. Each source report lists its codes, then a table of example descriptors (G1).
-- L1-L3, the limits of the data and of how it was tested (central report, Section 5): Confounding, Round values, Short windows. Each source report lists those that apply after its scoring. Not in the sources table.
+- L1-L2, the limits of the data and of how it was tested (central report, Section 5): Confounding, Round values. Each source report lists those that apply after its scoring. Not in the sources table.
 
 ## Terms
 
@@ -32,14 +32,15 @@ For the central report and every source report. Prose follows the papers' CONVEN
 - Marks, drawn so all are one size: ● shown, ◐ in part, ○ not shown (tested, not borne out), ✕ not testable (with the reason). Every row of a written report carries one. A negative result is ○, never ✕.
 - Forecasting & risk and the progress rows of Control are grouped under Tested at project level, Tested at step level and Tested at project level, during progress. A step-level note names its step first ("At Testing, ...").
 - Contexts are scored at the step, once it is ready; a whole-project figure read with later steps' contexts carries hindsight and is not used.
-- Figure columns: typical error, over at r = 0.8, without it (the same forecast without the row's factor) and the reference class forecast, as raw values. A cell is filled only where both its numbers come from one run on the same projects. The figure shown is the representative one (all records, or the band holding most); a best band or step goes in the note, never a cell.
-- Empty cells: n/a where the figure cannot apply (the row is the baseline, the test is not a typical error, the reference class at step level); – where it could be given and is not. Both in grey, with untestable rows, so grey means absent.
+- Figure columns: typical error and over at r = 0.8, the row's own forecast, on the primary metric named above them; a row on another metric opens its note with it. Comparisons go in the note with their label, the comparator differing by row ("without it, the steps' sum, 36% (0.13 over)"; "Reference class forecast 62%."), from the same run on the same projects. The figure shown is the representative one (all records, or the band holding most); a best band or step goes in the note, never a cell.
+- Empty cells: n/a where the figure cannot apply (the test is not a typical error); – where it could be given and is not. Both in grey, with untestable rows, so grey means absent.
 - Each source's further contexts (weekday, deadline, service) are rows of their own; only the central report keeps the open row "...".
 - In the central report, red marks what comes from a source whose report is to follow, preliminary and unverified.
 
 ## Content
 
 - Record quality states what the records show and its consequence, never how they were entered.
+- Findings prose says what the checklist's results mean and does not repeat its figures; it gives a figure only where the table does not hold it.
 - Example descriptors are known before the project starts, are bound to a node of the specification, and are listed with the steps they would inform; numerical and categorical mixed, about five, plain names.
 - A figure not yet checked against a current output is highlighted (paper-unchecked) until it is.
 - Cut what a reader would not miss: importer notes, history, trivia.

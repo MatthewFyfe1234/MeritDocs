@@ -1,0 +1,6 @@
+scales duration: the amount still to come after k steps done, each arm from the selection as known then, the rule (capped) in both arms; typical error (over at r 0.8)
+  after 0 done (n 454): model as known 65% (0.43) | model as ended 51% (0.36) | baseline 61% (0.41); model as known against the baseline closer in 195, further in 246, p 0.0172; against as ended closer in 26, further in 85, p 1.7e-08
+  after 1 done (n 454): model as known 278% (0.50) | model as ended 243% (0.47) | baseline 100% (0.32); model as known against the baseline closer in 299, further in 137, p 6.13e-15; against as ended closer in 16, further in 52, p 1.41e-05
+  after 2 done (n 261): model as known 94% (0.53) | model as ended 63% (0.43) | baseline 78% (0.50); model as known against the baseline closer in 123, further in 136, p 0.456; against as ended closer in 24, further in 50, p 0.00337
+  after 3 done (n 100): model as known 67% (0.32) | model as ended 63% (0.30) | baseline 95% (0.52); model as known against the baseline closer in 58, further in 42, p 0.133; against as ended closer in 4, further in 6, p 0.754
+  after 4 done (n 23): model as known 70% (0.22) | model as ended 70% (0.22) | baseline 100% (0.48); model as known against the baseline closer in 13, further in 10, p 0.678; against as ended closer in 0, further in 0, p 1

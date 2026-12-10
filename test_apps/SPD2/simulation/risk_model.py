@@ -25,7 +25,8 @@ import sys
 import zlib
 
 from business.analysis.forecasting import distribution, percentile
-from business.project import agents_at, context_of
+from business.analysis.experience import executed
+from business.project import context_of
 from simulation import across
 from simulation.agent_view import View, read
 from simulation.claims import collect
@@ -44,7 +45,7 @@ def own_found(view, i, steps, a):
        model draws on everyone's alone (2026-12-07)."""
     M, m = view.M, view.metric
     for s in steps:
-        if not agents_at(s, view.past, view.memo).get(a, set()) - {i}:
+        if not executed(s, view.past, view.memo).get(a, set()) - {i}:
             return False
         context = context_of(view.memo, ("agent", a), lambda rec, a=a: bool(rec.agents and a in rec.agents), None)
         if distribution(s, m, i, view.past, M["selections"], M["mu"], M["T"], context, memo=view.memo,

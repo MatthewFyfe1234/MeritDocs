@@ -38,6 +38,9 @@ export function Method() {
         implicitly works on: the parts of what is made, or what is remediated and what it needs or is found to need.
         The nodes are bound with what is known of a project before it runs as descriptors.
       </p>
+      <p>
+        <strong>Note:</strong> each source report includes a visualisation of the master process created, in its Appendix A, following the conventions of the paper&rsquo;s Figure 1.
+      </p>
       <h3>Selections</h3>
       <p>
         A project&rsquo;s selection is inferred in one of three ways:
@@ -58,7 +61,10 @@ export function Method() {
       <p>
         The model forecasts each step from its past records, drawing on the project&rsquo;s descriptors and the
         step&rsquo;s context, and accumulates the steps along the project&rsquo;s process, as the paper defines; the
-        implementation here does so by Monte Carlo sampling, 10,000 draws.      </p>
+        implementation here does so by Monte Carlo sampling, 10,000 draws. Two simpler forecasts show what each
+        addition to the model gives: the process baseline, the model with neither descriptors nor context, and, at
+        each step, the plain median of the step&rsquo;s past records.
+      </p>
       <p>
         Only what is known before a project runs is fair to forecast from at its start, as a contract&rsquo;s
         forecast is. A selection read back from the steps that ran states what the project became, so a forecast
@@ -71,7 +77,10 @@ export function Method() {
       </p>
       <p>
         Forecasts are tested forward in time where the dates are real, each block of projects forecast
-        from the records dated before it, and leave-one-out where they are not or the projects are too few. The
+        from the records dated before it, and leave-one-out where they are not or the projects are too few. Forward
+        in time, the projects still running at each cut are mostly the slow ones, so a step still running is counted
+        as taking at least as long as it has so far, keeping them in the history, unless it has run beyond 9 in 10
+        of its kind, when it is taken as left open and dropped. The reference class forecast is treated alike. The
         typical error is the median of the absolute difference between the actual value and the forecast at
         <em> r</em> = 0.5, as a share of the forecast.
       </p>

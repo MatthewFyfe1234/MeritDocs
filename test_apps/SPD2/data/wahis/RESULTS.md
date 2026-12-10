@@ -94,6 +94,20 @@ too (simulation/baseline_bound.py, baseline-bound.txt), the baseline reaches 66%
 0.8) against the bounded model's 50% (83%, 0.33), the model closer in 130 outbreaks against 101 (p 0.07): the lead
 mostly holds on equal terms.
 
+Each against itself, neither bounded median closer beyond chance (the model 88 against 85, the baseline 92 against
+78). During progress (simulation/bound_paired.py, bound-paired-days.txt) the bound goes against the forecast: after
+one to three steps the bounded median further from the actual in 123 against 78, 121 against 73 and 112 against 64
+(each p < 0.002), though the typical error falls after one and two (109% to 100%, 120% to 107%) and the share over
+at r 0.8 falls (0.62 to 0.54). The forecasts move long, scoring better on a measure divided by the forecast, further
+from what happened. Proper scores with both bounded (proper-scores-both.txt): the model ahead on typical error (50%
+against 66%) and calibration (0.33 against 0.39); level on pinball loss, log error and the error by the actual.
+
+Under the one rule, capped (baseline-bound-cap.txt, 2026-12-09; see EVIDENCE): the model 52% (0.32 over at r 0.8)
+against the baseline's 70% (0.41), closer in 141 against 91 (p 0.001), pinball 0.68 against 1.00 (the interval
+clear of zero). During progress the cap does not take away the harm: further than as is after one to three steps
+(123 against 68, 120 against 64, 106 against 60, each p < 0.001), the Kaplan-Meier fill alike. The past settled
+(settled.txt, 212 outbreaks): 0.44 to 0.42 over at r 0.8, the model 55% against 71%, closer in 118 against 81.
+
 ### Each context with and without the descriptors
 
 Each context with and without the descriptors (coupled-days.txt, on the 342 outbreaks every run forecast): none 89%,
@@ -131,6 +145,32 @@ The top pick by the model's forecast in each eligible reporter's context did non
 Criteria (floors.txt, 2026-12-07): the r 0.8 floor +0.10 in overruns, 18 placebo draws of 50 as high, -0.33 to +0.40
 resampling 14 and 13 reporters, not shown; the experience floor -0.30 (47 draws), none. Against the model's forecast,
 which reads the kind of outbreak, the gap before (+0.20 and +0.18) is gone: the floor picked the kind of outbreak.
+Against the reporter's own forecast (2026-12-08) the same (+0.10 and -0.30), the reporter being the country, already a
+descriptor.
+
+### Running steps counted in the other forward tests
+
+The outbreaks running at each cut counted at least as long as they had run (simulation/running_bound.py, 2026-12-08):
+
+- During progress (unfolding-days-paired-bounded.txt): after one measure 126% to 106%, 0.67 to 0.56 over at r 0.8;
+  after two 131% to 118% (0.67 to 0.57); after three 150% to 154% (0.64 to 0.59).
+- The learning curve forward, at the full past (learning-curve-bounded.txt): 52% to 48%, 0.33 to 0.35.
+- Floors (floors-bounded.txt): the experience floor -0.12 (from -0.30), the r 0.8 floor +0.03; none beyond chance.
+
+### Drift and the year
+
+Each outbreak against the model's forecast of it, leave-one-out with its descriptors (drift.txt "forecast", 3,948
+outbreaks): the year's rank correlation -0.02 (-0.06 to +0.02), against +0.06 on the median; the yearly swings are
+the mix of outbreaks. The start year as a numerical input to the fit, with the running outbreaks counted
+(fit-year-bounded.txt, 263 outbreaks): 50% to 66%, 0.33 to 0.36 over at r 0.8; its placebo, the years shuffled, 50%
+and 0.32. The year makes the forecast worse.
+
+### Less history needed, with every categorical descriptor
+
+Country, species and unit are read already (learning-curve-bounded-cap-categorical.txt, 2026-12-09), so the run is
+the forward learning curve with the running steps capped. From 10: the model forecasts 103 of 400, the reference
+class 25; on the 25, both 100% (0.74 over at r 0.8), as before. From all: the model 192 of 200, the reference class
+89; on the 89, 47% (0.28) against 53% (0.26).
 
 ## Reading
 

@@ -24,8 +24,9 @@ record's only where it beats the placebo: a forecast running long or short throu
 
 Every arm scored on the same checkpoints: typical error (median |actual - forecast| / forecast at r 0.5) and the
 share over at r 0.8 (nominal 0.20); paired, the fitted mean and recent against the model and against the placebo,
-with a sign test. Two checks on the fit, the mean signal (2026-12-07): b from earlier projects allowed below 0, and
-b from every other project, later ones included. The runs named "-time" take their checkpoints at a time into the project, not after k steps
+with a sign test. Checks on the fit, the mean signal (2026-12-07): b from earlier projects allowed below 0, the
+same by least absolute deviations (2026-12-08, so a few large overruns cannot pull it), and b from every other
+project, later ones included. The runs named "-time" take their checkpoints at a time into the project, not after k steps
 (simulation.unfolding, by_time), so projects whose steps overlap stay in.
 
    py -m simulation.own_record <run>|all     writes the run's section of data/prospectingclaude/own-record.txt"""
@@ -91,6 +92,26 @@ def earlier_fits(ids, start, L, y, lo=0):
             n, j = n + 1, j + 1
         if n >= MIN_FIT and sxx > 1e-12:
             out[i] = clamp(sxy / sxx, lo, 1.5)
+    return out
+
+
+def robust_fits(ids, start, L, y):
+    """{i: b} as earlier_fits, either sign, but by least absolute deviations through 0 (the median of y / L weighted
+       by |L|), so a few large overruns do not pull b as least squares lets them (2026-12-08)."""
+    timed = sorted((i for i in ids if start.get(i) is not None), key=lambda i: start[i])
+    out, seen, j = {i: 0.0 for i in ids}, [], 0
+    for i in timed:
+        while j < len(timed) and start[timed[j]] < start[i]:
+            if abs(L[timed[j]]) > 1e-12:
+                seen.append((y[timed[j]] / L[timed[j]], abs(L[timed[j]])))
+            j += 1
+        if j >= MIN_FIT and seen:
+            ranked, half, acc = sorted(seen), sum(w for _, w in seen) / 2, 0.0
+            for b, w in ranked:
+                acc += w
+                if acc >= half:
+                    out[i] = clamp(b, -1.5, 1.5)
+                    break
     return out
 
 
@@ -173,18 +194,24 @@ def run(name):
         # running against the rest can show; and b from every other project, later ones included, so a fit drifting
         # over time can show (not a forecast: it reads projects not yet begun)
         for label_, b in (("earlier, either sign", earlier_fits(ids, start, L["mean"], y, lo=-1.5)),
+                          ("earlier, robust", robust_fits(ids, start, L["mean"], y)),
                           ("every other project", other_fits(ids, L["mean"], y))):
             check = [[x * math.exp(b[r[3]] * L["mean"][r[3]]) for x in r[2]["model"]] for r in part]
             print(f"    check, {label_}: {score(check)}; b {st.mean(b[i] for i in ids):.2f}; against the model "
                   f"{paired(part, check, model)}", flush=True)
 
 
-def main(which):
+def main(which, bounded=False):
+    """With bounded (2026-12-08): the steps running at each fold's start in its past at least as long as they had
+       run (simulation.running_bound), written to own-record-bounded.txt; leave-one-out sources are unchanged."""
+    import contextlib
+    from simulation.running_bound import bounded as bound
     for name in RUNS:
         if which in ("all", name):
-            with across("own-record.txt", name, list(RUNS)):
-                run(name)
+            with across("own-record-bounded.txt" if bounded else "own-record.txt", name, list(RUNS)):
+                with bound(name) if bounded else contextlib.nullcontext():
+                    run(name)
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "all")
+    main(sys.argv[1] if len(sys.argv) > 1 else "all", "bounded" in sys.argv[2:])

@@ -147,7 +147,9 @@ within each project, so who did the work is missing.
 Contracts re-issued after extension (reissue.txt, cost; rerun 2026-12-07 with the model's own test of extension,
 through a job's steps, their instances, inputs or outputs): 69 of 79 jobs touched (87%), 65 forecast, the original
 contract 89% off, over at r 0.8 0.51; re-issued 48%, 0.32; closer in 24 of 65; most for testing (over at r 0.8 0.80
-to 0.30) and project management (0.47 to 0.27).
+to 0.30) and project management (0.47 to 0.27). Read from the baseline schedule (2026-12-08), where every activity
+is planned before the work, no job is touched (0 of 79): the figures above are the plan's later activities counted as
+added, and DSLIB IT shows nothing of re-issue.
 
 ### The project's own record
 
@@ -268,6 +270,11 @@ Step by step or one ratio (2026-12-05): one ratio drawn from every step's pooled
 (15.5%, 10.1%, 6.9%, 5.9%, 6.2%; the pooled ratio's median about one), and the step-by-step forecast is closer in 10
 of 15, 11 of 14, 5 of 9, 3 of 4 and 2 of 2. Here the gain is the steps': which work remains, each scaled by its own
 record, not the plan scaled as a whole.
+
+### Less history needed, with every categorical descriptor
+
+Not testable forward (learning-curve-bounded-cap-categorical.txt, 2026-12-09): one project had finished before the
+latest third was filed.
 
 ## Reading
 

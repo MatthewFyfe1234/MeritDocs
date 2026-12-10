@@ -145,6 +145,28 @@ With the outcome the production still to come over its own r 0.8, no flagged ste
 over its r 0.8 followed 21% of the time against a 25% base. The warning's 54% counted the start-up in its own
 outcome: no warning ahead of time shown.
 
+### Working time against elapsed time
+
+A check: each step's hours read on weekdays, weekends out (simulation/working_time.py, working-time.txt,
+2026-12-08; 1,000 steps with one record, 6% starting at a weekend): level, 9% against 10%, as for a line running
+round the clock.
+
+### Running steps as at least this long
+
+Each step running at a quarter's start entered the model's past at least as long as it had run
+(simulation/running_bound.py, running-bound.txt, 2026-12-08; contexts off, 468 batches, 0 to 3 added a quarter):
+unchanged, 5% and 0.22 over at r 0.8 either way. Likewise during progress (unfolding-hours-paired-bounded.txt, 19%,
+0.27 to 0.25) and the learning curve forward (learning-curve-bounded.txt, 5%). No batch is running at a quarter's
+start for the baseline (baseline-bound.txt): both 5% and 0.22, level (198 against 225, p 0.21), and during progress
+no forecast changes (bound-paired-hours.txt). Under the one rule, capped, and with the past settled
+(baseline-bound-cap.txt, settled.txt, 2026-12-09): the same, level.
+
+### Less history needed, with every categorical descriptor
+
+Code, opens campaign and strength are read already (learning-curve-bounded-cap-categorical.txt, 2026-12-09): as
+before. From 10, both forecast 287 of 400, 6% (0.40 over at r 0.8) against 15% (0.43); from all, 5% (0.19) against
+5% (0.18).
+
 ## Reading
 
 - The batch's planned size, product and strength fix its production time almost exactly (3% against 53% for the

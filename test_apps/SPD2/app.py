@@ -23,6 +23,8 @@
     POST /api/step?id=<id>         executes the project's next wave of steps, starting it if new
     POST /api/play?id=<id>         executes every step the project has left, to delivery
     POST /api/delete?id=<id>&i=<i> removes project i, its selection, its records and its run
+    POST /api/image                the master process saved whole as a PNG, {name, png: a data URL}, into
+                                   IMAGES, the data report's source images (2026-12-09); returns {path}
 
     Step and play return who took each contract, the delivery so far, the steps executed now and
     whether the project is delivered; an extension that adds steps too late is refused with 409 and
@@ -32,6 +34,7 @@ Usage:
     py app.py [port]       then open http://localhost:8000
 """
 
+import base64
 import json
 import os
 import subprocess
@@ -58,6 +61,8 @@ from simulation.simulator.replay import replay
 from simulation.simulator.story import story
 
 PRESENTATION = Path(__file__).resolve().parent / "presentation"
+# Where Save image puts the whole master process: the SPD data report's source images, in the repository's documents
+IMAGES = Path(__file__).resolve().parents[2] / "src" / "app" / "documents" / "papers" / "spd-data-report" / "sourceimages"
 CHUNK = 1 << 16                                  # bytes per write of a response
 
 
@@ -178,6 +183,16 @@ class Handler(SimpleHTTPRequestHandler):
             elif url.path == "/api/delete":
                 run.delete(dataset, query.get("i", ""))
                 self.send_json({})
+            elif url.path == "/api/image":
+                # The whole master process as a PNG: {name, png: "data:image/png;base64,..."}, the name kept to
+                # letters, digits, dots, dashes and underscores; a later save of the same name replaces it
+                name = "".join(c for c in Path(body["name"]).name if c.isalnum() or c in "._-")
+                header, _, data = body["png"].partition(",")
+                if not name.endswith(".png") or header != "data:image/png;base64":
+                    raise ValueError("a PNG image and a .png name are needed")
+                IMAGES.mkdir(parents=True, exist_ok=True)
+                (IMAGES / name).write_bytes(base64.b64decode(data))
+                self.send_json({"path": str(IMAGES / name)})
             elif url.path in ("/api/step", "/api/play"):
                 # Executes the project's next wave, or all it has left: {selection, project, r, open},
                 # open keeping it in progress for a selection still to grow

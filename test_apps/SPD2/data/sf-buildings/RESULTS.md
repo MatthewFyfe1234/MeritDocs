@@ -140,6 +140,29 @@ calibrated alike 82% (ratio error 145% against the model's 117%), the model clos
 reaches 81% (ratio error 131%, 0.47 over at r 0.8) against the bounded model's 75% (113%, 0.40), the model closer in
 268 permits against 192 (p < 0.001): the lead holds on equal terms, the steps' own.
 
+Each against itself, both bounded medians closer than as is (the model 302 against 159, the baseline 299 against
+162). During progress (simulation/bound_paired.py, bound-paired-days.txt): after one stage 100% either way, the
+bounded median closer in 269 against 215 (p 0.02); after two 125% to 72%, after three 166% to 92%, after four 318%
+to 216%, each p < 0.001. Capped, a running stage counted only while it has run no longer than its 90th percentile
+(-cap files): the model 86% (0.51 over at r 0.8) against the baseline's 91% (0.51), the model closer in 264 against
+196 (p 0.002); during progress closer than as is more often still (326 against 158 after one stage), at a higher
+typical error (86%, 124% and 248% after two to four). Proper scores with both bounded (proper-scores-both.txt): the
+model ahead on pinball loss (0.41 against 0.46), log error (0.75 against 0.84) and calibration (0.40 against 0.47);
+capped alike, calibration level. The cap files' headers count the running permits before the cap.
+
+The capped bound is the one rule (2026-12-09; see EVIDENCE). The Kaplan-Meier fill (-km): 72% against 77%, 0.36
+over at r 0.8, the model closer in 250 against 210 (p 0.07); during progress better than the draw from two stages
+(63% against 72% after two, closer in 172 against 92). The past settled (settled.txt): 0.53 to 0.49 over at r 0.8,
+the model 85% against 86%, closer in 280 against 179 (p < 0.001), both far closer than as is.
+
+The selection as known at filing (simulation/at_filing.py, baseline-bound-cap-filed.txt, 2026-12-09; 10,614 of
+27,874 permits grew after it), both arms under the rule: the model 119% against the baseline's 99%, the baseline
+closer in 297 against 188, pinball 0.57 against 0.54. The lead rested on the stages known only once they began.
+
+Re-forecast as the selection grows (simulation/as_known.py, as-known-days-cap.txt, 2026-12-09): the baseline ahead
+at filing (306 against 185), the model from the first stage on (330 against 160, 167 against 92, 74 against 19, 19
+against 2); late on the baseline has little or nothing left to forecast.
+
 ### The whole-project baseline's reference class
 
 The whole-project baseline's reference class (sf-reference.txt, rerun, 500 permits): matched on the permit type alone
@@ -152,7 +175,9 @@ rerun: 90%, 84%, 88%, 74%, the model 62-70%.)
 
 The ladder of gains, leave-one-out (ladder.txt, 500 permits): the whole permit 78%, its stages 68%, with the
 descriptors 64%, the month 62%, the contractor mixed in 57%, and only where they have five or more executions at the
-stage 58%; the whole permit with the descriptors 58%; 0.20-0.23 over at r 0.8 (2026-12-07).
+stage 58%; the whole permit with the descriptors 58%; 0.20-0.23 over at r 0.8 (2026-12-07). With a 95% interval on
+each rung's gain, the permits resampled (2026-12-08): the stages a gain (-14 to -5 points), the contractor too (-8 to
+-1); the descriptors (-9 to +2) and the month within chance.
 
 ### The rest of what the permit states at filing
 
@@ -187,7 +212,13 @@ together 0.84 / 0.56 / 0.44, 128%. Worst at four stages (over at r 0.8: two 0.60
 Leave-one-out on
 1,000 permits (jobs-days-others.txt, 498 jobs), so the test window does not enter: calibrated, 0.45 / 0.17 / 0.09
 over, 49% typical error, at every number of stages (four 0.20 at r 0.8); together 0.59 / 0.17 / 0.07, 51%. The
-forward overrun is the window, not the stages running long together.
+forward overrun is the window, not the stages running long together. Forward with the stages running at each fold's
+start counted at least as long as they had run (jobs-days-bounded.txt, 2026-12-08, 529 jobs): 0.67 / 0.46 / 0.38
+over, 66% typical error; about half the window's overrun removed. Each job's contract alike (contracts-bounded.txt,
+243 jobs): 0.38 over at r 0.8 against 0.55, 70% against 97%. Weighting recent permits more, with the running stages
+counted (fit-recency-bounded.txt, 2026-12-08, 461 permits, whole permit): 77% against 75%, 0.41 against 0.40 over
+at r 0.8, no gain. The overrun left is likely the bound itself, a running stage's value drawn from the stages already
+ended, still the shorter.
 
 ### Steps running long together
 
@@ -247,8 +278,9 @@ permits. At the stage, forecast once ready (rerun 2026-12-07): the final inspect
 134% for the placebo; foundation level (90% each, the placebo 105%); framing level (74% against 75%, the placebo
 81%); closing worse (93% against 82%, the placebo 88%); the rest level. The whole permit (123% against 132%, the
 placebo 125%) reads later stages' bands at the start, from how the earlier stages actually ran, a look-ahead, so not
-counted. As context, the permit's own record sharpens its final inspection a little beyond the placebo, and costs
-at closing.
+counted. Four more shuffles (2026-12-08): the final inspection 127-140% for the placebos against 128% for the
+true bands, the whole permit 119-130% against 123%. The final inspection's gain was the draw of one shuffle. As
+context, the permit's own record adds nothing beyond chance, and costs at closing.
 
 ### Criteria on performance, newcomers set aside and placebos
 
@@ -286,8 +318,70 @@ contractors, beyond every shuffle, their order holding across the halves (+0.67,
   that counted the flagged stages in their own outcome.
 - Criteria (floors.txt, 2026-12-07): the level floor +0.16 and the r 0.8 +0.15 in overruns, 1 and 4 placebo draws of
   50 as high, +0.03 to +0.33 resampling 46 and 44 contractor-stages; the experience floor +0.04, none as high, +0.01 to
-  +0.08.
+  +0.08. Against the contractor's own forecast (2026-12-08): the level and r 0.8 floors +0.06 and +0.03 (13 and 19
+  draws as high, -0.08 to +0.19), not shown; the experience floor +0.05, none as high, +0.01 to +0.08, holds.
 - Persistence within the week (within-week.txt, 2026-12-07): contractors +0.67 on 109, none of 200 shuffles as high.
+
+### Working time against elapsed time
+
+Each stage's days read as working days, weekends out (simulation/working_time.py, working-time.txt, 2026-12-08;
+1,000 stages with one record, none starting at a weekend, working time a median 0.71 of elapsed): level, 73% either
+way, every stage within a point or two. Records over five times their stage's median trimmed (13%): review far
+worse (1726%), the rest level or worse.
+
+### Running steps counted in the other forward tests
+
+The stages running at each cut counted at least as long as they had run (simulation/running_bound.py, 2026-12-08):
+
+- During progress (unfolding-days-paired-bounded.txt, 500 permits): after one stage 100% either way, 0.41 to 0.30
+  over at r 0.8; after two 113% to 68% (0.54 to 0.40); after three 153% to 81% (0.58 to 0.44).
+- The learning curve forward, at the full past (learning-curve-bounded.txt): 89% to 65%, 0.49 to 0.27.
+- The permit's own record (own-record-bounded.txt): the share that carries 0.34 to 0.25 after one stage, 0.52 to
+  0.34 after two; after one, closer than its placebo in 264 against 207 (p 0.01), than the model in 253 against 216
+  (p 0.10).
+- Floors (floors-bounded.txt): against the contractor's own forecast, the level floor +0.10 (1 of 50 placebos as
+  high, +0.01 to +0.19), from +0.06 (13 of 50); the experience floor +0.05 either way.
+
+### Drift and the year
+
+Each permit stage against the model's forecast of it, leave-one-out with its descriptors (drift.txt "forecast",
+4,000 stages, the sample reaching only to 2020): the year's rank correlation -0.05 (-0.08 to -0.01), against +0.08 on
+the stage's median. Sampled evenly across the years ("forecast spread", 2,338 stages to 2025): 0.00 (-0.04 to
++0.04), the stages 1.1 to 1.4 times the forecast every year with no rise. The later permits are of kinds that take
+longer, which the descriptors read; the work is no slower. The filing year as a numerical input to each
+stage's fit, with the running stages counted (fit-year-bounded.txt, 461 permits): 75% to 107%, 0.40 to 0.49 over at
+r 0.8; its placebo, the years shuffled, 76% and 0.40. The year makes the forecast worse.
+
+### Less history needed, with every categorical descriptor
+
+The learning curve forward, the running steps capped, with every categorical descriptor read, adding ADU,
+construction type, occupancy, structural notification and use to those read already
+(learning-curve-bounded-cap-categorical.txt, 2026-12-09; 200 permits, two draws of 10 past permits each, against all
+9,286).
+
+- From 10: the model forecasts 163 of 400, the reference class 132 (324 and 268 as read before). On the 132: 85%
+  (0.45 over at r 0.8) against 96% (0.53).
+- From all: the model 171 of 200, the reference class 164. On the 164: 71% (0.38) against 81% (0.41).
+- As read before (learning-curve-bounded.txt, uncapped): from 10, 91% (0.52) against 94% (0.57); from all, 65% (0.27)
+  against 93% (0.48).
+
+Capped without the added descriptors (learning-curve-bounded-cap.txt): from 10 as uncapped; from all, 200 forecast,
+80% (0.46) against 93% (0.48), the cap costing the model against 65% uncapped. With the descriptors and the fallback,
+each dropped where its value has no past, the reference class's where fewer than 20 match
+(learning-curve-bounded-cap-categorical-fallback.txt): from 10, the model 372 of 400, the reference class 306; on the
+306, 92% (0.56) against 130% (0.63). From all, both 200: 80% (0.47) against 91% (0.46).
+
+Against the capped run, the descriptors' gain from all (80% to 71%) is on the 171 permits they still forecast; with
+every permit forecast it is gone. The descriptors pick out the permits they fit, without improving the forecast.
+
+The cap itself, rerun uncapped in the same setup (learning-curve-bounded.txt, 2026-12-09): from all 65% (0.27)
+against 93% (0.48), as before, so the cap's 80% (0.46) is the cap's cost. It keeps 4,743 of the 9,289 stages
+running at the cut, dropping those running longer than nine in ten ended stages. A permit's long stages are its
+real length, not a backlog: dropped, the past is too short, and the forecast runs under.
+
+A looser cap (learning-curve-bounded-cap0.95.txt, learning-curve-bounded-cap0.99.txt): at 0.95, 5,597 stages kept,
+77% (0.42); at 0.99, 7,131 kept, 70% (0.36); none, 65% (0.27). Every cap costs the permits, the loss shrinking
+with it: a fifth of the running stages have run longer than 99 in 100 ended ones, and they count.
 
 ## Reading
 

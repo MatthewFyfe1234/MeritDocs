@@ -1,0 +1,106 @@
+== dslib-it
+
+dslib-it: leave-one-out, nothing running
+
+== dslib-construction
+
+dslib-construction: leave-one-out, nothing running
+
+== levy
+
+levy: leave-one-out, nothing running
+
+== pharma
+
+evaluation-hours-bounded.json: 468 of 500 projects both forecast
+  typical: model 5%, baseline 5%; model less baseline, 95% -0 to +0 points
+  by actual: model 5%, baseline 5%; model less baseline, 95% -0 to +0 points
+  log error: model 0.05, baseline 0.05; model less baseline, 95% -0.004 to +0.004
+  pinball: model 0.10, baseline 0.10; model less baseline, 95% -0.000 to +0.003
+  over 0.8: model 0.22, baseline 0.22; model less baseline, 95% -0.026 to +0.009
+
+== hot
+
+evaluation-work-bounded.json: 50 of 500 projects both forecast
+  typical: model 145%, baseline 879%; model less baseline, 95% -1479 to -141 points
+  by actual: model 66%, baseline 91%; model less baseline, 95% -41 to -10 points
+  log error: model 1.02, baseline 2.43; model less baseline, 95% -1.901 to -0.425
+  pinball: model 0.45, baseline 1.50; model less baseline, 95% -1.285 to -0.803
+  over 0.8: model 0.58, baseline 0.78; model less baseline, 95% -0.320 to -0.100
+
+== moodle
+
+evaluation-turnaround-bounded.json: 500 of 500 projects both forecast
+  typical: model 52%, baseline 60%; model less baseline, 95% -14 to -3 points
+  by actual: model 56%, baseline 63%; model less baseline, 95% -13 to -2 points
+  log error: model 0.57, baseline 0.71; model less baseline, 95% -0.191 to -0.064
+  pinball: model 0.32, baseline 0.34; model less baseline, 95% -0.023 to -0.004
+  over 0.8: model 0.23, baseline 0.25; model less baseline, 95% -0.040 to +0.004
+
+== bpic2012
+
+evaluation-turnaround-bounded.json: 500 of 500 projects both forecast
+  typical: model 70%, baseline 67%; model less baseline, 95% -6 to +11 points
+  by actual: model 63%, baseline 56%; model less baseline, 95% +0 to +11 points
+  log error: model 0.71, baseline 0.64; model less baseline, 95% +0.005 to +0.128
+  pinball: model 0.42, baseline 0.37; model less baseline, 95% +0.022 to +0.072
+  over 0.8: model 0.26, baseline 0.28; model less baseline, 95% -0.058 to +0.006
+
+== scales
+
+evaluation-duration-bounded.json: 401 of 500 projects both forecast
+  typical: model 46%, baseline 58%; model less baseline, 95% -19 to -6 points
+  by actual: model 47%, baseline 47%; model less baseline, 95% -4 to +4 points
+  log error: model 0.50, baseline 0.53; model less baseline, 95% -0.101 to +0.014
+  pinball: model 0.25, baseline 0.29; model less baseline, 95% -0.062 to -0.027
+  over 0.8: model 0.26, baseline 0.43; model less baseline, 95% -0.200 to -0.127
+
+== sf-buildings
+
+evaluation-days-bounded.json: 455 of 500 projects both forecast
+  typical: model 74%, baseline 144%; model less baseline, 95% -98 to -46 points
+  by actual: model 64%, baseline 71%; model less baseline, 95% -11 to -2 points
+  log error: model 0.80, baseline 1.06; model less baseline, 95% -0.378 to -0.179
+  pinball: model 0.42, baseline 0.61; model less baseline, 95% -0.262 to -0.140
+  over 0.8: model 0.39, baseline 0.60; model less baseline, 95% -0.246 to -0.167
+
+== msha
+
+evaluation-days-bounded.json: 498 of 500 projects both forecast
+  typical: model 17%, baseline 19%; model less baseline, 95% -4 to -0 points
+  by actual: model 18%, baseline 18%; model less baseline, 95% -2 to +1 points
+  log error: model 0.17, baseline 0.19; model less baseline, 95% -0.030 to +0.002
+  pinball: model 0.14, baseline 0.16; model less baseline, 95% -0.026 to -0.012
+  over 0.8: model 0.26, baseline 0.35; model less baseline, 95% -0.111 to -0.058
+
+== wahis
+
+evaluation-days-bounded.json: 287 of 500 projects both forecast
+  typical: model 82%, baseline 118%; model less baseline, 95% -100 to -6 points
+  by actual: model 68%, baseline 71%; model less baseline, 95% -11 to +7 points
+  log error: model 0.83, baseline 1.08; model less baseline, 95% -0.393 to -0.053
+  pinball: model 0.97, baseline 1.20; model less baseline, 95% -0.553 to +0.067
+  over 0.8: model 0.48, baseline 0.66; model less baseline, 95% -0.223 to -0.118
+
+== lade
+
+evaluation-minutes-bounded.json: 420 of 500 projects both forecast
+  typical: model 33%, baseline 35%; model less baseline, 95% -5 to +2 points
+  by actual: model 33%, baseline 32%; model less baseline, 95% -1 to +5 points
+  log error: model 0.35, baseline 0.34; model less baseline, 95% -0.021 to +0.042
+  pinball: model 0.18, baseline 0.18; model less baseline, 95% -0.000 to +0.014
+  over 0.8: model 0.17, baseline 0.16; model less baseline, 95% -0.017 to +0.033
+
+== mimic-iv-hospital
+
+mimic-iv-hospital: leave-one-out, nothing running
+
+== etp
+
+evaluation-turnaround-bounded.json: 344 of 344 projects both forecast
+  typical: model 94%, baseline 165%; model less baseline, 95% -169 to -6 points
+  by actual: model 95%, baseline 93%; model less baseline, 95% -0 to +5 points
+  log error: model 1.61, baseline 1.64; model less baseline, 95% -0.287 to +0.144
+  pinball: model 0.73, baseline 0.83; model less baseline, 95% -0.137 to -0.063
+  over 0.8: model 0.29, baseline 0.43; model less baseline, 95% -0.177 to -0.105
+

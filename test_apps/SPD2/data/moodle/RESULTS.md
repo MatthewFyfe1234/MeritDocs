@@ -79,9 +79,11 @@ with those sharing its value by h / (h + 20), against a placebo mixed alike. The
 testing 55%), filtered 58% (52%, 55%; rerun 2026-12-07), its placebo 60% (65%, 80%); the month mixed 61% (testing 84%), the week 61%
 (83%), against 60% (80%) without. Mixed or filtered, the weekday pays and the month and week do not.
 
-The ladder of gains, leave-one-out (ladder.txt, 500 issues, 2026-12-07): the whole issue 59%, its steps 64%, with the
+The ladder of gains, leave-one-out (ladder.txt, 500 issues, 2026-12-08): the whole issue 59%, its steps 64%, with the
 descriptors 65%, the weekday 58%, the agent mixed in 65%, the agent only where they have five or more executions at
-the step 64%; the whole issue with the descriptors 60%; 0.22-0.25 over at r 0.8.
+the step 65%; the whole issue with the descriptors 60%; 0.22-0.25 over at r 0.8. With a 95% interval on each rung's
+gain, the issues resampled: the weekday a gain (-12 to -3 points), the agent a cost (+0.1 to +12); the steps' loss
+against the whole issue (-1 to +9) and the descriptors within chance.
 
 Further contexts with the fallback (moodle-contexts.txt, rerun): load, the agent's day, time elapsed, the release
 cycle (domain-specific: weeks to the next release, under 4 the freeze) and the last 90 days leave the whole issue at
@@ -159,6 +161,25 @@ open the baseline's alike (simulation/running_bound.py, simulation/baseline_boun
 issues: the bound moves neither, the model 60% (ratio error 105%, 0.23 over at r 0.8) against the baseline's 62%
 (111%, 0.27), the model closer in 282 issues against 218 (p 0.005). Issues finish quickly against the six-month
 blocks, so few are running at a block's start.
+
+Each against itself (2026-12-08): the model's bounded median level with as is (235 against 229), the baseline's
+closer (278 against 222, p 0.01) at the same 62%. During progress (simulation/bound_paired.py,
+bound-paired-turnaround.txt, 500 issues), after one step 53% and 0.15 over at r 0.8 either way, but the bounded
+median further in 166 against 118 (p 0.005); after two and three unchanged. Proper scores with both bounded
+(proper-scores-both.txt): the model ahead on pinball loss (0.34 against 0.35, the interval clear of zero) and
+calibration (0.23 against 0.27), level on the rest.
+
+Under the one rule, capped (baseline-bound-cap.txt, 2026-12-09; see EVIDENCE): the model 60% against 62%, closer in
+283 against 217 (p 0.004), pinball 0.33 against 0.35; during progress after one step still further than as is (151
+against 106, p 0.006), the Kaplan-Meier fill worse again (further than the plain draw in 106 against 62). The past
+settled (settled.txt): the model ahead (281 against 208), both further than as is, a fifth to all of the past kept.
+
+The selection as known at filing (simulation/at_filing.py, baseline-bound-cap-filed.txt, 2026-12-09; 13,603 of
+16,400 issues grew after it, in instances, not steps): 62% each, the model closer in 277 against 223 (p 0.02),
+pinball level (0.35 each). The lead holds.
+
+Re-forecast as the selection grows (simulation/as_known.py, as-known-turnaround-cap.txt, 2026-12-09): the model
+ahead at every checkpoint (279 against 221 at filing, then 350 against 150, 358 against 59, 147 against 5).
 
 ### Forecasting during progress
 
@@ -317,10 +338,58 @@ peer reviewers 11.0% (+0.56), testers 11.2% (+0.75), integrators 2.1% (-0.29), e
   steps in their own outcome: no warning ahead of time shown.
 - Criteria (floors.txt, 2026-12-07; gap in overruns at r 0.8, excluded less admitted): the level and r 0.8 floors
   +0.11, 0 and 1 placebo draws of 50 as high, +0.02 to +0.20 resampling agents (about 33 each side); the experience
-  floor +0.02 (19 draws; -0.09 to +0.13), not shown beyond chance.
+  floor +0.02 (19 draws; -0.09 to +0.13), not shown beyond chance. Against the agent's own forecast (2026-12-08): the
+  level and r 0.8 floors -0.03 and -0.06 (42 and 46 draws as high), the experience floor +0.01: nothing beyond a
+  forecast that knows the agent.
 - Persistence within the week and like issues (within-week.txt, 2026-12-07; integrators.txt): testers +0.75 on 15, 1
   of 199 shuffles as high (with components, +0.52 on 13, 7 of 200); peer reviewers +0.56 on 20, none of 200;
   developers +0.30 on 14, 23 of 199, not shown; integrators -0.29 on 5, not shown.
+
+### Working time against elapsed time
+
+Each step's turnaround read as working time, Monday to Friday 09:00-17:00 on the records' clock, fitted and forecast
+by the model in working time, carried back from the step's actual start and scored against the elapsed record
+(simulation/working_time.py, working-time.txt, 2026-12-08; 1,000 steps with one record, 64% starting outside the
+calendar): the whole level (89% elapsed, 91% working). Integration review 85% to 69%; Testing worse, 74% to 87%; the
+rest level. The weekday as context at Testing gains either way (74% to 44% elapsed, 87% to 62% working), so it is
+not the weekend. When the work starts (working-time-starts.txt): integration 39% between 00:00 and 06:00, its 14
+integrators alike (23-33% inside the calendar); Testing spread evenly over the day, 44 of 51 testers under half
+inside; almost nothing at weekends at either. On the clock the work keeps (working-time-clocks.txt), the calendar
+offset to put most starts inside: integration's clock 10 hours ahead (its integrators 7 to 10), 65%; Testing's 2
+hours ahead (its testers -1 to +5), 83%, still worse than elapsed; each agent's own clock 66% and 84%. A calendar
+fits integration, a team keeping one clock, and not Testing, whose testers keep their own. Fitted on the records begun
+before the median start alone and scored after it, against three placebos each giving every agent another agent's
+clock (working-time-clocks-past-placebo3.txt, 2026-12-08, 1,000 steps): integration 66% elapsed, 63% on the records'
+clock, 62% on the step's (7 hours ahead), 64% on each agent's, the placebos 63%; Testing 74%, 83%, 68% on the step's
+(4 hours ahead), 78% on each agent's, the placebos 68-72%. Agents' own clocks add nothing; on these later issues
+integration gains little from any calendar.
+
+### Running steps counted in the other forward tests
+
+The steps running at each cut counted at least as long as they had run (2026-12-08): progress, the issue's own
+record, the learning curve forward and floors (unfolding-turnaround-paired-bounded.txt, own-record-bounded.txt,
+learning-curve-bounded.txt, floors-bounded.txt) within a point, few steps running at a cut.
+
+### Less history needed, with type and priority
+
+The learning curve forward, the running steps capped, with the issue's type and priority read by the model and the
+reference class alike (learning-curve-bounded-cap-type-priority.txt, 2026-12-09; 200 issues of the latest third, two
+draws of 10 past issues each, against all 9,330). The descriptors were never read before: the dataset sets none for
+turnaround.
+
+- From 10: the model forecasts 243 of 400, the reference class 304 (both 400 without the descriptors). On the 243:
+  the model 125% (0.53 over at r 0.8), the reference class 223% (0.49).
+- From all: both forecast all 200; the model 68% (0.26), the reference class 70% (0.31).
+- Without the descriptors (learning-curve-bounded.txt): from 10, 85% (0.41) against 95% (0.37); from all, 69% (0.28)
+  against 71% (0.34).
+
+Type and priority split 10 issues too thin: fewer forecast, and those worse. From all they change nothing.
+
+Capped without them (learning-curve-bounded-cap.txt): as uncapped, 85% against 95% from 10, 69% against 71% from all.
+With them and the fallback, each dropped where its value has no past, the reference class's where fewer than 20
+match (learning-curve-bounded-cap-type-priority-fallback.txt): all 400 forecast from 10, the model 92% (0.44) against
+95% (0.37); from all 68% (0.26) against 71% (0.32). The fallback restores every forecast; the model stays worse from
+10 than without the descriptors.
 
 ## Reading
 

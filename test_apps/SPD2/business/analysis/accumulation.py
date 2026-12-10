@@ -31,16 +31,8 @@ TIME = Operators(extend=lambda x, y: x + y, merge=max, extend_identity=0, merge_
 
 def along(project, G, ops, order=None, holders=None):
     """The process a metric accumulates along: G_T-hat^J where its merge takes in ord(v) (time), G_T-hat
-       otherwise, the order assumed between a job's steps carrying no value of its own (2026-12-07)."""
+       otherwise, the order assumed between a job's steps carrying no value of its own."""
     return add_job_orders(project, G, order, holders) if ops.in_turn else project
-
-
-def values_of(y):
-    """The values passed between a pair, one product's value or a list of them (see product_values)."""
-    return y if isinstance(y, list) else [y]
-
-
-# --------------------------------------------------------------------------------------------------
 
 
 def total(own, S):
@@ -50,20 +42,6 @@ def total(own, S):
     runs = len(next(iter(own.values())))
     columns = [own[s] for s in S if s in own]
     return [sum(run) for run in zip(*columns)] if columns else [0] * runs
-
-
-def ordering(project, order=None):
-    """One ordering of all the project's steps consistent with its process. order, if given, is used,
-       such as the steps executed in the order executed followed by the rest, and must hold each step
-       once, after those it follows; otherwise a topological sort is taken, breaking ties by id."""
-    if order is not None:
-        return list(order)
-    order, remaining = [], set(project.steps)
-    while remaining:
-        s = min(s for s in remaining if not any(v == s and u in remaining for u, v in project.precedence))
-        order.append(s)
-        remaining.remove(s)
-    return order
 
 
 def add_job_orders(project, G, order=None, holders=None):
@@ -88,24 +66,6 @@ def passed_on(u, v, project, G):
     return [e for e in G.arcs if e.src == u and reaches(e, v, project.steps, G)]
 
 
-def product_values(project, G, m, ops, value):
-    """y_m(e) for each product u passes on along the paths to v, by pair, OUTSIDE included at either end,
-       {(u, v): [value of each product]}. Each is extended from u's value on its own before the products
-       merge, as X_m(e) = X_m(src(e)) extended by y_m(e) (2026-12-07; before, the products' values merged
-       first, the same for time only). value(e) gives a product's value, or None where it has none for m,
-       which counts as the identity of extend."""
-    ends = [OUTSIDE, *sorted(project.steps)]
-    y = {}
-    for u in ends:
-        for v in ends:
-            if u is OUTSIDE and v is OUTSIDE:
-                continue
-            products = passed_on(u, v, project, G)
-            if products:
-                y[(u, v)] = [ops.extend_identity if (ye := value(e)) is None else ye for e in products]
-    return y
-
-
 def arriving(v, ordered, here, products, ops):
     """The values arriving at step v, merged: X_m(e) for each product e ~> v, its source's accumulated value
        extended by its own, from the steps before v in ordered (and, for time, those of ord(v)) and from
@@ -121,14 +81,26 @@ def arriving(v, ordered, here, products, ops):
     return merged
 
 
+def into_star(steps, products, ops):
+    """What extends into star (OUTSIDE), where the project's value X_m(star) accumulates, as (step, value)
+       pairs: each product leaving the process, its source's value extended by its own, and each step that
+       passes nothing on, to another of the project's steps or out of the process, such as tidying a
+       workstation, its value extended by the identity. products gives the values passed between each pair
+       of the project's steps, OUTSIDE included (see product_values)."""
+    passing = {u for u, _ in products}
+    return ([(u, y) for (u, w), ys in products.items() if w is OUTSIDE for y in values_of(ys)]
+            + [(u, ops.extend_identity) for u in steps if u not in passing])
+
+
 def accumulate(ordered, own, products, ops, order=None):
     """X_m(v) at every step v, and the project's value X_m(star), for each sample.
 
        ordered is the process it runs along (see along), own gives each step's samples of y_m(s), products
        gives the values passed between each pair (see product_values), one value or a list, where a pair
        without one, as between a job's steps in an assumed order, takes the identity of extend. A product
-       from outside carries its value from the identity, and those leaving the process extend their
-       sources' values into OUTSIDE, where the project's value accumulates."""
+       from outside carries its value from the identity; the products leaving the process, and the steps
+       that pass nothing on, extend their values into OUTSIDE, where the project's value accumulates (see
+       into_star)."""
     order = ordering(ordered, order)
     runs = len(next(iter(own.values())))
     X = {v: [] for v in order}
@@ -139,11 +111,10 @@ def accumulate(ordered, own, products, ops, order=None):
                   for y in values_of(products.get((u, v), ops.extend_identity))]
                  + [(OUTSIDE, y) for y in values_of(products.get((OUTSIDE, v), []))]
               for v in order}
-    # step by step across every run at once (2026-11-28; before, run by run): the same operations on each run,
-    # in the same order, so the same values; time's extend and merge (TIME) as + and max written out
+    # step by step across every run at once; time's extend and merge (TIME) as + and max written out
     fast = ops is TIME
     X[OUTSIDE] = [ops.extend_identity] * runs
-    leaving = [(u, y) for (u, w), ys in products.items() if w is OUTSIDE for y in values_of(ys)]
+    leaving = into_star(order, products, ops)
     for v in order + [OUTSIDE]:
         merged = [ops.merge_identity] * runs
         for u, y in (supply[v] if v is not OUTSIDE else leaving):
@@ -159,3 +130,42 @@ def accumulate(ordered, own, products, ops, order=None):
             X[v] = [ops.extend(a, b) for a, b in zip(merged, own[v])]
     del X[OUTSIDE]
     return X, project_value
+
+
+# --------------------------------------------------------------------------------------------------
+
+
+def ordering(project, order=None):
+    """One ordering of all the project's steps consistent with its process. order, if given, is used,
+       such as the steps executed in the order executed followed by the rest, and must hold each step
+       once, after those it follows; otherwise a topological sort is taken, breaking ties by id."""
+    if order is not None:
+        return list(order)
+    order, remaining = [], set(project.steps)
+    while remaining:
+        s = min(s for s in remaining if not any(v == s and u in remaining for u, v in project.precedence))
+        order.append(s)
+        remaining.remove(s)
+    return order
+
+
+def product_values(project, G, m, ops, value):
+    """y_m(e) for each product u passes on along the paths to v, by pair, OUTSIDE included at either end,
+       {(u, v): [value of each product]}. Each is extended from u's value on its own before the products
+       merge, as X_m(e) = X_m(src(e)) extended by y_m(e). value(e) gives a product's value, or None where it
+       has none for m, which counts as the identity of extend."""
+    ends = [OUTSIDE, *sorted(project.steps)]
+    y = {}
+    for u in ends:
+        for v in ends:
+            if u is OUTSIDE and v is OUTSIDE:
+                continue
+            products = passed_on(u, v, project, G)
+            if products:
+                y[(u, v)] = [ops.extend_identity if (ye := value(e)) is None else ye for e in products]
+    return y
+
+
+def values_of(y):
+    """The values passed between a pair, one product's value or a list of them (see product_values)."""
+    return y if isinstance(y, list) else [y]

@@ -57,8 +57,12 @@ export async function showProject(i) {
   showButtons();                                         // a past project with records can be replayed
 }
 
-// Shows a dataset, and optionally a project in it, leaving whatever was shown and stopping any run
+// Shows a dataset, and optionally a project in it, leaving whatever was shown and stopping any run. A tab chosen
+// while another loads wins: each reply for a dataset no longer chosen is dropped (2026-12-09; before, a slow model,
+// as Moodle's, arriving after a quick one drew itself under the later tab)
+let showing = 0;
 async function show(id, project = null) {
+  const mine = ++showing, left = () => mine !== showing;
   location.hash = id;
   for (const tab of document.querySelectorAll(".tab")) tab.setAttribute("aria-selected", tab.dataset.id === id);
   showCredit(state.datasets.find(d => d.id === id));
@@ -70,42 +74,53 @@ async function show(id, project = null) {
   forgetRun();
   dialog.clear();
   const response = await fetch(`/api/model?id=${encodeURIComponent(id)}`);
+  if (left()) return;
   if (!response.ok) {
     // The dataset failed its checks (see business/checks.py): say why in each panel
     const reason = refusal(await response.text(), response);
+    if (left()) return;
     for (const body of document.querySelectorAll(".panel .body")) body.replaceChildren(el("div", "empty", reason));
     document.querySelector(".projects-body").replaceChildren();
     projectsToggle.textContent = "Projects";
     return;
   }
-  state.model = await response.json();
+  const model = await response.json();
+  if (left()) return;
+  state.model = model;
   showAuto();
   state.experience = {};
   await loadExperience();
+  if (left()) return;
   renderAgents(state.model);
   renderResources(state.model);
   renderProjects(state.model);
   renderSpecification(state.model);
   renderProcess(state.model);
   if (project !== null && project in state.model.selections) await showProject(project);
+  if (left()) return;
 
   // The dialog opens on the dataset's state before any run. A failure is said, never swallowed.
   const opening = await fetch(`/api/overview?id=${encodeURIComponent(id)}`);
+  if (left()) return;
   if (!opening.ok) {
     dialog.add({ kind: "error", text: `Could not load the dataset's state (${opening.status} ${opening.statusText}).` });
     return;
   }
-  dialog.dataset = await opening.json();
+  const overview = await opening.json();
+  if (left()) return;
+  dialog.dataset = overview;
   dialog.state();
   refreshPane();
 
   // A project part-way through is taken up again where it was left
   const progress = await fetch(`/api/running?id=${encodeURIComponent(id)}`);
+  if (left()) return;
   if (!progress.ok) {
     dialog.add({ kind: "error", text: `Could not tell whether a project is in progress (${progress.status} ${progress.statusText}).` });
     return;
   }
   const open = (await progress.json()).project;
+  if (left()) return;
   if (open !== null) {
     state.running = { id: open, locked: new Set() };     // set fully as it is taken up
     if (project === null || project === open) await resumeRun(open);

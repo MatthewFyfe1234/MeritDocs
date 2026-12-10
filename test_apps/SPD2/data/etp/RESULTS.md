@@ -244,7 +244,9 @@ shown.
 
 The claimant's two steps (draft and revision) added up (jobs-turnaround.txt, 2026-12-05; 688 jobs): as unrelated,
 over at r 0.8 in 0.36; as if they ran long together, 0.39 and twice the error; neither calibrated, the forward
-overrun. Who drafted, at the merge done by the reviewer (downstream.txt, against the model's forecast of the merge,
+overrun. With the steps running at each fold's start counted at least as long as they had run
+(jobs-turnaround-bounded.txt, 2026-12-08): as unrelated 0.32 over at r 0.8, typical error 100% against 131%; together
+0.33 and 157%. Who drafted, at the merge done by the reviewer (downstream.txt, against the model's forecast of the merge,
 2026-12-07): 12.9% of the merge's variation between drafters, 10 shuffles of 200 as high, one drafter in both halves;
 the forecast with the drafter level (94% against 93%).
 
@@ -260,7 +262,40 @@ between them, beyond every shuffle (410 steps, 76 claimants, too few in both hal
 - Deviations, clean (claims.txt): the outcome the steps still to come over their own r 0.8; half done, the summed flag
   followed 36% of the time against a 28% base; a third done, 52% against 37%. Some warning, small.
 - Criteria (floors.txt, 2026-12-07): the experience floor +0.08 in overruns, 11 placebo draws of 50 as high, -0.20 to
-  +0.34 resampling contributors (11 admitted, 29 excluded), not shown.
+  +0.34 resampling contributors (11 admitted, 29 excluded), not shown. Against the contributor's own forecast
+  (2026-12-08): +0.07 (11 draws), the same.
+
+### Working time against elapsed time
+
+A control: each step's turnaround read as working time, Monday to Friday 09:00-17:00 (simulation/working_time.py,
+working-time.txt, 2026-12-08; 1,000 steps with one record): 82% start outside the calendar, working time a median 0
+of elapsed, so 392 forecast at all, 99% elapsed against 100% working. An office calendar does not fit.
+
+### Running steps as at least this long
+
+Each step running at a fold's start entered the model's past at least as long as it had run (simulation/running_bound.py,
+running-bound.txt, 2026-12-08; contexts off, 344 proofs, 0 to 17 steps added a fold): the model 96% to 94%, 0.38 to
+0.29 over at r 0.8; the baseline 165% and 0.43. The bound takes up a quarter of the forward overrun.
+
+Given running proofs as a lower bound too (simulation/baseline_bound.py, baseline-bound.txt): the baseline 165% to
+96% (0.43 to 0.31 over at r 0.8) against the bounded model's 94% (0.29), the model closer in 187 against 154 (p
+0.08). Each against itself: the baseline's bounded median closer than as is in 202 against 125 (p < 0.001), the
+model's in 188 against 152 (p 0.06). The model's forward lead was mostly the baseline missing the proofs still
+running. During progress (simulation/bound_paired.py, bound-paired-turnaround.txt, 344 proofs): after one step 192%
+to 113%, the bounded median closer in 139 against 92 (p 0.002); after two level. Proper scores with both bounded
+(proper-scores-both.txt): level, the model a little better calibrated (0.29 against 0.31).
+
+Under the one rule, capped (baseline-bound-cap.txt, 2026-12-09; see EVIDENCE): the model 94% against the baseline's
+97% (0.35 over at r 0.8 each), the model closer in 198 against 143 (p 0.003), pinball 0.76 against 0.77 (the
+interval clear of zero); during progress the rule level with as is. The past settled (settled.txt, 269 proofs): the
+model 97% against 184%, closer in 163 against 106 (p < 0.001).
+
+### Running steps counted in the other forward tests
+
+The steps running at each fold's start counted at least as long as they had run (2026-12-08): during progress
+(unfolding-turnaround-paired-bounded.txt, 344 proofs), after one step 192% to 113% (0.37 to 0.35 over at r 0.8),
+after two unchanged (99%); floors (floors-bounded.txt) the experience floor +0.04 against everyone's forecast (2 of 50
+placebos as high), -0.07 against the claimant's own.
 
 ## Reading
 

@@ -1,0 +1,8 @@
+scales duration: the amount still to come after k steps done, the model with and without the steps running at each fold's start counted, on the checkpoints both forecast; typical error (over at r 0.8)
+  as is: 909 checkpoints forecast
+  bounded: 950 checkpoints forecast
+  after 1 done (n 465): as is 56% (0.43) | bounded 49% (0.35); bounded closer in 274, further in 177, sign test p 5.71e-06
+  after 2 done (n 278): as is 81% (0.53) | bounded 61% (0.43); bounded closer in 195, further in 78, sign test p 9.92e-13
+  after 3 done (n 115): as is 67% (0.37) | bounded 63% (0.32); bounded closer in 59, further in 54, sign test p 0.707
+  after 4 done (n 37): as is 71% (0.43) | bounded 68% (0.41); bounded closer in 22, further in 13, sign test p 0.175
+  after 5 done (n 11): as is 77% (0.45) | bounded 63% (0.55); bounded closer in 7, further in 3, sign test p 0.344

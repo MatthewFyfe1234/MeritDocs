@@ -25,6 +25,7 @@ import sys
 from simulation import across, results
 from simulation.descriptors import RUNS
 from simulation.progress import Progress
+from simulation.running_bound import RUNS as BOUND_RUNS
 from simulation.scoring import FLOOR, beyond, error, interval, pinball
 
 RS = ("0.5", "0.8", "0.9")
@@ -76,11 +77,48 @@ def score(dataset, path):
         print(f"  {k}: model {show(k, m.get(k))}, baseline {show(k, b.get(k))}; model less baseline, 95% {gap}")
 
 
-def main(which):
+def bounded_run(dataset, metric):
+    """The main evaluation, its contexts on, with the steps running at each fold's start in its past at least as long
+       as they had run (simulation.running_bound, 2026-12-08), saved as evaluation-<metric>-bounded.json; None where
+       the folds are not cut by time, as nothing is running there."""
+    from simulation import evaluation
+    from simulation.running_bound import bounded
+    import preparation
+    if preparation.settings(dataset).get("folds", {}).get("kind") != "time":
+        return None
+    path = results(dataset) / f"evaluation-{metric}-bounded.json"
+    if not path.is_file():
+        with bounded(dataset):
+            e = evaluation.evaluation(dataset, metric=metric)
+        path.write_text(json.dumps(e, indent=1, default=str), encoding="utf-8")
+    return path
+
+
+def main(which, bounded=False, both=False):
     every = [(d, metric) for d, metric, _ in RUNS] + [("etp", "turnaround")]   # the blueprint proofs (2026-11-28)
+    if both:                                             # both arms bounded (simulation.baseline_bound's saved runs,
+        for dataset, metric in [(d, m) for d, (m, _) in BOUND_RUNS.items()] + [("hot", "turnaround")]:   # 2026-12-08)
+            if which not in ("all", dataset):
+                continue
+            with across("proper-scores-both.txt", f"{dataset} {metric}", list(BOUND_RUNS) + ["hot turnaround"]):
+                for cap in ("", "-cap", "-km", "-cap-contexts", "-cap-nodesc", "-cap-filed"):   # -km: FILL;
+                                                                 # -contexts, -nodesc (2026-12-09): baseline_bound
+                    path = results(dataset) / f"evaluation-{metric}-both-bounded{cap}.json"
+                    if path.is_file():
+                        score(dataset, path)
+        return
     runs = [(d, metric) for d, metric in every if which in ("all", d)]
     bar = Progress("proper scores", len(runs))
     for dataset, metric in runs:
+        if bounded:
+            with across("proper-scores-bounded.txt", dataset, [d for d, _ in every]):
+                path = bounded_run(dataset, metric)
+                if path:
+                    score(dataset, path)
+                else:
+                    print(f"\n{dataset}: leave-one-out, nothing running")
+            bar.step()
+            continue
         with across("proper-scores.txt", dataset, [d for d, _ in every]):
             for name in (f"evaluation-{metric}.json", f"descriptors-on-{metric}.json"):
                 path = results(dataset) / name
@@ -92,4 +130,4 @@ def main(which):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "all")
+    main(sys.argv[1] if len(sys.argv) > 1 else "all", "bounded" in sys.argv[2:], "both" in sys.argv[2:])

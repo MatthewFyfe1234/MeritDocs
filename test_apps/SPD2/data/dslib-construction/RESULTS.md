@@ -122,7 +122,9 @@ the correlation fitted between them is 0.00, too few projects to fit it.
 Contracts re-issued after extension (reissue.txt, cost; rerun 2026-12-07 with the model's own test of extension,
 through a job's steps, their instances, inputs or outputs): 132 of 155 jobs touched (85%), the original 52% off and
 over at r 0.8 0.79, re-issued 8% and 0.29, closer in 92; four trades keep their contract (KI, UT, EJ, RO). A trade's later steps count as added late where the
-contractor's plan knew them, so the original is short partly by construction.
+contractor's plan knew them, so the original is short partly by construction. Read from the baseline schedule
+(2026-12-08), where every activity is planned before the work, no job is touched (0 of 155): the short original is
+wholly that construction, and the houses show nothing of re-issue.
 
 ### Forecasting during progress
 
@@ -363,6 +365,11 @@ deviations at half-way say little here.
 ### Contracts over the eligible agents
 
 Not testable: no agents recorded (contracts-eligible.txt).
+
+### Less history needed, with every categorical descriptor
+
+Not testable forward (learning-curve-bounded-cap-categorical.txt, 2026-12-09): no project had finished before the
+latest third was filed.
 
 ## Reading
 

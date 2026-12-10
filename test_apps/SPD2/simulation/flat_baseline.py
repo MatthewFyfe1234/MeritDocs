@@ -16,6 +16,9 @@
    On the projects all three forecast: typical error and share over at r 0.8; how often the model's median is closer
    to the actual than the regression's, with the sign test.
 
+   With the difference in typical error between the model and the regression, a 95% interval resampling the
+   projects (2026-12-08).
+
    py -m simulation.flat_baseline <dataset>|all    writes the dataset's section of data/prospectingclaude/flat-baseline.txt"""
 
 import json
@@ -199,6 +202,12 @@ def run(dataset, metric):
         print(f"  on the {len(pair)} the model and the regression forecast: " + " | ".join(cells) +
               f"; the model's median closer in {closer}, the regression's in {further}, sign test p "
               f"{sign_test(closer, further):.3g}")
+        # the difference in typical error with its 95% interval, the projects resampled (2026-12-08)
+        from simulation.scoring import error, interval, median
+        diff = lambda cs: median([error(a, m[0.5]) for a, m, _, _ in cs]) - median([error(a, f[0.5])
+                                                                                   for a, _, _, f in cs])
+        lo, hi = interval(pair, diff)
+        print(f"  model less regression: {diff(pair):+.1%}, 95% interval {lo:+.1%} to {hi:+.1%}")
 
 
 def main(which):

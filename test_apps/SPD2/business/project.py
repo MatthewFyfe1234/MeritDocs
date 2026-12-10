@@ -7,7 +7,7 @@
 import random
 from dataclasses import dataclass
 
-from business.analysis.accumulation import (accumulate, add_job_orders, along, arriving, ordering,
+from business.analysis.accumulation import (accumulate, add_job_orders, along, arriving, into_star, ordering,
                                             product_values, total)
 from business.analysis.experience import eligible, executed, gained
 from business.analysis.forecasting import (CONTEXTS, distribution, in_context, level, overrun, percentile,
@@ -25,7 +25,7 @@ class Contract:
     inputs: list                                 # in(j), the products it draws
     outputs: list                                # out(j), the products it supplies
     forecasts: dict                              # phi(j), {metric name: forecast value}
-    functions: frozenset = frozenset()           # F(j), the tool functions its steps require (2026-12-07)
+    functions: frozenset = frozenset()           # F(j), the tool functions its steps require
 
 
 @dataclass
@@ -33,7 +33,7 @@ class Binding:
     """(C(j), a_j): a contract and the agent it binds, the one that self-selected it from Elig(j); a_j is
        None, bottom, while the contract is offered and not yet taken. Its forecasts phi(j) stand as agreed
        until the contract is re-issued (see reissue), and it binds its holder until every step of the job is
-       complete (see fulfilled). Was Taken before 2026-12-07."""
+       complete (see fulfilled)."""
     contract: Contract                           # C(j)
     agent: str | None                            # a_j, in Elig(j); None until one takes it
 
@@ -44,7 +44,7 @@ class Project:
        contracts each with the agent it binds, and its records in the trace. Each part grows during
        execution: the selection extends to T-hat_t, contracts are taken and re-issued, and records
        accumulate. Everything else, its process, forecasts and value, is derived from these (see Offer,
-       Delivery) (2026-12-07)."""
+       Delivery)."""
     id: str                                      # i
     selection: object                            # T-hat_t, the selection at time t (a Selection)
     contracts: dict                              # {(C(j), a_j)}, a Binding by each job's id: the terms as
@@ -58,8 +58,7 @@ class Offer:
        contracts and, during execution, reads its progress. Each step of G_T-hat with its forecasts, each
        job's contract C(j) as offered at t and the agents Elig(j) it is offered to, and the project's own
        value for each metric, X_m^t, recorded values standing in for forecasts at the steps complete by
-       t, K_t. Read it for the forecast, the records included; read Delivery for what has happened. Was
-       Project before 2026-12-07, when Project became the paper's triple."""
+       t, K_t. Read it for the forecast, the records included; read Delivery for what has happened."""
     process: ProjectProcess                      # G_T-hat, its steps N_T-hat
     forecasts: dict                              # forecast(s, m, r, c), {step: {metric: value}}
     contracts: dict                              # C(j), each job's by its id, the terms as offered at t,
@@ -107,20 +106,27 @@ class Delivery:
     accumulated: dict                            # X_m(v), {metric: {step: value}}, path metrics only
     value: dict                                  # the project's own value, {metric: value}, as in Offer
     complete: bool = False                       # every step of the selection complete, K_t = N_T-hat_t
-                                                 # (2026-12-07)
 
 
-# --------------------------------------------------------------------------------------------------
-
-
-CONTEXT_K = 20                                   # a context's records, h projects of them, weighted h / (h + K)
-                                                 # against the wider context's: how the parts of a context are
-                                                 # weighted, an open choice the paper leaves to an implementation
-
-
-def contract(j, project, G, own, r, operators=None, products=None, order=None, complete=frozenset()):
+def contract(j, project, G, runs, r, complete=frozenset()):
     """C(j) = (in(j), out(j), F(j), phi(j)) for job j in the project, phi(j) read at Q_r, or Q_1-r where
-       more is better (see level).
+       more is better (see level), from runs, the distribution behind it (see job_distribution).
+
+       complete   the steps complete, K_t: a contract offered or re-issued during execution covers only the
+                  job's steps not yet complete, those complete staying with the agent that executed them
+
+       F(j) is the union of F(s) over S_j."""
+    S_j = job_steps(j, project, G) - set(complete)
+    forecasts = {m: percentile(samples, level(r, G.metrics[m].better)) for m, samples in runs.items()}
+    functions = frozenset().union(*(G.steps[s].functions for s in S_j))
+    return Contract(j, inputs(j, project, G), outputs(j, project, G), forecasts, functions)
+
+
+def job_distribution(j, project, G, own, operators=None, products=None, order=None, complete=frozenset()):
+    """The distribution behind phi(j), sample by sample, {metric: samples}: each metric accumulated over the
+       job's steps not yet complete, its total X_m(S_j), or, for a metric accumulated along paths, along those
+       steps alone, so that its time is the job's own duration, not including any wait for its inputs. Each
+       forecast is then a percentile of the sum, rather than a sum of the steps' percentiles.
 
        own        y_m(s) with the agents in Elig(j) as context (see eligible_samples), each metric's
                   samples at each of the project's steps, {metric: {step: samples}}
@@ -130,25 +136,7 @@ def contract(j, project, G, own, r, operators=None, products=None, order=None, c
                   [values]}} (see product_values)
        order      one ordering of the project's steps, from which each job's order is assumed (see
                   ordering)
-       complete   the steps complete, K_t: a contract offered or re-issued during execution covers only the
-                  job's steps not yet complete, those complete staying with the agent that executed them
-                  (2026-12-07)
-
-       Each forecast is the distribution accumulated over S_j, sample by sample, a percentile of the sum
-       rather than a sum of the steps' percentiles. A metric accumulated along paths runs over those steps
-       alone, so that its time is the job's own duration, not including any wait for its inputs. F(j) is
-       the union of F(s) over S_j."""
-    S_j = job_steps(j, project, G) - set(complete)
-    forecasts = {m: percentile(runs, level(r, G.metrics[m].better))
-                 for m, runs in job_distribution(j, project, G, own, operators, products, order, complete).items()}
-    functions = frozenset().union(*(G.steps[s].functions for s in S_j))
-    return Contract(j, inputs(j, project, G), outputs(j, project, G), forecasts, functions)
-
-
-def job_distribution(j, project, G, own, operators=None, products=None, order=None, complete=frozenset()):
-    """The distribution behind phi(j), sample by sample, {metric: samples}: each metric accumulated over the
-       job's steps not yet complete, its total X_m(S_j), or, for a metric accumulated along paths, along those
-       steps alone (see contract)."""
+       complete   the steps complete, K_t, left out"""
     operators, products = operators or {}, products or {}
     S_j = job_steps(j, project, G) - set(complete)
     found = {}
@@ -170,114 +158,19 @@ def job_distribution(j, project, G, own, operators=None, products=None, order=No
     return found
 
 
-def matching(s, context, i, trace, memo, m=None):
-    """The number of past projects, other than i, with records at step s matching context, of metric m where
-       given, read once a memo for each context function."""
-    key = ("matching", s, context, m)
-    found = memo.get(key)
-    if found is None:
-        found = memo[key] = {rec.project for rec in trace
-                             if rec.step == s and (m is None or rec.metric == m) and context(rec)}
-    return len(found - {i})
-
-
-def in_context_or_wider(s, m, i, trace, selections, mu, T, context, least, memo, **options):
-    """y_m(s) in context, drawing on the wider context, the empty one, where fewer than least past projects
-       have records of m at the step matching it, or where none matches the project's categories: the
-       fallback, so a context leaves no project without the forecast the wider one gives, nor forecasts on a
-       handful of records (2026-12-07; before, a test's hook, and the model gave no forecast where the context
-       matched nothing)."""
-    if context is not None and least > 1 and matching(s, context, i, trace, memo, m) < least:
-        context = None
-    samples = distribution(s, m, i, trace, selections, mu, T, context, memo=memo, **options)
-    if samples is None and context is not None:
-        samples = distribution(s, m, i, trace, selections, mu, T, None, memo=memo, **options)
-    return samples
-
-
-def agents_at(s, trace, memo):
-    """The agents the records at step s name, each with the projects naming it there, {agent: {project}},
-       read once a memo (business.analysis.experience.executed)."""
-    return executed(s, trace, memo)
-
-
-def weighted(s, m, everyone, context, h, i, trace, selections, mu, T, memo, k=CONTEXT_K, seed="", **options):
-    """y_m(s) in a context drawing on a wider one, weighted by what its records tell: the step's forecast from
-       the records matching context mixed with everyone, the wider context's samples, at the narrower one's
-       share h / (h + k), h its past projects with records at the step; the wider alone where it has none.
-       context must be the same function from call to call for the memo to keep its records once (see
-       context_of). How the parts of a context are weighted is an implementation's choice (2026-12-07)."""
-    if not h:
-        return everyone
-    narrow = distribution(s, m, i, trace, selections, mu, T, context, memo=memo, **options)
-    return mix(narrow, everyone, h, k, f"weighted|{seed}|{s}|{m}")
-
-
-def mix(narrow, wide, h, k=CONTEXT_K, seed=""):
-    """A narrower context's samples drawn on at its share h / (h + k), the wider context's otherwise, sample by
-       sample: the weighting of a context's parts by what its records tell, h its past projects. The wider
-       alone where the narrower has no forecast or no records."""
-    if narrow is None or not h:
-        return wide
-    w = h / (h + k)
-    rng = random.Random(seed)
-    return [a if rng.random() < w else b for a, b in zip(narrow, wide)]
-
-
-def context_of(memo, name, test, step_context=None):
-    """A context as one function per name and step context, kept in the memo so its records are read once:
-       test(record) joined with the step's own context c, any time context once it is ready."""
-    key = ("context", name, step_context)
-    if key not in memo:
-        memo[key] = lambda rec, t=test, c=step_context: t(rec) and (c is None or c(rec))
-    return memo[key]
-
-
-def agent_samples(s, m, a, everyone, i, trace, selections, mu, T, step_context, memo, k=CONTEXT_K, **options):
-    """y_m(s) with agent a as context: its own records at the step mixed with everyone's at its share
-       h / (h + k), h its past projects there (see weighted). The forecast an implementation reads for a
-       named agent: its performance for a criterion, or the trace's ranking of the agents eligible for a
-       job (2026-12-07)."""
-    h = len(agents_at(s, trace, memo).get(a, set()) - {i})
-    context = context_of(memo, ("agent", a), lambda rec, a=a: bool(rec.agents and a in rec.agents), step_context)
-    return weighted(s, m, everyone, context, h, i, trace, selections, mu, T, memo, k, f"agent {a}", **options)
-
-
 def eligible_samples(s, m, everyone, elig, i, trace, selections, mu, T, step_context, memo, **options):
     """y_m(s) with the agents in Elig(j) as context, since one of them will do the work: the step's forecast
        from the records naming an eligible agent, drawing on everyone's where they are few (see weighted);
-       everyone's alone where every agent recorded at the step is eligible, the two then the same
-       (2026-12-07). step_context is the step's own context c, any time context once it is ready, which the
+       everyone's alone where every agent recorded at the step is eligible, the two then the same.
+       step_context is the step's own context c, any time context once it is ready, which the
        eligible context joins."""
-    named = agents_at(s, trace, memo)
+    named = executed(s, trace, memo)
     if not elig or set(named) <= set(elig):
         return everyone
     h = len(set().union(*(named.get(a, set()) for a in elig)) - {i})
     e = frozenset(elig)
     context = context_of(memo, ("eligible", e), lambda rec, e=e: bool(rec.agents and rec.agents & e), step_context)
     return weighted(s, m, everyone, context, h, i, trace, selections, mu, T, memo, seed="eligible", **options)
-
-
-def material_minimum(w, s, i, selections, mu, T):
-    """The minimum quantity of material w step s requires in project i: the sum, over the instances that
-       necessitate s and whose node may require w, of the descriptor the node names as its minimum; zero
-       where none is named, as for a drug titrated to response. A material's quantity is forecast whole,
-       conditioned on this minimum (a descriptor of its node, so in D(s, i)), and a quantity below it is a
-       tell (2026-12-07)."""
-    total_ = 0
-    for x in selections[i].instances.values():
-        name = T.nodes[x.node].materials.get(w) if s in mu.steps[x.node] else None
-        if name is not None and isinstance(x.values.get(name), (int, float)):
-            total_ += x.values[name]
-    return total_
-
-
-def material_distribution(w, s, m, i, trace, selections, mu, T, context=None, **options):
-    """y_m,w(s): metric m of material w used at step s in project i, forecast as a step's metric is, from
-       the records at s naming w, conditioned on the step's descriptors, its minimum among them (see
-       material_minimum)."""
-    naming = lambda rec: bool(rec.materials and w in rec.materials) and (context is None or context(rec))
-    return distribution(s, m, i, trace, selections, mu, T, naming, **options)
 
 
 def project(i, r, T, G, mu, selections, agents, trace, floors=None, credited=None, given=None,
@@ -312,12 +205,12 @@ def project(i, r, T, G, mu, selections, agents, trace, floors=None, credited=Non
                   the contracts offered here are recomputed, those taken standing as agreed (see reissue)
        committed  y_m(s, i) at the steps complete by t, K_t, {step: {metric: value}}: each recorded value
                   stands in for its step's distribution, y_m^t(s), so the project's value and totals are
-                  its forecasts at t, X_m^t, the mechanism that forecasts the project controlling it
-                  (2026-12-07); a metric not recorded at a complete step keeps its distribution
+                  its forecasts at t, X_m^t, the mechanism that forecasts the project controlling it; a
+                  metric not recorded at a complete step keeps its distribution
        step_contexts  further contexts read from the trace at each step, {step: context(record)}, such as
                   the load on the step or the agent's day, each joining the step's time context; one
                   function per context and step from call to call, so the memo keeps its records (see
-                  context_of) (2026-12-07)
+                  context_of)
        least      where fewer than least past projects match a step's context, its time context or a
                   further one, the wider context's forecast is taken in its place, the fallback; 1, the
                   context's alone wherever it has any; either way the wider one's where it matches none (see
@@ -358,7 +251,7 @@ def project(i, r, T, G, mu, selections, agents, trace, floors=None, credited=Non
     # A metric others depend on is forecast before them
     for m, metric in sorted(G.metrics.items(), key=lambda kv: kv[1].depends is not None):
         if metric.kind != "numerical":
-            continue                                     # see NOTES: categorical metrics
+            continue                                     # a categorical metric is not offered (see distribution)
         steps = [s for s in process.steps if metric.steps is None or s in metric.steps]
         options = lambda s: dict(uses=uses.get(m), combine=combine.get(m), given=given.get((s, m)),
                                  depends=metric.depends, at=chosen(metric.depends, s))
@@ -401,7 +294,7 @@ def project(i, r, T, G, mu, selections, agents, trace, floors=None, credited=Non
                 for m in own if m in operators}
 
     # A_T-hat, the project's products: those its steps make and those from outside that reach them, each with
-    # its value y_m(e) where it has one, summed into the total X_m(N_T-hat, A_T-hat) (2026-12-07)
+    # its value y_m(e) where it has one, summed into the total X_m(N_T-hat, A_T-hat)
     arcs = [e for e in G.arcs if e.formulas and (e.src in process.steps or (
         e.src is OUTSIDE and any(reaches(e, v, process.steps, G) for v in process.steps)))]
     of_products = {m: sum(v for e in arcs if (v := product_value(e, m, i, selections, mu)) is not None)
@@ -422,11 +315,7 @@ def project(i, r, T, G, mu, selections, agents, trace, floors=None, credited=Non
         process=process,
         forecasts={s: {m: percentile(forecast_own[m][s], at[m]) for m in own if s in own[m]}
                    for s in process.steps},
-        contracts={j: Contract(j, inputs(j, process, G), outputs(j, process, G),
-                               {m: percentile(runs_, level(r, G.metrics[m].better)) for m, runs_ in js[j].items()},
-                               frozenset().union(*(G.steps[s].functions for s in job_steps(j, process, G)
-                                                   - set(committed))))
-                   for j in jobs},
+        contracts={j: contract(j, process, G, js[j], r, set(committed)) for j in jobs},
         job_samples=js,
         eligible=elig,
         total=totals,
@@ -443,7 +332,7 @@ def deviations(offered, recorded, r, G):
     """The complete steps that deviate: each step's numerical metrics whose recorded value y_m(s, i) lies
        beyond forecast(s, m, r, c), above it, or below it where more is better, {step: [metric]}. About a
        share 1 - r of well-forecast steps deviate by design, so deviation is better read at the job or
-       project level. offered is an Offer, recorded a Delivery's recorded values (2026-12-07)."""
+       project level. offered is an Offer, recorded a Delivery's recorded values."""
     found = {}
     for s, values in recorded.items():
         for m, y in values.items():
@@ -468,7 +357,7 @@ def take(j, agent, offered):
 def extends(j, before, after, mu, G):
     """Whether an extension from selection before, T-hat, to after, T-hat', touches job j: it adds steps to
        the job, or an instance of a node that maps to the job's steps, adding its descriptor values there,
-       or changes the job's inputs or outputs, so the contract must be re-issued (2026-12-07)."""
+       or changes the job's inputs or outputs, so the contract must be re-issued."""
     was, now = derive(before, mu, G), derive(after, mu, G)
     instances = lambda S, at: {x.id for x in S.instances.values() if mu.steps[x.node] & at}
     ends = lambda e: (e.product, e.src, e.tgt)
@@ -484,8 +373,8 @@ def reissue(j, held, offered, before=None, after=None, mu=None, G=None):
        steps not yet complete where offered was given the steps complete (project's committed): to the same
        agent where it is in Elig(j, T-hat'), None where it is not, the job then offered again to Elig(j,
        T-hat') (a handover, the steps complete staying with the agent that executed them). Otherwise the contract
-       stands as agreed, binding on its holder until every step of the job is complete (2026-12-07; before,
-       re-issued, phi(j) recomputed, at every offer). With no selections given, it is re-issued."""
+       stands as agreed, binding on its holder until every step of the job is complete. With no selections
+       given, it is re-issued."""
     if before is not None and not extends(j, before, after, mu, G):
         return Binding(Contract(j, offered.contracts[j].inputs, offered.contracts[j].outputs,
                               held.contract.forecasts, offered.contracts[j].functions), held.agent)
@@ -541,8 +430,8 @@ def delivery(i, process, G, mu, selections, trace, operators=None, order=None, f
     for m in G.metrics:
         measured = [s for s in process.steps if G.metrics[m].steps is None or s in G.metrics[m].steps]
         if m not in operators:                           # its value once every step it is measured at has a
-            if G.metrics[m].kind == "numerical" and measured and all(     # record (2026-12-07; before, only
-                    s in recorded and m in recorded[s] for s in measured):  # where every step was measured)
+            if G.metrics[m].kind == "numerical" and measured and all(     # record
+                    s in recorded and m in recorded[s] for s in measured):
                 value[m] = sum(recorded[s][m] for s in measured)
             continue
         ops = operators[m]
@@ -561,9 +450,81 @@ def delivery(i, process, G, mu, selections, trace, operators=None, order=None, f
                 arrived[m][v] = arriving(v, path, here, products, ops)
         if done and all(s in here for s in process.steps):
             merged = ops.merge_identity
-            for (u, w), ys in products.items():
-                if w is OUTSIDE:
-                    for y in ys:
-                        merged = ops.merge(merged, ops.extend(here[u], y))
+            for u, y in into_star(process.steps, products, ops):    # X_m(star)
+                merged = ops.merge(merged, ops.extend(here[u], y))
             value[m] = merged
     return Delivery(recorded, agents, gains, ready, arrived, accumulated, value, done)
+
+
+# --------------------------------------------------------------------------------------------------
+
+
+CONTEXT_K = 20                                   # a context's records, h projects of them, weighted h / (h + K)
+                                                 # against the wider context's: how the parts of a context are
+                                                 # weighted, an open choice the paper leaves to an implementation
+
+
+def matching(s, context, i, trace, memo, m=None):
+    """The number of past projects, other than i, with records at step s matching context, of metric m where
+       given, read once a memo for each context function."""
+    key = ("matching", s, context, m)
+    found = memo.get(key)
+    if found is None:
+        found = memo[key] = {rec.project for rec in trace
+                             if rec.step == s and (m is None or rec.metric == m) and context(rec)}
+    return len(found - {i})
+
+
+def in_context_or_wider(s, m, i, trace, selections, mu, T, context, least, memo, **options):
+    """y_m(s) in context, drawing on the wider context, the empty one, where fewer than least past projects
+       have records of m at the step matching it, or where none matches the project's categories: the
+       fallback, so a context leaves no project without the forecast the wider one gives, nor forecasts on a
+       handful of records."""
+    if context is not None and least > 1 and matching(s, context, i, trace, memo, m) < least:
+        context = None
+    samples = distribution(s, m, i, trace, selections, mu, T, context, memo=memo, **options)
+    if samples is None and context is not None:
+        samples = distribution(s, m, i, trace, selections, mu, T, None, memo=memo, **options)
+    return samples
+
+
+def weighted(s, m, everyone, context, h, i, trace, selections, mu, T, memo, k=CONTEXT_K, seed="", **options):
+    """y_m(s) in a context drawing on a wider one, weighted by what its records tell: the step's forecast from
+       the records matching context mixed with everyone, the wider context's samples, at the narrower one's
+       share h / (h + k), h its past projects with records at the step; the wider alone where it has none.
+       context must be the same function from call to call for the memo to keep its records once (see
+       context_of). How the parts of a context are weighted is an implementation's choice."""
+    if not h:
+        return everyone
+    narrow = distribution(s, m, i, trace, selections, mu, T, context, memo=memo, **options)
+    return mix(narrow, everyone, h, k, f"weighted|{seed}|{s}|{m}")
+
+
+def mix(narrow, wide, h, k=CONTEXT_K, seed=""):
+    """A narrower context's samples drawn on at its share h / (h + k), the wider context's otherwise, sample by
+       sample: the weighting of a context's parts by what its records tell, h its past projects. The wider
+       alone where the narrower has no forecast or no records."""
+    if narrow is None or not h:
+        return wide
+    w = h / (h + k)
+    rng = random.Random(seed)
+    return [a if rng.random() < w else b for a, b in zip(narrow, wide)]
+
+
+def context_of(memo, name, test, step_context=None):
+    """A context as one function per name and step context, kept in the memo so its records are read once:
+       test(record) joined with the step's own context c, any time context once it is ready."""
+    key = ("context", name, step_context)
+    if key not in memo:
+        memo[key] = lambda rec, t=test, c=step_context: t(rec) and (c is None or c(rec))
+    return memo[key]
+
+
+def agent_samples(s, m, a, everyone, i, trace, selections, mu, T, step_context, memo, k=CONTEXT_K, **options):
+    """y_m(s) with agent a as context: its own records at the step mixed with everyone's at its share
+       h / (h + k), h its past projects there (see weighted). The forecast an implementation reads for a
+       named agent: its performance for a criterion, or the trace's ranking of the agents eligible for a
+       job."""
+    h = len(executed(s, trace, memo).get(a, set()) - {i})
+    context = context_of(memo, ("agent", a), lambda rec, a=a: bool(rec.agents and a in rec.agents), step_context)
+    return weighted(s, m, everyone, context, h, i, trace, selections, mu, T, memo, k, f"agent {a}", **options)

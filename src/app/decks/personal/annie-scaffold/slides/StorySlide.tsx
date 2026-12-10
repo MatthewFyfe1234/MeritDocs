@@ -93,10 +93,11 @@ const lanes: Lane[] = [
       { from: yr(2026, 7.5), to: yr(2026, 10.5), row: 2, label: 'Thyrozol', pos: 'left' },
     ],
     points: [
-      { at: yr(2025, 11.6), row: 0, label: 'Blood tests: normal, normal, overactive, normal', pos: 'left' },
+      { at: yr(2025, 11.6), row: 0, label: 'Blood tests: normal, normal, overactive, normal, normal', pos: 'left' },
       { at: yr(2026, 3.5), row: 0 },
       { at: yr(2026, 7.5), row: 0, problem: true },
       { at: yr(2026, 11.6), row: 0 },
+      { at: yr(2026, 12.2), row: 0 },
     ],
   },
 ];

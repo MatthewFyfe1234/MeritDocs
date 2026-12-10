@@ -13,7 +13,12 @@
    first half, since no source sets one (2026-12-07; before, the floor counted and the trace thinned here, not by
    the model); the job's holder may then be outside the eligible agents.
 
+   With bounded (2026-12-08): the steps running at the cut added to the past at least as long as they had run
+   (simulation.running_bound), so the long steps missing from a cut's past are not missing: whether the contracts'
+   overrun is the window.
+
    py -m simulation.contracts <dataset>|all     writes the dataset's section of data/prospectingclaude/contracts.txt
+   py -m simulation.contracts <dataset>|all bounded     ... of data/prospectingclaude/contracts-bounded.txt
    py -m simulation.contracts <dataset>|all eligible [floor=<n>]     ... of data/prospectingclaude/
                                                                        contracts-eligible[-floor<n>].txt"""
 
@@ -93,7 +98,7 @@ def eligible_run(dataset, metric, say, floor=0):
                                   for j, rs in sorted(rows.items()) if len(rs) >= 10))
 
 
-def run(dataset, metric, say):
+def run(dataset, metric, say, bounded=False):
     M = business.load_model(dataset)
     S, G = M["selections"], M["G"]
     own = records_by_project(M["trace"])
@@ -111,7 +116,14 @@ def run(dataset, metric, say):
     tested = sorted(i for i, t in began.items() if t >= cut and i in S)
     if len(tested) > CAP:
         tested = [tested[k * len(tested) // CAP] for k in range(CAP)]
-    bar = Progress(f"{dataset} {metric}", len(tested))
+    if bounded:                                          # the steps running at the cut, at least as long as they
+        import random                                    # had run (simulation.running_bound, 2026-12-08)
+        from datetime import datetime
+        from simulation.running_bound import Running
+        added = Running(M).added(past, datetime.fromisoformat(cut), set(tested), random.Random(0))
+        say(f"{dataset} {metric}: {len(added)} steps running at the cut added at least as long as they had run")
+        past = past + added
+    bar = Progress(f"{dataset} {metric}{', bounded' if bounded else ''}", len(tested))
     rows = {}                                            # job: [(actual, r 0.5, r 0.8)]
     memo = {}
     for i in tested:
@@ -147,10 +159,11 @@ def main(which, mode=None, *rest):
                 with across(name, dataset, list(ELIGIBLE)):
                     eligible_run(dataset, metric, lambda s="": print(s, flush=True), floor)
         return
+    bounded = mode == "bounded"
     for dataset, metric in DATASETS.items():
         if which in ("all", dataset):
-            with across("contracts.txt", dataset, list(DATASETS)):
-                run(dataset, metric, lambda s="": print(s, flush=True))
+            with across("contracts-bounded.txt" if bounded else "contracts.txt", dataset, list(DATASETS)):
+                run(dataset, metric, lambda s="": print(s, flush=True), bounded)
 
 
 if __name__ == "__main__":

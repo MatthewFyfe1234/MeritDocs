@@ -134,6 +134,15 @@ body {
 #process .labels { flex: none; overflow: hidden; }
 #process .graph { flex: 1; overflow: auto; }
 #process svg { display: block; }
+/* Whole (2026-12-09): the panel fills the window, the process at full size as one picture, scrolling both ways */
+#process.whole { position: fixed; inset: 12px; z-index: 40; box-shadow: 0 4px 24px rgba(0, 0, 0, .18); }
+#process.whole .body { overflow: auto; }
+#process.whole .graph { flex: none; overflow: visible; }
+.whole-key text { font-size: 11px; fill: var(--node-text); }
+.whole-controls { display: inline-flex; gap: 4px; text-transform: none; letter-spacing: 0; font-weight: 400; }
+.whole-controls button { font: inherit; font-size: 11px; padding: 1px 6px; border: 1px solid #ddd6e8; border-radius: 3px;
+                         background: #fff; color: var(--ink); cursor: pointer; }
+.whole-controls button[aria-pressed="true"] { background: var(--ink); color: #fff; }
 .lane { stroke: var(--lane-line); stroke-width: 1; }
 .lane.a { fill: var(--lane-a); }
 .lane.b { fill: var(--lane-b); }

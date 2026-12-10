@@ -1,0 +1,7 @@
+bpic2012 turnaround: the amount still to come after k steps done, the model with and without the steps running at each fold's start counted, on the checkpoints both forecast; typical error (over at r 0.8)
+  as is: 601 checkpoints forecast
+  bounded: 601 checkpoints forecast
+  after 1 done (n 296): as is 46% (0.33) | bounded 47% (0.25); bounded closer in 162, further in 134, sign test p 0.116
+  after 2 done (n 186): as is 49% (0.25) | bounded 50% (0.22); bounded closer in 80, further in 106, sign test p 0.0665
+  after 3 done (n 99): as is 75% (0.17) | bounded 73% (0.15); bounded closer in 43, further in 56, sign test p 0.228
+  after 4 done (n 20): as is 132% (0.30) | bounded 107% (0.15); bounded closer in 12, further in 8, sign test p 0.503

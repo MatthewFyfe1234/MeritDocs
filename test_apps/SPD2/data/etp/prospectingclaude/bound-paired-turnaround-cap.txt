@@ -1,0 +1,6 @@
+etp turnaround: the amount still to come after k steps done, the model with and without the steps running at each fold's start counted, on the checkpoints both forecast; typical error (over at r 0.8)
+  as is: 1032 checkpoints forecast
+  bounded: 1032 checkpoints forecast
+  after 1 done (n 344): as is 192% (0.37) | bounded 166% (0.36); bounded against as is closer in 59, further in 56, sign test p 0.852
+  after 2 done (n 344): as is 99% (0.28) | bounded 99% (0.27); bounded against as is closer in 16, further in 11, sign test p 0.442
+  after 3 done (n 344): as is inf% (0.36) | bounded inf% (0.36); bounded against as is closer in 2, further in 2, sign test p 1

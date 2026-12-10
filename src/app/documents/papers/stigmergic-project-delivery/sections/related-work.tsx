@@ -115,7 +115,7 @@ export function RelatedWork() {
         towards learning from data: machine learning <Cite id="wauters2016" /> and nearest-neighbour
         matching <Cite id="wauters2017" /></Rev> <Rev minor>forecast a project&rsquo;s duration from progress data
         simulated from assumed activity distributions, rather than from records of past projects</Rev>. <Rev>Activity distributions have also been calibrated on real project data <Cite id="vanhoucke2019" />.</Rev> <Rev existing>Matching against comparable projects is reference-class forecasting</Rev> <Rev minor><Cite id={['kahneman1979', 'flyvbjerg2006']} /></Rev><Rev existing>,
-        which predicts from the outcomes of past cases similar to the one at hand rather than from expert judgment;
+        which predicts from the outcomes of past cases similar to the one at hand rather than from expert judgement;
         Batselier and Vanhoucke evaluate it for project management and integrate it with earned value
         management <Cite id={['batselier2016', 'batselier2017']} />.</Rev> <Rev>Times have long been set at the level of the operation in industrial engineering, where
         predetermined time standards and standard data build an operation&rsquo;s time from tabulated elements,
@@ -127,7 +127,7 @@ export function RelatedWork() {
         historical event logs, and has been shown to benefit from resource- and workload-specific
         features<Rev minor> <Cite id="senderovich2017" /></Rev>. <Rev>Digital twins couple a product or building model
         with telemetry to monitor and forecast an asset&rsquo;s state <Cite id={['tao2019', 'boje2020']} />, but model
-        one asset in operation rather than the recurring operations that deliver many.</Rev> <Rev>Like reference class forecasting, SPD forecasts from past cases, but rather than correcting an
+        one asset in operation rather than the recurring operations that deliver many.</Rev> <Rev>Like reference-class forecasting, SPD forecasts from past cases, but rather than correcting an
         estimate by the overruns of a class of past projects, it forecasts each step&rsquo;s metrics from its past
         executions, related to granular descriptors of what was delivered, within a process fixed by its
         specification, with each record attributed to the resources involved.</Rev>
@@ -166,7 +166,7 @@ export function RelatedWork() {
         resource use are built <Cite id={['valckenaers2007', 'holvoet2007']} />. There the trace is of current intentions, where SPD&rsquo;s forecast
         is read from the recorded history of executions across projects. In construction practice, the Last Planner
         System <Cite id="ballard2000" /> has the people doing the work commit to tasks that are ready, on their own
-        judgment rather than recorded performance, and tracks the share of commitments kept, the nearest practical
+        judgement rather than recorded performance, and tracks the share of commitments kept, the nearest practical
         precedent for both self-selection and project control. In agile software teams, self-assignment likewise
         rests on informal and individually varying preferences, with a developer&rsquo;s expertise entering only as
         self-assessed <Cite id="masood2021" />. In SPD, by contrast, the

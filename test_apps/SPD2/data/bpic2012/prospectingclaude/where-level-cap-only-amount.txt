@@ -1,0 +1,23 @@
+bpic2012 turnaround, both arms bounded-cap-only-amount: 500 projects
+  all (n 500): model 61%, baseline 98%; the model closer in 373, further in 127, sign test p 4.28e-29
+by step held:
+  Complete application (n 393): model 51%, baseline 93%; the model closer in 266, further in 127, sign test p 2e-12
+  Follow up incomplete files (n 103): model 32%, baseline 112%; the model closer in 74, further in 29, sign test p 1.07e-05
+  Follow up offers (n 272): model 35%, baseline 97%; the model closer in 182, further in 90, sign test p 2.55e-08
+  Handle leads (n 242): model 81%, baseline 99%; the model closer in 198, further in 44, sign test p 1.63e-24
+  Validate application (n 183): model 31%, baseline 92%; the model closer in 119, further in 64, sign test p 5.82e-05
+by number of steps:
+  1 steps (n 169): model 203%, baseline 99%; the model closer in 146, further in 23, sign test p 4.45e-23
+  2 steps (n 117): model 86%, baseline 93%; the model closer in 88, further in 29, sign test p 4.28e-08
+  3 steps (n 94): model 35%, baseline 65%; the model closer in 55, further in 39, sign test p 0.121
+  4 steps (n 92): model 32%, baseline 112%; the model closer in 68, further in 24, sign test p 4.94e-06
+  5 steps (n 28): model 31%, baseline 96%; the model closer in 16, further in 12, sign test p 0.572
+by shape, the commonest:
+  Handle leads (n 107): model 88%, baseline 99%; the model closer in 107, further in 0, sign test p 1.23e-32
+  Complete application, Follow up incomplete files, Follow up offers, Validate application (n 75): model 32%, baseline 121%; the model closer in 58, further in 17, sign test p 2.18e-06
+  Complete application, Follow up offers, Validate application (n 63): model 30%, baseline 61%; the model closer in 35, further in 28, sign test p 0.45
+  Complete application (n 62): model 1505%, baseline 93%; the model closer in 39, further in 23, sign test p 0.0559
+  Complete application, Handle leads (n 59): model 96%, baseline 91%; the model closer in 45, further in 14, sign test p 6.53e-05
+  Complete application, Follow up offers (n 58): model 50%, baseline 110%; the model closer in 43, further in 15, sign test p 0.000307
+  Complete application, Follow up offers, Handle leads (n 31): model 46%, baseline 116%; the model closer in 20, further in 11, sign test p 0.15
+  Complete application, Follow up incomplete files, Follow up offers, Handle leads, Validate application (n 28): model 31%, baseline 96%; the model closer in 16, further in 12, sign test p 0.572

@@ -26,10 +26,70 @@ for (const [kind, hide] of [["given", "hide-given"], ["added", "hide-added"]]) {
     panel.classList.toggle(hide, !shown);
   });
 }
+// Whole (2026-12-09): the panel fills the window and the process is drawn at its full size, lane labels, graph and
+// key as one picture, scrolling both ways, to be read or saved whole (Save image) where it does not fit on a screen
+const wholeButton = panel.querySelector(".whole-toggle"), saveButton = panel.querySelector(".save-image");
+const setWhole = on => {
+  panel.classList.toggle("whole", on);
+  wholeButton.setAttribute("aria-pressed", String(on));
+  saveButton.hidden = !on;
+  if (state.model) renderProcess(state.model);
+};
+wholeButton.addEventListener("click", () => setWhole(!panel.classList.contains("whole")));
+document.addEventListener("keydown", e => { if (e.key === "Escape" && panel.classList.contains("whole")) setWhole(false); });
+saveButton.addEventListener("click", () => {
+  const image = panel.querySelector("svg.whole-image");
+  if (image) savePng(image, `${decodeURIComponent(location.hash.slice(1)).split("/")[0] || "process"}-process.png`);
+});
+
+// The picture as a PNG, saved into the data report's source images as <dataset>-process.png: a copy with each
+// element's style written into it, as the page's stylesheet does not go with it, the hidden lines left out; drawn
+// twice the size, less where that would pass what a canvas can hold
+const STYLED = ["fill", "fill-opacity", "stroke", "stroke-width", "stroke-dasharray", "stroke-opacity", "opacity",
+                "font-family", "font-size", "font-style", "font-weight", "paint-order", "dominant-baseline", "text-anchor"];
+function savePng(svg, name) {
+  const copy = svg.cloneNode(true);
+  const from = [svg, ...svg.querySelectorAll("*")], to = [copy, ...copy.querySelectorAll("*")];
+  const hidden = [];
+  from.forEach((node, k) => {
+    const style = getComputedStyle(node);
+    if (style.display === "none") { hidden.push(to[k]); return; }
+    to[k].setAttribute("style", STYLED.map(p => `${p}:${style.getPropertyValue(p)}`).join(";"));
+  });
+  hidden.forEach(node => node.remove());
+  copy.querySelectorAll("title").forEach(t => t.remove());
+  const w = +svg.getAttribute("width"), h = +svg.getAttribute("height");
+  const scale = Math.min(2, 16000 / w, 16000 / h, Math.sqrt(200e6 / (w * h)));
+  copy.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+  const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(copy)], { type: "image/svg+xml" }));
+  const img = new Image();
+  img.onload = () => {
+    const canvas = Object.assign(document.createElement("canvas"), { width: Math.round(w * scale), height: Math.round(h * scale) });
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.scale(scale, scale);
+    ctx.drawImage(img, 0, 0, w, h);
+    URL.revokeObjectURL(url);
+    // to the data report's source images, through the server (app.py IMAGES), the button saying where
+    fetch("/api/image", { method: "POST", headers: { "Content-Type": "application/json" },
+                          body: JSON.stringify({ name, png: canvas.toDataURL("image/png") }) })
+      .then(r => r.ok ? r.json() : r.text().then(t => Promise.reject(new Error(t))))
+      .then(({ path }) => {
+        saveButton.textContent = "Saved";
+        saveButton.title = `Saved to ${path}`;
+        setTimeout(() => { saveButton.textContent = "Save image"; }, 2500);
+      })
+      .catch(e => alert(`The image could not be saved: ${e.message}`));
+  };
+  img.onerror = () => { URL.revokeObjectURL(url); alert("The image could not be made from the process drawn."); };
+  img.src = url;
+}
 
 export function renderProcess(M) {
   const view = state.view;
   const body = document.querySelector("#process .body");
+  const whole = panel.classList.contains("whole");       // drawn at its full size (see setWhole)
   const W = body.clientWidth, H = body.clientHeight;
   const labelW = 140, nodeW = 100, colW = 116, padTop = 20;
   const jobs = Object.values(M.G.jobs), steps = Object.values(M.G.steps), arcs = M.G.arcs;
@@ -111,7 +171,7 @@ export function renderProcess(M) {
   const drops = (a, b) => straight(a, b) && laneOf(b) > laneOf(a);
 
   const columns = Math.max(...Object.values(column)) + 1;
-  const graphW = Math.max(W - labelW, columns * colW + 80);
+  const graphW = whole ? columns * colW + 80 : Math.max(W - labelW, columns * colW + 80);
   const n = jobs.length;
   // Each product leaving a lane for another, labelled below the boxes, has a row of its own there, ROW
   // apart, so no two labels share a line; each lane is as tall as its own rows need, any room the panel
@@ -127,8 +187,9 @@ export function renderProcess(M) {
   const above = padTop + 26;                             // room for the products coming in from outside
   const below = i => 10 + (Math.max(1, rows[i] ?? 0) - 1) * ROW + 16;   // room for the lane's rows
   const needed = jobs.map((_, i) => Math.max(minLaneH, above + nodeH + below(i)));
-  const spare = Math.max(0, (H - 1 - needed.reduce((a, b) => a + b, 0)) / n);
-  const laneHt = needed.map(h => h + spare);
+  const spare = whole ? 0 : Math.max(0, (H - 1 - needed.reduce((a, b) => a + b, 0)) / n);
+  // whole, the last lane has room below for a product leaving the process, which the panel's own spare gives otherwise
+  const laneHt = needed.map((h, i) => h + spare + (whole && i === n - 1 ? 28 : 0));
   const laneY = i => laneHt.slice(0, i).reduce((a, b) => a + b, 0);
   const graphH = laneHt.reduce((a, b) => a + b, 0);
   const centre = i => laneY(i) + (laneHt[i] - above - nodeH - below(i)) / 2 + above + nodeH / 2;
@@ -359,11 +420,23 @@ export function renderProcess(M) {
   // Between jobs, straight where the steps share a column and the consumer's lane is below: down from the
   // producer's bottom into the consumer's top
   const linked = crossing.filter(e => e.src !== null && e.tgt !== null);
+  // Each product labelled once at its producer (2026-12-09; before, once for each way it was drawn, straight down
+  // and through the channels, so one product read as two): grey only where every arc carrying it was added,
+  // mixed where some were, so the label shows while any of its lines does
+  const labelled = new Set();
+  const carrying = key => linked.filter(e => e.src + "\u0000" + e.product === key);
+  const once = (key, draw) => {
+    if (labelled.has(key)) return;
+    labelled.add(key);
+    const all = carrying(key).every(reasoned), some = carrying(key).some(reasoned);
+    draw(all, some && !all);
+  };
   for (const e of linked.filter(e => drops(e.src, e.tgt))) {
     const a = pos[e.src];
     path("product", `M${a.x},${bottom(e.src)} V${top(e.tgt) - 2}`, "product", tipOf(e), arcState(e), reasoned(e));
     const at = prodOut(a.lane) + row(a.lane) + 11;     // labelled on its own row below its producer
-    if (!(exits[e.src + "\u0000" + e.product] && arcState(e) === "faded")) label(e.product, a.x + 6, at, "start", fadedArc(e), reasoned(e));
+    if (!(exits[e.src + "\u0000" + e.product] && arcState(e) === "faded"))
+      once(e.src + "\u0000" + e.product, (all, mixed) => label(e.product, a.x + 6, at, "start", fadedArc(e), all, mixed));
   }
 
   // Otherwise through the channels, grouped by producer and product, so one product needed by several
@@ -423,7 +496,8 @@ export function renderProcess(M) {
       }
     }
     // A product leaving from here is labelled at its exit instead
-    if (!(exits[src + "\u0000" + product] && trunkFaded)) label(product, (pos[src].x + gap) / 2, out + 11, "middle", trunkFaded || !derived(src), allReasoned, mixed);
+    if (!(exits[src + "\u0000" + product] && trunkFaded))
+      once(src + "\u0000" + product, (all, mixed) => label(product, (pos[src].x + gap) / 2, out + 11, "middle", trunkFaded || !derived(src), all, mixed));
   }
 
   // Steps, each with the nodes that necessitate it, and its forecast where the project shown has one; once
@@ -472,11 +546,51 @@ export function renderProcess(M) {
     : "";
 
   const labelBox = el("div", "labels"), graphBox = el("div", "graph");
+  panel.querySelector(".line-key").hidden = !arcs.some(reasoned);   // a key wherever an importer added lines
+  if (whole) {
+    // One picture: the lane labels, the graph beside them, and in its top right corner, above the first lane's
+    // boxes, the key, in the report's words: the line's style, where it runs (every arc carries a product; dashed
+    // between jobs, labelled with it), then its colour, where it came from (recorded by the source, or reasoned);
+    // a kind hidden in the drawing, or not in it, left out
+    const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    const showing = e => !panel.classList.contains(reasoned(e) ? "hide-added" : "hide-given");
+    const drawn = arcs.filter(showing), ink = "#555";
+    const shown = [
+      ...(drawn.some(e => !crossing.includes(e)) ? [["within a job", [[ink, 1.2, ""]]]] : []),
+      ...(drawn.some(e => crossing.includes(e)) ? [["between jobs", [[ink, 1, "4 2"]]]] : []),
+      ...(drawn.some(e => !reasoned(e)) ? [["recorded", [[css("--node-stroke"), 1.2, ""], [css("--product"), 1.2, ""]]]] : []),
+      ...(drawn.some(reasoned) ? [["reasoned", [["#a3a3a3", 1.2, ""]]]] : [])];
+    const image = svgEl("svg", { class: "whole-image", width: labelW + graphW, height: graphH });
+    const left = svgEl("g"), right = svgEl("g", { transform: `translate(${labelW},0)` });
+    left.append(...labels.childNodes);
+    right.append(...svg.childNodes);
+    image.append(left, right);
+    if (shown.length) {
+      const widths = shown.map(([text]) => 28 + measure(text));
+      const keyW = widths.reduce((a, b) => a + b, 0) + 18 * (shown.length - 1) + 16;
+      const key = svgEl("g", { class: "whole-key", transform: `translate(${labelW + graphW - keyW - 8},6)` });
+      key.append(svgEl("rect", { width: keyW, height: 20, rx: 3, fill: "#fff", stroke: "#e6e4e0" }));
+      let x = 8;
+      shown.forEach(([text, samples], n) => {
+        const w = 22 / samples.length;                   // "recorded" in both its colours, side by side
+        samples.forEach(([colour, width, dash], k) =>
+          key.append(svgEl("line", { x1: x + k * w, y1: 10, x2: x + (k + 1) * w, y2: 10, stroke: colour,
+                                     "stroke-width": width + .4, ...(dash ? { "stroke-dasharray": dash } : {}) })));
+        const t = svgEl("text", { x: x + 28, y: 10, "dominant-baseline": "middle" });
+        t.textContent = text;
+        key.append(t);
+        x += widths[n] + 18;
+      });
+      image.append(key);
+    }
+    graphBox.append(image);
+    body.replaceChildren(labelBox, graphBox);           // labelBox empty: the run's tokens read where it begins
+    return;
+  }
   labelBox.append(labels);
   graphBox.append(svg);
   graphBox.addEventListener("scroll", () => { labelBox.scrollTop = graphBox.scrollTop; });
   body.replaceChildren(labelBox, graphBox);
-  panel.querySelector(".line-key").hidden = !arcs.some(reasoned);   // a key wherever an importer added lines
   // The graph's horizontal scrollbar takes some of its height: the labels leave as much room at their
   // foot, so the two scroll together all the way down
   labelBox.style.paddingBottom = `${graphBox.offsetHeight - graphBox.clientHeight}px`;

@@ -12,6 +12,8 @@ forecast replaced by that one for each arm:
             unscaled
    robust   ROBUST: the fit reweighted against outliers (Huber)
    recency  RECENCY: past projects weighted by their age at the project's filing, a half-life of two fold blocks
+   year     YEAR: the filing date, in years, one more numerical input to each step's fit, a trend over time; run
+            with its placebo, the filing dates shuffled across projects
    ridge    RIDGE = 1: each input's coefficient shrunk towards none in units of its spread, as dslib_it/combined.py
    bagging  BAG = 50: the fit refitted on 50 resamples of the points, as dslib_it/combined.py (2026-12-01: these two
             beyond the DSLIB sources)
@@ -19,7 +21,9 @@ forecast replaced by that one for each arm:
    py -m simulation.fit_variants <dataset> <set> [kind=categorical|numerical]     set fallback, ratio, robust, recency,
                                                      ridge or bagging, each against the model as it is; writes
                                                      fit-<set>[-<kind>].txt; with kind, both arms reading only the
-                                                     descriptors of that kind
+                                                     descriptors of that kind; with bounded (2026-12-08), every arm
+                                                     with the steps running at each fold's start counted at least as
+                                                     long as they had run (simulation.running_bound), -bounded.txt
 
 Each dataset's main evaluation, contexts off, at its usual settings; every arm scored on the projects every arm's
 model and the baseline forecast, with how many the model forecast in each arm. Typical error, ratio error (over and
@@ -28,6 +32,7 @@ under alike) and the share over at r 0.8.
    py -m simulation.fit_variants <dataset>      writes data/<dataset>/prospectingclaude/fit-variants.txt"""
 
 import contextlib
+import random
 import sys
 
 import business
@@ -62,6 +67,13 @@ def arm(name, dataset):
                 "RIDGE": 1.0 if name == "ridge" else None, "BAG": 50 if name == "bagging" else None}
     if name == "recency":
         switches["RECENCY"] = {"times": preparation.filed(business.load_model(dataset)), "half": half_life(dataset)}
+    if name in ("year", "year-placebo"):
+        times = preparation.filed(business.load_model(dataset))
+        if name == "year-placebo":                       # the filing dates shuffled across projects: a trend counts
+            ids, dates = sorted(times), list(times.values())     # only if it beats the year read at random
+            random.Random(0).shuffle(dates)
+            times = dict(zip(ids, dates))
+        switches["YEAR"] = {"times": times}
     if widen:
         evaluation.baseline = lambda info, others, kinds, *a, **kw: base(info, others, kinds, *a, **{**kw, "widen": True})
     try:
@@ -76,11 +88,16 @@ def main(dataset, arms="main", *rest):
     # kind=categorical|numerical (2026-12-05): every arm reading only the descriptors of that kind
     # (simulation.descriptors.of_kind), as the descriptors' runs do, so a variant is tried where the kind gains
     kind = next((a.split("=", 1)[1] for a in rest if a.startswith("kind=")), None)
+    # bounded (2026-12-08): every arm with the steps running at each fold's start in its past at least as long as they
+    # had run (simulation.running_bound), so a variant is tried with the test window's missing long steps counted
+    bounded = "bounded" in rest
+    from simulation.running_bound import bounded as bounding
     runs, stepped = {}, {}
-    for name in ARMS if arms == "main" else ("as is", arms):
+    # year (2026-12-08): its placebo, the filing dates shuffled, run beside it
+    for name in ARMS if arms == "main" else ("as is", "year", "year-placebo") if arms == "year" else ("as is", arms):
         print(f"{dataset}: arm {name}", file=sys.stderr, flush=True)
         reading = model(uses=of_kind(metric, kind)) if kind else contextlib.nullcontext()
-        with arm(name, dataset), reading:
+        with arm(name, dataset), reading, bounding(dataset) if bounded else contextlib.nullcontext():
             e = evaluation.evaluation(dataset, per_fold=per_fold, metric=metric, contexts=False)
         runs[name] = {p["project"]: p for p in e["projects"]}
         if "every_step" in e:                            # scored by step (evaluation.by_steps, 2026-12-02)
@@ -96,11 +113,14 @@ def main(dataset, arms="main", *rest):
                          f"{a['summary'][0.8]['model']:>10.2f}  {p['closer']} / {p['further']}, p {p['p']:.3f}")
         text = "\n".join(lines)
         print(text, flush=True)
-        name = ("fit-variants" if arms == "main" else f"fit-{arms}") + (f"-{kind}" if kind else "") + ".txt"
+        name = (("fit-variants" if arms == "main" else f"fit-{arms}") + (f"-{kind}" if kind else "")
+                + ("-bounded" if bounded else "") + ".txt")
         (results(dataset) / name).write_text(text + "\n", encoding="utf-8")
         return
     has = lambda p, kind: p[kind].get(0.5) is not None
     based = any(has(p, "baseline") for ps in runs.values() for p in ps.values())   # DSLIB IT has none: the model alone
+    if "models" in rest:                                 # models (2026-12-08): scored on the projects every arm's
+        based = False                                    # model forecast, the baseline's own gaps not narrowing them
     common = sorted(set.intersection(*({q for q, p in ps.items() if has(p, "model") and (has(p, "baseline") or not based)}
                                        for ps in runs.values())), key=str)
     pct = lambda x: "-" if x is None else "miss" if x == float("inf") else f"{100 * x:.0f}%"
@@ -120,7 +140,8 @@ def main(dataset, arms="main", *rest):
                      f"{two(mo):>7} / {two(bo):<5}")
     text = "\n".join(lines)
     print(text, flush=True)
-    name = ("fit-variants" if arms == "main" else f"fit-{arms}") + (f"-{kind}" if kind else "") + ".txt"
+    name = (("fit-variants" if arms == "main" else f"fit-{arms}") + (f"-{kind}" if kind else "")
+            + ("-bounded" if bounded else "") + ("-models" if "models" in rest else "") + ".txt")
     (results(dataset) / name).write_text(text + "\n", encoding="utf-8")
 
 

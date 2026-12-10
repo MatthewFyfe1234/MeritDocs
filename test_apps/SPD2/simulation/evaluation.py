@@ -29,7 +29,8 @@ import sys
 
 import business
 import preparation
-from business.analysis.forecasting import SAMPLES, independent, least_squares, percentile
+from business.analysis.fitting import independent, least_squares
+from business.analysis.forecasting import SAMPLES, percentile
 from business.structure.derivation import derive
 from simulation import results
 from simulation.progress import CAP, Memo, Progress, plan, records_by_project
@@ -39,6 +40,8 @@ RS = (0.5, 0.8, 0.9)
 OFFSET = 0      # the tested projects' offset in the cap's spacing (progress.plan): 1 or 2 a replication on others
 SAMPLE = None   # the preparation's sample replaced (sample=<n>, or sample=all for every project): where the sample holds
                 # fewer of a metric's records than the cap, an offset tests the same projects
+FILED = None    # (2026-12-09) {project: its selection at filing} (simulation.at_filing): the project tested forecast
+                # from it, by the model and the baseline, the baseline's reference class read from it too
 
 
 def evaluation(dataset_id, rs=RS, given=None, per_fold=None, metric=None, contexts=True, cap=CAP):
@@ -68,8 +71,9 @@ def evaluation(dataset_id, rs=RS, given=None, per_fold=None, metric=None, contex
                 "steps": {}}
     metric = metric or sorted(next(iter(done.values())))[0]
     kinds = {(x.id, d.name): d.kind for x in M["T"].nodes.values() for d in x.descriptors}
-    inputs = {i: whole(M["selections"][i], M["uses"].get(metric)) for i in done}
-    ready = {}                                           # when each step became ready, known once it is: its start,
+    known = M["selections"] if FILED is None else {**M["selections"], **FILED}   # see FILED
+    inputs = {i: whole(known[i], M["uses"].get(metric)) for i in done}
+    ready = {}                                          # when each step became ready, known once it is: its start,
     for rec in M["trace"]:                               # however the importer dates the records (preparation.began)
         if rec.project in done and rec.time is not None:
             at = ready.setdefault(rec.project, {})
@@ -104,7 +108,8 @@ def evaluation(dataset_id, rs=RS, given=None, per_fold=None, metric=None, contex
         for i in chosen:
             bar.step()
             samples = baseline(inputs[i], others, kinds)
-            offered = business.offer(past, M["selections"], i, rs[0], memo=shared,
+            offered = business.offer(past, M["selections"] if FILED is None else {**M["selections"], i: known[i]},
+                                     i, rs[0], memo=shared,
                                      ready=ready.get(i) if contexts else None)
             model = offered.samples.get(metric)
             tested.append({

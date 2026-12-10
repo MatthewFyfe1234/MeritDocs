@@ -16,7 +16,7 @@ export function TheModel() {
 
       <p>
         SPD concerns the execution of projects, which run on a given master specification, <Rev minor>master</Rev>{' '}
-        process, and mapping<Rev minor>, together the master</Rev>. The model formalises <Rev minor>the derivation of
+        process and mapping<Rev minor>, together the master</Rev>. The model formalises <Rev minor>the derivation of
         each project&rsquo;s process from its selection, its extension during execution, risk- and context-aware forecasting, eligibility and contracts
         read from the trace</Rev>.
       </p>
@@ -59,7 +59,7 @@ export function TheModel() {
       </p>
 
       <Rev block>
-        <Eq showGloss gloss="Each arc has a source and a target, either possibly outside the process.">{"\\mathrm{src},\\ \\mathrm{tgt} : A_{sp} \\to N_s \\cup \\{\\star\\}"}</Eq>
+        <Eq gloss="Each arc has a source and a target, either possibly outside the process.">{"\\mathrm{src},\\ \\mathrm{tgt} : A_{sp} \\to N_s \\cup \\{\\star\\}"}</Eq>
       </Rev>
 
       <Rev block>
@@ -77,7 +77,7 @@ export function TheModel() {
       </p>
 
       <Eq parts={[
-        { tex: "J : N_s \\to N_j", gloss: "Every step belongs to exactly one job.", showGloss: true },
+        { tex: "J : N_s \\to N_j", gloss: "Every step belongs to exactly one job." },
       ]} />
 
       <p>
@@ -95,7 +95,7 @@ export function TheModel() {
         single one written <M>{"x"}</M>,</Rev> and <M>{"A"}</M> the parent-child relations. <Rev minor>Descriptors are specified for each node.</Rev>
       </p>
 
-      <Eq gloss="The master specification is a tree of elements and features joined by parent-child relations.">{"T = (N,\\ A)"}</Eq>
+      <Eq gloss={<Rev minor>The master specification is a tree of nodes (parts, features and conditions) joined by parent-child relations.</Rev>}>{"T = (N,\\ A)"}</Eq>
 
       <p>
         <Rev>A node is also a product where a step makes it and passes it on, so every product is delivered by one
@@ -107,8 +107,7 @@ export function TheModel() {
       <p>
         <strong>Descriptor <Rev minor><M>{"(d)"}</M></Rev></strong> <Kind k="given" /><strong>.</strong> An attribute attached to a node of the master specification,{' '}
         <Rev minor>either</Rev> numerical or categorical. <Rev minor>A node <M>{"x"}</M>&rsquo;s descriptors are written</Rev> <M>{"D_x = (d_1, \\dots, d_k)"}</M>; on an instance
-        each <Rev minor>may take</Rev> a value. <Rev>Where <M>{"D"}</M> appears in a forecast, it stands for their
-        values.</Rev> <Rev>A descriptor may be derived from others.</Rev>
+        each <Rev minor>may take</Rev> a value. <Rev>A descriptor may be derived from others.</Rev>
       </p>
 
       <p>
@@ -128,7 +127,7 @@ export function TheModel() {
         from <Rev minor>nodes</Rev> to the sets of steps they necessitate.
       </p>
 
-      <Eq showGloss gloss="Each node of the specification necessitates a set of steps.">{"\\mu : N \\to 2^{N_s}"}</Eq>
+      <Eq gloss="Each node of the specification necessitates a set of steps.">{"\\mu : N \\to 2^{N_s}"}</Eq>
 
       <p>
         <strong>Derivation <Rev minor><M>{"(G_{\\hat{T}})"}</M></Rev></strong> <Kind k="derived" /><strong>.</strong> <Rev>The project&rsquo;s process, its steps and their order, derived from the selection
@@ -137,7 +136,7 @@ export function TheModel() {
       </p>
 
       <Rev block>
-        <Eq showGloss gloss="A project's steps are those its node instances necessitate, each appearing once.">{"N_{\\hat{T}} = \\bigcup\\nolimits_{\\hat{x} \\in \\hat{T}} \\mu(x)"}</Eq>
+        <Eq gloss="A project's steps are those its node instances necessitate, each appearing once.">{"N_{\\hat{T}} = \\bigcup\\nolimits_{\\hat{x} \\in \\hat{T}} \\mu(x)"}</Eq>
       </Rev>
 
       <p>
@@ -152,7 +151,7 @@ export function TheModel() {
       </p>
 
       <Rev block>
-        <Eq showGloss gloss="A project's process orders its steps wherever such a path leads from one to the other.">{"G_{\\hat{T}} = \\bigl(N_{\\hat{T}},\\ \\bigl\\{\\, (u, v) \\in N_{\\hat{T}}^2 : u \\rightsquigarrow v \\,\\bigr\\}\\bigr)"}</Eq>
+        <Eq gloss="A project's process orders its steps wherever such a path leads from one to the other.">{"G_{\\hat{T}} = \\bigl(N_{\\hat{T}},\\ \\bigl\\{\\, (u, v) \\in N_{\\hat{T}}^2 : u \\rightsquigarrow v \\,\\bigr\\}\\bigr)"}</Eq>
         <Eq gloss="A project's products are those its steps make and those from outside the process that reach its steps.">{"A_{\\hat{T}} = \\bigl\\{\\, e \\in A_{sp} : \\mathrm{src}(e) \\in N_{\\hat{T}} \\ \\lor\\ \\bigl(\\mathrm{src}(e) = \\star \\land \\exists\\, v \\in N_{\\hat{T}} : e \\rightsquigarrow v\\bigr) \\,\\bigr\\}"}</Eq>
       </Rev>
 
@@ -230,15 +229,15 @@ export function TheModel() {
           instances that necessitate the step, over the projects whose records at the step name <M>{"c"}</M>, written{' '}
           <M>{"P_c(s)"}</M>, each instance counted once, whichever nodes carry <M>{"d"}</M>.
         </p>
-        <Eq showGloss gloss="Exposure measured in a descriptor sums its values on the instances that necessitated the step, over the projects whose records there name the context.">{"n_{c,d}^{\\tau}(s) = \\sum\\nolimits_{i \\in P_c(s)} \\ \\sum\\nolimits_{\\hat{x} \\in \\hat{T}_i : s \\in \\mu(x)} d(\\hat{x})"}</Eq>
+        <Eq gloss="Exposure measured in a descriptor sums its values on the instances that necessitated the step, over the projects whose records there name the context.">{"n_{c,d}^{\\tau}(s) = \\sum\\nolimits_{i \\in P_c(s)} \\ \\sum\\nolimits_{\\hat{x} \\in \\hat{T}_i : s \\in \\mu(x)} d(\\hat{x})"}</Eq>
       </Rev>
 
       <p>
         <strong>Eligibility <Rev minor><M>{"(\\mathrm{Elig})"}</M></Rev></strong> <Kind k="derived" /><strong>.</strong> <Rev>Whether a context may take part in a job&rsquo;s
         work. It rests partly on what a context holds before the trace bears on it, such as an agent&rsquo;s
         qualifications, a tool&rsquo;s inspection or a material&rsquo;s certificate of conformity, and partly on what
-        the trace records of it. The second is set by criteria. A criterion, written <M>{"\\Lambda"}</M>, is set on any
-        context and admits it where its exposure or its performance, as the trace
+        the trace records of it. The second is set by criteria. A criterion applies to any
+        context, admitting it where its exposure or its performance, as the trace
         records them, lies in a set of admissible values. It is set on a node and applies at each step the node
         necessitates in a project that selects it.</Rev>
       </p>
@@ -249,7 +248,7 @@ export function TheModel() {
         admits an agent to work it could not take before.</Rev> An agent is eligible for a job it is qualified{' '}
         <Rev>for and meets every floor applying at the job&rsquo;s steps. A floor</Rev><Rev>,
         written <M>{"\\lambda_{x,d}"}</M>, is set on a
-        descriptor <M>{"d"}</M> of a node <M>{"x"}</M>: the agent&rsquo;s exposure in that descriptor,
+        descriptor <M>{"d"}</M> of a node <M>{"x"}</M>: the agent&rsquo;s exposure in that descriptor,{' '}
         <M>{"n_{a,d}(s)"}</M>, must reach it at each step <M>{"x"}</M> necessitates, a descriptor with no floor set
         having <M>{"\\lambda_{x,d} = 0"}</M>. A floor may instead be set on performance, the agent&rsquo;s forecast at the step taking the place
         of <M>{"n_{a,d}(s)"}</M> below, with the inequality reversed for a metric where more is worse, since forecasts can be conditioned on a named agent. The eligible agents are written <M>{"\\mathrm{Elig}(j, \\hat{T})"}</M>, or <M>{"\\mathrm{Elig}(j)"}</M> where the
@@ -257,7 +256,7 @@ export function TheModel() {
       </p>
 
       <Rev block>
-        <Eq showGloss gloss="An agent is eligible for a job when qualified for it and its exposure reaches the floor at every step of the job in the project.">{"\\mathrm{Elig}(j, \\hat{T}) = \\{\\, a : j \\in \\mathrm{Qual}(a),\\ n_{a,d}(s) \\geq \\lambda_{x,d}\\ \\forall \\hat{x} \\in \\hat{T},\\ s \\in \\mu(x),\\ J(s) = j,\\ d \\in D_x \\,\\}"}</Eq>
+        <Eq gloss="An agent is eligible for a job when qualified for it and its exposure reaches the floor at every step of the job in the project.">{"\\mathrm{Elig}(j, \\hat{T}) = \\{\\, a : j \\in \\mathrm{Qual}(a),\\ n_{a,d}(s) \\geq \\lambda_{x,d}\\ \\forall \\hat{x} \\in \\hat{T},\\ s \\in \\mu(x),\\ J(s) = j,\\ d \\in D_x \\,\\}"}</Eq>
       </Rev>
 
       <p>
@@ -266,22 +265,20 @@ export function TheModel() {
         context <M>{"c"}</M>. It scales with numerical descriptors and is separated by categorical
         ones, their effect written <M>{"\\theta(D)"}</M>. Here <M>{"D"}</M> stands for the values of the descriptors
         chosen as bearing on the step, from any node instance of the selection, written <M>{"D(s, i)"}</M> in project <M>{"i"}</M>. A step necessitated by{' '}
-        several instances runs once in a project, its forecast drawing on all their values, their number included,
+        several instances runs once in a project, its forecast drawing on all their values, their count included,
         and its value <M>{"y_m(s, i)"}</M> combining its records there. A product&rsquo;s
-        value <M>{"y_m(e)"}</M> is forecast by the function of descriptors that gives it, <M>{"\\psi_{m,e}"}</M>, using its source
-        step&rsquo;s values, <M>{"D(\\mathrm{src}(e), i)"}</M>, or its target&rsquo;s for a product from outside the
-        process. A metric of a material <M>{"w"}</M> or tool <M>{"g"}</M> used at a step is
-        written <M>{"y_{m,w}(s)"}</M> or <M>{"y_{m,g}(s)"}</M>, and is forecast in the same way.</Rev>
+        value <M>{"y_m(e)"}</M> is forecast by the function of descriptors that gives it, <M>{"\\psi_{m,e}"}</M>, using
+        the values of the descriptors chosen as bearing on the product, <M>{"D(e, i)"}</M>. A metric of a material or tool used at a step is forecast in the same way.</Rev>
       </p>
 
-      <Eq showGloss gloss="A metric's value at a step follows a distribution shaped by the descriptors and conditioned on a context.">{"y_m(s) \\,\\sim\\, \\mathcal{F}_m\\bigl(\\theta(D),\\ s,\\ c\\bigr)"}</Eq>
+      <Eq gloss="A metric's value at a step follows a distribution shaped by the descriptors and conditioned on a context.">{"y_m(s) \\,\\sim\\, \\mathcal{F}_m\\bigl(\\theta(D),\\ s,\\ c\\bigr)"}</Eq>
 
       <Rev block>
-        <Eq showGloss gloss="A product's value is distributed by a function of its source step's descriptors, or its target's for a product from outside the process.">{"y_m(e) \\,\\sim\\, \\psi_{m,e}\\bigl(D(\\mathrm{src}(e), i)\\bigr)"}</Eq>
+        <Eq gloss="A product's value is distributed by a function of the descriptors bearing on it.">{"y_m(e) \\,\\sim\\, \\psi_{m,e}\\bigl(D(e, i)\\bigr)"}</Eq>
       </Rev>
 
       <p>
-        <Rev>The forecast draws on <M>{"I_c(s, m)"}</M>, the projects <M>{"i'"}</M> with records of the metric
+        <Rev>A step&rsquo;s forecast draws on <M>{"I_c(s, m)"}</M>, the projects <M>{"i'"}</M> with records of the metric
         at the step matching <M>{"c"}</M>, each giving a
         point <M>{"(D(s, i'),\\ y_m(s, i'))"}</M> from those records alone.
         Together these points are <M>{"R"}</M>, and <M>{"\\mathrm{fit}(R)"}</M> is a fit over them of <M>{"\\mathcal{F}_m"}</M> and the
@@ -290,42 +287,44 @@ export function TheModel() {
         depends on the value of another, set during execution, that value enters the fit alongside the
         descriptors, and the forecast is read at the value proposed.</Rev> The forecast<Rev>, written{' '}
         <M>{"\\mathrm{forecast}(s, m, r, c)"}</M>, with <M>{"i"}</M> the project being forecast,</Rev> reads off the fit at <Rev>a quantile level</Rev> <M>{"r"}</M>, its <M>{"r"}</M>-percentile <M>{"Q_r"}</M><Rev>, so
-        that <M>{"1 - r"}</M> is the tolerated risk of overrun, with <M>{"Q_{1-r}"}</M> read instead for a metric where more is better</Rev>. <Rev>Where the trace gives no fit, it takes a
+        that <M>{"1 - r"}</M> is the tolerated risk of overrun, with <M>{"Q_{1-r}"}</M> read instead for a metric where more is better</Rev>. <Rev minor>A lower tolerance for overrun takes
+        a higher percentile, a more conservative value.</Rev> <Rev>Where the trace gives no fit, it takes a
         given forecast, from a heuristic or an expert&rsquo;s judgement that
-        may itself scale with the descriptors.</Rev> A lower tolerance for overrun takes
-        a higher percentile, a more conservative value. <Rev>A categorical metric is forecast as its distribution
+        may itself scale with the descriptors.</Rev> <Rev>A categorical metric is forecast as its distribution
         over its categories, read as the probability of each, and has no percentile.</Rev>
       </p>
 
       <Rev block>
-        <Eq showGloss gloss={<>The forecast for a metric is the <M>{"r"}</M>-percentile of a fit over past projects&rsquo; descriptor values and recorded values, evaluated at the step&rsquo;s descriptor values.</>}>{"\\mathrm{forecast}(s, m, r, c) = Q_r\\bigl(\\, \\mathrm{fit}(R)(D(s, i)) \\,\\bigr), \\quad R = \\bigl\\{\\, \\bigl(D(s, i'),\\ y_m(s, i')\\bigr) : i' \\in I_c(s, m) \\,\\bigr\\}"}</Eq>
+        <Eq gloss={<>The forecast for a metric is the <M>{"r"}</M>-percentile of a fit over past projects&rsquo; descriptor values and recorded values, evaluated at the step&rsquo;s descriptor values.</>}>{"\\mathrm{forecast}(s, m, r, c) = Q_r\\bigl(\\, \\mathrm{fit}(R)(D(s, i)) \\,\\bigr), \\quad R = \\bigl\\{\\, \\bigl(D(s, i'),\\ y_m(s, i')\\bigr) : i' \\in I_c(s, m) \\,\\bigr\\}"}</Eq>
       </Rev>
 
       <Rev block>
         <p>
           <strong>Accumulation <M>{"(X_m)"}</M></strong> <Kind k="derived" inBlock /><strong>.</strong> A numerical metric&rsquo;s forecast distributions accumulate across the
           project&rsquo;s process in two ways, both taking each step&rsquo;s value as independent of the others, given the descriptors and context its forecast
-          conditions on.
+          conditions on. Both are written <M>{"X_m"}</M>, the first taking sets of steps and products, the second a
+          step or product, with the set it runs within as a superscript.
         </p>
         <p>
           The first is a total, written <M>{"X_m(S, E)"}</M>, summing the values over any set <M>{"S"}</M> of the
           project&rsquo;s steps and <M>{"E"}</M> of its products, such as a job&rsquo;s or the project&rsquo;s. For a job&rsquo;s time, the total is its
           working time.
         </p>
-        <Eq gloss="A total sums the values of any set of steps and products.">{"X_m(S, E) = \\sum\\nolimits_{s \\in S} y_m(s) + \\sum\\nolimits_{e \\in E} y_m(e), \\quad S \\subseteq N_{\\hat{T}},\\ E \\subseteq A_{\\hat{T}}"}</Eq>
+        <Eq gloss="A total sums the values of any set of steps and products.">{"X_m(S, E) = \\sum\\nolimits_{s \\in S} y_m(s) + \\sum\\nolimits_{e \\in E} y_m(e)"}</Eq>
         <p>
           The second runs along the paths within any set <M>{"S"}</M> of the project&rsquo;s steps (all of them by
-          default), such as those between two points of the process, each the start or end of a step, to a step or
-          product. From a step&rsquo;s end, its own value is left out, the products it passes on still counting.
-          It uses a pair of operators chosen for the metric: <M>{"\\otimes_m"}</M> extends a value along a path, and <M>{"\\oplus_m"}</M> merges the values
-          that converge at the step. Each has an identity for where there is nothing to extend by or merge. Where an agent&rsquo;s turn bears on the metric, as for time, the model takes a job&rsquo;s steps to be performed one at a time, so any two
-          of a job&rsquo;s steps the process leaves unordered are given an order, taken from one ordering of all the project&rsquo;s steps consistent
-          with the process. Any such ordering may be chosen, and the values accumulated may differ with it. <M>{"G_{\\hat{T}}^{J}"}</M> is the project&rsquo;s process with these orders added, and
-          the steps of <M>{"v"}</M>&rsquo;s job placed just before it are written <M>{"\\mathrm{ord}(v)"}</M>.
+          default), such as those between two points of the process, each the start or end of a step. From a step&rsquo;s end, its own value is left out, the products it passes on still counting.
+          It uses a pair of operators chosen for what the accumulation is needed for: <M>{"\\otimes_m"}</M> extends a value along a path, and <M>{"\\oplus_m"}</M> merges the values
+          that converge at the step. Each has an identity for where there is nothing to extend by or merge. Where the
+          order of an agent&rsquo;s steps bears on the metric, as for elapsed time, the model takes a job&rsquo;s
+          steps to be performed one at a time, ordering any two the process leaves unordered by any one ordering of
+          all the project&rsquo;s steps consistent with the process, the values accumulated differing with the
+          choice. The steps of <M>{"v"}</M>&rsquo;s job ordered before it are written <M>{"\\mathrm{ord}(v)"}</M>.
           A product from outside the process, real or standing only for the wait before work can begin, carries its
           value from the identity, and a product leaving it extends its source&rsquo;s value
           into the terminal <M>{"\\star"}</M>, where the project&rsquo;s value, <M>{"X_m(\\star)"}</M>, accumulates. Either may
-          carry no value, the identity. A product&rsquo;s accumulated value is its source step&rsquo;s, or the
+          carry no value, the identity. A step that passes nothing on, to another of the project&rsquo;s steps or out of
+          the process, such as tidying a workstation, extends its value into <M>{"\\star"}</M> likewise. A product&rsquo;s accumulated value is its source step&rsquo;s, or the
           identity where its source lies outside <M>{"S"}</M>, extended by its own.
         </p>
         <Eq gloss="A product's accumulated value is its source step's, or the identity where its source lies outside the set, extended by the product's own.">{"X_m^S(e) = \\begin{cases} X_m^S(\\mathrm{src}(e)) \\otimes_m y_m(e) & \\mathrm{src}(e) \\in S \\\\ y_m(e) & \\text{otherwise} \\end{cases}"}</Eq>
@@ -336,19 +335,20 @@ export function TheModel() {
         </p>
         <Eq gloss="A metric's value accumulated through a step merges the values of the products reaching it, and extends them by the step's own value.">{"X_m^S(v) = \\Bigl(\\, \\bigoplus\\nolimits_{m}\\ \\bigl\\{\\, X_m^S(e) : e \\rightsquigarrow v \\,\\bigr\\} \\Bigr) \\otimes_m y_m(v)"}</Eq>
         <p>
-          For time, <M>{"\\otimes_m"}</M> is addition and <M>{"\\oplus_m"}</M> the maximum, with the
+          For elapsed time, <M>{"\\otimes_m"}</M> is addition and <M>{"\\oplus_m"}</M> the maximum, with the
           project&rsquo;s start, 0, as its identity, since a step can start
           only once its last input arrives, and the merge also takes in the steps in <M>{"\\mathrm{ord}(v) \\cap S"}</M>,
           whose agent must finish them first, so <M>{"X_{\\mathrm{time}}(v)"}</M> is the earliest <M>{"v"}</M> can
           finish, and <M>{"X_{\\mathrm{time}}(\\star)"}</M> the length of the critical path. Where converging paths
           share an upstream step, their values are correlated even when the steps are independent, so the maximum
-          approximates the merge rather than giving it exactly. Since it takes each job&rsquo;s agent to be free
-          when its inputs arrive, it leaves out any wait for agents shared with other work.
+          approximates the merge rather than giving it exactly. As in the critical path method, it is not
+          resource-constrained, taking each job&rsquo;s agent to be free when its inputs arrive, so it leaves out any
+          wait for agents shared with other work.
         </p>
       </Rev>
 
       <p>
-        <strong>Contract <Rev minor><M>{"(C)"}</M></Rev></strong> <Kind k="derived" /><strong>.</strong> The unit offered for self-selection, a job within the <Rev minor>project&rsquo;s process</Rev>.
+        <strong>Contract <Rev minor><M>{"(C)"}</M></Rev></strong> <Kind k="derived" /><strong>.</strong> The unit offered for self-selection, a job within the <Rev minor>project&rsquo;s process</Rev>.{' '}
         <Rev>Writing <M>{"S_j"}</M> for the job&rsquo;s steps in the project, its inputs <M>{"\\mathrm{in}(j)"}</M> are
         the products it requires from outside <M>{"S_j"}</M>, and its outputs <M>{"\\mathrm{out}(j)"}</M> those it
         produces for outside it. The tool functions it requires, <M>{"F(j)"}</M>, are those its steps require.</Rev>
@@ -364,9 +364,8 @@ export function TheModel() {
       <p>
         <Rev minor>The contract, written <M>{"C(j)"}</M>, comprises</Rev> <M>{"\\mathrm{in}(j)"}</M>, <M>{"\\mathrm{out}(j)"}</M>, <Rev><M>{"F(j)"}</M></Rev> and
         the forecasts <M>{"\\varphi(j)"}</M>. <Rev minor>For each</Rev><Rev> numerical</Rev><Rev minor> metric, the baseline forecast is its total over the job&rsquo;s steps, read
-        at <M>{"r"}</M></Rev><Rev>, a percentile of the sum rather than a sum of the steps&rsquo; percentiles</Rev><Rev>, with the agents in <M>{"\\mathrm{Elig}(j)"}</M> as context, since one of
-        them will do the work, drawing on wider context, or given, as for any forecast, where their records are too
-        few.</Rev>
+        at <M>{"r"}</M></Rev><Rev>, a percentile of the sum rather than a sum of the steps&rsquo; percentiles. Its context is the agents
+        in <M>{"\\mathrm{Elig}(j)"}</M>, since one of them will do the work.</Rev>
       </p>
 
       <Rev block>
@@ -375,11 +374,11 @@ export function TheModel() {
 
       <p>
         A contract <M>{"C(j)"}</M> is offered to every agent in <M>{"\\mathrm{Elig}(j)"}</M> and becomes binding on
-        whichever self-selects it<Rev>, its forecasts standing as agreed. Where an extension adds steps to a job already taken, or an instance of a node that maps to them, or
-        changes its inputs or outputs, the
-        contract is re-issued, with <M>{"\\varphi(j)"}</M> recomputed, to the same agent if they are
-        in <M>{"\\mathrm{Elig}(j, \\hat{T}')"}</M>, and offered again to <M>{"\\mathrm{Elig}(j, \\hat{T}')"}</M> otherwise,
-        covering only the job&rsquo;s steps not yet complete, those complete staying with the agent that
+        whichever self-selects it<Rev>, its forecasts standing as agreed. An extension may add steps to a job
+        already taken, or an instance of a node that maps to them, or change its inputs or outputs. The contract is
+        then re-issued, with <M>{"\\varphi(j)"}</M> recomputed, to the same agent if they are
+        in <M>{"\\mathrm{Elig}(j, \\hat{T}')"}</M>, and offered again to <M>{"\\mathrm{Elig}(j, \\hat{T}')"}</M> otherwise.
+        Offered again, it covers only the job&rsquo;s steps not yet complete, those complete staying with the agent that
         executed them. Unless offered again, it stays binding on its
         holder until every step of the job is complete, and until then the job&rsquo;s progress is read against its
         forecasts.</Rev>
@@ -387,16 +386,17 @@ export function TheModel() {
 
       <Rev block>
         <p>
-          <strong>Execution</strong> <Kind k="derived" inBlock /><strong>.</strong> The running of a project,
-          from initial selection to final delivery. A step is complete once its records are committed, any metric
-          not recorded then left unrecorded. Write <M>{"\\hat{T}_t"}</M> for the selection at time <M>{"t"}</M>,
+          <strong>Execution</strong> <Kind k="derived" inBlock /><strong>.</strong> The running of a project or contract,
+          until its outputs are delivered. A step is complete once its outputs are delivered, or, where
+          those are not recorded, once a later step&rsquo;s are, or, for a step with none, once its records are
+          committed. Any metric not recorded by then stays unrecorded. Write <M>{"\\hat{T}_t"}</M> for the selection at time <M>{"t"}</M>,
           and <M>{"K_t \\subseteq N_{\\hat{T}_t}"}</M> for the steps complete by <M>{"t"}</M>. Each step&rsquo;s value at <M>{"t"}</M> is
           its recorded value if the step is complete and the metric recorded there, and its distributed value
           otherwise, conditioned on the context then known:
         </p>
         <Eq gloss="At time t, a complete step contributes its recorded value for a metric recorded there, and otherwise its distributed value.">{"y_m^{t}(s) = \\begin{cases} y_m(s, i) & s \\in K_t \\wedge y_m(s, i) \\neq \\bot \\\\ y_m(s) & \\text{otherwise} \\end{cases}"}</Eq>
         <p>
-          Accumulating these in place of <M>{"y_m(s)"}</M> gives <M>{"X_m^{t}(\\star)"}</M>
+          Accumulating these in place of <M>{"y_m(s)"}</M> gives <M>{"X_m^{t}(\\star)"}</M>{' '}
           and <M>{"X_m^{t}(N_{\\hat{T}_t}, A_{\\hat{T}_t})"}</M>, the project&rsquo;s forecasts at <M>{"t"}</M>, so the mechanism that
           forecasts the project also controls it. A completed step deviates on a numerical metric where its recorded value
           falls beyond its forecast at the tolerated risk, in the context known when the step became ready, above
@@ -414,7 +414,7 @@ export function TheModel() {
         <Rev minor><strong>Project</strong> <Kind k="recorded" inBlock /><strong>.</strong> Agents applying the process a given selection derives, using tools and materials, to bring a product from an initial state to a desired state.</Rev>{' '}
         <Rev>That process and context, bundled into contracts, produce records in execution, which drive the
         forecasts of contracts on future projects. In the
-        model&rsquo;s terms, then, a project <M>{"i"}</M> is its selection <M>{"\\hat{T}"}</M>, the contracts of its jobs, each
+        model&rsquo;s terms, then, a project <M>{"i"}</M> at time <M>{"t"}</M> is its selection <M>{"\\hat{T}_t"}</M>, the contracts of its jobs, each
         with the agent <M>{"a_j"}</M> it binds, <M>{"\\bot"}</M> until one takes it, and
         the records <M>{"\\tau_i"}</M> it accumulates in the trace as they are fulfilled:</Rev>
       </p>
@@ -435,7 +435,9 @@ export function TheModel() {
           <strong>The master specification.</strong> A node sits beneath what it affects, as an opening beneath the wall it
           is cut into, or a tumour beneath the organ it grows in. Descriptors are the attributes by which the domain
           describes what is delivered, such as a wall&rsquo;s length and height. A descriptor neither brings steps nor
-          nests, so a variant that changes which steps run, or that has detail of its own, must be a node.
+          nests, so a variant that changes which steps run, or that has detail of its own, must be a node. A
+          selection implies a change requirement, as read through the mapping to its master process. A node may name what is
+          wanted, as a panel, or what is found, as an ailment.
         </p>
         <p>
           <strong>Interacting nodes</strong> may make work harder together than individually, as a roof with both a turret
@@ -450,15 +452,15 @@ export function TheModel() {
         </p>
         <p>
           <strong>The master process.</strong> Every step receives its inputs from another step, in its own job or
-          another, or from outside the process, and passes its product to the steps that require it or out of the
-          process, so every chain of products ends in what the project delivers. A step with nothing physical to
-          show, such as clearing a site, still delivers a state, the site cleared, which leaves the process. When an
+          another, or from outside the process, and passes any product to the steps that require it or out of the
+          process, so every chain of products ends in what the project delivers. A step may pass nothing on, such as
+          tidying a workstation, its value still counting towards the project&rsquo;s. When an
           optional step is skipped, its input passes on to the next step of its job that runs, which must be able to
           work from it, and in practice a job&rsquo;s work seldom ends on an optional step. A master authored this way
           is well formed: every step a selection derives receives each input it needs, from a step of the project or
           from outside the process, which an implementation can check for the selections it allows.
         </p>
-        <Eq showGloss gloss="Every step a selection derives is reached, along a path of the process, from a step of the project or from outside the process.">{"\\forall\\, v \\in N_{\\hat{T}}\\ \\ \\exists\\, u \\in N_{\\hat{T}} \\cup \\{\\star\\} : u \\rightsquigarrow v"}</Eq>
+        <Eq gloss="Every step a selection derives is reached, along a path of the process, from a step of the project or from outside the process.">{"\\forall\\, v \\in N_{\\hat{T}}\\ \\ \\exists\\, u \\in N_{\\hat{T}} \\cup \\{\\star\\} : u \\rightsquigarrow v"}</Eq>
         <p>
           <strong>How finely a job is broken into steps</strong> is a balance. A step marks a stage of the work that those doing it
           recognise (since agents coordinate by reading the process), not a handover, so its product can stay
@@ -476,6 +478,12 @@ export function TheModel() {
           metric of its own, rework time, say, within the step&rsquo;s total time. Work arriving from outside in any
           number, such as defects reported against software, each passing through several steps, enters as
           selections of its own, each arrival a project run through the same master.
+        </p>
+        <p>
+          <strong>The fit.</strong> Any method that maps recorded (descriptor, metric) tuples to a predicted
+          distribution serves, from multivariate and non-linear regression to nearest-neighbour matching or a
+          lightweight neural network at each step, each fit small and open to inspection because it sees only its
+          step&rsquo;s records. What the model contributes is the structured, attributed history those methods need.
         </p>
         <p>
           <strong>Descriptors against the trace.</strong> The form of a descriptor&rsquo;s effect on a step&rsquo;s
@@ -521,10 +529,7 @@ export function TheModel() {
         The figures reduce the forecast to a single descriptor, a single metric, and a <Rev minor>linear regression</Rev>, for
         clarity. In practice <Rev minor>a metric at a step depends on several descriptors at once and on its context, so the
         fit is multivariate and conditioned on that context</Rev>. <Rev>A categorical descriptor cannot be read along an
-        axis, and instead shifts or reshapes the fit, or separates the records it is drawn from.</Rev> <Rev minor>In place of Figure 3&rsquo;s linear regression, any</Rev> method that maps recorded (descriptor, <Rev minor>metric</Rev>) tuples to a predicted distribution serves, from multivariate <Rev minor>and non-linear</Rev> regression to nearest-neighbour
-        matching or a lightweight neural network <Rev minor>at each step, each fit small and open to inspection
-        because it sees only its step&rsquo;s records</Rev>. What the model contributes <Rev minor>here</Rev> is the
-        structured, attributed history those methods need. <Rev>Each step&rsquo;s forecast, read this way, accumulates
+        axis, and instead shifts or reshapes the fit, or separates the records it is drawn from.</Rev> <Rev>Each step&rsquo;s forecast, read this way, accumulates
         along the derived process of Figure 1 into the project&rsquo;s.</Rev>
       </p>
 

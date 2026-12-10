@@ -17,8 +17,16 @@
    projects finished before the first of them, so no later project forecasts an earlier one (MIMIC left out, its
    dates shifted).
 
-   py -m simulation.learning_curve <dataset>|all [forward]    writes the dataset's section of
-                                                              data/prospectingclaude/learning-curve.txt"""
+   With "descriptors=<name>[,...]" (2026-12-09): the metric reads those categorical descriptors, in the model's steps
+   and the baseline's match alike (as simulation.descriptors only), where the dataset sets none (Moodle's type and
+   priority), or with "descriptors=categorical" every categorical descriptor added to those it reads; with "n=<N>", that N and the full past only; with "cap", the running steps capped at their 0.9
+   quantile, or with "cap=<q>" at q (simulation.running_bound.capped), forward and bounded; with "fallback", each categorical descriptor
+   read dropped where its value has no past match, the baseline's where fewer than 20 match
+   (simulation.hooks.descriptor_fallback).
+
+   py -m simulation.learning_curve <dataset>|all [forward] [bounded] [cap] [descriptors=...] [n=N] [fallback]
+        writes the dataset's section of
+        data/prospectingclaude/learning-curve[-bounded][-cap][-<descriptors>][-fallback].txt"""
 
 import contextlib
 import random
@@ -50,7 +58,21 @@ def given_folds(folds):
         preparation.folds = cut
 
 
-def run(dataset, metric, forward=False):
+def reading(metric, names):
+    """uses with the metric reading only the named descriptors (as simulation.descriptors.only); with "categorical",
+       every categorical descriptor added to what the dataset already reads."""
+    def change(M):
+        if names == ["categorical"]:
+            if M["uses"].get(metric) is None:            # none set: every descriptor and node read already
+                return M["uses"]
+            keys = {(x.id, d.name) for x in M["T"].nodes.values() for d in x.descriptors if d.kind == "categorical"}
+            return {**M["uses"], metric: set(M["uses"][metric]) | keys}
+        keys = {(x.id, d.name) for x in M["T"].nodes.values() for d in x.descriptors if d.name in names}
+        return {**M["uses"], metric: keys}
+    return change
+
+
+def run(dataset, metric, forward=False, bounded=False, sizes=NS):
     M = business.load_model(dataset)
     kept = preparation.projects(M, preparation.settings(dataset))
     own = records_by_project(M["trace"])
@@ -72,9 +94,16 @@ def run(dataset, metric, forward=False):
         print(f"{dataset} {metric}, forward: {len(tested)} of the latest third tested, filed from {cutoff}; "
               f"{len(pool)} projects finished before then to draw the past from", flush=True)
     most = len(kept) - 1 if small else len(pool)
-    ns = [n for n in NS if n < most] + [most]
+    ns = [n for n in sizes if n < most] + [most]
     rng = random.Random(0)
-    past = lambda chosen: [r for p in chosen for r in own.get(p, [])]
+    running = []
+    if forward and bounded:                              # the steps running at the cutoff, at least as long as they
+        from datetime import datetime, time              # had run (simulation.running_bound, 2026-12-08), added to
+        from simulation.running_bound import Running     # the full past only, so N stays the projects drawn
+        running = Running(M).added([r for p in pool for r in own.get(p, [])],
+                                   datetime.combine(cutoff, time.min), set(tested), random.Random(0))
+        print(f"{dataset} {metric}, forward: {len(running)} steps running at the cutoff added at N {most}", flush=True)
+    past = lambda chosen: [r for p in chosen for r in own.get(p, [])] + (running if len(chosen) == most else [])
     print(f"{dataset} {metric}: {len(tested)} projects tested, from N past projects, {DRAWS} draws each; "
           f"typical error (share over at r 0.8)")
     for n in ns:
@@ -99,13 +128,42 @@ def run(dataset, metric, forward=False):
               f"{len(projects)}; the model on all it forecast {pct(alone)}; on both: {both}", flush=True)
 
 
-def main(which, forward=False):
+def main(which, forward=False, bounded=False, cap=False, names=None, sizes=NS, fall=False):
+    from simulation.hooks import descriptor_fallback, model
+    from simulation.running_bound import capped
     for dataset, metric in RUNS:
         if which in ("all", dataset) and not (forward and dataset == "mimic-iv"):    # MIMIC's dates are shifted
             key = f"{dataset} forward" if forward else dataset
-            with across("learning-curve.txt", key, [d for d, _ in RUNS]):
-                run(dataset, metric, forward)
+            q = 0.9 if cap is True else cap
+            name = ("learning-curve" + ("-bounded" if bounded else "")
+                    + ("" if not cap else "-cap" if q == 0.9 else f"-cap{q}")
+                    + ("-" + "-".join(n.replace(" ", "-") for n in names) if names else "")
+                    + ("-fallback" if fall else "") + ".txt")
+            with contextlib.ExitStack() as stack:
+                stack.enter_context(across(name, key, [d for d, _ in RUNS]))
+                if cap:
+                    stack.enter_context(capped(q))
+                    print(f"{dataset} {metric}: running steps capped at the {q} quantile", flush=True)
+                if names:
+                    stack.enter_context(model(uses=reading(metric, names)))
+                    print(f"{dataset} {metric}: reading {', '.join(names)}", flush=True)
+                if fall:                                 # each categorical descriptor read dropped where its value
+                    M = business.load_model(dataset)     # has no past (the baseline: fewer than 20 match), as
+                    kinds = {(x.id, d.name) for x in M["T"].nodes.values()    # simulation.new_descriptors
+                             for d in x.descriptors if d.kind == "categorical"}
+                    read = M["uses"].get(metric)
+                    given = sorted(kinds if read is None else kinds & set(read))
+                    print(f"{dataset} {metric}: the fallback on {', '.join(n for _, n in given) or 'none'}",
+                          flush=True)
+                    for d in given:
+                        stack.enter_context(descriptor_fallback(d, least=20))
+                run(dataset, metric, forward, bounded, sizes)
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "all", "forward" in sys.argv[2:])
+    args = sys.argv[2:]
+    value = lambda key: next((a.split("=", 1)[1] for a in args if a.startswith(key + "=")), None)
+    main(sys.argv[1] if len(sys.argv) > 1 else "all", "forward" in args, "bounded" in args,
+         float(value("cap")) if value("cap") else "cap" in args,
+         value("descriptors").split(",") if value("descriptors") else None,
+         (int(value("n")),) if value("n") else NS, "fallback" in args)

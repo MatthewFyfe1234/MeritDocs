@@ -1,0 +1,15 @@
+etp turnaround: the amount still to come after k steps done, typical error (median |actual -
+forecast| / forecast at r 0.5) and share over the forecast at r 0.8 (nominal 0.20); n checkpoints.
+  left out: 0 projects whose steps overlapped (449 kept); the whole-project forecast exhausted (no sample beyond the amount spent, scored as nothing still to come, a miss) at 150 checkpoints
+  after 1 done (n 344): model 113% (0.35) | adjusted 122% (0.43) | dependent - | baseline 92% (0.22) | remaining -
+      typical error in turnaround: model 7.65 | adjusted 13.51 | baseline 20.59
+      paired: the model's median closer in 227, the baseline's in 117, tied 0; sign test p 3.1e-09
+  after 2 done (n 344): model 99% (0.27) | adjusted 100% (0.28) | dependent - | baseline 100% (0.19) | remaining -
+      typical error in turnaround: model 1.28 | adjusted 3.12 | baseline 27.04
+      paired: the model's median closer in 275, the baseline's in 69, tied 0; sign test p 3.02e-30
+  after 3 done (n 344): model inf% (0.36) | adjusted inf% (0.34) | dependent - | baseline 100% (0.11) | remaining -
+      typical error in turnaround: model 0.00 | adjusted 0.00 | baseline 27.25
+      paired: the model's median closer in 293, the baseline's in 3, tied 48; sign test p 6.79e-83
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model after 3: typical error inf%; typical error inf% against 99% at the checkpoint before
+      check adjusted after 3: typical error inf%; typical error inf% against 100% at the checkpoint before

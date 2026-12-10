@@ -133,7 +133,7 @@ export function WorkedExamples() {
             <td>Energy (<Rev minor>Nail Frame</Rev>)</td>
             <td>&mdash;</td>
             <td><Rev>Projects 1 and 2, scaled to 7 studs</Rev></td>
-            <td>&asymp;<Rev>7.5</Rev> Wh</td>
+            <td>&asymp;<Rev>7.4</Rev> Wh</td>
           </tr>
           <tr>
             <td><Rev minor>Fix Sheathing</Rev> (time, energy<Rev minor>, nails</Rev>)</td>
@@ -168,7 +168,7 @@ export function WorkedExamples() {
         <tbody>
           <tr><td>Inputs</td><td>framing members, sheathing <Rev minor>boards</Rev>, fabrication drawing</td></tr>
           <tr><td><Rev minor>Outputs</Rev></td><td><Rev>two panels, one sheathed</Rev></td></tr>
-          <tr><td>Forecasts</td><td>&asymp;<Rev>31</Rev> nails, &asymp;<Rev>11.9</Rev> min, &asymp;<Rev>7.5</Rev> Wh (centres), <Rev>excluding Fix Sheathing, which is given heuristically, as Project 3 notes</Rev></td></tr>
+          <tr><td>Forecasts</td><td>&asymp;<Rev>31</Rev> nails, &asymp;<Rev>11.9</Rev> min, &asymp;<Rev>7.4</Rev> Wh (centres), <Rev>excluding Fix Sheathing, which is given heuristically, as Project 3 notes</Rev></td></tr>
         </tbody>
       </table>
       <table>

@@ -1,0 +1,27 @@
+== scales forward
+scales duration: reading categorical
+scales duration: the fallback on case type, class action, jury demand, origin, pro se plaintiff, sub-category
+scales duration, forward: 200 of the latest third tested, filed from 2016-12-23; 3780 projects finished before then to draw the past from
+scales duration, forward: 2032 steps running at the cutoff added at N 3780
+scales duration: 200 projects tested, from N past projects, 2 draws each; typical error (share over at r 0.8)
+  N 10: forecast by the model 308, the baseline 278, both 278, of 400; the model on all it forecast 85%; on both: model 85% (0.65), baseline 64% (0.51)
+  N 3780: forecast by the model 200, the baseline 193, both 193, of 200; the model on all it forecast 43%; on both: model 44% (0.31), baseline 49% (0.38)
+
+== sf-buildings forward
+sf-buildings days: reading categorical
+sf-buildings days: the fallback on ADU, construction type, occupancy, owner builder, permit type, structural notification, use
+sf-buildings days, forward: 200 of the latest third tested, filed from 2018-01-31; 9286 projects finished before then to draw the past from
+sf-buildings days, forward: 4743 steps running at the cutoff added at N 9286
+sf-buildings days: 200 projects tested, from N past projects, 2 draws each; typical error (share over at r 0.8)
+  N 10: forecast by the model 372, the baseline 306, both 306, of 400; the model on all it forecast 91%; on both: model 92% (0.56), baseline 130% (0.63)
+  N 9286: forecast by the model 200, the baseline 200, both 200, of 200; the model on all it forecast 80%; on both: model 80% (0.47), baseline 91% (0.46)
+
+== msha forward
+msha days: reading categorical
+msha days: the fallback on commodity, mine type, citation type, injury, likelihood, negligence, standard
+msha days, forward: 200 of the latest third tested, filed from 2018-04-25; 19695 projects finished before then to draw the past from
+msha days, forward: 3686 steps running at the cutoff added at N 19695
+msha days: 200 projects tested, from N past projects, 2 draws each; typical error (share over at r 0.8)
+  N 10: forecast by the model 400, the baseline 400, both 400, of 400; the model on all it forecast 19%; on both: model 19% (0.41), baseline 31% (0.31)
+  N 19695: forecast by the model 200, the baseline 200, both 200, of 200; the model on all it forecast 18%; on both: model 18% (0.26), baseline 16% (0.19)
+

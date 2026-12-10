@@ -10,8 +10,9 @@ Applies to every paper under `src/app/documents/papers/`. A paper's own `NOTES.m
 - Don't answer objections nobody in the paper has raised. Keep such replies for reviewers.
 - No em dashes. Use commas, brackets or a new sentence.
 - Colons and semicolons are fine where they fit, but use them sparingly.
-- British spelling. No Oxford comma. "Data" is plural. "Outside the process", not "outside of".
+- British spelling. No Oxford comma. "Data" is singular. "Outside the process", not "outside of".
 - Refer to "Section 3" and "Figure 4", capitalised, by number.
+- Numbers: words for one to nine, digits for 10 and above. Always digits with units, percentages and measurements (3 days, 5%), and in comparisons mixing small and large numbers ("4 of 15"). Never start a sentence with a digit: reword.
 
 ## Lists and asides
 

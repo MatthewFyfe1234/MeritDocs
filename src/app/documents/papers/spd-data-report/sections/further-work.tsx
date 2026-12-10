@@ -12,14 +12,13 @@ export function FurtherWork() {
           two, and none reliably.
         </li>
         <li>
-          <strong>Steps under way.</strong> A step still running is known to take at least as long as it has so far;
-          taken as a censored record, it would restore the slow executions forward folds lack (L3). Tried as a lower bound on the
-          step, it helped most where projects run long (SF buildings 98% to 75%) and changed little in Moodle and the
-          mines; it is not part of the forecasts reported here.
-        </li>
-        <li>
           <strong>Schedule risk analysis as usually run.</strong> Each activity drawn from a distribution assumed
           around its plan, on DSLIB, beside the model&rsquo;s draws from the records.
+        </li>
+        <li>
+          <strong>Sources for the untested claims.</strong> Where Section 4 finds a claim untested, it names the kind
+          of source that would test it. Some may already exist, as TAWOS&rsquo;s other projects might for choice
+          against forecasts.
         </li>
         <li>
           <strong>The unvalidated sources.</strong> Each to be validated and reported on, or removed.

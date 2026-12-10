@@ -5,12 +5,12 @@ export function Introduction() {
     <>
       <h2>Introduction</h2>
       <p>
-        Project planning methods typically separate three functions that ought to inform one another. They
+        Project planning methods typically separate functions that ought to inform one another. They
         derive process structure by hand rather than from a specification of the product; they forecast performance
         from assumed or generic distributions, or from <Rev minor>history rarely attributed to both the step and the resource
         that performed it</Rev>, rather than from a recorded history of the <Rev minor>resources</Rev> involved<Rev minor> at
         each step of the process</Rev>; and they coordinate who does the work
-        through central assignment, <Rev>by judgment</Rev>, rather than letting it fall out of <Rev minor>a trace left by work already done</Rev><Rev>, from sources such as manual records, telemetry and filed documents. Control
+        through central assignment, <Rev>by judgement</Rev>, rather than letting it fall out of <Rev minor>a trace left by work already done</Rev><Rev>, from sources such as manual records, telemetry and filed documents. Control
         measures progress against a baseline kept apart from the work, rather than being informed by that same trace. Plan, forecast and record then
         have to be reconciled by hand.</Rev>
       </p>
@@ -20,7 +20,7 @@ export function Introduction() {
         and bounded by the capabilities of the <em>tools</em> and <em>agents</em> that work them. <Rev minor>The range of variation in a product and the operations that deliver it belong</Rev> to <Rev minor>that</Rev> domain, not to any one <em>project</em>.
       </p>
       <p>
-        This position is what lets the three functions inform one another. Process can be derived rather than designed, because
+        This position is what lets the functions inform one another. Process can be derived rather than designed, because
         the operations a product needs already exist and only have to be selected. <Rev>Their order can be inherited rather than planned, because what one
         operation passes to another determines which comes first.</Rev> History can accumulate <Rev minor>at the operation and inform forecasting</Rev>, because
         the same operations recur across projects even when the projects themselves are unique. <Rev minor>Resource choices can

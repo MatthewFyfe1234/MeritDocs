@@ -13,6 +13,8 @@ in for the model's only while a trial runs (trial). Every switch off, it forecas
    RECENCY         {"times": {project: date}, "half": days}: past projects weighted by half-life of their age
    RIDGE           lambda: each input's coefficient shrunk towards none in units of its spread (_fit)
    BAG             B: the fit refitted on B resamples of the points, the samples drawn across them
+   YEAR            {"times": {project: date}}: the project's filing date, in years, one more numerical input to the
+                   step's fit, so the forecast follows a trend over time (2026-12-08; the permits' drift)
    CORRELATE       a project's steps drawn together: ("factor", rho), a shared latent per sample, each step's samples
                    reordered to follow it at rank correlation about rho; "project", each sample's deviations from one
                    past project, the same at every step (_shared)
@@ -26,14 +28,15 @@ import random
 from bisect import insort
 
 from business.analysis import forecasting as F
+from business.analysis.fitting import independent, least_squares
 from business.analysis.forecasting import (BASE_RATE_K, DEPENDS, SAMPLES, _guard, _kept, _names, _points,
-                                           descriptor_values, independent, least_squares, numbers)
+                                           descriptor_values, numbers)
 from business.structure.derivation import served
 
 LOG_FIT = WIDEN = STEP_FALLBACK = RATIO_FALLBACK = ROBUST = False
-SHRINK_K = RECENCY = RIDGE = BAG = CORRELATE = None
+SHRINK_K = RECENCY = RIDGE = BAG = CORRELATE = YEAR = None
 SWITCHES = ("LOG_FIT", "WIDEN", "SHRINK_K", "STEP_FALLBACK", "RATIO_FALLBACK", "ROBUST", "RECENCY", "RIDGE", "BAG",
-            "CORRELATE")
+            "CORRELATE", "YEAR")
 
 
 @contextlib.contextmanager
@@ -106,7 +109,7 @@ def distribution(s, m, i, trace, selections, mu, T, context=None, uses=None, com
                     insort(groups.setdefault(pkey, []), (p, px, y), key=lambda t: t[0])
                     insort(values, (p, y), key=lambda t: t[0])
             held.discard(p)
-    matching = [(px, y) for p, px, y in groups.get(key, ()) if p != i]
+    rows = [(p, px, y) for p, px, y in groups.get(key, ()) if p != i]
     served_i = {x.node for x in served(s, selections[i], mu)}
     unbound = {(x, d.name) for x in served_i for d in T.nodes[x].descriptors
                if (x, d.name) not in own and used((x, d.name))}
@@ -123,7 +126,13 @@ def distribution(s, m, i, trace, selections, mu, T, context=None, uses=None, com
             found += [(p, [px[k] for k in at], y) for p, px, y in members if p != i]
         if found:
             found += [(p, px, y) for p, px, y in groups.get(key, ()) if p != i]
-            matching = [(px, y) for _, px, y in sorted(found, key=lambda t: t[0])]
+            rows = sorted(found, key=lambda t: t[0])
+    matching = [(px, y) for _, px, y in rows]
+    if YEAR and i in YEAR["times"]:                      # the filing date, in years, one more numerical input
+        t = YEAR["times"]
+        years = lambda q: t[q].year + (t[q].timetuple().tm_yday - 1) / 365.25
+        matching = [(list(px) + [years(p)], y) for p, px, y in rows if p in t]
+        x = list(x) + [years(i)]
 
     rng = random.Random(f"{seed}|{s}|{m}")
     if not matching:
@@ -173,7 +182,7 @@ def _shared(seed, i, samples, pool):
 
 
 def _numerical(matching, x, rng, samples, weights=None, shared=None):
-    """forecasting._numerical with the switches."""
+    """fitting.fitted_samples with the switches."""
     kept = independent([px for px, _ in matching])
     if LOG_FIT and all(y > 0 for _, y in matching) and all(v > 0 for px, _ in matching for v in px) \
             and all(v > 0 for v in x):

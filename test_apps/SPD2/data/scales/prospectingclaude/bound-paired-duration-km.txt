@@ -1,0 +1,9 @@
+scales duration: the amount still to come after k steps done, the model with and without the steps running at each fold's start counted, on the checkpoints both forecast; typical error (over at r 0.8)
+  as is: 909 checkpoints forecast
+  bounded: 952 checkpoints forecast
+  km: 952 checkpoints forecast
+  after 1 done (n 465): as is 56% (0.43) | bounded 47% (0.30) | km 44% (0.26); bounded against as is closer in 275, further in 182, sign test p 1.58e-05; km against as is closer in 268, further in 190, sign test p 0.000311; km against bounded closer in 217, further in 207, sign test p 0.662
+  after 2 done (n 278): as is 81% (0.53) | bounded 55% (0.38) | km 52% (0.33); bounded against as is closer in 185, further in 87, sign test p 2.76e-09; km against as is closer in 187, further in 87, sign test p 1.47e-09; km against bounded closer in 156, further in 101, sign test p 0.000725
+  after 3 done (n 115): as is 67% (0.37) | bounded 66% (0.27) | km 65% (0.21); bounded against as is closer in 54, further in 59, sign test p 0.707; km against as is closer in 56, further in 57, sign test p 1; km against bounded closer in 58, further in 50, sign test p 0.501
+  after 4 done (n 37): as is 71% (0.43) | bounded 71% (0.32) | km 69% (0.30); bounded against as is closer in 21, further in 15, sign test p 0.405; km against as is closer in 21, further in 15, sign test p 0.405; km against bounded closer in 22, further in 12, sign test p 0.121
+  after 5 done (n 11): as is 77% (0.45) | bounded 69% (0.45) | km 69% (0.45); bounded against as is closer in 7, further in 3, sign test p 0.344; km against as is closer in 7, further in 3, sign test p 0.344; km against bounded closer in 7, further in 2, sign test p 0.18

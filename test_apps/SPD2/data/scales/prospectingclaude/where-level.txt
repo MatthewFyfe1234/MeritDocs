@@ -1,0 +1,21 @@
+scales duration, both arms bounded: 379 projects
+  all (n 379): model 47%, baseline 50%; the model closer in 170, further in 188, sign test p 0.369
+by step held:
+  Answer (n 165): model 46%, baseline 47%; the model closer in 72, further in 93, sign test p 0.119
+  Close (n 379): model 47%, baseline 50%; the model closer in 170, further in 188, sign test p 0.369
+  Complaint (n 379): model 47%, baseline 50%; the model closer in 170, further in 188, sign test p 0.369
+  Motion to dismiss (n 58): model 45%, baseline 50%; the model closer in 34, further in 24, sign test p 0.237
+  Response to the motion to dismiss (n 26): model 48%, baseline 64%; the model closer in 15, further in 11, sign test p 0.557
+  Ruling on the motion to dismiss (n 24): model 46%, baseline 54%; the model closer in 15, further in 9, sign test p 0.307
+  Settlement conference (n 38): model 31%, baseline 43%; the model closer in 21, further in 17, sign test p 0.627
+by number of steps:
+  2 steps (n 171): model 47%, baseline 49%; the model closer in 70, further in 80, sign test p 0.463
+  3 steps (n 128): model 57%, baseline 55%; the model closer in 56, further in 72, sign test p 0.185
+  4 steps (n 58): model 40%, baseline 44%; the model closer in 32, further in 26, sign test p 0.512
+  5 steps (n 17): model 43%, baseline 56%; the model closer in 9, further in 8, sign test p 1
+by shape, the commonest:
+  Close, Complaint (n 171): model 47%, baseline 49%; the model closer in 70, further in 80, sign test p 0.463
+  Answer, Close, Complaint (n 117): model 57%, baseline 55%; the model closer in 48, further in 69, sign test p 0.064
+  Answer, Close, Complaint, Settlement conference (n 30): model 30%, baseline 44%; the model closer in 16, further in 14, sign test p 0.856
+  Close, Complaint, Motion to dismiss, Response to the motion to dismiss, Ruling on the motion to dismiss (n 12): model 50%, baseline 86%; the model closer in 7, further in 5, sign test p 0.774
+  Answer, Close, Complaint, Motion to dismiss (n 11): model 40%, baseline 35%; the model closer in 5, further in 6, sign test p 1

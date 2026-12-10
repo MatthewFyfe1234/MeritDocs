@@ -1,7 +1,6 @@
 """The master specification T = (N, A), its nodes' descriptors, and a project's selection T-hat."""
 
 from dataclasses import dataclass, field, replace
-
 from business.structure.process import evaluate
 
 
@@ -17,7 +16,7 @@ class Descriptor:
     steps: frozenset | None = None               # the steps it informs, where named, any step of the master
                                                  # process; else every step its node serves (see
                                                  # forecasting.descriptor_values)
-    formula: str | None = None                   # where derived, the formula giving its value (2026-12-07)
+    formula: str | None = None                   # where derived, the formula giving its value
 
 
 @dataclass
@@ -30,7 +29,7 @@ class Node:
     materials: dict = field(default_factory=dict)    # the materials w it may require, applied or embodied by
                                                      # its steps, {material id: the name of the descriptor
                                                      # giving its minimum quantity, or None, a minimum of
-                                                     # zero} (2026-12-07)
+                                                     # zero}
 
 
 @dataclass
@@ -57,6 +56,38 @@ class Selection:
        root, in which a node may be instanced any number of times."""
     roots: list                                  # the id of each tree's instance of T's root
     instances: dict                              # each instance by its id
+
+
+def unbound(S, T):
+    """The instances of S whose node's descriptors, those not derived, are not all bound to values. A
+       selection is complete, and can be offered, once there are none."""
+    return [x for x in S.instances.values()
+            if not {d.name for d in T.nodes[x.node].descriptors if d.formula is None} <= set(x.values)]
+
+
+def with_derived(S, T):
+    """T-hat with each derived descriptor's value, where its instance leaves it unbound, given by its
+       formula over the descriptors of the instance and of the instances above it (see
+       process.evaluate); left unbound where a descriptor the formula reads is. The selection
+       given is not changed."""
+    if not any(d.formula for x in T.nodes.values() for d in x.descriptors):
+        return S
+    instances = {}
+    for x in S.instances.values():
+        derived = [d for d in T.nodes[x.node].descriptors if d.formula and d.name not in x.values]
+        values = dict(x.values)
+        if derived:
+            D, up = {}, x
+            while up is not None:                        # the instance's own values and those above it
+                for name, v in up.values.items():
+                    D.setdefault((up.node, name), [v])
+                up = S.instances.get(up.parent)
+            for d in derived:
+                if (v := evaluate(d.formula, D)) is not None:
+                    values[d.name] = v
+                    D[(x.node, d.name)] = [v]
+        instances[x.id] = replace(x, values=values)
+    return replace(S, instances=instances)
 
 
 # --------------------------------------------------------------------------------------------------
@@ -87,38 +118,6 @@ def read_master_specification(tree):
 def trees(forest):
     """The trees of a selection's JSON form: a list of trees, or a single tree on its own."""
     return forest if isinstance(forest, list) else [forest]
-
-
-def unbound(S, T):
-    """The instances of S whose node's descriptors, those not derived, are not all bound to values. A
-       selection is complete, and can be offered, once there are none."""
-    return [x for x in S.instances.values()
-            if not {d.name for d in T.nodes[x.node].descriptors if d.formula is None} <= set(x.values)]
-
-
-def with_derived(S, T):
-    """T-hat with each derived descriptor's value, where its instance leaves it unbound, given by its
-       formula over the descriptors of the instance and of the instances above it (see
-       process.evaluate); left unbound where a descriptor the formula reads is (2026-12-07). The selection
-       given is not changed."""
-    if not any(d.formula for x in T.nodes.values() for d in x.descriptors):
-        return S
-    instances = {}
-    for x in S.instances.values():
-        derived = [d for d in T.nodes[x.node].descriptors if d.formula and d.name not in x.values]
-        values = dict(x.values)
-        if derived:
-            D, up = {}, x
-            while up is not None:                        # the instance's own values and those above it
-                for name, v in up.values.items():
-                    D.setdefault((up.node, name), [v])
-                up = S.instances.get(up.parent)
-            for d in derived:
-                if (v := evaluate(d.formula, D)) is not None:
-                    values[d.name] = v
-                    D[(x.node, d.name)] = [v]
-        instances[x.id] = replace(x, values=values)
-    return replace(S, instances=instances)
 
 
 def read_selection(forest):

@@ -264,7 +264,8 @@ model's forecast, which already reads the case, so floors-like.txt is the same):
 worse. The level floor admits 1.01 times the forecast and 0.37 over its r 0.8, against 1.39 and 0.20 (25 steps
 excluded); the r 0.8 floor 1.03 and 0.39 against 0.98 and 0.28. The experience floor gains nothing (0.80 and 0.24
 against 0.76 and 0.25). Against chance: the level and r 0.8 gaps -0.17 and -0.11, 48 and 49 placebo draws of 50 as
-high, -0.27 to -0.10 and -0.21 to -0.01 resampling caregivers; the experience floor +0.01 (20 draws).
+high, -0.27 to -0.10 and -0.21 to -0.01 resampling caregivers; the experience floor +0.01 (20 draws). Against the
+caregiver's own forecast (2026-12-08): -0.10 and -0.13, the experience floor +0.00, still none.
 
 ### Continuity
 
@@ -361,6 +362,12 @@ Of 1,593 jobs begun in 500 admissions (reissue.txt, rerun 2026-12-07 with the mo
 a job's steps, their instances, inputs or outputs), the grown selection touched 460 (29%), none scorable either way
 (before, by steps alone, none touched; 221 of 1,458, 15%, before the rebuild, none scorable: a job's contract needs
 every step of it forecast, and the job's unrecorded steps have none).
+
+### Working time against elapsed time
+
+A control: each step's duration read as working time, Monday to Friday 09:00-17:00 (simulation/working_time.py,
+working-time.txt, 2026-12-08; 1,000 steps with one record, 65% starting outside the calendar, the hospital working
+round the clock): worse, 68% to 92% on the 594 forecast both ways, bed management 46% to 93%.
 
 ### Not testable here
 
