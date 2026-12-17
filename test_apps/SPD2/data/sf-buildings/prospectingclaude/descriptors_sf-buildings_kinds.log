@@ -1,0 +1,41 @@
+
+descriptors-numerical-days: sf-buildings days, 500 projects tested
+  whole project: model 109%, baseline 116%, scored on 484 (forecast: model 500, baseline 484, both 484)
+  over at r 0.5 (nominal 0.50): model 0.74, baseline 0.76
+  over at r 0.8 (nominal 0.20): model 0.55, baseline 0.58
+  over at r 0.9 (nominal 0.10): model 0.48, baseline 0.51
+  step close (n 144): model 89%, plain 88%, over at r 0.5 / 0.8 0.58 / 0.34
+  step final (n 500): model 110%, plain 145%, over at r 0.5 / 0.8 0.74 / 0.53
+  step foundation (n 78): model 126%, plain 200%, over at r 0.5 / 0.8 0.71 / 0.59
+  step frame (n 181): model 76%, plain 83%, over at r 0.5 / 0.8 0.67 / 0.37
+  step review (n 500): model 186%, plain inf%, over at r 0.5 / 0.8 0.60 / 0.36
+  step start (n 17): model 316%, plain 257%, over at r 0.5 / 0.8 0.71 / 0.65
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.55
+      check baseline: exceeded at r 0.8 in 0.58
+
+descriptors-categorical-days: sf-buildings days, 500 projects tested
+  whole project: model 110%, baseline 180%, scored on 481 (forecast: model 481, baseline 482, both 481)
+  over at r 0.5 (nominal 0.50): model 0.76, baseline 0.80
+  over at r 0.8 (nominal 0.20): model 0.56, baseline 0.62
+  over at r 0.9 (nominal 0.10): model 0.50, baseline 0.53
+  step close (n 144): model 76%, plain 81%, over at r 0.5 / 0.8 0.58 / 0.32
+  step final (n 500): model 124%, plain 137%, over at r 0.5 / 0.8 0.77 / 0.54
+  step foundation (n 78): model 111%, plain 89%, over at r 0.5 / 0.8 0.73 / 0.55
+  step frame (n 181): model 79%, plain 83%, over at r 0.5 / 0.8 0.67 / 0.38
+  step review (n 500): model inf%, plain inf%, over at r 0.5 / 0.8 0.74 / 0.34
+  step start (n 17): model 304%, plain 234%, over at r 0.5 / 0.8 0.75 / 0.62
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.56
+      check baseline: exceeded at r 0.8 in 0.62; typical error 180%
+
+sf-buildings, whole project: typical error, each run on what it forecast | on the 478 projects every run forecast, with the share over at r 0.8
+  on: 478 of 500 forecast, 91% | 91%, 0.54
+  numerical: 500 of 500 forecast, 114% | 105%, 0.55
+  categorical: 481 of 500 forecast, 110% | 110%, 0.56
+  off: 500 of 500 forecast, 143% | 123%, 0.57
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check on: exceeded at r 0.8 in 0.54
+      check numerical: exceeded at r 0.8 in 0.55
+      check categorical: exceeded at r 0.8 in 0.56
+      check off: exceeded at r 0.8 in 0.57

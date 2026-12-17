@@ -57,14 +57,16 @@ hour. The courier adds nothing either way.
 ## Executors
 
 The courier's own past pickups against all couriers' (executors-weighted.txt), and the two mixed with own's share
-h / (h + k), best k shown; each arm on the same pickups.
+h / (h + k), best k shown; each arm on the same pickups (rerun 2026-12-17).
 
 | Courier's past pickups | Pooled | Own | Mixed | n |
 |---|---|---|---|---|
-| 0-5 | 37% | 73% | 40% (k 50) | 29 |
-| 5-20 | 35% | 53% | 33% (k 5) | 26 |
-| 20-100 | 32% | 35% | 32% (k 20) | 80 |
-| 100+ | 32% | 34% | 33% | 498 |
+| 0-5 | 32% | 56% | 33% (k 50) | 105 |
+| 5-20 | 36% | 36% | 37% (k 50) | 73 |
+| 20-100 | 30% | 31% | 30% (k 50) | 305 |
+| 100+ | 31% | 30% | 30% (k 5) | 1,619 |
+
+The courier's own records add nothing at any depth; with few of them they cost (56% against 32%).
 
 Development and stability (executor-trends.txt, each month adjusted; against the model's forecast, 2026-12-07): 56
 couriers; per doubling of their own experience -0.7% (95% interval -3.2% to +1.5%), 50% getting quicker; rank
@@ -87,9 +89,8 @@ Pickups are alike across area types: the others' records are as good from the st
 ### The spread around the forecast
 
 The spread around the forecast (simulation/modality.py, modality.txt; log errors leave-one-out on 400 pickups, tested
-for a second mode holding 5% or more of the records): one with nothing accounted for (6% of pickups far longer, 1,520
-minutes against 107), gone with the descriptors, which tell its records apart (Cramer's V 0.51, no shuffle as high);
-unimodal with the hour and the courier.
+for a second mode holding 5% or more of the records; rerun 2026-12-17): unimodal with nothing accounted for, with the
+descriptors, the hour and the courier.
 
 ### Criteria on performance, newcomers set aside and placebos
 

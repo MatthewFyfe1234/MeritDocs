@@ -51,6 +51,24 @@
       "descriptors": [],
       "children": [
         {
+          "id": "notice",
+          "name": "Notice to the defendant",
+          "steps": [
+            "serve"
+          ],
+          "descriptors": [
+            {
+              "name": "manner",
+              "kind": "categorical",
+              "steps": [
+                "answer",
+                "mtd"
+              ]
+            }
+          ],
+          "children": []
+        },
+        {
           "id": "dismissal-opposition",
           "name": "Opposition to dismissal",
           "steps": [
@@ -99,6 +117,15 @@
           "name": "Motion for summary judgment",
           "steps": [
             "sj"
+          ],
+          "descriptors": [],
+          "children": []
+        },
+        {
+          "id": "judgment-reply",
+          "name": "Reply on summary judgment",
+          "steps": [
+            "sj-reply"
           ],
           "descriptors": [],
           "children": []

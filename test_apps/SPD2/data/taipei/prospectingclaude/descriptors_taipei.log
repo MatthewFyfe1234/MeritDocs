@@ -1,0 +1,35 @@
+
+descriptors-on-days: taipei days, 500 projects tested
+  whole project: model 38%, baseline 42%, scored on 441 (forecast: model 441, baseline 441, both 441)
+  over at r 0.5 (nominal 0.50): model 0.74, baseline 0.79
+  over at r 0.8 (nominal 0.20): model 0.56, baseline 0.61
+  over at r 0.9 (nominal 0.10): model 0.43, baseline 0.46
+  step apply (n 500): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step approve (n 500): model 68%, plain 52%, over at r 0.5 / 0.8 0.71 / 0.48
+  step build (n 500): model 43%, plain 59%, over at r 0.5 / 0.8 0.75 / 0.53
+  step permit (n 500): model 60%, plain 62%, over at r 0.5 / 0.8 0.56 / 0.31
+  step start (n 500): model 70%, plain 64%, over at r 0.5 / 0.8 0.60 / 0.34
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.56
+      check baseline: exceeded at r 0.8 in 0.61
+
+descriptors-off-days: taipei days, 500 projects tested
+  whole project: model 49%, baseline 58%, scored on 467 (forecast: model 467, baseline 467, both 467)
+  over at r 0.5 (nominal 0.50): model 0.81, baseline 0.84
+  over at r 0.8 (nominal 0.20): model 0.59, baseline 0.62
+  over at r 0.9 (nominal 0.10): model 0.43, baseline 0.45
+  step apply (n 500): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step approve (n 500): model 55%, plain 55%, over at r 0.5 / 0.8 0.71 / 0.41
+  step build (n 500): model 57%, plain 57%, over at r 0.5 / 0.8 0.79 / 0.55
+  step permit (n 500): model 61%, plain 62%, over at r 0.5 / 0.8 0.63 / 0.33
+  step start (n 500): model 64%, plain 65%, over at r 0.5 / 0.8 0.60 / 0.29
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.59
+      check baseline: exceeded at r 0.8 in 0.62
+
+taipei, whole project: typical error, each run on what it forecast | on the 441 projects every run forecast, with the share over at r 0.8
+  descriptors on: 441 of 500 forecast, 38% | 38%, 0.56
+  descriptors off: 467 of 500 forecast, 49% | 50%, 0.60
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check descriptors on: exceeded at r 0.8 in 0.56
+      check descriptors off: exceeded at r 0.8 in 0.60

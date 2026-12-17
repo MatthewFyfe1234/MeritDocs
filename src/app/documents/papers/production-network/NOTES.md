@@ -1,7 +1,6 @@
 # Production network (working title): ideas so far
 
-A separate paper from SPD. SPD is a special case of production, oriented towards project management. This one
-generalises it to the production of anything, including production not delivered by agents.
+A separate paper from SPD. SPD is a special case of production, oriented towards project management. This one generalises it to the production of anything, including production not delivered by agents.
 
 ## The core
 

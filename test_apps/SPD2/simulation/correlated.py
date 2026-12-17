@@ -7,8 +7,8 @@ step forecasts summed three ways:
    together      every step at the same quantile (comonotone), the widest the steps can give
    fitted        a shared factor: each step's quantile from a normal shared with weight rho and its own, rho the
                  correlation of the normal scores of where each pair of a project's steps fell in their forecasts,
-                 each step's mean taken out first, over the projects begun before this one (20 or more, else
-                 independent)
+                 each step's mean taken out first, over the projects finished before this one began (20 or more,
+                 else independent; until 2026-12-16 those begun before it, some not yet finished)
 
 Typical error and the share over at r 0.5, 0.8 and 0.9 (nominal 0.50, 0.20, 0.10), each on the same projects.
 
@@ -54,13 +54,13 @@ def run(dataset):
         if d.get("actuals") is None or len(d["rest"]) < 2:
             continue
         scores[i] = {s: score_at(xs, a) for s, xs, a in zip(d["steps"], d["rest"], d["actuals"])}
-    start = {r[3]: r[4]["start"] for r in rows}
-    order = sorted((i for i in scores if start.get(i) is not None), key=lambda i: start[i])
+    start, end = ({r[3]: r[4][x] for r in rows} for x in ("start", "end"))
+    order = sorted((i for i in scores if end.get(i) is not None), key=lambda i: end[i])
 
     def rho(i):
         if start.get(i) is None:
             return 0.0
-        before = [j for j in order if start[j] < start[i]]
+        before = [j for j in order if end[j] < start[i]]
         if len(before) < LEAST:
             return 0.0
         by_step = {}

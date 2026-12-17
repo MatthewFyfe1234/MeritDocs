@@ -3,16 +3,58 @@
 
    CAP                 at most this many projects tested in one run, evenly spaced over all the folds'
                        projects in order
-   Progress            a bar on stderr at each tenth of the way: done of total, minutes so far and to go
+   Progress            a bar on stderr at each tenth of the way, and at least once a minute: done of total,
+                       minutes so far and to go
+   note                a line on stderr naming what a test does next, where no bar counts it
+   (and once a minute with nothing else shown, a line saying what was shown last and how long ago, so a test
+    working past its last bar is never silent; 2026-12-16)
    Memo                the forecasts' working on one past (see business.analysis.forecasting.points), kept
                        while the folds share that past, as every fold of the others does
    records_by_project  the trace's records by project, read once, so a project's delivery reads only its
                        own"""
 
 import sys
+import threading
 import time
 
 CAP = 500
+QUIET = 60                                               # seconds without a line before one is shown
+_last = {"at": time.time(), "line": "", "since": time.time()}    # the last line shown, when, and when its work began
+_lock = threading.Lock()
+
+
+def _say(line, began=None):
+    with _lock:
+        print(line, file=sys.stderr, flush=True)
+        _last.update(at=time.time(), line=line, since=began or time.time())
+    _watch()
+
+
+def note(text):
+    """What the test does next, where no bar counts it."""
+    _say(f"... {text}")
+
+
+def _watch():
+    """Once started, a line whenever QUIET seconds pass with nothing shown: what was shown last, and the minutes since
+       its work began."""
+    if getattr(_watch, "on", False):
+        return
+    _watch.on = True
+
+    def loop():
+        while True:
+            time.sleep(5)
+            with _lock:
+                quiet = time.time() - _last["at"] >= QUIET
+                line, since = _last["line"], _last["since"]
+            if quiet and line:
+                shown = line.split("] ", 1)[-1] if line.startswith("[") else line.lstrip(". ")
+                with _lock:
+                    print(f"... still working, {(time.time() - since) / 60:.0f} min since: {shown[:90]}",
+                          file=sys.stderr, flush=True)
+                    _last["at"] = time.time()
+    threading.Thread(target=loop, daemon=True).start()
 
 
 def plan(folds, eligible, per_fold=None, cap=CAP, offset=0):
@@ -77,13 +119,15 @@ class Progress:
 
     def step(self):
         self.done += 1
-        if self.total and self.done * 10 // self.total > self.shown:
-            self.shown = self.done * 10 // self.total
+        tenth = self.total and self.done * 10 // self.total > self.shown
+        if tenth or time.time() - _last["at"] >= QUIET:  # each tenth, and at least once a minute
+            self.shown = self.done * 10 // self.total if self.total else 10
             self.show()
 
     def show(self):
         tenths = self.done * 10 // self.total if self.total else 10
         minutes = (time.time() - self.start) / 60
         left = f", about {minutes * (self.total - self.done) / self.done:.0f} min to go" if self.done else ""
-        print(f"[{'#' * tenths}{'-' * (10 - tenths)}] {self.label}: {self.done} of {self.total} projects, "
-              f"{minutes:.0f} min{left}", file=sys.stderr, flush=True)
+        done = "; the bar's work done, the test goes on" if self.total and self.done >= self.total else ""
+        _say(f"[{'#' * tenths}{'-' * (10 - tenths)}] {self.label}: {self.done} of {self.total} projects, "
+             f"{minutes:.0f} min{left}{done}", None if done else self.start)

@@ -1,23 +1,27 @@
 sf-buildings days: the amount still to come after k steps done, typical error (median |actual -
 forecast| / forecast at r 0.5) and share over the forecast at r 0.8 (nominal 0.20); n checkpoints.
-  left out: 0 projects whose steps overlapped (27874 kept); the whole-project forecast exhausted (no sample beyond the amount spent, scored as nothing still to come, a miss) at 152 checkpoints
-  after 1 done (n 455): model 100% (0.41) | adjusted 100% (0.19) | dependent - | baseline 100% (0.47) | remaining -
-      paired: the model's median closer in 316, the baseline's in 139, tied 0; sign test p 6.36e-17
-  after 2 done (n 235): model 113% (0.54) | adjusted 95% (0.33) | dependent - | baseline 203% (0.57) | remaining -
-      paired: the model's median closer in 142, the baseline's in 93, tied 0; sign test p 0.00168
-  after 3 done (n 73): model 153% (0.58) | adjusted 74% (0.40) | dependent - | baseline 555% (0.68) | remaining -
-      paired: the model's median closer in 53, the baseline's in 20, tied 0; sign test p 0.000142
-  after 4 done (n 10): model 216% (0.60) | adjusted 138% (0.70) | dependent - | baseline inf% (1.00) | remaining -
-      paired: the model's median closer in 9, the baseline's in 1, tied 0; sign test p 0.0215
-  after 5 done (n 4): model inf% (1.00) | adjusted inf% (0.75) | dependent - | baseline - | remaining -
+  left out: 0 projects whose steps overlapped (27874 kept); the whole-project forecast exhausted (no sample beyond the amount spent, scored as nothing still to come, a miss) at 136 checkpoints
+  after 1 done (n 443): model 100% (0.40) | adjusted 100% (0.27) | dependent - | baseline 100% (0.46) | remaining -
+      typical error in days: model 25.23 | adjusted 60.15 | baseline 47.17
+      paired: the model's median closer in 289, the baseline's in 153, tied 1; sign test p 9.69e-11
+  after 2 done (n 224): model 82% (0.50) | adjusted 82% (0.39) | dependent - | baseline 139% (0.61) | remaining -
+      typical error in days: model 46.93 | adjusted 100.60 | baseline 62.10
+      paired: the model's median closer in 140, the baseline's in 84, tied 0; sign test p 0.000222
+  after 3 done (n 64): model 89% (0.52) | adjusted 76% (0.42) | dependent - | baseline 285% (0.67) | remaining -
+      typical error in days: model 46.25 | adjusted 70.93 | baseline 62.29
+      paired: the model's median closer in 45, the baseline's in 19, tied 0; sign test p 0.00156
+  after 4 done (n 8): model 137% (0.62) | adjusted 96% (0.62) | dependent - | baseline 1521% (0.88) | remaining -
+      typical error in days: model 84.82 | adjusted 122.55 | baseline 72.66
+      paired: the model's median closer in 4, the baseline's in 4, tied 0; sign test p 1
+  after 5 done (n 2): model 157% (1.00) | adjusted 151% (0.50) | dependent - | baseline - | remaining -
+      typical error in days: model 144.38 | adjusted 172.38
       paired: the model's median closer in 0, the baseline's in 0, tied 0; sign test p 1
   Checks (scores that may be broken rather than poor; look before writing up):
-      check model after 2: exceeded at r 0.8 in 0.54
-      check baseline after 2: exceeded at r 0.8 in 0.57; typical error 203%; typical error 203% against 100% at the checkpoint before
-      check model after 3: exceeded at r 0.8 in 0.58; typical error 153%
-      check baseline after 3: exceeded at r 0.8 in 0.68; typical error 555%; typical error 555% against 203% at the checkpoint before
-      check model after 4: exceeded at r 0.8 in 0.60; typical error 216%
-      check adjusted after 4: exceeded at r 0.8 in 0.70
-      check baseline after 4: exceeded at r 0.8 in 1.00; typical error inf%; typical error inf% against 555% at the checkpoint before
-      check model after 5: exceeded at r 0.8 in 1.00; typical error inf%; typical error inf% against 216% at the checkpoint before
-      check adjusted after 5: exceeded at r 0.8 in 0.75; typical error inf%; typical error inf% against 138% at the checkpoint before
+      check baseline after 2: exceeded at r 0.8 in 0.61
+      check model after 3: exceeded at r 0.8 in 0.52
+      check baseline after 3: exceeded at r 0.8 in 0.67; typical error 285%; typical error 285% against 139% at the checkpoint before
+      check model after 4: exceeded at r 0.8 in 0.62
+      check adjusted after 4: exceeded at r 0.8 in 0.62
+      check baseline after 4: exceeded at r 0.8 in 0.88; typical error 1521%; typical error 1521% against 285% at the checkpoint before
+      check model after 5: exceeded at r 0.8 in 1.00; typical error 157%
+      check adjusted after 5: typical error 151%

@@ -1,10 +1,9 @@
-import { Cite, M, Rev } from '@/components/paper';
+import { Cite, M } from '@/components/paper';
 
 export function Evaluation() {
   return (
     <>
       <h2>Evaluation</h2>
-      <Rev block>
         <p>
           The model was tested on real records, as set out in the supplementary data reports, one per source and a
           central report combining them. The results are preliminary and not yet fully checked. Critically, no source
@@ -24,8 +23,8 @@ export function Evaluation() {
           <li>
             <strong>Eligibility.</strong> Agents admitted on their past performance later overran their forecasts
             at <M>{"r"}</M> = 0.8 less than those excluded, in 28% of cases against 39% in
-            Moodle <Cite id="tawosi2022" />. <Rev>Against forecasts that know the agent, the gain goes, the
-            agent&rsquo;s own records already carrying it.</Rev>
+            Moodle <Cite id="tawosi2022" />. Against forecasts that know the agent, the gain goes, the
+            agent&rsquo;s own records already carrying it.
           </li>
           <li>
             <strong>Control.</strong> Once a step is done, forecasting the steps that remain is closer than forecasting
@@ -67,7 +66,6 @@ export function Evaluation() {
             <strong>Untested.</strong> No source records agents choosing work against a contract&rsquo;s forecasts.
           </li>
         </ul>
-      </Rev>
     </>
   );
 }

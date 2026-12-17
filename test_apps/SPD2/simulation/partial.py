@@ -18,7 +18,7 @@ import sys
 import zlib
 
 import preparation
-from simulation import across
+from simulation import across, each
 from simulation.prospecting import evaluate
 from simulation.scoring import beyond, error
 
@@ -84,14 +84,12 @@ def run(dataset, metric, per_fold, say):
 
 def main(which):
     names = [d for d, *_ in RUNS]
-    for dataset, metric, per_fold in RUNS:
-        if which not in ("all", dataset):
-            continue
+
+    def act(item):
+        dataset, metric, per_fold = item
         with across("partial.txt", dataset, names):
-            try:
-                run(dataset, metric, per_fold, lambda s="": print(s, flush=True))
-            except Exception as e:
-                print(f"{dataset}: failed, {type(e).__name__}: {e}")
+            run(dataset, metric, per_fold, lambda s="": print(s, flush=True))
+    each([r for r in RUNS if which in ("all", r[0])], act)
 
 
 if __name__ == "__main__":

@@ -26,7 +26,7 @@
 
    py -m simulation.learning_curve <dataset>|all [forward] [bounded] [cap] [descriptors=...] [n=N] [fallback]
         writes the dataset's section of
-        data/prospectingclaude/learning-curve[-bounded][-cap][-<descriptors>][-fallback].txt"""
+        data/prospectingclaude/learning-curve[-bounded][-cap][-<descriptors>][-fallback][-n<N>].txt"""
 
 import contextlib
 import random
@@ -35,7 +35,7 @@ import sys
 import business
 import preparation
 from simulation import across, evaluation
-from simulation.progress import records_by_project
+from simulation.progress import note, records_by_project
 from simulation.prospecting import pct, two
 from simulation.scoring import typical
 
@@ -44,7 +44,8 @@ NS, TESTED, DRAWS = (10, 30, 100, 300, 1000, 3000), 200, 2
 # (dataset, metric), as in simulation.descriptors
 RUNS = [("dslib-it", "duration"), ("dslib-construction", "duration"), ("levy", "hours"), ("pharma", "hours"),
         ("hot", "work"), ("moodle", "turnaround"), ("bpic2012", "turnaround"), ("scales", "duration"),
-        ("sf-buildings", "days"), ("msha", "days"), ("wahis", "days"), ("lade", "minutes")]
+        ("sf-buildings", "days"), ("msha", "days"), ("wahis", "days"), ("lade", "minutes"),
+        ("mimic-iv-hospital", "duration"), ("taipei", "days")]   # scored by steps, the plain one the step's past values
 
 
 @contextlib.contextmanager
@@ -107,8 +108,9 @@ def run(dataset, metric, forward=False, bounded=False, sizes=NS):
     print(f"{dataset} {metric}: {len(tested)} projects tested, from N past projects, {DRAWS} draws each; "
           f"typical error (share over at r 0.8)")
     for n in ns:
-        projects = []
+        projects, steps = [], []
         for d in range(DRAWS if n < most else 1):            # every project drawn at the most: one draw
+            note(f"N {n}, draw {d + 1} of {DRAWS if n < most else 1}; sizes {', '.join(map(str, ns))}")
             if small:
                 folds = []
                 for i in tested:
@@ -118,7 +120,18 @@ def run(dataset, metric, forward=False, bounded=False, sizes=NS):
                 chosen = rng.sample(pool, n)
                 folds = [preparation.Fold(f"N {n} draw {d}", tested, past(chosen), set(chosen))]
             with given_folds(folds):
-                projects += evaluation.evaluation(dataset, metric=metric, contexts=False, cap=None)["projects"]
+                got = evaluation.evaluation(dataset, metric=metric, contexts=False, cap=None)
+            projects += got["projects"]
+            if got.get("every_step"):
+                steps.append(got["every_step"])
+        if steps:                                        # scored by steps (dataset.json's "score": "steps")
+            mean = lambda kind: (lambda v: sum(v) / len(v) if v else None)(
+                [s["typical"][kind] for s in steps if s["typical"].get(kind) is not None])
+            counts = {k: sum(s["forecast"][k] for s in steps) for k in ("model", "baseline", "both")}
+            print(f"  N {n}: steps forecast by the model {counts['model']}, the plain one {counts['baseline']}, both "
+                  f"{counts['both']}; typical error on both, model {pct(mean('model'))}, plain {pct(mean('baseline'))}",
+                  flush=True)
+            continue
         s = evaluation.scores(projects, evaluation.RS)
         c, t, o = s["forecast"], s["typical"], s["summary"][0.8]
         alone = typical([(p["actual"], p["model"][0.5]) for p in projects])
@@ -132,13 +145,15 @@ def main(which, forward=False, bounded=False, cap=False, names=None, sizes=NS, f
     from simulation.hooks import descriptor_fallback, model
     from simulation.running_bound import capped
     for dataset, metric in RUNS:
-        if which in ("all", dataset) and not (forward and dataset == "mimic-iv"):    # MIMIC's dates are shifted
+        if which in ("all", dataset) and not (forward and dataset == "mimic-iv-hospital"):    # dates shifted
             key = f"{dataset} forward" if forward else dataset
             q = 0.9 if cap is True else cap
             name = ("learning-curve" + ("-bounded" if bounded else "")
                     + ("" if not cap else "-cap" if q == 0.9 else f"-cap{q}")
                     + ("-" + "-".join(n.replace(" ", "-") for n in names) if names else "")
-                    + ("-fallback" if fall else "") + ".txt")
+                    + ("-fallback" if fall else "")
+                    # a short run its own file, not over the full curve (2026-12-16)
+                    + ("" if tuple(sizes) == NS else "-n" + "-".join(map(str, sizes))) + ".txt")
             with contextlib.ExitStack() as stack:
                 stack.enter_context(across(name, key, [d for d, _ in RUNS]))
                 if cap:

@@ -1,0 +1,11 @@
+dslib-construction duration: 24 projects
+  correlation: intraclass correlation of the steps' log errors within projects +0.05 (22 projects with 2+ steps); over r 0.8: steps 0.23, totals 0.25
+  interaction: rank correlation of the project's log error with its distinct nodes +0.05, with how many others select the same nodes +0.42; over r 0.8 for the quarter with most nodes 0.00, the rarest quarter 0.00
+  order: the elapsed value, along paths 8% (over 0.12) against the steps' sum 35% (over 0.04); projects whose steps overlapped 79%
+  percentiles: totals over the r 0.8 of the sum 0.25, over the sum of r 0.8s 0.04 (nominal 0.20); the sum of r 0.8s 1.09 times the r 0.8 of the sum (median)
+  warning, half the steps done (22 projects, overruns 27%): any step over: raised 64%, followed by an overrun 36%, catching 83% of overruns; their sum over: raised 14%, followed by an overrun 33%, catching 17% of overruns
+  warning, half the steps done, the 0 already past the whole's r 0.8 left out (22 projects, overruns 27%): any step over: raised 64%, followed by an overrun 36%, catching 83% of overruns; their sum over: raised 14%, followed by an overrun 33%, catching 17% of overruns
+  warning, half the steps done, clean: the steps still to come over their own r 0.8 (22 projects, 36% of them): any step over: raised 64%, followed 43%, catching 75%; their sum over: raised 14%, followed 33%, catching 12%
+  warning, a third of the steps done (21 projects, overruns 29%): any step over: raised 52%, followed by an overrun 36%, catching 67% of overruns; their sum over: raised 19%, followed by an overrun 50%, catching 33% of overruns
+  warning, a third of the steps done, the 0 already past the whole's r 0.8 left out (21 projects, overruns 29%): any step over: raised 52%, followed by an overrun 36%, catching 67% of overruns; their sum over: raised 19%, followed by an overrun 50%, catching 33% of overruns
+  warning, a third of the steps done, clean: the steps still to come over their own r 0.8 (21 projects, 33% of them): any step over: raised 52%, followed 36%, catching 57%; their sum over: raised 19%, followed 50%, catching 29%

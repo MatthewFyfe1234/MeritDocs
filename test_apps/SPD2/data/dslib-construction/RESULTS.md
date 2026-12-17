@@ -115,7 +115,7 @@ the trade nor the project is described: what is shared is missing from the data.
 Steps running long together (correlated.txt, 22 projects at the start): the steps' forecasts summed each on its own,
 5% typical error, over at r 0.5 / 0.8 / 0.9 in 0.36 / 0.36 / 0.32; summed as if every step ran at the same quantile,
 5%, 0.36 / 0.14 / 0.09. A project's trades run long together, so the independent sum is too narrow at its upper end;
-the correlation fitted between them is 0.00, too few projects to fit it.
+the correlation fitted between them is 0.00, too few projects to fit it (rerun 2026-12-16, unchanged).
 
 ### Contracts re-issued after extension
 
@@ -146,8 +146,8 @@ later checkpoints to the houses.
 
 ### The project's own record
 
-The project's own record so far (own-record.txt, 24 projects): fitted on the projects begun before each, it is never
-fitted, fewer than 20 coming before; carried in full, within a point or two of the model at every checkpoint. The
+The project's own record so far (own-record.txt, 24 projects): fitted on the projects finished before each began
+(rerun 2026-12-16), it is never fitted, fewer than 20 coming before; carried in full, within a point or two of the model at every checkpoint. The
 forecasts are already within a few percent, too little left to correct.
 
 ### Against earned value, at the checkpoints
@@ -199,7 +199,7 @@ to tell a package from a house, falls further behind.
 
 ### Against earned schedule, at the tracking periods
 
-At the same periods (earned-schedule.txt), the final duration in working days: the model the days elapsed plus the
+At the same periods (housing-earned-schedule.txt), the final duration in working days: the model the days elapsed plus the
 longest path of each step's forecast times its share of baseline duration not yet completed; earned schedule's
 EAC(t) as each workbook gives it. Typical error as a share of the final duration:
 
@@ -213,7 +213,7 @@ EAC(t) as each workbook gives it. Typical error as a share of the final duration
 Earned schedule wins throughout. The projects ran close to their plans' dates, which earned schedule extends and the
 model does not hold; the model forecasts the time left from the other projects' records alone, and runs over it.
 
-With the plan (earned-schedule-planned.txt): each step's planned duration informing its forecast, as its planned cost
+With the plan (housing-earned-schedule-planned.txt): each step's planned duration informing its forecast, as its planned cost
 does (37 descriptors, kept out of dataset.json's uses).
 
 | Period | Projects | Model | Model with the plan | EAC(t), PF = 1 | With the plan closer than PF = 1 | Over at r 0.8 |
@@ -227,12 +227,12 @@ The plan helps late and hurts mid-build; earned schedule still leads. A step's p
 hours summed, and the model's path runs over the steps alone, where earned schedule extends the project's own dated
 plan, its waits and calendar included.
 
-With the project's own record so far (earned-schedule.txt, rerun 2026-12-05): what is left scaled by the median ratio
+With the project's own record so far (housing-earned-schedule.txt, rerun 2026-12-05): what is left scaled by the median ratio
 of the finished steps' actual hours to their forecasts, as PF = SPI(t) scales by the pace so far: 15.6%, 8.6%, 5.4%
 and 9.4% by period, no better than the model alone (13.4%, 6.1%, 5.4%, 7.6%), and over at r 0.8 more often (0.43 to
 0.75). The gap to earned schedule is not the project's record; it is the dated plan.
 
-With the plan inside the model (earned-schedule.txt, rerun 2026-12-05): the same dated plan earned schedule uses, its
+With the plan inside the model (housing-earned-schedule.txt, rerun 2026-12-05): the same dated plan earned schedule uses, its
 working days from the earned schedule to the planned finish (what PF = 1 adds), times the remaining work's ratio of
 actual to planned duration, each step's ratio drawn from the other projects and weighted by its planned hours not
 yet done.
@@ -358,9 +358,9 @@ once found with vent-1 and floor insulation unfed were on an earlier build; vent
 ### Deviations read at the project
 
 With half a project's steps done, duration (claims.txt, rerun on the recut; 22 projects, 27% overrunning their r 0.8
-forecast): any step over its r 0.8 raised on 64%, followed by an overrun 29% of the time, catching 67% of overruns;
-the steps' sum over raised on 14%, followed by an overrun 33%, catching 17%. Neither flag much above the 27% base:
-deviations at half-way say little here.
+forecast; rerun 2026-12-17): any step over its r 0.8 raised on 64%, followed by an overrun 36% of the time, catching
+83% of overruns; the steps' sum over raised on 14%, followed by an overrun 33%, catching 17%. Neither flag much above
+the 27% base: deviations at half-way say little here.
 
 ### Contracts over the eligible agents
 

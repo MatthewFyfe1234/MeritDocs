@@ -1,0 +1,20 @@
+﻿start simulation.step_spread sf-buildings
+done simulation.step_spread sf-buildings (exit 0, 13.7 min)
+all done
+start simulation.effects_hold sf-buildings
+start simulation.all_rounder sf-buildings
+done simulation.all_rounder sf-buildings (exit 0, 0.3 min)
+start simulation.priorities_rank sf-buildings
+done simulation.effects_hold sf-buildings (exit 0, 0.7 min)
+done simulation.priorities_rank sf-buildings (exit 0, 0.3 min)
+start simulation.step_specific sf-buildings
+start simulation.step_costs sf-buildings
+done simulation.step_costs sf-buildings (exit 0, 0.3 min)
+done simulation.step_specific sf-buildings (exit 0, 0.3 min)
+start simulation.matching_gain sf-buildings
+start simulation.credit_backwards sf-buildings
+done simulation.credit_backwards sf-buildings (exit 0, 0.3 min)
+done simulation.matching_gain sf-buildings (exit 0, 0.3 min)
+start simulation.hard_cases sf-buildings
+done simulation.hard_cases sf-buildings (exit 0, 0.3 min)
+all done

@@ -1,0 +1,55 @@
+# The tests to be run, each taken off once it has run. How many run at once is in queues.txt.
+
+main big:
+
+# SF's catch-up (2026-12-16): the capped comparison and three placebos on the new descriptors, then what reads them
+# Moodle, rebuilt 2026-12-16 18:09: the runs read after the wait
+main small:
+
+# Taipei's first runs (2026-12-17): the bounded comparison, then its scores
+
+# The time contexts' tallies from before their datasets' builds (2026-12-17), then the count across them
+
+
+# The supporting tests, by how long they last took (lengths.txt), else the same test on another dataset: under 15
+# minutes, shortest first. Reruns after the test review of 2026-12-16: the tests fixed, the agent tests now kept to
+# the dataset's years, and MSHA's and SF's results from before their builds
+supporting short:
+# Self-selection across datasets, HOT's and the machine shop's sections (2026-12-17; listed as hot.selection by mistake)
+# The last stale results (reproduce.txt, 2026-12-17), each mapped to its command by hand
+# The main evaluations through shared code changed since, and their readers after (no wait: listed again once done)
+# The machine shop's own record as context, its placebo seeds on the plain run remade at 10:01 (2026-12-17)
+# Readers again, their runs now remade (2026-12-17): the four started before the Kaplan-Meier fills ended; the
+# machine shop's own record as context, its plain run from before the code of 2026-12-09 (the placebo seeds after)
+# HOT's categorical outcomes with both targets, as first run (2026-12-17; listed with validation's alone)
+# Readers run before the runs they read were remade (2026-12-17): the runs first, then, after the wait, the readers
+# The masters' order against the arcs citing a rule (2026-12-16)
+# Moodle, rebuilt 2026-12-16 18:09, and MIMIC, rebuilt 2026-12-15: their results from before
+# The samples now evenly spaced, and the variant tests' "as is" now the model's (2026-12-16)
+# Taipei's first runs (2026-12-17), by WAHIS's lengths
+# Taipei banded by year in trends (2026-12-17; before, no bands set)
+# The tally's count without steps timed at zero, whose infinite errors counted on both sides (2026-12-17)
+# The recently reviewed datasets' stale results (reproduce.txt, 2026-12-17): made before their builds or before shared
+# test code changed (agent_view, contexting, prospecting's saved runs, fit_trials); proper scores at the end of the long
+# The older datasets' backlog (reproduce.txt, 2026-12-17): bpic2012, both DSLIBs, etp, hot, lade, levy, pharma, their
+# results from before their builds of 2026-12-09; commands from the suite's logs, else the sessions that ran them
+# Moved from the long queue (2026-12-17): under 15 minutes since the speed-ups of 2026-12-16, by their own run or
+# the slowest of the same test on another dataset since
+# DSLIB IT's planned cost read where its node serves the step (2026-12-17; before, no project forecast in that arm)
+# Moved from the long queue (2026-12-17): long elsewhere only on the biggest datasets (Moodle, MSHA, MIMIC)
+# Fixed (2026-12-17): the categorical tally with its target, as first run; the DSLIBs' "cost only" arm with the other
+# descriptors unbound for the forecast, the plan mix still reading the plan (before, the costs named in uses: none matched)
+# Moved from the long queue (2026-12-17): never timed, mostly one-off analyses
+
+# 15 minutes or more, shortest first, then those with no length known
+supporting long:
+# Moodle and MIMIC, from before their builds
+# The samples now evenly spaced, and the variant tests' "as is" now the model's (2026-12-16)
+# New on the masters (2026-12-16): WAHIS's protocol, the courts' answer due date, MSHA from the inspection alone
+# (WAHIS's protocol arm is in the described set; listed without "described" on 2026-12-16 it ran nothing)
+# Taipei's first runs (2026-12-17), by WAHIS's lengths
+# Taipei, the trials of the fit (IMPLEMENTATION.md, 2026-12-17): recency and the year with the running steps counted,
+# as the permits'
+# The recently reviewed datasets' stale results (reproduce.txt, 2026-12-17), the courts' with no length known last;
+# then, once all are done, SF's capped comparison and placebos read back (NOTES) and the proper scores
+# The older datasets' backlog (reproduce.txt, 2026-12-17), then those with no length known; with the courts' last four

@@ -1,0 +1,11 @@
+sf-buildings days: 500 projects tested, saved in evaluation-days-nocontext.json
+  whole project: model 88%, baseline 99%, scored on 450 (forecast: model 478, baseline 450, both 450, of 500)
+  over at r 0.5 (nominal 0.50): model 0.72, baseline 0.76
+  over at r 0.8 (nominal 0.20): model 0.52, baseline 0.57
+  over at r 0.9 (nominal 0.10): model 0.45, baseline 0.50
+  step close (n 144): model 83%, plain 81%, over at r 0.5 / 0.8 0.52 / 0.31
+  step final (n 500): model 98%, plain 137%, over at r 0.5 / 0.8 0.72 / 0.52
+  step foundation (n 78): model 113%, plain 87%, over at r 0.5 / 0.8 0.68 / 0.58
+  step frame (n 181): model 74%, plain 83%, over at r 0.5 / 0.8 0.61 / 0.37
+  step review (n 500): model 100%, plain inf%, over at r 0.5 / 0.8 0.58 / 0.33
+  step start (n 17): model 117%, plain 211%, over at r 0.5 / 0.8 0.73 / 0.60

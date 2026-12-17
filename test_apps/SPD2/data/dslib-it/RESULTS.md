@@ -78,7 +78,7 @@ development, so the paths, and the duration forecasts along them, are shorter th
 ### The master's inferred parts varied
 
 The master's inferred parts varied (master-sensitivity.txt, master-sensitivity-arcs.txt): half the reasoned arcs
-dropped, 31% to 28-38%; each job's steps chained at random, 32-39%; each job one step, 60% (8 forecast). Dropped one at
+dropped, 31% to 28-38%; each job's steps chained at random, 32-37%; each job one step, 60% (8 forecast). Dropped one at
 a time, none moves the error by more than a point. The arcs are kept, as they are set by how the work depends, not by
 the forecasts.
 
@@ -123,9 +123,9 @@ projects.
 
 Ten arms declared before any was run, all reported (combined.txt, simulation/dslib_it/combined.py), on the 15
 projects every arm forecast. Ratio scaling where too few past projects fix a step's fit, with each step's plan mixed in
-at h / (h + 2): 31% to 34% (29% to 20% before), ratio error 43% to 39%; closer than the model as it is on 8 of 15,
-further on 7. The log fit with ratio scaling and the plan 25% (ratio error 25%, 0.07 over at r 0.8, too wide; 40%
-calibrated). Calibrated on the other projects' errors, every arm 0.20 over at r 0.8, the best 27% (the planned cost
+at h / (h + 2): 31% to 33% (29% to 20% before), ratio error 43% to 39%; closer than the model as it is on 7 of 15,
+further on 8 (rerun 2026-12-17). The log fit with ratio scaling and the plan 25% (ratio error 25%, 0.07 over at r 0.8,
+too wide; 39% calibrated). Calibrated on the other projects' errors, every arm 0.20 over at r 0.8, the best 27% (the planned cost
 alone with ratio scaling and the plan). A second set (combined-graph.txt): ridge 30%, bagging 32%, ridge with the plan
 30% (closer on 10 of 15, p 0.30). A third, the steps drawn together (combined-corr.txt): a shared factor and one past
 project change nothing. The gains of the 14 projects (20%) do not hold on the 16: no arm is clearly ahead.

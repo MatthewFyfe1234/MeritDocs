@@ -8,6 +8,8 @@ in advance. First tried on the first MIMIC-IV (removed 2026-12-05), generalised.
               COURSES commonest, reweighted)
    baseline   the whole project forecast from the other projects' roots only (simulation.evaluation.baseline)
    known      for reference, both forecasts given the course the project took, as in the main evaluation
+   all but    where a node is known only in hindsight (HINDSIGHT), the model given the course but that node: what
+              knowing it gives the forecast
 
 Over each dataset's evaluation folds, up to LIMIT projects; typical error and the share over at r 0.5 / 0.8 / 0.9.
 
@@ -24,13 +26,16 @@ import preparation
 from business.analysis.forecasting import percentile
 from business.structure.derivation import derive
 from business.structure.specification import read_selection
-from simulation import across
+from simulation import across, each
 from simulation.progress import Progress, records_by_project
 from simulation.scoring import beyond, error
 from simulation.evaluation import baseline, case_mix, whole
 
 RUNS = [("scales", "duration"), ("sf-buildings", "days"), ("bpic2012", "turnaround"), ("moodle", "turnaround"),
-        ("levy", "hours"), ("dslib-construction", "duration")]
+        ("levy", "hours"), ("dslib-construction", "duration"), ("msha", "days"), ("taipei", "days")]
+# a node added only once its first step is done, so known in hindsight (RATIONALE.md): an arm with the course known
+# but it, so what knowing it gives a forecast shows apart (2026-12-16)
+HINDSIGHT = {"msha": "contest"}
 LIMIT, COURSES, SAMPLES = 200, 6, 1000
 RS = (0.5, 0.8, 0.9)
 
@@ -60,6 +65,11 @@ def graft(tree, donor, i):
     return t
 
 
+def without(tree, node):
+    """The tree with every instance of the node, and what lies below it, taken out."""
+    return {**tree, "children": [without(c, node) for c in tree.get("children", []) if c["node"] != node]}
+
+
 def run(dataset, metric, say):
     M = business.load_model(dataset)
     given = preparation.settings(dataset)
@@ -83,8 +93,15 @@ def run(dataset, metric, say):
     tested = [tested[k * len(tested) // LIMIT] for k in range(LIMIT)] if len(tested) > LIMIT else tested
     rng, rows, varied = random.Random(0), [], 0
     bar = Progress(f"{dataset} {metric}", len(tested))   # to stderr, the queue's log
+    read = M["uses"].get(metric)                         # the baseline reads what the model reads
+    roots, wholes = {}, {}                               # each project's, read once: from its root alone, and whole
+    from_root = lambda p: roots[p] if p in roots else roots.setdefault(p, whole(reduced[p], read))
+    from_all = lambda p: wholes[p] if p in wholes else wholes.setdefault(p, whole(M["selections"][p], read))
+    now, past, memo = None, None, {}                     # one memo a fold, its past the same for every project in it
     for fold, i in tested:
         bar.step()
+        if fold is not now:
+            now, past, memo = fold, {**M, "trace": fold.past}, {}
         closed = [p for p in sorted(fold.closed) if p in done]
         peers = [p for p in closed if key[p] == key[i]] or closed
         counts = Counter(paths[p] for p in peers)
@@ -96,27 +113,29 @@ def run(dataset, metric, say):
         donor = {}
         for p in peers:
             donor.setdefault(paths[p], p)
-        past = {**M, "trace": fold.past}
         mix = []
         for c, k in top:
             sels = dict(M["selections"])
             sels[i] = read_selection(graft(trees[i], trees[donor[c]], i))
-            f = business.offer(past, sels, i, 0.5).samples.get(metric)
+            f = business.offer(past, sels, i, 0.5, memo=memo).samples.get(metric)
             if f:
                 mix += [rng.choice(f) for _ in range(round(SAMPLES * k / total))]
-        read = M["uses"].get(metric)                     # the baseline reads what the model reads
-        b0 = baseline(whole(reduced[i], read), [(whole(reduced[p], read), done[p]) for p in closed], kinds)
-        b1 = baseline(whole(M["selections"][i], read), [(whole(M["selections"][p], read), done[p]) for p in closed],
-                      kinds)
-        m1 = business.offer(past, M["selections"], i, 0.5).samples.get(metric)
-        rows.append((done[i], {"model": mix or None, "baseline": b0, "model, course known": m1,
-                               "baseline, course known": b1}))
+        b0 = baseline(from_root(i), [(from_root(p), done[p]) for p in closed], kinds)
+        b1 = baseline(from_all(i), [(from_all(p), done[p]) for p in closed], kinds)
+        m1 = business.offer(past, M["selections"], i, 0.5, memo=memo).samples.get(metric)
+        arms = {"model": mix or None, "baseline": b0, "model, course known": m1, "baseline, course known": b1}
+        if dataset in HINDSIGHT:
+            sels = {**M["selections"], i: read_selection(without(trees[i], HINDSIGHT[dataset]))}
+            arms[f"model, all but {HINDSIGHT[dataset]}"] = business.offer(past, sels, i, 0.5, memo=memo).samples.get(
+                metric)
+        rows.append((done[i], arms))
     say(f"{dataset} {metric}: {len(rows)} projects forecast from the root alone; {varied} of them with peers taking "
         f"more than one course")
     common = [r for r in rows if all(r[1].values())]
     say(f"  on the {len(common)} every forecast covers: typical error and over at r 0.5 / 0.8 / 0.9 (nominal "
         f"0.50 / 0.20 / 0.10)")
-    for name in ("model", "baseline", "model, course known", "baseline, course known"):
+    for name in ("model", "baseline", "model, course known", "baseline, course known",
+                 *([f"model, all but {HINDSIGHT[dataset]}"] if dataset in HINDSIGHT else [])):
         scored = [(a, f[name]) for a, f in common]
         if not scored:
             continue
@@ -127,14 +146,12 @@ def run(dataset, metric, say):
 
 def main(which):
     names = [d for d, _ in RUNS]
-    for dataset, metric in RUNS:
-        if which not in ("all", dataset):
-            continue
+
+    def act(item):
+        dataset, metric = item
         with across("at-start.txt", dataset, names):
-            try:
-                run(dataset, metric, lambda s="": print(s, flush=True))
-            except Exception as e:
-                print(f"{dataset}: failed, {type(e).__name__}: {e}")
+            run(dataset, metric, lambda s="": print(s, flush=True))
+    each([r for r in RUNS if which in ("all", r[0])], act)
 
 
 if __name__ == "__main__":

@@ -11,15 +11,18 @@ type State = 'to do' | 'part done' | 'to ask';
 
 interface Inv { name: string; why: string; where: string; importance: Level; ease: Ease; state: State; result?: string }
 
-const STATE_STYLE: Record<State, { bg: string; fg: string; muted?: boolean }> = {
+const STATE_STYLE: Record<State, { bg: string; fg: string }> = {
   'to do':     { bg: 'var(--slide-primary)', fg: '#fff' },
   'part done': { bg: '#e0ecfb', fg: '#1d4ed8' },
   'to ask':    { bg: '#fdecc8', fg: '#92400e' },
 };
 
 const items: Inv[] = [
+  { name: 'Urgent bloods and ECG', importance: 'high', ease: 'easy', state: 'to do',
+    why: 'Weaker than ever, Dec 2026. Potassium, sodium, magnesium, phosphate, calcium, glucose, CK, kidney function; ideally during a crash',
+    where: 'Emergency department or any lab, now' },
   { name: 'Movement-disorder neurologist', importance: 'high', ease: 'easy', state: 'to do',
-    why: 'Review the borderline 2015 DaTscan, examine for dystonia, ask about Hashimoto\'s encephalopathy',
+    why: 'Review the borderline 2015 DaTscan, examine for dystonia and functional signs, ask about Hashimoto\'s encephalopathy',
     where: 'Varna (e.g. Prof. Deleva) or St. Naum, Sofia' },
   { name: 'Measured levodopa test', importance: 'high', ease: 'medium', state: 'to do',
     why: 'Movement scored before and after a known prescription dose. Mucuna content varies widely',
@@ -28,24 +31,37 @@ const items: Inv[] = [
     why: 'Dystonia and parkinsonism genes, incl. dopa-responsive dystonia (GCH1)',
     where: 'Specialist referral, cost' },
   { name: 'Thyroid recheck', importance: 'medium', ease: 'easy', state: 'to do',
+    result: 'Normal 7 Dec 2026; antibodies not rechecked since Aug',
     why: 'TSH, FT4, FT3 and antibodies every few months; antibodies rising',
     where: 'Any lab' },
   { name: 'Stand test (POTS)', importance: 'low', ease: 'easy', state: 'to do',
     why: 'Pulse lying, then standing for 10 min',
     where: 'Home or GP' },
   { name: 'Glucose during a crash', importance: 'low', ease: 'easy', state: 'to do',
-    why: 'Rules blood sugar in or out',
+    why: 'Rules blood sugar in or out. Pulse at 10, 20 and 30 min after eating at the same time',
     where: 'Pharmacy finger-prick meter' },
   { name: 'SIBO breath test, with methane', importance: 'medium', ease: 'medium', state: 'to ask', result: 'Ordered Jun 2026 by her gastroenterologist. Done?',
     why: 'Methane-type overgrowth causes constipation',
     where: 'Gastroenterology; check the lab measures methane' },
   { name: 'H. pylori: treatment and cure test', importance: 'medium', ease: 'easy', state: 'to ask', result: 'Stool test positive Apr 2026. Breath test ordered Jun 2026. Treated?',
-    why: 'Guidelines treat it when found, then test for cure',
+    why: 'Guidelines treat it when found, then test for cure. Stop famotidine 2 weeks before the breath test',
     where: 'Gastroenterologist, Varna' },
+  { name: 'Gastric emptying study', importance: 'medium', ease: 'medium', state: 'to do',
+    why: 'Crashes usually start about 20 minutes after any food. Tests whether the stomach empties too fast',
+    where: 'Gastroenterologist; done in nuclear medicine' },
   { name: 'Bone density follow-up', importance: 'medium', ease: 'easy', state: 'to do',
     result: 'Forearm in the osteoporosis range, Mar 2025 and Jul 2026',
     why: 'Hip worsening and weight down to 50 kg. Calcium, vitamin D and PTH, then a treatment decision',
     where: 'Endocrinologist' },
+  { name: 'Ferritin recheck', importance: 'low', ease: 'easy', state: 'to do',
+    why: 'Low end of normal, and weight down to 50 kg',
+    where: 'With the next routine bloods' },
+  { name: 'Urine mast-cell mediators', importance: 'low', ease: 'medium', state: 'to do',
+    why: 'Urine collected during a crash: N-methylhistamine, prostaglandin D2, leukotriene E4. Tryptase alone can miss MCAS',
+    where: 'Specialist lab; immunologist or allergist' },
+  { name: 'Repeat infection tests', importance: 'low', ease: 'medium', state: 'to do',
+    why: 'Bartonella, Mycoplasma and C. pneumoniae borderline or positive; B. miyamotoi never tested',
+    where: 'Infectious disease specialist' },
   { name: 'Repeat DaTscan', importance: 'medium', ease: 'hard', state: 'to do',
     why: '2015 showed an early reduction. A repeat shows whether it has changed. The neurologist decides',
     where: 'Nuclear medicine, Varna; tracer short in Mar 2026' },
@@ -61,7 +77,7 @@ function Card({ i }: { i: Inv }) {
   const st = STATE_STYLE[i.state];
   return (
     <div className="rounded-md px-2.5 py-1.5 flex flex-col gap-0.5"
-      style={{ backgroundColor: 'var(--slide-bg-card)', border: '1px solid var(--slide-border-primary)', opacity: st.muted ? 0.6 : 1 }}>
+      style={{ backgroundColor: 'var(--slide-bg-card)', border: '1px solid var(--slide-border-primary)' }}>
       <div className="flex items-start justify-between gap-1.5">
         <span className="text-[12px] font-bold leading-tight" style={{ color: 'var(--slide-primary)' }}>{t(i.name)}</span>
         <span className="text-[8px] font-bold uppercase tracking-wide rounded-full px-1.5 py-[2px] leading-none whitespace-nowrap shrink-0"

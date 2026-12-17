@@ -23,6 +23,11 @@
   ],
   "steps": [
     {
+      "id": "confirm",
+      "name": "Confirm",
+      "job": "SV"
+    },
+    {
       "id": "cull",
       "name": "Cull",
       "job": "DS"
@@ -84,68 +89,55 @@
     },
     {
       "id": "resolve",
-      "name": "Resolve",
+      "name": "Report the outbreak over",
       "job": "RS"
     }
   ],
   "arcs": [
     {
-      "product": "Order to cull",
+      "product": "Suspicion",
       "src": null,
+      "tgt": "confirm",
+      "basis": "reasoned",
+      "source": "EU 2020/687 Art 6, 11"
+    },
+    {
+      "product": "Outbreak confirmed",
+      "src": "confirm",
       "tgt": "cull",
-      "basis": "reasoned"
+      "basis": "reasoned",
+      "source": "EU 2020/687 Art 12"
     },
     {
-      "product": "Order to zone",
-      "src": null,
+      "product": "Outbreak confirmed",
+      "src": "confirm",
       "tgt": "zone",
-      "basis": "reasoned"
+      "basis": "reasoned",
+      "source": "EU 2020/687 Art 21"
     },
     {
-      "product": "Order to trace",
-      "src": null,
+      "product": "Outbreak confirmed",
+      "src": "confirm",
       "tgt": "trace",
-      "basis": "reasoned"
+      "basis": "reasoned",
+      "source": "EU 2020/687 Art 8, 17"
     },
     {
-      "product": "Order to quarantine",
-      "src": null,
+      "product": "Outbreak confirmed",
+      "src": "confirm",
       "tgt": "quarantine",
-      "basis": "reasoned"
+      "basis": "reasoned",
+      "source": "EU 2020/687 Art 7"
     },
     {
-      "product": "Order to control movement",
-      "src": null,
-      "tgt": "movement",
-      "basis": "reasoned"
-    },
-    {
-      "product": "Order to survey the zone",
-      "src": null,
-      "tgt": "survey_in",
-      "basis": "reasoned"
-    },
-    {
-      "product": "Order to survey outside the zone",
-      "src": null,
-      "tgt": "survey_out",
-      "basis": "reasoned"
-    },
-    {
-      "product": "Order to screen",
-      "src": null,
-      "tgt": "screen",
-      "basis": "reasoned"
-    },
-    {
-      "product": "Order to control wildlife",
-      "src": null,
+      "product": "Outbreak confirmed",
+      "src": "confirm",
       "tgt": "wildlife",
       "basis": "reasoned"
     },
     {
-      "product": "Order to vaccinate",
-      "src": null,
+      "product": "Outbreak confirmed",
+      "src": "confirm",
       "tgt": "vaccinate",
       "basis": "reasoned"
     },
@@ -153,12 +145,60 @@
       "product": "Carcasses",
       "src": "cull",
       "tgt": "dispose",
-      "basis": "reasoned"
+      "basis": "reasoned",
+      "source": "EU 2020/687 Art 12(1)(c)"
     },
     {
       "product": "Premises cleared",
       "src": "dispose",
       "tgt": "disinfect",
+      "basis": "reasoned",
+      "source": "EU 2020/687 Art 15, Annex IV"
+    },
+    {
+      "product": "Contacts traced",
+      "src": "trace",
+      "tgt": "survey_in",
+      "basis": "reasoned",
+      "source": "EU 2020/687 Art 14"
+    },
+    {
+      "product": "Zone surveyed",
+      "src": "survey_in",
+      "tgt": "survey_out",
+      "basis": "reasoned",
+      "source": "EU 2020/687 Art 26, 41"
+    },
+    {
+      "product": "Surroundings surveyed",
+      "src": "survey_out",
+      "tgt": "screen",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Zone set",
+      "src": "zone",
+      "tgt": "movement",
+      "basis": "reasoned",
+      "source": "EU 2020/687 Art 21, 27"
+    },
+    {
+      "product": "Zone set",
+      "src": "zone",
+      "tgt": "survey_in",
+      "basis": "reasoned",
+      "source": "EU 2020/687 Art 26"
+    },
+    {
+      "product": "Holding depopulated",
+      "src": "cull",
+      "tgt": "resolve",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Waste disposed of",
+      "src": "dispose",
+      "tgt": "resolve",
       "basis": "reasoned"
     },
     {
@@ -222,25 +262,13 @@
       "basis": "reasoned"
     },
     {
-      "product": "Holding depopulated",
-      "src": "cull",
-      "tgt": "resolve",
-      "basis": "reasoned"
-    },
-    {
-      "product": "Waste disposed of",
-      "src": "dispose",
-      "tgt": "resolve",
-      "basis": "reasoned"
-    },
-    {
       "product": "Outbreak report",
-      "src": null,
+      "src": "confirm",
       "tgt": "resolve",
       "basis": "reasoned"
     },
     {
-      "product": "Outbreak resolved",
+      "product": "Report of the end",
       "src": "resolve",
       "tgt": null,
       "basis": "reasoned"

@@ -29,13 +29,13 @@ import sys
 from datetime import datetime, timezone
 
 import business
-from simulation import across, evaluation
+from simulation import across, each, evaluation
 from simulation.agent_view import expected, units
 
 RUNS = [("levy", "hours"), ("lade", "minutes"), ("hot", "work"), ("msha", "hours"), ("sf-buildings", "days"),
         ("bpic2012", "work"), ("moodle", "work"), ("scales", "duration"), ("wahis", "days"),
         ("etp", "turnaround"), ("dslib-it", "duration"),  # the verified sources not run before (2026-12-05)
-        ("mimic-iv-hospital", "duration")]
+        ("mimic-iv-hospital", "duration"), ("taipei", "days")]
 CHOSEN = ["hot", "moodle", "levy"]
 SHIFTED = {"mimic-iv", "mimic-iv-hospital"}
 
@@ -214,25 +214,18 @@ TESTS = {"newcomers": newcomers, "exposure": exposure, "handover": handover, "ha
 
 def main(which, only=None):
     names = [d for d, _ in RUNS]
-    for dataset, metric in RUNS:
-        if only and dataset != only:
-            continue
-        tests = [t for t in TESTS if which in ("all", t)
-                 and not (t in ("newcomers", "exposure") and dataset in SHIFTED)
-                 and not (t == "selection" and dataset not in CHOSEN)]
-        if not tests:
-            continue
-        try:
-            M, recs = records(dataset, metric)
-        except Exception as e:
-            print(f"{dataset}: failed to load, {type(e).__name__}: {e}")
-            continue
-        for t in tests:
-            with across(f"{t}.txt", dataset, names):
-                try:
-                    TESTS[t](dataset, recs, M, lambda s="": print(s, flush=True))
-                except Exception as e:
-                    print(f"{dataset}: failed, {type(e).__name__}: {e}")
+    held = {}                                            # the dataset's model and records, read once for its tests
+
+    def act(item):
+        dataset, metric, t = item
+        if dataset not in held:
+            held.clear()
+            held[dataset] = records(dataset, metric)
+        M, recs = held[dataset]
+        with across(f"{t}.txt", dataset, names):
+            TESTS[t](dataset, recs, M, lambda s="": print(s, flush=True))
+    each([(d, m, t) for d, m in RUNS if only in (None, d) for t in TESTS if which in ("all", t)
+          and not (t in ("newcomers", "exposure") and d in SHIFTED) and not (t == "selection" and d not in CHOSEN)], act)
 
 
 if __name__ == "__main__":

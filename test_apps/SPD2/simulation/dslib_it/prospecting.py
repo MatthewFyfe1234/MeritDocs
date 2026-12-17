@@ -43,9 +43,10 @@ def periods():
     from importers.xlsx import workbook
     import preparation
     M = business.load_model("dslib-it")
-    began = {}                                       # each project's first step's start, for fitting on earlier ones
-    for (p, _), (s, _) in preparation.step_times(M).items():
-        began[p] = min(began.get(p, s), s)
+    began = {}                                       # each project's first start and last end, for fitting on those
+    for (p, _), (s, e) in preparation.step_times(M).items():     # finished before it began
+        a, b = began.get(p, (s, e))
+        began[p] = (min(a, s), max(b, e))
     names = {"PF=1": "EAC (PF=1)", "CPI": "EAC (PF=CPI)", "SCI(t)": "EAC (PF=SCI(t))",
              "0.8 CPI + 0.2 SPI(t)": "EAC (PF=0.8*CPI+0.2*SPI(t))"}
     by_period = {}
@@ -115,8 +116,8 @@ FIT_LEAST = 3                                    # earlier projects at the perio
 def own_record(k, xs, percentile):
     """The model scaled by the project's own record (simulation.own_record): L the log of the actual cost so far over
        the model's forecast of the work earned, the rest times exp(L) (full), exp(b L) with b fitted on the projects
-       begun before this one at the period, FIT_LEAST or more, else 0 (fitted), exp(L k / (k + 2)) (evidence); and a
-       placebo, fitted on another project's L at random."""
+       finished before this one began, at the period, FIT_LEAST or more, else 0 (fitted), exp(L k / (k + 2))
+       (evidence); and a placebo, fitted on another project's L at random."""
     import random
     y = [math.log(max(x[0] - x[6], 1e-9) / percentile(x[7], 0.5)) if percentile(x[7], 0.5) > 0 else 0.0 for x in xs]
     own = [x[8] for x in xs]
@@ -125,7 +126,9 @@ def own_record(k, xs, percentile):
 
     def fit(L):
         def b(j):
-            before = [i for i, x in enumerate(xs) if x[9] is not None and xs[j][9] is not None and x[9] < xs[j][9]]
+            # finished before it began (2026-12-16; before, begun before it, some not yet finished)
+            before = [i for i, x in enumerate(xs) if x[9] is not None and xs[j][9] is not None
+                      and x[9][1] < xs[j][9][0]]
             sxx = sum(L[i] ** 2 for i in before)
             if len(before) < FIT_LEAST or sxx <= 1e-12:
                 return 0.0

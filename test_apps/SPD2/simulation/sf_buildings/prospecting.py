@@ -37,6 +37,40 @@ def contexts():
             days=90)
 
 
+def recency():
+    """Whether the last 90 days as the past sharpen the forecast by being recent (2026-12-16): against three placebos,
+       as many past permits drawn at random from the whole past, and beside the steps running at each fold's start
+       counted at least as long as they had run (simulation.running_bound). The stages ended lately hold more of the
+       long ones, so the window may only be making up for the stages still running, which the bound does outright.
+       On the permits every run forecast; then, permit by permit, the last 90 days against each of the others."""
+    from simulation.contexting import delivered_once, recent
+    from simulation.running_bound import bounded
+    from simulation.scoring import sign_test
+    runs = {"none": "evaluation-days-nocontext", "last 90 days": "evaluation-days-recency-90"}
+    with delivered_once():
+        with recent("sf-buildings", 90):
+            evaluate("sf-buildings", runs["last 90 days"], "days", 300, contexts=False)
+        for seed in (1, 2, 3):
+            runs[f"placebo {seed}"] = f"evaluation-days-recency-placebo{seed}"
+            with recent("sf-buildings", 90, placebo=seed):
+                evaluate("sf-buildings", runs[f"placebo {seed}"], "days", 300, contexts=False)
+        runs["running stages counted"] = "evaluation-days-recency-bounded"
+        with bounded("sf-buildings"):
+            evaluate("sf-buildings", runs["running stages counted"], "days", 300, contexts=False)
+    common("sf-buildings", {k: f"{f}.json" for k, f in runs.items()})
+    read = lambda f: {p["project"]: p for p in json.loads((results("sf-buildings") / f"{f}.json").read_text(
+        encoding="utf-8"))["projects"] if p["model"]["0.5"] is not None}
+    loaded = {k: read(f) for k, f in runs.items()}
+    shared = set.intersection(*(set(v) for v in loaded.values()))
+    off = lambda k, i: abs(loaded[k][i]["actual"] - loaded[k][i]["model"]["0.5"])
+    print(f"\nthe last 90 days, permit by permit on the {len(shared)}: closer, further, sign test p")
+    for k in runs:
+        if k != "last 90 days":
+            closer = sum(off("last 90 days", i) < off(k, i) for i in shared)
+            further = sum(off("last 90 days", i) > off(k, i) for i in shared)
+            print(f"  against {k}: {closer}, {further}, p {sign_test(closer, further):.2g}")
+
+
 def reference():
     """The whole-project baseline matched on the permit type alone, on the permit's own descriptors (known at
        filing), on the nodes selected (the stages, read back from the inspections), and on both; the baseline column

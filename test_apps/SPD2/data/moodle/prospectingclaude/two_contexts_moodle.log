@@ -1,0 +1,52 @@
+
+two-turnaround-neither: moodle turnaround, 500 projects tested
+  whole project: model 62%, baseline 66%, scored on 493 (forecast: model 493, baseline 494, both 493)
+  over at r 0.5 (nominal 0.50): model 0.46, baseline 0.55
+  over at r 0.8 (nominal 0.20): model 0.24, baseline 0.28
+  over at r 0.9 (nominal 0.10): model 0.14, baseline 0.19
+  step develop (n 212): model 100%, plain 95%, over at r 0.5 / 0.8 0.51 / 0.21
+  step integrate (n 500): model 67%, plain 66%, over at r 0.5 / 0.8 0.39 / 0.16
+  step peer-review (n 393): model 100%, plain 99%, over at r 0.5 / 0.8 0.54 / 0.26
+  step test (n 500): model 75%, plain 79%, over at r 0.5 / 0.8 0.50 / 0.21
+
+two-turnaround-agent: moodle turnaround, 500 projects tested
+  whole project: model 64%, baseline 66%, scored on 493 (forecast: model 493, baseline 494, both 493)
+  over at r 0.5 (nominal 0.50): model 0.49, baseline 0.55
+  over at r 0.8 (nominal 0.20): model 0.25, baseline 0.28
+  over at r 0.9 (nominal 0.10): model 0.18, baseline 0.19
+  step develop (n 212): model 99%, plain 95%, over at r 0.5 / 0.8 0.46 / 0.22
+  step integrate (n 500): model 68%, plain 66%, over at r 0.5 / 0.8 0.42 / 0.23
+  step peer-review (n 393): model 99%, plain 99%, over at r 0.5 / 0.8 0.50 / 0.30
+  step test (n 500): model 74%, plain 79%, over at r 0.5 / 0.8 0.51 / 0.24
+
+two-turnaround-weekday: moodle turnaround, 500 projects tested
+  whole project: model 62%, baseline 66%, scored on 493 (forecast: model 493, baseline 494, both 493)
+  over at r 0.5 (nominal 0.50): model 0.47, baseline 0.55
+  over at r 0.8 (nominal 0.20): model 0.26, baseline 0.28
+  over at r 0.9 (nominal 0.10): model 0.17, baseline 0.19
+  step develop (n 212): model 100%, plain 95%, over at r 0.5 / 0.8 0.51 / 0.20
+  step integrate (n 500): model 62%, plain 66%, over at r 0.5 / 0.8 0.49 / 0.23
+  step peer-review (n 393): model 99%, plain 99%, over at r 0.5 / 0.8 0.52 / 0.28
+  step test (n 500): model 56%, plain 79%, over at r 0.5 / 0.8 0.54 / 0.24
+
+two-turnaround-both: moodle turnaround, 500 projects tested
+  whole project: model 64%, baseline 66%, scored on 493 (forecast: model 493, baseline 494, both 493)
+  over at r 0.5 (nominal 0.50): model 0.49, baseline 0.55
+  over at r 0.8 (nominal 0.20): model 0.25, baseline 0.28
+  over at r 0.9 (nominal 0.10): model 0.18, baseline 0.19
+  step develop (n 212): model 99%, plain 95%, over at r 0.5 / 0.8 0.44 / 0.21
+  step integrate (n 500): model 67%, plain 66%, over at r 0.5 / 0.8 0.43 / 0.22
+  step peer-review (n 393): model 99%, plain 99%, over at r 0.5 / 0.8 0.50 / 0.31
+  step test (n 500): model 68%, plain 79%, over at r 0.5 / 0.8 0.52 / 0.24
+
+moodle, whole project: typical error, each run on what it forecast | on the 493 projects every run forecast, with the share over at r 0.8
+  neither: 493 of 500 forecast, 62% | 62%, 0.24
+  agent: 493 of 500 forecast, 64% | 64%, 0.25
+  weekday: 493 of 500 forecast, 62% | 62%, 0.26
+  both: 493 of 500 forecast, 64% | 64%, 0.25
+
+moodle turnaround, each step: typical error (share over at r 0.8), the plain median's beside
+  develop (n 212, plain 95%): neither 100% (0.21) | agent 99% (0.22) | weekday 100% (0.20) | both 99% (0.21)
+  integrate (n 500, plain 66%): neither 67% (0.16) | agent 68% (0.23) | weekday 62% (0.23) | both 67% (0.22)
+  peer-review (n 393, plain 99%): neither 100% (0.26) | agent 99% (0.30) | weekday 99% (0.28) | both 99% (0.31)
+  test (n 500, plain 79%): neither 75% (0.21) | agent 74% (0.24) | weekday 56% (0.24) | both 68% (0.24)

@@ -23,7 +23,8 @@ from simulation.progress import Memo, Progress, plan, records_by_project
 from simulation.scoring import beyond, error, q
 
 FALLBACK, SAMPLES, CAP = 20, 2000, 300
-DATASETS = ("dslib-it", "dslib-construction", "levy", "bpic2012", "scales", "sf-buildings", "msha", "wahis")
+DATASETS = ("dslib-it", "dslib-construction", "levy", "bpic2012", "scales", "sf-buildings", "msha", "wahis",
+            "taipei")
 
 
 def run(dataset, metric, say):

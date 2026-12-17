@@ -30,7 +30,8 @@ The importer (importers/import_tawos.py) reads the source in data/moodle/source/
 
 1. master_specification.json: the change an issue asks for, with its type and priority as categorical descriptors
    and its story points, bound where it was estimated (901 issues) and unbound elsewhere, read at integration and
-   testing. The change brings integration review and testing, once each, acting on the whole change (2026-11-30;
+   testing; added 2026-12-15, its description's words and whether it quotes code, as first filed (numerical). The
+   change brings integration review and testing, once each, acting on the whole change (2026-11-30;
    before, each component brought them). Beneath it:
    - the patch, every issue's, with two optional parts, its code (development) and its review (peer review), each
      where the tracker records it (a patch reached review without development logged in 6,867 issues; where
@@ -48,8 +49,8 @@ The importer (importers/import_tawos.py) reads the source in data/moodle/source/
    - wait: hours in the "waiting for" status before it.
    - turnaround: wait plus work, accumulating along the process.
 6. dataset.json: turnaround accumulates along paths; integration and testing are forecast in the context of the
-   weekday they became ready, read from the record's time; no descriptor is used (the components and story points
-   add nothing, RESULTS.md).
+   weekday they became ready, read from the record's time; no descriptor is used (the components, the story points,
+   the description's words and whether it quotes code add nothing, RESULTS.md).
 
 The rows read from the dump are cached in data/moodle/source/moodle-extract.json, and the components and story points
 in data/moodle/moodle-parts.json, so a re-import takes seconds, not minutes.

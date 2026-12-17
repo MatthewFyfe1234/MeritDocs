@@ -1,0 +1,88 @@
+
+evaluation-days-tally-none: sf-buildings days, 265 projects tested
+  whole project: model 81%, baseline 92%, scored on 243 (forecast: model 253, baseline 243, both 243)
+  over at r 0.5 (nominal 0.50): model 0.67, baseline 0.71
+  over at r 0.8 (nominal 0.20): model 0.46, baseline 0.50
+  over at r 0.9 (nominal 0.10): model 0.38, baseline 0.44
+  step close (n 63): model 77%, plain 67%, over at r 0.5 / 0.8 0.58 / 0.32
+  step final (n 265): model 96%, plain 102%, over at r 0.5 / 0.8 0.70 / 0.47
+  step foundation (n 41): model 84%, plain 175%, over at r 0.5 / 0.8 0.67 / 0.61
+  step frame (n 87): model 77%, plain 96%, over at r 0.5 / 0.8 0.56 / 0.39
+  step review (n 265): model 100%, plain inf%, over at r 0.5 / 0.8 0.55 / 0.29
+  step start (n 15): model 2176%, plain 123%, over at r 0.5 / 0.8 0.85 / 0.77
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check baseline: exceeded at r 0.8 in 0.50
+
+tally-weekday: {'Tue': 16705, 'Wed': 15572, 'Thu': 15954, 'Fri': 16044, 'Mon': 13550, 'Sat': 7, 'Sun': 1}
+
+evaluation-days-tally-weekday: sf-buildings days, 265 projects tested
+  whole project: model 83%, baseline 92%, scored on 243 (forecast: model 253, baseline 243, both 243)
+  over at r 0.5 (nominal 0.50): model 0.68, baseline 0.71
+  over at r 0.8 (nominal 0.20): model 0.47, baseline 0.50
+  over at r 0.9 (nominal 0.10): model 0.38, baseline 0.44
+  step close (n 63): model 75%, plain 67%, over at r 0.5 / 0.8 0.61 / 0.34
+  step final (n 265): model 90%, plain 102%, over at r 0.5 / 0.8 0.70 / 0.45
+  step foundation (n 41): model 92%, plain 175%, over at r 0.5 / 0.8 0.68 / 0.58
+  step frame (n 87): model 80%, plain 96%, over at r 0.5 / 0.8 0.62 / 0.45
+  step review (n 265): model 100%, plain inf%, over at r 0.5 / 0.8 0.54 / 0.31
+  step start (n 15): model 91%, plain 123%, over at r 0.5 / 0.8 0.54 / 0.46
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check baseline: exceeded at r 0.8 in 0.50
+
+tally-weekday-placebo: {'Thu': 15954, 'Mon': 13550, 'Tue': 16705, 'Wed': 15572, 'Fri': 16044, 'Sat': 7, 'Sun': 1}
+
+evaluation-days-tally-weekday-placebo: sf-buildings days, 265 projects tested
+  whole project: model 79%, baseline 92%, scored on 243 (forecast: model 253, baseline 243, both 243)
+  over at r 0.5 (nominal 0.50): model 0.65, baseline 0.71
+  over at r 0.8 (nominal 0.20): model 0.46, baseline 0.50
+  over at r 0.9 (nominal 0.10): model 0.38, baseline 0.44
+  step close (n 63): model 75%, plain 67%, over at r 0.5 / 0.8 0.53 / 0.35
+  step final (n 265): model 87%, plain 102%, over at r 0.5 / 0.8 0.68 / 0.44
+  step foundation (n 41): model 73%, plain 175%, over at r 0.5 / 0.8 0.61 / 0.50
+  step frame (n 87): model 77%, plain 96%, over at r 0.5 / 0.8 0.57 / 0.41
+  step review (n 265): model 100%, plain inf%, over at r 0.5 / 0.8 0.54 / 0.29
+  step start (n 15): model 97%, plain 123%, over at r 0.5 / 0.8 0.77 / 0.58
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check baseline: exceeded at r 0.8 in 0.50
+
+tally-month: {'01': 6027, '02': 6204, '03': 7493, '04': 7055, '05': 8151, '06': 8023, '07': 7408, '08': 8232, '09': 5560, '10': 5416, '11': 4341, '12': 3923}
+
+evaluation-days-tally-month: sf-buildings days, 265 projects tested
+  whole project: model 80%, baseline 92%, scored on 243 (forecast: model 253, baseline 243, both 243)
+  over at r 0.5 (nominal 0.50): model 0.64, baseline 0.71
+  over at r 0.8 (nominal 0.20): model 0.45, baseline 0.50
+  over at r 0.9 (nominal 0.10): model 0.38, baseline 0.44
+  step close (n 63): model 80%, plain 67%, over at r 0.5 / 0.8 0.51 / 0.30
+  step final (n 265): model 88%, plain 102%, over at r 0.5 / 0.8 0.67 / 0.43
+  step foundation (n 41): model 121%, plain 175%, over at r 0.5 / 0.8 0.69 / 0.61
+  step frame (n 87): model 97%, plain 96%, over at r 0.5 / 0.8 0.60 / 0.46
+  step review (n 265): model 100%, plain inf%, over at r 0.5 / 0.8 0.56 / 0.30
+  step start (n 15): model 331%, plain 123%, over at r 0.5 / 0.8 0.77 / 0.54
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check baseline: exceeded at r 0.8 in 0.50
+
+tally-month-placebo: {'11': 4341, '10': 5416, '04': 7055, '12': 3923, '03': 7493, '02': 6204, '01': 6027, '05': 8151, '07': 7408, '09': 5560, '08': 8232, '06': 8023}
+
+evaluation-days-tally-month-placebo: sf-buildings days, 265 projects tested
+  whole project: model 83%, baseline 92%, scored on 243 (forecast: model 253, baseline 243, both 243)
+  over at r 0.5 (nominal 0.50): model 0.69, baseline 0.71
+  over at r 0.8 (nominal 0.20): model 0.50, baseline 0.50
+  over at r 0.9 (nominal 0.10): model 0.41, baseline 0.44
+  step close (n 63): model 84%, plain 67%, over at r 0.5 / 0.8 0.49 / 0.37
+  step final (n 265): model 97%, plain 102%, over at r 0.5 / 0.8 0.69 / 0.52
+  step foundation (n 41): model 129%, plain 175%, over at r 0.5 / 0.8 0.78 / 0.56
+  step frame (n 87): model 98%, plain 96%, over at r 0.5 / 0.8 0.65 / 0.50
+  step review (n 265): model 100%, plain inf%, over at r 0.5 / 0.8 0.53 / 0.30
+  step start (n 15): model 112%, plain 123%, over at r 0.5 / 0.8 0.77 / 0.62
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.50
+      check baseline: exceeded at r 0.8 in 0.50
+
+sf-buildings, whole project: typical error, each run on what it forecast | on the 253 projects every run forecast, with the share over at r 0.8
+  none: 253 of 265 forecast, 85% | 85%, 0.48
+  tally-weekday: 253 of 265 forecast, 84% | 84%, 0.49
+  tally-weekday-placebo: 253 of 265 forecast, 80% | 80%, 0.48
+  tally-month: 253 of 265 forecast, 81% | 81%, 0.47
+  tally-month-placebo: 253 of 265 forecast, 86% | 86%, 0.52
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check tally-month-placebo: exceeded at r 0.8 in 0.52

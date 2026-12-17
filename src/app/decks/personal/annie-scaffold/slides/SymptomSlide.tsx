@@ -1,9 +1,8 @@
 import { Fragment } from 'react';
-import { Flag } from 'lucide-react';
 import { SlideLayout } from '@/components/slides/SlideLayout';
 import { infections, SYMPTOM_GROUPS, symptoms, systemOf } from '../data';
 import type { Infection } from '../data';
-import { REVIEW, ReviewFlag } from '../components';
+import { REVIEW } from '../components';
 import { useT } from '../i18n';
 
 // Columns: every condition except the acute short-course infections, in system order
@@ -16,7 +15,7 @@ const short: Record<string, string> = {
   herpesviruses: 'EBV / CMV / HHV-6', mcas: 'MCAS', histamine: 'Histamine int.',
   thyroid: 'Thyroid', neuroborreliosis: 'Neuroborreliosis', parkinsonism: 'Parkinsonism',
   mycotoxins: 'Mycotoxins', pots: 'POTS', sfn: 'Small fibre neur.', sreat: 'Hashimoto enceph.', cervical: 'Neck nerves',
-  deficiency: 'Iron deficiency',
+  deficiency: 'Iron deficiency', dumping: 'Fast emptying', fnd: 'FND', lowweight: 'Low weight',
 };
 
 const columns: Infection[] = infections
@@ -32,9 +31,11 @@ const runs = columns.reduce<{ system: Infection['system']; start: number; span: 
 }, []);
 const runStarts = new Set(runs.map(r => r.start));
 
-// Columns share the width; the right padding leaves room for the last tilted labels
+// Columns share the width; condition names are vertical, so no right padding is needed
 const LABEL_W = 175;
-const grid = { gridTemplateColumns: `${LABEL_W}px repeat(${columns.length}, minmax(0, 1fr))`, paddingRight: 70 };
+// First column: the symptom group, written vertically and spanning its rows
+const GROUP_W = 18;
+const grid = { gridTemplateColumns: `${GROUP_W}px ${LABEL_W}px repeat(${columns.length}, minmax(0, 1fr))` };
 
 // Short band labels so single-column systems don't run into each other
 const band: Record<string, string> = {
@@ -59,37 +60,40 @@ export function SymptomSlide() {
       <div className="flex-1 min-h-0 flex flex-col">
         <div className="grid" style={grid}>
           {/* System band */}
-          <div />
+          <div /><div />
           {runs.map(r => (
             <div key={r.start} className="text-[8px] font-bold uppercase tracking-wide text-center leading-tight px-0.5 pb-0.5"
-              style={{ gridColumn: `${r.start + 2} / span ${r.span}`, color: 'var(--slide-primary)', borderLeft: divider(r.start),
+              style={{ gridColumn: `${r.start + 3} / span ${r.span}`, color: 'var(--slide-primary)', borderLeft: divider(r.start),
                 borderBottom: '1px solid var(--slide-border-primary)' }}>
               {t(band[r.system] ?? systemOf(r.system).label)}
             </div>
           ))}
 
           {/* Condition names, vertical */}
-          <div />
+          <div /><div />
           {columns.map((c, i) => (
-            <div key={c.id} className="relative h-[88px]" style={{ borderLeft: divider(i) }}>
-              <span className="absolute left-1/2 bottom-1 origin-bottom-left text-[11.5px] font-semibold whitespace-nowrap inline-flex items-center gap-1"
-                style={{ transform: 'rotate(-45deg)', color: c.review ? REVIEW[c.review.kind] : 'var(--slide-text)' }}>
+            <div key={c.id} className="relative h-[118px]" style={{ borderLeft: divider(i) }}>
+              <span className="absolute left-1/2 bottom-1 text-[11.5px] font-semibold whitespace-nowrap inline-flex items-center gap-1"
+                style={{ writingMode: 'vertical-rl', transform: 'translateX(-50%) rotate(180deg)', color: c.review ? REVIEW[c.review.kind] : 'var(--slide-text)' }}>
                 {t(short[c.id] ?? c.name)}
-                <ReviewFlag inf={c} />
               </span>
             </div>
           ))}
 
-          {/* Symptom rows, grouped */}
+          {/* Symptom rows, grouped; the group label spans its rows on the left */}
           {SYMPTOM_GROUPS.map(g => (
             <Fragment key={g}>
-              <div className="text-[9px] font-bold uppercase tracking-wider pt-1 pb-0.5"
-                style={{ gridColumn: `1 / span ${columns.length + 1}`, color: 'var(--slide-accent)', borderBottom: '1px solid var(--slide-border)' }}>
-                {t(g)}
+              <div className="flex items-center justify-center"
+                style={{ gridRow: `span ${symptoms.filter(s => s.group === g).length}`,
+                  borderTop: '1.5px solid var(--slide-border-primary)', borderRight: '1px solid var(--slide-border-primary)' }}>
+                <span className="text-[9px] font-bold uppercase tracking-wider whitespace-nowrap"
+                  style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)', color: 'var(--slide-accent)' }}>
+                  {t(g)}
+                </span>
               </div>
               {symptoms.filter(s => s.group === g).map(s => (
                 <Fragment key={s.label}>
-                  <div className="text-[11px] py-[1.5px] truncate" style={{ color: 'var(--slide-text)', borderBottom: '1px solid var(--slide-border)' }}>
+                  <div className="text-[11px] py-[1.5px] pl-1.5 truncate" style={{ color: 'var(--slide-text)', borderBottom: '1px solid var(--slide-border)' }}>
                     {t(s.label)}
                   </div>
                   {columns.map((c, i) => (
@@ -108,10 +112,10 @@ export function SymptomSlide() {
         <span className="inline-flex items-center gap-1"><Mark link="common" /> {t('common cause')}</span>
         <span className="inline-flex items-center gap-1"><Mark link="possible" /> {t('possible cause')}</span>
         <span className="inline-flex items-center gap-1" style={{ color: REVIEW.drop }}>
-          <Flag className="w-2.5 h-2.5" fill={REVIEW.drop} stroke={REVIEW.drop} /> {t('consider dropping')}
+          <span className="inline-block w-2.5 h-2.5 rounded-sm" style={{ backgroundColor: REVIEW.drop }} /> {t('consider dropping')}
         </span>
         <span className="inline-flex items-center gap-1" style={{ color: REVIEW.test }}>
-          <Flag className="w-2.5 h-2.5" fill={REVIEW.test} stroke={REVIEW.test} /> {t('worth testing')}
+          <span className="inline-block w-2.5 h-2.5 rounded-sm" style={{ backgroundColor: REVIEW.test }} /> {t('worth testing')}
         </span>
         <span>{t('Plausible links for discussion, not a diagnosis. Acute short-course infections left out. New right groin pain (Nov 2026) left out, for a GP to check separately.')}</span>
       </p>

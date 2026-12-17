@@ -36,8 +36,9 @@ With the lots' results: start-up 33%, production 33%.
 ## Context
 
 The weekday a step became ready (pharma-weekday.txt, rerun): no gain, the whole batch 5% with it and without,
-calibration slightly worse (0.25 against 0.20 over at r 0.8). Weekend stops do not show this way. Weekday or weekend
-instead (pharma-coarse.txt, rerun), on the 383 batches every run forecast: 4% each, calibration held (0.21). The
+calibration slightly worse (0.26 against 0.22 over at r 0.8; rerun 2026-12-17). Weekend stops do not show this way.
+Weekday or weekend instead (pharma-coarse.txt), on the 468 batches every run forecast: 4% against 5%, calibration a
+little worse (0.24). The
 batch's place in its run of one product (domain-specific, pharma-campaign.txt, rerun): 5% against 4%; the last 90
 days only: 6%.
 
@@ -104,10 +105,9 @@ forecast from the batches that drew the same lot does no better than from all of
 ### The spread around the forecast
 
 The spread around the forecast (simulation/modality.py, modality.txt; each step's log errors, leave-one-out on 400
-batches, tested for a second mode holding 5% or more of the records): production has one with nothing accounted for
-(25% of batches far shorter, 2.4 hours against 8.4), which the descriptors tell apart (Cramer's V 0.89) and replace with
-a smaller one (5% of batches about 61 hours against 8), gone with the weekday, which tells it apart (0.51, no shuffle
-as high), a random weekday leaving it. Start-up unimodal throughout.
+batches, tested for a second mode holding 5% or more of the records; rerun 2026-12-17): production has one with
+nothing accounted for (22% of batches far shorter, 2.4 hours against 8.5), which the descriptors tell apart (Cramer's
+V 0.88) and remove; with them production is unimodal, with or without the weekday. Start-up unimodal throughout.
 
 ### Forecasting during progress
 
@@ -126,7 +126,7 @@ the hours spent: 3% against 5%, 4% against 7%, 5% against 14%, calibrated (0.16-
 ### Material quantity against its minimum
 
 The tablets pressed (made and rejected) as the material a batch uses, forecast whole on the batch's descriptors,
-its tablets to make taken as the minimum derivable from them (material.txt, evaluation-pressed.json; 936 batches,
+its tablets to make taken as the minimum derivable from them (pharma-material.txt, evaluation-pressed.json; 936 batches,
 468 forecast): typical error under 0.5% (the baseline likewise), over at r 0.8 0.09 (nominal 0.20; the baseline
 0.19), so too wide. The forecast at r 0.5 sits at or above the minimum for 3 of 468 batches, at r 0.8 for 332. 851 of
 936 batches press fewer tablets than the size, by up to about 4%: the size is not a minimum here but a nominal yield,
@@ -156,7 +156,7 @@ round the clock.
 Each step running at a quarter's start entered the model's past at least as long as it had run
 (simulation/running_bound.py, running-bound.txt, 2026-12-08; contexts off, 468 batches, 0 to 3 added a quarter):
 unchanged, 5% and 0.22 over at r 0.8 either way. Likewise during progress (unfolding-hours-paired-bounded.txt, 19%,
-0.27 to 0.25) and the learning curve forward (learning-curve-bounded.txt, 5%). No batch is running at a quarter's
+0.27 either way) and the learning curve forward (learning-curve-bounded.txt, 5%). No batch is running at a quarter's
 start for the baseline (baseline-bound.txt): both 5% and 0.22, level (198 against 225, p 0.21), and during progress
 no forecast changes (bound-paired-hours.txt). Under the one rule, capped, and with the past settled
 (baseline-bound-cap.txt, settled.txt, 2026-12-09): the same, level.

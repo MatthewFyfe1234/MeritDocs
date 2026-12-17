@@ -1,86 +1,147 @@
-== dslib-construction forward
+== dslib-construction forward  (made 2026-12-17 08:56)
+dslib-construction duration: running steps capped at the 0.9 quantile
 dslib-construction duration: reading categorical
 dslib-construction duration, forward: 8 of the latest third tested, filed from 2016-03-21; 0 projects finished before then to draw the past from
 dslib-construction duration, forward: 0 steps running at the cutoff added at N 0
 dslib-construction duration: 8 projects tested, from N past projects, 2 draws each; typical error (share over at r 0.8)
   N 0: forecast by the model 0, the baseline 0, both 0, of 8; the model on all it forecast -; on both: none both forecast
 
-== dslib-it forward
+== dslib-it forward  (made 2026-12-17 08:56)
+dslib-it duration: running steps capped at the 0.9 quantile
 dslib-it duration: reading categorical
 dslib-it duration, forward: 6 of the latest third tested, filed from 2014-01-02; 1 projects finished before then to draw the past from
 dslib-it duration, forward: 0 steps running at the cutoff added at N 1
 dslib-it duration: 6 projects tested, from N past projects, 2 draws each; typical error (share over at r 0.8)
-  N 1: forecast by the model 0, the baseline 6, both 0, of 6; the model on all it forecast -; on both: none both forecast
+  N 1: forecast by the model 0, the baseline 0, both 0, of 6; the model on all it forecast -; on both: none both forecast
 
-== levy forward
+== levy forward  (made 2026-12-17 08:57)
+levy hours: running steps capped at the 0.9 quantile
 levy hours: reading categorical
 levy hours, forward: 75 of the latest third tested, filed from 2012-02-27; 96 projects finished before then to draw the past from
 levy hours, forward: 0 steps running at the cutoff added at N 96
 levy hours: 75 projects tested, from N past projects, 2 draws each; typical error (share over at r 0.8)
   N 10: forecast by the model 32, the baseline 16, both 16, of 64; the model on all it forecast 58%; on both: model 57% (0.38), baseline 53% (0.38)
+  N 30: forecast by the model 58, the baseline 33, both 33, of 64; the model on all it forecast 36%; on both: model 26% (0.15), baseline 45% (0.27)
   N 96: forecast by the model 31, the baseline 25, both 25, of 32; the model on all it forecast 41%; on both: model 36% (0.20), baseline 55% (0.24)
 
-== lade forward
+== lade forward  (made 2026-12-17 09:00)
+lade minutes: running steps capped at the 0.9 quantile
 lade minutes: reading categorical
 lade minutes, forward: 200 of the latest third tested, filed from 2022-08-31; 20888 projects finished before then to draw the past from
 lade minutes, forward: 0 steps running at the cutoff added at N 20888
 lade minutes: 200 projects tested, from N past projects, 2 draws each; typical error (share over at r 0.8)
   N 10: forecast by the model 321, the baseline 321, both 321, of 400; the model on all it forecast 50%; on both: model 50% (0.37), baseline 47% (0.37)
+  N 30: forecast by the model 389, the baseline 389, both 389, of 400; the model on all it forecast 38%; on both: model 38% (0.36), baseline 35% (0.36)
+  N 100: forecast by the model 385, the baseline 385, both 385, of 400; the model on all it forecast 39%; on both: model 39% (0.24), baseline 39% (0.24)
+  N 300: forecast by the model 397, the baseline 397, both 397, of 400; the model on all it forecast 33%; on both: model 33% (0.20), baseline 32% (0.20)
+  N 1000: forecast by the model 398, the baseline 398, both 398, of 400; the model on all it forecast 32%; on both: model 32% (0.15), baseline 32% (0.15)
+  N 3000: forecast by the model 400, the baseline 400, both 400, of 400; the model on all it forecast 30%; on both: model 30% (0.15), baseline 29% (0.14)
   N 20888: forecast by the model 200, the baseline 200, both 200, of 200; the model on all it forecast 30%; on both: model 30% (0.12), baseline 29% (0.12)
 
-== scales forward
+== scales forward  (made 2026-12-17 08:50)
+scales duration: running steps capped at the 0.9 quantile
 scales duration: reading categorical
 scales duration, forward: 200 of the latest third tested, filed from 2016-12-23; 3780 projects finished before then to draw the past from
-scales duration, forward: 2032 steps running at the cutoff added at N 3780
+scales duration, forward: 1992 steps running at the cutoff added at N 3780
 scales duration: 200 projects tested, from N past projects, 2 draws each; typical error (share over at r 0.8)
-  N 10: forecast by the model 98, the baseline 85, both 85, of 400; the model on all it forecast 55%; on both: model 53% (0.58), baseline 57% (0.59)
-  N 3780: forecast by the model 192, the baseline 175, both 175, of 200; the model on all it forecast 44%; on both: model 44% (0.31), baseline 47% (0.38)
+  N 10: forecast by the model 78, the baseline 60, both 60, of 400; the model on all it forecast 60%; on both: model 58% (0.62), baseline 61% (0.66)
+  N 30: forecast by the model 130, the baseline 106, both 106, of 400; the model on all it forecast 55%; on both: model 50% (0.31), baseline 63% (0.52)
+  N 100: forecast by the model 212, the baseline 173, both 173, of 400; the model on all it forecast 59%; on both: model 59% (0.51), baseline 57% (0.48)
+  N 300: forecast by the model 266, the baseline 227, both 227, of 400; the model on all it forecast 53%; on both: model 57% (0.40), baseline 51% (0.41)
+  N 1000: forecast by the model 336, the baseline 281, both 281, of 400; the model on all it forecast 50%; on both: model 50% (0.38), baseline 47% (0.38)
+  N 3000: forecast by the model 366, the baseline 308, both 308, of 400; the model on all it forecast 47%; on both: model 50% (0.36), baseline 49% (0.38)
+  N 3780: forecast by the model 189, the baseline 157, both 157, of 200; the model on all it forecast 44%; on both: model 46% (0.31), baseline 47% (0.37)
 
-== hot forward
+== hot forward  (made 2026-12-17 08:58)
+hot work: running steps capped at the 0.9 quantile
 hot work: reading categorical
 hot work, forward: 200 of the latest third tested, filed from 2020-11-14; 666 projects finished before then to draw the past from
 hot work, forward: 465 steps running at the cutoff added at N 666
 hot work: 200 projects tested, from N past projects, 2 draws each; typical error (share over at r 0.8)
   N 10: forecast by the model 160, the baseline 160, both 160, of 400; the model on all it forecast inf%; on both: model inf% (0.99), baseline inf% (0.99)
+  N 30: forecast by the model 160, the baseline 160, both 160, of 400; the model on all it forecast 96975%; on both: model 96975% (0.96), baseline inf% (0.96)
+  N 100: forecast by the model 160, the baseline 160, both 160, of 400; the model on all it forecast 3557%; on both: model 3557% (0.85), baseline 3316% (0.84)
+  N 300: forecast by the model 160, the baseline 160, both 160, of 400; the model on all it forecast 2481%; on both: model 2481% (0.89), baseline 2296% (0.88)
   N 666: forecast by the model 80, the baseline 80, both 80, of 200; the model on all it forecast 1340%; on both: model 1340% (0.84), baseline 1358% (0.85)
 
-== pharma forward
+== pharma forward  (made 2026-12-17 09:00)
+pharma hours: running steps capped at the 0.9 quantile
 pharma hours: reading categorical
 pharma hours, forward: 200 of the latest third tested, filed from 2020-06-01; 623 projects finished before then to draw the past from
 pharma hours, forward: 1 steps running at the cutoff added at N 623
 pharma hours: 200 projects tested, from N past projects, 2 draws each; typical error (share over at r 0.8)
   N 10: forecast by the model 287, the baseline 287, both 287, of 400; the model on all it forecast 6%; on both: model 6% (0.40), baseline 15% (0.43)
+  N 30: forecast by the model 374, the baseline 374, both 374, of 400; the model on all it forecast 7%; on both: model 7% (0.33), baseline 6% (0.34)
+  N 100: forecast by the model 400, the baseline 400, both 400, of 400; the model on all it forecast 6%; on both: model 6% (0.20), baseline 5% (0.20)
+  N 300: forecast by the model 400, the baseline 400, both 400, of 400; the model on all it forecast 5%; on both: model 5% (0.17), baseline 5% (0.17)
   N 623: forecast by the model 200, the baseline 200, both 200, of 200; the model on all it forecast 5%; on both: model 5% (0.19), baseline 5% (0.18)
 
 == wahis forward
+wahis days: running steps capped at the 0.9 quantile
 wahis days: reading categorical
 wahis days, forward: 200 of the latest third tested, filed from 2022-10-03; 5993 projects finished before then to draw the past from
 wahis days, forward: 215 steps running at the cutoff added at N 5993
 wahis days: 200 projects tested, from N past projects, 2 draws each; typical error (share over at r 0.8)
-  N 10: forecast by the model 103, the baseline 25, both 25, of 400; the model on all it forecast 56%; on both: model 100% (0.74), baseline 100% (0.74)
-  N 5993: forecast by the model 192, the baseline 89, both 89, of 200; the model on all it forecast 48%; on both: model 47% (0.28), baseline 53% (0.26)
+  N 10: forecast by the model 103, the baseline 25, both 25, of 400; the model on all it forecast 54%; on both: model 100% (0.74), baseline 100% (0.74)
+  N 30: forecast by the model 223, the baseline 82, both 82, of 400; the model on all it forecast 65%; on both: model 55% (0.29), baseline 68% (0.38)
+  N 100: forecast by the model 314, the baseline 120, both 120, of 400; the model on all it forecast 59%; on both: model 62% (0.54), baseline 58% (0.48)
+  N 300: forecast by the model 336, the baseline 138, both 138, of 400; the model on all it forecast 58%; on both: model 58% (0.26), baseline 61% (0.24)
+  N 1000: forecast by the model 360, the baseline 155, both 155, of 400; the model on all it forecast 59%; on both: model 61% (0.41), baseline 52% (0.35)
+  N 3000: forecast by the model 371, the baseline 172, both 172, of 400; the model on all it forecast 51%; on both: model 46% (0.33), baseline 46% (0.29)
+  N 5993: forecast by the model 187, the baseline 89, both 89, of 200; the model on all it forecast 48%; on both: model 46% (0.29), baseline 44% (0.26)
 
 == msha forward
+msha days: running steps capped at the 0.9 quantile
 msha days: reading categorical
-msha days, forward: 200 of the latest third tested, filed from 2018-04-25; 19695 projects finished before then to draw the past from
-msha days, forward: 3686 steps running at the cutoff added at N 19695
+msha days, forward: 200 of the latest third tested, filed from 2018-04-25; 19689 projects finished before then to draw the past from
+msha days, forward: 4123 steps running at the cutoff added at N 19689
 msha days: 200 projects tested, from N past projects, 2 draws each; typical error (share over at r 0.8)
-  N 10: forecast by the model 83, the baseline 83, both 83, of 400; the model on all it forecast 33%; on both: model 33% (0.51), baseline 33% (0.51)
-  N 19695: forecast by the model 139, the baseline 139, both 139, of 200; the model on all it forecast 18%; on both: model 18% (0.22), baseline 18% (0.23)
+  N 10: forecast by the model 35, the baseline 35, both 35, of 400; the model on all it forecast 98%; on both: model 98% (0.64), baseline 98% (0.64)
+  N 30: forecast by the model 125, the baseline 125, both 125, of 400; the model on all it forecast 49%; on both: model 49% (0.53), baseline 49% (0.53)
+  N 100: forecast by the model 138, the baseline 140, both 138, of 400; the model on all it forecast 60%; on both: model 60% (0.30), baseline 59% (0.30)
+  N 300: forecast by the model 163, the baseline 165, both 163, of 400; the model on all it forecast 50%; on both: model 50% (0.28), baseline 52% (0.27)
+  N 1000: forecast by the model 194, the baseline 196, both 194, of 400; the model on all it forecast 27%; on both: model 27% (0.22), baseline 28% (0.23)
+  N 3000: forecast by the model 225, the baseline 228, both 225, of 400; the model on all it forecast 24%; on both: model 24% (0.26), baseline 26% (0.24)
+  N 19689: forecast by the model 137, the baseline 139, both 137, of 200; the model on all it forecast 17%; on both: model 17% (0.26), baseline 18% (0.27)
 
 == sf-buildings forward
+sf-buildings days: running steps capped at the 0.9 quantile
 sf-buildings days: reading categorical
 sf-buildings days, forward: 200 of the latest third tested, filed from 2018-01-31; 9286 projects finished before then to draw the past from
 sf-buildings days, forward: 4743 steps running at the cutoff added at N 9286
 sf-buildings days: 200 projects tested, from N past projects, 2 draws each; typical error (share over at r 0.8)
-  N 10: forecast by the model 163, the baseline 132, both 132, of 400; the model on all it forecast 87%; on both: model 85% (0.45), baseline 96% (0.53)
-  N 9286: forecast by the model 171, the baseline 164, both 164, of 200; the model on all it forecast 71%; on both: model 71% (0.38), baseline 81% (0.41)
+  N 10: forecast by the model 133, the baseline 103, both 103, of 400; the model on all it forecast 82%; on both: model 85% (0.49), baseline 133% (0.67)
+  N 30: forecast by the model 189, the baseline 134, both 134, of 400; the model on all it forecast 161%; on both: model 185% (0.49), baseline 152% (0.53)
+  N 100: forecast by the model 217, the baseline 194, both 194, of 400; the model on all it forecast 76%; on both: model 76% (0.43), baseline 77% (0.44)
+  N 300: forecast by the model 268, the baseline 252, both 252, of 400; the model on all it forecast 77%; on both: model 78% (0.44), baseline 90% (0.48)
+  N 1000: forecast by the model 286, the baseline 273, both 273, of 400; the model on all it forecast 75%; on both: model 77% (0.46), baseline 84% (0.49)
+  N 3000: forecast by the model 314, the baseline 294, both 294, of 400; the model on all it forecast 73%; on both: model 74% (0.48), baseline 78% (0.49)
+  N 9286: forecast by the model 164, the baseline 156, both 156, of 200; the model on all it forecast 62%; on both: model 62% (0.35), baseline 71% (0.42)
 
-== bpic2012 forward
+== bpic2012 forward  (made 2026-12-17 09:04)
+bpic2012 turnaround: running steps capped at the 0.9 quantile
 bpic2012 turnaround: reading categorical
 bpic2012 turnaround, forward: 200 of the latest third tested, filed from 2012-01-14; 5618 projects finished before then to draw the past from
 bpic2012 turnaround, forward: 652 steps running at the cutoff added at N 5618
 bpic2012 turnaround: 200 projects tested, from N past projects, 2 draws each; typical error (share over at r 0.8)
   N 10: forecast by the model 400, the baseline 245, both 245, of 400; the model on all it forecast 67%; on both: model 65% (0.29), baseline 74% (0.47)
+  N 30: forecast by the model 400, the baseline 345, both 345, of 400; the model on all it forecast 71%; on both: model 78% (0.23), baseline 90% (0.37)
+  N 100: forecast by the model 400, the baseline 400, both 400, of 400; the model on all it forecast 68%; on both: model 68% (0.28), baseline 69% (0.28)
+  N 300: forecast by the model 400, the baseline 400, both 400, of 400; the model on all it forecast 60%; on both: model 60% (0.23), baseline 62% (0.22)
+  N 1000: forecast by the model 400, the baseline 400, both 400, of 400; the model on all it forecast 57%; on both: model 57% (0.25), baseline 54% (0.21)
+  N 3000: forecast by the model 400, the baseline 400, both 400, of 400; the model on all it forecast 58%; on both: model 58% (0.23), baseline 52% (0.20)
   N 5618: forecast by the model 200, the baseline 200, both 200, of 200; the model on all it forecast 57%; on both: model 57% (0.23), baseline 51% (0.20)
+
+== taipei forward  (made 2026-12-17 01:21)
+taipei days: running steps capped at the 0.9 quantile
+taipei days: reading categorical
+taipei days, forward: 200 of the latest third tested, filed from 2010-09-10; 2831 projects finished before then to draw the past from
+taipei days, forward: 1122 steps running at the cutoff added at N 2831
+taipei days: 200 projects tested, from N past projects, 2 draws each; typical error (share over at r 0.8)
+  N 10: forecast by the model 162, the baseline 162, both 162, of 400; the model on all it forecast 42%; on both: model 42% (0.66), baseline 55% (0.54)
+  N 30: forecast by the model 196, the baseline 196, both 196, of 400; the model on all it forecast 46%; on both: model 46% (0.76), baseline 49% (0.76)
+  N 100: forecast by the model 243, the baseline 243, both 243, of 400; the model on all it forecast 55%; on both: model 55% (0.74), baseline 50% (0.74)
+  N 300: forecast by the model 269, the baseline 269, both 269, of 400; the model on all it forecast 50%; on both: model 50% (0.75), baseline 52% (0.73)
+  N 1000: forecast by the model 313, the baseline 313, both 313, of 400; the model on all it forecast 49%; on both: model 49% (0.73), baseline 50% (0.72)
+  N 2831: forecast by the model 172, the baseline 172, both 172, of 200; the model on all it forecast 44%; on both: model 44% (0.63), baseline 52% (0.71)
 

@@ -2,11 +2,16 @@
   "id": "outbreak",
   "name": "Outbreak brought under control",
   "steps": [
+    "confirm",
     "resolve"
   ],
   "descriptors": [
     {
       "name": "country",
+      "kind": "categorical"
+    },
+    {
+      "name": "protocol",
       "kind": "categorical"
     },
     {
@@ -23,6 +28,10 @@
     },
     {
       "name": "outbreaks before",
+      "kind": "numerical"
+    },
+    {
+      "name": "outbreaks near",
       "kind": "numerical"
     }
   ],

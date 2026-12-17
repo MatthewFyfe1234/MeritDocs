@@ -45,7 +45,7 @@ like items, and the hour does not bear on the work. Left out of dataset.json.
 
 The hour as context with the fallback against four placebos, the hours shuffled among each step's own records
 (bpic-hour.txt, 500 applications): the whole application 59% against 67% without and 64-68% for the placebos (0.29-0.33
-over at r 0.8); leads 82% against 93-94%; the other steps within a point or two of the placebos. The hour's gain is
+over at r 0.8); leads 81% against 93-94%; the other steps within a point or two of the placebos. The hour's gain is
 beyond chance. Mixed in rather than filtered (mixed-contexts.txt, by h / (h + 20) as for agents): 57%, its placebo
 mixed alike 68%, against 59% filtered and 67% without.
 
@@ -65,7 +65,7 @@ day 59%, the last 30 days 59% (0.27 over at r 0.8), against 67% without; time el
 early, a look-ahead.
 
 The window (window.txt): leave-one-out the model is 58% (0.24 over at r 0.8) against the baseline's 55% (0.19), forward
-67% against 60%; forward the error falls by third of the folds (85%, 74%, 47%) as the past fills. Forecasting during
+67% against 60%; forward the error falls by third of the folds (84%, 74%, 47%) as the past fills. Forecasting during
 progress leave-one-out (unfolding-turnaround-paired-others.txt): level after one step, the steps closer after two and
 three (121 against 86, p 0.02; 72 against 43, p 0.009), though behind on typical error after three (91% against
 66%; rerun 2026-12-07).
@@ -183,18 +183,19 @@ The hour is untied to the amount (Cramer's V 0.05) and sharpens the forecast eit
 ### The spread around the forecast
 
 The spread around the forecast (simulation/modality.py, modality.txt; each step's work, log errors leave-one-out on
-400 applications, tested for a second mode holding 5% or more of the records): the offers' follow-up has one (a tenth
-logged in seconds, 0.004 hours against 0.17), with nothing and with the descriptors, gone with the staff member, who
-tells its records apart (Cramer's V 0.64, no shuffle as high): some staff log the call at once. A random label also
-removes it, the mode borderline. The other four steps unimodal.
+400 applications, tested for a second mode holding 5% or more of the records; rerun 2026-12-17): the offers'
+follow-up has one (a tenth logged in seconds, 0.004 hours against 0.14), with nothing and with the descriptors, gone
+with the staff member, who tells its records apart (Cramer's V 0.67, no shuffle as high): some staff log the call at
+once. A random label leaves it; the hour removes it too but does not tell its sides apart (0.19, shuffles to 0.35). The other four steps unimodal.
 
 ### Work and waiting apart
 
 Work and waiting apart (elapsed.txt): leads 94% waiting, validation 86%, completion 34% (63% between sessions), the
-offers wholly after the work; the work 0-4%. Forecast through the model (500 steps): the wait 100% (0.19 over at r
-0.8), the work 50% (0.19), the turnaround 85% (0.17), as wait and work summed 338%. A staff member's wait persists
-between the halves of the dates (+0.56, 41 staff; work +0.69); as context they sharpen the wait a little (100% to
-96%) and worsen the work (50% to 87%, 0.37 over at r 0.8). Each wait goes to whoever took the item from the queue.
+offers wholly after the work; the work 0-4%. Forecast through the model (500 steps, rerun 2026-12-17): the wait 100%
+(0.18 over at r 0.8), the work 51% (0.22), the turnaround 86% (0.19), as wait and work summed 373% (0.47). A staff
+member's wait persists between the halves of the dates (+0.56, 41 staff; work +0.69); as context they barely sharpen
+the wait (100% to 99%) and worsen the work (51% to 98%, 0.44 over at r 0.8). Each wait goes to
+whoever took the item from the queue.
 
 ### What the upstream agent adds downstream
 
@@ -231,12 +232,11 @@ application from two steps on, 334 against 237, then 222 against 95, then 55 aga
 ### The project's own record
 
 The application's own record so far, gentler than the adjustment above (own-record.txt): how far its done steps ran
-over their forecasts carried into the rest by a share fitted on the applications begun before it (20 or more). The
-share fitted is 0.06 after one step, 0.10 after two, 0.30 after three (rerun 2026-12-07); the error 50%, 51%, 75%
-against the model's 46%, 49%, 75%, a placebo (another application's record) level with it after one step (140
-against 136) and after three (41 against 34); after two further than both, the model in 91 applications against 64
-(p 0.04), the placebo in 93 against 62 (p 0.02); after four, 20 applications, too few to fit. The record carries
-nothing, and after two steps does slight harm.
+over their forecasts carried into the rest by a share fitted on the applications finished before it began (20 or
+more). The share fitted is 0.05 after one step, 0.11 after two, 0.22 after three (rerun 2026-12-16); the error 50%,
+49%, 74% against the model's 46%, 49%, 75%; against the model closer in 102 applications and further in 99 after one
+step, closer in 63 and further in 79 after two (p 0.21), closer in 36 and further in 29 after three, a placebo
+(another application's record) the same; after four, none with 20 finished before it. The record carries nothing.
 
 Checks on the harm after two (2026-12-08): fitted on every other application, the share is 0.12, still positive;
 fitted by least absolute deviations, 0.01, the error the model's (49% each), yet further in 98 against 68 (p 0.02).
@@ -277,8 +277,9 @@ within like applications 0.70 times, quicker in all 4 groups (p 0.13). Suggestiv
 
 ### Contracts over the eligible agents
 
-89% against 91% (contracts-eligible.txt; 666 jobs), the application completer's worse (228% against 165%); with a floor
-of five, 89% against 90%, closer on 297, further on 369.
+Rerun 2026-12-17 (contracts-eligible.txt; 666 jobs): with no floor every agent at a job is eligible, so the pooled
+forecast is everyone's, 89% each. With a floor of five, 89% against 90%, closer on 290,
+further on 376, the application completer's worse (188% against 165%).
 
 ### Attribution within the week and like applications
 
@@ -312,9 +313,9 @@ within 0 to 4 hours of the records', so the bank keeps one; each agent's own clo
 but the step's clock takes leads to 96%, and an agent's clock is fitted on as few as 10 of their records, the one
 scored among them. Fitted on the records begun before the median start alone and scored after it, against three
 placebos each giving every agent another agent's clock at the step (working-time-clocks-past-placebo3.txt,
-2026-12-08, 977 steps): the whole 84% elapsed, 74% on the records' clock, 72% on each agent's own, the placebos
-74-80%; leads 98%, 82%, 80%, the placebos 92-98%. The gain is working time itself; an agent's own clock adds two
-points.
+rerun 2026-12-17, 978 steps): the whole 83% elapsed, 74% on the records' clock, 72% on each agent's own, the placebos
+72-78%; leads 98%, 84%, 81%, the placebos 78%, 97% and 98%. The gain is working time itself; an agent's own clock adds
+no more than another agent's can.
 
 ### Running steps counted in the other forward tests
 

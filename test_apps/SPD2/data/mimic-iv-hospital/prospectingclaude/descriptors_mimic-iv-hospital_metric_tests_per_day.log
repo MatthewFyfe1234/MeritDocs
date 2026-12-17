@@ -1,0 +1,10 @@
+
+descriptors-on-tests per day: mimic-iv-hospital tests per day, scored by step
+  every step (n 490): model 28%, plain 35%, over at r 0.8 0.20 / 0.20; closer than the plain 281, further 209, sign test p 0.001
+  step biomedical-scientist-laboratory-medicine-2 (n 500): model 28%, plain 35%, over at r 0.8 0.20
+
+descriptors-off-tests per day: mimic-iv-hospital tests per day, scored by step
+  every step (n 500): model 36%, plain 35%, over at r 0.8 0.20 / 0.20; closer than the plain 242, further 246, sign test p 0.892
+  step biomedical-scientist-laboratory-medicine-2 (n 500): model 36%, plain 35%, over at r 0.8 0.20
+
+mimic-iv-hospital: no project every run forecast

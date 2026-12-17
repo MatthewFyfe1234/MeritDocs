@@ -8,22 +8,31 @@ with no integrated database record were dropped.
 
 ## Whole project, against the whole-project baseline
 
-Rerun with each fold's past the records ended before it (evaluation-duration.json), 500 cases tested, scored on the
-379 both forecast (the model 451).
+Each fold's past the records ended before it (evaluation-duration.json), 500 cases tested, scored on the
+346 both forecast (the model 446).
 
 | | Model | Baseline |
 |---|---|---|
-| Typical error | 57% | 53% |
-| Ratio error (over and under alike) | 77% | 71% |
-| Over at r 0.5 (nominal 0.50) | 0.64 | 0.65 |
-| Over at r 0.8 (nominal 0.20) | 0.40 | 0.42 |
-| Over at r 0.9 (nominal 0.10) | 0.28 | 0.33 |
+| Typical error | 56% | 54% |
+| Ratio error (over and under alike) | 72% | 75% |
+| Over at r 0.5 (nominal 0.50) | 0.64 | 0.60 |
+| Over at r 0.8 (nominal 0.20) | 0.38 | 0.42 |
+| Over at r 0.9 (nominal 0.10) | 0.27 | 0.35 |
 
-On every case, no sample (evaluation-duration-every.json, the 6,037 both forecast, the model 7,152 of 7,781): 56%
+Run 2026-12-16 on the master with service on the defendant. This table, the steps, Forecasting during progress, the
+first figures of A job's steps added up, the arcs and the rulings as a categorical metric are from that run, and the
+supporting tests rerun on it are in Supporting tests run 2026-12-17; the rest is from the masters before it.
+
+Adding service does not sharpen the whole case. On the 446 cases the model forecasts on both masters, 56% and 0.43 over
+at r 0.8 either way, the new forecast closer in 161 and further in 232 (p < 0.001), by about a day at the median on
+forecasts of about 126. The table's 58% to 56% is the different cases the baseline forecasts. The change before it, the
+reply on summary judgment and the rulings reread, moved nothing either (closer in 25, further in 25).
+
+On every case, no sample (evaluation-duration-every.json, the 6,044 both forecast, the model 7,123 of 7,781): 56%
 against 55%, ratio error 74% against 72%, over at r 0.8 0.40 against 0.43.
 
 Baseline forecast, each step from its own past records alone (no descriptors or context), accumulated along the
-process (descriptors-off-duration.json, 494 cases): 60%, over at r 0.5 / 0.8 / 0.9 0.68 / 0.44 / 0.34.
+process (descriptors-off-duration.json, 491 cases): 59%, over at r 0.5 / 0.8 / 0.9 0.67 / 0.43 / 0.33.
 
 Before the rerun, over at r 0.8 by fold, model / baseline, with the finished cases each fold learns from: 2015 H2 0.67 / 0.64 (378),
 2016 H1 0.51 / 0.49 (1,252), 2016 H2 0.42 / 0.44 (2,490), 2017 H1 0.33 / 0.34 (3,808), 2017 H2 0.26 / 0.29 (5,319).
@@ -34,18 +43,22 @@ the nominal 0.20 as the past fills.
 
 | Step | n | Model / plain | Over at r 0.5 / 0.8 |
 |---|---|---|---|
-| Answer | 233 | 43% / 44% | 0.55 / 0.27 |
-| Motion to dismiss | 134 | 34% / 31% | 0.53 / 0.26 |
-| Response to it | 66 | 21% / 24% | 0.60 / 0.27 |
-| Ruling on it | 66 | 81% / 71% | 0.60 / 0.36 |
-| Settlement conference | 79 | 81% / 72% | 0.68 / 0.55 |
-| Summary judgment motion | 37 | 51% / 61% | 0.69 / 0.38 |
-| Response to it | 22 | 36% / 40% | 1.00 / 0.71 |
-| Ruling on it | 26 | 243% / 147% | 1.00 / 0.75 |
-| Close | 500 | 78% / 77% | 0.63 / 0.39 |
+| Serve the defendant | 324 | 70% / 71% | 0.43 / 0.19 |
+| Answer | 233 | 47% / 50% | 0.56 / 0.32 |
+| Motion to dismiss | 134 | 35% / 38% | 0.58 / 0.29 |
+| Response to it | 66 | 22% / 24% | 0.60 / 0.27 |
+| Ruling on it | 65 | 82% / 72% | 0.63 / 0.37 |
+| Settlement conference | 79 | 83% / 72% | 0.69 / 0.56 |
+| Summary judgment motion | 37 | 42% / 59% | 0.73 / 0.36 |
+| Response to it | 21 | 35% / 38% | 1.00 / 0.67 |
+| Reply | 13 | too few past records to forecast | |
+| Ruling on it | 26 | 243% / 147% | 1.00 / 0.71 |
+| Close | 500 | 78% / 79% | 0.63 / 0.39 |
 | Complaint | 500 | 0 by construction | |
 
-The summary judgment motion gains; its ruling (26 cases) is far worse.
+The summary judgment motion gains; its ruling (26 cases) is far worse. Service is calibrated but varies widely around
+a median of 7 days. The answer is now counted from service where the docket dates it, a shorter time, and its error in
+percent is no lower (43% before).
 
 ## Context
 
@@ -113,8 +126,8 @@ them; the baseline 47%, 46-47%. Nothing gained: the case type, origin, jury dema
 what the makeup tells of the duration. The sub-category repeats the case type; class actions 2.
 
 The rulings as a categorical metric, on the case descriptors with the step's base rate mixed in where few cases match
-(categorical.txt, rerun 2026-11-26): dismissal granted in 62% of 324 cases, Brier skill +0.02 against the base rate;
-summary judgment granted in 83% of 71, -0.02. Level with the base rate.
+(categorical.txt, run 2026-12-16): dismissal granted in 66% of 327 cases, Brier skill +0.03 against the base rate;
+summary judgment granted in 81% of 63, +0.02. Level with the base rate.
 
 ## Transfer
 
@@ -156,6 +169,24 @@ the steps' lead returns late in a case.
 
 ### Running steps as at least this long
 
+Rerun 2026-12-16 on the master with service (baseline-bound.txt, baseline-bound-cap.txt, the 346 cases all four
+forecast). The finding stands: counting the running cases helps the model, and the baseline given them too is level.
+
+| | As is | Running counted | Capped at the 90th percentile |
+|---|---|---|---|
+| Model | 56% (0.38) | 48% (0.26) | 48% (0.32) |
+| Baseline | 54% (0.42) | 48% (0.29) | 49% (0.33) |
+| Closer: model / baseline | | 153 / 183 (p 0.11) | 171 / 163 (p 0.70) |
+
+During progress (bound-paired-duration.txt), the model against itself on the same checkpoints: after one step 58% to
+49%, after two 61% to 48%, after three 79% to 65%, each clearly closer (p < 0.001), later level.
+
+On a proper score the model is the better as is (pinball loss 0.28 against 0.31, the interval clear of zero;
+proper-scores.txt); with both counting the running cases, level uncapped (0.25 against 0.26), the model's capped (0.26
+against 0.28).
+
+The rest of this section is from the masters before.
+
 Each step running at a fold's start entered its past at least as long as it had run, its value drawn from the step's
 ended values that long or longer (simulation/running_bound.py; forward-combined.txt, arms declared in advance), on
 the 379 cases every arm forecast: the model 57% to 47% (ratio error 77% to 65%, 0.40 to 0.26 over at r 0.8), ahead of
@@ -176,8 +207,8 @@ a little less calibrated. Proper scores with both bounded (proper-scores-both.tx
 model's (0.25 against 0.26), capped clearly (0.26 against 0.28). The cap files' headers count the running cases
 before the cap.
 
-The capped bound is the one rule (2026-12-09; see EVIDENCE). The Kaplan-Meier fill (-km): a little further, 47%
-each, 0.25 over at r 0.8, level with the baseline (180 against 185); during progress after two steps 52% against the
+The capped bound is the one rule (2026-12-09; see EVIDENCE). The Kaplan-Meier fill (-km, rerun 2026-12-17 on the
+master with service): 45% against the baseline's 48%, 0.24 over at r 0.8, level (157 against 181, p 0.21); during progress after two steps 52% against the
 draw's 55%, closer than it in 156 against 101. The past settled (settled.txt, 364 cases): 0.38 to 0.32 over at r
 0.8, the model 53% against the baseline's 50%, the baseline closer in 190 against 152 (p 0.05).
 
@@ -214,9 +245,9 @@ gone with the descriptors.
 
 ### Steps that wait on others
 
-When a step that waits on others is ready (converging-duration.txt, rerun 2026-12-07): 7,517 steps with two or more
-predecessors; the model, sampling each path, about as accurate as each step at its median (37% against 38%), both too
-early, the more so the more paths converge (0.26 over at r 0.8 with two, 0.48 with four, 0.59 with six). A contested case is slow on
+When a step that waits on others is ready (converging-duration.txt, run 2026-12-16 with service): 11,604 steps with two or
+more predecessors; the model, sampling each path, a little more accurate than each step at its median (46% against
+49%), both too early, the more so the more paths converge (0.24 over at r 0.8 with two, 0.40 with four, 0.55 with six). A contested case is slow on
 every track at once, and nothing in the data says which cases are.
 
 ### What the upstream agent adds downstream
@@ -230,17 +261,20 @@ settlement conference 7.0%, none of 200 as high, 0.42, 591 days against 275; sum
 ### Forecasting during progress
 
 Forecasting during progress: the days still to come after k steps done, 500 cases
-(unfolding-duration-paired.txt, rerun 2026-12-07), each checkpoint on the cases every arm forecast. Each cell:
+(unfolding-duration-paired.txt, run 2026-12-16), each checkpoint on the cases every arm forecast. Each cell:
 typical error (over at r 0.8).
 
 | Steps done | n | Model | Adjusted by the case's own record | Baseline | Closer: model / baseline |
 |---|---|---|---|---|---|
-| 1 | 399 | 56% (0.39) | 56% (0.39) | 55% (0.42) | 151 / 204 (44 tied, p 0.006) |
-| 2 | 215 | 82% (0.49) | 89% (0.47) | 64% (0.50) | 91 / 122 (p 0.04) |
-| 3 | 69 | 72% (0.30) | 80% (0.30) | 80% (0.43) | 38 / 31 |
-| 4 | 14 | 73% (0.43) | 74% (0.43) | 72% (0.50) | 8 / 6 |
+| 1 | 363 | 58% (0.38) | 58% (0.38) | 56% (0.40) | 162 / 184 (17 tied, p 0.26) |
+| 2 | 294 | 61% (0.39) | 86% (0.43) | 59% (0.43) | 131 / 152 (p 0.23) |
+| 3 | 148 | 84% (0.48) | 84% (0.45) | 77% (0.48) | 67 / 81 (p 0.29) |
+| 4 | 39 | 69% (0.28) | 76% (0.28) | 90% (0.46) | 26 / 13 (p 0.05) |
 
-The baseline is the closer after one and two steps, and level after.
+Level with the baseline after one to three steps, perhaps ahead after four, on few cases. Before service was a step the
+baseline was the closer after one and two (p 0.007 and 0.03), but a step done is now an earlier point in most cases, so
+the two runs are not at the same moments. With the running steps counted at least as long as they had run
+(unfolding-duration-paired-bounded.txt): 51% (0.28), 50% (0.28), 65% (0.36) and 71% (0.18), still level case by case.
 
 ### Time elapsed in forecasting during progress
 
@@ -251,21 +285,21 @@ each) and worse after (after two 84% against 81%, after three 74% against 65%).
 ### The project's own record
 
 The case's own record so far (own-record.txt, 500 cases): how far its done steps ran over their forecasts carried
-into the rest by a share fitted on the cases begun before it (20 or more). After one step the record reads even in
-every case, so even taken in full it leaves the forecast as it was; after two a share of 0.61 fitted (rerun
-2026-12-07), the error 82% against the model's 81%, closer than a placebo in 130 against 126; after three worse than
-the model case by case (further in 30 against 13, p 0.01), not than the placebo (41 against 38). At a time into the
-case instead of after k steps (own-record.txt, scales-time, every case, steps overlapping included): at the median
-case's span 159% against the model's 165% and a placebo's 167%, but level case by case with both (closer than the
-model in 185 against 170, than the placebo in 205 against 212). The record carries nothing.
+into the rest by a share fitted on the cases finished before it began (20 or more). Rerun 2026-12-16 on the master
+with service. After one step the record reads even in every case, so even taken in full it leaves the forecast as it
+was; after two a share of 0.13 fitted (261 of 386 cases), the error 60% against the model's 61%, level case by case
+with the model (121 against 126) and a placebo (122 against 129); after three no case has 20 finished before it with
+a record that differs, after four 12. At a time into the case instead of after k steps (own-record.txt, scales-time,
+every case, steps overlapping included; 82 of 438 fitted at the median span): 176% against the model's 175% and a
+placebo's 179%, level with both (36 against 41, 135 against 129). The record carries nothing.
 
 ### Criteria on performance, newcomers set aside and placebos
 
-Floors set at the cut, everything read through the model (floors.txt, 2026-12-07; duration, 9 steps, 4,000
-second-half steps done by one agent, against the model's forecast, which already reads the kind of case, so
-floors-like.txt is the same): the r 0.8 floor admits 1.05 times the forecast and 0.21 over its r 0.8, against 1.13
-and 0.28; the level floor quicker (1.01 against 1.22) but barely fewer overruns (0.23 against 0.26). The experience
-floor gains nothing.
+Floors set at the cut, everything read through the model (floors.txt, rerun 2026-12-16 on the master with service,
+kept to the dataset's years; duration, 11 steps, 4,000 second-half steps done by one agent, against the model's
+forecast, which already reads the kind of case, so floors-like.txt is the same): the r 0.8 floor admits 1.09 times
+the forecast and 0.26 over its r 0.8, against 1.42 and 0.36; the level floor quicker (1.15 against 1.33) and a
+little fewer overruns (0.29 against 0.34). The experience floor barely (0.30 against 0.33).
 
 ### Deviations, the certain overruns set aside
 
@@ -277,11 +311,11 @@ flag followed by an overrun 74% of the time, catching 24%.
 ### Allocation from the trace, read back
 
 Each second-half job done by one agent alone, the eligible at the cut (5 or more executions, the model's count)
-ranked by the model's forecast in each one's context (allocation.txt, 2026-12-07; 1,500 jobs drawn, 1,011 scored):
-the top pick did 18, 0.98 times the model's forecast against the others' 1.04; within like cases 1.13 times, quicker
-in 2 of 4 groups; 33 of 50 placebo picks as quick, the interval resampling 88 agents 0.79 to 2.41. The pick read at r
-0.8 did 23 jobs, 1.37 times the forecast. Nothing shown: the gain before (0.52 times, against like cases' medians)
-does not hold against the model's forecast.
+ranked by the model's forecast in each one's context (allocation.txt, rerun 2026-12-16 on the master with service,
+kept to the dataset's years; 1,500 jobs drawn, 889 scored): the top pick did 37, 1.11 times the model's forecast and
+0.24 over its r 0.8, against the others' 1.31 and 0.35; within like cases 0.79 times, quicker in 3 of 4 groups; 11 of
+50 placebo picks as quick, the interval resampling 111 agents 0.49 to 1.34. The pick read at r 0.8 did 60 jobs, 1.04
+times the forecast, within like cases 0.86 times. Nothing shown beyond chance.
 
 ### Contracts over the eligible agents
 
@@ -297,8 +331,10 @@ defence attorney 0.49 to 0.21 (111). The typical error is unreadable either way 
 
 ### A job's steps added up
 
-Jobs of two or more steps (jobs-duration.txt, 2026-12-07; 300 jobs): added as unrelated, over at r 0.8 in 0.36,
-typical error 44%; as if they ran long together, 0.34 and 47%; both too narrow, the courts' forward overrun (Forecasting during progress).
+Jobs of two or more steps (jobs-duration.txt, 2026-12-16, with service; 820 jobs against 289 before, the complaint and
+service now making a job of two): added as unrelated, over at r 0.8 in 0.25, typical error 64%; as if they ran long
+together, 0.24 and 67%. The 72 jobs of three steps: 0.25 and 27%, 0.24 and 30%. Near calibrated, the new jobs being
+short ones. Before service, 0.35 and 44%, the courts' forward overrun.
 With the steps running at each fold's start counted at least as long as they had run (jobs-duration-bounded.txt,
 2026-12-08, 347 jobs): 0.32, 41%; each job's contract (contracts-bounded.txt, 773 jobs) 0.28 against 0.32, 81%
 against 89%. The steps lengthen year on year (drift.txt: 0.87 of their usual value in 2015 to 1.24 in 2020, rank
@@ -320,9 +356,9 @@ reaching it); plaintiffs' attorneys 70%, within the shuffles (96 of 200), too fe
 
 - Deviations, clean (claims.txt): the outcome the steps still to come over their own r 0.8; half done, a flag followed
   34% of the time against a 32% base; a third done, 64% against 52%. Weak at half-way, some warning earlier.
-- Criteria (floors.txt, 2026-12-07): the r 0.8 floor +0.07, 1 placebo draw of 50 as high, +0.02 to +0.11 resampling
-  agents (44 and 42); the level floor +0.02 (10 draws) and the experience floor +0.01 (7 draws), not shown. Against
-  the agent's own forecast (2026-12-08): every floor -0.02 to +0.00, none.
+- Criteria (floors.txt, rerun 2026-12-16): the r 0.8 floor +0.10, no placebo draw of 50 as high, +0.04 to +0.17
+  resampling agents; the level floor +0.05 (2 draws; -0.04 to +0.13) and the experience floor +0.03 (3 draws; -0.01
+  to +0.08), not shown beyond chance. Against the agent's own forecast: every floor -0.01 to +0.00, none.
 - Persistence within the week (within-week.txt, 2026-12-07): district judges +0.32 on 33, 13 of 200 shuffles as high
   (p about 0.07, +0.43 and p 0.03 before), not shown; defence attorneys +0.55 on 5, 45 of 194, and magistrate judges
   +0.06 on 6, 90 of 200, not shown.
@@ -340,8 +376,8 @@ The steps running at each cut counted at least as long as they had run (simulati
 - During progress (unfolding-duration-paired-bounded.txt, 500 cases): after one step 56% to 49%, 0.39 to 0.28 over
   at r 0.8; after two 82% to 57% (0.49 to 0.36); after three 72% to 68% (0.30 to 0.19).
 - The learning curve forward, at the full past (learning-curve-bounded.txt): 49% to 43%, 0.37 to 0.25.
-- The case's own record (own-record-bounded.txt): the share that carries after two steps 0.51 to 0.30; no gain over
-  the model either way.
+- The case's own record (own-record-bounded.txt, rerun 2026-12-16, fitted on the cases finished before each began):
+  the share that carries after two steps 0.14; no gain over the model (113 against 133).
 - Floors (floors-bounded.txt): the experience floor +0.03 against everyone's forecast (no placebo of 50 as high),
   +0.01 against the agent's (6 of 50); the level and r 0.8 floors none.
 
@@ -364,10 +400,107 @@ match (learning-curve-bounded-cap-categorical-fallback.txt): from 10, the model 
 on the 278, 85% (0.65) against 64% (0.51). From all, 200 and 193; on the 193, 44% (0.31) against 49% (0.38). The
 fallback forecasts many more cases from 10, the model behind on them; from all, the same errors on more cases.
 
+### How far the cases follow each arc
+
+Of the cases whose derived process holds an arc's source step, the share holding its target too, and of those the
+cases with no step they derived between the two ends, which alone moved along the arc (arc-use.txt, 2026-12-16, on
+the master with service; all 14,958 cases). A case that skips the target does not follow the arc.
+
+- Holding both ends, every arc has 81 cases or more. Moving along it with nothing between, the skips from the
+  Complaint and Service to summary judgment rest on a handful (14 and 4 cases), and to settlement on few (45, 64);
+  the arcs within a job that carry a product past a skipped step have none, as they should.
+- The rules' arcs, with nothing between: Complaint → Serve the defendant 63% (4(c); the rest have no dated service);
+  Motion for summary judgment → Response 49% (LR 56.1); Serve the defendant → Answer 42% (12(a)(1)(A); 48% holding
+  both); Response → Reply 36% (LR 56.1); Ruling on the motion to dismiss → Answer 25% (12(a)(4)); Serve the defendant
+  → Motion to dismiss 20% (12(b)); Answer → Motion for summary judgment 10% (56(b)).
+- Of the 1,233 cases with a ruling on the motion to dismiss, 760 (62%) go straight to Close, the commonest move after
+  it, the ruling passing on through the summary judgment ruling they skip, of the same job.
+
+The rules set what may follow, not what must: but for the complaint and service, no rule's arc is followed by most of
+the cases that could.
+
+Against the order the arcs citing a rule set (order-scales.txt, 2026-12-16): in the trace none of 9,757 cases has a
+target begun on an earlier day than its source. The departures are the 174 services the importer set aside as out of
+the rules' order (RATIONALE.md): 55 dated before the complaint, 119 after a stage they come before.
+
+### Supporting tests run 2026-12-16
+
+On the master with the reply on summary judgment and the rulings reread, before service. Every one rerun reads as
+before, within a point or two, so the rest were not run again:
+
+- Past of finished cases only (finished-only.txt): 56% against the baseline's 58%. Against a regression on the whole
+  case (flat-baseline.txt): 56% against 52%, the regression closer in 242 against 207 (p 0.11).
+- The eligible agents' contracts (contracts-eligible.txt): 89% and 0.32 over at r 0.8, the same as everyone's.
+- The master's arcs (master-sensitivity.txt, 274 cases): 67% as built, with a reasoned arc dropped, and with each
+  job's steps chained at random; 66% with each job one step. The forecast does not turn on the arcs.
+- The judges, each month adjusted (executor-trends.txt): no change with experience; their places hold at the dismissal
+  ruling (0.78, 18 judges).
+- Continuing one's own work (handover.txt): 0.68 times the time after another's step, faster for 75% of 52 agents.
+
+### Supporting tests run 2026-12-17
+
+On the master with service on the defendant; these replace the figures for the same tests above and in the list
+before.
+
+| Test | Result |
+|---|---|
+| Leave-one-out, model / baseline (window.txt) | 45% / 46%, calibrated (0.23 each); forward 56% / 54% |
+| Past of finished cases only (finished-only.txt) | 54% against the baseline's 53%; on every ended step 53% |
+| Against a regression on the whole case (flat-baseline.txt) | 56% against 54%, closer in 216 against 230 (p 0.54) |
+| Running steps counted, model / baseline (baseline-bound.txt) | 48% / 48%, 0.26 and 0.29 over at r 0.8; closer in 153 against 183 (p 0.11); the bound closer than as is in 199 against 143 |
+| The same, capped (baseline-bound-cap.txt, proper-scores-both.txt) | 48% / 49%, 171 against 163 (p 0.70); pinball 0.26 against 0.28, the interval just clear of zero |
+| The past settled (settled.txt) | 52% / 52%, 141 against 161 (p 0.27) |
+| Calibrated on earlier folds as well (forward-combined.txt) | closer than the calibrated baseline in 191 against 153 (p 0.05) |
+| The selection as known at filing (baseline-bound-cap-filed.txt) | 104% against 57%, behind (116 against 291) |
+| Re-forecast as the selection grows (as-known-duration-cap.txt) | baseline ahead at filing (163 against 241), level after one step, the model ahead after two (194 against 152, p 0.03), level after three |
+| During progress, leave-one-out, after one, two, three steps (unfolding-duration-paired-others.txt) | level: 50% / 49%, 49% / 49%, 63% / 60% |
+| An early warning, half the steps done (claims.txt) | 446 cases, 43% overrunning: a flag followed by an overrun 72% of the time, catching 31-32% |
+| Contracts over the eligible agents (contracts-eligible.txt, -floor5) | 60% either way, 766 jobs; with a floor of five 65% against 60%, closer on 104, further on 139: worse |
+| Contracts re-issued (reissue.txt) | where it changed (529): the original over at r 0.8 0.77, re-issued 69% and 0.24, closer in 288 |
+| Agents within the week and like cases (within-week.txt) | plaintiffs' attorneys 29.7% of the variation, +0.68 between halves on 24; district judges 2.6%, +0.41 on 28 (10 of 200 shuffles as high) |
+| Floors at the cut (floors.txt) | the r 0.8 floor +0.10 in overruns (0 of 50 placebos), the level floor +0.05 (2), experience +0.03 (3) |
+| The judges, each month adjusted (executor-trends.txt) | no change with experience; their places hold at the dismissal ruling (0.78, 18 judges) and the answer (0.81, 11) |
+| Continuing one's own work (handover.txt) | 0.78 times the time after another's step, faster for 60% of 53 agents |
+| Load, time elapsed, US holidays (scales-contexts.txt, 400 cases) | 71%, 54%, 56% against 54% without: none adds |
+| The parties as descriptors, leave-one-out (new-descriptors.txt) | 48% now; the plaintiffs, defendants or amount demanded 47-48%: none adds |
+| From the start, before the course is known (at-start.txt, 200 cases) | 69%; with the course known 59% |
+| History needed, forward from the whole past (learning-curve*.txt, 157 cases both forecast) | 48% against 47%; running steps counted 44% (0.25 over at r 0.8), capped 46% (0.31) |
+| Jobs, running steps counted (jobs-duration-bounded.txt, 872 jobs) | 0.23 over at r 0.8, 57%; drawn together 0.21, 60% |
+| Each job's contract, running steps counted (contracts-bounded.txt, 769 jobs) | 57%, 0.22 over at r 0.8 |
+| Floors, running steps counted (floors-bounded.txt) | experience +0.05 in overruns (0 of 50 placebos), level +0.05 (3), r 0.8 +0.04 (4) |
+
+### Answers against their deadline
+
+The docket states the day an answer falls due when the summons or waiver is returned: 21 days from service, or 60 from
+a waiver (FRCP 12(a)(1)(A)). rule-periods.txt, rerun 2026-12-16 on the master with service, on the cases with one due
+date and no motion to dismiss, more time asked only where the defendant moved for time to answer:
+
+- No more time asked (1,972 cases): 65% answered by the day, 44% on it; 7% the day before, 4 in 100 or fewer on any
+  other day. 30% came a week late or more.
+- More time asked (1,236 cases): answered 27 days after the first due date at the median, most often 21 (16%) or 28
+  (9%), the time given.
+- So the answer is timed by the rule and the extensions, not by the work. The model reads the service date since
+  2026-12-16 and the answer is no easier to forecast for it: what stays unknown is whether more time is asked.
+- The due date itself as a descriptor of the Answer (scales-answer-due.txt, 2026-12-17; 7,531 of 9,366 served cases
+  have one, 21 days from service at the median, quartiles 21 and 24): on 199 answers 48% typical error against 47%
+  without, 0.29 over at r 0.8 against 0.32. It adds nothing: almost every due date is the rule's 21 days. It is also
+known only once the defendant is served, after the filing the forecast is made at.
+
+Service itself, due within 90 days of the complaint (FRCP 4(m), cases filed from 1 December 2015): kept in 97% of
+7,664 cases, 7 days at the median, quartiles 3 and 16. Only cases whose service the docket dates, so none that failed
+for want of it.
+
+### The time of day
+
+The weekday and month each step became ready, as context against a placebo run alike (tally.txt, 2026-12-17): the
+weekday ahead at 4 of 5 steps, its placebo at 1; the month the same. Each sharpens most steps beyond chance.
+
 ## Reading
 
-- Forward in time the whole-case baseline is a little ahead (53% against 57%), and both run under: cases take
-  longer than either forecasts (0.40-0.42 over at r 0.8), the past holding only the cases closed by then.
+- Forward in time the whole-case baseline is level or a little ahead (54% against 56%), and both run under: cases take
+  longer than either forecasts (0.38-0.42 over at r 0.8), the past holding only the cases closed by then.
+- Service makes the process truer to the rules and gives a step that is itself calibrated, but no better forecast of
+  the case or of the answer.
 - The steps beat their plain median at the motions and responses; the court's own rulings, the settlement conference
   and the close are hard to forecast, the rulings worse than the plain median on the rerun's few cases.
 - The judge adds nothing to a forecast: their own records level with pooled at every level of experience. Judges keep
@@ -376,8 +509,7 @@ fallback forecasts many more cases from 10, the model behind on them; from all, 
 - Pooling across types helps a type with little history: at k 10, forecasts from the type's own cases are often
   missing or badly calibrated (over at r 0.8 up to 0.53), while steps pooled forecast every case, calibrated.
 - Step structure beats the whole pooled clearly only for contract (43% against 53%); elsewhere they are level.
-- During progress forward in time the steps do not beat the whole case given the time spent: the baseline is closer
-  after one and two steps (82% against 61% after two), level after; both run under (0.26-0.50 over at r 0.8).
-  Leave-one-out, the steps lead from the third step (closer in 82 of 128), calibrated.
+- During progress forward in time the steps do not beat the whole case given the time spent: level after one to three
+  steps, perhaps ahead after four on 39 cases; both run under (0.28-0.48 over at r 0.8). Leave-one-out, before service, the steps lead from the third step (closer in 82 of 128), calibrated.
 - The overrun is the short history: by fold it fell from 0.67 to 0.26 over at r 0.8 as the finished cases grew
   (before the rerun).

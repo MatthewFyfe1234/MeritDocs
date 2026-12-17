@@ -1,0 +1,30 @@
+wahis: each arc, of the projects holding its source, those holding its target too (with no step they derived between the two ends, apart), and those passing its product on past the target; fewer than 10 following it marked *
+    outside -> confirm: 10756 of 10756 (100%; nothing between 10756, 100%), passed on 0, reasoned, EU 2020/687 Art 6, 11
+    cull -> resolve: 8071 of 8071 (100%; nothing between 99, 1%), passed on 0, reasoned
+    dispose -> resolve: 5409 of 5409 (100%; nothing between 93, 2%), passed on 0, reasoned
+    disinfect -> resolve: 7916 of 7916 (100%; nothing between 7916, 100%), passed on 0, reasoned
+    zone -> resolve: 6726 of 6726 (100%; nothing between 9, 0%), passed on 0, reasoned
+    trace -> resolve: 6340 of 6340 (100%; nothing between 303, 5%), passed on 0, reasoned
+    quarantine -> resolve: 3619 of 3619 (100%; nothing between 3619, 100%), passed on 0, reasoned
+    movement -> resolve: 6806 of 6806 (100%; nothing between 6806, 100%), passed on 0, reasoned
+    survey_in -> resolve: 7043 of 7043 (100%; nothing between 2100, 30%), passed on 0, reasoned
+    survey_out -> resolve: 4513 of 4513 (100%; nothing between 3150, 70%), passed on 0, reasoned
+    screen -> resolve: 2598 of 2598 (100%; nothing between 2598, 100%), passed on 0, reasoned
+    wildlife -> resolve: 1244 of 1244 (100%; nothing between 1244, 100%), passed on 0, reasoned
+    vaccinate -> resolve: 189 of 189 (100%; nothing between 189, 100%), passed on 0, reasoned
+    confirm -> resolve: 10756 of 10756 (100%; nothing between 2473, 23%), passed on 0, reasoned
+    resolve -> outside: 10756 of 10756 (100%; nothing between 10756, 100%), passed on 0, reasoned
+    dispose -> disinfect: 5316 of 5409 (98%; nothing between 5316, 98%), passed on 0, reasoned, EU 2020/687 Art 15, Annex IV
+    zone -> survey_in: 6241 of 6726 (93%; nothing between 6241, 93%), passed on 457, reasoned, EU 2020/687 Art 26
+    zone -> movement: 6077 of 6726 (90%; nothing between 6077, 90%), passed on 0, reasoned, EU 2020/687 Art 21, 27
+    trace -> survey_in: 5668 of 6340 (89%; nothing between 5668, 89%), passed on 369, reasoned, EU 2020/687 Art 14
+    confirm -> cull: 8071 of 10756 (75%; nothing between 8071, 75%), passed on 37, reasoned, EU 2020/687 Art 12
+    cull -> dispose: 5380 of 8071 (67%; nothing between 5380, 67%), passed on 2592, reasoned, EU 2020/687 Art 12(1)(c)
+    confirm -> zone: 6726 of 10756 (63%; nothing between 6726, 63%), passed on 729, reasoned, EU 2020/687 Art 21
+    survey_in -> survey_out: 4269 of 7043 (61%; nothing between 4269, 61%), passed on 674, reasoned, EU 2020/687 Art 26, 41
+    confirm -> trace: 6340 of 10756 (59%; nothing between 6340, 59%), passed on 1811, reasoned, EU 2020/687 Art 8, 17
+    confirm -> quarantine: 3619 of 10756 (34%; nothing between 3619, 34%), passed on 0, reasoned, EU 2020/687 Art 7
+    survey_out -> screen: 1363 of 4513 (30%; nothing between 1363, 30%), passed on 0, reasoned
+    confirm -> wildlife: 1244 of 10756 (12%; nothing between 1244, 12%), passed on 0, reasoned
+    confirm -> vaccinate: 189 of 10756 (2%; nothing between 189, 2%), passed on 0, reasoned
+  0 of 28 arcs followed by fewer than 10 projects

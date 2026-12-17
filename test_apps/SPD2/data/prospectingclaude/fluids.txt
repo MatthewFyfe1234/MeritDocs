@@ -1,0 +1,13 @@
+== mimic-iv-hospital
+mimic-iv-hospital critical-care-nurse-critical-care-4: 137 projects given only balanced, 1166 only saline
+  died or readmitted, less expected among like cases (1303 projects): balanced +0.049, saline +0.027; difference +0.021 (95% -0.049 to +0.103)
+  died, less expected among like cases (1303 projects): balanced +0.009, saline +0.039; difference -0.030 (95% -0.070 to +0.012)
+  kidney injury, less expected among like cases (979 projects): balanced +0.075, saline -0.007; difference +0.082 (95% -0.012 to +0.184)
+  duration against forecast (median ratio over the project's steps): balanced 1.04, saline 0.87; difference in log 95% +0.013 to +0.276
+
+== mimic-iv-hospital within ICU unit
+mimic-iv-hospital critical-care-nurse-critical-care-4: balanced against saline within ICU unit, values with 10+ projects of each
+  died or readmitted: difference +0.058 (95% -0.022 to +0.144); Cardiac Vascular Intensive Care Unit (CVICU) +0.073 (90 and 405); Medical Intensive Care Unit (MICU) -0.129 (14 and 302); Trauma SICU (TSICU) +0.185 (10 and 29)
+  died: difference -0.007 (95% -0.041 to +0.032); Cardiac Vascular Intensive Care Unit (CVICU) +0.010 (90 and 405); Medical Intensive Care Unit (MICU) -0.172 (14 and 302); Trauma SICU (TSICU) +0.069 (10 and 29)
+  kidney injury: difference +0.183 (95% +0.045 to +0.315); Cardiac Vascular Intensive Care Unit (CVICU) +0.183 (55 and 292)
+

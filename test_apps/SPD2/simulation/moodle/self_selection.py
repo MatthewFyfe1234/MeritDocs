@@ -117,8 +117,10 @@ def past_of(keep, tested):
 def bias(M, group, say):
     assigned = {i for i, g in group.items() if g == "assigned"}
     selfs = {i for i, g in group.items() if g == "self"}
-    others = sorted(set(M["selections"]) - assigned)
-    draw = set(random.Random(0).sample(others, min(len(selfs), len(others))))
+    # drawn from every issue, as the full past is, so it differs from it in size alone (2026-12-16; before, from the
+    # issues not assigned, four in five of them self-assigned, so it could not tell thinning from selection)
+    every = sorted(M["selections"])
+    draw = set(random.Random(0).sample(every, min(len(selfs), len(every))))
     for name, keep in [("all", None), ("self-assigned only", selfs), ("a random past as large", draw)]:
         with past_of(keep, assigned):
             evaluate(DATASET, f"self-selection-{name.split()[0]}", "turnaround", PER_FOLD, contexts=False)

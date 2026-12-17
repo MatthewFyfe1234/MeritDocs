@@ -20,6 +20,18 @@
     {
       "name": "active sections",
       "kind": "numerical"
+    },
+    {
+      "name": "mine employee hours",
+      "kind": "numerical"
+    },
+    {
+      "name": "mine parts worked",
+      "kind": "numerical"
+    },
+    {
+      "name": "miles from office",
+      "kind": "numerical"
     }
   ],
   "children": [
@@ -55,9 +67,24 @@
         {
           "name": "citation type",
           "kind": "categorical"
+        },
+        {
+          "name": "abatement time",
+          "kind": "numerical"
         }
       ],
-      "children": []
+      "children": [
+        {
+          "id": "contest",
+          "name": "Contest",
+          "steps": [
+            "request",
+            "contest"
+          ],
+          "descriptors": [],
+          "children": []
+        }
+      ]
     }
   ]
 }

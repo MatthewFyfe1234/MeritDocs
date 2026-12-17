@@ -56,7 +56,8 @@ PRODUCT = {None: "Issue", "develop": "Patch", "peer-review": "Reviewed patch", "
 # how it was logged (until 2026-11-30 "Written in the tracker").
 SPECIFICATION = ("issue", "Change", ["integrate", "test"],
                  [{"name": "type", "kind": "categorical"}, {"name": "priority", "kind": "categorical"},
-                  {"name": "story points", "kind": "numerical", "steps": ["integrate", "test"]}], [
+                  {"name": "story points", "kind": "numerical", "steps": ["integrate", "test"]},
+                  {"name": "description words", "kind": "numerical"}, {"name": "code given", "kind": "numerical"}], [
     ("code-change", "Patch", [], [], [
         ("development", "Code", ["develop"], [], []),
         ("review", "Review", ["peer-review"], [], []),
@@ -65,7 +66,9 @@ SPECIFICATION = ("issue", "Change", ["integrate", "test"],
 ])
 NODE = {"develop": "development", "peer-review": "review"}
 PARTS = SOURCE.parent / "moodle-parts.json"      # each issue's components and story points, read from the dump once
-STORY_POINT = 16                                 # the Issue table's column
+STORY_POINT, DESCRIPTION = 16, 5                 # the Issue table's columns
+REPLACED = 4                                     # the Change_Log table's column of the text a change replaced
+FILED = SOURCE.parent / "moodle-filed.json"      # each issue's description as first filed, read from the dump once
 
 METRICS = [
     {"name": "turnaround", "kind": "numerical"},                    # hours, waiting and in progress
@@ -178,6 +181,25 @@ def parts():
     return cached(PARTS, [SOURCE], read)
 
 
+def filed():
+    """{issue key: {"description words": number, "code given": 1 or 0}}: the issue's description as first filed
+       (2026-12-15), its length and whether it quotes code or a trace ({code} or {noformat}), read from the dump once
+       (see cached). Descriptions are edited later, so where one was, the text its first edit replaced."""
+    def read():
+        project = next(r[0] for r in rows("Project") if r[1] == PROJECT)
+        issues = {r[ISSUE["id"]]: (r[ISSUE["key"]], r[DESCRIPTION] or "")
+                  for r in rows("Issue", lambda r: r[ISSUE["project"]] == project)}
+        first = {}
+        for r in rows("Change_Log", lambda r: r[CHANGE["field"]] == "description" and r[CHANGE["issue"]] in issues):
+            i = r[CHANGE["issue"]]
+            if i not in first or r[CHANGE["date"]] < first[i][0]:
+                first[i] = (r[CHANGE["date"]], r[REPLACED] or "")
+        texts = {key: first[i][1] if i in first else text for i, (key, text) in issues.items()}
+        return {key: {"description words": len(text.split()), "code given": int("{code" in text or "{noformat" in text)}
+                for key, text in texts.items()}
+    return cached(FILED, [SOURCE], read)
+
+
 def read_issues():
     issues, changes = extract()
     dropped, cases = Counter(), {}
@@ -204,7 +226,8 @@ def derive():
     children = lambda i, c: ([change(i, c)] + [instance(i, "component", {"component": n}, key=f"component-{k}")
                                                for k, n in enumerate(part.get(i, {}).get("components", []))])
     points = lambda i: part.get(i, {}).get("story points")
-    values = lambda i, c: {"type": c["type"], "priority": c["priority"],
+    text = filed()
+    values = lambda i, c: {"type": c["type"], "priority": c["priority"], **text[i],
                            **({"story points": points(i)} if points(i) is not None else {})}
     job_name = dict(JOBS)
     trace = []

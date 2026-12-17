@@ -1,0 +1,95 @@
+district judges' cases never reassigned: 13137 of 14937 (1531 reassigned); judges 43
+
+evaluation-duration-district: scales duration, 500 projects tested
+  whole project: model 61%, baseline 58%, scored on 375 (forecast: model 451, baseline 375, both 375)
+  over at r 0.5 (nominal 0.50): model 0.63, baseline 0.62
+  over at r 0.8 (nominal 0.20): model 0.41, baseline 0.43
+  over at r 0.9 (nominal 0.10): model 0.29, baseline 0.33
+  step answer (n 230): model 40%, plain 49%, over at r 0.5 / 0.8 0.54 / 0.27
+  step close (n 500): model 83%, plain 80%, over at r 0.5 / 0.8 0.63 / 0.41
+  step complaint (n 500): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step mtd (n 101): model 55%, plain 46%, over at r 0.5 / 0.8 0.62 / 0.40
+  step mtd-response (n 49): model 40%, plain 32%, over at r 0.5 / 0.8 0.53 / 0.38
+  step mtd-ruling (n 44): model 82%, plain 80%, over at r 0.5 / 0.8 0.67 / 0.45
+  step serve (n 310): model 65%, plain 57%, over at r 0.5 / 0.8 0.54 / 0.20
+  step settlement (n 48): model 65%, plain 64%, over at r 0.5 / 0.8 0.64 / 0.45
+  step sj (n 31): model 58%, plain 56%, over at r 0.5 / 0.8 0.55 / 0.18
+  step sj-reply (n 8): model 30%, plain 152%, over at r 0.5 / 0.8 0.50 / 0.50
+  step sj-response (n 15): model 32%, plain 40%, over at r 0.5 / 0.8 0.80 / 0.20
+  step sj-ruling (n 17): model 98%, plain 90%, over at r 0.5 / 0.8 0.80 / 0.60
+
+judge: {'SJ000241': 1663, 'SJ000179': 1882, 'SJ000242': 1052, 'SJ000198': 1690, 'SJ000208': 770, 'SJ000187': 1919, 'SJ000218': 2020, 'SJ000228': 2285, 'SJ000246': 1942, 'SJ000189': 1678, 'SJ000151': 162, 'SJ000217': 341, 'SJ000178': 1077, 'SJ000194': 2115, 'SJ000244': 850, 'SJ000243': 800, 'SJ000213': 1621, 'SJ000223': 2202, 'SJ000207': 696, 'SJ000216': 2190, 'SJ000226': 703, 'SJ000230': 577, 'SJ000240': 1702, 'SJ000185': 1958, 'SJ000245': 1885, 'SJ000266': 127, 'SJ000251': 1823, 'SJ000119': 66, 'SJ000203': 338, 'SJ000253': 2047, 'SJ000184': 1536, 'SJ000219': 1942, 'SJ000270': 88, 'SJ000263': 133, 'SJ000237': 1772, 'SJ000125': 8, 'SJ000233': 495, 'SJ000193': 751, 'SJ000261': 40, 'SJ000225': 127, 'SJ000248': 184, 'SJ000211': 60, 'SJ000192': 11}
+
+evaluation-duration-judge: scales duration, 500 projects tested
+  whole project: model 63%, baseline 58%, scored on 375 (forecast: model 451, baseline 375, both 375)
+  over at r 0.5 (nominal 0.50): model 0.64, baseline 0.62
+  over at r 0.8 (nominal 0.20): model 0.44, baseline 0.43
+  over at r 0.9 (nominal 0.10): model 0.37, baseline 0.33
+  step answer (n 230): model 50%, plain 49%, over at r 0.5 / 0.8 0.53 / 0.36
+  step close (n 500): model 86%, plain 80%, over at r 0.5 / 0.8 0.64 / 0.43
+  step complaint (n 500): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step mtd (n 101): model 62%, plain 46%, over at r 0.5 / 0.8 0.60 / 0.43
+  step mtd-response (n 49): model 40%, plain 32%, over at r 0.5 / 0.8 0.54 / 0.38
+  step mtd-ruling (n 44): model 93%, plain 80%, over at r 0.5 / 0.8 0.67 / 0.48
+  step serve (n 310): model 67%, plain 57%, over at r 0.5 / 0.8 0.53 / 0.27
+  step settlement (n 48): model 65%, plain 64%, over at r 0.5 / 0.8 0.64 / 0.48
+  step sj (n 31): model 58%, plain 56%, over at r 0.5 / 0.8 0.55 / 0.18
+  step sj-reply (n 8): model 30%, plain 152%, over at r 0.5 / 0.8 0.50 / 0.50
+  step sj-response (n 15): model 32%, plain 40%, over at r 0.5 / 0.8 0.80 / 0.20
+  step sj-ruling (n 17): model 98%, plain 90%, over at r 0.5 / 0.8 0.80 / 0.60
+
+scales, whole project: typical error, each run on what it forecast | on the 451 projects every run forecast, with the share over at r 0.8
+  none: 451 of 500 forecast, 61% | 61%, 0.44
+  judge: 451 of 500 forecast, 62% | 62%, 0.47
+
+evaluation-duration-district-nodesc: scales duration, 500 projects tested
+  whole project: model 61%, baseline 87%, scored on 495 (forecast: model 495, baseline 500, both 495)
+  over at r 0.5 (nominal 0.50): model 0.67, baseline 0.69
+  over at r 0.8 (nominal 0.20): model 0.42, baseline 0.47
+  over at r 0.9 (nominal 0.10): model 0.32, baseline 0.39
+  step answer (n 230): model 50%, plain 50%, over at r 0.5 / 0.8 0.53 / 0.29
+  step close (n 500): model 81%, plain 81%, over at r 0.5 / 0.8 0.63 / 0.39
+  step complaint (n 500): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step mtd (n 101): model 48%, plain 48%, over at r 0.5 / 0.8 0.54 / 0.29
+  step mtd-response (n 49): model 32%, plain 32%, over at r 0.5 / 0.8 0.56 / 0.24
+  step mtd-ruling (n 44): model 85%, plain 85%, over at r 0.5 / 0.8 0.68 / 0.41
+  step serve (n 310): model 57%, plain 57%, over at r 0.5 / 0.8 0.51 / 0.18
+  step settlement (n 48): model 59%, plain 62%, over at r 0.5 / 0.8 0.69 / 0.46
+  step sj (n 31): model 94%, plain 94%, over at r 0.5 / 0.8 0.77 / 0.62
+  step sj-reply (n 8): model 32%, plain 32%, over at r 0.5 / 0.8 0.50 / 0.25
+  step sj-response (n 15): model 31%, plain 31%, over at r 0.5 / 0.8 0.67 / 0.33
+  step sj-ruling (n 17): model 92%, plain 74%, over at r 0.5 / 0.8 0.75 / 0.38
+
+judge-nodesc: {'SJ000241': 1663, 'SJ000179': 1882, 'SJ000242': 1052, 'SJ000198': 1690, 'SJ000208': 770, 'SJ000187': 1919, 'SJ000218': 2020, 'SJ000228': 2285, 'SJ000246': 1942, 'SJ000189': 1678, 'SJ000151': 162, 'SJ000217': 341, 'SJ000178': 1077, 'SJ000194': 2115, 'SJ000244': 850, 'SJ000243': 800, 'SJ000213': 1621, 'SJ000223': 2202, 'SJ000207': 696, 'SJ000216': 2190, 'SJ000226': 703, 'SJ000230': 577, 'SJ000240': 1702, 'SJ000185': 1958, 'SJ000245': 1885, 'SJ000266': 127, 'SJ000251': 1823, 'SJ000119': 66, 'SJ000203': 338, 'SJ000253': 2047, 'SJ000184': 1536, 'SJ000219': 1942, 'SJ000270': 88, 'SJ000263': 133, 'SJ000237': 1772, 'SJ000125': 8, 'SJ000233': 495, 'SJ000193': 751, 'SJ000261': 40, 'SJ000225': 127, 'SJ000248': 184, 'SJ000211': 60, 'SJ000192': 11}
+
+evaluation-duration-judge-nodesc: scales duration, 500 projects tested
+  whole project: model 60%, baseline 87%, scored on 495 (forecast: model 495, baseline 500, both 495)
+  over at r 0.5 (nominal 0.50): model 0.67, baseline 0.69
+  over at r 0.8 (nominal 0.20): model 0.44, baseline 0.47
+  over at r 0.9 (nominal 0.10): model 0.33, baseline 0.39
+  step answer (n 230): model 50%, plain 50%, over at r 0.5 / 0.8 0.52 / 0.29
+  step close (n 500): model 85%, plain 81%, over at r 0.5 / 0.8 0.62 / 0.41
+  step complaint (n 500): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step mtd (n 101): model 47%, plain 48%, over at r 0.5 / 0.8 0.54 / 0.31
+  step mtd-response (n 49): model 31%, plain 32%, over at r 0.5 / 0.8 0.58 / 0.24
+  step mtd-ruling (n 44): model 96%, plain 85%, over at r 0.5 / 0.8 0.68 / 0.45
+  step serve (n 310): model 62%, plain 57%, over at r 0.5 / 0.8 0.53 / 0.19
+  step settlement (n 48): model 64%, plain 62%, over at r 0.5 / 0.8 0.69 / 0.48
+  step sj (n 31): model 94%, plain 94%, over at r 0.5 / 0.8 0.77 / 0.62
+  step sj-reply (n 8): model 32%, plain 32%, over at r 0.5 / 0.8 0.50 / 0.25
+  step sj-response (n 15): model 31%, plain 31%, over at r 0.5 / 0.8 0.67 / 0.33
+  step sj-ruling (n 17): model 92%, plain 74%, over at r 0.5 / 0.8 0.75 / 0.38
+
+scales, whole project: typical error, each run on what it forecast | on the 495 projects every run forecast, with the share over at r 0.8
+  none: 495 of 500 forecast, 61% | 61%, 0.42
+  judge-nodesc: 495 of 500 forecast, 60% | 60%, 0.44
+
+scales, whole project: typical error, each run on what it forecast | on the 451 projects every run forecast, with the share over at r 0.8
+  none: 495 of 500 forecast, 61% | 61%, 0.40
+  judge: 495 of 500 forecast, 60% | 60%, 0.42
+  descriptors: 451 of 500 forecast, 61% | 61%, 0.44
+  both: 451 of 500 forecast, 62% | 62%, 0.47
+
+Rulings, granted: Brier score, base rate | none | judge | descriptors | both (skill against the base rate)
+  mtd-ruling (326 cases, 65% granted, the judge with 20+ past rulings in 47): base 0.227 | none 0.227 (+0.00) | judge 0.226 (+0.00) | descriptors 0.223 (+0.02) | both 0.223 (+0.02)
+  sj-ruling (55 cases, 80% granted, the judge with 20+ past rulings in 0): base 0.233 | none 0.234 (-0.00) | judge 0.234 (-0.00) | descriptors 0.232 (+0.00) | both 0.232 (+0.00)

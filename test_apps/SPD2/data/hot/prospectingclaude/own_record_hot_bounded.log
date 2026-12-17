@@ -1,0 +1,13 @@
+hot turnaround: 0 projects whose steps overlapped left out, 2486 kept
+hot turnaround: the rest forecast after k steps done, by the project's own record so far; typical error (share over at r 0.8), n checkpoints; b fitted on the projects finished before it began, 20 or more
+  after 1 done (n 60, 26 with b fitted): model 92% (0.12)
+    last    full 91% (0.38) | fitted 96% (0.27) | fading 96% (0.27) | evidence 94% (0.23); b 0.37
+    mean    full 91% (0.38) | fitted 96% (0.27) | fading 96% (0.27) | evidence 94% (0.23); b 0.37
+    recent  full 91% (0.38) | fitted 96% (0.27) | fading 96% (0.27) | evidence 94% (0.23); b 0.37
+    trend   full 91% (0.38) | fitted 96% (0.27) | fading 96% (0.27) | evidence 94% (0.23); b 0.37
+    placebo fitted 96% (0.27); b 0.42
+    paired, fitted mean: against the model closer in 6, further in 20; sign test p 0.00936 | against the placebo closer in 15, further in 11; sign test p 0.557
+    paired, fitted recent: against the model closer in 6, further in 20; sign test p 0.00936 | against the placebo closer in 15, further in 11; sign test p 0.557
+    check, earlier, either sign: 96% (0.27); b 0.37; against the model closer in 6, further in 20; sign test p 0.00936
+    check, earlier, robust: 97% (0.28); b 0.44; against the model closer in 6, further in 20; sign test p 0.00936
+    check, every other project: 91% (0.27); b 0.60; against the model closer in 31, further in 29; sign test p 0.897

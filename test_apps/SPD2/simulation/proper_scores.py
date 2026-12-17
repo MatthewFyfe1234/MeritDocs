@@ -22,7 +22,7 @@ import math
 import statistics as st
 import sys
 
-from simulation import across, results
+from simulation import Outdated, across, results, saved_runs
 from simulation.descriptors import RUNS
 from simulation.progress import Progress
 from simulation.running_bound import RUNS as BOUND_RUNS
@@ -58,7 +58,11 @@ def difference(name):
 
 
 def score(dataset, path):
-    saved = json.loads(path.read_text(encoding="utf-8"))
+    try:                                                 # a run made before the dataset's build not scored (2026-12-16)
+        saved = saved_runs(dataset, [path.name])[path.name]
+    except Outdated as e:
+        print(f"\n{path.name}: not scored, {e}")
+        return
     full = lambda f: all(f.get(r) is not None for r in RS)
     cases = [(p["actual"], p["model"], p["baseline"]) for p in saved["projects"]
              if isinstance(p["actual"], (int, float)) and full(p["model"]) and full(p["baseline"])]
@@ -87,7 +91,12 @@ def bounded_run(dataset, metric):
     if preparation.settings(dataset).get("folds", {}).get("kind") != "time":
         return None
     path = results(dataset) / f"evaluation-{metric}-bounded.json"
-    if not path.is_file():
+    try:                                                 # run again where outdated (2026-12-16; before, kept whatever
+        saved_runs(dataset, [path.name])                 # its age)
+        fresh = True
+    except Outdated:
+        fresh = False
+    if not fresh:
         with bounded(dataset):
             e = evaluation.evaluation(dataset, metric=metric)
         path.write_text(json.dumps(e, indent=1, default=str), encoding="utf-8")

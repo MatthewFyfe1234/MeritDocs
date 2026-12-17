@@ -37,7 +37,7 @@ def scored(e_steps, step):
 def deadline():
     """The deadline the inspector set for abatement (the violations' ORIG_TERM_DUE_DT, set when each is cited; the
        latest due date, extended later, is not used), as a descriptor of the inspection: the days from its end to the
-       last original due date, 0 without violations. Known once the citations are issued, so fair for the abatement
+       last original due date, unbound without one. Known once the citations are issued, so fair for the abatement
        step forecast then, not for the inspection forecast at its start: scored at the abatement step."""
     from importers.import_msha import day, rows
     M = business.load_model("msha")
@@ -51,17 +51,22 @@ def deadline():
     print(f"{len(due)} of {len(end)} inspections with violations have an original due date; days to it, median "
           f"{st.median(due.values())}, quartiles {st.quantiles(due.values(), n=4)}")
     T = copy.deepcopy(M["T"])
-    T.nodes["inspection"].descriptors.append(Descriptor("deadline days", "numerical"))
+    # read at Abate alone, and named in what the days read: until 2026-12-16 left out of uses, so the forecast never
+    # read it and both arms were the same run
+    T.nodes["inspection"].descriptors.append(Descriptor("deadline days", "numerical", steps=frozenset({"abate"})))
+    reads = lambda M: {**M["uses"], "days": set(M["uses"]["days"]) | {("inspection", "deadline days")}}
     selections = copy.deepcopy(M["selections"])
     for i, sel in selections.items():
         for x in sel.instances.values():
-            if x.node == "inspection":
-                x.values["deadline days"] = due.get(i, 0)
+            if x.node == "inspection" and i in due:      # none set left unbound, not 0, which reads as due at once
+                x.values["deadline days"] = due[i]       # (2026-12-16)
     captured = []
     by_step = evaluation.by_step
     evaluation.by_step = lambda tested, rs: (captured.append(tested), by_step(tested, rs))[1]
     try:
-        for label, change in (("without the deadline", {}), ("with the deadline", {"T": T, "selections": selections})):
+        arms = (("without the deadline", {}),
+                ("with the deadline", {"T": T, "selections": selections, "uses": reads}))
+        for label, change in arms:
             captured.clear()
             with model(**change):
                 evaluation.evaluation("msha", per_fold=300, metric="days")

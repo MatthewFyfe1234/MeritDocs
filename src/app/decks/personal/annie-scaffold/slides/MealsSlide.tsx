@@ -7,16 +7,18 @@ import { useT } from '../i18n';
 const day = [
   { when: 'Night', text: 'Wakes in pain. Sips mucuna: 10-15 min of crash and pressure, then relief, may sleep again' },
   { when: 'Waking', text: 'Shaking a lot, severe pain and stiffness' },
-  { when: 'Before eating', text: 'Sips mucuna on an empty stomach. Sometimes helps, sometimes not' },
+  { when: 'Before eating', text: 'Mucuna only when she feels she needs it. Sometimes helps, sometimes not' },
   { when: 'Meal', text: 'Any meal can set it off. Large meals worse' },
-  { when: '~20 min after', text: 'Crash: paralysis, stiffness, brain fog, pain, dragging body, low mood. 1-2 h, sometimes to next day' },
+  { when: 'Usually ~20 min after', text: 'Crash: paralysis, stiffness, brain fog, pain, dragging body, low mood. 1-2 h, sometimes to next day' },
 ];
 
 const known = [
   'Any meal can trigger a crash; large meals are worse',
+  'Timing varies: usually ~20 min after eating, sometimes at once or ~2 h later',
   'Water is always fine',
   'Mucuna eases morning shaking and pain within 10-15 min, but not reliably',
   'Diets followed loosely: low-histamine, low-FODMAP, gluten-free, no lactose / casein',
+  'Blood pressure and pulse normal during a severe reaction (13 Dec)',
 ];
 
 const unconfirmed = [
@@ -24,26 +26,36 @@ const unconfirmed = [
   'Fresh meals seem better, but are rarely possible',
 ];
 
-const suspects: { title: string; fits: string; against: string; lead?: boolean }[] = [
+const suspects: { title: string; fits: string; against: string }[] = [
   {
-    title: 'Levodopa "off" period',
-    fits: 'Morning off eased by mucuna. Crash is mostly movement. Unpredictable response. Large meals worse (slower stomach emptying, protein competes with levodopa).',
+    title: 'Levodopa: wearing off or peak dose',
+    fits: 'Morning off eased by mucuna. Crash is mostly movement. Large meals worse (protein competes with levodopa). Mucuna without carbidopa can also peak: the night sip brings 10-15 min of crash; on 12 Dec a reaction followed a dose just after a meal.',
     against: 'DaTscan (2015) showed only an early reduction; off periods usually come with clear dopamine loss. Not yet tested by changing mucuna timing.',
   },
   {
     title: 'Thyroid swing',
     fits: 'Overactive Jul 2026, briefly underactive Sep to Nov. Thyroid affects tremor, energy and gut speed.',
-    against: 'Levels normal now (20 Nov), and normal in Nov 2025 and Mar 2026. Doesn\'t explain the ~20 min timing.',
+    against: 'Levels normal now (20 Nov, 7 Dec), and normal in Nov 2025 and Mar 2026. Doesn\'t explain the ~20 min timing.',
   },
   {
     title: 'Food reaction (histamine / MCAS / SIBO)',
     fits: 'Any meal triggers it. Loose stools after meals. Reacts to medicines.',
-    against: 'Crash is mainly movement, not skin or gut. No flushing or hives. Tryptase normal within an hour of a crash; DAO normal (Apr 2026).',
+    against: 'No skin signs: no flushing or hives. Tryptase normal within an hour of a crash; DAO normal (Apr 2026).',
   },
   {
     title: 'Blood sugar swing',
     fits: 'Large meals worse. Annie\'s own suspicion.',
     against: 'No sweating or hunger during crashes. Never measured.',
+  },
+  {
+    title: 'Fast stomach emptying (early dumping)',
+    fits: 'Crash ~20 min after any food, when food first reaches the gut. Large meals worse. Loose stools after meals.',
+    against: 'Timing varies (13 Dec: at once). Mostly seen after stomach surgery. Racing pulse is typical; pulse was 79 in one severe reaction (13 Dec). Never tested.',
+  },
+  {
+    title: 'Functional disorder (FND)',
+    fits: 'Any food triggers it, even an apple. Blood pressure, pulse and tryptase normal in crashes. Antihistamines and diets haven\'t helped. Worse as fear of eating grows. Good and bad days.',
+    against: 'Real signs of parkinsonism (2015 DaTscan, examination). Diagnosed from positive signs, and she has never been examined for them.',
   },
 ];
 
@@ -52,6 +64,8 @@ const tests = [
   'Starchy breakfast vs protein breakfast, 3-4 days each',
   'Small meals vs large meals',
   'Daily log: mucuna time, meal, crash start, severity 0-10',
+  'Blood pressure and pulse before a meal, then at 10, 20 and 30 min',
+  'A short video of a crash, from the first bite',
 ];
 
 const tag = (label: string, dashed: boolean) => (
@@ -126,17 +140,14 @@ export function MealsSlide() {
             </div>
           </div>
 
-          {/* Suspected explanations, 2 x 2, filling the height */}
+          {/* Suspected explanations, 3 x 2, filling the height */}
           <div className="flex-1 flex flex-col min-h-0">
             <Heading kind={['suspected', true]}>Possible explanations</Heading>
-            <div className="flex-1 min-h-0 grid grid-cols-2 grid-rows-2 gap-3">
+            <div className="flex-1 min-h-0 grid grid-cols-3 grid-rows-2 gap-3">
               {suspects.map(s => (
                 <div key={s.title} className="rounded-md px-4 py-3 flex flex-col gap-2"
-                  style={{ border: '1px dashed var(--slide-accent)', backgroundColor: s.lead ? 'var(--slide-bg-muted)' : undefined }}>
-                  <div className="flex items-center gap-2">
-                    <span className="text-[14px] font-bold" style={{ color: 'var(--slide-primary)' }}>{t(s.title)}</span>
-                    {s.lead && <span className="text-[9px] font-bold" style={{ color: 'var(--slide-accent)' }}>★ {t('leading')}</span>}
-                  </div>
+                  style={{ border: '1px dashed var(--slide-accent)' }}>
+                  <span className="text-[14px] font-bold" style={{ color: 'var(--slide-primary)' }}>{t(s.title)}</span>
                   <p className="text-[12px] leading-snug" style={{ color: 'var(--slide-text)' }}><strong>{t('Fits:')}</strong> {t(s.fits)}</p>
                   <p className="text-[12px] leading-snug" style={{ color: 'var(--slide-text-muted)' }}><strong>{t('Against:')}</strong> {t(s.against)}</p>
                 </div>

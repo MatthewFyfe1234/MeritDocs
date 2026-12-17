@@ -1,0 +1,8 @@
+pharma hours: 0 projects whose steps overlapped left out, 936 kept
+run as: py -m simulation.unfolding pharma hours paired bounded, 2026-12-17 09:14
+pharma hours: the amount still to come after k steps done, typical error (median |actual -
+forecast| / forecast at r 0.5) and share over the forecast at r 0.8 (nominal 0.20); n checkpoints.
+  left out: 0 projects whose steps overlapped (936 kept); the whole-project forecast exhausted (no sample beyond the amount spent, scored as nothing still to come, a miss) at 43 checkpoints
+  after 1 done (n 794): model 19% (0.27) | adjusted 23% (0.30) | dependent - | baseline 41% (0.17) | remaining -
+      typical error in hours: model 0.14 | adjusted 0.17 | baseline 0.37
+      paired: the model's median closer in 578, the baseline's in 215, tied 1; sign test p 3.49e-39

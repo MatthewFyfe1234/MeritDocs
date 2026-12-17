@@ -19,7 +19,9 @@ than LEAST past projects match, as a context falls back, so its reference classe
 
    py -m simulation.new_descriptors <dataset>|all     writes the dataset's section of
                                                       data/prospectingclaude/new-descriptors.txt
-   py -m simulation.new_descriptors <dataset> forward     the variants FORWARD names on the forward folds"""
+   py -m simulation.new_descriptors <dataset> forward     the variants FORWARD names on the forward folds
+   py -m simulation.new_descriptors <dataset> described [forward]     the descriptors added 2026-12-15 (DESCRIBED),
+                                                      for sf-buildings, msha (hours), wahis and moodle (work)"""
 
 import contextlib
 import sys
@@ -74,8 +76,55 @@ RUNS = {
 }
 
 
-def run(dataset):
-    metric, variants = RUNS[dataset]
+def every(*but):
+    """What a dataset with no uses of its own reads, every descriptor and node, but those named."""
+    return lambda M: ({(x.id, d.name) for x in M["T"].nodes.values() for d in x.descriptors} | set(M["T"].nodes)) - set(but)
+
+
+# The descriptors added 2026-12-15, saying what the work is (each importer says how it is read), against what is read
+# now; all known when the project starts
+SF_WORKS = ["kitchen", "bathroom", "windows and doors", "roof", "siding", "decks and stairs", "signs and awnings",
+            "soft story", "structural", "partitions", "mechanical and electrical", "fire safety", "space added"]
+SF_BUILDING = ["building age", "building area", "lot area"]
+MSHA_WORK = ["mine employee hours", "mine parts worked", "miles from office"]
+permit = lambda *names: [("permit", n) for n in names]
+DESCRIBED = {
+    "sf-buildings": ("days", {
+        "now": (SF_NOW, []),
+        "and the purpose": (SF_NOW + permit("purpose"), permit("purpose")),
+        "and the kinds of work": (SF_NOW + permit(*SF_WORKS), []),
+        "and the purpose and kinds of work": (SF_NOW + permit("purpose", *SF_WORKS), permit("purpose")),
+        "and the change of use and units": (SF_NOW + permit("use changes", "units added"), permit("use changes")),
+        "and the building's age and areas": (SF_NOW + permit(*SF_BUILDING), []),
+        "and all of these": (SF_NOW + permit("purpose", "use changes", "units added", *SF_WORKS, *SF_BUILDING),
+                             permit("purpose", "use changes")),
+    }),
+    "msha": ("hours", {
+        "now": (MSHA_NOW, []),
+        **{f"and the {f}": (MSHA_NOW + [("inspection", f)], []) for f in MSHA_WORK},
+        "and all three": (MSHA_NOW + [("inspection", f) for f in MSHA_WORK], []),
+    }),
+    "wahis": ("days", {
+        "now, without the outbreaks near": (every(("outbreak", "outbreaks near")), []),
+        "and the outbreaks near": (every(), []),
+        "without the protocol": (every(("outbreak", "protocol")), []),     # 2026-12-16: its gain, the country kept
+    }),
+    "moodle": ("work", {
+        "now (nothing)": ([], []),
+        "the description's words": ([("issue", "description words")], []),
+        "code given": ([("issue", "code given")], []),
+        "both": ([("issue", "description words"), ("issue", "code given")], []),
+    }),
+}
+
+
+def read_now(metric, uses):
+    """The model reading the uses given, a list or every()'s choice, for the metric."""
+    return model(uses=lambda M: {**M["uses"], metric: set(uses(M) if callable(uses) else uses)})
+
+
+def run(dataset, runs=RUNS):
+    metric, variants = runs[dataset]
     M = business.load_model(dataset)
     kept = preparation.projects(M, preparation.settings(dataset))
     ids = [kept[k * len(kept) // N] for k in range(min(N, len(kept)))]
@@ -83,7 +132,7 @@ def run(dataset):
     with others(ids):
         for name, (uses, fall) in variants.items():
             with contextlib.ExitStack() as stack:
-                stack.enter_context(model(uses=lambda M, u=uses: {**M["uses"], metric: set(u)}))
+                stack.enter_context(read_now(metric, uses))
                 for d in fall:                           # each its own fallback, nested
                     stack.enter_context(descriptor_fallback(d, least=LEAST))
                 e = evaluation.evaluation(dataset, metric=metric, contexts=False, cap=None)
@@ -102,16 +151,16 @@ def run(dataset):
 FORWARD = {"sf-buildings": ["now", "and use", "and all five"]}
 
 
-def forward(dataset):
-    """The variants FORWARD names on the dataset's own forward folds (2026-11-28), each fold learning only from the
-       records ended before it, so the long-running projects are missing from the past: does a leave-one-out gain
-       hold there?"""
-    metric, variants = RUNS[dataset]
+def forward(dataset, given=RUNS):
+    """The variants FORWARD names, or every one of those described, on the dataset's own forward folds (2026-11-28),
+       each fold learning only from the records ended before it, so the long-running projects are missing from the
+       past: does a leave-one-out gain hold there?"""
+    metric, variants = given[dataset]
     runs = {}
-    for name in FORWARD[dataset]:
+    for name in FORWARD[dataset] if given is RUNS else variants:
         uses, fall = variants[name]
         with contextlib.ExitStack() as stack:
-            stack.enter_context(model(uses=lambda M, u=uses: {**M["uses"], metric: set(u)}))
+            stack.enter_context(read_now(metric, uses))
             for d in fall:
                 stack.enter_context(descriptor_fallback(d, least=LEAST))
             e = evaluation.evaluation(dataset, metric=metric, contexts=False)
@@ -127,13 +176,13 @@ def forward(dataset):
               f" {pct(s['typical']['baseline'])} ({two(s['summary'][0.8]['baseline'])})")
 
 
-def main(which, how=None):
-    for dataset in RUNS:
+def main(which, *how):
+    given = DESCRIBED if "described" in how else RUNS
+    for dataset in given:
         if which in ("all", dataset):
-            key = f"{dataset} forward" if how == "forward" else dataset
-            with across("new-descriptors.txt", key, list(RUNS)):
-                forward(dataset) if how == "forward" else run(dataset)
+            with across("new-descriptors.txt", " ".join([dataset, *how]), list(RUNS)):
+                (forward if "forward" in how else run)(dataset, given)
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "all", sys.argv[2] if len(sys.argv) > 2 else None)
+    main(sys.argv[1] if len(sys.argv) > 1 else "all", *sys.argv[2:])

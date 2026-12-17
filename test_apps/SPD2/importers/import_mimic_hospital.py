@@ -708,6 +708,47 @@ def read_extensions():
     return out
 
 
+SNN = DATA / DATASET_ID / "source" / "snn.json"         # added for the SNN paper's tests: names admissions
+YEAR_BAND = "year band"                                 # on the patient, not read by any forecast (see UNREAD)
+UNREAD = {YEAR_BAND}
+ICU_UNIT = "ICU unit"                                   # categorical, at Give drugs, fluids and blood
+CREATININE = ("creatinine peak", "creatinine last")      # numerical, at Analyse and report
+
+
+def read_snn():
+    """For the cut's admissions: the patient's year band (hosp/patients anchor_year_group, the years the shifted
+       dates stand for), the first ICU stay's unit and its start (icu/icustays), and the creatinine during the stay
+       (hosp/labevents, from the admission to the discharge): the highest and the last, each with its time."""
+    import polars as pl
+    from simulation.mimic_iv.source import read as table, timed_labs
+    wanted = set(admissions())
+    def rows(name, columns):                              # in the order asked, whatever the table's
+        return table(name, columns).select(columns).iter_rows()
+    adm = {str(h): (str(s), str(a)[:19], str(d)[:19])
+           for s, h, a, d in rows("hosp/admissions", ["subject_id", "hadm_id", "admittime", "dischtime"])
+           if str(h) in wanted}
+    band = {str(s): g for s, g in rows("hosp/patients", ["subject_id", "anchor_year_group"])}
+    icu = {}
+    for h, t, u in rows("icu/icustays", ["hadm_id", "intime", "first_careunit"]):
+        h, t = str(h), str(t)[:19]
+        if h in wanted and (h not in icu or t < icu[h][0]):
+            icu[h] = [t, u]
+    labs = timed_labs().filter((pl.col("lab") == "creatinine") & pl.col("value").is_not_null()
+                               & pl.col("hadm_id").cast(pl.Utf8).is_in(list(wanted)))
+    series = defaultdict(list)
+    for h, t, v in labs.select("hadm_id", "time", "value").iter_rows():
+        h, t = str(h), str(t)[:19]
+        if h in adm and adm[h][1] <= t <= adm[h][2]:
+            series[h].append((t, float(v)))
+    creatinine = {}
+    for h, s in series.items():
+        s.sort()
+        peak = max(s, key=lambda x: (x[1], x[0]))
+        creatinine[h] = {"creatinine peak": list(peak), "creatinine last": list(s[-1])}
+    return {"band": {h: band[s] for h, (s, _, _) in adm.items() if band.get(s)}, "icu": icu,
+            "creatinine": creatinine}
+
+
 def st_median(xs):
     import statistics
     return round(statistics.median(xs), 2)
@@ -790,6 +831,7 @@ def derive():
     responses = cached(RESPONSES, [], read_responses)
     ventilated = cached(VENTILATION, [], read_ventilation)
     ext = cached(EXTENSIONS, [], read_extensions)
+    snn = cached(SNN, [], read_snn)
     # the scoped descriptors each further metric reads, {metric: (step, descriptor)}: a lab before a decision or a
     # dose, the filter's early wear (2026-12-02)
     scoped = {**{f"{stem} {k}": (WARD, f"{ORDERS[stem][2]} before {stem} {k}") for stem in ORDERS
@@ -1038,7 +1080,11 @@ def derive():
                              for x in ({"name": dose, "kind": "numerical", "steps": [sid[step]]},
                                        {"name": m, "kind": "numerical", "steps": [sid[step]], "depends": dose})],
                            *([{"name": "filter life", "kind": "numerical", "steps": [sid[FILTRATION]]}]
-                             if FILTRATION in sid else [])]}
+                             if FILTRATION in sid else []),
+                           # for the SNN paper's tests: the ICU's unit, the creatinine during the stay
+                           *([{"name": ICU_UNIT, "kind": "categorical", "steps": [sid[ICU]]}] if ICU in sid else []),
+                           *[{"name": m, "kind": "numerical", "steps": [sid[QUANTITY["tests"]]]}
+                             for m in CREATININE if QUANTITY["tests"] in sid]]}
 
     # the specification: the kept nodes, each with the kept steps it brings; the patient n0, as dataset.json names it
     nid = {p: "n0" if p == "Patient" else slug(p) for p in kept_nodes}
@@ -1059,7 +1105,8 @@ def derive():
                                                  # emergency, known before an elective operation, as mimic-iv reads it
                                                  ("case type", "categorical"),
                                                  # the diagnoses beyond the principal ones (the source's Comorbidities)
-                                                 ("comorbidities", "numerical"))] \
+                                                 ("comorbidities", "numerical"),
+                                                 (YEAR_BAND, "categorical"))] \
             + [{"name": lab, "kind": "numerical", "steps": [sid[step]]}   # the lab before a decision informs its step
                for step, lab, _ in DECISIONS.values() if step in sid] \
             + [{"name": d, "kind": "numerical", "steps": [sid[step]]} for step, d in scoped.values() if step in sid] \
@@ -1109,6 +1156,7 @@ def derive():
             extra = more["patient"].get(h, {})
             values = {"age": info[h]["age"], "sex": info[h]["sex"], "admission route": info[h]["admission"],
                       "case type": info[h]["type"], "comorbidities": comorbid.get(h, 0),
+                      **({YEAR_BAND: snn["band"][h]} if h in snn["band"] else {}),
                       **{n: extra[n] for n in ("weight", "height", "prior admissions") if extra.get(n) is not None},
                       **quantities["labs"].get(h, {}),
                       **{lab: d[2] for m, (step, lab, _) in DECISIONS.items() if step in sid
@@ -1148,6 +1196,14 @@ def derive():
         a = responses["antibiotic"].get(h)                # the material chosen at the first antibiotic decision
         if a and WARD in ran:
             trace.append(record(h, sid[WARD], a[0], "first antibiotic", a[1]))
+        u = snn["icu"].get(h)                             # the first ICU stay's unit, dated at its start
+        if u and ICU in ran:
+            trace.append(record(h, sid[ICU], u[0], ICU_UNIT, u[1]))
+        if QUANTITY["tests"] in ran:                      # the creatinine during the stay, dated at its reading
+            for m in CREATININE:
+                c = snn["creatinine"].get(h, {}).get(m)
+                if c:
+                    trace.append(record(h, sid[QUANTITY["tests"]], c[0], m, c[1]))
         back = responses["readmitted"].get(h)             # dated at the discharge, when the stay is known whole
         if back and OUTCOME["destination"] in ran:
             trace.append(record(h, sid[OUTCOME["destination"]], back[0], "readmitted", back[1]))
@@ -1189,7 +1245,7 @@ def derive():
     from importers.common import declare_uses
     decided = {lab for _, lab, _ in DECISIONS.values()}
     root = spec["descriptors"]
-    later = decided | {d for _, d in scoped.values()}
+    later = decided | {d for _, d in scoped.values()} | UNREAD
     declare_uses(DATASET_ID, "duration", sorted(f"n0.{d['name']}" for d in root if d["name"] not in later)
                  + sorted(n for n in nid.values() if n != "n0"))
     # each further metric: the patient's descriptors known at arrival, and its own scoped one (2026-12-02)
@@ -1200,6 +1256,10 @@ def derive():
     for m, (step, dose_metric, *_) in RESPONSE.items():
         if step in sid:
             declare_uses(DATASET_ID, dose_metric, base)
+    # the metrics that read everything read everything but UNREAD, as before it was added
+    every = sorted(f"n0.{d['name']}" for d in root if d["name"] not in UNREAD) + sorted(n for n in nid.values() if n != "n0")
+    for m in ("tests", "tests per day", "readmitted", "ventilation hours"):
+        declare_uses(DATASET_ID, m, every)
 
 
 if __name__ == "__main__":

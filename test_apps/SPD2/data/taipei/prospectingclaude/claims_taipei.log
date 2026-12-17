@@ -1,0 +1,11 @@
+taipei days: 441 projects
+  correlation: intraclass correlation of the steps' log errors within projects +0.17 (435 projects with 2+ steps); over r 0.8: steps 0.43, totals 0.56
+  interaction: rank correlation of the project's log error with its distinct nodes +0.15, with how many others select the same nodes +0.15; over r 0.8 for the quarter with most nodes 0.47, the rarest quarter 0.47
+  order: the elapsed value, along paths 38% (over 0.56) against the steps' sum 38% (over 0.56); projects whose steps overlapped 0%
+  percentiles: totals over the r 0.8 of the sum 0.56, over the sum of r 0.8s 0.46 (nominal 0.20); the sum of r 0.8s 1.10 times the r 0.8 of the sum (median)
+  warning, half the steps done (441 projects, overruns 56%): any step over: raised 31%, followed by an overrun 79%, catching 44% of overruns; their sum over: raised 31%, followed by an overrun 79%, catching 44% of overruns
+  warning, half the steps done, the 10 already past the whole's r 0.8 left out (431 projects, overruns 55%): any step over: raised 30%, followed by an overrun 78%, catching 42% of overruns; their sum over: raised 30%, followed by an overrun 78%, catching 42% of overruns
+  warning, half the steps done, clean: the steps still to come over their own r 0.8 (441 projects, 57% of them): any step over: raised 31%, followed 63%, catching 34%; their sum over: raised 31%, followed 63%, catching 34%
+  warning, a third of the steps done (441 projects, overruns 56%): any step over: raised 0%, followed by an overrun nan%, catching 0% of overruns; their sum over: raised 0%, followed by an overrun nan%, catching 0% of overruns
+  warning, a third of the steps done, the 7 already past the whole's r 0.8 left out (434 projects, overruns 56%): any step over: raised 0%, followed by an overrun nan%, catching 0% of overruns; their sum over: raised 0%, followed by an overrun nan%, catching 0% of overruns
+  warning, a third of the steps done, clean: the steps still to come over their own r 0.8 (441 projects, 56% of them): any step over: raised 0%, followed nan%, catching 0%; their sum over: raised 0%, followed nan%, catching 0%

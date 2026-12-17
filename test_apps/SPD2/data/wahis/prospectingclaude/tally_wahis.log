@@ -1,0 +1,128 @@
+
+evaluation-days-tally-none: wahis days, 500 projects tested
+  whole project: model 55%, baseline 72%, scored on 244 (forecast: model 313, baseline 244, both 244)
+  over at r 0.5 (nominal 0.50): model 0.54, baseline 0.63
+  over at r 0.8 (nominal 0.20): model 0.39, baseline 0.51
+  over at r 0.9 (nominal 0.10): model 0.32, baseline 0.46
+  step confirm (n 500): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step cull (n 378): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step disinfect (n 366): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step dispose (n 293): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step movement (n 320): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step quarantine (n 217): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step resolve (n 500): model 58%, plain 86%, over at r 0.5 / 0.8 0.56 / 0.43
+  step screen (n 192): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step survey_in (n 337): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step survey_out (n 225): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step trace (n 274): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step vaccinate (n 10): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step wildlife (n 84): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step zone (n 263): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check baseline: exceeded at r 0.8 in 0.51
+
+tally-weekday: {'Mon': 14769, 'Tue': 13256, 'Wed': 12486, 'Fri': 11866, 'Sat': 9833, 'Sun': 8121, 'Thu': 11655}
+
+evaluation-days-tally-weekday: wahis days, 500 projects tested
+  whole project: model 61%, baseline 72%, scored on 244 (forecast: model 313, baseline 244, both 244)
+  over at r 0.5 (nominal 0.50): model 0.56, baseline 0.63
+  over at r 0.8 (nominal 0.20): model 0.39, baseline 0.51
+  over at r 0.9 (nominal 0.10): model 0.36, baseline 0.46
+  step confirm (n 500): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step cull (n 378): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step disinfect (n 366): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step dispose (n 293): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step movement (n 320): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step quarantine (n 217): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step resolve (n 500): model 66%, plain 86%, over at r 0.5 / 0.8 0.58 / 0.42
+  step screen (n 192): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step survey_in (n 337): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step survey_out (n 225): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step trace (n 274): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step vaccinate (n 10): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step wildlife (n 84): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step zone (n 263): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check baseline: exceeded at r 0.8 in 0.51
+
+tally-weekday-placebo: {'Sun': 8121, 'Fri': 11866, 'Mon': 14769, 'Sat': 9833, 'Thu': 11655, 'Tue': 13256, 'Wed': 12486}
+
+evaluation-days-tally-weekday-placebo: wahis days, 500 projects tested
+  whole project: model 60%, baseline 72%, scored on 244 (forecast: model 313, baseline 244, both 244)
+  over at r 0.5 (nominal 0.50): model 0.53, baseline 0.63
+  over at r 0.8 (nominal 0.20): model 0.40, baseline 0.51
+  over at r 0.9 (nominal 0.10): model 0.35, baseline 0.46
+  step confirm (n 500): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step cull (n 378): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step disinfect (n 366): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step dispose (n 293): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step movement (n 320): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step quarantine (n 217): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step resolve (n 500): model 62%, plain 86%, over at r 0.5 / 0.8 0.55 / 0.43
+  step screen (n 192): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step survey_in (n 337): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step survey_out (n 225): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step trace (n 274): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step vaccinate (n 10): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step wildlife (n 84): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step zone (n 263): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check baseline: exceeded at r 0.8 in 0.51
+
+tally-month: {'01': 13273, '02': 7989, '03': 14092, '04': 8551, '05': 3452, '06': 2291, '07': 2209, '08': 2118, '09': 2917, '10': 4418, '11': 9795, '12': 10881}
+
+evaluation-days-tally-month: wahis days, 500 projects tested
+  whole project: model 82%, baseline 72%, scored on 244 (forecast: model 313, baseline 244, both 244)
+  over at r 0.5 (nominal 0.50): model 0.59, baseline 0.63
+  over at r 0.8 (nominal 0.20): model 0.50, baseline 0.51
+  over at r 0.9 (nominal 0.10): model 0.45, baseline 0.46
+  step confirm (n 500): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step cull (n 378): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step disinfect (n 366): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step dispose (n 293): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step movement (n 320): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step quarantine (n 217): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step resolve (n 500): model 75%, plain 86%, over at r 0.5 / 0.8 0.60 / 0.52
+  step screen (n 192): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step survey_in (n 337): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step survey_out (n 225): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step trace (n 274): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step vaccinate (n 10): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step wildlife (n 84): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step zone (n 263): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.50
+      check baseline: exceeded at r 0.8 in 0.51
+
+tally-month-placebo: {'03': 14092, '12': 10881, '11': 9795, '01': 13273, '04': 8551, '08': 2118, '07': 2209, '10': 4418, '05': 3452, '02': 7989, '06': 2291, '09': 2917}
+
+evaluation-days-tally-month-placebo: wahis days, 500 projects tested
+  whole project: model 55%, baseline 72%, scored on 244 (forecast: model 313, baseline 244, both 244)
+  over at r 0.5 (nominal 0.50): model 0.54, baseline 0.63
+  over at r 0.8 (nominal 0.20): model 0.40, baseline 0.51
+  over at r 0.9 (nominal 0.10): model 0.37, baseline 0.46
+  step confirm (n 500): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step cull (n 378): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step disinfect (n 366): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step dispose (n 293): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step movement (n 320): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step quarantine (n 217): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step resolve (n 500): model 57%, plain 86%, over at r 0.5 / 0.8 0.55 / 0.43
+  step screen (n 192): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step survey_in (n 337): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step survey_out (n 225): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step trace (n 274): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step vaccinate (n 10): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step wildlife (n 84): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step zone (n 263): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check baseline: exceeded at r 0.8 in 0.51
+
+wahis, whole project: typical error, each run on what it forecast | on the 313 projects every run forecast, with the share over at r 0.8
+  none: 313 of 500 forecast, 58% | 58%, 0.43
+  tally-weekday: 313 of 500 forecast, 66% | 66%, 0.42
+  tally-weekday-placebo: 313 of 500 forecast, 62% | 62%, 0.43
+  tally-month: 313 of 500 forecast, 75% | 75%, 0.52
+  tally-month-placebo: 313 of 500 forecast, 57% | 57%, 0.43
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check tally-month: exceeded at r 0.8 in 0.52

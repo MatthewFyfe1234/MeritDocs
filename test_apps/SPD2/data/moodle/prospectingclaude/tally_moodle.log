@@ -1,0 +1,84 @@
+
+evaluation-turnaround-tally-none: moodle turnaround, 500 projects tested
+  whole project: model 62%, baseline 65%, scored on 500 (forecast: model 500, baseline 500, both 500)
+  over at r 0.5 (nominal 0.50): model 0.46, baseline 0.51
+  over at r 0.8 (nominal 0.20): model 0.25, baseline 0.29
+  over at r 0.9 (nominal 0.10): model 0.15, baseline 0.19
+  step develop (n 193): model 98%, plain 98%, over at r 0.5 / 0.8 0.55 / 0.21
+  step integrate (n 500): model 66%, plain 66%, over at r 0.5 / 0.8 0.36 / 0.14
+  step peer-review (n 389): model 100%, plain 99%, over at r 0.5 / 0.8 0.52 / 0.28
+  step test (n 500): model 82%, plain 82%, over at r 0.5 / 0.8 0.52 / 0.22
+
+tally-hour: {'21': 1186, '13': 1954, '07': 2214, '08': 2198, '11': 2819, '12': 2646, '19': 1726, '20': 1195, '22': 1414, '01': 1428, '15': 2887, '18': 1815, '23': 2098, '16': 2603, '17': 2322, '09': 2252, '14': 2549, '02': 2816, '03': 3892, '06': 1695, '10': 2420, '00': 2386, '04': 1532, '05': 1572}
+
+evaluation-turnaround-tally-hour: moodle turnaround, 500 projects tested
+  whole project: model 64%, baseline 65%, scored on 500 (forecast: model 500, baseline 500, both 500)
+  over at r 0.5 (nominal 0.50): model 0.48, baseline 0.51
+  over at r 0.8 (nominal 0.20): model 0.26, baseline 0.29
+  over at r 0.9 (nominal 0.10): model 0.15, baseline 0.19
+  step develop (n 193): model 97%, plain 98%, over at r 0.5 / 0.8 0.56 / 0.24
+  step integrate (n 500): model 66%, plain 66%, over at r 0.5 / 0.8 0.41 / 0.16
+  step peer-review (n 389): model 99%, plain 99%, over at r 0.5 / 0.8 0.53 / 0.28
+  step test (n 500): model 89%, plain 82%, over at r 0.5 / 0.8 0.53 / 0.24
+
+tally-hour-placebo: {'09': 2252, '16': 2603, '07': 2214, '23': 2098, '10': 2420, '22': 1414, '04': 1532, '01': 1428, '15': 2887, '03': 3892, '12': 2646, '20': 1195, '11': 2819, '13': 1954, '05': 1572, '21': 1186, '08': 2198, '14': 2549, '02': 2816, '17': 2322, '18': 1815, '00': 2386, '19': 1726, '06': 1695}
+
+evaluation-turnaround-tally-hour-placebo: moodle turnaround, 500 projects tested
+  whole project: model 61%, baseline 65%, scored on 500 (forecast: model 500, baseline 500, both 500)
+  over at r 0.5 (nominal 0.50): model 0.47, baseline 0.51
+  over at r 0.8 (nominal 0.20): model 0.25, baseline 0.29
+  over at r 0.9 (nominal 0.10): model 0.14, baseline 0.19
+  step develop (n 193): model 98%, plain 98%, over at r 0.5 / 0.8 0.54 / 0.22
+  step integrate (n 500): model 66%, plain 66%, over at r 0.5 / 0.8 0.37 / 0.14
+  step peer-review (n 389): model 99%, plain 99%, over at r 0.5 / 0.8 0.52 / 0.28
+  step test (n 500): model 81%, plain 82%, over at r 0.5 / 0.8 0.52 / 0.22
+
+tally-weekday: {'Tue': 11325, 'Wed': 8317, 'Thu': 7019, 'Fri': 6016, 'Sun': 2137, 'Mon': 15659, 'Sat': 1146}
+
+evaluation-turnaround-tally-weekday: moodle turnaround, 500 projects tested
+  whole project: model 59%, baseline 65%, scored on 500 (forecast: model 500, baseline 500, both 500)
+  over at r 0.5 (nominal 0.50): model 0.49, baseline 0.51
+  over at r 0.8 (nominal 0.20): model 0.25, baseline 0.29
+  over at r 0.9 (nominal 0.10): model 0.16, baseline 0.19
+  step develop (n 193): model 97%, plain 98%, over at r 0.5 / 0.8 0.52 / 0.20
+  step integrate (n 500): model 51%, plain 66%, over at r 0.5 / 0.8 0.49 / 0.19
+  step peer-review (n 389): model 97%, plain 99%, over at r 0.5 / 0.8 0.51 / 0.28
+  step test (n 500): model 57%, plain 82%, over at r 0.5 / 0.8 0.52 / 0.24
+
+tally-weekday-placebo: {'Wed': 8317, 'Sun': 2137, 'Mon': 15659, 'Tue': 11325, 'Fri': 6016, 'Thu': 7019, 'Sat': 1146}
+
+evaluation-turnaround-tally-weekday-placebo: moodle turnaround, 500 projects tested
+  whole project: model 63%, baseline 65%, scored on 500 (forecast: model 500, baseline 500, both 500)
+  over at r 0.5 (nominal 0.50): model 0.46, baseline 0.51
+  over at r 0.8 (nominal 0.20): model 0.25, baseline 0.29
+  over at r 0.9 (nominal 0.10): model 0.15, baseline 0.19
+  step develop (n 193): model 99%, plain 98%, over at r 0.5 / 0.8 0.54 / 0.22
+  step integrate (n 500): model 65%, plain 66%, over at r 0.5 / 0.8 0.36 / 0.14
+  step peer-review (n 389): model 99%, plain 99%, over at r 0.5 / 0.8 0.52 / 0.28
+  step test (n 500): model 82%, plain 82%, over at r 0.5 / 0.8 0.51 / 0.21
+
+tally-month: {'04': 5109, '05': 4832, '06': 3891, '07': 4221, '08': 4219, '09': 3967, '10': 5659, '11': 5294, '12': 3375, '01': 3603, '02': 3260, '03': 4189}
+
+evaluation-turnaround-tally-month: moodle turnaround, 500 projects tested
+  whole project: model 65%, baseline 65%, scored on 500 (forecast: model 500, baseline 500, both 500)
+  over at r 0.5 (nominal 0.50): model 0.46, baseline 0.51
+  over at r 0.8 (nominal 0.20): model 0.26, baseline 0.29
+  over at r 0.9 (nominal 0.10): model 0.16, baseline 0.19
+  step develop (n 193): model 98%, plain 98%, over at r 0.5 / 0.8 0.57 / 0.22
+  step integrate (n 500): model 67%, plain 66%, over at r 0.5 / 0.8 0.37 / 0.15
+  step peer-review (n 389): model 99%, plain 99%, over at r 0.5 / 0.8 0.52 / 0.29
+  step test (n 500): model 84%, plain 82%, over at r 0.5 / 0.8 0.53 / 0.22
+
+tally-month-placebo: {'03': 4189, '04': 5109, '01': 3603, '08': 4219, '05': 4832, '12': 3375, '11': 5294, '07': 4221, '06': 3891, '10': 5659, '09': 3967, '02': 3260}
+
+evaluation-turnaround-tally-month-placebo: moodle turnaround, 500 projects tested
+  whole project: model 63%, baseline 65%, scored on 500 (forecast: model 500, baseline 500, both 500)
+  over at r 0.5 (nominal 0.50): model 0.46, baseline 0.51
+  over at r 0.8 (nominal 0.20): model 0.25, baseline 0.29
+  over at r 0.9 (nominal 0.10): model 0.16, baseline 0.19
+  step develop (n 193): model 98%, plain 98%, over at r 0.5 / 0.8 0.55 / 0.22
+  step integrate (n 500): model 65%, plain 66%, over at r 0.5 / 0.8 0.36 / 0.13
+  step peer-review (n 389): model 99%, plain 99%, over at r 0.5 / 0.8 0.53 / 0.28
+  step test (n 500): model 82%, plain 82%, over at r 0.5 / 0.8 0.51 / 0.22
+
+moodle: not scored together, moodle: not to be compared, made before the forecasting code of 2026-12-16 22:42 and the others after: evaluation-turnaround-tally-none.json, evaluation-turnaround-tally-hour.json, evaluation-turnaround-tally-hour-placebo.json, evaluation-turnaround-tally-weekday.json, evaluation-turnaround-tally-weekday-placebo.json, evaluation-turnaround-tally-month.json

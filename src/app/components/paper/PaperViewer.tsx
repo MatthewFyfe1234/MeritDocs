@@ -64,6 +64,8 @@ const CSS = `
 .paper-table-rotated td { padding-top: .3mm; padding-bottom: .3mm; line-height: 1.15; }
 .paper-table-rotated td:not(:first-child) { padding: .3mm .6mm; white-space: nowrap; }
 .paper-table-rotated td:nth-child(8), .paper-table-rotated td:nth-child(12), .paper-table-rotated thead tr:nth-child(2) th:nth-child(7), .paper-table-rotated thead tr:nth-child(2) th:nth-child(11), .paper-table-rotated thead tr:first-child th:nth-child(3), .paper-table-rotated thead tr:first-child th:nth-child(4) { border-left: 1px solid #999; }
+.paper-table-rotated.groups-444 td:nth-child(8), .paper-table-rotated.groups-444 td:nth-child(12), .paper-table-rotated.groups-444 thead tr:nth-child(2) th:nth-child(7), .paper-table-rotated.groups-444 thead tr:nth-child(2) th:nth-child(11) { border-left: none; }
+.paper-table-rotated.groups-444 td:nth-child(6), .paper-table-rotated.groups-444 td:nth-child(10), .paper-table-rotated.groups-444 thead tr:nth-child(2) th:nth-child(5), .paper-table-rotated.groups-444 thead tr:nth-child(2) th:nth-child(9) { border-left: 1px solid #999; }
 
 .paper-thm { margin: 0 0 1em; break-inside: avoid; }
 .paper-thm > :last-child { margin-bottom: 0; }

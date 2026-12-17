@@ -1,39 +1,21 @@
 """The fit behind a numerical forecast, F_m(theta(D)) over R: least squares on the points' inputs, the residuals
    resampled around the fit at the project's own inputs. Least squares is this implementation's choice of fit; the
-   paper leaves it open. Used by forecasting.distribution; nothing here reads the model."""
+   paper leaves it open. Used by forecasting.distribution; nothing here reads the model. The arithmetic is done in
+   blocks (NumPy), one row of X a point's inputs after a constant."""
 
+import os
 from bisect import bisect_left
 
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")       # one thread a process: the tests run side by side
 
-class _Leaving:
-    """The residuals of a group's points but one, at position left, each worked out when drawn: the sequence
-       fitted_samples resamples, without building it for every project forecast."""
-
-    def __init__(self, X, ys, b, left):
-        self.X, self.ys, self.b, self.left = X, ys, b, left
-
-    def __len__(self):
-        return len(self.ys) - (self.left is not None)
-
-    def __getitem__(self, j):
-        if self.left is not None and j >= self.left:
-            j += 1
-        return self.ys[j] - sum(bk * vk for bk, vk in zip(self.b, self.X[j]))
+import numpy as np                                       # noqa: E402
 
 
 def fitted_samples(matching, x, rng, samples):
     """A numerical metric's samples from the matching points: the fit at x with its residuals resampled, or the
        matching values resampled where the points cannot fix the fit."""
-    kept = independent([px for px, _ in matching])
-    pick = lambda v: [1] + [v[k] for k in kept]
-    b = least_squares([pick(px) for px, _ in matching], [y for _, y in matching])
-    if b is None:
-        ys = [y for _, y in matching]
-        return [rng.choice(ys) for _ in range(samples)]
-    fitted = lambda v: sum(bk * vk for bk, vk in zip(b, pick(v)))
-    residuals = [y - fitted(px) for px, y in matching]
-    centre = fitted(x)
-    return [centre + rng.choice(residuals) for _ in range(samples)]
+    held = _fit([px for px, _ in matching], [y for _, y in matching])
+    return _whole(held, x, rng, samples)
 
 
 def group_samples(memo, gkey, group, i, x, rng, samples):
@@ -43,60 +25,49 @@ def group_samples(memo, gkey, group, i, x, rng, samples):
        fit is the group's own, exactly as fitted_samples finds it. Where it is, its point is taken out of the group's
        normal equations before they are solved, the same fit to rounding; None, for fitted_samples to refit, where
        taking it out could change which inputs the points separate (an input's own variation, after the inputs
-       before it, close to the threshold independent applies) or the solve's pivots."""
+       before it, close to the threshold independent applies) or leaves too few points."""
     held = memo.get(("fit", gkey))
-    if held is None or held["n"] != len(group):          # the group grows as projects join it (see distribution)
-        rows = [px for _, px, _ in group]
-        kept = independent(rows)
-        X = [[1] + [px[k] for k in kept] for px in rows]
-        ys = [y for _, _, y in group]
-        held = memo[("fit", gkey)] = {"n": len(group), "ids": [p for p, _, _ in group], "kept": kept, "X": X,
-                                      "ys": ys, "A": _normal(X, ys), "whole": None}
-    kept, X, ys = held["kept"], held["X"], held["ys"]
+    if held is None or len(held["ys"]) != len(group):    # the group grows as projects join it (see distribution)
+        held = memo[("fit", gkey)] = _fit([px for _, px, _ in group], [y for _, _, y in group])
+        held["ids"] = [p for p, _, _ in group]
     at = bisect_left(held["ids"], i)
-    left = at if at < len(held["ids"]) and held["ids"][at] == i else None
-    centre = lambda b: sum(bk * vk for bk, vk in zip(b, [1] + [x[k] for k in kept]))
-    if left is None:                                     # i not among them: the whole group, as fitted_samples
-        if held["whole"] is None:
-            held["whole"] = (least_squares(X, ys),)
-        b = held["whole"][0]
-        if b is None:
-            return [rng.choice(ys) for _ in range(samples)]
-        return [centre(b) + rng.choice(_Leaving(X, ys, b, None)) for _ in range(samples)]
-    k = len(kept) + 1
+    if at == len(held["ids"]) or held["ids"][at] != i:   # i not among them: the whole group, as fitted_samples
+        return _whole(held, x, rng, samples)
+    X, ys, k = held["X"], held["ys"], len(held["kept"]) + 1
     if len(ys) - 1 <= k:
         return None
-    row, y = X[left], ys[left]
-    A = [[held["A"][p][q] - row[p] * row[q] for q in range(k)] + [held["A"][p][k] - row[p] * y] for p in range(k)]
-    # each kept input's variation left after the constant and the inputs before it, from A: well clear of the
-    # threshold independent applies (1e-9 of its size), so that leaving i's point out keeps the same inputs
-    for c in range(1, k):
-        sub = [[A[p][q] for q in range(c)] + [A[p][c]] for p in range(c)]
-        w = _solve(sub)
-        if w is None:
+    row = X[at]
+    A = held["A"] - np.outer(row, np.append(row, ys[at]))
+    # each kept input's variation left after the constant and the inputs before it: well clear of the threshold
+    # independent applies (1e-9 of its size), so that leaving i's point out keeps the same inputs
+    size, b = np.diag(A).copy(), np.empty(k)
+    for c in range(k):                                   # elimination in order, the pivots that variation
+        if A[c, c] <= (1e-6 * max(size[c], 1) if c else 0):
             return None
-        rest = A[c][c] - sum(wq * A[q][c] for q, wq in enumerate(w))
-        if rest <= 1e-6 * max(A[c][c], 1):
-            return None
-    b = _solve(A)
-    if b is None:
-        return None
-    return [centre(b) + rng.choice(_Leaving(X, ys, b, left)) for _ in range(samples)]
+        A[c + 1:] -= (A[c + 1:, c] / A[c, c])[:, None] * A[c]
+    for c in reversed(range(k)):
+        b[c] = (A[c, k] - A[c, c + 1:k] @ b[c + 1:]) / A[c, c]
+    drawn = _draws(rng, len(ys) - 1, samples)
+    drawn += drawn >= at                                 # i's own residual passed over
+    return _around(held, b, x, drawn)
 
 
 def independent(rows):
     """The inputs, by position, that each add something to a constant and the inputs kept before them,
        across the points' rows. An input alike in every point, or fixed by others, such as a sum of
        equal values and their number, is one the points cannot separate."""
-    basis, kept = [[1.0] * len(rows)], []
-    for k in range(len(rows[0]) if rows else 0):
-        v = [float(row[k]) for row in rows]
-        size = sum(a * a for a in v)
+    if not len(rows):
+        return []
+    R = np.asarray(rows, dtype=float).reshape(len(rows), -1)
+    basis, kept = [np.full(len(R), len(R) ** -0.5)], []
+    for k in range(R.shape[1]):
+        v = R[:, k]
+        size = v @ v
         for b in basis:                              # remove what the inputs kept already explain
-            f = sum(a * c for a, c in zip(v, b)) / sum(c * c for c in b)
-            v = [a - f * c for a, c in zip(v, b)]
-        if sum(a * a for a in v) > 1e-9 * max(size, 1):
-            basis.append(v)
+            v = v - (v @ b) * b
+        rest = v @ v
+        if rest > 1e-9 * max(size, 1):
+            basis.append(v / rest ** 0.5)
             kept.append(k)
     return kept
 
@@ -106,14 +77,49 @@ def least_squares(X, y):
        cannot fix them, being too few or all alike in some descriptor."""
     if len(X) <= len(X[0]):
         return None
-    return _solve(_normal(X, y))
+    X = np.asarray(X, dtype=float)
+    return _solve(_normal(X, np.asarray(y, dtype=float)).tolist())
+
+
+def _fit(rows, ys):
+    """The points' fit: the inputs kept, X (a constant and those inputs), the values, the normal equations and,
+       worked out when first read (see _whole), the coefficients."""
+    R = np.asarray(rows, dtype=float).reshape(len(rows), -1)
+    kept, ys = independent(R), np.asarray(ys, dtype=float)
+    X = np.column_stack([np.ones(len(R)), R[:, kept]])
+    return {"kept": kept, "X": X, "ys": ys, "A": _normal(X, ys)}
+
+
+def _whole(held, x, rng, samples):
+    """Samples from every point of a fit: the fit at x with its residuals resampled, or the values where the points
+       cannot fix it."""
+    X, ys = held["X"], held["ys"]
+    if "b" not in held:
+        held["b"] = _solve(held["A"].tolist()) if len(X) > X.shape[1] else None
+    drawn = _draws(rng, len(ys), samples)
+    return ys[drawn].tolist() if held["b"] is None else _around(held, np.array(held["b"]), x, drawn)
+
+
+def _around(held, b, x, drawn):
+    """The fit b read at x, plus the residuals of the points drawn."""
+    centre = b[0] + sum(b[1:] * [x[k] for k in held["kept"]])
+    return (centre + (held["ys"][drawn] - held["X"][drawn] @ b)).tolist()
+
+
+def _draws(rng, n, samples):
+    """The positions of samples points drawn from n, the ones rng.choice would draw one by one: a random word each,
+       cut to n's bits, those past n passed over."""
+    bits, drawn = n.bit_length(), np.empty(0, dtype=np.int64)
+    while len(drawn) < samples:
+        words = int((samples - len(drawn)) * 2 ** bits / n * 1.05) + 32
+        found = np.frombuffer(rng.getrandbits(32 * words).to_bytes(4 * words, "little"), dtype="<u4") >> (32 - bits)
+        drawn = np.concatenate([drawn, found[found < n].astype(np.int64)])
+    return drawn[:samples]
 
 
 def _normal(X, y):
     """The normal equations of X b = y, k rows of k + 1: X'X beside X'y."""
-    k = len(X[0])
-    return [[sum(row[p] * row[q] for row in X) for q in range(k)] + [sum(row[p] * v for row, v in zip(X, y))]
-            for p in range(k)]
+    return np.column_stack([X.T @ X, X.T @ y])
 
 
 def _solve(A):

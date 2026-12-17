@@ -1,0 +1,17 @@
+
+evaluation-days-both-bounded.json: 441 of 441 projects both forecast
+  typical: model 35%, baseline 42%; model less baseline, 95% -11 to -3 points
+  by actual: model 29%, baseline 32%; model less baseline, 95% -4 to +0 points
+  log error: model 0.33, baseline 0.37; model less baseline, 95% -0.075 to -0.012
+  pinball: model 0.27, baseline 0.31; model less baseline, 95% -0.133 to +0.058
+  over 0.8: model 0.49, baseline 0.54; model less baseline, 95% -0.088 to -0.025
+
+evaluation-days-both-bounded-cap.json: 441 of 441 projects both forecast
+  typical: model 36%, baseline 43%; model less baseline, 95% -10 to -2 points
+  by actual: model 30%, baseline 32%; model less baseline, 95% -4 to -0 points
+  log error: model 0.33, baseline 0.37; model less baseline, 95% -0.060 to -0.011
+  pinball: model 0.28, baseline 0.32; model less baseline, 95% -0.156 to +0.068
+  over 0.8: model 0.54, baseline 0.59; model less baseline, 95% -0.077 to -0.016
+
+evaluation-days-both-bounded-cap-filed.json: 2 of 2 projects both forecast
+  too few to score

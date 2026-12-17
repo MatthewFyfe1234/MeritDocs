@@ -1,17 +1,16 @@
+run as: py -m simulation.unfolding bpic2012 turnaround 1500 paired bounded, 2026-12-17 09:17
 bpic2012 turnaround: the amount still to come after k steps done, typical error (median |actual -
 forecast| / forecast at r 0.5) and share over the forecast at r 0.8 (nominal 0.20); n checkpoints.
-  left out: 0 projects whose steps overlapped (9606 kept); the whole-project forecast exhausted (no sample beyond the amount spent, scored as nothing still to come, a miss) at 6 checkpoints
-  after 1 done (n 296): model 47% (0.25) | adjusted 94% (0.41) | dependent - | baseline 45% (0.31) | remaining -
-      typical error in turnaround: model 131.34 | adjusted 304.95 | baseline 125.66
-      paired: the model's median closer in 142, the baseline's in 154, tied 0; sign test p 0.523
-  after 2 done (n 186): model 50% (0.22) | adjusted 86% (0.28) | dependent - | baseline 56% (0.20) | remaining -
-      typical error in turnaround: model 86.85 | adjusted 215.36 | baseline 99.10
-      paired: the model's median closer in 116, the baseline's in 70, tied 0; sign test p 0.000918
-  after 3 done (n 99): model 73% (0.15) | adjusted 84% (0.22) | dependent - | baseline 81% (0.08) | remaining -
-      typical error in turnaround: model 48.18 | adjusted 41.50 | baseline 124.70
-      paired: the model's median closer in 70, the baseline's in 29, tied 0; sign test p 4.61e-05
-  after 4 done (n 20): model 107% (0.15) | adjusted 96% (0.15) | dependent - | baseline 92% (0.20) | remaining -
-      typical error in turnaround: model 49.54 | adjusted 36.98 | baseline 127.97
-      paired: the model's median closer in 15, the baseline's in 5, tied 0; sign test p 0.0414
-  Checks (scores that may be broken rather than poor; look before writing up):
-      check baseline after 3: rarely exceeded at r 0.8 (0.08)
+  left out: 0 projects whose steps overlapped (9606 kept); the whole-project forecast exhausted (no sample beyond the amount spent, scored as nothing still to come, a miss) at 15 checkpoints
+  after 1 done (n 939): model 47% (0.26) | adjusted 94% (0.39) | dependent - | baseline 47% (0.29) | remaining -
+      typical error in turnaround: model 121.45 | adjusted 343.01 | baseline 115.23
+      paired: the model's median closer in 455, the baseline's in 484, tied 0; sign test p 0.361
+  after 2 done (n 571): model 49% (0.22) | adjusted 83% (0.27) | dependent - | baseline 50% (0.18) | remaining -
+      typical error in turnaround: model 84.42 | adjusted 199.68 | baseline 92.53
+      paired: the model's median closer in 328, the baseline's in 243, tied 0; sign test p 0.00043
+  after 3 done (n 317): model 78% (0.21) | adjusted 88% (0.24) | dependent - | baseline 77% (0.10) | remaining -
+      typical error in turnaround: model 48.18 | adjusted 53.23 | baseline 125.64
+      paired: the model's median closer in 221, the baseline's in 96, tied 0; sign test p 1.7e-12
+  after 4 done (n 78): model 97% (0.26) | adjusted 95% (0.22) | dependent - | baseline 92% (0.18) | remaining -
+      typical error in turnaround: model 45.47 | adjusted 45.00 | baseline 175.47
+      paired: the model's median closer in 55, the baseline's in 23, tied 0; sign test p 0.000378

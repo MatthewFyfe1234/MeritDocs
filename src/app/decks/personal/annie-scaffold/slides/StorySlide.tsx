@@ -42,11 +42,12 @@ const lanes: Lane[] = [
     name: 'Diagnosis, moves',
     rows: 3,
     points: [
-      { at: yr(2014, 9), row: 2, label: 'MRI, PET normal; DaTscan borderline', pos: 'left', approx: true },
-      { at: yr(2018), row: 2, label: 'Repeat MRIs', pos: 'right', approx: true },
-      { at: yr(2022), row: 2, approx: true },
-      { at: yr(2025), row: 2, approx: true },
-      { at: yr(2026), row: 2, approx: true },
+      { at: yr(2011), row: 2, label: 'MRIs normal', pos: 'left', approx: true },
+      { at: yr(2014, 10), row: 2 },
+      { at: yr(2015, 6), row: 2, label: 'PET normal; DaTscan borderline', pos: 'right' },
+      { at: yr(2022, 6), row: 2 },
+      { at: yr(2025, 6), row: 2 },
+      { at: yr(2026, 9), row: 2, label: 'CT normal', pos: 'left' },
       { at: yr(2014, 9), row: 0, label: 'Treated as Parkinson\'s (USA)', pos: 'right' },
       { at: yr(2015, 7), row: 1, label: 'Moves to Bulgaria (~2015)', pos: 'right', approx: true },
       { at: yr(2025, 7), row: 1, label: 'Lyme screening test positive (Romania)', pos: 'left' },
@@ -68,7 +69,7 @@ const lanes: Lane[] = [
     name: 'Other treatments',
     rows: 4,
     bars: [
-      { from: yr(2015, 8), to: yr(2016, 6), row: 0, label: 'Seroprame (antidepressant)', pos: 'right' },
+      { from: yr(2015, 6), to: yr(2016, 6), row: 0, label: 'Cipralex (antidepressant)', pos: 'right' },
       { from: yr(2025, 8), to: yr(2026, 4), row: 3, label: 'Antibiotics', pos: 'left' },
     ],
     points: [
@@ -93,9 +94,10 @@ const lanes: Lane[] = [
       { from: yr(2026, 7.5), to: yr(2026, 10.5), row: 2, label: 'Thyrozol', pos: 'left' },
     ],
     points: [
-      { at: yr(2025, 11.6), row: 0, label: 'Blood tests: normal, normal, overactive, normal, normal', pos: 'left' },
+      { at: yr(2025, 11.6), row: 0, label: 'Blood tests: normal, normal, overactive, underactive, normal, normal', pos: 'left' },
       { at: yr(2026, 3.5), row: 0 },
       { at: yr(2026, 7.5), row: 0, problem: true },
+      { at: yr(2026, 9.7), row: 0, problem: true },
       { at: yr(2026, 11.6), row: 0 },
       { at: yr(2026, 12.2), row: 0 },
     ],

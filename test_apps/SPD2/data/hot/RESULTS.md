@@ -83,10 +83,10 @@ tested, the rest kept to train on; transfer-half.txt; steps, at 100 of its own o
 Each project's own tasks are better from 10 to 30 of them. Over at r 0.8: own 0.16-0.25, the others 0.03-0.30.
 
 The two mixed at each step, the project's own share h / (h + 20) (transfer-half-mix.txt, rerun 2026-12-07): from 30
-of its own within 1 to 5 points of its own in three projects (10881 46% against 44%; 7588 63% against 58%; 13893 53%
-against 54%), better in one (9838 75% against 95%), 15 points worse in Laos (4944, 72% against 57%); below the
-others' in every project, 0.12-0.28 over at r 0.8. At 10 of its own Laos mixed reaches 361%, the others' forecasts
-there near zero.
+of its own within 1 to 5 points of its own in three projects (10881 45% against 44%; 7588 63% against 58%; 13893 53%
+against 54%), better in one (9838 76% against 95%), 15 points worse in Laos (4944, 72% against 57%); below the
+others' in every project, 0.11-0.29 over at r 0.8 (rerun 2026-12-17). At 10 of its own Laos mixed reaches 363%, the
+others' forecasts there near zero.
 
 ## Further tests
 
@@ -152,8 +152,8 @@ step): mapping and validation unimodal in every setting, with and without the de
 
 Work and waiting apart (elapsed.txt): validation is all waiting for a validator (median 157 hours), mapping 88% between
 sessions. Forecast through the model (500 steps): the wait at or below zero for most tasks, so every such forecast a
-miss (0.37 over at r 0.8); the work 76% (0.22), with the agent 72%; the turnaround 89%, with the agent 78%, as wait and
-work summed 99%. Too few validators in both halves of the dates (8) to test whether a wait persists, and a validator
+miss (0.35 over at r 0.8; rerun 2026-12-17); the work 79% (0.20), with the agent 72%; the turnaround 90%, with the
+agent 75%, as wait and work summed 99%. Too few validators in both halves of the dates (8) to test whether a wait persists, and a validator
 chooses the task, so a short wait is a validator active.
 
 ### Floors on experience
@@ -166,8 +166,9 @@ Floors on experience against forecasts that know the agent (floors-known.txt, re
 Forecasting during progress (unfolding-turnaround-paired.txt, rerun 2026-12-07, unchanged): after mapping, validation's
 turnaround, 235 tasks; model 1441%, baseline 1865%, the model closer in 158 against 77 (p < 0.001), but both over their
 r 0.8 in 0.96-0.97, the window again; validation's wait for a volunteer forecasts poorly either way.
-The task's own record so far (own-record.txt, 50 tasks): the model 1322%, the record worse fitted on the tasks before
-(1395%) and in full (2529%); not read, the forecast already failing.
+The task's own record so far (own-record.txt, 50 tasks): the model 1322%, the record worse in full (2529%); fitted
+on the tasks finished before each began (rerun 2026-12-16), only one task has 20 such, so the fitted record is the
+model's; not read, the forecast already failing.
 
 ### Effects across the network
 
@@ -246,7 +247,7 @@ week's start bounds only its elapsed time, so the forecast is unchanged (135%, 0
 or more steps (jobs-work-bounded.txt).
 
 Turnaround is elapsed, so there the bound applies: during progress (unfolding-turnaround-paired-bounded.txt) after one
-step 1441% to 93% (on 235 tasks, then 50), and in the task's own record (own-record-bounded.txt) 1322% to 92% (on
+step 1441% to 94% (on the same 235 tasks; rerun 2026-12-17), and in the task's own record (own-record-bounded.txt) 1322% to 92% (on
 50, then 60). On the 50 tasks both forecast (simulation/bound_paired.py, bound-paired-turnaround.txt): 1322% to 93%,
 but 0.96 to 0.00 over at r 0.8 and the bounded median further from the actual in 42 against 8 (p < 0.001). The
 typical error divides by the forecast, so a forecast far too high scores well: as is the forecast runs far short, with

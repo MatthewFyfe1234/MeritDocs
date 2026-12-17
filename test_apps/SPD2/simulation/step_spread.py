@@ -8,6 +8,10 @@ or more).
                  to the steps at random, sizes kept (PERMS times): how often chance spreads them as widely
    persist       the rank correlation across steps of their spread in the first and second half of the dates (random
                  halves where the dates are shifted, MIMIC-IV)
+   where         where improvement is needed: each step's unexplained amount, its spread times its volume
+                 (the projects at it) times its median forecast, so the metric left unexplained there; the steps
+                 ranked by it, each with its share of the total, and the ranking held between the halves (its rank
+                 correlation, and how many of each half's top TOP the other shares)
 
    py -m simulation.step_spread <dataset>|all     writes the dataset's section of data/prospectingclaude/step-spread.txt"""
 
@@ -18,13 +22,14 @@ import sys
 import zlib
 
 import business
-from simulation import across
+from simulation import across, each
 from simulation.agent_view import SHIFTED, expected
 from simulation.descriptors import RUNS
 from simulation.risk import iqr
 from simulation.trust import spearman
 
 MIN, STEP, PERMS = 10, 30, 200
+TOP = 10                                                 # where: the top of the ranking compared between halves
 
 
 def run(dataset, metric, say):
@@ -38,11 +43,12 @@ def run(dataset, metric, say):
                 first[k] = min(first.get(k, str(r.time)), str(r.time))
     done = {k: (v, first.get(k)) for k, v in value.items() if v > 0}
     exp = expected(M, metric, sorted(done), f"{dataset} expected")
-    resid = {}                                           # step -> [(residual, first half)]
+    resid, forecast = {}, {}                             # step -> [(residual, first half)], and its forecasts
     for (p, s), (v, t) in sorted(done.items()):
         if (p, s) in exp:
             half = zlib.crc32(p.encode()) % 2 == 0 if dataset in SHIFTED else t
             resid.setdefault(s, []).append((math.log(v / exp[(p, s)]), half))
+            forecast.setdefault(s, []).append(exp[(p, s)])
     if dataset not in SHIFTED:
         times = sorted(t for v in resid.values() for _, t in v if t)
         cut = times[len(times) // 2] if times else None
@@ -76,18 +82,47 @@ def run(dataset, metric, say):
     say(f"  differ: chance spreads the steps as widely in {wider} of {PERMS} deals (p {(wider + 1) / (PERMS + 1):.3f}); "
         f"persist: rank correlation between halves " + (f"{persist:+.2f} over {len(both)} steps" if persist is not None
                                                         else "too few steps in both halves"))
+    where(steps, forecast, both, metric, say)
+
+
+def where(steps, forecast, both, metric, say):
+    """Where improvement is needed (see the docstring): the steps by their unexplained amount, and the ranking
+       held between the halves."""
+    amount = lambda v, f: len(v) * st.median(f) * iqr([e for e, _ in v])
+    unexplained = {s: amount(v, forecast[s]) for s, v in steps.items()}
+    total = sum(unexplained.values())
+    ranked = sorted(unexplained.items(), key=lambda kv: -kv[1])
+    say(f"  where: {metric} left unexplained, spread x volume x median forecast, the top {min(TOP, len(ranked))} of "
+        f"{len(ranked)} steps")
+    for k, (s, u) in enumerate(ranked[:TOP], 1):
+        say(f"    {k:>2}. {s}: {100 * u / total:.1f}% (n {len(steps[s])}, median forecast "
+            f"{st.median(forecast[s]):.1f}, spread {math.exp(iqr([e for e, _ in steps[s]])):.2f})")
+    if len(both) < 4:
+        say("  where, held between halves: too few steps in both halves")
+        return
+    halves = []
+    for first in (True, False):
+        part = {}
+        for s, v in both.items():
+            pairs = [(e, f) for (e, h), f in zip(v, forecast[s]) if h == first]
+            part[s] = len(pairs) * st.median(f for _, f in pairs) * iqr([e for e, _ in pairs])
+        halves.append(part)
+    names = sorted(both)
+    rho = spearman([halves[0][s] for s in names], [halves[1][s] for s in names])
+    top = lambda part: {s for s, _ in sorted(part.items(), key=lambda kv: -kv[1])[:TOP]}
+    shared = len(top(halves[0]) & top(halves[1]))
+    say(f"  where, held between halves: rank correlation {rho:+.2f} over {len(names)} steps; "
+        f"{shared} of the top {min(TOP, len(names))} shared")
 
 
 def main(which):
     names = [d for d, *_ in RUNS]
-    for dataset, metric, _ in RUNS:
-        if which not in ("all", dataset):
-            continue
+
+    def act(item):
+        dataset, metric, _ = item
         with across("step-spread.txt", dataset, names):
-            try:
-                run(dataset, metric, lambda s="": print(s, flush=True))
-            except Exception as e:
-                print(f"{dataset}: failed, {type(e).__name__}: {e}")
+            run(dataset, metric, lambda s="": print(s, flush=True))
+    each([r for r in RUNS if which in ("all", r[0])], act)
 
 
 if __name__ == "__main__":

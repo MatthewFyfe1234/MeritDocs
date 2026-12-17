@@ -26,7 +26,7 @@ Within each half, objects come before functions. A file with nothing the paper d
 | `structure/resources.py` | Agents, tools and materials |
 | `analysis/trace.py` | The trace `tau`, one record per step executed and metric recorded |
 | `analysis/forecasting.py` | Forecasts: a step's descriptors `D(s, i)`, the past points `R`, `y_m(s)` and `Q_r` |
-| `analysis/fitting.py` | The fit behind a numerical forecast (least squares), an implementation's choice |
+| `analysis/fitting.py` | The fit behind a numerical forecast (least squares), an implementation's choice; needs NumPy, the only package this folder uses from outside Python |
 | `analysis/accumulation.py` | Accumulation `X_m`: totals, and values along the paths of a process |
 | `analysis/experience.py` | Exposure, an agent's experience `n_a(s)`, and eligibility `Elig(j)` |
 | `project.py` | A project, its contracts, the Offer (the forecast at time t) and the Delivery (what happened) |

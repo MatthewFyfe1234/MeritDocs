@@ -21,7 +21,7 @@ RUNS = [("dslib-it", "duration", None), ("dslib-construction", "duration", None)
         ("pharma", "hours", None), ("hot", "work", None), ("moodle", "turnaround", 200),
         ("bpic2012", "turnaround", 300), ("scales", "duration", 300), ("sf-buildings", "days", 300),
         ("msha", "days", 300), ("wahis", "days", 300), ("lade", "minutes", 500),
-        ("mimic-iv-hospital", "duration", None)]
+        ("mimic-iv-hospital", "duration", None), ("taipei", "days", 300)]
 
 
 class Nothing(dict):

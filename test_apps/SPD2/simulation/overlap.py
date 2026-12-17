@@ -13,7 +13,8 @@ from simulation.descriptors import RUNS
 
 MIN = 30
 BASE = ("hour", "weekday", "month")                     # the others coarsen these, so overlap them by construction
-SHIFTED = {"mimic-iv": {"weekday", "month"}}            # dates shifted per patient: only the hour is real
+SHIFTED = {"mimic-iv-hospital": {"weekday", "month"}}   # dates shifted per patient: only the hour is real (until
+                                                        # 2026-12-16 named the first mimic-iv, so read as real)
 
 cramers_v = lambda pairs: scoring.cramers_v(pairs, pool=MIN)
 

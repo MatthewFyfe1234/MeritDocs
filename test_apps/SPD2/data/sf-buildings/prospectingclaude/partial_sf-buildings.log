@@ -1,0 +1,63 @@
+
+partial-0-days: sf-buildings days, 500 projects tested
+  whole project: model 88%, baseline 99%, scored on 450 (forecast: model 478, baseline 450, both 450)
+  over at r 0.5 (nominal 0.50): model 0.72, baseline 0.76
+  over at r 0.8 (nominal 0.20): model 0.52, baseline 0.57
+  over at r 0.9 (nominal 0.10): model 0.45, baseline 0.50
+  step close (n 144): model 83%, plain 81%, over at r 0.5 / 0.8 0.52 / 0.31
+  step final (n 500): model 98%, plain 137%, over at r 0.5 / 0.8 0.72 / 0.52
+  step foundation (n 78): model 113%, plain 87%, over at r 0.5 / 0.8 0.68 / 0.58
+  step frame (n 181): model 74%, plain 83%, over at r 0.5 / 0.8 0.61 / 0.37
+  step review (n 500): model 100%, plain inf%, over at r 0.5 / 0.8 0.58 / 0.33
+  step start (n 17): model 117%, plain 211%, over at r 0.5 / 0.8 0.73 / 0.60
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.52
+      check baseline: exceeded at r 0.8 in 0.57
+
+partial-50-days: sf-buildings days, 500 projects tested
+  whole project: model 88%, baseline 100%, scored on 411 (forecast: model 474, baseline 411, both 411)
+  over at r 0.5 (nominal 0.50): model 0.72, baseline 0.72
+  over at r 0.8 (nominal 0.20): model 0.51, baseline 0.59
+  over at r 0.9 (nominal 0.10): model 0.45, baseline 0.50
+  step close (n 144): model 89%, plain 82%, over at r 0.5 / 0.8 0.58 / 0.35
+  step final (n 500): model 98%, plain 130%, over at r 0.5 / 0.8 0.72 / 0.54
+  step foundation (n 78): model 88%, plain 79%, over at r 0.5 / 0.8 0.65 / 0.52
+  step frame (n 181): model 74%, plain 81%, over at r 0.5 / 0.8 0.62 / 0.39
+  step review (n 500): model 104%, plain inf%, over at r 0.5 / 0.8 0.58 / 0.34
+  step start (n 17): model 273%, plain 250%, over at r 0.5 / 0.8 0.73 / 0.67
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.51
+      check baseline: exceeded at r 0.8 in 0.59
+
+partial-75-days: sf-buildings days, 500 projects tested
+  whole project: model 79%, baseline 100%, scored on 349 (forecast: model 465, baseline 349, both 349)
+  over at r 0.5 (nominal 0.50): model 0.70, baseline 0.70
+  over at r 0.8 (nominal 0.20): model 0.49, baseline 0.53
+  over at r 0.9 (nominal 0.10): model 0.41, baseline 0.48
+  step close (n 144): model 90%, plain 85%, over at r 0.5 / 0.8 0.54 / 0.38
+  step final (n 500): model 92%, plain 124%, over at r 0.5 / 0.8 0.72 / 0.52
+  step foundation (n 78): model 92%, plain 104%, over at r 0.5 / 0.8 0.61 / 0.47
+  step frame (n 181): model 80%, plain 81%, over at r 0.5 / 0.8 0.58 / 0.40
+  step review (n 500): model 100%, plain inf%, over at r 0.5 / 0.8 0.58 / 0.34
+  step start (n 17): model 385%, plain 384%, over at r 0.5 / 0.8 0.71 / 0.71
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check baseline: exceeded at r 0.8 in 0.53
+
+partial-90-days: sf-buildings days, 500 projects tested
+  whole project: model 88%, baseline 99%, scored on 215 (forecast: model 454, baseline 215, both 215)
+  over at r 0.5 (nominal 0.50): model 0.64, baseline 0.63
+  over at r 0.8 (nominal 0.20): model 0.47, baseline 0.53
+  over at r 0.9 (nominal 0.10): model 0.41, baseline 0.49
+  step close (n 144): model 85%, plain 85%, over at r 0.5 / 0.8 0.55 / 0.41
+  step final (n 500): model 96%, plain 135%, over at r 0.5 / 0.8 0.69 / 0.53
+  step foundation (n 78): model 66%, plain 69%, over at r 0.5 / 0.8 0.64 / 0.45
+  step frame (n 181): model 90%, plain 79%, over at r 0.5 / 0.8 0.67 / 0.43
+  step review (n 500): model 108%, plain inf%, over at r 0.5 / 0.8 0.56 / 0.35
+  step start (n 17): model 312%, plain 529%, over at r 0.5 / 0.8 0.71 / 0.67
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check baseline: exceeded at r 0.8 in 0.53
+sf-buildings days: each step's records dropped at random; the model on the 454 projects it forecasts at every rate, the baseline on what it can still forecast
+   0% dropped: model 88%, over r 0.8 0.53; baseline 99%, over r 0.8 0.57, on 450 of 500; steps (1420 forecasts) error 95%, over r 0.8 0.42
+  50% dropped: model 95%, over r 0.8 0.54; baseline 100%, over r 0.8 0.59, on 411 of 500; steps (1420 forecasts) error 98%, over r 0.8 0.43
+  75% dropped: model 84%, over r 0.8 0.53; baseline 100%, over r 0.8 0.53, on 349 of 500; steps (1420 forecasts) error 97%, over r 0.8 0.43
+  90% dropped: model 90%, over r 0.8 0.54; baseline 99%, over r 0.8 0.53, on 215 of 500; steps (1420 forecasts) error 99%, over r 0.8 0.44

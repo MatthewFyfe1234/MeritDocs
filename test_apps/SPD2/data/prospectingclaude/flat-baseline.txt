@@ -1,74 +1,77 @@
-== dslib-it
+== dslib-it  (made 2026-12-17 08:28)
 dslib-it duration: 16 projects from descriptors-on-duration.json; forecast by the model 15, the matched baseline 0, the regression 16
   on the 15 the model and the regression forecast: model 31% (0.13) | regression 86% (0.13); the model's median closer in 9, the regression's in 6, sign test p 0.607
   model less regression: -54.6%, 95% interval -70.0% to +4.3%
 
-== dslib-construction
+== dslib-construction  (made 2026-12-17 08:28)
 dslib-construction duration: 24 projects from descriptors-on-duration.json; forecast by the model 24, the matched baseline 15, the regression 24
   on the 15 all three forecast: model 7% (0.20) | matched 14% (0.37) | regression 10% (0.20)
   on the 24 the model and the regression forecast: model 8% (0.12) | regression 11% (0.17); the model's median closer in 14, the regression's in 10, sign test p 0.541
   model less regression: -3.4%, 95% interval -7.1% to +3.6%
 
-== levy
+== levy  (made 2026-12-17 09:20)
 levy hours: 155 projects from descriptors-on-hours.json; forecast by the model 150, the matched baseline 125, the regression 155
   on the 125 all three forecast: model 34% (0.21) | matched 41% (0.31) | regression 35% (0.16)
   on the 150 the model and the regression forecast: model 34% (0.23) | regression 42% (0.17); the model's median closer in 69, the regression's in 81, sign test p 0.369
   model less regression: -8.3%, 95% interval -14.1% to +2.4%
 
-== pharma
+== pharma  (made 2026-12-17 08:28)
 pharma hours: 500 projects from descriptors-on-hours.json; forecast by the model 468, the matched baseline 468, the regression 500
   on the 468 all three forecast: model 5% (0.22) | matched 5% (0.22) | regression 8% (0.19)
   on the 468 the model and the regression forecast: model 5% (0.22) | regression 8% (0.19); the model's median closer in 298, the regression's in 170, sign test p 3.49e-09
   model less regression: -3.1%, 95% interval -4.1% to -2.0%
 
-== hot
+== hot  (made 2026-12-17 09:20)
 hot work: 500 projects from descriptors-on-work.json; forecast by the model 50, the matched baseline 50, the regression 500
   on the 50 all three forecast: model 145% (0.58) | matched 879% (0.78) | regression 928% (0.82)
   on the 50 the model and the regression forecast: model 145% (0.58) | regression 928% (0.82); the model's median closer in 41, the regression's in 9, sign test p 5.61e-06
   model less regression: -782.1%, 95% interval -1272.2% to -381.7%
 
-== moodle
+== moodle  (made 2026-12-16 22:43)
 moodle turnaround: 500 projects from descriptors-on-turnaround.json; forecast by the model 500, the matched baseline 500, the regression 500
   on the 500 all three forecast: model 60% (0.24) | matched 62% (0.27) | regression 62% (0.27)
   on the 500 the model and the regression forecast: model 60% (0.24) | regression 62% (0.27); the model's median closer in 284, the regression's in 216, sign test p 0.0027
   model less regression: -1.5%, 95% interval -6.1% to +2.0%
 
-== bpic2012
+== bpic2012  (made 2026-12-17 09:20)
 bpic2012 turnaround: 500 projects from descriptors-on-turnaround.json; forecast by the model 500, the matched baseline 500, the regression 500
   on the 500 all three forecast: model 67% (0.30) | matched 60% (0.27) | regression 64% (0.24)
   on the 500 the model and the regression forecast: model 67% (0.30) | regression 64% (0.24); the model's median closer in 212, the regression's in 288, sign test p 0.00078
   model less regression: +3.2%, 95% interval -3.8% to +10.2%
 
-== scales
-scales duration: 500 projects from descriptors-on-duration.json; forecast by the model 451, the matched baseline 379, the regression 500
-  on the 379 all three forecast: model 57% (0.40) | matched 53% (0.42) | regression 51% (0.34)
-  on the 451 the model and the regression forecast: model 56% (0.43) | regression 52% (0.35); the model's median closer in 205, the regression's in 246, sign test p 0.0595
-  model less regression: +4.5%, 95% interval -2.1% to +10.5%
+== scales  (made 2026-12-17 07:58)
+scales duration: 500 projects from descriptors-on-duration.json; forecast by the model 446, the matched baseline 346, the regression 500
+  on the 346 all three forecast: model 56% (0.38) | matched 54% (0.42) | regression 50% (0.32)
+  on the 446 the model and the regression forecast: model 56% (0.43) | regression 54% (0.35); the model's median closer in 216, the regression's in 230, sign test p 0.538
+  model less regression: +1.9%, 95% interval -4.3% to +9.5%
 
-== sf-buildings
-sf-buildings days: 500 projects from descriptors-on-days.json; forecast by the model 485, the matched baseline 461, the regression 500
-  on the 461 all three forecast: model 98% (0.53) | matched 107% (0.58) | regression 114% (0.51)
-  on the 485 the model and the regression forecast: model 102% (0.55) | regression 109% (0.51); the model's median closer in 318, the regression's in 167, sign test p 6.59e-12
-  model less regression: -7.4%, 95% interval -18.6% to +10.3%
+== sf-buildings  (made 2026-12-17 07:59)
+sf-buildings days: 500 projects from descriptors-on-days.json; forecast by the model 478, the matched baseline 450, the regression 500
+  on the 450 all three forecast: model 88% (0.52) | matched 99% (0.57) | regression 93% (0.47)
+  on the 478 the model and the regression forecast: model 91% (0.54) | regression 93% (0.48); the model's median closer in 291, the regression's in 187, sign test p 2.26e-06
+  model less regression: -2.7%, 95% interval -22.0% to +5.3%
 
-== msha
-msha days: 500 projects from descriptors-on-days.json; forecast by the model 500, the matched baseline 500, the regression 500
-  on the 500 all three forecast: model 16% (0.21) | matched 15% (0.30) | regression 21% (0.23)
-  on the 500 the model and the regression forecast: model 16% (0.21) | regression 21% (0.23); the model's median closer in 276, the regression's in 224, sign test p 0.0225
-  model less regression: -5.1%, 95% interval -8.2% to -2.1%
+== msha  (made 2026-12-17 07:59)
+msha days: 500 projects from descriptors-on-days.json; forecast by the model 493, the matched baseline 500, the regression 500
+  on the 493 all three forecast: model 14% (0.23) | matched 17% (0.29) | regression 21% (0.24)
+  on the 493 the model and the regression forecast: model 14% (0.23) | regression 21% (0.24); the model's median closer in 297, the regression's in 196, sign test p 6.22e-06
+  model less regression: -6.7%, 95% interval -10.1% to -4.2%
 
-== wahis
-wahis days: 500 projects from descriptors-on-days.json; forecast by the model 342, the matched baseline 263, the regression 500
-  on the 263 all three forecast: model 56% (0.41) | matched 81% (0.56) | regression 49% (0.33)
-  on the 342 the model and the regression forecast: model 59% (0.42) | regression 52% (0.34); the model's median closer in 164, the regression's in 178, sign test p 0.482
-  model less regression: +7.0%, 95% interval +0.5% to +21.5%
+== wahis  (made 2026-12-17 07:59)
+wahis days: 500 projects from descriptors-on-days.json; forecast by the model 339, the matched baseline 263, the regression 500
+  on the 263 all three forecast: model 52% (0.39) | matched 93% (0.56) | regression 47% (0.33)
+  on the 339 the model and the regression forecast: model 56% (0.40) | regression 52% (0.34); the model's median closer in 170, the regression's in 169, sign test p 1
+  model less regression: +4.1%, 95% interval -3.6% to +15.4%
 
-== lade
+== lade  (made 2026-12-17 09:20)
 lade minutes: 500 projects from descriptors-on-minutes.json; forecast by the model 416, the matched baseline 416, the regression 416
   on the 416 all three forecast: model 31% (0.19) | matched 31% (0.19) | regression 39% (0.13)
   on the 416 the model and the regression forecast: model 31% (0.19) | regression 39% (0.13); the model's median closer in 269, the regression's in 147, sign test p 2.31e-09
   model less regression: -8.6%, 95% interval -15.4% to -4.2%
 
-== mimic-iv-hospital
+== mimic-iv-hospital  (made 2026-12-17 00:06)
 mimic-iv-hospital duration: 0 projects from descriptors-on-duration.json; forecast by the model 0, the matched baseline 0, the regression 0
+
+== taipei  (made 2026-12-17 01:10)
+taipei: no saved run descriptors-on-days.json
 

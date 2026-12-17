@@ -1,4 +1,4 @@
-import { M, Rev } from '@/components/paper';
+import { M } from '@/components/paper';
 
 // Notation used in Section 3, grouped as the definitions run. Kept in step with the model-symbols sticknote.
 const groups: [string, [string, string][]][] = [
@@ -56,24 +56,22 @@ const groups: [string, [string, string][]][] = [
 
 export function Appendix() {
   return (
-    <Rev block>
-      <section className="paper-bibliography">
-        <h2>Appendix A. Notation</h2>
-        {/* Allowed to split across pages, so it starts beneath what precedes it rather than on a fresh page */}
-        <table style={{ breakInside: 'auto' }}>
-          <thead>
-            <tr><th>Symbol</th><th>Meaning</th></tr>
-          </thead>
-          <tbody>
-            {groups.map(([group, rows]) => [
-              <tr key={group}><td colSpan={2}><strong>{group}</strong></td></tr>,
-              ...rows.map(([sym, meaning]) => (
-                <tr key={sym}><td><M>{sym}</M></td><td>{meaning}</td></tr>
-              )),
-            ])}
-          </tbody>
-        </table>
-      </section>
-    </Rev>
+    <section className="paper-bibliography">
+      <h2>Appendix A. Notation</h2>
+      {/* Allowed to split across pages, so it starts beneath what precedes it rather than on a fresh page */}
+      <table style={{ breakInside: 'auto' }}>
+        <thead>
+          <tr><th>Symbol</th><th>Meaning</th></tr>
+        </thead>
+        <tbody>
+          {groups.map(([group, rows]) => [
+            <tr key={group}><td colSpan={2}><strong>{group}</strong></td></tr>,
+            ...rows.map(([sym, meaning]) => (
+              <tr key={sym}><td><M>{sym}</M></td><td>{meaning}</td></tr>
+            )),
+          ])}
+        </tbody>
+      </table>
+    </section>
   );
 }

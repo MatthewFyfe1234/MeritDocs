@@ -67,11 +67,11 @@ Weighted executors at k = 20: per step and band of past records with 30+ cases
       test         5-20    pooled 77% own 64% mix 74%
       test         20-100  pooled 70% own 67% mix 66%
       test         100-+   pooled 85% own 82% mix 83%
-  msha            4 cells: mix as good as the better 4, beats both 2
-      inspect      0-5     pooled 45% own 41% mix 38%
-      inspect      5-20    pooled 28% own 34% mix 29%
-      inspect      20-100  pooled 33% own 29% mix 28%
-      inspect      100-+   pooled 33% own 29% mix 29%
+  msha            4 cells: mix as good as the better 4, beats both 3
+      inspect      0-5     pooled 45% own 38% mix 36%
+      inspect      5-20    pooled 30% own 37% mix 29%
+      inspect      20-100  pooled 33% own 30% mix 29%
+      inspect      100-+   pooled 32% own 28% mix 28%
   not read, scales: agent's past records 20-100: pooled - | own - | both - | w5 - | w20 - | w50 -
   not read, scales: agent's past records 100-+: pooled - | own - | both - | w5 - | w20 - | w50 -
   not read, scales: agent's past records 5-20: pooled - | own - | both - | w5 - | w20 - | w50 -
@@ -79,21 +79,20 @@ Weighted executors at k = 20: per step and band of past records with 30+ cases
   not read, scales: agent's past records 100-+: pooled - | own - | both - | w5 - | w20 - | w50 -
   not read, scales: agent's past records 100-+: pooled - | own - | both - | w5 - | w20 - | w50 -
   scales          4 cells: mix as good as the better 4, beats both 1
-      mtd-ruling   0-5     pooled 91% own 91% mix 90%
-      close        0-5     pooled 88% own 95% mix 89%
+      mtd-ruling   0-5     pooled 89% own 92% mix 89%
+      close        0-5     pooled 89% own 96% mix 91%
       close        5-20    pooled 62% own 62% mix 62%
-      close        20-100  pooled 62% own 63% mix 62%
+      close        20-100  pooled 62% own 63% mix 60%
   not read, sf-buildings: agent's past records 100-+: pooled - | own - | both - | w5 - | w20 - | w50 -
   not read, sf-buildings: agent's past records 100-+: pooled - | own - | both - | w5 - | w20 - | w50 -
   not read, sf-buildings: agent's past records 100-+: pooled - | own - | both - | w5 - | w20 - | w50 -
-  sf-buildings    9 cells: mix as good as the better 7, beats both 5
-      foundation   0-5     pooled 82% own 88% mix 80%
-      frame        0-5     pooled 80% own 82% mix 79%
-      frame        5-20    pooled 67% own 79% mix 68%
-      frame        20-100  pooled 50% own 58% mix 63%
-      close        0-5     pooled 79% own 86% mix 82%
-      close        5-20    pooled 71% own 66% mix 63%
-      final        0-5     pooled 133% own 194% mix 134%
-      final        5-20    pooled 84% own 76% mix 75%
-      final        20-100  pooled 64% own 60% mix 57%
-  all: 51 cells, mix as good as the better of the two in 41, beats both in 18
+  sf-buildings    8 cells: mix as good as the better 5, beats both 4
+      foundation   0-5     pooled 72% own 72% mix 74%
+      frame        0-5     pooled 86% own 87% mix 81%
+      frame        5-20    pooled 62% own 79% mix 69%
+      close        0-5     pooled 83% own 83% mix 82%
+      close        5-20    pooled 92% own 70% mix 75%
+      final        0-5     pooled 88% own 97% mix 91%
+      final        5-20    pooled 86% own 98% mix 81%
+      final        20-100  pooled 64% own 55% mix 54%
+  all: 50 cells, mix as good as the better of the two in 39, beats both in 18

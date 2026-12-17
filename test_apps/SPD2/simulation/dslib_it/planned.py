@@ -8,6 +8,7 @@ duration three ways, on the same projects, leave-one-out:
    py -m simulation.dslib_it.planned               writes data/dslib-it/prospectingclaude/planned.txt"""
 
 import contextlib
+import copy
 import sys
 
 import business
@@ -17,15 +18,28 @@ from simulation.prospecting import Tee, common, evaluate, model
 DATASET, METRIC = "dslib-it", "duration"
 
 
+def without(name):
+    """The selections with descriptor name unbound in every instance, so each other descriptor is read where its node
+       serves the step, as with none named in uses."""
+    def drop(M):
+        selections = copy.deepcopy(M["selections"])
+        for sel in selections.values():
+            for x in sel.instances.values():
+                x.values.pop(name, None)
+        return selections
+    return drop
+
+
 def main():
     T = business.load_model(DATASET)["T"]
     counts = {x.id for x in T.nodes.values()}
-    keys = {(x.id, d.name) for x in T.nodes.values() for d in x.descriptors}
-    runs = {"before": counts, "cost": counts | {k for k in keys if k[1] == "planned cost"}, "both": None}
+    # cost: every descriptor but the planned duration, by leaving it unbound (2026-12-17; before, the planned costs
+    # named in uses, which since 2026-12-08 reads a named node's descriptor at every step, so no two projects matched)
+    runs = {"before": {"uses": {METRIC: counts}}, "cost": {"selections": without("planned duration")}, "both": {}}
     with open(results(DATASET) / "planned.txt", "w", encoding="utf-8") as out, \
             contextlib.redirect_stdout(Tee(sys.__stdout__, out)):
-        for name, uses in runs.items():
-            with model(uses={METRIC: uses}):
+        for name, change in runs.items():
+            with model(**change):
                 evaluate(DATASET, f"evaluation-{METRIC}-planned-{name}", METRIC)
         common(DATASET, {n: f"evaluation-{METRIC}-planned-{n}.json" for n in runs})
         plan()
@@ -45,6 +59,9 @@ def plan():
     root = lambda i, k: next(x.values[k] for x in M["selections"][i].instances.values() if k in x.values
                              and x.node == M["T"].root)
     print(f"\nThe plan as the baseline, on the {len(actual)} projects the runs forecast (typical error)")
+    if not actual:                                       # none forecast with the planned cost: nothing to compare
+        print("  none forecast")
+        return
     print(f"  the model with the planned cost: {typical([(actual[i], model[i]) for i in actual]):.0%}")
     for k in ("planned cost", "planned duration"):
         x = {i: root(i, k) for i in actual}

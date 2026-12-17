@@ -13,7 +13,6 @@ and simulation.two_contexts (2026-12-07; before, a percentile arm here, the valu
 
    py -m simulation.risk_context      writes data/prospectingclaude/risk-context.txt"""
 
-import contextlib
 import math
 import statistics as st
 import sys
@@ -21,15 +20,15 @@ import zlib
 
 import business
 from business.analysis.forecasting import CONTEXTS
-from simulation import results
+from simulation import across, each
 from simulation.agent_view import SHIFTED, expected, units
-from simulation.prospecting import Tee
 from simulation.risk import iqr, q, relative
 from simulation.trust import spearman
 
 MIN = 10                    # project steps, as simulation.risk (2026-12-07; before, 30 records)
 RUNS = [("lade", "minutes"), ("levy", "hours"), ("pharma", "hours"), ("hot", "work"), ("msha", "hours"),
-        ("sf-buildings", "days"), ("bpic2012", "work"), ("moodle", "work"), ("scales", "duration"), ("wahis", "days")]
+        ("sf-buildings", "days"), ("bpic2012", "work"), ("moodle", "work"), ("scales", "duration"), ("wahis", "days"),
+        ("taipei", "days")]
 
 
 def run(dataset, metric, say):
@@ -67,16 +66,12 @@ def run(dataset, metric, say):
             f"times (quartiles); between halves, spread {spread:+.2f}, level {level:+.2f}")
 
 
-def main():
-    with open(results(None) / "risk-context.txt", "w", encoding="utf-8") as out, \
-            contextlib.redirect_stdout(Tee(sys.__stdout__, out)):
-        say = lambda s="": print(s, flush=True)
-        for dataset, metric in RUNS:
-            try:
-                run(dataset, metric, say)
-            except Exception as e:
-                say(f"{dataset} {metric}: failed, {type(e).__name__}: {e}")
+def main(which="all"):
+    def act(item):                                       # each its own section (2026-12-16; before, one file rewritten)
+        with across("risk-context.txt", " ".join(item), [" ".join(r) for r in RUNS]):
+            run(*item, lambda s="": print(s, flush=True))
+    each([r for r in RUNS if which in ("all", r[0])], act)   # one dataset, or all (2026-12-17)
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1] if len(sys.argv) > 1 else "all")

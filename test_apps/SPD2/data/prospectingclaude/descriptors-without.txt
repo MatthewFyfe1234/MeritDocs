@@ -1,4 +1,4 @@
-== mimic-iv-hospital
+== mimic-iv-hospital  (made 2026-12-17 00:31)
 
 descriptors-categorical-without-case-type-duration: mimic-iv-hospital duration, scored by step
   every step (n 2187): model 70%, plain 75%, over at r 0.8 0.21 / 0.20; closer than the plain 1090, further 987, sign test p 0.025
@@ -29,5 +29,5 @@ descriptors-categorical-without-case-type-duration: mimic-iv-hospital duration, 
   step vascular-surgeon-vascular-surgery-2 (n 16): model 37%, plain 35%, over at r 0.8 0.19
   step vascular-surgeon-vascular-surgery-4 (n 17): model 94%, plain 100%, over at r 0.8 0.24
 
-mimic-iv-hospital: no project every run forecast
+mimic-iv-hospital: not scored together, mimic-iv-hospital: made before its build of 2026-12-15 16:49, to be run again: descriptors-categorical-duration.json, descriptors-off-duration.json
 

@@ -1,0 +1,7 @@
+msha days: the amount still to come after k steps done, each arm from the selection as known then, the rule (capped) in both arms; typical error (over at r 0.8)
+  after 0 done (n 499): model as known 796% (0.65) | model as ended 17% (0.18) | baseline 73% (0.30); model as known against the baseline closer in 195, further in 304, p 1.22e-06; against as ended closer in 2, further in 276, p 1.6e-79
+  after 1 done (n 329): model as known 13% (0.19) | model as ended 13% (0.15) | baseline 16% (0.33); model as known against the baseline closer in 179, further in 150, p 0.123; against as ended closer in 4, further in 16, p 0.0118
+  after 2 done (n 329): model as known 13% (0.23) | model as ended 12% (0.19) | baseline 17% (0.33); model as known against the baseline closer in 212, further in 117, p 1.81e-07; against as ended closer in 4, further in 15, p 0.0192
+  after 3 done (n 329): model as known 18% (0.22) | model as ended 18% (0.21) | baseline 28% (0.32); model as known against the baseline closer in 235, further in 94, p 4.46e-15; against as ended closer in 0, further in 1, p 1
+  after 4 done (n 20): model as known 31% (0.20) | model as ended 31% (0.20) | baseline 495% (0.82); model as known against the baseline closer in 14, further in 6, p 0.115; against as ended closer in 0, further in 0, p 1
+  after 5 done (n 20): model as known 9% (0.00) | model as ended 9% (0.00) | baseline 47% (0.33); model as known against the baseline closer in 15, further in 5, p 0.0414; against as ended closer in 0, further in 0, p 1

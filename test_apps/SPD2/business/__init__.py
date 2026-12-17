@@ -15,7 +15,11 @@ A project as the model holds it, Project_i = (T-hat, {(C(j), a_j)}, tau_i), is p
 project.holding); its Offer and Delivery are derived from it.
 """
 
+import gc
+import hashlib
 import json
+import os
+import pickle
 from pathlib import Path
 
 from business.analysis.accumulation import TIME
@@ -46,7 +50,8 @@ def dataset_dir(dataset_id):
 
 # The order the datasets are listed in: the generic one, Vanhoucke's, the hospital, software, then cases handled
 # in an office, construction and manufacturing, then work in the field. Any not listed follow, by id.
-ORDER = ["generic", "dslib-it", "dslib-construction", "mimic-iv-hospital", "moodle", "bpic2012", "scales", "sf-buildings", "levy",
+ORDER = ["generic", "dslib-it", "dslib-construction", "mimic-iv-hospital", "moodle", "bpic2012", "scales", "sf-buildings",
+         "taipei", "levy",
          "pharma", "msha", "hot", "wahis", "lade"]
 
 
@@ -73,9 +78,46 @@ def load_model(dataset_id):
     stamp = tuple(sorted((f.name, f.stat().st_mtime) for f in path.glob("*.json")))
     if dataset_id in _loaded and _loaded[dataset_id][0] == stamp:
         return _loaded[dataset_id][1]
-    M = _read_model(dataset_id, path)
+    M = _saved_model(dataset_id, path, stamp)
     _loaded[dataset_id] = (stamp, M)
     return M
+
+
+def _saved_model(dataset_id, path, stamp):
+    """The model as last read and checked, from data/<id>/cache/model.pickle, where the dataset's files and the code
+       that reads them are as they were; else read and checked afresh, and saved for the next process. The
+       operators, functions, are named again from dataset.json."""
+    h = hashlib.sha256(repr(stamp).encode())
+    for f in sorted(Path(__file__).parent.rglob("*.py")):
+        h.update(f.read_bytes())
+    file, mark = path / "cache" / "model.pickle", h.digest()
+    try:
+        with open(file, "rb") as f:
+            if f.read(len(mark)) == mark:
+                gc.disable()                             # many small objects at once: no use looking for garbage
+                try:
+                    M = pickle.load(f)
+                finally:
+                    gc.enable()
+                return {**M, "operators": _operators(read(path / "dataset.json"))}
+    except (OSError, EOFError, pickle.UnpicklingError):
+        pass
+    M = _read_model(dataset_id, path)
+    beside = file.with_name(f"model-{os.getpid()}.new")  # written beside and put in its place whole
+    try:
+        file.parent.mkdir(exist_ok=True)
+        with open(beside, "wb") as f:
+            f.write(mark)
+            pickle.dump({k: v for k, v in M.items() if k != "operators"}, f, 5)
+        os.replace(beside, file)
+    except OSError:                                      # another process has it open: saved another time
+        beside.unlink(missing_ok=True)
+    return M
+
+
+def _operators(settings):
+    """Each accumulated metric's Operators, named in dataset.json."""
+    return {m: OPERATORS[name] for m, name in settings.get("operators", {}).items()}
 
 
 def _read_model(dataset_id, path):
@@ -106,7 +148,7 @@ def _read_model(dataset_id, path):
         "floors": {x: (f["descriptor"], f["floor"]) for x, f in parts.get("floors", {}).items()},
         "credited": parts.get("credited", {}),           # n-tilde_a(s), exposure credited by hand: {agent: {step: amount}}
         "given": parts.get("given", {}),                 # given forecasts: {step: {metric: value}}
-        "operators": {m: OPERATORS[name] for m, name in settings.get("operators", {}).items()},
+        "operators": _operators(settings),
         "uses": read_uses(settings.get("uses", {}), G),
         "contexts": settings.get("contexts", {}),        # {step: context name} (see CONTEXTS)
         "least": settings.get("least", 1),               # the past projects a context needs, the wider one's

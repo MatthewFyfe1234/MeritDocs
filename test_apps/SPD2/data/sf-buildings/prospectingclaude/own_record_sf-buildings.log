@@ -1,0 +1,47 @@
+sf-buildings days: 0 projects whose steps overlapped left out, 27874 kept
+sf-buildings days: the rest forecast after k steps done, by the project's own record so far; typical error (share over at r 0.8), n checkpoints; b fitted on the projects finished before it began, 20 or more
+  after 1 done (n 478, 243 with b fitted): model 100% (0.43)
+    last    full 100% (0.26) | fitted 100% (0.43) | fading 100% (0.43) | evidence 100% (0.35); b 0.04
+    mean    full 100% (0.26) | fitted 100% (0.43) | fading 100% (0.43) | evidence 100% (0.35); b 0.04
+    recent  full 100% (0.26) | fitted 100% (0.43) | fading 100% (0.43) | evidence 100% (0.35); b 0.04
+    trend   full 100% (0.26) | fitted 100% (0.43) | fading 100% (0.43) | evidence 100% (0.35); b 0.04
+    placebo fitted 100% (0.43); b 0.01
+    paired, fitted mean: against the model closer in 144, further in 96; sign test p 0.00235 | against the placebo closer in 148, further in 148; sign test p 1
+    paired, fitted recent: against the model closer in 144, further in 96; sign test p 0.00235 | against the placebo closer in 148, further in 148; sign test p 1
+    check, earlier, either sign: 100% (0.43); b 0.03; against the model closer in 192, further in 171; sign test p 0.294
+    check, earlier, robust: 100% (0.44); b -0.00; against the model closer in 17, further in 22; sign test p 0.522
+    check, every other project: 100% (0.38); b 0.23; against the model closer in 259, further in 215; sign test p 0.0481
+  after 2 done (n 259, 155 with b fitted): model 88% (0.54)
+    last    full 94% (0.52) | fitted 88% (0.54) | fading 88% (0.54) | evidence 89% (0.54); b 0.05
+    mean    full 83% (0.42) | fitted 82% (0.53) | fading 82% (0.52) | evidence 70% (0.44); b 0.13
+    recent  full 85% (0.46) | fitted 82% (0.53) | fading 82% (0.53) | evidence 78% (0.48); b 0.11
+    trend   full 206% (0.58) | fitted 88% (0.54) | fading 88% (0.54) | evidence 149% (0.59); b 0.00
+    placebo fitted 88% (0.54); b 0.02
+    paired, fitted mean: against the model closer in 73, further in 82; sign test p 0.521 | against the placebo closer in 69, further in 86; sign test p 0.199
+    paired, fitted recent: against the model closer in 67, further in 82; sign test p 0.251 | against the placebo closer in 66, further in 89; sign test p 0.0769
+    check, earlier, either sign: 82% (0.53); b 0.13; against the model closer in 73, further in 82; sign test p 0.521
+    check, earlier, robust: 82% (0.53); b 0.09; against the model closer in 67, further in 88; sign test p 0.108
+    check, every other project: 73% (0.46); b 0.37; against the model closer in 127, further in 132; sign test p 0.804
+  after 3 done (n 95, 22 with b fitted): model 104% (0.59)
+    last    full 84% (0.47) | fitted 104% (0.59) | fading 104% (0.59) | evidence 95% (0.55); b 0.01
+    mean    full 73% (0.37) | fitted 101% (0.58) | fading 103% (0.58) | evidence 79% (0.42); b 0.05
+    recent  full 77% (0.45) | fitted 103% (0.59) | fading 103% (0.59) | evidence 75% (0.52); b 0.03
+    trend   full 179% (0.56) | fitted 104% (0.59) | fading 104% (0.59) | evidence 159% (0.64); b 0.00
+    placebo fitted 101% (0.59); b 0.03
+    paired, fitted mean: against the model closer in 13, further in 9; sign test p 0.523 | against the placebo closer in 11, further in 11; sign test p 1
+    paired, fitted recent: against the model closer in 13, further in 9; sign test p 0.523 | against the placebo closer in 10, further in 12; sign test p 0.832
+    check, earlier, either sign: 101% (0.58); b 0.05; against the model closer in 13, further in 9; sign test p 0.523
+    check, earlier, robust: 95% (0.58); b 0.08; against the model closer in 13, further in 9; sign test p 0.523
+    check, every other project: 79% (0.45); b 0.45; against the model closer in 59, further in 36; sign test p 0.0235
+  after 4 done (n 22, 0 with b fitted): model 203% (0.77)
+    last    full 84% (0.55) | fitted 203% (0.77) | fading 203% (0.77) | evidence 127% (0.68); b 0.00
+    mean    full 70% (0.45) | fitted 203% (0.77) | fading 203% (0.77) | evidence 111% (0.64); b 0.00
+    recent  full 62% (0.55) | fitted 203% (0.77) | fading 203% (0.77) | evidence 96% (0.68); b 0.00
+    trend   full 295% (0.59) | fitted 203% (0.77) | fading 203% (0.77) | evidence 225% (0.68); b 0.00
+    placebo fitted 203% (0.77); b 0.00
+    paired, fitted mean: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
+    paired, fitted recent: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
+    check, earlier, either sign: 203% (0.77); b 0.00; against the model closer in 0, further in 0; sign test p 1
+    check, earlier, robust: 203% (0.77); b 0.00; against the model closer in 0, further in 0; sign test p 1
+    check, every other project: 70% (0.45); b 0.94; against the model closer in 15, further in 7; sign test p 0.134
+  after 5 done: 2 checkpoints, too few

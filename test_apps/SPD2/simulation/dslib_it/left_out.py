@@ -21,7 +21,8 @@
    planned cost, and every activity with its judgement (prospectingclaude/left-out-activities.csv).
 
    py -m simulation.dslib_it.left_out names <dataset>     the left-out projects' leaf activities, for mapping
-   py -m simulation.dslib_it.left_out report <dataset>    the outcomes per project and summarised, from the CSV
+   py -m simulation.dslib_it.left_out report <dataset>    the outcomes per project and summarised, from the CSV;
+                                                          writes data/<dataset>/prospectingclaude/left-out-report.txt
    (for both DSLIB datasets; moved here from simulation/dslib_left_out.py, 2026-12-05)"""
 
 import csv
@@ -187,4 +188,12 @@ def report(dataset):
 
 
 if __name__ == "__main__":
-    {"names": names, "report": report}[sys.argv[1]](sys.argv[2])
+    if sys.argv[1] == "report":                          # written to left-out-report.txt as well (2026-12-17;
+        import contextlib                                # before, printed only, the file saved by hand)
+        from simulation import results
+        from simulation.prospecting import Tee
+        with open(results(sys.argv[2]) / "left-out-report.txt", "w", encoding="utf-8") as out, \
+                contextlib.redirect_stdout(Tee(sys.__stdout__, out)):
+            report(sys.argv[2])
+    else:
+        names(sys.argv[2])

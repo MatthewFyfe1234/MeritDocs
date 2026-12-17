@@ -1,0 +1,123 @@
+/* SPD2's styles, for the parts sandpit has */
+:root {
+  --bg: #f4f5f7;
+  --panel: #ffffff;
+  --border: #d9dce1;
+  --text: #1f2328;
+  /* SPD paper figure palette */
+  --node-fill: #efe9e0;
+  --node-stroke: #8a6d4a;
+  --node-text: #4a3c28;
+  --product: #157f8f;
+  --tree-line: #aaa;
+  --lane-a: #faf9f7;
+  --lane-line: #e6e4e0;
+  --lane-label: #999;
+}
+#agents        { --tint: #e6f0fb; --ink: #2f5f9e; }
+#specification { --tint: #e8f5ea; --ink: #2e7a3d; }
+#process       { --tint: #f1ebfa; --ink: #6a45a8; }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 10px;
+  padding: 32px;
+}
+.row { display: grid; gap: 10px; min-height: 0; grid-template-columns: minmax(240px, 1fr) 3fr; }
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+.panel > h2 {
+  margin: 0;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--ink);
+  background: var(--tint);
+  border-bottom: 1px solid var(--border);
+  border-radius: 6px 6px 0 0;
+}
+.panel > .body { padding: 8px 10px; overflow: auto; flex: 1; min-height: 0; }
+.empty { color: var(--lane-label); font-style: italic; }
+
+/* Agents, under each job they are qualified for */
+.types { display: flex; flex-wrap: wrap; gap: 8px; }
+.type { border: 1px solid var(--lane-line); background: var(--lane-a); border-radius: 3px; padding: 4px 6px; max-width: 260px; }
+.type-name { font-weight: 600; color: var(--node-text); margin-bottom: 4px; }
+.type-name small { color: var(--lane-label); font-weight: 400; margin-left: 4px; }
+.instances { display: flex; flex-wrap: wrap; gap: 4px; }
+.instance { background: var(--node-fill); border: 1px solid var(--node-stroke); color: var(--node-text); border-radius: 3px;
+            padding: 0 5px; font-size: 11px; }
+.instance .rank { font-weight: 600; margin-right: 4px; }
+.instance .swatch { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-left: 4px; }
+.segment { stroke: var(--panel); stroke-width: 1; }
+.bar-label { fill: var(--node-text); font-size: 10px; }
+
+/* Master specification */
+#specification .body { padding: 8px 4px; }
+.node rect { fill: var(--node-fill); stroke: var(--node-stroke); stroke-width: 1; }
+.node text { font-size: 11px; fill: var(--node-text); }
+.node.spec, .node.step { cursor: default; }
+.descriptors { margin: 8px 6px 0; padding-top: 8px; border-top: 1px solid var(--lane-line); }
+.descriptors h3 { margin: 0 0 6px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--ink); }
+.descriptors div { font-size: 12px; margin: 0 0 4px; }
+.descriptors small { color: var(--lane-label); }
+.descriptors label { display: flex; align-items: center; gap: 6px; margin: 0 0 4px; font-size: 12px; }
+.priorities .columns { display: flex; gap: 14px; }
+.priorities .column { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.priorities .stack { display: flex; flex-direction: column; gap: 2px; }
+.priorities .block { width: 28px; height: 10px; padding: 0; border: 1px solid var(--lane-line); border-radius: 2px;
+                     background: var(--lane-a); cursor: pointer; }
+.priorities .block:hover { border-color: var(--node-stroke); }
+.priorities .block.on { background: var(--node-stroke); border-color: var(--node-stroke); }
+.priorities .name { font: inherit; font-size: 11px; color: var(--node-text); background: none; border: 1px solid transparent;
+                    border-radius: 3px; padding: 0 3px; cursor: pointer; }
+.priorities .name:hover { border-color: var(--lane-line); }
+.priorities .name[aria-pressed="true"] { border-color: var(--node-stroke); background: var(--node-fill); }
+.priorities .column:last-child { justify-content: flex-end; }
+.priorities .weight { font-variant-numeric: tabular-nums; }
+.priorities .left { display: block; margin-top: 6px; }
+
+/* Master process: fixed lane labels, scrolling graph */
+#process .body { padding: 0; display: flex; overflow: hidden; }
+#process .labels { flex: none; overflow: hidden; }
+#process .graph { flex: 1; overflow: auto; }
+#process svg { display: block; }
+.lane { stroke: var(--lane-line); stroke-width: 1; fill: var(--lane-a); }
+.lane-label { fill: var(--lane-label); font-size: 12px; font-style: italic; }
+.flow { fill: none; }
+.flow.precedence { stroke: var(--node-stroke); stroke-width: 1.2; }
+.flow.product { stroke: var(--product); stroke-width: 1; stroke-dasharray: 4 2; }
+.product-label { fill: var(--product); font-size: 10px; }
+
+/* The 3D view, in place of the 2D process, switched in the panel's header */
+.panel > h2.with-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.view-toggle { font: inherit; font-size: 11px; text-transform: none; letter-spacing: 0; padding: 1px 8px;
+               border: 1px solid #ddd6e8; border-radius: 3px; background: #fff; color: var(--ink); cursor: pointer; }
+#stage { --tint: #f1ebfa; --ink: #6a45a8; display: none; }
+#stage > .body { padding: 0; overflow: hidden; }
+/* In 3D, the stage stands in for the Agents and Master process panels; the specification stays, for the priorities */
+body.three-d { grid-template-rows: 1fr; }
+body.three-d #agents, body.three-d #process { display: none; }
+body.three-d #stage { display: flex; }
+canvas.view3d { display: block; width: 100%; height: 100%; }
+.tip3d { position: fixed; pointer-events: none; z-index: 10; background: #fff; border: 1px solid var(--border);
+         border-radius: 4px; padding: 3px 7px; font-size: 12px; box-shadow: 0 2px 6px rgb(0 0 0 / .08); }
+
+/* Mapping lines, drawn over both panels while a node or step is hovered */
+.mapping { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+.mapping path { fill: none; stroke: #999; stroke-width: .8; stroke-dasharray: 3 2; }

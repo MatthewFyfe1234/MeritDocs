@@ -1,0 +1,16 @@
+wahis days: 0 projects whose steps overlapped left out, 9640 kept
+wahis days: 0 projects whose steps overlapped left out, 9640 kept
+wahis days: the amount still to come after k steps done, the model with and without the steps running at each fold's start counted, on the checkpoints both forecast; typical error (over at r 0.8)
+  as is: 2287 checkpoints forecast
+  bounded: 2539 checkpoints forecast
+  after 1 done (n 370): as is 97% (0.56) | bounded 84% (0.46); bounded against as is closer in 105, further in 161, sign test p 0.000716
+  after 2 done (n 274): as is 109% (0.62) | bounded 101% (0.54); bounded against as is closer in 65, further in 133, sign test p 1.53e-06
+  after 3 done (n 274): as is 119% (0.62) | bounded 114% (0.55); bounded against as is closer in 60, further in 131, sign test p 3.02e-07
+  after 4 done (n 273): as is 133% (0.60) | bounded 152% (0.56); bounded against as is closer in 53, further in 122, sign test p 1.93e-07
+  after 5 done (n 250): as is inf% (0.49) | bounded inf% (0.45); bounded against as is closer in 37, further in 43, sign test p 0.576
+  after 6 done (n 245): as is inf% (0.49) | bounded inf% (0.47); bounded against as is closer in 21, further in 19, sign test p 0.875
+  after 7 done (n 239): as is inf% (0.50) | bounded inf% (0.50); bounded against as is closer in 0, further in 0, sign test p 1
+  after 8 done (n 151): as is inf% (0.50) | bounded inf% (0.50); bounded against as is closer in 0, further in 0, sign test p 1
+  after 9 done (n 125): as is inf% (0.50) | bounded inf% (0.50); bounded against as is closer in 0, further in 0, sign test p 1
+  after 10 done (n 67): as is inf% (0.50) | bounded inf% (0.50); bounded against as is closer in 0, further in 0, sign test p 1
+  after 11 done (n 18): as is inf% (0.50) | bounded inf% (0.50); bounded against as is closer in 0, further in 0, sign test p 1

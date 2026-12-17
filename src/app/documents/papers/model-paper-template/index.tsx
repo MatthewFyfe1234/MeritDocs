@@ -1,6 +1,6 @@
 import { Bibliography, Definition, Figure, Proposition } from '@/components/paper';
 import type { PaperConfig } from '@/components/paper';
-import references from '../references.json';
+import references from './references.json';
 
 /**
  * Template for a paper that proposes a model or method.
@@ -10,7 +10,7 @@ import references from '../references.json';
  *
  * Writing notes
  * - Grey italic paragraphs (className="paper-todo") are prompts. Delete each one as you write the section.
- * - Cite with keys from ../references.json (Zotero: export the collection as "CSL JSON"):
+ * - Cite with keys from the paper's own ./references.json (Zotero: export the collection as "CSL JSON"):
  *     import { Cite } from '@/components/paper';
  *     <Cite id="reijers2003" />  ->  (Reijers et al., 2003)      <Cite id="reijers2003" narrative page="229" />  ->  Reijers et al. (2003, p. 229)
  *   The Bibliography at the end lists only what is cited.

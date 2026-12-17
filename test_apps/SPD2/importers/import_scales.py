@@ -29,6 +29,7 @@ JOBS = [("PA", "Plaintiff's attorney"), ("DA", "Defence attorney"), ("DJ", "Dist
 # The steps, each in its job, in the rules' order
 STEPS = [
     ("complaint", "Complaint", "PA"),                                   # Rule 3
+    ("serve", "Serve the defendant", "PA"),                             # Rule 4
     ("mtd", "Motion to dismiss", "DA"),                                 # Rule 12(b)
     ("mtd-response", "Response to the motion to dismiss", "PA"),
     ("mtd-ruling", "Ruling on the motion to dismiss", "DJ"),
@@ -36,6 +37,7 @@ STEPS = [
     ("settlement", "Settlement conference", "MJ"),                      # Rule 16
     ("sj", "Motion for summary judgment", "DA"),                        # Rule 56
     ("sj-response", "Response to summary judgment", "PA"),
+    ("sj-reply", "Reply on summary judgment", "DA"),                    # N.D. Ill. LR 56.1
     ("sj-ruling", "Ruling on summary judgment", "DJ"),
     ("close", "Close", "DJ"),
 ]
@@ -44,6 +46,7 @@ ORDER = [s for s, *_ in STEPS]
 # What each step is read from
 READ = {
     "complaint": "the first entry labelled complaint",
+    "serve": "the earliest date a returned summons or waiver gives, the day served or the waiver's request sent",
     "mtd": "the first entry labelled a motion to dismiss, not filed by a plaintiff",
     "mtd-response": "the first response referring to it, not a reply",
     "mtd-ruling": "the first order or minute entry naming its docket number, then granted or denied",
@@ -51,6 +54,7 @@ READ = {
     "settlement": "the first minute entry recording a settlement conference held",
     "sj": "the first entry labelled a motion for summary judgment, not filed by a plaintiff",
     "sj-response": "the first response referring to it, not a reply",
+    "sj-reply": "the first reply referring to it, by its filer",
     "sj-ruling": "the first order or minute entry naming its docket number, then granted or denied",
     "close": "the case's end date",
 }
@@ -67,18 +71,32 @@ PRO_SE = "pro-se"
 # The order the rules set, each arc carrying a product; a case passes through the steps it skips
 ARCS = [
     (None, "complaint", "Claim"),
-    ("complaint", "mtd", "Served complaint"),
+    ("complaint", "serve", "Filed complaint"),           # past it where the docket dates no service (RATIONALE.md)
+    ("serve", "mtd", "Served complaint"),
     ("mtd", "mtd-response", "Motion to dismiss"),
     ("mtd-response", "mtd-ruling", "Briefed motion to dismiss"),
     ("mtd-ruling", "answer", "Surviving claims"),
     ("answer", "settlement", "Joined issues"),
     ("answer", "sj", "Joined issues"),
     ("sj", "sj-response", "Motion for summary judgment"),
-    ("sj-response", "sj-ruling", "Briefed motion for summary judgment"),
+    ("sj-response", "sj-reply", "Opposed motion for summary judgment"),
+    ("sj-response", "sj-ruling", "Opposed motion for summary judgment"),   # the reply is the movant's to make
+    ("sj-reply", "sj-ruling", "Briefed motion for summary judgment"),
     ("sj-ruling", "close", "Summary judgment ruling"),
     ("settlement", "close", "Settlement terms"),
     ("close", None, "Court resolution"),
 ]
+# The rule each arc follows, where one sets it (source/SOURCES.md); the answer's arcs are those 12(a) times
+CITED = {
+    (None, "complaint"): "FRCP 3",
+    ("complaint", "serve"): "FRCP 4(c)",
+    ("serve", "mtd"): "FRCP 12(b)",
+    ("serve", "answer"): "FRCP 12(a)(1)(A)",
+    ("mtd-ruling", "answer"): "FRCP 12(a)(4)",
+    ("answer", "sj"): "FRCP 56(b)",
+    ("sj", "sj-response"): "N.D. Ill. LR 56.1",
+    ("sj-response", "sj-reply"): "N.D. Ill. LR 56.1",
+}
 BEFORE = {v: [u for u, w, _ in ARCS if w == v and u] for v in ORDER}
 # Each step's product, carried on every arc from it: those of the rules' order and each move a case makes
 # past steps it skips, a product leaving a job only from the step that makes it
@@ -96,6 +114,10 @@ SPECIFICATION = ("resolution", "Court resolution", ["complaint", "close"],
                   {"name": "class action", "kind": "categorical"}, {"name": "demanded", "kind": "numerical"},
                   {"name": "sub-category", "kind": "categorical"}], [
     ("plaintiff", "Plaintiff's case", [], [], [
+        # one a case, whatever its defendants: the first service, which the first answer waits on; its manner sets the
+        # time to respond, 21 days or 60 (FRCP 12(a)(1)(A)), so it informs the response, not the serving
+        ("notice", "Notice to the defendant", ["serve"],
+         [{"name": "manner", "kind": "categorical", "steps": ["answer", "mtd"]}], []),
         ("dismissal-opposition", "Opposition to dismissal", ["mtd-response"], [], []),
         ("judgment-opposition", "Opposition to summary judgment", ["sj-response"], [], []),
     ]),
@@ -103,6 +125,7 @@ SPECIFICATION = ("resolution", "Court resolution", ["complaint", "close"],
         ("answered", "Answer to the complaint", ["answer"], [], []),
         ("dismissal-motion", "Motion to dismiss", ["mtd"], [], []),
         ("judgment-motion", "Motion for summary judgment", ["sj"], [], []),
+        ("judgment-reply", "Reply on summary judgment", ["sj-reply"], [], []),
     ]),
     ("rulings", "Rulings", [], [], [
         ("dismissal-ruling", "Ruling on dismissal", ["mtd-ruling"], [], []),
@@ -122,8 +145,18 @@ CASE_TYPES = {"190": "Contract", "440": "Other civil rights", "442": "Employment
 METRICS = [{"name": "duration", "kind": "numerical"},              # days
            {"name": "ruling", "kind": "categorical", "steps": ["mtd-ruling", "sj-ruling"]}]   # granted or denied
 
+RETURNED = re.compile(r"\banswer\s+due\b|(?<!un)\bexecuted\b", re.I)       # a summons or waiver returned, service made
+DATED = re.compile(r"\bon\s+(\d{1,2})/(\d{1,2})/(\d{4})", re.I)         # the day served, or the waiver sent
 BY_PLAINTIFF = re.compile(r"\bby\s+(?:the\s+)?plaintiff", re.I)
 REPLY = re.compile(r"^\s*(?:REPLY|RESPONSE\s+by\s+(?:the\s+)?Defendant)", re.I)        # by its filer, at the start
+# Words before a motion's number that make the decision another motion's, one about it: for more time to answer it, to
+# withdraw, join or stay it, for leave on it (2026-12-15: before, read as deciding it)
+ABOUT = re.compile(r"(?:\b(?:motion|request)s?\b(?:\s+\d+)?,?\s+(?:for|to)\s+(?:\S+\s+){0,6}?(?:extension|extend|leave|"
+                   r"withdraw|join|stay|submit|limited discovery)\b|\bextension\s+(?:of time|motion)\b)"
+                   r"(?:(?!\b(?:granted|denied)\b)[^.;])*?\b(?:motions?|regarding)\b(?:(?!\b(?:granted|denied)\b)[^.;])*$",
+                   re.I)
+BOTH = re.compile(r"\band\b[^.;]*\bmotion", re.I)       # two motions decided together, where they "are" granted
+A_COUNT = re.compile(r"\d+\s+(?:pages?|days?)\b", re.I)          # a number that is no docket number
 HELD = re.compile(r"settlement conference[^.]{0,60}?\bheld\b", re.I)
 BEFORE_JUDGE = re.compile(r"before (?:the )?Honorable (?:Magistrate Judge )?([A-Z][A-Za-z.'\- ]+?)\s*:")
 
@@ -189,11 +222,16 @@ class Sources:
 
 def ruled(entries, motion):
     """The entry deciding the motion: the first order or minute entry after it naming its docket number,
-       then granted or denied (not as moot)."""
-    decided = decision(motion)
-    e = next((e for e in entries if e["seq"] > motion["seq"] and {"order", "minute_entry"} & e["labels"]
-              and decided.search(e["text"])), None)
-    return e and {**e, "ruling": decided.search(e["text"]).group(1).lower()}
+       then granted or denied (not as moot), and not deciding another motion that only names it (ABOUT)."""
+    pattern = decision(motion)
+    for e in entries:
+        if e["seq"] > motion["seq"] and {"order", "minute_entry"} & e["labels"]:
+            for m in pattern.finditer(e["text"]):
+                lead, words = re.split(r"[.;]", e["text"][:m.start()])[-1], m.group(0)
+                together = re.search(r"\bare\b", words) and BOTH.search(lead)
+                if not A_COUNT.match(words) and (together or not ABOUT.search(lead)):
+                    return {**e, "ruling": m.group(1).lower()}
+    return None
 
 
 def decision(motion):
@@ -205,7 +243,8 @@ def decision(motion):
 
 
 def motion_steps(entries, kind, prefix):
-    """A motion of the kind, its response and its ruling, as READ: {step: entry}."""
+    """A motion of the kind, its response, its reply where the master has one, and its ruling, as READ:
+       {step: entry}."""
     found = {}
     m = next((e for e in entries if {"motion", kind} <= e["labels"] and not BY_PLAINTIFF.search(e["text"])), None)
     if not m:
@@ -215,14 +254,36 @@ def motion_steps(entries, kind, prefix):
                  and not REPLY.search(e["text"])), None)
     if resp:
         found[f"{prefix}-response"] = resp
+    reply = next((e for e in entries if m["id"] in e["refs"] and REPLY.search(e["text"])), None)
+    if reply and f"{prefix}-reply" in ORDER:
+        found[f"{prefix}-reply"] = reply
     rule = ruled(entries, m)
     if rule:
         found[f"{prefix}-ruling"] = rule
     return found
 
 
+def service(entries):
+    """The first service the docket dates, its entry with the date served in place of the entry's own, and its manner,
+       Summons or Waiver (the day a waiver's request was sent: the defence's 60 days run from it, FRCP 4(d)(3)); None
+       where no return gives a date."""
+    found = []
+    for e in entries:
+        if {"summons", "waiver"} & e["labels"] and RETURNED.search(e["text"]):
+            m = DATED.search(re.split(r"answer\s+due", e["text"], flags=re.I)[0])
+            if m:
+                try:
+                    day = date(int(m[3]), int(m[1]), int(m[2]))
+                except ValueError:
+                    continue
+                if day <= e["date"]:                     # returned after it was made, else a slip in the entry
+                    found.append({**e, "date": day, "manner": "Waiver" if "waiver" in e["labels"] else "Summons"})
+    return min(found, key=lambda e: e["date"]) if found else None
+
+
 def read_case(c, src, dropped):
-    """A case's steps, {step: (date, agent)}, each as READ, those out of the rules' order dropped and counted."""
+    """A case's steps, {step: (date, agent)}, each as READ, those out of the rules' order dropped and counted, the
+       decision at each ruling and the manner of service, None where none is dated."""
     entries = src.entries[c]
     found = {}
     e = next((e for e in entries if "complaint" in e["labels"]), None)
@@ -240,6 +301,16 @@ def read_case(c, src, dropped):
         found["settlement"] = e
     found |= motion_steps(entries, "motion_for_summary_judgment", "sj")
     end = date.fromisoformat(src.cases[c]["end_date"])
+    e = service(entries)
+    if e and "complaint" in found:
+        filed = found["complaint"]["date"]
+        after = [x["date"] for s, x in found.items() if s != "complaint" and x["date"] >= filed]
+        if e["date"] < filed:
+            dropped["serve: before the complaint"] += 1
+        elif e["date"] > min(after, default=end):        # the service goes, not the stages it would put out of order
+            dropped["serve: after a stage it comes before"] += 1
+        else:
+            found["serve"] = e
 
     prose = src.props[c].get("IdbProse") in ("1.0", "3.0")
     plaintiff, defence = src.first_lawyer(c, "initiating"), src.first_lawyer(c, "defendant")
@@ -270,9 +341,13 @@ def read_case(c, src, dropped):
         if d > end or any(d < steps[u][0] for u in latest(s, steps)):
             dropped[s] += 1                      # out of the rules' order: not taken as this stage
             continue
+        motion = s.rsplit("-", 1)[0]
+        if motion != s and motion not in steps:
+            dropped[f"{s}: its motion not taken"] += 1   # read from the motion, so not taken without it
+            continue
         steps[s] = (d, agent(s, found[s]))
     rulings = {s: found[s]["ruling"] for s in ("mtd-ruling", "sj-ruling") if s in steps}
-    return steps, rulings
+    return steps, rulings, found["serve"]["manner"] if "serve" in steps else None
 
 
 def latest(s, steps):
@@ -292,10 +367,11 @@ def read_cases():
         if p.get("IdbJury") is None:                     # no record in the court's integrated database
             dropped["no integrated database record"] += 1
             continue
-        steps, rulings = read_case(c, src, dropped)
+        steps, rulings, manner = read_case(c, src, dropped)
         cases[r["docket_id"].split(":", 1)[-1]] = {
             "steps": steps,
             "rulings": rulings,
+            "manner": manner,
             "case type": src.case_type[c],
             "origin": "Removed" if p.get("IdbOrigin") == "2.0" else "Filed",
             "jury demand": JURY.get(p.get("IdbJury"), "None"),
@@ -351,7 +427,7 @@ def derive_process(made):
         "jobs": [{"id": j, "name": name} for j, name in JOBS],
         "steps": [{"id": s, "name": name, "job": j} for s, name, j in STEPS],
         "arcs": [{"product": product(u, v), "src": u, "tgt": v, "basis": "data" if (u, v) in made else "reasoned"}
-                 for u, v in rules + extra],
+                 | ({"source": CITED[u, v]} if (u, v) in CITED else {}) for u, v in rules + extra],
         "metrics": METRICS,
     }
 
@@ -364,7 +440,7 @@ def derive_selections(cases):
         groups = defaultdict(list)
         for s in c["steps"]:
             if s in NODE:
-                groups[GROUP[NODE[s]]].append(instance(i, NODE[s]))
+                groups[GROUP[NODE[s]]].append(instance(i, NODE[s], {"manner": c["manner"]} if s == "serve" else None))
         selections[i] = instance(i, "resolution",
                                  {k: c[k] for k in CASE},
                                  [instance(i, g[0], children=groups[g[0]]) for g in SPECIFICATION[4] if groups[g[0]]])

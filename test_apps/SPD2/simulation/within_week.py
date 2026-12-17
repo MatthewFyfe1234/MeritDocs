@@ -23,7 +23,7 @@ import sys
 from datetime import datetime
 
 import business
-from simulation import across, evaluation
+from simulation import across, each, evaluation
 from simulation.agent_view import expected, units
 from simulation.moodle.integrators import HALF, SHUFFLES, persisting, reached, scores
 from simulation.progress import Progress
@@ -31,7 +31,8 @@ from simulation.progress import Progress
 # the sources with real dates and agents across projects (MIMIC's dates are shifted by patient; DSLIB IT's agents are
 # within one project; DSLIB construction names none)
 RUNS = {"levy": "hours", "moodle": "work", "etp": "turnaround", "hot": "work", "lade": "minutes", "msha": "hours",
-        "sf-buildings": "days", "bpic2012": "work", "scales": "duration", "wahis": "days"}
+        "sf-buildings": "days", "bpic2012": "work", "scales": "duration", "wahis": "days",
+        "taipei": "days"}
 
 
 def run(dataset, metric, say):
@@ -89,13 +90,10 @@ def run(dataset, metric, say):
 
 
 def main(which):
-    for dataset, metric in RUNS.items():
-        if which in ("all", dataset):
-            with across("within-week.txt", dataset, list(RUNS)):
-                try:
-                    run(dataset, metric, lambda s="": print(s, flush=True))
-                except Exception as e:
-                    print(f"{dataset}: failed, {type(e).__name__}: {e}")
+    def act(dataset):
+        with across("within-week.txt", dataset, list(RUNS)):
+            run(dataset, RUNS[dataset], lambda s="": print(s, flush=True))
+    each([d for d in RUNS if which in ("all", d)], act)
 
 
 if __name__ == "__main__":

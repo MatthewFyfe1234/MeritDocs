@@ -14,7 +14,8 @@ from simulation.hooks import finished_only
 from simulation.prospecting import pct, two
 
 RUNS = {"moodle": "turnaround", "bpic2012": "turnaround", "scales": "duration", "sf-buildings": "days",
-        "msha": "days", "wahis": "days", "hot": "work", "lade": "minutes", "pharma": "hours"}
+        "msha": "days", "wahis": "days", "hot": "work", "lade": "minutes", "pharma": "hours",
+        "taipei": "days"}
 
 
 def run(dataset):

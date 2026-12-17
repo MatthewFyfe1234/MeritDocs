@@ -11,6 +11,10 @@
     {
       "id": "AS",
       "name": "Assessments"
+    },
+    {
+      "id": "RC",
+      "name": "Review Commission"
     }
   ],
   "steps": [
@@ -28,6 +32,16 @@
       "id": "assess",
       "name": "Assess penalties",
       "job": "AS"
+    },
+    {
+      "id": "request",
+      "name": "Request hearing",
+      "job": "OP"
+    },
+    {
+      "id": "contest",
+      "name": "Contest",
+      "job": "RC"
     },
     {
       "id": "finalise",
@@ -52,13 +66,15 @@
       "product": "Citation",
       "src": "inspect",
       "tgt": "abate",
-      "basis": "reasoned"
+      "basis": "reasoned",
+      "source": "Mine Act 104(a)"
     },
     {
       "product": "Citation",
       "src": "inspect",
       "tgt": "assess",
-      "basis": "reasoned"
+      "basis": "reasoned",
+      "source": "Mine Act 105(a)"
     },
     {
       "product": "Abated violation",
@@ -69,8 +85,30 @@
     {
       "product": "Proposed assessment",
       "src": "assess",
+      "tgt": "request",
+      "basis": "reasoned",
+      "source": "Mine Act 105(a), 30 CFR 100.7"
+    },
+    {
+      "product": "Proposed assessment",
+      "src": "assess",
       "tgt": "finalise",
-      "basis": "reasoned"
+      "basis": "reasoned",
+      "source": "Mine Act 105(a), 30 CFR 100.7"
+    },
+    {
+      "product": "Hearing request",
+      "src": "request",
+      "tgt": "contest",
+      "basis": "reasoned",
+      "source": "Mine Act 105(d)"
+    },
+    {
+      "product": "Decision",
+      "src": "contest",
+      "tgt": "finalise",
+      "basis": "reasoned",
+      "source": "Mine Act 113(d)(1)"
     },
     {
       "product": "Final order",

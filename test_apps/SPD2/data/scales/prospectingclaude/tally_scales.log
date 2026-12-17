@@ -1,0 +1,107 @@
+
+evaluation-duration-tally-none: scales duration, 200 projects tested
+  whole project: model 62%, baseline 50%, scored on 125 (forecast: model 176, baseline 125, both 125)
+  over at r 0.5 (nominal 0.50): model 0.68, baseline 0.69
+  over at r 0.8 (nominal 0.20): model 0.42, baseline 0.43
+  over at r 0.9 (nominal 0.10): model 0.31, baseline 0.37
+  step answer (n 97): model 50%, plain 57%, over at r 0.5 / 0.8 0.63 / 0.39
+  step close (n 200): model 80%, plain 84%, over at r 0.5 / 0.8 0.66 / 0.44
+  step complaint (n 200): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step mtd (n 51): model 40%, plain 38%, over at r 0.5 / 0.8 0.52 / 0.22
+  step mtd-response (n 22): model 31%, plain 20%, over at r 0.5 / 0.8 0.56 / 0.28
+  step mtd-ruling (n 21): model 76%, plain 80%, over at r 0.5 / 0.8 0.31 / 0.25
+  step serve (n 117): model 71%, plain 86%, over at r 0.5 / 0.8 0.54 / 0.24
+  step settlement (n 36): model 65%, plain 70%, over at r 0.5 / 0.8 0.63 / 0.52
+  step sj (n 21): model 37%, plain 28%, over at r 0.5 / 0.8 0.89 / 0.44
+  step sj-reply (n 7): model 18%, plain 275%, over at r 0.5 / 0.8 1.00 / 1.00
+  step sj-response (n 12): model 27%, plain 30%, over at r 0.5 / 0.8 1.00 / 0.25
+  step sj-ruling (n 12): model 98%, plain 164%, over at r 0.5 / 0.8 1.00 / 1.00
+
+tally-weekday: {'Tue': 11002, 'Mon': 10435, 'Wed': 10345, 'Fri': 11640, 'Thu': 10519, 'Sat': 555, 'Sun': 493}
+
+evaluation-duration-tally-weekday: scales duration, 200 projects tested
+  whole project: model 63%, baseline 50%, scored on 125 (forecast: model 176, baseline 125, both 125)
+  over at r 0.5 (nominal 0.50): model 0.70, baseline 0.69
+  over at r 0.8 (nominal 0.20): model 0.45, baseline 0.43
+  over at r 0.9 (nominal 0.10): model 0.36, baseline 0.37
+  step answer (n 97): model 55%, plain 57%, over at r 0.5 / 0.8 0.63 / 0.44
+  step close (n 200): model 79%, plain 84%, over at r 0.5 / 0.8 0.67 / 0.45
+  step complaint (n 200): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step mtd (n 51): model 44%, plain 38%, over at r 0.5 / 0.8 0.53 / 0.29
+  step mtd-response (n 22): model 83%, plain 20%, over at r 0.5 / 0.8 0.50 / 0.33
+  step mtd-ruling (n 21): model 78%, plain 80%, over at r 0.5 / 0.8 0.50 / 0.28
+  step serve (n 117): model 68%, plain 86%, over at r 0.5 / 0.8 0.57 / 0.26
+  step settlement (n 36): model 71%, plain 70%, over at r 0.5 / 0.8 0.63 / 0.52
+  step sj (n 21): model 67%, plain 28%, over at r 0.5 / 0.8 0.89 / 0.50
+  step sj-reply (n 7): model 18%, plain 275%, over at r 0.5 / 0.8 1.00 / 1.00
+  step sj-response (n 12): model 18%, plain 30%, over at r 0.5 / 0.8 0.75 / 0.25
+  step sj-ruling (n 12): model 98%, plain 164%, over at r 0.5 / 0.8 1.00 / 1.00
+
+tally-weekday-placebo: {'Wed': 10345, 'Mon': 10435, 'Tue': 11002, 'Fri': 11640, 'Thu': 10519, 'Sun': 493, 'Sat': 555}
+
+evaluation-duration-tally-weekday-placebo: scales duration, 200 projects tested
+  whole project: model 62%, baseline 50%, scored on 125 (forecast: model 176, baseline 125, both 125)
+  over at r 0.5 (nominal 0.50): model 0.68, baseline 0.69
+  over at r 0.8 (nominal 0.20): model 0.44, baseline 0.43
+  over at r 0.9 (nominal 0.10): model 0.34, baseline 0.37
+  step answer (n 97): model 51%, plain 57%, over at r 0.5 / 0.8 0.56 / 0.37
+  step close (n 200): model 87%, plain 84%, over at r 0.5 / 0.8 0.67 / 0.47
+  step complaint (n 200): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step mtd (n 51): model 48%, plain 38%, over at r 0.5 / 0.8 0.53 / 0.29
+  step mtd-response (n 22): model 59%, plain 20%, over at r 0.5 / 0.8 0.50 / 0.33
+  step mtd-ruling (n 21): model 74%, plain 80%, over at r 0.5 / 0.8 0.25 / 0.19
+  step serve (n 117): model 71%, plain 86%, over at r 0.5 / 0.8 0.54 / 0.22
+  step settlement (n 36): model 77%, plain 70%, over at r 0.5 / 0.8 0.67 / 0.56
+  step sj (n 21): model 37%, plain 28%, over at r 0.5 / 0.8 0.78 / 0.44
+  step sj-reply (n 7): model 18%, plain 275%, over at r 0.5 / 0.8 1.00 / 1.00
+  step sj-response (n 12): model 59%, plain 30%, over at r 0.5 / 0.8 1.00 / 0.50
+  step sj-ruling (n 12): model 98%, plain 164%, over at r 0.5 / 0.8 1.00 / 1.00
+
+tally-month: {'12': 4109, '05': 4905, '08': 4584, '09': 4408, '10': 4231, '11': 3902, '01': 5055, '02': 4430, '03': 5215, '04': 4554, '06': 4924, '07': 4672}
+
+evaluation-duration-tally-month: scales duration, 200 projects tested
+  whole project: model 55%, baseline 50%, scored on 125 (forecast: model 176, baseline 125, both 125)
+  over at r 0.5 (nominal 0.50): model 0.64, baseline 0.69
+  over at r 0.8 (nominal 0.20): model 0.43, baseline 0.43
+  over at r 0.9 (nominal 0.10): model 0.34, baseline 0.37
+  step answer (n 97): model 51%, plain 57%, over at r 0.5 / 0.8 0.62 / 0.42
+  step close (n 200): model 80%, plain 84%, over at r 0.5 / 0.8 0.64 / 0.44
+  step complaint (n 200): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step mtd (n 51): model 33%, plain 38%, over at r 0.5 / 0.8 0.48 / 0.26
+  step mtd-response (n 22): model 72%, plain 20%, over at r 0.5 / 0.8 0.58 / 0.44
+  step mtd-ruling (n 21): model 80%, plain 80%, over at r 0.5 / 0.8 0.38 / 0.25
+  step serve (n 117): model 68%, plain 86%, over at r 0.5 / 0.8 0.54 / 0.23
+  step settlement (n 36): model 67%, plain 70%, over at r 0.5 / 0.8 0.59 / 0.52
+  step sj (n 21): model 37%, plain 28%, over at r 0.5 / 0.8 0.78 / 0.44
+  step sj-reply (n 7): model 18%, plain 275%, over at r 0.5 / 0.8 1.00 / 1.00
+  step sj-response (n 12): model 27%, plain 30%, over at r 0.5 / 0.8 1.00 / 0.25
+  step sj-ruling (n 12): model 98%, plain 164%, over at r 0.5 / 0.8 1.00 / 1.00
+
+tally-month-placebo: {'12': 4109, '06': 4924, '01': 5055, '03': 5215, '02': 4430, '11': 3902, '05': 4905, '10': 4231, '08': 4584, '04': 4554, '07': 4672, '09': 4408}
+
+evaluation-duration-tally-month-placebo: scales duration, 200 projects tested
+  whole project: model 61%, baseline 50%, scored on 125 (forecast: model 176, baseline 125, both 125)
+  over at r 0.5 (nominal 0.50): model 0.64, baseline 0.69
+  over at r 0.8 (nominal 0.20): model 0.45, baseline 0.43
+  over at r 0.9 (nominal 0.10): model 0.37, baseline 0.37
+  step answer (n 97): model 46%, plain 57%, over at r 0.5 / 0.8 0.61 / 0.41
+  step close (n 200): model 87%, plain 84%, over at r 0.5 / 0.8 0.62 / 0.45
+  step complaint (n 200): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step mtd (n 51): model 47%, plain 38%, over at r 0.5 / 0.8 0.50 / 0.22
+  step mtd-response (n 22): model 61%, plain 20%, over at r 0.5 / 0.8 0.50 / 0.33
+  step mtd-ruling (n 21): model 82%, plain 80%, over at r 0.5 / 0.8 0.38 / 0.22
+  step serve (n 117): model 74%, plain 86%, over at r 0.5 / 0.8 0.57 / 0.21
+  step settlement (n 36): model 77%, plain 70%, over at r 0.5 / 0.8 0.63 / 0.59
+  step sj (n 21): model 37%, plain 28%, over at r 0.5 / 0.8 0.67 / 0.44
+  step sj-reply (n 7): model 18%, plain 275%, over at r 0.5 / 0.8 1.00 / 1.00
+  step sj-response (n 12): model 27%, plain 30%, over at r 0.5 / 0.8 1.00 / 0.25
+  step sj-ruling (n 12): model 98%, plain 164%, over at r 0.5 / 0.8 1.00 / 1.00
+
+scales, whole project: typical error, each run on what it forecast | on the 176 projects every run forecast, with the share over at r 0.8
+  none: 176 of 200 forecast, 63% | 63%, 0.47
+  tally-weekday: 176 of 200 forecast, 70% | 70%, 0.52
+  tally-weekday-placebo: 176 of 200 forecast, 65% | 65%, 0.49
+  tally-month: 176 of 200 forecast, 55% | 55%, 0.48
+  tally-month-placebo: 176 of 200 forecast, 63% | 63%, 0.49
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check tally-weekday: exceeded at r 0.8 in 0.52

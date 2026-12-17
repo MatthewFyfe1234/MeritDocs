@@ -1,0 +1,34 @@
+wahis days: as is
+[----------] wahis days: 0 of 9366 projects, 0 min
+[#---------] wahis days: 937 of 9366 projects, 5 min, about 41 min to go
+[##--------] wahis days: 1874 of 9366 projects, 13 min, about 53 min to go
+[###-------] wahis days: 2810 of 9366 projects, 29 min, about 69 min to go
+[####------] wahis days: 3747 of 9366 projects, 55 min, about 82 min to go
+[#####-----] wahis days: 4683 of 9366 projects, 63 min, about 63 min to go
+[######----] wahis days: 5620 of 9366 projects, 79 min, about 53 min to go
+[#######---] wahis days: 6557 of 9366 projects, 111 min, about 48 min to go
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\workspace\SlideMaker\test_apps\SPD2\simulation\bound_paired.py", line 71, in <module>
+    main(*sys.argv[1:])
+  File "C:\workspace\SlideMaker\test_apps\SPD2\simulation\bound_paired.py", line 34, in main
+    rows = unfolding.unfolding(dataset, metric, limit)
+  File "C:\workspace\SlideMaker\test_apps\SPD2\simulation\unfolding.py", line 196, in unfolding
+    offered = business.offer(past, M["selections"], i, 0.5, memo=memo.of(fold.past))
+  File "C:\workspace\SlideMaker\test_apps\SPD2\business\__init__.py", line 163, in offer
+    given[(s, m)] = y
+  File "C:\workspace\SlideMaker\test_apps\SPD2\business\project.py", line 258, in project
+    samples = {s: in_context_or_wider(s, m, i, trace, selections, mu, T, context.get(s), least, memo,
+  File "C:\workspace\SlideMaker\test_apps\SPD2\business\project.py", line 485, in in_context_or_wider
+    samples = distribution(s, m, i, trace, selections, mu, T, context, memo=memo, **options)
+  File "C:\workspace\SlideMaker\test_apps\SPD2\business\analysis\forecasting.py", line 170, in distribution
+    found = group_samples(memo, group[0], group[1], i, x, rng, samples)
+  File "C:\workspace\SlideMaker\test_apps\SPD2\business\analysis\fitting.py", line 65, in group_samples
+    return [centre(b) + rng.choice(_Leaving(X, ys, b, None)) for _ in range(samples)]
+object address  : 0000024A6E74DF00
+object refcount : 3
+object type     : 00007FFA75477890
+object type name: MemoryError
+object repr     : MemoryError()
+lost sys.stderr

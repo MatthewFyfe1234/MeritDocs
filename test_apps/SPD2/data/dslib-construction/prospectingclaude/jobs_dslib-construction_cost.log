@@ -1,0 +1,8 @@
+run as: py -m simulation.jobs dslib-construction cost, 2026-12-17 08:30
+dslib-construction cost: 123 jobs of two or more steps, each job's total against its steps'
+forecasts combined; share over the forecast at r 0.5 / 0.8 / 0.9 (nominal 0.50 / 0.20 / 0.10), typical
+error at r 0.5
+  all jobs (n 123): independent: over 0.45 / 0.28 / 0.17, error 8% | together: over 0.46 / 0.20 / 0.10, error 6%
+  jobs of 2 steps (n 36): independent: over 0.58 / 0.42 / 0.31, error 15% | together: over 0.56 / 0.31 / 0.22, error 14%
+  jobs of 3 steps (n 55): independent: over 0.42 / 0.22 / 0.11, error 8% | together: over 0.44 / 0.16 / 0.05, error 5%
+  jobs of 4 steps (n 29): independent: over 0.34 / 0.24 / 0.10, error 6% | together: over 0.34 / 0.14 / 0.03, error 5%

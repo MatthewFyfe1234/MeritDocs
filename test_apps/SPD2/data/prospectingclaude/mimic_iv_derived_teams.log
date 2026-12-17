@@ -1,0 +1,32 @@
+mimic-iv-hospital: the teams each admission's derived process brings against those the data shows acting, 10000 admissions; precision (derived and acted, of derived), recall (of acted)
+  Pharmacy                         derived  9588, acted  9988: precision 1.00, recall 0.96
+  Laboratory medicine              derived  9838, acted  9698: precision 0.97, recall 0.98
+  Diagnostic radiology             derived  9838, acted  8401: precision 0.84, recall 0.98
+  Emergency medicine               derived  6491, acted  6033: precision 0.93, recall 1.00
+  Inpatient care                   derived  9588, acted  5395: precision 0.54, recall 0.96
+  General medicine                 derived  4260, acted  4288: precision 1.00, recall 0.99
+  Critical care                    derived  3659, acted  4090: precision 0.94, recall 0.84
+  Cardiac surgery                  derived  1707, acted  1906: precision 0.98, recall 0.88
+  Cardiology                       derived  5018, acted  1278: precision 0.24, recall 0.95
+  Orthopaedics                     derived   977, acted   957: precision 0.92, recall 0.94
+  Psychiatry & addiction           derived   987, acted   916: precision 0.91, recall 0.98
+  Neurology                        derived  1031, acted   868: precision 0.80, recall 0.95
+  General surgery                  derived   377, acted   347: precision 0.92, recall 1.00
+  Haematology & oncology           derived    54, acted   273: precision 0.00, recall 0.00
+  Neurosurgery                     derived   113, acted   113: precision 1.00, recall 1.00
+  Vascular surgery                 derived   590, acted    74: precision 0.13, recall 1.00
+  Thoracic surgery                 derived     0, acted    30: precision 0.00, recall 0.00
+  Trauma surgery                   derived     0, acted    12: precision 0.00, recall 0.00
+  Gynaecology                      derived     0, acted     5: precision 0.00, recall 0.00
+  over all teams: precision 0.82, recall 0.96
+  by case type: precision, recall, and the team most often derived without acting
+    Cardiac valve & oth maj cardiothoracic proc    1000: precision 0.81, recall 0.92; most over-brought Cardiology (732)
+    Coronary bypass                                1000: precision 0.80, recall 0.99; most over-brought Cardiology (628)
+    Diabetes                                       1000: precision 0.85, recall 0.96; most over-brought Inpatient care (437)
+    Esophagitis, gastroent & misc digest disorder  1000: precision 0.88, recall 0.91; most over-brought Inpatient care (415)
+    G.i. hemorrhage                                1000: precision 0.85, recall 0.96; most over-brought Inpatient care (482)
+    Heart failure & shock                          1000: precision 0.85, recall 0.98; most over-brought Inpatient care (447)
+    Intracranial hemorrhage or cerebral infarctio  1000: precision 0.81, recall 0.97; most over-brought Cardiology (599)
+    Major joint replacement or reattachment of lo  1000: precision 0.88, recall 0.93; most over-brought Inpatient care (496)
+    Psychoses                                      1000: precision 0.59, recall 0.98; most over-brought Diagnostic radiology (709)
+    Septicemia or severe sepsis                    1000: precision 0.86, recall 0.96; most over-brought Cardiology (502)

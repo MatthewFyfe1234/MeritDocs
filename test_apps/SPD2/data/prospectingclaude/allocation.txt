@@ -1,16 +1,16 @@
-== moodle
-moodle work: 1500 second-half jobs done by one agent alone, 937 scored (the doer eligible, two or more eligible; eligible: 5+ executions of each step at the cut, the model's count)
-  chance: top pick / others within like cases 0.09 times; placebo picks as quick 0 of 50; 95% resampling agents (27) 0.04 to 0.20
-  trace: top pick did it (n 25): typical error 96%, over r 0.8 0.40, actual / forecast 0.26 | someone else (n 912): typical error 279%, over r 0.8 0.36, actual / forecast 3.79 | within like cases (2 groups both ways): top pick / others 0.09 times, quicker in 2, slower in 0 (sign test p 0.500)
-  placebo: top pick did it (n 54): typical error 342%, over r 0.8 0.37, actual / forecast 4.39 | someone else (n 883): typical error 274%, over r 0.8 0.36, actual / forecast 3.74 | within like cases (4 groups both ways): top pick / others 0.88 times, quicker in 3, slower in 1 (sign test p 0.625)
-  risk-aware pick (r 0.8) did it (n 41): actual / forecast 0.38, over r 0.8 0.24; within like cases 0.20 times in 2 groups, quicker in 2, slower in 0 (p 0.500)
-  pools of 33 or fewer (n 600, top pick did 24): within like cases 0.14 times in 1 groups, quicker in 1, slower in 0 (p 1.000)
-  pools over 33 (n 337, top pick did 1): within like cases 0.05 times in 1 groups, quicker in 1, slower in 0 (p 1.000)
+== moodle  (made 2026-12-16 22:49)
+moodle work: 1500 second-half jobs done by one agent alone, 903 scored (the doer eligible, two or more eligible; eligible: 5+ executions of each step at the cut, the model's count)
+  chance: top pick / others within like cases 3.64 times; placebo picks as quick 48 of 50; 95% resampling agents (30) 0.18 to 97.48
+  trace: top pick did it (n 31): typical error 305%, over r 0.8 0.48, actual / forecast 4.05 | someone else (n 872): typical error 194%, over r 0.8 0.34, actual / forecast 2.94 | within like cases (2 groups both ways): top pick / others 3.64 times, quicker in 1, slower in 1 (sign test p 1.000)
+  placebo: top pick did it (n 63): typical error 159%, over r 0.8 0.35, actual / forecast 2.59 | someone else (n 840): typical error 197%, over r 0.8 0.35, actual / forecast 2.97 | within like cases (4 groups both ways): top pick / others 0.93 times, quicker in 3, slower in 1 (sign test p 0.625)
+  risk-aware pick (r 0.8) did it (n 50): actual / forecast 0.47, over r 0.8 0.34; within like cases 0.21 times in 2 groups, quicker in 2, slower in 0 (p 0.500)
+  pools of 31 or fewer (n 528, top pick did 29): within like cases 0.22 times in 1 groups, quicker in 1, slower in 0 (p 1.000)
+  pools over 31 (n 375, top pick did 2): within like cases 59.01 times in 1 groups, quicker in 0, slower in 1 (p 1.000)
   case (the other jobs of the same projects, by others): none
-  chosen, development self-assigned: top pick did it (n 1) actual / forecast 0.06, over r 0.8 0.00 | someone else (n 82) actual / forecast 1.18, over r 0.8 0.18
-  chosen, development assigned by another: someone else (n 4) actual / forecast 2.60, over r 0.8 0.25
+  chosen, development self-assigned: top pick did it (n 1) actual / forecast 41.26, over r 0.8 1.00 | someone else (n 94) actual / forecast 0.71, over r 0.8 0.19
+  chosen, development assigned by another: top pick did it (n 1) actual / forecast 42.21, over r 0.8 1.00 | someone else (n 3) actual / forecast 0.27, over r 0.8 0.00
 
-== levy
+== levy  (made 2026-12-17 08:31)
 levy hours: 214 second-half jobs done by one agent alone, 167 scored (the doer eligible, two or more eligible; eligible: 5+ executions of each step at the cut, the model's count)
   chance: top pick / others within like cases 0.99 times; placebo picks as quick 21 of 50; 95% resampling agents (17) 0.58 to 1.09
   trace: top pick did it (n 43): typical error 44%, over r 0.8 0.14, actual / forecast 0.77 | someone else (n 124): typical error 33%, over r 0.8 0.18, actual / forecast 0.98 | within like cases (5 groups both ways): top pick / others 0.99 times, quicker in 3, slower in 2 (sign test p 1.000)
@@ -20,7 +20,7 @@ levy hours: 214 second-half jobs done by one agent alone, 167 scored (the doer e
   pools over 3 (n 39, top pick did 10): within like cases 0.57 times in 3 groups, quicker in 2, slower in 1 (p 1.000)
   case (the other jobs of the same projects, by others): top pick did it: the project's other jobs (n 58) 0.92 times like cases | someone else: the project's other jobs (n 165) 0.96 times like cases | within like cases (5 groups): 1.02 times, quicker in 2, slower in 3 (p 1.000)
 
-== etp
+== etp  (made 2026-12-17 08:28)
 etp work: 223 second-half jobs done by one agent alone, 14 scored (the doer eligible, two or more eligible; eligible: 5+ executions of each step at the cut, the model's count)
   trace: someone else (n 14): typical error 99%, over r 0.8 0.29, actual / forecast 0.58
   placebo: someone else (n 14): typical error 99%, over r 0.8 0.29, actual / forecast 0.58
@@ -28,7 +28,7 @@ etp work: 223 second-half jobs done by one agent alone, 14 scored (the doer elig
   pools over 18 (n 0, top pick did 0): within like cases no group both ways
   case (the other jobs of the same projects, by others): none
 
-== hot
+== hot  (made 2026-12-16 22:25)
 hot work: 1500 second-half jobs done by one agent alone, 254 scored (the doer eligible, two or more eligible; eligible: 5+ executions of each step at the cut, the model's count)
   trace: someone else (n 254): typical error 345%, over r 0.8 0.70, actual / forecast 4.45
   placebo: top pick did it (n 13): typical error 1436%, over r 0.8 0.69, actual / forecast 15.36 | someone else (n 241): typical error 330%, over r 0.8 0.71, actual / forecast 4.30 | within like cases (1 groups both ways): top pick / others 2.89 times, quicker in 0, slower in 1 (sign test p 1.000)
@@ -36,7 +36,7 @@ hot work: 1500 second-half jobs done by one agent alone, 254 scored (the doer el
   pools over 18 (n 52, top pick did 0): within like cases no group both ways
   case (the other jobs of the same projects, by others): someone else: the project's other jobs (n 98) 7.25 times like cases
 
-== lade
+== lade  (made 2026-12-16 22:50)
 lade minutes: 1500 second-half jobs done by one agent alone, 925 scored (the doer eligible, two or more eligible; eligible: 5+ executions of each step at the cut, the model's count)
   chance: top pick / others within like cases 0.78 times; placebo picks as quick 5 of 50; 95% resampling agents (15) 0.30 to 1.05
   trace: top pick did it (n 16): typical error 48%, over r 0.8 0.12, actual / forecast 0.70 | someone else (n 909): typical error 33%, over r 0.8 0.15, actual / forecast 0.89 | within like cases (1 groups both ways): top pick / others 0.78 times, quicker in 1, slower in 0 (sign test p 1.000)
@@ -46,27 +46,27 @@ lade minutes: 1500 second-half jobs done by one agent alone, 925 scored (the doe
   pools over 28 (n 0, top pick did 0): within like cases no group both ways
   case (the other jobs of the same projects, by others): none
 
-== msha
-msha hours: 1500 second-half jobs done by one agent alone, 1500 scored (the doer eligible, two or more eligible; eligible: 5+ executions of each step at the cut, the model's count)
-  chance: top pick / others within like cases 0.77 times; placebo picks as quick 6 of 50; 95% resampling agents (86) 0.69 to 0.99
-  trace: top pick did it (n 22): typical error 27%, over r 0.8 0.05, actual / forecast 0.77 | someone else (n 1478): typical error 33%, over r 0.8 0.20, actual / forecast 1.00 | within like cases (1 groups both ways): top pick / others 0.77 times, quicker in 1, slower in 0 (sign test p 1.000)
-  placebo: top pick did it (n 10): typical error 51%, over r 0.8 0.30, actual / forecast 1.42 | someone else (n 1490): typical error 33%, over r 0.8 0.20, actual / forecast 0.99 | within like cases (1 groups both ways): top pick / others 1.43 times, quicker in 0, slower in 1 (sign test p 1.000)
-  risk-aware pick (r 0.8) did it (n 22): actual / forecast 0.77, over r 0.8 0.09; within like cases 0.77 times in 1 groups, quicker in 1, slower in 0 (p 1.000)
-  pools of 89 or fewer (n 1500, top pick did 22): within like cases 0.77 times in 1 groups, quicker in 1, slower in 0 (p 1.000)
+== msha  (made 2026-12-16 22:28)
+msha hours: 1500 second-half jobs done by one agent alone, 1496 scored (the doer eligible, two or more eligible; eligible: 5+ executions of each step at the cut, the model's count)
+  chance: top pick / others within like cases 0.94 times; placebo picks as quick 19 of 50; 95% resampling agents (86) 0.58 to 1.63
+  trace: top pick did it (n 13): typical error 43%, over r 0.8 0.15, actual / forecast 0.93 | someone else (n 1483): typical error 32%, over r 0.8 0.20, actual / forecast 0.99 | within like cases (1 groups both ways): top pick / others 0.94 times, quicker in 1, slower in 0 (sign test p 1.000)
+  placebo: top pick did it (n 9): typical error 23%, over r 0.8 0.22, actual / forecast 0.98 | someone else (n 1487): typical error 32%, over r 0.8 0.20, actual / forecast 0.99 | within like cases (1 groups both ways): top pick / others 0.99 times, quicker in 1, slower in 0 (sign test p 1.000)
+  risk-aware pick (r 0.8) did it (n 12): actual / forecast 1.01, over r 0.8 0.17; within like cases 1.02 times in 1 groups, quicker in 0, slower in 1 (p 1.000)
+  pools of 89 or fewer (n 1496, top pick did 13): within like cases 0.94 times in 1 groups, quicker in 1, slower in 0 (p 1.000)
   pools over 89 (n 0, top pick did 0): within like cases no group both ways
   case (the other jobs of the same projects, by others): none
 
-== sf-buildings
-sf-buildings days: 1500 second-half jobs done by one agent alone, 395 scored (the doer eligible, two or more eligible; eligible: 5+ executions of each step at the cut, the model's count)
-  chance: top pick / others within like cases 0.37 times; placebo picks as quick 1 of 50; 95% resampling agents (121) 0.06 to 0.90
-  trace: top pick did it (n 6): typical error 48%, over r 0.8 0.00, actual / forecast 0.55 | someone else (n 389): typical error 76%, over r 0.8 0.40, actual / forecast 1.49 | within like cases (1 groups both ways): top pick / others 0.37 times, quicker in 1, slower in 0 (sign test p 1.000)
-  placebo: top pick did it (n 7): typical error 141%, over r 0.8 0.57, actual / forecast 2.41 | someone else (n 388): typical error 76%, over r 0.8 0.39, actual / forecast 1.47 | within like cases (1 groups both ways): top pick / others 1.64 times, quicker in 0, slower in 1 (sign test p 1.000)
-  risk-aware pick (r 0.8) did it (n 10): actual / forecast 0.43, over r 0.8 0.10; within like cases 0.28 times in 1 groups, quicker in 1, slower in 0 (p 1.000)
-  pools of 203 or fewer (n 395, top pick did 6): within like cases 0.37 times in 1 groups, quicker in 1, slower in 0 (p 1.000)
+== sf-buildings  (made 2026-12-16 22:11)
+sf-buildings days: 1500 second-half jobs done by one agent alone, 393 scored (the doer eligible, two or more eligible; eligible: 5+ executions of each step at the cut, the model's count)
+  chance: top pick / others within like cases 0.81 times; placebo picks as quick 21 of 50; 95% resampling agents (121) 0.50 to 1.04
+  trace: top pick did it (n 4): typical error 20%, over r 0.8 0.25, actual / forecast 1.18 | someone else (n 389): typical error 72%, over r 0.8 0.39, actual / forecast 1.45 | within like cases (1 groups both ways): top pick / others 0.81 times, quicker in 1, slower in 0 (sign test p 1.000)
+  placebo: top pick did it (n 5): typical error 52%, over r 0.8 0.40, actual / forecast 1.52 | someone else (n 388): typical error 72%, over r 0.8 0.39, actual / forecast 1.44 | within like cases (1 groups both ways): top pick / others 1.06 times, quicker in 0, slower in 1 (sign test p 1.000)
+  risk-aware pick (r 0.8) did it (n 10): actual / forecast 0.79, over r 0.8 0.00; within like cases 0.52 times in 1 groups, quicker in 1, slower in 0 (p 1.000)
+  pools of 203 or fewer (n 393, top pick did 4): within like cases 0.81 times in 1 groups, quicker in 1, slower in 0 (p 1.000)
   pools over 203 (n 0, top pick did 0): within like cases no group both ways
   case (the other jobs of the same projects, by others): none
 
-== bpic2012
+== bpic2012  (made 2026-12-16 23:02)
 bpic2012 work: 1500 second-half jobs done by one agent alone, 1390 scored (the doer eligible, two or more eligible; eligible: 5+ executions of each step at the cut, the model's count)
   chance: top pick / others within like cases 0.84 times; placebo picks as quick 5 of 50; 95% resampling agents (40) 0.50 to 1.15
   trace: top pick did it (n 42): typical error 37%, over r 0.8 0.05, actual / forecast 0.71 | someone else (n 1348): typical error 46%, over r 0.8 0.12, actual / forecast 0.81 | within like cases (4 groups both ways): top pick / others 0.84 times, quicker in 2, slower in 2 (sign test p 1.000)
@@ -76,21 +76,33 @@ bpic2012 work: 1500 second-half jobs done by one agent alone, 1390 scored (the d
   pools over 32 (n 542, top pick did 20): within like cases 1.02 times in 3 groups, quicker in 1, slower in 2 (p 1.000)
   case (the other jobs of the same projects, by others): someone else: the project's other jobs (n 10) 0.79 times like cases
 
-== scales
-scales duration: 1500 second-half jobs done by one agent alone, 1011 scored (the doer eligible, two or more eligible; eligible: 5+ executions of each step at the cut, the model's count)
-  chance: top pick / others within like cases 1.13 times; placebo picks as quick 33 of 50; 95% resampling agents (88) 0.79 to 2.41
-  trace: top pick did it (n 18): typical error 48%, over r 0.8 0.33, actual / forecast 0.98 | someone else (n 993): typical error 53%, over r 0.8 0.22, actual / forecast 1.04 | within like cases (4 groups both ways): top pick / others 1.13 times, quicker in 2, slower in 2 (sign test p 1.000)
-  placebo: top pick did it (n 20): typical error 49%, over r 0.8 0.20, actual / forecast 0.98 | someone else (n 991): typical error 53%, over r 0.8 0.22, actual / forecast 1.04 | within like cases (3 groups both ways): top pick / others 1.00 times, quicker in 1, slower in 1 (sign test p 1.000)
-  risk-aware pick (r 0.8) did it (n 23): actual / forecast 1.37, over r 0.8 0.26; within like cases 1.25 times in 3 groups, quicker in 1, slower in 2 (p 1.000)
-  pools of 45 or fewer (n 920, top pick did 18): within like cases 1.13 times in 4 groups, quicker in 2, slower in 2 (p 1.000)
-  pools over 45 (n 91, top pick did 0): within like cases no group both ways
+== scales  (made 2026-12-16 22:40)
+scales duration: 1500 second-half jobs done by one agent alone, 889 scored (the doer eligible, two or more eligible; eligible: 5+ executions of each step at the cut, the model's count)
+  chance: top pick / others within like cases 0.79 times; placebo picks as quick 11 of 50; 95% resampling agents (111) 0.49 to 1.34
+  trace: top pick did it (n 37): typical error 61%, over r 0.8 0.24, actual / forecast 1.11 | someone else (n 852): typical error 71%, over r 0.8 0.35, actual / forecast 1.31 | within like cases (4 groups both ways): top pick / others 0.79 times, quicker in 3, slower in 1 (sign test p 0.625)
+  placebo: top pick did it (n 23): typical error 86%, over r 0.8 0.43, actual / forecast 1.50 | someone else (n 866): typical error 71%, over r 0.8 0.34, actual / forecast 1.28 | within like cases (4 groups both ways): top pick / others 1.21 times, quicker in 1, slower in 3 (sign test p 0.625)
+  risk-aware pick (r 0.8) did it (n 60): actual / forecast 1.04, over r 0.8 0.23; within like cases 0.86 times in 4 groups, quicker in 2, slower in 2 (p 1.000)
+  pools of 41 or fewer (n 641, top pick did 21): within like cases 1.03 times in 2 groups, quicker in 1, slower in 1 (p 1.000)
+  pools over 41 (n 248, top pick did 16): within like cases 0.68 times in 2 groups, quicker in 2, slower in 0 (p 0.500)
   case (the other jobs of the same projects, by others): none
 
-== wahis
-wahis days: 1500 second-half jobs done by one agent alone, 879 scored (the doer eligible, two or more eligible; eligible: 5+ executions of each step at the cut, the model's count)
-  trace: someone else (n 879): typical error 66%, over r 0.8 0.39, actual / forecast 1.22
-  placebo: top pick did it (n 13): typical error 90%, over r 0.8 0.54, actual / forecast 1.56 | someone else (n 866): typical error 66%, over r 0.8 0.39, actual / forecast 1.21 | within like cases (1 groups both ways): top pick / others 1.29 times, quicker in 0, slower in 1 (sign test p 1.000)
-  pools of 47 or fewer (n 879, top pick did 0): within like cases no group both ways
-  pools over 47 (n 0, top pick did 0): within like cases no group both ways
+== wahis  (made 2026-12-16 22:16)
+wahis days: 1500 second-half jobs done by one agent alone, 911 scored (the doer eligible, two or more eligible; eligible: 5+ executions of each step at the cut, the model's count)
+  chance: top pick / others within like cases 0.07 times; placebo picks as quick 0 of 50; 95% resampling agents (28) 0.03 to 0.12
+  trace: top pick did it (n 3): typical error 89%, over r 0.8 0.00, actual / forecast 0.11 | someone else (n 908): typical error 80%, over r 0.8 0.51, actual / forecast 1.55 | within like cases (1 groups both ways): top pick / others 0.07 times, quicker in 1, slower in 0 (sign test p 1.000)
+  placebo: top pick did it (n 18): typical error 119%, over r 0.8 0.67, actual / forecast 2.19 | someone else (n 893): typical error 80%, over r 0.8 0.51, actual / forecast 1.53 | within like cases (1 groups both ways): top pick / others 1.43 times, quicker in 0, slower in 1 (sign test p 1.000)
+  risk-aware pick (r 0.8) did it (n 3): actual / forecast 0.11, over r 0.8 0.00; within like cases 0.07 times in 1 groups, quicker in 1, slower in 0 (p 1.000)
+  pools of 45 or fewer (n 911, top pick did 3): within like cases 0.07 times in 1 groups, quicker in 1, slower in 0 (p 1.000)
+  pools over 45 (n 0, top pick did 0): within like cases no group both ways
+  case (the other jobs of the same projects, by others): none
+
+== taipei  (made 2026-12-17 01:20)
+taipei days: 1500 second-half jobs done by one agent alone, 247 scored (the doer eligible, two or more eligible; eligible: 5+ executions of each step at the cut, the model's count)
+  chance: top pick / others within like cases 0.99 times; placebo picks as quick 24 of 49; 95% resampling agents (49) 0.72 to 1.38
+  trace: top pick did it (n 17): typical error 40%, over r 0.8 0.65, actual / forecast 1.40 | someone else (n 230): typical error 46%, over r 0.8 0.62, actual / forecast 1.42 | within like cases (1 groups both ways): top pick / others 0.99 times, quicker in 1, slower in 0 (sign test p 1.000)
+  placebo: top pick did it (n 1): typical error 30%, over r 0.8 1.00, actual / forecast 1.30 | someone else (n 246): typical error 46%, over r 0.8 0.62, actual / forecast 1.42 | within like cases (1 groups both ways): top pick / others 0.91 times, quicker in 1, slower in 0 (sign test p 1.000)
+  risk-aware pick (r 0.8) did it (n 13): actual / forecast 1.22, over r 0.8 0.62; within like cases 0.86 times in 1 groups, quicker in 1, slower in 0 (p 1.000)
+  pools of 80 or fewer (n 247, top pick did 17): within like cases 0.99 times in 1 groups, quicker in 1, slower in 0 (p 1.000)
+  pools over 80 (n 0, top pick did 0): within like cases no group both ways
   case (the other jobs of the same projects, by others): none
 

@@ -1,4 +1,4 @@
-== moodle
+== moodle  (made 2026-12-17 00:16)
   now (nothing) done, 500 forecast
   components counted done, 500 forecast
   components named done, 500 forecast
@@ -7,11 +7,11 @@
 moodle turnaround, leave-one-out on 500; on the 500 every variant forecast, typical error (share over at r 0.8):
   now (nothing): model 64% (0.25), baseline 59% (0.22)
   components counted: model 64% (0.25), baseline 64% (0.22)
-  components named: model 64% (0.25), baseline 63% (0.23)
+  components named: model 64% (0.24), baseline 63% (0.23)
   story points: model 64% (0.25), baseline 61% (0.22)
-  components named and story points: model 64% (0.25), baseline 64% (0.23)
+  components named and story points: model 64% (0.23), baseline 64% (0.23)
 
-== msha
+== msha  (made 2026-12-17 03:05)
   now done, 500 forecast
   and the violations' standard done, 500 forecast
   and the violations' likelihood done, 500 forecast
@@ -20,28 +20,28 @@ moodle turnaround, leave-one-out on 500; on the 500 every variant forecast, typi
   and the violations' citation type done, 500 forecast
   and all five done, 500 forecast
 msha days, leave-one-out on 500; on the 500 every variant forecast, typical error (share over at r 0.8):
-  now: model 17% (0.16), baseline 15% (0.18)
-  and the violations' standard: model 17% (0.18), baseline 15% (0.18)
-  and the violations' likelihood: model 16% (0.17), baseline 15% (0.19)
-  and the violations' injury: model 18% (0.18), baseline 15% (0.19)
-  and the violations' negligence: model 17% (0.18), baseline 15% (0.19)
-  and the violations' citation type: model 16% (0.16), baseline 15% (0.19)
-  and all five: model 19% (0.23), baseline 15% (0.17)
+  now: model 13% (0.18), baseline 15% (0.18)
+  and the violations' standard: model 13% (0.21), baseline 15% (0.18)
+  and the violations' likelihood: model 13% (0.19), baseline 15% (0.19)
+  and the violations' injury: model 14% (0.20), baseline 15% (0.19)
+  and the violations' negligence: model 14% (0.22), baseline 15% (0.19)
+  and the violations' citation type: model 13% (0.19), baseline 15% (0.19)
+  and all five: model 15% (0.27), baseline 15% (0.17)
 
-== scales
+== scales  (made 2026-12-17 08:54)
   now done, 497 forecast
   and the plaintiffs done, 497 forecast
   and the defendants done, 497 forecast
   and the demanded done, 497 forecast
   and all three done, 497 forecast
 scales duration, leave-one-out on 500; on the 497 every variant forecast, typical error (share over at r 0.8):
-  now: model 49% (0.23), baseline 47% (0.22)
-  and the plaintiffs: model 50% (0.23), baseline 47% (0.23)
-  and the defendants: model 48% (0.22), baseline 47% (0.25)
-  and the demanded: model 50% (0.23), baseline 46% (0.24)
-  and all three: model 50% (0.22), baseline 46% (0.25)
+  now: model 48% (0.23), baseline 47% (0.22)
+  and the plaintiffs: model 48% (0.22), baseline 46% (0.24)
+  and the defendants: model 47% (0.23), baseline 47% (0.25)
+  and the demanded: model 48% (0.22), baseline 46% (0.24)
+  and all three: model 48% (0.22), baseline 48% (0.28)
 
-== sf-buildings
+== sf-buildings  (made 2026-12-17 09:31)
   now done, 500 forecast
   and construction type done, 500 forecast
   and occupancy done, 500 forecast
@@ -58,7 +58,7 @@ sf-buildings days, leave-one-out on 500; on the 500 every variant forecast, typi
   and ADU: model 64% (0.22), baseline 59% (0.21)
   and all five: model 57% (0.22), baseline 61% (0.22)
 
-== sf-buildings forward
+== sf-buildings forward  (made 2026-12-17 08:33)
   now done, 484 forecast
   and use done, 484 forecast
   and all five done, 484 forecast
@@ -66,4 +66,54 @@ sf-buildings days, forward folds; on the 484 every variant forecast, typical err
   now: model 104% (0.55), baseline 144% (0.60)
   and use: model 98% (0.56), baseline 135% (0.60)
   and all five: model 103% (0.59), baseline 140% (0.61)
+
+== msha described  (made 2026-12-16 23:41)
+  now done, 500 forecast
+  and the mine employee hours done, 500 forecast
+  and the mine parts worked done, 500 forecast
+  and the miles from office done, 500 forecast
+  and all three done, 500 forecast
+msha hours, leave-one-out on 500; on the 500 every variant forecast, typical error (share over at r 0.8):
+  now: model 34% (0.21), baseline 34% (0.21)
+  and the mine employee hours: model 34% (0.21), baseline 34% (0.21)
+  and the mine parts worked: model 33% (0.20), baseline 33% (0.20)
+  and the miles from office: model 34% (0.21), baseline 33% (0.21)
+  and all three: model 34% (0.19), baseline 32% (0.20)
+
+== wahis described  (made 2026-12-17 01:37)
+  now, without the outbreaks near done, 489 forecast
+  and the outbreaks near done, 489 forecast
+  without the protocol done, 489 forecast
+wahis days, leave-one-out on 500; on the 489 every variant forecast, typical error (share over at r 0.8):
+  now, without the outbreaks near: model 33% (0.19), baseline 28% (0.21)
+  and the outbreaks near: model 31% (0.19), baseline 27% (0.20)
+  without the protocol: model 32% (0.19), baseline 27% (0.20)
+
+== moodle described  (made 2026-12-17 00:09)
+  now (nothing) done, 500 forecast
+  the description's words done, 500 forecast
+  code given done, 500 forecast
+  both done, 500 forecast
+moodle work, leave-one-out on 500; on the 500 every variant forecast, typical error (share over at r 0.8):
+  now (nothing): model 93% (0.19), baseline 98% (0.23)
+  the description's words: model 93% (0.20), baseline 97% (0.23)
+  code given: model 94% (0.19), baseline 97% (0.23)
+  both: model 94% (0.19), baseline 97% (0.23)
+
+== sf-buildings described  (made 2026-12-17 10:44)
+  now done, 500 forecast
+  and the purpose done, 500 forecast
+  and the kinds of work done, 500 forecast
+  and the purpose and kinds of work done, 500 forecast
+  and the change of use and units done, 500 forecast
+  and the building's age and areas done, 500 forecast
+  and all of these done, 500 forecast
+sf-buildings days, leave-one-out on 500; on the 500 every variant forecast, typical error (share over at r 0.8):
+  now: model 64% (0.22), baseline 58% (0.20)
+  and the purpose: model 63% (0.23), baseline 59% (0.20)
+  and the kinds of work: model 57% (0.20), baseline 59% (0.22)
+  and the purpose and kinds of work: model 57% (0.20), baseline 59% (0.22)
+  and the change of use and units: model 64% (0.23), baseline 59% (0.21)
+  and the building's age and areas: model 65% (0.21), baseline 60% (0.21)
+  and all of these: model 57% (0.21), baseline 58% (0.22)
 

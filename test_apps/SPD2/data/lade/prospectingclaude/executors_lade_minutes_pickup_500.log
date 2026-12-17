@@ -1,0 +1,14 @@
+  fold 2022 M5 done, 1 of 6
+  fold 2022 M6 done, 2 of 6
+  fold 2022 M7 done, 3 of 6
+  fold 2022 M8 done, 4 of 6
+  fold 2022 M9 done, 5 of 6
+  fold 2022 M10 done, 6 of 6
+run as: py -m simulation.executors lade minutes pickup 500, 2026-12-17 09:07
+
+lade pickup minutes
+  agent's past records 0-5: pooled 0.32 (0.12, n 105) | own 0.56 (0.32, n 105) | both 0.32 (0.12, n 105) | w5 0.42 (0.13, n 105) | w20 0.34 (0.12, n 105) | w50 0.33 (0.12, n 105)
+  agent's past records 5-20: pooled 0.36 (0.16, n 73) | own 0.36 (0.21, n 73) | both 0.36 (0.16, n 73) | w5 0.39 (0.18, n 73) | w20 0.38 (0.15, n 73) | w50 0.37 (0.15, n 73)
+  agent's past records 20-100: pooled 0.30 (0.20, n 305) | own 0.31 (0.21, n 305) | both 0.31 (0.21, n 305) | w5 0.31 (0.20, n 305) | w20 0.31 (0.19, n 305) | w50 0.30 (0.19, n 305)
+  agent's past records 100-+: pooled 0.31 (0.20, n 1619) | own 0.30 (0.21, n 1619) | both 0.30 (0.21, n 1619) | w5 0.30 (0.21, n 1619) | w20 0.30 (0.21, n 1619) | w50 0.30 (0.20, n 1619)
+  over all tests: pooled 0.31 (0.19, n 2102) | own 0.31 (0.22, n 2102) | both 0.30 (0.21, n 2102) | w5 0.30 (0.20, n 2102) | w20 0.30 (0.20, n 2102) | w50 0.30 (0.20, n 2102)

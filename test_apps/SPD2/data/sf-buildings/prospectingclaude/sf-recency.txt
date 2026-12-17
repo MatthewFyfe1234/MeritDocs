@@ -1,0 +1,93 @@
+
+evaluation-days-recency-90: sf-buildings days, 500 projects tested
+  whole project: model 77%, baseline 97%, scored on 443 (forecast: model 465, baseline 450, both 443)
+  over at r 0.5 (nominal 0.50): model 0.60, baseline 0.76
+  over at r 0.8 (nominal 0.20): model 0.46, baseline 0.57
+  over at r 0.9 (nominal 0.10): model 0.38, baseline 0.50
+  step close (n 144): model 83%, plain 82%, over at r 0.5 / 0.8 0.53 / 0.32
+  step final (n 500): model 85%, plain 137%, over at r 0.5 / 0.8 0.66 / 0.45
+  step foundation (n 78): model 92%, plain 79%, over at r 0.5 / 0.8 0.64 / 0.49
+  step frame (n 181): model 65%, plain 81%, over at r 0.5 / 0.8 0.58 / 0.29
+  step review (n 500): model 100%, plain inf%, over at r 0.5 / 0.8 0.53 / 0.28
+  step start (n 17): model 1308%, plain 150%, over at r 0.5 / 0.8 0.86 / 0.71
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check baseline: exceeded at r 0.8 in 0.57
+
+evaluation-days-recency-placebo1: sf-buildings days, 500 projects tested
+  whole project: model 87%, baseline 97%, scored on 442 (forecast: model 462, baseline 450, both 442)
+  over at r 0.5 (nominal 0.50): model 0.71, baseline 0.76
+  over at r 0.8 (nominal 0.20): model 0.52, baseline 0.57
+  over at r 0.9 (nominal 0.10): model 0.45, baseline 0.50
+  step close (n 144): model 88%, plain 81%, over at r 0.5 / 0.8 0.55 / 0.35
+  step final (n 500): model 97%, plain 135%, over at r 0.5 / 0.8 0.72 / 0.52
+  step foundation (n 78): model 76%, plain 82%, over at r 0.5 / 0.8 0.70 / 0.55
+  step frame (n 181): model 79%, plain 81%, over at r 0.5 / 0.8 0.63 / 0.38
+  step review (n 500): model 100%, plain inf%, over at r 0.5 / 0.8 0.54 / 0.34
+  step start (n 17): model 234%, plain 150%, over at r 0.5 / 0.8 0.79 / 0.64
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.52
+      check baseline: exceeded at r 0.8 in 0.57
+
+evaluation-days-recency-placebo2: sf-buildings days, 500 projects tested
+  whole project: model 84%, baseline 97%, scored on 441 (forecast: model 462, baseline 450, both 441)
+  over at r 0.5 (nominal 0.50): model 0.70, baseline 0.76
+  over at r 0.8 (nominal 0.20): model 0.51, baseline 0.57
+  over at r 0.9 (nominal 0.10): model 0.46, baseline 0.50
+  step close (n 144): model 84%, plain 82%, over at r 0.5 / 0.8 0.54 / 0.35
+  step final (n 500): model 92%, plain 137%, over at r 0.5 / 0.8 0.71 / 0.51
+  step foundation (n 78): model 91%, plain 77%, over at r 0.5 / 0.8 0.74 / 0.50
+  step frame (n 181): model 79%, plain 81%, over at r 0.5 / 0.8 0.62 / 0.41
+  step review (n 500): model 100%, plain inf%, over at r 0.5 / 0.8 0.55 / 0.34
+  step start (n 17): model 143%, plain 211%, over at r 0.5 / 0.8 0.69 / 0.69
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.51
+      check baseline: exceeded at r 0.8 in 0.57
+
+evaluation-days-recency-placebo3: sf-buildings days, 500 projects tested
+  whole project: model 85%, baseline 97%, scored on 440 (forecast: model 460, baseline 450, both 440)
+  over at r 0.5 (nominal 0.50): model 0.70, baseline 0.75
+  over at r 0.8 (nominal 0.20): model 0.53, baseline 0.57
+  over at r 0.9 (nominal 0.10): model 0.46, baseline 0.50
+  step close (n 144): model 87%, plain 82%, over at r 0.5 / 0.8 0.55 / 0.39
+  step final (n 500): model 98%, plain 137%, over at r 0.5 / 0.8 0.72 / 0.53
+  step foundation (n 78): model 74%, plain 89%, over at r 0.5 / 0.8 0.75 / 0.51
+  step frame (n 181): model 77%, plain 79%, over at r 0.5 / 0.8 0.59 / 0.38
+  step review (n 500): model 101%, plain inf%, over at r 0.5 / 0.8 0.56 / 0.34
+  step start (n 17): model 368%, plain 150%, over at r 0.5 / 0.8 0.79 / 0.64
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.53
+      check baseline: exceeded at r 0.8 in 0.57
+
+evaluation-days-recency-bounded: sf-buildings days, 500 projects tested
+  whole project: model 68%, baseline 99%, scored on 450 (forecast: model 483, baseline 450, both 450)
+  over at r 0.5 (nominal 0.50): model 0.58, baseline 0.76
+  over at r 0.8 (nominal 0.20): model 0.41, baseline 0.57
+  over at r 0.9 (nominal 0.10): model 0.32, baseline 0.50
+  step close (n 144): model 79%, plain 73%, over at r 0.5 / 0.8 0.50 / 0.27
+  step final (n 500): model 75%, plain 85%, over at r 0.5 / 0.8 0.63 / 0.39
+  step foundation (n 78): model 68%, plain 71%, over at r 0.5 / 0.8 0.65 / 0.40
+  step frame (n 181): model 69%, plain 76%, over at r 0.5 / 0.8 0.57 / 0.26
+  step review (n 500): model 100%, plain 2100%, over at r 0.5 / 0.8 0.54 / 0.26
+  step start (n 17): model 229%, plain 97%, over at r 0.5 / 0.8 0.75 / 0.56
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check baseline: exceeded at r 0.8 in 0.57
+
+sf-buildings, whole project: typical error, each run on what it forecast | on the 451 projects every run forecast, with the share over at r 0.8
+  none: 478 of 500 forecast, 91% | 90%, 0.54
+  last 90 days: 465 of 500 forecast, 79% | 78%, 0.47
+  placebo 1: 462 of 500 forecast, 89% | 89%, 0.53
+  placebo 2: 462 of 500 forecast, 86% | 86%, 0.52
+  placebo 3: 460 of 500 forecast, 87% | 87%, 0.55
+  running stages counted: 483 of 500 forecast, 68% | 68%, 0.42
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check none: exceeded at r 0.8 in 0.54
+      check placebo 1: exceeded at r 0.8 in 0.53
+      check placebo 2: exceeded at r 0.8 in 0.52
+      check placebo 3: exceeded at r 0.8 in 0.55
+
+the last 90 days, permit by permit on the 451: closer, further, sign test p
+  against none: 259, 187, p 0.00076
+  against placebo 1: 263, 177, p 4.8e-05
+  against placebo 2: 249, 191, p 0.0065
+  against placebo 3: 253, 191, p 0.0037
+  against running stages counted: 173, 278, p 8.7e-07

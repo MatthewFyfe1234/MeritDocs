@@ -13,9 +13,9 @@ median step forecast so a step near nothing reads as near even. The signal read 
 and how it scales the steps still to do, the signal L clamped to [-3, 3]:
 
    full       times exp(L): all of it, as the unfolding's "adjusted" (linear in the ratio)
-   fitted     times exp(b L), b fitted on the projects begun before this one at the same checkpoint (least squares
-              through 0 of the rest's log ratio to its forecast on L, clamped to [0, 1.5]), 0 (the model) where
-              fewer than MIN_FIT: how much of the record carries on, learnt from the past only
+   fitted     times exp(b L), b fitted on the projects finished before this one began, at the same checkpoint
+              (least squares through 0 of the rest's log ratio to its forecast on L, clamped to [0, 1.5]), 0 (the
+              model) where fewer than MIN_FIT: how much of the record carries on, learnt from the past only
    fading     as fitted for the next step, b halving each step further on: the record carrying less the further off
    evidence   times exp(L n / (n + 2)), n the steps done: all of it once many steps are done, little after one
 
@@ -38,6 +38,7 @@ import sys
 
 from business.analysis.forecasting import percentile
 from simulation import across, unfolding
+from simulation.progress import note
 from simulation.scoring import beyond, error, sign_test
 
 # run: (dataset, metric, projects at most, merge, by time)
@@ -80,30 +81,33 @@ def clamp(x, lo, hi):
     return max(lo, min(hi, x))
 
 
-def earlier_fits(ids, start, L, y, lo=0):
+def earlier_fits(ids, start, end, L, y, lo=0):
     """{i: b} for each project, b fitted (least squares through 0 of y on L, clamped to [lo, 1.5]) on the projects
-       begun strictly before it at the same checkpoint, 0 where fewer than MIN_FIT, or its start unknown."""
+       finished before it began, at the same checkpoint, 0 where fewer than MIN_FIT, or its dates unknown. Until
+       2026-12-16 on those begun before it, some not yet finished, their rest not yet known."""
     timed = sorted((i for i in ids if start.get(i) is not None), key=lambda i: start[i])
+    ended = sorted((i for i in ids if end.get(i) is not None), key=lambda i: end[i])
     out, sxy, sxx, n, j = {i: 0.0 for i in ids}, 0.0, 0.0, 0, 0
     for i in timed:
-        while j < len(timed) and start[timed[j]] < start[i]:      # add every project begun before this one
-            sxy += L[timed[j]] * y[timed[j]]
-            sxx += L[timed[j]] ** 2
+        while j < len(ended) and end[ended[j]] < start[i]:        # add every project finished before this one began
+            sxy += L[ended[j]] * y[ended[j]]
+            sxx += L[ended[j]] ** 2
             n, j = n + 1, j + 1
         if n >= MIN_FIT and sxx > 1e-12:
             out[i] = clamp(sxy / sxx, lo, 1.5)
     return out
 
 
-def robust_fits(ids, start, L, y):
+def robust_fits(ids, start, end, L, y):
     """{i: b} as earlier_fits, either sign, but by least absolute deviations through 0 (the median of y / L weighted
        by |L|), so a few large overruns do not pull b as least squares lets them (2026-12-08)."""
     timed = sorted((i for i in ids if start.get(i) is not None), key=lambda i: start[i])
+    ended = sorted((i for i in ids if end.get(i) is not None), key=lambda i: end[i])
     out, seen, j = {i: 0.0 for i in ids}, [], 0
     for i in timed:
-        while j < len(timed) and start[timed[j]] < start[i]:
-            if abs(L[timed[j]]) > 1e-12:
-                seen.append((y[timed[j]] / L[timed[j]], abs(L[timed[j]])))
+        while j < len(ended) and end[ended[j]] < start[i]:
+            if abs(L[ended[j]]) > 1e-12:
+                seen.append((y[ended[j]] / L[ended[j]], abs(L[ended[j]])))
             j += 1
         if j >= MIN_FIT and seen:
             ranked, half, acc = sorted(seen), sum(w for _, w in seen) / 2, 0.0
@@ -147,21 +151,22 @@ def run(name):
     label = (lambda k: f"at {k:g} of the median span") if by_time else (lambda k: f"after {k} done")
     print(f"{name} {metric}: the rest forecast {'at a time into the project' if by_time else 'after k steps done'}, "
           f"by the project's own record so far; typical error (share over at r 0.8), n checkpoints; b fitted on the "
-          f"projects begun earlier, {MIN_FIT} or more")
+          f"projects finished before it began, {MIN_FIT} or more")
     for k in sorted({r[0] for r in rows}):
         part = [r for r in rows if r[0] == k and r[2].get("model")]
         if len(part) < 10:
             print(f"  {label(k)}: {len(part)} checkpoints, too few")
             continue
+        note(f"{name}: scoring {label(k)}, {len(part)} checkpoints, every signal and mapping")
         ls = {r[3]: [lr(a, m) for a, m in r[4]["done"]] for r in part}
         y = {r[3]: lr(r[1], percentile(r[2]["model"], 0.5)) for r in part}   # the rest's log ratio to its forecast
         L = {s: {r[3]: clamp(signal(ls[r[3]], s), -3, 3) for r in part} for s in SIGNALS}
         ids = [r[3] for r in part]
-        start = {r[3]: r[4].get("start") for r in part}
+        start, end = ({r[3]: r[4].get(x) for r in part} for x in ("start", "end"))
         shuffled = ids[:]
         rng.shuffle(shuffled)
         L["placebo"] = {i: L["mean"][j] for i, j in zip(ids, shuffled)}
-        B = {s: earlier_fits(ids, start, L[s], y) for s in L}
+        B = {s: earlier_fits(ids, start, end, L[s], y) for s in L}
 
         def arm(s, how, r):
             i, rest = r[3], r[2]["model"]
@@ -193,8 +198,8 @@ def run(name):
         # checks on the fit (2026-12-07), the mean signal: b from earlier projects allowed below 0, so a record
         # running against the rest can show; and b from every other project, later ones included, so a fit drifting
         # over time can show (not a forecast: it reads projects not yet begun)
-        for label_, b in (("earlier, either sign", earlier_fits(ids, start, L["mean"], y, lo=-1.5)),
-                          ("earlier, robust", robust_fits(ids, start, L["mean"], y)),
+        for label_, b in (("earlier, either sign", earlier_fits(ids, start, end, L["mean"], y, lo=-1.5)),
+                          ("earlier, robust", robust_fits(ids, start, end, L["mean"], y)),
                           ("every other project", other_fits(ids, L["mean"], y))):
             check = [[x * math.exp(b[r[3]] * L["mean"][r[3]]) for x in r[2]["model"]] for r in part]
             print(f"    check, {label_}: {score(check)}; b {st.mean(b[i] for i in ids):.2f}; against the model "

@@ -1,0 +1,74 @@
+
+evaluation-duration-reference-type: scales duration, 500 projects tested
+  whole project: model 59%, baseline 95%, scored on 485 (forecast: model 485, baseline 500, both 485)
+  over at r 0.5 (nominal 0.50): model 0.68, baseline 0.74
+  over at r 0.8 (nominal 0.20): model 0.44, baseline 0.50
+  over at r 0.9 (nominal 0.10): model 0.34, baseline 0.42
+  step answer (n 233): model 50%, plain 50%, over at r 0.5 / 0.8 0.54 / 0.30
+  step close (n 500): model 86%, plain 83%, over at r 0.5 / 0.8 0.63 / 0.39
+  step complaint (n 500): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step mtd (n 134): model 42%, plain 38%, over at r 0.5 / 0.8 0.60 / 0.35
+  step mtd-response (n 66): model 23%, plain 25%, over at r 0.5 / 0.8 0.60 / 0.25
+  step mtd-ruling (n 65): model 83%, plain 82%, over at r 0.5 / 0.8 0.62 / 0.39
+  step serve (n 324): model 71%, plain 71%, over at r 0.5 / 0.8 0.44 / 0.18
+  step settlement (n 79): model 90%, plain 77%, over at r 0.5 / 0.8 0.68 / 0.55
+  step sj (n 37): model 67%, plain 68%, over at r 0.5 / 0.8 0.77 / 0.64
+  step sj-reply (n 13): model 71%, plain 75%, over at r 0.5 / 0.8 0.67 / 0.33
+  step sj-response (n 21): model 31%, plain 45%, over at r 0.5 / 0.8 0.91 / 0.45
+  step sj-ruling (n 26): model 89%, plain 85%, over at r 0.5 / 0.8 0.86 / 0.50
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check baseline: exceeded at r 0.8 in 0.50
+
+evaluation-duration-reference-filing: scales duration, 500 projects tested
+  whole project: model 55%, baseline 72%, scored on 449 (forecast: model 449, baseline 493, both 449)
+  over at r 0.5 (nominal 0.50): model 0.67, baseline 0.69
+  over at r 0.8 (nominal 0.20): model 0.43, baseline 0.47
+  over at r 0.9 (nominal 0.10): model 0.31, baseline 0.39
+  step answer (n 233): model 50%, plain 50%, over at r 0.5 / 0.8 0.57 / 0.32
+  step close (n 500): model 78%, plain 79%, over at r 0.5 / 0.8 0.63 / 0.39
+  step complaint (n 500): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step mtd (n 134): model 37%, plain 38%, over at r 0.5 / 0.8 0.58 / 0.30
+  step mtd-response (n 66): model 22%, plain 24%, over at r 0.5 / 0.8 0.60 / 0.27
+  step mtd-ruling (n 65): model 82%, plain 72%, over at r 0.5 / 0.8 0.63 / 0.37
+  step serve (n 324): model 70%, plain 71%, over at r 0.5 / 0.8 0.43 / 0.18
+  step settlement (n 79): model 83%, plain 72%, over at r 0.5 / 0.8 0.69 / 0.56
+  step sj (n 37): model 42%, plain 59%, over at r 0.5 / 0.8 0.73 / 0.36
+  step sj-reply (n 13): model -, plain -, over at r 0.5 / 0.8 - / -
+  step sj-response (n 21): model 35%, plain 38%, over at r 0.5 / 0.8 1.00 / 0.67
+  step sj-ruling (n 26): model 243%, plain 147%, over at r 0.5 / 0.8 1.00 / 0.71
+
+evaluation-duration-reference-nodes: scales duration, 500 projects tested
+  whole project: model 58%, baseline 58%, scored on 446 (forecast: model 491, baseline 446, both 446)
+  over at r 0.5 (nominal 0.50): model 0.66, baseline 0.65
+  over at r 0.8 (nominal 0.20): model 0.40, baseline 0.42
+  over at r 0.9 (nominal 0.10): model 0.30, baseline 0.32
+  step answer (n 233): model 51%, plain 50%, over at r 0.5 / 0.8 0.54 / 0.26
+  step close (n 500): model 83%, plain 83%, over at r 0.5 / 0.8 0.62 / 0.39
+  step complaint (n 500): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step mtd (n 134): model 38%, plain 38%, over at r 0.5 / 0.8 0.62 / 0.32
+  step mtd-response (n 66): model 26%, plain 25%, over at r 0.5 / 0.8 0.63 / 0.26
+  step mtd-ruling (n 65): model 82%, plain 82%, over at r 0.5 / 0.8 0.62 / 0.37
+  step serve (n 324): model 71%, plain 71%, over at r 0.5 / 0.8 0.45 / 0.18
+  step settlement (n 79): model 77%, plain 77%, over at r 0.5 / 0.8 0.70 / 0.56
+  step sj (n 37): model 81%, plain 81%, over at r 0.5 / 0.8 0.79 / 0.71
+  step sj-reply (n 13): model 88%, plain 88%, over at r 0.5 / 0.8 0.71 / 0.29
+  step sj-response (n 21): model 57%, plain 52%, over at r 0.5 / 0.8 1.00 / 0.57
+  step sj-ruling (n 26): model 98%, plain 90%, over at r 0.5 / 0.8 0.94 / 0.47
+
+evaluation-duration-reference-nodes-and-descriptors: scales duration, 500 projects tested
+  whole project: model 58%, baseline 53%, scored on 359 (forecast: model 449, baseline 359, both 359)
+  over at r 0.5 (nominal 0.50): model 0.64, baseline 0.62
+  over at r 0.8 (nominal 0.20): model 0.39, baseline 0.42
+  over at r 0.9 (nominal 0.10): model 0.27, baseline 0.34
+  step answer (n 233): model 50%, plain 50%, over at r 0.5 / 0.8 0.57 / 0.32
+  step close (n 500): model 78%, plain 79%, over at r 0.5 / 0.8 0.63 / 0.39
+  step complaint (n 500): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step mtd (n 134): model 37%, plain 38%, over at r 0.5 / 0.8 0.58 / 0.30
+  step mtd-response (n 66): model 22%, plain 24%, over at r 0.5 / 0.8 0.60 / 0.27
+  step mtd-ruling (n 65): model 82%, plain 72%, over at r 0.5 / 0.8 0.63 / 0.37
+  step serve (n 324): model 70%, plain 71%, over at r 0.5 / 0.8 0.43 / 0.18
+  step settlement (n 79): model 83%, plain 72%, over at r 0.5 / 0.8 0.69 / 0.56
+  step sj (n 37): model 42%, plain 59%, over at r 0.5 / 0.8 0.73 / 0.36
+  step sj-reply (n 13): model -, plain -, over at r 0.5 / 0.8 - / -
+  step sj-response (n 21): model 35%, plain 38%, over at r 0.5 / 0.8 1.00 / 0.67
+  step sj-ruling (n 26): model 243%, plain 147%, over at r 0.5 / 0.8 1.00 / 0.71

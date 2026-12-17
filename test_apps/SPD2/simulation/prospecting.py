@@ -44,6 +44,8 @@ two = lambda x: "-" if x is None else f"{x:.2f}"
 
 def evaluate(dataset_id, name, metric, per_fold=None, contexts=True):
     """Runs the evaluation, saves it as <name>.json and prints its summary."""
+    from simulation.progress import note
+    note(f"run {name}")                                  # which of a test's runs the next bar is
     e = evaluation.evaluation(dataset_id, per_fold=per_fold, metric=metric, contexts=contexts)
     (results(dataset_id) / f"{name}.json").write_text(json.dumps(e, indent=1, default=str), encoding="utf-8")
     if "categorical" in e:                               # a categorical metric scored by step (categorical_scores)
@@ -120,11 +122,13 @@ def common(dataset_id, runs):
     """Saved runs, {label: file in prospectingclaude}, scored on the projects every run forecast: the whole project's
        typical error and share over at r 0.8, each run first on what it forecast. A context can leave projects with no
        forecast (no past records in its value), and if those are the hard ones the context looks better than it is."""
-    d = results(dataset_id)
-    missing = [f for f in runs.values() if not (d / f).is_file()]
-    if missing:
-        print(f"\n{dataset_id}: not scored together, no saved run in {', '.join(missing)}")
-    saved = {k: json.loads((d / f).read_text(encoding="utf-8")) for k, f in runs.items() if (d / f).is_file()}
+    from simulation import Outdated, saved_runs
+    try:                                                 # every run there, of the build and settings alike (2026-12-16;
+        found = saved_runs(dataset_id, runs.values())    # before, whatever was saved, of any age)
+    except Outdated as e:
+        print(f"\n{dataset_id}: not scored together, {e}")
+        return
+    saved = {k: found[f] for k, f in runs.items()}
     loaded = {k: {p["project"]: p for p in e["projects"] if p["model"]["0.5"] is not None} for k, e in saved.items()}
     shared = set.intersection(*(set(v) for v in loaded.values())) if loaded else set()
     if not shared:
@@ -184,7 +188,7 @@ PREFIXES = {"levy": ("levy", "levy"), "pharma": ("pharma", "pharma"), "lade": ("
 TASKS = {**{f"trust-{t}": (None, f"trust:{t}") for t in ("gates", "rounding", "consistency", "deliveries")},
          **{f"order-{d}": (d, (lambda d: lambda: importlib.import_module("simulation.trust").order(d))(d))
             for d in ("levy", "msha", "dslib-construction", "dslib-it", "wahis", "moodle", "bpic2012",
-                      "sf-buildings", "scales", "hot", "pharma", "lade", "etp", "mimic-iv-hospital")},   # every dataset
+                      "sf-buildings", "scales", "hot", "pharma", "lade", "etp", "mimic-iv-hospital", "taipei")},   # every dataset
          **{f"hardening-{t}": (None, f"hardening:{t.replace('-', '_')}") for t in ("executors-k", "transfer-alike")}}
 
 

@@ -3,11 +3,11 @@ hot: 4972 steps with a wait, work and turnaround; median share of the turnaround
   validate (2486): turnaround median 157.4 h; wait 100%, work 0%, the rest 0% (each the median of the records' shares)
 
 Forecasts through the model, 500 steps: typical error (over at r 0.8)
-  wait: inf% (0.37); with the agent as context inf% (0.38)
-  work: 76% (0.22); with the agent as context 72% (0.29)
-  turnaround: 89% (0.23); with the agent as context 78% (0.25)
-  turnaround as wait and work summed: 99% (0.43)
-  the turnaround's log error follows the wait's (rank correlation +0.60) and the work's (+0.45)
+  wait: inf% (0.35); with the agent as context inf% (0.34)
+  work: 79% (0.20); with the agent as context 72% (0.27)
+  turnaround: 90% (0.21); with the agent as context 75% (0.21)
+  turnaround as wait and work summed: 99% (0.40)
+  the turnaround's log error follows the wait's (rank correlation +0.62) and the work's (+0.54)
 
 Tardiness: an agent's median, against the step and month's, in the two halves of the dates, rank correlation (agents with 10+ in each half)
   wait: +0.40 (8 agents)

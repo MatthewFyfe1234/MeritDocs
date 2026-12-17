@@ -24,6 +24,11 @@
       "job": "PA"
     },
     {
+      "id": "serve",
+      "name": "Serve the defendant",
+      "job": "PA"
+    },
+    {
       "id": "mtd",
       "name": "Motion to dismiss",
       "job": "DA"
@@ -59,6 +64,11 @@
       "job": "PA"
     },
     {
+      "id": "sj-reply",
+      "name": "Reply on summary judgment",
+      "job": "DA"
+    },
+    {
       "id": "sj-ruling",
       "name": "Ruling on summary judgment",
       "job": "DJ"
@@ -74,13 +84,22 @@
       "product": "Claim",
       "src": null,
       "tgt": "complaint",
-      "basis": "reasoned"
+      "basis": "reasoned",
+      "source": "FRCP 3"
+    },
+    {
+      "product": "Filed complaint",
+      "src": "complaint",
+      "tgt": "serve",
+      "basis": "data",
+      "source": "FRCP 4(c)"
     },
     {
       "product": "Served complaint",
-      "src": "complaint",
+      "src": "serve",
       "tgt": "mtd",
-      "basis": "data"
+      "basis": "data",
+      "source": "FRCP 12(b)"
     },
     {
       "product": "Motion to dismiss",
@@ -98,7 +117,8 @@
       "product": "Surviving claims",
       "src": "mtd-ruling",
       "tgt": "answer",
-      "basis": "data"
+      "basis": "data",
+      "source": "FRCP 12(a)(4)"
     },
     {
       "product": "Joined issues",
@@ -110,17 +130,32 @@
       "product": "Joined issues",
       "src": "answer",
       "tgt": "sj",
-      "basis": "data"
+      "basis": "data",
+      "source": "FRCP 56(b)"
     },
     {
       "product": "Motion for summary judgment",
       "src": "sj",
       "tgt": "sj-response",
+      "basis": "data",
+      "source": "N.D. Ill. LR 56.1"
+    },
+    {
+      "product": "Opposed motion for summary judgment",
+      "src": "sj-response",
+      "tgt": "sj-reply",
+      "basis": "data",
+      "source": "N.D. Ill. LR 56.1"
+    },
+    {
+      "product": "Opposed motion for summary judgment",
+      "src": "sj-response",
+      "tgt": "sj-ruling",
       "basis": "data"
     },
     {
       "product": "Briefed motion for summary judgment",
-      "src": "sj-response",
+      "src": "sj-reply",
       "tgt": "sj-ruling",
       "basis": "data"
     },
@@ -144,15 +179,15 @@
     },
     {
       "product": "Served complaint",
-      "src": "complaint",
+      "src": "serve",
       "tgt": "mtd-response",
-      "basis": "data"
+      "basis": "reasoned"
     },
     {
       "product": "Briefed motion to dismiss",
       "src": "mtd-response",
       "tgt": "sj-response",
-      "basis": "data"
+      "basis": "reasoned"
     },
     {
       "product": "Motion to dismiss",
@@ -161,38 +196,69 @@
       "basis": "data"
     },
     {
+      "product": "Motion for summary judgment",
+      "src": "sj",
+      "tgt": "sj-reply",
+      "basis": "data"
+    },
+    {
       "product": "Surviving claims",
       "src": "mtd-ruling",
       "tgt": "sj-ruling",
-      "basis": "data"
+      "basis": "reasoned"
     },
     {
-      "product": "Served complaint",
+      "product": "Filed complaint",
       "src": "complaint",
-      "tgt": "mtd-ruling",
+      "tgt": "mtd",
       "basis": "data"
     },
     {
-      "product": "Served complaint",
+      "product": "Filed complaint",
       "src": "complaint",
       "tgt": "answer",
       "basis": "data"
     },
     {
-      "product": "Served complaint",
+      "product": "Filed complaint",
       "src": "complaint",
       "tgt": "settlement",
       "basis": "data"
     },
     {
-      "product": "Served complaint",
+      "product": "Filed complaint",
       "src": "complaint",
       "tgt": "sj",
       "basis": "data"
     },
     {
-      "product": "Served complaint",
+      "product": "Filed complaint",
       "src": "complaint",
+      "tgt": "close",
+      "basis": "data"
+    },
+    {
+      "product": "Served complaint",
+      "src": "serve",
+      "tgt": "answer",
+      "basis": "data",
+      "source": "FRCP 12(a)(1)(A)"
+    },
+    {
+      "product": "Served complaint",
+      "src": "serve",
+      "tgt": "settlement",
+      "basis": "data"
+    },
+    {
+      "product": "Served complaint",
+      "src": "serve",
+      "tgt": "sj",
+      "basis": "data"
+    },
+    {
+      "product": "Served complaint",
+      "src": "serve",
       "tgt": "close",
       "basis": "data"
     },
@@ -211,12 +277,6 @@
     {
       "product": "Motion to dismiss",
       "src": "mtd",
-      "tgt": "sj-ruling",
-      "basis": "data"
-    },
-    {
-      "product": "Motion to dismiss",
-      "src": "mtd",
       "tgt": "close",
       "basis": "data"
     },
@@ -254,18 +314,6 @@
       "product": "Surviving claims",
       "src": "mtd-ruling",
       "tgt": "sj",
-      "basis": "data"
-    },
-    {
-      "product": "Surviving claims",
-      "src": "mtd-ruling",
-      "tgt": "sj-response",
-      "basis": "data"
-    },
-    {
-      "product": "Joined issues",
-      "src": "answer",
-      "tgt": "sj-ruling",
       "basis": "data"
     },
     {
@@ -283,12 +331,18 @@
     {
       "product": "Motion for summary judgment",
       "src": "sj",
+      "tgt": "close",
+      "basis": "data"
+    },
+    {
+      "product": "Opposed motion for summary judgment",
+      "src": "sj-response",
       "tgt": "close",
       "basis": "data"
     },
     {
       "product": "Briefed motion for summary judgment",
-      "src": "sj-response",
+      "src": "sj-reply",
       "tgt": "close",
       "basis": "data"
     }

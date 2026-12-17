@@ -19,7 +19,7 @@ const rows: { issue: string; items: Tried[] }[] = [
     items: [
       { name: 'Sinemet (carbidopa / levodopa)', when: 'Sep 2014 or early 2015, to summer 2015, USA' },
       { name: 'Pramipexole', when: 'Aug 2015 to 2016, Bulgaria', stopped: 'Switched to mucuna' },
-      { name: 'Mucuna', when: 'Jun 2016 to now, doses varied' },
+      { name: 'Mucuna', when: 'Jun 2016 to now, doses varied. Now a 40% extract powder, about 200 mg levodopa per ¼ tsp, no carbidopa' },
       { name: 'Faecal transplant', when: 'Mar and May 2023, then 2024, 2025; Bulgaria' },
       { name: 'Psilocybin mushrooms', when: '2024, Bulgaria; not done correctly' },
       { name: 'Diazepam, very occasional', when: 'Within the last year, Plovdiv' },
@@ -31,7 +31,7 @@ const rows: { issue: string; items: Tried[] }[] = [
   {
     issue: 'Mood',
     items: [
-      { name: 'Seroprame (citalopram)', when: 'Aug 2015 to 2016, for severe depression' },
+      { name: 'Cipralex (escitalopram)', when: 'Jun 2015 to 2016, for severe depression' },
     ],
   },
   {
@@ -53,6 +53,17 @@ const rows: { issue: string; items: Tried[] }[] = [
     issue: 'Diet',
     items: [
       { name: 'Low-histamine, low-FODMAP, gluten-free, no lactose / casein', when: 'Ongoing, loosely followed' },
+    ],
+  },
+  {
+    issue: 'Supplements',
+    items: [
+      { name: 'Stomach: famotidine 20 mg, zinc carnosine, DGL licorice, slippery elm, Sacro-B probiotic, chamomile', when: 'Current, Dec 2026' },
+      { name: 'Histamine, inflammation: DAO enzyme, NeuroProtek, PEA, A.I. Enzymes', when: 'Current, Dec 2026' },
+      { name: 'Lyme: Burbur Pinella, monolaurin', when: 'Current, Dec 2026' },
+      { name: 'Bone: vitamin D3 5,000 IU, vitamin K2', when: 'Current, Dec 2026' },
+      { name: 'Vitamins: methylfolate, riboflavin, benfotiamine, B12, TMG, molybdenum', when: 'Current, Dec 2026' },
+      { name: 'Other: magnesium, L-theanine, ubiquinol, L-ornithine', when: 'Current, Dec 2026' },
     ],
   },
   {
@@ -108,11 +119,11 @@ export function TriedSlide() {
     >
       <div className="flex-1 min-h-0 flex flex-col">
         {rows.map(r => (
-          <div key={r.issue} className="flex gap-4 py-2" style={{ borderBottom: '1px solid var(--slide-border)' }}>
+          <div key={r.issue} className="flex gap-4 py-1.5" style={{ borderBottom: '1px solid var(--slide-border)' }}>
             <div className="w-[150px] shrink-0 text-[11px] font-bold uppercase tracking-wide pt-1" style={{ color: 'var(--slide-primary)' }}>
               {t(r.issue)}
             </div>
-            <div className="flex-1 flex flex-wrap gap-2">
+            <div className="flex-1 flex flex-wrap gap-1.5">
               {r.items.map(t => <Card key={t.name} t={t} />)}
             </div>
           </div>

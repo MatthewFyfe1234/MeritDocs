@@ -32,6 +32,7 @@ CHOSEN = {  # dataset: (metric, per fold, techniques, the plan's descriptor)
     "scales": ("duration", 300, {"bound", "fallback", "calibrate"}, None),
     "sf-buildings": ("days", 300, {"bound", "fallback", "calibrate"}, None),
     "wahis": ("days", 300, {"bound", "fallback", "calibrate"}, None),
+    "taipei": ("days", 300, {"bound", "fallback", "calibrate"}, None),
     "bpic2012": ("turnaround", 300, {"bound"}, None),
     "moodle": ("turnaround", 200, {"bound"}, None),
     "msha": ("days", 300, {"bound"}, None),

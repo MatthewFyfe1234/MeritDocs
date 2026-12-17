@@ -1,0 +1,12 @@
+bpic2012 turnaround: 500 projects; typical error (share over at r 0.8, nominal 0.20)
+  forward, all: 500 scored, model 67% (0.30 over at r 0.8), baseline 60% (0.27)
+  others, all: 500 scored, model 58% (0.24 over at r 0.8), baseline 55% (0.19)
+  third 1, folds 2011 M11 to 2011 M12, the baseline's past 1185 to 3274 projects whole
+    forward: 166 scored, model 84% (0.35 over at r 0.8), baseline 81% (0.33)
+    others: 166 scored, model 76% (0.23 over at r 0.8), baseline 62% (0.16)
+  third 2, folds 2011 M12 to 2012 M1, the baseline's past 3274 to 4913 projects whole
+    forward: 167 scored, model 74% (0.30 over at r 0.8), baseline 70% (0.32)
+    others: 167 scored, model 62% (0.28 over at r 0.8), baseline 66% (0.26)
+  third 3, folds 2012 M1 to 2012 M2, the baseline's past 4913 to 6744 projects whole
+    forward: 167 scored, model 47% (0.25 over at r 0.8), baseline 47% (0.17)
+    others: 167 scored, model 51% (0.21 over at r 0.8), baseline 44% (0.16)

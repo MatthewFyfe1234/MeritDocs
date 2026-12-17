@@ -30,11 +30,12 @@ from bisect import insort
 from business.analysis import forecasting as F
 from business.analysis.fitting import independent, least_squares
 from business.analysis.forecasting import (BASE_RATE_K, DEPENDS, SAMPLES, _guard, _kept, _names, _points,
-                                           descriptor_values, numbers)
+                                           bearing, descriptor_values, numbers)
 from business.structure.derivation import served
 
 LOG_FIT = WIDEN = STEP_FALLBACK = RATIO_FALLBACK = ROBUST = False
 SHRINK_K = RECENCY = RIDGE = BAG = CORRELATE = YEAR = None
+MODEL = F.distribution                                  # the model's forecast, as imported
 SWITCHES = ("LOG_FIT", "WIDEN", "SHRINK_K", "STEP_FALLBACK", "RATIO_FALLBACK", "ROBUST", "RECENCY", "RIDGE", "BAG",
             "CORRELATE", "YEAR")
 
@@ -65,10 +66,16 @@ def trial(**switches):
 def distribution(s, m, i, trace, selections, mu, T, context=None, uses=None, combine=None,
                  given=None, depends=None, at=None, samples=SAMPLES, seed=0, memo=None):
     """business.analysis.forecasting.distribution, with the switches (see the module)."""
-    kinds = {(x.id, d.name): d.kind for x in T.nodes.values() for d in x.descriptors}
+    if not any(globals()[k] for k in SWITCHES):          # every switch off: the model's own forecast, its kept fits
+        return MODEL(s, m, i, trace, selections, mu, T, context, uses, combine, given, depends, at, samples, seed,
+                     memo)                               # and all (2026-12-16; before, this copy, slower)
+    kinds ={(x.id, d.name): d.kind for x in T.nodes.values() for d in x.descriptors}
     informs = {(x.id, d.name): d.steps for x in T.nodes.values() for d in x.descriptors}
     combine = combine or {}
-    own = descriptor_values(s, i, selections, mu)
+    # the nodes bearing on the step from elsewhere in the selection, read as the model reads them (2026-12-16; before
+    # left out, so "as is" was not the model where a metric reads them: MSHA, SCALES, Taipei)
+    also = bearing(s, T, uses) - {x.node for x in served(s, selections[i], mu)}
+    own = descriptor_values(s, i, selections, mu, also)
     if depends is not None:
         if at is None:
             return None
@@ -89,11 +96,11 @@ def distribution(s, m, i, trace, selections, mu, T, context=None, uses=None, com
     memo = {} if memo is None else memo
     _guard(memo, trace, selections)
     reading = ("grouped", s, m, context, None if depends is None else _names(depends),
-               None if uses is None else frozenset(uses), frozenset(combine.items()), id(T))
+               None if uses is None else frozenset(uses), frozenset(combine.items()), id(T), also, "trials")
     state = memo.get(reading) if _kept(context) else None
     if state is None:
         groups, values = {}, []
-        for p, D, n, y in _points(trace, s, m, i, selections, mu, context, depends, memo):
+        for p, D, n, y in _points(trace, s, m, i, selections, mu, context, depends, memo, also):
             pkey, px = describe(D, n)
             groups.setdefault(pkey, []).append((p, px, y))
             values.append((p, y))
@@ -103,7 +110,7 @@ def distribution(s, m, i, trace, selections, mu, T, context=None, uses=None, com
     groups, values, held = state
     if held - {i}:
         for p in sorted(held - {i}):
-            for q, D, n, y in _points(trace, s, m, i, selections, mu, context, depends, memo):
+            for q, D, n, y in _points(trace, s, m, i, selections, mu, context, depends, memo, also):
                 if q == p:
                     pkey, px = describe(D, n)
                     insort(groups.setdefault(pkey, []), (p, px, y), key=lambda t: t[0])
@@ -150,11 +157,10 @@ def distribution(s, m, i, trace, selections, mu, T, context=None, uses=None, com
     weights = None
     if RECENCY:
         t, half = RECENCY["times"], RECENCY["half"]
-        weights = [0.5 ** (max(0, (t[i] - t[p]).days) / half) if i in t and p in t else 1.0
-                   for p, _, _ in groups.get(key, ()) if p != i]
+        weights = [0.5 ** (max(0, (t[i] - t[p]).days) / half) if i in t and p in t else 1.0 for p, _, _ in rows]
     shared = None
     if CORRELATE == "project":
-        ids = [p for p, _, _ in groups.get(key, ()) if p != i]
+        ids = [p for p, _, _ in rows]                    # the matching points', those of other groups among them
         picks = _shared(seed, i, samples, sorted(q for q in selections if q != i))
         where = {p: k for k, p in enumerate(ids)}
         shared = [where.get(p) for p in picks]

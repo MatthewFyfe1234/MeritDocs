@@ -1,0 +1,91 @@
+dslib-construction cost: 0 projects whose steps overlapped left out, 24 kept
+run as: py -m simulation.unfolding dslib-construction cost dependent, 2026-12-17 08:43
+dslib-construction cost: the amount still to come after k steps done, typical error (median |actual -
+forecast| / forecast at r 0.5) and share over the forecast at r 0.8 (nominal 0.20); n checkpoints.
+  left out: 0 projects whose steps overlapped (24 kept); the whole-project forecast exhausted (no sample beyond the amount spent, scored as nothing still to come, a miss) at 1 checkpoints
+  after 1 done (n 13): model 5% (0.31) | adjusted 5% (0.23) | dependent 5% (0.31) | baseline 12% (0.31) | remaining -
+      typical error in cost: model 3580.49 | adjusted 3285.43 | dependent 3515.63 | baseline 7046.24
+  after 2 done (n 13): model 5% (0.23) | adjusted 6% (0.23) | dependent 5% (0.31) | baseline 12% (0.31) | remaining -
+      typical error in cost: model 3062.94 | adjusted 3326.56 | dependent 3073.53 | baseline 7046.24
+  after 3 done (n 13): model 6% (0.31) | adjusted 2% (0.00) | dependent 5% (0.31) | baseline 12% (0.31) | remaining -
+      typical error in cost: model 3491.74 | adjusted 2896.13 | dependent 3008.42 | baseline 7046.24
+  after 4 done (n 13): model 4% (0.31) | adjusted 3% (0.08) | dependent 4% (0.31) | baseline 13% (0.31) | remaining -
+      typical error in cost: model 2852.55 | adjusted 2586.15 | dependent 2346.93 | baseline 7046.24
+  after 5 done (n 13): model 4% (0.31) | adjusted 4% (0.00) | dependent 4% (0.31) | baseline 13% (0.31) | remaining -
+      typical error in cost: model 2832.10 | adjusted 1978.14 | dependent 2048.35 | baseline 7046.24
+  after 6 done (n 13): model 5% (0.31) | adjusted 4% (0.08) | dependent 4% (0.38) | baseline 14% (0.31) | remaining -
+      typical error in cost: model 2745.26 | adjusted 2274.36 | dependent 2278.77 | baseline 7046.24
+  after 7 done (n 11): model 6% (0.27) | adjusted 3% (0.00) | dependent 5% (0.27) | baseline 8% (0.27) | remaining -
+      typical error in cost: model 2775.74 | adjusted 1400.23 | dependent 2294.89 | baseline 3571.50
+  after 8 done (n 11): model 6% (0.27) | adjusted 2% (0.00) | dependent 5% (0.27) | baseline 8% (0.27) | remaining -
+      typical error in cost: model 2711.54 | adjusted 766.55 | dependent 2263.51 | baseline 3571.50
+  after 9 done (n 11): model 4% (0.27) | adjusted 3% (0.00) | dependent 3% (0.27) | baseline 8% (0.27) | remaining -
+      typical error in cost: model 1713.84 | adjusted 1409.83 | dependent 1506.19 | baseline 3571.50
+  after 10 done (n 11): model 4% (0.27) | adjusted 3% (0.00) | dependent 3% (0.27) | baseline 9% (0.27) | remaining -
+      typical error in cost: model 1713.84 | adjusted 1411.47 | dependent 1506.19 | baseline 3571.50
+  after 11 done (n 11): model 3% (0.27) | adjusted 3% (0.00) | dependent 3% (0.09) | baseline 9% (0.27) | remaining -
+      typical error in cost: model 1351.52 | adjusted 1154.96 | dependent 1052.21 | baseline 3571.50
+  after 12 done (n 11): model 3% (0.27) | adjusted 3% (0.00) | dependent 3% (0.09) | baseline 9% (0.27) | remaining -
+      typical error in cost: model 1180.71 | adjusted 1052.35 | dependent 1022.60 | baseline 3571.50
+  after 13 done (n 11): model 3% (0.27) | adjusted 2% (0.00) | dependent 3% (0.00) | baseline 10% (0.27) | remaining -
+      typical error in cost: model 1063.20 | adjusted 857.43 | dependent 946.20 | baseline 3571.50
+  after 14 done (n 11): model 3% (0.27) | adjusted 1% (0.00) | dependent 2% (0.09) | baseline 10% (0.27) | remaining -
+      typical error in cost: model 915.18 | adjusted 411.56 | dependent 926.67 | baseline 3571.50
+  after 15 done (n 11): model 3% (0.09) | adjusted 2% (0.00) | dependent 3% (0.09) | baseline 11% (0.27) | remaining -
+      typical error in cost: model 820.54 | adjusted 782.49 | dependent 968.11 | baseline 3571.50
+  after 16 done (n 11): model 3% (0.27) | adjusted 2% (0.00) | dependent 2% (0.00) | baseline 11% (0.27) | remaining -
+      typical error in cost: model 760.69 | adjusted 443.58 | dependent 588.09 | baseline 3571.50
+  after 17 done (n 11): model 3% (0.27) | adjusted 2% (0.00) | dependent 2% (0.00) | baseline 12% (0.27) | remaining -
+      typical error in cost: model 691.35 | adjusted 404.73 | dependent 426.70 | baseline 3571.50
+  after 18 done (n 11): model 2% (0.27) | adjusted 2% (0.00) | dependent 1% (0.18) | baseline 13% (0.27) | remaining -
+      typical error in cost: model 505.82 | adjusted 510.57 | dependent 276.34 | baseline 3571.50
+  after 19 done (n 11): model 5% (0.36) | adjusted 4% (0.09) | dependent 4% (0.27) | baseline 16% (0.27) | remaining -
+      typical error in cost: model 985.99 | adjusted 713.44 | dependent 700.94 | baseline 3571.50
+  after 20 done (n 11): model 6% (0.36) | adjusted 5% (0.18) | dependent 2% (0.18) | baseline 18% (0.27) | remaining -
+      typical error in cost: model 1008.68 | adjusted 882.03 | dependent 375.80 | baseline 3571.50
+  after 21 done (n 11): model 6% (0.27) | adjusted 6% (0.18) | dependent 2% (0.18) | baseline 20% (0.27) | remaining -
+      typical error in cost: model 866.29 | adjusted 894.73 | dependent 344.09 | baseline 3571.50
+  after 22 done (n 11): model 6% (0.18) | adjusted 4% (0.00) | dependent 3% (0.27) | baseline 26% (0.27) | remaining -
+      typical error in cost: model 691.31 | adjusted 485.16 | dependent 351.96 | baseline 3571.50
+  after 23 done (n 11): model 3% (0.09) | adjusted 3% (0.00) | dependent 2% (0.09) | baseline 36% (0.18) | remaining -
+      typical error in cost: model 173.43 | adjusted 173.43 | dependent 122.13 | baseline 3571.50
+  after 24 done (n 3): model 0% (0.33) | adjusted 1% (0.00) | dependent 0% (0.33) | baseline 54% (0.33) | remaining -
+      typical error in cost: model 19.31 | adjusted 91.93 | dependent 10.47 | baseline 7046.24
+  after 25 done (n 1): model 931% (1.00) | adjusted 926% (1.00) | dependent 931% (1.00) | baseline - | remaining -
+      typical error in cost: model 13033.00 | adjusted 13025.85 | dependent 13033.00
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check adjusted after 3: rarely exceeded at r 0.8 (0.00)
+      check adjusted after 4: rarely exceeded at r 0.8 (0.08)
+      check adjusted after 5: rarely exceeded at r 0.8 (0.00)
+      check adjusted after 6: rarely exceeded at r 0.8 (0.08)
+      check adjusted after 7: rarely exceeded at r 0.8 (0.00)
+      check adjusted after 8: rarely exceeded at r 0.8 (0.00)
+      check adjusted after 9: rarely exceeded at r 0.8 (0.00)
+      check adjusted after 10: rarely exceeded at r 0.8 (0.00)
+      check adjusted after 11: rarely exceeded at r 0.8 (0.00)
+      check dependent after 11: rarely exceeded at r 0.8 (0.09)
+      check adjusted after 12: rarely exceeded at r 0.8 (0.00)
+      check dependent after 12: rarely exceeded at r 0.8 (0.09)
+      check adjusted after 13: rarely exceeded at r 0.8 (0.00)
+      check dependent after 13: rarely exceeded at r 0.8 (0.00)
+      check adjusted after 14: rarely exceeded at r 0.8 (0.00)
+      check dependent after 14: rarely exceeded at r 0.8 (0.09)
+      check model after 15: rarely exceeded at r 0.8 (0.09)
+      check adjusted after 15: rarely exceeded at r 0.8 (0.00)
+      check dependent after 15: rarely exceeded at r 0.8 (0.09)
+      check adjusted after 16: rarely exceeded at r 0.8 (0.00)
+      check dependent after 16: rarely exceeded at r 0.8 (0.00)
+      check adjusted after 17: rarely exceeded at r 0.8 (0.00)
+      check dependent after 17: rarely exceeded at r 0.8 (0.00)
+      check adjusted after 18: rarely exceeded at r 0.8 (0.00)
+      check model after 19: typical error 5% against 2% at the checkpoint before
+      check adjusted after 19: rarely exceeded at r 0.8 (0.09)
+      check dependent after 19: typical error 4% against 1% at the checkpoint before
+      check adjusted after 22: rarely exceeded at r 0.8 (0.00)
+      check model after 23: rarely exceeded at r 0.8 (0.09)
+      check adjusted after 23: rarely exceeded at r 0.8 (0.00)
+      check dependent after 23: rarely exceeded at r 0.8 (0.09)
+      check adjusted after 24: rarely exceeded at r 0.8 (0.00)
+      check model after 25: exceeded at r 0.8 in 1.00; typical error 931%; typical error 931% against 0% at the checkpoint before
+      check adjusted after 25: exceeded at r 0.8 in 1.00; typical error 926%; typical error 926% against 1% at the checkpoint before
+      check dependent after 25: exceeded at r 0.8 in 1.00; typical error 931%; typical error 931% against 0% at the checkpoint before

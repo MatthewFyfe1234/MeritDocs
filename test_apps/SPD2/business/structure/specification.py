@@ -40,7 +40,7 @@ class MasterSpecification:
     relations: set                               # A, each as (parent id, child id)
 
 
-@dataclass
+@dataclass(slots=True)                           # compact, as a dataset's selections hold many
 class Instance:
     """A node instance x-hat: one instance of node x in a selection, each of its descriptors taking a value
        or left unbound."""
@@ -50,7 +50,7 @@ class Instance:
     values: dict                                 # {descriptor name: value}
 
 
-@dataclass
+@dataclass(slots=True)
 class Selection:
     """T-hat: a forest of node instances, each of its trees an instance of a subtree of T containing its
        root, in which a node may be instanced any number of times."""

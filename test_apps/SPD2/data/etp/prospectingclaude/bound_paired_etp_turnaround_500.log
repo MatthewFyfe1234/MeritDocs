@@ -1,0 +1,8 @@
+etp turnaround: 0 projects whose steps overlapped left out, 449 kept
+etp turnaround: 0 projects whose steps overlapped left out, 449 kept
+etp turnaround: the amount still to come after k steps done, the model with and without the steps running at each fold's start counted, on the checkpoints both forecast; typical error (over at r 0.8)
+  as is: 1032 checkpoints forecast
+  bounded: 1032 checkpoints forecast
+  after 1 done (n 344): as is 192% (0.37) | bounded 113% (0.35); bounded against as is closer in 139, further in 92, sign test p 0.0024
+  after 2 done (n 344): as is 99% (0.28) | bounded 99% (0.27); bounded against as is closer in 62, further in 51, sign test p 0.347
+  after 3 done (n 344): as is inf% (0.36) | bounded inf% (0.36); bounded against as is closer in 2, further in 5, sign test p 0.453

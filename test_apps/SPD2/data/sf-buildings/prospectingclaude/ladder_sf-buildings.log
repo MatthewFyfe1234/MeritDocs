@@ -1,0 +1,14 @@
+sf-buildings days, leave-one-out: 500 projects, 497 forecast by every rung; typical error (share over at r 0.8)
+  whole: 78% (0.22)
+  steps: 68% (0.20)
+  + desc: 57% (0.20)
+  + month: 61% (0.22)
+  + agent: 59% (0.22)
+  + agent, 5+ records at the step: 59% (0.22)
+  whole, with the descriptors: 61% (0.21)
+  steps less whole: -9.5%, 95% interval -14.0% to -4.9%
+  + desc less steps: -11.4%, 95% interval -15.7% to -5.1%
+  + month less + desc: +4.5%, 95% interval -0.5% to +9.5%
+  + agent less + month: -2.1%, 95% interval -7.2% to +3.0%
+  + agent, 5+ records at the step less + month: -2.0%, 95% interval -6.5% to +4.3%
+  + desc less whole, with the descriptors: -4.3%, 95% interval -7.5% to +3.2%

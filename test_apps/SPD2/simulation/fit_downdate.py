@@ -32,7 +32,8 @@ def run(M, metric, keys, fast):
 def main(dataset, metric, n=1000):
     M = business.load_model(dataset)
     keys = [(p, s) for p, s, *_ in units(M, metric, field=None)]
-    keys = keys[:: max(1, len(keys) // n)][:n]
+    from simulation import evenly
+    keys = evenly(keys, n)
     old, t_old = run(M, metric, keys, False)
     new, t_new = run(M, metric, keys, True)
     same = sum(old[k] == new[k] for k in keys)

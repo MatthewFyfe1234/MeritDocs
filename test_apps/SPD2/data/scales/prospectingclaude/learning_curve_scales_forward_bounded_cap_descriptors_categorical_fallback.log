@@ -1,0 +1,13 @@
+scales duration: running steps capped at the 0.9 quantile
+scales duration: reading categorical
+scales duration: the fallback on manner, case type, class action, jury demand, origin, pro se plaintiff, sub-category
+scales duration, forward: 200 of the latest third tested, filed from 2016-12-23; 3780 projects finished before then to draw the past from
+scales duration, forward: 1992 steps running at the cutoff added at N 3780
+scales duration: 200 projects tested, from N past projects, 2 draws each; typical error (share over at r 0.8)
+  N 10: forecast by the model 308, the baseline 250, both 250, of 400; the model on all it forecast 90%; on both: model 92% (0.63), baseline 87% (0.65)
+  N 30: forecast by the model 381, the baseline 293, both 293, of 400; the model on all it forecast 60%; on both: model 63% (0.48), baseline 59% (0.45)
+  N 100: forecast by the model 385, the baseline 340, both 340, of 400; the model on all it forecast 59%; on both: model 58% (0.53), baseline 48% (0.41)
+  N 300: forecast by the model 396, the baseline 361, both 361, of 400; the model on all it forecast 51%; on both: model 53% (0.41), baseline 51% (0.39)
+  N 1000: forecast by the model 400, the baseline 373, both 373, of 400; the model on all it forecast 50%; on both: model 50% (0.40), baseline 47% (0.37)
+  N 3000: forecast by the model 400, the baseline 381, both 381, of 400; the model on all it forecast 46%; on both: model 48% (0.38), baseline 49% (0.37)
+  N 3780: forecast by the model 200, the baseline 192, both 192, of 200; the model on all it forecast 42%; on both: model 45% (0.31), baseline 47% (0.36)

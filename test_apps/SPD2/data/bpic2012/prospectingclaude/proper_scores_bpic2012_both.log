@@ -1,0 +1,42 @@
+
+evaluation-turnaround-both-bounded.json: 500 of 500 projects both forecast
+  typical: model 61%, baseline 57%; model less baseline, 95% -3 to +10 points
+  by actual: model 62%, baseline 56%; model less baseline, 95% +1 to +11 points
+  log error: model 0.68, baseline 0.61; model less baseline, 95% -0.003 to +0.142
+  pinball: model 0.44, baseline 0.37; model less baseline, 95% +0.040 to +0.105
+  over 0.8: model 0.26, baseline 0.23; model less baseline, 95% -0.002 to +0.058
+
+evaluation-turnaround-both-bounded-cap.json: 500 of 500 projects both forecast
+  typical: model 61%, baseline 58%; model less baseline, 95% -3 to +11 points
+  by actual: model 60%, baseline 55%; model less baseline, 95% -0 to +11 points
+  log error: model 0.68, baseline 0.63; model less baseline, 95% -0.032 to +0.111
+  pinball: model 0.46, baseline 0.38; model less baseline, 95% +0.045 to +0.111
+  over 0.8: model 0.28, baseline 0.24; model less baseline, 95% +0.010 to +0.074
+
+evaluation-turnaround-both-bounded-km.json: 500 of 500 projects both forecast
+  typical: model 59%, baseline 57%; model less baseline, 95% -2 to +12 points
+  by actual: model 62%, baseline 58%; model less baseline, 95% +0 to +11 points
+  log error: model 0.68, baseline 0.61; model less baseline, 95% +0.002 to +0.158
+  pinball: model 0.44, baseline 0.38; model less baseline, 95% +0.027 to +0.097
+  over 0.8: model 0.25, baseline 0.19; model less baseline, 95% +0.026 to +0.086
+
+evaluation-turnaround-both-bounded-cap-contexts.json: 500 of 500 projects both forecast
+  typical: model 61%, baseline 58%; model less baseline, 95% -3 to +11 points
+  by actual: model 60%, baseline 55%; model less baseline, 95% -0 to +11 points
+  log error: model 0.68, baseline 0.63; model less baseline, 95% -0.032 to +0.111
+  pinball: model 0.46, baseline 0.38; model less baseline, 95% +0.045 to +0.111
+  over 0.8: model 0.28, baseline 0.24; model less baseline, 95% +0.010 to +0.074
+
+evaluation-turnaround-both-bounded-cap-nodesc.json: 500 of 500 projects both forecast
+  typical: model 61%, baseline 99%; model less baseline, 95% -46 to -26 points
+  by actual: model 60%, baseline 72%; model less baseline, 95% -17 to -7 points
+  log error: model 0.67, baseline 1.23; model less baseline, 95% -0.645 to -0.442
+  pinball: model 0.44, baseline 0.60; model less baseline, 95% -0.221 to -0.105
+  over 0.8: model 0.29, baseline 0.25; model less baseline, 95% +0.006 to +0.086
+
+evaluation-turnaround-both-bounded-cap-filed.json: 500 of 500 projects both forecast
+  typical: model 5597%, baseline 93%; model less baseline, 95% +4454 to +6518 points
+  by actual: model 99%, baseline 77%; model less baseline, 95% +12 to +32 points
+  log error: model 4.05, baseline 1.05; model less baseline, 95% +2.595 to +3.246
+  pinball: model 1.63, baseline 0.58; model less baseline, 95% +0.943 to +1.160
+  over 0.8: model 0.74, baseline 0.25; model less baseline, 95% +0.450 to +0.538

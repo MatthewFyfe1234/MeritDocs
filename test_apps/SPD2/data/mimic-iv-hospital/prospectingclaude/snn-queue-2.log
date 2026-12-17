@@ -1,0 +1,5 @@
+﻿start simulation.learning_curve mimic-iv-hospital "descriptors=case type,admission route,sex"
+start simulation.fluids mimic-iv-hospital "within=ICU unit"
+done simulation.fluids mimic-iv-hospital "within=ICU unit" (exit 0, 0.2 min)
+done simulation.learning_curve mimic-iv-hospital "descriptors=case type,admission route,sex" (exit 0, 8.2 min)
+all done

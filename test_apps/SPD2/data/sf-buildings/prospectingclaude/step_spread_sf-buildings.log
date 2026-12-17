@@ -1,0 +1,10 @@
+sf-buildings days: 6 steps; spread around the model's forecast (interquartile range as a ratio) from 4.34 (frame) to 10.15 (start), median 6.17
+  differ: chance spreads the steps as widely in 0 of 200 deals (p 0.005); persist: rank correlation between halves +0.94 over 6 steps
+  where: days left unexplained, spread x volume x median forecast, the top 6 of 6 steps
+     1. final: 64.4% (n 27396, median forecast 94.3, spread 4.66)
+     2. foundation: 10.7% (n 4301, median forecast 90.1, spread 5.51)
+     3. frame: 9.2% (n 9326, median forecast 41.6, spread 4.34)
+     4. review: 7.0% (n 12920, median forecast 16.8, spread 7.42)
+     5. close: 5.9% (n 6742, median forecast 27.8, spread 6.92)
+     6. start: 2.7% (n 806, median forecast 90.8, spread 10.15)
+  where, held between halves: rank correlation +0.60 over 6 steps; 6 of the top 6 shared

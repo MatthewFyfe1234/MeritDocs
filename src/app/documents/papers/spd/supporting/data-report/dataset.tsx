@@ -1,7 +1,7 @@
 import { Fragment, type ReactNode } from 'react';
 import { Bibliography } from '@/components/paper';
 import type { PaperConfig } from '@/components/paper';
-import references from '../references.json';
+import references from '../../references.json';
 import {
   Checklist, Legend, withDerived, type ContextId, type DatasetChecklist, type Entries, type FactorId, type Stage,
   type Tone,

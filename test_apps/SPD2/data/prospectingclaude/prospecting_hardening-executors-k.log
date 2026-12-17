@@ -1,0 +1,48 @@
+  not read, bpic2012: agent's past records 0-5: pooled - | own - | both - | w5 - | w20 - | w50 -
+  not read, bpic2012: agent's past records 20-100: pooled - | own - | both - | w5 - | w20 - | w50 -
+  not read, bpic2012: agent's past records 100-+: pooled - | own - | both - | w5 - | w20 - | w50 -
+  not read, etp: agent's past records 20-100: pooled - | own - | both - | w5 - | w20 - | w50 -
+  not read, etp: agent's past records 100-+: pooled - | own - | both - | w5 - | w20 - | w50 -
+  not read, hot: agent's past records 20-100: pooled - | own - | both - | w5 - | w20 - | w50 -
+  not read, hot: agent's past records 100-+: pooled - | own - | both - | w5 - | w20 - | w50 -
+  not read, hot: agent's past records 5-20: pooled - | own - | both - | w5 - | w20 - | w50 -
+  not read, hot: agent's past records 100-+: pooled - | own - | both - | w5 - | w20 - | w50 -
+  not read, mimic-iv-hospital: agent's past records 20-100: pooled - | own - | both - | w5 - | w20 - | w50 -
+  not read, mimic-iv-hospital: agent's past records 100-+: pooled - | own - | both - | w5 - | w20 - | w50 -
+  not read, mimic-iv-hospital: agent's past records 5-20: pooled - | own - | both - | w5 - | w20 - | w50 -
+  not read, mimic-iv-hospital: agent's past records 20-100: pooled - | own - | both - | w5 - | w20 - | w50 -
+  not read, mimic-iv-hospital: agent's past records 100-+: pooled - | own - | both - | w5 - | w20 - | w50 -
+  not read, mimic-iv-hospital: agent's past records 20-100: pooled - | own - | both - | w5 - | w20 - | w50 -
+  not read, mimic-iv-hospital: agent's past records 100-+: pooled - | own - | both - | w5 - | w20 - | w50 -
+  not read, mimic-iv-hospital: agent's past records 0-5: pooled - | own - | both - | w5 - | w20 - | w50 -
+  not read, mimic-iv-hospital: agent's past records 5-20: pooled - | own - | both - | w5 - | w20 - | w50 -
+  not read, mimic-iv-hospital: agent's past records 20-100: pooled - | own - | both - | w5 - | w20 - | w50 -
+  not read, mimic-iv-hospital: agent's past records 100-+: pooled - | own - | both - | w5 - | w20 - | w50 -
+  not read, mimic-iv-hospital: agent's past records 5-20: pooled - | own - | both - | w5 - | w20 - | w50 -
+  not read, mimic-iv-hospital: agent's past records 20-100: pooled - | own - | both - | w5 - | w20 - | w50 -
+  not read, mimic-iv-hospital: agent's past records 100-+: pooled - | own - | both - | w5 - | w20 - | w50 -
+  not read, mimic-iv-hospital: agent's past records 100-+: pooled - | own - | both - | w5 - | w20 - | w50 -
+  not read, mimic-iv-hospital: agent's past records 20-100: pooled - | own - | both - | w5 - | w20 - | w50 -
+  not read, mimic-iv-hospital: agent's past records 100-+: pooled - | own - | both - | w5 - | w20 - | w50 -
+  not read, mimic-iv-hospital: agent's past records 100-+: pooled - | own - | both - | w5 - | w20 - | w50 -
+  not read, moodle: agent's past records 0-5: pooled - | own - | both - | w5 - | w20 - | w50 -
+  not read, scales: agent's past records 20-100: pooled - | own - | both - | w5 - | w20 - | w50 -
+  not read, scales: agent's past records 100-+: pooled - | own - | both - | w5 - | w20 - | w50 -
+  not read, scales: agent's past records 5-20: pooled - | own - | both - | w5 - | w20 - | w50 -
+  not read, scales: agent's past records 20-100: pooled - | own - | both - | w5 - | w20 - | w50 -
+  not read, scales: agent's past records 100-+: pooled - | own - | both - | w5 - | w20 - | w50 -
+  not read, scales: agent's past records 100-+: pooled - | own - | both - | w5 - | w20 - | w50 -
+  not read, sf-buildings: agent's past records 100-+: pooled - | own - | both - | w5 - | w20 - | w50 -
+  not read, sf-buildings: agent's past records 100-+: pooled - | own - | both - | w5 - | w20 - | w50 -
+  not read, sf-buildings: agent's past records 100-+: pooled - | own - | both - | w5 - | w20 - | w50 -
+k chosen on the other datasets (least total excess over the better of pooled and own), judged on the one left out: as good as the better (within two points), better than both, cells | the same at k = 20
+  bpic2012       k  5: 6 as good, 1 better than both, of 10 | k 20: 7, 5
+  etp            k  5: 0 as good, 0 better than both, of 1 | k 20: 0, 0
+  hot            k  5: 0 as good, 0 better than both, of 1 | k 20: 0, 0
+  lade           k  5: 3 as good, 0 better than both, of 4 | k 20: 4, 0
+  mimic-iv-hospital k 20: 3 as good, 2 better than both, of 4 | k 20: 3, 2
+  moodle         k 20: 12 as good, 3 better than both, of 14 | k 20: 12, 3
+  msha           k  5: 3 as good, 0 better than both, of 4 | k 20: 4, 3
+  scales         k  5: 3 as good, 1 better than both, of 4 | k 20: 4, 1
+  sf-buildings   k  5: 6 as good, 4 better than both, of 8 | k 20: 5, 4
+  all: 36 as good and 11 better than both of 50 | k 20: 39 and 18

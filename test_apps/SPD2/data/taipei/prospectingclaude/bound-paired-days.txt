@@ -1,0 +1,7 @@
+taipei days: the amount still to come after k steps done, the model with and without the steps running at each fold's start counted, on the checkpoints both forecast; typical error (over at r 0.8)
+  as is: 1788 checkpoints forecast
+  bounded: 1832 checkpoints forecast
+  after 1 done (n 447): as is 35% (0.53) | bounded 33% (0.45); bounded against as is closer in 254, further in 165, sign test p 1.6e-05
+  after 2 done (n 447): as is 37% (0.53) | bounded 36% (0.47); bounded against as is closer in 261, further in 157, sign test p 4.13e-07
+  after 3 done (n 447): as is 40% (0.53) | bounded 39% (0.48); bounded against as is closer in 257, further in 155, sign test p 5.72e-07
+  after 4 done (n 447): as is 63% (0.46) | bounded 63% (0.41); bounded against as is closer in 196, further in 168, sign test p 0.157

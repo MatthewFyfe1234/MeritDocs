@@ -72,7 +72,7 @@ def run(dataset, metric, client, what, say):
     for (p, _), (a, _) in times.items():
         began[p] = min(began.get(p, a.isoformat()), a.isoformat())
     end_of = lambda r: times[(r.project, r.step)][1].isoformat() if (r.project, r.step) in times else "~"
-    shifted = dataset == "mimic-iv"                      # dates shifted per patient: not comparable across them
+    shifted = dataset == "mimic-iv-hospital"             # dates shifted per patient: not comparable across them
     firsts = {}
     for i, c in client.items():
         if i in began:

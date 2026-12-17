@@ -126,6 +126,14 @@ def distribution(s, m, i, trace, selections, mu, T, context=None, uses=None, com
        descriptors separating them and nothing scaling them, mixed with the values of every point at the
        step where few match (BASE_RATE_K); its share of each value is the forecast, which cannot be read at a
        percentile or accumulated, so a categorical metric is not offered (see project.project)."""
+    drawn = asked = None
+    if memo is not None and given is None and depends is None and _kept(context):
+        _guard(memo, trace, selections)
+        drawn = _latest(memo, i, selections)
+        asked = (s, m, context, None if uses is None else frozenset(uses), frozenset((combine or {}).items()),
+                 samples, seed, id(T))
+        if asked in drawn:
+            return list(drawn[asked])
     kinds = {(x.id, d.name): d.kind for x in T.nodes.values() for d in x.descriptors}
     informs = {(x.id, d.name): d.steps for x in T.nodes.values() for d in x.descriptors}   # None: every step served
     combine = combine or {}
@@ -151,26 +159,30 @@ def distribution(s, m, i, trace, selections, mu, T, context=None, uses=None, com
 
     key, x = describe(own, numbers(s, i, selections, mu))
     memo = {} if memo is None else memo
-    matching, values, group = _matching(s, m, i, trace, selections, mu, T, context, depends, memo, also, uses,
-                                        combine, own, key, describe, used)
+    points, values, group = _matching(s, m, i, trace, selections, mu, T, context, depends, memo, also, uses,
+                                      combine, own, key, describe, used)
+    matching = lambda: [(px, y) for p, px, y in points if p != i]      # read only where the fit kept does not serve
 
     rng = random.Random(f"{seed}|{s}|{m}")               # each step and metric its own draws: one seed for all
                                                          # would draw like-sized steps alike, their samples, summed
                                                          # sample by sample, moving together
-    if not matching:
+    if all(p == i for p, _, _ in points[:2]):            # none but i's own
         if given is None:
             return None
         return list(given) if isinstance(given, (list, tuple)) else [given] * samples
 
-    if any(isinstance(y, str) for _, y in matching):     # a categorical metric: the matching values as they are,
-        ys, every = [y for _, y in matching], [y for p, y in values if p != i]
+    if isinstance(points[0][2], str):                    # a categorical metric: the matching values as they are,
+        ys, every = [y for _, y in matching()], [y for p, y in values if p != i]
         w = len(ys) / (len(ys) + BASE_RATE_K)            # mixed with the step's base rate where few match
         return [rng.choice(ys) if rng.random() < w else rng.choice(every) for _ in range(samples)]
+    found = None
     if group is not None:                                # the group's fit kept, i's point taken out of it
         found = group_samples(memo, group[0], group[1], i, x, rng, samples)
-        if found is not None:
-            return found
-    return fitted_samples(matching, x, rng, samples)
+    if found is None:
+        found = fitted_samples(matching(), x, rng, samples)
+    if drawn is not None:
+        drawn[asked] = tuple(found)
+    return found
 
 
 def percentile(samples, r):
@@ -216,6 +228,9 @@ def product_value(e, m, i, selections, mu):
 CONTEXTS = {"weekday": lambda time: datetime.fromisoformat(time).strftime("%a"),
             "hour": lambda time: datetime.fromisoformat(time).strftime("%H"),
             "month": lambda time: datetime.fromisoformat(time).strftime("%b")}
+DESCRIBED = 32                                   # the readings whose projects' descriptions are kept
+_described = {}                                  # each reading's, {reading: (T, mu, {project: (selection, description)}, {key: key})}
+POINTS_KEPT = 1_000_000                          # the past points a memo's groupings may hold between them
 _contexts = {}
 _labels = {}                                     # each reading's label of a plain time string, read once (a time that
                                                  # is not a plain string is read afresh)
@@ -223,10 +238,19 @@ _names = lambda x: tuple(x) if isinstance(x, (tuple, list)) else (x,)   # one me
 
 
 def _kept(context):
-    """Whether working read in a context is kept in a memo: with none, or a context of CONTEXTS (in_context, the
-       same function each time); not a caller's own, often a new function each call, whose working would pile
-       up unread."""
-    return context is None or any(context is f for _, f in _contexts.values())
+    """Whether working read in a context is kept in a memo: with none, a context of CONTEXTS (in_context), or one
+       marked kept (business.project.context_of), each the same function every time; not a caller's own, often a new
+       function each call, whose working would pile up unread."""
+    return context is None or getattr(context, "kept", False) or any(context is f for _, f in _contexts.values())
+
+
+def _latest(memo, i, selections):
+    """The samples already drawn for project i, by what was asked, kept in the memo until another project is forecast
+       or i's selection is another: an offer read at two risks, or agents compared on one job, draws each once."""
+    held = memo.get(("latest",))
+    if held is None or held[0] != i or held[1] is not selections[i]:
+        held = memo[("latest",)] = (i, selections[i], {})
+    return held[2]
 
 
 def _guard(memo, trace, selections):
@@ -251,6 +275,20 @@ def _points(trace, s, m, i, selections, mu, context=None, depends=None, memo=Non
     key_of = (lambda p: (s, p)) if not also else (lambda p: (s, p, also))
     known = lambda p: memo[key_of(p)] if key_of(p) in memo else memo.setdefault(
         key_of(p), (descriptor_values(s, p, selections, mu, also), numbers(s, p, selections, mu)))
+    result = []
+    for p, vs, y in _recorded(trace, s, m, context, depends, memo):
+        if p == i:
+            continue
+        D, n = known(p)
+        if vs is not None:
+            D = {**D, **{(DEPENDS, d): [v] for d, v in vs.items()}}
+        result.append((p, D, n, y))
+    return result
+
+
+def _recorded(trace, s, m, context, depends, memo):
+    """Each project's recorded value of m at step s in the context, (i', the values depended on or None, y), in
+       project order, kept in memo once read."""
     at = memo.get(("records", s, context))
     if at is None:
         at = {}                                          # the step's records by project, read once
@@ -271,24 +309,66 @@ def _points(trace, s, m, i, selections, mu, context=None, depends=None, memo=Non
             values.append((p, vs, recorded_value(at[p], s, p, m)))
         if _kept(context):
             memo[key] = values
-    result = []
-    for p, vs, y in values:
-        if p == i:
-            continue
-        D, n = known(p)
-        if vs is not None:
-            D = {**D, **{(DEPENDS, d): [v] for d, v in vs.items()}}
-        result.append((p, D, n, y))
-    return result
+    return values
+
+
+def _descriptions(s, selections, mu, T, uses, combine, also, describe):
+    """describe(D, numbers) of a past project at step s, as a function of the project, each read once a process: what
+       a project chose does not change with the trace, so a past growing date by date, or thinned, finds them
+       read. Read again where the project's selection, T or mu is another object. The last DESCRIBED readings
+       are kept."""
+    reading = (s, None if uses is None else frozenset(uses), frozenset(combine.items()), also)
+    held = _described.pop(reading, None)
+    if held is None or held[0] is not T or held[1] is not mu:
+        held = (T, mu, {}, {})
+    _described[reading] = held                           # the latest read last
+    while len(_described) > DESCRIBED:
+        del _described[next(iter(_described))]
+    read, alike = held[2:]                               # alike: what projects match on, held once for all alike
+
+    def described(p):
+        found = read.get(p)
+        if found is None or found[0] is not selections[p]:
+            key, inputs = describe(descriptor_values(s, p, selections, mu, also), numbers(s, p, selections, mu))
+            found = read[p] = (selections[p], (alike.setdefault(key, key), inputs))
+        return found[1]
+    return described
+
+
+def _used(memo, reading, points=0):
+    """Marks a reading's grouping as the last used, holding points more than before, and drops the ones longest unused,
+       with their fits, while the memo's hold more than POINTS_KEPT between them. A dropped one is worked out again
+       if asked for, the same; without a limit, a past read in many ways (descriptors dropped in turn, say) is held
+       once for each."""
+    sizes = memo.setdefault(("sizes",), {})              # {reading: its points}, the longest unused first
+    sizes[reading] = sizes.pop(reading, 0) + points
+    if not points:
+        return
+    while len(sizes) > 1 and sum(sizes.values()) > POINTS_KEPT:
+        old = next(iter(sizes))
+        del sizes[old]
+        for k in [k for k in memo if _reading_of(k) == old]:
+            del memo[k]
+
+
+def _reading_of(k):
+    """The reading a memo's key belongs to: its grouping's own key, that of the groups merged from it, ("merged",
+       reading, ...), or that of a fit to either, ("fit", (reading, group)) or ("fit", ("merged", reading, ...))."""
+    if k[0] == "fit":
+        k = k[1]
+        if k[0] != "merged":
+            return k[0]
+    return k[1] if k[0] == "merged" else k
 
 
 def _matching(s, m, i, trace, selections, mu, T, context, depends, memo, also, uses, combine, own, key, describe,
               used):
-    """distribution's matching points, (inputs, value) in project order, project i left out: the past projects
-       whose description matches i's, key, and where i leaves descriptors unbound, those matching it on the ones
-       it binds, the unbound ones read nowhere. Returns them, every point's (project, value) at the
-       step, for a categorical metric's base rate, and, where the matching points are key's group alone and the
-       context is kept, (its memo key, its members), for the group's fit kept in memo; else None.
+    """distribution's matching points, (project, inputs, value) in project order, i's own among them where it is past
+       the first forecast: the past projects whose description matches i's, key, and where i leaves descriptors
+       unbound, those matching it on the ones it binds, the unbound ones read nowhere. Returns them, every point's
+       (project, value) at the step, for a categorical metric's base rate, and, where the context is kept, (a memo
+       key, the points) for their fit kept in memo: key's group, or the groups matching i together, the same for
+       every project leaving the same descriptors unbound; else None.
 
        The step's past projects are described once for this reading and grouped by what they match on, in the
        memo: their D and numbers are fixed there, so each forecast reads only its own group, in the
@@ -298,29 +378,40 @@ def _matching(s, m, i, trace, selections, mu, T, context, depends, memo, also, u
     reading = ("grouped", s, m, context, None if depends is None else _names(depends),
                None if uses is None else frozenset(uses), frozenset(combine.items()), id(T), also)
     state = memo.get(reading) if _kept(context) else None
+    if depends is None:
+        described = _descriptions(s, selections, mu, T, uses, combine, also, describe)
+        past = lambda: ((p, *described(p), y) for p, _, y in _recorded(trace, s, m, context, None, memo))
+    else:
+        past = lambda: ((p, *describe(D, n), y) for p, D, n, y in
+                        _points(trace, s, m, i, selections, mu, context, depends, memo, also))
     if state is None:
         groups, values = {}, []
-        for p, D, n, y in _points(trace, s, m, i, selections, mu, context, depends, memo, also):
-            pkey, px = describe(D, n)
-            groups.setdefault(pkey, []).append((p, px, y))
-            values.append((p, y))
+        for p, pkey, px, y in past():
+            if p != i:
+                groups.setdefault(pkey, []).append((p, px, y))
+                values.append((p, y))
         state = (groups, values, {i})
         if _kept(context):
             memo[reading] = state
+            _used(memo, reading, len(values))
+    else:
+        _used(memo, reading)
     groups, values, held = state
     if held - {i}:
         for p in sorted(held - {i}):
-            for q, D, n, y in _points(trace, s, m, i, selections, mu, context, depends, memo, also):
+            for q, pkey, px, y in past():
                 if q == p:
-                    pkey, px = describe(D, n)
                     insort(groups.setdefault(pkey, []), (p, px, y), key=lambda t: t[0])
                     insort(values, (p, y), key=lambda t: t[0])
             held.discard(p)
-    matching = [(px, y) for p, px, y in groups.get(key, ()) if p != i]
     served_i = {x.node for x in served(s, selections[i], mu)}
     unbound = {(x, d.name) for x in served_i for d in T.nodes[x].descriptors
                if (x, d.name) not in own and used((x, d.name))}
     if unbound:                                          # descriptors i's own instances leave unbound
+        merged = ("merged", reading, key, frozenset(unbound))
+        kept = memo.get(merged) if _kept(context) else None
+        if kept is not None and kept[0] == len(values):  # the same points as another project leaving these unbound
+            return kept[1], values, (merged, kept[1])
         mine = dict(key[0])
         found = []
         for g, members in groups.items():
@@ -331,9 +422,12 @@ def _matching(s, m, i, trace, selections, mu, T, context, depends, memo, also, u
                 continue                                 # a value differs, one i reads is unbound there, or the
                                                          # group reads a descriptor i lacks for want of its node
             at = [g[1].index(d) for d in key[1]] + [len(g[1]) + k for k in range(len(g[2]))]
-            found += [(p, [px[k] for k in at], y) for p, px, y in members if p != i]
+            found += [(p, [px[k] for k in at], y) for p, px, y in members]
         if found:                                        # in project order, as one group's points are
-            found += [(p, px, y) for p, px, y in groups.get(key, ()) if p != i]
-            return [(px, y) for _, px, y in sorted(found, key=lambda t: t[0])], values, None
+            found = sorted(found + groups.get(key, []), key=lambda t: t[0])
+            if _kept(context):
+                memo[merged] = (len(values), found)
+                _used(memo, reading, len(found))
+            return found, values, (merged, found) if _kept(context) else None
     group = ((reading, key), groups[key]) if _kept(context) and key in groups else None
-    return matching, values, group
+    return groups.get(key, []), values, group

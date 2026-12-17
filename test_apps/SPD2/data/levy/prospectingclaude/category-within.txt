@@ -1,9 +1,9 @@
 The machine shop: the part's type within orders of similar quantity (quarters of each step's quantities)
 
 final-qc: 177 orders, 1 types; between types 0.0% of the variation, within quarters of quantity 0.0% (shuffles within quarters 0.0% on average, as high 1.000)
-  forecast in its quarter, nothing: 71% (0.21 over at r 0.8)
-  forecast in its quarter, type: 71% (0.21 over at r 0.8)
-  the type's forecast closer in 0, nothing's in 0 (p 1.000)
+  forecast in its quarter, nothing: 69% (0.21 over at r 0.8)
+  forecast in its quarter, type: 74% (0.25 over at r 0.8)
+  the type's forecast closer in 78, nothing's in 91 (p 0.356)
 
 flat-grinding: 57 orders, 9 types; between types 4.4% of the variation, within quarters of quantity 21.6% (shuffles within quarters 33.4% on average, as high 0.810)
   forecast in its quarter, nothing: 64% (0.21 over at r 0.8)
@@ -32,12 +32,12 @@ machining-qc: 187 orders, 12 types; between types 11.9% of the variation, within
 
 packing: 175 orders, 1 types; between types 0.0% of the variation, within quarters of quantity 0.0% (shuffles within quarters 0.0% on average, as high 1.000)
   forecast in its quarter, nothing: 0% (0.29 over at r 0.8)
-  forecast in its quarter, type: 0% (0.29 over at r 0.8)
-  the type's forecast closer in 0, nothing's in 0 (p 1.000)
+  forecast in its quarter, type: 0% (0.34 over at r 0.8)
+  the type's forecast closer in 25, nothing's in 21 (p 0.659)
 
 round-grinding: 117 orders, 10 types; between types 18.4% of the variation, within quarters of quantity 30.4% (shuffles within quarters 17.6% on average, as high 0.023)
   forecast in its quarter, nothing: 57% (0.22 over at r 0.8)
   forecast in its quarter, type: 66% (0.23 over at r 0.8)
   the type's forecast closer in 55, nothing's in 55 (p 1.000)
 
-Every step: forecast in its quarter, nothing 50%, the type 52%; the type closer in 349, nothing in 403 (p 0.053)
+Every step: forecast in its quarter, nothing 50%, the type 52%; the type closer in 452, nothing in 515 (p 0.046)

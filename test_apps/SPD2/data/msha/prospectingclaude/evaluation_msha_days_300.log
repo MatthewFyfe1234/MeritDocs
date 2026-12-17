@@ -1,0 +1,11 @@
+msha days: 500 projects tested, saved in evaluation-days.json
+  whole project: model 14%, baseline 17%, scored on 493 (forecast: model 493, baseline 500, both 493, of 500)
+  over at r 0.5 (nominal 0.50): model 0.50, baseline 0.53
+  over at r 0.8 (nominal 0.20): model 0.23, baseline 0.29
+  over at r 0.9 (nominal 0.10): model 0.14, baseline 0.21
+  step abate (n 366): model 100%, plain inf%, over at r 0.5 / 0.8 0.48 / 0.18
+  step assess (n 366): model 20%, plain 19%, over at r 0.5 / 0.8 0.56 / 0.23
+  step contest (n 38): model 40%, plain 39%, over at r 0.5 / 0.8 0.50 / 0.35
+  step finalise (n 366): model 17%, plain 18%, over at r 0.5 / 0.8 0.38 / 0.20
+  step inspect (n 500): model 45%, plain 50%, over at r 0.5 / 0.8 0.53 / 0.25
+  step request (n 38): model 52%, plain 45%, over at r 0.5 / 0.8 0.52 / 0.32

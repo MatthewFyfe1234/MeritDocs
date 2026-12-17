@@ -62,6 +62,7 @@ def main(dataset):
     ids = sorted(M["selections"])
     if len(ids) > CAP:
         ids = [ids[k * len(ids) // CAP] for k in range(CAP)]
+    alone, kept = all(x.depends is None for x in G.metrics.values()) and not M["floors"], {}
     bar = Progress(f"{dataset} re-issue", len(ids))
     for i in ids:
         S = M["selections"][i]
@@ -69,8 +70,11 @@ def main(dataset):
         inst = flatten(trees[i])
         start = lambda x: min((first[(i, s)] for s in mu.steps.get(x["node"], ()) if (i, s) in first), default=None)
         full = derive(S, mu, G)
-        past = {**M, "trace": [r for r in M["trace"] if r.project != i]}
-        whole = {r: business.offer(past, M["selections"], i, r).contracts for r in (0.5, 0.8)}
+        # i's own records are left out by the forecast itself, so one memo serves every project; where a metric depends
+        # on another, i's recorded value of it would be read, so there they are taken out here
+        past = M if alone else {**M, "trace": [r for r in M["trace"] if r.project != i]}
+        memo = kept if alone else {}
+        whole = {r: business.offer(past, M["selections"], i, r, memo=memo).contracts for r in (0.5, 0.8)}
         for j in {job_of[s] for s in full.steps}:
             began = min((first[(i, s)] for s in full.steps if job_of[s] == j and (i, s) in first), default=None)
             if began is None or (i, j) not in actual:
@@ -84,7 +88,8 @@ def main(dataset):
             if not extends(j, S0, S, mu, G):
                 continue
             changed += 1
-            early = {r: business.offer(past, {**M["selections"], i: S0}, i, r).contracts for r in (0.5, 0.8)}
+            then = {**M["selections"], i: S0}
+            early = {r: business.offer(past, then, i, r, memo=memo).contracts for r in (0.5, 0.8)}
             f = lambda offers, r: (offers[r].get(j).forecasts.get(metric) if offers[r].get(j) else None)
             if None in (f(early, 0.5), f(early, 0.8), f(whole, 0.5), f(whole, 0.8)):
                 continue

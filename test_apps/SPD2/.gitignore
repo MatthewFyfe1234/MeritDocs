@@ -1,6 +1,11 @@
 # Python's bytecode caches, written when importers and tests run outside app.py
 __pycache__/
 
+# The test suite's own state, rewritten as it runs
+testing/status.txt
+testing/log.txt
+testing/suite.lock
+
 # Raw source datasets, too large to commit: downloaded, read by the importers
 data/public-jira/
 data/scales/ilnd-*/
@@ -16,6 +21,11 @@ data/pharma/source/
 data/levy/source/
 # The blueprint projects' GitHub histories, and the token that fetches them: never committed
 data/etp/source/
+data/taipei/source/
+data/nyc-parks/source/
+data/nyc-trees/source/
+data/washington/source/
+data/cincinnati-fleet/source/
 # MIMIC-IV, credentialed: never committed (PhysioNet data use agreement); the full tables and their caches in
 # data/mimic-source/ since the first mimic-iv was removed (2026-12-05)
 data/mimic-source/

@@ -1,0 +1,17 @@
+scales duration: 500 projects tested, saved in evaluation-duration.json
+  whole project: model 56%, baseline 54%, scored on 346 (forecast: model 446, baseline 346, both 346, of 500)
+  over at r 0.5 (nominal 0.50): model 0.64, baseline 0.60
+  over at r 0.8 (nominal 0.20): model 0.38, baseline 0.42
+  over at r 0.9 (nominal 0.10): model 0.27, baseline 0.35
+  step answer (n 233): model 47%, plain 50%, over at r 0.5 / 0.8 0.56 / 0.32
+  step close (n 500): model 78%, plain 79%, over at r 0.5 / 0.8 0.63 / 0.39
+  step complaint (n 500): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step mtd (n 134): model 35%, plain 38%, over at r 0.5 / 0.8 0.58 / 0.29
+  step mtd-response (n 66): model 22%, plain 24%, over at r 0.5 / 0.8 0.60 / 0.27
+  step mtd-ruling (n 65): model 82%, plain 72%, over at r 0.5 / 0.8 0.63 / 0.37
+  step serve (n 324): model 70%, plain 71%, over at r 0.5 / 0.8 0.43 / 0.19
+  step settlement (n 79): model 83%, plain 72%, over at r 0.5 / 0.8 0.69 / 0.56
+  step sj (n 37): model 42%, plain 59%, over at r 0.5 / 0.8 0.73 / 0.36
+  step sj-reply (n 13): model -, plain -, over at r 0.5 / 0.8 - / -
+  step sj-response (n 21): model 35%, plain 38%, over at r 0.5 / 0.8 1.00 / 0.67
+  step sj-ruling (n 26): model 243%, plain 147%, over at r 0.5 / 0.8 1.00 / 0.71

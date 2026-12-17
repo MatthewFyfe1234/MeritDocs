@@ -26,7 +26,7 @@ from collections import Counter, defaultdict
 import business
 from business.analysis.forecasting import descriptor_values, percentile
 from business.project import in_context_or_wider
-from simulation import results
+from simulation import evenly, results
 from simulation.contexting import labels
 from simulation.descriptors import Nothing
 from simulation.evaluation import case_mix
@@ -226,7 +226,7 @@ def main(dataset, only=None):
     tally = defaultdict(Counter)
     for s in steps:
         keys = sorted(k for k in A if k[1] == s and A[k] > 0)
-        tested = keys[:: max(1, len(keys) // TESTED)][:TESTED]
+        tested = evenly(keys, TESTED)
         # numerical descriptors in quarters, for the factor's label
         kinds = {(x.id, d.name): d.kind for x in T.nodes.values() for d in x.descriptors}
         vals = defaultdict(list)

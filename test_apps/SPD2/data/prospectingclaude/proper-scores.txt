@@ -1,4 +1,4 @@
-== dslib-it
+== dslib-it  (made 2026-12-17 09:32)
 
 evaluation-duration.json: 0 of 16 projects both forecast
   too few to score
@@ -6,23 +6,13 @@ evaluation-duration.json: 0 of 16 projects both forecast
 descriptors-on-duration.json: 0 of 16 projects both forecast
   too few to score
 
-== dslib-construction
+== dslib-construction  (made 2026-12-17 09:32)
 
-evaluation-duration.json: 15 of 24 projects both forecast
-  typical: model 7%, baseline 14%; model less baseline, 95% -9 to +6 points
-  by actual: model 7%, baseline 12%; model less baseline, 95% -9 to +7 points
-  log error: model 0.07, baseline 0.13; model less baseline, 95% -0.084 to +0.063
-  pinball: model 0.03, baseline 0.03; model less baseline, 95% -0.029 to +0.030
-  over 0.8: model 0.20, baseline 0.37; model less baseline, 95% -0.433 to +0.100
+evaluation-duration.json: not scored, dslib-construction: made before its build of 2026-12-02 19:44, to be run again: evaluation-duration.json
 
-descriptors-on-duration.json: 15 of 24 projects both forecast
-  typical: model 7%, baseline 14%; model less baseline, 95% -9 to +6 points
-  by actual: model 7%, baseline 12%; model less baseline, 95% -9 to +7 points
-  log error: model 0.07, baseline 0.13; model less baseline, 95% -0.084 to +0.063
-  pinball: model 0.03, baseline 0.03; model less baseline, 95% -0.029 to +0.030
-  over 0.8: model 0.20, baseline 0.37; model less baseline, 95% -0.433 to +0.100
+descriptors-on-duration.json: not scored, dslib-construction: made before its build of 2026-12-02 19:44, to be run again: descriptors-on-duration.json
 
-== levy
+== levy  (made 2026-12-17 09:33)
 
 evaluation-hours.json: 125 of 155 projects both forecast
   typical: model 34%, baseline 41%; model less baseline, 95% -16 to -1 points
@@ -38,7 +28,7 @@ descriptors-on-hours.json: 125 of 155 projects both forecast
   pinball: model 0.17, baseline 0.31; model less baseline, 95% -0.334 to -0.038
   over 0.8: model 0.21, baseline 0.31; model less baseline, 95% -0.176 to -0.016
 
-== pharma
+== pharma  (made 2026-12-17 09:34)
 
 evaluation-hours.json: 468 of 500 projects both forecast
   typical: model 5%, baseline 5%; model less baseline, 95% -0 to +0 points
@@ -54,7 +44,7 @@ descriptors-on-hours.json: 468 of 500 projects both forecast
   pinball: model 0.10, baseline 0.10; model less baseline, 95% -0.000 to +0.003
   over 0.8: model 0.22, baseline 0.22; model less baseline, 95% -0.026 to +0.009
 
-== hot
+== hot  (made 2026-12-17 09:33)
 
 evaluation-work.json: 50 of 500 projects both forecast
   typical: model 145%, baseline 879%; model less baseline, 95% -1479 to -141 points
@@ -70,7 +60,7 @@ descriptors-on-work.json: 50 of 500 projects both forecast
   pinball: model 0.45, baseline 1.50; model less baseline, 95% -1.285 to -0.803
   over 0.8: model 0.58, baseline 0.78; model less baseline, 95% -0.320 to -0.100
 
-== moodle
+== moodle  (made 2026-12-17 09:33)
 
 evaluation-turnaround.json: 500 of 500 projects both forecast
   typical: model 59%, baseline 62%; model less baseline, 95% -8 to +2 points
@@ -86,7 +76,7 @@ descriptors-on-turnaround.json: 500 of 500 projects both forecast
   pinball: model 0.34, baseline 0.35; model less baseline, 95% -0.025 to -0.008
   over 0.8: model 0.24, baseline 0.27; model less baseline, 95% -0.056 to -0.014
 
-== bpic2012
+== bpic2012  (made 2026-12-17 10:16)
 
 evaluation-turnaround.json: 500 of 500 projects both forecast
   typical: model 67%, baseline 60%; model less baseline, 95% -1 to +12 points
@@ -102,71 +92,71 @@ descriptors-on-turnaround.json: 500 of 500 projects both forecast
   pinball: model 0.46, baseline 0.39; model less baseline, 95% +0.039 to +0.102
   over 0.8: model 0.30, baseline 0.27; model less baseline, 95% +0.000 to +0.060
 
-== scales
+== scales  (made 2026-12-17 09:32)
 
-evaluation-duration.json: 379 of 500 projects both forecast
-  typical: model 57%, baseline 53%; model less baseline, 95% -1 to +10 points
-  by actual: model 47%, baseline 46%; model less baseline, 95% -2 to +4 points
-  log error: model 0.57, baseline 0.54; model less baseline, 95% -0.023 to +0.083
-  pinball: model 0.29, baseline 0.30; model less baseline, 95% -0.031 to +0.001
-  over 0.8: model 0.40, baseline 0.42; model less baseline, 95% -0.053 to +0.008
+evaluation-duration.json: 346 of 500 projects both forecast
+  typical: model 56%, baseline 54%; model less baseline, 95% -5 to +9 points
+  by actual: model 47%, baseline 47%; model less baseline, 95% -4 to +2 points
+  log error: model 0.54, baseline 0.56; model less baseline, 95% -0.065 to +0.039
+  pinball: model 0.28, baseline 0.31; model less baseline, 95% -0.051 to -0.010
+  over 0.8: model 0.38, baseline 0.42; model less baseline, 95% -0.077 to -0.003
 
-descriptors-on-duration.json: 379 of 500 projects both forecast
-  typical: model 57%, baseline 53%; model less baseline, 95% -1 to +10 points
-  by actual: model 47%, baseline 46%; model less baseline, 95% -2 to +4 points
-  log error: model 0.57, baseline 0.54; model less baseline, 95% -0.023 to +0.083
-  pinball: model 0.29, baseline 0.30; model less baseline, 95% -0.031 to +0.001
-  over 0.8: model 0.40, baseline 0.42; model less baseline, 95% -0.053 to +0.008
+descriptors-on-duration.json: 346 of 500 projects both forecast
+  typical: model 56%, baseline 54%; model less baseline, 95% -5 to +9 points
+  by actual: model 47%, baseline 47%; model less baseline, 95% -4 to +2 points
+  log error: model 0.54, baseline 0.56; model less baseline, 95% -0.065 to +0.039
+  pinball: model 0.28, baseline 0.31; model less baseline, 95% -0.051 to -0.010
+  over 0.8: model 0.38, baseline 0.42; model less baseline, 95% -0.077 to -0.003
 
-== sf-buildings
+== sf-buildings  (made 2026-12-17 09:33)
 
-evaluation-days.json: 455 of 500 projects both forecast
-  typical: model 99%, baseline 144%; model less baseline, 95% -61 to -26 points
-  by actual: model 70%, baseline 71%; model less baseline, 95% -5 to +2 points
-  log error: model 0.98, baseline 1.06; model less baseline, 95% -0.178 to -0.025
-  pinball: model 0.54, baseline 0.61; model less baseline, 95% -0.141 to -0.000
-  over 0.8: model 0.53, baseline 0.60; model less baseline, 95% -0.101 to -0.051
+evaluation-days.json: 450 of 500 projects both forecast
+  typical: model 86%, baseline 99%; model less baseline, 95% -32 to -3 points
+  by actual: model 66%, baseline 65%; model less baseline, 95% -3 to +5 points
+  log error: model 0.83, baseline 0.92; model less baseline, 95% -0.159 to +0.008
+  pinball: model 0.62, baseline 0.63; model less baseline, 95% -0.087 to +0.091
+  over 0.8: model 0.52, baseline 0.57; model less baseline, 95% -0.080 to -0.027
 
-descriptors-on-days.json: 461 of 500 projects both forecast
-  typical: model 98%, baseline 107%; model less baseline, 95% -25 to +3 points
-  by actual: model 66%, baseline 68%; model less baseline, 95% -5 to +1 points
-  log error: model 0.97, baseline 1.00; model less baseline, 95% -0.101 to +0.029
-  pinball: model 0.51, baseline 0.57; model less baseline, 95% -0.118 to -0.028
-  over 0.8: model 0.53, baseline 0.58; model less baseline, 95% -0.074 to -0.028
+descriptors-on-days.json: 450 of 500 projects both forecast
+  typical: model 88%, baseline 99%; model less baseline, 95% -28 to -3 points
+  by actual: model 61%, baseline 65%; model less baseline, 95% -6 to +0 points
+  log error: model 0.86, baseline 0.92; model less baseline, 95% -0.114 to +0.023
+  pinball: model 0.54, baseline 0.63; model less baseline, 95% -0.147 to -0.039
+  over 0.8: model 0.52, baseline 0.57; model less baseline, 95% -0.076 to -0.029
 
-== msha
+== msha  (made 2026-12-17 09:33)
 
-evaluation-days.json: 500 of 500 projects both forecast
-  typical: model 16%, baseline 15%; model less baseline, 95% -0 to +4 points
-  by actual: model 17%, baseline 16%; model less baseline, 95% -1 to +3 points
-  log error: model 0.17, baseline 0.15; model less baseline, 95% -0.008 to +0.037
-  pinball: model 0.15, baseline 0.15; model less baseline, 95% -0.013 to +0.003
-  over 0.8: model 0.21, baseline 0.30; model less baseline, 95% -0.110 to -0.062
+evaluation-days.json: 493 of 500 projects both forecast
+  typical: model 14%, baseline 17%; model less baseline, 95% -5 to -1 points
+  by actual: model 16%, baseline 18%; model less baseline, 95% -5 to -1 points
+  log error: model 0.15, baseline 0.17; model less baseline, 95% -0.046 to -0.004
+  pinball: model 0.12, baseline 0.16; model less baseline, 95% -0.044 to -0.024
+  over 0.8: model 0.23, baseline 0.29; model less baseline, 95% -0.089 to -0.041
 
-descriptors-on-days.json: 500 of 500 projects both forecast
-  typical: model 16%, baseline 15%; model less baseline, 95% -0 to +4 points
-  by actual: model 17%, baseline 16%; model less baseline, 95% -1 to +3 points
-  log error: model 0.17, baseline 0.15; model less baseline, 95% -0.008 to +0.037
-  pinball: model 0.15, baseline 0.15; model less baseline, 95% -0.013 to +0.003
-  over 0.8: model 0.21, baseline 0.30; model less baseline, 95% -0.110 to -0.062
+descriptors-on-days.json: 493 of 500 projects both forecast
+  typical: model 14%, baseline 17%; model less baseline, 95% -5 to -1 points
+  by actual: model 16%, baseline 18%; model less baseline, 95% -5 to -1 points
+  log error: model 0.15, baseline 0.17; model less baseline, 95% -0.046 to -0.004
+  pinball: model 0.12, baseline 0.16; model less baseline, 95% -0.044 to -0.024
+  over 0.8: model 0.23, baseline 0.29; model less baseline, 95% -0.089 to -0.041
 
-== wahis
+== wahis  (made 2026-12-17 09:32)
 
 evaluation-days.json: 263 of 500 projects both forecast
-  typical: model 56%, baseline 81%; model less baseline, 95% -44 to -11 points
-  by actual: model 60%, baseline 57%; model less baseline, 95% -6 to +9 points
-  log error: model 0.67, baseline 0.74; model less baseline, 95% -0.219 to +0.060
-  pinball: model 0.96, baseline 1.13; model less baseline, 95% -0.335 to -0.025
-  over 0.8: model 0.41, baseline 0.56; model less baseline, 95% -0.198 to -0.099
+  typical: model 52%, baseline 93%; model less baseline, 95% -62 to -18 points
+  by actual: model 57%, baseline 65%; model less baseline, 95% -18 to +2 points
+  log error: model 0.62, baseline 0.83; model less baseline, 95% -0.447 to -0.047
+  pinball: model 1.01, baseline 1.59; model less baseline, 95% -0.897 to -0.288
+  over 0.8: model 0.39, baseline 0.56; model less baseline, 95% -0.213 to -0.122
 
 descriptors-on-days.json: 263 of 500 projects both forecast
-  typical: model 56%, baseline 81%; model less baseline, 95% -44 to -11 points
-  by actual: model 60%, baseline 57%; model less baseline, 95% -6 to +9 points
-  log error: model 0.67, baseline 0.74; model less baseline, 95% -0.219 to +0.060
-  pinball: model 0.96, baseline 1.13; model less baseline, 95% -0.335 to -0.025
-  over 0.8: model 0.41, baseline 0.56; model less baseline, 95% -0.198 to -0.099
+  typical: model 52%, baseline 93%; model less baseline, 95% -62 to -18 points
+  by actual: model 57%, baseline 65%; model less baseline, 95% -18 to +2 points
+  log error: model 0.62, baseline 0.83; model less baseline, 95% -0.447 to -0.047
+  pinball: model 1.01, baseline 1.59; model less baseline, 95% -0.897 to -0.288
+  over 0.8: model 0.39, baseline 0.56; model less baseline, 95% -0.213 to -0.122
 
-== lade
+== lade  (made 2026-12-17 09:33)
 
 evaluation-minutes.json: 416 of 500 projects both forecast
   typical: model 29%, baseline 31%; model less baseline, 95% -5 to +1 points
@@ -182,15 +172,19 @@ descriptors-on-minutes.json: 416 of 500 projects both forecast
   pinball: model 0.16, baseline 0.16; model less baseline, 95% -0.000 to +0.000
   over 0.8: model 0.19, baseline 0.19; model less baseline, 95% -0.007 to +0.007
 
-== mimic-iv-hospital
+== mimic-iv-hospital  (made 2026-12-16 23:25)
 
-evaluation-duration.json: 0 of 0 projects both forecast
-  too few to score
+evaluation-duration.json: not scored, mimic-iv-hospital: made before its build of 2026-12-15 16:49, to be run again: evaluation-duration.json
 
-descriptors-on-duration.json: 0 of 0 projects both forecast
-  too few to score
+descriptors-on-duration.json: not scored, mimic-iv-hospital: made before its build of 2026-12-15 16:49, to be run again: descriptors-on-duration.json
 
-== etp
+== taipei  (made 2026-12-17 01:18)
+
+evaluation-days.json: not saved
+
+descriptors-on-days.json: not saved
+
+== etp  (made 2026-12-17 09:33)
 
 evaluation-turnaround.json: 344 of 344 projects both forecast
   typical: model 96%, baseline 165%; model less baseline, 95% -154 to -7 points

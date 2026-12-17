@@ -58,7 +58,12 @@ export interface PaperConfig {
   revisions?: boolean;
   /** Default: derived from the title */
   exportFilename?: string;
-  /** CSL-JSON items available to <Cite>. Usually the shared library in papers/references.json. */
+  /** CSL-JSON items available to <Cite>, from the paper's own references.json. */
   references: CslItem[];
   content: ReactNode;
+  /**
+   * Supporting materials, kept in the document's supporting/ folder, keyed as the ?doc= parameter opens them. On the
+   * home page they collapse beneath the document.
+   */
+  supporting?: Record<string, PaperConfig>;
 }

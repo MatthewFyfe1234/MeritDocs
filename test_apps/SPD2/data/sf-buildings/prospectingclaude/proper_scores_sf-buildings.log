@@ -1,0 +1,14 @@
+
+evaluation-days.json: 450 of 500 projects both forecast
+  typical: model 86%, baseline 99%; model less baseline, 95% -32 to -3 points
+  by actual: model 66%, baseline 65%; model less baseline, 95% -3 to +5 points
+  log error: model 0.83, baseline 0.92; model less baseline, 95% -0.159 to +0.008
+  pinball: model 0.62, baseline 0.63; model less baseline, 95% -0.087 to +0.091
+  over 0.8: model 0.52, baseline 0.57; model less baseline, 95% -0.080 to -0.027
+
+descriptors-on-days.json: 450 of 500 projects both forecast
+  typical: model 88%, baseline 99%; model less baseline, 95% -28 to -3 points
+  by actual: model 61%, baseline 65%; model less baseline, 95% -6 to +0 points
+  log error: model 0.86, baseline 0.92; model less baseline, 95% -0.114 to +0.023
+  pinball: model 0.54, baseline 0.63; model less baseline, 95% -0.147 to -0.039
+  over 0.8: model 0.52, baseline 0.57; model less baseline, 95% -0.076 to -0.029

@@ -34,7 +34,10 @@ The importer (importers/import_sf_buildings.py) reads the files in data/sf-build
    set-up (the start-work inspection), the foundation, the frame, the walls and ceilings (close-in). Added 2026-11-27, the rest of what
    the permit states at filing, categorical, "None" where blank: the proposed construction type, occupancy and use,
    whether a structural notification was required, and whether it is an accessory dwelling unit (cached in
-   data/sf-buildings/source/permit-fields.json).
+   data/sf-buildings/source/permit-fields.json). Added 2026-12-15, what the work is (RATIONALE.md; cached in
+   permit-work.json beside it): the permit's purpose and whether the use changes (categorical); 13 kinds of work, each
+   1 or 0, read from the description, the units added, and the building's age, area and lot area from the assessor's
+   2016 roll (numerical), unbound where the roll gives none (4%, 7% and 13%).
 2. master_process.json: six steps: review, then start work, foundation, frame, close in, final; 17 arcs, the moves
    the permits make between stages. Each job's steps are chained in turn (2026-11-22), so a job is held and run as one
    sequence.
@@ -44,8 +47,9 @@ The importer (importers/import_sf_buildings.py) reads the files in data/sf-build
    - days: review from filing to issue; each stage from the stage before (or the issue) to its first passed
      inspection.
    - failed: the inspections of a stage failed before it passed.
-6. dataset.json: days accumulate along paths; the forecasts read the five descriptors read before the fields were
-   added (uses), so earlier results stand; the fields' worth is tested apart (RESULTS.md).
+6. dataset.json: days accumulate along paths; the forecasts read the first five descriptors and, since 2026-12-16
+   (results before it read without them), what the work is, all those added 2026-12-15 (uses); the worth of the fields
+   added 2026-11-27 is tested apart (RESULTS.md).
 
 Not done: the inspectors, as agents of the inspections; a permit's revisions; the trades (electrical, plumbing),
 under permits of their own.

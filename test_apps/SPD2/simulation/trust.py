@@ -89,6 +89,27 @@ def order(dataset_id):
     print(f"{dataset_id}: ordered pairs with a step begun first against the order, agree / same day / against, basis")
     for _, u, v, c in rows:
         print(f"  {u} -> {v}: {c[0]} / {c[1]} / {c[2]} ({basis.get((u, v), 'bridged')})")
+    # the arcs that cite a rule (2026-12-16): of the projects holding both ends of any, those where a target began on
+    # an earlier day than its source, so the records depart from the rule's order; each such arc's departures. A
+    # finding about the practice or the records, never a reason to change the importer
+    cited = {(a["src"], a["tgt"]): a["source"] for a in json.loads(
+        (business.dataset_dir(dataset_id) / "master_process.json").read_text(encoding="utf-8"))["arcs"]
+        if a.get("source") and a["src"] and a["tgt"]}
+    held, departing, by_arc = 0, 0, defaultdict(lambda: [0, 0])
+    for i in M["selections"]:
+        both = [(u, v) for u, v in cited if (i, u) in first and (i, v) in first]
+        if not both:
+            continue
+        held += 1
+        against = [(u, v) for u, v in both if first[(i, v)][:10] < first[(i, u)][:10]]
+        departing += bool(against)
+        for e in both:
+            by_arc[e][0] += 1
+            by_arc[e][1] += e in against
+    print(f"{dataset_id}: the arcs citing a rule, {len(cited)}: of the {held} projects with both ends of any begun, "
+          f"{departing} ({departing / max(held, 1):.1%}) with a target begun on an earlier day than its source")
+    for (u, v), (n, k) in sorted(by_arc.items(), key=lambda x: -x[1][1]):
+        print(f"  {u} -> {v} ({cited[(u, v)]}): {k} of {n} ({k / max(n, 1):.1%})")
     # every ordered pair to the minute, by the steps' spans (2026-12-08): whether v began once u had ended, as a
     # handover of u's product reads, while u ran, or before u began; an arc the forecast rests on (the machine shop's
     # final inspection to packing) checked against the order the records show, a finding where they differ

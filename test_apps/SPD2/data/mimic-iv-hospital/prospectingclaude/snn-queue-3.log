@@ -1,0 +1,17 @@
+﻿start simulation.iv_preference mimic-iv-hospital
+start simulation.unit_did mimic-iv-hospital
+done simulation.unit_did mimic-iv-hospital (exit 0, 0.5 min)
+done simulation.iv_preference mimic-iv-hospital (exit 0, 0.5 min)
+start simulation.negative_control mimic-iv-hospital
+start simulation.transfusion mimic-iv-hospital
+done simulation.negative_control mimic-iv-hospital (exit 0, 0.5 min)
+done simulation.transfusion mimic-iv-hospital (exit 0, 0.5 min)
+start simulation.arrival_slots mimic-iv-hospital
+start simulation.team_outcomes mimic-iv-hospital
+done simulation.arrival_slots mimic-iv-hospital (exit 0, 0.5 min)
+start simulation.departures mimic-iv-hospital
+done simulation.departures mimic-iv-hospital (exit 0, 0.5 min)
+start simulation.diffusion_caregivers mimic-iv-hospital
+done simulation.team_outcomes mimic-iv-hospital (exit 0, 1.3 min)
+done simulation.diffusion_caregivers mimic-iv-hospital (exit 0, 0.5 min)
+all done

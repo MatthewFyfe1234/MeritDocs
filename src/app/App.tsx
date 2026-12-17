@@ -29,7 +29,7 @@ import { deck as clientFeaturesIe } from './decks/client/client-features/ie';
 import { deck as clientMiniDemo } from './decks/client/client-mini-demo';
 import { deck as clientInnovateUk } from './decks/client/client-innovate-uk';
 import { deck as annieScaffold, deckBg as annieScaffoldBg } from './decks/personal/annie-scaffold';
-import { presentationFolder, businessCard, flyer, modelPaperTemplate, stigmergicProjectDelivery, stigmergicCoordination, attributedContribution, spdDataReports } from './documents';
+import { presentationFolder, businessCard, flyer, modelPaperTemplate, stigmergicProjectDelivery, stigmergicCoordination, traceBasedProduction, stigmergicNeuralNetwork } from './documents';
 import { PresentationDeck } from './components/PresentationDeck';
 import { NotesDeck } from './components/NotesDeck';
 import { ExportLayout } from './components/ExportLayout';
@@ -115,9 +115,15 @@ const documents = {
   'flyer': flyer,
   'stigmergic-project-delivery': stigmergicProjectDelivery,
   'stigmergic-coordination': stigmergicCoordination,
-  'attributed-contribution': attributedContribution,
-  ...spdDataReports,
+  'trace-based-production': traceBasedProduction,
+  'stigmergic-neural-network': stigmergicNeuralNetwork,
   'model-paper-template': modelPaperTemplate,
+};
+
+/** Every document a ?doc= key can open: the top-level ones and their supporting materials. */
+const openable: Record<string, (typeof documents)[keyof typeof documents]> = {
+  ...documents,
+  ...Object.assign({}, ...Object.values(documents).map(d => ('supporting' in d && d.supporting) || {})),
 };
 
 const deckGroups = [
@@ -183,9 +189,9 @@ export default function App() {
   const params = new URLSearchParams(window.location.search);
 
   // Document view
-  const docKey = params.get('doc') as keyof typeof documents | null;
-  if (docKey && docKey in documents) {
-    const doc = documents[docKey];
+  const docKey = params.get('doc');
+  if (docKey && docKey in openable) {
+    const doc = openable[docKey];
     return 'content' in doc ? <PaperViewer paper={doc} /> : <DocumentViewer document={doc} />;
   }
 
@@ -265,7 +271,10 @@ export default function App() {
         onUpdateVariation={handleUpdateVariation}
         onDeleteVariation={handleDeleteVariation}
         documentEntries={Object.entries(documents).map(([key, d]) => ({
-          key, title: d.title, kind: key in spdDataReports ? 'Data report' : 'content' in d ? 'Paper' : 'Print',
+          key, title: d.title, kind: 'content' in d ? 'Paper' : 'Print',
+          supporting: 'supporting' in d && d.supporting
+            ? Object.entries(d.supporting).map(([k, s]) => ({ key: k, title: s.title }))
+            : undefined,
         }))}
         onOpenDocument={(key) => { window.location.search = new URLSearchParams({ doc: key }).toString(); }}
         videoGroups={videoGroups}

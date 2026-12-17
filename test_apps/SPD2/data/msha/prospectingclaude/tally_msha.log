@@ -1,0 +1,75 @@
+
+evaluation-days-tally-none: msha days, 280 projects tested
+  whole project: model 15%, baseline 17%, scored on 273 (forecast: model 273, baseline 280, both 273)
+  over at r 0.5 (nominal 0.50): model 0.48, baseline 0.52
+  over at r 0.8 (nominal 0.20): model 0.23, baseline 0.29
+  over at r 0.9 (nominal 0.10): model 0.15, baseline 0.22
+  step abate (n 203): model 204%, plain inf%, over at r 0.5 / 0.8 0.54 / 0.22
+  step assess (n 203): model 19%, plain 20%, over at r 0.5 / 0.8 0.52 / 0.22
+  step contest (n 25): model 41%, plain 29%, over at r 0.5 / 0.8 0.56 / 0.39
+  step finalise (n 203): model 17%, plain 16%, over at r 0.5 / 0.8 0.39 / 0.21
+  step inspect (n 280): model 46%, plain 50%, over at r 0.5 / 0.8 0.52 / 0.25
+  step request (n 25): model 58%, plain 43%, over at r 0.5 / 0.8 0.56 / 0.33
+
+tally-weekday: {'Mon': 15414, 'Tue': 31633, 'Wed': 36433, 'Thu': 31395, 'Fri': 5489, 'Sun': 718, 'Sat': 226}
+
+evaluation-days-tally-weekday: msha days, 280 projects tested
+  whole project: model 15%, baseline 17%, scored on 273 (forecast: model 273, baseline 280, both 273)
+  over at r 0.5 (nominal 0.50): model 0.49, baseline 0.52
+  over at r 0.8 (nominal 0.20): model 0.22, baseline 0.29
+  over at r 0.9 (nominal 0.10): model 0.14, baseline 0.22
+  step abate (n 203): model 100%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.24
+  step assess (n 203): model 21%, plain 20%, over at r 0.5 / 0.8 0.49 / 0.24
+  step contest (n 25): model 37%, plain 29%, over at r 0.5 / 0.8 0.44 / 0.39
+  step finalise (n 203): model 18%, plain 16%, over at r 0.5 / 0.8 0.43 / 0.24
+  step inspect (n 280): model 42%, plain 50%, over at r 0.5 / 0.8 0.49 / 0.24
+  step request (n 25): model 64%, plain 43%, over at r 0.5 / 0.8 0.47 / 0.39
+
+tally-weekday-placebo: {'Wed': 36433, 'Tue': 31633, 'Mon': 15414, 'Sun': 718, 'Thu': 31395, 'Fri': 5489, 'Sat': 226}
+
+evaluation-days-tally-weekday-placebo: msha days, 280 projects tested
+  whole project: model 17%, baseline 17%, scored on 273 (forecast: model 273, baseline 280, both 273)
+  over at r 0.5 (nominal 0.50): model 0.47, baseline 0.52
+  over at r 0.8 (nominal 0.20): model 0.25, baseline 0.29
+  over at r 0.9 (nominal 0.10): model 0.18, baseline 0.22
+  step abate (n 203): model 176%, plain inf%, over at r 0.5 / 0.8 0.54 / 0.23
+  step assess (n 203): model 20%, plain 20%, over at r 0.5 / 0.8 0.50 / 0.24
+  step contest (n 25): model 45%, plain 29%, over at r 0.5 / 0.8 0.44 / 0.31
+  step finalise (n 203): model 18%, plain 16%, over at r 0.5 / 0.8 0.39 / 0.20
+  step inspect (n 280): model 47%, plain 50%, over at r 0.5 / 0.8 0.51 / 0.26
+  step request (n 25): model 95%, plain 43%, over at r 0.5 / 0.8 0.50 / 0.33
+
+tally-month: {'01': 10281, '02': 8159, '03': 10583, '04': 10079, '05': 11905, '06': 11409, '07': 10282, '08': 12259, '09': 7258, '10': 12433, '11': 9080, '12': 7580}
+
+evaluation-days-tally-month: msha days, 280 projects tested
+  whole project: model 16%, baseline 17%, scored on 273 (forecast: model 273, baseline 280, both 273)
+  over at r 0.5 (nominal 0.50): model 0.48, baseline 0.52
+  over at r 0.8 (nominal 0.20): model 0.26, baseline 0.29
+  over at r 0.9 (nominal 0.10): model 0.17, baseline 0.22
+  step abate (n 203): model 149%, plain inf%, over at r 0.5 / 0.8 0.51 / 0.22
+  step assess (n 203): model 19%, plain 20%, over at r 0.5 / 0.8 0.49 / 0.22
+  step contest (n 25): model 44%, plain 29%, over at r 0.5 / 0.8 0.61 / 0.44
+  step finalise (n 203): model 16%, plain 16%, over at r 0.5 / 0.8 0.41 / 0.23
+  step inspect (n 280): model 47%, plain 50%, over at r 0.5 / 0.8 0.53 / 0.26
+  step request (n 25): model 52%, plain 43%, over at r 0.5 / 0.8 0.44 / 0.28
+
+tally-month-placebo: {'09': 7258, '05': 11905, '03': 10583, '04': 10079, '10': 12433, '07': 10282, '06': 11409, '08': 12259, '12': 7580, '02': 8159, '11': 9080, '01': 10281}
+
+evaluation-days-tally-month-placebo: msha days, 280 projects tested
+  whole project: model 17%, baseline 17%, scored on 273 (forecast: model 273, baseline 280, both 273)
+  over at r 0.5 (nominal 0.50): model 0.49, baseline 0.52
+  over at r 0.8 (nominal 0.20): model 0.25, baseline 0.29
+  over at r 0.9 (nominal 0.10): model 0.18, baseline 0.22
+  step abate (n 203): model 160%, plain inf%, over at r 0.5 / 0.8 0.51 / 0.23
+  step assess (n 203): model 21%, plain 20%, over at r 0.5 / 0.8 0.49 / 0.26
+  step contest (n 25): model 38%, plain 29%, over at r 0.5 / 0.8 0.56 / 0.39
+  step finalise (n 203): model 19%, plain 16%, over at r 0.5 / 0.8 0.40 / 0.23
+  step inspect (n 280): model 49%, plain 50%, over at r 0.5 / 0.8 0.51 / 0.25
+  step request (n 25): model 100%, plain 43%, over at r 0.5 / 0.8 0.72 / 0.42
+
+msha, whole project: typical error, each run on what it forecast | on the 273 projects every run forecast, with the share over at r 0.8
+  none: 273 of 280 forecast, 15% | 15%, 0.23
+  tally-weekday: 273 of 280 forecast, 15% | 15%, 0.22
+  tally-weekday-placebo: 273 of 280 forecast, 17% | 17%, 0.25
+  tally-month: 273 of 280 forecast, 16% | 16%, 0.26
+  tally-month-placebo: 273 of 280 forecast, 17% | 17%, 0.25

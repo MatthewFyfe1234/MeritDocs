@@ -1,0 +1,14 @@
+msha days, leave-one-out: 500 projects, 500 forecast by every rung; typical error (share over at r 0.8)
+  whole: 21% (0.22)
+  steps: 16% (0.17)
+  + desc: 15% (0.18)
+  + month: 14% (0.18)
+  + agent: 14% (0.19)
+  + agent, 5+ records at the step: 14% (0.19)
+  whole, with the descriptors: 16% (0.18)
+  steps less whole: -5.7%, 95% interval -11.8% to -2.4%
+  + desc less steps: -0.8%, 95% interval -2.8% to +0.9%
+  + month less + desc: -0.6%, 95% interval -1.8% to +1.3%
+  + agent less + month: -0.6%, 95% interval -2.0% to +0.9%
+  + agent, 5+ records at the step less + month: -0.7%, 95% interval -2.1% to +0.9%
+  + desc less whole, with the descriptors: -1.6%, 95% interval -3.3% to +0.1%

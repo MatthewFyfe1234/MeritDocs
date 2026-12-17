@@ -29,8 +29,67 @@ interface SticknotesEntry {
   sticknotes: StickNotesConfig;
 }
 
+interface DocumentEntry {
+  key: string;
+  title: string;
+  kind: string;
+  /** Supporting materials, listed beneath the document when it is expanded. */
+  supporting?: { key: string; title: string }[];
+}
+
 /** The heading of each kind of document's section. */
-const DOCUMENT_HEADINGS: Record<string, string> = { Paper: 'Papers', 'Data report': 'Data reports', Print: 'Print' };
+const DOCUMENT_HEADINGS: Record<string, string> = { Paper: 'Papers', Print: 'Print' };
+
+/** A document's card. With supporting materials, a chevron folds them out beneath it, indented; whether they are
+    shown is remembered in this browser. */
+function DocumentCard({ entry, onOpen }: { entry: DocumentEntry; onOpen?: (key: string) => void }) {
+  const { key, title, supporting } = entry;
+  const storageKey = `home-supporting:${key}`;
+  const [open, setOpen] = useState(() => {
+    try { return localStorage.getItem(storageKey) === 'open'; } catch { return false; }
+  });
+  const toggle = () => {
+    setOpen(o => {
+      try { localStorage.setItem(storageKey, o ? 'closed' : 'open'); } catch { /* storage unavailable */ }
+      return !o;
+    });
+  };
+  const row = (k: string, t: string, nested: boolean) => (
+    <div
+      key={k}
+      className="flex items-center justify-between px-5 py-4 rounded-lg"
+      style={{ border: '1px solid var(--slide-border-primary)', backgroundColor: 'var(--slide-bg-primary-muted)' }}
+    >
+      <div className="flex items-center gap-3">
+        {!nested && supporting && supporting.length > 0 ? (
+          <button onClick={toggle} aria-expanded={open} title={open ? 'Hide supporting materials' : 'Show supporting materials'}>
+            <ChevronRight className="w-4 h-4 shrink-0 transition-transform" style={{ color: 'var(--slide-accent)', transform: open ? 'rotate(90deg)' : 'none' }} />
+          </button>
+        ) : (
+          <FileText className="w-4 h-4 shrink-0" style={{ color: 'var(--slide-accent)', opacity: 0.7 }} />
+        )}
+        <div className="text-sm font-semibold" style={{ color: 'var(--slide-primary)' }}>{t}</div>
+      </div>
+      <button
+        onClick={() => onOpen?.(k)}
+        className="flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold"
+        style={{ backgroundColor: 'transparent', color: 'var(--slide-primary)', border: '1px solid var(--slide-border-primary)' }}
+      >
+        Open <ChevronRight className="w-3.5 h-3.5" />
+      </button>
+    </div>
+  );
+  return (
+    <div className="flex flex-col gap-3">
+      {row(key, title, false)}
+      {open && supporting && supporting.length > 0 && (
+        <div className="flex flex-col gap-2 pl-8">
+          {supporting.map(s => row(s.key, s.title, true))}
+        </div>
+      )}
+    </div>
+  );
+}
 
 /** A home-page section whose heading collapses it; whether it is open is remembered in this browser. */
 function Section({ title, children }: { title: string; children: ReactNode }) {
@@ -85,7 +144,7 @@ export function DeckSelector({
   onCreateVariation: (variation: NamedVariation) => void;
   onUpdateVariation: (id: string, name: string, config: Record<string, string>) => void;
   onDeleteVariation: (id: string) => void;
-  documentEntries?: { key: string; title: string; kind: string }[];
+  documentEntries?: DocumentEntry[];
   onOpenDocument?: (key: string) => void;
   videoGroups?: VideoGroup[];
   onOpenVideo?: (key: string) => void;
@@ -186,26 +245,8 @@ export function DeckSelector({
         {[...new Set((documentEntries ?? []).map(d => d.kind))].map(kind => (
           <Section key={kind} title={DOCUMENT_HEADINGS[kind] ?? kind}>
             <div className="flex flex-col gap-3">
-              {documentEntries!.filter(d => d.kind === kind).map(({ key, title }) => (
-                <div
-                  key={key}
-                  className="flex items-center justify-between px-5 py-4 rounded-lg"
-                  style={{ border: '1px solid var(--slide-border-primary)', backgroundColor: 'var(--slide-bg-primary-muted)' }}
-                >
-                  <div className="flex items-center gap-3">
-                    <FileText className="w-4 h-4 shrink-0" style={{ color: 'var(--slide-accent)', opacity: 0.7 }} />
-                    <div>
-                      <div className="text-sm font-semibold" style={{ color: 'var(--slide-primary)' }}>{title}</div>
-                    </div>
-                  </div>
-                  <button
-                    onClick={() => onOpenDocument?.(key)}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold"
-                    style={{ backgroundColor: 'transparent', color: 'var(--slide-primary)', border: '1px solid var(--slide-border-primary)' }}
-                  >
-                    Open <ChevronRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
+              {documentEntries!.filter(d => d.kind === kind).map(entry => (
+                <DocumentCard key={entry.key} entry={entry} onOpen={onOpenDocument} />
               ))}
             </div>
           </Section>

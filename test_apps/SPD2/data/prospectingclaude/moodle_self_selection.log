@@ -1,0 +1,39 @@
+moodle: developments with a recorded assignment to their developer: self-assigned 5188, assigned 382 (of 6736)
+outcome, the whole issue against its forecast (main forward run, every issue):
+  self       4122 issues: over at r 0.8 0.19; median actual / forecast 0.85
+  assigned    307 issues: over at r 0.8 0.30; median actual / forecast 1.04
+  within like issues (type and priority; 14 strata with 5 or more of each, 299 assigned issues): self-assigned less assigned, over at r 0.8 -0.109
+
+self-selection-all: moodle turnaround, 307 projects tested
+  whole project: model 73%, baseline 83%, scored on 307 (forecast: model 307, baseline 307, both 307)
+  over at r 0.5 (nominal 0.50): model 0.53, baseline 0.63
+  over at r 0.8 (nominal 0.20): model 0.30, baseline 0.40
+  over at r 0.9 (nominal 0.10): model 0.21, baseline 0.31
+  step develop (n 307): model 100%, plain 100%, over at r 0.5 / 0.8 0.57 / 0.26
+  step integrate (n 307): model 80%, plain 80%, over at r 0.5 / 0.8 0.48 / 0.24
+  step peer-review (n 213): model 99%, plain 99%, over at r 0.5 / 0.8 0.54 / 0.24
+  step test (n 307): model 88%, plain 89%, over at r 0.5 / 0.8 0.47 / 0.22
+
+self-selection-self-assigned: moodle turnaround, 307 projects tested
+  whole project: model 75%, baseline 83%, scored on 307 (forecast: model 307, baseline 307, both 307)
+  over at r 0.5 (nominal 0.50): model 0.54, baseline 0.61
+  over at r 0.8 (nominal 0.20): model 0.32, baseline 0.37
+  over at r 0.9 (nominal 0.10): model 0.24, baseline 0.27
+  step develop (n 307): model 105%, plain 104%, over at r 0.5 / 0.8 0.58 / 0.27
+  step integrate (n 307): model 83%, plain 82%, over at r 0.5 / 0.8 0.50 / 0.26
+  step peer-review (n 213): model 100%, plain 100%, over at r 0.5 / 0.8 0.57 / 0.28
+  step test (n 307): model 89%, plain 89%, over at r 0.5 / 0.8 0.45 / 0.23
+
+self-selection-a: moodle turnaround, 307 projects tested
+  whole project: model 73%, baseline 84%, scored on 307 (forecast: model 307, baseline 307, both 307)
+  over at r 0.5 (nominal 0.50): model 0.51, baseline 0.63
+  over at r 0.8 (nominal 0.20): model 0.29, baseline 0.40
+  over at r 0.9 (nominal 0.10): model 0.20, baseline 0.31
+  step develop (n 307): model 100%, plain 99%, over at r 0.5 / 0.8 0.55 / 0.24
+  step integrate (n 307): model 78%, plain 78%, over at r 0.5 / 0.8 0.48 / 0.24
+  step peer-review (n 213): model 99%, plain 99%, over at r 0.5 / 0.8 0.54 / 0.23
+  step test (n 307): model 88%, plain 88%, over at r 0.5 / 0.8 0.46 / 0.22
+bias, the assigned issues forecast from each past (contexts off; on the 307 every arm forecast):
+  all                      typical error 73%, over at r 0.8 0.30, median actual / forecast 1.04
+  self-assigned only       typical error 75%, over at r 0.8 0.32, median actual / forecast 1.10
+  a random past as large   typical error 73%, over at r 0.8 0.29, median actual / forecast 1.04

@@ -26,6 +26,7 @@ import sys
 import business
 import preparation
 from business.analysis.forecasting import distribution, percentile
+from simulation import evenly
 from simulation.hooks import credible
 from simulation.progress import Progress
 from simulation.scoring import beyond, error
@@ -90,7 +91,7 @@ def executors(dataset_id, metric, steps, per_fold=150, most=None, placebo=False)
     bar = Progress(f"{dataset_id} {metric}, folds", len(every))   # to stderr, the queue's log
     for n, fold in enumerate(every, 1):
         bar.step()
-        tested = fold.tested[:: max(1, len(fold.tested) // per_fold)][:per_fold]
+        tested = evenly(fold.tested, per_fold)
         # each agent's solo projects at each step, by time: h counts those before the step tested, the records the
         # agent's own forecast is fitted on
         # a record is known, with its value, once its step has ended (preparation.step_times), so "before" is its
@@ -158,7 +159,7 @@ def report(dataset_id, metric, results):
 
 if __name__ == "__main__":
     import contextlib
-    from simulation import results
+    from simulation import ran, results
     from simulation.prospecting import Tee
     placebo = "placebo" in sys.argv[4:]
     numbers = [int(a) for a in sys.argv[4:] if a.isdigit()]
@@ -168,4 +169,5 @@ if __name__ == "__main__":
     name = "executors-weighted-placebo.txt" if placebo else "executors-weighted.txt"
     with open(results(dataset) / name, "w", encoding="utf-8") as out, \
             contextlib.redirect_stdout(Tee(sys.__stdout__, out)):
+        print(ran())
         report(dataset, metric, found)

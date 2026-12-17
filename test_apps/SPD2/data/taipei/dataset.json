@@ -1,0 +1,19 @@
+{
+  "name": "Taipei buildings",
+  "description": "Buildings permitted in Taipei from 2001 and finished, each a project on the process Taiwan's Building Act sets: the permit approved, work started, the building built by its contractor, within the months allowed, and its occupancy approved, with every floor's area and use known from the permit.",
+  "importer": "importers.import_taipei",
+  "operators": {"days": "time"},
+  "uses": {"days": ["building.kind", "building.structure", "building.main use", "building.buildings", "building.homes",
+                    "building.building area", "building.cost", "building.plots", "building.months allowed",
+                    "building.special structure", "building.diaphragm wall", "building.hillside",
+                    "basement.levels", "basement.floor area", "basement.parking area", "storeys.levels",
+                    "storeys.floor area", "storeys.home area", "storeys.office and shop area", "roof.floor area"]},
+  "preparation": {"years": [2001, 2019], "folds": {"kind": "time", "months": 12}},
+  "credit": {
+    "source": "Taipei City Data Platform: summaries of building permits and occupancy permits, Taipei City Construction Management Office",
+    "url": "https://data.taipei",
+    "citation": "Taipei City Construction Management Office. Summaries of building permits (臺北市歷年建造執照摘要) and occupancy permits (臺北市歷年使用執照摘要), data.taipei, downloaded December 2026.",
+    "verify": "Open data; designers and contractors are named in the source, kept out of the model; check the licence before publishing."
+  },
+  "records": {"dated": "start", "elapsed": "days", "hours per unit": 24}
+}

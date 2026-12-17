@@ -1,0 +1,11 @@
+etp turnaround: 681 second-half steps with one agent, forecast through the model; 3 steps with 4+ agents known at the cut and at work after it, each criterion set at the cut
+  against everyone's forecast:
+    experience: admitted (516) typical 0.98, over r 0.8 0.22, spread 839.08 | excluded (143) typical 0.54, over r 0.8 0.27, spread 369.70 | everyone (659) typical 0.94, over r 0.8 0.23, spread 692.18
+    experience, known before: admitted (516) typical 0.98, over r 0.8 0.22, spread 839.08 | excluded (44) typical 0.06, over r 0.8 0.11, spread 108.69 | everyone (560) typical 0.88, over r 0.8 0.22, spread 792.34
+    experience placebo: admitted (18823) typical 1.14, over r 0.8 0.26, spread 1171.40 | excluded (14127) typical 0.55, over r 0.8 0.20, spread 391.08 | everyone (32950) typical 0.94, over r 0.8 0.23, spread 692.18
+    chance, experience: gap over r 0.8 +0.04 (excluded less admitted); placebo draws reaching it 2 of 50; 95% resampling agents (13 admitted, 27 excluded, agent-steps) -0.12 to +0.27
+  against the agent's forecast:
+    experience: admitted (516) typical 1.04, over r 0.8 0.32, spread 669.20 | excluded (143) typical 0.54, over r 0.8 0.25, spread 373.79 | everyone (659) typical 0.95, over r 0.8 0.31, spread 663.93
+    experience, known before: admitted (516) typical 1.04, over r 0.8 0.32, spread 669.20 | excluded (44) typical 0.06, over r 0.8 0.07, spread 113.37 | everyone (560) typical 0.88, over r 0.8 0.30, spread 617.52
+    experience placebo: admitted (18823) typical 1.21, over r 0.8 0.36, spread 923.78 | excluded (14127) typical 0.64, over r 0.8 0.23, spread 372.38 | everyone (32950) typical 0.95, over r 0.8 0.31, spread 663.93
+    chance, experience: gap over r 0.8 -0.07 (excluded less admitted); placebo draws reaching it 11 of 50; 95% resampling agents (13 admitted, 27 excluded, agent-steps) -0.32 to +0.25

@@ -49,7 +49,7 @@ from datetime import datetime, timedelta
 import business
 from business.analysis.forecasting import percentile
 from business.project import context_of, in_context_or_wider
-from simulation import results
+from simulation import each, results
 from simulation.agent_view import readings
 from simulation.progress import Progress
 from simulation.scoring import beyond, error
@@ -346,16 +346,11 @@ def clocks(dataset, cap, say, past=False, draws=0):
 
 
 def main(which, cap):
-    for dataset in RUNS:
-        if which not in ("all", dataset):
-            continue
+    def act(dataset):
         lines = []
-        say = lambda s="": (print(s, flush=True), lines.append(s))
-        try:
-            run(dataset, cap, say)
-        except Exception as e:
-            say(f"{dataset}: failed, {type(e).__name__}: {e}")
+        run(dataset, cap, lambda s="": (print(s, flush=True), lines.append(s)))
         (results(dataset) / "working-time.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    each([d for d in RUNS if which in ("all", d)], act)
 
 
 if __name__ == "__main__":

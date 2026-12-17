@@ -1,0 +1,28 @@
+
+evaluation-duration-both-bounded.json: 346 of 346 projects both forecast
+  typical: model 48%, baseline 48%; model less baseline, 95% -6 to +5 points
+  by actual: model 45%, baseline 45%; model less baseline, 95% -5 to +4 points
+  log error: model 0.49, baseline 0.50; model less baseline, 95% -0.067 to +0.053
+  pinball: model 0.25, baseline 0.26; model less baseline, 95% -0.022 to +0.005
+  over 0.8: model 0.26, baseline 0.29; model less baseline, 95% -0.066 to +0.006
+
+evaluation-duration-both-bounded-cap.json: 346 of 346 projects both forecast
+  typical: model 48%, baseline 49%; model less baseline, 95% -7 to +5 points
+  by actual: model 45%, baseline 45%; model less baseline, 95% -5 to +3 points
+  log error: model 0.50, baseline 0.51; model less baseline, 95% -0.074 to +0.048
+  pinball: model 0.26, baseline 0.28; model less baseline, 95% -0.036 to -0.005
+  over 0.8: model 0.32, baseline 0.33; model less baseline, 95% -0.056 to +0.020
+
+evaluation-duration-both-bounded-km.json: 346 of 346 projects both forecast
+  typical: model 45%, baseline 48%; model less baseline, 95% -8 to +3 points
+  by actual: model 46%, baseline 46%; model less baseline, 95% -4 to +5 points
+  log error: model 0.49, baseline 0.49; model less baseline, 95% -0.054 to +0.053
+  pinball: model 0.25, baseline 0.26; model less baseline, 95% -0.018 to +0.008
+  over 0.8: model 0.24, baseline 0.26; model less baseline, 95% -0.052 to +0.019
+
+evaluation-duration-both-bounded-cap-filed.json: 412 of 412 projects both forecast
+  typical: model 104%, baseline 57%; model less baseline, 95% +34 to +74 points
+  by actual: model 65%, baseline 48%; model less baseline, 95% +13 to +21 points
+  log error: model 0.92, baseline 0.54; model less baseline, 95% +0.238 to +0.473
+  pinball: model 0.43, baseline 0.30; model less baseline, 95% +0.108 to +0.148
+  over 0.8: model 0.54, baseline 0.38; model less baseline, 95% +0.118 to +0.197

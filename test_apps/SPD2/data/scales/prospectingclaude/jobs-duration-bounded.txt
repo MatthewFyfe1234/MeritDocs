@@ -1,6 +1,7 @@
-scales duration: 347 jobs of two or more steps, each job's total against its steps'
+run as: py -m simulation.jobs scales duration 1000 bounded, 2026-12-17 10:15
+scales duration: 872 jobs of two or more steps, each job's total against its steps'
 forecasts combined; share over the forecast at r 0.5 / 0.8 / 0.9 (nominal 0.50 / 0.20 / 0.10), typical
 error at r 0.5
-  all jobs (n 347): independent: over 0.52 / 0.32 / 0.22, error 41% | together: over 0.55 / 0.29 / 0.21, error 44%
-  jobs of 2 steps (n 326): independent: over 0.52 / 0.31 / 0.22, error 43% | together: over 0.54 / 0.29 / 0.21, error 45%
-  jobs of 3 steps (n 21): independent: over 0.67 / 0.38 / 0.24, error 29% | together: over 0.71 / 0.29 / 0.19, error 29%
+  all jobs (n 872): independent: over 0.49 / 0.23 / 0.13, error 57% | together: over 0.50 / 0.21 / 0.12, error 60%
+  jobs of 2 steps (n 777): independent: over 0.48 / 0.23 / 0.13, error 66% | together: over 0.49 / 0.22 / 0.13, error 67%
+  jobs of 3 steps (n 87): independent: over 0.57 / 0.23 / 0.13, error 31% | together: over 0.62 / 0.20 / 0.08, error 33%

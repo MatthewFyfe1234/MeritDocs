@@ -1,0 +1,20 @@
+run as: py -m simulation.unfolding taipei days 500 paired bounded, 2026-12-17 01:21
+taipei days: the amount still to come after k steps done, typical error (median |actual -
+forecast| / forecast at r 0.5) and share over the forecast at r 0.8 (nominal 0.20); n checkpoints.
+  left out: 0 projects whose steps overlapped (6140 kept); the whole-project forecast exhausted (no sample beyond the amount spent, scored as nothing still to come, a miss) at 122 checkpoints
+  after 1 done (n 447): model 33% (0.45) | adjusted 33% (0.45) | dependent - | baseline 39% (0.55) | remaining -
+      typical error in days: model 317.50 | adjusted 317.50 | baseline 337.67
+      paired: the model's median closer in 287, the baseline's in 150, tied 10; sign test p 5.42e-11
+  after 2 done (n 447): model 36% (0.47) | adjusted 56% (0.46) | dependent - | baseline 47% (0.55) | remaining -
+      typical error in days: model 275.63 | adjusted 526.79 | baseline 334.53
+      paired: the model's median closer in 283, the baseline's in 163, tied 1; sign test p 1.44e-08
+  after 3 done (n 447): model 39% (0.48) | adjusted 43% (0.40) | dependent - | baseline 61% (0.55) | remaining -
+      typical error in days: model 254.61 | adjusted 293.09 | baseline 327.22
+      paired: the model's median closer in 302, the baseline's in 145, tied 0; sign test p 8.95e-14
+  after 4 done (n 447): model 63% (0.41) | adjusted 57% (0.35) | dependent - | baseline 70% (0.25) | remaining -
+      typical error in days: model 55.53 | adjusted 57.81 | baseline 112.00
+      paired: the model's median closer in 314, the baseline's in 132, tied 1; sign test p 3.49e-18
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check baseline after 1: exceeded at r 0.8 in 0.55
+      check baseline after 2: exceeded at r 0.8 in 0.55
+      check baseline after 3: exceeded at r 0.8 in 0.55

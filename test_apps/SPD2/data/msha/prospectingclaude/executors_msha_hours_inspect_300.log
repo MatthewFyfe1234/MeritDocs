@@ -1,0 +1,15 @@
+  fold 2017 M2 done, 1 of 7
+  fold 2017 M3 done, 2 of 7
+  fold 2017 M4 done, 3 of 7
+  fold 2018 M1 done, 4 of 7
+  fold 2018 M2 done, 5 of 7
+  fold 2018 M3 done, 6 of 7
+  fold 2018 M4 done, 7 of 7
+run as: py -m simulation.executors msha hours inspect 300, 2026-12-17 01:01
+
+msha inspect hours
+  agent's past records 0-5: pooled 0.34 (0.19, n 63) | own 0.43 (0.46, n 63) | both 0.34 (0.19, n 63) | w5 0.28 (0.21, n 63) | w20 0.32 (0.19, n 63) | w50 0.33 (0.19, n 63)
+  agent's past records 5-20: pooled 0.36 (0.21, n 240) | own 0.35 (0.33, n 240) | both 0.36 (0.21, n 240) | w5 0.33 (0.27, n 240) | w20 0.32 (0.21, n 240) | w50 0.34 (0.17, n 240)
+  agent's past records 20-100: pooled 0.33 (0.19, n 717) | own 0.31 (0.25, n 717) | both 0.31 (0.25, n 717) | w5 0.31 (0.23, n 717) | w20 0.30 (0.20, n 717) | w50 0.28 (0.19, n 717)
+  agent's past records 100-+: pooled 0.33 (0.24, n 1049) | own 0.31 (0.25, n 1049) | both 0.31 (0.25, n 1049) | w5 0.31 (0.25, n 1049) | w20 0.31 (0.24, n 1049) | w50 0.31 (0.23, n 1049)
+  over all tests: pooled 0.33 (0.22, n 2069) | own 0.32 (0.27, n 2069) | both 0.32 (0.25, n 2069) | w5 0.31 (0.24, n 2069) | w20 0.31 (0.22, n 2069) | w50 0.31 (0.21, n 2069)

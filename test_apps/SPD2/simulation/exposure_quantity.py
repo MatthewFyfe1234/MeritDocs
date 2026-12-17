@@ -19,9 +19,9 @@ import sys
 
 import business
 from business.analysis.experience import exposure
-from simulation import across
+from simulation import across, each
 from simulation.risk import q
-from simulation.scoring import beyond
+from simulation.scoring import beyond, shown
 from simulation.trust import spearman
 from simulation.workers import when
 
@@ -73,7 +73,7 @@ def run(dataset, metric, key, say):
             f"exposure by it is zero")
         return
     say(f"  trend, against the agent's own median ({len(res)} records): rank correlation with the quantity worked "
-        f"before {spearman(res, qty):+.3f}, with the count before {spearman(res, cnt):+.3f}")
+        f"before {shown(spearman(res, qty), '+.3f')}, with the count before {shown(spearman(res, cnt), '+.3f')}")
     # floor
     times = sorted(r[2] for r in recs)
     cut = times[len(times) // 2]
@@ -107,14 +107,12 @@ def run(dataset, metric, key, say):
 
 def main(which):
     names = [d for d, *_ in RUNS]
-    for dataset, metric, key in RUNS:
-        if which not in ("all", dataset):
-            continue
+
+    def act(item):
+        dataset, metric, key = item
         with across("exposure-quantity.txt", dataset, names):
-            try:
-                run(dataset, metric, key, lambda s="": print(s, flush=True))
-            except Exception as e:
-                print(f"{dataset}: failed, {type(e).__name__}: {e}")
+            run(dataset, metric, key, lambda s="": print(s, flush=True))
+    each([r for r in RUNS if which in ("all", r[0])], act)
 
 
 if __name__ == "__main__":

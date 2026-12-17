@@ -24,7 +24,7 @@ from simulation.scoring import beyond, error, pinball
 LEAST = 20
 RUNS = {"levy": "hours", "pharma": "hours", "hot": "work", "moodle": "turnaround", "bpic2012": "turnaround",
         "scales": "duration", "sf-buildings": "days", "msha": "days", "wahis": "days", "lade": "minutes",
-        "dslib-construction": "cost"}
+        "dslib-construction": "cost", "taipei": "days"}
 
 
 def run(dataset):

@@ -15,7 +15,7 @@ import fs from 'fs';
  * Until the file exists, a transparent 1×1 PNG is returned so the app still loads.
  */
 function figmaAssetPlugin() {
-  const ASSETS_DIR = path.resolve(__dirname, 'src/assets');
+  const ASSETS_DIR = path.resolve(import.meta.dirname, 'src/assets');
 
   // 1×1 transparent PNG as a base64 data URL fallback
   const TRANSPARENT_PNG =
@@ -56,7 +56,7 @@ function figmaAssetPlugin() {
  * tag or an equation won't match and are rejected.
  */
 function editSourcePlugin() {
-  const SEARCH_DIR = path.resolve(__dirname, 'src/app/documents');
+  const SEARCH_DIR = path.resolve(import.meta.dirname, 'src/app/documents');
   const MARK = 'paper-unchecked';
   const ENTITIES: Record<string, string> = {
     '&rsquo;': '’', '&lsquo;': '‘', '&ldquo;': '“', '&rdquo;': '”',
@@ -164,7 +164,7 @@ function editSourcePlugin() {
             } else {
               fs.writeFileSync(file, src.slice(0, start) + encodeReplace(String(replace)) + src.slice(end));
             }
-            res.end(JSON.stringify({ ok: true, file: path.relative(__dirname, file) }));
+            res.end(JSON.stringify({ ok: true, file: path.relative(import.meta.dirname, file) }));
           } catch (e: any) {
             res.statusCode = 500; res.end(JSON.stringify({ ok: false, reason: String((e && e.message) || e) }));
           }
@@ -183,7 +183,7 @@ export default defineConfig({
   ],
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, 'src/app'),
+      '@': path.resolve(import.meta.dirname, 'src/app'),
     },
   },
   server: {

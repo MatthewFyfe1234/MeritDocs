@@ -10,17 +10,23 @@ Full output in evaluation-days.json in prospectingclaude/.
 
 | | Model | Baseline |
 |---|---|---|
-| Typical error | 56% | 81% |
-| Ratio error (over and under alike) | 97% | 115% |
-| Over at r 0.5 (nominal 0.50) | 0.56 | 0.69 |
-| Over at r 0.8 (nominal 0.20) | 0.41 | 0.56 |
-| Over at r 0.9 (nominal 0.10) | 0.33 | 0.49 |
+| Typical error | 52% | 93% |
+| Ratio error (over and under alike) | 91% | 133% |
+| Over at r 0.5 (nominal 0.50) | 0.55 | 0.68 |
+| Over at r 0.8 (nominal 0.20) | 0.39 | 0.56 |
+| Over at r 0.9 (nominal 0.10) | 0.33 | 0.51 |
 
-Model and baseline on the 263 outbreaks both forecast (the model 342 of 500).
+Run 2026-12-16 on the master of 14 steps, with the outbreaks within 10 km read. This table, the steps and the figures
+in this section are from that run; the sections below are from the master before unless dated 2026-12-16. Model and
+baseline on the 263 outbreaks both forecast (the model 339 of 500).
 
-On every outbreak, no sample (evaluation-days-every.json, the 5,247 both forecast, the model 7,088 of 9,366): 76%
-against 100%, ratio error 123% against 163%, over at r 0.8 0.50 against 0.61. Both are further off than on the
-sample, the model's lead the same.
+Against the master before, on the 339 outbreaks the model forecasts on both: 56% against 58%, 0.40 over at r 0.8
+against 0.42, closer in 156 against 119 (p 0.03). The baseline loses by the change (81% before): it needs past
+outbreaks like this one whole, and the outbreaks nearby make fewer alike.
+
+On every outbreak, no sample (evaluation-days-every.json, the 5,246 both forecast, the model 6,984 of 9,366): 77%
+against 103%, ratio error 121% against 182%, over at r 0.8 0.50 against 0.61. Both are further off than on the
+sample, the model still ahead.
 
 Baseline forecast, each step from its own past records alone (no descriptors or context), accumulated along the
 process (descriptors-off-days.json, 500 outbreaks): 88%, over at r 0.8 0.24.
@@ -31,7 +37,7 @@ With the past only the outbreaks resolved before each half-year, both run under 
 
 | Step | n | Model / plain | Over at r 0.5 / 0.8 |
 |---|---|---|---|
-| Resolve, the outbreak's days | 500 | 59% / 89% | 0.56 / 0.42 |
+| Report the outbreak over, the outbreak's days | 500 | 56% / 88% | 0.54 / 0.40 |
 | The measures (cull, dispose, disinfect, zone and the rest) | 69 to 2,546 each | untimed placeholders: no forecast | |
 
 ## Context
@@ -123,16 +129,17 @@ outbreaks): resolution, the one step with 150 or more records above zero, unimod
 
 ### Criteria on performance, newcomers set aside and placebos
 
-Floors set at the cut, everything read through the model (floors.txt, 2026-12-07; days, 1 step, 4,000 second-half
-reports against the model's forecast, which already reads the kind of outbreak, so floors-like.txt is the same): the
-r 0.8 floor admits 1.03 times the forecast and 0.36 over its r 0.8, against 1.85 and 0.47, within chance (18 placebo
-draws of 50 as high, -0.33 to +0.40 resampling 14 and 13 reporters); too few reporters for the level floor. The
-experience floor admits the slower (1.28 and 0.42 against 0.60 and 0.11), within chance too (47 draws).
+Floors set at the cut, everything read through the model (floors.txt, rerun 2026-12-16, kept to the dataset's
+years; days, 1 step, 4,000 second-half reports against the model's forecast, which already reads the kind of
+outbreak, so floors-like.txt is the same): the r 0.8 floor admits 1.02 times the forecast and 0.35 over its r 0.8,
+against 3.64 and 0.62, within chance (12 placebo draws of 50 as high, -0.23 to +0.48 resampling reporters); too few
+reporters for the level floor. The experience floor admits the slower (1.53 and 0.51 against 0.53 and 0.10), within
+chance too (47 draws).
 
 ### Deviations, the certain overruns set aside
 
-Half an outbreak's steps done (claims.txt; 224, 45% overrunning): a flag raised on 6%, every one already past the
-whole's r 0.8; the rest raise none.
+Half an outbreak's steps done (claims.txt, rerun 2026-12-17; 339, 40% overrunning): a flag raised on 1%, every one
+already past the whole's r 0.8; the rest raise none.
 
 ### Allocation, contracts and attribution
 
@@ -142,10 +149,10 @@ The top pick by the model's forecast in each eligible reporter's context did non
 
 ### Checks on chance (2026-12-05)
 
-Criteria (floors.txt, 2026-12-07): the r 0.8 floor +0.10 in overruns, 18 placebo draws of 50 as high, -0.33 to +0.40
-resampling 14 and 13 reporters, not shown; the experience floor -0.30 (47 draws), none. Against the model's forecast,
+Criteria (floors.txt, rerun 2026-12-16): the r 0.8 floor +0.27 in overruns, 12 placebo draws of 50 as high, -0.23 to
++0.48 resampling reporters, not shown; the experience floor -0.41 (47 draws), none. Against the model's forecast,
 which reads the kind of outbreak, the gap before (+0.20 and +0.18) is gone: the floor picked the kind of outbreak.
-Against the reporter's own forecast (2026-12-08) the same (+0.10 and -0.30), the reporter being the country, already a
+Against the reporter's own forecast the same (+0.27 and -0.41), the reporter being the country, already a
 descriptor.
 
 ### Running steps counted in the other forward tests
@@ -172,11 +179,97 @@ the forward learning curve with the running steps capped. From 10: the model for
 class 25; on the 25, both 100% (0.74 over at r 0.8), as before. From all: the model 192 of 200, the reference class
 89; on the 89, 47% (0.28) against 53% (0.26).
 
+### Supporting tests run 2026-12-16
+
+On the master of 14 steps with the outbreaks nearby read; these replace the figures for the same tests above.
+
+| Test | Before | After |
+|---|---|---|
+| Leave-one-out, model / baseline (window.txt) | 33% / 25% | 29% / 24%, calibrated (0.17, 0.20) |
+| Both with running steps counted (baseline-bound.txt) | 50% / 66% | 52% / 67%; closer in 121 against 110, level outbreak by outbreak |
+| The same, capped (baseline-bound-cap.txt) | 52% / 70%; closer in 141 against 91 | 56% / 69%; 132 against 99 (p 0.04) |
+| Against a regression on the whole outbreak (flat-baseline.txt) | 59% / 52%, behind | 56% / 52%; closer in 170 against 169, level |
+| Past of finished outbreaks only (finished-only.txt) | 96% / 118% | 97% / 117% |
+| Numerical descriptors only (descriptors-kinds.txt) | 88% | 90%: the country and species carry the forecast |
+| Load (wahis-contexts.txt, 339 outbreaks; rerun 2026-12-17) | 60% | 64%, worse than none (55%) |
+| The year as a context, steps bounded (fit-year-bounded.txt) | 66% against 50% without | 66% against 52% |
+| History needed, 1,000 past outbreaks (learning-curve.txt) | 36% / 28% | 35% / 31% |
+| A service's level between halves (risk-model.txt) | -0.17 | -0.13: none, the country being read |
+| Italy from other countries (transfer-country.txt) | pooled steps 60-76% | 64-75%, its own cases better from 10 on |
+| Poland from other countries | 28-32%, better than its own 70% at 10 | 62-82%, no better than its own at 10 (87%) and far worse after (28-43%): the gain from others is lost |
+| Canada from other countries | 37% each | 36-46%, the same as its own throughout |
+| Running steps counted, uncapped (running-bound.txt) | model 56% to 50%, 0.41 to 0.33 over at r 0.8 | 52% either way, 0.39 to 0.32: calibration only |
+| With calibration and the fallback (per-domain.txt), model / baseline calibrated | 53% / 67%; closer in 142 against 99 | 52% / 71%; 141 against 101 (p 0.01) |
+| The past settled (settled.txt) | 55% / 71%; 118 against 81 (p 0.01) | 56% / 73%; 113 against 85 (p 0.05) |
+| Pinball loss as is, model / baseline (proper-scores.txt) | 0.96 / 1.13 | 1.01 / 1.59, clear of chance |
+| During progress, leave-one-out (unfolding-days-paired-others.txt) | baseline closer after one and two steps, level after three | baseline closer after each of the first three (p 0.002 to 0.03) |
+| The baseline on the outbreak node alone (wahis-measures.txt) | 32% against the model's 33% | 30% against 31%: level, so its lead is the measures decided later |
+| Every categorical descriptor, capped, forward from the whole past (learning-curve-bounded-cap-categorical.txt) | 47% / 53% | 46% / 44%, on 89 outbreaks |
+| Each outbreak against its forecast, by year (drift.txt) | rank correlation -0.02 | -0.03 (-0.06 to +0.00): no drift to speak of |
+
+Unchanged, nothing shown: floors, allocation (the top pick never did the job), contracts over the eligible agents. A
+steadier service at the cut is no steadier after it (risk-model.txt, rerun 2026-12-16, -0.04).
+
+### How far the outbreaks follow each arc
+
+Of the outbreaks holding an arc's source measure, the share holding its target too, with no measure between
+(arc-use.txt, 2026-12-16, all 10,756). The arcs citing EU 2020/687: disposal to cleaning 98%, the zone to surveillance
+within it 93% and to movement control 90%, tracing to surveillance 89%, confirmation to culling 75%, culling to
+disposal 67%, confirmation to the zone 63%, surveillance within to surveillance outside 61%, confirmation to tracing
+59%, to quarantine 34%. Where the target is skipped the product passes on past it, as the master allows (culling's
+to cleaning in 2,592 outbreaks, confirmation's past tracing in 1,811). Every arc has 189 outbreaks or more.
+
+Against the order the arcs citing a rule set (order-wahis.txt, 2026-12-16): not testable, as all of an outbreak's
+measures are reported on one day, so no target can begin before its source.
+
+### Times against the protocols' periods
+
+The outbreak's days against the least wait its protocol sets before the zones can be lifted (rule-periods.txt, run
+2026-12-16; countries with 100 outbreaks or more). The days run from the outbreak's start, before the culling and
+cleaning the wait counts from, so a shorter outbreak cannot have kept to it.
+
+| Protocol, least days | Country | Outbreaks | Closed sooner | Median days |
+|---|---|---|---|---|
+| EU, 30 | all | 5,419 | 40% | 38 |
+| | Germany | 435 | 1% | 37 |
+| | United Kingdom | 308 | 2% | 87 |
+| | France | 2,037 | 9% | 103 |
+| | Netherlands | 115 | 11% | 46 |
+| | Poland | 499 | 36% | 36 |
+| | Czechia | 101 | 44% | 34 |
+| | Bulgaria | 110 | 70% | 12 |
+| | Italy | 508 | 91% | 12 |
+| | Hungary | 1,076 | 100% | 4 |
+| Canada, 28 | | 445 | 34% | 34 |
+| USA, 14 | | 1,388 | 4% | 80 |
+
+So the end a country reports is not one event: near the zones' lifting for Germany, the United Kingdom, France and
+the USA, and something earlier, perhaps the culling done, for Hungary, Italy and most of Bulgaria; Poland and Czechia
+report both. The model reads the country, so a forecast is made among like reports, but the days do not compare
+countries' speed.
+
+### The outbreaks nearby and the protocol, as descriptors
+
+The master with and without the outbreaks nearby, and without the protocol (new-descriptors.txt, 2026-12-17,
+leave-one-out on 500, the 489 every arm forecast): without the outbreaks nearby the model 33% against the baseline's
+28%; with them 31% against 27%; with them but without the protocol 32% against 27%; 0.19 over at r 0.8 in each. The
+outbreaks nearby gain two points and the protocol one, too little to close the baseline's lead leave-one-out.
+
+### The time of day
+
+The weekday and month each measure became ready, as context against a placebo run alike (tally.txt, 2026-12-17):
+only the outbreak's end scored, the other measures reported on the outbreak's first day; there the placebos ahead of
+both. Nothing shown.
+
 ## Reading
 
-- Forward in time the model beats the baseline (56% against 81%); both run under long outbreaks (0.41 and 0.56 over
+- Forward in time the model beats the baseline (52% against 93%); both run under long outbreaks (0.39 and 0.56 over
   at r 0.8), a past holding only the outbreaks resolved before each half-year. Leave-one-out both are calibrated and
-  the baseline leads (25% against 33%), almost all of it from matching on the measures decided later.
-- Resolving the outbreak is forecast far better than by the plain median (59% against 89%), from what is known when
-  it is found: the country, the kind of unit, the species, the animals at risk and the event's outbreaks before it.
+  the baseline leads (24% against 29%), from matching on the measures decided later: on what is known when the outbreak
+  is found, level (30% against 31%).
+- Resolving the outbreak is forecast far better than by the plain median (56% against 88%), from what is known when
+  it is found: the country, the kind of unit, the species, the animals at risk, the event's outbreaks before it and
+  the outbreaks near it.
 - The measures carry no time of their own: they show the plan each outbreak derives, not its timing.
+- An outbreak's end means different things by country: 40% of those under EU rules end sooner than the rules allow,
+  all of Hungary's.

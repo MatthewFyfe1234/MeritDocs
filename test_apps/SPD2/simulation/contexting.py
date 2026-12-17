@@ -171,10 +171,13 @@ BUILDERS = {"load": load, "agentday": agentday, "elapsed": elapsed, "holiday-us"
             "holiday-cn": holiday("cn")}
 
 
-def recent(dataset_id, days, least=20):
+def recent(dataset_id, days, least=20, placebo=None):
     """Each step forecast from the past records of the days before its project began, the whole past where
        fewer than least projects fall in the window: a record in the window where its step ended in it, as a value
-       is known only once its step has ended (preparation.step_times)."""
+       is known only once its step has ended (preparation.step_times). With placebo, a seed, as many past projects
+       drawn at random from all those ended before the project began, so the past is thinned alike and only its
+       recency goes."""
+    import random
     import preparation
     M0 = business.load_model(dataset_id)
     began, times = {}, preparation.step_times(M0)
@@ -200,8 +203,14 @@ def recent(dataset_id, days, least=20):
             if i in began:
                 end = began[i][:19]
                 start = (datetime.fromisoformat(end) - timedelta(days=days)).isoformat()
-                window = rs[bisect.bisect_left(times, start):bisect.bisect_left(times, end)]
-                if len({r.project for r in window if r.metric == m}) >= least:
+                known = bisect.bisect_left(times, end)
+                window = rs[bisect.bisect_left(times, start):known]
+                inside = {r.project for r in window if r.metric == m}
+                if len(inside) >= least:
+                    if placebo is not None:
+                        every = sorted({r.project for r in rs[:known] if r.metric == m})
+                        drawn = set(random.Random(f"{placebo}|{s}|{i}").sample(every, len(inside)))
+                        window = [r for r in rs[:known] if r.project in drawn]
                     return forecast(s, m, i, window, selections, mu, T, context, **{**kw, "memo": None})
             return forecast(s, m, i, trace, selections, mu, T, context, **kw)
         return windowed

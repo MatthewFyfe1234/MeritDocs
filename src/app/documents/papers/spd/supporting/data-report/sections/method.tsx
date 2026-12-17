@@ -1,4 +1,4 @@
-import { Cite } from '@/components/paper';
+import { Cite, Rev } from '@/components/paper';
 
 export function Method() {
   return (
@@ -33,6 +33,14 @@ export function Method() {
         products pass from step to step to what the project delivers, as the paper&rsquo;s authoring conventions intend;
         each derived process is then well formed.
       </p>
+      <Rev block>
+        <p>
+          A master authored one way may be checked against another, most usefully one inferred from the source&rsquo;s
+          workflow or observed order (M1, M4) against the rules the work follows (M2). The rules state what must
+          happen rather than what typically does, so where the records depart from them, the departures are findings
+          rather than grounds for changing the master.
+        </p>
+      </Rev>
       <p>
         For each source, the nodes and structure of the master specification were inferred from what each step
         implicitly works on: the parts of what is made, or what is remediated and what it needs or is found to need.

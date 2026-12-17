@@ -7,10 +7,10 @@ import { BusinessCardBack } from './business-card/BusinessCardBack';
 import { FlyerFront } from './flyer/FlyerFront';
 import { FlyerBack } from './flyer/FlyerBack';
 import { paper as modelPaperTemplate } from './papers/model-paper-template';
-import { paper as stigmergicProjectDelivery } from './papers/stigmergic-project-delivery';
+import { paper as stigmergicProjectDelivery } from './papers/spd';
 import { paper as stigmergicCoordination } from './papers/stigmergic-coordination';
-import { paper as attributedContribution } from './papers/attributed-contribution';
-import { spdDataReports } from './papers/spd-data-report';
+import { paper as traceBasedProduction } from './papers/tbp';
+import { paper as stigmergicNeuralNetwork } from './papers/snn';
 
 export const presentationFolder = {
   title: 'Merit OI: Presentation Folder',
@@ -50,6 +50,6 @@ export const flyer = {
   ],
 };
 
-// Flowing, paginated documents (rendered by PaperViewer). Add new papers here.
-export { modelPaperTemplate, stigmergicProjectDelivery, stigmergicCoordination, attributedContribution };
-export { spdDataReports };
+// Flowing, paginated documents (rendered by PaperViewer). Add new papers here; a paper's supporting materials come
+// with it, through its `supporting` field.
+export { modelPaperTemplate, stigmergicProjectDelivery, stigmergicCoordination, traceBasedProduction, stigmergicNeuralNetwork };

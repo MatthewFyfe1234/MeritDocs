@@ -1,0 +1,36 @@
+  fold 2017 M2 done, 1 of 7
+  fold 2017 M3 done, 2 of 7
+  fold 2017 M4 done, 3 of 7
+  fold 2018 M1 done, 4 of 7
+  fold 2018 M2 done, 5 of 7
+  fold 2018 M3 done, 6 of 7
+  fold 2018 M4 done, 7 of 7
+run as: py -m simulation.executors sf-buildings days foundation,frame,close,final 300, 2026-12-17 00:47
+
+sf-buildings foundation days
+  agent's past records 0-5: pooled 0.42 (0.31, n 45) | own 0.72 (0.61, n 45) | both 0.42 (0.31, n 45) | w5 0.51 (0.36, n 45) | w20 0.46 (0.31, n 45) | w50 0.44 (0.31, n 45)
+  agent's past records 5-20: pooled 0.57 (0.33, n 12) | own 0.50 (0.50, n 12) | both 0.57 (0.33, n 12) | w5 0.44 (0.33, n 12) | w20 0.52 (0.33, n 12) | w50 0.56 (0.33, n 12)
+  agent's past records 20-100: pooled 0.38 (0.20, n 5) | own 0.58 (0.40, n 5) | both 0.58 (0.40, n 5) | w5 0.57 (0.40, n 5) | w20 0.56 (0.40, n 5) | w50 0.50 (0.40, n 5)
+  agent's past records 100-+: pooled - | own - | both - | w5 - | w20 - | w50 -
+  over all tests: pooled 0.43 (0.31, n 62) | own 0.62 (0.57, n 62) | both 0.45 (0.32, n 62) | w5 0.51 (0.35, n 62) | w20 0.47 (0.32, n 62) | w50 0.45 (0.32, n 62)
+
+sf-buildings frame days
+  agent's past records 0-5: pooled 0.80 (0.43, n 176) | own 0.89 (0.57, n 176) | both 0.80 (0.43, n 176) | w5 0.78 (0.43, n 176) | w20 0.78 (0.41, n 176) | w50 0.77 (0.41, n 176)
+  agent's past records 5-20: pooled 0.66 (0.30, n 70) | own 0.70 (0.47, n 70) | both 0.66 (0.30, n 70) | w5 0.70 (0.37, n 70) | w20 0.62 (0.30, n 70) | w50 0.64 (0.24, n 70)
+  agent's past records 20-100: pooled 0.38 (0.15, n 33) | own 0.34 (0.21, n 33) | both 0.34 (0.21, n 33) | w5 0.38 (0.18, n 33) | w20 0.29 (0.15, n 33) | w50 0.41 (0.09, n 33)
+  agent's past records 100-+: pooled - | own - | both - | w5 - | w20 - | w50 -
+  over all tests: pooled 0.71 (0.36, n 279) | own 0.75 (0.51, n 279) | both 0.71 (0.37, n 279) | w5 0.69 (0.39, n 279) | w20 0.69 (0.35, n 279) | w50 0.69 (0.33, n 279)
+
+sf-buildings close days
+  agent's past records 0-5: pooled 0.81 (0.29, n 121) | own 0.81 (0.47, n 121) | both 0.81 (0.29, n 121) | w5 0.76 (0.30, n 121) | w20 0.81 (0.30, n 121) | w50 0.80 (0.29, n 121)
+  agent's past records 5-20: pooled 0.68 (0.24, n 41) | own 0.82 (0.40, n 41) | both 0.68 (0.24, n 41) | w5 0.80 (0.34, n 41) | w20 0.71 (0.29, n 41) | w50 0.66 (0.27, n 41)
+  agent's past records 20-100: pooled 0.56 (0.00, n 4) | own 0.62 (0.00, n 4) | both 0.62 (0.00, n 4) | w5 0.49 (0.00, n 4) | w20 0.48 (0.00, n 4) | w50 0.48 (0.00, n 4)
+  agent's past records 100-+: pooled - | own - | both - | w5 - | w20 - | w50 -
+  over all tests: pooled 0.77 (0.27, n 166) | own 0.80 (0.44, n 166) | both 0.77 (0.27, n 166) | w5 0.76 (0.30, n 166) | w20 0.78 (0.29, n 166) | w50 0.76 (0.28, n 166)
+
+sf-buildings final days
+  agent's past records 0-5: pooled 0.91 (0.50, n 390) | own 1.09 (0.62, n 390) | both 0.91 (0.50, n 390) | w5 0.91 (0.50, n 390) | w20 0.89 (0.49, n 390) | w50 0.91 (0.49, n 390)
+  agent's past records 5-20: pooled 0.69 (0.37, n 245) | own 0.72 (0.46, n 245) | both 0.69 (0.37, n 245) | w5 0.69 (0.44, n 245) | w20 0.69 (0.35, n 245) | w50 0.67 (0.35, n 245)
+  agent's past records 20-100: pooled 0.59 (0.26, n 141) | own 0.56 (0.35, n 141) | both 0.56 (0.35, n 141) | w5 0.54 (0.33, n 141) | w20 0.54 (0.27, n 141) | w50 0.55 (0.25, n 141)
+  agent's past records 100-+: pooled 0.90 (0.33, n 30) | own 0.41 (0.27, n 30) | both 0.41 (0.27, n 30) | w5 0.41 (0.27, n 30) | w20 0.41 (0.27, n 30) | w50 0.42 (0.27, n 30)
+  over all tests: pooled 0.76 (0.41, n 806) | own 0.81 (0.51, n 806) | both 0.73 (0.42, n 806) | w5 0.72 (0.44, n 806) | w20 0.73 (0.40, n 806) | w50 0.72 (0.40, n 806)

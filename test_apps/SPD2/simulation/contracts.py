@@ -39,7 +39,7 @@ ELIGIBLE = {"dslib-it": "duration", "dslib-construction": "cost", "levy": "hours
             "etp": "turnaround",                        # work is recorded at the draft alone, not a whole job
             # every other source with agents (2026-12-05)
             "sf-buildings": "days", "scales": "duration", "msha": "days", "bpic2012": "turnaround", "hot": "work",
-            "wahis": "days", "lade": "minutes"}         # not MIMIC: its dates are shifted by patient
+            "wahis": "days", "lade": "minutes", "taipei": "days"}   # not MIMIC: its dates are shifted by patient
 
 
 def eligible_run(dataset, metric, say, floor=0):
@@ -65,13 +65,13 @@ def eligible_run(dataset, metric, say, floor=0):
     # agents): on executions, on every node that brings a step, so Elig(j) is the model's and the contract is
     # forecast in its context by the model itself, drawing on everyone's where their records are few
     floored = {**M, "floors": {x: ("executions", floor) for x, ss in M["mu"].steps.items() if ss}} if floor else M
-    memo, memo_f = {}, {}
+    memo = {}                                            # shared: the floor moves who is eligible, not the past
     for i in tested:
         bar.step()
         steps = derive(S[i], M["mu"], G).steps
         no_floor = {**M, "floors": {}}                   # every qualified agent eligible: everyone's records
         everyone = {r: business.offer({**no_floor, "trace": past}, S, i, r, memo=memo) for r in (0.5, 0.8)}
-        theirs = {r: business.offer({**floored, "trace": past}, S, i, r, memo=memo_f) for r in (0.5, 0.8)}
+        theirs = {r: business.offer({**floored, "trace": past}, S, i, r, memo=memo) for r in (0.5, 0.8)}
         for j in {G.steps[s].job for s in steps}:
             js = [s for s in steps if G.steps[s].job == j]
             values = [recorded_value(own[i], s, i, metric) for s in js]

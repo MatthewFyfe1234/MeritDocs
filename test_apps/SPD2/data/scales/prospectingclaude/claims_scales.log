@@ -1,0 +1,11 @@
+scales duration: 446 projects
+  correlation: intraclass correlation of the steps' log errors within projects +0.05 (375 projects with 2+ steps); over r 0.8: steps 0.37, totals 0.43
+  interaction: rank correlation of the project's log error with its distinct nodes +0.04, with how many others select the same nodes -0.06; over r 0.8 for the quarter with most nodes 0.49, the rarest quarter 0.54
+  order: the elapsed value, along paths 56% (over 0.43) against the steps' sum 56% (over 0.43); projects whose steps overlapped 0%
+  percentiles: totals over the r 0.8 of the sum 0.43, over the sum of r 0.8s 0.38 (nominal 0.20); the sum of r 0.8s 1.03 times the r 0.8 of the sum (median)
+  warning, half the steps done (446 projects, overruns 43%): any step over: raised 19%, followed by an overrun 72%, catching 32% of overruns; their sum over: raised 18%, followed by an overrun 72%, catching 31% of overruns
+  warning, half the steps done, the 21 already past the whole's r 0.8 left out (425 projects, overruns 40%): any step over: raised 15%, followed by an overrun 62%, catching 24% of overruns; their sum over: raised 14%, followed by an overrun 63%, catching 22% of overruns
+  warning, half the steps done, clean: the steps still to come over their own r 0.8 (446 projects, 38% of them): any step over: raised 19%, followed 41%, catching 21%; their sum over: raised 18%, followed 40%, catching 19%
+  warning, a third of the steps done (380 projects, overruns 46%): any step over: raised 6%, followed by an overrun 71%, catching 10% of overruns; their sum over: raised 6%, followed by an overrun 71%, catching 10% of overruns
+  warning, a third of the steps done, the 0 already past the whole's r 0.8 left out (380 projects, overruns 46%): any step over: raised 6%, followed by an overrun 71%, catching 10% of overruns; their sum over: raised 6%, followed by an overrun 71%, catching 10% of overruns
+  warning, a third of the steps done, clean: the steps still to come over their own r 0.8 (380 projects, 46% of them): any step over: raised 6%, followed 62%, catching 9%; their sum over: raised 6%, followed 62%, catching 9%

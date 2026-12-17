@@ -1,0 +1,21 @@
+
+evaluation-turnaround-both-bounded.json: 344 of 344 projects both forecast
+  typical: model 94%, baseline 96%; model less baseline, 95% -6 to +1 points
+  by actual: model 95%, baseline 94%; model less baseline, 95% -1 to +3 points
+  log error: model 1.61, baseline 1.63; model less baseline, 95% -0.154 to +0.150
+  pinball: model 0.73, baseline 0.73; model less baseline, 95% -0.020 to +0.004
+  over 0.8: model 0.29, baseline 0.31; model less baseline, 95% -0.029 to -0.003
+
+evaluation-turnaround-both-bounded-cap.json: 344 of 344 projects both forecast
+  typical: model 94%, baseline 97%; model less baseline, 95% -52 to +1 points
+  by actual: model 95%, baseline 94%; model less baseline, 95% -1 to +3 points
+  log error: model 1.62, baseline 1.66; model less baseline, 95% -0.142 to +0.088
+  pinball: model 0.76, baseline 0.77; model less baseline, 95% -0.023 to -0.004
+  over 0.8: model 0.35, baseline 0.35; model less baseline, 95% -0.020 to +0.009
+
+evaluation-turnaround-both-bounded-km.json: 344 of 344 projects both forecast
+  typical: model 94%, baseline 96%; model less baseline, 95% -6 to +1 points
+  by actual: model 95%, baseline 94%; model less baseline, 95% -1 to +3 points
+  log error: model 1.58, baseline 1.63; model less baseline, 95% -0.164 to +0.133
+  pinball: model 0.73, baseline 0.73; model less baseline, 95% -0.015 to +0.008
+  over 0.8: model 0.29, baseline 0.31; model less baseline, 95% -0.026 to +0.000

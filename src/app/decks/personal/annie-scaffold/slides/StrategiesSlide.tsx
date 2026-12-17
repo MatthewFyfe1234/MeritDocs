@@ -12,6 +12,18 @@ const EVIDENCE_STYLE: Record<Evidence, { bg: string; fg: string }> = {
 
 const tracks: { title: string; steps: string[]; who: string; evidence: Evidence }[] = [
   {
+    title: 'Safety now',
+    steps: ['Urgent bloods and ECG: she is weaker than ever (Dec 2026)', '112 if breathing, swallowing or speech is affected'],
+    who: 'Emergency department, any lab',
+    evidence: 'standard',
+  },
+  {
+    title: 'Nutrition',
+    steps: ['Enough calories now', 'Then widen the diet safely; drop untested exclusions', 'Regain weight'],
+    who: 'Dietitian',
+    evidence: 'standard',
+  },
+  {
     title: 'One lead clinician, one record',
     steps: ['One doctor coordinates care across countries', 'This deck as the shared record'],
     who: 'GP or neurologist',
@@ -37,49 +49,37 @@ const tracks: { title: string; steps: string[]; who: string; evidence: Evidence 
   },
   {
     title: 'Movement treatment',
-    steps: ['Treat what the diagnosis shows: adjust the drug, dose or form', 'Not yet tried: an agonist or MAO-B inhibitor alongside levodopa', 'Target any dystonia directly'],
+    steps: ['Treat what the diagnosis shows: adjust the drug, dose or form', 'Mucuna on an empty stomach, 30-60 min before meals, when needed', 'Check: an agonist was reported in Jul 2026; Selegan plus may be an MAO-B inhibitor', 'Target any dystonia directly'],
     who: 'Neurologist',
     evidence: 'standard',
   },
   {
     title: 'Routine experiments',
-    steps: ['Change timings, meals or routines, one at a time', 'Compare before and after each change', 'Log with an app (e.g. Bearable) or a watch'],
+    steps: ['Change timings, meals or routines, one at a time', 'Compare before and after each change', 'Log times of meals, mucuna and crashes (mySymptoms or WhatsApp)'],
     who: 'Annie, with family',
     evidence: 'low-risk test',
   },
   {
     title: 'Infections',
-    steps: ['Treat only what tests confirm', 'No long antibiotic courses for lingering symptoms'],
+    steps: ['Treat only what tests confirm (H. pylori: see Stomach)', 'No long antibiotic courses for lingering symptoms'],
     who: 'Clinician',
     evidence: 'mixed',
   },
   {
-    title: 'Gut and constipation',
-    steps: ['Treat constipation in its own right', 'Treat any overgrowth that tests confirm'],
-    who: 'GP, gastroenterologist',
-    evidence: 'standard',
-  },
-  {
-    title: 'Nutrition',
-    steps: ['Widen the diet safely; drop untested exclusions', 'Regain weight'],
-    who: 'Dietitian',
-    evidence: 'standard',
-  },
-  {
-    title: 'Sleep and night-time pain',
-    steps: ['Treat night pain and waking in their own right'],
-    who: 'Neurologist, GP',
+    title: 'Stomach',
+    steps: ['Treat H. pylori, then test for cure', 'Gastric emptying study for the crashes after meals'],
+    who: 'Gastroenterologist',
     evidence: 'standard',
   },
   {
     title: 'Menopause',
-    steps: ['Confirmed by FSH; some symptoms may be part of it', 'Discuss treatment and bone health'],
+    steps: ['Periods stopped in 2026; FSH not rechecked since 2022', 'Discuss treatment and bone health'],
     who: 'Gynaecologist',
     evidence: 'standard',
   },
   {
     title: 'Supportive care',
-    steps: ['Physiotherapy and exercise, speech therapy, mood support'],
+    steps: ['Physiotherapy and exercise, speech therapy, mood support', 'Specialist physiotherapy if FND is confirmed', 'Treat night pain and waking in their own right'],
     who: 'Physio, speech therapist, GP',
     evidence: 'standard',
   },
@@ -90,7 +90,7 @@ export function StrategiesSlide() {
   return (
     <SlideLayout
       title={t('Strategies')}
-      subtitle={t("In order: coordinate and diagnose first, then one change at a time. Gut, nutrition, sleep and supportive care throughout. Annie's reports suggest directions; tests decide.")}
+      subtitle={t("In order: safety and food first, then coordinate and diagnose, then one change at a time. Supportive care throughout. Annie's reports suggest directions; tests decide.")}
     >
       <div className="flex-1 min-h-0 grid grid-cols-4 grid-rows-3 gap-3">
         {tracks.map((tr, i) => {

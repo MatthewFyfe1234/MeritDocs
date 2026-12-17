@@ -51,11 +51,11 @@ export const systems: SystemInfo[] = [
   { id: 'gut',           label: 'Gut',                        lines: ['Gut'],                            role: 'source',     cascade: 'Source node. Bidirectional with the immune hub.' },
   { id: 'intracellular', label: 'Intracellular / respiratory', lines: ['Intracellular', '/ respiratory'], role: 'source',     cascade: 'Source node. Feeds the immune hub.' },
   { id: 'viral',         label: 'Reactivated viruses',        lines: ['Reactivated', 'viruses'],         role: 'source',     cascade: 'Source node. Feeds the immune hub.' },
-  { id: 'immune',        label: 'Immune / mast cell',         lines: ['Immune / mast cell'],             role: 'hub',        cascade: 'The hub and amplifier. Stabilise first.' },
+  { id: 'immune',        label: 'Immune',                     lines: ['Immune'],                         role: 'hub',        cascade: 'Infections act through the immune response; it acts on the nervous and endocrine systems.' },
   { id: 'nervous',       label: 'Nervous system',             lines: ['Nervous system'],                 role: 'downstream', cascade: 'Downstream target of the hub and endocrine.' },
   { id: 'endocrine',     label: 'Endocrine',                  lines: ['Endocrine'],                      role: 'downstream', cascade: 'Downstream of the hub, and a modulator of the nervous system.' },
   { id: 'environmental', label: 'Environmental',              lines: ['Environmental'],                  role: 'source',     cascade: 'Exposures, mainly inhaled. Commonly linked to mast-cell flares. Not on the system map.' },
-  { id: 'nutritional',   label: 'Nutritional',                lines: ['Nutritional'],                    role: 'source',     cascade: 'Deficiencies that mimic or worsen other conditions. Not on the system map.' },
+  { id: 'nutritional',   label: 'Nutritional',                lines: ['Nutritional'],                    role: 'source',     cascade: 'Low weight and deficiencies, which mimic or worsen other conditions. Not on the system map.' },
 ];
 
 const o = (label: string, abx: boolean, consensus: Consensus): TreatmentOption => ({ label, abx, consensus });
@@ -85,6 +85,7 @@ export const infections: Infection[] = [
     ],
     burden: { from: 'moderate', to: 'high' },
     risk: 'Very high Herxheimer risk (high bacteremia). Stabilise mast cells before starting.',
+    review: { kind: 'test', note: 'Worth testing: never tested' },
   },
   {
     ...base, status: 'ruled out', id: 'babesia', name: 'Babesia', system: 'vector',
@@ -108,7 +109,7 @@ export const infections: Infection[] = [
     ],
     burden: { from: 'moderate', to: 'high' },
     risk: 'IgG borderline Jul 2025 and May 2026 (Romania), IgM negative; antibodies negative Apr 2026 (Sofia); PCR negative May 2026. Avoid fluoroquinolones (direct mast-cell activation). Rifampin interacts with many drugs, incl. MCAS meds. Tick-borne transmission debated.',
-    review: { kind: 'drop', note: 'Consider dropping: tests negative or borderline' },
+    review: { kind: 'test', note: 'Worth testing: IgG borderline twice; common co-infection' },
   },
   {
     ...base, status: 'ruled out', id: 'anaplasma', name: 'Anaplasma', system: 'vector',
@@ -177,6 +178,7 @@ export const infections: Infection[] = [
     burden: { from: 'none', to: 'low', note: 'can be antibiotic-free' },
     risk: 'Breath test ordered Jun 2026 (gastroenterologist, Varna), result unknown. High relapse: address motility.',
     flag: 'Best fit for Annie\'s constraint',
+    review: { kind: 'test', note: 'Worth testing: breath test with methane' },
   },
   {
     ...base, id: 'candida', name: 'Candida / SIFO', system: 'gut',
@@ -187,6 +189,7 @@ export const infections: Infection[] = [
     ],
     burden: { from: 'none', note: 'antifungal' },
     risk: 'No Candida in stool, Apr 2026 (Varna). "Systemic candida" as a symptom driver is contested. Fluconazole: die-off and drug interactions.',
+    review: { kind: 'drop', note: 'Consider dropping: stool negative' },
   },
   {
     ...base, id: 'parasites', name: 'Parasites (Blastocystis / Giardia)', system: 'gut',
@@ -199,6 +202,17 @@ export const infections: Infection[] = [
     burden: { from: 'low', to: 'moderate', note: 'none with nitazoxanide' },
     risk: 'Stool tests and stool PCR panel negative, Apr 2026 (Varna). Treat Blastocystis only if symptomatic. Metronidazole poorly tolerated.',
     review: { kind: 'drop', note: 'Consider dropping: stool tests negative' },
+  },
+  {
+    ...base, id: 'dumping', name: 'Fast stomach emptying (early dumping)', system: 'gut',
+    options: [
+      o('Small, frequent meals; fluids between meals, not with them', NON, 'guideline'),
+      o('Fewer simple sugars, more protein and fibre', NON, 'guideline'),
+      o('Medication only if diet fails (e.g. acarbose, octreotide)', NON, 'guideline'),
+    ],
+    burden: { from: 'none' },
+    risk: 'Crashes start about 20 minutes after any food, when food first reaches the gut. Mostly seen after stomach surgery. Never tested: a gastric emptying study would show it.',
+    review: { kind: 'test', note: 'Worth testing: gastric emptying study' },
   },
 
   // ---------------------------------------------------------------- Intracellular / respiratory
@@ -213,7 +227,7 @@ export const infections: Infection[] = [
     ],
     burden: { from: 'moderate' },
     risk: 'IgG and IgM normal Apr 2026 (Sofia); IgG microblot borderline May 2026 (Romania). Avoid fluoroquinolones in MCAS. Beta-lactams useless (no cell wall).',
-    review: { kind: 'drop', note: 'Consider dropping: antibodies normal or borderline' },
+    review: { kind: 'test', note: 'Worth testing: microblot borderline May 2026' },
   },
   {
     ...base, id: 'chlamydia', name: 'Chlamydia pneumoniae', system: 'intracellular',
@@ -224,6 +238,7 @@ export const infections: Infection[] = [
     ],
     burden: { from: 'moderate', to: 'high', note: 'high only under contested CAP' },
     risk: 'Antibodies only: IgG and IgA positive Jul 2025, IgA positive May 2026 (Romania), IgG mildly high Apr 2026 (Sofia); IgG microblot negative May 2026. Antibodies are common after past infection. Avoid long CAP in MCAS: high adverse events, major die-off risk.',
+    review: { kind: 'test', note: 'Worth testing: IgA still positive May 2026' },
   },
   {
     ...base, status: 'confirmed', id: 'ureaplasma', name: 'Ureaplasma', system: 'intracellular',
@@ -247,6 +262,7 @@ export const infections: Infection[] = [
     ],
     burden: { from: 'none', note: 'antiviral' },
     risk: 'EBV IgM negative Jul 2025 and May 2026 (Romania). Aciclovir and isoprinosine given Jul 2025 (Romania). Antivirals are marrow and kidney toxic. Serology interpretation is debated.',
+    review: { kind: 'drop', note: 'Consider dropping: IgM negative twice' },
   },
 
   // ---------------------------------------------------------------- Immune / mast cell (hub)
@@ -261,7 +277,7 @@ export const infections: Infection[] = [
     ],
     burden: { from: 'none' },
     risk: 'Tryptase normal Apr 2026 (10.3), and still normal when taken within an hour of a crash (10.1): no rise, which argues against MCAS. Thin evidence base (few RCTs). Medication fillers can trigger reactions (compounding helps).',
-    review: { kind: 'drop', note: 'Consider dropping: tryptase did not rise in a crash' },
+    review: { kind: 'test', note: 'Worth testing: urine mediators during a crash' },
   },
   {
     ...base, id: 'histamine', name: 'Histamine intolerance', system: 'immune',
@@ -285,7 +301,7 @@ export const infections: Infection[] = [
       o('Selenium (modest effect on antibodies)', NON, 'contested'),
     ],
     burden: { from: 'none' },
-    risk: 'Normal Nov 2025 and Mar 2026. Overactive Jul 2026 after thyroid medication taken by mistake. Briefly mildly underactive Sep to Nov, normal again 20 Nov 2026. TPO and thyroglobulin antibodies high since at least 2011, and rising: suggests autoimmune thyroiditis (Hashimoto\'s).',
+    risk: 'Normal Nov 2025 and Mar 2026. Overactive Jul 2026 after thyroid medication taken by mistake. Briefly mildly underactive Sep to Nov, normal again 20 Nov 2026. Antibodies: TPO 564.9 in 2011, 163 in 2014 (thyroglobulin 398), 34.3 about 2017, then rising again Jul-Aug 2026: suggests autoimmune thyroiditis (Hashimoto\'s).',
     flag: 'Monitor: antibodies rising',
   },
 
@@ -310,6 +326,7 @@ export const infections: Infection[] = [
     ],
     burden: { from: 'none' },
     risk: 'MRI normal (2011, Oct 2014; repeats 2018 to 2026 not yet seen). PET normal (Jun 2015, no sign of MSA). DaTscan Jun 2015: early reduction, more on the left, "unconvincing" for Parkinson\'s. Rush 2014: parkinsonism, left-sided. Varna 2015: "clinically probable MSA". Onset recorded as 2006 to 2009, left side. Neurologist, Varna, Aug 2026: "tremor, unspecified"; fine right-sided tremor, worse with emotional tension. Neurologist should know about the mucuna.',
+    review: { kind: 'test', note: 'Worth testing: neurologist review, repeat DaTscan, genetic panel' },
   },
   {
     ...base, id: 'pots', name: 'POTS / dysautonomia', system: 'nervous',
@@ -351,6 +368,17 @@ export const infections: Infection[] = [
     burden: { from: 'none' },
     risk: 'Found Jun 2015 at St Marina, Varna: spondylosis on neck X-ray, C5-8 radiculopathy on EMG. Could explain left arm and shoulder pain; not re-checked since.',
   },
+  {
+    ...base, id: 'fnd', name: 'Functional neurological disorder (FND)', system: 'nervous',
+    options: [
+      o('Diagnosis by a neurologist from positive signs on examination and videos', NON, 'guideline'),
+      o('Specialist physiotherapy', NON, 'guideline'),
+      o('Psychological therapy aimed at the trigger (e.g. CBT)', NON, 'guideline'),
+    ],
+    burden: { from: 'none' },
+    risk: 'A problem in how the brain controls the body; real, common and treatable. Fits: any food triggers crashes; blood pressure, pulse and tryptase normal in crashes; worse as fear of eating grows. Can coexist with parkinsonism. Never examined for.',
+    review: { kind: 'test', note: 'Worth testing: neurologist examination for positive signs' },
+  },
 
   // ---------------------------------------------------------------- Environmental
   {
@@ -363,9 +391,20 @@ export const infections: Infection[] = [
     ],
     burden: { from: 'none' },
     risk: 'Mould toxicity (CIRS) as an illness driver is contested, and urine mycotoxin tests are not validated. Removing exposure is worthwhile regardless. Binders also bind other medications, so timing needs clinician input.',
+    review: { kind: 'test', note: 'Worth checking: damp or mould at home' },
   },
 
   // ---------------------------------------------------------------- Nutritional
+  {
+    ...base, status: 'confirmed', id: 'lowweight', name: 'Low weight / undernutrition', system: 'nutritional',
+    options: [
+      o('Dietitian: enough calories, widen the diet safely', NON, 'guideline'),
+      o('Bloods: potassium, sodium, magnesium, phosphate', NON, 'guideline'),
+      o('Refeed gradually if intake has been very low', NON, 'guideline'),
+    ],
+    burden: { from: 'none' },
+    risk: '60 kg (Mar 2025) to 50 kg (Jul 2026), BMI 17.3. Afraid to eat because of the crashes. Causes weakness and salt imbalances, and worsens bone loss.',
+  },
   {
     ...base, id: 'deficiency', name: 'Iron deficiency', system: 'nutritional',
     options: [
@@ -373,6 +412,7 @@ export const infections: Infection[] = [
     ],
     burden: { from: 'none' },
     risk: 'Iron-deficiency anaemia in May 2017 (Hb 98, low iron). Hb 127 in Apr 2026. Now: B12 very high (about Oct 2026), vitamin D normal, ferritin normal at the low end. Low iron also worsens POTS and restless legs.',
+    review: { kind: 'test', note: 'Worth testing: recheck ferritin' },
   },
 ];
 
@@ -400,8 +440,9 @@ const sx = (label: string, group: SymptomGroup, common: string[], possible: stri
 });
 
 export const symptoms: Symptom[] = [
-  sx('Motor problems',        'Nerves / movement', ['parkinsonism'], ['neuroborreliosis', 'thyroid', 'sreat']),
-  sx('Tremor at rest',        'Nerves / movement', ['parkinsonism'], ['sreat']),
+  sx('Motor problems',        'Nerves / movement', ['parkinsonism', 'fnd'], ['neuroborreliosis', 'thyroid', 'sreat']),
+  sx('Severe weakness',       'Nerves / movement', ['parkinsonism', 'lowweight'], ['thyroid', 'pots', 'deficiency', 'neuroborreliosis', 'fnd', 'dumping']),
+  sx('Tremor at rest',       'Nerves / movement', ['parkinsonism'], ['sreat', 'fnd']),
   sx('Shuffling steps',       'Nerves / movement', ['parkinsonism'], []),
   sx('Falls / near-falls',    'Nerves / movement', ['parkinsonism'], ['pots', 'neuroborreliosis']),
   sx('Stiffness',            'Nerves / movement', ['parkinsonism'], ['borrelia', 'neuroborreliosis', 'thyroid']),
@@ -409,28 +450,28 @@ export const symptoms: Symptom[] = [
   sx('Tension',             'Nerves / movement', [], ['parkinsonism', 'thyroid']),
   sx('Burning',               'Nerves / movement', ['neuroborreliosis', 'bartonella', 'sfn'], ['borrelia', 'mcas']),
   sx('Pins and needles',      'Nerves / movement', ['neuroborreliosis', 'sfn'], ['bartonella', 'borrelia', 'thyroid', 'cervical']),
-  sx('Dizziness',             'Nerves / movement', ['mcas', 'pots'], ['babesia', 'thyroid', 'neuroborreliosis', 'histamine', 'sfn', 'deficiency']),
+  sx('Dizziness',             'Nerves / movement', ['mcas', 'pots'], ['babesia', 'thyroid', 'neuroborreliosis', 'histamine', 'sfn', 'deficiency', 'dumping', 'lowweight']),
   sx('Light / sound sensitivity', 'Nerves / movement', ['neuroborreliosis'], ['borrelia', 'bartonella', 'babesia', 'mcas']),
   sx('Headaches',             'Nerves / movement', ['neuroborreliosis'], ['babesia', 'bartonella', 'miyamotoi', 'mcas', 'histamine', 'pots', 'sreat']),
 
   sx('Constipation',          'Gut', ['sibo', 'parkinsonism', 'thyroid'], ['mcas']),
-  sx('Flare after meals',     'Gut', ['mcas', 'histamine', 'sibo'], ['hpylori', 'candida', 'parasites']),
-  sx('Loose stools after meals', 'Gut', ['mcas', 'sibo'], ['histamine', 'parasites', 'candida']),
-  sx('Hole in stomach',      'Gut', ['hpylori'], ['mcas', 'sibo', 'parasites', 'histamine']),
+  sx('Flare after meals',     'Gut', ['mcas', 'histamine', 'sibo', 'dumping'], ['hpylori', 'candida', 'parasites', 'parkinsonism', 'fnd']),
+  sx('Loose stools after meals', 'Gut', ['mcas', 'sibo', 'dumping'], ['histamine', 'parasites', 'candida']),
+  sx('Constant hunger, empty feeling', 'Gut', ['hpylori'], ['mcas', 'sibo', 'parasites', 'histamine', 'lowweight']),
 
   sx('Air hunger',            'Mast cell / skin', ['babesia'], ['mcas', 'pots', 'deficiency']),
-  sx('Dry skin / thinning hair', 'Mast cell / skin', ['thyroid', 'deficiency'], []),
+  sx('Dry skin / thinning hair', 'Mast cell / skin', ['thyroid', 'deficiency', 'lowweight'], []),
   sx('Reacts to meds / supplements', 'Mast cell / skin', ['mcas'], ['histamine']),
   sx('Itching',               'Mast cell / skin', ['mcas', 'histamine'], ['bartonella', 'parasites', 'mycotoxins']),
   sx('Chest compression',     'Mast cell / skin', ['mcas'], ['babesia', 'borrelia', 'mycoplasma', 'chlamydia', 'mycotoxins', 'pots']),
 
-  sx('Fatigue',               'General', ['borrelia', 'babesia', 'bartonella', 'neuroborreliosis', 'herpesviruses', 'mcas', 'thyroid', 'parkinsonism', 'pots', 'deficiency'],
-                                         ['miyamotoi', 'sibo', 'candida', 'parasites', 'mycoplasma', 'chlamydia', 'mycotoxins']),
+  sx('Fatigue',               'General', ['borrelia', 'babesia', 'bartonella', 'neuroborreliosis', 'herpesviruses', 'mcas', 'thyroid', 'parkinsonism', 'pots', 'deficiency', 'lowweight'],
+                                         ['miyamotoi', 'sibo', 'candida', 'parasites', 'mycoplasma', 'chlamydia', 'mycotoxins', 'fnd', 'dumping']),
   sx('Brain fog',             'General', ['borrelia', 'bartonella', 'neuroborreliosis', 'mcas', 'thyroid', 'pots'],
-                                         ['babesia', 'sibo', 'herpesviruses', 'histamine', 'parkinsonism', 'mycotoxins', 'deficiency', 'sreat']),
-  sx('Depression',            'General', ['bartonella', 'thyroid', 'parkinsonism'], ['borrelia', 'neuroborreliosis', 'mcas', 'deficiency', 'sreat']),
+                                         ['babesia', 'sibo', 'herpesviruses', 'histamine', 'parkinsonism', 'mycotoxins', 'deficiency', 'sreat', 'fnd', 'lowweight']),
+  sx('Depression',            'General', ['bartonella', 'thyroid', 'parkinsonism'], ['borrelia', 'neuroborreliosis', 'mcas', 'deficiency', 'sreat', 'lowweight']),
   sx('Irritability',          'General', ['bartonella'], ['thyroid', 'mcas', 'neuroborreliosis', 'histamine', 'deficiency']),
-  sx('Feeling cold / chills', 'General', ['thyroid'], ['babesia', 'deficiency', 'parkinsonism']),
+  sx('Feeling cold / chills', 'General', ['thyroid', 'lowweight'], ['babesia', 'deficiency', 'parkinsonism']),
   sx('Migrating joint pain',  'General', ['borrelia'], ['bartonella', 'babesia', 'mycoplasma']),
   sx('Widespread pain',      'General', ['borrelia'], ['bartonella', 'babesia', 'thyroid', 'parkinsonism', 'mycoplasma', 'mcas', 'herpesviruses', 'sfn']),
 ];

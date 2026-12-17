@@ -517,6 +517,7 @@ def context_of(memo, name, test, step_context=None):
     key = ("context", name, step_context)
     if key not in memo:
         memo[key] = lambda rec, t=test, c=step_context: t(rec) and (c is None or c(rec))
+        memo[key].kept = True                            # so the fits in it are kept too (see forecasting._kept)
     return memo[key]
 
 

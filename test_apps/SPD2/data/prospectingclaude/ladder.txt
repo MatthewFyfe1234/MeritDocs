@@ -1,36 +1,36 @@
-== moodle
+== moodle  (made 2026-12-16 23:30)
 moodle turnaround, leave-one-out: 500 projects, 500 forecast by every rung; typical error (share over at r 0.8)
   whole: 59% (0.22)
   steps: 64% (0.25)
   + desc: 65% (0.24)
-  + weekday: 58% (0.22)
-  + agent: 65% (0.24)
-  + agent, 5+ records at the step: 65% (0.24)
-  whole, with the descriptors: 60% (0.23)
+  + weekday: 58% (0.23)
+  + agent: 62% (0.26)
+  + agent, 5+ records at the step: 62% (0.26)
+  whole, with the descriptors: 62% (0.23)
   steps less whole: +4.7%, 95% interval -0.9% to +8.5%
-  + desc less steps: +0.7%, 95% interval -3.2% to +4.1%
-  + weekday less + desc: -6.7%, 95% interval -12.1% to -2.6%
-  + agent less + weekday: +6.5%, 95% interval +0.1% to +12.4%
-  + agent, 5+ records at the step less + weekday: +6.6%, 95% interval +0.2% to +12.4%
-  + desc less whole, with the descriptors: +4.8%, 95% interval -1.0% to +9.4%
+  + desc less steps: +0.4%, 95% interval -4.6% to +3.7%
+  + weekday less + desc: -6.7%, 95% interval -11.4% to -0.9%
+  + agent less + weekday: +4.3%, 95% interval -0.8% to +10.2%
+  + agent, 5+ records at the step less + weekday: +4.3%, 95% interval -1.0% to +10.1%
+  + desc less whole, with the descriptors: +2.1%, 95% interval -4.3% to +6.9%
 
-== msha
+== msha  (made 2026-12-17 08:50)
 msha days, leave-one-out: 500 projects, 500 forecast by every rung; typical error (share over at r 0.8)
   whole: 21% (0.22)
-  steps: 17% (0.14)
-  + desc: 14% (0.18)
-  + month: 17% (0.17)
-  + agent: 16% (0.18)
-  + agent, 5+ records at the step: 16% (0.18)
-  whole, with the descriptors: 15% (0.18)
-  steps less whole: -4.0%, 95% interval -10.6% to -1.7%
-  + desc less steps: -3.0%, 95% interval -5.0% to +0.2%
-  + month less + desc: +2.2%, 95% interval +0.4% to +3.6%
-  + agent less + month: -0.3%, 95% interval -1.9% to +1.2%
-  + agent, 5+ records at the step less + month: -0.6%, 95% interval -2.2% to +0.9%
-  + desc less whole, with the descriptors: -0.2%, 95% interval -0.7% to +0.8%
+  steps: 16% (0.17)
+  + desc: 15% (0.18)
+  + month: 14% (0.18)
+  + agent: 14% (0.19)
+  + agent, 5+ records at the step: 14% (0.19)
+  whole, with the descriptors: 16% (0.18)
+  steps less whole: -5.7%, 95% interval -11.8% to -2.4%
+  + desc less steps: -0.8%, 95% interval -2.8% to +0.9%
+  + month less + desc: -0.6%, 95% interval -1.8% to +1.3%
+  + agent less + month: -0.6%, 95% interval -2.0% to +0.9%
+  + agent, 5+ records at the step less + month: -0.7%, 95% interval -2.1% to +0.9%
+  + desc less whole, with the descriptors: -1.6%, 95% interval -3.3% to +0.1%
 
-== lade
+== lade  (made 2026-12-17 09:23)
 lade minutes, leave-one-out: 500 projects, 500 forecast by every rung; typical error (share over at r 0.8)
   whole: 50% (0.22)
   steps: 50% (0.22)
@@ -46,23 +46,23 @@ lade minutes, leave-one-out: 500 projects, 500 forecast by every rung; typical e
   + agent, 5+ records at the step less + hour: -0.0%, 95% interval -3.8% to +4.2%
   + desc less whole, with the descriptors: +0.0%, 95% interval -0.7% to +0.6%
 
-== sf-buildings
-sf-buildings days, leave-one-out: 500 projects, 500 forecast by every rung; typical error (share over at r 0.8)
-  whole: 78% (0.23)
+== sf-buildings  (made 2026-12-17 08:44)
+sf-buildings days, leave-one-out: 500 projects, 497 forecast by every rung; typical error (share over at r 0.8)
+  whole: 78% (0.22)
   steps: 68% (0.20)
-  + desc: 64% (0.22)
-  + month: 62% (0.22)
-  + agent: 57% (0.21)
-  + agent, 5+ records at the step: 58% (0.21)
-  whole, with the descriptors: 58% (0.20)
-  steps less whole: -9.6%, 95% interval -13.9% to -4.8%
-  + desc less steps: -4.2%, 95% interval -8.5% to +1.7%
-  + month less + desc: -1.6%, 95% interval -6.5% to +1.1%
-  + agent less + month: -5.4%, 95% interval -7.9% to -1.0%
-  + agent, 5+ records at the step less + month: -4.8%, 95% interval -7.4% to -0.8%
-  + desc less whole, with the descriptors: +5.6%, 95% interval +1.2% to +9.3%
+  + desc: 57% (0.20)
+  + month: 61% (0.22)
+  + agent: 59% (0.22)
+  + agent, 5+ records at the step: 59% (0.22)
+  whole, with the descriptors: 61% (0.21)
+  steps less whole: -9.5%, 95% interval -14.0% to -4.9%
+  + desc less steps: -11.4%, 95% interval -15.7% to -5.1%
+  + month less + desc: +4.5%, 95% interval -0.5% to +9.5%
+  + agent less + month: -2.1%, 95% interval -7.2% to +3.0%
+  + agent, 5+ records at the step less + month: -2.0%, 95% interval -6.5% to +4.3%
+  + desc less whole, with the descriptors: -4.3%, 95% interval -7.5% to +3.2%
 
-== bpic2012
+== bpic2012  (made 2026-12-17 09:05)
 bpic2012 turnaround, leave-one-out: 500 projects, 500 forecast by every rung; typical error (share over at r 0.8)
   whole: 98% (0.24)
   steps: 59% (0.23)
@@ -74,7 +74,7 @@ bpic2012 turnaround, leave-one-out: 500 projects, 500 forecast by every rung; ty
   steps less whole: -38.4%, 95% interval -46.6% to -30.9%
   + desc less steps: -2.4%, 95% interval -5.1% to +1.3%
   + hour less + desc: -6.7%, 95% interval -11.9% to -2.2%
-  + agent less + hour: +2.5%, 95% interval -1.9% to +9.6%
-  + agent, 5+ records at the step less + hour: +2.6%, 95% interval -2.0% to +9.6%
+  + agent less + hour: +2.6%, 95% interval -1.9% to +9.6%
+  + agent, 5+ records at the step less + hour: +2.6%, 95% interval -1.9% to +9.6%
   + desc less whole, with the descriptors: +2.7%, 95% interval -3.3% to +7.4%
 

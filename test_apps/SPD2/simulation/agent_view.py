@@ -47,11 +47,15 @@ class View:
         self.metric, self.memo = metric, {}
         G, S = M["G"], M["selections"]
         times = preparation.step_times(M)
+        # only the projects in the dataset's years, as the evaluation keeps (2026-12-16; before, every year: the
+        # courts' 14,958 cases where the evaluation keeps 9,391), the late years' sample lacking their longest
+        kept = set(preparation.projects(M, preparation.settings(dataset)))
         start = {}
         for (p, _), (a, _) in times.items():
-            start[p] = min(start.get(p, a), a)
+            if p in kept:
+                start[p] = min(start.get(p, a), a)
         if dataset in SHIFTED:
-            self.first = lambda p: zlib.crc32(p.encode()) % 2 == 0
+            self.first = lambda p: p in kept and zlib.crc32(p.encode()) % 2 == 0
             ended = lambda r: self.first(r.project)
         else:
             cut = sorted(start.values())[len(start) // 2]
@@ -72,7 +76,7 @@ class View:
         self.work = []                                   # second half: (project, steps, agent, value)
         for (i, _), rs in sorted(units.items()):
             agents = {a for r in rs for a in (r.agents or ())}
-            if self.first(i) or len(agents) != 1 or any(not r.agents for r in rs):
+            if i not in kept or self.first(i) or len(agents) != 1 or any(not r.agents for r in rs):
                 continue
             value = sum(r.value for r in rs)
             if value > 0:
@@ -145,18 +149,29 @@ def _fingerprint(dataset):
     return h.hexdigest()
 
 
+def _until(act):
+    """act(), tried again for up to a minute while another test has the file open."""
+    for _ in range(600):
+        try:
+            return act()
+        except PermissionError:
+            time.sleep(0.1)
+    return act()
+
+
 class Cache:
     """The model's forecasts already worked out for a dataset, in data/<dataset>/cache/<name>.json (2026-12-07): the
        same forecast whichever test asks, so the next test reads it while the dataset's build and the forecasting
        code stand. Off (nothing read or kept) for a model M copied with another trace. New values are merged in
-       under a lock every SAVE of them and at the end, so tests side by side keep each other's."""
+       under a lock every SAVE seconds and at the end, so tests side by side keep each other's, and share the work
+       between them (see fill)."""
 
-    SAVE = 2000
+    SAVE = 60
 
     def __init__(self, M, name):
         dataset = M.get("id")
         self.on = dataset is not None and M is business.load_model(dataset)
-        self.known, self.new = {}, {}
+        self.known, self.new, self.saved = {}, {}, time.time()
         if self.on:
             self.fp, self.path = _fingerprint(dataset), DATA / dataset / "cache" / f"{name}.json"
             self.known = self._read()
@@ -164,7 +179,7 @@ class Cache:
     def _read(self):
         if not self.path.is_file():
             return {}
-        kept = json.loads(self.path.read_text(encoding="utf-8"))
+        kept = json.loads(_until(lambda: self.path.read_text(encoding="utf-8")))
         return kept["values"] if kept.get("fingerprint") == self.fp else {}
 
     def get(self, k):
@@ -173,12 +188,27 @@ class Cache:
     def put(self, k, v):
         if self.on:
             self.new[k] = v
-            if len(self.new) >= self.SAVE:
+            if time.time() - self.saved >= self.SAVE:
                 self.save()
+
+    def fill(self, keys, work, label):
+        """The values of keys not yet known worked out, work(k) each, in an order of this process's own, so that
+           tests side by side each do a part and read the rest from one another. Nothing where the cache is off."""
+        if not self.on:
+            return
+        left = [k for k in keys if self.get(k) is ...]
+        random.Random(os.getpid()).shuffle(left)
+        bar = Progress(label, len(left))
+        for k in left:
+            if self.get(k) is ...:
+                self.put(k, work(k))
+            bar.step()
+        self.save()
 
     def save(self):
         if not (self.on and self.new):
             return
+        self.saved = time.time()
         self.path.parent.mkdir(exist_ok=True)
         lock = self.path.with_name(self.path.name + ".lock")
         for _ in range(6000):                            # up to ten minutes
@@ -190,7 +220,10 @@ class Cache:
         try:
             values = self._read()
             values.update(self.new)
-            self.path.write_text(json.dumps({"fingerprint": self.fp, "values": values}), encoding="utf-8")
+            # written beside and put in its place whole, so no test reads it half written
+            beside = self.path.with_name(self.path.name + ".new")
+            beside.write_text(json.dumps({"fingerprint": self.fp, "values": values}), encoding="utf-8")
+            _until(lambda: os.replace(beside, self.path))
             self.known, self.new = values, {}
         finally:
             os.remove(lock)
@@ -205,19 +238,25 @@ def readings(M, metric, keys, rs, label=None, samples=201):
         raise ValueError(f"readings at {rs}: only {KEPT} are kept")
     cache = Cache(M, f"expected-{metric}-{samples}")
     memo, out = {}, {}
-    bar = Progress(label or f"expected {metric}", len(keys))
+
+    def work(k):
+        i, s = k.rsplit("|", 1)
+        f = distribution(s, metric, i, M["trace"], M["selections"], M["mu"], M["T"], uses=M["uses"].get(metric),
+                         samples=samples, memo=memo)
+        return [percentile(f, r) for r in KEPT] if f else None
+
+    keys = list(keys)
+    cache.fill([f"{i}|{s}" for i, s in keys], work, label or f"expected {metric}")
+    bar = None if cache.on else Progress(label or f"expected {metric}", len(keys))
     for i, s in keys:
-        bar.step()
         k = f"{i}|{s}"
         v = cache.get(k)
-        if v is ...:
-            f = distribution(s, metric, i, M["trace"], M["selections"], M["mu"], M["T"], uses=M["uses"].get(metric),
-                             samples=samples, memo=memo)
-            v = [percentile(f, r) for r in KEPT] if f else None
-            cache.put(k, v)
+        if v is ...:                                     # the cache off
+            v = work(k)
+        if bar:
+            bar.step()
         if v and v[KEPT.index(0.5)] > 0:
             out[(i, s)] = tuple(v[KEPT.index(r)] for r in rs)
-    cache.save()
     return out
 
 
@@ -228,19 +267,24 @@ def expected_totals(M, metric, projects, steps, label=None, trace=None, samples=
        forecast at every step left out. Kept (see Cache) where it is from every record."""
     cache = Cache(M if trace is None else {}, f"totals-{metric}-{samples}")
     trace, memo, out = trace if trace is not None else M["trace"], {}, {}
-    bar = Progress(label or f"expected {metric}", len(projects))
+    over, projects = "+".join(steps), list(projects)
+
+    def work(k):
+        i = k.rsplit("|", 1)[0]
+        found = [distribution(s, metric, i, trace, M["selections"], M["mu"], M["T"], uses=M["uses"].get(metric),
+                              samples=samples, memo=memo) for s in steps]
+        return percentile(total(dict(enumerate(found)), range(len(found))), 0.5) if all(found) else None
+
+    cache.fill([f"{i}|{over}" for i in projects], work, label or f"expected {metric}")
+    bar = None if cache.on else Progress(label or f"expected {metric}", len(projects))
     for i in projects:
-        bar.step()
-        k = f"{i}|{'+'.join(steps)}"
-        m = cache.get(k)
-        if m is ...:
-            found = [distribution(s, metric, i, trace, M["selections"], M["mu"], M["T"], uses=M["uses"].get(metric),
-                                  samples=samples, memo=memo) for s in steps]
-            m = percentile(total(dict(enumerate(found)), range(len(found))), 0.5) if all(found) else None
-            cache.put(k, m)
+        m = cache.get(f"{i}|{over}")
+        if m is ...:                                     # the cache off
+            m = work(f"{i}|{over}")
+        if bar:
+            bar.step()
         if m and m > 0:
             out[i] = m
-    cache.save()
     return out
 
 

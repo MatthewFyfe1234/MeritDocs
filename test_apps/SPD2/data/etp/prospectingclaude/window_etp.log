@@ -1,0 +1,12 @@
+etp turnaround: 344 projects; typical error (share over at r 0.8, nominal 0.20)
+  forward, all: 344 scored, model 96% (0.38 over at r 0.8), baseline 165% (0.43)
+  others, all: 344 scored, model 93% (0.22 over at r 0.8), baseline 94% (0.24)
+  third 1, folds 2024 M10 to 2025 M2, the baseline's past 7 to 119 projects whole
+    forward: 114 scored, model 105% (0.45 over at r 0.8), baseline 419% (0.58)
+    others: 114 scored, model 93% (0.20 over at r 0.8), baseline 95% (0.23)
+  third 2, folds 2025 M2 to 2026 M2, the baseline's past 119 to 269 projects whole
+    forward: 115 scored, model 89% (0.34 over at r 0.8), baseline 93% (0.35)
+    others: 115 scored, model 89% (0.16 over at r 0.8), baseline 91% (0.17)
+  third 3, folds 2026 M2 to 2026 M11, the baseline's past 269 to 466 projects whole
+    forward: 115 scored, model 97% (0.36 over at r 0.8), baseline 133% (0.37)
+    others: 115 scored, model 95% (0.30 over at r 0.8), baseline 97% (0.30)

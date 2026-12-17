@@ -1,0 +1,10 @@
+msha days: 7047 projects whose steps overlapped left out, 29662 kept
+msha days: 7047 projects whose steps overlapped left out, 29662 kept
+msha days: the amount still to come after k steps done, the model with and without the steps running at each fold's start counted, on the checkpoints both forecast; typical error (over at r 0.8)
+  as is: 996 checkpoints forecast
+  bounded: 1027 checkpoints forecast
+  after 1 done (n 322): as is 12% (0.18) | bounded 12% (0.13); bounded against as is closer in 155, further in 167, sign test p 0.54
+  after 2 done (n 322): as is 12% (0.22) | bounded 12% (0.17); bounded against as is closer in 166, further in 156, sign test p 0.616
+  after 3 done (n 322): as is 18% (0.26) | bounded 17% (0.21); bounded against as is closer in 158, further in 164, sign test p 0.781
+  after 4 done (n 15): as is 35% (0.13) | bounded 36% (0.13); bounded against as is closer in 7, further in 8, sign test p 1
+  after 5 done (n 15): as is 9% (0.00) | bounded 10% (0.00); bounded against as is closer in 6, further in 9, sign test p 0.607

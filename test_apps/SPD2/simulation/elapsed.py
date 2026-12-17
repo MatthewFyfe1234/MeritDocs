@@ -24,7 +24,7 @@ from collections import defaultdict
 
 import business
 from business.analysis.forecasting import distribution, percentile
-from simulation import results
+from simulation import evenly, results
 from simulation.progress import Progress
 from simulation.scoring import over, shown, spearman, typical
 
@@ -84,7 +84,7 @@ def main(dataset):
             f"shares)")
     # forecasts
     keys = sorted(R)
-    tested = keys[:: max(1, len(keys) // TESTED)][:TESTED]
+    tested = evenly(keys, TESTED)
     uses = {m: M["uses"].get(m) for m in ("wait", "work", "turnaround")}     # as the dataset sets them
     agent = {k: v["work"][2] for k, v in R.items()}
     count = defaultdict(set)

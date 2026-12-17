@@ -25,10 +25,11 @@ Applies to every paper under `src/app/documents/papers/`. A paper's own `NOTES.m
 - Use the model's own word for a concept, and the same word throughout. Don't introduce a synonym for variety.
 - Don't coin a term or present one as established without a source.
 - Avoid words the paper uses in another sense, such as "variance" in a paper about distributions.
+- A step is executed and a product delivered: "an execution of a step", "the delivery of a product".
 
 ### Italics
 
-- Italicise a term the paper formally defines, once, where the introduction's narrative introduces it.
+- Italicise a term the paper formally defines once where the introduction's narrative introduces it, and once at its first use in the model section's narrative, before the definitions.
 - Don't italicise terms the paper doesn't define, even central ones, or anything in the abstract.
 - General emphasis is not a use of italics.
 
@@ -42,6 +43,7 @@ Applies to every paper under `src/app/documents/papers/`. A paper's own `NOTES.m
 
 ## Definitions and formalism
 
+- Open the model section with an overview before the definitions: what the model is, how it works, then its properties and scope.
 - One concept to a definition, with a bold run-in name.
 - Definitions state what a thing is. Implications, examples and limitations go elsewhere.
 - Don't state a result as a proposition unless it proves something the definitions don't already say.

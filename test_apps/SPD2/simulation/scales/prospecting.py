@@ -22,6 +22,55 @@ def reference():
                      contexts=False)
 
 
+def answer_due():
+    """The answer's due date as the docket states it (simulation.scales.deadlines: the "answer due" in the entry
+       returning a summons or waiver, one in the case), as a descriptor of the notice, read only at the Answer: the
+       days from the service to it, 21 under a summons, 60 under a waiver, else as the court set it; unbound where
+       the docket gives none (2026-12-16). Known once the return is docketed, before the answer, so fair for the
+       Answer's forecast. The Answer's steps scored with it and without, in typical error and over at r 0.8."""
+    import copy
+    import statistics as st
+    from datetime import date
+    import business
+    from business.structure.specification import Descriptor
+    from simulation import evaluation
+    from simulation.scales import deadlines
+    from simulation.scoring import beyond, error
+    M = business.load_model("scales")
+    deadlines.answers(M, False)                          # the dockets, read once into deadlines._read
+    served = {r.project: date.fromisoformat(str(r.time)[:10]) for r in M["trace"] if r.step == "serve" and r.time}
+    due = {}
+    for p, entries in deadlines._read.items():
+        dates = {date(int(m[3]), int(m[1]), int(m[2])) for e in entries if e["labels"] & {"summons", "waiver"}
+                 and (m := deadlines.DUE.search(e["text"]))}
+        if len(dates) == 1 and p in served:
+            due[p] = (next(iter(dates)) - served[p]).days
+    print(f"{len(due)} of {len(served)} cases served with one answer due date; days from service to it, median "
+          f"{st.median(due.values())}, quartiles {st.quantiles(due.values(), n=4)}")
+    T = copy.deepcopy(M["T"])
+    T.nodes["notice"].descriptors.append(Descriptor("answer due days", "numerical", steps=frozenset({"answer"})))
+    selections = copy.deepcopy(M["selections"])
+    for i, sel in selections.items():
+        for x in sel.instances.values():
+            if x.node == "notice" and i in due:
+                x.values["answer due days"] = due[i]
+    reads = lambda M: {**M["uses"], "duration": set(M["uses"]["duration"]) | {("notice", "answer due days")}}
+    captured, by_step = [], evaluation.by_step
+    evaluation.by_step = lambda tested, rs: (captured.append(tested), by_step(tested, rs))[1]
+    try:
+        for label, change in (("without the due date", {}),
+                              ("with the due date", {"T": T, "selections": selections, "uses": reads})):
+            captured.clear()
+            with model(**change):
+                evaluation.evaluation("scales", per_fold=300, metric="duration")
+            ts = [t for t in captured[-1] if t["step"] == "answer" and t["model"][0.5] is not None]
+            print(f"  the Answer, {label}: n {len(ts)}, typical error "
+                  f"{st.median(error(t['actual'], t['model'][0.5]) for t in ts):.0%}, over at r 0.8 "
+                  f"{sum(beyond(t['actual'], t['model'][0.8]) for t in ts) / len(ts):.2f}", flush=True)
+    finally:
+        evaluation.by_step = by_step
+
+
 def contexts():
     """Load, time elapsed and US holidays as contexts, and the last 90 days (simulation.contexting)."""
     from simulation.contexting import explore

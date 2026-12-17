@@ -1,0 +1,12 @@
+sf-buildings days: running steps capped at the 0.9 quantile
+sf-buildings days: reading categorical
+sf-buildings days, forward: 200 of the latest third tested, filed from 2018-01-31; 9286 projects finished before then to draw the past from
+sf-buildings days, forward: 4743 steps running at the cutoff added at N 9286
+sf-buildings days: 200 projects tested, from N past projects, 2 draws each; typical error (share over at r 0.8)
+  N 10: forecast by the model 133, the baseline 103, both 103, of 400; the model on all it forecast 82%; on both: model 85% (0.49), baseline 133% (0.67)
+  N 30: forecast by the model 189, the baseline 134, both 134, of 400; the model on all it forecast 161%; on both: model 185% (0.49), baseline 152% (0.53)
+  N 100: forecast by the model 217, the baseline 194, both 194, of 400; the model on all it forecast 76%; on both: model 76% (0.43), baseline 77% (0.44)
+  N 300: forecast by the model 268, the baseline 252, both 252, of 400; the model on all it forecast 77%; on both: model 78% (0.44), baseline 90% (0.48)
+  N 1000: forecast by the model 286, the baseline 273, both 273, of 400; the model on all it forecast 75%; on both: model 77% (0.46), baseline 84% (0.49)
+  N 3000: forecast by the model 314, the baseline 294, both 294, of 400; the model on all it forecast 73%; on both: model 74% (0.48), baseline 78% (0.49)
+  N 9286: forecast by the model 164, the baseline 156, both 156, of 200; the model on all it forecast 62%; on both: model 62% (0.35), baseline 71% (0.42)

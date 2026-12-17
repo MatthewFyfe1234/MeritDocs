@@ -1,19 +1,19 @@
 import { SlideLayout } from '@/components/slides/SlideLayout';
 import { useLang, useT } from '../i18n';
 
-// Annie's thyroid blood tests, Nov 2025 to Nov 2026 (from her spreadsheet).
+// Annie's thyroid blood tests, Nov 2025 to Dec 2026 (spreadsheet, plus 7 Dec from MC Nadezhda).
 // One axis per measure: TSH, FT4 and FT3 have different scales, so they get separate panels on a shared time axis.
 
 const dates = [
   '2025-11-20', '2026-03-17', '2026-07-15', '2026-07-22', '2026-07-30', '2026-08-07', '2026-08-14', '2026-08-21',
-  '2026-08-28', '2026-09-04', '2026-09-15', '2026-09-22', '2026-09-30', '2026-10-08', '2026-10-19', '2026-11-03', '2026-11-20',
+  '2026-08-28', '2026-09-04', '2026-09-15', '2026-09-22', '2026-09-30', '2026-10-08', '2026-10-19', '2026-11-03', '2026-11-20', '2026-12-07',
 ].map(d => new Date(d).getTime());
 
-const TSH = [1.58, 2.82, 0.01, 0.01, 0.01, 0.005, 0.005, 0.01, 0.78, 0.19, 5.14, 6.47, 6.14, 2.15, 4.34, 5.88, 3.28];
-const FT4 = [13.3, 15.6, 34.6, 36.38, 35.18, 26.9, 23, 18.81, 16.67, 13.51, 11.42, 11.52, 10.21, 11.77, 14.55, 15.07, 15.44];
-const FT3 = [4.22, 4.43, 8.07, 9.93, 9.75, 7, 6.06, 6.76, 4.99, 4.41, 3.72, 3.87, 4.29, 3.37, 4.05, 4.61, 4.9];
+const TSH = [1.58, 2.82, 0.01, 0.01, 0.01, 0.005, 0.005, 0.01, 0.78, 0.19, 5.14, 6.47, 6.14, 2.15, 4.34, 5.88, 3.28, 2.03];
+const FT4 = [13.3, 15.6, 34.6, 36.38, 35.18, 26.9, 23, 18.81, 16.67, 13.51, 11.42, 11.52, 10.21, 11.77, 14.55, 15.07, 15.44, 16.0];
+const FT3 = [4.22, 4.43, 8.07, 9.93, 9.75, 7, 6.06, 6.76, 4.99, 4.41, 3.72, 3.87, 4.29, 3.37, 4.05, 4.61, 4.9, 4.62];
 // Thyrozol 5 mg tablets per day, as recorded at each test date
-const DOSE: (number | null)[] = [null, null, 1, 2, 6, 6, 6, 6, 5, 4, 4, 2, 1, 0, 0, null, null];
+const DOSE: (number | null)[] = [null, null, 1, 2, 6, 6, 6, 6, 5, 4, 4, 2, 1, 0, 0, null, null, null];
 
 const antibodies = [
   { date: '20 Nov 2025', tpo: 58.4, tg: 39.8 },
@@ -28,7 +28,7 @@ const TG_MAX = 115;
 // Shared time scale
 const W = 760, PL = 40, PR = 8;
 const T0 = new Date('2025-11-01').getTime();
-const T1 = new Date('2026-12-01').getTime();
+const T1 = new Date('2026-12-20').getTime();
 const x = (t: number) => PL + ((t - T0) / (T1 - T0)) * (W - PL - PR);
 const MISTAKE = [new Date('2026-06-01').getTime(), new Date('2026-07-15').getTime()];
 
@@ -126,14 +126,14 @@ const shows = [
   'Overactive by mid-Jul 2026, after thyroid medication taken by mistake (Jun to Jul, dates approximate)',
   'Thyrozol brought levels back by late Aug',
   'Mildly underactive mid-Sep to early Nov, as the dose came down',
-  'Off Thyrozol since Oct; all normal on 20 Nov',
+  'Off Thyrozol since Oct; all normal on 20 Nov and 7 Dec',
 ];
 
 export function ThyroidSlide() {
   const t = useT();
   return (
     <SlideLayout
-      title={t('Thyroid, Nov 2025 to Nov 2026')}
+      title={t('Thyroid, Nov 2025 to Dec 2026')}
       subtitle={t('Blood tests. Shaded band: normal range. Orange points: outside range. Dashed box: medication taken by mistake.')}
     >
       <div className="flex-1 min-h-0 flex gap-6">

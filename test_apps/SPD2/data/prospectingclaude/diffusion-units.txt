@@ -1,0 +1,16 @@
+== mimic-iv-hospital
+mimic-iv-hospital: balanced share by ICU unit and band (1303 projects; cells of 10+)
+  Cardiac Vascular Intensive Care Unit (CVICU): 8% | 12% | 36% | 36% | 30%
+  Coronary Care Unit (CCU): 0% | 5% | - | - | -
+  Medical Intensive Care Unit (MICU): 3% | 9% | 3% | 4% | 0%
+  Medical/Surgical Intensive Care Unit (MICU/SICU): 3% | 2% | 0% | 8% | -
+  Neuro Intermediate: - | - | - | 4% | 27%
+  Neuro Stepdown: - | - | - | 0% | -
+  Neuro Surgical Intensive Care Unit (Neuro SICU): - | - | - | 0% | -
+  PACU: - | - | - | - | -
+  Surgery/Vascular/Intermediate: - | - | - | - | -
+  Surgical Intensive Care Unit (SICU): 5% | 4% | 7% | 17% | -
+  Trauma SICU (TSICU): 17% | - | - | - | -
+  spread across units (standard deviation): 0.05 | 0.03 | 0.14 | 0.12 | 0.14
+  follows: a unit's change by the next band against the others' lead, rank correlation +0.33 over 16 unit-bands; shuffled units as high in 157 of 200 (p 0.786)
+

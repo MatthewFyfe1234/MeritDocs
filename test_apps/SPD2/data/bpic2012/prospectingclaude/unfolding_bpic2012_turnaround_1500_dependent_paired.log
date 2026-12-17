@@ -1,0 +1,17 @@
+bpic2012 turnaround: 0 projects whose steps overlapped left out, 9606 kept
+run as: py -m simulation.unfolding bpic2012 turnaround 1500 dependent paired, 2026-12-17 09:21
+bpic2012 turnaround: the amount still to come after k steps done, typical error (median |actual -
+forecast| / forecast at r 0.5) and share over the forecast at r 0.8 (nominal 0.20); n checkpoints.
+  left out: 0 projects whose steps overlapped (9606 kept); the whole-project forecast exhausted (no sample beyond the amount spent, scored as nothing still to come, a miss) at 15 checkpoints
+  after 1 done (n 939): model 48% (0.32) | adjusted 95% (0.41) | dependent 46% (0.32) | baseline 47% (0.29) | remaining -
+      typical error in turnaround: model 111.98 | adjusted 351.02 | dependent 114.45 | baseline 115.23
+      paired: the model's median closer in 456, the baseline's in 483, tied 0; sign test p 0.396
+  after 2 done (n 571): model 49% (0.25) | adjusted 82% (0.27) | dependent 50% (0.26) | baseline 50% (0.18) | remaining -
+      typical error in turnaround: model 77.08 | adjusted 201.58 | dependent 79.34 | baseline 92.53
+      paired: the model's median closer in 334, the baseline's in 237, tied 0; sign test p 5.66e-05
+  after 3 done (n 317): model 81% (0.22) | adjusted 90% (0.26) | dependent 79% (0.25) | baseline 77% (0.10) | remaining -
+      typical error in turnaround: model 45.56 | adjusted 54.55 | dependent 54.11 | baseline 125.64
+      paired: the model's median closer in 222, the baseline's in 95, tied 0; sign test p 7.29e-13
+  after 4 done (n 78): model 96% (0.32) | adjusted 94% (0.24) | dependent 91% (0.27) | baseline 92% (0.18) | remaining -
+      typical error in turnaround: model 36.99 | adjusted 48.17 | dependent 51.99 | baseline 175.47
+      paired: the model's median closer in 55, the baseline's in 23, tied 0; sign test p 0.000378

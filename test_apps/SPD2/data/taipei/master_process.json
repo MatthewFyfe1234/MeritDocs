@@ -1,0 +1,97 @@
+{
+  "jobs": [
+    {
+      "id": "DE",
+      "name": "Designer"
+    },
+    {
+      "id": "CM",
+      "name": "Construction Management Office"
+    },
+    {
+      "id": "OW",
+      "name": "Owner"
+    },
+    {
+      "id": "CO",
+      "name": "Contractor"
+    }
+  ],
+  "steps": [
+    {
+      "id": "apply",
+      "name": "Apply for permit",
+      "job": "DE"
+    },
+    {
+      "id": "permit",
+      "name": "Approve permit",
+      "job": "CM"
+    },
+    {
+      "id": "start",
+      "name": "Start work",
+      "job": "OW"
+    },
+    {
+      "id": "build",
+      "name": "Build",
+      "job": "CO"
+    },
+    {
+      "id": "approve",
+      "name": "Approve occupancy",
+      "job": "CM"
+    }
+  ],
+  "arcs": [
+    {
+      "product": "Proposed building",
+      "src": null,
+      "tgt": "apply",
+      "basis": "reasoned",
+      "source": "Building Act Art 13, 30"
+    },
+    {
+      "product": "Permit application",
+      "src": "apply",
+      "tgt": "permit",
+      "basis": "reasoned",
+      "source": "Building Act Art 33"
+    },
+    {
+      "product": "Building permit",
+      "src": "permit",
+      "tgt": "start",
+      "basis": "reasoned",
+      "source": "Building Act Art 54"
+    },
+    {
+      "product": "Work start reported",
+      "src": "start",
+      "tgt": "build",
+      "basis": "reasoned",
+      "source": "Building Act Art 53, 54"
+    },
+    {
+      "product": "Completed building",
+      "src": "build",
+      "tgt": "approve",
+      "basis": "reasoned",
+      "source": "Building Act Art 70, 71"
+    },
+    {
+      "product": "Occupancy permit",
+      "src": "approve",
+      "tgt": null,
+      "basis": "reasoned",
+      "source": "Building Act Art 70, 73"
+    }
+  ],
+  "metrics": [
+    {
+      "name": "days",
+      "kind": "numerical"
+    }
+  ]
+}

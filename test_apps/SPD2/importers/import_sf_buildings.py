@@ -12,6 +12,7 @@ Usage:
 """
 
 import csv
+import re
 from collections import Counter, defaultdict
 
 from business import DATA
@@ -145,15 +146,78 @@ def fields():
     return cached(FIELDS_CACHE, [SOURCE / "permits.csv"], read_fields)
 
 
+# What the permit asks to do, read from its description (2026-12-15), fixed on the descriptions alone before any
+# forecast. Its purpose, the first that fits: a permit to have finished work inspected, to revise an earlier permit,
+# to answer a notice of violation, else new work. And the kinds of work it names, each 1 or 0, as a permit may name
+# several: those the city lists for its over-the-counter permits (reroofing, windows and doors, siding, decks and
+# stairs, kitchens and baths, signs and awnings), its ordered soft story retrofits, and the rest the descriptions hold
+PURPOSE = [("final inspection", r"\bfinal (?:inspection|insp)|\bfor final\b|\bwork (?:is |was )?(?:100% )?complete"),
+           ("revision", r"\brevis(?:ion|e)\b|\brev\.? to\b"),
+           ("violation", r"\bn\.?o\.?v\b|\bviolation|\bcomplaint")]
+WORKS = {"kitchen": r"\bkit(?:chen)?s?\b",
+         "bathroom": r"\bbath(?:room)?s?\b|\bshower|\brestrooms?\b|\btoilet",
+         "windows and doors": r"\bwindows?\b|\bskylights?\b|\bdoors?\b",
+         "roof": r"\bre-?\s?roof|\broof(?:ing)?\b",
+         "siding": r"\bsiding\b|\bstucco\b|\bdry\s?-?rot|\bfacade\b",
+         "decks and stairs": r"\bdecks?\b|\bstairs?\b|\bstairway|\bstaircase|\bbalcon|\bporch",
+         "signs and awnings": r"\bsigns?\b|\bawnings?\b",
+         "soft story": r"\bsoft.?story\b|\bchapter 4d\b|\bsfebc\b",
+         "structural": r"\bseismic|\bfoundation|\bfootings?\b|\bshear walls?\b|\bbeams?\b|\bretaining wall",
+         "partitions": r"\bpartitions?\b|\btenant improvement|\bt\.?i\.?\b",
+         "mechanical and electrical": r"\bmeps?\b|\bhvac\b|\bduct|\bmechanical\b|\belectrical\b|\blighting\b",
+         "fire safety": r"\bsprinkler|\bfire alarm|\blife.?safety\b|\bstandpipe",
+         "space added": r"\badditions? (?:to|at)\b|\b(?:horizontal|vertical|rear|story|side) (?:addition|extension|expansion)"
+                        r"|\badd(?:ing)? (?:(?:an?|new|one|two|full|half|\(?n\)?|\(?\d+\)?) )*(?:bed|bath|unit|stor(?:y|ies)|"
+                        r"floor|room)|\bnew (?:dwelling )?unit|\badu\b|\blegaliz"}
+# The building as the city's assessor held it before any of these permits was filed (the 2016 roll, by block and lot,
+# DataSF wv5m-vpq2): its age at filing, its area and its lot's, in square feet, unbound where the roll gives none
+ROLL, ROLL_YEAR = SOURCE / "assessor-2016.csv", 2016
+WORK_CACHE = SOURCE / "permit-work.json"
+BUILDING = {"building age": None, "building area": "property_area", "lot area": "lot_area"}
+CHANGES = ["units added"]                               # proposed units less existing, 0 where the existing is blank
+
+
+def work():
+    """{permit: {descriptor: value}} of the purpose, the kinds of work, the building's, whether its use changes and
+       the units added, read from permits.csv and the assessor's roll once (see cached)."""
+    purpose = [(k, re.compile(v, re.I)) for k, v in PURPOSE]
+    works = {k: re.compile(v, re.I) for k, v in WORKS.items()}
+
+    def building(r, roll):
+        a = roll.get((r["Block"], r["Lot"]), {})
+        built = number(a.get("year_property_built")) or 0
+        found = {"building age": max(0, int(r["Filed Date"][:4]) - int(built))} if built > 1800 else {}
+        for d, column in BUILDING.items():
+            if column and (number(a.get(column)) or 0) > 0:
+                found[d] = number(a[column])
+        return found
+
+    def read_work():
+        roll = {(a["block"], a["lot"]): a for a in read(ROLL.stem, lambda a: True)}
+        out = {}
+        for r in read("permits", lambda r: (r["Filed Date"] or "")[:4] in YEARS):
+            text = r["Description"] or ""
+            before, after = number(r["Existing Units"]), number(r["Proposed Units"])
+            out[r["Permit Number"]] = {
+                "purpose": next((k for k, x in purpose if x.search(text)), "new work"),
+                "use changes": "Y" if r["Existing Use"] and r["Proposed Use"] != r["Existing Use"] else "N",
+                "units added": after - before if before is not None and after is not None else 0,
+                **{k: int(bool(x.search(text))) for k, x in works.items()}, **building(r, roll)}
+        return out
+    return cached(WORK_CACHE, [SOURCE / "permits.csv", ROLL], read_work)
+
+
 def derive():
     """Plan review, then the stages in order, each passing the work so far to the next, a permit's skipped stage
        (an alteration with no foundation) passing it on down the line; the permit, with what is known when it is
        filed, reviewed and finally inspected, and a node for each construction stage it may reach."""
     cases = read_permits()
-    more = fields()
+    more, asked = fields(), work()
     for p, c in cases.items():
         c.update(more.get(p, {k: "None" for k in FIELDS}))
-    described = DESCRIPTORS + [(k, "categorical") for k in FIELDS]
+        c.update(asked[p])
+    described = (DESCRIPTORS + [(k, "categorical") for k in [*FIELDS, "purpose", "use changes"]]
+                 + [(k, "numerical") for k in [*CHANGES, *WORKS, *BUILDING]])
     who = numbered(sorted({c["contractor"] for c in cases.values() if c["contractor"]}), "c")
     arcs = [("Application", None, "review"), ("Completed building", "final", None)] + [
         ("Issued permit" if u == "review" else f"{u.capitalize()} passed", u, v) for u, v in zip(ORDER, ORDER[1:])]
@@ -166,7 +230,7 @@ def derive():
           specification(("permit", "Permitted works", ["review", "final"],
                          [{"name": n, "kind": k} for n, k in described],
                          [(s, PART.get(s, name), [s], [], []) for s, name, _ in STAGES if s != "final"])),
-          {p: instance(p, "permit", {n: c[n] for n, _ in described},
+          {p: instance(p, "permit", {n: c[n] for n, _ in described if n in c},
                        [instance(p, s) for s, _, _ in STAGES if s != "final" and s in c["stages"]])
            for p, c in cases.items()},
           derive_trace(cases, who),

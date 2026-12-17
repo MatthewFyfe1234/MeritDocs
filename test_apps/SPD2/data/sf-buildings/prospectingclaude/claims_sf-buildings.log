@@ -1,0 +1,11 @@
+sf-buildings days: 478 projects
+  correlation: intraclass correlation of the steps' log errors within projects +0.11 (332 projects with 2+ steps); over r 0.8: steps 0.42, totals 0.54
+  interaction: rank correlation of the project's log error with its distinct nodes -0.06, with how many others select the same nodes +0.02; over r 0.8 for the quarter with most nodes 0.63, the rarest quarter 0.61
+  order: the elapsed value, along paths 91% (over 0.54) against the steps' sum 98% (over 0.54); projects whose steps overlapped 0%
+  percentiles: totals over the r 0.8 of the sum 0.54, over the sum of r 0.8s 0.54 (nominal 0.20); the sum of r 0.8s 1.00 times the r 0.8 of the sum (median)
+  warning, half the steps done (478 projects, overruns 54%): any step over: raised 53%, followed by an overrun 73%, catching 70% of overruns; their sum over: raised 49%, followed by an overrun 76%, catching 68% of overruns
+  warning, half the steps done, the 113 already past the whole's r 0.8 left out (365 projects, overruns 40%): any step over: raised 38%, followed by an overrun 51%, catching 48% of overruns; their sum over: raised 34%, followed by an overrun 54%, catching 46% of overruns
+  warning, half the steps done, clean: the steps still to come over their own r 0.8 (478 projects, 40% of them): any step over: raised 53%, followed 41%, catching 53%; their sum over: raised 49%, followed 42%, catching 51%
+  warning, a third of the steps done (260 projects, overruns 55%): any step over: raised 49%, followed by an overrun 65%, catching 57% of overruns; their sum over: raised 49%, followed by an overrun 65%, catching 57% of overruns
+  warning, a third of the steps done, the 29 already past the whole's r 0.8 left out (231 projects, overruns 50%): any step over: raised 43%, followed by an overrun 55%, catching 47% of overruns; their sum over: raised 43%, followed by an overrun 55%, catching 47% of overruns
+  warning, a third of the steps done, clean: the steps still to come over their own r 0.8 (260 projects, 53% of them): any step over: raised 49%, followed 54%, catching 50%; their sum over: raised 49%, followed 54%, catching 50%

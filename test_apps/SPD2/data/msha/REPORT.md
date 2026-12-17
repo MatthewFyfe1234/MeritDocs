@@ -37,20 +37,27 @@ The importer (importers/import_msha.py) reads the tables in data/msha/source/ an
    categorical, "None" where blank: the standard cited, grouped by its part and its section's subject (56.14
    machinery, 75.4 combustible materials), the inspector's gravity (likelihood, injury), the negligence and the
    citation's type (cached in data/msha/source/violation-fields.json). Cited during the inspection, all of it is
-   read back: known before the abatement, not before the inspection.
-2. master_process.json: four steps in three jobs: inspect (the inspecting office), abate (the operator), assess and
-   final order (Assessments); seven arcs.
-3. resources.json: the field offices and the operators cited, by number: organisations, not people; the assessment
-   steps name no agent.
-4. selections.json: one per inspection, its violations as instances.
+   read back: known before the abatement, not before the inspection. Added 2026-12-15, the abatement time: the days
+   the inspector gave (numerical), unbound where none was set (1%); and on the inspection, the mine
+   employee hours and the mine parts worked the quarter before, and the miles from the office (numerical).
+2. master_process.json: six steps in four jobs: inspect (the inspecting office), abate and request hearing (the
+   operator), assess and final order (Assessments), contest (the Review Commission); ten arcs, 6 of them citing the
+   rule they follow (RATIONALE.md, 2026-12-15).
+3. resources.json: 103 field offices and 9,371 operators cited, by number: organisations, not people; the 16 judges
+   deciding contests, by last name; the assessment steps name no agent.
+4. selections.json: one per inspection, its violations as instances, each contested one holding a contest
+   (2,332 inspections).
 5. trace.json: one record per step and metric.
-   - days: the inspection from start to end; each later step the days it ran past the inspection's end (or the
-     bill), to its last violation's date (terminated, billed, final): 0 where it was done by then, as most
-     abatements are, during the inspection (107,533 violations, against 39,588 abated after). No date in the cut is
-     out of order.
+   - days: the inspection from start to end; each later step the days it ran past the inspection's end (the bill
+     for the hearing's request, the request for the contest, the decision, or the bill where nothing is contested, for
+     the final order), to its last violation's date (terminated, billed, requested, decided, final): 0 where it was
+     done by then, as most abatements are, during the inspection (107,533 violations, against 39,588 abated after).
+     Out of order: of the 16,223 contests, 2 decided before the bill and 480 after the final order.
    - hours: the inspection's hours logged, all inspectors.
-6. dataset.json: days accumulate along paths; the forecasts read the descriptors read before the violations' fields
-   were added (uses), so earlier results stand; the fields' worth is tested apart (RESULTS.md).
+6. dataset.json: days accumulate along paths; the forecasts read the inspection's descriptors, the mine employee
+   hours, mine parts worked and miles from office among them since 2026-12-16 (results before it read without them),
+   and of a violation's whether it is significant and substantial (uses); its other fields' worth is tested apart
+   (RESULTS.md).
 
 Not done: each violation's own steps (a project's steps run to its last violation); the inspectors themselves (only
 their office is recorded); penalties as a metric.
@@ -69,12 +76,19 @@ it, up to 300 inspections a quarter; the first quarter is history only.
 5. Only finished work is kept, every violation through to a final order: the latest inspections lean to the quick
    ones, most in the last forward fold, where calibration is then optimistic.
 6. No tools or materials.
+7. The final order is a set period, not work, so its forecast is easy by construction: about 45 days from the bill,
+   the mail and 30 days, or 41 from a contest's decision, 40 days by law.
+8. A contest is known only once the operator requests the hearing, after the bill: a forecast made before that with
+   the whole selection given knows too much.
 
 ## Mapping assumptions
 
 - Inspect: INSPECTION_BEGIN_DT to INSPECTION_END_DT, plus a day; hours SUM(TOTAL_INSP_HOURS). Agent: INSPECT_OFFICE_CD.
 - Abate: from the inspection's end to the last TERMINATION_DT. Agent: the VIOLATOR_IDs cited.
-- Assess: from the inspection's end to the last BILL_PRINT_DT. Final order: from that to the last FINAL_ORDER_DT.
+- Assess: from the inspection's end to the last BILL_PRINT_DT. Request hearing: from that to the last CONTEST_DT
+  (ContestedViolations, by citation number). Agent: the VIOLATOR_IDs contesting. Contest: from that to the last
+  DECISION_DT. Agent: JUDGE_LAST_NAME. Final order: from the last bill, or the last
+  decision where later, to the last FINAL_ORDER_DT.
 - Commodity: PRIMARY_CANVASS; mine type: CURRENT_MINE_TYPE; employees: AVG_EMPLOYEE_CNT.
 
 ## Checklist
@@ -86,7 +100,7 @@ tables are in RESULTS.md.
 
 | Item | Status | Note |
 |---|---|---|
-| Specification to process mapping | ✓ | An inspection with violations derives abate, assess and final order; without, inspect alone. |
+| Specification to process mapping | ✓ | An inspection with violations derives abate, assess and final order, and request hearing and contest where a penalty was contested; without, inspect alone. |
 | Extension | ☐ | Violations are added as they are cited: to replay. |
 | Contracts and self-selection | – | Offices are assigned their mines. |
 | Eligibility, floors and experience | – | Inspector qualifications are not recorded. |

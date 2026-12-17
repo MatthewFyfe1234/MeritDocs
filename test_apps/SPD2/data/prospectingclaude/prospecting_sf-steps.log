@@ -1,0 +1,11 @@
+  none: 1420 step forecasts
+  month: 1420 step forecasts
+  placebo: 1420 step forecasts
+  month, fallback: 1420 step forecasts
+
+Each step on the permits every run forecast there: typical error, over at r 0.8
+  close (n 128): none 83% (0.31) | month 81% (0.34) | placebo 97% (0.38) | month, fallback 81% (0.34)
+  final (n 477): none 98% (0.52) | month 97% (0.52) | placebo 97% (0.53) | month, fallback 97% (0.52)
+  foundation (n 66): none 113% (0.58) | month 95% (0.52) | placebo 168% (0.58) | month, fallback 95% (0.52)
+  frame (n 169): none 74% (0.37) | month 72% (0.36) | placebo 86% (0.42) | month, fallback 72% (0.36)
+  review (n 459): none 100% (0.33) | month 100% (0.32) | placebo 100% (0.34) | month, fallback 100% (0.32)

@@ -1,0 +1,28 @@
+scales duration, both arms bounded-cap-filed: 412 projects
+  all (n 412): model 104%, baseline 57%; the model closer in 125, further in 283, sign test p 3.48e-15
+by step held:
+  Answer (n 187): model 206%, baseline 57%; the model closer in 35, further in 152, sign test p 1.39e-18
+  Close (n 412): model 104%, baseline 57%; the model closer in 125, further in 283, sign test p 3.48e-15
+  Complaint (n 412): model 104%, baseline 57%; the model closer in 125, further in 283, sign test p 3.48e-15
+  Motion for summary judgment (n 24): model 595%, baseline 218%; the model closer in 0, further in 24, sign test p 1.19e-07
+  Motion to dismiss (n 93): model 297%, baseline 81%; the model closer in 13, further in 80, sign test p 6.22e-13
+  Response to summary judgment (n 13): model 628%, baseline 235%; the model closer in 0, further in 13, sign test p 0.000244
+  Response to the motion to dismiss (n 45): model 368%, baseline 116%; the model closer in 2, further in 43, sign test p 5.89e-11
+  Ruling on summary judgment (n 14): model 595%, baseline 190%; the model closer in 0, further in 14, sign test p 0.000122
+  Ruling on the motion to dismiss (n 36): model 351%, baseline 101%; the model closer in 4, further in 32, sign test p 1.94e-06
+  Serve the defendant (n 279): model 109%, baseline 53%; the model closer in 88, further in 191, sign test p 6.57e-10
+  Settlement conference (n 47): model 273%, baseline 65%; the model closer in 4, further in 43, sign test p 2.78e-09
+by number of steps:
+  2 steps (n 60): model 61%, baseline 66%; the model closer in 24, further in 32, sign test p 0.35
+  3 steps (n 140): model 54%, baseline 47%; the model closer in 66, further in 74, sign test p 0.554
+  4 steps (n 111): model 186%, baseline 51%; the model closer in 26, further in 85, sign test p 1.7e-08
+  5 steps (n 51): model 270%, baseline 53%; the model closer in 8, further in 43, sign test p 6.87e-07
+  6 steps (n 34): model 329%, baseline 111%; the model closer in 1, further in 33, sign test p 4.07e-09
+by shape, the commonest:
+  Close, Complaint, Serve the defendant (n 106): model 45%, baseline 46%; the model closer in 58, further in 48, sign test p 0.382
+  Answer, Close, Complaint, Serve the defendant (n 85): model 186%, baseline 55%; the model closer in 20, further in 65, sign test p 1.03e-06
+  Close, Complaint (n 60): model 61%, baseline 66%; the model closer in 24, further in 32, sign test p 0.35
+  Answer, Close, Complaint (n 26): model 92%, baseline 55%; the model closer in 6, further in 20, sign test p 0.00936
+  Answer, Close, Complaint, Serve the defendant, Settlement conference (n 20): model 251%, baseline 40%; the model closer in 2, further in 18, sign test p 0.000402
+  Answer, Close, Complaint, Motion to dismiss, Serve the defendant (n 13): model 92%, baseline 40%; the model closer in 3, further in 10, sign test p 0.0923
+  Close, Complaint, Motion to dismiss, Response to the motion to dismiss, Ruling on the motion to dismiss, Serve the defendant (n 10): model 270%, baseline 113%; the model closer in 0, further in 10, sign test p 0.00195

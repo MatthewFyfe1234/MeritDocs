@@ -27,7 +27,7 @@ import zlib
 from business.analysis.forecasting import distribution, percentile
 from business.analysis.experience import executed
 from business.project import context_of
-from simulation import across
+from simulation import across, each
 from simulation.agent_view import View, read
 from simulation.claims import collect
 from simulation.descriptors import RUNS
@@ -36,7 +36,7 @@ from simulation.scoring import beyond, q, shown
 from simulation.trust import spearman
 
 MIN, K, LIKE = 10, 20, 0.15
-AGENTS = ("levy", "lade", "hot", "msha", "sf-buildings", "bpic2012", "moodle", "scales", "wahis")
+AGENTS = ("levy", "lade", "hot", "msha", "sf-buildings", "bpic2012", "moodle", "scales", "wahis", "taipei")
 
 
 def own_found(view, i, steps, a):
@@ -68,7 +68,7 @@ def run(dataset, metric, per_fold, say):
             if (row["project"], s) in who and y > 0 and m > 0:
                 a, t = who[(row["project"], s)]
                 points.append((a, s, t, row["project"], math.log(y / m)))
-    if dataset == "mimic-iv":
+    if dataset == "mimic-iv-hospital":
         first = lambda p: zlib.crc32(p[3].encode()) % 2 == 0
     else:
         times = sorted(p[2] for p in points if p[2])
@@ -139,14 +139,11 @@ def run(dataset, metric, per_fold, say):
 
 
 def main(which):
-    for dataset, metric, per_fold in RUNS:
-        if dataset not in AGENTS or which not in ("all", dataset):
-            continue
+    def act(item):
+        dataset, metric, per_fold = item
         with across("risk-model.txt", dataset, list(AGENTS)):
-            try:
-                run(dataset, metric, per_fold, lambda s="": print(s, flush=True))
-            except Exception as e:
-                print(f"{dataset}: failed, {type(e).__name__}: {e}")
+            run(dataset, metric, per_fold, lambda s="": print(s, flush=True))
+    each([r for r in RUNS if r[0] in AGENTS and which in ("all", r[0])], act)
 
 
 if __name__ == "__main__":

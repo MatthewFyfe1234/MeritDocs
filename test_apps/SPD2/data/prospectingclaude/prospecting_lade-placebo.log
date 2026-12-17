@@ -1,0 +1,16 @@
+run: forecast median | over r 0.5 | |a-f|/f | |a-f|/a | |log a/f| | |a-f| minutes | n
+  none: 109 | 0.48 | 31% | 27% | 0.288 | 39 | 415
+  hour: 112 | 0.47 | 29% | 27% | 0.278 | 36 | 414
+  placebo: 109 | 0.49 | 29% | 28% | 0.291 | 38 | 414
+  placebo1: 106 | 0.49 | 32% | 28% | 0.297 | 39 | 415
+  placebo2: 108 | 0.49 | 34% | 29% | 0.320 | 41 | 415
+  placebo3: 107 | 0.49 | 32% | 28% | 0.306 | 39 | 414
+On the 415 pickups every run forecast: |a-f|/f (0 or less a miss), over at r 0.8
+  none: 31%, 0.19
+  hour: 29%, 0.20
+  placebo: 30%, 0.20
+  placebo1: 32%, 0.20
+  placebo2: 34%, 0.18
+  placebo3: 32%, 0.20
+Forecast without context but not with placebo1: 0, their error without context -
+placebo1 forecast / none, per pickup: quartiles [0.95, 0.99, 1.02]

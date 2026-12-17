@@ -1,62 +1,58 @@
-== dslib-it
+== dslib-it  (made 2026-12-17 10:13)
 
-descriptors-numerical-duration: dslib-it duration, 15 projects tested
-  whole project: model 38%, baseline -, scored on 14 (forecast: model 14, baseline 0, both 0)
-  over at r 0.5 (nominal 0.50): model 0.43, baseline -
-  over at r 0.8 (nominal 0.20): model 0.21, baseline -
-  over at r 0.9 (nominal 0.10): model 0.21, baseline -
-  step analysis-conceptual-design (n 7): model inf%, plain 515%, over at r 0.5 / 0.8 0.67 / 0.67
-  step bug-fixing (n 9): model 83%, plain 108%, over at r 0.5 / 0.8 0.50 / 0.50
-  step business-analysis (n 9): model 22%, plain 91%, over at r 0.5 / 0.8 0.56 / 0.44
-  step coding (n 14): model 87%, plain 94%, over at r 0.5 / 0.8 0.46 / 0.23
-  step deploy-to-production (n 3): model 33%, plain 33%, over at r 0.5 / 0.8 0.33 / 0.33
-  step design-integration-mapping (n 3): model 0%, plain 94%, over at r 0.5 / 0.8 0.67 / 0.33
+descriptors-numerical-duration: dslib-it duration, 16 projects tested
+  whole project: model -, baseline -, scored on 0 (forecast: model 0, baseline 0, both 0)
+  over at r 0.5 (nominal 0.50): model -, baseline -
+  over at r 0.8 (nominal 0.20): model -, baseline -
+  over at r 0.9 (nominal 0.10): model -, baseline -
+  step analysis-conceptual-design (n 8): model -, plain -, over at r 0.5 / 0.8 - / -
+  step bug-fixing (n 10): model -, plain -, over at r 0.5 / 0.8 - / -
+  step business-analysis (n 10): model -, plain -, over at r 0.5 / 0.8 - / -
+  step coding (n 15): model -, plain -, over at r 0.5 / 0.8 - / -
+  step deploy-to-production (n 4): model -, plain -, over at r 0.5 / 0.8 - / -
+  step design-integration-mapping (n 3): model -, plain -, over at r 0.5 / 0.8 - / -
   step design-isp-design (n 1): model -, plain -, over at r 0.5 / 0.8 - / -
-  step kick-off (n 15): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
-  step project-management (n 15): model 37%, plain 55%, over at r 0.5 / 0.8 0.43 / 0.29
-  step requirements (n 4): model 101%, plain 101%, over at r 0.5 / 0.8 0.50 / 0.25
-  step technical-assembly-test (n 5): model 800%, plain 247%, over at r 0.5 / 0.8 0.75 / 0.25
-  step technical-design (n 12): model 39%, plain 93%, over at r 0.5 / 0.8 0.42 / 0.25
-  step test-coordination (n 8): model 48%, plain 78%, over at r 0.5 / 0.8 0.29 / 0.14
-  step test-execution (n 11): model 76%, plain 62%, over at r 0.5 / 0.8 0.50 / 0.40
+  step kick-off (n 16): model -, plain -, over at r 0.5 / 0.8 - / -
+  step project-management (n 16): model -, plain -, over at r 0.5 / 0.8 - / -
+  step requirements (n 4): model -, plain -, over at r 0.5 / 0.8 - / -
+  step technical-assembly-test (n 5): model -, plain -, over at r 0.5 / 0.8 - / -
+  step technical-design (n 13): model -, plain -, over at r 0.5 / 0.8 - / -
+  step test-coordination (n 9): model -, plain -, over at r 0.5 / 0.8 - / -
+  step test-execution (n 12): model -, plain -, over at r 0.5 / 0.8 - / -
   step test-ict-regression-testing (n 1): model -, plain -, over at r 0.5 / 0.8 - / -
-  step test-preparation (n 9): model 94%, plain 77%, over at r 0.5 / 0.8 0.38 / 0.25
-  step uat-support (n 3): model 433%, plain 144%, over at r 0.5 / 0.8 0.50 / 0.50
-  step user-interface-design (n 4): model 128%, plain 128%, over at r 0.5 / 0.8 0.50 / 0.25
-  step validation-and-support (n 8): model 33%, plain 92%, over at r 0.5 / 0.8 0.43 / 0.29
+  step test-preparation (n 9): model -, plain -, over at r 0.5 / 0.8 - / -
+  step uat-support (n 4): model -, plain -, over at r 0.5 / 0.8 - / -
+  step user-interface-design (n 4): model -, plain -, over at r 0.5 / 0.8 - / -
+  step validation-and-support (n 8): model -, plain -, over at r 0.5 / 0.8 - / -
 
-descriptors-categorical-duration: dslib-it duration, 15 projects tested
-  whole project: model 59%, baseline 94%, scored on 14 (forecast: model 14, baseline 15, both 14)
-  over at r 0.5 (nominal 0.50): model 0.29, baseline 0.57
-  over at r 0.8 (nominal 0.20): model 0.14, baseline 0.21
-  over at r 0.9 (nominal 0.10): model 0.07, baseline 0.14
-  step analysis-conceptual-design (n 7): model 735%, plain 515%, over at r 0.5 / 0.8 0.67 / 0.33
-  step bug-fixing (n 9): model 151%, plain 108%, over at r 0.5 / 0.8 0.50 / 0.25
-  step business-analysis (n 9): model 420%, plain 91%, over at r 0.5 / 0.8 0.56 / 0.22
-  step coding (n 14): model 94%, plain 94%, over at r 0.5 / 0.8 0.54 / 0.23
-  step deploy-to-production (n 3): model 33%, plain 33%, over at r 0.5 / 0.8 0.33 / 0.33
+descriptors-categorical-duration: dslib-it duration, 16 projects tested
+  whole project: model 72%, baseline 81%, scored on 15 (forecast: model 15, baseline 16, both 15)
+  over at r 0.5 (nominal 0.50): model 0.27, baseline 0.53
+  over at r 0.8 (nominal 0.20): model 0.13, baseline 0.20
+  over at r 0.9 (nominal 0.10): model 0.13, baseline 0.13
+  step analysis-conceptual-design (n 8): model 930%, plain 930%, over at r 0.5 / 0.8 0.57 / 0.29
+  step bug-fixing (n 10): model 133%, plain 133%, over at r 0.5 / 0.8 0.56 / 0.22
+  step business-analysis (n 10): model 92%, plain 92%, over at r 0.5 / 0.8 0.50 / 0.20
+  step coding (n 15): model 96%, plain 96%, over at r 0.5 / 0.8 0.50 / 0.21
+  step deploy-to-production (n 4): model 60%, plain 60%, over at r 0.5 / 0.8 0.50 / 0.25
   step design-integration-mapping (n 3): model 0%, plain 94%, over at r 0.5 / 0.8 0.67 / 0.33
   step design-isp-design (n 1): model -, plain -, over at r 0.5 / 0.8 - / -
-  step kick-off (n 15): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
-  step project-management (n 15): model 54%, plain 55%, over at r 0.5 / 0.8 0.50 / 0.21
+  step kick-off (n 16): model inf%, plain inf%, over at r 0.5 / 0.8 0.53 / 0.53
+  step project-management (n 16): model 69%, plain 69%, over at r 0.5 / 0.8 0.53 / 0.20
   step requirements (n 4): model 101%, plain 101%, over at r 0.5 / 0.8 0.50 / 0.25
   step technical-assembly-test (n 5): model 800%, plain 247%, over at r 0.5 / 0.8 0.75 / 0.25
-  step technical-design (n 12): model 93%, plain 93%, over at r 0.5 / 0.8 0.50 / 0.25
-  step test-coordination (n 8): model 78%, plain 78%, over at r 0.5 / 0.8 0.43 / 0.29
-  step test-execution (n 11): model 62%, plain 62%, over at r 0.5 / 0.8 0.50 / 0.30
+  step technical-design (n 13): model 70%, plain 68%, over at r 0.5 / 0.8 0.46 / 0.23
+  step test-coordination (n 9): model 72%, plain 72%, over at r 0.5 / 0.8 0.50 / 0.25
+  step test-execution (n 12): model 67%, plain 67%, over at r 0.5 / 0.8 0.45 / 0.27
   step test-ict-regression-testing (n 1): model -, plain -, over at r 0.5 / 0.8 - / -
   step test-preparation (n 9): model 86%, plain 77%, over at r 0.5 / 0.8 0.38 / 0.25
-  step uat-support (n 3): model 433%, plain 144%, over at r 0.5 / 0.8 0.50 / 0.50
+  step uat-support (n 4): model 200%, plain 200%, over at r 0.5 / 0.8 0.67 / 0.33
   step user-interface-design (n 4): model 128%, plain 128%, over at r 0.5 / 0.8 0.50 / 0.25
   step validation-and-support (n 8): model 92%, plain 92%, over at r 0.5 / 0.8 0.57 / 0.29
 
-dslib-it, whole project: typical error, each run on what it forecast | on the 14 projects every run forecast, with the share over at r 0.8
-  on: 14 of 15 forecast, 38% | 38%, 0.21
-  numerical: 14 of 15 forecast, 38% | 38%, 0.21
-  categorical: 14 of 15 forecast, 59% | 59%, 0.14
-  off: 14 of 15 forecast, 59% | 59%, 0.14
+dslib-it: no project every run forecast
 
-== dslib-construction
+== dslib-construction  (made 2026-12-17 10:14)
 
 descriptors-numerical-duration: dslib-construction duration, 24 projects tested
   whole project: model 7%, baseline 14%, scored on 15 (forecast: model 24, baseline 15, both 15)
@@ -65,7 +61,7 @@ descriptors-numerical-duration: dslib-construction duration, 24 projects tested
   over at r 0.9 (nominal 0.10): model 0.07, baseline 0.37
   step airtightness (n 4): model 102%, plain 102%, over at r 0.5 / 0.8 0.50 / 0.25
   step elec-1 (n 15): model 1%, plain 0%, over at r 0.5 / 0.8 0.47 / 0.20
-  step elec-2 (n 11): model 0%, plain 0%, over at r 0.5 / 0.8 0.73 / 0.36
+  step elec-2 (n 11): model 0%, plain 0%, over at r 0.5 / 0.8 0.55 / 0.36
   step elec-finish (n 15): model 7%, plain 0%, over at r 0.5 / 0.8 0.40 / 0.27
   step exterior-joinery (n 4): model 12%, plain 12%, over at r 0.5 / 0.8 0.50 / 0.25
   step floor-finish (n 15): model 21%, plain 50%, over at r 0.5 / 0.8 0.53 / 0.20
@@ -73,16 +69,16 @@ descriptors-numerical-duration: dslib-construction duration, 24 projects tested
   step flooring (n 19): model 5%, plain 0%, over at r 0.5 / 0.8 0.47 / 0.21
   step foundations (n 7): model 7%, plain 12%, over at r 0.5 / 0.8 0.57 / 0.43
   step joinery (n 19): model 2%, plain 0%, over at r 0.5 / 0.8 0.53 / 0.21
-  step joinery-survey (n 11): model 0%, plain 0%, over at r 0.5 / 0.8 0.41 / 0.32
+  step joinery-survey (n 11): model 0%, plain 0%, over at r 0.5 / 0.8 0.41 / 0.23
   step kitchen (n 13): model 0%, plain 0%, over at r 0.5 / 0.8 0.46 / 0.31
-  step kitchen-survey (n 11): model 0%, plain 0%, over at r 0.5 / 0.8 0.50 / 0.32
+  step kitchen-survey (n 11): model 0%, plain 0%, over at r 0.5 / 0.8 0.50 / 0.23
   step odd-jobs (n 7): model 84%, plain 38%, over at r 0.5 / 0.8 0.43 / 0.29
   step painting (n 6): model 28%, plain 40%, over at r 0.5 / 0.8 0.50 / 0.33
   step plaster (n 19): model 5%, plain 10%, over at r 0.5 / 0.8 0.47 / 0.21
   step plaster-finish (n 11): model 29%, plain 0%, over at r 0.5 / 0.8 0.45 / 0.18
   step plumb-1 (n 15): model 0%, plain 0%, over at r 0.5 / 0.8 0.53 / 0.20
-  step plumb-2 (n 11): model 0%, plain 0%, over at r 0.5 / 0.8 0.59 / 0.32
-  step plumb-3 (n 11): model 0%, plain 0%, over at r 0.5 / 0.8 0.50 / 0.32
+  step plumb-2 (n 11): model 0%, plain 0%, over at r 0.5 / 0.8 0.50 / 0.18
+  step plumb-3 (n 11): model 0%, plain 0%, over at r 0.5 / 0.8 0.50 / 0.18
   step plumb-finish (n 15): model 10%, plain 20%, over at r 0.5 / 0.8 0.47 / 0.20
   step preparation (n 6): model 68%, plain 50%, over at r 0.5 / 0.8 0.33 / 0.17
   step roof (n 4): model 29%, plain 29%, over at r 0.5 / 0.8 0.50 / 0.25
@@ -96,7 +92,7 @@ descriptors-numerical-duration: dslib-construction duration, 24 projects tested
   step underfloor (n 6): model 10%, plain 0%, over at r 0.5 / 0.8 0.50 / 0.17
   step utilities (n 11): model 34%, plain 0%, over at r 0.5 / 0.8 0.55 / 0.27
   step vent-1 (n 15): model 0%, plain 0%, over at r 0.5 / 0.8 0.47 / 0.20
-  step vent-2 (n 11): model 0%, plain 0%, over at r 0.5 / 0.8 0.59 / 0.32
+  step vent-2 (n 11): model 0%, plain 0%, over at r 0.5 / 0.8 0.50 / 0.23
   step vent-finish (n 15): model 43%, plain 40%, over at r 0.5 / 0.8 0.47 / 0.27
   step water (n 14): model 3%, plain 0%, over at r 0.5 / 0.8 0.50 / 0.21
 
@@ -148,12 +144,12 @@ dslib-construction, whole project: typical error, each run on what it forecast |
   categorical: 24 of 24 forecast, 30% | 30%, 0.29
   off: 24 of 24 forecast, 30% | 30%, 0.29
 
-== levy
+== levy  (made 2026-12-17 10:14)
 
 descriptors-numerical-hours: levy hours, 155 projects tested
-  whole project: model 34%, baseline 34%, scored on 144 (forecast: model 155, baseline 144, both 144)
-  over at r 0.5 (nominal 0.50): model 0.38, baseline 0.49
-  over at r 0.8 (nominal 0.20): model 0.15, baseline 0.25
+  whole project: model 33%, baseline 34%, scored on 144 (forecast: model 155, baseline 144, both 144)
+  over at r 0.5 (nominal 0.50): model 0.41, baseline 0.49
+  over at r 0.8 (nominal 0.20): model 0.17, baseline 0.25
   over at r 0.9 (nominal 0.10): model 0.12, baseline 0.17
   step final-qc (n 155): model 65%, plain 69%, over at r 0.5 / 0.8 0.53 / 0.19
   step fix (n 4): model 195%, plain 68%, over at r 0.5 / 0.8 0.50 / 0.50
@@ -167,28 +163,28 @@ descriptors-numerical-hours: levy hours, 155 projects tested
   step round-grinding (n 93): model 48%, plain 70%, over at r 0.5 / 0.8 0.48 / 0.20
 
 descriptors-categorical-hours: levy hours, 155 projects tested
-  whole project: model 48%, baseline 63%, scored on 150 (forecast: model 150, baseline 155, both 150)
+  whole project: model 49%, baseline 63%, scored on 148 (forecast: model 148, baseline 155, both 148)
   over at r 0.5 (nominal 0.50): model 0.38, baseline 0.50
-  over at r 0.8 (nominal 0.20): model 0.21, baseline 0.21
-  over at r 0.9 (nominal 0.10): model 0.17, baseline 0.13
-  step final-qc (n 155): model 67%, plain 69%, over at r 0.5 / 0.8 0.52 / 0.19
-  step fix (n 4): model 55%, plain 68%, over at r 0.5 / 0.8 0.50 / 0.50
-  step flat-grinding (n 52): model 68%, plain 66%, over at r 0.5 / 0.8 0.52 / 0.24
+  over at r 0.8 (nominal 0.20): model 0.22, baseline 0.21
+  over at r 0.9 (nominal 0.10): model 0.17, baseline 0.12
+  step final-qc (n 155): model 70%, plain 69%, over at r 0.5 / 0.8 0.51 / 0.20
+  step fix (n 4): model 388%, plain 389%, over at r 0.5 / 0.8 1.00 / 1.00
+  step flat-grinding (n 52): model 68%, plain 66%, over at r 0.5 / 0.8 0.51 / 0.22
   step heat (n 6): model 66%, plain 3234%, over at r 0.5 / 0.8 0.60 / 0.40
-  step lapping (n 108): model 61%, plain 58%, over at r 0.5 / 0.8 0.49 / 0.21
-  step laser (n 134): model 59%, plain 56%, over at r 0.5 / 0.8 0.51 / 0.21
-  step machining (n 136): model 55%, plain 55%, over at r 0.5 / 0.8 0.51 / 0.21
-  step machining-qc (n 136): model 55%, plain 53%, over at r 0.5 / 0.8 0.46 / 0.20
-  step packing (n 155): model 0%, plain 0%, over at r 0.5 / 0.8 0.65 / 0.21
-  step round-grinding (n 93): model 59%, plain 70%, over at r 0.5 / 0.8 0.53 / 0.25
+  step lapping (n 108): model 61%, plain 57%, over at r 0.5 / 0.8 0.49 / 0.20
+  step laser (n 134): model 59%, plain 55%, over at r 0.5 / 0.8 0.50 / 0.21
+  step machining (n 136): model 54%, plain 53%, over at r 0.5 / 0.8 0.51 / 0.21
+  step machining-qc (n 136): model 55%, plain 53%, over at r 0.5 / 0.8 0.45 / 0.19
+  step packing (n 155): model 0%, plain 0%, over at r 0.5 / 0.8 0.64 / 0.19
+  step round-grinding (n 93): model 58%, plain 70%, over at r 0.5 / 0.8 0.52 / 0.24
 
-levy, whole project: typical error, each run on what it forecast | on the 150 projects every run forecast, with the share over at r 0.8
-  on: 150 of 155 forecast, 35% | 35%, 0.23
-  numerical: 155 of 155 forecast, 34% | 34%, 0.14
-  categorical: 150 of 155 forecast, 48% | 48%, 0.21
+levy, whole project: typical error, each run on what it forecast | on the 148 projects every run forecast, with the share over at r 0.8
+  on: 150 of 155 forecast, 34% | 34%, 0.22
+  numerical: 155 of 155 forecast, 33% | 32%, 0.16
+  categorical: 148 of 155 forecast, 49% | 49%, 0.22
   off: 155 of 155 forecast, 52% | 51%, 0.17
 
-== pharma
+== pharma  (made 2026-12-17 10:16)
 
 descriptors-numerical-hours: pharma hours, 500 projects tested
   whole project: model 20%, baseline 20%, scored on 500 (forecast: model 500, baseline 500, both 500)
@@ -212,7 +208,7 @@ pharma, whole project: typical error, each run on what it forecast | on the 468 
   categorical: 468 of 500 forecast, 5% | 5%, 0.22
   off: 500 of 500 forecast, 44% | 44%, 0.19
 
-== hot
+== hot  (made 2026-12-17 10:14)
 
 descriptors-numerical-work: hot work, 500 projects tested
   whole project: model 100%, baseline 100%, scored on 500 (forecast: model 500, baseline 500, both 500)
@@ -243,7 +239,7 @@ hot, whole project: typical error, each run on what it forecast | on the 50 proj
       check numerical: typical error 682%
       check categorical: exceeded at r 0.8 in 0.58; typical error 351%
 
-== moodle
+== moodle  (made 2026-12-17 08:23)
 
 descriptors-numerical-turnaround: moodle turnaround, 500 projects tested
   whole project: model 60%, baseline 62%, scored on 500 (forecast: model 500, baseline 500, both 500)
@@ -271,7 +267,7 @@ moodle, whole project: typical error, each run on what it forecast | on the 500 
   categorical: 500 of 500 forecast, 60% | 60%, 0.24
   off: 500 of 500 forecast, 60% | 60%, 0.24
 
-== bpic2012
+== bpic2012  (made 2026-12-17 10:17)
 
 descriptors-numerical-turnaround: bpic2012 turnaround, 500 projects tested
   whole project: model 67%, baseline 60%, scored on 500 (forecast: model 500, baseline 500, both 500)
@@ -301,130 +297,139 @@ bpic2012, whole project: typical error, each run on what it forecast | on the 50
   categorical: 500 of 500 forecast, 65% | 65%, 0.30
   off: 500 of 500 forecast, 65% | 65%, 0.30
 
-== scales
+== scales  (made 2026-12-17 08:25)
 
 descriptors-numerical-duration: scales duration, 500 projects tested
-  whole project: model 59%, baseline 58%, scored on 451 (forecast: model 494, baseline 451, both 451)
-  over at r 0.5 (nominal 0.50): model 0.66, baseline 0.68
-  over at r 0.8 (nominal 0.20): model 0.41, baseline 0.43
+  whole project: model 58%, baseline 59%, scored on 448 (forecast: model 491, baseline 448, both 448)
+  over at r 0.5 (nominal 0.50): model 0.66, baseline 0.65
+  over at r 0.8 (nominal 0.20): model 0.41, baseline 0.42
   over at r 0.9 (nominal 0.10): model 0.30, baseline 0.33
-  step answer (n 233): model 46%, plain 46%, over at r 0.5 / 0.8 0.55 / 0.27
-  step close (n 500): model 83%, plain 82%, over at r 0.5 / 0.8 0.61 / 0.38
+  step answer (n 233): model 51%, plain 50%, over at r 0.5 / 0.8 0.54 / 0.26
+  step close (n 500): model 83%, plain 83%, over at r 0.5 / 0.8 0.62 / 0.39
   step complaint (n 500): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
   step mtd (n 134): model 38%, plain 38%, over at r 0.5 / 0.8 0.62 / 0.32
-  step mtd-response (n 66): model 25%, plain 26%, over at r 0.5 / 0.8 0.62 / 0.26
-  step mtd-ruling (n 66): model 83%, plain 83%, over at r 0.5 / 0.8 0.60 / 0.38
-  step settlement (n 79): model 80%, plain 80%, over at r 0.5 / 0.8 0.71 / 0.57
-  step sj (n 37): model 94%, plain 94%, over at r 0.5 / 0.8 0.81 / 0.74
-  step sj-response (n 22): model 64%, plain 59%, over at r 0.5 / 0.8 0.94 / 0.53
-  step sj-ruling (n 26): model 154%, plain 154%, over at r 0.5 / 0.8 1.00 / 0.60
+  step mtd-response (n 66): model 26%, plain 25%, over at r 0.5 / 0.8 0.63 / 0.26
+  step mtd-ruling (n 65): model 82%, plain 82%, over at r 0.5 / 0.8 0.62 / 0.37
+  step serve (n 324): model 71%, plain 71%, over at r 0.5 / 0.8 0.45 / 0.18
+  step settlement (n 79): model 77%, plain 77%, over at r 0.5 / 0.8 0.70 / 0.56
+  step sj (n 37): model 81%, plain 81%, over at r 0.5 / 0.8 0.79 / 0.71
+  step sj-reply (n 13): model 88%, plain 88%, over at r 0.5 / 0.8 0.71 / 0.29
+  step sj-response (n 21): model 57%, plain 52%, over at r 0.5 / 0.8 1.00 / 0.57
+  step sj-ruling (n 26): model 98%, plain 90%, over at r 0.5 / 0.8 0.94 / 0.47
 
 descriptors-categorical-duration: scales duration, 500 projects tested
-  whole project: model 56%, baseline 72%, scored on 451 (forecast: model 451, baseline 493, both 451)
-  over at r 0.5 (nominal 0.50): model 0.66, baseline 0.69
-  over at r 0.8 (nominal 0.20): model 0.43, baseline 0.47
-  over at r 0.9 (nominal 0.10): model 0.31, baseline 0.39
-  step answer (n 233): model 43%, plain 44%, over at r 0.5 / 0.8 0.55 / 0.27
-  step close (n 500): model 78%, plain 77%, over at r 0.5 / 0.8 0.63 / 0.39
+  whole project: model 55%, baseline 66%, scored on 431 (forecast: model 446, baseline 465, both 431)
+  over at r 0.5 (nominal 0.50): model 0.65, baseline 0.68
+  over at r 0.8 (nominal 0.20): model 0.42, baseline 0.45
+  over at r 0.9 (nominal 0.10): model 0.31, baseline 0.37
+  step answer (n 233): model 47%, plain 50%, over at r 0.5 / 0.8 0.56 / 0.32
+  step close (n 500): model 78%, plain 79%, over at r 0.5 / 0.8 0.63 / 0.39
   step complaint (n 500): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
-  step mtd (n 134): model 34%, plain 30%, over at r 0.5 / 0.8 0.53 / 0.26
-  step mtd-response (n 66): model 21%, plain 23%, over at r 0.5 / 0.8 0.60 / 0.27
-  step mtd-ruling (n 66): model 81%, plain 71%, over at r 0.5 / 0.8 0.60 / 0.36
-  step settlement (n 79): model 81%, plain 72%, over at r 0.5 / 0.8 0.68 / 0.55
-  step sj (n 37): model 51%, plain 61%, over at r 0.5 / 0.8 0.69 / 0.38
-  step sj-response (n 22): model 36%, plain 40%, over at r 0.5 / 0.8 1.00 / 0.71
-  step sj-ruling (n 26): model 155%, plain 118%, over at r 0.5 / 0.8 1.00 / 0.75
+  step mtd (n 134): model 35%, plain 38%, over at r 0.5 / 0.8 0.58 / 0.29
+  step mtd-response (n 66): model 22%, plain 24%, over at r 0.5 / 0.8 0.60 / 0.27
+  step mtd-ruling (n 65): model 82%, plain 72%, over at r 0.5 / 0.8 0.63 / 0.37
+  step serve (n 324): model 70%, plain 71%, over at r 0.5 / 0.8 0.43 / 0.19
+  step settlement (n 79): model 83%, plain 72%, over at r 0.5 / 0.8 0.69 / 0.56
+  step sj (n 37): model 42%, plain 59%, over at r 0.5 / 0.8 0.73 / 0.36
+  step sj-reply (n 13): model -, plain -, over at r 0.5 / 0.8 - / -
+  step sj-response (n 21): model 35%, plain 38%, over at r 0.5 / 0.8 1.00 / 0.67
+  step sj-ruling (n 26): model 243%, plain 147%, over at r 0.5 / 0.8 1.00 / 0.71
 
-scales, whole project: typical error, each run on what it forecast | on the 451 projects every run forecast, with the share over at r 0.8
-  on: 451 of 500 forecast, 56% | 56%, 0.43
-  numerical: 494 of 500 forecast, 60% | 58%, 0.41
-  categorical: 451 of 500 forecast, 56% | 56%, 0.43
-  off: 494 of 500 forecast, 60% | 58%, 0.41
+scales, whole project: typical error, each run on what it forecast | on the 446 projects every run forecast, with the share over at r 0.8
+  on: 446 of 500 forecast, 56% | 56%, 0.43
+  numerical: 491 of 500 forecast, 59% | 58%, 0.41
+  categorical: 446 of 500 forecast, 56% | 56%, 0.43
+  off: 491 of 500 forecast, 59% | 58%, 0.41
 
-== sf-buildings
+== sf-buildings  (made 2026-12-17 08:21)
 
 descriptors-numerical-days: sf-buildings days, 500 projects tested
-  whole project: model 126%, baseline 130%, scored on 484 (forecast: model 500, baseline 484, both 484)
-  over at r 0.5 (nominal 0.50): model 0.75, baseline 0.78
-  over at r 0.8 (nominal 0.20): model 0.56, baseline 0.59
-  over at r 0.9 (nominal 0.10): model 0.49, baseline 0.52
-  step close (n 144): model 85%, plain 88%, over at r 0.5 / 0.8 0.58 / 0.33
-  step final (n 500): model 136%, plain 145%, over at r 0.5 / 0.8 0.77 / 0.54
-  step foundation (n 78): model 145%, plain 200%, over at r 0.5 / 0.8 0.78 / 0.56
-  step frame (n 181): model 79%, plain 83%, over at r 0.5 / 0.8 0.69 / 0.39
-  step review (n 500): model 1137%, plain inf%, over at r 0.5 / 0.8 0.59 / 0.35
-  step start (n 17): model 403%, plain 257%, over at r 0.5 / 0.8 0.71 / 0.59
+  whole project: model 109%, baseline 116%, scored on 484 (forecast: model 500, baseline 484, both 484)
+  over at r 0.5 (nominal 0.50): model 0.74, baseline 0.76
+  over at r 0.8 (nominal 0.20): model 0.55, baseline 0.58
+  over at r 0.9 (nominal 0.10): model 0.48, baseline 0.51
+  step close (n 144): model 89%, plain 88%, over at r 0.5 / 0.8 0.58 / 0.34
+  step final (n 500): model 110%, plain 145%, over at r 0.5 / 0.8 0.74 / 0.53
+  step foundation (n 78): model 126%, plain 200%, over at r 0.5 / 0.8 0.71 / 0.59
+  step frame (n 181): model 76%, plain 83%, over at r 0.5 / 0.8 0.67 / 0.37
+  step review (n 500): model 186%, plain inf%, over at r 0.5 / 0.8 0.60 / 0.36
+  step start (n 17): model 316%, plain 257%, over at r 0.5 / 0.8 0.71 / 0.65
   Checks (scores that may be broken rather than poor; look before writing up):
-      check model: exceeded at r 0.8 in 0.56
-      check baseline: exceeded at r 0.8 in 0.59
+      check model: exceeded at r 0.8 in 0.55
+      check baseline: exceeded at r 0.8 in 0.58
 
 descriptors-categorical-days: sf-buildings days, 500 projects tested
-  whole project: model 118%, baseline 195%, scored on 485 (forecast: model 485, baseline 486, both 485)
-  over at r 0.5 (nominal 0.50): model 0.77, baseline 0.81
-  over at r 0.8 (nominal 0.20): model 0.57, baseline 0.62
+  whole project: model 110%, baseline 180%, scored on 481 (forecast: model 481, baseline 482, both 481)
+  over at r 0.5 (nominal 0.50): model 0.76, baseline 0.80
+  over at r 0.8 (nominal 0.20): model 0.56, baseline 0.62
   over at r 0.9 (nominal 0.10): model 0.50, baseline 0.53
-  step close (n 144): model 81%, plain 81%, over at r 0.5 / 0.8 0.58 / 0.30
-  step final (n 500): model 135%, plain 137%, over at r 0.5 / 0.8 0.77 / 0.54
-  step foundation (n 78): model 126%, plain 101%, over at r 0.5 / 0.8 0.76 / 0.54
-  step frame (n 181): model 83%, plain 83%, over at r 0.5 / 0.8 0.68 / 0.38
-  step review (n 500): model inf%, plain inf%, over at r 0.5 / 0.8 0.76 / 0.33
-  step start (n 17): model 350%, plain 257%, over at r 0.5 / 0.8 0.76 / 0.65
+  step close (n 144): model 76%, plain 81%, over at r 0.5 / 0.8 0.58 / 0.32
+  step final (n 500): model 124%, plain 137%, over at r 0.5 / 0.8 0.77 / 0.54
+  step foundation (n 78): model 111%, plain 89%, over at r 0.5 / 0.8 0.73 / 0.55
+  step frame (n 181): model 79%, plain 83%, over at r 0.5 / 0.8 0.67 / 0.38
+  step review (n 500): model inf%, plain inf%, over at r 0.5 / 0.8 0.74 / 0.34
+  step start (n 17): model 304%, plain 234%, over at r 0.5 / 0.8 0.75 / 0.62
   Checks (scores that may be broken rather than poor; look before writing up):
-      check model: exceeded at r 0.8 in 0.57
-      check baseline: exceeded at r 0.8 in 0.62; typical error 195%
+      check model: exceeded at r 0.8 in 0.56
+      check baseline: exceeded at r 0.8 in 0.62; typical error 180%
 
-sf-buildings, whole project: typical error, each run on what it forecast | on the 485 projects every run forecast, with the share over at r 0.8
-  on: 485 of 500 forecast, 102% | 102%, 0.55
-  numerical: 500 of 500 forecast, 127% | 122%, 0.56
-  categorical: 485 of 500 forecast, 118% | 118%, 0.57
+sf-buildings, whole project: typical error, each run on what it forecast | on the 478 projects every run forecast, with the share over at r 0.8
+  on: 478 of 500 forecast, 91% | 91%, 0.54
+  numerical: 500 of 500 forecast, 114% | 105%, 0.55
+  categorical: 481 of 500 forecast, 110% | 110%, 0.56
   off: 500 of 500 forecast, 143% | 123%, 0.57
   Checks (scores that may be broken rather than poor; look before writing up):
-      check on: exceeded at r 0.8 in 0.55
-      check numerical: exceeded at r 0.8 in 0.56
-      check categorical: exceeded at r 0.8 in 0.57
+      check on: exceeded at r 0.8 in 0.54
+      check numerical: exceeded at r 0.8 in 0.55
+      check categorical: exceeded at r 0.8 in 0.56
       check off: exceeded at r 0.8 in 0.57
 
-== msha
+== msha  (made 2026-12-17 08:25)
 
 descriptors-numerical-days: msha days, 500 projects tested
-  whole project: model 15%, baseline 17%, scored on 500 (forecast: model 500, baseline 500, both 500)
-  over at r 0.5 (nominal 0.50): model 0.48, baseline 0.53
-  over at r 0.8 (nominal 0.20): model 0.22, baseline 0.30
-  over at r 0.9 (nominal 0.10): model 0.16, baseline 0.23
-  step abate (n 366): model 100%, plain inf%, over at r 0.5 / 0.8 0.45 / 0.20
-  step assess (n 366): model 19%, plain 19%, over at r 0.5 / 0.8 0.56 / 0.22
-  step finalise (n 366): model 18%, plain 20%, over at r 0.5 / 0.8 0.44 / 0.27
-  step inspect (n 500): model 49%, plain 50%, over at r 0.5 / 0.8 0.54 / 0.22
+  whole project: model 17%, baseline 20%, scored on 495 (forecast: model 495, baseline 500, both 495)
+  over at r 0.5 (nominal 0.50): model 0.46, baseline 0.52
+  over at r 0.8 (nominal 0.20): model 0.21, baseline 0.29
+  over at r 0.9 (nominal 0.10): model 0.13, baseline 0.22
+  step abate (n 366): model 100%, plain inf%, over at r 0.5 / 0.8 0.49 / 0.19
+  step assess (n 366): model 19%, plain 19%, over at r 0.5 / 0.8 0.54 / 0.22
+  step contest (n 38): model 44%, plain 39%, over at r 0.5 / 0.8 0.48 / 0.36
+  step finalise (n 366): model 17%, plain 18%, over at r 0.5 / 0.8 0.37 / 0.21
+  step inspect (n 500): model 77%, plain 50%, over at r 0.5 / 0.8 0.55 / 0.23
+  step request (n 38): model 55%, plain 45%, over at r 0.5 / 0.8 0.58 / 0.27
 
 descriptors-categorical-days: msha days, 500 projects tested
-  whole project: model 16%, baseline 48%, scored on 500 (forecast: model 500, baseline 500, both 500)
-  over at r 0.5 (nominal 0.50): model 0.46, baseline 0.59
-  over at r 0.8 (nominal 0.20): model 0.23, baseline 0.32
-  over at r 0.9 (nominal 0.10): model 0.15, baseline 0.24
-  step abate (n 366): model inf%, plain inf%, over at r 0.5 / 0.8 0.62 / 0.25
+  whole project: model 15%, baseline 47%, scored on 493 (forecast: model 493, baseline 500, both 493)
+  over at r 0.5 (nominal 0.50): model 0.45, baseline 0.58
+  over at r 0.8 (nominal 0.20): model 0.20, baseline 0.31
+  over at r 0.9 (nominal 0.10): model 0.12, baseline 0.24
+  step abate (n 366): model inf%, plain inf%, over at r 0.5 / 0.8 0.62 / 0.24
   step assess (n 366): model 19%, plain 19%, over at r 0.5 / 0.8 0.55 / 0.24
-  step finalise (n 366): model 20%, plain 20%, over at r 0.5 / 0.8 0.43 / 0.34
+  step contest (n 38): model 32%, plain 39%, over at r 0.5 / 0.8 0.50 / 0.32
+  step finalise (n 366): model 18%, plain 18%, over at r 0.5 / 0.8 0.34 / 0.27
   step inspect (n 500): model 50%, plain 50%, over at r 0.5 / 0.8 0.52 / 0.25
+  step request (n 38): model 47%, plain 45%, over at r 0.5 / 0.8 0.53 / 0.24
 
-msha, whole project: typical error, each run on what it forecast | on the 500 projects every run forecast, with the share over at r 0.8
-  on: 500 of 500 forecast, 16% | 16%, 0.21
-  numerical: 500 of 500 forecast, 15% | 15%, 0.22
-  categorical: 500 of 500 forecast, 16% | 16%, 0.23
-  off: 500 of 500 forecast, 16% | 16%, 0.24
+msha, whole project: typical error, each run on what it forecast | on the 493 projects every run forecast, with the share over at r 0.8
+  on: 493 of 500 forecast, 14% | 14%, 0.23
+  numerical: 495 of 500 forecast, 17% | 17%, 0.21
+  categorical: 493 of 500 forecast, 15% | 15%, 0.20
+  off: 495 of 500 forecast, 15% | 15%, 0.21
 
-== wahis
+== wahis  (made 2026-12-17 08:20)
 
 descriptors-numerical-days: wahis days, 500 projects tested
-  whole project: model 88%, baseline 92%, scored on 402 (forecast: model 500, baseline 402, both 402)
-  over at r 0.5 (nominal 0.50): model 0.51, baseline 0.63
-  over at r 0.8 (nominal 0.20): model 0.26, baseline 0.50
-  over at r 0.9 (nominal 0.10): model 0.17, baseline 0.42
+  whole project: model 90%, baseline 92%, scored on 402 (forecast: model 500, baseline 402, both 402)
+  over at r 0.5 (nominal 0.50): model 0.52, baseline 0.62
+  over at r 0.8 (nominal 0.20): model 0.29, baseline 0.49
+  over at r 0.9 (nominal 0.10): model 0.18, baseline 0.42
+  step confirm (n 500): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
   step cull (n 357): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
   step disinfect (n 348): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
   step dispose (n 266): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
   step movement (n 310): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
   step quarantine (n 171): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
-  step resolve (n 500): model 88%, plain 88%, over at r 0.5 / 0.8 0.51 / 0.26
+  step resolve (n 500): model 89%, plain 88%, over at r 0.5 / 0.8 0.52 / 0.28
   step screen (n 150): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
   step survey_in (n 318): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
   step survey_out (n 196): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
@@ -434,16 +439,17 @@ descriptors-numerical-days: wahis days, 500 projects tested
   step zone (n 275): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
 
 descriptors-categorical-days: wahis days, 500 projects tested
-  whole project: model 45%, baseline 45%, scored on 342 (forecast: model 342, baseline 391, both 342)
+  whole project: model 45%, baseline 45%, scored on 339 (forecast: model 339, baseline 388, both 339)
   over at r 0.5 (nominal 0.50): model 0.49, baseline 0.49
   over at r 0.8 (nominal 0.20): model 0.29, baseline 0.29
   over at r 0.9 (nominal 0.10): model 0.24, baseline 0.24
+  step confirm (n 500): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
   step cull (n 357): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
   step disinfect (n 348): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
   step dispose (n 266): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
   step movement (n 310): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
   step quarantine (n 171): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
-  step resolve (n 500): model 45%, plain 89%, over at r 0.5 / 0.8 0.49 / 0.29
+  step resolve (n 500): model 45%, plain 88%, over at r 0.5 / 0.8 0.49 / 0.29
   step screen (n 150): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
   step survey_in (n 318): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
   step survey_out (n 196): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
@@ -452,13 +458,13 @@ descriptors-categorical-days: wahis days, 500 projects tested
   step wildlife (n 75): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
   step zone (n 275): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
 
-wahis, whole project: typical error, each run on what it forecast | on the 342 projects every run forecast, with the share over at r 0.8
-  on: 342 of 500 forecast, 59% | 59%, 0.42
-  numerical: 500 of 500 forecast, 88% | 87%, 0.27
-  categorical: 342 of 500 forecast, 45% | 45%, 0.29
-  off: 500 of 500 forecast, 88% | 89%, 0.26
+wahis, whole project: typical error, each run on what it forecast | on the 339 projects every run forecast, with the share over at r 0.8
+  on: 339 of 500 forecast, 56% | 56%, 0.40
+  numerical: 500 of 500 forecast, 89% | 87%, 0.28
+  categorical: 339 of 500 forecast, 45% | 45%, 0.29
+  off: 500 of 500 forecast, 88% | 88%, 0.26
 
-== lade
+== lade  (made 2026-12-17 10:16)
 
 descriptors-numerical-minutes: lade minutes, 500 projects tested
   whole project: model 30%, baseline 30%, scored on 416 (forecast: model 416, baseline 416, both 416)
@@ -480,7 +486,7 @@ lade, whole project: typical error, each run on what it forecast | on the 416 pr
   categorical: 416 of 500 forecast, 47% | 47%, 0.15
   off: 416 of 500 forecast, 47% | 47%, 0.16
 
-== mimic-iv-hospital
+== mimic-iv-hospital  (made 2026-12-17 00:32)
 
 descriptors-numerical-duration: mimic-iv-hospital duration, scored by step
   every step (n 2012): model 78%, plain 73%, over at r 0.8 0.23 / 0.20; closer than the plain 815, further 1121, sign test p 0.000
@@ -541,4 +547,45 @@ descriptors-categorical-duration: mimic-iv-hospital duration, scored by step
   step vascular-surgeon-vascular-surgery-4 (n 17): model 90%, plain 100%, over at r 0.8 0.29
 
 mimic-iv-hospital: no project every run forecast
+
+== taipei  (made 2026-12-17 01:20)
+
+descriptors-numerical-days: taipei days, 500 projects tested
+  whole project: model 36%, baseline 45%, scored on 467 (forecast: model 467, baseline 467, both 467)
+  over at r 0.5 (nominal 0.50): model 0.75, baseline 0.84
+  over at r 0.8 (nominal 0.20): model 0.55, baseline 0.62
+  over at r 0.9 (nominal 0.10): model 0.40, baseline 0.43
+  step apply (n 500): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step approve (n 500): model 61%, plain 55%, over at r 0.5 / 0.8 0.73 / 0.42
+  step build (n 500): model 42%, plain 57%, over at r 0.5 / 0.8 0.76 / 0.53
+  step permit (n 500): model 59%, plain 62%, over at r 0.5 / 0.8 0.58 / 0.31
+  step start (n 500): model 64%, plain 65%, over at r 0.5 / 0.8 0.60 / 0.28
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.55
+      check baseline: exceeded at r 0.8 in 0.62
+
+descriptors-categorical-days: taipei days, 500 projects tested
+  whole project: model 42%, baseline 50%, scored on 450 (forecast: model 450, baseline 450, both 450)
+  over at r 0.5 (nominal 0.50): model 0.80, baseline 0.84
+  over at r 0.8 (nominal 0.20): model 0.58, baseline 0.62
+  over at r 0.9 (nominal 0.10): model 0.43, baseline 0.45
+  step apply (n 500): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step approve (n 500): model 55%, plain 52%, over at r 0.5 / 0.8 0.70 / 0.44
+  step build (n 500): model 47%, plain 59%, over at r 0.5 / 0.8 0.80 / 0.52
+  step permit (n 500): model 61%, plain 62%, over at r 0.5 / 0.8 0.63 / 0.34
+  step start (n 500): model 60%, plain 64%, over at r 0.5 / 0.8 0.59 / 0.27
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.58
+      check baseline: exceeded at r 0.8 in 0.62
+
+taipei, whole project: typical error, each run on what it forecast | on the 441 projects every run forecast, with the share over at r 0.8
+  on: 441 of 500 forecast, 38% | 38%, 0.56
+  numerical: 467 of 500 forecast, 36% | 36%, 0.55
+  categorical: 450 of 500 forecast, 42% | 42%, 0.58
+  off: 467 of 500 forecast, 49% | 50%, 0.60
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check on: exceeded at r 0.8 in 0.56
+      check numerical: exceeded at r 0.8 in 0.55
+      check categorical: exceeded at r 0.8 in 0.58
+      check off: exceeded at r 0.8 in 0.60
 

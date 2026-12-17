@@ -40,7 +40,7 @@ MIN, DRAWS, CAP = 5, 50, 1500
 RUNS = {"moodle": "work", "levy": "hours", "etp": "work",   # etp: the work read from commits, at the draft
         # every source with agents across projects (2026-12-05)
         "hot": "work", "lade": "minutes", "msha": "hours", "sf-buildings": "days", "bpic2012": "work",
-        "scales": "duration", "wahis": "days"}            # not MIMIC: its dates are shifted by patient
+        "scales": "duration", "wahis": "days", "taipei": "days"}   # not MIMIC: its dates are shifted by patient
 
 
 def run(dataset, metric, say):

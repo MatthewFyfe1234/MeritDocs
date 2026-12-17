@@ -22,7 +22,7 @@ import statistics as st
 import sys
 
 import business
-from simulation import results
+from simulation import ran, results
 from simulation.progress import Memo, Progress, records_by_project
 from simulation.scoring import beyond, error
 import preparation
@@ -67,7 +67,8 @@ def main(dataset_id, metric, limit=None, tag=""):
             ranked = [sorted(o) for o in own]
             together = [sum(o[k * len(o) // SAMPLES] for o in ranked) for k in range(SAMPLES)]
             rows.append((len(ss), actual, {"independent": independent, "together": together}))
-    lines = [f"{dataset_id} {metric}: {len(rows)} jobs of two or more steps, each job's total against its steps'",
+    lines = [ran(),
+             f"{dataset_id} {metric}: {len(rows)} jobs of two or more steps, each job's total against its steps'",
              "forecasts combined; share over the forecast at r 0.5 / 0.8 / 0.9 (nominal 0.50 / 0.20 / 0.10), typical",
              "error at r 0.5"]
     for label, part in [("all jobs", rows)] + [(f"jobs of {k} steps", [r for r in rows if r[0] == k])

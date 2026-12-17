@@ -11,12 +11,14 @@ export const BG: Record<string, string> = {
   'Movement and balance symptoms, from 2007-08': 'Двигателни симптоми и нарушено равновесие, от 2007-08',
   'Digestive problems, after the antibiotics': 'Храносмилателни проблеми, след антибиотиците',
   'Weakness': 'Слабост',
+  'Severe weakness': 'Силна слабост',
   'Dragging left foot': 'Влачене на левия крак',
   'Shaking finger, left hand': 'Треперене на пръст, лява ръка',
   'Periods stop (~Mar 2026)': 'Спиране на менструацията (~март 2026)',
   'Diagnosis, moves': 'Диагнози, преместване',
-  'MRI, PET normal; DaTscan borderline': 'ЯМР, ПЕТ нормални; DaTscan граничен',
-  'Repeat MRIs': 'Повторни ЯМР',
+  'MRIs normal': 'ЯМР нормални',
+  'PET normal; DaTscan borderline': 'ПЕТ нормален; DaTscan граничен',
+  'CT normal': 'КТ нормална',
   "Treated as Parkinson's (USA)": 'Лекувана като Паркинсон (САЩ)',
   'Moves to Bulgaria (~2015)': 'Преместване в България (~2015)',
   'Lyme screening test positive (Romania)': 'Положителен скринингов тест за Лайм (Румъния)',
@@ -28,7 +30,7 @@ export const BG: Record<string, string> = {
   'Mucuna, doses varied': 'Мукуна, различни дози',
   'Psilocybin': 'Псилоцибин',
   'Other treatments': 'Други лечения',
-  'Seroprame (antidepressant)': 'Серопрам (антидепресант)',
+  'Cipralex (antidepressant)': 'Ципралекс (антидепресант)',
   'Antibiotics': 'Антибиотици',
   'Stem cells': 'Стволови клетки',
   'Faecal transplants': 'Фекална трансплантация',
@@ -36,7 +38,8 @@ export const BG: Record<string, string> = {
   'Thyroid': 'Щитовидна жлеза',
   'Thyroid hormone by mistake': 'Тиреоиден хормон по грешка',
   'Thyrozol': 'Тирозол',
-  'Blood tests: normal, normal, overactive, normal, normal': 'Кръвни изследвания: норма, норма, хипертиреоидизъм, норма, норма',
+  'Blood tests: normal, normal, overactive, underactive, normal, normal':
+    'Кръвни изследвания: норма, норма, хипертиреоидизъм, хипотиреоидизъм, норма, норма',
   "Symptoms began in 2007-08, on the left side. Parkinson's treatment began in 2014. A Lyme screening test was positive in Jul 2025; confirmatory tests in 2026 were negative.":
     'Симптомите започват през 2007-08, от лявата страна. Лечението за Паркинсон започва през 2014. Скринингов тест за Лайм е положителен през юли 2025; потвърдителните тестове през 2026 са отрицателни.',
   "From 2022 many treatments overlap, so any change can't be put down to one of them.":
@@ -48,8 +51,15 @@ export const BG: Record<string, string> = {
 
   // ---------------------------------------------------------------- Strategies
   'Strategies': 'Стратегии',
-  "In order: coordinate and diagnose first, then one change at a time. Gut, nutrition, sleep and supportive care throughout. Annie's reports suggest directions; tests decide.":
-    'По ред: първо координация и диагноза, после по една промяна наведнъж. Грижата за червата, храненето, съня и поддържащата грижа продължават през цялото време. Наблюденията на Ани подсказват посоки; изследванията решават.',
+  "In order: safety and food first, then coordinate and diagnose, then one change at a time. Supportive care throughout. Annie's reports suggest directions; tests decide.":
+    'По ред: първо безопасност и храна, после координация и диагноза, после по една промяна наведнъж. Поддържащата грижа продължава през цялото време. Наблюденията на Ани подсказват посоки; изследванията решават.',
+
+  'Safety now': 'Безопасност сега',
+  'Urgent bloods and ECG: she is weaker than ever (Dec 2026)': 'Спешни кръвни изследвания и ЕКГ: по-слаба е от всякога (дек. 2026)',
+  '112 if breathing, swallowing or speech is affected': '112, ако са засегнати дишането, преглъщането или говорът',
+  'Emergency department, any lab': 'Спешно отделение, всяка лаборатория',
+  'Enough calories now': 'Достатъчно калории още сега',
+  'Then widen the diet safely; drop untested exclusions': 'После безопасно разширяване на диетата; отпадане на непотвърдените ограничения',
   'evidence': 'доказателства',
   'strong': 'силни',
   'standard': 'стандартно',
@@ -79,7 +89,9 @@ export const BG: Record<string, string> = {
   'Movement treatment': 'Лечение на двигателните симптоми',
   'Treat what the diagnosis shows: adjust the drug, dose or form': 'Лечение според диагнозата: промяна на лекарството, дозата или формата',
   'Target any dystonia directly': 'Пряко лечение на евентуална дистония',
-  'Not yet tried: an agonist or MAO-B inhibitor alongside levodopa': 'Още неопитано: агонист или МАО-В инхибитор заедно с леводопа',
+  'Mucuna on an empty stomach, 30-60 min before meals, when needed': 'Мукуна на гладно, 30-60 мин преди хранене, при нужда',
+  'Check: an agonist was reported in Jul 2026; Selegan plus may be an MAO-B inhibitor':
+    'Да се провери: агонист е отбелязан през юли 2026; Selegan plus може да е МАО-В инхибитор',
   'Why stopped': 'Защо е спряно',
   'Switched to mucuna': 'Преминаване към мукуна',
   'Neurologist': 'Невролог',
@@ -88,30 +100,29 @@ export const BG: Record<string, string> = {
   'Change timings, meals or routines, one at a time': 'Промяна на часовете, храненията или режима, по една наведнъж',
   'Compare before and after each change': 'Сравнение преди и след всяка промяна',
   'Annie, with family': 'Ани, със семейството',
-  'Log with an app (e.g. Bearable) or a watch': 'Записване с приложение (напр. Bearable) или часовник',
+  'Log times of meals, mucuna and crashes (mySymptoms or WhatsApp)':
+    'Записване на часа на храненията, мукуната и сривовете (mySymptoms или WhatsApp)',
   'Menopause': 'Менопауза',
-  'Confirmed by FSH; some symptoms may be part of it': 'Потвърдена с ФСХ; част от симптомите може да са свързани с нея',
+  'Periods stopped in 2026; FSH not rechecked since 2022': 'Менструацията спира през 2026; ФСХ не е проверяван от 2022',
   'Discuss treatment and bone health': 'Обсъждане на лечение и здравето на костите',
   'Gynaecologist': 'Гинеколог',
 
   'Infections': 'Инфекции',
-  'Treat only what tests confirm': 'Лечение само на потвърденото с изследвания',
+  'Treat only what tests confirm (H. pylori: see Stomach)': 'Лечение само на потвърденото с изследвания (H. pylori: вж. „Стомах“)',
   'No long antibiotic courses for lingering symptoms': 'Без дълги антибиотични курсове за остатъчни симптоми',
   'Clinician': 'Лекар',
 
-  'Gut and constipation': 'Черва и запек',
-  'Treat constipation in its own right': 'Самостоятелно лечение на запека',
-  'Treat any overgrowth that tests confirm': 'Лечение на свръхрастеж в червата, ако е потвърден с изследване',
-  'GP, gastroenterologist': 'Личен лекар, гастроентеролог',
+  'Stomach': 'Стомах',
+  'Treat H. pylori, then test for cure': 'Лечение на H. pylori, после контролен тест',
+  'Gastric emptying study for the crashes after meals': 'Изследване на стомашното изпразване заради сривовете след хранене',
+  'Gastroenterologist': 'Гастроентеролог',
 
   'Nutrition': 'Хранене',
-  'Widen the diet safely; drop untested exclusions': 'Безопасно разширяване на диетата; отпадане на непотвърдените ограничения',
   'Regain weight': 'Възстановяване на теглото',
   'Dietitian': 'Диетолог',
 
-  'Sleep and night-time pain': 'Сън и нощна болка',
+  'Specialist physiotherapy if FND is confirmed': 'Специализирана физиотерапия, ако ФНР се потвърди',
   'Treat night pain and waking in their own right': 'Самостоятелно лечение на нощната болка и събужданията',
-  'Neurologist, GP': 'Невролог, личен лекар',
 
   'Supportive care': 'Поддържаща грижа',
   'Physiotherapy and exercise, speech therapy, mood support': 'Физиотерапия и движение, логопедия, подкрепа за настроението',
@@ -142,8 +153,13 @@ export const BG: Record<string, string> = {
 
   // ---------------------------------------------------------------- Overview
   'System Map and Status': 'Карта на системите и статус',
-  "Arrows: dysfunction in A drives or worsens B. Node colour shows the worst outstanding status among that system's infections.":
-    'Стрелки: нарушение в A води до или влошава B. Цветът на възела показва най-лошия неразрешен статус сред инфекциите на тази система.',
+  "Arrows: dysfunction in A drives or worsens B. Node colour shows the worst outstanding status among that system's conditions.":
+    'Стрелки: нарушение в A води до или влошава B. Цветът на възела показва най-лошия неразрешен статус сред състоянията на тази система.',
+  'Functional neurological disorder (FND)': 'Функционално неврологично разстройство (ФНР)',
+  'Low weight / undernutrition': 'Ниско тегло / недохранване',
+  'Fast emptying': 'Бързо изпразване',
+  'FND': 'ФНР',
+  'Low weight': 'Ниско тегло',
   'Bartonella,': 'Бартонела и',
   'neuroborreliosis': 'невроборелиозата',
   'straddle both': 'са и в двете',
@@ -227,7 +243,7 @@ export const BG: Record<string, string> = {
   'Constipation': 'Запек',
   'Flare after meals': 'Влошаване след хранене',
   'Loose stools after meals': 'Редки изпражнения след хранене',
-  'Hole in stomach': 'Усещане за дупка в стомаха',
+  'Constant hunger, empty feeling': 'Постоянен глад, усещане за празнота',
   'Air hunger': 'Недостиг на въздух',
   'Dry skin / thinning hair': 'Суха кожа / изтъняваща коса',
   'Reacts to meds / supplements': 'Реагира на лекарства / добавки',
@@ -252,7 +268,6 @@ export const BG: Record<string, string> = {
   'unconfirmed': 'непотвърдено',
   'What would tell them apart': 'Какво би ги разграничило',
   'Possible explanations': 'Възможни обяснения',
-  'leading': 'водещо',
   'Fits:': 'Съответства:',
   'Against:': 'Против:',
   'Night': 'Нощ',
@@ -261,10 +276,12 @@ export const BG: Record<string, string> = {
   'Waking': 'Събуждане',
   'Shaking a lot, severe pain and stiffness': 'Силно треперене, силна болка и скованост',
   'Before eating': 'Преди хранене',
-  'Sips mucuna on an empty stomach. Sometimes helps, sometimes not': 'Отпива мукуна на гладно. Понякога помага, понякога не',
+  'Mucuna only when she feels she needs it. Sometimes helps, sometimes not': 'Мукуна само когато почувства, че има нужда. Понякога помага, понякога не',
   'Meal': 'Хранене',
   'Any meal can set it off. Large meals worse': 'Всяко хранене може да го отключи. Обилните хранения са по-лоши',
-  '~20 min after': '~20 мин след това',
+  'Usually ~20 min after': 'Обикновено ~20 мин след това',
+  'Timing varies: usually ~20 min after eating, sometimes at once or ~2 h later':
+    'Времето варира: обикновено ~20 мин след хранене, понякога веднага или ~2 ч по-късно',
   'Crash: paralysis, stiffness, brain fog, pain, dragging body, low mood. 1-2 h, sometimes to next day':
     'Срив: парализа, скованост, мозъчна мъгла, болка, влачене на тялото, понижено настроение. 1-2 ч, понякога до следващия ден',
   'Any meal can trigger a crash; large meals are worse': 'Всяко хранене може да отключи срив; обилните хранения са по-лоши',
@@ -273,27 +290,42 @@ export const BG: Record<string, string> = {
     'Мукуната облекчава сутрешното треперене и болка за 10-15 мин, но не винаги',
   'Diets followed loosely: low-histamine, low-FODMAP, gluten-free, no lactose / casein':
     'Диети, спазвани частично: нискохистаминова, ниско-FODMAP, безглутенова, без лактоза / казеин',
+  'Blood pressure and pulse normal during a severe reaction (13 Dec)':
+    'Кръвното налягане и пулсът са нормални по време на тежка реакция (13 дек.)',
+  'Blood pressure and pulse before a meal, then at 10, 20 and 30 min':
+    'Кръвно налягане и пулс преди хранене, после на 10, 20 и 30 мин',
+  'A short video of a crash, from the first bite': 'Кратко видео на срив, от първата хапка',
   'Avoided foods (fish, leftovers, some smoothies) were never confirmed by testing':
     'Избягваните храни (риба, остатъци от храна, някои смутита) никога не са потвърдени с изследване',
   'Fresh meals seem better, but are rarely possible': 'Прясно приготвената храна изглежда по-добра, но рядко е възможна',
-  'Levodopa "off" period': 'Период „off“ на леводопата',
-  'Morning off eased by mucuna. Crash is mostly movement. Unpredictable response. Large meals worse (slower stomach emptying, protein competes with levodopa).':
-    'Сутрешният „off“ се облекчава от мукуна. Сривът е предимно двигателен. Непредсказуем отговор. Обилните хранения са по-лоши (по-бавно изпразване на стомаха, белтъците се конкурират с леводопата).',
+  'Levodopa: wearing off or peak dose': 'Леводопа: отслабване на ефекта или пикова доза',
+  'Morning off eased by mucuna. Crash is mostly movement. Large meals worse (protein competes with levodopa). Mucuna without carbidopa can also peak: the night sip brings 10-15 min of crash; on 12 Dec a reaction followed a dose just after a meal.':
+    'Сутрешният „off“ се облекчава от мукуна. Сривът е предимно двигателен. Обилните хранения са по-лоши (белтъците се конкурират с леводопата). Мукуната без карбидопа може да даде и пик: нощната глътка носи 10-15 мин срив; на 12 дек. реакция последва доза, взета веднага след хранене.',
   'DaTscan (2015) showed only an early reduction; off periods usually come with clear dopamine loss. Not yet tested by changing mucuna timing.':
     'DaTscan (2015) показа само начална редукция; периодите „off“ обикновено съпътстват ясна загуба на допамин. Още не е проверено чрез промяна на часа на мукуната.',
   'Thyroid swing': 'Колебание на щитовидната жлеза',
   'Overactive Jul 2026, briefly underactive Sep to Nov. Thyroid affects tremor, energy and gut speed.':
     'Хипертиреоидизъм през юли 2026, кратко хипотиреоидизъм септ. до ноем. Щитовидната жлеза влияе на тремора, енергията и скоростта на червата.',
-  "Levels normal now (20 Nov), and normal in Nov 2025 and Mar 2026. Doesn't explain the ~20 min timing.":
-    'Нивата сега са нормални (20 ноем.), както и през ноем. 2025 и март 2026. Не обяснява времето от ~20 мин.',
+  "Levels normal now (20 Nov, 7 Dec), and normal in Nov 2025 and Mar 2026. Doesn't explain the ~20 min timing.":
+    'Нивата сега са нормални (20 ноем., 7 дек.), както и през ноем. 2025 и март 2026. Не обяснява времето от ~20 мин.',
   'Food reaction (histamine / MCAS / SIBO)': 'Реакция към храна (хистамин / MCAS / SIBO)',
   'Any meal triggers it. Loose stools after meals. Reacts to medicines.':
     'Всяко хранене го отключва. Редки изпражнения след хранене. Реагира на лекарства.',
-  'Crash is mainly movement, not skin or gut. No flushing or hives. Tryptase normal within an hour of a crash; DAO normal (Apr 2026).':
-    'Сривът е главно двигателен, не кожен или чревен. Без зачервяване или копривна треска. Триптазата е нормална до час след срив; DAO нормална (апр. 2026).',
+  'No skin signs: no flushing or hives. Tryptase normal within an hour of a crash; DAO normal (Apr 2026).':
+    'Без кожни прояви: без зачервяване или копривна треска. Триптазата е нормална до час след срив; DAO нормална (апр. 2026).',
   'Blood sugar swing': 'Колебание на кръвната захар',
   "Large meals worse. Annie's own suspicion.": 'Обилните хранения са по-лоши. Подозрение на самата Ани.',
   'No sweating or hunger during crashes. Never measured.': 'Без изпотяване или глад по време на сривовете. Никога не е измервано.',
+  'Functional disorder (FND)': 'Функционално разстройство (ФНР)',
+  "Any food triggers it, even an apple. Blood pressure, pulse and tryptase normal in crashes. Antihistamines and diets haven't helped. Worse as fear of eating grows. Good and bad days.":
+    'Всяка храна го отключва, дори ябълка. Кръвното налягане, пулсът и триптазата са нормални при сривовете. Антихистамините и диетите не са помогнали. Влошава се с нарастването на страха от хранене. Добри и лоши дни.',
+  'Real signs of parkinsonism (2015 DaTscan, examination). Diagnosed from positive signs, and she has never been examined for them.':
+    'Реални признаци на паркинсонизъм (DaTscan от 2015, преглед). Диагностицира се по положителни признаци, а за тях тя никога не е преглеждана.',
+  'Fast stomach emptying (early dumping)': 'Бързо изпразване на стомаха (ранен дъмпинг)',
+  'Crash ~20 min after any food, when food first reaches the gut. Large meals worse. Loose stools after meals.':
+    'Срив ~20 мин след всяка храна, когато храната за първи път достига червата. Обилните хранения са по-лоши. Рядко изхождане след хранене.',
+  'Timing varies (13 Dec: at once). Mostly seen after stomach surgery. Racing pulse is typical; pulse was 79 in one severe reaction (13 Dec). Never tested.':
+    'Времето варира (13 дек.: веднага). Среща се главно след операция на стомаха. Типичен е ускорен пулс; пулсът е бил 79 при една тежка реакция (13 дек.). Никога не е изследвано.',
   'Mucuna 30-60 min before meals, not with them (same amount)': 'Мукуна 30-60 мин преди хранене, не по време (същото количество)',
   'Starchy breakfast vs protein breakfast, 3-4 days each': 'Нишестена срещу белтъчна закуска, по 3-4 дни',
   'Small meals vs large meals': 'Малки срещу обилни хранения',
@@ -302,7 +334,7 @@ export const BG: Record<string, string> = {
     'По една промяна наведнъж. Не спирайте мукуната и не променяйте количеството без невролога.',
 
   // ---------------------------------------------------------------- Thyroid
-  'Thyroid, Nov 2025 to Nov 2026': 'Щитовидна жлеза, ноем. 2025 до ноем. 2026',
+  'Thyroid, Nov 2025 to Dec 2026': 'Щитовидна жлеза, ноем. 2025 до дек. 2026',
   'Blood tests. Shaded band: normal range. Orange points: outside range. Dashed box: medication taken by mistake.':
     'Кръвни изследвания. Оцветена ивица: нормални граници. Оранжеви точки: извън границите. Пунктирана рамка: лекарство, прието по грешка.',
   'Free T4 (FT4)': 'Свободен T4 (FT4)',
@@ -317,7 +349,7 @@ export const BG: Record<string, string> = {
   'Thyrozol brought levels back by late Aug': 'Тирозол нормализира нивата до края на август',
   'Mildly underactive mid-Sep to early Nov, as the dose came down':
     'Лек хипотиреоидизъм от средата на септ. до началото на ноем., при намаляване на дозата',
-  'Off Thyrozol since Oct; all normal on 20 Nov': 'Без Тирозол от октомври; всичко нормално на 20 ноем.',
+  'Off Thyrozol since Oct; all normal on 20 Nov and 7 Dec': 'Без Тирозол от октомври; всичко нормално на 20 ноем. и 7 дек.',
   'Antibodies': 'Антитела',
   'Date': 'Дата',
   'Thyroglobulin': 'Тиреоглобулин',
@@ -354,15 +386,16 @@ export const BG: Record<string, string> = {
   'Sep 2014 or early 2015, to summer 2015, USA': 'септ. 2014 или началото на 2015, до лятото на 2015, САЩ',
   'Aug 2015 to 2016, Bulgaria': 'авг. 2015 до 2016, България',
   'Mucuna': 'Мукуна',
-  'Jun 2016 to now, doses varied': 'юни 2016 до сега, различни дози',
+  'Jun 2016 to now, doses varied. Now a 40% extract powder, about 200 mg levodopa per ¼ tsp, no carbidopa':
+    'юни 2016 до сега, различни дози. Сега екстракт на прах 40%, около 200 мг леводопа на ¼ ч.л., без карбидопа',
   'Faecal transplant': 'Фекална трансплантация',
   'Mar and May 2023, then 2024, 2025; Bulgaria': 'март и май 2023, после 2024, 2025; България',
   '2024, Bulgaria; not done correctly': '2024, България; не е проведено правилно',
   'Psilocybin mushrooms': 'Псилоцибинови гъби',
   'Diazepam, very occasional': 'Диазепам, съвсем рядко',
   'Within the last year, Plovdiv': 'През последната година, Пловдив',
-  'Seroprame (citalopram)': 'Серопрам (циталопрам)',
-  'Aug 2015 to 2016, for severe depression': 'авг. 2015 до 2016, при тежка депресия',
+  'Cipralex (escitalopram)': 'Ципралекс (есциталопрам)',
+  'Jun 2015 to 2016, for severe depression': 'юни 2015 до 2016, при тежка депресия',
   'Aug 2025 to Apr 2026, on and off; Bulgaria': 'авг. 2025 до апр. 2026, с прекъсвания; България',
   'Digestive problems': 'Храносмилателни проблеми',
   'Sep 2026, Greece': 'септ. 2026, Гърция',
@@ -406,7 +439,12 @@ export const BG: Record<string, string> = {
   'Forearm in the osteoporosis range; spine and hip low. Hip lower in 2026':
     'Предмишница в зоната на остеопороза; гръбначен стълб и бедро ниски. Бедрото по-ниско през 2026',
   'Weight 60 kg (Mar 2025), 50 kg (Jul 2026), BMI 17.3': 'Тегло 60 кг (март 2025), 50 кг (юли 2026), ИТМ 17,3',
-  'H. pylori (stool)': 'H. pylori (фекален тест)',
+  'Stool: H. pylori, C. difficile, calprotectin, parasites, Candida':
+    'Фекален тест: H. pylori, C. difficile, калпротектин, паразити, Candida',
+  'H. pylori positive. The rest negative or normal': 'H. pylori положителен. Останалото отрицателно или нормално',
+  'Histamine, DAO, tryptase': 'Хистамин, DAO, триптаза',
+  'All normal. Tryptase still normal within an hour of a crash (10.1)':
+    'Всички нормални. Триптазата е нормална и до час след срив (10,1)',
   'Apr 2026': 'апр. 2026',
   'Positive': 'Положителен',
   'Negative (full panel)': 'Отрицателен (пълен панел)',
@@ -416,8 +454,9 @@ export const BG: Record<string, string> = {
   'Normal; no sign of MSA': 'Нормален; без данни за МСА',
   'DaTscan': 'DaTscan',
   'Early reduction, more on the left. "Unconvincing" for Parkinson\'s': 'Начална редукция, по-изразена вляво. „Неубедителни“ данни за Паркинсон',
-  'Her symptoms are worse on the left of the body, which the right side of the brain controls':
-    'Симптомите ѝ са по-силни в лявата половина на тялото, която се управлява от дясната половина на мозъка',
+  'The left of the brain controls the right of the body. Early exams found left-sided symptoms; 2022 and 2026 found the right as affected or more':
+    'Лявата половина на мозъка управлява дясната половина на тялото. Ранните прегледи откриват левостранни симптоми; през 2022 и 2026 дясната страна е засегната толкова или повече',
+  'Bulgaria': 'България',
   'EEG': 'ЕЕГ',
   'Oct 2015': 'окт. 2015',
   'Diffuse slowing, both sides': 'Дифузна бавновълнова активност, двустранно',
@@ -446,12 +485,16 @@ export const BG: Record<string, string> = {
     'Хипертиреоидизъм през юли 2026, след лекарство, прието по грешка. Нормални стойности на 20 ноем. и 7 дек. 2026',
   'Thyroid antibodies: TPO, thyroglobulin, TRAb': 'Тиреоидни антитела: TPO, тиреоглобулин, TRAb',
   '2011 to Aug 2026': '2011 до авг. 2026',
-  'TPO and thyroglobulin high since 2011, and rising. TRAb negative': 'TPO и тиреоглобулин високи от 2011 и покачващи се. TRAb отрицателни',
+  'High since 2011, fell to borderline by 2017, rose again in 2026. TRAb negative':
+    'Високи от 2011, спаднали до граничните стойности до 2017, отново покачени през 2026. TRAb отрицателни',
   'B12, vitamin D, ferritin': 'B12, витамин D, феритин',
   'B12: about Oct 2026': 'B12: около окт. 2026',
-  'B12 very high. Vitamin D normal. Ferritin normal, at the low end': 'B12 много висок. Витамин D нормален. Феритин нормален, в долната граница',
+  'B12 very high, likely from supplements. Vitamin D normal. Ferritin normal, at the low end':
+    'B12 много висок, вероятно от добавките. Витамин D нормален. Феритин нормален, в долната граница',
   'FSH (menopause)': 'ФСХ (менопауза)',
-  'Confirms menopause. Last period about Apr 2026': 'Потвърждава менопауза. Последна менструация около апр. 2026',
+  '18.3. Not rechecked since periods stopped in 2026': '18,3. Не е проверяван, откакто менструацията спря през 2026',
+  'Oct 2022': 'окт. 2022',
+  'Belgrade, Serbia': 'Белград, Сърбия',
   'Coeliac': 'Цьолиакия',
   'Negative': 'Отрицателен',
   'Genetic tests: histamine, G6PD, folate, clotting': 'Генетични изследвания: хистамин, G6PD, фолати, съсирване',
@@ -495,8 +538,38 @@ export const BG: Record<string, string> = {
   'H. pylori: treatment and cure test': 'H. pylori: лечение и контролен тест',
   'Stool test positive Apr 2026. Breath test ordered Jun 2026. Treated?':
     'Фекален тест положителен през апр. 2026. Дихателен тест назначен през юни 2026. Лекуван ли е?',
-  'Guidelines treat it when found, then test for cure': 'Според указанията се лекува при откриване, после се проверява за излекуване',
+  'Guidelines treat it when found, then test for cure. Stop famotidine 2 weeks before the breath test':
+    'Според указанията се лекува при откриване, после се проверява за излекуване. Спиране на фамотидина 2 седмици преди дихателния тест',
+  'Normal 7 Dec 2026; antibodies not rechecked since Aug': 'Нормални на 7 дек. 2026; антителата не са проверявани от август',
+  'Ferritin recheck': 'Повторен феритин',
+  'Low end of normal, and weight down to 50 kg': 'В долната граница на нормата, а теглото е спаднало до 50 кг',
+  'With the next routine bloods': 'Със следващите рутинни кръвни изследвания',
+  'Urine mast-cell mediators': 'Мастоцитни медиатори в урината',
+  'Urine collected during a crash: N-methylhistamine, prostaglandin D2, leukotriene E4. Tryptase alone can miss MCAS':
+    'Урина, събрана по време на срив: N-метилхистамин, простагландин D2, левкотриен E4. Само триптазата може да пропусне MCAS',
+  'Specialist lab; immunologist or allergist': 'Специализирана лаборатория; имунолог или алерголог',
+  'Repeat infection tests': 'Повторни изследвания за инфекции',
+  'Bartonella, Mycoplasma and C. pneumoniae borderline or positive; B. miyamotoi never tested':
+    'Bartonella, Mycoplasma и C. pneumoniae гранични или положителни; B. miyamotoi никога не е изследвана',
+  'Infectious disease specialist': 'Инфекционист',
   'Gastroenterologist, Varna': 'Гастроентеролог, Варна',
+  'Urgent bloods and ECG': 'Спешни кръвни изследвания и ЕКГ',
+  'Weaker than ever, Dec 2026. Potassium, sodium, magnesium, phosphate, calcium, glucose, CK, kidney function; ideally during a crash':
+    'По-слаба от всякога, дек. 2026. Калий, натрий, магнезий, фосфат, калций, глюкоза, КК, бъбречна функция; по възможност по време на срив',
+  'Emergency department or any lab, now': 'Спешно отделение или всяка лаборатория, веднага',
+  'Gastric emptying study': 'Изследване на стомашното изпразване',
+  'Crashes usually start about 20 minutes after any food. Tests whether the stomach empties too fast':
+    'Сривовете обикновено започват около 20 минути след каквато и да е храна. Проверява дали стомахът се изпразва твърде бързо',
+  'Gastroenterologist; done in nuclear medicine': 'Гастроентеролог; извършва се в нуклеарна медицина',
+  'Supplements': 'Хранителни добавки',
+  'Stomach: famotidine 20 mg, zinc carnosine, DGL licorice, slippery elm, Sacro-B probiotic, chamomile':
+    'Стомах: фамотидин 20 мг, цинк карнозин, DGL женско биле, брястова кора, пробиотик Sacro-B, лайка',
+  'Histamine, inflammation: DAO enzyme, NeuroProtek, PEA, A.I. Enzymes': 'Хистамин, възпаление: ензим DAO, NeuroProtek, PEA, A.I. Enzymes',
+  'Lyme: Burbur Pinella, monolaurin': 'Лайм: Burbur Pinella, монолаурин',
+  'Bone: vitamin D3 5,000 IU, vitamin K2': 'Кости: витамин D3 5000 IU, витамин K2',
+  'Vitamins: methylfolate, riboflavin, benfotiamine, B12, TMG, molybdenum': 'Витамини: метилфолат, рибофлавин, бенфотиамин, B12, TMG, молибден',
+  'Other: magnesium, L-theanine, ubiquinol, L-ornithine': 'Други: магнезий, L-теанин, убихинол, L-орнитин',
+  'Current, Dec 2026': 'Текущо, дек. 2026',
   'Bone density follow-up': 'Проследяване на костната плътност',
   'Forearm in the osteoporosis range, Mar 2025 and Jul 2026': 'Предмишница в границите на остеопороза, март 2025 и юли 2026',
   'Hip worsening and weight down to 50 kg. Calcium, vitamin D and PTH, then a treatment decision':
@@ -507,8 +580,8 @@ export const BG: Record<string, string> = {
     'Положителен IgG или само IgM? След години симптоми самостоятелният IgM често е фалшиво положителен',
   'Ask the Romanian centre': 'Да се поиска от центъра в Румъния',
   'Movement-disorder neurologist': 'Невролог по двигателни нарушения',
-  "Review the borderline 2015 DaTscan, examine for dystonia, ask about Hashimoto's encephalopathy":
-    'Преглед на граничния DaTscan от 2015, изследване за дистония, въпрос за енцефалопатия на Хашимото',
+  "Review the borderline 2015 DaTscan, examine for dystonia and functional signs, ask about Hashimoto's encephalopathy":
+    'Преглед на граничния DaTscan от 2015, изследване за дистония и функционални признаци, въпрос за енцефалопатия на Хашимото',
   'Varna (e.g. Prof. Deleva) or St. Naum, Sofia': 'Варна (напр. проф. Делева) или „Св. Наум“, София',
   'Measured levodopa test': 'Измерен тест с леводопа',
   'Movement scored before and after a known prescription dose. Mucuna content varies widely':
@@ -532,7 +605,8 @@ export const BG: Record<string, string> = {
   'Pulse lying, then standing for 10 min': 'Пулс в легнало положение, после 10 мин прав',
   'Home or GP': 'Вкъщи или при личния лекар',
   'Glucose during a crash': 'Кръвна захар по време на срив',
-  'Rules blood sugar in or out': 'Потвърждава или изключва кръвната захар',
+  'Rules blood sugar in or out. Pulse at 10, 20 and 30 min after eating at the same time':
+    'Потвърждава или изключва кръвната захар. Едновременно пулс на 10, 20 и 30 мин след хранене',
   'Pharmacy finger-prick meter': 'Глюкомер от аптеката',
   'SIBO breath test, with methane': 'Дихателен тест за SIBO, с метан',
   'Methane-type overgrowth causes constipation': 'Свръхрастежът с метан причинява запек',

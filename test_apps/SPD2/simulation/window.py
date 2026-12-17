@@ -27,7 +27,8 @@ from simulation.prospecting import pct, two
 # (dataset, metric, projects a fold), the datasets tested forward in time, as in simulation.descriptors
 RUNS = [("sf-buildings", "days", 300), ("scales", "duration", 300), ("wahis", "days", 300),
         ("bpic2012", "turnaround", 300), ("msha", "days", 300), ("moodle", "turnaround", 200), ("hot", "work", None),
-        ("lade", "minutes", 500), ("pharma", "hours", None), ("etp", "turnaround", None)]
+        ("lade", "minutes", 500), ("pharma", "hours", None), ("etp", "turnaround", None),
+        ("taipei", "days", 300)]
 
 
 @contextlib.contextmanager

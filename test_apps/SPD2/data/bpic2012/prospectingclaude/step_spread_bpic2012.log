@@ -1,0 +1,9 @@
+bpic2012 turnaround: 5 steps; spread around the model's forecast (interquartile range as a ratio) from 2.51 (offers) to 41.10 (leads), median 18.29
+  differ: chance spreads the steps as widely in 0 of 200 deals (p 0.005); persist: rank correlation between halves +0.90 over 5 steps
+  where: turnaround left unexplained, spread x volume x median forecast, the top 5 of 5 steps
+     1. offers: 57.1% (n 5006, median forecast 241.9, spread 2.51)
+     2. complete: 16.9% (n 7321, median forecast 12.7, spread 34.51)
+     3. validate: 16.6% (n 3207, median forecast 94.5, spread 2.93)
+     4. incomplete: 8.6% (n 1647, median forecast 35.2, spread 18.29)
+     5. leads: 0.8% (n 4755, median forecast 0.9, spread 41.10)
+  where, held between halves: rank correlation +0.90 over 5 steps; 5 of the top 5 shared

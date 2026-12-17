@@ -12,23 +12,22 @@ context (2026-12-07; before, a percentile arm here, the agent's own level and sp
 
    py -m simulation.risk      writes data/prospectingclaude/risk.txt"""
 
-import contextlib
 import math
 import statistics as st
 import sys
 import zlib
 
 import business
-from simulation import results
+from simulation import across, each
 from simulation.agent_view import SHIFTED, expected, units
-from simulation.prospecting import Tee
 from simulation.scoring import q                 # here for the tests importing it from risk (one copy, 2026-12-05)
 from simulation.trust import spearman
 
 MIN = 10
 RUNS = [("levy", "hours", "agents"), ("levy", "hours", "tools"), ("lade", "minutes", "agents"), ("hot", "work", "agents"),
         ("msha", "hours", "agents"), ("sf-buildings", "days", "agents"), ("bpic2012", "work", "agents"),
-        ("moodle", "work", "agents"), ("scales", "duration", "agents"), ("wahis", "days", "agents")]
+        ("moodle", "work", "agents"), ("scales", "duration", "agents"), ("wahis", "days", "agents"),
+        ("taipei", "days", "agents")]
 
 
 def iqr(xs):
@@ -73,16 +72,12 @@ def run(dataset, metric, field, say):
         f"halves, spread {spread:+.2f}, level {level:+.2f}")
 
 
-def main():
-    with open(results(None) / "risk.txt", "w", encoding="utf-8") as out, \
-            contextlib.redirect_stdout(Tee(sys.__stdout__, out)):
-        say = lambda s="": print(s, flush=True)
-        for dataset, metric, field in RUNS:
-            try:
-                run(dataset, metric, field, say)
-            except Exception as e:
-                say(f"{dataset} {metric} {field}: failed, {type(e).__name__}: {e}")
+def main(which="all"):
+    def act(item):                                       # each its own section (2026-12-16; before, one file rewritten)
+        with across("risk.txt", " ".join(item), [" ".join(r) for r in RUNS]):
+            run(*item, lambda s="": print(s, flush=True))
+    each([r for r in RUNS if which in ("all", r[0])], act)   # one dataset, or all (2026-12-17)
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1] if len(sys.argv) > 1 else "all")

@@ -1,0 +1,40 @@
+scales: who did close -> node:dismissal-motion, 13406 projects, 43 agents with 20+
+  share of its variation between agents: 0.5%, shuffled as high 1 of 200; persistence: rank correlation -0.06 (34 agents)
+  quarter adding least -0.06, quarter adding most 0.04; mean duration with it 317, without 182; within like projects +76 with it
+  cascade: the quarter adding most in the first half (8 agents), in the second half +7 additions against the median agent over 1421 projects, about +527 duration downstream (within like projects; an association, at most what bringing them to the median would save)
+scales: who did close -> node:judgment-motion, 13406 projects, 43 agents with 20+
+  share of its variation between agents: 0.7%, shuffled as high 0 of 200; persistence: rank correlation 0.14 (34 agents)
+  quarter adding least -0.04, quarter adding most 0.02; mean duration with it 651, without 192; within like projects +370 with it
+  cascade: the quarter adding most in the first half (8 agents), in the second half -2 additions against the median agent over 1480 projects, about -728 duration downstream (within like projects; an association, at most what bringing them to the median would save)
+scales: who did close -> node:conference, 13406 projects, 43 agents with 20+
+  share of its variation between agents: 7.2%, shuffled as high 0 of 200; persistence: rank correlation 0.69 (34 agents)
+  quarter adding least -0.05, quarter adding most 0.35; mean duration with it 405, without 185; within like projects +142 with it
+  cascade: the quarter adding most in the first half (8 agents), in the second half +52 additions against the median agent over 527 projects, about +7,429 duration downstream (within like projects; an association, at most what bringing them to the median would save)
+scales: who did close -> steps, 13406 projects, 43 agents with 20+
+  share of its variation between agents: 1.5%, shuffled as high 0 of 200; persistence: rank correlation 0.26 (34 agents)
+  quarter adding least -0.20, quarter adding most 0.53; each one more goes with +89.3 duration within like projects
+  cascade: the quarter adding most in the first half (8 agents), in the second half +42 additions against the median agent over 810 projects, about +3,784 duration downstream (within like projects; an association, at most what bringing them to the median would save)
+scales duration: who did close -> answer, 5388 projects, 52 upstream agents
+  persistence: 32 agents in both halves, rank correlation -0.12
+  forecast of the downstream value, second half from the first: pooled 37%, with the upstream agent 36%
+  share of downstream variation between upstream agents: 0.8%, shuffled as high 94 of 200
+scales duration: who did close -> mtd-response, 1039 projects, 45 upstream agents
+  persistence: 21 agents in both halves, rank correlation 0.05
+  forecast of the downstream value, second half from the first: pooled 32%, with the upstream agent 31%
+  share of downstream variation between upstream agents: 8.1%, shuffled as high 0 of 200
+scales duration: who did close -> mtd-ruling, 1022 projects, 44 upstream agents
+  persistence: 17 agents in both halves, rank correlation 0.59
+  forecast of the downstream value, second half from the first: pooled 85%, with the upstream agent 86%
+  share of downstream variation between upstream agents: 19.2%, shuffled as high 0 of 200
+scales duration: who did close -> sj-ruling, 340 projects, 37 upstream agents
+  persistence: 2 agents in both halves, rank correlation too few
+  forecast of the downstream value, second half from the first: pooled 49%, with the upstream agent 46%
+  share of downstream variation between upstream agents: 15.1%, shuffled as high 0 of 200
+scales duration: who did close -> settlement, 1318 projects, 50 upstream agents
+  persistence: 22 agents in both halves, rank correlation 0.15
+  forecast of the downstream value, second half from the first: pooled 59%, with the upstream agent 57%
+  share of downstream variation between upstream agents: 8.6%, shuffled as high 0 of 200
+scales duration: who did close -> close, 12839 projects, 53 upstream agents
+  persistence: 34 agents in both halves, rank correlation 0.83
+  forecast of the downstream value, second half from the first: pooled 64%, with the upstream agent 64%
+  share of downstream variation between upstream agents: 4.7%, shuffled as high 0 of 200

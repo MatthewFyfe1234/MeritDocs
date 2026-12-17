@@ -24,7 +24,7 @@ import zlib
 from datetime import datetime
 
 import business
-from simulation import across
+from simulation import across, each
 from simulation.evaluation import case_mix
 from simulation.descriptors import RUNS
 
@@ -98,7 +98,7 @@ def run(dataset, say):
     T = M["T"]
     reads = read(M)
     cut = split(M)
-    if dataset == "mimic-iv":
+    if dataset == "mimic-iv-hospital":
         learn = [p for p in cut if zlib.crc32(p.encode()) % 2 == 0]
         test = [p for p in cut if zlib.crc32(p.encode()) % 2 == 1]
     else:
@@ -167,14 +167,11 @@ def run(dataset, say):
 
 def main(which):
     names = [d for d, *_ in RUNS]
-    for dataset in names:
-        if which not in ("all", dataset):
-            continue
+
+    def act(dataset):
         with across("next-nodes.txt", dataset, names):
-            try:
-                run(dataset, lambda s="": print(s, flush=True))
-            except Exception as e:
-                print(f"{dataset}: failed, {type(e).__name__}: {e}")
+            run(dataset, lambda s="": print(s, flush=True))
+    each([d for d in names if which in ("all", d)], act)
 
 
 if __name__ == "__main__":

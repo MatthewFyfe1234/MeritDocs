@@ -1,7 +1,6 @@
 {
- "fingerprint": "6a22a955f0d5581a5011aa71c29dd378a4ff98a2455edbac53d47cd450f55b96",
- "since": "2026-12-07T17:34:02",
- "before": "2026-11-27T00:00:00",
+ "fingerprint": "e01d974d4c418edf3f48c3ba89045d6b33c1665dbb02c1cfa2d0bbf1d3cdbc06",
+ "since": "2026-12-09T22:27:51",
  "accepted": [
   {
    "at": "2026-12-05T22:01:54",
@@ -14,6 +13,140 @@
   {
    "at": "2026-12-05T22:07:12",
    "reason": "11-27 headline runs (moodle, scales, levy) rerun: every forecast identical; only the median's even-count rule (11-28) moves typical by under half a point"
+  },
+  {
+   "at": "2026-12-16T15:59:51",
+   "reason": "forecasting.py 2026-12-16 (the fit kept for projects leaving a descriptor unbound, as for the rest, for speed): 590 forecasts over 16 metrics of every dataset, 60 of them permits leaving one unbound, identical to rounding (largest relative difference 1e-11)"
+  },
+  {
+   "at": "2026-12-16T16:42:19",
+   "reason": "fitting.py, forecasting.py and project.py 2026-12-16, for speed (the centre worked out once a forecast, the fits kept for agents' contexts, a project's samples kept while it is forecast): 590 forecasts over 16 metrics of every dataset, and 440 of agents and floored contracts, identical to rounding (largest relative difference 1e-11)"
+  },
+  {
+   "at": "2026-12-16T17:52:44",
+   "reason": "fitting.py in NumPy, forecasting.py (projects' descriptions kept across pasts) and business/__init__.py (a saved copy of each dataset) 2026-12-16, for speed: 590 forecasts over 16 metrics of every dataset, 440 of agents and floored contracts, and the whole evaluations of scales, sf-buildings and moodle identical to rounding (largest relative difference 6e-10)"
+  },
+  {
+   "at": "2026-12-16T20:07:02",
+   "reason": "trace.py, specification.py and forecasting.py 2026-12-16, for memory (compact records and instances, what projects match on held once): 510 forecasts over 14 metrics and 315 of agents and floored contracts identical to rounding but for moodle, whose uses changed the same day"
+  },
+  {
+   "at": "2026-12-16T20:33:43",
+   "reason": "forecasting.py 2026-12-16, for memory (a memo's groupings limited, the longest unused dropped and worked out again if asked for): 490 forecasts over 14 metrics and 229 of agents and floored contracts identical to rounding, at the limit and at one always met"
+  },
+  {
+   "at": "2026-12-16T21:25:09",
+   "reason": "unfolding: 2026-12-16: samples kept as plain numbers, projects' last end added to the detail, the cache shared between tests side by side; no forecast touched"
+  },
+  {
+   "at": "2026-12-16T21:25:09",
+   "reason": "agent_view: 2026-12-16: samples kept as plain numbers, projects' last end added to the detail, the cache shared between tests side by side; no forecast touched"
+  },
+  {
+   "at": "2026-12-16T21:25:10",
+   "reason": "contexting: 2026-12-16: a placebo added to recent(), off by default; no other path touched"
+  },
+  {
+   "at": "2026-12-16T21:35:56",
+   "reason": "unfolding: 2026-12-16: each project's last end added to the detail and the run's settings as the first line; no forecast or score moved"
+  },
+  {
+   "at": "2026-12-16T21:37:19",
+   "reason": "prospecting: 2026-12-16: common() refuses saved runs outdated or made otherwise, else scores them as before; no figure moved"
+  },
+  {
+   "at": "2026-12-17T01:25:41",
+   "reason": "progress.py 2026-12-16 22:42 (a line per minute of quiet, notes naming a test's passes, the bar redrawn at each tenth): printing only, no forecast or figure reads it"
+  },
+  {
+   "at": "2026-12-17T07:53:06",
+   "reason": "running_bound: taipei added to the dataset lists (2026-12-17 00:56), and the progress note printing only: no other dataset's figure moves"
+  },
+  {
+   "at": "2026-12-17T07:53:06",
+   "reason": "descriptors: taipei added to the dataset lists (2026-12-17 00:56), and the progress note printing only: no other dataset's figure moves"
+  },
+  {
+   "at": "2026-12-17T07:53:06",
+   "reason": "window: taipei added to the dataset lists (2026-12-17 00:56), and the progress note printing only: no other dataset's figure moves"
+  },
+  {
+   "at": "2026-12-17T07:53:06",
+   "reason": "prospecting: taipei added to the dataset lists (2026-12-17 00:56), and the progress note printing only: no other dataset's figure moves"
+  },
+  {
+   "at": "2026-12-17T07:53:50",
+   "reason": "running_bound: taipei added to the dataset lists (2026-12-17 00:56), and the progress note printing only: no other dataset's figure moves; dated by the change before"
+  },
+  {
+   "at": "2026-12-17T07:53:51",
+   "reason": "descriptors: taipei added to the dataset lists (2026-12-17 00:56), and the progress note printing only: no other dataset's figure moves; dated by the change before"
+  },
+  {
+   "at": "2026-12-17T07:53:51",
+   "reason": "window: taipei added to the dataset lists (2026-12-17 00:56), and the progress note printing only: no other dataset's figure moves; dated by the change before"
+  },
+  {
+   "at": "2026-12-17T07:53:51",
+   "reason": "prospecting: taipei added to the dataset lists (2026-12-17 00:56), and the progress note printing only: no other dataset's figure moves; dated by the change before"
   }
- ]
+ ],
+ "modules": {
+  "hooks": {
+   "fingerprint": "c7b90faf9449af6ebe21f3962331007b56547a2036f89cf775b73293dd8d2cef",
+   "since": "2026-12-07T08:40:38",
+   "before": "2026-12-07T08:40:38"
+  },
+  "running_bound": {
+   "fingerprint": "5f673659753ff5d2afca8b29282e27bc66ee7434018fd7e8e6b5013ec3db48b0",
+   "since": "2026-12-08T23:27:23"
+  },
+  "agent_view": {
+   "fingerprint": "4620ccf8105a6e744252a04f5115f9d9477291b1c2e8fc1efd7c9ed2a108493d",
+   "since": "2026-12-16T21:35:30",
+   "before": "2026-12-16T21:35:30"
+  },
+  "contexting": {
+   "fingerprint": "4692b5463e292295af4ed08e84c52fecd30e59327d9724edb2c556e51e542118",
+   "since": "2026-12-16T18:55:11",
+   "before": "2026-12-16T18:55:11"
+  },
+  "unfolding": {
+   "fingerprint": "77673452ed36caff728eb1391f2db60de9691d199fa2574cdab6650b5b391348",
+   "since": "2026-12-16T21:34:26",
+   "before": "2026-12-16T21:34:26"
+  },
+  "outcomes": {
+   "fingerprint": "9d1fb07bbbb4ee6dee84db2f7131d1e54f9256c84bdfa5b8a98e6f6f3c7e6f76",
+   "since": "2026-12-16T15:22:40",
+   "before": "2026-12-16T15:22:40"
+  },
+  "fluids": {
+   "fingerprint": "a77ea343454db628e547bcf6e093e9116cf64c66bcfce59e58eda4aef3e9ee92",
+   "since": "2026-12-15T17:31:22",
+   "before": "2026-12-15T17:31:22"
+  },
+  "fit_trials": {
+   "fingerprint": "3bb86447282ffbcd570e5fbab6e1f7d44b42eaedabf775235c2ab5dd0c04cbf5",
+   "since": "2026-12-16T21:57:36",
+   "before": "2026-12-16T21:57:36"
+  },
+  "prospecting": {
+   "fingerprint": "05865eaf8df35ba9e07675bd5cb897d266a4ff0db3095f68e07dfbf7363e73ad",
+   "since": "2026-12-16T21:29:23"
+  },
+  "descriptors": {
+   "fingerprint": "7a49cd177988ad28abfacf642cb2ceb7ea13dc07e40fc66b2e6cae289b529dca",
+   "since": "2026-12-05T20:02:46"
+  },
+  "window": {
+   "fingerprint": "92076fbe76c2e2c0e354ca81a1d6801b92f16c2aca30cfeace1309bf360c8a9a",
+   "since": "2026-11-27T17:15:17"
+  },
+  "coupled": {
+   "fingerprint": "180f92819b46ac4e0d6f445f1f19cbdaabde30530d9e83793e3c7bc83df1c917",
+   "since": "2026-12-05T20:00:48",
+   "before": "2026-12-05T20:00:48"
+  }
+ }
 }

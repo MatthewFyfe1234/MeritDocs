@@ -1,0 +1,136 @@
+{
+  "id": "building",
+  "name": "Building",
+  "steps": [
+    "apply",
+    "permit",
+    "start",
+    "build",
+    "approve"
+  ],
+  "descriptors": [
+    {
+      "name": "kind",
+      "kind": "categorical"
+    },
+    {
+      "name": "structure",
+      "kind": "categorical"
+    },
+    {
+      "name": "main use",
+      "kind": "categorical"
+    },
+    {
+      "name": "public use",
+      "kind": "categorical"
+    },
+    {
+      "name": "zoning",
+      "kind": "categorical"
+    },
+    {
+      "name": "buildings",
+      "kind": "numerical"
+    },
+    {
+      "name": "homes",
+      "kind": "numerical"
+    },
+    {
+      "name": "building area",
+      "kind": "numerical"
+    },
+    {
+      "name": "cost",
+      "kind": "numerical"
+    },
+    {
+      "name": "plots",
+      "kind": "numerical"
+    },
+    {
+      "name": "months allowed",
+      "kind": "numerical",
+      "steps": [
+        "build"
+      ]
+    },
+    {
+      "name": "special structure",
+      "kind": "numerical"
+    },
+    {
+      "name": "diaphragm wall",
+      "kind": "numerical"
+    },
+    {
+      "name": "hillside",
+      "kind": "numerical"
+    }
+  ],
+  "children": [
+    {
+      "id": "basement",
+      "name": "Basement",
+      "steps": [
+        "build"
+      ],
+      "descriptors": [
+        {
+          "name": "levels",
+          "kind": "numerical"
+        },
+        {
+          "name": "floor area",
+          "kind": "numerical"
+        },
+        {
+          "name": "parking area",
+          "kind": "numerical"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "storeys",
+      "name": "Storeys",
+      "steps": [
+        "build"
+      ],
+      "descriptors": [
+        {
+          "name": "levels",
+          "kind": "numerical"
+        },
+        {
+          "name": "floor area",
+          "kind": "numerical"
+        },
+        {
+          "name": "home area",
+          "kind": "numerical"
+        },
+        {
+          "name": "office and shop area",
+          "kind": "numerical"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "roof",
+      "name": "Roof structures",
+      "steps": [
+        "build"
+      ],
+      "descriptors": [
+        {
+          "name": "floor area",
+          "kind": "numerical"
+        }
+      ],
+      "children": []
+    }
+  ]
+}

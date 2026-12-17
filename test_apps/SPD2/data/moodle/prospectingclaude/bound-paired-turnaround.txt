@@ -1,6 +1,6 @@
 moodle turnaround: the amount still to come after k steps done, the model with and without the steps running at each fold's start counted, on the checkpoints both forecast; typical error (over at r 0.8)
   as is: 1069 checkpoints forecast
   bounded: 1069 checkpoints forecast
-  after 1 done (n 500): as is 53% (0.15) | bounded 53% (0.15); bounded closer in 118, further in 166, sign test p 0.0052
-  after 2 done (n 417): as is 62% (0.18) | bounded 62% (0.18); bounded closer in 36, further in 36, sign test p 1
-  after 3 done (n 152): as is 66% (0.16) | bounded 66% (0.16); bounded closer in 4, further in 3, sign test p 1
+  after 1 done (n 500): as is 53% (0.15) | bounded 53% (0.15); bounded against as is closer in 118, further in 166, sign test p 0.0052
+  after 2 done (n 417): as is 62% (0.18) | bounded 62% (0.18); bounded against as is closer in 36, further in 36, sign test p 1
+  after 3 done (n 152): as is 66% (0.16) | bounded 66% (0.16); bounded against as is closer in 4, further in 3, sign test p 1

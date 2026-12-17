@@ -1,0 +1,53 @@
+sf-buildings, days: 6 steps with 150+ records above zero; log errors leave-one-out, up to 400 projects a step; Silverman's test, multimodal where the bootstrap share < 0.05; whole units spread within the unit
+
+close (400 tested)
+  nothing: 400; unimodal (bootstrap share 0.33, critical bandwidth 0.31, spread sd 1.31)
+  descriptors: 386; unimodal (bootstrap share 0.73, critical bandwidth 0.26, spread sd 1.47)
+  descriptors and month: 368; unimodal (bootstrap share 0.97, critical bandwidth 0.21, spread sd 1.47)
+  descriptors and contractor: 383; unimodal (bootstrap share 0.52, critical bandwidth 0.29, spread sd 1.48)
+  descriptors and placebo: 381; unimodal (bootstrap share 0.52, critical bandwidth 0.34, spread sd 1.63)
+
+final (400 tested)
+  nothing: 400; unimodal (bootstrap share 0.27, critical bandwidth 0.34, spread sd 1.33)
+  descriptors: 393; unimodal (bootstrap share 0.80, critical bandwidth 0.20, spread sd 1.29)
+  descriptors and month: 385; unimodal (bootstrap share 0.53, critical bandwidth 0.24, spread sd 1.34)
+  descriptors and contractor: 382; unimodal (bootstrap share 0.78, critical bandwidth 0.21, spread sd 1.27)
+  descriptors and placebo: 382; unimodal (bootstrap share 0.45, critical bandwidth 0.27, spread sd 1.44)
+
+foundation (400 tested)
+  nothing: 400; unimodal (bootstrap share 0.55, critical bandwidth 0.26, spread sd 1.26)
+  descriptors: 387; unimodal (bootstrap share 0.41, critical bandwidth 0.26, spread sd 1.27)
+  descriptors and month: 360; unimodal (bootstrap share 0.70, critical bandwidth 0.25, spread sd 1.52)
+  descriptors and contractor: 383; unimodal (bootstrap share 0.15, critical bandwidth 0.34, spread sd 1.31)
+  descriptors and placebo: 370; unimodal (bootstrap share 0.34, critical bandwidth 0.28, spread sd 1.46)
+
+frame (400 tested)
+  nothing: 400; unimodal (bootstrap share 0.45, critical bandwidth 0.25, spread sd 1.17)
+  descriptors: 395; unimodal (bootstrap share 0.56, critical bandwidth 0.24, spread sd 1.24)
+  descriptors and month: 373; unimodal (bootstrap share 0.14, critical bandwidth 0.32, spread sd 1.25)
+  descriptors and contractor: 389; unimodal (bootstrap share 0.49, critical bandwidth 0.23, spread sd 1.25)
+  descriptors and placebo: 375; unimodal (bootstrap share 0.96, critical bandwidth 0.18, spread sd 1.31)
+
+review (400 tested)
+  nothing: 400; multimodal (bootstrap share 0.01, critical bandwidth 0.74, spread sd 1.91)
+    the smaller mode, above +4.86: 103 records (26%), median actual 301 against 12
+  descriptors: 361; unimodal (bootstrap share 0.38, critical bandwidth 0.37, spread sd 1.66)
+  descriptors and month: 343; unimodal (bootstrap share 0.60, critical bandwidth 0.34, spread sd 1.80)
+  descriptors and contractor: 361; unimodal (bootstrap share 0.43, critical bandwidth 0.37, spread sd 1.66)
+  descriptors and placebo: 350; unimodal (bootstrap share 0.38, critical bandwidth 0.41, spread sd 1.82)
+  without the descriptors, the sides of the antimode (+4.86) by its value: Cramer's V - (shuffles as high 1.00); with it unimodal
+
+start (400 tested)
+  nothing: 400; unimodal (bootstrap share 0.33, critical bandwidth 0.42, spread sd 1.72)
+  descriptors: 334; unimodal (bootstrap share 0.68, critical bandwidth 0.33, spread sd 1.77)
+  descriptors and month: 332; unimodal (bootstrap share 0.93, critical bandwidth 0.35, spread sd 2.16)
+  descriptors and contractor: 334; unimodal (bootstrap share 0.71, critical bandwidth 0.33, spread sd 1.77)
+  descriptors and placebo: 332; unimodal (bootstrap share 0.21, critical bandwidth 0.51, spread sd 2.03)
+
+Steps multimodal, by setting
+  nothing: 1 of 6
+  descriptors: 0 of 6
+  descriptors and month: 0 of 6
+  descriptors and contractor: 0 of 6
+  descriptors and placebo: 0 of 6
+  a multimodal spread's sides told apart by the descriptors: 0 of 1

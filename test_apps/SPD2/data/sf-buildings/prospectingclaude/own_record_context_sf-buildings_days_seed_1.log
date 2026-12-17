@@ -1,0 +1,25 @@
+sf-buildings days: bands {'start': 54784, 'on': 5732, 'under': 4669, 'over': 12648}
+
+own-record-placebo-seed1: {'start': 54784, 'under': 4669, 'over': 12648, 'on': 5732}
+
+evaluation-days-own-record-placebo-seed1: sf-buildings days, 500 projects tested
+  whole project: model 92%, baseline 108%, scored on 443 (forecast: model 478, baseline 443, both 443)
+  over at r 0.5 (nominal 0.50): model 0.73, baseline 0.77
+  over at r 0.8 (nominal 0.20): model 0.56, baseline 0.60
+  over at r 0.9 (nominal 0.10): model 0.48, baseline 0.50
+  step close (n 126): model 93%, plain 85%, over at r 0.5 / 0.8 0.62 / 0.40
+  step final (n 500): model 98%, plain 158%, over at r 0.5 / 0.8 0.74 / 0.54
+  step foundation (n 78): model 89%, plain 88%, over at r 0.5 / 0.8 0.69 / 0.52
+  step frame (n 194): model 82%, plain 74%, over at r 0.5 / 0.8 0.68 / 0.45
+  step review (n 500): model 105%, plain inf%, over at r 0.5 / 0.8 0.58 / 0.32
+  step start (n 17): model 126%, plain 126%, over at r 0.5 / 0.8 0.67 / 0.53
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.56
+      check baseline: exceeded at r 0.8 in 0.60
+
+sf-buildings, whole project: typical error, each run on what it forecast | on the 478 projects every run forecast, with the share over at r 0.8
+  none: 478 of 500 forecast, 101% | 101%, 0.57
+  own-record-placebo-seed1: 478 of 500 forecast, 97% | 97%, 0.58
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check none: exceeded at r 0.8 in 0.57
+      check own-record-placebo-seed1: exceeded at r 0.8 in 0.58

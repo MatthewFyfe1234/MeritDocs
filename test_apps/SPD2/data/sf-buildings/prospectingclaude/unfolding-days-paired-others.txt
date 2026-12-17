@@ -1,15 +1,19 @@
 sf-buildings days: the amount still to come after k steps done, typical error (median |actual -
 forecast| / forecast at r 0.5) and share over the forecast at r 0.8 (nominal 0.20); n checkpoints.
-  left out: 0 projects whose steps overlapped (27874 kept); the whole-project forecast exhausted (no sample beyond the amount spent, scored as nothing still to come, a miss) at 5 checkpoints
-  after 1 done (n 500): model 94% (0.16) | adjusted 98% (0.10) | dependent - | baseline 88% (0.11) | remaining -
-      paired: the model's median closer in 340, the baseline's in 160, tied 0; sign test p 5.8e-16
-  after 2 done (n 254): model 57% (0.17) | adjusted 80% (0.13) | dependent - | baseline 59% (0.09) | remaining -
-      paired: the model's median closer in 154, the baseline's in 100, tied 0; sign test p 0.000848
-  after 3 done (n 103): model 53% (0.17) | adjusted 63% (0.17) | dependent - | baseline 51% (0.04) | remaining -
-      paired: the model's median closer in 60, the baseline's in 43, tied 0; sign test p 0.114
-  after 4 done (n 29): model 68% (0.21) | adjusted 63% (0.17) | dependent - | baseline 55% (0.00) | remaining -
-      paired: the model's median closer in 16, the baseline's in 13, tied 0; sign test p 0.711
+  left out: 0 projects whose steps overlapped (27874 kept); the whole-project forecast exhausted (no sample beyond the amount spent, scored as nothing still to come, a miss) at 4 checkpoints
+  after 1 done (n 497): model 94% (0.18) | adjusted 100% (0.22) | dependent - | baseline 82% (0.12) | remaining -
+      typical error in days: model 50.38 | adjusted 78.56 | baseline 103.36
+      paired: the model's median closer in 329, the baseline's in 168, tied 0; sign test p 4.48e-13
+  after 2 done (n 251): model 58% (0.19) | adjusted 69% (0.23) | dependent - | baseline 60% (0.10) | remaining -
+      typical error in days: model 64.44 | adjusted 98.40 | baseline 94.52
+      paired: the model's median closer in 157, the baseline's in 94, tied 0; sign test p 8.41e-05
+  after 3 done (n 101): model 54% (0.17) | adjusted 67% (0.30) | dependent - | baseline 55% (0.02) | remaining -
+      typical error in days: model 66.82 | adjusted 111.01 | baseline 102.89
+      paired: the model's median closer in 61, the baseline's in 40, tied 0; sign test p 0.046
+  after 4 done (n 29): model 53% (0.28) | adjusted 61% (0.21) | dependent - | baseline 64% (0.00) | remaining -
+      typical error in days: model 85.42 | adjusted 111.95 | baseline 147.98
+      paired: the model's median closer in 19, the baseline's in 10, tied 0; sign test p 0.136
   Checks (scores that may be broken rather than poor; look before writing up):
-      check baseline after 2: rarely exceeded at r 0.8 (0.09)
-      check baseline after 3: rarely exceeded at r 0.8 (0.04)
+      check baseline after 2: rarely exceeded at r 0.8 (0.10)
+      check baseline after 3: rarely exceeded at r 0.8 (0.02)
       check baseline after 4: rarely exceeded at r 0.8 (0.00)

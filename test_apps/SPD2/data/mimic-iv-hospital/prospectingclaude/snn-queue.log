@@ -1,0 +1,41 @@
+﻿start simulation.fluids mimic-iv-hospital
+start simulation.diffusion_caregivers mimic-iv-hospital
+done simulation.diffusion_caregivers mimic-iv-hospital (exit 0, 0.2 min)
+start simulation.diffusion_units mimic-iv-hospital
+done simulation.diffusion_units mimic-iv-hospital (exit 0, 0.2 min)
+start simulation.step_spread mimic-iv-hospital
+done simulation.fluids mimic-iv-hospital (exit 0, 5.3 min)
+start simulation.discharge_hour mimic-iv-hospital
+done simulation.step_spread mimic-iv-hospital (exit 0, 5.2 min)
+start simulation.continuity mimic-iv-hospital
+done simulation.continuity mimic-iv-hospital (exit 0, 0.5 min)
+start simulation.surrogate mimic-iv-hospital
+done simulation.discharge_hour mimic-iv-hospital (exit 0, 0.8 min)
+start simulation.effects_hold mimic-iv-hospital
+done simulation.surrogate mimic-iv-hospital (exit 0, 0.7 min)
+start simulation.all_rounder mimic-iv-hospital
+done simulation.effects_hold mimic-iv-hospital (exit 0, 1 min)
+done simulation.all_rounder mimic-iv-hospital (exit 0, 0.5 min)
+start simulation.priorities_rank mimic-iv-hospital
+start simulation.step_specific mimic-iv-hospital
+done simulation.priorities_rank mimic-iv-hospital (exit 0, 0.5 min)
+done simulation.step_specific mimic-iv-hospital (exit 0, 0.5 min)
+start simulation.step_costs mimic-iv-hospital
+start simulation.trends mimic-iv-hospital
+done simulation.trends mimic-iv-hospital (exit 0, 0.5 min)
+done simulation.step_costs mimic-iv-hospital (exit 0, 0.5 min)
+start simulation.learning_curve mimic-iv-hospital
+start simulation.matching_gain mimic-iv-hospital
+done simulation.matching_gain mimic-iv-hospital (exit 0, 0.5 min)
+start simulation.unit_priorities mimic-iv-hospital
+done simulation.unit_priorities mimic-iv-hospital (exit 0, 0.5 min)
+start simulation.credit_backwards mimic-iv-hospital
+done simulation.credit_backwards mimic-iv-hospital (exit 0, 0.7 min)
+start simulation.diffusion_bottleneck mimic-iv-hospital
+done simulation.diffusion_bottleneck mimic-iv-hospital (exit 0, 0.5 min)
+start simulation.hard_cases mimic-iv-hospital
+done simulation.hard_cases mimic-iv-hospital (exit 0, 0.3 min)
+start simulation.band_stability mimic-iv-hospital
+done simulation.learning_curve mimic-iv-hospital (exit 0, 3 min)
+done simulation.band_stability mimic-iv-hospital (exit 0, 5.5 min)
+all done

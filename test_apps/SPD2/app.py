@@ -62,7 +62,7 @@ from simulation.simulator.story import story
 
 PRESENTATION = Path(__file__).resolve().parent / "presentation"
 # Where Save image puts the whole master process: the SPD data report's source images, in the repository's documents
-IMAGES = Path(__file__).resolve().parents[2] / "src" / "app" / "documents" / "papers" / "spd-data-report" / "sourceimages"
+IMAGES = Path(__file__).resolve().parents[2] / "src" / "app" / "documents" / "papers" / "spd" / "supporting" / "data-report" / "sourceimages"
 CHUNK = 1 << 16                                  # bytes per write of a response
 
 

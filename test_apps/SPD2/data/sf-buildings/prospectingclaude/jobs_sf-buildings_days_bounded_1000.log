@@ -1,0 +1,8 @@
+run as: py -m simulation.jobs sf-buildings days bounded 1000, 2026-12-17 08:17
+sf-buildings days: 526 jobs of two or more steps, each job's total against its steps'
+forecasts combined; share over the forecast at r 0.5 / 0.8 / 0.9 (nominal 0.50 / 0.20 / 0.10), typical
+error at r 0.5
+  all jobs (n 526): independent: over 0.65 / 0.45 / 0.38, error 60% | together: over 0.70 / 0.42 / 0.30, error 70%
+  jobs of 2 steps (n 339): independent: over 0.65 / 0.45 / 0.35, error 63% | together: over 0.69 / 0.40 / 0.29, error 71%
+  jobs of 3 steps (n 149): independent: over 0.60 / 0.41 / 0.38, error 48% | together: over 0.69 / 0.40 / 0.30, error 58%
+  jobs of 4 steps (n 35): independent: over 0.77 / 0.66 / 0.57, error 71% | together: over 0.86 / 0.60 / 0.40, error 113%

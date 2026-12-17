@@ -29,9 +29,10 @@ import dataclasses
 import random
 import statistics as st
 import sys
+from array import array
 
 import business
-from simulation import results
+from simulation import ran, results
 import preparation
 from business.analysis.accumulation import total
 from business.analysis.forecasting import DEPENDS, distribution, percentile
@@ -118,7 +119,7 @@ def unfolding(dataset_id, metric, limit=None, dependent=False, merge=None, by_ti
               remaining=False, keep=None):
     """[(checkpoint, actual remaining, {forecast: samples}, project, detail)] over the projects tested, detail the
        done steps' (actual, forecast median), the steps still to do's samples, in order, and when the project's first
-       step began. merge: (step, into),
+       step began and its last ended. merge: (step, into),
        the step's value and forecast added to the one it follows, so no checkpoint falls between them (MIMIC's
        discharge, a couple of hours from the order to leaving, into the ward). by_time: the checkpoints not after k
        steps done but at a time after the project's first step began, the same for every project, each of
@@ -157,6 +158,7 @@ def unfolding(dataset_id, metric, limit=None, dependent=False, merge=None, by_ti
     # side by side) is left out, its still to come not that subtraction
     times = preparation.step_times(M)
     started = {i: min((times[(i, s)][0] for s in order[i] if (i, s) in times), default=None) for i in done}
+    finished = {i: max((times[(i, s)][1] for s in order[i] if (i, s) in times), default=None) for i in done}
     if by_time:                                          # overlap kept; a project needs every step timed
         untimed = {i for i in done if any((i, s) not in times for s in order[i])}
         for i in untimed:
@@ -209,12 +211,12 @@ def unfolding(dataset_id, metric, limit=None, dependent=False, merge=None, by_ti
                 if not ended or not to_do:
                     continue
                 detail = {"done": [(values[i][s], percentile(own[s], 0.5)) for s in ended],
-                          "rest": [own[s] for s in to_do], "start": started[i]}
+                          "rest": [own[s] for s in to_do], "start": started[i], "end": finished[i]}
                 out.append((share, sum(values[i][s] for s in to_do), {"model": summed([own[s] for s in to_do], rng)},
                             i, detail))
             continue
         others = [(whole_of(p), done[p]) for p in sorted(fold.closed) if p in done]  # sorted: see evaluation
-        whole_samples = baseline(whole_of(i), others, kinds)
+        whole_samples, held = baseline(whole_of(i), others, kinds), None
         for k in range(0 if start else 1, len(order[i])):
             spent = sum(values[i][s] for s in order[i][:k])
             actual = done[i] - spent
@@ -245,8 +247,12 @@ def unfolding(dataset_id, metric, limit=None, dependent=False, merge=None, by_ti
                     parts.append(f)
                     at += percentile(f, 0.5)
                 forecasts["dependent"] = summed(parts, rng)
+            # the draws kept as plain numbers, a quarter of a list's memory: 10,000 for every arm at every checkpoint
+            forecasts = {arm: array("d", f) if f else f for arm, f in forecasts.items()}
+            held = held or {s: array("d", v) for s, v in own.items()}
             detail = {"done": [(values[i][s], percentile(own[s], 0.5)) for s in order[i][:k]],
-                      "rest": [own[s] for s in order[i][k:]], "start": started[i],   # for simulation.own_record
+                      "rest": [held[s] for s in order[i][k:]],
+                      "start": started[i], "end": finished[i],                       # for simulation.own_record
                       "actuals": [values[i][s] for s in order[i][k:]],               # and simulation.correlated
                       "steps": list(order[i][k:])}
             if keep is None or k in keep:
@@ -259,7 +265,8 @@ def report(dataset_id, metric, rows, dependent=False, paired=False, tag="", time
         rows = [row for row in rows if row[1] > 0]       # a step left taking nothing is won by a forecast of 0
     """Each arm scored on the checkpoints every arm present forecast, so no arm gains by leaving out the hard ones.
        tag: added to the file's name, for a run tested another way (simulation.unfolding_others)."""
-    lines = [f"{dataset_id} {metric}: the amount still to come after k steps done, typical error (median |actual -",
+    lines = [ran(),
+             f"{dataset_id} {metric}: the amount still to come after k steps done, typical error (median |actual -",
              "forecast| / forecast at r 0.5) and share over the forecast at r 0.8 (nominal 0.20); n checkpoints.",
              f"  left out: {LEFT_OUT.get('overlapping', 0)} projects whose steps overlapped ({LEFT_OUT.get('kept', 0)} "
              f"kept); the whole-project forecast exhausted (no sample beyond the amount spent, scored as nothing still "

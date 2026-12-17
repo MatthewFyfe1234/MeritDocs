@@ -16,7 +16,7 @@ from itertools import combinations
 
 import business
 from business.analysis.forecasting import percentile
-from simulation import results
+from simulation import evenly, results
 from simulation.progress import Progress
 
 
@@ -30,7 +30,7 @@ def pearson(a, b):
 def main(dataset, most=60):
     M = business.load_model(dataset)
     metric = next(iter(M["operators"]), None)            # the metric accumulated along the process
-    projects = sorted(M["selections"])[: int(most)]
+    projects = evenly(sorted(M["selections"]), int(most))     # evenly spaced (2026-12-16; before, the first by id)
     rng, pairs, high, ratios, lines = random.Random(0), 0, 0, [], []
     say = lambda s="": (print(s, flush=True), lines.append(s))
     bar = Progress(f"{dataset} draws", len(projects))

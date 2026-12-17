@@ -40,7 +40,7 @@ Each context of a step, read where its first report began, for the whole order o
 with the fallback to everyone's records where fewer than 20 past orders share the value (coupled-hours.txt, rerun as
 effort 2026-12-08): none 34% (over at r 0.8 0.23); the worker 36% (0.27); the machine 35% (0.23); the shift 38%
 (0.21); the weekday 38% (0.26). No context sharpens the order. Load, time elapsed and the worker's day, with the
-fallback (levy-contexts.txt, rerun as effort, the 150 orders): 41%, 34%, 36% against 36% without (0.22-0.26 over at
+fallback (levy-contexts.txt, rerun 2026-12-17, the 150 orders): 41%, 34%, 36% against 34% without (0.23-0.26 over at
 r 0.8): not supported.
 
 Each context without the descriptors (coupled-hours.txt, the 155 orders): none 52%; the worker 50%; the machine 51%;
@@ -48,7 +48,7 @@ the shift 53%; the weekday 53%; all 0.17-0.19 over at r 0.8. The worker stands i
 (tied to them, Cramer's V 0.21 each; the machine 0.16 and 0.14, the shift and weekday 0.04-0.10), and adds nothing
 once they are known. The descriptors are worth 17 points, no context near it.
 The worker's own records pooled with everyone's (coupled-hours-pooled.txt, own's share h / (h + 20)) behave as the
-worker as context: 52% to 49% without the descriptors, 35% to 34% beside them (0.24 over at r 0.8).
+worker as context: 52% to 49% without the descriptors, 34% to 33% beside them (0.24 over at r 0.8).
 
 The hour within each worker's own steps (within-agent.txt): too few workers with ten or more reports at a step (2 to
 10) for shuffles within them to tell; only laser marking beyond them (20.6% against 10.2%, two workers).
@@ -74,8 +74,8 @@ cases: everyone's level or better almost everywhere, final inspection with 5-20 
 (59% against 64%, n 49) and the machining check with 0-5 (68% against 87%, n 27). No case has a worker with 100 or
 more past records at the step, so the earlier machining-check result for such workers is not reproduced.
 
-The machine as the agent (levy-machines.txt): no difference (laser 65% each, lapping 48% each); each step runs on one
-machine or a few.
+The machine as the agent (levy-machines.txt, rerun 2026-12-17): no difference (laser 57% each, lapping 49% each); each
+step runs on one machine or a few.
 
 Who did an earlier operation, at a later one done by another (downstream.txt, fair: the later worker's own tendency
 taken out, upstream workers whose work passed to several; against the model's forecast of the later operation,
@@ -91,9 +91,9 @@ k scored on the orders every arm forecast:
 
 | Part (orders) | k | Scored | Steps, all parts | Steps, own part | Whole, own part | Whole, all parts (part dropped) |
 |---|---|---|---|---|---|---|
-| Ballnut (44) | 2 / 10 | 10 / 28 | 24% / 36% | 41% / 26% | 41% / 40% | 19% / 26% |
+| Ballnut (44) | 2 / 10 | 10 / 28 | 24% / 36% | 41% / 26% | 41% / 40% | 17% / 26% |
 | Cable Head (28) | 2 / 10 | 13 / 14 | 61% / 47% | 69% / 23% | 69% / 25% | 50% / 45% |
-| Spur Gear (21) | 2 / 10 | 2 / 4 | 8% / 23% | 36% / 15% | 290% / 48% | 13% / 26% |
+| Spur Gear (21) | 2 / 10 | 2 / 4 | 8% / 23% | 36% / 15% | 290% / 48% | 44% / 38% |
 
 The steps fitted on all parts are the better from the first orders; the part's own orders catch up by about ten (the
 cable head 23% from its own ten against 47% pooled, the ballnut 26% against 36%). The whole order on quantity alone,
@@ -135,8 +135,8 @@ Rejected parts (levy-rejected.txt, rerun 2026-12-08, unchanged): calibrated, mod
 The part's type within orders of similar quantity (simulation/levy/within.py, category-within.txt): each step's orders
 in quarters of their quantity. The type separates the hours within the quarters beyond 1,000 shuffles of the types
 within each quarter at machining (p 0.008), the machining check (0.014) and round grinding (0.023), not at lapping,
-laser marking or flat grinding. Forecast from the orders in the same quarter, the type makes it worse (53% against
-50%, closer in 349 orders against 403, p 0.053): 10 to 13 types among about 40 orders a quarter. So the type makes a
+laser marking or flat grinding. Forecast from the orders in the same quarter, the type makes it worse (52% against
+50%, closer in 452 orders against 515, p 0.046; rerun 2026-12-17): 10 to 13 types among about 40 orders a quarter. So the type makes a
 difference with the quantity held at half the steps, too thinly recorded to forecast with.
 
 ### The spread around the forecast
@@ -156,11 +156,12 @@ jobs (2026-12-08); near calibrated (0.22 over at r 0.8, typical error 46%), and 
 
 ### Steps running long together
 
-The whole order's operations at the start (correlated.txt, 150 orders, 2026-12-08): summed as the model does, each
-drawn on its own, 34% typical error, over at r 0.5 / 0.8 / 0.9 in 0.43 / 0.23 / 0.13; all at the same quantile 32%,
-0.53 / 0.18 / 0.09; with a shared factor fitted on the orders begun before (a median 0.21), 35%, 0.45 / 0.20 / 0.12.
-An order's operations run long together, about a fifth shared: with the shared factor the sum is calibrated at every
-r, the typical error unchanged.
+The whole order's operations at the start (correlated.txt, 150 orders, rerun 2026-12-16): summed as the model does,
+each drawn on its own, 34% typical error, over at r 0.5 / 0.8 / 0.9 in 0.43 / 0.23 / 0.13; all at the same quantile
+32%, 0.53 / 0.18 / 0.09; with a shared factor fitted on the orders finished before each began (a median 0.10), 35%,
+0.43 / 0.23 / 0.13, the independent sum's. Fitted only on orders already finished, the shared factor halves and no
+longer calibrates the sum (before, fitted on orders begun before, 0.21 and 0.45 / 0.20 / 0.12): what the orders share
+is not clear.
 
 ### Contracts re-issued after extension
 
@@ -169,7 +170,7 @@ against the one re-offered from the grown selection. Rerun 2026-12-07 with the m
 extension touches a job through its steps, an instance mapping to them, or its inputs or outputs): 514 of 878 jobs
 touched (59%), most keeping their contract (the checks, machining and round grinding, over at r 0.8 the same either
 way); the finishing job, whose operations are added as an order goes, 0.69 to 0.22 on 147. Over the 497 forecast:
-the original 58% off, over at r 0.8 0.35; re-issued 44%, 0.21; closer in 98, the rest mostly unchanged.
+the original 58% off, over at r 0.8 0.35; re-issued 45%, 0.21; closer in 99, the rest mostly unchanged.
 
 ### Forecasting during progress
 
@@ -193,15 +194,16 @@ remain says much of what is left. Each checkpoint scored on the orders every arm
 ### The project's own record
 
 The order's own record so far, gentler than the adjustment above (own-record.txt, every order): how far its done
-operations ran over their forecasts carried into the rest by a share fitted on the orders begun before it (20 or
-more). Rerun 2026-12-07: a tenth to a third carries (0.15 after one operation, 0.35 after four). After one
-operation 34% against the model's 37%, closer than both the model and a placebo (another order's record) in 79
-orders against 51 (p 0.02); after two 36% against the model's 37% and the placebo's 32%, yet closer than the model
-in 66 against 42 and than the placebo in 75 against 50 (p 0.03); from three on level, and after six worse (43%
-against 38%, further in 42 against 22, p 0.02). A little of an order's pace carries into its next operations, beyond
-chance and beyond the placebo, and fades.
+operations ran over their forecasts carried into the rest by a share fitted on the orders finished before it began
+(20 or more). Rerun 2026-12-16: about half the orders have 20 finished before them (86 of 150 after one operation, 13
+of 84 after six); a tenth to a sixth carries (0.12 after one operation, 0.16 after four). After one operation 34%
+against the model's 37%, closer than the model and a placebo (another order's record) in 46 orders against 40 (p
+0.59); after two 37%, level with the model (45 against 37, p 0.44) and closer than the placebo in 51 against 31 (p
+0.04); from three on level, after six too (closer in 4, further in 9). Fitted only on orders already finished, the
+gain after one operation is no longer clear, nor the harm after six; the earlier figures (rerun 2026-12-07: closer
+in 79 against 51 after one, p 0.02; worse after six, p 0.02) fitted on orders still running.
 
-Checks on the harm after six (2026-12-08): the share fitted on every other order, later ones included, stays 0.47,
+Checks on the harm after six, of the earlier fit (2026-12-08): the share fitted on every other order, later ones included, stays 0.47,
 so it is not drift over time; fitted by least absolute deviations, so a few large overruns cannot pull it, the share
 drops to 0.02 and the harm goes (39% against 38%, further in 36 against 28, p 0.38). After one operation the robust
 fit keeps most of the gain (35% against 37%, closer in 75 against 55, p 0.10). The harm after six is a few large
@@ -243,11 +245,10 @@ workers against 4, within chance (below). Too few workers do a step alone to jud
 ### Contexts at the step
 
 Each context scored at the step it applies to, forecast once ready, with the fallback below 20 past orders sharing
-the value, against no context and a placebo of its values shuffled (levy-contexts-steps.txt, rerun 2026-12-07; 8
+the value, against no context and a placebo of its values shuffled (levy-contexts-steps.txt, rerun 2026-12-17; 8
 steps with 30 or more orders). A hit, 2 points or more better than no context: the worker 1 (flat grinding 61%
 against 63%), the machine none, the shift 1 (the machining check 55% against 63%, its placebo 70%), the weekday 1
-(packing 8% against 10%), the load none; the placebos 2, both the load's shuffle (flat grinding 59%, packing 8%), so
-single hits of this size are within what chance gives. Mostly the contexts cost: machining 36% with none, 41-52% with each;
+(packing 8% against 10%), the load none; the placebos none. Three single hits of two points in 40 tries. Mostly the contexts cost: machining 36% with none, 41-52% with each;
 round grinding 44%, 52-63%; the final check 64%, up to 74% with the worker. Over at r 0.8 0.17-0.33 throughout. At
 the step as on the whole order, the contexts add little, and the one clear gain is the shift at the machining check.
 
@@ -263,18 +264,19 @@ resampling 17 workers 0.58 to 1.09. Nothing shown.
 ### Machine 4 against machine 5
 
 Machining hours on machine 4 and machine 5 (both turning and milling) within like orders, the part's type and the
-quantity within a doubling (machines-4-5.txt; 271 records on 4, 264 on 5, 11 of 24 cells with both): machine 5
+quantity within a doubling (levy-machines-4-5.txt; 271 records on 4, 264 on 5, 11 of 24 cells with both): machine 5
 1.11 times machine 4 over the cells, quicker in 4, slower in 7 (p 0.55), the cells from 0.31 to 2.44 times. No
 difference between the two machines.
 
 ### Contracts over the eligible agents
 
 Each job's contract forecast from the pooled records of the agents eligible for it, against everyone's
-(contracts-eligible.txt; 113 second-half projects, 305 jobs both ways): 38% either way, 0.19 over at r 0.8 either way,
-job by job identical. With no floor, every agent who has done a job is eligible for it, so their records are
-everyone's. With a floor of five first-half records at the job (contracts-eligible-floor5.txt; 291 jobs both
-ways): 37% either way, 0.19 over at r 0.8 against everyone's 0.17, the eligible agents' closer on 117 jobs and
-further on 107; finishing worse (46% against 39%), the rest within two points. Their records forecast no better.
+(contracts-eligible.txt, rerun 2026-12-17; 113 second-half projects, 305 jobs both ways): 40% either way, 0.19 over
+at r 0.8 either way, job by job identical. With no floor, every agent who has done a job is eligible for it, so their
+records are everyone's. With a floor of five first-half records at the job (contracts-eligible-floor5.txt): 37%
+against everyone's 40%, 0.20 over at r 0.8 against 0.19, the eligible agents' closer on 138 jobs and further on 96;
+finishing 39% against 42%, machining 37% against 40%, round grinding 63% against 66%, quality control a point worse.
+The experienced agents' records forecast their jobs a little better.
 
 ### Learning with exposure
 

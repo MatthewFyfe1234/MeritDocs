@@ -21,7 +21,7 @@ from datetime import timedelta
 
 import business
 import preparation
-from simulation import across, results
+from simulation import across, each, results
 from simulation.descriptors import RUNS
 from simulation.lags import spans as working_spans
 from simulation.progress import Progress
@@ -102,14 +102,12 @@ def run(dataset, metric):
 
 def main(which):
     names = [d for d, *_ in RUNS]
-    for dataset, metric, _ in RUNS:
-        if which not in ("all", dataset):
-            continue
+
+    def act(item):
+        dataset, metric, _ = item
         with across("calendar-span.txt", dataset, names):
-            try:
-                run(dataset, metric)
-            except Exception as e:
-                print(f"{dataset}: failed, {type(e).__name__}: {e}")
+            run(dataset, metric)
+    each([r for r in RUNS if which in ("all", r[0])], act)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,9 @@
+sf-buildings: each arc, of the projects holding its source, those holding its target too (with no step they derived between the two ends, apart), and those passing its product on past the target; fewer than 10 following it marked *
+    outside -> review: 27874 of 27874 (100%; nothing between 27874, 100%), passed on 0, reasoned
+    final -> outside: 27874 of 27874 (100%; nothing between 27874, 100%), passed on 0, reasoned
+    close -> final: 7008 of 7008 (100%; nothing between 7008, 100%), passed on 0, reasoned
+    foundation -> frame: 2476 of 4427 (56%; nothing between 2476, 56%), passed on 1951, reasoned
+    frame -> close: 3767 of 9659 (39%; nothing between 3767, 39%), passed on 5892, reasoned
+    start -> foundation: 240 of 991 (24%; nothing between 240, 24%), passed on 751, reasoned
+    review -> start: 991 of 27874 (4%; nothing between 991, 4%), passed on 26883, reasoned
+  0 of 7 arcs followed by fewer than 10 projects

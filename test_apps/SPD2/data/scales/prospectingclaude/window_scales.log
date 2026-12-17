@@ -1,0 +1,12 @@
+scales duration: 500 projects; typical error (share over at r 0.8, nominal 0.20)
+  forward, all: 346 scored, model 56% (0.38 over at r 0.8), baseline 54% (0.42)
+  others, all: 451 scored, model 45% (0.23 over at r 0.8), baseline 46% (0.23)
+  third 1, folds 2015 H2 to 2016 H1, the baseline's past 378 to 1252 projects whole
+    forward: 93 scored, model 60% (0.46 over at r 0.8), baseline 60% (0.53)
+    others: 156 scored, model 41% (0.20 over at r 0.8), baseline 44% (0.23)
+  third 2, folds 2016 H1 to 2017 H1, the baseline's past 1252 to 3808 projects whole
+    forward: 123 scored, model 62% (0.41 over at r 0.8), baseline 61% (0.49)
+    others: 147 scored, model 42% (0.24 over at r 0.8), baseline 47% (0.27)
+  third 3, folds 2017 H1 to 2017 H2, the baseline's past 3808 to 5319 projects whole
+    forward: 130 scored, model 50% (0.31 over at r 0.8), baseline 46% (0.29)
+    others: 148 scored, model 48% (0.24 over at r 0.8), baseline 46% (0.21)

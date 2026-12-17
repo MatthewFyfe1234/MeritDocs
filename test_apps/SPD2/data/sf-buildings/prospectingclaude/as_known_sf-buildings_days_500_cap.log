@@ -1,0 +1,6 @@
+sf-buildings days: the amount still to come after k steps done, each arm from the selection as known then, the rule (capped) in both arms; typical error (over at r 0.8)
+  after 0 done (n 485): model as known 120% (0.59) | model as ended 92% (0.53) | baseline 106% (0.56); model as known against the baseline closer in 210, further in 275, p 0.00362; against as ended closer in 28, further in 159, p 1.97e-23
+  after 1 done (n 481): model as known 100% (0.40) | model as ended 100% (0.38) | baseline 100% (0.46); model as known against the baseline closer in 331, further in 150, p 9.83e-17; against as ended closer in 17, further in 60, p 8.91e-07
+  after 2 done (n 250): model as known 80% (0.50) | model as ended 71% (0.48) | baseline 187% (0.59); model as known against the baseline closer in 166, further in 84, p 2.37e-07; against as ended closer in 10, further in 27, p 0.00763
+  after 3 done (n 84): model as known 76% (0.51) | model as ended 76% (0.51) | baseline 1017% (0.73); model as known against the baseline closer in 67, further in 17, p 3.5e-08; against as ended closer in 0, further in 1, p 1
+  after 4 done (n 16): model as known 212% (0.81) | model as ended 212% (0.81) | baseline inf% (0.88); model as known against the baseline closer in 12, further in 4, p 0.0768; against as ended closer in 0, further in 0, p 1

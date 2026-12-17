@@ -7,6 +7,7 @@ import { Flag } from 'lucide-react';
 import { useT } from '../i18n';
 import { HEAT, REVIEW, ReviewFlag, StagePill, StatusPill } from '../components';
 
+// The top of the tree: every system involved and how they act on each other. Other slides anchor to these systems.
 // Node geometry in SVG units (viewBox 500 × 320). Environmental and nutritional are in the list only, not on the map.
 type MapId = Exclude<SystemId, 'environmental' | 'nutritional'>;
 const nodes: Record<MapId, { cx: number; cy: number; w: number; h: number }> = {
@@ -55,7 +56,6 @@ function Graph() {
       <line x1={hub.cx - 40} y1={hub.cy + hub.h / 2 + 2} x2={nodes.nervous.cx + 20} y2={nodes.nervous.cy - nodes.nervous.h / 2 - 2} {...edgeStyle} markerEnd="url(#annie-arrow)" />
       <line x1={hub.cx + 40} y1={hub.cy + hub.h / 2 + 2} x2={nodes.endocrine.cx - 20} y2={nodes.endocrine.cy - nodes.endocrine.h / 2 - 2} {...edgeStyle} markerEnd="url(#annie-arrow)" />
       <line x1={nodes.endocrine.cx - nodes.endocrine.w / 2 - 2} y1={nodes.endocrine.cy} x2={nodes.nervous.cx + nodes.nervous.w / 2 + 2} y2={nodes.nervous.cy} {...edgeStyle} markerEnd="url(#annie-arrow)" />
-
       {/* Straddle: Bartonella and neuroborreliosis sit in both Vector-borne and Nervous */}
       <path d={`M 22 ${nodes.vector.cy + nodes.vector.h / 2} Q 2 170 ${nodes.nervous.cx - nodes.nervous.w / 2} ${nodes.nervous.cy - 6}`}
         stroke="var(--slide-accent)" strokeWidth="1.2" strokeDasharray="4 3" fill="none" opacity="0.6" />
@@ -129,7 +129,7 @@ export function OverviewSlide() {
   return (
     <SlideLayout
       title={t('System Map and Status')}
-      subtitle={t("Arrows: dysfunction in A drives or worsens B. Node colour shows the worst outstanding status among that system's infections.")}
+      subtitle={t("Arrows: dysfunction in A drives or worsens B. Node colour shows the worst outstanding status among that system's conditions.")}
     >
       <div className="flex-1 min-h-0 flex gap-5">
         {/* Left: dependency graph */}

@@ -1,0 +1,7 @@
+msha days: the actual elapsed along paths against the span, first start to last end; typical error at r 0.5, share over at r 0.8
+  as built: 500 projects; the actual along paths / the span: median 1.01 (10th 1.00, 90th 1.01), under 0.9 in 0%
+    model (493): against the span 15%, over at r 0.8 0.22; against the actual along paths 14%, 0.23
+    baseline (500): against the span 18%, over at r 0.8 0.29; against the actual along paths 17%, 0.30
+  the saved evaluation at git HEAD: 500 projects; the actual along paths / the span: median 1.01 (10th 1.00, 90th 1.01), under 0.9 in 1%
+    model (500): against the span 17%, over at r 0.8 0.21; against the actual along paths 16%, 0.21
+    baseline (500): against the span 15%, over at r 0.8 0.29; against the actual along paths 15%, 0.30

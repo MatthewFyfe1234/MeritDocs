@@ -32,6 +32,11 @@ nothing; 0.25 over at r 0.8. The components a node each, carrying their names an
 integration and testing act on the whole change, so the issue brings them, once each (before, each component
 instance brought them, though 26% of issues have two or more and the records one of each).
 
+The words in the issue's description and whether code came with it when filed, read on trial (run 2026-12-16, no
+context, the same 500 issues; evaluation-turnaround-nocontext-words.json): no gain, 63% against 60% without, closer
+in 229 and further in 271 (p 0.07), 0.23 over at r 0.8 against 0.24; the baseline 63% against 62%. Not read; the
+table and the rest of this file are without them.
+
 ## Steps, against the plain median of the step's past records
 
 | Step | n | Before: model / plain | Context: model / plain | Context: over at r 0.5 / 0.8 |
@@ -198,11 +203,11 @@ Sign test p < 0.001 at each.
 ### The project's own record
 
 The issue's own record so far, gentler than the adjustment above (own-record.txt, the same checkpoints): how far its
-done steps ran over their forecasts carried into the rest by a share fitted on the issues begun before it (20 or
-more). Rerun 2026-12-07: the share fitted is 0.13 after one step, 0.16 after two, 0.23 after three; the error 57%,
-65%, 69% against the model's 53%, 62%, 66%; after one step the record is further from the actual than the model in
-268 issues against 212 (p 0.01), and than a placebo (another issue's record) in 271 against 209. A step running over says nothing useful
-about the steps after it; carried in, it does slight harm.
+done steps ran over their forecasts carried into the rest by a share fitted on the issues finished before it began
+(20 or more). Rerun 2026-12-16: the share fitted is 0.14 after one step, 0.16 after two, 0.24 after three; the error
+58%, 65%, 71% against the model's 53%, 62%, 66%; after one step the record is further from the actual than the model
+in 268 issues against 209 (p 0.008), and than a placebo (another issue's record) in 271 against 206 (p 0.003). A step
+running over says nothing useful about the steps after it; carried in, it does slight harm.
 
 ### Effects across the network
 
@@ -221,14 +226,15 @@ every issue, the self-assigned issues come in under their forecast (median actua
 0.19 over at r 0.8), the assigned over it (1.04, 0.30); within like issues (the same type and priority, 14 strata,
 299 assigned issues) the self-assigned run over 11 points less. The assigned forecast from the self-assigned
 records alone run a little short (actual 1.10 times the forecast, 0.32 over), against the full past (1.04, 0.30) and
-a random past as large (1.04, 0.28): the choosers' records make the work look a little faster than assigned work is,
+a random past as large, drawn from every issue (1.04, 0.29; rerun 2026-12-16, before drawn wrongly): the choosers' records make the work look a little faster than assigned work is,
 on 307 assigned issues.
 
 ### The time of day
 
 The hour each step became ready, as context at each step against a placebo shuffled among the step's issues
-(evaluation-turnaround-tally-hour.json, its placebo; tally.txt, rerun 2026-11-30): the hour helps at none of the 4
-steps, nor its placebo; the weekday at 3, its placebo at none.
+(evaluation-turnaround-tally-hour.json, its placebo; tally.txt, rerun 2026-12-16 on the rebuild, each context against
+its own placebo run alike): the hour helps at none of the 4 steps, its placebo at 1; the weekday at 2, its placebo at
+none; the month at none, its placebo at 1.
 
 ### The queue a step joins
 
@@ -241,31 +247,32 @@ carries, does.
 
 ### Criteria on performance, newcomers set aside and a placebo
 
-Floors set at the cut, everything read through the model (floors.txt, 2026-12-07; work, 4 steps, 4,000 second-half
-steps done by one agent, against the model's forecast, which already reads the issue's type and priority, so
-floors-like.txt is the same): the level floor admits 1.04 times the forecast and 0.27 over its r 0.8, against the
-excluded's 4.48 and 0.39; the r 0.8 floor 1.44 and 0.28 against 4.42 and 0.39. The experience floor admits the
-quicker (3.17 against 4.35) but no fewer overruns (0.37 against 0.39); among agents known before the cut 3.90 and
-0.38. The performance floors hold.
+Floors set at the cut, everything read through the model (floors.txt, rerun 2026-12-16 on the rebuild, kept to the
+dataset's years; work, 4 steps, 4,000 second-half steps done by one agent, against the model's forecast, which
+already reads the issue's type and priority, so floors-like.txt is the same): the r 0.8 floor admits 1.88 times the
+forecast and 0.27 over its r 0.8, against the excluded's 4.71 and 0.43; the level floor 2.35 and 0.34 against 3.95
+and 0.36. The experience floor admits the quicker (2.82 against 5.82) and fewer overruns (0.34 against 0.43); against
+the agents known before the cut, 4.42 and 0.39. The r 0.8 and experience floors hold, the level floor barely.
 
 ### Allocation from the trace, read back
 
 Each second-half job done by one agent alone (work), the eligible agents at the cut (5 or more executions of each of
 the job's steps, the model's count) ranked by the model's forecast for the job in each one's context, the jobs the
-top pick did against those someone else did (allocation.txt, 2026-12-07; 1,500 jobs drawn, 937 scored). The top pick
-did 25: 0.26 times the model's forecast (everyone's), typical error 96%, 0.40 over its r 0.8, against the others' 3.79,
-279% and 0.36 (912 jobs). Within like cases, 2 groups have jobs both ways, the top pick 0.09 times the others in
-both. Quicker typically, with a longer tail. The trace's pick was rarely the one who did the work (under 3% of jobs),
-and an association: who took a job was not set by the trace. The same issues' other jobs, done by others: none to
-compare. By who chose the developer: the top pick did 1 self-assigned development, so the split cannot be read.
+top pick did against those someone else did (allocation.txt, rerun 2026-12-16 on the rebuild, kept to the dataset's
+years; 1,500 jobs drawn, 903 scored). The top pick did 31: 4.05 times the model's forecast (everyone's), typical
+error 305%, 0.48 over its r 0.8, against the others' 2.94, 194% and 0.34 (872 jobs). Within like cases, 2 groups have
+jobs both ways, the top pick 3.64 times the others, quicker in one, slower in the other. The trace's pick was rarely
+the one who did the work (3% of jobs), and an association: who took a job was not set by the trace. The same issues'
+other jobs, done by others: none to compare. By who chose the developer: the top pick did 1 development of each kind,
+so the split cannot be read.
 
-The pick read at r 0.8, the contract's risk, rather than the median, did 41 jobs, 0.38 times the forecast and 0.24
-over its r 0.8, within like cases 0.20 times the others (2 groups). By pool size, the effect sits where the top pick
-does the work: pools of 33 eligible or fewer (24 of its 25 jobs).
+The pick read at r 0.8, the contract's risk, rather than the median, did 50 jobs, 0.47 times the forecast and 0.34
+over its r 0.8, within like cases 0.21 times the others (2 groups, quicker in both).
 
-Against chance (allocation.txt, 2026-12-07): 50 placebo picks, each a random eligible agent for every job, none as
-quick within like cases as the trace's top pick (0.09 times the others); resampling the 27 agents who did the work,
-not the jobs, the 95% interval is 0.04 to 0.20 times. It holds, on 25 jobs in 2 groups.
+Against chance (allocation.txt): 50 placebo picks, each a random eligible agent for every job, 48 as quick within like
+cases as the trace's top pick; resampling the 30 agents who did the work, the 95% interval is 0.18 to 97 times. It
+does not hold. Before the rebuild (2026-12-07) the top pick ran 0.09 times the others, no placebo as quick, on 25
+jobs in 2 groups: two groups either way, too few to read.
 
 ### Contention under self-selection
 
@@ -336,11 +343,12 @@ peer reviewers 11.0% (+0.56), testers 11.2% (+0.75), integrators 2.1% (-0.29), e
 - Deviations, clean (claims.txt): with the outcome the steps still to come over their own r 0.8, the flag follows the
   base (half done: 18% against 17%; a third done: 23% against 18%). The 45% against 31% before counted the flagged
   steps in their own outcome: no warning ahead of time shown.
-- Criteria (floors.txt, 2026-12-07; gap in overruns at r 0.8, excluded less admitted): the level and r 0.8 floors
-  +0.11, 0 and 1 placebo draws of 50 as high, +0.02 to +0.20 resampling agents (about 33 each side); the experience
-  floor +0.02 (19 draws; -0.09 to +0.13), not shown beyond chance. Against the agent's own forecast (2026-12-08): the
-  level and r 0.8 floors -0.03 and -0.06 (42 and 46 draws as high), the experience floor +0.01: nothing beyond a
-  forecast that knows the agent.
+- Criteria (floors.txt, rerun 2026-12-16; gap in overruns at r 0.8, excluded less admitted): the r 0.8 floor +0.16,
+  no placebo draw of 50 as high, +0.07 to +0.24 resampling agents (37 and 34); the experience floor +0.09 (1 draw;
+  +0.00 to +0.16); the level floor +0.02 (18 draws), not beyond chance. Against the agent's own forecast: the
+  experience floor +0.07 (1 draw; +0.01 to +0.15), the r 0.8 floor +0.00 (22 draws), the level floor -0.10 (48): only
+  experience adds to a forecast that knows the agent. Before the rebuild (2026-12-07) the level and r 0.8 floors
+  showed (+0.11), experience not (+0.02).
 - Persistence within the week and like issues (within-week.txt, 2026-12-07; integrators.txt): testers +0.75 on 15, 1
   of 199 shuffles as high (with components, +0.52 on 13, 7 of 200); peer reviewers +0.56 on 20, none of 200;
   developers +0.30 on 14, 23 of 199, not shown; integrators -0.29 on 5, not shown.

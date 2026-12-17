@@ -1,4 +1,4 @@
-import { Cite, Rev } from '@/components/paper';
+import { Cite } from '@/components/paper';
 
 export function Introduction() {
   return (
@@ -7,30 +7,27 @@ export function Introduction() {
       <p>
         Project planning methods typically separate functions that ought to inform one another. They
         derive process structure by hand rather than from a specification of the product; they forecast performance
-        from assumed or generic distributions, or from <Rev minor>history rarely attributed to both the step and the resource
-        that performed it</Rev>, rather than from a recorded history of the <Rev minor>resources</Rev> involved<Rev minor> at
-        each step of the process</Rev>; and they coordinate who does the work
-        through central assignment, <Rev>by judgement</Rev>, rather than letting it fall out of <Rev minor>a trace left by work already done</Rev><Rev>, from sources such as manual records, telemetry and filed documents. Control
+        from assumed or generic distributions, or from history rarely attributed to both the step and the resource
+        that performed it, rather than from a recorded history of the resources involved at
+        each step of the process; and they coordinate who does the work
+        through central assignment, by judgement, rather than letting it fall out of a trace left by work already done, from sources such as manual records, telemetry and filed documents. Control
         measures progress against a baseline kept apart from the work, rather than being informed by that same trace. Plan, forecast and record then
-        have to be reconciled by hand.</Rev>
-      </p>
+        have to be reconciled by hand.      </p>
       <p>
         This paper takes the position that projects are drawn from an operational domain that exists before
         and beyond any of them. <em>Products</em> are delivered by operations afforded by the <em>materials</em> worked
-        and bounded by the capabilities of the <em>tools</em> and <em>agents</em> that work them. <Rev minor>The range of variation in a product and the operations that deliver it belong</Rev> to <Rev minor>that</Rev> domain, not to any one <em>project</em>.
+        and bounded by the capabilities of the <em>tools</em> and <em>agents</em> that work them. The range of variation in a product and the operations that deliver it belong to that domain, not to any one <em>project</em>.
       </p>
       <p>
         This position is what lets the functions inform one another. Process can be derived rather than designed, because
-        the operations a product needs already exist and only have to be selected. <Rev>Their order can be inherited rather than planned, because what one
-        operation passes to another determines which comes first.</Rev> History can accumulate <Rev minor>at the operation and inform forecasting</Rev>, because
-        the same operations recur across projects even when the projects themselves are unique. <Rev minor>Resource choices can
-        be informed by the same history, because experience is recorded against operations</Rev> that
-        outlast any one project. <Rev>Progress can be read from the work itself, because what each operation
-        receives and produces is known before it begins.</Rev>
-      </p>
+        the operations a product needs already exist and only have to be selected. Their order can be inherited rather than planned, because what one
+        operation passes to another determines which comes first. History can accumulate at the operation and inform forecasting, because
+        the same operations recur across projects even when the projects themselves are unique. Resource choices can
+        be informed by the same history, because experience is recorded against operations that
+        outlast any one project. Progress can be read from the work itself, because what each operation
+        receives and produces is known before it begins.      </p>
       <p>
-        <Rev minor>
-          Stigmergic Project Delivery (SPD) represents the space of variation in a product as its <em>master
+                  Stigmergic Project Delivery (SPD) represents the space of variation in a product as its <em>master
           specification</em>, and the operations available to deliver it as its <em>master process</em>, a{' '}
           <em>mapping</em> between them yielding the process for any <em>selection</em>. Each project begins by
           selecting the nodes its product requires and setting the values of their <em>descriptors</em>. Its process is <em>derived</em> from that selection, and <em>extended</em> if
@@ -38,9 +35,7 @@ export function Introduction() {
           informs the <em>forecast</em> of each step&rsquo;s metrics, such as time or material usage, and which agents
           are <em>eligible</em> for each <em>job</em>. Eligible agents self-select to take up a job&rsquo;s{' '}
           <em>contract</em>, whose execution adds to the trace, showing progress against its forecasts.
-        </Rev>
-      </p>
-      <Rev block>
+              </p>
         <p>
           We extend stigmergic coordination to the interdependent jobs of whole projects, through
           one conceptual and six technical contributions. The conceptual contribution is the
@@ -77,11 +72,10 @@ export function Introduction() {
             <strong>Extension during execution.</strong> The selection and its process can grow during execution.
           </li>
         </ol>
-      </Rev>
       <p>
-        Section 2 positions SPD against prior work. Section 3 gives the model<Rev minor>, and</Rev> Section 4
-        works two examples. <Rev>Section 5 evaluates the model, Section 6 discusses its implications and
-        limitations,</Rev> and Section 7 concludes.
+        Section 2 positions SPD against prior work. Section 3 gives the model, and Section 4
+        works two examples. Section 5 evaluates the model, Section 6 discusses its implications and
+        limitations, and Section 7 concludes.
       </p>
     </>
   );

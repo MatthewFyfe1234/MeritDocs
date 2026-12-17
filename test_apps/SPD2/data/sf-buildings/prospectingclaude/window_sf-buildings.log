@@ -1,0 +1,12 @@
+sf-buildings days: 500 projects; typical error (share over at r 0.8, nominal 0.20)
+  forward, all: 450 scored, model 88% (0.52 over at r 0.8), baseline 99% (0.57)
+  others, all: 499 scored, model 52% (0.19 over at r 0.8), baseline 55% (0.21)
+  third 1, folds 2017 M2 to 2017 M4, the baseline's past 694 to 5117 projects whole
+    forward: 134 scored, model 146% (0.71 over at r 0.8), baseline 159% (0.77)
+    others: 166 scored, model 53% (0.18 over at r 0.8), baseline 54% (0.18)
+  third 2, folds 2017 M4 to 2018 M2, the baseline's past 5117 to 11470 projects whole
+    forward: 155 scored, model 84% (0.50 over at r 0.8), baseline 87% (0.54)
+    others: 166 scored, model 52% (0.19 over at r 0.8), baseline 61% (0.22)
+  third 3, folds 2018 M2 to 2018 M4, the baseline's past 11470 to 18391 projects whole
+    forward: 161 scored, model 60% (0.39 over at r 0.8), baseline 77% (0.44)
+    others: 167 scored, model 50% (0.20 over at r 0.8), baseline 51% (0.24)

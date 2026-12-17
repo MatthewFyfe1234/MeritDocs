@@ -1,0 +1,14 @@
+lade minutes, leave-one-out: 500 projects, 500 forecast by every rung; typical error (share over at r 0.8)
+  whole: 50% (0.22)
+  steps: 50% (0.22)
+  + desc: 31% (0.24)
+  + hour: 29% (0.24)
+  + agent: 29% (0.22)
+  + agent, 5+ records at the step: 29% (0.22)
+  whole, with the descriptors: 31% (0.24)
+  steps less whole: +0.0%, 95% interval -1.4% to +0.5%
+  + desc less steps: -19.4%, 95% interval -24.6% to -14.9%
+  + hour less + desc: -1.2%, 95% interval -3.6% to +1.8%
+  + agent less + hour: +0.1%, 95% interval -3.8% to +4.2%
+  + agent, 5+ records at the step less + hour: -0.0%, 95% interval -3.8% to +4.2%
+  + desc less whole, with the descriptors: +0.0%, 95% interval -0.7% to +0.6%

@@ -1,18 +1,18 @@
 hot, work: 2 steps with 150+ records above zero; log errors leave-one-out, up to 400 projects a step; Silverman's test, multimodal where the bootstrap share < 0.05
 
 map (400 tested)
-  nothing: 400; unimodal (bootstrap share 0.09, critical bandwidth 0.65, spread sd 1.79)
-  descriptors: 400; unimodal (bootstrap share 0.90, critical bandwidth 0.25, spread sd 1.56)
-  descriptors and hour: 399; unimodal (bootstrap share 0.94, critical bandwidth 0.26, spread sd 1.60)
-  descriptors and mapper: 395; unimodal (bootstrap share 0.90, critical bandwidth 0.21, spread sd 1.51)
-  descriptors and placebo: 394; unimodal (bootstrap share 0.53, critical bandwidth 0.36, spread sd 1.77)
+  nothing: 400; unimodal (bootstrap share 0.92, critical bandwidth 0.34, spread sd 1.85)
+  descriptors: 400; unimodal (bootstrap share 0.62, critical bandwidth 0.30, spread sd 1.60)
+  descriptors and hour: 394; unimodal (bootstrap share 0.70, critical bandwidth 0.27, spread sd 1.63)
+  descriptors and mapper: 395; unimodal (bootstrap share 0.95, critical bandwidth 0.18, spread sd 1.49)
+  descriptors and placebo: 397; unimodal (bootstrap share 0.19, critical bandwidth 0.42, spread sd 1.73)
 
 validate (400 tested)
-  nothing: 400; unimodal (bootstrap share 0.40, critical bandwidth 0.43, spread sd 1.59)
-  descriptors: 399; unimodal (bootstrap share 0.30, critical bandwidth 0.47, spread sd 1.52)
-  descriptors and hour: 380; unimodal (bootstrap share 0.11, critical bandwidth 0.40, spread sd 1.53)
-  descriptors and mapper: 398; unimodal (bootstrap share 0.59, critical bandwidth 0.20, spread sd 1.16)
-  descriptors and placebo: 393; unimodal (bootstrap share 0.58, critical bandwidth 0.30, spread sd 1.55)
+  nothing: 400; unimodal (bootstrap share 0.58, critical bandwidth 0.37, spread sd 1.59)
+  descriptors: 400; unimodal (bootstrap share 0.83, critical bandwidth 0.26, spread sd 1.45)
+  descriptors and hour: 387; unimodal (bootstrap share 0.98, critical bandwidth 0.21, spread sd 1.52)
+  descriptors and mapper: 398; unimodal (bootstrap share 0.59, critical bandwidth 0.19, spread sd 1.10)
+  descriptors and placebo: 385; unimodal (bootstrap share 0.67, critical bandwidth 0.29, spread sd 1.54)
 
 Steps multimodal, by setting
   nothing: 0 of 2

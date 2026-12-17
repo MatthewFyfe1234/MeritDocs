@@ -1,0 +1,10 @@
+levy hours: 150 projects
+  correlation: intraclass correlation of the steps' log errors within projects +0.13 (150 projects with 2+ steps); over r 0.8: steps 0.23, totals 0.23
+  interaction: rank correlation of the project's log error with its distinct nodes +0.38, with how many others select the same nodes +0.22; over r 0.8 for the quarter with most nodes 0.32, the rarest quarter 0.24
+  percentiles: totals over the r 0.8 of the sum 0.23, over the sum of r 0.8s 0.18 (nominal 0.20); the sum of r 0.8s 1.10 times the r 0.8 of the sum (median)
+  warning, half the steps done (150 projects, overruns 23%): any step over: raised 44%, followed by an overrun 45%, catching 88% of overruns; their sum over: raised 21%, followed by an overrun 78%, catching 74% of overruns
+  warning, half the steps done, the 9 already past the whole's r 0.8 left out (141 projects, overruns 18%): any step over: raised 40%, followed by an overrun 37%, catching 84% of overruns; their sum over: raised 16%, followed by an overrun 70%, catching 64% of overruns
+  warning, half the steps done, clean: the steps still to come over their own r 0.8 (150 projects, 18% of them): any step over: raised 44%, followed 27%, catching 67%; their sum over: raised 21%, followed 34%, catching 41%
+  warning, a third of the steps done (145 projects, overruns 23%): any step over: raised 30%, followed by an overrun 61%, catching 79% of overruns; their sum over: raised 21%, followed by an overrun 77%, catching 71% of overruns
+  warning, a third of the steps done, the 6 already past the whole's r 0.8 left out (139 projects, overruns 20%): any step over: raised 27%, followed by an overrun 55%, catching 75% of overruns; their sum over: raised 18%, followed by an overrun 72%, catching 64% of overruns
+  warning, a third of the steps done, clean: the steps still to come over their own r 0.8 (145 projects, 21% of them): any step over: raised 30%, followed 39%, catching 55%; their sum over: raised 21%, followed 42%, catching 42%

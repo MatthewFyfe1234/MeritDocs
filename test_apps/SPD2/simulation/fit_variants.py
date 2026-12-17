@@ -46,7 +46,7 @@ RUNS = {"bpic2012": ("turnaround", 300), "wahis": ("days", 300), "msha": ("hours
         "pharma": ("hours", None), "dslib-it": ("duration", None), "moodle": ("turnaround", 200),
         "scales": ("duration", 300), "sf-buildings": ("days", 300), "hot": ("work", None), "lade": ("minutes", 500),
         "dslib-construction": ("cost", None), "etp": ("turnaround", None),
-        "mimic-iv-hospital": ("duration", None)}
+        "mimic-iv-hospital": ("duration", None), "taipei": ("days", 300)}
 ARMS = ("as is", "widen", "shrink", "both")
 
 

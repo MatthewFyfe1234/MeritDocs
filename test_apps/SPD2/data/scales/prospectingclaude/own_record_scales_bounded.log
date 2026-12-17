@@ -1,0 +1,60 @@
+scales duration: 181 projects whose steps overlapped left out, 9210 kept
+scales duration: the rest forecast after k steps done, by the project's own record so far; typical error (share over at r 0.8), n checkpoints; b fitted on the projects finished before it began, 20 or more
+  after 1 done (n 469, 0 with b fitted): model 49% (0.30)
+    last    full 49% (0.30) | fitted 49% (0.30) | fading 49% (0.30) | evidence 49% (0.30); b 0.00
+    mean    full 49% (0.30) | fitted 49% (0.30) | fading 49% (0.30) | evidence 49% (0.30); b 0.00
+    recent  full 49% (0.30) | fitted 49% (0.30) | fading 49% (0.30) | evidence 49% (0.30); b 0.00
+    trend   full 49% (0.30) | fitted 49% (0.30) | fading 49% (0.30) | evidence 49% (0.30); b 0.00
+    placebo fitted 49% (0.30); b 0.17
+    paired, fitted mean: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
+    paired, fitted recent: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
+    check, earlier, either sign: 49% (0.30); b 0.00; against the model closer in 0, further in 0; sign test p 1
+    check, earlier, robust: 49% (0.30); b 0.00; against the model closer in 0, further in 0; sign test p 1
+    check, every other project: 49% (0.30); b 0.00; against the model closer in 0, further in 0; sign test p 1
+  after 2 done (n 397, 259 with b fitted): model 49% (0.31)
+    last    full 67% (0.34) | fitted 47% (0.31) | fading 48% (0.31) | evidence 57% (0.33); b 0.07
+    mean    full 57% (0.33) | fitted 47% (0.31) | fading 48% (0.31) | evidence 51% (0.31); b 0.14
+    recent  full 60% (0.33) | fitted 47% (0.31) | fading 48% (0.31) | evidence 55% (0.32); b 0.11
+    trend   full 88% (0.39) | fitted 46% (0.31) | fading 46% (0.31) | evidence 67% (0.34); b 0.04
+    placebo fitted 49% (0.32); b 0.07
+    paired, fitted mean: against the model closer in 113, further in 133; sign test p 0.226 | against the placebo closer in 141, further in 164; sign test p 0.208
+    paired, fitted recent: against the model closer in 113, further in 133; sign test p 0.226 | against the placebo closer in 141, further in 164; sign test p 0.208
+    check, earlier, either sign: 47% (0.31); b 0.14; against the model closer in 135, further in 153; sign test p 0.316
+    check, earlier, robust: 48% (0.31); b 0.07; against the model closer in 132, further in 156; sign test p 0.175
+    check, every other project: 49% (0.31); b -0.02; against the model closer in 187, further in 190; sign test p 0.918
+  after 3 done (n 232, 35 with b fitted): model 65% (0.38)
+    last    full 79% (0.45) | fitted 66% (0.38) | fading 66% (0.38) | evidence 76% (0.46); b 0.03
+    mean    full 77% (0.46) | fitted 66% (0.38) | fading 66% (0.38) | evidence 73% (0.41); b 0.02
+    recent  full 80% (0.47) | fitted 66% (0.38) | fading 66% (0.38) | evidence 74% (0.44); b 0.02
+    trend   full 86% (0.48) | fitted 66% (0.38) | fading 66% (0.38) | evidence 80% (0.47); b 0.02
+    placebo fitted 66% (0.37); b 0.12
+    paired, fitted mean: against the model closer in 18, further in 17; sign test p 1 | against the placebo closer in 55, further in 75; sign test p 0.0953
+    paired, fitted recent: against the model closer in 33, further in 40; sign test p 0.483 | against the placebo closer in 56, further in 74; sign test p 0.136
+    check, earlier, either sign: 66% (0.38); b -0.02; against the model closer in 74, further in 56; sign test p 0.136
+    check, earlier, robust: 65% (0.37); b -0.12; against the model closer in 71, further in 59; sign test p 0.335
+    check, every other project: 66% (0.39); b -0.16; against the model closer in 133, further in 99; sign test p 0.03
+  after 4 done (n 95, 34 with b fitted): model 61% (0.26)
+    last    full 74% (0.34) | fitted 67% (0.29) | fading 67% (0.28) | evidence 74% (0.36); b 0.08
+    mean    full 77% (0.40) | fitted 67% (0.31) | fading 67% (0.28) | evidence 70% (0.31); b 0.16
+    recent  full 79% (0.42) | fitted 68% (0.29) | fading 68% (0.28) | evidence 73% (0.39); b 0.11
+    trend   full 84% (0.41) | fitted 67% (0.31) | fading 67% (0.29) | evidence 83% (0.45); b 0.06
+    placebo fitted 64% (0.28); b 0.11
+    paired, fitted mean: against the model closer in 15, further in 19; sign test p 0.608 | against the placebo closer in 12, further in 22; sign test p 0.121
+    paired, fitted recent: against the model closer in 14, further in 20; sign test p 0.392 | against the placebo closer in 13, further in 21; sign test p 0.229
+    check, earlier, either sign: 67% (0.31); b 0.16; against the model closer in 15, further in 19; sign test p 0.608
+    check, earlier, robust: 67% (0.27); b 0.13; against the model closer in 15, further in 19; sign test p 0.608
+    check, every other project: 64% (0.27); b 0.19; against the model closer in 52, further in 43; sign test p 0.412
+  after 5 done (n 32, 0 with b fitted): model 66% (0.34)
+    last    full 79% (0.31) | fitted 66% (0.34) | fading 66% (0.34) | evidence 80% (0.31); b 0.00
+    mean    full 68% (0.34) | fitted 66% (0.34) | fading 66% (0.34) | evidence 66% (0.31); b 0.00
+    recent  full 75% (0.38) | fitted 66% (0.34) | fading 66% (0.34) | evidence 72% (0.31); b 0.00
+    trend   full 82% (0.41) | fitted 66% (0.34) | fading 66% (0.34) | evidence 84% (0.41); b 0.00
+    placebo fitted 66% (0.34); b 0.00
+    paired, fitted mean: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
+    paired, fitted recent: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 0, further in 0; sign test p 1
+    check, earlier, either sign: 66% (0.34); b 0.00; against the model closer in 0, further in 0; sign test p 1
+    check, earlier, robust: 66% (0.34); b 0.00; against the model closer in 0, further in 0; sign test p 1
+    check, every other project: 67% (0.34); b -0.04; against the model closer in 7, further in 25; sign test p 0.0021
+  after 6 done: 9 checkpoints, too few
+  after 7 done: 2 checkpoints, too few
+  after 8 done: 1 checkpoints, too few

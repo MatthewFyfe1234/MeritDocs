@@ -1,0 +1,12 @@
+msha days: 500 projects; typical error (share over at r 0.8, nominal 0.20)
+  forward, all: 493 scored, model 14% (0.23 over at r 0.8), baseline 17% (0.29)
+  others, all: 500 scored, model 15% (0.17 over at r 0.8), baseline 17% (0.20)
+  third 1, folds 2017 M2 to 2017 M4, the baseline's past 1211 to 10038 projects whole
+    forward: 159 scored, model 17% (0.30 over at r 0.8), baseline 23% (0.45)
+    others: 166 scored, model 17% (0.19 over at r 0.8), baseline 17% (0.22)
+  third 2, folds 2017 M4 to 2018 M2, the baseline's past 10038 to 18642 projects whole
+    forward: 167 scored, model 14% (0.23 over at r 0.8), baseline 14% (0.25)
+    others: 167 scored, model 14% (0.17 over at r 0.8), baseline 15% (0.19)
+  third 3, folds 2018 M2 to 2018 M4, the baseline's past 18642 to 28329 projects whole
+    forward: 167 scored, model 14% (0.16 over at r 0.8), baseline 16% (0.18)
+    others: 167 scored, model 14% (0.16 over at r 0.8), baseline 19% (0.17)

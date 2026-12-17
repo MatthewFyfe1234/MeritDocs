@@ -38,7 +38,7 @@ import random
 import statistics as st
 import sys
 
-from simulation import across
+from simulation import across, each
 from simulation.agent_view import View, read
 from simulation.progress import Progress
 from simulation.risk import iqr, q
@@ -47,7 +47,7 @@ MIN, FEW, DRAWS, CAP = 10, 4, 50, 4000
 RUNS = [("levy", "hours"), ("lade", "minutes"), ("hot", "work"), ("msha", "hours"),
         ("sf-buildings", "days"), ("bpic2012", "work"), ("moodle", "work"), ("scales", "duration"), ("wahis", "days"),
         ("etp", "turnaround"),                           # the blueprint proofs, verified (2026-12-05)
-        ("mimic-iv-hospital", "duration")]
+        ("mimic-iv-hospital", "duration"), ("taipei", "days")]
 
 
 def run(dataset, metric, say, like=False, bounded=False):
@@ -171,15 +171,13 @@ def run(dataset, metric, say, like=False, bounded=False):
 
 def main(which, like=False, bounded=False):
     names = [d for d, _ in RUNS]
-    for dataset, metric in RUNS:
-        if which not in ("all", dataset):
-            continue
-        name = "floors-bounded.txt" if bounded else "floors-like.txt" if like else "floors.txt"
+    name = "floors-bounded.txt" if bounded else "floors-like.txt" if like else "floors.txt"
+
+    def act(item):
+        dataset, metric = item
         with across(name, dataset, names):
-            try:
-                run(dataset, metric, lambda s="": print(s, flush=True), like, bounded)
-            except Exception as e:
-                print(f"{dataset}: failed, {type(e).__name__}: {e}")
+            run(dataset, metric, lambda s="": print(s, flush=True), like, bounded)
+    each([r for r in RUNS if which in ("all", r[0])], act)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,19 @@
+sf-buildings days: 4000 second-half steps with one agent, forecast through the model; 5 steps with 4+ agents known at the cut and at work after it, each criterion set at the cut
+  against everyone's forecast:
+    experience: admitted (2453) typical 1.66, over r 0.8 0.45, spread 4.28 | excluded (1455) typical 1.90, over r 0.8 0.49, spread 5.32 | everyone (3908) typical 1.76, over r 0.8 0.46, spread 4.62
+    experience placebo: admitted (98387) typical 1.77, over r 0.8 0.47, spread 4.62 | excluded (97013) typical 1.74, over r 0.8 0.46, spread 4.70 | everyone (195400) typical 1.76, over r 0.8 0.46, spread 4.62
+    level: admitted (262) typical 0.98, over r 0.8 0.29, spread 4.25 | excluded (335) typical 1.80, over r 0.8 0.42, spread 2.90 | everyone (597) typical 1.41, over r 0.8 0.36, spread 3.49
+    r 0.8: admitted (303) typical 1.08, over r 0.8 0.32, spread 3.37 | excluded (294) typical 1.89, over r 0.8 0.40, spread 3.38 | everyone (597) typical 1.41, over r 0.8 0.36, spread 3.49
+    level placebo: admitted (16411) typical 1.39, over r 0.8 0.36, spread 3.57 | excluded (13439) typical 1.42, over r 0.8 0.36, spread 3.47 | everyone (29850) typical 1.41, over r 0.8 0.36, spread 3.49
+    chance, experience: gap over r 0.8 +0.04 (excluded less admitted); placebo draws reaching it 0 of 50; 95% resampling agents (1239 admitted, 1254 excluded, agent-steps) +0.01 to +0.08
+    chance, level: gap over r 0.8 +0.13 (excluded less admitted); placebo draws reaching it 3 of 50; 95% resampling agents (49 admitted, 41 excluded, agent-steps) +0.02 to +0.26
+    chance, r 0.8: gap over r 0.8 +0.09 (excluded less admitted); placebo draws reaching it 4 of 50; 95% resampling agents (46 admitted, 44 excluded, agent-steps) -0.03 to +0.19
+  against the agent's forecast:
+    experience: admitted (2453) typical 1.62, over r 0.8 0.44, spread 4.37 | excluded (1455) typical 1.90, over r 0.8 0.49, spread 5.32 | everyone (3908) typical 1.70, over r 0.8 0.46, spread 4.71
+    experience placebo: admitted (98387) typical 1.72, over r 0.8 0.46, spread 4.68 | excluded (97013) typical 1.68, over r 0.8 0.46, spread 4.73 | everyone (195400) typical 1.70, over r 0.8 0.46, spread 4.71
+    level: admitted (262) typical 1.27, over r 0.8 0.33, spread 4.22 | excluded (335) typical 1.16, over r 0.8 0.35, spread 3.50 | everyone (597) typical 1.23, over r 0.8 0.34, spread 3.62
+    r 0.8: admitted (303) typical 1.30, over r 0.8 0.36, spread 3.54 | excluded (294) typical 1.15, over r 0.8 0.32, spread 3.94 | everyone (597) typical 1.23, over r 0.8 0.34, spread 3.62
+    level placebo: admitted (16411) typical 1.22, over r 0.8 0.34, spread 3.65 | excluded (13439) typical 1.24, over r 0.8 0.34, spread 3.63 | everyone (29850) typical 1.23, over r 0.8 0.34, spread 3.62
+    chance, experience: gap over r 0.8 +0.05 (excluded less admitted); placebo draws reaching it 0 of 50; 95% resampling agents (1239 admitted, 1254 excluded, agent-steps) +0.01 to +0.08
+    chance, level: gap over r 0.8 +0.02 (excluded less admitted); placebo draws reaching it 21 of 50; 95% resampling agents (49 admitted, 41 excluded, agent-steps) -0.09 to +0.15
+    chance, r 0.8: gap over r 0.8 -0.04 (excluded less admitted); placebo draws reaching it 39 of 50; 95% resampling agents (46 admitted, 44 excluded, agent-steps) -0.17 to +0.08

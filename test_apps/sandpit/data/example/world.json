@@ -1,0 +1,37 @@
+{
+  "about": "The world's hidden rule, for the simulation only: the model never reads this file. When a step executes, each metric's value is (base + the sum of slope x descriptor value) x the agent's multiplier for the metric + noise (normal, with this standard deviation), each descriptor named with its node, x.d. Lower is better on every metric. No agent is best at everything: each specialist is best on one metric and worst on another, and Ezra is slightly better than average on all. The forecasts and the choice of agent should learn this from the trace.",
+  "seed": 1,
+  "steps": {
+    "p1": {
+      "hours":  {"base": 2.0, "slopes": {"A.d": 0.3}, "noise": 0.2},
+      "cost":   {"base": 120, "slopes": {"A.d": 15},  "noise": 10},
+      "energy": {"base": 8.0, "slopes": {"A.d": 1.0}, "noise": 0.8},
+      "waste":  {"base": 1.5, "slopes": {"A.d": 0.2}, "noise": 0.2}
+    },
+    "p2": {
+      "hours":  {"base": 3.0, "slopes": {"A.d": 0.8}, "noise": 0.4},
+      "cost":   {"base": 200, "slopes": {"A.d": 40},  "noise": 20},
+      "energy": {"base": 15,  "slopes": {"A.d": 3.0}, "noise": 1.5},
+      "waste":  {"base": 3.0, "slopes": {"A.d": 0.5}, "noise": 0.3}
+    },
+    "p3": {
+      "hours":  {"base": 2.5, "slopes": {"A.d": 0.4}, "noise": 0.3},
+      "cost":   {"base": 150, "slopes": {"A.d": 20},  "noise": 15},
+      "energy": {"base": 20,  "slopes": {"A.d": 2.0}, "noise": 2.0},
+      "waste":  {"base": 2.0, "slopes": {"A.d": 0.3}, "noise": 0.3}
+    },
+    "p4": {
+      "hours":  {"base": 1.0, "slopes": {"A.d": 0.2}, "noise": 0.1},
+      "cost":   {"base": 80,  "slopes": {"A.d": 8},   "noise": 8},
+      "energy": {"base": 5.0, "slopes": {"A.d": 0.5}, "noise": 0.5},
+      "waste":  {"base": 0.5, "slopes": {"A.d": 0.1}, "noise": 0.1}
+    }
+  },
+  "agents": {
+    "ana":   {"hours": 0.75, "cost": 1.25, "energy": 1.0,  "waste": 1.0},
+    "ben":   {"hours": 1.25, "cost": 0.75, "energy": 1.0,  "waste": 1.0},
+    "chloe": {"hours": 1.0,  "cost": 1.0,  "energy": 0.75, "waste": 1.25},
+    "dev":   {"hours": 1.0,  "cost": 1.0,  "energy": 1.25, "waste": 0.75},
+    "ezra":  {"hours": 0.97, "cost": 0.97, "energy": 0.97, "waste": 0.97}
+  }
+}
