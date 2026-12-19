@@ -1,0 +1,12 @@
+taipei days: learnt from 8683 steps, read on the 1397 of 1500 later steps every forecast covers
+  median: typical error 69%, ratio error 78%, over at r 0.8 0.61
+  model: typical error 53%, ratio error 56%, over at r 0.8 0.62
+  model with the agent: typical error 54%, ratio error 57%, over at r 0.8 0.62
+  network: typical error 49%, ratio error 52%, over at r 0.8 0.57
+  network with the agent: typical error 43%, ratio error 46%, over at r 0.8 0.55
+  boosted trees: typical error 64%, ratio error 65%, over at r 0.8 0.53
+  the network's error less the model's: -3.5 points (-7.2 to -0.8)
+  the network's error less the model's with the agent: -10.6 points (-13.5 to -7.3)
+  boosted trees: depth 7, 27 trees kept of 77 grown, at most 2000, stopped early
+  the trees' error less the model's: +11.0 points (+7.1 to +14.2)
+  the trees' error less the network's: +14.5 points (+10.9 to +17.5)

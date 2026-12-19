@@ -19,7 +19,8 @@ const STATE_STYLE: Record<State, { bg: string; fg: string }> = {
 
 const items: Inv[] = [
   { name: 'Urgent bloods and ECG', importance: 'high', ease: 'easy', state: 'to do',
-    why: 'Weaker than ever, Dec 2026. Potassium, sodium, magnesium, phosphate, calcium, glucose, CK, kidney function; ideally during a crash',
+    result: 'Oct 2026: normal except calcium and phosphate, both slightly high',
+    why: 'Weaker than ever, Dec 2026. Recheck minerals, glucose, CK, kidney function; add vitamin D and PTH for the calcium',
     where: 'Emergency department or any lab, now' },
   { name: 'Movement-disorder neurologist', importance: 'high', ease: 'easy', state: 'to do',
     why: 'Review the borderline 2015 DaTscan, examine for dystonia and functional signs, ask about Hashimoto\'s encephalopathy',
@@ -43,8 +44,8 @@ const items: Inv[] = [
   { name: 'SIBO breath test, with methane', importance: 'medium', ease: 'medium', state: 'to ask', result: 'Ordered Jun 2026 by her gastroenterologist. Done?',
     why: 'Methane-type overgrowth causes constipation',
     where: 'Gastroenterology; check the lab measures methane' },
-  { name: 'H. pylori: treatment and cure test', importance: 'medium', ease: 'easy', state: 'to ask', result: 'Stool test positive Apr 2026. Breath test ordered Jun 2026. Treated?',
-    why: 'Guidelines treat it when found, then test for cure. Stop famotidine 2 weeks before the breath test',
+  { name: 'H. pylori: treatment and cure test', importance: 'medium', ease: 'easy', state: 'to ask', result: 'Positive Apr 2026. Antibiotics early summer: better, then worse again. Cure not tested',
+    why: 'Possible ulcer: burning pain and hunger; hospital gave Nexium, 18 Dec. Treat, then test for cure; stop acid-blockers 2 weeks before',
     where: 'Gastroenterologist, Varna' },
   { name: 'Gastric emptying study', importance: 'medium', ease: 'medium', state: 'to do',
     why: 'Crashes usually start about 20 minutes after any food. Tests whether the stomach empties too fast',

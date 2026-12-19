@@ -104,12 +104,11 @@ def earned_schedule(planned=False, dataset="dslib-construction"):
             return {str(r[0]): step_of(norm(r[1]), phase.get(".".join(str(r[2]).split(".")[:2])))
                     for r in schedule if not any(c.startswith(str(r[2]) + ".") for c in codes)}
     else:
-        from importers.import_dslib import PROJECTS, SOURCE, classify, slug
+        from importers import import_dslib
+        from importers.import_dslib import PROJECTS, SOURCE
 
-        def steps_of(schedule, code, M):                 # as simulation.dslib_it.prospecting.periods maps them
-            recorded = {r.step for r in M["trace"] if r.project == code}
-            step = {str(r[0]): slug(classify(r[1])[0]) for r in schedule if str(r[2]).count(".") >= 2}
-            return {a: s for a, s in step.items() if s in recorded}
+        def steps_of(schedule, code, M):
+            return import_dslib.steps_of(schedule, code, {r.step for r in M["trace"] if r.project == code})
     from simulation.progress import Progress
 
     def weekdays(a, b):                                  # Excel serials, a's day to b's, Monday to Friday

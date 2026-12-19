@@ -30,6 +30,10 @@
       "kind": "categorical"
     },
     {
+      "name": "district",
+      "kind": "categorical"
+    },
+    {
       "name": "buildings",
       "kind": "numerical"
     },
@@ -39,6 +43,10 @@
     },
     {
       "name": "building area",
+      "kind": "numerical"
+    },
+    {
+      "name": "site area",
       "kind": "numerical"
     },
     {
@@ -127,6 +135,20 @@
       "descriptors": [
         {
           "name": "floor area",
+          "kind": "numerical"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "minor",
+      "name": "Minor works",
+      "steps": [
+        "build"
+      ],
+      "descriptors": [
+        {
+          "name": "items",
           "kind": "numerical"
         }
       ],

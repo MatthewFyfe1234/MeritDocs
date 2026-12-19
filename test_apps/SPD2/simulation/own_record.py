@@ -13,9 +13,10 @@ median step forecast so a step near nothing reads as near even. The signal read 
 and how it scales the steps still to do, the signal L clamped to [-3, 3]:
 
    full       times exp(L): all of it, as the unfolding's "adjusted" (linear in the ratio)
-   fitted     times exp(b L), b fitted on the projects finished before this one began, at the same checkpoint
-              (least squares through 0 of the rest's log ratio to its forecast on L, clamped to [0, 1.5]), 0 (the
-              model) where fewer than MIN_FIT: how much of the record carries on, learnt from the past only
+   fitted     times exp(b L), b fitted on the projects finished before this one's fold began (in the datasets
+              tested leave-one-out, before this one began), at the same checkpoint (least squares through 0 of the
+              rest's log ratio to its forecast on L, clamped to [0, 1.5]), 0 (the model) where fewer than MIN_FIT:
+              how much of the record carries on, learnt from the past only
    fading     as fitted for the next step, b halving each step further on: the record carrying less the further off
    evidence   times exp(L n / (n + 2)), n the steps done: all of it once many steps are done, little after one
 
@@ -36,9 +37,9 @@ import random
 import statistics as st
 import sys
 
+import preparation
 from business.analysis.forecasting import percentile
 from simulation import across, unfolding
-from simulation.progress import note
 from simulation.scoring import beyond, error, sign_test
 
 # run: (dataset, metric, projects at most, merge, by time)
@@ -81,54 +82,40 @@ def clamp(x, lo, hi):
     return max(lo, min(hi, x))
 
 
-def earlier_fits(ids, start, end, L, y, lo=0):
-    """{i: b} for each project, b fitted (least squares through 0 of y on L, clamped to [lo, 1.5]) on the projects
-       finished before it began, at the same checkpoint, 0 where fewer than MIN_FIT, or its dates unknown. Until
-       2026-12-16 on those begun before it, some not yet finished, their rest not yet known."""
-    timed = sorted((i for i in ids if start.get(i) is not None), key=lambda i: start[i])
-    ended = sorted((i for i in ids if end.get(i) is not None), key=lambda i: end[i])
-    out, sxy, sxx, n, j = {i: 0.0 for i in ids}, 0.0, 0.0, 0, 0
-    for i in timed:
-        while j < len(ended) and end[ended[j]] < start[i]:        # add every project finished before this one began
-            sxy += L[ended[j]] * y[ended[j]]
-            sxx += L[ended[j]] ** 2
-            n, j = n + 1, j + 1
-        if n >= MIN_FIT and sxx > 1e-12:
-            out[i] = clamp(sxy / sxx, lo, 1.5)
-    return out
+def robust(pairs):
+    """b by least absolute deviations through 0 of [(L, y)]: the median of y / L weighted by |L|, clamped to
+       [-1.5, 1.5], so a few large overruns do not pull b as least squares lets them (2026-12-08); 0 where none has a
+       signal."""
+    ranked = sorted((y / x, abs(x)) for x, y in pairs if abs(x) > 1e-12)
+    half, acc = sum(w for _, w in ranked) / 2, 0.0
+    for b, w in ranked:
+        acc += w
+        if acc >= half:
+            return clamp(b, -1.5, 1.5)
+    return 0.0
 
 
-def robust_fits(ids, start, end, L, y):
-    """{i: b} as earlier_fits, either sign, but by least absolute deviations through 0 (the median of y / L weighted
-       by |L|), so a few large overruns do not pull b as least squares lets them (2026-12-08)."""
-    timed = sorted((i for i in ids if start.get(i) is not None), key=lambda i: start[i])
-    ended = sorted((i for i in ids if end.get(i) is not None), key=lambda i: end[i])
-    out, seen, j = {i: 0.0 for i in ids}, [], 0
-    for i in timed:
-        while j < len(ended) and end[ended[j]] < start[i]:
-            if abs(L[ended[j]]) > 1e-12:
-                seen.append((y[ended[j]] / L[ended[j]], abs(L[ended[j]])))
-            j += 1
-        if j >= MIN_FIT and seen:
-            ranked, half, acc = sorted(seen), sum(w for _, w in seen) / 2, 0.0
-            for b, w in ranked:
-                acc += w
-                if acc >= half:
-                    out[i] = clamp(b, -1.5, 1.5)
-                    break
-    return out
+def least_squares(pairs, lo):
+    """b by least squares through 0 of [(L, y)], clamped to [lo, 1.5]; 0 where none has a signal."""
+    sxx = sum(x * x for x, _ in pairs)
+    return clamp(sum(x * y for x, y in pairs) / sxx, lo, 1.5) if sxx > 1e-12 else 0.0
 
 
-def other_fits(ids, L, y):
-    """{i: b} for each project, b fitted as earlier_fits but on every other project at the checkpoint, later ones
-       included, and either sign (clamped to [-1.5, 1.5]): a check on the fit, not a forecast, as it reads projects
-       not yet begun (2026-12-07)."""
-    sxy, sxx = sum(L[i] * y[i] for i in ids), sum(L[i] ** 2 for i in ids)
-    out = {}
-    for i in ids:
-        xy, xx = sxy - L[i] * y[i], sxx - L[i] ** 2
-        out[i] = clamp(xy / xx, -1.5, 1.5) if len(ids) - 1 >= MIN_FIT and xx > 1e-12 else 0.0
-    return out
+def fits(pairs_of, fit):
+    """{i: b} for each project, b fitted on the [(L, y)] it may learn from, pairs_of {i: pairs}, 0 where fewer than
+       MIN_FIT. A list several projects share is fitted once."""
+    known = {}
+    for pairs in pairs_of.values():
+        if id(pairs) not in known:
+            known[id(pairs)] = fit(pairs) if len(pairs) >= MIN_FIT else 0.0
+    return {i: known[id(pairs)] for i, pairs in pairs_of.items()}
+
+
+def finished_before(ids, start, end, L, y):
+    """{i: [(L, y)]} of the projects finished before each began, for the datasets tested leave-one-out, whose every
+       project is tested; none where its dates are unknown. (Those tested forward learn from their fold's finished
+       projects, 2026-12-17: the few tested that had finished were often under MIN_FIT.)"""
+    return {i: [(L[j], y[j]) for j in ids if start.get(i) and end.get(j) and end[j] < start[i]] for i in ids}
 
 
 def paired(part, a, c):
@@ -140,7 +127,9 @@ def paired(part, a, c):
 
 def run(name):
     dataset, metric, limit, merge, by_time = RUNS[name]
-    rows = unfolding.unfolding(dataset, metric, limit, merge=merge, by_time=by_time)
+    forward = (preparation.settings(dataset).get("folds") or {}).get("kind") == "time"
+    past = [] if forward else None                       # the finished projects' checkpoints, each fold's own
+    rows = unfolding.unfolding(dataset, metric, limit, merge=merge, by_time=by_time, finished_rows=past)
     medians = [m for *_, d in rows for _, m in d["done"] if m > 0]
     if not medians:
         print(f"{name} {metric}: no checkpoints")
@@ -151,13 +140,12 @@ def run(name):
     label = (lambda k: f"at {k:g} of the median span") if by_time else (lambda k: f"after {k} done")
     print(f"{name} {metric}: the rest forecast {'at a time into the project' if by_time else 'after k steps done'}, "
           f"by the project's own record so far; typical error (share over at r 0.8), n checkpoints; b fitted on the "
-          f"projects finished before it began, {MIN_FIT} or more")
+          f"projects finished before {'its fold' if forward else 'it'} began, {MIN_FIT} or more")
     for k in sorted({r[0] for r in rows}):
         part = [r for r in rows if r[0] == k and r[2].get("model")]
         if len(part) < 10:
             print(f"  {label(k)}: {len(part)} checkpoints, too few")
             continue
-        note(f"{name}: scoring {label(k)}, {len(part)} checkpoints, every signal and mapping")
         ls = {r[3]: [lr(a, m) for a, m in r[4]["done"]] for r in part}
         y = {r[3]: lr(r[1], percentile(r[2]["model"], 0.5)) for r in part}   # the rest's log ratio to its forecast
         L = {s: {r[3]: clamp(signal(ls[r[3]], s), -3, 3) for r in part} for s in SIGNALS}
@@ -166,7 +154,22 @@ def run(name):
         shuffled = ids[:]
         rng.shuffle(shuffled)
         L["placebo"] = {i: L["mean"][j] for i, j in zip(ids, shuffled)}
-        B = {s: earlier_fits(ids, start, end, L[s], y) for s in L}
+        if forward:                                      # the pairs each project's b is fitted on, by signal
+            by_fold = {r[4]["fold"]: [] for r in part}
+            for f, at, _, actual, median, gone in past:
+                if at == k and f in by_fold:
+                    by_fold[f].append(([lr(a, m) for a, m in gone], lr(actual, median)))
+            pools = {s: {f: [(clamp(signal(l, s), -3, 3), to) for l, to in seen] for f, seen in by_fold.items()}
+                     for s in SIGNALS}
+            pools["placebo"] = {}
+            for f, pairs in pools["mean"].items():       # fitted as it is applied, on another project's record
+                others = [x for x, _ in pairs]
+                rng.shuffle(others)
+                pools["placebo"][f] = [(x, to) for x, (_, to) in zip(others, pairs)]
+            learns = {s: {r[3]: pools[s][r[4]["fold"]] for r in part} for s in L}
+        else:
+            learns = {s: finished_before(ids, start, end, L[s], y) for s in L}
+        B = {s: fits(learns[s], lambda pairs: least_squares(pairs, 0)) for s in L}
 
         def arm(s, how, r):
             i, rest = r[3], r[2]["model"]
@@ -198,9 +201,11 @@ def run(name):
         # checks on the fit (2026-12-07), the mean signal: b from earlier projects allowed below 0, so a record
         # running against the rest can show; and b from every other project, later ones included, so a fit drifting
         # over time can show (not a forecast: it reads projects not yet begun)
-        for label_, b in (("earlier, either sign", earlier_fits(ids, start, end, L["mean"], y, lo=-1.5)),
-                          ("earlier, robust", robust_fits(ids, start, end, L["mean"], y)),
-                          ("every other project", other_fits(ids, L["mean"], y))):
+        either = lambda pairs: least_squares(pairs, -1.5)
+        everyone = {i: [(L["mean"][j], y[j]) for j in ids if j != i] for i in ids}
+        for label_, b in (("earlier, either sign", fits(learns["mean"], either)),
+                          ("earlier, robust", fits(learns["mean"], robust)),
+                          ("every other project", fits(everyone, either))):
             check = [[x * math.exp(b[r[3]] * L["mean"][r[3]]) for x in r[2]["model"]] for r in part]
             print(f"    check, {label_}: {score(check)}; b {st.mean(b[i] for i in ids):.2f}; against the model "
                   f"{paired(part, check, model)}", flush=True)

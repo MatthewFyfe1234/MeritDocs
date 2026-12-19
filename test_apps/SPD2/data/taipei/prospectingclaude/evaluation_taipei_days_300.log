@@ -1,0 +1,10 @@
+taipei days: 500 projects tested, saved in evaluation-days.json
+  whole project: model 42%, baseline 50%, scored on 352 (forecast: model 352, baseline 352, both 352, of 500)
+  over at r 0.5 (nominal 0.50): model 0.76, baseline 0.79
+  over at r 0.8 (nominal 0.20): model 0.63, baseline 0.63
+  over at r 0.9 (nominal 0.10): model 0.54, baseline 0.56
+  step apply (n 500): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step approve (n 500): model 75%, plain 49%, over at r 0.5 / 0.8 0.70 / 0.54
+  step build (n 500): model 44%, plain 57%, over at r 0.5 / 0.8 0.74 / 0.60
+  step permit (n 500): model 64%, plain 63%, over at r 0.5 / 0.8 0.60 / 0.39
+  step start (n 500): model 66%, plain 63%, over at r 0.5 / 0.8 0.57 / 0.37

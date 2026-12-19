@@ -1,0 +1,17 @@
+bpic2012 turnaround: each step's time split; room in turnaround, summed over its records (shares of all the steps' time); agents with 10+ steps
+  offers (4218 steps, 61% of the time): case mix -0%; ranked agents' time 100% of the step's, unranked (agents under 10 steps) 0%
+      between agents 59% of what is left (shuffles as high 0 of 100), their order between halves +0.83; within an agent, a median 0.39 in log from its own median
+      room in the ranked time, diffusion first: diffusion 47%, optimisation 16%, innovation (left at the best) 37%; optimisation first: diffusion 32%, optimisation 31%, innovation (left at the best) 37%
+  validate (3190 steps, 16% of the time): case mix -0%; ranked agents' time 98% of the step's, unranked (agents under 10 steps) 2%
+      between agents 1% of what is left (shuffles as high 0 of 100), their order between halves +0.34; within an agent, a median 0.53 in log from its own median
+      room in the ranked time, diffusion first: diffusion 27%, optimisation 29%, innovation (left at the best) 44%; optimisation first: diffusion 16%, optimisation 40%, innovation (left at the best) 44%
+  complete (6179 steps, 15% of the time): case mix -2%; ranked agents' time 100% of the step's, unranked (agents under 10 steps) 0%
+      between agents 7% of what is left (shuffles as high 0 of 100), their order between halves +0.86; within an agent, a median 1.64 in log from its own median
+      room in the ranked time, diffusion first: diffusion 66%, optimisation 31%, innovation (left at the best) 3%; optimisation first: diffusion 8%, optimisation 90%, innovation (left at the best) 3%
+  incomplete (1472 steps, 7% of the time): case mix -1%; ranked agents' time 96% of the step's, unranked (agents under 10 steps) 4%
+      between agents 13% of what is left (shuffles as high 0 of 100), their order between halves +0.37; within an agent, a median 1.25 in log from its own median
+      room in the ranked time, diffusion first: diffusion 42%, optimisation 42%, innovation (left at the best) 16%; optimisation first: diffusion 16%, optimisation 68%, innovation (left at the best) 16%
+  leads (4105 steps, 1% of the time): case mix -0%; ranked agents' time 99% of the step's, unranked (agents under 10 steps) 1%
+      between agents 14% of what is left (shuffles as high 0 of 100), their order between halves +0.75; within an agent, a median 1.32 in log from its own median
+      room in the ranked time, diffusion first: diffusion 78%, optimisation 18%, innovation (left at the best) 4%; optimisation first: diffusion 28%, optimisation 69%, innovation (left at the best) 4%
+  all steps: ranked agents' time with room read 99% of all; in it, diffusion first: diffusion 46%, optimisation 22%, innovation (left at the best) 31%; optimisation first: diffusion 25%, optimisation 44%, innovation (left at the best) 31%

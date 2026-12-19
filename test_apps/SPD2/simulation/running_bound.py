@@ -40,7 +40,7 @@ FILL = "draw"
 RUNS ={"bpic2012": ("turnaround", 300), "wahis": ("days", 300), "msha": ("days", 300), "moodle": ("turnaround", 200),
         "scales": ("duration", 300), "sf-buildings": ("days", 300), "lade": ("minutes", 300),
         "pharma": ("hours", 300), "etp": ("turnaround", 300), "hot": ("work", 300),
-        "taipei": ("days", 300)}
+        "taipei": ("days", 300), "washington": ("days", 300), "nyc-parks": ("days", 300)}
 
 
 def cutoff(name, given):

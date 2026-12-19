@@ -1,0 +1,7 @@
+scales: 5367 agents over 6 case types, 1002 of them working for more than one; 38138 steps
+  one client: 357 agents rated (10+ steps); on the 357 rated both ways, the median 95% half-width a factor of 1.37; between halves +0.59 on the 127 agents read both ways (127 read this way)
+  pooled: 419 agents rated (10+ steps); on the 357 rated both ways, the median 95% half-width a factor of 1.34; between halves +0.67 on the 127 agents read both ways (147 read this way)
+  rated only when pooled: 62 agents; those rated both ways a median 16 steps from one client, 19 pooled
+  transfer, as forecast: 59 agents rated from their other clients against their main client's work, rank correlation +0.36, shuffled as high in 0 of 200 (p 0.005)
+  transfer, centred by step: 59 agents rated from their other clients against their main client's work, rank correlation +0.36, shuffled as high in 0 of 200 (p 0.005)
+  transfer, centred by step and client: 59 agents rated from their other clients against their main client's work, rank correlation +0.38, shuffled as high in 0 of 200 (p 0.005)

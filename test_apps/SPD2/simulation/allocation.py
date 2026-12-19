@@ -33,6 +33,7 @@ import sys
 
 from simulation import across
 from simulation.agent_view import View, read
+from simulation.outcomes import PAPERWORK
 from simulation.progress import Progress
 from simulation.scoring import beyond, error, sign_test
 
@@ -40,11 +41,14 @@ MIN, DRAWS, CAP = 5, 50, 1500
 RUNS = {"moodle": "work", "levy": "hours", "etp": "work",   # etp: the work read from commits, at the draft
         # every source with agents across projects (2026-12-05)
         "hot": "work", "lade": "minutes", "msha": "hours", "sf-buildings": "days", "bpic2012": "work",
-        "scales": "duration", "wahis": "days", "taipei": "days"}   # not MIMIC: its dates are shifted by patient
+        "scales": "duration", "wahis": "days", "taipei": "days",
+        "washington": "days"}                            # not MIMIC: its dates are shifted by patient
 
 
 def run(dataset, metric, say):
     view = View(dataset, metric, job=True, cap=CAP)
+    # the office's paperwork, no agent's work, left out (2026-12-18; before, Washington's agencies and office read too)
+    view.work = [w for w in view.work if not set(w[1]) & set(PAPERWORK.get(dataset, ()))]
     M, G = view.M, view.M["G"]
     rng = random.Random(0)
     scored = []                       # (top did it, placebo top did it, actual, f50, f80, job, project, job, agent, ...)

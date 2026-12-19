@@ -1,8 +1,8 @@
 Type: alikeness (lower is more alike) | gain at k 10 (own steps' error less pooled; above 0, transfer helps)
-  msha Metal: 0.77 | +0.09
-  msha Nonmetal: 0.13 | +0.14
-  msha Coal: 1.39 | +0.10
-  sf-buildings additions alterations or repairs: 1.49 | -2.23
+  msha Metal: 0.77 | +0.36
+  msha Nonmetal: 0.13 | +0.13
+  msha Coal: 1.39 | +0.06
+  sf-buildings additions alterations or repairs: 1.49 | -0.35
   not read, hot: k 10: only 8 of the type's own projects left to train on, reported as k 10
   not read, hot: k   10, scored on the 200 every arm forecast: steps pooled inf (0.20, forecast 200) | step
   not read, hot: k 10: only 0 of the type's own projects left to train on, reported as k 10
@@ -15,4 +15,4 @@ Type: alikeness (lower is more alike) | gain at k 10 (own steps' error less pool
   pharma 1: 0.73 | +0.00
   pharma 21: 0.64 | +0.00
   pharma 15: 0.36 | -0.36
-Rank correlation, alikeness against gain, 13 types: -0.21
+Rank correlation, alikeness against gain, 13 types: -0.15

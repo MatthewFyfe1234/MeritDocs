@@ -30,7 +30,7 @@ from bisect import insort
 from business.analysis import forecasting as F
 from business.analysis.fitting import independent, least_squares
 from business.analysis.forecasting import (BASE_RATE_K, DEPENDS, SAMPLES, _guard, _kept, _names, _points,
-                                           bearing, descriptor_values, numbers)
+                                           descriptor_values, numbers)
 from business.structure.derivation import served
 
 LOG_FIT = WIDEN = STEP_FALLBACK = RATIO_FALLBACK = ROBUST = False
@@ -74,7 +74,7 @@ def distribution(s, m, i, trace, selections, mu, T, context=None, uses=None, com
     combine = combine or {}
     # the nodes bearing on the step from elsewhere in the selection, read as the model reads them (2026-12-16; before
     # left out, so "as is" was not the model where a metric reads them: MSHA, SCALES, Taipei)
-    also = bearing(s, T, uses) - {x.node for x in served(s, selections[i], mu)}
+    also = F.bearing(s, T, uses) -{x.node for x in served(s, selections[i], mu)}
     own = descriptor_values(s, i, selections, mu, also)
     if depends is not None:
         if at is None:

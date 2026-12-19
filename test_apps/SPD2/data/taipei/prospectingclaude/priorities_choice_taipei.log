@@ -1,0 +1,8 @@
+taipei: 62 agents at a step (62 agents, 1 steps), days and outcome; lower is better on both, 95% intervals
+  together: days in one half against outcome in the other +0.31 (+0.12 to +0.49)
+  weight 1.00 on days: delivered days -13% (-22% to -3%), forecast -13%; outcome -5.5 points (-11.5 points to -0.1 points), forecast -3.3 points; 80% of them chosen at even weights too
+  weight 0.75 on days: delivered days -13% (-21% to -3%), forecast -13%; outcome -5.0 points (-11.0 points to +0.3 points), forecast -3.7 points; 87% of them chosen at even weights too
+  weight 0.50 on days: delivered days -11% (-20% to -1%), forecast -12%; outcome -4.9 points (-11.2 points to +1.0 points), forecast -4.8 points; 100% of them chosen at even weights too
+  weight 0.25 on days: delivered days -14% (-21% to -7%), forecast -9%; outcome -7.8 points (-13.2 points to -2.9 points), forecast -6.1 points; 73% of them chosen at even weights too
+  weight 0.00 on days: delivered days -8% (-17% to +1%), forecast -5%; outcome -6.0 points (-11.7 points to -0.5 points), forecast -6.5 points; 53% of them chosen at even weights too
+  directed: days when chosen by it over when chosen by outcome -5% (-15% to +4%); outcome when chosen by it over when chosen by days -0.5 points (-5.4 points to +4.7 points)

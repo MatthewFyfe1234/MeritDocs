@@ -1,0 +1,14 @@
+moodle turnaround: each step's time split; room in turnaround, summed over its records (shares of all the steps' time); agents with 10+ steps
+  peer-review (12043 steps, 49% of the time): case mix -1%; ranked agents' time 97% of the step's, unranked (agents under 10 steps) 3%
+      between agents 7% of what is left (shuffles as high 0 of 100), their order between halves +0.70; within an agent, a median 1.57 in log from its own median
+      room in the ranked time, diffusion first: diffusion 69%, optimisation 27%, innovation (left at the best) 4%; optimisation first: diffusion 13%, optimisation 83%, innovation (left at the best) 4%
+  integrate (16390 steps, 27% of the time): case mix 0%; ranked agents' time 100% of the step's, unranked (agents under 10 steps) 0%
+      between agents 3% of what is left (shuffles as high 0 of 100), their order between halves +0.61; within an agent, a median 0.80 in log from its own median
+      room in the ranked time, diffusion first: diffusion 25%, optimisation 44%, innovation (left at the best) 31%; optimisation first: diffusion 12%, optimisation 57%, innovation (left at the best) 31%
+  develop (6634 steps, 17% of the time): case mix 0%; ranked agents' time 87% of the step's, unranked (agents under 10 steps) 13%
+      between agents 9% of what is left (shuffles as high 0 of 100), their order between halves +0.65; within an agent, a median 1.92 in log from its own median
+      room in the ranked time, diffusion first: diffusion 66%, optimisation 34%, innovation (left at the best) 1%; optimisation first: diffusion 5%, optimisation 95%, innovation (left at the best) 1%
+  test (16202 steps, 7% of the time): case mix 0%; ranked agents' time 99% of the step's, unranked (agents under 10 steps) 1%
+      between agents 30% of what is left (shuffles as high 0 of 100), their order between halves +0.86; within an agent, a median 0.75 in log from its own median
+      room in the ranked time, diffusion first: diffusion 58%, optimisation 22%, innovation (left at the best) 20%; optimisation first: diffusion 39%, optimisation 41%, innovation (left at the best) 20%
+  all steps: ranked agents' time with room read 96% of all; in it, diffusion first: diffusion 56%, optimisation 32%, innovation (left at the best) 12%; optimisation first: diffusion 13%, optimisation 75%, innovation (left at the best) 12%

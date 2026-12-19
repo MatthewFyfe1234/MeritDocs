@@ -15,8 +15,9 @@ Since 2026-12-16 each section goes by its own date, in its heading ("(made <when
 rerun of one dataset renewed for all). A section written before headings were dated is dated by the suite's log
 holding its text; else it was made between the commit before the first holding it and that commit (or between the
 last commit and the file's last write); where the build lies in that window, its date cannot tell, and it is listed
-as undated. And the code the tests share beyond CODE (SHARED) is
-followed, its comments aside: a result of a test importing a module changed since is listed apart, to be looked at.
+as undated. Since 2026-12-17 a result goes by when its run started, and an empty file is stale. And the code the
+tests share beyond CODE (SHARED) is followed, its comments aside: a result of a test importing a module changed since
+is listed apart, to be looked at.
 
    py -m simulation.reproduce          writes data/prospectingclaude/reproduce.txt, the stale ones listed by dataset
    py -m simulation.reproduce accept "<reason>"     records the shared code's current change as moving no figure
@@ -27,7 +28,7 @@ import hashlib
 import json
 import re
 import subprocess
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 from business import DATA
@@ -177,7 +178,12 @@ def writers():
             plain = re.split(r"\{[^{}]*\}", name)
             if through and len("".join(plain)) >= len(".txt") + 5:
                 out.append((re.compile("[\\w.+-]*".join(map(re.escape, plain)) + "$"), frozenset(through)))
+        if through and f'"{own(p.stem)}' in text:
+            out.append((re.compile(re.escape(own(p.stem)) + r"[\w.+-]*\.txt$"), frozenset(through)))
     return out
+
+
+own = lambda module: module.replace("_", "-")            # the name a test gives its files where it builds the rest
 
 
 def committed(path):
@@ -209,6 +215,51 @@ def logged():
     return _logs
 
 
+_runs, _names = [], []                                   # read once: the suite's runs, and the files each test names
+
+
+def runs():
+    """The suite's finished runs, [(started, ended, test)] (testing/log.txt)."""
+    if not _runs:
+        started, log = {}, ROOT / "testing" / "log.txt"
+        for line in log.read_text(encoding="utf-8").splitlines() if log.is_file() else ():
+            when, event, test, *_ = line.split("\t")
+            if event == "start":
+                started[test] = datetime.fromisoformat(when)
+            elif event == "done" and test in started:
+                _runs.append((started.pop(test), datetime.fromisoformat(when), test))
+    return _runs
+
+
+def began(name, when, dataset=None):
+    """When the run that wrote the result file name at the time when started, as its code was read then and a change
+       made while it ran is not in it (2026-12-17; before, the time it ended stood): the earliest start of the suite's
+       runs under way then whose test names the file, in its code or in how it was run, on the dataset where its
+       arguments give one; else when."""
+    if not _names:
+        for p in (ROOT / "simulation").rglob("*.py"):
+            if "simulator" not in p.parts and p.name != "reproduce.py":
+                module = ".".join(p.relative_to(ROOT / "simulation").with_suffix("").parts)
+                text = p.read_text(encoding="utf-8")
+                for found in set(WRITTEN.findall(text)):
+                    plain = re.split(r"\{[^{}]*\}", found)
+                    if len("".join(plain)) >= len(".txt") + 5:
+                        _names.append((module, re.compile("[\\w.+-]*".join(map(re.escape, plain)) + "$")))
+                if f'"{own(p.stem)}' in text:
+                    _names.append((module, re.compile(re.escape(own(p.stem)) + r"[\w.+-]*\.txt$")))
+    writes = {module for module, pattern in _names if pattern.fullmatch(name)}
+    ids = {p.name for p in DATA.iterdir()}
+    starts = []
+    for start, end, test in runs():
+        if start <= when <= end + timedelta(minutes=1):
+            module, *args = test.split()
+            on = [a for a in args if a in ids]
+            if (module in writes or Path(name).stem in re.split(r"[\s=]+|\.txt", test)) and \
+                    (dataset is None or not on or dataset in on):
+                starts.append(start)
+    return min(starts, default=when)
+
+
 def dates(path):
     """When a result file across datasets was made, {section: (no later than, after)}: both its own date where the
        heading gives it, or that of the suite's log holding the same text; else no later than the first commit holding
@@ -218,7 +269,10 @@ def dates(path):
     found = sections_of(path.read_text(encoding="utf-8", errors="replace"))
     out, history = {}, None
     for key, (made, text) in found.items():
-        made = made or (next((when for when, log in logged() if same(text) in log), None) if same(text) else None)
+        if made:
+            made = began(path.name, made, key.split()[0] if key.split() else None)
+        elif same(text):
+            made = next((when for when, log in logged() if same(text) in log), None)
         if made:
             out[key] = (made, made)
             continue
@@ -237,7 +291,7 @@ def main():
     datasets = sorted(p.name for p in DATA.iterdir() if (p / "trace.json").is_file() and p.name != "generic")
     code = code_built()
     builds = {d: max(built(DATA / d), code) for d in datasets}     # the later of the data's build and the code's
-    docs = [ROOT / "EVALUATION.md", ROOT / "EVIDENCE.md", ROOT / "IMPLEMENTATION.md"] + [
+    docs = [ROOT / "EVALUATION.md", ROOT / "EVIDENCE.md", ROOT / "EVIDENCE-SNN.md", ROOT / "IMPLEMENTATION.md"] + [
         DATA / d / f for d in datasets for f in ("RESULTS.md", "REPORT.md", "SNN.md")]
     cited = {}                                           # result file: the write-ups citing it
     for doc in docs:
@@ -257,7 +311,12 @@ def main():
     for path, by in sorted(cited.items()):
         written = datetime.fromtimestamp(path.stat().st_mtime)
         owner, name = path.parent.parent.name, path.relative_to(DATA).as_posix()
+        if not path.stat().st_size:                      # no result, whatever its date (2026-12-17)
+            stale.setdefault(owner if owner in builds else datasets[0], []).append(
+                f"  {name} (empty; cited in {', '.join(sorted(by))})")
+            continue
         if owner in builds:
+            written = began(path.name, written, owner)
             made = [(owner, name, written, written)]
         else:                                            # across datasets: each section its dataset's
             made = [(key.split()[0], f"{name}, {key}", last, after) for key, (last, after) in dates(path).items()

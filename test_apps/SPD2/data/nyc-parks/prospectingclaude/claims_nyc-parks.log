@@ -1,0 +1,11 @@
+nyc-parks days: 83 projects
+  correlation: intraclass correlation of the steps' log errors within projects -0.01 (83 projects with 2+ steps); over r 0.8: steps 0.45, totals 0.54
+  interaction: rank correlation of the project's log error with its distinct nodes -0.10, with how many others select the same nodes +0.10; over r 0.8 for the quarter with most nodes 0.55, the rarest quarter 0.55
+  order: the elapsed value, along paths 30% (over 0.54) against the steps' sum 27% (over 0.54); projects whose steps overlapped 0%
+  percentiles: totals over the r 0.8 of the sum 0.54, over the sum of r 0.8s 0.49 (nominal 0.20); the sum of r 0.8s 1.02 times the r 0.8 of the sum (median)
+  warning, half the steps done (83 projects, overruns 53%): any step over: raised 81%, followed by an overrun 64%, catching 98% of overruns; their sum over: raised 75%, followed by an overrun 66%, catching 93% of overruns
+  warning, half the steps done, the 12 already past the whole's r 0.8 left out (71 projects, overruns 45%): any step over: raised 77%, followed by an overrun 56%, catching 97% of overruns; their sum over: raised 70%, followed by an overrun 58%, catching 91% of overruns
+  warning, half the steps done, clean: the steps still to come over their own r 0.8 (83 projects, 24% of them): any step over: raised 81%, followed 21%, catching 70%; their sum over: raised 75%, followed 19%, catching 60%
+  warning, a third of the steps done (83 projects, overruns 53%): any step over: raised 40%, followed by an overrun 64%, catching 48% of overruns; their sum over: raised 40%, followed by an overrun 64%, catching 48% of overruns
+  warning, a third of the steps done, the 1 already past the whole's r 0.8 left out (82 projects, overruns 52%): any step over: raised 39%, followed by an overrun 62%, catching 47% of overruns; their sum over: raised 39%, followed by an overrun 62%, catching 47% of overruns
+  warning, a third of the steps done, clean: the steps still to come over their own r 0.8 (83 projects, 54% of them): any step over: raised 40%, followed 48%, catching 36%; their sum over: raised 40%, followed 48%, catching 36%

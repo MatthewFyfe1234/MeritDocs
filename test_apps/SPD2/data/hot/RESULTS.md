@@ -166,9 +166,9 @@ Floors on experience against forecasts that know the agent (floors-known.txt, re
 Forecasting during progress (unfolding-turnaround-paired.txt, rerun 2026-12-07, unchanged): after mapping, validation's
 turnaround, 235 tasks; model 1441%, baseline 1865%, the model closer in 158 against 77 (p < 0.001), but both over their
 r 0.8 in 0.96-0.97, the window again; validation's wait for a volunteer forecasts poorly either way.
-The task's own record so far (own-record.txt, 50 tasks): the model 1322%, the record worse in full (2529%); fitted
-on the tasks finished before each began (rerun 2026-12-16), only one task has 20 such, so the fitted record is the
-model's; not read, the forecast already failing.
+The task's own record so far (own-record.txt, 50 tasks), carried in by a share fitted on up to 100 tasks finished
+before its week: 14 tasks fitted, no closer than the model; with the running steps counted (own-record-bounded.txt,
+60 tasks, 25 fitted) further in 19 against 6 (p 0.01). Not read further, the forecast already failing.
 
 ### Effects across the network
 
@@ -247,8 +247,7 @@ week's start bounds only its elapsed time, so the forecast is unchanged (135%, 0
 or more steps (jobs-work-bounded.txt).
 
 Turnaround is elapsed, so there the bound applies: during progress (unfolding-turnaround-paired-bounded.txt) after one
-step 1441% to 94% (on the same 235 tasks; rerun 2026-12-17), and in the task's own record (own-record-bounded.txt) 1322% to 92% (on
-50, then 60). On the 50 tasks both forecast (simulation/bound_paired.py, bound-paired-turnaround.txt): 1322% to 93%,
+step 1441% to 94% (on the same 235 tasks; rerun 2026-12-17). On the 50 tasks both forecast (simulation/bound_paired.py, bound-paired-turnaround.txt): 1322% to 93%,
 but 0.96 to 0.00 over at r 0.8 and the bounded median further from the actual in 42 against 8 (p < 0.001). The
 typical error divides by the forecast, so a forecast far too high scores well: as is the forecast runs far short, with
 the bound far long. With weekly folds and tasks left open for months, up to 1,045 running tasks join a fold's past,

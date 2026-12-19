@@ -1,0 +1,17 @@
+{
+  "name": "New York tree work",
+  "description": "NYC Parks' work orders on street and park trees made from 2017 to 2019, each a project: the public's request, the forester's inspection and its defects, the work done by the city's crews or under contract, the order's closing, and the inspections that follow on the same planting space, a tenth of the planting spaces kept.",
+  "importer": "importers.import_nyc_trees",
+  "operators": {"days": "time"},
+  "uses": {"days": ["order.type", "order.funding", "tree.diameter", "tree.age", "request.complaint",
+                    "defect.risk rating"]},
+  "preparation": {"years": [2017, 2019], "folds": {"kind": "time", "months": 6}, "leave out": ["reinspect"],
+                  "timed only": true},
+  "credit": {
+    "source": "NYC Open Data: Forestry Service Requests, Inspections, Risk Assessments, Work Orders, Tasks, Contract Work, Tree Points and Planting Spaces, NYC Department of Parks and Recreation",
+    "url": "https://data.cityofnewyork.us",
+    "citation": "NYC Department of Parks and Recreation. Forestry Management System (ForMS 2.0) datasets, NYC Open Data, downloaded December 2026.",
+    "verify": "Open data; callers' details were not fetched; check NYC Open Data's terms of use before publishing."
+  },
+  "records": {"dated": "start", "elapsed": "days", "hours per unit": 24}
+}

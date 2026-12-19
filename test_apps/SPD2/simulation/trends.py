@@ -11,59 +11,35 @@ import statistics as st
 import sys
 
 from simulation import across
-from simulation.agent_view import expected, units
 from simulation.discharge_hour import LEVER
 from simulation.fluids import FLUIDS, given
-from simulation.outcomes import OUTCOMES, YEAR, band, load, residuals
+from simulation.outcomes import MEASURED, band, load, residuals
 from simulation.scoring import shown, spearman
 
-# datasets banded by year without an outcome recorded (so not in OUTCOMES): the metric against forecast only
-# (2026-12-17)
-BANDED = {"taipei": {"metric": "days", "bad": [], "band": YEAR}}
-TRENDS = {**{d: o for d, o in OUTCOMES.items() if o.get("band")}, **BANDED}
-
-
-def years(M):
-    """{project: the year of its first record}."""
-    first = {}
-    for r in M["trace"]:
-        if r.time:
-            first[r.project] = min(first.get(r.project, str(r.time)), str(r.time))
-    return {p: t[:4] for p, t in first.items()}
+TRENDS = {d: o for d, o in MEASURED.items() if o.get("band")}
 
 
 def run(dataset, say):
     M = load(dataset)
-    if dataset in BANDED:
-        of_year = years(M)
-        band_of = lambda p: of_year.get(p)
-    else:
-        band_of = lambda p: band(M, dataset, p)
-    bands = sorted({b for p in M["selections"] if (b := band_of(p))})
+    bands = sorted({b for p in M["selections"] if (b := band(M, dataset, p))})
     index = {b: k for k, b in enumerate(bands)}
-    of = {p: index[b] for p in M["selections"] if (b := band_of(p))}
+    of = {p: index[b] for p in M["selections"] if (b := band(M, dataset, p))}
     series = {}                                          # name: {project: value}
     if dataset in FLUIDS:
         series[f"{FLUIDS[dataset]['names'][0]} share"] = {p: float(g) for p, g in given(M, dataset).items()}
     res = {}
-    if dataset in BANDED:                                # as outcomes.residuals, steps forecast at zero left out
-        metric = BANDED[dataset]["metric"]
-        recs = units(M, metric, field=None)
-        exp = expected(M, metric, [(p, s) for p, s, *_ in recs], f"{dataset} expected")
-        found = [(p, math.log(v / exp[(p, s)])) for p, s, _, _, v in recs if exp.get((p, s), 0) > 0]
-    else:
-        found = [(p, e) for p, _, _, e in residuals(M, dataset, field=None)]
-    for p, e in found:
+    for p, _, _, e in residuals(M, dataset, field=None):
         res.setdefault(p, []).append(e)
     series[f"{TRENDS[dataset]['metric']} against forecast"] = {p: st.median(v) for p, v in res.items()}
     if dataset in LEVER:
         decision = LEVER[dataset][1]
         series["decision hour"] = {r.project: int(str(r.time)[11:13]) + int(str(r.time)[14:16]) / 60
                                    for r in M["trace"] if r.metric == decision and r.time}
-    for metric, value in TRENDS[dataset]["bad"]:
-        name = f"{metric}, bad outcome" if callable(value) else f"{metric} {value}"
+    for full, value in TRENDS[dataset]["bad"]:
+        metric, _, step = full.partition("@")            # "metric@step": that step's records (simulation.outcomes)
+        name = f"{full}, bad outcome" if callable(value) else f"{full} {value}"
         series[name] = {r.project: float(value(r.value) if callable(value) else r.value == value) for r in M["trace"]
-                        if r.metric == metric and r.project in M["selections"]}
+                        if r.metric == metric and (not step or r.step == step) and r.project in M["selections"]}
     say(f"{dataset}: by {TRENDS[dataset]['band']}, " + ", ".join(f"{b} ({sum(1 for v in of.values() if v == index[b])})"
                                                                    for b in bands))
     for name, v in series.items():

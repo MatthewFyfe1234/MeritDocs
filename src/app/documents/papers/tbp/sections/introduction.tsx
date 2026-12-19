@@ -6,51 +6,52 @@ export function Introduction() {
     <>
       <h2>Introduction</h2>
       <p>
-        In complex production, the parties to a product, including the client, the worker, the organisation and the regulator, each
+        In production, the parties to a product, including the client, the worker, the organisation and the public, each
         lack a reliable means of identifying, delivering or demonstrating value. Selection, reward and improvement all depend on these functions, and to the
-        extent they are eroded, the space for misalignment and gaming grows.
+        extent they fall short, the space for misalignment and gaming grows.
       </p>
       <p>
         For the client, what is delivered, and its provenance, cannot be reliably
-        verified or compared across suppliers. For the worker, their performance under various conditions cannot be
-        reliably known, so neither their value, nor that of teaching or improving how work is done, can be demonstrated
-        to existing or prospective employers, and it pays to hoard differentiating knowledge, at a cost to the
+        verified or compared across suppliers. For the worker, their performance cannot be
+        reliably known, so neither their value, nor their impact through teaching or improving how work is done, can be demonstrated
+        to existing or prospective employers. Thus it pays to hoard differentiating knowledge, at a cost to the
         organisation and the client. For the organisation, the contribution of
         its workers, tools and materials cannot be reliably attributed, so work cannot be allocated, rewarded or
         improved on that basis, and its performance relative to other organisations cannot be demonstrated to clients or prospective
-        workers. For regulators, acting for the public, the effects of production on those who neither bought nor made it, such as carbon,
-        cannot be attributed to the steps and organisations that cause them, so regulation acts on claims, targets,
-        averages and procedures rather than on attributed performance. Those who contribute
+        workers. For regulators, acting for the public, the effects of production, such as carbon and safety risk,
+        cannot be attributed to the work or organisations that cause them, so regulation acts on claims, targets,
+        averages and procedures instead. Those who contribute
         indirectly, such as toolmakers, material manufacturers and educators, face the same challenges in relation to
         the work their contributions serve. For each party, what is delivered cannot be compared against clear
         criteria.
       </p>
       <p>
-        Considerable economic activity is spent making and evaluating claims across these boundaries, in procurement,
-        marketing, recruitment, appraisal, audit, certification and insurance, and more is lost through the
-        choices made on them. Each of these activities works at a single boundary and largely by the same subjective
+        Considerable economic activity is spent making and evaluating claims across the boundaries between these parties, in procurement,
+        marketing, recruitment, appraisal, audit, certification and insurance. The
+        choices they inform carry further cost. Each of these activities seeks to bridge a single boundary, largely by the same subjective
         evaluation, so the gaps persist.
       </p>
-      <Figure caption={<>Boundary costs in the current system. A unit of cost paid by the client, in bands ordered from the client to the work, from United States data. Between client and organisation, the value added of trade, finance, insurance and real estate as a share of gross domestic product in 2025, less the imputed rent of owner-occupied housing <Cite id={['bea2026', 'bea2026housing']} />, of which only a share is boundary work. The organisation, the remainder, divided in proportion to pay by occupation in 2025 in the industries outside the first band <Cite id="bls2026" />: services and sales (business, financial, legal, computing, office and sales occupations), management, and the work itself (all other occupations). The lower dimension sums the bands before the work. Governance, such as regulation, courts and tax collection, is not drawn and would add 1.6 points.</>}>
+      <Figure caption={<>Boundary costs in the United States economy, 2025. A unit of cost paid by the client, in bands ordered from the client to the work. Between client and organisation, governance (legislation, regulation, courts, police and tax collection) <Cite id="bea2026government" />, the value added of trade, finance, insurance and real estate as a share of gross domestic product, less the imputed rent of owner-occupied housing <Cite id={['bea2026', 'bea2026housing']} />, of which only a share is boundary work, and freight (the transport and storage of goods) <Cite id="bea2026" />. The organisation, the remainder, divided in proportion to pay by occupation in the industries other than trade, finance, insurance, real estate and transport <Cite id="bls2026" />: services and sales (business, financial, legal, computing, office and sales occupations), management, and the work itself (all other occupations). The lower dimension sums the bands before the work.</>}>
         <BoundaryCostFigure />
       </Figure>
       <p>
-        The challenges observed for each party are rooted in the limited visibility and comparability of work beyond
-        the boundary within which it is done. Organisational research describes a barrier to
+        The challenges each party faces are rooted in the limited visibility and comparability of work across
+        the boundaries that divide it. Organisational research describes a barrier to
         information between units as the silo. Agency theory describes divergent interests between parties as
         misalignment. Incentive theory describes the distance between what is measured and what is valued as the
-        measurement gap. Issues of silos, alignment and the measurement gap can each be seen as a
+        measurement gap. These issues can each be seen as a
         consequence of limited visibility and comparability.
         Where work cannot be seen or compared, the boundary becomes a silo, divergent interests go unchecked, and what
-        is measured departs from what is valued. These boundaries lie within parties as well as between them, between
-        departments, teams and individual workers, and multiply with the parties and steps a product&rsquo;s delivery
-        involves. Attempts to close these gaps have largely worked within the organisation, through supervision,
+        is measured departs from what is valued. The more parties and stages a product&rsquo;s delivery is divided
+        among, the more boundaries it crosses. Boundaries also run within organisations, between departments, teams
+        and individual workers. Attempts to close these gaps have largely worked within the organisation, through supervision,
         performance management and algorithmic management, and have measured the worker on the
         organisation&rsquo;s behalf, recording activity rather than contribution, often as a means of control.
       </p>
       <p>
-        Here, we propose Trace-Based Production (TBP), in which execution is recorded against the
-        defined <em>steps</em> of a <em>process</em>, held as a commons of any extent, from a team to an industry. The work is then visible beyond the boundary within which it is done, and
+        Trace-Based Production (TBP) records execution against the
+        defined <em>steps</em> of a <em>process</em>, held as a commons. Held within one organisation, the commons brings
+        benefits there; open to all parties, it addresses the challenges set out above. The work is then visible across the boundaries that divide it, and
         comparable across the <em>agents</em>, <em>tools</em> and <em>materials</em> involved. From this, stigmergic coordination can emerge from
         the <em>trace</em> itself, as agents select and improve their work by reading it rather than by instruction, reducing
         the work of those who allocate and supervise it. In principle, the method bears on a substantial share of the

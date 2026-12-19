@@ -22,10 +22,11 @@ FILES = {"moodle": "evaluation-turnaround.json", "bpic2012": "evaluation-turnaro
          "scales": "evaluation-duration.json", "sf-buildings": "evaluation-days.json", "msha": "evaluation-days.json",
          "wahis": "evaluation-days.json", "hot": "evaluation-work.json", "lade": "evaluation-minutes.json",
          "pharma": "evaluation-hours.json", "levy": "evaluation-hours.json",
-         "dslib-it": "evaluation-duration.json", "dslib-construction": "evaluation-cost.json"}
+         "dslib-it": "evaluation-duration.json", "dslib-construction": "evaluation-cost.json",
+         "washington": "evaluation-days.json", "nyc-parks": "evaluation-days-nocontext.json"}
 
 
-CONTEXTS_ON = {"moodle", "sf-buildings", "lade"}     # whose evaluation-<metric>.json has contexts on
+CONTEXTS_ON = {"moodle", "sf-buildings", "lade", "washington"}     # whose evaluation-<metric>.json has contexts on
 
 
 def contexts_off(dataset, name):

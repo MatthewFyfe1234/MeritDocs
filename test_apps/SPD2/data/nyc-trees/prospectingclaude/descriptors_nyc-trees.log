@@ -1,0 +1,38 @@
+
+descriptors-on-days: nyc-trees days, 500 projects tested
+  whole project: model 72%, baseline 70%, scored on 474 (forecast: model 474, baseline 480, both 474)
+  over at r 0.5 (nominal 0.50): model 0.64, baseline 0.66
+  over at r 0.8 (nominal 0.20): model 0.43, baseline 0.44
+  over at r 0.9 (nominal 0.10): model 0.36, baseline 0.38
+  step bed (n 25): model 179%, plain 195%, over at r 0.5 / 0.8 0.80 / 0.75
+  step clear (n 40): model 84%, plain 89%, over at r 0.5 / 0.8 0.46 / 0.16
+  step close (n 500): model 71%, plain 97%, over at r 0.5 / 0.8 0.56 / 0.34
+  step inspect (n 500): model inf%, plain inf%, over at r 0.5 / 0.8 0.55 / 0.37
+  step other (n 1): model -, plain -, over at r 0.5 / 0.8 - / -
+  step plant (n 25): model 460%, plain 173%, over at r 0.5 / 0.8 0.65 / 0.30
+  step prune (n 22): model 96%, plain 100%, over at r 0.5 / 0.8 0.37 / 0.26
+  step remove (n 40): model 160%, plain 223%, over at r 0.5 / 0.8 0.64 / 0.47
+  step request (n 86): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step stump (n 3): model 304%, plain 168%, over at r 0.5 / 0.8 0.50 / 0.50
+  step treat (n 1): model -, plain -, over at r 0.5 / 0.8 - / -
+
+descriptors-off-days: nyc-trees days, 500 projects tested
+  whole project: model 88%, baseline 89%, scored on 500 (forecast: model 500, baseline 500, both 500)
+  over at r 0.5 (nominal 0.50): model 0.61, baseline 0.61
+  over at r 0.8 (nominal 0.20): model 0.41, baseline 0.41
+  over at r 0.9 (nominal 0.10): model 0.34, baseline 0.35
+  step bed (n 25): model 200%, plain 200%, over at r 0.5 / 0.8 0.76 / 0.68
+  step clear (n 40): model 89%, plain 92%, over at r 0.5 / 0.8 0.42 / 0.15
+  step close (n 500): model 97%, plain 97%, over at r 0.5 / 0.8 0.53 / 0.35
+  step inspect (n 500): model inf%, plain inf%, over at r 0.5 / 0.8 0.57 / 0.57
+  step other (n 1): model 200%, plain 200%, over at r 0.5 / 0.8 1.00 / 0.00
+  step plant (n 25): model 230%, plain 230%, over at r 0.5 / 0.8 0.68 / 0.44
+  step prune (n 22): model 100%, plain 100%, over at r 0.5 / 0.8 0.45 / 0.32
+  step remove (n 40): model 233%, plain 223%, over at r 0.5 / 0.8 0.68 / 0.42
+  step request (n 86): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step stump (n 3): model 100%, plain 100%, over at r 0.5 / 0.8 0.33 / 0.33
+  step treat (n 1): model 85%, plain 85%, over at r 0.5 / 0.8 0.00 / 0.00
+
+nyc-trees, whole project: typical error, each run on what it forecast | on the 474 projects every run forecast, with the share over at r 0.8
+  descriptors on: 474 of 500 forecast, 72% | 72%, 0.43
+  descriptors off: 500 of 500 forecast, 88% | 86%, 0.40

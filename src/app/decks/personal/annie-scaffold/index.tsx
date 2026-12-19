@@ -1,5 +1,6 @@
 import { OverviewSlide } from './slides/OverviewSlide';
 import { StorySlide } from './slides/StorySlide';
+import { StomachSlide } from './slides/StomachSlide';
 import { SymptomSlide } from './slides/SymptomSlide';
 import { MealsSlide } from './slides/MealsSlide';
 import { ThyroidSlide } from './slides/ThyroidSlide';
@@ -15,6 +16,7 @@ import type { Lang } from './i18n';
 // Both languages render the same slides; bg.ts holds the Bulgarian text.
 
 const slides = (lang: Lang) => [
+  ['stomach', <StomachSlide />],
   ['story', <StorySlide />],
   ['meals', <MealsSlide />],
   ['symptoms', <SymptomSlide />],

@@ -1,91 +1,91 @@
 
 evaluation-days-tally-none: taipei days, 500 projects tested
-  whole project: model 43%, baseline 51%, scored on 447 (forecast: model 447, baseline 447, both 447)
-  over at r 0.5 (nominal 0.50): model 0.77, baseline 0.79
-  over at r 0.8 (nominal 0.20): model 0.55, baseline 0.60
-  over at r 0.9 (nominal 0.10): model 0.45, baseline 0.47
+  whole project: model 46%, baseline 54%, scored on 358 (forecast: model 358, baseline 358, both 358)
+  over at r 0.5 (nominal 0.50): model 0.77, baseline 0.81
+  over at r 0.8 (nominal 0.20): model 0.61, baseline 0.65
+  over at r 0.9 (nominal 0.10): model 0.52, baseline 0.58
   step apply (n 500): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
-  step approve (n 500): model 67%, plain 55%, over at r 0.5 / 0.8 0.72 / 0.47
-  step build (n 500): model 52%, plain 64%, over at r 0.5 / 0.8 0.77 / 0.57
-  step permit (n 500): model 55%, plain 56%, over at r 0.5 / 0.8 0.59 / 0.34
-  step start (n 500): model 72%, plain 68%, over at r 0.5 / 0.8 0.63 / 0.36
+  step approve (n 500): model 63%, plain 53%, over at r 0.5 / 0.8 0.69 / 0.52
+  step build (n 500): model 50%, plain 63%, over at r 0.5 / 0.8 0.76 / 0.62
+  step permit (n 500): model 61%, plain 56%, over at r 0.5 / 0.8 0.54 / 0.37
+  step start (n 500): model 68%, plain 71%, over at r 0.5 / 0.8 0.62 / 0.40
   Checks (scores that may be broken rather than poor; look before writing up):
-      check model: exceeded at r 0.8 in 0.55
-      check baseline: exceeded at r 0.8 in 0.60
+      check model: exceeded at r 0.8 in 0.61
+      check baseline: exceeded at r 0.8 in 0.65
 
 tally-weekday: {'Wed': 6601, 'Tue': 6435, 'Fri': 7202, 'Thu': 6652, 'Sat': 234, 'Mon': 6060, 'Sun': 71}
 
 evaluation-days-tally-weekday: taipei days, 500 projects tested
-  whole project: model 42%, baseline 51%, scored on 447 (forecast: model 447, baseline 447, both 447)
-  over at r 0.5 (nominal 0.50): model 0.74, baseline 0.79
-  over at r 0.8 (nominal 0.20): model 0.57, baseline 0.60
-  over at r 0.9 (nominal 0.10): model 0.48, baseline 0.47
+  whole project: model 44%, baseline 54%, scored on 358 (forecast: model 358, baseline 358, both 358)
+  over at r 0.5 (nominal 0.50): model 0.75, baseline 0.81
+  over at r 0.8 (nominal 0.20): model 0.63, baseline 0.65
+  over at r 0.9 (nominal 0.10): model 0.55, baseline 0.58
   step apply (n 500): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
-  step approve (n 500): model 66%, plain 55%, over at r 0.5 / 0.8 0.72 / 0.47
-  step build (n 500): model 52%, plain 64%, over at r 0.5 / 0.8 0.75 / 0.57
-  step permit (n 500): model 65%, plain 56%, over at r 0.5 / 0.8 0.61 / 0.38
-  step start (n 500): model 69%, plain 68%, over at r 0.5 / 0.8 0.59 / 0.38
+  step approve (n 500): model 72%, plain 53%, over at r 0.5 / 0.8 0.67 / 0.53
+  step build (n 500): model 50%, plain 63%, over at r 0.5 / 0.8 0.76 / 0.64
+  step permit (n 500): model 63%, plain 56%, over at r 0.5 / 0.8 0.57 / 0.41
+  step start (n 500): model 71%, plain 71%, over at r 0.5 / 0.8 0.58 / 0.41
   Checks (scores that may be broken rather than poor; look before writing up):
-      check model: exceeded at r 0.8 in 0.57
-      check baseline: exceeded at r 0.8 in 0.60
+      check model: exceeded at r 0.8 in 0.63
+      check baseline: exceeded at r 0.8 in 0.65
 
 tally-weekday-placebo: {'Mon': 6060, 'Thu': 6652, 'Fri': 7202, 'Wed': 6601, 'Tue': 6435, 'Sat': 234, 'Sun': 71}
 
 evaluation-days-tally-weekday-placebo: taipei days, 500 projects tested
-  whole project: model 39%, baseline 51%, scored on 447 (forecast: model 447, baseline 447, both 447)
-  over at r 0.5 (nominal 0.50): model 0.73, baseline 0.79
-  over at r 0.8 (nominal 0.20): model 0.55, baseline 0.60
-  over at r 0.9 (nominal 0.10): model 0.45, baseline 0.47
+  whole project: model 44%, baseline 54%, scored on 358 (forecast: model 358, baseline 358, both 358)
+  over at r 0.5 (nominal 0.50): model 0.74, baseline 0.81
+  over at r 0.8 (nominal 0.20): model 0.61, baseline 0.65
+  over at r 0.9 (nominal 0.10): model 0.56, baseline 0.58
   step apply (n 500): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
-  step approve (n 500): model 66%, plain 55%, over at r 0.5 / 0.8 0.71 / 0.47
-  step build (n 500): model 49%, plain 64%, over at r 0.5 / 0.8 0.75 / 0.57
-  step permit (n 500): model 65%, plain 56%, over at r 0.5 / 0.8 0.59 / 0.36
-  step start (n 500): model 69%, plain 68%, over at r 0.5 / 0.8 0.60 / 0.35
+  step approve (n 500): model 71%, plain 53%, over at r 0.5 / 0.8 0.66 / 0.53
+  step build (n 500): model 44%, plain 63%, over at r 0.5 / 0.8 0.73 / 0.61
+  step permit (n 500): model 63%, plain 56%, over at r 0.5 / 0.8 0.58 / 0.41
+  step start (n 500): model 73%, plain 71%, over at r 0.5 / 0.8 0.57 / 0.42
   Checks (scores that may be broken rather than poor; look before writing up):
-      check model: exceeded at r 0.8 in 0.55
-      check baseline: exceeded at r 0.8 in 0.60
+      check model: exceeded at r 0.8 in 0.61
+      check baseline: exceeded at r 0.8 in 0.65
 
 tally-month: {'07': 2763, '09': 2849, '11': 2802, '12': 3751, '03': 2769, '04': 2575, '05': 2626, '08': 2567, '10': 2679, '02': 1982, '06': 3377, '01': 2515}
 
 evaluation-days-tally-month: taipei days, 500 projects tested
-  whole project: model 40%, baseline 51%, scored on 447 (forecast: model 447, baseline 447, both 447)
-  over at r 0.5 (nominal 0.50): model 0.75, baseline 0.79
-  over at r 0.8 (nominal 0.20): model 0.59, baseline 0.60
-  over at r 0.9 (nominal 0.10): model 0.47, baseline 0.47
+  whole project: model 50%, baseline 54%, scored on 358 (forecast: model 358, baseline 358, both 358)
+  over at r 0.5 (nominal 0.50): model 0.70, baseline 0.81
+  over at r 0.8 (nominal 0.20): model 0.61, baseline 0.65
+  over at r 0.9 (nominal 0.10): model 0.55, baseline 0.58
   step apply (n 500): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
-  step approve (n 500): model 71%, plain 55%, over at r 0.5 / 0.8 0.71 / 0.51
-  step build (n 500): model 50%, plain 64%, over at r 0.5 / 0.8 0.76 / 0.58
-  step permit (n 500): model 65%, plain 56%, over at r 0.5 / 0.8 0.58 / 0.41
-  step start (n 500): model 68%, plain 68%, over at r 0.5 / 0.8 0.59 / 0.34
+  step approve (n 500): model 84%, plain 53%, over at r 0.5 / 0.8 0.69 / 0.54
+  step build (n 500): model 52%, plain 63%, over at r 0.5 / 0.8 0.71 / 0.61
+  step permit (n 500): model 60%, plain 56%, over at r 0.5 / 0.8 0.57 / 0.41
+  step start (n 500): model 72%, plain 71%, over at r 0.5 / 0.8 0.58 / 0.42
   Checks (scores that may be broken rather than poor; look before writing up):
-      check model: exceeded at r 0.8 in 0.59
-      check baseline: exceeded at r 0.8 in 0.60
+      check model: exceeded at r 0.8 in 0.61
+      check baseline: exceeded at r 0.8 in 0.65
 
 tally-month-placebo: {'12': 3751, '08': 2567, '07': 2763, '04': 2575, '03': 2769, '05': 2626, '02': 1982, '06': 3377, '09': 2849, '11': 2802, '10': 2679, '01': 2515}
 
 evaluation-days-tally-month-placebo: taipei days, 500 projects tested
-  whole project: model 42%, baseline 51%, scored on 447 (forecast: model 447, baseline 447, both 447)
-  over at r 0.5 (nominal 0.50): model 0.74, baseline 0.79
-  over at r 0.8 (nominal 0.20): model 0.59, baseline 0.60
-  over at r 0.9 (nominal 0.10): model 0.49, baseline 0.47
+  whole project: model 43%, baseline 54%, scored on 358 (forecast: model 358, baseline 358, both 358)
+  over at r 0.5 (nominal 0.50): model 0.74, baseline 0.81
+  over at r 0.8 (nominal 0.20): model 0.62, baseline 0.65
+  over at r 0.9 (nominal 0.10): model 0.56, baseline 0.58
   step apply (n 500): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
-  step approve (n 500): model 69%, plain 55%, over at r 0.5 / 0.8 0.68 / 0.52
-  step build (n 500): model 46%, plain 64%, over at r 0.5 / 0.8 0.75 / 0.58
-  step permit (n 500): model 61%, plain 56%, over at r 0.5 / 0.8 0.62 / 0.39
-  step start (n 500): model 72%, plain 68%, over at r 0.5 / 0.8 0.62 / 0.38
+  step approve (n 500): model 73%, plain 53%, over at r 0.5 / 0.8 0.70 / 0.52
+  step build (n 500): model 56%, plain 63%, over at r 0.5 / 0.8 0.76 / 0.64
+  step permit (n 500): model 61%, plain 56%, over at r 0.5 / 0.8 0.58 / 0.41
+  step start (n 500): model 75%, plain 71%, over at r 0.5 / 0.8 0.57 / 0.43
   Checks (scores that may be broken rather than poor; look before writing up):
-      check model: exceeded at r 0.8 in 0.59
-      check baseline: exceeded at r 0.8 in 0.60
+      check model: exceeded at r 0.8 in 0.62
+      check baseline: exceeded at r 0.8 in 0.65
 
-taipei, whole project: typical error, each run on what it forecast | on the 447 projects every run forecast, with the share over at r 0.8
-  none: 447 of 500 forecast, 43% | 43%, 0.55
-  tally-weekday: 447 of 500 forecast, 42% | 42%, 0.57
-  tally-weekday-placebo: 447 of 500 forecast, 39% | 39%, 0.55
-  tally-month: 447 of 500 forecast, 40% | 40%, 0.59
-  tally-month-placebo: 447 of 500 forecast, 42% | 42%, 0.59
+taipei, whole project: typical error, each run on what it forecast | on the 358 projects every run forecast, with the share over at r 0.8
+  none: 358 of 500 forecast, 46% | 46%, 0.61
+  tally-weekday: 358 of 500 forecast, 44% | 44%, 0.63
+  tally-weekday-placebo: 358 of 500 forecast, 44% | 44%, 0.61
+  tally-month: 358 of 500 forecast, 50% | 50%, 0.61
+  tally-month-placebo: 358 of 500 forecast, 43% | 43%, 0.62
   Checks (scores that may be broken rather than poor; look before writing up):
-      check none: exceeded at r 0.8 in 0.55
-      check tally-weekday: exceeded at r 0.8 in 0.57
-      check tally-weekday-placebo: exceeded at r 0.8 in 0.55
-      check tally-month: exceeded at r 0.8 in 0.59
-      check tally-month-placebo: exceeded at r 0.8 in 0.59
+      check none: exceeded at r 0.8 in 0.61
+      check tally-weekday: exceeded at r 0.8 in 0.63
+      check tally-weekday-placebo: exceeded at r 0.8 in 0.61
+      check tally-month: exceeded at r 0.8 in 0.61
+      check tally-month-placebo: exceeded at r 0.8 in 0.62

@@ -1,0 +1,7 @@
+nyc-parks days, fallback: 83 projects both forecast, of 500 tested
+  as it is: 83 forecast; on both, typical error 30%, over at r 0.8 0.54
+  fallback: 336 forecast; on both, typical error 30%, over at r 0.8 0.54
+  fallback closer on 0, further on 0, sign test p 1.000
+  the 209 projects only fallback forecasts: typical error 43% against the baseline's 45%, over at r 0.8 0.55 against 0.59; closer on 101, further on 78, sign test p 0.100
+  steps on the 332 records both forecast, moved a point or more: none
+  forecasts of 0 against a positive actual, left out above: design 3, start 11

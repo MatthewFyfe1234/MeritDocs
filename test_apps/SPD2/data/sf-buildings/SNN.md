@@ -35,6 +35,14 @@ Outcome: failed inspection, less its expected rate among like cases (permit type
 - Days: 378 contractors with 10+ in each half; +0.60 between halves (p 0.010).
 - Failed inspections: 173 contractors; +0.47 (p 0.010). Unlike MIMIC, outcome strengths hold too.
 - Knowing the work better did not weaken them (+0.61 and +0.48 before).
+- Early against late (`dates`): days +0.50 over 340, failed inspections +0.45 over 148 (both p 0.010).
+
+### The contractor's effect or its caseload's
+
+`py -m simulation.caseload sf-buildings`
+
+- The city reviews the plans before the contractor starts, yet contractors differ there between halves almost as much as on their own stages: +0.48 (95% interval +0.32 to +0.61, p 0.005) against +0.63, over 153. They are given different work, or their own drawings slow the review.
+- It does not clearly go with their own effects: +0.10 (−0.03 to +0.23), corrected for noise +0.18 (−0.05 to +0.45).
 
 ### 3. No all-rounder
 
@@ -42,6 +50,7 @@ Outcome: failed inspection, less its expected rate among like cases (permit type
 
 - 566 contractors; days effect against outcome effect −0.09, unrelated.
 - 35 of the quickest 141 among the best 141 on outcome, as many as were they unrelated; the quickest ranks 109th of 566.
+- With the two read on different permits −0.11 (95% interval −0.18 to −0.04, 455 contractors), corrected for noise −0.26 (−0.44 to −0.09): supports the claim, the quicker failing slightly more.
 
 ### 4. Priorities reorder the ranking
 
@@ -54,20 +63,18 @@ Outcome: failed inspection, less its expected rate among like cases (permit type
 
 `py -m simulation.step_specific sf-buildings`
 
-- 187 contractors with 10+ at two stages; effect at one stage against the other +0.40.
-- Within their main stage between halves +0.60: strengths are partly general, more so than before (+0.30).
+- 160 contractors with 10+ at two stages, each stage read on a different half of the permits; effect at one stage against the other +0.35.
+- Within their main stage between halves +0.60: strengths are partly general.
 
 ### 6. A stage's cost depends on the metric
 
-`py -m simulation.step_costs sf-buildings`: no result, 6 stages with 30+ permits are too few to rank.
+- Dropped: a stage's excess is that of every permit passing through it (EVIDENCE-SNN.md); here 6 stages were too few anyway.
 
 ### 7. Matching gain
 
 `py -m simulation.matching_gain sf-buildings`: 4 stages with 3+ ranked contractors, 6,092 second-half steps.
 
-- Forecast: the best-ranked contractor at each would take 73% fewer days (median step 73%; 79% before).
-- Realised: the first half's top quarter took 52% fewer days than the rest in the second half (56% before).
-- Much closer to the forecast than in MIMIC (40% against 8%).
+- The first half's top quarter against the rest: forecast 42% fewer days, realised 52% in the second half. In MIMIC the forecast is twice the realised (16% against 8%).
 
 ### 8. Credit backwards
 
@@ -82,4 +89,4 @@ Outcome: failed inspection, less its expected rate among like cases (permit type
 
 - Days, top less bottom in log: under 2, −1.14; 2 to 3, −0.99; 4 or more, −0.89.
 - Outcome: +0.026, +0.046, +0.031: the quickest fail a little more at every height (before: −0.037, −0.004, +0.013). No interval given, so a lean, not a finding.
-- The top contractors' advantage in days shrinks on taller buildings, the reverse of MIMIC.
+- The top contractors' advantage in days shrinks on taller buildings, the reverse of MIMIC, but not clearly against each band's usual spread (`scaled`): the last less the first +0.16 (95% interval −0.14 to +0.35).

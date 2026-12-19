@@ -1,0 +1,25 @@
+{
+  "name": "New York parks capital projects",
+  "description": "NYC Parks' capital projects, as its Capital Project Tracker lists them: each project's design, the procurement of its contract to registration, the start of work, and the construction, every phase finished so far, unfinished projects' included; with the borough, the kinds of work its title and summary name, who funded it and how much, the parks it is in (their type, subtype and waterfront), the age of their buildings where it works on buildings, and the days the agency projected for each phase; and the parks' condition and cleanliness, as their inspectors rated them, in the year before the construction and the year after.",
+  "importer": "importers.import_nyc_parks",
+  "operators": {"days": "time"},
+  "uses": {"days": ["project.borough", "project.funders", "project.funding", "project.sites",
+                    "project.park type", "project.park subtype", "project.waterfront", "project.acres",
+                    "building.age", "planting", "pool", "building", "field", "playground", "paths"],
+           "acceptable after": ["project.borough", "project.funders", "project.funding", "project.sites",
+                                "project.park type", "project.park subtype", "project.waterfront", "project.acres",
+                                "project.acceptable before", "project.clean before", "building.age",
+                                "planting", "pool", "building", "field", "playground", "paths"],
+           "clean after": ["project.borough", "project.funders", "project.funding", "project.sites",
+                           "project.park type", "project.park subtype", "project.waterfront", "project.acres",
+                           "project.acceptable before", "project.clean before", "building.age",
+                           "planting", "pool", "building", "field", "playground", "paths"]},
+  "preparation": {"years": [2013, 2022], "folds": {"kind": "time", "months": 12}},
+  "credit": {
+    "source": "NYC Parks, Capital Project Tracker, its parks properties, structures and inspections, NYC Open Data",
+    "url": "https://data.cityofnewyork.us",
+    "citation": "New York City Department of Parks and Recreation. Capital Project Tracker (4hcv-tc5r), Parks Properties (enfh-gkve), Parks Structures (n8q6-i44s) and Parks Inspection Program inspections (yg3y-7juh), NYC Open Data, downloaded December 2026.",
+    "verify": "The project liaisons are named in the source and not kept in the model; check NYC Open Data's terms of use before publishing."
+  },
+  "records": {"dated": "start", "elapsed": "days", "hours per unit": 24}
+}

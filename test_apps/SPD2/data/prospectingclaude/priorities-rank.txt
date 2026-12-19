@@ -1,10 +1,10 @@
-== mimic-iv-hospital
+== mimic-iv-hospital  (made 2026-12-18 11:52)
 mimic-iv-hospital: 309 agents; w the weight on duration, 1 - w on the outcome
-  w 0.00: rank correlation with w 0.50 +0.67; 3 of the top 10 shared; first P18J0Q
-  w 0.25: rank correlation with w 0.50 +0.87; 4 of the top 10 shared; first P4882O
+  w 0.00: rank correlation with w 0.50 +0.68; 3 of the top 10 shared; first P4882O
+  w 0.25: rank correlation with w 0.50 +0.88; 4 of the top 10 shared; first P4882O
   w 0.50: rank correlation with w 0.50 +1.00; 10 of the top 10 shared; first P85Z8C
-  w 0.75: rank correlation with w 0.50 +0.85; 7 of the top 10 shared; first P85Z8C
-  w 1.00: rank correlation with w 0.50 +0.61; 6 of the top 10 shared; first P85Z8C
+  w 0.75: rank correlation with w 0.50 +0.86; 7 of the top 10 shared; first P85Z8C
+  w 1.00: rank correlation with w 0.50 +0.62; 6 of the top 10 shared; first P85Z8C
 
 == sf-buildings
 sf-buildings: 566 agents; w the weight on days, 1 - w on the outcome
@@ -21,4 +21,20 @@ scales: 51 agents; w the weight on duration, 1 - w on the outcome
   w 0.50: rank correlation with w 0.50 +1.00; 10 of the top 10 shared; first SJ000243
   w 0.75: rank correlation with w 0.50 +0.93; 9 of the top 10 shared; first SJ000243
   w 1.00: rank correlation with w 0.50 +0.78; 7 of the top 10 shared; first SJ000243
+
+== nyc-trees  (made 2026-12-18 19:18)
+nyc-trees: 35 agents; w the weight on days, 1 - w on the outcome
+  w 0.00: rank correlation with w 0.50 +0.66; 6 of the top 10 shared; first BP-M18
+  w 0.25: rank correlation with w 0.50 +0.86; 8 of the top 10 shared; first XG-216MR
+  w 0.50: rank correlation with w 0.50 +1.00; 10 of the top 10 shared; first XG-216MR
+  w 0.75: rank correlation with w 0.50 +0.90; 7 of the top 10 shared; first BP-M17
+  w 1.00: rank correlation with w 0.50 +0.76; 5 of the top 10 shared; first BG-516M
+
+== taipei  (made 2026-12-18 12:24)
+taipei: 155 agents; w the weight on days, 1 - w on the outcome
+  w 0.00: rank correlation with w 0.50 +0.81; 4 of the top 10 shared; first c299
+  w 0.25: rank correlation with w 0.50 +0.95; 6 of the top 10 shared; first c13
+  w 0.50: rank correlation with w 0.50 +1.00; 10 of the top 10 shared; first c13
+  w 0.75: rank correlation with w 0.50 +0.96; 9 of the top 10 shared; first c13
+  w 1.00: rank correlation with w 0.50 +0.85; 8 of the top 10 shared; first c13
 

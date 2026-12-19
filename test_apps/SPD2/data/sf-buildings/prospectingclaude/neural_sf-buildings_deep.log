@@ -1,0 +1,12 @@
+sf-buildings days: learnt from 15781 steps, read on the 1468 of 1500 later steps every forecast covers
+  median: typical error 95%, ratio error 159%, over at r 0.8 0.48
+  model: typical error 92%, ratio error 145%, over at r 0.8 0.47
+  model with the agent: typical error 90%, ratio error 141%, over at r 0.8 0.47
+  network: typical error 83%, ratio error 126%, over at r 0.8 0.46
+  network with the agent: typical error 81%, ratio error 118%, over at r 0.8 0.46
+  boosted trees: typical error 95%, ratio error 149%, over at r 0.8 0.44
+  the network's error less the model's: -9.3 points (-12.4 to -4.5)
+  the network's error less the model's with the agent: -8.7 points (-14.1 to -5.0)
+  boosted trees: depth 7, 26 trees kept of 76 grown, at most 2000, stopped early
+  the trees' error less the model's: +2.7 points (-0.5 to +14.7)
+  the trees' error less the network's: +12.0 points (+7.7 to +22.4)

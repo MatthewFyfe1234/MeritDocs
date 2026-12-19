@@ -1,0 +1,53 @@
+washington: the selections as known 90 days after start: 80,621 parts with steps, 93,906 as they ended
+
+known-days-after-start-90: washington days, 500 projects tested
+  whole project: model 46%, baseline 54%, scored on 241 (forecast: model 247, baseline 370, both 241)
+  over at r 0.5 (nominal 0.50): model 0.48, baseline 0.52
+  over at r 0.8 (nominal 0.20): model 0.30, baseline 0.35
+  over at r 0.9 (nominal 0.10): model 0.23, baseline 0.29
+  step abatement (n 32): model 71%, plain 141%, over at r 0.5 / 0.8 0.75 / 0.50
+  step affidavits (n 500): model 72%, plain 73%, over at r 0.5 / 0.8 0.57 / 0.31
+  step bid (n 500): model 100%, plain 100%, over at r 0.5 / 0.8 0.43 / 0.22
+  step boiler (n 8): model -, plain -, over at r 0.5 / 0.8 - / -
+  step carpentry (n 208): model 92%, plain 95%, over at r 0.5 / 0.8 0.66 / 0.44
+  step casework (n 21): model 21%, plain 61%, over at r 0.5 / 0.8 1.00 / 0.00
+  step ceiling (n 55): model 91%, plain 61%, over at r 0.5 / 0.8 0.57 / 0.21
+  step cleaning (n 12): model 92%, plain 411%, over at r 0.5 / 0.8 0.67 / 0.33
+  step close (n 219): model 77%, plain 89%, over at r 0.5 / 0.8 0.62 / 0.32
+  step concrete (n 59): model 122%, plain 91%, over at r 0.5 / 0.8 0.57 / 0.43
+  step concrete-delivery (n 57): model 229%, plain 93%, over at r 0.5 / 0.8 0.50 / 0.50
+  step drywall (n 77): model 85%, plain 91%, over at r 0.5 / 0.8 0.67 / 0.40
+  step drywall-finish (n 83): model 88%, plain 92%, over at r 0.5 / 0.8 0.45 / 0.40
+  step earthworks (n 107): model 91%, plain 99%, over at r 0.5 / 0.8 0.53 / 0.35
+  step elevator (n 16): model 90%, plain 81%, over at r 0.5 / 0.8 0.25 / 0.25
+  step fence (n 48): model 346%, plain 288%, over at r 0.5 / 0.8 0.75 / 0.38
+  step flooring (n 128): model 100%, plain 95%, over at r 0.5 / 0.8 0.60 / 0.30
+  step glazing (n 73): model 99%, plain 95%, over at r 0.5 / 0.8 0.56 / 0.50
+  step haulage (n 90): model 93%, plain 79%, over at r 0.5 / 0.8 0.44 / 0.33
+  step heating (n 16): model -, plain -, over at r 0.5 / 0.8 - / -
+  step insulation (n 71): model 84%, plain 88%, over at r 0.5 / 0.8 0.44 / 0.24
+  step labouring (n 229): model 79%, plain 93%, over at r 0.5 / 0.8 0.64 / 0.41
+  step landscape (n 40): model 214%, plain 135%, over at r 0.5 / 0.8 0.50 / 0.25
+  step low-voltage (n 102): model 93%, plain 99%, over at r 0.5 / 0.8 0.52 / 0.35
+  step machinery (n 7): model -, plain -, over at r 0.5 / 0.8 - / -
+  step markings (n 24): model 169%, plain 50%, over at r 0.5 / 0.8 1.00 / 0.00
+  step masonry (n 39): model 267%, plain 196%, over at r 0.5 / 0.8 1.00 / 0.67
+  step metalwork (n 22): model 90%, plain 63%, over at r 0.5 / 0.8 0.00 / 0.00
+  step other (n 10): model 100%, plain 98%, over at r 0.5 / 0.8 0.00 / 0.00
+  step paint (n 127): model 70%, plain 82%, over at r 0.5 / 0.8 0.60 / 0.40
+  step pipe-insulation (n 104): model 85%, plain 88%, over at r 0.5 / 0.8 0.52 / 0.32
+  step plaster (n 18): model 79%, plain 83%, over at r 0.5 / 0.8 0.50 / 0.00
+  step playground (n 12): model 68%, plain 59%, over at r 0.5 / 0.8 0.40 / 0.00
+  step plumbing (n 175): model 97%, plain 100%, over at r 0.5 / 0.8 0.51 / 0.39
+  step power (n 266): model 100%, plain 100%, over at r 0.5 / 0.8 0.54 / 0.38
+  step refrigeration (n 65): model 100%, plain 100%, over at r 0.5 / 0.8 0.41 / 0.29
+  step roof (n 120): model 100%, plain 100%, over at r 0.5 / 0.8 0.45 / 0.19
+  step sewer-water (n 23): model 66%, plain 138%, over at r 0.5 / 0.8 0.00 / 0.00
+  step sheet-metal (n 223): model 96%, plain 100%, over at r 0.5 / 0.8 0.49 / 0.34
+  step signs (n 17): model -, plain -, over at r 0.5 / 0.8 - / -
+  step sprinklers (n 74): model 102%, plain 98%, over at r 0.5 / 0.8 0.41 / 0.41
+  step start (n 500): model 96%, plain 100%, over at r 0.5 / 0.8 0.51 / 0.28
+  step steel (n 62): model 69%, plain 72%, over at r 0.5 / 0.8 0.29 / 0.12
+  step survey (n 35): model 100%, plain 100%, over at r 0.5 / 0.8 0.33 / 0.33
+  step tile (n 29): model 47%, plain 64%, over at r 0.5 / 0.8 0.00 / 0.00
+  step traffic (n 13): model 911%, plain 67%, over at r 0.5 / 0.8 0.50 / 0.50

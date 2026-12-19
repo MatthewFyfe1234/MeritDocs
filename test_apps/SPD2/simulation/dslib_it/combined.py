@@ -13,14 +13,12 @@ log(actual / median)) over the other projects' forecasts in the same arm.
        the second set (GRAPH: ridge and bagging), writes combined-graph.txt"""
 
 import contextlib
-import copy
 import math
 import sys
 
 import business
 from simulation import evaluation, fit_trials, hooks, results
 from simulation.plan_mix import mix
-from simulation.prospecting import model
 from simulation.scoring import error, median, ratio_error
 
 DATASET, METRIC, PLANNED = "dslib-it", "duration", "planned duration"     # or the houses' (main's argument)
@@ -57,33 +55,14 @@ CORR = [  # the third set (2026-11-29), declared before it ran: a project's step
 ]
 
 
-def only(name):
-    """A wrap for forecasting: the step forecast from the selections with every descriptor but name unbound in each
-       instance, each node still counted; a wrap outside it (the plan mix) still reads the selections whole."""
-    held = {}                                            # id: (the selections, held so the id is not reused; copy)
-
-    def wrap(forecast):
-        def reduced(s, m, i, trace, selections, mu, T, context=None, **kw):
-            if id(selections) not in held:
-                kept = copy.deepcopy(selections)
-                for sel in kept.values():
-                    for x in sel.instances.values():
-                        for k in [k for k in x.values if k != name]:
-                            del x.values[k]
-                held[id(selections)] = (selections, kept)
-            return forecast(s, m, i, trace, held[id(selections)][1], mu, T, context, **kw)
-        return reduced
-    return wrap
-
-
 @contextlib.contextmanager
 def arm(switches, m, descriptors):
     with contextlib.ExitStack() as stack:
         stack.enter_context(fit_trials.trial(**{k: ("factor", ICC[DATASET]) if v == "factor" else v
                                                 for k, v in switches.items()}))
-        if descriptors == "cost":                        # every other descriptor left unbound (2026-12-17; before, the
-            stack.enter_context(hooks.forecasting(only("planned cost")))  # planned cost named in uses, which since
-                                                         # 2026-12-08 reads a named node's at every step: none matched)
+        if descriptors == "cost":                        # every descriptor left out but the planned cost
+            names = {k[1] for k in hooks.reads(business.load_model(DATASET), METRIC) if isinstance(k, tuple)}
+            stack.enter_context(hooks.leaving_out(METRIC, names - {"planned cost"}))
         if m is not None:
             stack.enter_context(hooks.forecasting(mix(METRIC, PLANNED, m)))
         yield

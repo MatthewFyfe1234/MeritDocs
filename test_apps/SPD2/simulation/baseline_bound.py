@@ -88,6 +88,8 @@ def main(dataset, *options):
 def run(dataset, metric, per_fold, cap, fill="draw", contexts=False, nodesc=False, keep=None, early=False):
     M = business.load_model(dataset)
     given = preparation.settings(dataset)
+    if given.get("timed only"):                          # the projects as the evaluation tests them (2026-12-18)
+        M = evaluation.timed_only(M)
     if M["records"].get("elapsed") != metric:
         raise SystemExit(f"{dataset}: {metric} is not its elapsed metric")
     per = M["records"]["hours per unit"]
@@ -100,7 +102,8 @@ def run(dataset, metric, per_fold, cap, fill="draw", contexts=False, nodesc=Fals
     done = finished(M, given, metric)
     kinds = {(x.id, d.name): d.kind for x in M["T"].nodes.values() for d in x.descriptors}
     known = M["selections"] if evaluation.FILED is None else {**M["selections"], **evaluation.FILED}
-    inputs = {i: evaluation.whole(known[i], M["uses"].get(metric)) for i in done}
+    reads = evaluation.baseline_reads(M, given, metric)
+    inputs = {i: evaluation.whole(known[i], reads) for i in done}
     filed = preparation.filed(M)
     folds = {f.name: f for f in preparation.folds(M, given)}
     rng, added = random.Random(0), []

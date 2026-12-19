@@ -1,0 +1,79 @@
+== washington informs=project.contract amount:bid  (made 2026-12-18 18:54)
+washington days, informs=project.contract amount:bid: 240 projects both forecast, of 500 tested
+  as it is: 240 forecast; on both, typical error 44%, over at r 0.8 0.29
+  informs=project.contract amount:bid: 240 forecast; on both, typical error 44%, over at r 0.8 0.29
+  informs=project.contract amount:bid closer on 101, further on 113, sign test p 0.452
+  steps on the 1705 records both forecast, moved a point or more: none
+  forecasts of 0 against a positive actual, left out above: affidavits 4, bid 9, carpentry 3, ceiling 1, close 3, concrete 1, concrete-delivery 2, drywall 1, drywall-finish 1, earthworks 2, fence 1, flooring 10, glazing 3, haulage 1, heating 1, labouring 3, low-voltage 3, paint 1, pipe-insulation 1, plumbing 3, power 5, refrigeration 1, roof 6, sheet-metal 1, sprinklers 3, start 5
+
+== washington fallback  (made 2026-12-18 17:44)
+washington days, fallback: 240 projects both forecast, of 500 tested
+  as it is: 240 forecast; on both, typical error 44%, over at r 0.8 0.29
+  fallback: 495 forecast; on both, typical error 44%, over at r 0.8 0.29
+  fallback closer on 0, further on 0, sign test p 1.000
+  the 255 projects only fallback forecasts: typical error 58% against the baseline's 91%, over at r 0.8 0.51 against 0.58; closer on 179, further on 75, sign test p 0.000
+  steps on the 1705 records both forecast, moved a point or more: none
+  forecasts of 0 against a positive actual, left out above: affidavits 4, bid 9, carpentry 3, ceiling 1, close 3, concrete 1, concrete-delivery 2, drywall 1, drywall-finish 1, earthworks 2, fence 1, flooring 10, glazing 3, haulage 1, heating 1, labouring 3, low-voltage 3, paint 1, pipe-insulation 1, plumbing 3, power 5, refrigeration 1, roof 6, sheet-metal 1, sprinklers 3, start 5
+
+== nyc-parks without=funding  (made 2026-12-18 18:00)
+nyc-parks days, without=funding: 83 projects both forecast, of 500 tested
+  as it is: 83 forecast; on both, typical error 30%, over at r 0.8 0.54
+  without=funding: 83 forecast; on both, typical error 34%, over at r 0.8 0.60
+  without=funding closer on 14, further on 32, sign test p 0.011
+  steps on the 332 records both forecast, moved a point or more: construct 47% to 45% (83), procure 72% to 87% (83)
+  forecasts of 0 against a positive actual, left out above: design 3, start 17
+
+== nyc-parks fallback  (made 2026-12-18 17:59)
+nyc-parks days, fallback: 83 projects both forecast, of 500 tested
+  as it is: 83 forecast; on both, typical error 30%, over at r 0.8 0.54
+  fallback: 336 forecast; on both, typical error 30%, over at r 0.8 0.54
+  fallback closer on 0, further on 0, sign test p 1.000
+  the 209 projects only fallback forecasts: typical error 43% against the baseline's 45%, over at r 0.8 0.55 against 0.59; closer on 101, further on 78, sign test p 0.100
+  steps on the 332 records both forecast, moved a point or more: none
+  forecasts of 0 against a positive actual, left out above: design 3, start 11
+
+== nyc-parks without=funders  (made 2026-12-18 18:03)
+nyc-parks days, without=funders: 83 projects both forecast, of 500 tested
+  as it is: 83 forecast; on both, typical error 30%, over at r 0.8 0.54
+  without=funders: 130 forecast; on both, typical error 28%, over at r 0.8 0.52
+  without=funders closer on 27, further on 35, sign test p 0.374
+  the 42 projects only without=funders forecasts: typical error 46% against the baseline's 42%, over at r 0.8 0.50 against 0.50; closer on 12, further on 9, sign test p 0.664
+  steps on the 332 records both forecast, moved a point or more: construct 46% to 40% (82), design 48% to 45% (79), procure 72% to 69% (83)
+  forecasts of 0 against a positive actual, left out above: construct 1, design 4, start 11
+
+== taipei without=district  (made 2026-12-18 18:54)
+taipei days, without=district: 352 projects both forecast, of 500 tested
+  as it is: 352 forecast; on both, typical error 42%, over at r 0.8 0.63
+  without=district: 425 forecast; on both, typical error 35%, over at r 0.8 0.55
+  without=district closer on 185, further on 161, sign test p 0.216
+  the 73 projects only without=district forecasts: typical error 41% against the baseline's 45%, over at r 0.8 0.55 against 0.68; closer on 40, further on 22, sign test p 0.030
+  steps on the 1760 records both forecast, moved a point or more: approve 67% to 61% (319), build 43% to 41% (337), permit 59% to 61% (326), start 64% to 62% (323)
+  forecasts of 0 against a positive actual, left out above: approve 33, build 15, permit 26, start 29
+
+== taipei fallback  (made 2026-12-18 18:54)
+taipei days, fallback: 352 projects both forecast, of 500 tested
+  as it is: 352 forecast; on both, typical error 42%, over at r 0.8 0.63
+  fallback: 467 forecast; on both, typical error 42%, over at r 0.8 0.63
+  fallback closer on 0, further on 0, sign test p 1.000
+  the 115 projects only fallback forecasts: typical error 39% against the baseline's 47%, over at r 0.8 0.57 against 0.69; closer on 71, further on 30, sign test p 0.000
+  steps on the 1760 records both forecast, moved a point or more: none
+  forecasts of 0 against a positive actual, left out above: approve 21, build 11, permit 14, start 18
+
+== nyc-trees fallback  (made 2026-12-18 18:54)
+nyc-trees days, fallback: 474 projects both forecast, of 500 tested
+  as it is: 474 forecast; on both, typical error 72%, over at r 0.8 0.43
+  fallback: 497 forecast; on both, typical error 72%, over at r 0.8 0.43
+  fallback closer on 0, further on 0, sign test p 1.000
+  the 23 projects only fallback forecasts: typical error 129% against the baseline's 549%, over at r 0.8 0.61 against 0.70; closer on 15, further on 7, sign test p 0.134
+  steps on the 1149 records both forecast, moved a point or more: none
+  forecasts of 0 against a positive actual, left out above: bed 1, clear 3, close 5, inspect 6
+
+== washington without=county  (made 2026-12-18 18:54)
+washington days, without=county: 240 projects both forecast, of 500 tested
+  as it is: 240 forecast; on both, typical error 44%, over at r 0.8 0.29
+  without=county: 338 forecast; on both, typical error 42%, over at r 0.8 0.30
+  without=county closer on 70, further on 52, sign test p 0.123
+  the 72 projects only without=county forecasts: typical error 40% against the baseline's 66%, over at r 0.8 0.38 against 0.53; closer on 54, further on 18, sign test p 0.000
+  steps on the 1705 records both forecast, moved a point or more: ceiling 75% to 57% (14), close 70% to 81% (83), concrete 100% to 97% (12), concrete-delivery 97% to 94% (13), drywall 91% to 88% (17), earthworks 97% to 89% (21), glazing 64% to 87% (16), haulage 98% to 88% (22), insulation 76% to 63% (24), low-voltage 75% to 70% (26), paint 75% to 76% (33), pipe-insulation 85% to 89% (34), plumbing 71% to 68% (49), refrigeration 98% to 93% (21), roof 88% to 92% (55), start 92% to 97% (235), steel 70% to 72% (15)
+  forecasts of 0 against a positive actual, left out above: affidavits 4, bid 9, carpentry 3, ceiling 1, cleaning 1, close 3, concrete 1, concrete-delivery 2, drywall 1, drywall-finish 1, earthworks 2, fence 1, flooring 10, glazing 4, haulage 1, heating 1, insulation 2, labouring 6, low-voltage 3, paint 1, pipe-insulation 2, plumbing 4, power 5, refrigeration 1, roof 6, sheet-metal 2, sprinklers 4, start 5
+

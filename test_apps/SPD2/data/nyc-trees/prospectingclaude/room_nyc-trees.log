@@ -1,0 +1,23 @@
+nyc-trees days: each step's time split; room in days, summed over its records (shares of all the steps' time); agents with 10+ steps
+  close (28974 steps, 81% of the time): case mix 11%; ranked agents' time 99% of the step's, unranked (agents under 10 steps) 1%
+      between agents 40% of what is left (shuffles as high 0 of 100), their order between halves +0.90; within an agent, a median 0.35 in log from its own median
+      room in the ranked time, diffusion first: diffusion 60%, optimisation 12%, innovation (left at the best) 28%; optimisation first: diffusion 48%, optimisation 24%, innovation (left at the best) 28%
+  bed (2122 steps, 12% of the time): case mix -3%; ranked agents' time 90% of the step's, unranked (agents under 10 steps) 10%
+      between agents 42% of what is left (shuffles as high 0 of 100), their order between halves +0.92; within an agent, a median 0.31 in log from its own median
+      room in the ranked time, diffusion first: diffusion 68%, optimisation 8%, innovation (left at the best) 24%; optimisation first: diffusion 56%, optimisation 20%, innovation (left at the best) 24%
+  remove (1421 steps, 3% of the time): case mix 2%; ranked agents' time 0% of the step's, unranked (agents under 10 steps) 100%
+      too few agents with 10+ steps
+  prune (712 steps, 2% of the time): case mix 21%; ranked agents' time 0% of the step's, unranked (agents under 10 steps) 100%
+      too few agents with 10+ steps
+  plant (1719 steps, 2% of the time): case mix -63%; ranked agents' time 79% of the step's, unranked (agents under 10 steps) 21%
+      between agents 38% of what is left (shuffles as high 0 of 100), their order between halves +0.87; within an agent, a median 0.54 in log from its own median
+      room in the ranked time, diffusion first: diffusion 81%, optimisation 9%, innovation (left at the best) 10%; optimisation first: diffusion 56%, optimisation 34%, innovation (left at the best) 10%
+  clear (926 steps, 1% of the time): case mix 0%; ranked agents' time 0% of the step's, unranked (agents under 10 steps) 100%
+      too few agents with 10+ steps
+  stump (77 steps, 0% of the time): case mix -30%; ranked agents' time 0% of the step's, unranked (agents under 10 steps) 100%
+      too few agents with 10+ steps
+  guard (83 steps, 0% of the time): case mix -34%; ranked agents' time 10% of the step's, unranked (agents under 10 steps) 90%
+      too few agents with 10+ steps
+  other (13 steps, 0% of the time): case mix 7%; ranked agents' time 0% of the step's, unranked (agents under 10 steps) 100%
+      too few agents with 10+ steps
+  all steps: ranked agents' time with room read 92% of all; in it, diffusion first: diffusion 61%, optimisation 11%, innovation (left at the best) 27%; optimisation first: diffusion 49%, optimisation 23%, innovation (left at the best) 27%

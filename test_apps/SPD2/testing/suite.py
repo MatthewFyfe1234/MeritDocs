@@ -2,25 +2,32 @@
 
        py testing/suite.py                      run the list, staying open for whatever is added to it
 
-   testing/queues.txt is the user's: the queues, and how many tests of each run at once.
+   testing/queues.txt is the user's: how many tests of each type run at once, and limits within a type by a test's
+   last run in testing/lengths.txt (2026-12-17; before, a queue for each length, chosen when the test was listed).
 
-       big: 2, longest first
-       small: 6
+       main: 5 at once
+       supporting: 15 at once
+       supporting over 15 minutes: 5 at once
+       supporting over 2 GB: 2 at once
+       longest first
 
-   With shortest first or longest first after the number, a queue runs in that order by testing/lengths.txt, tests with
-   no length known last; with neither, in the order listed. The suite follows these numbers and never sets, lowers or holds back from them; it only shows the memory left. A
+   A test never timed counts as over a length limit, and under a memory one. A test a limit holds back waits while one
+   under it starts. With shortest first or longest first, on its own line for every type or after a type's number for
+   one, a type runs in that order by testing/lengths.txt, tests with no length known last; with neither, in the order
+   listed. The suite follows these numbers and never sets, lowers or holds back from them; it only shows the memory left. A
    higher number starts more, a lower one stops nothing and starts no more until enough have ended, and 0, or no line
-   for a queue, holds it.
+   for a type, holds it.
 
-   testing/tests.txt is the tests to be run, under the name of the queue each belongs to:
+   testing/tests.txt is the tests to be run, under the type each belongs to:
 
-       big:
+       main:
        unfolding msha days 500 paired
 
-       small:
+       supporting:
        modality wahis
 
-   A test is taken off the list once it has run, whether it ended well or failed; put back, it runs again. A line
+   A test is taken off the list once it has run, whether it ended well or failed; put back, it runs again. One that
+   prints nothing counts as failed. A line
    starting with # is passed over. A line saying wait holds the tests below it, in that queue, until those above have
    ended, for tests that read others' results. Both files are read again whenever they are saved.
 
@@ -47,7 +54,9 @@ ROOT = HERE.parent
 DATA = ROOT / "data"
 COUNTS, LIST = HERE / "queues.txt", HERE / "tests.txt"
 STATUS, LOG, LENGTHS = HERE / "status.txt", HERE / "log.txt", HERE / "lengths.txt"
-COUNT = re.compile(r"^([A-Za-z][\w -]*):\s*(\d+)(?:[\s,]+(shortest|longest) first)?$")
+COUNT = re.compile(r"^([A-Za-z][\w -]*?):\s*(\d+)(?:\s+at once)?(?:[\s,]+(shortest|longest) first)?$")
+LIMIT = re.compile(r"^([A-Za-z][\w -]*?) over (\d+(?:\.\d+)?) (minutes|GB):\s*(\d+)(?:\s+at once)?$")
+ORDER = re.compile(r"^(shortest|longest) first$")
 QUEUE = re.compile(r"^([A-Za-z][\w -]*):$")
 WAIT = "wait"
 SETTLE = 4                                               # seconds a file is left unsaved before it is read
@@ -68,15 +77,34 @@ def lines_of(path):
 
 
 def read_counts():
-    """How many of each queue's tests run at once and which first, {queue: (number, "shortest", "longest" or None)}.
-       A line half typed raises, and the numbers last read stand."""
-    counts = {}
+    """How many of each type's tests run at once, which first, and the limits within it by a test's last length or
+       memory, {type: (number, "shortest", "longest" or None, [(minutes or GB, threshold, number)])}. A line half
+       typed raises, and the numbers last read stand."""
+    counts, limits, first = {}, [], None
     for line in lines_of(COUNTS):
-        count = COUNT.match(line)
-        if not count:
+        limit, count, order = LIMIT.match(line), COUNT.match(line), ORDER.match(line)
+        if limit:
+            limits.append((limit[1], limit[3], float(limit[2]), int(limit[4])))
+        elif count:
+            counts[count[1]] = [int(count[2]), count[3], []]
+        elif order:
+            first = order[1]
+        else:
             raise ValueError(f"{COUNTS.name}: cannot read \"{line}\", so the numbers before it stand")
-        counts[count[1]] = int(count[2]), count[3]
-    return counts, []
+    for name, kind, threshold, number in limits:
+        if name not in counts:
+            raise ValueError(f"{COUNTS.name}: a limit for {name}, which has no number of its own")
+        counts[name][2].append((kind, threshold, number))
+    return {name: (n, own or first, rules) for name, (n, own, rules) in counts.items()}, []
+
+
+def over(test, kind, threshold, known):
+    """Whether a test's last run went over the threshold: minutes, or GB of memory. A test never timed counts as over
+       a length, as long ones are the ones to hold back, and as under a memory."""
+    last = known.get(key(test))
+    if kind == "minutes":
+        return last is None or float(last[0]) >= threshold
+    return last is not None and last[1] != "" and float(last[1]) >= threshold
 
 
 def read_list():
@@ -332,9 +360,12 @@ def status(counts, queues, wrong, running, last):
         tests = [t for t in queues.get(name, []) if t != WAIT]
         on = [t for t in tests if key(t) in running]
         done, failed = (sum(e[1] == event and e[4] == name for e in ended) for event in ("done", "failed"))
-        number, first = counts.get(name, (None, None))
+        number, first, rules = counts.get(name, (None, None, []))
+        known = lengths()
         at = f"held, no number in {COUNTS.name}" if number is None else \
-             f"{number} at once" + (f", {first} first" if first else "")
+             f"{number} at once" + (f", {first} first" if first else "") + "".join(
+                 f"; over {threshold:g} {kind} {n} at once ({sum(over(t, kind, threshold, known) for t in on)} running)"
+                 for kind, threshold, n in rules)
         lines += ["", f"{name}: {at}   {done} of {len(tests) + done + failed} done, {failed} failed, "
                       f"{len(on)} running, {len(tests) - len(on)} waiting"]
         lines += [show(t, running[key(t)]) for t in on]
@@ -374,7 +405,11 @@ def serve():
         for k, r in list(running.items()):
             code = r.code()
             if code is not None:
-                why = "" if code == 0 else f", exit {code}: {last_line(files(r.test)[1])}"
+                log = files(r.test)[0]
+                empty = code == 0 and not (log.exists() and log.stat().st_size)
+                why = ", printed nothing: does it cover this dataset?" if empty else \
+                    "" if code == 0 else f", exit {code}: {last_line(files(r.test)[1])}"
+                code = code or int(empty)                # every test prints its result (2026-12-17)
                 queue = next((q for q, tests in queues.value.items() if k in map(key, tests)), "")
                 record("done" if code == 0 else "failed", r.test, (f"{r.minutes():.1f} min" + why).replace("\t", " "),
                        queue)
@@ -391,11 +426,18 @@ def serve():
             tests[:] = [t for t in tests if key(t) not in ended]
         if ended and take_off(ended):
             ended = set()
+        known = lengths()
         for name, tests in queues.value.items():
-            number, first = counts.value.get(name, (0, None))
-            room = number - sum(key(t) in running for t in tests)
-            for t in ready(tests, running, first, lengths())[:room] if room > 0 else []:
+            number, first, rules = counts.value.get(name, (0, None, []))
+            on = [t for t in tests if key(t) in running]
+            for t in ready(tests, running, first, known):
+                if len(on) >= number:
+                    break
+                if any(over(t, kind, threshold, known) and
+                       sum(over(u, kind, threshold, known) for u in on) >= n for kind, threshold, n in rules):
+                    continue                             # held by a limit; a test under it may still start
                 running[key(t)] = start(t)
+                on.append(t)
         shown = status(counts.value, queues.value, counts.wrong + queues.wrong, running, recorded())
         try:
             STATUS.write_text(shown, encoding="utf-8")

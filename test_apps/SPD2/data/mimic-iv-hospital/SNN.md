@@ -80,26 +80,29 @@ Outcome below: died or readmitted, less its expected rate among like cases (case
 
 - Fewer caregivers, quicker against forecast: 2 steps, 0.70 with one against 0.91 with two; 3 steps, 0.48, 0.69, 1.03; 4 steps, 0.65, 0.65, 0.81, 1.15.
 - Outcome: no consistent pattern (within ±0.06).
+- The direction is open: a short step fits within one shift, so it meets fewer caregivers because it is quick. Not evidence that continuity quickens a stay.
 
 ### 8. Caregiver strengths hold
 
 `py -m simulation.effects_hold mimic-iv-hospital`
 
 - Duration: 101 caregivers with 10+ in each half; rank correlation between halves +0.55, shuffled labels never as high in 100 (p 0.010).
-- Outcome: 37 caregivers; correlation 0.00 (p 0.535). Too few outcomes per caregiver to rank on.
+- Early against late (`dates`): +0.47 over 104 (p 0.010). Within year bands (`within=band`): +0.25 (p 0.010); the era carries about half.
+- Outcome, acuity at arrival held (admission route, comorbidities, lactate): 37 caregivers; +0.02 (p 0.46); early against late +0.17 (p 0.05). Too few outcomes per caregiver to rank on.
 
 ### 9. No all-rounder
 
 `py -m simulation.all_rounder mimic-iv-hospital`
 
-- 309 caregivers; rank correlation of duration effect with outcome effect −0.12: quicker caregivers slightly worse on outcome.
-- 10 of the quickest 77 also among the best 77 on outcome, against 19 were they unrelated; the quickest ranks 54th of 309 on outcome.
+- 309 caregivers; rank correlation of duration effect with outcome effect −0.10.
+- 12 of the quickest 77 also among the best 77 on outcome, against 19 were they unrelated; the quickest ranks 59th of 309 on outcome.
+- With the two read on different stays −0.08 (95% interval −0.18 to +0.01): no link seen, but the outcome ranking is noise (+0.04 between halves), so untestable.
 
 ### 10. Priorities reorder the ranking
 
 `py -m simulation.priorities_rank mimic-iv-hospital`: 309 caregivers, weight w on duration, 1 − w on outcome.
 
-- Against the even weighting: all outcome (w 0) shares 3 of the top 10, rank correlation +0.67; all duration (w 1) shares 6, +0.61.
+- Against the even weighting: all outcome (w 0) shares 3 of the top 10, rank correlation +0.68; all duration (w 1) shares 6, +0.62.
 - First place changes with the weighting (three different caregivers across five weightings).
 - Read with test 8: the outcome side is noise per caregiver, so the reordering is real but the outcome ranking is not yet meaningful.
 
@@ -107,30 +110,25 @@ Outcome below: died or readmitted, less its expected rate among like cases (case
 
 `py -m simulation.step_specific mimic-iv-hospital`
 
-- 41 caregivers with 10+ at two steps; effect at one against the other +0.72, above their own main step's split-half +0.46.
-- Strengths look general across a caregiver's steps, not step-specific (the steps are mostly one physician's linked stages).
+- Each step read on a different half of the stays, so the two share no patient: 23 caregivers; effect at one against the other +0.63, above their own main step's split-half +0.46.
+- Within the year band +0.36 (95% interval −0.13 to +0.72), against +0.24 within the main step: much of it was the era, and on 23 caregivers whether strengths are general is unread.
 
 ### 12. A step's cost depends on the metric
 
-`py -m simulation.step_costs mimic-iv-hospital`: 25 steps.
-
-- Most duration: emergency medicine 31%, general medicine 24%, intensive care 12%.
-- Most excess bad outcomes: intensive care and the critical care nurses' steps (+36 to +56 each).
-- Rank correlation −0.23; 1 of the top 5 shared. Where time goes and where outcomes go are different steps.
+- Dropped: a step's excess is that of every stay passing through it, so it marks where the sickest go (EVIDENCE-SNN.md).
 
 ### 15. Matching gain
 
 `py -m simulation.matching_gain mimic-iv-hospital`: 7 steps with 3+ ranked caregivers, 767 later stays.
 
-- Forecast: the best-ranked caregiver at each step would take 40% less on average (median 19%).
-- Realised: the earlier top quarter took 8% less than the rest in the later half. The forecast gain overstates by about five times; the realised 8% is the better estimate.
+- The earlier top quarter against the rest: forecast 16% less, realised 8% in the later half. The forecast overstates about twice.
 
 ### 17. Credit backwards
 
 `py -m simulation.credit_backwards mimic-iv-hospital`: 21 steps; readmission or death, longest quarter less shortest.
 
-- Most credit: critical care nurse step 5, +19 points; next general medicine, general surgery, orthopaedics, vascular surgery, +5 to +6.
-- Credit holds between halves only partly: rank correlation +0.38.
+- Acuity at arrival held. Most credit: critical care nurse step 5, +17 points; next general medicine, vascular surgery, orthopaedics, cardiac surgery, +5 to +8.
+- Credit holds between halves only partly: rank correlation +0.42.
 
 ### 19. Specialists on hard cases
 
@@ -251,8 +249,8 @@ The tests below needed the importer to add the year band (on the patient, read b
 
 `py -m simulation.team_outcomes mimic-iv-hospital`
 
-- By ICU unit: outcome effects hold between halves, +0.80 over 9 units (p 0.010).
-- By job: +0.25 over 17 jobs (p 0.17), not clear of chance.
+- Acuity at arrival held (admission route, comorbidities, lactate). By ICU unit: outcome effects hold between halves, +0.73 over 9 units (p 0.025).
+- By job: +0.34 over 17 jobs (p 0.11), not clear of chance.
 - Outcomes that are noise per caregiver (test 8) hold at the unit, the level a process model can rank.
 
 ### 28. Departures

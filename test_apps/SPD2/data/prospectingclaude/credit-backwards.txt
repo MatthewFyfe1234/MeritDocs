@@ -1,7 +1,7 @@
-== mimic-iv-hospital
-mimic-iv-hospital: 21 steps; credit's rank correlation between halves +0.38
-  most credit (bad outcome rate, longest quarter less shortest): critical-care-nurse-critical-care-5 +0.189; general-physician-general-medicine-1 +0.064; general-surgeon-general-surgery-5 +0.060; orthopaedic-surgeon-orthopaedics-4 +0.055; vascular-surgeon-vascular-surgery-4 +0.054
-  least: neurosurgeon-neurosurgery-2 -0.739; neurosurgeon-neurosurgery-5 -0.415; psychiatrist-psychiatry-addiction-1 -0.091; neurologist-neurology-4 -0.065; emergency-physician-emergency-medicine-5 -0.035
+== mimic-iv-hospital  (made 2026-12-18 11:52)
+mimic-iv-hospital: 21 steps; credit's rank correlation between halves +0.42
+  most credit (bad outcome rate, longest quarter less shortest): critical-care-nurse-critical-care-5 +0.174; general-physician-general-medicine-1 +0.079; vascular-surgeon-vascular-surgery-4 +0.055; orthopaedic-surgeon-orthopaedics-4 +0.054; cardiac-surgeon-cardiac-surgery-2 +0.052
+  least: neurosurgeon-neurosurgery-2 -0.740; neurosurgeon-neurosurgery-5 -0.433; psychiatrist-psychiatry-addiction-1 -0.083; neurologist-neurology-4 -0.058; emergency-physician-emergency-medicine-5 -0.023
 
 == sf-buildings
 sf-buildings: 6 steps; credit's rank correlation between halves +0.83
@@ -15,4 +15,12 @@ scales: 11 steps; credit's rank correlation between halves +0.45
 
 == wahis
 wahis: 1 steps with 30+ projects in each half, too few
+
+== nyc-trees  (made 2026-12-18 19:18)
+nyc-trees: 7 steps; credit's rank correlation between halves +0.11
+  most credit (bad outcome rate, longest quarter less shortest): remove +0.087; reinspect +0.044; close +0.033; bed +0.010; plant -0.020
+  least: inspect -0.093; clear -0.088; plant -0.020; bed +0.010; close +0.033
+
+== taipei  (made 2026-12-18 12:07)
+taipei: 4 steps with 30+ projects in each half, too few
 

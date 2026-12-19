@@ -7,4 +7,5 @@
 - **Tacit technique cannot be captured.** Instrumented capture can record technique; a recorded technique is credited like a process variant (Section 7).
 - **Who defines the steps.** Definition of outputs and metrics (6.4).
 - **Employers defect from portable records.** The credit-reporting resolution in Section 3; softening the Ownership proposition is in NOTES.
+- **The abstract narrows from four parties to workers and employers.** Intended: the convergence on shared ownership answers what may be the largest blocker to an industry-wide commons, the organisation; "even" marks it as the hard case, the client and public gaining by default.
 - **Figure 1's bands include more than boundary work.** Stated in the caption ("of which only a share is boundary work"); the figure shows where spend goes, not what could be removed. Better splits are listed in evidence.txt.

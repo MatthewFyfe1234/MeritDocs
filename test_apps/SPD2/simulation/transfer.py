@@ -15,7 +15,8 @@
        projects tested, so a type of fewer than 2 x TESTED keeps half to train on; with --mix, the steps mixed beside
        the other forecasts (MIX); with --forward (2026-11-28), the type's latest projects tested and every project
        trained on, of the type or the others, finished before the first of them, so no later project forecasts an
-       earlier one"""
+       earlier one; with --without=<descriptor>[,...] (2026-12-17), those descriptors read by no arm, to see which one
+       keeps a type from being forecast from the others"""
 
 import random
 import statistics as st
@@ -33,6 +34,7 @@ KS = (10, 30, 100, 400)
 MIX, MIX_K = False, 20       # steps mixed: the type's own records and every type's, own's share h / (h + MIX_K)
 HALF = False                 # at most half a type's projects tested, the rest kept to train on (--half)
 FORWARD = False              # the type's latest projects tested, trained only on what finished before (--forward)
+WITHOUT = ()                 # descriptors read by no arm, by name (--without=<name>[,...])
 
 
 def mixed_rows(M, S, metric, test, trained, uses, kind, target, done, bar):
@@ -64,7 +66,7 @@ def mixed_rows(M, S, metric, test, trained, uses, kind, target, done, bar):
     return rows
 
 
-def transfer_steps(M, key, kind, metric, target):
+def transfer_steps(M, key, read, kind, metric, target):
     """The step arms for a dataset scored by step (dataset.json "score": "steps", 2026-12-02; mimic-iv-hospital, no
        admission recorded whole): each recorded step of the type's TESTED projects forecast from k of the type's own
        others alone, or from those and every other type's (the type not read), scored on the cases both forecast. No
@@ -74,9 +76,6 @@ def transfer_steps(M, key, kind, metric, target):
     S, mu, T = M["selections"], M["mu"], M["T"]
     own_records = records_by_project(M["trace"])
     have = [i for i in S if any(r.metric == metric for r in own_records.get(i, []))]
-    given = M["uses"].get(metric)
-    kinds = {(x.id, d.name) for x in T.nodes.values() for d in x.descriptors}
-    read = (kinds | set(T.nodes)) if given is None else set(given) | {key}
     rng = random.Random(0)
     own = sorted(i for i in have if kind(i) == target)
     rng.shuffle(own)
@@ -113,21 +112,28 @@ def transfer_steps(M, key, kind, metric, target):
 
 
 def transfer(dataset_id, descriptor, metric, target):
-    """{k: {forecast: (typical error, share over at r 0.8, n)}} for one target type."""
-    M = business.load_model(dataset_id)
+    """{k: {forecast: (typical error, share over at r 0.8, n)}} for one target type. The type left out, and any of
+       WITHOUT, the rest read where they were (simulation.hooks.bearing_as_given; 2026-12-17, before, every one
+       named, so read at every step)."""
+    from simulation.hooks import bearing_as_given, reads
+    M, key = business.load_model(dataset_id), tuple(descriptor.split(".", 1))
+    given = M["uses"].get(metric)
+    read = {k for k in reads(M, metric) | {key} if not (isinstance(k, tuple) and k[1] in WITHOUT)}
+    with bearing_as_given([(read, given), (read - {key}, given)]):
+        return _transfer(M, dataset_id, key, read, metric, target)
+
+
+def _transfer(M, dataset_id, key, read, metric, target):
     S = M["selections"]
-    key = tuple(descriptor.split(".", 1))
     kind = lambda i: next((x.values.get(key[1]) for x in S[i].instances.values() if x.node == key[0]), None)
     if preparation.settings(dataset_id).get("score") == "steps":
-        return transfer_steps(M, key, kind, metric, target)
+        return transfer_steps(M, key, read, kind, metric, target)
     done, own = {}, records_by_project(M["trace"])     # each project's delivery reads only its own records
     for i in preparation.projects(M, preparation.settings(dataset_id)):
         d = business.delivered({**M, "trace": own.get(i, [])}, i)
         if metric in d.value:
             done[i] = d.value[metric]
     kinds = {(x.id, d.name): d.kind for x in M["T"].nodes.values() for d in x.descriptors}
-    given = M["uses"].get(metric)                      # what the forecast reads (dataset.json), all where none given
-    read = (set(kinds) | set(M["T"].nodes)) if given is None else set(given) | {key}
     pooled_uses = {metric: read - {key}}
     drop = lambda info: ({k: v for k, v in info[0].items() if k != key}, info[1])
     inputs = {i: whole(S[i], read) for i in done}
@@ -196,7 +202,9 @@ if __name__ == "__main__":
     import contextlib
     from simulation import results
     from simulation.prospecting import Tee
-    args = [a for a in sys.argv[1:] if not a.startswith("--out=") and a not in ("--half", "--mix", "--forward")]
+    args = [a for a in sys.argv[1:] if not a.startswith(("--out=", "--without="))
+            and a not in ("--half", "--mix", "--forward")]
+    WITHOUT = tuple(next((a[10:].split(",") for a in sys.argv[1:] if a.startswith("--without=")), ()))
     HALF, MIX, FORWARD = "--half" in sys.argv[1:], "--mix" in sys.argv[1:], "--forward" in sys.argv[1:]
     out = next((a[6:] for a in sys.argv[1:] if a.startswith("--out=")), None)
     dataset, descriptor, metric = args[:3]

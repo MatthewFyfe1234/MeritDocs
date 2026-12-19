@@ -1,20 +1,30 @@
 """Whether the best agents' advantage grows with the case's difficulty: agents ranked by their effect on the metric in
 the first random half of the projects (simulation.outcomes effects, MIN or more), the top and bottom quarter; in the
-second half, their project steps split by the difficulty at arrival (OUTCOMES' "hard", the selection root's
-descriptor, in bands), the median residual of the top quarter's less the bottom's, and the same on the outcome
-(the mean outcome less its expected value). An advantage growing with difficulty is larger in the harder bands.
+second half, their project steps split by the difficulty at arrival (HARD, the selection root's descriptor or a
+node's, node.descriptor, in bands), the median residual of the top quarter's less the bottom's, and the same on the
+outcome (the mean outcome less its expected value). An advantage growing with difficulty is larger in the harder bands.
+"scaled" reads the gap against how much the steps vary in each band (see scaled; 2026-12-18).
 
-   py -m simulation.hard_cases <dataset>|all     writes the dataset's section of data/prospectingclaude/hard-cases.txt"""
+   py -m simulation.hard_cases <dataset>|all [scaled]     writes the dataset's section (with the variant named) of
+                                                          data/prospectingclaude/hard-cases.txt"""
 
+import random
 import statistics as st
 import sys
 
 from simulation import across
-from simulation.outcomes import MIN, OUTCOMES, effects, expected_outcome, half, load, outcome, residuals, root
+from simulation.outcomes import MEASURED, MIN, described, effects, expected_outcome, half, load, outcome, residuals
+from simulation.scoring import q
+
+LEAST, BOOT = 20, 200
 
 HARD = {"mimic-iv-hospital": ("comorbidities", (1, 3)),  # bands: under 1, 1 to 2, 3 or more
         "sf-buildings": ("stories", (2, 4)),
-        "scales": ("defendants", (2, 4))}
+        "scales": ("defendants", (2, 4)),
+        "nyc-trees": ("tree.diameter", (6, 18)),           # trunk diameter, inches: under 6, 6 to 17, 18 or more
+        "taipei": ("basement.levels", (1, 3)),             # levels dug: none, 1 to 2, 3 or more (2026-12-18)
+        # the contract's dollars, its size standing for difficulty; no outcome recorded (2026-12-18)
+        "washington": ("contract amount", (100_000, 1_000_000))}
 
 
 def run(dataset, say):
@@ -27,7 +37,7 @@ def run(dataset, say):
     k = len(ranked) // 4
     top, bottom = set(ranked[:k]), set(ranked[-k:])
     name, cuts = HARD[dataset]
-    band = lambda p: sum((root(M, p).get(name) or 0) >= c for c in cuts)
+    band = lambda p: sum((described(M, p, name) or 0) >= c for c in cuts)
     rows = {}                                            # band -> group -> ([residuals], {projects})
     for p, s, who, e in res:
         if not half(p) and (who in top or who in bottom):
@@ -44,18 +54,83 @@ def run(dataset, say):
             continue
         gap = st.median(t[0]) - st.median(w[0])
         mean = lambda ps: sum(out[p] - exp[p] for p in ps) / len(ps) if ps else 0.0
-        say(f"  {labels[b]}: top less bottom, {OUTCOMES[dataset]['metric']} {gap:+.2f} in log ({len(t[0])} and "
-            f"{len(w[0])} steps); outcome {mean(t[1]) - mean(w[1]):+.3f} ({len(t[1])} and {len(w[1])} projects)")
+        say(f"  {labels[b]}: top less bottom, {MEASURED[dataset]['metric']} {gap:+.2f} in log ({len(t[0])} and "
+            f"{len(w[0])} steps)" + (f"; outcome {mean(t[1]) - mean(w[1]):+.3f} ({len(t[1])} and {len(w[1])} projects)"
+                                     if out else ""))
 
 
-def main(which):
+def spread(xs):
+    return q(xs, 0.75) - q(xs, 0.25)
+
+
+def scaled(dataset, say):
+    """Whether the advantage changes with difficulty beyond the steps varying more in one band than another: the gap
+       as run gives it, and each residual less its step's median in the band over its step's spread there (the
+       interquartile range, steps with LEAST or more), so a gap is in usual spreads. The agents ranked within the
+       band itself too, so every band compares its own quickest and slowest. Between the easiest band and the hardest,
+       the gap's difference, with its 95% interval over the agents resampled."""
+    M = load(dataset)
+    name, cuts = HARD[dataset]
+    band = lambda p: sum((described(M, p, name) or 0) >= c for c in cuts)
+    cells = {}
+    for p, s, who, e in residuals(M, dataset):
+        cells.setdefault((s, band(p)), []).append((p, who, e))
+    rows, spreads = [], {}                               # (agent, band, first half, residual, residual in spreads)
+    for (s, b), xs in sorted(cells.items()):
+        es = [e for *_, e in xs]
+        if len(es) >= LEAST and spread(es) > 0:
+            mid, wide = st.median(es), spread(es)
+            spreads.setdefault(b, []).extend([wide] * len(es))
+            rows += [(who, b, half(p), e - mid, (e - mid) / wide) for p, who, e in xs]
+    by = {}
+    for x in rows:
+        by.setdefault(x[0], []).append(x)
+    labels = [f"under {cuts[0]}"] + [f"{a} to {b - 1}" for a, b in zip(cuts, cuts[1:])] + [f"{cuts[-1]} or more"]
+
+    def gaps(who, k, own):
+        """{band: top less bottom}, the residual in column k, the agents (a list, repeats counted) ranked within the
+           band where own, else over every band."""
+        out = {}
+        for b in spreads:
+            ranked = []
+            for a in who:
+                learnt = [x[k] for x in by[a] if x[2] and (x[1] == b or not own)]
+                if len(learnt) >= MIN:
+                    ranked.append((st.median(learnt), a))
+            ranked.sort()
+            n = len(ranked) // 4
+            t, w = ([x[k] for _, a in part for x in by[a] if not x[2] and x[1] == b]
+                    for part in (ranked[:n], ranked[len(ranked) - n:]))
+            if n >= 3 and min(len(t), len(w)) >= MIN:
+                out[b] = st.median(t) - st.median(w)
+        return out
+    say(f"{dataset}: the quickest quarter less the slowest, by {name}; ranked on the first half, read on the second")
+    say("  the steps' usual spread (interquartile range, log): " +
+        ", ".join(f"{labels[b]} {st.mean(v):.2f}" for b, v in sorted(spreads.items())))
+    agents, rng = sorted(by), random.Random(0)
+    for own in (False, True):
+        for k, what in ((3, "in log"), (4, "in usual spreads")):
+            real = gaps(agents, k, own)
+            text = ", ".join(f"{labels[b]} {g:+.2f}" for b, g in sorted(real.items())) or "too few"
+            if len(real) >= 2:
+                lo, hi = min(real), max(real)
+                boot = [gaps([rng.choice(agents) for _ in agents], k, own) for _ in range(BOOT)]
+                boot = sorted(g[hi] - g[lo] for g in boot if lo in g and hi in g)
+                if len(boot) >= BOOT // 2:
+                    text += (f"; the last less the first {real[hi] - real[lo]:+.2f} (95% {boot[int(0.025 * len(boot))]:+.2f} "
+                             f"to {boot[int(0.975 * len(boot)) - 1]:+.2f})")
+            say(f"  ranked {'within the band' if own else 'over every band'}, {what}: {text}")
+
+
+def main(which, *how):
     if which not in ("all", *HARD):                      # those with a difficulty set (2026-12-16; before, a KeyError)
         sys.exit(f"hard_cases: no difficulty set for {which}; one of {', '.join(HARD)}")
+    test, tag = (scaled, " scaled") if "scaled" in how else (run, "")
     for dataset in HARD:
         if which in ("all", dataset):
-            with across("hard-cases.txt", dataset, list(HARD)):
-                run(dataset, lambda s="": print(s, flush=True))
+            with across("hard-cases.txt", dataset + tag, list(HARD)):
+                test(dataset, lambda s="": print(s, flush=True))
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(*sys.argv[1:])

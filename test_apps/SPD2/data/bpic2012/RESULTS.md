@@ -232,16 +232,11 @@ application from two steps on, 334 against 237, then 222 against 95, then 55 aga
 ### The project's own record
 
 The application's own record so far, gentler than the adjustment above (own-record.txt): how far its done steps ran
-over their forecasts carried into the rest by a share fitted on the applications finished before it began (20 or
-more). The share fitted is 0.05 after one step, 0.11 after two, 0.22 after three (rerun 2026-12-16); the error 50%,
-49%, 74% against the model's 46%, 49%, 75%; against the model closer in 102 applications and further in 99 after one
-step, closer in 63 and further in 79 after two (p 0.21), closer in 36 and further in 29 after three, a placebo
-(another application's record) the same; after four, none with 20 finished before it. The record carries nothing.
-
-Checks on the harm after two (2026-12-08): fitted on every other application, the share is 0.12, still positive;
-fitted by least absolute deviations, 0.01, the error the model's (49% each), yet further in 98 against 68 (p 0.02).
-The sign test counts direction however small the shift, so the harm is real in direction and negligible in size:
-the record barely points the right way.
+over their forecasts carried into the rest by a share fitted on up to 100 applications finished before its month
+began. After one step a share of 0.11, level with the model (closer in 102, further in 110); after two 0.23 and worse,
+56% against 49%, further in 113 against 73 (p 0.004), as against a placebo (another application's record); after
+three 0.06, too few to read. With the running steps counted (own-record-bounded.txt) the same. The record does not
+carry.
 
 ### Effects across the network
 
@@ -322,7 +317,7 @@ no more than another agent's can.
 The steps running at each cut counted at least as long as they had run (2026-12-08): during progress
 (unfolding-turnaround-paired-bounded.txt), after one step 46% to 47%, 0.33 to 0.25 over at r 0.8, after four 132% to
 107% (20 applications); the learning curve forward at the full past (learning-curve-bounded.txt) 58% to 54%, 0.25 to
-0.21; the application's own record (own-record-bounded.txt) and floors (floors-bounded.txt) unchanged.
+0.21; floors (floors-bounded.txt) unchanged.
 
 ### Less history needed, with every categorical descriptor
 

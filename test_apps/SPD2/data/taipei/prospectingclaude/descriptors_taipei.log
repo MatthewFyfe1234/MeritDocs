@@ -1,17 +1,17 @@
 
 descriptors-on-days: taipei days, 500 projects tested
-  whole project: model 38%, baseline 42%, scored on 441 (forecast: model 441, baseline 441, both 441)
-  over at r 0.5 (nominal 0.50): model 0.74, baseline 0.79
-  over at r 0.8 (nominal 0.20): model 0.56, baseline 0.61
-  over at r 0.9 (nominal 0.10): model 0.43, baseline 0.46
+  whole project: model 42%, baseline 50%, scored on 352 (forecast: model 352, baseline 352, both 352)
+  over at r 0.5 (nominal 0.50): model 0.76, baseline 0.79
+  over at r 0.8 (nominal 0.20): model 0.63, baseline 0.63
+  over at r 0.9 (nominal 0.10): model 0.54, baseline 0.56
   step apply (n 500): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
-  step approve (n 500): model 68%, plain 52%, over at r 0.5 / 0.8 0.71 / 0.48
-  step build (n 500): model 43%, plain 59%, over at r 0.5 / 0.8 0.75 / 0.53
-  step permit (n 500): model 60%, plain 62%, over at r 0.5 / 0.8 0.56 / 0.31
-  step start (n 500): model 70%, plain 64%, over at r 0.5 / 0.8 0.60 / 0.34
+  step approve (n 500): model 75%, plain 49%, over at r 0.5 / 0.8 0.70 / 0.54
+  step build (n 500): model 44%, plain 57%, over at r 0.5 / 0.8 0.74 / 0.60
+  step permit (n 500): model 64%, plain 63%, over at r 0.5 / 0.8 0.60 / 0.39
+  step start (n 500): model 66%, plain 63%, over at r 0.5 / 0.8 0.57 / 0.37
   Checks (scores that may be broken rather than poor; look before writing up):
-      check model: exceeded at r 0.8 in 0.56
-      check baseline: exceeded at r 0.8 in 0.61
+      check model: exceeded at r 0.8 in 0.63
+      check baseline: exceeded at r 0.8 in 0.63
 
 descriptors-off-days: taipei days, 500 projects tested
   whole project: model 49%, baseline 58%, scored on 467 (forecast: model 467, baseline 467, both 467)
@@ -27,9 +27,9 @@ descriptors-off-days: taipei days, 500 projects tested
       check model: exceeded at r 0.8 in 0.59
       check baseline: exceeded at r 0.8 in 0.62
 
-taipei, whole project: typical error, each run on what it forecast | on the 441 projects every run forecast, with the share over at r 0.8
-  descriptors on: 441 of 500 forecast, 38% | 38%, 0.56
-  descriptors off: 467 of 500 forecast, 49% | 50%, 0.60
+taipei, whole project: typical error, each run on what it forecast | on the 352 projects every run forecast, with the share over at r 0.8
+  descriptors on: 352 of 500 forecast, 42% | 42%, 0.63
+  descriptors off: 467 of 500 forecast, 49% | 50%, 0.62
   Checks (scores that may be broken rather than poor; look before writing up):
-      check descriptors on: exceeded at r 0.8 in 0.56
-      check descriptors off: exceeded at r 0.8 in 0.60
+      check descriptors on: exceeded at r 0.8 in 0.63
+      check descriptors off: exceeded at r 0.8 in 0.62

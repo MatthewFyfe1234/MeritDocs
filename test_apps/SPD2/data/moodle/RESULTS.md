@@ -32,10 +32,10 @@ nothing; 0.25 over at r 0.8. The components a node each, carrying their names an
 integration and testing act on the whole change, so the issue brings them, once each (before, each component
 instance brought them, though 26% of issues have two or more and the records one of each).
 
-The words in the issue's description and whether code came with it when filed, read on trial (run 2026-12-16, no
-context, the same 500 issues; evaluation-turnaround-nocontext-words.json): no gain, 63% against 60% without, closer
-in 229 and further in 271 (p 0.07), 0.23 over at r 0.8 against 0.24; the baseline 63% against 62%. Not read; the
-table and the rest of this file are without them.
+The words in the issue's description and whether code came with it when filed, read on trial (new-descriptors.txt,
+"moodle described"; leave-one-out on 500 issues, work as the metric): no gain, the words 93%, code given 94%, both
+94%, against 93% reading nothing; 0.19 to 0.20 over at r 0.8. Not read; the table and the rest of this file are
+without them.
 
 ## Steps, against the plain median of the step's past records
 
@@ -203,11 +203,11 @@ Sign test p < 0.001 at each.
 ### The project's own record
 
 The issue's own record so far, gentler than the adjustment above (own-record.txt, the same checkpoints): how far its
-done steps ran over their forecasts carried into the rest by a share fitted on the issues finished before it began
-(20 or more). Rerun 2026-12-16: the share fitted is 0.14 after one step, 0.16 after two, 0.24 after three; the error
-58%, 65%, 71% against the model's 53%, 62%, 66%; after one step the record is further from the actual than the model
-in 268 issues against 209 (p 0.008), and than a placebo (another issue's record) in 271 against 206 (p 0.003). A step
-running over says nothing useful about the steps after it; carried in, it does slight harm.
+done steps ran over their forecasts carried into the rest by a share fitted on up to 100 issues finished before its
+half-year began. The share is 0.13 after one step, 0.15 after two, 0.06 after three; the error 56%, 65%, 68% against
+the model's 53%, 62%, 66%; after one step further from the actual in 268 issues against 217 (p 0.02), though within
+chance of a placebo, another issue's record (264 against 221, p 0.06); after two and three level. The same with the
+running steps counted (own-record-bounded.txt). A step running over says nothing useful about the steps after it.
 
 ### Effects across the network
 
@@ -252,7 +252,8 @@ dataset's years; work, 4 steps, 4,000 second-half steps done by one agent, again
 already reads the issue's type and priority, so floors-like.txt is the same): the r 0.8 floor admits 1.88 times the
 forecast and 0.27 over its r 0.8, against the excluded's 4.71 and 0.43; the level floor 2.35 and 0.34 against 3.95
 and 0.36. The experience floor admits the quicker (2.82 against 5.82) and fewer overruns (0.34 against 0.43); against
-the agents known before the cut, 4.42 and 0.39. The r 0.8 and experience floors hold, the level floor barely.
+the agents known before the cut, 4.42 and 0.39. The r 0.8 and experience floors hold (0 and 1 of 50 placebos as large), the level
+floor does not (18).
 
 ### Allocation from the trace, read back
 
@@ -374,9 +375,9 @@ integration gains little from any calendar.
 
 ### Running steps counted in the other forward tests
 
-The steps running at each cut counted at least as long as they had run (2026-12-08): progress, the issue's own
-record, the learning curve forward and floors (unfolding-turnaround-paired-bounded.txt, own-record-bounded.txt,
-learning-curve-bounded.txt, floors-bounded.txt) within a point, few steps running at a cut.
+The steps running at each cut counted at least as long as they had run (2026-12-08): progress, the learning curve
+forward and floors (unfolding-turnaround-paired-bounded.txt, learning-curve-bounded.txt, floors-bounded.txt) within a
+point, few steps running at a cut.
 
 ### Less history needed, with type and priority
 

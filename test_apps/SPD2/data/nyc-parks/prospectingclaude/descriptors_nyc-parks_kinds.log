@@ -1,0 +1,26 @@
+
+descriptors-numerical-days: nyc-parks days, 500 projects tested
+  whole project: model 33%, baseline 41%, scored on 292 (forecast: model 336, baseline 292, both 292)
+  over at r 0.5 (nominal 0.50): model 0.67, baseline 0.72
+  over at r 0.8 (nominal 0.20): model 0.46, baseline 0.52
+  over at r 0.9 (nominal 0.10): model 0.31, baseline 0.43
+  step construct (n 500): model 53%, plain 40%, over at r 0.5 / 0.8 0.45 / 0.32
+  step design (n 500): model 34%, plain 54%, over at r 0.5 / 0.8 0.45 / 0.18
+  step procure (n 500): model 69%, plain 73%, over at r 0.5 / 0.8 0.67 / 0.58
+  step start (n 500): model 94%, plain 53%, over at r 0.5 / 0.8 0.60 / 0.40
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check baseline: exceeded at r 0.8 in 0.52
+
+descriptors-categorical-days: nyc-parks days, 500 projects tested
+  whole project: model 38%, baseline 49%, scored on 149 (forecast: model 168, baseline 149, both 149)
+  over at r 0.5 (nominal 0.50): model 0.68, baseline 0.69
+  over at r 0.8 (nominal 0.20): model 0.46, baseline 0.60
+  over at r 0.9 (nominal 0.10): model 0.36, baseline 0.57
+  step construct (n 500): model 56%, plain 42%, over at r 0.5 / 0.8 0.45 / 0.30
+  step design (n 500): model 58%, plain 61%, over at r 0.5 / 0.8 0.42 / 0.27
+  step procure (n 500): model 91%, plain 75%, over at r 0.5 / 0.8 0.74 / 0.65
+  step start (n 500): model 97%, plain 51%, over at r 0.5 / 0.8 0.51 / 0.36
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check baseline: exceeded at r 0.8 in 0.60
+
+nyc-parks: not scored together, nyc-parks: made before its build of 2026-12-18 17:27, to be run again: descriptors-off-days.json

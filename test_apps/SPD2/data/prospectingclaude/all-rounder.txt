@@ -1,9 +1,24 @@
-== mimic-iv-hospital
-mimic-iv-hospital: 309 agents with 10+ steps and projects; rank correlation of the effect on duration with that on the outcome -0.12; 10 of the quickest 77 also in the best 77 on the outcome (19.2 were they unrelated); the quickest agent ranks 54 of 309 on the outcome
+== mimic-iv-hospital  (made 2026-12-18 13:52)
+mimic-iv-hospital: 309 agents with 10+ steps and projects; rank correlation of the effect on duration with that on the outcome -0.10; 12 of the quickest 77 also in the best 77 on the outcome (19.2 were they unrelated); the quickest agent ranks 59 of 309 on the outcome
+  time on one half of the projects, the outcome on the other (227 agents with 5+ of both in each): -0.08, 95% interval -0.18 to +0.01 (1000 of 1000 resamplings readable); corrected for noise (agreement between halves, time +0.43, outcome +0.04) -0.62, 95% interval -2.23 to +0.05 (691 of 1000 resamplings readable)
 
-== sf-buildings
+== sf-buildings  (made 2026-12-18 13:52)
 sf-buildings: 566 agents with 10+ steps and projects; rank correlation of the effect on days with that on the outcome -0.09; 35 of the quickest 141 also in the best 141 on the outcome (35.1 were they unrelated); the quickest agent ranks 109 of 566 on the outcome
+  time on one half of the projects, the outcome on the other (455 agents with 5+ of both in each): -0.11, 95% interval -0.18 to -0.04 (1000 of 1000 resamplings readable); corrected for noise (agreement between halves, time +0.57, outcome +0.30) -0.26, 95% interval -0.44 to -0.09 (1000 of 1000 resamplings readable)
 
-== scales
+== scales  (made 2026-12-18 13:52)
 scales: 51 agents with 10+ steps and projects; rank correlation of the effect on duration with that on the outcome +0.32; 3 of the quickest 12 also in the best 12 on the outcome (2.8 were they unrelated); the quickest agent ranks 16 of 51 on the outcome
+  time on one half of the projects, the outcome on the other (46 agents with 5+ of both in each): +0.25, 95% interval +0.05 to +0.44 (1000 of 1000 resamplings readable); corrected for noise (agreement between halves, time +0.83, outcome +0.28) +0.51, 95% interval +0.13 to +1.27 (948 of 1000 resamplings readable)
+
+== wahis  (made 2026-12-18 13:52)
+wahis: 45 agents with 10+ steps and projects; rank correlation of the effect on days with that on the outcome -0.11; 1 of the quickest 11 also in the best 11 on the outcome (2.7 were they unrelated); the quickest agent ranks 45 of 45 on the outcome
+  time on one half of the projects, the outcome on the other (44 agents with 5+ of both in each): -0.11, 95% interval -0.33 to +0.10 (1000 of 1000 resamplings readable); corrected for noise (agreement between halves, time -0.21, outcome +0.81) -, 95% interval -3.42 to +0.46 (121 of 1000 resamplings readable)
+
+== nyc-trees  (made 2026-12-18 19:18)
+nyc-trees: 35 agents with 10+ steps and projects; rank correlation of the effect on days with that on the outcome +0.06; 2 of the quickest 8 also in the best 8 on the outcome (1.8 were they unrelated); the quickest agent ranks 20 of 35 on the outcome
+  time on one half of the projects, the outcome on the other (31 agents with 5+ of both in each): +0.10, 95% interval -0.25 to +0.37 (1000 of 1000 resamplings readable); corrected for noise (agreement between halves, time +0.94, outcome +0.34) +0.17, 95% interval -0.48 to +0.74 (951 of 1000 resamplings readable)
+
+== taipei  (made 2026-12-18 13:52)
+taipei: 155 agents with 10+ steps and projects; rank correlation of the effect on days with that on the outcome +0.44; 14 of the quickest 38 also in the best 38 on the outcome (9.3 were they unrelated); the quickest agent ranks 4 of 155 on the outcome
+  time on one half of the projects, the outcome on the other (125 agents with 5+ of both in each): +0.31, 95% interval +0.19 to +0.42 (1000 of 1000 resamplings readable); corrected for noise (agreement between halves, time +0.39, outcome +0.36) +0.82, 95% interval +0.55 to +1.25 (1000 of 1000 resamplings readable)
 

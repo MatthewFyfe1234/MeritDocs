@@ -1,0 +1,8 @@
+nyc-trees: 56 agents at a step (34 agents, 2 steps), days and cost; lower is better on both, 95% intervals
+  together: days in one half against cost in the other -0.04 (-0.26 to +0.19)
+  weight 1.00 on days: delivered days -68% (-77% to -55%), forecast -55%; cost +0% (+0% to +0%), forecast +0%; 85% of them chosen at even weights too
+  weight 0.75 on days: delivered days -64% (-77% to -42%), forecast -52%; cost -0% (-0% to +0%), forecast -0%; 92% of them chosen at even weights too
+  weight 0.50 on days: delivered days -61% (-76% to -35%), forecast -50%; cost -0% (-0% to +0%), forecast -0%; 100% of them chosen at even weights too
+  weight 0.25 on days: delivered days -56% (-73% to -23%), forecast -45%; cost -0% (-0% to +0%), forecast -0%; 85% of them chosen at even weights too
+  weight 0.00 on days: delivered days +0% (-45% to +61%), forecast -4%; cost -0% (-0% to +0%), forecast -0%; 38% of them chosen at even weights too
+  directed: days when chosen by it over when chosen by cost -68% (-82% to -46%); cost when chosen by it over when chosen by days -0% (-0% to +0%)

@@ -1,9 +1,31 @@
-== mimic-iv-hospital
-mimic-iv-hospital: 41 agents with 10+ project steps at two steps; rank correlation of their effect at one step with the other +0.72; within their main step between halves +0.46 (33 agents)
+== mimic-iv-hospital  (made 2026-12-18 11:52)
+mimic-iv-hospital: 23 agents with 10+ project steps at two steps; rank correlation of their effect at one step (first half) with the other (second half) +0.63; within their main step between halves +0.46 (33 agents)
 
-== sf-buildings
-sf-buildings: 187 agents with 10+ project steps at two steps; rank correlation of their effect at one step with the other +0.40; within their main step between halves +0.60 (178 agents)
+== sf-buildings  (made 2026-12-18 11:51)
+sf-buildings: 160 agents with 10+ project steps at two steps; rank correlation of their effect at one step (first half) with the other (second half) +0.35; within their main step between halves +0.60 (178 agents)
 
-== scales
-scales: 58 agents with 10+ project steps at two steps; rank correlation of their effect at one step with the other +0.16; within their main step between halves +0.65 (58 agents)
+== scales  (made 2026-12-18 11:51)
+scales: 57 agents with 10+ project steps at two steps; rank correlation of their effect at one step (first half) with the other (second half) +0.13; within their main step between halves +0.65 (58 agents)
+
+== wahis  (made 2026-12-18 11:52)
+wahis: 0 agents with 10+ at two steps and 5+ in the half each is read on, too few
+
+== nyc-trees  (made 2026-12-18 11:51)
+nyc-trees: 29 agents with 10+ project steps at two steps; rank correlation of their effect at one step (first half) with the other (second half) +0.38; within their main step between halves +0.94 (30 agents)
+
+== washington  (made 2026-12-18 14:42)
+washington: 131 agents with 10+ project steps at two steps; rank correlation of their effect at one step (first half) with the other (second half) +0.23, 95% interval +0.05 to +0.41; within their main step between halves +0.48 (142 agents)
+
+== mimic-iv-hospital within band  (made 2026-12-18 13:52)
+mimic-iv-hospital, within band: 23 agents with 10+ project steps at two steps; rank correlation of their effect at one step (first half) with the other (second half) +0.36, 95% interval -0.13 to +0.72; within their main step between halves +0.24 (33 agents)
+
+== washington within band  (made 2026-12-18 14:42)
+washington, within band: 131 agents with 10+ project steps at two steps; rank correlation of their effect at one step (first half) with the other (second half) +0.27, 95% interval +0.09 to +0.43; within their main step between halves +0.47 (142 agents)
+
+== washington related  (made 2026-12-18 14:42)
+washington: agents' effects at one step against another, on different halves of the projects; 16285 of 44889 steps left out, their agent's span the same at another; 95% intervals
+  one step: +0.44 (+0.36 to +0.51); 570 steps, 543 agents
+  two steps of one job: +0.23 (-0.38 to +0.73); 11 pairs, 10 agents
+  steps of two jobs: +0.08 (-0.19 to +0.31); 25 pairs, 14 agents
+  one job less two: +0.16 (-0.45 to +0.65)
 

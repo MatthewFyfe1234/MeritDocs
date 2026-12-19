@@ -24,7 +24,7 @@ from simulation.scoring import beyond, error, q
 
 FALLBACK, SAMPLES, CAP = 20, 2000, 300
 DATASETS = ("dslib-it", "dslib-construction", "levy", "bpic2012", "scales", "sf-buildings", "msha", "wahis",
-            "taipei")
+            "taipei", "washington", "nyc-parks")
 
 
 def run(dataset, metric, say):

@@ -1,0 +1,24 @@
+levy hours: each step's time split; room in hours, summed over its records (shares of all the steps' time); agents with 10+ steps
+  final-qc (169 steps, 35% of the time): case mix -3%; ranked agents' time 100% of the step's, unranked (agents under 10 steps) 0%
+      between agents 12% of what is left (shuffles as high 0 of 100), their order between halves +0.40; within an agent, a median 0.76 in log from its own median
+      room in the ranked time, diffusion first: diffusion 23%, optimisation 34%, innovation (left at the best) 43%; optimisation first: diffusion 11%, optimisation 45%, innovation (left at the best) 43%
+  machining-qc (165 steps, 24% of the time): case mix -6%; ranked agents' time 100% of the step's, unranked (agents under 10 steps) 0%
+      between agents 6% of what is left (shuffles as high 0 of 100), their order between halves -0.40; within an agent, a median 0.63 in log from its own median
+      room in the ranked time, diffusion first: diffusion 0%, optimisation 48%, innovation (left at the best) 52%; optimisation first: diffusion 0%, optimisation 48%, innovation (left at the best) 52%
+  machining (31 steps, 10% of the time): case mix -85%; ranked agents' time 0% of the step's, unranked (agents under 10 steps) 100%
+      too few agents with 10+ steps
+  packing (159 steps, 8% of the time): case mix 4%; ranked agents' time 96% of the step's, unranked (agents under 10 steps) 4%
+      too few agents with 10+ steps
+  round-grinding (26 steps, 6% of the time): case mix -40%; ranked agents' time 69% of the step's, unranked (agents under 10 steps) 31%
+      too few agents with 10+ steps
+  lapping (75 steps, 6% of the time): case mix -33%; ranked agents' time 91% of the step's, unranked (agents under 10 steps) 9%
+      too few agents with 10+ steps
+  laser (136 steps, 5% of the time): case mix 4%; ranked agents' time 80% of the step's, unranked (agents under 10 steps) 20%
+      too few agents with 10+ steps
+  flat-grinding (46 steps, 4% of the time): case mix -11%; ranked agents' time 94% of the step's, unranked (agents under 10 steps) 6%
+      too few agents with 10+ steps
+  fix (6 steps, 1% of the time): case mix -496%; ranked agents' time 0% of the step's, unranked (agents under 10 steps) 100%
+      too few agents with 10+ steps
+  heat (4 steps, 0% of the time): case mix 86%; ranked agents' time 0% of the step's, unranked (agents under 10 steps) 100%
+      too few agents with 10+ steps
+  all steps: ranked agents' time with room read 59% of all; in it, diffusion first: diffusion 13%, optimisation 40%, innovation (left at the best) 47%; optimisation first: diffusion 7%, optimisation 46%, innovation (left at the best) 47%

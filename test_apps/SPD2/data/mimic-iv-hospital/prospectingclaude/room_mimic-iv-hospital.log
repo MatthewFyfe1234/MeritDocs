@@ -1,0 +1,48 @@
+mimic-iv-hospital duration: each step's time split; room in duration, summed over its records (shares of all the steps' time); agents with 10+ steps
+  emergency-physician-emergency-medicine-5 (5290 steps, 37% of the time): case mix -42%; ranked agents' time 6% of the step's, unranked (agents under 10 steps) 94%
+      between agents 17% of what is left (shuffles as high 0 of 100), their order between halves +0.34; within an agent, a median 0.84 in log from its own median
+      room in the ranked time, diffusion first: diffusion 63%, optimisation 23%, innovation (left at the best) 14%; optimisation first: diffusion 31%, optimisation 56%, innovation (left at the best) 14%
+  general-physician-general-medicine-5 (3384 steps, 25% of the time): case mix -48%; ranked agents' time 6% of the step's, unranked (agents under 10 steps) 94%
+      between agents 30% of what is left (shuffles as high 0 of 100), their order between halves +0.53; within an agent, a median 0.85 in log from its own median
+      room in the ranked time, diffusion first: diffusion 80%, optimisation 11%, innovation (left at the best) 8%; optimisation first: diffusion 37%, optimisation 55%, innovation (left at the best) 8%
+  intensivist-critical-care-5 (777 steps, 11% of the time): case mix -61%; ranked agents' time 63% of the step's, unranked (agents under 10 steps) 37%
+      between agents 3% of what is left (shuffles as high 49 of 100), their order between halves +0.32; within an agent, a median 1.07 in log from its own median
+      room in the ranked time, diffusion first: diffusion 0%, optimisation 94%, innovation (left at the best) 6%; optimisation first: diffusion 0%, optimisation 94%, innovation (left at the best) 6%
+  orthopaedic-surgeon-orthopaedics-4 (883 steps, 6% of the time): case mix -29%; ranked agents' time 67% of the step's, unranked (agents under 10 steps) 33%
+      between agents 20% of what is left (shuffles as high 0 of 100), their order between halves +0.80; within an agent, a median 0.81 in log from its own median
+      room in the ranked time, diffusion first: diffusion 85%, optimisation 11%, innovation (left at the best) 4%; optimisation first: diffusion 57%, optimisation 39%, innovation (left at the best) 4%
+  cardiac-surgeon-cardiac-surgery-4 (529 steps, 5% of the time): case mix -78%; ranked agents' time 95% of the step's, unranked (agents under 10 steps) 5%
+      between agents 7% of what is left (shuffles as high 1 of 100), their order between halves +0.47; within an agent, a median 0.96 in log from its own median
+      room in the ranked time, diffusion first: diffusion 81%, optimisation 18%, innovation (left at the best) 1%; optimisation first: diffusion 1%, optimisation 99%, innovation (left at the best) 1%
+  neurologist-neurology-4 (876 steps, 5% of the time): case mix -36%; ranked agents' time 9% of the step's, unranked (agents under 10 steps) 91%
+      between agents 10% of what is left (shuffles as high 30 of 100), their order between halves +0.54; within an agent, a median 0.97 in log from its own median
+      room in the ranked time, diffusion first: diffusion 0%, optimisation 47%, innovation (left at the best) 53%; optimisation first: diffusion 0%, optimisation 47%, innovation (left at the best) 53%
+  vascular-surgeon-vascular-surgery-4 (451 steps, 2% of the time): case mix -37%; ranked agents' time 54% of the step's, unranked (agents under 10 steps) 46%
+      between agents 5% of what is left (shuffles as high 25 of 100), their order between halves -0.47; within an agent, a median 1.32 in log from its own median
+      room in the ranked time, diffusion first: diffusion 0%, optimisation 58%, innovation (left at the best) 42%; optimisation first: diffusion 0%, optimisation 58%, innovation (left at the best) 42%
+  general-surgeon-general-surgery-5 (285 steps, 2% of the time): case mix -78%; ranked agents' time 0% of the step's, unranked (agents under 10 steps) 100%
+      too few agents with 10+ steps
+  psychiatrist-psychiatry-addiction-2 (890 steps, 2% of the time): case mix -10%; ranked agents' time 3% of the step's, unranked (agents under 10 steps) 97%
+      too few agents with 10+ steps
+  general-physician-general-medicine-2 (3713 steps, 1% of the time): case mix -35%; ranked agents' time 39% of the step's, unranked (agents under 10 steps) 61%
+      between agents 9% of what is left (shuffles as high 4 of 100), their order between halves +0.29; within an agent, a median 0.65 in log from its own median
+      room in the ranked time, diffusion first: diffusion 0%, optimisation 37%, innovation (left at the best) 63%; optimisation first: diffusion 0%, optimisation 37%, innovation (left at the best) 63%
+  haematologist-haematology-oncology-5 (37 steps, 1% of the time): case mix -99%; ranked agents' time 0% of the step's, unranked (agents under 10 steps) 100%
+      too few agents with 10+ steps
+  critical-care-nurse-critical-care-3 (1364 steps, 1% of the time): case mix -23%; ranked agents' time 44% of the step's, unranked (agents under 10 steps) 56%
+      between agents 5% of what is left (shuffles as high 31 of 100), their order between halves +0.13; within an agent, a median 0.52 in log from its own median
+      room in the ranked time, diffusion first: diffusion 0%, optimisation 29%, innovation (left at the best) 71%; optimisation first: diffusion 0%, optimisation 29%, innovation (left at the best) 71%
+  psychiatrist-psychiatry-addiction-1 (119 steps, 1% of the time): case mix -67%; ranked agents' time 0% of the step's, unranked (agents under 10 steps) 100%
+      too few agents with 10+ steps
+  neurosurgeon-neurosurgery-5 (74 steps, 0% of the time): case mix -42%; ranked agents' time 0% of the step's, unranked (agents under 10 steps) 100%
+      too few agents with 10+ steps
+  critical-care-nurse-critical-care-4 (1213 steps, 0% of the time): case mix -37%; ranked agents' time 5% of the step's, unranked (agents under 10 steps) 95%
+      between agents 4% of what is left (shuffles as high 30 of 100), their order between halves -0.07; within an agent, a median 1.23 in log from its own median
+      room in the ranked time, diffusion first: diffusion 0%, optimisation 73%, innovation (left at the best) 27%; optimisation first: diffusion 0%, optimisation 73%, innovation (left at the best) 27%
+  general-surgeon-general-surgery-2 (286 steps, 0% of the time): case mix -40%; ranked agents' time 0% of the step's, unranked (agents under 10 steps) 100%
+      too few agents with 10+ steps
+  neurosurgeon-neurosurgery-2 (74 steps, 0% of the time): case mix -72%; ranked agents' time 0% of the step's, unranked (agents under 10 steps) 100%
+      too few agents with 10+ steps
+  haematologist-haematology-oncology-2 (45 steps, 0% of the time): case mix -140%; ranked agents' time 0% of the step's, unranked (agents under 10 steps) 100%
+      too few agents with 10+ steps
+  all steps: ranked agents' time with room read 22% of all; in it, diffusion first: diffusion 47%, optimisation 43%, innovation (left at the best) 10%; optimisation first: diffusion 17%, optimisation 73%, innovation (left at the best) 10%

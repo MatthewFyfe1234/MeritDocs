@@ -10,6 +10,9 @@ in advance. First tried on the first MIMIC-IV (removed 2026-12-05), generalised.
    known      for reference, both forecasts given the course the project took, as in the main evaluation
    all but    where a node is known only in hindsight (HINDSIGHT), the model given the course but that node: what
               knowing it gives the forecast
+   undescribed
+              where a step's descriptors are known only once it is done (UNDESCRIBED), the model given the course,
+              that step forecast without them
 
 Over each dataset's evaluation folds, up to LIMIT projects; typical error and the share over at r 0.5 / 0.8 / 0.9.
 
@@ -27,15 +30,20 @@ from business.analysis.forecasting import percentile
 from business.structure.derivation import derive
 from business.structure.specification import read_selection
 from simulation import across, each
+from simulation.hooks import forecasting
 from simulation.progress import Progress, records_by_project
 from simulation.scoring import beyond, error
-from simulation.evaluation import baseline, case_mix, whole
+from simulation.evaluation import baseline, baseline_reads, case_mix, whole
 
 RUNS = [("scales", "duration"), ("sf-buildings", "days"), ("bpic2012", "turnaround"), ("moodle", "turnaround"),
-        ("levy", "hours"), ("dslib-construction", "duration"), ("msha", "days"), ("taipei", "days")]
+        ("levy", "hours"), ("dslib-construction", "duration"), ("msha", "days"), ("taipei", "days"),
+        ("washington", "days"), ("nyc-parks", "days")]
 # a node added only once its first step is done, so known in hindsight (RATIONALE.md): an arm with the course known
 # but it, so what knowing it gives a forecast shows apart (2026-12-16)
 HINDSIGHT = {"msha": "contest"}
+# a step whose descriptors are known only once it is done (RATIONALE.md: Taipei's describe the building as approved): an
+# arm forecasting it from its past records alone, no descriptor read there (2026-12-17)
+UNDESCRIBED = {"taipei": "permit"}
 LIMIT, COURSES, SAMPLES = 200, 6, 1000
 RS = (0.5, 0.8, 0.9)
 
@@ -70,6 +78,16 @@ def without(tree, node):
     return {**tree, "children": [without(c, node) for c in tree.get("children", []) if c["node"] != node]}
 
 
+def undescribed(step):
+    """A wrap for forecasting: step forecast with no descriptor or node count read, every other as it is."""
+    def wrap(forecast):
+        def plain(s, m, i, trace, selections, mu, T, context=None, **kw):
+            return forecast(s, m, i, trace, selections, mu, T, context,
+                            **({**kw, "uses": frozenset()} if s == step else kw))
+        return plain
+    return wrap
+
+
 def run(dataset, metric, say):
     M = business.load_model(dataset)
     given = preparation.settings(dataset)
@@ -93,7 +111,7 @@ def run(dataset, metric, say):
     tested = [tested[k * len(tested) // LIMIT] for k in range(LIMIT)] if len(tested) > LIMIT else tested
     rng, rows, varied = random.Random(0), [], 0
     bar = Progress(f"{dataset} {metric}", len(tested))   # to stderr, the queue's log
-    read = M["uses"].get(metric)                         # the baseline reads what the model reads
+    read = baseline_reads(M, given, metric)              # what the model reads, unless the dataset gives its own
     roots, wholes = {}, {}                               # each project's, read once: from its root alone, and whole
     from_root = lambda p: roots[p] if p in roots else roots.setdefault(p, whole(reduced[p], read))
     from_all = lambda p: wholes[p] if p in wholes else wholes.setdefault(p, whole(M["selections"][p], read))
@@ -128,6 +146,10 @@ def run(dataset, metric, say):
             sels = {**M["selections"], i: read_selection(without(trees[i], HINDSIGHT[dataset]))}
             arms[f"model, all but {HINDSIGHT[dataset]}"] = business.offer(past, sels, i, 0.5, memo=memo).samples.get(
                 metric)
+        if dataset in UNDESCRIBED:
+            with forecasting(undescribed(UNDESCRIBED[dataset])):
+                arms[f"model, {UNDESCRIBED[dataset]} undescribed"] = business.offer(
+                    past, M["selections"], i, 0.5, memo=memo).samples.get(metric)
         rows.append((done[i], arms))
     say(f"{dataset} {metric}: {len(rows)} projects forecast from the root alone; {varied} of them with peers taking "
         f"more than one course")
@@ -135,7 +157,8 @@ def run(dataset, metric, say):
     say(f"  on the {len(common)} every forecast covers: typical error and over at r 0.5 / 0.8 / 0.9 (nominal "
         f"0.50 / 0.20 / 0.10)")
     for name in ("model", "baseline", "model, course known", "baseline, course known",
-                 *([f"model, all but {HINDSIGHT[dataset]}"] if dataset in HINDSIGHT else [])):
+                 *([f"model, all but {HINDSIGHT[dataset]}"] if dataset in HINDSIGHT else []),
+                 *([f"model, {UNDESCRIBED[dataset]} undescribed"] if dataset in UNDESCRIBED else [])):
         scored = [(a, f[name]) for a, f in common]
         if not scored:
             continue

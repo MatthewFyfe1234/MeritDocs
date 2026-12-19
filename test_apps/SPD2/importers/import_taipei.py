@@ -4,8 +4,8 @@
 Each building permit is a project, joined to the occupancy permit that names it. Its process is the one Taiwan's
 Building Act sets (data/taipei/RATIONALE.md): the permit applied for and approved, the work started and the start
 reported, the building built within the months the permit allows, and its occupancy approved. The specification is the building as permitted:
-its size, structure and cost, and what stands below ground, above it and on the roof, read from the permit's list of
-floors. The designer draws the building up for the application and the contractor builds it; both are numbered, their
+its size, site, district, structure and cost, what stands below ground, above it and on the roof, read from the
+permit's list of floors, and the minor works beside it. The designer draws the building up for the application and the contractor builds it; both are numbered, their
 names not kept in the model.
 
 Usage:
@@ -67,15 +67,24 @@ USE_LABEL = {"homes": "Homes", "offices": "Offices", "shops and services": "Shop
 NOTES = {"special structure": r"依申請特殊結構審查原則辦理", "diaphragm wall": r"擋土形式[：:]\s*[（(]?[^）)。，]*連續壁",
          "hillside": r"適用(?:臺北市|台北市)?山坡地(?:開發建築|保育利用)"}
 
+# The district, from the plots' land sections (臺北市文山區華興段…), by the city's own romanisation (2026-12-18)
+DISTRICTS = {"中正區": "Zhongzheng", "大同區": "Datong", "中山區": "Zhongshan", "松山區": "Songshan", "大安區": "Da'an",
+             "萬華區": "Wanhua", "信義區": "Xinyi", "士林區": "Shilin", "北投區": "Beitou", "內湖區": "Neihu",
+             "南港區": "Nangang", "文山區": "Wenshan"}
 DESCRIPTORS = [("kind", "categorical"), ("structure", "categorical"), ("main use", "categorical"),
-               ("public use", "categorical"), ("zoning", "categorical"), ("buildings", "numerical"),
-               ("homes", "numerical"), ("building area", "numerical"), ("cost", "numerical"), ("plots", "numerical"),
+               ("public use", "categorical"), ("zoning", "categorical"), ("district", "categorical"),
+               ("buildings", "numerical"), ("homes", "numerical"), ("building area", "numerical"),
+               ("site area", "numerical"), ("cost", "numerical"), ("plots", "numerical"),
                ("months allowed", "numerical")] + [(n, "numerical") for n in NOTES]
-INFORMS = {"months allowed": ["build"]}          # set when the permit is approved, so not known to that step
-# The building's parts, each {descriptor: kind}; every part is Build's
+# set when the permit is approved, so not known to that step; a plan to compare Build with, read by nothing
+# (2026-12-18, as the parks' planned days; dataset.json's uses)
+INFORMS = {"months allowed": ["build"]}
+# The building's parts, each {descriptor: kind}; every part is Build's. The minor works (雜項工作物: fences, retaining
+# walls, ramps and the like, each listed) are structures of their own beside the building (2026-12-18)
 PARTS = {"basement": ("Basement", ["levels", "floor area", "parking area"]),
          "storeys": ("Storeys", ["levels", "floor area", "home area", "office and shop area"]),
-         "roof": ("Roof structures", ["floor area"])}
+         "roof": ("Roof structures", ["floor area"]),
+         "minor": ("Minor works", ["items"])}
 
 PERMIT = re.compile(r"(\d{2,3})\s*建\s*字第\s*(\d+)\s*號")     # a building permit: the year and number
 FLOOR = re.compile(r"<樓層>(.*?)</樓層>", re.S)
@@ -178,6 +187,11 @@ def read_permits():
             dropped["dates out of order"] += 1
             continue
         parts, main = floors(r)
+        minor = len(re.findall("<說明>", field(r, "雜項工作物")))
+        if minor:
+            parts["minor"] = {"items": minor}
+        section = re.search(r"<地段號>臺北市(\S{2,3}?區)", r)
+        site = [amount(field(r, t)) for t in ("騎樓基地面積", "其他基地面積")]
         structure, notes = field(r, "構造種類"), " ".join(re.findall(r"<備註說明>(.*?)</備註說明>", r, re.S))
         allowed = re.search(r"(\d+)\s*個月", field(r, "建築期限"))
         values = {"kind": KIND.get(field(r, "建造類別"), "Other"), "structure": first(STRUCTURE, structure, "Other"),
@@ -185,6 +199,8 @@ def read_permits():
                   "zoning": first(ZONE, field(r, "使用分區"), "Other"),"buildings": max(1, amount(field(r, "棟數")) or 1),
                   "homes": amount(field(r, "戶數")) or 0, "cost": amount(field(r, "工程金額")),
                   "building area": amount(field(r, "建築面積")),
+                  "district": DISTRICTS.get(section[1]) if section else None,
+                  "site area": round(sum(a or 0 for a in site), 2) if any(a is not None for a in site) else None,
                   "plots": len(re.findall("<地段號>", r)), "months allowed": int(allowed[1]) if allowed else None,
                   **{n: int(bool(re.search(x, notes))) for n, x in NOTES.items()}}
         cases[p] = {**when, "contractor": field(o, "承造人"),

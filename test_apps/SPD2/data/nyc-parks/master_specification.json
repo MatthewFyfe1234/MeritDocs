@@ -1,0 +1,158 @@
+{
+  "id": "project",
+  "name": "Project",
+  "steps": [
+    "design",
+    "procure",
+    "start",
+    "construct"
+  ],
+  "descriptors": [
+    {
+      "name": "borough",
+      "kind": "categorical"
+    },
+    {
+      "name": "funders",
+      "kind": "categorical"
+    },
+    {
+      "name": "funding",
+      "kind": "numerical"
+    },
+    {
+      "name": "sites",
+      "kind": "numerical"
+    },
+    {
+      "name": "park type",
+      "kind": "categorical"
+    },
+    {
+      "name": "park subtype",
+      "kind": "categorical"
+    },
+    {
+      "name": "waterfront",
+      "kind": "categorical"
+    },
+    {
+      "name": "acres",
+      "kind": "numerical"
+    },
+    {
+      "name": "planned design days",
+      "kind": "numerical",
+      "steps": [
+        "design"
+      ]
+    },
+    {
+      "name": "planned procure days",
+      "kind": "numerical",
+      "steps": [
+        "procure"
+      ]
+    },
+    {
+      "name": "planned construct days",
+      "kind": "numerical",
+      "steps": [
+        "construct"
+      ]
+    },
+    {
+      "name": "acceptable before",
+      "kind": "numerical",
+      "steps": [
+        "construct"
+      ]
+    },
+    {
+      "name": "clean before",
+      "kind": "numerical",
+      "steps": [
+        "construct"
+      ]
+    }
+  ],
+  "children": [
+    {
+      "id": "planting",
+      "name": "Trees and planting",
+      "steps": [
+        "design",
+        "procure",
+        "start",
+        "construct"
+      ],
+      "descriptors": [],
+      "children": []
+    },
+    {
+      "id": "pool",
+      "name": "Pools and beaches",
+      "steps": [
+        "design",
+        "procure",
+        "start",
+        "construct"
+      ],
+      "descriptors": [],
+      "children": []
+    },
+    {
+      "id": "building",
+      "name": "Buildings",
+      "steps": [
+        "design",
+        "procure",
+        "start",
+        "construct"
+      ],
+      "descriptors": [
+        {
+          "name": "age",
+          "kind": "numerical"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "field",
+      "name": "Fields and courts",
+      "steps": [
+        "design",
+        "procure",
+        "start",
+        "construct"
+      ],
+      "descriptors": [],
+      "children": []
+    },
+    {
+      "id": "playground",
+      "name": "Playgrounds",
+      "steps": [
+        "design",
+        "procure",
+        "start",
+        "construct"
+      ],
+      "descriptors": [],
+      "children": []
+    },
+    {
+      "id": "paths",
+      "name": "Paths and structures",
+      "steps": [
+        "design",
+        "procure",
+        "start",
+        "construct"
+      ],
+      "descriptors": [],
+      "children": []
+    }
+  ]
+}

@@ -62,6 +62,7 @@ Only `business/` holds the model. The importers prepare data for it, and the pre
 ```
 EVALUATION.md           the evaluation across the datasets, as the paper reports it
 EVIDENCE.md             each claim of the paper and the tests bearing on it
+EVIDENCE-SNN.md         the same for the SNN paper's claims, the figures in each dataset's SNN.md
 IMPLEMENTATION.md       how the code implements what the paper leaves open, the trials of conventional techniques,
                         and the decision to keep the model as the paper defines it
 NOTES.md                open items only

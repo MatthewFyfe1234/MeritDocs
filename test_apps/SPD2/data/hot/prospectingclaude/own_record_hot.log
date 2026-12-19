@@ -1,13 +1,13 @@
 hot turnaround: 0 projects whose steps overlapped left out, 2486 kept
-hot turnaround: the rest forecast after k steps done, by the project's own record so far; typical error (share over at r 0.8), n checkpoints; b fitted on the projects finished before it began, 20 or more
-  after 1 done (n 50, 1 with b fitted): model 1322% (0.96)
-    last    full 2529% (0.80) | fitted 1322% (0.96) | fading 1322% (0.96) | evidence 1734% (0.92); b 0.00
-    mean    full 2529% (0.80) | fitted 1322% (0.96) | fading 1322% (0.96) | evidence 1734% (0.92); b 0.00
-    recent  full 2529% (0.80) | fitted 1322% (0.96) | fading 1322% (0.96) | evidence 1734% (0.92); b 0.00
-    trend   full 2529% (0.80) | fitted 1322% (0.96) | fading 1322% (0.96) | evidence 1734% (0.92); b 0.00
-    placebo fitted 1322% (0.96); b 0.01
-    paired, fitted mean: against the model closer in 1, further in 0; sign test p 1 | against the placebo closer in 8, further in 8; sign test p 1
-    paired, fitted recent: against the model closer in 1, further in 0; sign test p 1 | against the placebo closer in 8, further in 8; sign test p 1
-    check, earlier, either sign: 1322% (0.96); b -0.03; against the model closer in 10, further in 6; sign test p 0.454
-    check, earlier, robust: 1395% (0.94); b -0.14; against the model closer in 9, further in 7; sign test p 0.804
+hot turnaround: the rest forecast after k steps done, by the project's own record so far; typical error (share over at r 0.8), n checkpoints; b fitted on the projects finished before its fold began, 20 or more
+  after 1 done (n 50, 14 with b fitted): model 1322% (0.96)
+    last    full 2529% (0.80) | fitted 1887% (0.90) | fading 1887% (0.90) | evidence 1734% (0.92); b 0.08
+    mean    full 2529% (0.80) | fitted 1887% (0.90) | fading 1887% (0.90) | evidence 1734% (0.92); b 0.08
+    recent  full 2529% (0.80) | fitted 1887% (0.90) | fading 1887% (0.90) | evidence 1734% (0.92); b 0.08
+    trend   full 2529% (0.80) | fitted 1887% (0.90) | fading 1887% (0.90) | evidence 1734% (0.92); b 0.08
+    placebo fitted 1322% (0.96); b 0.00
+    paired, fitted mean: against the model closer in 6, further in 8; sign test p 0.791 | against the placebo closer in 6, further in 8; sign test p 0.791
+    paired, fitted recent: against the model closer in 6, further in 8; sign test p 0.791 | against the placebo closer in 6, further in 8; sign test p 0.791
+    check, earlier, either sign: 1630% (0.88); b -0.16; against the model closer in 21, further in 29; sign test p 0.322
+    check, earlier, robust: 1365% (0.94); b -0.20; against the model closer in 21, further in 29; sign test p 0.322
     check, every other project: 1312% (0.96); b -0.15; against the model closer in 23, further in 27; sign test p 0.672

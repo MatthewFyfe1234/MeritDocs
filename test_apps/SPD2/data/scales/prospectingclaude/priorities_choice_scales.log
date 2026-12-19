@@ -1,0 +1,8 @@
+scales: 56 agents at a step (28 agents, 4 steps), duration and outcome; lower is better on both, 95% intervals
+  together: duration in one half against outcome in the other +0.02 (-0.21 to +0.25)
+  weight 1.00 on duration: delivered duration -35% (-49% to -16%), forecast -32%; outcome +0.5 points (-8.4 points to +9.2 points), forecast -1.0 points; 62% of them chosen at even weights too
+  weight 0.75 on duration: delivered duration -33% (-44% to -17%), forecast -31%; outcome -0.4 points (-10.1 points to +9.7 points), forecast -4.2 points; 69% of them chosen at even weights too
+  weight 0.50 on duration: delivered duration -22% (-38% to +2%), forecast -23%; outcome -6.1 points (-12.4 points to +0.7 points), forecast -10.4 points; 100% of them chosen at even weights too
+  weight 0.25 on duration: delivered duration +1% (-27% to +39%), forecast -10%; outcome -13.7 points (-21.5 points to -3.8 points), forecast -13.7 points; 69% of them chosen at even weights too
+  weight 0.00 on duration: delivered duration +3% (-24% to +41%), forecast -3%; outcome -12.8 points (-21.3 points to -1.8 points), forecast -14.2 points; 54% of them chosen at even weights too
+  directed: duration when chosen by it over when chosen by outcome -37% (-54% to -13%); outcome when chosen by it over when chosen by duration -13.2 points (-24.9 points to -0.6 points)

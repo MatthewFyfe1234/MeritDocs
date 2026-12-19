@@ -10,6 +10,7 @@
 
 import contextlib
 import importlib
+import io
 import json
 import statistics as st
 import sys
@@ -44,8 +45,6 @@ two = lambda x: "-" if x is None else f"{x:.2f}"
 
 def evaluate(dataset_id, name, metric, per_fold=None, contexts=True):
     """Runs the evaluation, saves it as <name>.json and prints its summary."""
-    from simulation.progress import note
-    note(f"run {name}")                                  # which of a test's runs the next bar is
     e = evaluation.evaluation(dataset_id, per_fold=per_fold, metric=metric, contexts=contexts)
     (results(dataset_id) / f"{name}.json").write_text(json.dumps(e, indent=1, default=str), encoding="utf-8")
     if "categorical" in e:                               # a categorical metric scored by step (categorical_scores)
@@ -182,13 +181,15 @@ PREFIXES = {"levy": ("levy", "levy"), "pharma": ("pharma", "pharma"), "lade": ("
             "dslib": ("dslib-it", "dslib_it"), "housing": ("dslib-construction", "dslib_construction"),
             "sf": ("sf-buildings", "sf_buildings"), "bpic": ("bpic2012", "bpic2012"), "scales": ("scales", "scales"),
             "moodle": ("moodle", "moodle"), "msha": ("msha", "msha"), "hot": ("hot", "hot"),
-            "wahis": ("wahis", "wahis"), "etp": ("etp", "etp")}
+            "wahis": ("wahis", "wahis"), "etp": ("etp", "etp"), "trees": ("nyc-trees", "nyc_trees"),
+            "taipei": ("taipei", "taipei"), "washington": ("washington", "washington")}
 
 # The tasks across datasets, which no dataset's folder holds: (dataset or None, "module:function" in simulation)
 TASKS = {**{f"trust-{t}": (None, f"trust:{t}") for t in ("gates", "rounding", "consistency", "deliveries")},
          **{f"order-{d}": (d, (lambda d: lambda: importlib.import_module("simulation.trust").order(d))(d))
             for d in ("levy", "msha", "dslib-construction", "dslib-it", "wahis", "moodle", "bpic2012",
-                      "sf-buildings", "scales", "hot", "pharma", "lade", "etp", "mimic-iv-hospital", "taipei")},   # every dataset
+                      "sf-buildings", "scales", "hot", "pharma", "lade", "etp", "mimic-iv-hospital", "taipei",
+                      "washington")},                    # every dataset
          **{f"hardening-{t}": (None, f"hardening:{t.replace('-', '_')}") for t in ("executors-k", "transfer-alike")}}
 
 
@@ -212,6 +213,9 @@ def task(name):
 if __name__ == "__main__":
     name = sys.argv[1]
     dataset_id, run = task(name)
-    with open(results(dataset_id) / f"{name}.txt", "w", encoding="utf-8") as out, \
-            contextlib.redirect_stdout(Tee(sys.__stdout__, out)):
+    out = io.StringIO()                                  # written once run, so a run that fails or prints nothing
+    with contextlib.redirect_stdout(Tee(sys.__stdout__, out)):     # leaves the last result as it was (2026-12-17)
         run()
+    if not out.getvalue().strip():
+        sys.exit(f"nothing printed, so {name}.txt is left as it was")
+    (results(dataset_id) / f"{name}.txt").write_text(out.getvalue(), encoding="utf-8")

@@ -1,0 +1,8 @@
+hot work: each step's time split; room in work, summed over its records (shares of all the steps' time); agents with 10+ steps
+  validate (2287 steps, 57% of the time): case mix 16%; ranked agents' time 96% of the step's, unranked (agents under 10 steps) 4%
+      between agents 19% of what is left (shuffles as high 0 of 100), their order between halves +0.85; within an agent, a median 0.77 in log from its own median
+      room in the ranked time, diffusion first: diffusion 81%, optimisation 9%, innovation (left at the best) 10%; optimisation first: diffusion 45%, optimisation 46%, innovation (left at the best) 10%
+  map (1157 steps, 43% of the time): case mix -23%; ranked agents' time 35% of the step's, unranked (agents under 10 steps) 65%
+      between agents 29% of what is left (shuffles as high 0 of 100), their order between halves +0.63; within an agent, a median 0.86 in log from its own median
+      room in the ranked time, diffusion first: diffusion 60%, optimisation 22%, innovation (left at the best) 18%; optimisation first: diffusion 34%, optimisation 47%, innovation (left at the best) 18%
+  all steps: ranked agents' time with room read 70% of all; in it, diffusion first: diffusion 77%, optimisation 12%, innovation (left at the best) 12%; optimisation first: diffusion 42%, optimisation 46%, innovation (left at the best) 12%

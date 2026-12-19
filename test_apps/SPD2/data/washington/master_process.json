@@ -1,0 +1,1020 @@
+{
+  "jobs": [
+    {
+      "id": "agency",
+      "name": "Agency"
+    },
+    {
+      "id": "office",
+      "name": "Contractor's office"
+    },
+    {
+      "id": "groundworker",
+      "name": "Groundworker"
+    },
+    {
+      "id": "labourer",
+      "name": "Labourer"
+    },
+    {
+      "id": "mason",
+      "name": "Mason"
+    },
+    {
+      "id": "steelworker",
+      "name": "Steelworker"
+    },
+    {
+      "id": "roofer",
+      "name": "Roofer"
+    },
+    {
+      "id": "glazier",
+      "name": "Glazier"
+    },
+    {
+      "id": "carpenter",
+      "name": "Carpenter"
+    },
+    {
+      "id": "insulator",
+      "name": "Insulator"
+    },
+    {
+      "id": "plumber",
+      "name": "Plumber"
+    },
+    {
+      "id": "heating-cooling",
+      "name": "Heating and cooling engineer"
+    },
+    {
+      "id": "electrician",
+      "name": "Electrician"
+    },
+    {
+      "id": "millwright",
+      "name": "Millwright"
+    },
+    {
+      "id": "finisher",
+      "name": "Interior finisher"
+    },
+    {
+      "id": "floor-layer",
+      "name": "Floor and tile layer"
+    },
+    {
+      "id": "other",
+      "name": "Other"
+    }
+  ],
+  "steps": [
+    {
+      "id": "bid",
+      "name": "Bid",
+      "job": "agency"
+    },
+    {
+      "id": "start",
+      "name": "Start work",
+      "job": "office"
+    },
+    {
+      "id": "survey",
+      "name": "Survey",
+      "job": "groundworker"
+    },
+    {
+      "id": "earthworks",
+      "name": "Operate equipment",
+      "job": "groundworker"
+    },
+    {
+      "id": "haulage",
+      "name": "Haul",
+      "job": "groundworker"
+    },
+    {
+      "id": "sewer-water",
+      "name": "Lay sewer and water",
+      "job": "groundworker"
+    },
+    {
+      "id": "fence",
+      "name": "Erect fence",
+      "job": "groundworker"
+    },
+    {
+      "id": "landscape",
+      "name": "Landscape",
+      "job": "groundworker"
+    },
+    {
+      "id": "playground",
+      "name": "Install playground",
+      "job": "groundworker"
+    },
+    {
+      "id": "markings",
+      "name": "Paint markings",
+      "job": "groundworker"
+    },
+    {
+      "id": "traffic",
+      "name": "Control traffic",
+      "job": "groundworker"
+    },
+    {
+      "id": "concrete-delivery",
+      "name": "Deliver concrete",
+      "job": "groundworker"
+    },
+    {
+      "id": "concrete",
+      "name": "Place and finish concrete",
+      "job": "labourer"
+    },
+    {
+      "id": "steel",
+      "name": "Set steel",
+      "job": "steelworker"
+    },
+    {
+      "id": "masonry",
+      "name": "Lay masonry",
+      "job": "mason"
+    },
+    {
+      "id": "metalwork",
+      "name": "Fabricate metalwork",
+      "job": "steelworker"
+    },
+    {
+      "id": "roof",
+      "name": "Install roofing",
+      "job": "roofer"
+    },
+    {
+      "id": "glazing",
+      "name": "Install glazing",
+      "job": "glazier"
+    },
+    {
+      "id": "insulation",
+      "name": "Install insulation",
+      "job": "insulator"
+    },
+    {
+      "id": "drywall",
+      "name": "Hang drywall",
+      "job": "finisher"
+    },
+    {
+      "id": "drywall-finish",
+      "name": "Tape drywall",
+      "job": "finisher"
+    },
+    {
+      "id": "ceiling",
+      "name": "Install ceilings",
+      "job": "carpenter"
+    },
+    {
+      "id": "plaster",
+      "name": "Plaster",
+      "job": "finisher"
+    },
+    {
+      "id": "flooring",
+      "name": "Lay flooring",
+      "job": "floor-layer"
+    },
+    {
+      "id": "tile",
+      "name": "Set tile",
+      "job": "floor-layer"
+    },
+    {
+      "id": "paint",
+      "name": "Paint",
+      "job": "finisher"
+    },
+    {
+      "id": "casework",
+      "name": "Make casework",
+      "job": "carpenter"
+    },
+    {
+      "id": "signs",
+      "name": "Install signs",
+      "job": "other"
+    },
+    {
+      "id": "plumbing",
+      "name": "Install plumbing and piping",
+      "job": "plumber"
+    },
+    {
+      "id": "refrigeration",
+      "name": "Install refrigeration",
+      "job": "heating-cooling"
+    },
+    {
+      "id": "heating",
+      "name": "Install heating equipment",
+      "job": "heating-cooling"
+    },
+    {
+      "id": "boiler",
+      "name": "Install boiler",
+      "job": "plumber"
+    },
+    {
+      "id": "pipe-insulation",
+      "name": "Insulate pipes and ducts",
+      "job": "insulator"
+    },
+    {
+      "id": "machinery",
+      "name": "Install machinery",
+      "job": "millwright"
+    },
+    {
+      "id": "power",
+      "name": "Install power and lighting",
+      "job": "electrician"
+    },
+    {
+      "id": "low-voltage",
+      "name": "Install low voltage",
+      "job": "electrician"
+    },
+    {
+      "id": "sheet-metal",
+      "name": "Install sheet metal",
+      "job": "heating-cooling"
+    },
+    {
+      "id": "sprinklers",
+      "name": "Install sprinklers",
+      "job": "plumber"
+    },
+    {
+      "id": "elevator",
+      "name": "Install elevator",
+      "job": "millwright"
+    },
+    {
+      "id": "abatement",
+      "name": "Remove asbestos",
+      "job": "labourer"
+    },
+    {
+      "id": "carpentry",
+      "name": "Carpentry",
+      "job": "carpenter"
+    },
+    {
+      "id": "labouring",
+      "name": "Labouring",
+      "job": "labourer"
+    },
+    {
+      "id": "cleaning",
+      "name": "Clean",
+      "job": "labourer"
+    },
+    {
+      "id": "other",
+      "name": "Other works",
+      "job": "other"
+    },
+    {
+      "id": "affidavits",
+      "name": "Collect affidavits",
+      "job": "office"
+    },
+    {
+      "id": "close",
+      "name": "Close",
+      "job": "agency"
+    }
+  ],
+  "arcs": [
+    {
+      "product": "Advertised project",
+      "src": null,
+      "tgt": "bid",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Awarded contract",
+      "src": "bid",
+      "tgt": "start",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Opened site",
+      "src": "start",
+      "tgt": "survey",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Opened site",
+      "src": "start",
+      "tgt": "earthworks",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Opened site",
+      "src": "start",
+      "tgt": "haulage",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Opened site",
+      "src": "start",
+      "tgt": "sewer-water",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Opened site",
+      "src": "start",
+      "tgt": "fence",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Opened site",
+      "src": "start",
+      "tgt": "landscape",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Opened site",
+      "src": "start",
+      "tgt": "playground",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Opened site",
+      "src": "start",
+      "tgt": "markings",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Opened site",
+      "src": "start",
+      "tgt": "traffic",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Opened site",
+      "src": "start",
+      "tgt": "concrete-delivery",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Opened site",
+      "src": "start",
+      "tgt": "concrete",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Opened site",
+      "src": "start",
+      "tgt": "steel",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Opened site",
+      "src": "start",
+      "tgt": "masonry",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Opened site",
+      "src": "start",
+      "tgt": "metalwork",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Opened site",
+      "src": "start",
+      "tgt": "roof",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Opened site",
+      "src": "start",
+      "tgt": "glazing",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Opened site",
+      "src": "start",
+      "tgt": "insulation",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Opened site",
+      "src": "start",
+      "tgt": "drywall",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Opened site",
+      "src": "start",
+      "tgt": "drywall-finish",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Opened site",
+      "src": "start",
+      "tgt": "ceiling",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Opened site",
+      "src": "start",
+      "tgt": "plaster",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Opened site",
+      "src": "start",
+      "tgt": "flooring",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Opened site",
+      "src": "start",
+      "tgt": "tile",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Opened site",
+      "src": "start",
+      "tgt": "paint",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Opened site",
+      "src": "start",
+      "tgt": "casework",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Opened site",
+      "src": "start",
+      "tgt": "signs",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Opened site",
+      "src": "start",
+      "tgt": "plumbing",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Opened site",
+      "src": "start",
+      "tgt": "refrigeration",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Opened site",
+      "src": "start",
+      "tgt": "heating",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Opened site",
+      "src": "start",
+      "tgt": "boiler",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Opened site",
+      "src": "start",
+      "tgt": "pipe-insulation",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Opened site",
+      "src": "start",
+      "tgt": "machinery",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Opened site",
+      "src": "start",
+      "tgt": "power",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Opened site",
+      "src": "start",
+      "tgt": "low-voltage",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Opened site",
+      "src": "start",
+      "tgt": "sheet-metal",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Opened site",
+      "src": "start",
+      "tgt": "sprinklers",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Opened site",
+      "src": "start",
+      "tgt": "elevator",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Opened site",
+      "src": "start",
+      "tgt": "abatement",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Opened site",
+      "src": "start",
+      "tgt": "carpentry",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Opened site",
+      "src": "start",
+      "tgt": "labouring",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Opened site",
+      "src": "start",
+      "tgt": "cleaning",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Opened site",
+      "src": "start",
+      "tgt": "other",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Work done",
+      "src": "survey",
+      "tgt": "affidavits",
+      "basis": "reasoned",
+      "source": "RCW 39.12.040"
+    },
+    {
+      "product": "Work done",
+      "src": "earthworks",
+      "tgt": "affidavits",
+      "basis": "reasoned",
+      "source": "RCW 39.12.040"
+    },
+    {
+      "product": "Work done",
+      "src": "haulage",
+      "tgt": "affidavits",
+      "basis": "reasoned",
+      "source": "RCW 39.12.040"
+    },
+    {
+      "product": "Work done",
+      "src": "sewer-water",
+      "tgt": "affidavits",
+      "basis": "reasoned",
+      "source": "RCW 39.12.040"
+    },
+    {
+      "product": "Work done",
+      "src": "fence",
+      "tgt": "affidavits",
+      "basis": "reasoned",
+      "source": "RCW 39.12.040"
+    },
+    {
+      "product": "Work done",
+      "src": "landscape",
+      "tgt": "affidavits",
+      "basis": "reasoned",
+      "source": "RCW 39.12.040"
+    },
+    {
+      "product": "Work done",
+      "src": "playground",
+      "tgt": "affidavits",
+      "basis": "reasoned",
+      "source": "RCW 39.12.040"
+    },
+    {
+      "product": "Work done",
+      "src": "markings",
+      "tgt": "affidavits",
+      "basis": "reasoned",
+      "source": "RCW 39.12.040"
+    },
+    {
+      "product": "Work done",
+      "src": "traffic",
+      "tgt": "affidavits",
+      "basis": "reasoned",
+      "source": "RCW 39.12.040"
+    },
+    {
+      "product": "Work done",
+      "src": "concrete-delivery",
+      "tgt": "affidavits",
+      "basis": "reasoned",
+      "source": "RCW 39.12.040"
+    },
+    {
+      "product": "Work done",
+      "src": "concrete",
+      "tgt": "affidavits",
+      "basis": "reasoned",
+      "source": "RCW 39.12.040"
+    },
+    {
+      "product": "Work done",
+      "src": "steel",
+      "tgt": "affidavits",
+      "basis": "reasoned",
+      "source": "RCW 39.12.040"
+    },
+    {
+      "product": "Work done",
+      "src": "masonry",
+      "tgt": "affidavits",
+      "basis": "reasoned",
+      "source": "RCW 39.12.040"
+    },
+    {
+      "product": "Work done",
+      "src": "metalwork",
+      "tgt": "affidavits",
+      "basis": "reasoned",
+      "source": "RCW 39.12.040"
+    },
+    {
+      "product": "Work done",
+      "src": "roof",
+      "tgt": "affidavits",
+      "basis": "reasoned",
+      "source": "RCW 39.12.040"
+    },
+    {
+      "product": "Work done",
+      "src": "glazing",
+      "tgt": "affidavits",
+      "basis": "reasoned",
+      "source": "RCW 39.12.040"
+    },
+    {
+      "product": "Work done",
+      "src": "insulation",
+      "tgt": "affidavits",
+      "basis": "reasoned",
+      "source": "RCW 39.12.040"
+    },
+    {
+      "product": "Work done",
+      "src": "drywall",
+      "tgt": "affidavits",
+      "basis": "reasoned",
+      "source": "RCW 39.12.040"
+    },
+    {
+      "product": "Work done",
+      "src": "drywall-finish",
+      "tgt": "affidavits",
+      "basis": "reasoned",
+      "source": "RCW 39.12.040"
+    },
+    {
+      "product": "Work done",
+      "src": "ceiling",
+      "tgt": "affidavits",
+      "basis": "reasoned",
+      "source": "RCW 39.12.040"
+    },
+    {
+      "product": "Work done",
+      "src": "plaster",
+      "tgt": "affidavits",
+      "basis": "reasoned",
+      "source": "RCW 39.12.040"
+    },
+    {
+      "product": "Work done",
+      "src": "flooring",
+      "tgt": "affidavits",
+      "basis": "reasoned",
+      "source": "RCW 39.12.040"
+    },
+    {
+      "product": "Work done",
+      "src": "tile",
+      "tgt": "affidavits",
+      "basis": "reasoned",
+      "source": "RCW 39.12.040"
+    },
+    {
+      "product": "Work done",
+      "src": "paint",
+      "tgt": "affidavits",
+      "basis": "reasoned",
+      "source": "RCW 39.12.040"
+    },
+    {
+      "product": "Work done",
+      "src": "casework",
+      "tgt": "affidavits",
+      "basis": "reasoned",
+      "source": "RCW 39.12.040"
+    },
+    {
+      "product": "Work done",
+      "src": "signs",
+      "tgt": "affidavits",
+      "basis": "reasoned",
+      "source": "RCW 39.12.040"
+    },
+    {
+      "product": "Work done",
+      "src": "plumbing",
+      "tgt": "affidavits",
+      "basis": "reasoned",
+      "source": "RCW 39.12.040"
+    },
+    {
+      "product": "Work done",
+      "src": "refrigeration",
+      "tgt": "affidavits",
+      "basis": "reasoned",
+      "source": "RCW 39.12.040"
+    },
+    {
+      "product": "Work done",
+      "src": "heating",
+      "tgt": "affidavits",
+      "basis": "reasoned",
+      "source": "RCW 39.12.040"
+    },
+    {
+      "product": "Work done",
+      "src": "boiler",
+      "tgt": "affidavits",
+      "basis": "reasoned",
+      "source": "RCW 39.12.040"
+    },
+    {
+      "product": "Work done",
+      "src": "pipe-insulation",
+      "tgt": "affidavits",
+      "basis": "reasoned",
+      "source": "RCW 39.12.040"
+    },
+    {
+      "product": "Work done",
+      "src": "machinery",
+      "tgt": "affidavits",
+      "basis": "reasoned",
+      "source": "RCW 39.12.040"
+    },
+    {
+      "product": "Work done",
+      "src": "power",
+      "tgt": "affidavits",
+      "basis": "reasoned",
+      "source": "RCW 39.12.040"
+    },
+    {
+      "product": "Work done",
+      "src": "low-voltage",
+      "tgt": "affidavits",
+      "basis": "reasoned",
+      "source": "RCW 39.12.040"
+    },
+    {
+      "product": "Work done",
+      "src": "sheet-metal",
+      "tgt": "affidavits",
+      "basis": "reasoned",
+      "source": "RCW 39.12.040"
+    },
+    {
+      "product": "Work done",
+      "src": "sprinklers",
+      "tgt": "affidavits",
+      "basis": "reasoned",
+      "source": "RCW 39.12.040"
+    },
+    {
+      "product": "Work done",
+      "src": "elevator",
+      "tgt": "affidavits",
+      "basis": "reasoned",
+      "source": "RCW 39.12.040"
+    },
+    {
+      "product": "Work done",
+      "src": "abatement",
+      "tgt": "affidavits",
+      "basis": "reasoned",
+      "source": "RCW 39.12.040"
+    },
+    {
+      "product": "Work done",
+      "src": "carpentry",
+      "tgt": "affidavits",
+      "basis": "reasoned",
+      "source": "RCW 39.12.040"
+    },
+    {
+      "product": "Work done",
+      "src": "labouring",
+      "tgt": "affidavits",
+      "basis": "reasoned",
+      "source": "RCW 39.12.040"
+    },
+    {
+      "product": "Work done",
+      "src": "cleaning",
+      "tgt": "affidavits",
+      "basis": "reasoned",
+      "source": "RCW 39.12.040"
+    },
+    {
+      "product": "Work done",
+      "src": "other",
+      "tgt": "affidavits",
+      "basis": "reasoned",
+      "source": "RCW 39.12.040"
+    },
+    {
+      "product": "Affidavits of wages paid",
+      "src": "affidavits",
+      "tgt": "close",
+      "basis": "reasoned"
+    },
+    {
+      "product": "Affidavits of wages paid",
+      "src": "affidavits",
+      "tgt": null,
+      "basis": "reasoned"
+    },
+    {
+      "product": "Notice of completion",
+      "src": "close",
+      "tgt": null,
+      "basis": "reasoned",
+      "source": "RCW 60.28.051"
+    }
+  ],
+  "metrics": [
+    {
+      "name": "days",
+      "kind": "numerical"
+    },
+    {
+      "name": "labour hours",
+      "kind": "numerical",
+      "steps": [
+        "survey",
+        "earthworks",
+        "haulage",
+        "sewer-water",
+        "fence",
+        "landscape",
+        "playground",
+        "markings",
+        "traffic",
+        "concrete-delivery",
+        "concrete",
+        "steel",
+        "masonry",
+        "metalwork",
+        "roof",
+        "glazing",
+        "insulation",
+        "drywall",
+        "drywall-finish",
+        "ceiling",
+        "plaster",
+        "flooring",
+        "tile",
+        "paint",
+        "casework",
+        "signs",
+        "plumbing",
+        "refrigeration",
+        "heating",
+        "boiler",
+        "pipe-insulation",
+        "machinery",
+        "power",
+        "low-voltage",
+        "sheet-metal",
+        "sprinklers",
+        "elevator",
+        "abatement",
+        "carpentry",
+        "labouring",
+        "cleaning",
+        "other"
+      ]
+    },
+    {
+      "name": "days to affidavit",
+      "kind": "numerical",
+      "steps": [
+        "survey",
+        "earthworks",
+        "haulage",
+        "sewer-water",
+        "fence",
+        "landscape",
+        "playground",
+        "markings",
+        "traffic",
+        "concrete-delivery",
+        "concrete",
+        "steel",
+        "masonry",
+        "metalwork",
+        "roof",
+        "glazing",
+        "insulation",
+        "drywall",
+        "drywall-finish",
+        "ceiling",
+        "plaster",
+        "flooring",
+        "tile",
+        "paint",
+        "casework",
+        "signs",
+        "plumbing",
+        "refrigeration",
+        "heating",
+        "boiler",
+        "pipe-insulation",
+        "machinery",
+        "power",
+        "low-voltage",
+        "sheet-metal",
+        "sprinklers",
+        "elevator",
+        "abatement",
+        "carpentry",
+        "labouring",
+        "cleaning",
+        "other"
+      ]
+    },
+    {
+      "name": "apprentice share",
+      "kind": "numerical",
+      "steps": [
+        "close"
+      ]
+    },
+    {
+      "name": "female share",
+      "kind": "numerical",
+      "steps": [
+        "close"
+      ]
+    },
+    {
+      "name": "minority share",
+      "kind": "numerical",
+      "steps": [
+        "close"
+      ]
+    },
+    {
+      "name": "veteran share",
+      "kind": "numerical",
+      "steps": [
+        "close"
+      ]
+    },
+    {
+      "name": "OMWBE share",
+      "kind": "numerical",
+      "steps": [
+        "close"
+      ]
+    }
+  ]
+}

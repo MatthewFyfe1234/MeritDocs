@@ -1,0 +1,34 @@
+
+evaluation-days-with-risk: nyc-trees days, 500 projects tested
+  whole project: model 73%, baseline 72%, scored on 483 (forecast: model 483, baseline 486, both 483)
+  over at r 0.5 (nominal 0.50): model 0.65, baseline 0.67
+  over at r 0.8 (nominal 0.20): model 0.43, baseline 0.45
+  over at r 0.9 (nominal 0.10): model 0.36, baseline 0.38
+  step bed (n 25): model 158%, plain 195%, over at r 0.5 / 0.8 0.80 / 0.70
+  step clear (n 40): model 85%, plain 92%, over at r 0.5 / 0.8 0.47 / 0.16
+  step close (n 500): model 71%, plain 97%, over at r 0.5 / 0.8 0.56 / 0.34
+  step inspect (n 500): model 311%, plain inf%, over at r 0.5 / 0.8 0.51 / 0.23
+  step other (n 1): model inf%, plain 200%, over at r 0.5 / 0.8 1.00 / 1.00
+  step plant (n 25): model 234%, plain 173%, over at r 0.5 / 0.8 0.70 / 0.30
+  step prune (n 22): model 100%, plain 100%, over at r 0.5 / 0.8 0.43 / 0.33
+  step remove (n 40): model 151%, plain 223%, over at r 0.5 / 0.8 0.65 / 0.45
+  step request (n 86): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step stump (n 3): model 100%, plain 100%, over at r 0.5 / 0.8 0.00 / 0.00
+  step treat (n 1): model -, plain -, over at r 0.5 / 0.8 - / -
+
+evaluation-days-without-risk: nyc-trees days, 500 projects tested
+  whole project: model 71%, baseline 72%, scored on 486 (forecast: model 486, baseline 488, both 486)
+  over at r 0.5 (nominal 0.50): model 0.64, baseline 0.65
+  over at r 0.8 (nominal 0.20): model 0.42, baseline 0.44
+  over at r 0.9 (nominal 0.10): model 0.36, baseline 0.38
+  step bed (n 25): model 158%, plain 200%, over at r 0.5 / 0.8 0.81 / 0.71
+  step clear (n 40): model 87%, plain 94%, over at r 0.5 / 0.8 0.49 / 0.18
+  step close (n 500): model 69%, plain 97%, over at r 0.5 / 0.8 0.55 / 0.34
+  step inspect (n 500): model 196%, plain inf%, over at r 0.5 / 0.8 0.52 / 0.23
+  step other (n 1): model inf%, plain 200%, over at r 0.5 / 0.8 1.00 / 1.00
+  step plant (n 25): model 273%, plain 177%, over at r 0.5 / 0.8 0.71 / 0.33
+  step prune (n 22): model 100%, plain 100%, over at r 0.5 / 0.8 0.43 / 0.38
+  step remove (n 40): model 110%, plain 223%, over at r 0.5 / 0.8 0.62 / 0.42
+  step request (n 86): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step stump (n 3): model 100%, plain 100%, over at r 0.5 / 0.8 0.00 / 0.00
+  step treat (n 1): model -, plain -, over at r 0.5 / 0.8 - / -

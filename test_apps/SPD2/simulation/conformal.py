@@ -24,7 +24,8 @@ RUNS = [("bpic2012", "evaluation-turnaround.json"), ("wahis", "evaluation-days-n
         ("moodle", "evaluation-turnaround-nocontext.json"), ("scales", "evaluation-duration.json"),
         ("sf-buildings", "evaluation-days-nocontext.json"), ("hot", "evaluation-work.json"),
         ("lade", "evaluation-minutes-nocontext.json"), ("pharma", "evaluation-hours.json"),
-        ("etp", "evaluation-turnaround.json")]
+        ("etp", "evaluation-turnaround.json"), ("washington", "descriptors-on-days.json"),   # contexts off
+        ("nyc-parks", "evaluation-days-nocontext.json")]
 RS = (0.5, 0.8, 0.9)
 LEAST = 30
 

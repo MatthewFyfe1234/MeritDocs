@@ -18,14 +18,16 @@ How the master is formed and why (importers/import_taipei.py). Basis M2: the ste
 
 ## Specification
 
-- The building as its permit states it: kind (new build, extension, repair, alteration), structure, main use, whether for public use, zoning, buildings, homes, building area, cost, plots, months allowed.
+- The building as its permit states it: kind (new build, extension, repair, alteration), structure, main use, whether for public use, zoning, district, buildings, homes, building area, site area, cost, plots, months allowed.
+- The district from the plots' land sections (臺北市文山區…), by the city's romanisation; the site area the arcade's and the rest of the site's (騎樓基地面積, 其他基地面積).
+- Every field is the building permit's, not the occupancy permit's, so as approved. Whether the published permit shows later design changes, making them as amended, is unchecked.
 - Structure, main use and zoning are grouped from the source's labels (the importer's STRUCTURE, USES, ZONE); the main use is the one with the most floor area, parking and plant left out.
 - Cost is a descriptor, not a metric: set at the permit, and nearly unchanged at completion (71% within 1%), it looks like floor area at a standard rate, not what was spent.
-- The months allowed inform Build alone, as they are set when the permit is approved.
+- The months allowed are a plan to compare Build with, read by nothing (2026-12-18), as the parks' planned days; were they read, Build alone, as they are set when the permit is approved.
 - Approve permit is forecast in hindsight: the rest describes the building as approved, which the review may have changed from the building applied for, and the source does not hold the application's. The steps after it read what was known by then.
-- Its parts, each bringing Build: basement (levels, floor area, parking area), storeys (levels, floor area, the homes' area, the offices' and shops' area) and roof structures (floor area), summed from the permit's list of floors.
+- Its parts, each bringing Build: basement (levels, floor area, parking area), storeys (levels, floor area, the homes' area, the offices' and shops' area) and roof structures (floor area), summed from the permit's list of floors; and minor works (items), the fences, retaining walls and the like the permit lists (雜項工作物), structures of their own beside the building, on 4,607 of the 6,651.
 - Special structure, diaphragm wall and hillside, from the permit's notes, only where the note states it of this building.
-- The forecasts read all but public use and zoning, which follow from the size and the main use; kind, structure and main use already make 100 groups of like buildings, 94% of the buildings in groups of 20 or more.
+- The forecasts read all but public use, zoning and the months allowed; public use and zoning follow from the size and the main use; kind, structure and main use already make 100 groups of like buildings, 94% of the buildings in groups of 20 or more.
 
 ## Arcs
 

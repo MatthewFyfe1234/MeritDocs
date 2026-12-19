@@ -70,11 +70,27 @@ pharma hours, forward: the model forecast 468 (every ended step), 468 (finished 
   model, finished projects only: 5% (0.22)
   baseline (finished projects only, as always): 5% (0.22)
 
-== taipei  (made 2026-12-17 01:19)
+== taipei  (made 2026-12-18 17:44)
   every ended step done, 500 tested
   finished projects only done
-taipei days, forward: the model forecast 447 (every ended step), 447 (finished projects only); on the 447 every arm and the baseline forecast, typical error (share over at r 0.8):
-  model, every ended step: 34% (0.53)
-  model, finished projects only: 38% (0.59)
-  baseline (finished projects only, as always): 39% (0.55)
+taipei days, forward: the model forecast 346 (every ended step), 346 (finished projects only); on the 346 every arm and the baseline forecast, typical error (share over at r 0.8):
+  model, every ended step: 37% (0.60)
+  model, finished projects only: 44% (0.62)
+  baseline (finished projects only, as always): 47% (0.59)
+
+== washington  (made 2026-12-18 17:49)
+  every ended step done, 500 tested
+  finished projects only done
+washington days, forward: the model forecast 251 (every ended step), 204 (finished projects only); on the 194 every arm and the baseline forecast, typical error (share over at r 0.8):
+  model, every ended step: 44% (0.25)
+  model, finished projects only: 44% (0.25)
+  baseline (finished projects only, as always): 55% (0.33)
+
+== nyc-parks  (made 2026-12-18 18:00)
+  every ended step done, 500 tested
+  finished projects only done
+nyc-parks days, forward: the model forecast 83 (every ended step), 82 (finished projects only); on the 73 every arm and the baseline forecast, typical error (share over at r 0.8):
+  model, every ended step: 33% (0.53)
+  model, finished projects only: 30% (0.60)
+  baseline (finished projects only, as always): 30% (0.62)
 

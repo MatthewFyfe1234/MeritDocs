@@ -1,6 +1,6 @@
 {
- "fingerprint": "e01d974d4c418edf3f48c3ba89045d6b33c1665dbb02c1cfa2d0bbf1d3cdbc06",
- "since": "2026-12-09T22:27:51",
+ "fingerprint": "42d051fea5aced73c8b5cf4de8156f1a25d8c6969f8bf12720bac12f1a45d047",
+ "since": "2026-12-17T11:11:21",
  "accepted": [
   {
    "at": "2026-12-05T22:01:54",
@@ -89,16 +89,148 @@
   {
    "at": "2026-12-17T07:53:51",
    "reason": "prospecting: taipei added to the dataset lists (2026-12-17 00:56), and the progress note printing only: no other dataset's figure moves; dated by the change before"
+  },
+  {
+   "at": "2026-12-17T11:16:29",
+   "reason": "progress.py put back as before 2026-12-16 22:42 (2026-12-17): printing only"
+  },
+  {
+   "at": "2026-12-17T11:16:29",
+   "reason": "hooks: bearing_as_given and leaving_out added, nothing else changed (2026-12-17)"
+  },
+  {
+   "at": "2026-12-17T11:16:29",
+   "reason": "unfolding: finished_rows added, off by default; the same rows checked on bpic2012 and msha (2026-12-17)"
+  },
+  {
+   "at": "2026-12-17T11:16:30",
+   "reason": "descriptors: left-out descriptors read as the dataset gives them (2026-12-17): moves dslib-it and levy's kinds alone, both rerun"
+  },
+  {
+   "at": "2026-12-17T11:16:30",
+   "reason": "prospecting: the progress note taken out (2026-12-17): printing only"
+  },
+  {
+   "at": "2026-12-17T11:17:22",
+   "reason": "progress.py as before 2026-12-16 22:42 again, printing only: the code's date as it was"
+  },
+  {
+   "at": "2026-12-17T11:31:01",
+   "reason": "hooks: reads added, leaving_out taking names too (2026-12-17): a test's own tool, nothing else changed"
+  },
+  {
+   "at": "2026-12-17T11:31:01",
+   "reason": "descriptors: of_kind written through hooks.reads, its sets the same on every dataset (2026-12-17)"
+  },
+  {
+   "at": "2026-12-17T11:31:02",
+   "reason": "outcomes: Taipei measured with no outcome, for trends; the others' bands and residuals the same (2026-12-17)"
+  },
+  {
+   "at": "2026-12-17T11:31:02",
+   "reason": "fit_trials: the bearing rule called from the model's module, the same function (2026-12-17)"
+  },
+  {
+   "at": "2026-12-17T11:57:32",
+   "reason": "prospecting: a task's output is written once it has run, and not where it printed nothing: no figure moves"
+  },
+  {
+   "at": "2026-12-17T11:59:13",
+   "reason": "unfolding: every change from the commit of 2026-12-10 to 2026-12-17 read: draws kept as arrays of the same numbers, the project's end added to the rows, the run named at the top: no figure moves"
+  },
+  {
+   "at": "2026-12-17T11:59:13",
+   "reason": "contexting: the one change since the commit of 2026-12-10 read: recent's placebo, off by default"
+  },
+  {
+   "at": "2026-12-17T11:59:14",
+   "reason": "prospecting: every change since the commit of 2026-12-10 read: saved runs checked for their age before being scored together, taipei listed, the output written at the end: no figure moves"
+  },
+  {
+   "at": "2026-12-17T13:30:54",
+   "reason": "evaluation: a dataset's preparation may leave steps out of the test (leave out, 2026-12-17); none is set but for nyc-trees, and the 14 main evaluations rerun came out identical"
+  },
+  {
+   "at": "2026-12-17T13:36:22",
+   "reason": "evaluation: a dataset's preparation may test each project on its timed steps (timed only, 2026-12-17); none is set but for nyc-trees, and the 14 main evaluations rerun came out identical"
+  },
+  {
+   "at": "2026-12-17T13:43:09",
+   "reason": "outcomes: described added, like reading through it: a bare name reads the root as before, so only nyc-trees, the one dataset naming a node, reads otherwise (2026-12-17)"
+  },
+  {
+   "at": "2026-12-18T10:56:35",
+   "reason": "descriptors: nyc-trees added to RUNS, the list of datasets; no other dataset's run changes (2026-12-18)"
+  },
+  {
+   "at": "2026-12-18T11:08:58",
+   "reason": "prospecting: the trees' prefix added to PREFIXES (2026-12-18): no other task changes"
+  },
+  {
+   "at": "2026-12-18T12:21:15",
+   "reason": "prospecting: 2026-12-18: taipei added to PREFIXES, its tasks registered; no figure moved"
+  },
+  {
+   "at": "2026-12-18T13:02:53",
+   "reason": "prospecting: washington added to PREFIXES"
+  },
+  {
+   "at": "2026-12-18T14:15:20",
+   "reason": "evaluation: the baseline's own reading, a dataset's preparation setting (baseline), off unless given; only washington gives it, with no saved results"
+  },
+  {
+   "at": "2026-12-18T14:23:32",
+   "reason": "outcomes: washington added to MEASURED, read by no other dataset"
+  },
+  {
+   "at": "2026-12-18T14:23:32",
+   "reason": "descriptors: washington's run added to RUNS"
+  },
+  {
+   "at": "2026-12-18T14:29:46",
+   "reason": "window: washington added to its list of datasets"
+  },
+  {
+   "at": "2026-12-18T14:29:46",
+   "reason": "running_bound: washington added to its list of datasets"
+  },
+  {
+   "at": "2026-12-18T14:29:46",
+   "reason": "prospecting: washington added to its list of datasets"
+  },
+  {
+   "at": "2026-12-18T14:30:19",
+   "reason": "the baseline's reading moved to a function, unchanged; no dataset's figures move"
+  },
+  {
+   "at": "2026-12-18T14:41:57",
+   "reason": "outcomes: paperwork steps left out for washington alone; at_step moved here, read by no earlier result"
+  },
+  {
+   "at": "2026-12-18T14:57:59",
+   "reason": "outcomes: residuals takes a metric, the dataset's own by default"
+  },
+  {
+   "at": "2026-12-18T16:35:08",
+   "reason": "evaluation: keep_steps, off by default, returns each step's forecast as well; moves no figure"
+  },
+  {
+   "at": "2026-12-18T17:19:06",
+   "reason": "outcomes: nyc-parks added to OUTCOMES; moves no other dataset's figure"
+  },
+  {
+   "at": "2026-12-18T17:19:07",
+   "reason": "descriptors: nyc-parks added to RUNS; moves no other dataset's figure"
   }
  ],
  "modules": {
   "hooks": {
-   "fingerprint": "c7b90faf9449af6ebe21f3962331007b56547a2036f89cf775b73293dd8d2cef",
-   "since": "2026-12-07T08:40:38",
+   "fingerprint": "025a769e779666dc920b121c781a8d9238733fc0fde5bf92a04162c3d104b633",
+   "since": "2026-12-18T15:58:20",
    "before": "2026-12-07T08:40:38"
   },
   "running_bound": {
-   "fingerprint": "5f673659753ff5d2afca8b29282e27bc66ee7434018fd7e8e6b5013ec3db48b0",
+   "fingerprint": "947229ca7bdcedd96d78cb118bba9ae44fa2e39955c04206882eb97eff097980",
    "since": "2026-12-08T23:27:23"
   },
   "agent_view": {
@@ -108,18 +240,16 @@
   },
   "contexting": {
    "fingerprint": "4692b5463e292295af4ed08e84c52fecd30e59327d9724edb2c556e51e542118",
-   "since": "2026-12-16T18:55:11",
-   "before": "2026-12-16T18:55:11"
+   "since": "2026-12-10T09:46:12"
   },
   "unfolding": {
-   "fingerprint": "77673452ed36caff728eb1391f2db60de9691d199fa2574cdab6650b5b391348",
-   "since": "2026-12-16T21:34:26",
-   "before": "2026-12-16T21:34:26"
+   "fingerprint": "11ddfa910aabb3ddc7d8152246c917adc0717f8a565c1bc8e7566cf0c6460944",
+   "since": "2026-12-10T09:46:12"
   },
   "outcomes": {
-   "fingerprint": "9d1fb07bbbb4ee6dee84db2f7131d1e54f9256c84bdfa5b8a98e6f6f3c7e6f76",
-   "since": "2026-12-16T15:22:40",
-   "before": "2026-12-16T15:22:40"
+   "fingerprint": "49d4f609a274106054b58e6cdf67abedcd44214aa5597eda82b313d7969b770c",
+   "since": "2026-12-18T12:24:32",
+   "before": "2026-12-18T12:24:32"
   },
   "fluids": {
    "fingerprint": "a77ea343454db628e547bcf6e093e9116cf64c66bcfce59e58eda4aef3e9ee92",
@@ -127,21 +257,21 @@
    "before": "2026-12-15T17:31:22"
   },
   "fit_trials": {
-   "fingerprint": "3bb86447282ffbcd570e5fbab6e1f7d44b42eaedabf775235c2ab5dd0c04cbf5",
-   "since": "2026-12-16T21:57:36",
-   "before": "2026-12-16T21:57:36"
+   "fingerprint": "c38f7dab035916d5ada040b0ce5e1ad1f187c206b334fca2fc92f33eecf1274f",
+   "since": "2026-12-16T21:57:36"
   },
   "prospecting": {
-   "fingerprint": "05865eaf8df35ba9e07675bd5cb897d266a4ff0db3095f68e07dfbf7363e73ad",
-   "since": "2026-12-16T21:29:23"
+   "fingerprint": "c60b033cec60e4af62b8004408c65e5b44767968b8b2bc1ebfddebcafe7ed891",
+   "since": "2026-12-10T09:46:12"
   },
   "descriptors": {
-   "fingerprint": "7a49cd177988ad28abfacf642cb2ceb7ea13dc07e40fc66b2e6cae289b529dca",
+   "fingerprint": "4fdcb8de536522054eff367b11f52accc3a85a2a3f9a3d5ec82208a4a4cbadc4",
    "since": "2026-12-05T20:02:46"
   },
   "window": {
-   "fingerprint": "92076fbe76c2e2c0e354ca81a1d6801b92f16c2aca30cfeace1309bf360c8a9a",
-   "since": "2026-11-27T17:15:17"
+   "fingerprint": "444a6926b4116aaaeaebe554bced608c417e81435f423d2cc9431ba523146990",
+   "since": "2026-12-18T17:17:55",
+   "before": "2026-11-27T17:15:17"
   },
   "coupled": {
    "fingerprint": "180f92819b46ac4e0d6f445f1f19cbdaabde30530d9e83793e3c7bc83df1c917",

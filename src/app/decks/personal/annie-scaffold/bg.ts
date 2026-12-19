@@ -113,7 +113,8 @@ export const BG: Record<string, string> = {
   'Clinician': 'Лекар',
 
   'Stomach': 'Стомах',
-  'Treat H. pylori, then test for cure': 'Лечение на H. pylori, после контролен тест',
+  'Retest H. pylori (treated early summer, then worse); re-treat if positive':
+    'Повторен тест за H. pylori (лекуван в началото на лятото, после влошаване); ново лечение, ако е положителен',
   'Gastric emptying study for the crashes after meals': 'Изследване на стомашното изпразване заради сривовете след хранене',
   'Gastroenterologist': 'Гастроентеролог',
 
@@ -442,6 +443,8 @@ export const BG: Record<string, string> = {
   'Stool: H. pylori, C. difficile, calprotectin, parasites, Candida':
     'Фекален тест: H. pylori, C. difficile, калпротектин, паразити, Candida',
   'H. pylori positive. The rest negative or normal': 'H. pylori положителен. Останалото отрицателно или нормално',
+  'Treated with antibiotics in early summer 2026; cure not tested':
+    'Лекуван с антибиотици в началото на лятото на 2026; излекуването не е проверено',
   'Histamine, DAO, tryptase': 'Хистамин, DAO, триптаза',
   'All normal. Tryptase still normal within an hour of a crash (10.1)':
     'Всички нормални. Триптазата е нормална и до час след срив (10,1)',
@@ -536,10 +539,12 @@ export const BG: Record<string, string> = {
   'Normal': 'Нормални',
   'Ordered Jun 2026 by her gastroenterologist. Done?': 'Назначен през юни 2026 от гастроентеролога ѝ. Направен ли е?',
   'H. pylori: treatment and cure test': 'H. pylori: лечение и контролен тест',
-  'Stool test positive Apr 2026. Breath test ordered Jun 2026. Treated?':
-    'Фекален тест положителен през апр. 2026. Дихателен тест назначен през юни 2026. Лекуван ли е?',
-  'Guidelines treat it when found, then test for cure. Stop famotidine 2 weeks before the breath test':
-    'Според указанията се лекува при откриване, после се проверява за излекуване. Спиране на фамотидина 2 седмици преди дихателния тест',
+  'Positive Apr 2026. Antibiotics early summer: better, then worse again. Cure not tested':
+    'Положителен през апр. 2026. Антибиотици в началото на лятото: подобрение, после пак влошаване. Излекуването не е проверено',
+  'Possible ulcer: burning pain and hunger; hospital gave Nexium, 18 Dec. Treat, then test for cure; stop acid-blockers 2 weeks before':
+    'Възможна язва: пареща болка и глад; в болницата е дадена Нексиум, 18 дек. Лечение, после проверка за излекуване; спиране на киселинните блокери 2 седмици преди това',
+  'Gastroscopy: possible ulcer (burning pain, hunger, H. pylori); on Nexium since 18 Dec':
+    'Гастроскопия: възможна язва (пареща болка, глад, H. pylori); на Нексиум от 18 дек.',
   'Normal 7 Dec 2026; antibodies not rechecked since Aug': 'Нормални на 7 дек. 2026; антителата не са проверявани от август',
   'Ferritin recheck': 'Повторен феритин',
   'Low end of normal, and weight down to 50 kg': 'В долната граница на нормата, а теглото е спаднало до 50 кг',
@@ -554,8 +559,16 @@ export const BG: Record<string, string> = {
   'Infectious disease specialist': 'Инфекционист',
   'Gastroenterologist, Varna': 'Гастроентеролог, Варна',
   'Urgent bloods and ECG': 'Спешни кръвни изследвания и ЕКГ',
-  'Weaker than ever, Dec 2026. Potassium, sodium, magnesium, phosphate, calcium, glucose, CK, kidney function; ideally during a crash':
-    'По-слаба от всякога, дек. 2026. Калий, натрий, магнезий, фосфат, калций, глюкоза, КК, бъбречна функция; по възможност по време на срив',
+  'Oct 2026: normal except calcium and phosphate, both slightly high':
+    'Окт. 2026: нормални, освен калций и фосфат, леко повишени',
+  'Weaker than ever, Dec 2026. Recheck minerals, glucose, CK, kidney function; add vitamin D and PTH for the calcium':
+    'По-слаба от всякога, дек. 2026. Повторно минерали, глюкоза, КК, бъбречна функция; плюс витамин D и PTH заради калция',
+  'Minerals, kidneys, CK, albumin': 'Минерали, бъбреци, КК, албумин',
+  'Oct 2022, Oct 2026': 'окт. 2022, окт. 2026',
+  'Belgrade, Serbia; Varna': 'Белград, Сърбия; Варна',
+  'Oct 2026: all normal except calcium and phosphate, both slightly high':
+    'Окт. 2026: всичко нормално, освен калций и фосфат, леко повишени',
+  'Sodium slightly low in 2022': 'Натрият леко понижен през 2022',
   'Emergency department or any lab, now': 'Спешно отделение или всяка лаборатория, веднага',
   'Gastric emptying study': 'Изследване на стомашното изпразване',
   'Crashes usually start about 20 minutes after any food. Tests whether the stomach empties too fast':
@@ -614,4 +627,53 @@ export const BG: Record<string, string> = {
   'Skin biopsy (small fibre neuropathy)': 'Кожна биопсия (невропатия на тънките влакна)',
   'Burning and pins and needles': 'Парене и изтръпване',
   'Specialist centre; no Bulgarian provider confirmed': 'Специализиран център; няма потвърдено място в България',
+
+  // Stomach slide, for the gastroenterologist (19 Dec 2026)
+  'Stomach and Gut, Dec 2026': 'Стомах и черва, дек. 2026',
+  'For the gastroenterologist. Aneta Stoyanova, born 8 Mar 1980.': 'За гастроентеролога. Анета Стоянова, родена на 8 март 1980 г.',
+  'Now': 'Сега',
+  'Tests so far': 'Изследвания досега',
+  'Taking now': 'Приема в момента',
+  'Questions': 'Въпроси',
+  'Burning pain "like a hole". Emergency department 18 Dec: given Nexium 40':
+    'Пареща болка „като дупка“. Спешно отделение на 18 дек.: дадена е Нексиум 40',
+  'Raw, bruised feeling in the oesophagus, burning (from 15 Dec)':
+    'Усещане за раздразнен, натъртен хранопровод, парене (от 15 дек.)',
+  'Constant hunger, an empty feeling even after eating': 'Постоянен глад, усещане за празнота дори след хранене',
+  'No bowel movement for 3+ days despite 3 sachets of macrogol and a suppository (16-18 Dec)':
+    'Без изхождане над 3 дни въпреки 3 сашета макрогол и свещичка (16-18 дек.)',
+  'Abdomen feels inflamed. Bloating, wind, undigested food in stools':
+    'Усещане за възпален корем. Подуване, газове, несмляна храна в изпражненията',
+  'Crashes about 20 min after meals: stiffness, spasms, pain': 'Кризи около 20 мин след хранене: скованост, спазми, болка',
+  'Weight 50 kg (BMI about 17), down from 60 kg in Mar 2025. Very weak, sleeping little':
+    'Тегло 50 кг (ИТМ около 17), спрямо 60 кг през март 2025. Много слаба, спи малко',
+  'H. pylori stool antigen positive, Apr 2026. Treated early summer, probably clarithromycin and metronidazole, 10-14 days: stools and many symptoms improved, then worse again. Cure never tested':
+    'H. pylori антиген в изпражненията положителен, апр. 2026. Лекуван в началото на лятото, вероятно с кларитромицин и метронидазол, 10-14 дни: изпражненията и много симптоми се подобриха, после пак се влошиха. Излекуването не е проверявано',
+  'Urea breath test and SIBO breath test ordered Jun 2026. Done?':
+    'Уреазен дихателен тест и дихателен тест за SIBO назначени през юни 2026. Направени ли са?',
+  'Calprotectin normal. Stool pathogens, parasites, C. difficile, Candida negative (Apr 2026)':
+    'Калпротектин нормален. Патогени, паразити, C. difficile, Candida в изпражненията отрицателни (апр. 2026)',
+  'Coeliac panel negative (Apr 2026)': 'Изследвания за цьолиакия отрицателни (апр. 2026)',
+  'Blood count normal, no anaemia (7 Dec 2026)': 'Пълна кръвна картина нормална, без анемия (7 дек. 2026)',
+  'Calcium and phosphate slightly high; sodium, potassium, magnesium, albumin, kidneys normal (8 Oct 2026)':
+    'Калций и фосфат леко повишени; натрий, калий, магнезий, албумин, бъбречни показатели нормални (8 окт. 2026)',
+  'Nexium (esomeprazole) 40 mg, from 18 Dec': 'Нексиум (езомепразол) 40 мг, от 18 дек.',
+  'Famotidine 40 mg': 'Фамотидин 40 мг',
+  'Marial after each meal': 'Мариал след всяко хранене',
+  'Macrogol 4000, 16-18 Dec': 'Макрогол 4000, 16-18 дек.',
+  'Allegra (fexofenadine)': 'Алегра (фексофенадин)',
+  'Pramipexole 0.7 mg three times a day, from 15 Dec': 'Прамипексол 0,7 мг три пъти дневно, от 15 дек.',
+  'Mucuna (levodopa), when needed. Many supplements: list attached':
+    'Мукуна (леводопа), при нужда. Много добавки: списъкът е приложен',
+  'Is this an ulcer? A gastroscopy, with a sample to test H. pylori and its antibiotic resistance?':
+    'Възможно ли е да е язва? Гастроскопия, с биопсия за H. pylori и неговата антибиотична резистентност?',
+  'If H. pylori is back: bismuth quadruple or levofloxacin-based treatment, not clarithromycin again? She reacts to many medicines':
+    'Ако H. pylori се е върнал: четворна терапия с бисмут или схема с левофлоксацин, а не пак кларитромицин? Реагира на много лекарства',
+  'Resistance to clarithromycin and metronidazole is common in Bulgaria, so the first course may not have cleared it. Nexium can hide H. pylori on breath and stool tests.':
+    'Резистентността към кларитромицин и метронидазол е честа в България, затова първият курс може да не го е изчистил. Нексиум може да скрие H. pylori при дихателен и фекален тест.',
+  'The constipation: what to do now?': 'Запекът: какво да се направи сега?',
+  'Nexium or famotidine: which, and for how long?': 'Нексиум или фамотидин: кое и за колко време?',
+  'Calcium and phosphate slightly high: check vitamin D and PTH?': 'Калций и фосфат леко повишени: да се изследват ли витамин D и паратхормон?',
+  'Crashes about 20 min after meals: is a gastric emptying study worthwhile?':
+    'Кризи около 20 мин след хранене: има ли смисъл от изследване на стомашното изпразване?',
 };

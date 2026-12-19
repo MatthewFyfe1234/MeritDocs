@@ -1,0 +1,95 @@
+{
+  "jobs": [
+    {
+      "id": "DE",
+      "name": "Designer"
+    },
+    {
+      "id": "PR",
+      "name": "Tendering and award"
+    },
+    {
+      "id": "CO",
+      "name": "Contractor"
+    }
+  ],
+  "steps": [
+    {
+      "id": "design",
+      "name": "Design",
+      "job": "DE"
+    },
+    {
+      "id": "procure",
+      "name": "Procure",
+      "job": "PR"
+    },
+    {
+      "id": "start",
+      "name": "Start work",
+      "job": "CO"
+    },
+    {
+      "id": "construct",
+      "name": "Construct",
+      "job": "CO"
+    }
+  ],
+  "arcs": [
+    {
+      "product": "Funded project",
+      "src": null,
+      "tgt": "design",
+      "basis": "reasoned",
+      "source": "City Charter ch 9, capital budget"
+    },
+    {
+      "product": "Contract documents",
+      "src": "design",
+      "tgt": "procure",
+      "basis": "reasoned",
+      "source": "NYC Parks, How We Build Parks; Procurement Policy Board rules"
+    },
+    {
+      "product": "Registered contract",
+      "src": "procure",
+      "tgt": "start",
+      "basis": "reasoned",
+      "source": "City Charter s 328; NYC Parks, How We Build Parks"
+    },
+    {
+      "product": "Site taken over",
+      "src": "start",
+      "tgt": "construct",
+      "basis": "reasoned",
+      "source": "NYC Parks, How We Build Parks"
+    },
+    {
+      "product": "Completed works",
+      "src": "construct",
+      "tgt": null,
+      "basis": "reasoned",
+      "source": "NYC Parks, Capital Project Tracker"
+    }
+  ],
+  "metrics": [
+    {
+      "name": "days",
+      "kind": "numerical"
+    },
+    {
+      "name": "acceptable after",
+      "kind": "numerical",
+      "steps": [
+        "construct"
+      ]
+    },
+    {
+      "name": "clean after",
+      "kind": "numerical",
+      "steps": [
+        "construct"
+      ]
+    }
+  ]
+}

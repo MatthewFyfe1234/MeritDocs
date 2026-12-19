@@ -1,9 +1,10 @@
 """The forecast value of matching: each agent's effect at each step from the first random half of the projects (the
 median residual, shrunk towards none by PULL, n / (n + PULL); simulation.outcomes residuals), agents with MIN or more
-there. Each second-half project step done by such an agent, at a step with three or more: the forecast gap between
-its agent's effect and the step's best agent's, as a share of the metric. Beside it, the realised gap in the second
-half between the steps done by the first half's top quarter at the step and by the rest, so the forecast gain is
-checked against what happened. A forecast, not a causal claim: who does which case is not random.
+there. Each second-half project step done by such an agent, at a step with three or more, falls to the first half's
+top quarter of agents at the step or to the rest. The forecast: the gap between the two groups' first-half effects
+over those steps; the realised: the gap between their second-half residuals; both as a share of the metric, the same
+contrast (2026-12-18; before, the forecast moved every agent to the single best, a different contrast from the
+realised). A forecast, not a causal claim: who does which case is not random.
 
    py -m simulation.matching_gain <dataset>|all     writes the dataset's section of
                                                     data/prospectingclaude/matching-gain.txt"""
@@ -13,7 +14,7 @@ import statistics as st
 import sys
 
 from simulation import across
-from simulation.outcomes import MIN, OUTCOMES, half, load, residuals
+from simulation.outcomes import MEASURED, MIN, half, load, residuals
 
 PULL = 10
 
@@ -28,28 +29,29 @@ def run(dataset, say):
     effect = {s: {w: st.median(v) * len(v) / (len(v) + PULL) for w, v in agents.items() if len(v) >= MIN}
               for s, agents in first.items()}
     effect = {s: v for s, v in effect.items() if len(v) >= 3}
-    gaps, top, rest = [], [], []
+    top, rest = ([], []), ([], [])                       # (first-half effects, second-half residuals)
     for p, s, who, e in res:
         if half(p) or s not in effect or who not in effect[s]:
             continue
-        gaps.append(effect[s][who] - min(effect[s].values()))
         ranked = sorted(effect[s], key=effect[s].get)
-        (top if who in ranked[:max(1, len(ranked) // 4)] else rest).append(e)
-    if len(gaps) < MIN:
-        say(f"{dataset}: {len(gaps)} second-half steps by ranked agents, too few")
+        group = top if who in ranked[:max(1, len(ranked) // 4)] else rest
+        group[0].append(effect[s][who])
+        group[1].append(e)
+    if min(len(top[1]), len(rest[1])) < MIN:
+        say(f"{dataset}: {len(top[1])} and {len(rest[1])} second-half steps by top and other agents, too few")
         return
-    metric = OUTCOMES[dataset]["metric"]
-    say(f"{dataset}: {len(effect)} steps with 3+ ranked agents; {len(gaps)} second-half project steps by them")
-    say(f"  forecast: the best ranked agent at each would take {100 * (1 - math.exp(-st.mean(gaps))):.0f}% less "
-        f"{metric} on average (median step {100 * (1 - math.exp(-st.median(gaps))):.0f}%)")
-    say(f"  realised: the first half's top quarter took {100 * (1 - math.exp(st.median(top) - st.median(rest))):.0f}% "
-        f"less than the rest in the second half (medians, {len(top)} and {len(rest)} steps)")
+    less = lambda k: 100 * (1 - math.exp(st.median(top[k]) - st.median(rest[k])))
+    metric = MEASURED[dataset]["metric"]
+    say(f"{dataset}: {len(effect)} steps with 3+ ranked agents; {len(top[1]) + len(rest[1])} second-half project "
+        f"steps by them, {len(top[1])} by the first half's top quarter at the step, {len(rest[1])} by the rest")
+    say(f"  the top quarter against the rest, {metric} less (medians): forecast from the first half {less(0):.0f}%, "
+        f"realised in the second {less(1):.0f}%")
 
 
 def main(which):
-    for dataset in OUTCOMES:
+    for dataset in MEASURED:
         if which in ("all", dataset):
-            with across("matching-gain.txt", dataset, list(OUTCOMES)):
+            with across("matching-gain.txt", dataset, list(MEASURED)):
                 run(dataset, lambda s="": print(s, flush=True))
 
 

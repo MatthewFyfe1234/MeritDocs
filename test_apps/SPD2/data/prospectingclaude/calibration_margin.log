@@ -22,3 +22,7 @@ Over the forecast at r 0.8 (nominal 0.20), the model and the baseline on the pro
   dslib-it (15 projects, 15 folds): model 0.13 (binomial -0.01-0.41; folds 0.00-0.33)
   dslib-construction (15 projects, 15 folds): model 0.33 (binomial -0.01-0.41; folds 0.13-0.60) | baseline 0.33 (binomial -0.01-0.41; folds 0.13-0.60)
     model less baseline, 95% resampling folds: typical -8 (-19 to -0) | pinball -0.041 (-0.079 to -0.012)
+  washington (234 projects, 5 folds): model 0.29 (binomial 0.15-0.25; folds 0.22-0.40) | baseline 0.33 (binomial 0.15-0.25; folds 0.25-0.43)
+    model less baseline, 95% resampling folds: typical -10 (-15 to -2) | pinball -0.095 (-0.157 to -0.041)
+  nyc-parks (73 projects, 7 folds): model 0.52 (binomial 0.11-0.29; folds 0.34-0.73) | baseline 0.60 (binomial 0.11-0.29; folds 0.43-0.80)
+    model less baseline, 95% resampling folds: typical +3 (-6 to +7) | pinball -0.022 (-0.039 to -0.007)

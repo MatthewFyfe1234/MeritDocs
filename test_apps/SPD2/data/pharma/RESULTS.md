@@ -57,8 +57,8 @@ press speed, so the others say little about it.
 
 ### The lots' laboratory results one at a time
 
-The lots' laboratory results one at a time, each added to the batch's descriptors (pharma-lab.txt, pharma-lab-waste.txt):
-each of the 16 makes the batch's time worse, 5% to 6-11%, through production, start-up unchanged (about 20%); and its
+On the build of 2026-11-27, when the lots' laboratory results were descriptors; the present build holds none, so this
+cannot be rerun. Each added alone to the batch's descriptors (pharma-lab.txt, pharma-lab-waste.txt): each of the 16 makes the batch's time worse, 5% to 6-11%, through production, start-up unchanged (about 20%); and its
 waste level or worse, 45-52% against 46%.
 
 ### Waste

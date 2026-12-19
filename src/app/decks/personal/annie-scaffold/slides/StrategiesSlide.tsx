@@ -67,7 +67,7 @@ const tracks: { title: string; steps: string[]; who: string; evidence: Evidence 
   },
   {
     title: 'Stomach',
-    steps: ['Treat H. pylori, then test for cure', 'Gastric emptying study for the crashes after meals'],
+    steps: ['Gastroscopy: possible ulcer (burning pain, hunger, H. pylori); on Nexium since 18 Dec', 'Retest H. pylori (treated early summer, then worse); re-treat if positive', 'Gastric emptying study for the crashes after meals'],
     who: 'Gastroenterologist',
     evidence: 'standard',
   },

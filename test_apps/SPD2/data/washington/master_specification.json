@@ -1,0 +1,1483 @@
+{
+  "id": "project",
+  "name": "Building",
+  "steps": [
+    "bid",
+    "start",
+    "affidavits"
+  ],
+  "descriptors": [
+    {
+      "name": "agency category",
+      "kind": "categorical"
+    },
+    {
+      "name": "contract type",
+      "kind": "categorical"
+    },
+    {
+      "name": "contract amount",
+      "kind": "numerical",
+      "steps": [
+        "start",
+        "survey",
+        "earthworks",
+        "haulage",
+        "sewer-water",
+        "fence",
+        "landscape",
+        "playground",
+        "markings",
+        "traffic",
+        "concrete-delivery",
+        "concrete",
+        "steel",
+        "masonry",
+        "metalwork",
+        "roof",
+        "glazing",
+        "insulation",
+        "drywall",
+        "drywall-finish",
+        "ceiling",
+        "plaster",
+        "flooring",
+        "tile",
+        "paint",
+        "casework",
+        "signs",
+        "plumbing",
+        "refrigeration",
+        "heating",
+        "boiler",
+        "pipe-insulation",
+        "machinery",
+        "power",
+        "low-voltage",
+        "sheet-metal",
+        "sprinklers",
+        "elevator",
+        "abatement",
+        "carpentry",
+        "labouring",
+        "cleaning",
+        "other",
+        "affidavits",
+        "close"
+      ]
+    },
+    {
+      "name": "federally funded",
+      "kind": "categorical"
+    },
+    {
+      "name": "apprentice utilization required",
+      "kind": "categorical"
+    },
+    {
+      "name": "OMWBE utilization required",
+      "kind": "categorical"
+    },
+    {
+      "name": "time and materials",
+      "kind": "categorical",
+      "steps": [
+        "close"
+      ]
+    },
+    {
+      "name": "planned start days",
+      "kind": "numerical",
+      "steps": [
+        "start"
+      ]
+    },
+    {
+      "name": "subcontractors expected",
+      "kind": "categorical",
+      "steps": [
+        "close"
+      ]
+    },
+    {
+      "name": "apprentices expected",
+      "kind": "categorical",
+      "steps": [
+        "close"
+      ]
+    },
+    {
+      "name": "county",
+      "kind": "categorical"
+    }
+  ],
+  "children": [
+    {
+      "id": "notice",
+      "name": "Notice of completion",
+      "steps": [
+        "close"
+      ],
+      "descriptors": [],
+      "children": []
+    },
+    {
+      "id": "site",
+      "name": "Site",
+      "steps": [],
+      "descriptors": [],
+      "children": [
+        {
+          "id": "survey",
+          "name": "Survey",
+          "steps": [
+            "survey"
+          ],
+          "descriptors": [
+            {
+              "name": "workers",
+              "kind": "numerical",
+              "steps": [
+                "survey"
+              ]
+            },
+            {
+              "name": "subcontract amount",
+              "kind": "numerical",
+              "steps": [
+                "survey"
+              ]
+            },
+            {
+              "name": "rates",
+              "kind": "categorical",
+              "steps": [
+                "survey"
+              ]
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "earthworks",
+          "name": "Earthworks",
+          "steps": [
+            "earthworks"
+          ],
+          "descriptors": [
+            {
+              "name": "workers",
+              "kind": "numerical",
+              "steps": [
+                "earthworks"
+              ]
+            },
+            {
+              "name": "subcontract amount",
+              "kind": "numerical",
+              "steps": [
+                "earthworks"
+              ]
+            },
+            {
+              "name": "rates",
+              "kind": "categorical",
+              "steps": [
+                "earthworks"
+              ]
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "haulage",
+          "name": "Haulage",
+          "steps": [
+            "haulage"
+          ],
+          "descriptors": [
+            {
+              "name": "workers",
+              "kind": "numerical",
+              "steps": [
+                "haulage"
+              ]
+            },
+            {
+              "name": "subcontract amount",
+              "kind": "numerical",
+              "steps": [
+                "haulage"
+              ]
+            },
+            {
+              "name": "rates",
+              "kind": "categorical",
+              "steps": [
+                "haulage"
+              ]
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "sewer-water",
+          "name": "Underground sewer and water",
+          "steps": [
+            "sewer-water"
+          ],
+          "descriptors": [
+            {
+              "name": "workers",
+              "kind": "numerical",
+              "steps": [
+                "sewer-water"
+              ]
+            },
+            {
+              "name": "subcontract amount",
+              "kind": "numerical",
+              "steps": [
+                "sewer-water"
+              ]
+            },
+            {
+              "name": "rates",
+              "kind": "categorical",
+              "steps": [
+                "sewer-water"
+              ]
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "fence",
+          "name": "Fence",
+          "steps": [
+            "fence"
+          ],
+          "descriptors": [
+            {
+              "name": "workers",
+              "kind": "numerical",
+              "steps": [
+                "fence"
+              ]
+            },
+            {
+              "name": "subcontract amount",
+              "kind": "numerical",
+              "steps": [
+                "fence"
+              ]
+            },
+            {
+              "name": "rates",
+              "kind": "categorical",
+              "steps": [
+                "fence"
+              ]
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "landscape",
+          "name": "Landscape",
+          "steps": [
+            "landscape"
+          ],
+          "descriptors": [
+            {
+              "name": "workers",
+              "kind": "numerical",
+              "steps": [
+                "landscape"
+              ]
+            },
+            {
+              "name": "subcontract amount",
+              "kind": "numerical",
+              "steps": [
+                "landscape"
+              ]
+            },
+            {
+              "name": "rates",
+              "kind": "categorical",
+              "steps": [
+                "landscape"
+              ]
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "playground",
+          "name": "Playground",
+          "steps": [
+            "playground"
+          ],
+          "descriptors": [
+            {
+              "name": "workers",
+              "kind": "numerical",
+              "steps": [
+                "playground"
+              ]
+            },
+            {
+              "name": "subcontract amount",
+              "kind": "numerical",
+              "steps": [
+                "playground"
+              ]
+            },
+            {
+              "name": "rates",
+              "kind": "categorical",
+              "steps": [
+                "playground"
+              ]
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "markings",
+          "name": "Road and parking markings",
+          "steps": [
+            "markings"
+          ],
+          "descriptors": [
+            {
+              "name": "workers",
+              "kind": "numerical",
+              "steps": [
+                "markings"
+              ]
+            },
+            {
+              "name": "subcontract amount",
+              "kind": "numerical",
+              "steps": [
+                "markings"
+              ]
+            },
+            {
+              "name": "rates",
+              "kind": "categorical",
+              "steps": [
+                "markings"
+              ]
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "traffic",
+          "name": "Traffic control",
+          "steps": [
+            "traffic"
+          ],
+          "descriptors": [
+            {
+              "name": "workers",
+              "kind": "numerical",
+              "steps": [
+                "traffic"
+              ]
+            },
+            {
+              "name": "subcontract amount",
+              "kind": "numerical",
+              "steps": [
+                "traffic"
+              ]
+            },
+            {
+              "name": "rates",
+              "kind": "categorical",
+              "steps": [
+                "traffic"
+              ]
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "structure",
+      "name": "Structure",
+      "steps": [],
+      "descriptors": [],
+      "children": [
+        {
+          "id": "concrete-delivery",
+          "name": "Ready-mix concrete",
+          "steps": [
+            "concrete-delivery"
+          ],
+          "descriptors": [
+            {
+              "name": "workers",
+              "kind": "numerical",
+              "steps": [
+                "concrete-delivery"
+              ]
+            },
+            {
+              "name": "subcontract amount",
+              "kind": "numerical",
+              "steps": [
+                "concrete-delivery"
+              ]
+            },
+            {
+              "name": "rates",
+              "kind": "categorical",
+              "steps": [
+                "concrete-delivery"
+              ]
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "concrete",
+          "name": "Concrete finish",
+          "steps": [
+            "concrete"
+          ],
+          "descriptors": [
+            {
+              "name": "workers",
+              "kind": "numerical",
+              "steps": [
+                "concrete"
+              ]
+            },
+            {
+              "name": "subcontract amount",
+              "kind": "numerical",
+              "steps": [
+                "concrete"
+              ]
+            },
+            {
+              "name": "rates",
+              "kind": "categorical",
+              "steps": [
+                "concrete"
+              ]
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "steel",
+          "name": "Steel",
+          "steps": [
+            "steel"
+          ],
+          "descriptors": [
+            {
+              "name": "workers",
+              "kind": "numerical",
+              "steps": [
+                "steel"
+              ]
+            },
+            {
+              "name": "subcontract amount",
+              "kind": "numerical",
+              "steps": [
+                "steel"
+              ]
+            },
+            {
+              "name": "rates",
+              "kind": "categorical",
+              "steps": [
+                "steel"
+              ]
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "masonry",
+          "name": "Masonry",
+          "steps": [
+            "masonry"
+          ],
+          "descriptors": [
+            {
+              "name": "workers",
+              "kind": "numerical",
+              "steps": [
+                "masonry"
+              ]
+            },
+            {
+              "name": "subcontract amount",
+              "kind": "numerical",
+              "steps": [
+                "masonry"
+              ]
+            },
+            {
+              "name": "rates",
+              "kind": "categorical",
+              "steps": [
+                "masonry"
+              ]
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "metalwork",
+          "name": "Metalwork",
+          "steps": [
+            "metalwork"
+          ],
+          "descriptors": [
+            {
+              "name": "workers",
+              "kind": "numerical",
+              "steps": [
+                "metalwork"
+              ]
+            },
+            {
+              "name": "subcontract amount",
+              "kind": "numerical",
+              "steps": [
+                "metalwork"
+              ]
+            },
+            {
+              "name": "rates",
+              "kind": "categorical",
+              "steps": [
+                "metalwork"
+              ]
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "envelope",
+      "name": "Envelope",
+      "steps": [],
+      "descriptors": [],
+      "children": [
+        {
+          "id": "roof",
+          "name": "Roof",
+          "steps": [
+            "roof"
+          ],
+          "descriptors": [
+            {
+              "name": "workers",
+              "kind": "numerical",
+              "steps": [
+                "roof"
+              ]
+            },
+            {
+              "name": "subcontract amount",
+              "kind": "numerical",
+              "steps": [
+                "roof"
+              ]
+            },
+            {
+              "name": "rates",
+              "kind": "categorical",
+              "steps": [
+                "roof"
+              ]
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "glazing",
+          "name": "Glazing",
+          "steps": [
+            "glazing"
+          ],
+          "descriptors": [
+            {
+              "name": "workers",
+              "kind": "numerical",
+              "steps": [
+                "glazing"
+              ]
+            },
+            {
+              "name": "subcontract amount",
+              "kind": "numerical",
+              "steps": [
+                "glazing"
+              ]
+            },
+            {
+              "name": "rates",
+              "kind": "categorical",
+              "steps": [
+                "glazing"
+              ]
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "insulation",
+          "name": "Insulation",
+          "steps": [
+            "insulation"
+          ],
+          "descriptors": [
+            {
+              "name": "workers",
+              "kind": "numerical",
+              "steps": [
+                "insulation"
+              ]
+            },
+            {
+              "name": "subcontract amount",
+              "kind": "numerical",
+              "steps": [
+                "insulation"
+              ]
+            },
+            {
+              "name": "rates",
+              "kind": "categorical",
+              "steps": [
+                "insulation"
+              ]
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "interior",
+      "name": "Interior",
+      "steps": [],
+      "descriptors": [],
+      "children": [
+        {
+          "id": "drywall",
+          "name": "Drywall",
+          "steps": [
+            "drywall"
+          ],
+          "descriptors": [
+            {
+              "name": "workers",
+              "kind": "numerical",
+              "steps": [
+                "drywall"
+              ]
+            },
+            {
+              "name": "subcontract amount",
+              "kind": "numerical",
+              "steps": [
+                "drywall"
+              ]
+            },
+            {
+              "name": "rates",
+              "kind": "categorical",
+              "steps": [
+                "drywall"
+              ]
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "drywall-finish",
+          "name": "Drywall finish",
+          "steps": [
+            "drywall-finish"
+          ],
+          "descriptors": [
+            {
+              "name": "workers",
+              "kind": "numerical",
+              "steps": [
+                "drywall-finish"
+              ]
+            },
+            {
+              "name": "subcontract amount",
+              "kind": "numerical",
+              "steps": [
+                "drywall-finish"
+              ]
+            },
+            {
+              "name": "rates",
+              "kind": "categorical",
+              "steps": [
+                "drywall-finish"
+              ]
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "ceiling",
+          "name": "Acoustical ceiling",
+          "steps": [
+            "ceiling"
+          ],
+          "descriptors": [
+            {
+              "name": "workers",
+              "kind": "numerical",
+              "steps": [
+                "ceiling"
+              ]
+            },
+            {
+              "name": "subcontract amount",
+              "kind": "numerical",
+              "steps": [
+                "ceiling"
+              ]
+            },
+            {
+              "name": "rates",
+              "kind": "categorical",
+              "steps": [
+                "ceiling"
+              ]
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "plaster",
+          "name": "Plaster",
+          "steps": [
+            "plaster"
+          ],
+          "descriptors": [
+            {
+              "name": "workers",
+              "kind": "numerical",
+              "steps": [
+                "plaster"
+              ]
+            },
+            {
+              "name": "subcontract amount",
+              "kind": "numerical",
+              "steps": [
+                "plaster"
+              ]
+            },
+            {
+              "name": "rates",
+              "kind": "categorical",
+              "steps": [
+                "plaster"
+              ]
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "flooring",
+          "name": "Flooring",
+          "steps": [
+            "flooring"
+          ],
+          "descriptors": [
+            {
+              "name": "workers",
+              "kind": "numerical",
+              "steps": [
+                "flooring"
+              ]
+            },
+            {
+              "name": "subcontract amount",
+              "kind": "numerical",
+              "steps": [
+                "flooring"
+              ]
+            },
+            {
+              "name": "rates",
+              "kind": "categorical",
+              "steps": [
+                "flooring"
+              ]
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "tile",
+          "name": "Tile",
+          "steps": [
+            "tile"
+          ],
+          "descriptors": [
+            {
+              "name": "workers",
+              "kind": "numerical",
+              "steps": [
+                "tile"
+              ]
+            },
+            {
+              "name": "subcontract amount",
+              "kind": "numerical",
+              "steps": [
+                "tile"
+              ]
+            },
+            {
+              "name": "rates",
+              "kind": "categorical",
+              "steps": [
+                "tile"
+              ]
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "paint",
+          "name": "Paint",
+          "steps": [
+            "paint"
+          ],
+          "descriptors": [
+            {
+              "name": "workers",
+              "kind": "numerical",
+              "steps": [
+                "paint"
+              ]
+            },
+            {
+              "name": "subcontract amount",
+              "kind": "numerical",
+              "steps": [
+                "paint"
+              ]
+            },
+            {
+              "name": "rates",
+              "kind": "categorical",
+              "steps": [
+                "paint"
+              ]
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "casework",
+          "name": "Casework",
+          "steps": [
+            "casework"
+          ],
+          "descriptors": [
+            {
+              "name": "workers",
+              "kind": "numerical",
+              "steps": [
+                "casework"
+              ]
+            },
+            {
+              "name": "subcontract amount",
+              "kind": "numerical",
+              "steps": [
+                "casework"
+              ]
+            },
+            {
+              "name": "rates",
+              "kind": "categorical",
+              "steps": [
+                "casework"
+              ]
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "signs",
+          "name": "Signs",
+          "steps": [
+            "signs"
+          ],
+          "descriptors": [
+            {
+              "name": "workers",
+              "kind": "numerical",
+              "steps": [
+                "signs"
+              ]
+            },
+            {
+              "name": "subcontract amount",
+              "kind": "numerical",
+              "steps": [
+                "signs"
+              ]
+            },
+            {
+              "name": "rates",
+              "kind": "categorical",
+              "steps": [
+                "signs"
+              ]
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "mechanical",
+      "name": "Mechanical",
+      "steps": [],
+      "descriptors": [],
+      "children": [
+        {
+          "id": "plumbing",
+          "name": "Plumbing and piping",
+          "steps": [
+            "plumbing"
+          ],
+          "descriptors": [
+            {
+              "name": "workers",
+              "kind": "numerical",
+              "steps": [
+                "plumbing"
+              ]
+            },
+            {
+              "name": "subcontract amount",
+              "kind": "numerical",
+              "steps": [
+                "plumbing"
+              ]
+            },
+            {
+              "name": "rates",
+              "kind": "categorical",
+              "steps": [
+                "plumbing"
+              ]
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "refrigeration",
+          "name": "Refrigeration",
+          "steps": [
+            "refrigeration"
+          ],
+          "descriptors": [
+            {
+              "name": "workers",
+              "kind": "numerical",
+              "steps": [
+                "refrigeration"
+              ]
+            },
+            {
+              "name": "subcontract amount",
+              "kind": "numerical",
+              "steps": [
+                "refrigeration"
+              ]
+            },
+            {
+              "name": "rates",
+              "kind": "categorical",
+              "steps": [
+                "refrigeration"
+              ]
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "heating",
+          "name": "Heating equipment",
+          "steps": [
+            "heating"
+          ],
+          "descriptors": [
+            {
+              "name": "workers",
+              "kind": "numerical",
+              "steps": [
+                "heating"
+              ]
+            },
+            {
+              "name": "subcontract amount",
+              "kind": "numerical",
+              "steps": [
+                "heating"
+              ]
+            },
+            {
+              "name": "rates",
+              "kind": "categorical",
+              "steps": [
+                "heating"
+              ]
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "boiler",
+          "name": "Boiler",
+          "steps": [
+            "boiler"
+          ],
+          "descriptors": [
+            {
+              "name": "workers",
+              "kind": "numerical",
+              "steps": [
+                "boiler"
+              ]
+            },
+            {
+              "name": "subcontract amount",
+              "kind": "numerical",
+              "steps": [
+                "boiler"
+              ]
+            },
+            {
+              "name": "rates",
+              "kind": "categorical",
+              "steps": [
+                "boiler"
+              ]
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "pipe-insulation",
+          "name": "Pipe and duct insulation",
+          "steps": [
+            "pipe-insulation"
+          ],
+          "descriptors": [
+            {
+              "name": "workers",
+              "kind": "numerical",
+              "steps": [
+                "pipe-insulation"
+              ]
+            },
+            {
+              "name": "subcontract amount",
+              "kind": "numerical",
+              "steps": [
+                "pipe-insulation"
+              ]
+            },
+            {
+              "name": "rates",
+              "kind": "categorical",
+              "steps": [
+                "pipe-insulation"
+              ]
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "machinery",
+          "name": "Machinery",
+          "steps": [
+            "machinery"
+          ],
+          "descriptors": [
+            {
+              "name": "workers",
+              "kind": "numerical",
+              "steps": [
+                "machinery"
+              ]
+            },
+            {
+              "name": "subcontract amount",
+              "kind": "numerical",
+              "steps": [
+                "machinery"
+              ]
+            },
+            {
+              "name": "rates",
+              "kind": "categorical",
+              "steps": [
+                "machinery"
+              ]
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "electrical",
+      "name": "Electrical",
+      "steps": [],
+      "descriptors": [],
+      "children": [
+        {
+          "id": "power",
+          "name": "Power and lighting",
+          "steps": [
+            "power"
+          ],
+          "descriptors": [
+            {
+              "name": "workers",
+              "kind": "numerical",
+              "steps": [
+                "power"
+              ]
+            },
+            {
+              "name": "subcontract amount",
+              "kind": "numerical",
+              "steps": [
+                "power"
+              ]
+            },
+            {
+              "name": "rates",
+              "kind": "categorical",
+              "steps": [
+                "power"
+              ]
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "low-voltage",
+          "name": "Low voltage",
+          "steps": [
+            "low-voltage"
+          ],
+          "descriptors": [
+            {
+              "name": "workers",
+              "kind": "numerical",
+              "steps": [
+                "low-voltage"
+              ]
+            },
+            {
+              "name": "subcontract amount",
+              "kind": "numerical",
+              "steps": [
+                "low-voltage"
+              ]
+            },
+            {
+              "name": "rates",
+              "kind": "categorical",
+              "steps": [
+                "low-voltage"
+              ]
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "sheet-metal",
+      "name": "Sheet metal",
+      "steps": [
+        "sheet-metal"
+      ],
+      "descriptors": [
+        {
+          "name": "workers",
+          "kind": "numerical",
+          "steps": [
+            "sheet-metal"
+          ]
+        },
+        {
+          "name": "subcontract amount",
+          "kind": "numerical",
+          "steps": [
+            "sheet-metal"
+          ]
+        },
+        {
+          "name": "rates",
+          "kind": "categorical",
+          "steps": [
+            "sheet-metal"
+          ]
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "sprinklers",
+      "name": "Fire sprinklers",
+      "steps": [
+        "sprinklers"
+      ],
+      "descriptors": [
+        {
+          "name": "workers",
+          "kind": "numerical",
+          "steps": [
+            "sprinklers"
+          ]
+        },
+        {
+          "name": "subcontract amount",
+          "kind": "numerical",
+          "steps": [
+            "sprinklers"
+          ]
+        },
+        {
+          "name": "rates",
+          "kind": "categorical",
+          "steps": [
+            "sprinklers"
+          ]
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "elevator",
+      "name": "Elevator",
+      "steps": [
+        "elevator"
+      ],
+      "descriptors": [
+        {
+          "name": "workers",
+          "kind": "numerical",
+          "steps": [
+            "elevator"
+          ]
+        },
+        {
+          "name": "subcontract amount",
+          "kind": "numerical",
+          "steps": [
+            "elevator"
+          ]
+        },
+        {
+          "name": "rates",
+          "kind": "categorical",
+          "steps": [
+            "elevator"
+          ]
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "abatement",
+      "name": "Asbestos abatement",
+      "steps": [
+        "abatement"
+      ],
+      "descriptors": [
+        {
+          "name": "workers",
+          "kind": "numerical",
+          "steps": [
+            "abatement"
+          ]
+        },
+        {
+          "name": "subcontract amount",
+          "kind": "numerical",
+          "steps": [
+            "abatement"
+          ]
+        },
+        {
+          "name": "rates",
+          "kind": "categorical",
+          "steps": [
+            "abatement"
+          ]
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "general",
+      "name": "General works",
+      "steps": [],
+      "descriptors": [],
+      "children": [
+        {
+          "id": "carpentry",
+          "name": "Carpentry",
+          "steps": [
+            "carpentry"
+          ],
+          "descriptors": [
+            {
+              "name": "workers",
+              "kind": "numerical",
+              "steps": [
+                "carpentry"
+              ]
+            },
+            {
+              "name": "subcontract amount",
+              "kind": "numerical",
+              "steps": [
+                "carpentry"
+              ]
+            },
+            {
+              "name": "rates",
+              "kind": "categorical",
+              "steps": [
+                "carpentry"
+              ]
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "labouring",
+          "name": "Labouring",
+          "steps": [
+            "labouring"
+          ],
+          "descriptors": [
+            {
+              "name": "workers",
+              "kind": "numerical",
+              "steps": [
+                "labouring"
+              ]
+            },
+            {
+              "name": "subcontract amount",
+              "kind": "numerical",
+              "steps": [
+                "labouring"
+              ]
+            },
+            {
+              "name": "rates",
+              "kind": "categorical",
+              "steps": [
+                "labouring"
+              ]
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "cleaning",
+          "name": "Cleaning",
+          "steps": [
+            "cleaning"
+          ],
+          "descriptors": [
+            {
+              "name": "workers",
+              "kind": "numerical",
+              "steps": [
+                "cleaning"
+              ]
+            },
+            {
+              "name": "subcontract amount",
+              "kind": "numerical",
+              "steps": [
+                "cleaning"
+              ]
+            },
+            {
+              "name": "rates",
+              "kind": "categorical",
+              "steps": [
+                "cleaning"
+              ]
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "other",
+          "name": "Other works",
+          "steps": [
+            "other"
+          ],
+          "descriptors": [
+            {
+              "name": "workers",
+              "kind": "numerical",
+              "steps": [
+                "other"
+              ]
+            },
+            {
+              "name": "subcontract amount",
+              "kind": "numerical",
+              "steps": [
+                "other"
+              ]
+            },
+            {
+              "name": "rates",
+              "kind": "categorical",
+              "steps": [
+                "other"
+              ]
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ]
+}

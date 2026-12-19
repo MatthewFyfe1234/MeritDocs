@@ -116,7 +116,7 @@ LEFT_OUT = {}                                            # the last run's counts
 
 
 def unfolding(dataset_id, metric, limit=None, dependent=False, merge=None, by_time=False, start=False,
-              remaining=False, keep=None):
+              remaining=False, keep=None, finished_rows=None, finished_most=100):
     """[(checkpoint, actual remaining, {forecast: samples}, project, detail)] over the projects tested, detail the
        done steps' (actual, forecast median), the steps still to do's samples, in order, and when the project's first
        step began and its last ended. merge: (step, into),
@@ -133,7 +133,10 @@ def unfolding(dataset_id, metric, limit=None, dependent=False, merge=None, by_ti
        the forecasting, not the knowing which steps remain. keep (2026-11-28): the checkpoints returned, all where
        None; every one still forecast, so the draws, and the rows kept, are as they would be, but the others' samples
        not held (MIMIC's 1,500 stays at every checkpoint ran to gigabytes for simulation.correlated, which reads
-       checkpoint 0 alone)."""
+       checkpoint 0 alone). finished_rows (2026-12-17): a list to fill, for each fold tested, with the checkpoints of at
+       most finished_most of the projects finished before it, evenly spaced, each forecast from the fold's past
+       without its own records: (fold, checkpoint, project, actual remaining, forecast median, the done steps'
+       (actual, forecast median)); what simulation.own_record fits on. Each row's detail then names its fold."""
     M = business.load_model(dataset_id)
     given = preparation.settings(dataset_id)
     kinds = {(x.id, d.name): d.kind for x in M["T"].nodes.values() for d in x.descriptors}
@@ -189,10 +192,35 @@ def unfolding(dataset_id, metric, limit=None, dependent=False, merge=None, by_ti
         if p not in wholes:
             wholes[p] = whole(M["selections"][p], uses)
         return wholes[p]
-    memo, bar = Memo(), Progress(f"{dataset_id} {metric}", len(tested))
+
+    def steps_by(i, share):
+        """Project i's steps ended by a share of the median span, and those to do."""
+        at = started[i] + span * share
+        ended = sorted((s for s in order[i] if times[(i, s)][1] <= at), key=lambda s: times[(i, s)][1])
+        return ended, [s for s in order[i] if s not in ended]
+
+    chosen = {}                                          # {fold: its finished projects to forecast too}
+    if finished_rows is not None:
+        for fold in {id(f): f for f, _ in tested}.values():
+            whole_by_then = [p for p in sorted(fold.closed) if p in done]
+            n = min(len(whole_by_then), finished_most)
+            chosen[fold.name] = [whole_by_then[j * len(whole_by_then) // n] for j in range(n)]
+    memo, bar = Memo(), Progress(f"{dataset_id} {metric}", len(tested) + sum(map(len, chosen.values())))
     for n, (fold, i) in enumerate(tested):
         bar.step()
         past = {**M, "trace": fold.past}
+        for p in chosen.pop(fold.name, ()):              # once a fold, before its first project
+            bar.step()
+            f = business.offer(past, M["selections"], p, 0.5, memo=memo.of(fold.past)).step_samples
+            f = {s: f.get(s, {}).get(metric) for s in order[p]}
+            if any(v is None for v in f.values()):
+                continue
+            for k, (gone, left) in ({x: steps_by(p, x) for x in TIME_POINTS} if by_time else
+                                    {x: (order[p][:x], order[p][x:]) for x in range(1, len(order[p]))}).items():
+                if gone and left:
+                    finished_rows.append((fold.name, k, p, sum(values[p][s] for s in left),
+                                          percentile(total(f, left), 0.5),
+                                          [(values[p][s], percentile(f[s], 0.5)) for s in gone]))
         if dependent and id(fold.past) not in augmented:
             augmented[id(fold.past)] = with_elapsed(fold.past, order, values, metric)
         offered = business.offer(past, M["selections"], i, 0.5, memo=memo.of(fold.past))
@@ -205,13 +233,11 @@ def unfolding(dataset_id, metric, limit=None, dependent=False, merge=None, by_ti
                 own[merge[1]] = summed([own[merge[1]], folded], rng)
         if by_time:
             for share in TIME_POINTS:
-                at = started[i] + span * share
-                ended = sorted((s for s in order[i] if times[(i, s)][1] <= at), key=lambda s: times[(i, s)][1])
-                to_do = [s for s in order[i] if s not in ended]
+                ended, to_do = steps_by(i, share)
                 if not ended or not to_do:
                     continue
                 detail = {"done": [(values[i][s], percentile(own[s], 0.5)) for s in ended],
-                          "rest": [own[s] for s in to_do], "start": started[i], "end": finished[i]}
+                          "rest": [own[s] for s in to_do], "start": started[i], "end": finished[i], "fold": fold.name}
                 out.append((share, sum(values[i][s] for s in to_do), {"model": summed([own[s] for s in to_do], rng)},
                             i, detail))
             continue
@@ -252,7 +278,7 @@ def unfolding(dataset_id, metric, limit=None, dependent=False, merge=None, by_ti
             held = held or {s: array("d", v) for s, v in own.items()}
             detail = {"done": [(values[i][s], percentile(own[s], 0.5)) for s in order[i][:k]],
                       "rest": [held[s] for s in order[i][k:]],
-                      "start": started[i], "end": finished[i],                       # for simulation.own_record
+                      "start": started[i], "end": finished[i], "fold": fold.name,    # for simulation.own_record
                       "actuals": [values[i][s] for s in order[i][k:]],               # and simulation.correlated
                       "steps": list(order[i][k:])}
             if keep is None or k in keep:

@@ -8,7 +8,7 @@ dslib-construction cost, leave-one-out, 10 arms declared in advance, on the 24 p
   ratio + robust + plan M2     forecast 24: 3%, 3%, 0.33 | calibrated 3%, 3%, 0.21
   ratio + fallback + plan M2   forecast 24: 3%, 3%, 0.33 | calibrated 3%, 3%, 0.21
   log + ratio + plan M2        forecast 24: 4%, 4%, 0.17 | calibrated 4%, 4%, 0.21
-  cost only + ratio + plan M2  forecast 24: 21%, 21%, 0.29 | calibrated 8%, 8%, 0.25
+  cost only + ratio + plan M2  forecast 24: 21%, 21%, 0.29 | calibrated 8%, 9%, 0.25
 ratio + plan M2, project by project:
   against the model as it is (5% ratio error, typical 5%): closer on 17, further on 7, sign test p 0.06
   against the scaled plan (2% ratio error, typical 2%): closer on 6, further on 18, sign test p 0.02

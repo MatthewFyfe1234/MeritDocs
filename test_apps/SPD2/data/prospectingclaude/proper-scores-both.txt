@@ -266,22 +266,21 @@ evaluation-turnaround-both-bounded-km.json: 344 of 344 projects both forecast
 == hot work  (made 2026-12-17 10:15)
 
 
-== taipei days  (made 2026-12-17 01:19)
+== taipei days  (made 2026-12-18 19:01)
 
-evaluation-days-both-bounded.json: 441 of 441 projects both forecast
-  typical: model 35%, baseline 42%; model less baseline, 95% -11 to -3 points
-  by actual: model 29%, baseline 32%; model less baseline, 95% -4 to +0 points
-  log error: model 0.33, baseline 0.37; model less baseline, 95% -0.075 to -0.012
-  pinball: model 0.27, baseline 0.31; model less baseline, 95% -0.133 to +0.058
-  over 0.8: model 0.49, baseline 0.54; model less baseline, 95% -0.088 to -0.025
+evaluation-days-both-bounded.json: 352 of 352 projects both forecast
+  typical: model 39%, baseline 42%; model less baseline, 95% -8 to +4 points
+  by actual: model 33%, baseline 34%; model less baseline, 95% -3 to +3 points
+  log error: model 0.38, baseline 0.37; model less baseline, 95% -0.047 to +0.040
+  pinball: model 0.30, baseline 0.44; model less baseline, 95% -0.278 to -0.018
+  over 0.8: model 0.54, baseline 0.58; model less baseline, 95% -0.080 to +0.000
 
-evaluation-days-both-bounded-cap.json: 441 of 441 projects both forecast
-  typical: model 36%, baseline 43%; model less baseline, 95% -10 to -2 points
-  by actual: model 30%, baseline 32%; model less baseline, 95% -4 to -0 points
-  log error: model 0.33, baseline 0.37; model less baseline, 95% -0.060 to -0.011
-  pinball: model 0.28, baseline 0.32; model less baseline, 95% -0.156 to +0.068
-  over 0.8: model 0.54, baseline 0.59; model less baseline, 95% -0.077 to -0.016
+evaluation-days-both-bounded-cap.json: 352 of 352 projects both forecast
+  typical: model 40%, baseline 43%; model less baseline, 95% -11 to +2 points
+  by actual: model 33%, baseline 33%; model less baseline, 95% -4 to +4 points
+  log error: model 0.38, baseline 0.38; model less baseline, 95% -0.073 to +0.039
+  pinball: model 0.32, baseline 0.41; model less baseline, 95% -0.233 to +0.030
+  over 0.8: model 0.57, baseline 0.59; model less baseline, 95% -0.065 to +0.011
 
-evaluation-days-both-bounded-cap-filed.json: 2 of 2 projects both forecast
-  too few to score
+evaluation-days-both-bounded-cap-filed.json: not scored, taipei: made before its build of 2026-12-18 17:40, to be run again: evaluation-days-both-bounded-cap-filed.json
 

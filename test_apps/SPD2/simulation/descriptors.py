@@ -14,6 +14,7 @@ r 0.8, and each step's against its plain median.
 import sys
 
 from simulation import across
+from simulation.hooks import leaving_out, reads
 from simulation.prospecting import common, evaluate, model
 
 # (dataset, metric, projects a fold) as in the earlier runs
@@ -21,7 +22,8 @@ RUNS = [("dslib-it", "duration", None), ("dslib-construction", "duration", None)
         ("pharma", "hours", None), ("hot", "work", None), ("moodle", "turnaround", 200),
         ("bpic2012", "turnaround", 300), ("scales", "duration", 300), ("sf-buildings", "days", 300),
         ("msha", "days", 300), ("wahis", "days", 300), ("lade", "minutes", 500),
-        ("mimic-iv-hospital", "duration", None), ("taipei", "days", 300)]
+        ("mimic-iv-hospital", "duration", None), ("taipei", "days", 300), ("nyc-trees", "days", 300),
+        ("washington", "days", 300), ("nyc-parks", "days", None)]
 
 
 class Nothing(dict):
@@ -51,17 +53,15 @@ def of_kind(metric, kind):
     """uses with the metric influenced only by the descriptors of one kind: "numerical" (with the number of each
        node's instances, which scale as numbers do) or "categorical"; within those the dataset names, if any."""
     def change(M):
-        given = M["uses"].get(metric)
-        keys = {(x.id, d.name) for x in M["T"].nodes.values() for d in x.descriptors if d.kind == kind}
-        if kind == "numerical":
-            keys |= {x.id for x in M["T"].nodes.values()}
-        return {**M["uses"], metric: keys if given is None else {k for k in given if k in keys}}
+        kinds = {**{x.id: "numerical" for x in M["T"].nodes.values()},
+                 **{(x.id, d.name): d.kind for x in M["T"].nodes.values() for d in x.descriptors}}
+        return {**M["uses"], metric: {k for k in reads(M, metric) if kinds.get(k) == kind}}
     return change
 
 
 def kinds(dataset, metric, per_fold):
     for kind in ("numerical", "categorical"):
-        with model(uses=of_kind(metric, kind)):
+        with leaving_out(metric, of_kind(metric, kind)):
             evaluate(dataset, f"descriptors-{kind}-{metric}", metric, per_fold, contexts=False)
     common(dataset, {k: f"descriptors-{k}-{metric}.json" for k in ("on", "numerical", "categorical", "off")})
 
@@ -75,7 +75,7 @@ def without(dataset, metric, per_fold, name):
         uses = kind(M)
         return {**uses, metric: {k for k in uses[metric] if not (isinstance(k, tuple) and k[1] == name)}}
     label = f"descriptors-categorical-without-{name.replace(' ', '-')}-{metric}"
-    with model(uses=change):
+    with leaving_out(metric, change):
         evaluate(dataset, label, metric, per_fold, contexts=False)
     common(dataset, {"categorical": f"descriptors-categorical-{metric}.json",
                      f"without {name}": f"{label}.json", "off": f"descriptors-off-{metric}.json"})
@@ -94,7 +94,7 @@ def only(dataset, metric, per_fold, names):
             keys |= {x.id for x in M["T"].nodes.values()}
         return {**M["uses"], metric: keys}
     label = f"descriptors-only-{'-'.join(n.replace(' ', '-') for n in names)}-{metric}"
-    with model(uses=change):
+    with leaving_out(metric, change):
         evaluate(dataset, label, metric, per_fold, contexts=False)
 
 

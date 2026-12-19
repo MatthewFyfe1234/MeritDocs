@@ -17,6 +17,7 @@ from datetime import datetime
 
 import business
 
+STARTED = datetime.now()                                 # when this run started, its code read then: what dates a result
 HEAD = "== "
 MADE = re.compile(r"^(.*?)  \(made (\d{4}-\d\d-\d\d \d\d:\d\d)\)$")     # a section's heading: its key, when it was made
 
@@ -42,6 +43,8 @@ def across(name, dataset, order):
     buf = io.StringIO()
     with contextlib.redirect_stdout(Tee(sys.__stdout__, buf)):
         yield
+    if not buf.getvalue().strip():
+        sys.exit(f"nothing printed for {dataset}, so {name} is left as it was")
     section(results(None) / name, dataset, buf.getvalue(), order)
 
 
@@ -57,7 +60,7 @@ def ran():
        (2026-12-16), so a short run cannot pass for a full one."""
     import os
     module = os.path.splitext(os.path.relpath(sys.argv[0], business.DATA.parent))[0].replace(os.sep, ".")
-    return f"run as: py -m {module} {' '.join(sys.argv[1:])}, {datetime.now():%Y-%m-%d %H:%M}"
+    return f"run as: py -m {module} {' '.join(sys.argv[1:])}, {STARTED:%Y-%m-%d %H:%M}"
 
 
 def each(items, act):
@@ -120,10 +123,11 @@ def sections_of(text):
 
 def section(path, key, text, order=()):
     """text written as the section key of the file at path, replacing any earlier one and keeping the others (each
-       headed "== key  (made <when>)"), in the order given, the rest after in the order they were written: a test run
-       several ways into one file, so a rerun replaces its own part rather than adding to the file. Text before any heading, as
-       files appended to before, is not kept. A lock file held while it reads and writes (2026-12-07), so tests run
-       side by side cannot drop one another's sections."""
+       headed "== key  (made <when>)", when the run started since 2026-12-17, before when it ended), in the order
+       given, the rest after in the order they were written: a test run several ways into one file, so a rerun
+       replaces its own part rather than adding to the file. Text before any heading, as files appended to before, is
+       not kept. A lock file held while it reads and writes (2026-12-07), so tests run side by side cannot drop one
+       another's sections."""
     import os
     import time
     lock = path.with_name(path.name + ".lock")
@@ -135,7 +139,7 @@ def section(path, key, text, order=()):
             time.sleep(0.1)
     try:
         sections = sections_of(path.read_text(encoding="utf-8")) if path.exists() else {}
-        sections[key] = (datetime.now(), text.rstrip("\n") + "\n\n")
+        sections[key] = (STARTED, text.rstrip("\n") + "\n\n")
         rank = {d: i for i, d in enumerate(order)}
         keys = sorted(sections, key=lambda d: rank.get(d, len(rank)))
         stamp = lambda d: f"  (made {sections[d][0]:%Y-%m-%d %H:%M})" if sections[d][0] else ""

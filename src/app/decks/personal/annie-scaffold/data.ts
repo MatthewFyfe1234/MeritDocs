@@ -163,7 +163,7 @@ export const infections: Infection[] = [
       o('Mastic gum (~30% as monotherapy)', NON, 'guideline'),
     ],
     burden: { from: 'high', to: 'moderate', note: 'reducible via dual therapy + probiotic' },
-    risk: 'Stool antigen positive Apr 2026 (Varna), at the end of the Lyme antibiotic courses; gastritis diagnosed. No earlier test found. Breath test ordered Jun 2026, result unknown. Classic triple/quad is the heaviest antibiotic exposure on the list. Confirm cure by testing.',
+    risk: 'Stool antigen positive Apr 2026 (Varna), at the end of the Lyme antibiotic courses; gastritis diagnosed. No earlier test found. Breath test ordered Jun 2026, result unknown. Treated with antibiotics in early summer 2026: stools and many symptoms improved, then worse again; cure never tested. Classic triple/quad is the heaviest antibiotic exposure on the list. Confirm cure by testing.',
     flag: 'Biggest antibiotic-sparing lever',
   },
   {

@@ -20,6 +20,9 @@ Scored on the 125 orders both forecast (the model 150, the baseline 125). Baseli
 past records alone (no descriptors or context), accumulated along the process (descriptors-off-hours.json, 155
 forecast): 52%, over at r 0.5 / 0.8 / 0.9 0.38 / 0.19 / 0.14.
 
+Forward by month (levy-forward.txt), February's orders from January's and March's from both: 59 of 69 orders forecast,
+the model 27% (0.14 over at r 0.8) against the baseline's 53% (0.45).
+
 ## Steps, against the plain median of the step's past records
 
 | Step | n | Model / plain | Over at r 0.5 / 0.8 |
@@ -159,9 +162,7 @@ jobs (2026-12-08); near calibrated (0.22 over at r 0.8, typical error 46%), and 
 The whole order's operations at the start (correlated.txt, 150 orders, rerun 2026-12-16): summed as the model does,
 each drawn on its own, 34% typical error, over at r 0.5 / 0.8 / 0.9 in 0.43 / 0.23 / 0.13; all at the same quantile
 32%, 0.53 / 0.18 / 0.09; with a shared factor fitted on the orders finished before each began (a median 0.10), 35%,
-0.43 / 0.23 / 0.13, the independent sum's. Fitted only on orders already finished, the shared factor halves and no
-longer calibrates the sum (before, fitted on orders begun before, 0.21 and 0.45 / 0.20 / 0.12): what the orders share
-is not clear.
+0.43 / 0.23 / 0.13, the independent sum's. A shared factor is not shown.
 
 ### Contracts re-issued after extension
 
@@ -199,15 +200,7 @@ operations ran over their forecasts carried into the rest by a share fitted on t
 of 84 after six); a tenth to a sixth carries (0.12 after one operation, 0.16 after four). After one operation 34%
 against the model's 37%, closer than the model and a placebo (another order's record) in 46 orders against 40 (p
 0.59); after two 37%, level with the model (45 against 37, p 0.44) and closer than the placebo in 51 against 31 (p
-0.04); from three on level, after six too (closer in 4, further in 9). Fitted only on orders already finished, the
-gain after one operation is no longer clear, nor the harm after six; the earlier figures (rerun 2026-12-07: closer
-in 79 against 51 after one, p 0.02; worse after six, p 0.02) fitted on orders still running.
-
-Checks on the harm after six, of the earlier fit (2026-12-08): the share fitted on every other order, later ones included, stays 0.47,
-so it is not drift over time; fitted by least absolute deviations, so a few large overruns cannot pull it, the share
-drops to 0.02 and the harm goes (39% against 38%, further in 36 against 28, p 0.38). After one operation the robust
-fit keeps most of the gain (35% against 37%, closer in 75 against 55, p 0.10). The harm after six is a few large
-overruns pulling the fit.
+0.04); from three on level, after six too (closer in 4, further in 9). The record is not shown to carry.
 
 ### The project's own record as a context
 

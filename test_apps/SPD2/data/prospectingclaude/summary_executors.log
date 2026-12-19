@@ -2,17 +2,17 @@ Weighted executors at k = 20: per step and band of past records with 30+ cases
   not read, bpic2012: agent's past records 0-5: pooled - | own - | both - | w5 - | w20 - | w50 -
   not read, bpic2012: agent's past records 20-100: pooled - | own - | both - | w5 - | w20 - | w50 -
   not read, bpic2012: agent's past records 100-+: pooled - | own - | both - | w5 - | w20 - | w50 -
-  bpic2012       10 cells: mix as good as the better 7, beats both 5
-      leads        5-20    pooled 71% own 56% mix 57%
-      leads        20-100  pooled 57% own 58% mix 50%
-      leads        100-+   pooled 64% own 89% mix 81%
-      complete     5-20    pooled 34% own 33% mix 32%
-      complete     20-100  pooled 32% own 35% mix 31%
-      complete     100-+   pooled 32% own 30% mix 30%
-      offers       5-20    pooled 89% own 68% mix 80%
-      offers       20-100  pooled 83% own 32% mix 43%
-      validate     20-100  pooled 39% own 38% mix 37%
-      validate     100-+   pooled 46% own 46% mix 45%
+  bpic2012       10 cells: mix as good as the better 4, beats both 2
+      leads        5-20    pooled 53% own 54% mix 49%
+      leads        20-100  pooled 61% own 63% mix 55%
+      leads        100-+   pooled 55% own 84% mix 84%
+      complete     5-20    pooled 41% own 40% mix 44%
+      complete     20-100  pooled 31% own 36% mix 31%
+      complete     100-+   pooled 25% own 25% mix 25%
+      offers       5-20    pooled 88% own 59% mix 68%
+      offers       20-100  pooled 84% own 34% mix 37%
+      validate     20-100  pooled 36% own 45% mix 43%
+      validate     100-+   pooled 41% own 46% mix 47%
   not read, etp: agent's past records 20-100: pooled - | own - | both - | w5 - | w20 - | w50 -
   not read, etp: agent's past records 100-+: pooled - | own - | both - | w5 - | w20 - | w50 -
   etp             1 cells: mix as good as the better 0, beats both 0
@@ -24,10 +24,10 @@ Weighted executors at k = 20: per step and band of past records with 30+ cases
   hot             1 cells: mix as good as the better 0, beats both 0
       validate     0-5     pooled 137% own 120% mix 137%
   lade            4 cells: mix as good as the better 4, beats both 0
-      pickup       0-5     pooled 29% own 51% mix 30%
-      pickup       5-20    pooled 42% own 43% mix 43%
-      pickup       20-100  pooled 32% own 31% mix 31%
-      pickup       100-+   pooled 30% own 30% mix 30%
+      pickup       0-5     pooled 32% own 56% mix 34%
+      pickup       5-20    pooled 36% own 36% mix 38%
+      pickup       20-100  pooled 30% own 31% mix 31%
+      pickup       100-+   pooled 31% own 30% mix 30%
   not read, mimic-iv-hospital: agent's past records 20-100: pooled - | own - | both - | w5 - | w20 - | w50 -
   not read, mimic-iv-hospital: agent's past records 100-+: pooled - | own - | both - | w5 - | w20 - | w50 -
   not read, mimic-iv-hospital: agent's past records 5-20: pooled - | own - | both - | w5 - | w20 - | w50 -
@@ -52,47 +52,49 @@ Weighted executors at k = 20: per step and band of past records with 30+ cases
       emergency-physician-emergency-medicine-5 0-5     pooled 91% own 88% mix 89%
       neurologist-neurology-4 0-5     pooled 88% own 77% mix 88%
   not read, moodle: agent's past records 0-5: pooled - | own - | both - | w5 - | w20 - | w50 -
-  moodle         14 cells: mix as good as the better 12, beats both 3
-      develop      0-5     pooled 100% own 100% mix 98%
-      develop      5-20    pooled 100% own 99% mix 100%
-      develop      20-100  pooled 97% own 98% mix 98%
-      develop      100-+   pooled 93% own 97% mix 96%
-      peer-review  0-5     pooled 100% own 99% mix 100%
-      peer-review  5-20    pooled 98% own 99% mix 97%
-      peer-review  20-100  pooled 96% own 95% mix 96%
-      peer-review  100-+   pooled 99% own 98% mix 98%
-      integrate    5-20    pooled 76% own 77% mix 77%
-      integrate    20-100  pooled 77% own 72% mix 74%
-      integrate    100-+   pooled 69% own 69% mix 69%
-      test         5-20    pooled 77% own 64% mix 74%
-      test         20-100  pooled 70% own 67% mix 66%
-      test         100-+   pooled 85% own 82% mix 83%
+  moodle         14 cells: mix as good as the better 10, beats both 2
+      develop      0-5     pooled 99% own 100% mix 98%
+      develop      5-20    pooled 96% own 92% mix 99%
+      develop      20-100  pooled 96% own 97% mix 96%
+      develop      100-+   pooled 95% own 95% mix 95%
+      peer-review  0-5     pooled 99% own 99% mix 99%
+      peer-review  5-20    pooled 98% own 98% mix 98%
+      peer-review  20-100  pooled 99% own 96% mix 98%
+      peer-review  100-+   pooled 100% own 99% mix 99%
+      integrate    5-20    pooled 93% own 98% mix 98%
+      integrate    20-100  pooled 75% own 73% mix 72%
+      integrate    100-+   pooled 65% own 66% mix 66%
+      test         5-20    pooled 73% own 61% mix 77%
+      test         20-100  pooled 76% own 67% mix 71%
+      test         100-+   pooled 82% own 81% mix 81%
   msha            4 cells: mix as good as the better 4, beats both 3
-      inspect      0-5     pooled 45% own 38% mix 36%
-      inspect      5-20    pooled 30% own 37% mix 29%
-      inspect      20-100  pooled 33% own 30% mix 29%
-      inspect      100-+   pooled 32% own 28% mix 28%
+      inspect      0-5     pooled 34% own 43% mix 32%
+      inspect      5-20    pooled 36% own 35% mix 32%
+      inspect      20-100  pooled 33% own 31% mix 30%
+      inspect      100-+   pooled 33% own 31% mix 31%
   not read, scales: agent's past records 20-100: pooled - | own - | both - | w5 - | w20 - | w50 -
   not read, scales: agent's past records 100-+: pooled - | own - | both - | w5 - | w20 - | w50 -
   not read, scales: agent's past records 5-20: pooled - | own - | both - | w5 - | w20 - | w50 -
   not read, scales: agent's past records 20-100: pooled - | own - | both - | w5 - | w20 - | w50 -
   not read, scales: agent's past records 100-+: pooled - | own - | both - | w5 - | w20 - | w50 -
   not read, scales: agent's past records 100-+: pooled - | own - | both - | w5 - | w20 - | w50 -
-  scales          4 cells: mix as good as the better 4, beats both 1
-      mtd-ruling   0-5     pooled 89% own 92% mix 89%
-      close        0-5     pooled 89% own 96% mix 91%
-      close        5-20    pooled 62% own 62% mix 62%
-      close        20-100  pooled 62% own 63% mix 60%
+  scales          4 cells: mix as good as the better 3, beats both 1
+      mtd-ruling   0-5     pooled 92% own 96% mix 92%
+      close        0-5     pooled 85% own 86% mix 84%
+      close        5-20    pooled 64% own 67% mix 64%
+      close        20-100  pooled 67% own 67% mix 70%
   not read, sf-buildings: agent's past records 100-+: pooled - | own - | both - | w5 - | w20 - | w50 -
   not read, sf-buildings: agent's past records 100-+: pooled - | own - | both - | w5 - | w20 - | w50 -
   not read, sf-buildings: agent's past records 100-+: pooled - | own - | both - | w5 - | w20 - | w50 -
-  sf-buildings    8 cells: mix as good as the better 5, beats both 4
-      foundation   0-5     pooled 72% own 72% mix 74%
-      frame        0-5     pooled 86% own 87% mix 81%
-      frame        5-20    pooled 62% own 79% mix 69%
-      close        0-5     pooled 83% own 83% mix 82%
-      close        5-20    pooled 92% own 70% mix 75%
-      final        0-5     pooled 88% own 97% mix 91%
-      final        5-20    pooled 86% own 98% mix 81%
-      final        20-100  pooled 64% own 55% mix 54%
-  all: 50 cells, mix as good as the better of the two in 39, beats both in 18
+  sf-buildings   10 cells: mix as good as the better 8, beats both 5
+      foundation   0-5     pooled 42% own 72% mix 46%
+      frame        0-5     pooled 80% own 89% mix 78%
+      frame        5-20    pooled 66% own 70% mix 62%
+      frame        20-100  pooled 38% own 34% mix 29%
+      close        0-5     pooled 81% own 81% mix 81%
+      close        5-20    pooled 68% own 82% mix 71%
+      final        0-5     pooled 91% own 109% mix 89%
+      final        5-20    pooled 69% own 72% mix 69%
+      final        20-100  pooled 59% own 56% mix 54%
+      final        100-+   pooled 90% own 41% mix 41%
+  all: 52 cells, mix as good as the better of the two in 36, beats both in 15

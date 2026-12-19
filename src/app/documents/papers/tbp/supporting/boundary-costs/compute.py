@@ -16,10 +16,17 @@ FIRE = 'Finance, insurance, real estate, rental, and leasing'
 # law courts, prisons, general economic and labor affairs).
 GDP, OWNER_OCCUPIED = 'A191RC', 'B1300C'
 GOVERNANCE = ('G16003', 'G16004', 'G16009', 'G16011', 'G16012', 'G16014')
+# Freight: the transport industries that move or hold goods (BEA value added, TVA105-A). Air and transit are left out
+# as mainly passenger travel; other transportation and support activities, mainly couriers and freight support, are
+# kept.
+FREIGHT = ('Rail transportation', 'Water transportation', 'Truck transportation', 'Pipeline transportation',
+           'Other transportation and support activities', 'Warehousing and storage')
 # Occupational groups by the first two digits of their SOC code, in the order the figure draws them.
 GROUPS = {'sales': ('41',), 'services': ('13', '15', '23', '43'), 'management': ('11',)}
-# OEWS sectors counted in the first band, so left out of the organisation's pay.
+# OEWS sectors counted in the first band, so left out of the organisation's pay; with freight, transport (48-49,
+# passenger travel included, which the sector level does not separate).
 FIRST_BAND_SECTORS = {'42', '44-45', '52', '53'}
+TRANSPORT_SECTOR = '48-49'
 SECTOR_FILES = {
     2004: 'natsector-2004.xls', 2009: 'natsector-2009.xls', 2014: 'natsector-2014.xlsx',
     2019: 'natsector-2019.xlsx', 2025: 'natsector-2025.xlsx',
@@ -55,6 +62,14 @@ def industry_shares():
     return out
 
 
+def freight_share(year=2025):
+    """Freight's value added as a percentage of GDP (TVA105-A, millions of dollars)."""
+    cur = pd.read_excel(f'{SRC}/bea-gdp-by-industry-1997-2025.xlsx', 'TVA105-A', header=None)
+    j = [int(a) for a in cur.iloc[7, 3:]].index(year)
+    rows = {str(r[1]).strip(): r[3 + j] for _, r in cur.iloc[8:].iterrows()}
+    return sum(rows[t] for t in FREIGHT) / rows['Gross domestic product'] * 100
+
+
 def pay_shares(year):
     """Shares of pay (employment times mean annual wage, by sector and major group) for sales, services and
        management, over all sectors and over the sectors outside the first band. A few small cells are suppressed
@@ -71,7 +86,8 @@ def pay_shares(year):
         total = d['pay'].sum()
         return tuple(d[d['soc'].isin(codes)]['pay'].sum() / total * 100 for codes in GROUPS.values())
 
-    return shares(df), shares(df[~df['NAICS'].isin(FIRST_BAND_SECTORS)])
+    return (shares(df), shares(df[~df['NAICS'].isin(FIRST_BAND_SECTORS)]),
+            shares(df[~df['NAICS'].isin(FIRST_BAND_SECTORS | {TRANSPORT_SECTOR})]))
 
 
 def main():
@@ -89,13 +105,13 @@ def main():
 
     pay = {y: pay_shares(y) for y in SECTOR_FILES}
     print('\nShares of pay, %: year, sales, services, management, the work itself (all sectors | outside the first band)')
-    for y, (everywhere, outside) in pay.items():
+    for y, (everywhere, outside, _) in pay.items():
         print(y, *(round(x, 1) for x in (*everywhere, 100 - sum(everywhere))), '|',
               *(round(x, 1) for x in (*outside, 100 - sum(outside))))
 
     print('\nBetween client and production, % of cost: year, first band, Figure 1, with governance; '
           'then the 2025 bands')
-    for y, (_, outside) in pay.items():
+    for y, (_, outside, beyond) in pay.items():
         trade, fire = ind[y]
         first = trade + fire - n[OWNER_OCCUPIED][y] / n[GDP][y] * 100
         gov = sum(n[s][y] for s in GOVERNANCE) / n[GDP][y] * 100
@@ -108,6 +124,13 @@ def main():
                   f'work {round((100 - first) * (1 - boundary), 1)}')
             print('  with governance:', *(f'{k} {round((100 - first - gov) * s / 100, 1)}' for k, s in zip(GROUPS, outside)),
                   f'work {round((100 - first - gov) * (1 - boundary), 1)}')
+            freight = freight_share(y)
+            rest, b2 = 100 - first - gov - freight, sum(beyond) / 100
+            print(f'  with governance and freight ({round(freight, 1)}), pay outside the first band and transport:',
+                  *(f'{k} {round(s, 1)}%' for k, s in zip(GROUPS, beyond)))
+            print('  bands:', f'first {round(first, 1)}, governance {round(gov, 1)}, freight {round(freight, 1)},',
+                  *(f'{k} {round(rest * s / 100, 1)},' for k, s in zip(GROUPS, beyond)),
+                  f'work {round(rest * (1 - b2), 1)}; before the work {round(100 - rest * (1 - b2), 1)}')
 
 
 if __name__ == '__main__':

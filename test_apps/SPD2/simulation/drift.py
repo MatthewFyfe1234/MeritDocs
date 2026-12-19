@@ -31,7 +31,8 @@ from simulation.progress import Progress
 from simulation.scoring import interval, spearman
 
 MIN, CAP = 20, 4000
-DATASETS = ("sf-buildings", "scales", "msha", "bpic2012", "moodle", "wahis", "hot", "taipei")
+DATASETS = ("sf-buildings", "scales", "msha", "bpic2012", "moodle", "wahis", "hot", "taipei", "washington",
+            "nyc-parks")
 
 
 def when(t):

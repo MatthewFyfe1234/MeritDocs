@@ -39,7 +39,7 @@ def periods():
     import re
     import business
     from business.analysis.forecasting import percentile
-    from importers.import_dslib import PROJECTS, SOURCE, classify, slug
+    from importers.import_dslib import PROJECTS, SOURCE, steps_of
     from importers.xlsx import workbook
     import preparation
     M = business.load_model("dslib-it")
@@ -54,10 +54,8 @@ def periods():
         if code not in M["selections"]:
             continue
         sheets, rows = workbook(next(SOURCE.glob(f"{code}*.xlsx")))
-        schedule = [r for r in rows("Baseline Schedule")[2:] if r and r[0] is not None and str(r[2]).count(".") >= 2]
-        steps = {r.step for r in M["trace"] if r.project == code}
-        step = {str(r[0]): slug(classify(r[1])[0]) for r in schedule}
-        step = {a: s for a, s in step.items() if s in steps}
+        schedule = [r for r in rows("Baseline Schedule")[2:] if r and r[0] is not None]
+        step = steps_of(schedule, code, {r.step for r in M["trace"] if r.project == code})
         overview = [r for r in rows("Tracking Overview")[2:] if r and r[0]]
         head = rows("Tracking Overview")[1]
         tps = [s for s in sheets if s.startswith("Project Control") or re.fullmatch(r"TP\d+", s)]

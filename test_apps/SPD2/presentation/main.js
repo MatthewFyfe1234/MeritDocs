@@ -176,8 +176,19 @@ fetch("/api/datasets")
       tab.addEventListener("click", () => show(d.id));
       tabs.append(tab);
     }
-    document.body.append(el("span", "credit"));     // above the tabs, so a long credit cannot make them taller
-    document.fonts.ready.then(() => tabs.querySelectorAll(".tab").forEach(fitTab));
+    const credit = el("span", "credit");             // on one line, so a long credit cannot make the tabs taller
+    tabs.append(credit);
+    document.fonts.ready.then(() => {
+      const all = [...tabs.querySelectorAll(".tab")];
+      all.forEach(fitTab);
+      // two rows of about equal width (2026-12-18), not the first filled before the second: a break where the tabs'
+      // running width passes half their total, the credit ending the first row
+      const widths = all.map(t => parseFloat(t.style.width));
+      const half = widths.reduce((a, b) => a + b, 0) / 2;
+      let run = 0;
+      const k = widths.findIndex(w => (run += w) >= half);
+      if (k > 0 && k < all.length - 1) all[k].after(credit, el("span", "tab-break"));
+    });
     const [wanted, project] = decodeURIComponent(location.hash.slice(1)).split("/");
     if (list.some(d => d.id === wanted)) show(wanted, project ?? null);
     else show(list[0].id);

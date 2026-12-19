@@ -378,6 +378,37 @@ def moment(serial):
     return (datetime(1899, 12, 30) + timedelta(days=float(serial))).isoformat(timespec="minutes")
 
 
+def placements(schedule, project):
+    """The step and subsystem of each row of a project's baseline schedule, {row id: (step, subsystem)}: by its phases
+       for a project in PHASED (a milestone aside), else by its name (classify)."""
+    wbs = {str(r[2]): norm(r[1]) for r in schedule}
+
+    def placed(r):
+        if hours(r[7]) != 0:
+            code = str(r[2]).split(".")
+            path = " > ".join(wbs.get(".".join(code[:k]), "") for k in range(2, len(code)))
+            for p, phase, name, step, sub in PHASED:
+                if p == project and re.fullmatch(phase, path) and re.fullmatch(name, norm(r[1])):
+                    return step, {"name": norm(r[1]), "phase": path.split(" > ")[-1], None: None}[sub]
+        return classify(r[1])
+
+    return {r[0]: placed(r) for r in schedule}
+
+
+def activities(schedule):
+    """The rows of a baseline schedule that are activities, the project and its phases left out."""
+    codes = [str(r[2]) for r in schedule]
+    return [r for r in schedule if str(r[2]).count(".") >= 2
+            and not any(c.startswith(str(r[2]) + ".") for c in codes)]
+
+
+def steps_of(schedule, project, recorded):
+    """{activity id, as text: the step its record is kept under}, for the activities at the steps recorded."""
+    named = placements(schedule, project)
+    step = {str(r[0]): slug(named[r[0]][0]) for r in activities(schedule)}
+    return {a: s for a, s in step.items() if s in recorded}
+
+
 def read_project(path):
     """One project's leaf activities, milestones included: {id, name, milestone, preds, employee, start,
        hours, cost, planned hours, planned cost}, start, hours and cost from the last tracking period, the
@@ -388,25 +419,9 @@ def read_project(path):
     tracking = [s for s in sheets if s.startswith("Project Control") or re.fullmatch(r"TP\d+", s)]
     actual = {r[0]: r for r in rows(tracking[-1])[3:] if r and r[0] is not None}
     cell = lambda r, k: r[k] if len(r) > k else None
-    project = path.stem.split(" ")[0]
-    wbs = {str(r[2]): norm(r[1]) for r in schedule}
-
-    def placed(r):
-        """The step and subsystem of a row: by its phases for a project in PHASED (a milestone aside), else by its
-           name (classify)."""
-        if hours(r[7]) != 0:
-            code = str(r[2]).split(".")
-            path = " > ".join(wbs.get(".".join(code[:k]), "") for k in range(2, len(code)))
-            for p, phase, name, step, sub in PHASED:
-                if p == project and re.fullmatch(phase, path) and re.fullmatch(name, norm(r[1])):
-                    return step, {"name": norm(r[1]), "phase": path.split(" > ")[-1], None: None}[sub]
-        return classify(r[1])
-
-    named = {r[0]: placed(r) for r in schedule}
+    named = placements(schedule, path.stem.split(" ")[0])
     acts = []
-    for r in schedule:
-        if str(r[2]).count(".") < 2 or any(c.startswith(str(r[2]) + ".") for c in wbs):
-            continue                                     # the project and its phases, not activities
+    for r in activities(schedule):
         a = actual.get(r[0], [])
         name, component = named[r[0]]
         acts.append({

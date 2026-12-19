@@ -117,6 +117,8 @@ def where(steps, forecast, both, metric, say):
 
 def main(which):
     names = [d for d, *_ in RUNS]
+    if which not in ("all", *names):                     # said plainly (2026-12-18; before, nothing printed)
+        sys.exit(f"step_spread: {which} is not in simulation.descriptors.RUNS; one of {', '.join(names)}")
 
     def act(item):
         dataset, metric, _ = item

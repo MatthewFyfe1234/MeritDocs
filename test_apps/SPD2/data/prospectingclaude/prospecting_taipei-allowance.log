@@ -1,0 +1,33 @@
+taipei: 6015 new buildings; the rule gives the months allowed exactly on 94%
+  by permit year: 2000 to 2004 72% of 1238, 2005 to 2009 100% of 2245, 2010 to 2014 100% of 1240, 2015 to 2019 100% of 817, 2020 to 2024 100% of 472
+  the months taken, least squares: 14.5, and 2.6 a basement level, 0.7 a storey (the rule: 0, 4, 3)
+  share of the allowance taken, by basement levels: 0 (835) median 1.80, over 78%; 1 (1611) median 0.88, over 41%; 2 (1523) median 0.67, over 22%; 3 (1197) median 0.60, over 15%; 4 (548) median 0.56, over 8%; 5 or more (301) median 0.47, over 6%
+  share of the allowance taken, by storeys: to 3 (881) median 2.06, over 87%; to 5 (955) median 1.05, over 53%; to 7 (1310) median 0.74, over 25%; to 10 (942) median 0.63, over 17%; to 14 (1308) median 0.53, over 8%; over 14 (619) median 0.49, over 3%
+
+evaluation-days-with-allowance: taipei days, 500 projects tested
+  whole project: model 38%, baseline 42%, scored on 441 (forecast: model 441, baseline 441, both 441)
+  over at r 0.5 (nominal 0.50): model 0.74, baseline 0.79
+  over at r 0.8 (nominal 0.20): model 0.56, baseline 0.61
+  over at r 0.9 (nominal 0.10): model 0.43, baseline 0.46
+  step apply (n 500): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step approve (n 500): model 68%, plain 52%, over at r 0.5 / 0.8 0.71 / 0.48
+  step build (n 500): model 43%, plain 59%, over at r 0.5 / 0.8 0.75 / 0.53
+  step permit (n 500): model 60%, plain 62%, over at r 0.5 / 0.8 0.56 / 0.31
+  step start (n 500): model 70%, plain 64%, over at r 0.5 / 0.8 0.60 / 0.34
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.56
+      check baseline: exceeded at r 0.8 in 0.61
+
+evaluation-days-without-allowance: taipei days, 500 projects tested
+  whole project: model 37%, baseline 41%, scored on 441 (forecast: model 441, baseline 441, both 441)
+  over at r 0.5 (nominal 0.50): model 0.75, baseline 0.79
+  over at r 0.8 (nominal 0.20): model 0.56, baseline 0.62
+  over at r 0.9 (nominal 0.10): model 0.43, baseline 0.46
+  step apply (n 500): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step approve (n 500): model 68%, plain 52%, over at r 0.5 / 0.8 0.71 / 0.48
+  step build (n 500): model 42%, plain 59%, over at r 0.5 / 0.8 0.75 / 0.52
+  step permit (n 500): model 60%, plain 62%, over at r 0.5 / 0.8 0.56 / 0.31
+  step start (n 500): model 70%, plain 64%, over at r 0.5 / 0.8 0.60 / 0.34
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.56
+      check baseline: exceeded at r 0.8 in 0.62

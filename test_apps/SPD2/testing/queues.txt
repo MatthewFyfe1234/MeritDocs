@@ -1,14 +1,12 @@
-# How many tests of each queue run at once. Change a number and save; 0 holds the queue.
-# For the order, add "shortest first" or "longest first" after the number, such as 4, shortest first; else as listed.
+# How many tests of each type run at once. Change a number and save; 0 holds the type.
+# A limit within a type goes by each test's last run (lengths.txt): "supporting over 15 minutes: 5", or "over 2 GB".
+# A test never timed counts as over a length. Order: "longest first" or "shortest first", else as listed.
 
-# Main results: did the new masters and descriptors change the forecasts? Up to about 3 GB each
-main big: 0
+# Main results: did the new masters and descriptors change the forecasts?
+main: 10
 
-# Main results that need less memory, and the SNN tests
-main small: 5
+# Validation of the main results, and supporting findings
+supporting: 10
+supporting over 15 minutes: 6
 
-# Validation of the main results, and supporting findings: expected under 15 minutes each
-supporting short: 15
-
-# The same, 15 minutes or more each, some of them hours
-supporting long: 5
+longest first

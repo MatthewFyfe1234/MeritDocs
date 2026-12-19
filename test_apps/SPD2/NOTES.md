@@ -1,34 +1,39 @@
 # SPD2 notes (chopping board)
 
-Temporary. Open items only; delete each once resolved or moved into the paper. A dataset's own items are in its data/<id>/NOTES.md.
+Temporary. Open items only; delete each once resolved or moved into the paper. A dataset's own items are in its data/<id>/NOTES.md, stale results in data/prospectingclaude/reproduce.txt.
+
+## After the reruns listed 2026-12-17
+
+- data/dslib-it/RESULTS.md: rewrite Against earned value, The project's own record, Pooled over the tracking periods and Against earned schedule.
+- EVIDENCE.md: the earned value and merged-jobs lines (the houses' 23% is from before the fix).
+- The courts' transfer and the loans' added downstream, from their new outputs.
+
+## Central data report, to change
+
+- Plan: Moodle's allocation from the trace no longer shown.
+- Forecasting & risk: no shared factor for steps running long together; more nodes, more overrun in the machine shop only; performance criteria help in 7 of 11 sources, and in LaDe and Taipei against a forecast that knows the agent; experience criteria in Moodle and the permits.
+- Control: the own record no longer shown for the machine shop; a half-way overrun warns of the steps still to come clearly in the machine shop only; the courts during progress level.
+- Machine shop: forecast by month 27% against 53%; a floor of five records 37% against 40%.
+- Moodle: the floors (r 0.8 and experience shown, level not).
+- Sources table: the mines 6 steps and 9,490 agents, the courts 12 and 6,312, the outbreaks 14.
+- When their pages are written: the mines' final order is a period set by law; an outbreak's end means different things by country; ETP beside HOT and Moodle for self-selection.
+
+## To decide
+
+- Running steps counted as at least as long as they had run: in the model (business/ and the paper's Forecasting), every forward figure then rerun, or a sensitivity reported beside the forward figures.
+- HOT: in the main set, or kept only for experience counted from a volunteer's first task.
+- Texas's road contracts (data.texas.gov, h3h6-qwdh with de7b-7dna): save a copy each month, as only current contracts are kept.
 
 ## To do
 
-- own_record: the fit draws only on the other checkpoints tested, so fitted on those finished before each began few qualify where the tested sit in one stretch (HOT 1 of 50, DSLIB construction and MSHA by time none, the courts after one and three steps none): widen the pool to the past's projects, then rerun and write up again.
-- tally: drop the run with no context (nothing reads it since 2026-12-16) when the tally next needs rerunning.
-- Not listed: etp-specification-delivered.txt (etp.specification delivered <scratch>), which needs the delivering pull requests' read-back folder from the importer.
-- No test makes Moodle's evaluation-turnaround-nocontext-words.json any more: decide whether its passage stays (a dated trial, not read).
-- Tests naming their descriptors (descriptors kinds, only=, without=): since 2026-12-08 a named descriptor is read at every step, not only where its node serves, so "numerical alone" and "categorical alone" are not quite the model with the other kind dropped, and DSLIB IT's numerical run forecasts nothing in common with the rest. Decide whether to leave the others unbound instead, as dslib_it/planned.py now does, then rerun (EVIDENCE.md's Each kind alone).
-- taipei, from the first runs: Apply for permit timed at 0 days (infinite error by step); at filing only 2 buildings forecast by every arm (baseline-bound-cap-filed.txt); an arm forecasting Approve permit without its hindsight descriptors.
-- wahis: why Poland is no longer forecast well from other countries' outbreaks (32% to 82% at 10 of its own) since the outbreaks nearby are read.
-- Central data report, after the reruns: the contractor's gain in the permits' ladder is gone once the work is described; the descriptors' gain is now clear there; the mines and the courts beat the baseline on a proper score; the courts during progress are level, no longer behind.
-- Central data report, after the test review's reruns (2026-12-16): fitted only on projects already finished, the own record's gain (the machine shop, the permits after review) and the shared factor of steps running long together (the machine shop, the permits) are no longer shown; Moodle's allocation from the trace is gone (48 of 50 placebos as quick); among floors, Moodle's level floor gone and its experience floor shown, and Taipei's r 0.8 floor holds even against the agent's own forecast, as LaDe's level floor does.
-- Central data report, after the reruns of 2026-12-17: the machine shop's experienced agents (a floor of five) now forecast their jobs a little better (37% against 40%), the courts' worse (65% against 60%); SF's month beats its four placebos (88% against 91-94%) and the capped comparison has the model ahead on the pinball loss; the courts with running steps counted are level with the baseline; second modes gone at LaDe's pickups and, once described, the tablets' production.
-- Central data report, wahis: an outbreak's end means different things by country, 40% under EU rules ending sooner than the rules allow (RESULTS.md, Times against the protocols' periods), so no comparison of countries' speed.
-- Central data report, to change there: msha's process (six steps, the contest) and its figures after the rerun; Final order a period set by law, so easy to forecast by construction; etp beside hot and moodle in the self-selection line.
-- hot: decide whether to take it out of the main set, keeping it for experience counted from a volunteer's first task (EVIDENCE.md), which no other source has.
-- Better descriptors, not added: poultry density around an outbreak (the FAO's maps), msha's inspection handbook.
-- New datasets, fetched (importers/fetch_cities.py; sources in each source/SOURCES.md), to build in this order, rationale and master process first for review:
-  - nyc-trees: request, inspection, risk, work order, task, with labour and travel hours, staff, contracted quantities and cost; hours only 2017 to 2019, crews not followed over time.
-  - taipei: built 2026-12-16 (importers/import_taipei.py), first runs 2026-12-17 (RESULTS.md); its open points in RATIONALE.md, Proposals, first the permit as a node and the supervisor.
-  - washington: public works, every firm's planned and actual filing on a project: hours by trade, workers, pay, dates, contract amounts; 10,533 firms with 10 or more projects; thinly described, the hours filed by the firms themselves. For TBP, with taipei.
-  - cincinnati-fleet: vehicle repairs, labour hours, parts, downtime, due and finished; estimates on routine servicing only; the same vehicles return; no mechanic. For SNN, with nyc-trees.
-  - nyc-parks: design, procurement and construction; thinly described but for the park's own assets.
-  - Looked at and left out: US Forest Service fuel treatments (one cost repeated over many sites, award dates set to completion for its own crews), Colombia's SECOP II (one step), New York's schools (165 with all three phases finished) and citywide projects (briefly described), California's school funding (no construction dates). Possible, its fields unconfirmed: US patent examination (PatEx).
-- Texas's road contracts (data.texas.gov, Recapitulation h3h6-qwdh with Bid Tabulations de7b-7dna): decide whether to save a copy each month, as only current contracts are kept.
-- mimic-iv-hospital SNN test 25 (the cut widened, a full reimport): decide whether to run it.
-- Masters against published protocols: the unactioned points in each data/<id>/RATIONALE.md, under Proposals; sources in data/<id>/source/SOURCES.md (wahis, scales, sf-buildings, msha so far).
-- Cross-dataset files with no sections (risk, overlap, attribution, hardening, trust-deliveries) are flagged stale on any dataset's rebuild, though most read few datasets: decide whether each test should state what it read (a "reads:" line reproduce honours) or leave it.
-- mimic-iv-hospital, untried: the selection growing as its tiers are reached (the diagnoses carry no time; a proxy, the first related event); the service holding the patient as a context; acting evidence for Cardiology and Inpatient care in derived_teams (their service and ward doses only); radiology over-brought for psychoses by the generalist's tier.
-- Running steps counted as at least as long as they had run (simulation/running_bound.py): decide whether the model does this (business/ and the paper's Forecasting), then rerun every forward figure with it, the main and descriptor runs, calibration, contracts and jobs; or keep the forward figures and report the bounded ones beside them as a sensitivity. The unbounded forward figures are known to run over (the permits' jobs 0.60, bounded 0.46; the whole permit 90%, bounded 68%, 2026-12-16).
-- Allocation simulated with and without the trace (the one gap left from review): agents whose true level and spread at each step are set from their records around the model's forecast; projects run through simulation/simulator twice, contracts taken at random (policy.self_select, without the trace) and by the lowest forecast in each eligible agent's context (with it); project time and overruns compared on the same projects. The worth shown rests on the agents' differences being real (within-week persistence supports it); state that.
+- Cross-dataset files with no sections (risk, overlap, attribution, hardening, trust-deliveries, executors-summary, conformal, wellformed and others) are flagged stale on any dataset's rebuild, a new dataset's too, though they read few datasets: have each test state what it read, so reproduce goes by that.
+
+- Tests to save their key figures to one file a dataset, the tables built from it and the figures left in prose checked against it: Moodle first (main evaluation, bounded comparison, floors).
+- Allocation simulated with and without the trace: agents given their recorded level and spread, the same projects run twice, contracts taken at random and by the lowest forecast; time and overruns compared. It rests on the agents' differences being real.
+- New datasets, fetched, to build in this order, rationale and master process first for review: cincinnati-fleet (for SNN, with nyc-trees). What each holds is in its source/SOURCES.md.
+- nyc-parks: built 2026-12-18, the masters to review in the UI (data/nyc-parks/RATIONALE.md); then its main evaluation and the plan comparison.
+- Test code, when each next needs rerunning:
+  - iv_preference: resample the agents; unit_did: the adopting unit against each other unit in turn.
+  - Tests reading saved evaluations (conformal, plan_paired, where_level and the rest): through saved_runs, which checks their age.
+  - plan_mix: draw by project and step, as its draws follow set order; then combined.
+  - tally: drop the run with no context.

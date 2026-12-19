@@ -4,8 +4,8 @@
 
    as built   the master as imported
    links      half the arcs between steps the importer reasoned (basis "reasoned") dropped, DRAWS times
-   grain      each job's steps merged into one step, their records summed on it; an arc between jobs against the
-              order their first steps take in the master is dropped, so no cycle forms
+   grain      each job's steps merged into one step, their records and their plans summed on it; an arc between jobs
+              against the order their first steps take in the master is dropped, so no cycle forms
    order      each job's steps chained in a random order, its arcs within the job replaced, DRAWS draws that keep
               the process acyclic
 
@@ -26,6 +26,7 @@
    py -m simulation.master_sensitivity <dataset>|all [draws]     writes the dataset's section of
                                                          data/prospectingclaude/master-sensitivity.txt"""
 
+import copy
 import json
 import random
 import statistics as st
@@ -35,8 +36,10 @@ from dataclasses import replace
 from business import DATA
 from business.structure.mapping import Mapping
 from business.structure.process import Arc, MasterProcess, Metric, Step
+from business.structure.specification import Descriptor
 from simulation import across, evaluation, results
 from simulation.descriptors import RUNS
+from simulation.plans import step_plans
 from simulation.prospecting import model
 
 CAP, DRAWS = 300, 3
@@ -77,6 +80,47 @@ def links(G, inferred, rng):
     return replace(G, arcs=[a for a in G.arcs if id(a) not in dropped])
 
 
+def named_for_jobs(M, job):
+    """The specification, selections and uses with each descriptor that names the steps it informs naming their jobs,
+       for the steps merged (2026-12-17; before, the names matched no step, so the houses' forecast lost their plan and
+       the courts' and Taipei's a descriptor each). A plan given a step at a time ("planned cost, vent-1") becomes the
+       job's: its steps' summed (simulation.plans), on the root, as the job's plan would be given."""
+    T, selections = copy.deepcopy(M["T"]), copy.deepcopy(M["selections"])
+    uses = {m: None if u is None else set(u) for m, u in M["uses"].items()}
+    plans = {}                                           # {plan: {(node, name): the descriptor's jobs}}
+    for x in T.nodes.values():
+        for k, d in enumerate(x.descriptors):
+            if d.steps is None:
+                continue
+            x.descriptors[k] = replace(d, steps=frozenset(job[s] for s in d.steps))
+            base, _, step = d.name.partition(", ")
+            if step and d.kind == "numerical":
+                plans.setdefault(base, {})[(x.id, d.name)] = x.descriptors[k].steps
+    root = T.nodes[T.root]
+    for base, parts in plans.items():
+        jobs = sorted(set().union(*parts.values()))
+        name = {j: f"{base} of the job, {j}" for j in jobs}
+        root.descriptors += [Descriptor(name[j], "numerical", steps=frozenset({j})) for j in jobs]
+        for i, S in selections.items():
+            total = {}
+            for s, v in step_plans(M["selections"][i], M["T"], M["mu"], base).items():
+                total[job[s]] = total.get(job[s], 0) + v
+            top = next(x for x in S.instances.values() if x.node == T.root)
+            top.values.update({name[j]: v for j, v in total.items() if j in name})
+        for u in uses.values():                          # read where its steps' were, in their place
+            if u is not None and (read := set(parts) & u):
+                u -= set(parts)
+                u |= {(T.root, name[j]) for k in read for j in parts[k]}
+        for x in T.nodes.values():
+            x.descriptors = [d for d in x.descriptors if (x.id, d.name) not in parts]
+        for S in selections.values():
+            for x in S.instances.values():
+                for node, d in parts:
+                    if node == x.node:
+                        x.values.pop(d, None)
+    return {"T": T, "selections": selections, "uses": uses}
+
+
 def grain(M):
     G = M["G"]
     job, place = {s: G.steps[s].job for s in G.steps}, rank(G)
@@ -94,7 +138,7 @@ def grain(M):
     steps = {j: Step(j, G.jobs[j].name, j) for j in first}
     metrics = {m: Metric(x.name, x.kind, None if x.steps is None else {job[s] for s in x.steps}, x.depends)
                for m, x in G.metrics.items()}
-    changed = {"G": MasterProcess(steps, arcs, metrics, G.jobs),
+    changed = {**named_for_jobs(M, job), "G": MasterProcess(steps, arcs, metrics, G.jobs),
                "mu": Mapping({n: {job[s] for s in ss} for n, ss in M["mu"].steps.items()}),
                "trace": [replace(r, step=job[r.step]) for r in M["trace"]],
                "contexts": {}, "given": {}, "credited": {}}

@@ -1,0 +1,55 @@
+washington: the selections as known 0 days after bid: 22,363 parts with steps, 93,906 as they ended
+
+known-days-after-bid: washington days, 500 projects tested
+  whole project: model 113%, baseline 59%, scored on 336 (forecast: model 349, baseline 370, both 336)
+  over at r 0.5 (nominal 0.50): model 0.80, baseline 0.55
+  over at r 0.8 (nominal 0.20): model 0.61, baseline 0.38
+  over at r 0.9 (nominal 0.10): model 0.49, baseline 0.32
+  step abatement (n 32): model 2%, plain 76%, over at r 0.5 / 0.8 1.00 / 0.00
+  step affidavits (n 500): model 75%, plain 73%, over at r 0.5 / 0.8 0.55 / 0.33
+  step bid (n 500): model 100%, plain 100%, over at r 0.5 / 0.8 0.45 / 0.24
+  step boiler (n 8): model -, plain -, over at r 0.5 / 0.8 - / -
+  step carpentry (n 208): model 81%, plain 146%, over at r 0.5 / 0.8 0.64 / 0.55
+  step casework (n 21): model -, plain -, over at r 0.5 / 0.8 - / -
+  step ceiling (n 55): model -, plain -, over at r 0.5 / 0.8 - / -
+  step cleaning (n 12): model -, plain -, over at r 0.5 / 0.8 - / -
+  step close (n 219): model 88%, plain 94%, over at r 0.5 / 0.8 0.64 / 0.41
+  step concrete (n 59): model -, plain -, over at r 0.5 / 0.8 - / -
+  step concrete-delivery (n 57): model -, plain -, over at r 0.5 / 0.8 - / -
+  step drywall (n 77): model 506%, plain 164%, over at r 0.5 / 0.8 1.00 / 1.00
+  step drywall-finish (n 83): model 289%, plain 142%, over at r 0.5 / 0.8 0.50 / 0.50
+  step earthworks (n 107): model 51%, plain 868%, over at r 0.5 / 0.8 0.00 / 0.00
+  step elevator (n 16): model 100%, plain 100%, over at r 0.5 / 0.8 0.00 / 0.00
+  step fence (n 48): model 887%, plain 185%, over at r 0.5 / 0.8 1.00 / 1.00
+  step flooring (n 128): model 191%, plain 1230%, over at r 0.5 / 0.8 1.00 / 1.00
+  step glazing (n 73): model -, plain -, over at r 0.5 / 0.8 - / -
+  step haulage (n 90): model inf%, plain 68%, over at r 0.5 / 0.8 1.00 / 1.00
+  step heating (n 16): model -, plain -, over at r 0.5 / 0.8 - / -
+  step insulation (n 71): model 84%, plain 88%, over at r 0.5 / 0.8 0.33 / 0.00
+  step labouring (n 229): model 92%, plain 97%, over at r 0.5 / 0.8 0.78 / 0.11
+  step landscape (n 40): model -, plain -, over at r 0.5 / 0.8 - / -
+  step low-voltage (n 102): model 323%, plain 299%, over at r 0.5 / 0.8 0.83 / 0.67
+  step machinery (n 7): model -, plain -, over at r 0.5 / 0.8 - / -
+  step markings (n 24): model -, plain -, over at r 0.5 / 0.8 - / -
+  step masonry (n 39): model -, plain -, over at r 0.5 / 0.8 - / -
+  step metalwork (n 22): model -, plain -, over at r 0.5 / 0.8 - / -
+  step other (n 10): model -, plain -, over at r 0.5 / 0.8 - / -
+  step paint (n 127): model 253%, plain 169%, over at r 0.5 / 0.8 1.00 / 1.00
+  step pipe-insulation (n 104): model 39%, plain 7%, over at r 0.5 / 0.8 1.00 / 0.00
+  step plaster (n 18): model -, plain -, over at r 0.5 / 0.8 - / -
+  step playground (n 12): model -, plain -, over at r 0.5 / 0.8 - / -
+  step plumbing (n 175): model 100%, plain 22%, over at r 0.5 / 0.8 0.67 / 0.00
+  step power (n 266): model 258%, plain 364%, over at r 0.5 / 0.8 1.00 / 1.00
+  step refrigeration (n 65): model inf%, plain 100%, over at r 0.5 / 0.8 0.80 / 0.80
+  step roof (n 120): model 56%, plain 422%, over at r 0.5 / 0.8 0.00 / 0.00
+  step sewer-water (n 23): model -, plain -, over at r 0.5 / 0.8 - / -
+  step sheet-metal (n 223): model 93%, plain 99%, over at r 0.5 / 0.8 0.00 / 0.00
+  step signs (n 17): model -, plain -, over at r 0.5 / 0.8 - / -
+  step sprinklers (n 74): model inf%, plain 87%, over at r 0.5 / 0.8 0.50 / 0.50
+  step start (n 500): model 96%, plain 100%, over at r 0.5 / 0.8 0.52 / 0.30
+  step steel (n 62): model 100%, plain 100%, over at r 0.5 / 0.8 0.00 / 0.00
+  step survey (n 35): model 17%, plain 377%, over at r 0.5 / 0.8 0.00 / 0.00
+  step tile (n 29): model -, plain -, over at r 0.5 / 0.8 - / -
+  step traffic (n 13): model -, plain -, over at r 0.5 / 0.8 - / -
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.61

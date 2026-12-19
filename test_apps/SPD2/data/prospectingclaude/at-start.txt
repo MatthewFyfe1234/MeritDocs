@@ -55,11 +55,28 @@ msha days: 200 projects forecast from the root alone; 200 of them with peers tak
     baseline, course known  error  21%  over 0.65 / 0.39 / 0.32
     model, all but contest  error  20%  over 0.66 / 0.35 / 0.28
 
-== taipei  (made 2026-12-17 01:19)
-taipei days: 188 projects forecast from the root alone; 181 of them with peers taking more than one course
-  on the 174 every forecast covers: typical error and over at r 0.5 / 0.8 / 0.9 (nominal 0.50 / 0.20 / 0.10)
-    model                   error  47%  over 0.72 / 0.51 / 0.29
-    baseline                error  43%  over 0.79 / 0.57 / 0.45
-    model, course known     error  33%  over 0.70 / 0.52 / 0.40
-    baseline, course known  error  44%  over 0.73 / 0.54 / 0.44
+== taipei  (made 2026-12-18 17:56)
+taipei days: 188 projects forecast from the root alone; 171 of them with peers taking more than one course
+  on the 130 every forecast covers: typical error and over at r 0.5 / 0.8 / 0.9 (nominal 0.50 / 0.20 / 0.10)
+    model                   error  61%  over 0.73 / 0.50 / 0.38
+    baseline                error  37%  over 0.79 / 0.57 / 0.47
+    model, course known     error  37%  over 0.67 / 0.55 / 0.49
+    baseline, course known  error  45%  over 0.74 / 0.60 / 0.52
+    model, permit undescribed error  33%  over 0.70 / 0.57 / 0.43
+
+== washington  (made 2026-12-18 17:57)
+washington days: 200 projects forecast from the root alone; 169 of them with peers taking more than one course
+  on the 93 every forecast covers: typical error and over at r 0.5 / 0.8 / 0.9 (nominal 0.50 / 0.20 / 0.10)
+    model                   error  55%  over 0.49 / 0.27 / 0.18
+    baseline                error  56%  over 0.56 / 0.34 / 0.28
+    model, course known     error  48%  over 0.46 / 0.24 / 0.17
+    baseline, course known  error  56%  over 0.56 / 0.34 / 0.28
+
+== nyc-parks  (made 2026-12-18 18:01)
+nyc-parks days: 152 projects forecast from the root alone; 113 of them with peers taking more than one course
+  on the 35 every forecast covers: typical error and over at r 0.5 / 0.8 / 0.9 (nominal 0.50 / 0.20 / 0.10)
+    model                   error  39%  over 0.60 / 0.57 / 0.46
+    baseline                error  41%  over 0.66 / 0.60 / 0.51
+    model, course known     error  35%  over 0.63 / 0.54 / 0.49
+    baseline, course known  error  34%  over 0.66 / 0.63 / 0.57
 

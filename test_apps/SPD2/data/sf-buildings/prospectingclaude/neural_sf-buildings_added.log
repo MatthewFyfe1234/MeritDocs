@@ -1,0 +1,16 @@
+sf-buildings days: a new option's records added, 11550 past projects
+  Frame (3588 past projects); 290 later steps of projects without it, 291 with
+    model: moved 0.086; error 85% to 94%; with the option 87%
+    network trained again: moved 0.098; error 86% to 84%; with the option 79%
+    network trained on the new only: moved 0.296; error 86% to 144%; with the option 74%
+    network from another start, nothing added: moved 0.083
+  Walls and ceilings (2655 past projects); 290 later steps of projects without it, 288 with
+    model: moved 0.049; error 88% to 88%; with the option 94%
+    network trained again: moved 0.084; error 78% to 83%; with the option 76%
+    network trained on the new only: moved 0.217; error 78% to 84%; with the option 76%
+    network from another start, nothing added: moved 0.101
+  Foundation (1276 past projects); 294 later steps of projects without it, 287 with
+    model: moved 0.024; error 92% to 90%; with the option 96%
+    network trained again: moved 0.087; error 82% to 86%; with the option 75%
+    network trained on the new only: moved 0.193; error 82% to 94%; with the option 83%
+    network from another start, nothing added: moved 0.110

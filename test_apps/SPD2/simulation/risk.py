@@ -27,7 +27,7 @@ MIN = 10
 RUNS = [("levy", "hours", "agents"), ("levy", "hours", "tools"), ("lade", "minutes", "agents"), ("hot", "work", "agents"),
         ("msha", "hours", "agents"), ("sf-buildings", "days", "agents"), ("bpic2012", "work", "agents"),
         ("moodle", "work", "agents"), ("scales", "duration", "agents"), ("wahis", "days", "agents"),
-        ("taipei", "days", "agents")]
+        ("taipei", "days", "agents"), ("washington", "days", "agents")]
 
 
 def iqr(xs):

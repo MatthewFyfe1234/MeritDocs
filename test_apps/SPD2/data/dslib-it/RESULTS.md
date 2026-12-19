@@ -254,13 +254,13 @@ forecast either way: the first half's eight projects leave some step of every jo
 
 ### Against earned schedule, at the tracking periods
 
-The final duration in working days at each period (earned-schedule.txt, 2026-12-05; through the houses' test, the
+The final duration in working days at each period (dslib-earned-schedule.txt, 2026-12-05; through the houses' test, the
 days elapsed and the root's actual duration bridging working hours to the EAC(t)'s finish): the model 50%, 39%, 21%,
 19% and 7% by period, over at r 0.8 0.73, 0.79, 0.56, 0.25, 0.50; earned schedule at PF = 1 16%, 10%, 7%, 9%, 8%
 (SPI(t) 328% and 27% at the first two, far off). Earned schedule at PF = 1 leads until the fifth period (2 projects);
 the project's own record changes little (51%, 39%, 21%, 13%, 4%). C2015-22 not scored: a step with no forecast.
 
-With the plan inside the model (earned-schedule.txt, rerun 2026-12-05; as for the houses, the dated plan's working
+With the plan inside the model (dslib-earned-schedule.txt, rerun 2026-12-05; as for the houses, the dated plan's working
 days from the earned schedule to the planned finish times the remaining work's ratio of actual to planned, drawn step
 by step from the other projects): 8.7%, 4.7%, 3.5%, 3.7% and 4.5% by period against PF = 1's 15.5%, 10.1%, 7.1%, 8.8%
 and 8.0%; closer in 11 of 15, 11 of 14, 8 of 9, 3 of 4 and 2 of 2; over at r 0.8 0.13, 0.14, 0.11, 0.25, 0.00. Given

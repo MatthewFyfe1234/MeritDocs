@@ -1,0 +1,9 @@
+etp turnaround: 344 projects tested, saved in evaluation-turnaround.json
+  whole project: model 96%, baseline 165%, scored on 344 (forecast: model 344, baseline 344, both 344, of 344)
+  over at r 0.5 (nominal 0.50): model 0.58, baseline 0.64
+  over at r 0.8 (nominal 0.20): model 0.38, baseline 0.43
+  over at r 0.9 (nominal 0.10): model 0.28, baseline 0.29
+  step await (n 344): model 610%, plain 2475%, over at r 0.5 / 0.8 0.64 / 0.30
+  step draft (n 344): model 100%, plain 100%, over at r 0.5 / 0.8 0.56 / 0.34
+  step merge (n 344): model 85%, plain 100%, over at r 0.5 / 0.8 0.46 / 0.30
+  step revise (n 344): model inf%, plain inf%, over at r 0.5 / 0.8 0.56 / 0.45

@@ -15,7 +15,7 @@ from simulation.prospecting import pct, two
 
 RUNS = {"moodle": "turnaround", "bpic2012": "turnaround", "scales": "duration", "sf-buildings": "days",
         "msha": "days", "wahis": "days", "hot": "work", "lade": "minutes", "pharma": "hours",
-        "taipei": "days"}
+        "taipei": "days", "washington": "days", "nyc-parks": "days"}
 
 
 def run(dataset):

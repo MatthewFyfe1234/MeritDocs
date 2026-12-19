@@ -1,0 +1,507 @@
+{
+  "id": "space",
+  "name": "Planting space",
+  "steps": [],
+  "descriptors": [
+    {
+      "name": "site",
+      "kind": "categorical"
+    },
+    {
+      "name": "borough",
+      "kind": "categorical"
+    },
+    {
+      "name": "community board",
+      "kind": "categorical"
+    },
+    {
+      "name": "overhead utilities",
+      "kind": "categorical"
+    }
+  ],
+  "children": [
+    {
+      "id": "tree",
+      "name": "Tree",
+      "steps": [],
+      "descriptors": [
+        {
+          "name": "genus",
+          "kind": "categorical"
+        },
+        {
+          "name": "diameter",
+          "kind": "numerical"
+        },
+        {
+          "name": "condition",
+          "kind": "categorical"
+        },
+        {
+          "name": "structure",
+          "kind": "categorical"
+        },
+        {
+          "name": "age",
+          "kind": "numerical"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "request",
+      "name": "Request",
+      "steps": [
+        "request"
+      ],
+      "descriptors": [
+        {
+          "name": "category",
+          "kind": "categorical"
+        },
+        {
+          "name": "type",
+          "kind": "categorical"
+        },
+        {
+          "name": "priority",
+          "kind": "categorical"
+        },
+        {
+          "name": "source",
+          "kind": "categorical"
+        },
+        {
+          "name": "complaint",
+          "kind": "categorical"
+        },
+        {
+          "name": "detail",
+          "kind": "categorical"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "inspection",
+      "name": "Inspection",
+      "steps": [
+        "inspect"
+      ],
+      "descriptors": [
+        {
+          "name": "type",
+          "kind": "categorical"
+        }
+      ],
+      "children": [
+        {
+          "id": "defect",
+          "name": "Defect",
+          "steps": [],
+          "descriptors": [
+            {
+              "name": "defect",
+              "kind": "categorical"
+            },
+            {
+              "name": "location",
+              "kind": "categorical"
+            },
+            {
+              "name": "failure",
+              "kind": "numerical"
+            },
+            {
+              "name": "impact",
+              "kind": "numerical"
+            },
+            {
+              "name": "consequence",
+              "kind": "numerical"
+            },
+            {
+              "name": "risk rating",
+              "kind": "numerical"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "order",
+      "name": "Work order",
+      "steps": [
+        "close"
+      ],
+      "descriptors": [
+        {
+          "name": "category",
+          "kind": "categorical"
+        },
+        {
+          "name": "type",
+          "kind": "categorical"
+        },
+        {
+          "name": "priority",
+          "kind": "categorical"
+        },
+        {
+          "name": "wire conflict",
+          "kind": "categorical"
+        },
+        {
+          "name": "equipment",
+          "kind": "categorical"
+        },
+        {
+          "name": "funding",
+          "kind": "categorical"
+        },
+        {
+          "name": "block size",
+          "kind": "numerical"
+        },
+        {
+          "name": "contract",
+          "kind": "categorical"
+        },
+        {
+          "name": "contract kind",
+          "kind": "categorical"
+        }
+      ],
+      "children": [
+        {
+          "id": "work-prune",
+          "name": "Pruning",
+          "steps": [
+            "prune"
+          ],
+          "descriptors": [
+            {
+              "name": "climbers and pruners in charge",
+              "kind": "numerical"
+            },
+            {
+              "name": "climbers and pruners",
+              "kind": "numerical"
+            },
+            {
+              "name": "park service workers",
+              "kind": "numerical"
+            },
+            {
+              "name": "city park workers",
+              "kind": "numerical"
+            },
+            {
+              "name": "foresters",
+              "kind": "numerical"
+            },
+            {
+              "name": "gardeners",
+              "kind": "numerical"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "work-remove",
+          "name": "Tree removal",
+          "steps": [
+            "remove"
+          ],
+          "descriptors": [
+            {
+              "name": "climbers and pruners in charge",
+              "kind": "numerical"
+            },
+            {
+              "name": "climbers and pruners",
+              "kind": "numerical"
+            },
+            {
+              "name": "park service workers",
+              "kind": "numerical"
+            },
+            {
+              "name": "city park workers",
+              "kind": "numerical"
+            },
+            {
+              "name": "foresters",
+              "kind": "numerical"
+            },
+            {
+              "name": "gardeners",
+              "kind": "numerical"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "work-stump",
+          "name": "Stump removal",
+          "steps": [
+            "stump"
+          ],
+          "descriptors": [
+            {
+              "name": "quantity",
+              "kind": "numerical"
+            },
+            {
+              "name": "unit",
+              "kind": "categorical"
+            },
+            {
+              "name": "method",
+              "kind": "categorical"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "work-clear",
+          "name": "Clear-up",
+          "steps": [
+            "clear"
+          ],
+          "descriptors": [
+            {
+              "name": "climbers and pruners in charge",
+              "kind": "numerical"
+            },
+            {
+              "name": "climbers and pruners",
+              "kind": "numerical"
+            },
+            {
+              "name": "park service workers",
+              "kind": "numerical"
+            },
+            {
+              "name": "city park workers",
+              "kind": "numerical"
+            },
+            {
+              "name": "foresters",
+              "kind": "numerical"
+            },
+            {
+              "name": "gardeners",
+              "kind": "numerical"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "work-other",
+          "name": "Other work",
+          "steps": [
+            "other"
+          ],
+          "descriptors": [
+            {
+              "name": "climbers and pruners in charge",
+              "kind": "numerical"
+            },
+            {
+              "name": "climbers and pruners",
+              "kind": "numerical"
+            },
+            {
+              "name": "park service workers",
+              "kind": "numerical"
+            },
+            {
+              "name": "city park workers",
+              "kind": "numerical"
+            },
+            {
+              "name": "foresters",
+              "kind": "numerical"
+            },
+            {
+              "name": "gardeners",
+              "kind": "numerical"
+            },
+            {
+              "name": "quantity",
+              "kind": "numerical"
+            },
+            {
+              "name": "unit",
+              "kind": "categorical"
+            },
+            {
+              "name": "method",
+              "kind": "categorical"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "work-bed",
+          "name": "Tree bed",
+          "steps": [
+            "bed"
+          ],
+          "descriptors": [
+            {
+              "name": "quantity",
+              "kind": "numerical"
+            },
+            {
+              "name": "unit",
+              "kind": "categorical"
+            },
+            {
+              "name": "method",
+              "kind": "categorical"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "work-sidewalk",
+          "name": "Sidewalk repair",
+          "steps": [
+            "sidewalk"
+          ],
+          "descriptors": [],
+          "children": []
+        },
+        {
+          "id": "work-guard",
+          "name": "Guard",
+          "steps": [
+            "guard"
+          ],
+          "descriptors": [
+            {
+              "name": "quantity",
+              "kind": "numerical"
+            },
+            {
+              "name": "unit",
+              "kind": "categorical"
+            },
+            {
+              "name": "method",
+              "kind": "categorical"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "work-plant",
+          "name": "Planting",
+          "steps": [
+            "plant"
+          ],
+          "descriptors": [
+            {
+              "name": "quantity",
+              "kind": "numerical"
+            },
+            {
+              "name": "unit",
+              "kind": "categorical"
+            },
+            {
+              "name": "method",
+              "kind": "categorical"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "work-treat",
+          "name": "Treatment",
+          "steps": [
+            "treat"
+          ],
+          "descriptors": [
+            {
+              "name": "climbers and pruners in charge",
+              "kind": "numerical"
+            },
+            {
+              "name": "climbers and pruners",
+              "kind": "numerical"
+            },
+            {
+              "name": "park service workers",
+              "kind": "numerical"
+            },
+            {
+              "name": "city park workers",
+              "kind": "numerical"
+            },
+            {
+              "name": "foresters",
+              "kind": "numerical"
+            },
+            {
+              "name": "gardeners",
+              "kind": "numerical"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "reinspection",
+      "name": "Later inspection",
+      "steps": [
+        "reinspect"
+      ],
+      "descriptors": [
+        {
+          "name": "type",
+          "kind": "categorical"
+        }
+      ],
+      "children": [
+        {
+          "id": "later-defect",
+          "name": "Defect found",
+          "steps": [],
+          "descriptors": [
+            {
+              "name": "defect",
+              "kind": "categorical"
+            },
+            {
+              "name": "location",
+              "kind": "categorical"
+            },
+            {
+              "name": "failure",
+              "kind": "numerical"
+            },
+            {
+              "name": "impact",
+              "kind": "numerical"
+            },
+            {
+              "name": "consequence",
+              "kind": "numerical"
+            },
+            {
+              "name": "risk rating",
+              "kind": "numerical"
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ]
+}

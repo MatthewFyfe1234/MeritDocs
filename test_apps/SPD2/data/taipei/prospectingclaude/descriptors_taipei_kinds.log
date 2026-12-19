@@ -1,39 +1,39 @@
 
 descriptors-numerical-days: taipei days, 500 projects tested
-  whole project: model 36%, baseline 45%, scored on 467 (forecast: model 467, baseline 467, both 467)
-  over at r 0.5 (nominal 0.50): model 0.75, baseline 0.84
-  over at r 0.8 (nominal 0.20): model 0.55, baseline 0.62
-  over at r 0.9 (nominal 0.10): model 0.40, baseline 0.43
+  whole project: model 36%, baseline 44%, scored on 467 (forecast: model 467, baseline 467, both 467)
+  over at r 0.5 (nominal 0.50): model 0.77, baseline 0.83
+  over at r 0.8 (nominal 0.20): model 0.56, baseline 0.61
+  over at r 0.9 (nominal 0.10): model 0.41, baseline 0.45
   step apply (n 500): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
-  step approve (n 500): model 61%, plain 55%, over at r 0.5 / 0.8 0.73 / 0.42
-  step build (n 500): model 42%, plain 57%, over at r 0.5 / 0.8 0.76 / 0.53
-  step permit (n 500): model 59%, plain 62%, over at r 0.5 / 0.8 0.58 / 0.31
-  step start (n 500): model 64%, plain 65%, over at r 0.5 / 0.8 0.60 / 0.28
+  step approve (n 500): model 67%, plain 55%, over at r 0.5 / 0.8 0.75 / 0.46
+  step build (n 500): model 42%, plain 57%, over at r 0.5 / 0.8 0.77 / 0.54
+  step permit (n 500): model 60%, plain 62%, over at r 0.5 / 0.8 0.56 / 0.32
+  step start (n 500): model 63%, plain 65%, over at r 0.5 / 0.8 0.60 / 0.29
   Checks (scores that may be broken rather than poor; look before writing up):
-      check model: exceeded at r 0.8 in 0.55
-      check baseline: exceeded at r 0.8 in 0.62
+      check model: exceeded at r 0.8 in 0.56
+      check baseline: exceeded at r 0.8 in 0.61
 
 descriptors-categorical-days: taipei days, 500 projects tested
-  whole project: model 42%, baseline 50%, scored on 450 (forecast: model 450, baseline 450, both 450)
+  whole project: model 43%, baseline 50%, scored on 404 (forecast: model 404, baseline 404, both 404)
   over at r 0.5 (nominal 0.50): model 0.80, baseline 0.84
-  over at r 0.8 (nominal 0.20): model 0.58, baseline 0.62
-  over at r 0.9 (nominal 0.10): model 0.43, baseline 0.45
+  over at r 0.8 (nominal 0.20): model 0.62, baseline 0.63
+  over at r 0.9 (nominal 0.10): model 0.48, baseline 0.49
   step apply (n 500): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
-  step approve (n 500): model 55%, plain 52%, over at r 0.5 / 0.8 0.70 / 0.44
-  step build (n 500): model 47%, plain 59%, over at r 0.5 / 0.8 0.80 / 0.52
-  step permit (n 500): model 61%, plain 62%, over at r 0.5 / 0.8 0.63 / 0.34
-  step start (n 500): model 60%, plain 64%, over at r 0.5 / 0.8 0.59 / 0.27
+  step approve (n 500): model 61%, plain 52%, over at r 0.5 / 0.8 0.72 / 0.46
+  step build (n 500): model 46%, plain 57%, over at r 0.5 / 0.8 0.79 / 0.58
+  step permit (n 500): model 66%, plain 61%, over at r 0.5 / 0.8 0.65 / 0.35
+  step start (n 500): model 65%, plain 64%, over at r 0.5 / 0.8 0.59 / 0.30
   Checks (scores that may be broken rather than poor; look before writing up):
-      check model: exceeded at r 0.8 in 0.58
-      check baseline: exceeded at r 0.8 in 0.62
+      check model: exceeded at r 0.8 in 0.62
+      check baseline: exceeded at r 0.8 in 0.63
 
-taipei, whole project: typical error, each run on what it forecast | on the 441 projects every run forecast, with the share over at r 0.8
-  on: 441 of 500 forecast, 38% | 38%, 0.56
-  numerical: 467 of 500 forecast, 36% | 36%, 0.55
-  categorical: 450 of 500 forecast, 42% | 42%, 0.58
-  off: 467 of 500 forecast, 49% | 50%, 0.60
+taipei, whole project: typical error, each run on what it forecast | on the 352 projects every run forecast, with the share over at r 0.8
+  on: 352 of 500 forecast, 42% | 42%, 0.63
+  numerical: 467 of 500 forecast, 36% | 36%, 0.57
+  categorical: 404 of 500 forecast, 43% | 44%, 0.63
+  off: 467 of 500 forecast, 49% | 50%, 0.62
   Checks (scores that may be broken rather than poor; look before writing up):
-      check on: exceeded at r 0.8 in 0.56
-      check numerical: exceeded at r 0.8 in 0.55
-      check categorical: exceeded at r 0.8 in 0.58
-      check off: exceeded at r 0.8 in 0.60
+      check on: exceeded at r 0.8 in 0.63
+      check numerical: exceeded at r 0.8 in 0.57
+      check categorical: exceeded at r 0.8 in 0.63
+      check off: exceeded at r 0.8 in 0.62

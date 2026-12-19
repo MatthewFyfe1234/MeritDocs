@@ -40,6 +40,7 @@ import sys
 
 from simulation import across, each
 from simulation.agent_view import View, read
+from simulation.outcomes import PAPERWORK
 from simulation.progress import Progress
 from simulation.risk import iqr, q
 
@@ -47,11 +48,13 @@ MIN, FEW, DRAWS, CAP = 10, 4, 50, 4000
 RUNS = [("levy", "hours"), ("lade", "minutes"), ("hot", "work"), ("msha", "hours"),
         ("sf-buildings", "days"), ("bpic2012", "work"), ("moodle", "work"), ("scales", "duration"), ("wahis", "days"),
         ("etp", "turnaround"),                           # the blueprint proofs, verified (2026-12-05)
-        ("mimic-iv-hospital", "duration"), ("taipei", "days")]
+        ("mimic-iv-hospital", "duration"), ("taipei", "days"), ("washington", "days")]
 
 
 def run(dataset, metric, say, like=False, bounded=False):
     view = View(dataset, metric, cap=CAP, bounded=bounded)
+    # the office's paperwork, no agent's work, left out (2026-12-18; before, Washington's agencies and office read too)
+    view.work = [w for w in view.work if not set(w[1]) & set(PAPERWORK.get(dataset, ()))]
     bar = Progress(f"{dataset} {metric}, second-half steps", len(view.work))
     by = {}                                              # step: agent: [(log ratio to everyone's median, over r 0.8,
                                                          #               agent's r 0.5 / everyone's, r 0.8 / everyone's)]

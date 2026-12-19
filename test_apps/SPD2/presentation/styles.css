@@ -28,11 +28,12 @@ body {
   display: grid;
   grid-template-rows: auto auto 1fr;
   gap: 10px;
-  padding: 32px;
+  padding: 8px 32px 32px;         /* the top margin taken by the first row of tabs (2026-12-18) */
 }
 
-/* Dataset tabs, outside the model */
-.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); }
+/* Dataset tabs, outside the model, in two rows of about equal width (2026-12-18; on one row the later ones ran off
+   the page), the first in the page's top margin */
+.tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--border); }
 .tab {
   font: inherit;
   font-weight: 600;
@@ -48,9 +49,10 @@ body {
   line-height: 1.25;
 }
 .tab:hover { color: var(--text); }
-/* The selected dataset's source, credited on one line in the margin above the tabs (2026-12-01; beside them, a long
-   credit wrapped and made every tab tall), right-aligned with the page, above the Dialog button */
-.credit { position: absolute; top: 9px; right: 32px; max-width: calc(100% - 64px); font-size: 11px;
+.tab-break { flex-basis: 100%; height: 0; }   /* the second row starts after it (see main.js) */
+/* The selected dataset's source, credited on one line at the end of the first row of tabs (2026-12-18; before, in
+   the margin above them), to the left of the Dialog button; cut short, its whole citation on hover */
+.credit { margin: 0 96px 0 auto; align-self: center; flex: 0 1 auto; min-width: 0; font-size: 11px;
           white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--lane-label); }
 .credit a { color: inherit; }
 .tab[aria-selected="true"] { color: var(--text); background: var(--panel); border-color: var(--border); }
@@ -262,7 +264,7 @@ body {
 
 /* Dialog: a drawer over the right of the page, showing a run's events as they happen */
 .dialog-toggle {
-  position: fixed; top: 32px; right: 32px; z-index: 9;
+  position: fixed; top: 10px; right: 32px; z-index: 9;    /* at the end of the first row of tabs (2026-12-18) */
   font: inherit; font-weight: 600;
   padding: 4px 12px;
   border: 1px solid var(--border); border-radius: 6px;

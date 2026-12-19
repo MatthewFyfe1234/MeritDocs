@@ -8,38 +8,22 @@ duration three ways, on the same projects, leave-one-out:
    py -m simulation.dslib_it.planned               writes data/dslib-it/prospectingclaude/planned.txt"""
 
 import contextlib
-import copy
 import sys
 
 import business
 from simulation import results
-from simulation.prospecting import Tee, common, evaluate, model
+from simulation.hooks import leaving_out
+from simulation.prospecting import Tee, common, evaluate
 
 DATASET, METRIC = "dslib-it", "duration"
 
 
-def without(name):
-    """The selections with descriptor name unbound in every instance, so each other descriptor is read where its node
-       serves the step, as with none named in uses."""
-    def drop(M):
-        selections = copy.deepcopy(M["selections"])
-        for sel in selections.values():
-            for x in sel.instances.values():
-                x.values.pop(name, None)
-        return selections
-    return drop
-
-
 def main():
-    T = business.load_model(DATASET)["T"]
-    counts = {x.id for x in T.nodes.values()}
-    # cost: every descriptor but the planned duration, by leaving it unbound (2026-12-17; before, the planned costs
-    # named in uses, which since 2026-12-08 reads a named node's descriptor at every step, so no two projects matched)
-    runs = {"before": {"uses": {METRIC: counts}}, "cost": {"selections": without("planned duration")}, "both": {}}
+    runs = {"before": ("planned cost", "planned duration"), "cost": "planned duration", "both": ()}   # left out
     with open(results(DATASET) / "planned.txt", "w", encoding="utf-8") as out, \
             contextlib.redirect_stdout(Tee(sys.__stdout__, out)):
-        for name, change in runs.items():
-            with model(**change):
+        for name, left_out in runs.items():
+            with leaving_out(METRIC, left_out):
                 evaluate(DATASET, f"evaluation-{METRIC}-planned-{name}", METRIC)
         common(DATASET, {n: f"evaluation-{METRIC}-planned-{n}.json" for n in runs})
         plan()

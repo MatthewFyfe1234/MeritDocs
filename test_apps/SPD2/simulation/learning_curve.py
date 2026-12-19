@@ -35,7 +35,7 @@ import sys
 import business
 import preparation
 from simulation import across, evaluation
-from simulation.progress import note, records_by_project
+from simulation.progress import records_by_project
 from simulation.prospecting import pct, two
 from simulation.scoring import typical
 
@@ -45,7 +45,8 @@ NS, TESTED, DRAWS = (10, 30, 100, 300, 1000, 3000), 200, 2
 RUNS = [("dslib-it", "duration"), ("dslib-construction", "duration"), ("levy", "hours"), ("pharma", "hours"),
         ("hot", "work"), ("moodle", "turnaround"), ("bpic2012", "turnaround"), ("scales", "duration"),
         ("sf-buildings", "days"), ("msha", "days"), ("wahis", "days"), ("lade", "minutes"),
-        ("mimic-iv-hospital", "duration"), ("taipei", "days")]   # scored by steps, the plain one the step's past values
+        ("mimic-iv-hospital", "duration"), ("taipei", "days"), ("washington", "days"), ("nyc-parks", "days"),
+        ("nyc-trees", "days")]   # scored by steps, the plain one the step's past values
 
 
 @contextlib.contextmanager
@@ -110,7 +111,6 @@ def run(dataset, metric, forward=False, bounded=False, sizes=NS):
     for n in ns:
         projects, steps = [], []
         for d in range(DRAWS if n < most else 1):            # every project drawn at the most: one draw
-            note(f"N {n}, draw {d + 1} of {DRAWS if n < most else 1}; sizes {', '.join(map(str, ns))}")
             if small:
                 folds = []
                 for i in tested:

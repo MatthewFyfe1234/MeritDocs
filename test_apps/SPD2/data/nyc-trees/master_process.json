@@ -1,0 +1,428 @@
+{
+  "jobs": [
+    {
+      "id": "PU",
+      "name": "Public"
+    },
+    {
+      "id": "FO",
+      "name": "Forester"
+    },
+    {
+      "id": "CP",
+      "name": "Climber and pruner"
+    },
+    {
+      "id": "GW",
+      "name": "Ground worker"
+    },
+    {
+      "id": "HS",
+      "name": "Hardscaper"
+    },
+    {
+      "id": "GA",
+      "name": "Gardener"
+    },
+    {
+      "id": "OF",
+      "name": "Forestry office"
+    }
+  ],
+  "steps": [
+    {
+      "id": "request",
+      "name": "Request",
+      "job": "PU"
+    },
+    {
+      "id": "inspect",
+      "name": "Inspect",
+      "job": "FO"
+    },
+    {
+      "id": "prune",
+      "name": "Prune",
+      "job": "CP"
+    },
+    {
+      "id": "remove",
+      "name": "Remove tree",
+      "job": "CP"
+    },
+    {
+      "id": "stump",
+      "name": "Remove stump",
+      "job": "GW"
+    },
+    {
+      "id": "clear",
+      "name": "Clear up",
+      "job": "GW"
+    },
+    {
+      "id": "other",
+      "name": "Other work",
+      "job": "GW"
+    },
+    {
+      "id": "bed",
+      "name": "Prepare tree bed",
+      "job": "HS"
+    },
+    {
+      "id": "sidewalk",
+      "name": "Repair sidewalk",
+      "job": "HS"
+    },
+    {
+      "id": "guard",
+      "name": "Fit guard",
+      "job": "HS"
+    },
+    {
+      "id": "plant",
+      "name": "Plant tree",
+      "job": "GA"
+    },
+    {
+      "id": "treat",
+      "name": "Treat",
+      "job": "GA"
+    },
+    {
+      "id": "close",
+      "name": "Close order",
+      "job": "OF"
+    },
+    {
+      "id": "reinspect",
+      "name": "Inspect again",
+      "job": "FO"
+    }
+  ],
+  "arcs": [
+    {
+      "product": "Reported tree",
+      "src": null,
+      "tgt": "request",
+      "basis": "reasoned",
+      "source": "RATIONALE.md"
+    },
+    {
+      "product": "Service request",
+      "src": "request",
+      "tgt": "inspect",
+      "basis": "reasoned",
+      "source": "RATIONALE.md"
+    },
+    {
+      "product": "Tree due for inspection",
+      "src": null,
+      "tgt": "inspect",
+      "basis": "reasoned",
+      "source": "RATIONALE.md"
+    },
+    {
+      "product": "Work order",
+      "src": "inspect",
+      "tgt": "prune",
+      "basis": "reasoned",
+      "source": "RATIONALE.md"
+    },
+    {
+      "product": "Work order",
+      "src": "inspect",
+      "tgt": "remove",
+      "basis": "reasoned",
+      "source": "RATIONALE.md"
+    },
+    {
+      "product": "Work order",
+      "src": "inspect",
+      "tgt": "stump",
+      "basis": "reasoned",
+      "source": "RATIONALE.md"
+    },
+    {
+      "product": "Work order",
+      "src": "inspect",
+      "tgt": "clear",
+      "basis": "reasoned",
+      "source": "RATIONALE.md"
+    },
+    {
+      "product": "Work order",
+      "src": "inspect",
+      "tgt": "other",
+      "basis": "reasoned",
+      "source": "RATIONALE.md"
+    },
+    {
+      "product": "Work order",
+      "src": "inspect",
+      "tgt": "bed",
+      "basis": "reasoned",
+      "source": "RATIONALE.md"
+    },
+    {
+      "product": "Work order",
+      "src": "inspect",
+      "tgt": "sidewalk",
+      "basis": "reasoned",
+      "source": "RATIONALE.md"
+    },
+    {
+      "product": "Work order",
+      "src": "inspect",
+      "tgt": "guard",
+      "basis": "reasoned",
+      "source": "RATIONALE.md"
+    },
+    {
+      "product": "Work order",
+      "src": "inspect",
+      "tgt": "plant",
+      "basis": "reasoned",
+      "source": "RATIONALE.md"
+    },
+    {
+      "product": "Work order",
+      "src": "inspect",
+      "tgt": "treat",
+      "basis": "reasoned",
+      "source": "RATIONALE.md"
+    },
+    {
+      "product": "Work order",
+      "src": "inspect",
+      "tgt": "close",
+      "basis": "reasoned",
+      "source": "RATIONALE.md"
+    },
+    {
+      "product": "Felled wood",
+      "src": "remove",
+      "tgt": "clear",
+      "basis": "reasoned",
+      "source": "RATIONALE.md"
+    },
+    {
+      "product": "Cut limbs",
+      "src": "prune",
+      "tgt": "clear",
+      "basis": "reasoned",
+      "source": "RATIONALE.md"
+    },
+    {
+      "product": "Cleared site",
+      "src": "remove",
+      "tgt": "bed",
+      "basis": "reasoned",
+      "source": "RATIONALE.md"
+    },
+    {
+      "product": "Cleared site",
+      "src": "remove",
+      "tgt": "plant",
+      "basis": "reasoned",
+      "source": "RATIONALE.md"
+    },
+    {
+      "product": "Cleared site",
+      "src": "stump",
+      "tgt": "bed",
+      "basis": "reasoned",
+      "source": "RATIONALE.md"
+    },
+    {
+      "product": "Cleared site",
+      "src": "stump",
+      "tgt": "plant",
+      "basis": "reasoned",
+      "source": "RATIONALE.md"
+    },
+    {
+      "product": "Prepared tree bed",
+      "src": "bed",
+      "tgt": "plant",
+      "basis": "reasoned",
+      "source": "RATIONALE.md"
+    },
+    {
+      "product": "Planted tree",
+      "src": "plant",
+      "tgt": "guard",
+      "basis": "reasoned",
+      "source": "RATIONALE.md"
+    },
+    {
+      "product": "Work done",
+      "src": "prune",
+      "tgt": "close",
+      "basis": "reasoned",
+      "source": "RATIONALE.md"
+    },
+    {
+      "product": "Work done",
+      "src": "remove",
+      "tgt": "close",
+      "basis": "reasoned",
+      "source": "RATIONALE.md"
+    },
+    {
+      "product": "Work done",
+      "src": "stump",
+      "tgt": "close",
+      "basis": "reasoned",
+      "source": "RATIONALE.md"
+    },
+    {
+      "product": "Work done",
+      "src": "clear",
+      "tgt": "close",
+      "basis": "reasoned",
+      "source": "RATIONALE.md"
+    },
+    {
+      "product": "Work done",
+      "src": "other",
+      "tgt": "close",
+      "basis": "reasoned",
+      "source": "RATIONALE.md"
+    },
+    {
+      "product": "Work done",
+      "src": "bed",
+      "tgt": "close",
+      "basis": "reasoned",
+      "source": "RATIONALE.md"
+    },
+    {
+      "product": "Work done",
+      "src": "sidewalk",
+      "tgt": "close",
+      "basis": "reasoned",
+      "source": "RATIONALE.md"
+    },
+    {
+      "product": "Work done",
+      "src": "guard",
+      "tgt": "close",
+      "basis": "reasoned",
+      "source": "RATIONALE.md"
+    },
+    {
+      "product": "Work done",
+      "src": "plant",
+      "tgt": "close",
+      "basis": "reasoned",
+      "source": "RATIONALE.md"
+    },
+    {
+      "product": "Work done",
+      "src": "treat",
+      "tgt": "close",
+      "basis": "reasoned",
+      "source": "RATIONALE.md"
+    },
+    {
+      "product": "Closed order",
+      "src": "close",
+      "tgt": "reinspect",
+      "basis": "reasoned",
+      "source": "RATIONALE.md"
+    },
+    {
+      "product": "Closed order",
+      "src": "close",
+      "tgt": null,
+      "basis": "reasoned",
+      "source": "RATIONALE.md"
+    },
+    {
+      "product": "Inspection findings",
+      "src": "reinspect",
+      "tgt": null,
+      "basis": "reasoned",
+      "source": "RATIONALE.md"
+    }
+  ],
+  "metrics": [
+    {
+      "name": "days",
+      "kind": "numerical"
+    },
+    {
+      "name": "labour hours",
+      "kind": "numerical",
+      "steps": [
+        "clear",
+        "other",
+        "plant",
+        "prune",
+        "remove",
+        "stump",
+        "treat"
+      ]
+    },
+    {
+      "name": "travel hours",
+      "kind": "numerical",
+      "steps": [
+        "clear",
+        "other",
+        "plant",
+        "prune",
+        "remove",
+        "stump",
+        "treat"
+      ]
+    },
+    {
+      "name": "cost",
+      "kind": "numerical",
+      "steps": [
+        "bed",
+        "guard",
+        "other",
+        "plant",
+        "remove",
+        "stump"
+      ]
+    },
+    {
+      "name": "defect found",
+      "kind": "numerical",
+      "steps": [
+        "prune",
+        "remove",
+        "stump",
+        "clear",
+        "other",
+        "bed",
+        "sidewalk",
+        "guard",
+        "plant",
+        "treat"
+      ]
+    },
+    {
+      "name": "tree lost",
+      "kind": "numerical",
+      "steps": [
+        "plant"
+      ]
+    },
+    {
+      "name": "wood left",
+      "kind": "numerical",
+      "steps": [
+        "prune",
+        "remove",
+        "stump",
+        "clear"
+      ]
+    }
+  ]
+}

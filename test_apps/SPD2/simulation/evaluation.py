@@ -44,7 +44,40 @@ FILED = None    # (2026-12-09) {project: its selection at filing} (simulation.at
                 # from it, by the model and the baseline, the baseline's reference class read from it too
 
 
-def evaluation(dataset_id, rs=RS, given=None, per_fold=None, metric=None, contexts=True, cap=CAP):
+def leaving_out(M, steps):
+    """M without the steps a dataset's preparation leaves out of the test ("leave out", 2026-12-17: nyc-trees'
+       later inspection, feedback on the work rather than part of it): gone from the master, from what each node
+       brings, and from the trace. M as it is where none are named."""
+    from dataclasses import replace
+    from business.structure.mapping import Mapping
+    steps = set(steps or ())
+    if not steps:
+        return M
+    G = M["G"]
+    return {**M, "G": replace(G, steps={s: v for s, v in G.steps.items() if s not in steps},
+                              arcs=[a for a in G.arcs if a.src not in steps and a.tgt not in steps]),
+            "mu": Mapping({n: {s for s in ss if s not in steps} for n, ss in M["mu"].steps.items()}),
+            "trace": [r for r in M["trace"] if r.step not in steps]}
+
+
+def timed_only(M):
+    """M with each project's untimed work out of its selection: the instances whose steps the project records nothing
+       at ("timed only", 2026-12-17: nyc-trees' contract work with no work date, its time the order's closing's), so
+       the project is tested on the steps it times. The work stays in the dataset; only the test leaves it out."""
+    from business.structure.specification import Selection
+    recorded = {}
+    for r in M["trace"]:
+        recorded.setdefault(r.project, set()).add(r.step)
+    out = {}
+    for i, S in M["selections"].items():
+        has = recorded.get(i, set())
+        gone = {x.id for x in S.instances.values() if M["mu"].steps.get(x.node) and not M["mu"].steps[x.node] & has
+                and not any(y.parent == x.id for y in S.instances.values())}
+        out[i] = S if not gone else Selection(S.roots, {k: x for k, x in S.instances.items() if k not in gone})
+    return {**M, "selections": out}
+
+
+def evaluation(dataset_id, rs=RS, given=None, per_fold=None, metric=None, contexts=True, cap=CAP, keep_steps=False):
     """{rs, metric, projects: [{project, fold, actual, model: {r: value}, baseline: {r: value}}],
        summary, typical, folds: [{name, n, summary, typical}]}: summary {r: {nominal, slack, model: share
        over, baseline: share over}}, typical {model, baseline}, the median of the projects' absolute
@@ -53,9 +86,12 @@ def evaluation(dataset_id, rs=RS, given=None, per_fold=None, metric=None, contex
        projects tested in each fold, evenly spaced through it, for a large dataset; at most
        cap over all (None for every project). metric: the metric
        tested, else the first by name. contexts: whether a step with a context is forecast in it once ready (see
-       business.offer), to compare against forecasts without."""
-    M = business.load_model(dataset_id)
+       business.offer), to compare against forecasts without. keep_steps (2026-12-18): each step's forecast kept too,
+       as "step records", so two runs' steps can be compared on the same records."""
     given = preparation.settings(dataset_id) if given is None else given
+    M = leaving_out(business.load_model(dataset_id), given.get("leave out"))
+    if given.get("timed only"):
+        M = timed_only(M)
     if SAMPLE is not None:
         given = {**given, "sample": SAMPLE or None}
     if given.get("score") == "steps":
@@ -72,7 +108,8 @@ def evaluation(dataset_id, rs=RS, given=None, per_fold=None, metric=None, contex
     metric = metric or sorted(next(iter(done.values())))[0]
     kinds = {(x.id, d.name): d.kind for x in M["T"].nodes.values() for d in x.descriptors}
     known = M["selections"] if FILED is None else {**M["selections"], **FILED}   # see FILED
-    inputs = {i: whole(known[i], M["uses"].get(metric)) for i in done}
+    reads = baseline_reads(M, given, metric)
+    inputs = {i: whole(known[i], reads) for i in done}
     ready = {}                                          # when each step became ready, known once it is: its start,
     for rec in M["trace"]:                               # however the importer dates the records (preparation.began)
         if rec.project in done and rec.time is not None:
@@ -135,7 +172,7 @@ def evaluation(dataset_id, rs=RS, given=None, per_fold=None, metric=None, contex
     # the settings that pick the sample (2026-11-29): a rerun with others tests other projects (simulation.progress.plan)
     settings = {"per_fold": per_fold, "cap": cap, "contexts": contexts, "preparation": given}
     return {"rs": list(rs), "metric": metric, "settings": settings, "projects": projects, **scores(projects, rs),
-            "folds": folds, "steps": by_step(steps, rs)}
+            "folds": folds, "steps": by_step(steps, rs), **({"step records": steps} if keep_steps else {})}
 
 
 def by_steps(M, given, rs, per_fold, metric, contexts, cap, offset=0):
@@ -282,6 +319,15 @@ def scores(projects, rs):
         if 0.5 in rs else {},
         "forecast": counts,
     }
+
+
+def baseline_reads(M, given, metric):
+    """What the baseline matches projects on: the preparation's "baseline", "node.descriptor" each, where the dataset
+       gives it (2026-12-18, washington: matched on the components too, it finds a past project only where it had the
+       very same ones), else what the model reads."""
+    if given.get("baseline"):
+        return {tuple(k.split(".", 1)) for k in given["baseline"]}
+    return M["uses"].get(metric)
 
 
 def whole(selection, uses=None):

@@ -1,0 +1,53 @@
+washington: the selections as known 30 days after start: 66,853 parts with steps, 93,906 as they ended
+
+known-days-after-start-30: washington days, 500 projects tested
+  whole project: model 47%, baseline 56%, scored on 259 (forecast: model 268, baseline 370, both 259)
+  over at r 0.5 (nominal 0.50): model 0.53, baseline 0.53
+  over at r 0.8 (nominal 0.20): model 0.32, baseline 0.36
+  over at r 0.9 (nominal 0.10): model 0.26, baseline 0.30
+  step abatement (n 32): model 41%, plain 206%, over at r 0.5 / 0.8 0.80 / 0.40
+  step affidavits (n 500): model 73%, plain 73%, over at r 0.5 / 0.8 0.56 / 0.32
+  step bid (n 500): model 100%, plain 100%, over at r 0.5 / 0.8 0.44 / 0.24
+  step boiler (n 8): model -, plain -, over at r 0.5 / 0.8 - / -
+  step carpentry (n 208): model 85%, plain 94%, over at r 0.5 / 0.8 0.61 / 0.41
+  step casework (n 21): model 21%, plain 61%, over at r 0.5 / 0.8 1.00 / 0.00
+  step ceiling (n 55): model 82%, plain 57%, over at r 0.5 / 0.8 0.44 / 0.33
+  step cleaning (n 12): model -, plain -, over at r 0.5 / 0.8 - / -
+  step close (n 219): model 78%, plain 90%, over at r 0.5 / 0.8 0.63 / 0.32
+  step concrete (n 59): model 4254%, plain 219%, over at r 0.5 / 0.8 0.75 / 0.50
+  step concrete-delivery (n 57): model 227%, plain 292%, over at r 0.5 / 0.8 0.75 / 0.75
+  step drywall (n 77): model 99%, plain 88%, over at r 0.5 / 0.8 0.75 / 0.50
+  step drywall-finish (n 83): model 91%, plain 91%, over at r 0.5 / 0.8 0.47 / 0.35
+  step earthworks (n 107): model 91%, plain 101%, over at r 0.5 / 0.8 0.76 / 0.47
+  step elevator (n 16): model 85%, plain 54%, over at r 0.5 / 0.8 0.00 / 0.00
+  step fence (n 48): model 74%, plain 246%, over at r 0.5 / 0.8 0.86 / 0.43
+  step flooring (n 128): model 100%, plain 90%, over at r 0.5 / 0.8 0.61 / 0.26
+  step glazing (n 73): model 99%, plain 95%, over at r 0.5 / 0.8 0.50 / 0.40
+  step haulage (n 90): model 89%, plain 84%, over at r 0.5 / 0.8 0.47 / 0.42
+  step heating (n 16): model 100%, plain 100%, over at r 0.5 / 0.8 0.00 / 0.00
+  step insulation (n 71): model 88%, plain 88%, over at r 0.5 / 0.8 0.48 / 0.24
+  step labouring (n 229): model 79%, plain 96%, over at r 0.5 / 0.8 0.63 / 0.41
+  step landscape (n 40): model 329%, plain 177%, over at r 0.5 / 0.8 0.67 / 0.33
+  step low-voltage (n 102): model 77%, plain 98%, over at r 0.5 / 0.8 0.42 / 0.25
+  step machinery (n 7): model -, plain -, over at r 0.5 / 0.8 - / -
+  step markings (n 24): model 169%, plain 50%, over at r 0.5 / 0.8 1.00 / 0.00
+  step masonry (n 39): model 880%, plain 630%, over at r 0.5 / 0.8 1.00 / 0.50
+  step metalwork (n 22): model 118%, plain 337%, over at r 0.5 / 0.8 0.50 / 0.50
+  step other (n 10): model 91%, plain 56%, over at r 0.5 / 0.8 0.00 / 0.00
+  step paint (n 127): model 81%, plain 77%, over at r 0.5 / 0.8 0.59 / 0.36
+  step pipe-insulation (n 104): model 80%, plain 91%, over at r 0.5 / 0.8 0.48 / 0.35
+  step plaster (n 18): model 63%, plain 91%, over at r 0.5 / 0.8 1.00 / 0.00
+  step playground (n 12): model 73%, plain 56%, over at r 0.5 / 0.8 0.25 / 0.00
+  step plumbing (n 175): model 100%, plain 100%, over at r 0.5 / 0.8 0.57 / 0.39
+  step power (n 266): model 100%, plain 100%, over at r 0.5 / 0.8 0.55 / 0.40
+  step refrigeration (n 65): model 100%, plain 100%, over at r 0.5 / 0.8 0.39 / 0.28
+  step roof (n 120): model 100%, plain 100%, over at r 0.5 / 0.8 0.38 / 0.20
+  step sewer-water (n 23): model 1874%, plain 128%, over at r 0.5 / 0.8 0.67 / 0.67
+  step sheet-metal (n 223): model 92%, plain 99%, over at r 0.5 / 0.8 0.50 / 0.31
+  step signs (n 17): model -, plain -, over at r 0.5 / 0.8 - / -
+  step sprinklers (n 74): model 340%, plain 99%, over at r 0.5 / 0.8 0.50 / 0.50
+  step start (n 500): model 100%, plain 100%, over at r 0.5 / 0.8 0.51 / 0.27
+  step steel (n 62): model 70%, plain 100%, over at r 0.5 / 0.8 0.57 / 0.29
+  step survey (n 35): model 89%, plain 100%, over at r 0.5 / 0.8 0.33 / 0.33
+  step tile (n 29): model 7%, plain 64%, over at r 0.5 / 0.8 1.00 / 0.00
+  step traffic (n 13): model 44%, plain 79%, over at r 0.5 / 0.8 0.00 / 0.00

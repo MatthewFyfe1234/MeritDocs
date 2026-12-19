@@ -464,38 +464,54 @@ export function HarvestByMoistureFigure() {
   return <NodeAndMetricsFigure node="Harvested Crop" step="Harvest Field" descriptor="area, crop" deliveries={HARVEST.deliveries} explode={HARVEST_EXPLODE} readings={[{ by: 'by moisture', metrics: HARVEST.byMoisture }]} />;
 }
 
-/** Boundary cost (introduction), United States data. The client, a circle, stands outside a square that is a unit
- *  of cost they pay, cut into vertical bands ordered from the client to the work, each band's width its share.
- *  Dimension lines above mark the span between client and organisation and the span of the organisation; the
- *  organisation's sub-bands are named below.
+/** Boundary cost (introduction), United States data. The client, a circle, stands outside a rectangle that is a
+ *  unit of cost they pay, cut into vertical bands ordered from the client to the work, each band's width its share;
+ *  only the widths carry the data, so the rectangle is wide and short, leaving room to label each band inside it.
+ *  Dimension lines above mark the span between client and organisation and the span of the organisation; bands too
+ *  narrow for a label are named beneath, to either side.
  *  Between client and organisation: value added of wholesale and retail trade (12.2%) and finance, insurance, real
  *  estate, rental and leasing (22.4%) as a share of GDP, 2025 (BEA GDP by industry, TVA110-A), less the gross value
  *  added of owner-occupied nonfarm housing (7.2%, NIPA Table 7.4.5 line 9, B1300C, over GDP A191RC), imputed rent
- *  rather than transacting; 27.4%.
- *  The organisation: the remaining 72.6%, divided in proportion to shares of pay by occupation in the sectors
- *  outside the first band (all but 42, 44-45, 52 and 53), OEWS May 2025 by sector: services and sales (business
- *  and financial operations, computer and mathematical, legal, office and administrative support, 24.2%; sales,
- *  2.3%) 26.5%, management 14.0%, the remaining occupations 59.5%.
- *  Governance (narrow, 2.8% of GDP) is not drawn; the boundary-costs report adds it, for 58% before the work.
+ *  rather than transacting; 27.4%. Freight, the transport industries that move or hold goods (rail, water, truck,
+ *  pipeline, warehousing, and other transportation and support activities, mainly couriers and freight support; air
+ *  and transit left out as mainly passenger travel), 2.4% of GDP (TVA105-A). Governance, narrow (NIPA Table 3.16:
+ *  executive and legislative, tax collection and financial management, police, law courts, prisons, general economic
+ *  and labor affairs), 2.8% of GDP.
+ *  The organisation: the remaining 67.4%, divided in proportion to shares of pay by occupation in the sectors
+ *  outside the first band and transport (all but 42, 44-45, 48-49, 52 and 53), OEWS May 2025 by sector: services
+ *  and sales (business and financial operations, computer and mathematical, legal, office and administrative
+ *  support, 24.3%; sales, 2.4%) 26.7%, management 14.4%, the remaining occupations 58.9%.
  *  Figures reproduced by supporting/boundary-costs/compute.py. */
-const BETWEEN_SHARE = 0.274;
+const BETWEEN = [
+  { label: ['governance'], share: 0.028 },
+  { label: ['trade, finance,', 'insurance and', 'real estate'], share: 0.274 },
+  { label: ['freight'], share: 0.024 },
+];
 const ORG_PAY = [
-  { label: 'services and sales', pay: 0.265 },
-  { label: 'management', pay: 0.140 },
-  { label: 'the work itself', pay: 0.595 },
+  { label: ['services', 'and sales'], pay: 0.267 },
+  { label: ['management'], pay: 0.144 },
+  { label: ['the work', 'itself'], pay: 0.589 },
 ];
 
-/** Band fills, darkest at the client, lightening toward the work, which is left white. */
-const BAND_FILL = ['#c4c4c4', '#d8d8d8', '#e8e8e8', '#fff'];
+/** Band fills: one grey for every band before the work, the boundary cost, and white for the work itself. */
+const BOUNDARY_FILL = '#d6d6d6', WORK_FILL = '#fff';
 
 export function BoundaryCostFigure() {
-  const side = 200, x0 = 90, y0 = 40, cy = y0 + side / 2;
+  const W = 520, H = 96, x0 = 90, y0 = 40, cy = y0 + H / 2;
   const payTotal = ORG_PAY.reduce((s, b) => s + b.pay, 0);
+  const between = BETWEEN.reduce((s, b) => s + b.share, 0);
   const bands = [
-    { label: 'trade, finance, insurance and real estate', share: BETWEEN_SHARE },
-    ...ORG_PAY.map((b) => ({ label: b.label, share: (1 - BETWEEN_SHARE) * b.pay / payTotal })),
+    ...BETWEEN,
+    ...ORG_PAY.map((b) => ({ label: b.label, share: (1 - between) * b.pay / payTotal })),
   ];
-  const edges = bands.reduce<number[]>((acc, b) => [...acc, acc[acc.length - 1] + b.share * side], [x0]);
+  // Edge indices: the organisation begins after the bands between client and organisation; the work is the last band.
+  const orgStart = BETWEEN.length, workStart = bands.length - 1;
+  const edges = bands.reduce<number[]>((acc, b) => [...acc, acc[acc.length - 1] + b.share * W], [x0]);
+  const narrow = (i: number) => edges[i + 1] - edges[i] < 30;
+  // Narrow bands are labelled beneath, alternately to the left and the right of their leader, so neighbours clear.
+  const narrowSide = (i: number) => bands.slice(0, i).filter((_, k) => narrow(k)).length % 2 === 0 ? 'end' : 'start';
+  // The lower dimension drops below any labels of narrow bands.
+  const yb = y0 + H + (bands.some((_, i) => narrow(i)) ? 26 : 12);
   const dim = (xa: number, xb: number, y: number, lines: string[]) => (
     <g>
       <line x1={xa} y1={y} x2={xb} y2={y} stroke="#000" strokeWidth={0.6} />
@@ -507,36 +523,53 @@ export function BoundaryCostFigure() {
     </g>
   );
   return (
-    <svg viewBox="0 0 425 272" style={{ width: '72%', height: 'auto', display: 'block', margin: '0 auto' }}>
+    <svg viewBox={`0 0 ${x0 + W + 14} ${yb + 22}`} style={{ width: '92%', height: 'auto', display: 'block', margin: '0 auto' }}>
       <circle cx={40} cy={cy} r={22} fill="#fff" stroke="#000" strokeWidth={1} />
       <text x={40} y={cy + 3} fontSize={9} fill="#000" textAnchor="middle">client</text>
       <path d={`M62,${cy} H${x0 - 4}`} stroke="#000" strokeWidth={0.8} />
-      {dim(edges[0], edges[1], y0 - 12, ['between client', 'and organisation'])}
-      {dim(edges[1], edges[edges.length - 1], y0 - 12, ['the organisation'])}
+      {dim(edges[0], edges[orgStart], y0 - 12, ['between client and organisation'])}
+      {dim(edges[orgStart], edges[edges.length - 1], y0 - 12, ['the organisation'])}
       {bands.map((_, i) => (
-        <rect key={i} x={edges[i]} y={y0} width={edges[i + 1] - edges[i]} height={side} fill={BAND_FILL[i]} />
+        <rect key={i} x={edges[i]} y={y0} width={edges[i + 1] - edges[i]} height={H} fill={i === workStart ? WORK_FILL : BOUNDARY_FILL} />
       ))}
-      <rect x={x0} y={y0} width={side} height={side} fill="none" stroke="#000" strokeWidth={1} />
+      <rect x={x0} y={y0} width={W} height={H} fill="none" stroke="#000" strokeWidth={1} />
       {edges.slice(1, -1).map((x, i) => (
-        <line key={i} x1={x} y1={y0} x2={x} y2={y0 + side} stroke="#000" strokeWidth={1} />
+        <line key={i} x1={x} y1={y0} x2={x} y2={y0 + H} stroke="#000" strokeWidth={1} />
       ))}
+      {/* The organisation drawn as one closed object, its border heavier than the bands'. */}
+      <rect x={edges[orgStart]} y={y0} width={edges[edges.length - 1] - edges[orgStart]} height={H} fill="none" stroke="#000" strokeWidth={2.4} />
       {bands.map((b, i) => {
         const mx = (edges[i] + edges[i + 1]) / 2;
         const pct = `${Math.round(b.share * 100)}%`;
-        // A band too narrow for its share above carries it in its rotated label.
-        const narrow = edges[i + 1] - edges[i] < 16;
+        // Every band's share sits inside it, in one row along the top.
+        const share = <text x={mx} y={y0 + 14} fontSize={narrow(i) ? 6.5 : 8} fill="#000" textAnchor="middle">{pct}</text>;
+        // A band too narrow for its name is named beneath the rectangle.
+        if (narrow(i)) {
+          const side = narrowSide(i), tx = side === 'end' ? mx - 4 : mx + 4;
+          return (
+            <g key={i}>
+              {share}
+              <line x1={mx} y1={y0 + H} x2={mx} y2={y0 + H + 9} stroke="#000" strokeWidth={0.6} />
+              <line x1={mx} y1={y0 + H + 9} x2={tx} y2={y0 + H + 9} stroke="#000" strokeWidth={0.6} />
+              <text x={side === 'end' ? tx - 2 : tx + 2} y={y0 + H + 12} fontSize={8} fill="#000" textAnchor={side}>{b.label.join(' ')}</text>
+            </g>
+          );
+        }
+        // Otherwise named inside, its lines centred on the band.
         return (
           <g key={i}>
-            <text x={mx} y={cy + 3} fontSize={8} fill="#000" textAnchor="middle" transform={`rotate(-90 ${mx} ${cy})`}>{narrow ? `${b.label}, ${pct}` : b.label}</text>
-            {!narrow && <text x={mx} y={y0 + 14} fontSize={8} fill="#000" textAnchor="middle">{pct}</text>}
+            {share}
+            {b.label.map((l, k) => (
+              <text key={k} x={mx} y={cy + 6 + (k - (b.label.length - 1) / 2) * 10} fontSize={8} fill="#000" textAnchor="middle">{l}</text>
+            ))}
           </g>
         );
       })}
-      <line x1={x0} y1={y0 + side + 12} x2={edges[3]} y2={y0 + side + 12} stroke="#000" strokeWidth={0.6} />
-      <line x1={x0} y1={y0 + side + 8} x2={x0} y2={y0 + side + 16} stroke="#000" strokeWidth={0.6} />
-      <line x1={edges[3]} y1={y0 + side + 8} x2={edges[3]} y2={y0 + side + 16} stroke="#000" strokeWidth={0.6} />
-      <text x={(x0 + edges[3]) / 2} y={y0 + side + 27} fontSize={10} fontWeight={700} fill="#000" textAnchor="middle">
-        {`between client and production, ${Math.round(bands.slice(0, 3).reduce((s, b) => s + b.share, 0) * 100)}%`}
+      <line x1={x0} y1={yb} x2={edges[workStart]} y2={yb} stroke="#000" strokeWidth={0.6} />
+      <line x1={x0} y1={yb - 4} x2={x0} y2={yb + 4} stroke="#000" strokeWidth={0.6} />
+      <line x1={edges[workStart]} y1={yb - 4} x2={edges[workStart]} y2={yb + 4} stroke="#000" strokeWidth={0.6} />
+      <text x={(x0 + edges[workStart]) / 2} y={yb + 15} fontSize={10} fontWeight={700} fill="#000" textAnchor="middle">
+        {`between client and production, ${Math.round(bands.slice(0, workStart).reduce((s, b) => s + b.share, 0) * 100)}%`}
       </text>
     </svg>
   );

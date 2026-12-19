@@ -1,11 +1,11 @@
-== mimic-iv-hospital
+== mimic-iv-hospital  (made 2026-12-18 11:52)
   shuffles 0 of 100
   shuffles 20 of 100
   shuffles 40 of 100
   shuffles 60 of 100
   shuffles 80 of 100
 mimic-iv-hospital duration: 101 agents with 10+ in each half; rank correlation between halves +0.55, shuffled labels as high in 0 of 100 (p 0.010)
-mimic-iv-hospital outcome: 37 agents with 10+ in each half; rank correlation between halves -0.00, shuffled labels as high in 53 of 100 (p 0.535)
+mimic-iv-hospital outcome: 37 agents with 10+ in each half; rank correlation between halves +0.02, shuffled labels as high in 45 of 100 (p 0.455)
 
 == sf-buildings
   shuffles 0 of 100
@@ -24,4 +24,136 @@ sf-buildings outcome: 173 agents with 10+ in each half; rank correlation between
   shuffles 80 of 100
 scales duration: 147 agents with 10+ in each half; rank correlation between halves +0.65, shuffled labels as high in 0 of 100 (p 0.010)
 scales outcome: 31 agents with 10+ in each half; rank correlation between halves +0.63, shuffled labels as high in 0 of 100 (p 0.010)
+
+== nyc-trees  (made 2026-12-18 19:18)
+  shuffles 0 of 100
+  shuffles 20 of 100
+  shuffles 40 of 100
+  shuffles 60 of 100
+  shuffles 80 of 100
+nyc-trees days: 96 agents with 10+ in each half; rank correlation between halves +0.92, shuffled labels as high in 0 of 100 (p 0.010)
+nyc-trees outcome: 17 agents with 10+ in each half; rank correlation between halves +0.34, shuffled labels as high in 7 of 100 (p 0.079)
+
+== taipei  (made 2026-12-18 12:24)
+  shuffles 0 of 100
+  shuffles 20 of 100
+  shuffles 40 of 100
+  shuffles 60 of 100
+  shuffles 80 of 100
+taipei days: 49 agents with 10+ in each half; rank correlation between halves +0.40, shuffled labels as high in 0 of 100 (p 0.010)
+taipei outcome: 49 agents with 10+ in each half; rank correlation between halves +0.57, shuffled labels as high in 0 of 100 (p 0.010)
+
+== washington  (made 2026-12-18 14:42)
+  shuffles 0 of 100
+  shuffles 20 of 100
+  shuffles 40 of 100
+  shuffles 60 of 100
+  shuffles 80 of 100
+washington days: 412 agents with 10+ in each half; rank correlation between halves +0.54, shuffled labels as high in 0 of 100 (p 0.010)
+
+== mimic-iv-hospital dates  (made 2026-12-18 11:51)
+  shuffles 0 of 100
+  shuffles 20 of 100
+  shuffles 40 of 100
+  shuffles 60 of 100
+  shuffles 80 of 100
+mimic-iv-hospital duration: 104 agents with 10+ in each half (early and late); rank correlation between halves +0.47, shuffled labels as high in 0 of 100 (p 0.010)
+mimic-iv-hospital outcome: 41 agents with 10+ in each half (early and late); rank correlation between halves +0.17, shuffled labels as high in 4 of 100 (p 0.050)
+
+== wahis dates  (made 2026-12-18 11:51)
+  shuffles 0 of 100
+  shuffles 20 of 100
+  shuffles 40 of 100
+  shuffles 60 of 100
+  shuffles 80 of 100
+wahis days: 24 agents with 10+ in each half (early and late); rank correlation between halves -0.75, shuffled labels as high in 100 of 100 (p 1.000)
+wahis outcome: 24 agents with 10+ in each half (early and late); rank correlation between halves +0.53, shuffled labels as high in 0 of 100 (p 0.010)
+
+== scales dates  (made 2026-12-18 11:51)
+  shuffles 0 of 100
+  shuffles 20 of 100
+  shuffles 40 of 100
+  shuffles 60 of 100
+  shuffles 80 of 100
+scales duration: 103 agents with 10+ in each half (early and late); rank correlation between halves +0.41, shuffled labels as high in 0 of 100 (p 0.010)
+scales outcome: 27 agents with 10+ in each half (early and late); rank correlation between halves +0.54, shuffled labels as high in 0 of 100 (p 0.010)
+
+== sf-buildings dates  (made 2026-12-18 11:51)
+  shuffles 0 of 100
+  shuffles 20 of 100
+  shuffles 40 of 100
+  shuffles 60 of 100
+  shuffles 80 of 100
+sf-buildings days: 340 agents with 10+ in each half (early and late); rank correlation between halves +0.50, shuffled labels as high in 0 of 100 (p 0.010)
+sf-buildings outcome: 148 agents with 10+ in each half (early and late); rank correlation between halves +0.45, shuffled labels as high in 0 of 100 (p 0.010)
+
+== mimic-iv-hospital within band  (made 2026-12-18 11:51)
+  shuffles 0 of 100
+  shuffles 20 of 100
+  shuffles 40 of 100
+  shuffles 60 of 100
+  shuffles 80 of 100
+mimic-iv-hospital duration: 101 agents with 10+ in each half, within band; rank correlation between halves +0.25, shuffled labels as high in 0 of 100 (p 0.010)
+mimic-iv-hospital outcome: 37 agents with 10+ in each half, within band; rank correlation between halves +0.02, shuffled labels as high in 45 of 100 (p 0.455)
+
+== nyc-trees dates  (made 2026-12-18 19:18)
+  shuffles 0 of 100
+  shuffles 20 of 100
+  shuffles 40 of 100
+  shuffles 60 of 100
+  shuffles 80 of 100
+nyc-trees days: 40 agents with 10+ in each half (early and late); rank correlation between halves +0.76, shuffled labels as high in 0 of 100 (p 0.010)
+nyc-trees outcome: 1 agents with 10+ in each half (early and late); rank correlation between halves -, shuffled labels as high in 0 of 100 (p 0.010)
+
+== nyc-trees within space.borough  (made 2026-12-18 19:18)
+  shuffles 0 of 100
+  shuffles 20 of 100
+  shuffles 40 of 100
+  shuffles 60 of 100
+  shuffles 80 of 100
+nyc-trees days: 96 agents with 10+ in each half, within space.borough; rank correlation between halves +0.92, shuffled labels as high in 0 of 100 (p 0.010)
+nyc-trees outcome: 17 agents with 10+ in each half, within space.borough; rank correlation between halves +0.34, shuffled labels as high in 7 of 100 (p 0.079)
+
+== taipei dates  (made 2026-12-18 12:24)
+  shuffles 0 of 100
+  shuffles 20 of 100
+  shuffles 40 of 100
+  shuffles 60 of 100
+  shuffles 80 of 100
+taipei days: 35 agents with 10+ in each half (early and late); rank correlation between halves +0.15, shuffled labels as high in 15 of 100 (p 0.158)
+taipei outcome: 35 agents with 10+ in each half (early and late); rank correlation between halves +0.34, shuffled labels as high in 1 of 100 (p 0.020)
+
+== taipei within district  (made 2026-12-18 12:24)
+  shuffles 0 of 100
+  shuffles 20 of 100
+  shuffles 40 of 100
+  shuffles 60 of 100
+  shuffles 80 of 100
+taipei days: 49 agents with 10+ in each half, within district; rank correlation between halves +0.41, shuffled labels as high in 0 of 100 (p 0.010)
+taipei outcome: 49 agents with 10+ in each half, within district; rank correlation between halves +0.57, shuffled labels as high in 0 of 100 (p 0.010)
+
+== taipei within band  (made 2026-12-18 13:52)
+  shuffles 0 of 100
+  shuffles 20 of 100
+  shuffles 40 of 100
+  shuffles 60 of 100
+  shuffles 80 of 100
+taipei days: 49 agents with 10+ in each half, within band; rank correlation between halves +0.46, shuffled labels as high in 0 of 100 (p 0.010)
+taipei outcome: 49 agents with 10+ in each half, within band; rank correlation between halves +0.57, shuffled labels as high in 0 of 100 (p 0.010)
+
+== washington dates  (made 2026-12-18 14:42)
+  shuffles 0 of 100
+  shuffles 20 of 100
+  shuffles 40 of 100
+  shuffles 60 of 100
+  shuffles 80 of 100
+washington days: 365 agents with 10+ in each half (early and late); rank correlation between halves +0.48, shuffled labels as high in 0 of 100 (p 0.010)
+
+== washington within band  (made 2026-12-18 14:42)
+  shuffles 0 of 100
+  shuffles 20 of 100
+  shuffles 40 of 100
+  shuffles 60 of 100
+  shuffles 80 of 100
+washington days: 412 agents with 10+ in each half, within band; rank correlation between halves +0.56, shuffled labels as high in 0 of 100 (p 0.010)
 

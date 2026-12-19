@@ -42,13 +42,16 @@ Outcome: a motion against the plaintiff granted, less its expected rate among li
 
 - Duration: 147 agents with 10+ in each half; +0.65 between halves (p 0.010).
 - Motions granted: 31 agents; +0.63 (p 0.010).
+- The 147 are judges and attorneys together, and only the judges are drawn. At the judges' own steps (`caseload scales`): 45 agents, +0.47 between halves (95% interval +0.15 to +0.74); on service, done before a judge rules, +0.12 (p 0.24), so no caseload seen, though service says little of how long a case runs (+0.03).
+- Early against late (`dates`): duration +0.41 over 103, motions granted +0.54 over 27 (both p 0.010).
 
 ### 4. No all-rounder
 
 `py -m simulation.all_rounder scales`
 
-- 51 agents; duration effect against outcome effect +0.32: here the quicker agents also do better on outcome, unlike MIMIC and the permits.
+- 51 agents; duration effect against outcome effect +0.32.
 - 3 of the quickest 12 among the best 12 on outcome, as many as were they unrelated; the quickest ranks 16th of 51.
+- With the two read on different cases +0.25 (95% interval +0.05 to +0.44, 46 agents), corrected for noise +0.51 (+0.13 to +1.27): an all-rounder tendency, against the claim.
 
 ### 5. Priorities reorder the ranking
 
@@ -61,22 +64,18 @@ Outcome: a motion against the plaintiff granted, less its expected rate among li
 
 `py -m simulation.step_specific scales`
 
-- 58 agents with 10+ at two steps; effect at one step against the other +0.16.
+- 57 agents with 10+ at two steps, each step read on a different half of the cases; effect at one step against the other +0.13.
 - Within their main step between halves +0.65: step-specific.
 
 ### 7. A step's cost depends on the metric
 
-`py -m simulation.step_costs scales`: 11 steps with 30+ cases.
-
-- Ranked by duration against ranked by excess motions granted: −0.66, 1 of the top 5 shared.
-- Most duration: close 54%, settlement 11%, answer 10%. Most excess motions granted: the summary judgment steps (ruling, motion, response), then the response to dismissal.
+- Dropped: circular here, as only cases with a motion reach the steps ranked highest (EVIDENCE-SNN.md).
 
 ### 8. Matching gain
 
 `py -m simulation.matching_gain scales`: 7 steps with 3+ ranked agents, 11,293 second-half steps.
 
-- Forecast: the best-ranked agent at each would take 47% less time (median step 46%).
-- Realised: the first half's top quarter took 33% less than the rest in the second half.
+- The first half's top quarter against the rest: forecast 28% less time, realised 33% in the second half.
 
 ### 9. Credit backwards
 
