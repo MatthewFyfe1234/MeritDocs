@@ -1,0 +1,19 @@
+moodle: 172 agents at a step (77 agents, 4 steps), work and outcome; lower is better on both, 95% intervals
+  together: work in one half against outcome in the other -0.01 (-0.15 to +0.12)
+  weight 1.00 on work: delivered work -77% (-82% to -69%), forecast -75%; outcome -0.6 points (-7.0 points to +5.3 points), forecast -1.2 points; 61% of them chosen at even weights too
+  weight 0.75 on work: delivered work -77% (-81% to -70%), forecast -73%; outcome -9.2 points (-16.9 points to -2.6 points), forecast -7.3 points; 78% of them chosen at even weights too
+  weight 0.50 on work: delivered work -72% (-79% to -60%), forecast -66%; outcome -13.4 points (-19.2 points to -7.9 points), forecast -11.6 points; 100% of them chosen at even weights too
+  weight 0.25 on work: delivered work -47% (-66% to -6%), forecast -43%; outcome -17.8 points (-23.3 points to -12.6 points), forecast -16.1 points; 73% of them chosen at even weights too
+  weight 0.00 on work: delivered work -21% (-51% to +36%), forecast -11%; outcome -19.3 points (-24.3 points to -14.4 points), forecast -17.3 points; 51% of them chosen at even weights too
+  directed: work when chosen by it over when chosen by outcome -70% (-83% to -52%); outcome when chosen by it over when chosen by work -18.7 points (-25.0 points to -12.9 points)
+  split 1 of 10
+  split 2 of 10
+  split 3 of 10
+  split 4 of 10
+  split 5 of 10
+  split 6 of 10
+  split 7 of 10
+  split 8 of 10
+  split 9 of 10
+  split 10 of 10
+  over 10 random halves, median (range): together -0.02 (-0.06 to -0.01); directed, the metric -1.218 (-1.692 to -1.032), the second -0.141 (-0.187 to -0.108) (in its units, below zero the choice by it better)

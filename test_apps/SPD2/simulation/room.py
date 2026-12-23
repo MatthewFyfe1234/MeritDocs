@@ -30,13 +30,12 @@ import math
 import random
 import statistics as st
 import sys
-import zlib
 
 import business
 from simulation import across, each
 from simulation.agent_view import expected, units
 from simulation.descriptors import RUNS
-from simulation.outcomes import PAPERWORK
+from simulation.outcomes import PAPERWORK, half
 from simulation.scoring import spearman
 
 MIN, SHUFFLES, PERSIST = 10, 100, 0.3
@@ -52,10 +51,6 @@ def between_share(groups):
     if total == 0:
         return 0.0
     return sum(len(g) * (sum(g) / len(g) - mean) ** 2 for g in groups) / total
-
-
-def half(p):
-    return zlib.crc32(p.encode()) % 2 == 0
 
 
 def run(dataset, metric, say):

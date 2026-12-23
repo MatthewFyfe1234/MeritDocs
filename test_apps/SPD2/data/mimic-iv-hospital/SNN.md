@@ -87,8 +87,8 @@ Outcome below: died or readmitted, less its expected rate among like cases (case
 `py -m simulation.effects_hold mimic-iv-hospital`
 
 - Duration: 101 caregivers with 10+ in each half; rank correlation between halves +0.55, shuffled labels never as high in 100 (p 0.010).
-- Early against late (`dates`): +0.47 over 104 (p 0.010). Within year bands (`within=band`): +0.25 (p 0.010); the era carries about half.
-- Outcome, acuity at arrival held (admission route, comorbidities, lactate): 37 caregivers; +0.02 (p 0.46); early against late +0.17 (p 0.05). Too few outcomes per caregiver to rank on.
+- In follow-ups designed after the first results: early against late (`dates`): +0.47 over 104 (p 0.010). Within year bands (`within=band`): +0.25 (p 0.010); the era carries about half.
+- Outcome, acuity at arrival held (admission route, comorbidities, lactate): 37 caregivers; +0.02 (p 0.46); early against late (a follow-up) +0.17 (p 0.05). Too few outcomes per caregiver to rank on.
 
 ### 9. No all-rounder
 

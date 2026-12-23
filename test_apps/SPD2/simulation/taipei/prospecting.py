@@ -185,6 +185,21 @@ def incentives():
        of such designers' permits using it, exposed against not, within each year and the designer's size (permits
        before), pooled (each weighted by its permits), against the contractors shuffled among each year's permits
        (2026-12-18). SNN: diffusion through contact, the hospital's test with firms."""
+    _incentives()
+
+
+def incentives_placebo():
+    """The timing placebo for incentives (2026-12-22, after a review: firms that work together may share a market, so
+       the lift may be the market's, not contact's). Among the designers not exposed through a contractor they have
+       worked with, exposed instead where a contractor they will work with later, but have not yet, has used the
+       scheme: contact cannot have passed it on, a shared market could. The same strata, pooling and shuffles, with
+       and without the district. Pass mark, fixed before its first run: for each scheme where the real exposure gave
+       p 0.05 or under, the placebo's lift is under half the real one or its p above 0.05; contact is then told
+       apart from a shared market for that scheme."""
+    _incentives(placebo=True)
+
+
+def _incentives(placebo=False):
     from importers.import_taipei import BUILDING, field, permit, records
     M = load(DATASET)
     who = {}
@@ -212,14 +227,25 @@ def incentives():
            firms share is held), and the strata read."""
         used, partners, done = set(), defaultdict(set), Counter()
         cells = defaultdict(lambda: [[0, 0], [0, 0]])
+        later = defaultdict(list)                        # placebo: each designer's contractors in order, to come
+        if placebo:
+            for p in order:
+                d = who[p].get("apply")
+                if d and builder[p]:
+                    later[d].append(builder[p])
         for p in order:
             d, c = who[p].get("apply"), builder[p]
+            if placebo and d and c:
+                later[d].pop(0)                          # this permit's contractor no longer to come
             if d and d not in used:
                 size = "1 to 2" if done[d] < 3 else "3 to 9" if done[d] < 10 else "10 or more"
                 exposed = int(any(x in used for x in partners[d]))
+                if placebo:                              # unexposed by contact; exposed by those to come alone
+                    exposed = None if exposed else int(any(x in used and x not in partners[d] for x in later[d]))
                 key = (p.split("-")[0], size, place(p) if where else None)
-                cells[key][exposed][0] += 1
-                cells[key][exposed][1] += k in named[p]
+                if exposed is not None:
+                    cells[key][exposed][0] += 1
+                    cells[key][exposed][1] += k in named[p]
             if k in named[p]:
                 used.update(x for x in (d, c) if x)
             if d:
@@ -237,7 +263,11 @@ def incentives():
         years[p.split("-")[0]].append(p)
     print(f"  designers not yet using a scheme, exposed (a contractor they worked with before had used it) against "
           f"not, within the year and the designer's size; against contractors shuffled among the year's permits "
-          f"({SHUFFLES} times), the share as high (p)")
+          f"({SHUFFLES} times), the share as high (p)" if not placebo else
+          f"  placebo: designers not yet using a scheme and not exposed through a contractor they worked with, exposed "
+          f"where a contractor they will work with later (not yet) had used it, against not; within the year and the "
+          f"designer's size; against contractors shuffled among the year's permits ({SHUFFLES} times), the share as "
+          f"high (p)")
     for where in (False, True):
         print(f"  within the year and the designer's size{', and the district' if where else ''}:")
         for k in INCENTIVES:

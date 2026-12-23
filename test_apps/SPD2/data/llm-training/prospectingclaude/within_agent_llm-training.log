@@ -1,0 +1,9 @@
+llm-training minutes, the month within each agent; at each step: share of the log value's variance the month explains, across everyone | within agents (the placebos' mean, p) | the agent's own share
+  evaluate (18 agents, 1940 steps): 2.2% | 1.9% (0.2%, p 0.01) | 26.1%, 0 min
+    within agents, times the agent's usual: 02 1.71 (n 10), 04 0.97 (n 387), 05 1.18 (n 361), 08 0.85 (n 35), 09 1.19 (n 177), 10 0.92 (n 970)
+  initialise (18 agents, 1940 steps): 2.8% | 6.8% (0.3%, p 0.01) | 23.8%, 0 min
+    within agents, times the agent's usual: 02 0.75 (n 10), 04 1.40 (n 387), 05 0.90 (n 361), 08 2.17 (n 35), 09 0.94 (n 177), 10 0.90 (n 970)
+  train (18 agents, 1940 steps): 1.7% | 2.4% (0.2%, p 0.01) | 16.7%, 0 min
+    within agents, times the agent's usual: 02 1.37 (n 10), 04 0.82 (n 387), 05 0.97 (n 361), 08 0.48 (n 35), 09 0.87 (n 177), 10 1.15 (n 970)
+  upload (49 agents, 1467 steps): 15.9% | 3.7% (0.7%, p 0.01) | 50.3%, 0 min
+    within agents, times the agent's usual: 01 0.69 (n 403), 02 1.09 (n 330), 03 0.61 (n 98), 04 12.20 (n 8), 05 3.77 (n 12), 06 2.38 (n 32), 07 0.94 (n 24), 08 1.71 (n 42), 09 1.32 (n 63), 10 1.23 (n 105), 11 1.22 (n 104), 12 1.12 (n 246)

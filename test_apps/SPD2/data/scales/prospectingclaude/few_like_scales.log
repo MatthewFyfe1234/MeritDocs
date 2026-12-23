@@ -1,0 +1,67 @@
+scales duration
+    a new step from 5 records, read on others of the same dates
+      model: 24% forecast, 0.48 over, 125% off
+      fallback: 100% forecast, 0.28 over, 91% off; pinball 0.326
+      further: 100% forecast, 0.20 over, 91% off; pinball 0.277, less fallback's -0.049 (-0.081 to -0.024)
+      mixed: 100% forecast, 0.21 over, 89% off; pinball 0.274, less fallback's -0.052 (-0.084 to -0.027)
+      plain: 100% forecast, 0.20 over, 89% off; pinball 0.277, less fallback's -0.049 (-0.081 to -0.024)
+    a new step from 10 records, read on others of the same dates
+      model: 38% forecast, 0.41 over, 107% off
+      fallback: 100% forecast, 0.30 over, 86% off; pinball 0.296
+      further: 100% forecast, 0.23 over, 86% off; pinball 0.252, less fallback's -0.044 (-0.069 to -0.023)
+      mixed: 100% forecast, 0.22 over, 73% off; pinball 0.247, less fallback's -0.049 (-0.070 to -0.030)
+      plain: 100% forecast, 0.23 over, 74% off; pinball 0.250, less fallback's -0.046 (-0.070 to -0.025)
+    a new step from 20 records, read on others of the same dates
+      model: 54% forecast, 0.37 over, 81% off
+      fallback: 100% forecast, 0.29 over, 69% off; pinball 0.289
+      further: 100% forecast, 0.18 over, 69% off; pinball 0.252, less fallback's -0.037 (-0.060 to -0.013)
+      mixed: 100% forecast, 0.17 over, 62% off; pinball 0.247, less fallback's -0.042 (-0.065 to -0.017)
+      plain: 100% forecast, 0.17 over, 60% off; pinball 0.250, less fallback's -0.039 (-0.063 to -0.014)
+    a new step from 50 records, read on others of the same dates
+      model: 72% forecast, 0.30 over, 71% off
+      fallback: 100% forecast, 0.30 over, 74% off; pinball 0.280
+      further: 100% forecast, 0.21 over, 74% off; pinball 0.246, less fallback's -0.034 (-0.058 to -0.007)
+      mixed: 100% forecast, 0.20 over, 67% off; pinball 0.232, less fallback's -0.049 (-0.069 to -0.029)
+      plain: 100% forecast, 0.21 over, 62% off; pinball 0.232, less fallback's -0.049 (-0.069 to -0.030)
+    a new step from 200 records, read on others of the same dates
+      model: 89% forecast, 0.24 over, 64% off
+      fallback: 100% forecast, 0.24 over, 67% off; pinball 0.257
+      further: 100% forecast, 0.18 over, 67% off; pinball 0.244, less fallback's -0.013 (-0.026 to -0.001)
+      mixed: 100% forecast, 0.18 over, 60% off; pinball 0.236, less fallback's -0.021 (-0.035 to -0.008)
+      plain: 100% forecast, 0.19 over, 67% off; pinball 0.239, less fallback's -0.018 (-0.032 to -0.005)
+    a new step from 5 records, read on later projects
+      model: 24% forecast, 0.47 over, 83% off
+      fallback: 100% forecast, 0.31 over, 83% off; pinball 0.337
+      further: 100% forecast, 0.26 over, 83% off; pinball 0.306, less fallback's -0.031 (-0.076 to -0.002)
+      mixed: 100% forecast, 0.26 over, 83% off; pinball 0.301, less fallback's -0.035 (-0.079 to -0.007)
+      plain: 100% forecast, 0.26 over, 83% off; pinball 0.306, less fallback's -0.031 (-0.076 to -0.002)
+    a new step from 10 records, read on later projects
+      model: 40% forecast, 0.43 over, 103% off
+      fallback: 100% forecast, 0.35 over, 100% off; pinball 0.358
+      further: 100% forecast, 0.29 over, 100% off; pinball 0.301, less fallback's -0.057 (-0.086 to -0.028)
+      mixed: 100% forecast, 0.29 over, 85% off; pinball 0.300, less fallback's -0.058 (-0.086 to -0.031)
+      plain: 100% forecast, 0.30 over, 82% off; pinball 0.300, less fallback's -0.057 (-0.087 to -0.029)
+    a new step from 20 records, read on later projects
+      model: 55% forecast, 0.35 over, 96% off
+      fallback: 100% forecast, 0.32 over, 80% off; pinball 0.337
+      further: 100% forecast, 0.24 over, 80% off; pinball 0.284, less fallback's -0.053 (-0.082 to -0.025)
+      mixed: 100% forecast, 0.25 over, 62% off; pinball 0.277, less fallback's -0.060 (-0.093 to -0.031)
+      plain: 100% forecast, 0.24 over, 63% off; pinball 0.280, less fallback's -0.057 (-0.087 to -0.029)
+    a new step from 50 records, read on later projects
+      model: 72% forecast, 0.43 over, 100% off
+      fallback: 100% forecast, 0.40 over, 96% off; pinball 0.381
+      further: 100% forecast, 0.28 over, 96% off; pinball 0.307, less fallback's -0.074 (-0.099 to -0.052)
+      mixed: 100% forecast, 0.28 over, 75% off; pinball 0.294, less fallback's -0.087 (-0.115 to -0.064)
+      plain: 100% forecast, 0.27 over, 71% off; pinball 0.291, less fallback's -0.089 (-0.120 to -0.065)
+    a new step from 200 records, read on later projects
+      model: 89% forecast, 0.33 over, 67% off
+      fallback: 100% forecast, 0.33 over, 71% off; pinball 0.305
+      further: 100% forecast, 0.23 over, 71% off; pinball 0.251, less fallback's -0.054 (-0.070 to -0.038)
+      mixed: 100% forecast, 0.24 over, 62% off; pinball 0.246, less fallback's -0.059 (-0.078 to -0.042)
+      plain: 100% forecast, 0.24 over, 62% off; pinball 0.252, less fallback's -0.053 (-0.072 to -0.035)
+    ordinary forecasts, 3000 later steps of 2863 projects from the whole past
+      model: 97% forecast, 0.32 over, 85% off
+      fallback: 100% forecast, 0.32 over, 84% off; pinball 0.289
+      further: 100% forecast, 0.28 over, 84% off; pinball 0.268, less fallback's -0.021 (-0.034 to -0.012)
+      mixed: 100% forecast, 0.31 over, 83% off; pinball 0.273, less fallback's -0.016 (-0.030 to -0.007)
+      plain: 100% forecast, 0.30 over, 89% off; pinball 0.283, less fallback's -0.006 (-0.021 to +0.003)

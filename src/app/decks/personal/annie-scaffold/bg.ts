@@ -559,15 +559,15 @@ export const BG: Record<string, string> = {
   'Infectious disease specialist': 'Инфекционист',
   'Gastroenterologist, Varna': 'Гастроентеролог, Варна',
   'Urgent bloods and ECG': 'Спешни кръвни изследвания и ЕКГ',
-  'Oct 2026: normal except calcium and phosphate, both slightly high':
-    'Окт. 2026: нормални, освен калций и фосфат, леко повишени',
-  'Weaker than ever, Dec 2026. Recheck minerals, glucose, CK, kidney function; add vitamin D and PTH for the calcium':
-    'По-слаба от всякога, дек. 2026. Повторно минерали, глюкоза, КК, бъбречна функция; плюс витамин D и PTH заради калция',
+  'Bloods Dec 2026: calcium (2.66) and phosphate high, other minerals normal':
+    'Кръвни изследвания дек. 2026: калций (2,66) и фосфат повишени, другите минерали нормални',
+  'Weaker than ever, Dec 2026. Still needed: ECG, and PTH, vitamin D, ionised calcium and albumin to explain the calcium':
+    'По-слаба от всякога, дек. 2026. Остават: ЕКГ, както и паратхормон, витамин D, йонизиран калций и албумин, за да се обясни калцият',
   'Minerals, kidneys, CK, albumin': 'Минерали, бъбреци, КК, албумин',
-  'Oct 2022, Oct 2026': 'окт. 2022, окт. 2026',
+  'Oct 2022, Oct and Dec 2026': 'окт. 2022, окт. и дек. 2026',
   'Belgrade, Serbia; Varna': 'Белград, Сърбия; Варна',
-  'Oct 2026: all normal except calcium and phosphate, both slightly high':
-    'Окт. 2026: всичко нормално, освен калций и фосфат, леко повишени',
+  '2026: normal except calcium (2.52, then 2.66) and phosphate (1.60, 1.59), both high':
+    '2026: нормални, освен калций (2,52, после 2,66) и фосфат (1,60, 1,59), и двата повишени',
   'Sodium slightly low in 2022': 'Натрият леко понижен през 2022',
   'Emergency department or any lab, now': 'Спешно отделение или всяка лаборатория, веднага',
   'Gastric emptying study': 'Изследване на стомашното изпразване',
@@ -655,8 +655,8 @@ export const BG: Record<string, string> = {
     'Калпротектин нормален. Патогени, паразити, C. difficile, Candida в изпражненията отрицателни (апр. 2026)',
   'Coeliac panel negative (Apr 2026)': 'Изследвания за цьолиакия отрицателни (апр. 2026)',
   'Blood count normal, no anaemia (7 Dec 2026)': 'Пълна кръвна картина нормална, без анемия (7 дек. 2026)',
-  'Calcium and phosphate slightly high; sodium, potassium, magnesium, albumin, kidneys normal (8 Oct 2026)':
-    'Калций и фосфат леко повишени; натрий, калий, магнезий, албумин, бъбречни показатели нормални (8 окт. 2026)',
+  'Calcium high: 2.52 (Oct), 2.66 (Dec 2026). Phosphate high: 1.60, 1.59. Sodium, potassium, magnesium, kidneys, CK normal':
+    'Калций повишен: 2,52 (окт.), 2,66 (дек. 2026). Фосфат повишен: 1,60, 1,59. Натрий, калий, магнезий, бъбречни показатели, КК нормални',
   'Nexium (esomeprazole) 40 mg, from 18 Dec': 'Нексиум (езомепразол) 40 мг, от 18 дек.',
   'Famotidine 40 mg': 'Фамотидин 40 мг',
   'Marial after each meal': 'Мариал след всяко хранене',
@@ -673,7 +673,8 @@ export const BG: Record<string, string> = {
     'Резистентността към кларитромицин и метронидазол е честа в България, затова първият курс може да не го е изчистил. Нексиум може да скрие H. pylori при дихателен и фекален тест.',
   'The constipation: what to do now?': 'Запекът: какво да се направи сега?',
   'Nexium or famotidine: which, and for how long?': 'Нексиум или фамотидин: кое и за колко време?',
-  'Calcium and phosphate slightly high: check vitamin D and PTH?': 'Калций и фосфат леко повишени: да се изследват ли витамин D и паратхормон?',
+  'Why are calcium and phosphate high? Check PTH, vitamin D, ionised calcium and albumin?':
+    'Защо са повишени калцият и фосфатът? Да се изследват ли паратхормон, витамин D, йонизиран калций и албумин?',
   'Crashes about 20 min after meals: is a gastric emptying study worthwhile?':
     'Кризи около 20 мин след хранене: има ли смисъл от изследване на стомашното изпразване?',
 };

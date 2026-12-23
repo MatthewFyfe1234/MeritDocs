@@ -1,0 +1,31 @@
+moodle, work: the change in a receiver's work when its giver changes
+  develop to peer-review, both givers with 3+ pieces for others: 3152 changes, 69 receivers
+    rank correlation: +0.09 (+0.04 to +0.13); p 0.010 against givers dealt afresh
+    slope: +0.74 (+0.44 to +1.08)
+    better giver in less worse, in log: -0.39 (-0.67 to -0.15)
+    the time taken after: -18% with the better, +21% with the worse
+  develop to peer-review, both givers with 10+ pieces for others: 2420 changes, 63 receivers
+    rank correlation: +0.10 (+0.05 to +0.14); p 0.010 against givers dealt afresh
+    slope: +0.74 (+0.40 to +1.08)
+    better giver in less worse, in log: -0.42 (-0.68 to -0.12)
+    the time taken after: -21% with the better, +21% with the worse
+  peer-review to integrate, both givers with 3+ pieces for others: 9395 changes, 13 receivers
+    rank correlation: +0.06 (+0.04 to +0.08); p 0.010 against givers dealt afresh
+    slope: +0.48 (+0.31 to +0.64)
+    better giver in less worse, in log: -0.26 (-0.39 to -0.12)
+    the time taken after: -10% with the better, +16% with the worse
+  peer-review to integrate, both givers with 10+ pieces for others: 8296 changes, 13 receivers
+    rank correlation: +0.07 (+0.05 to +0.09); p 0.010 against givers dealt afresh
+    slope: +0.55 (+0.39 to +0.73)
+    better giver in less worse, in log: -0.30 (-0.44 to -0.15)
+    the time taken after: -11% with the better, +20% with the worse
+  integrate to test, both givers with 3+ pieces for others: 7977 changes, 62 receivers
+    rank correlation: -0.01 (-0.04 to +0.01); p 0.842 against givers dealt afresh
+    slope: -0.17 (-0.43 to +0.11)
+    better giver in less worse, in log: +0.01 (-0.10 to +0.14)
+    the time taken after: +3% with the better, +2% with the worse
+  integrate to test, both givers with 10+ pieces for others: 7846 changes, 62 receivers
+    rank correlation: -0.02 (-0.04 to +0.01); p 0.901 against givers dealt afresh
+    slope: -0.21 (-0.47 to +0.06)
+    better giver in less worse, in log: +0.02 (-0.10 to +0.14)
+    the time taken after: +4% with the better, +2% with the worse

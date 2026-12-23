@@ -1,0 +1,19 @@
+washington: 349 agents at a step (272 agents, 23 steps), days and labour hours; lower is better on both, 95% intervals
+  together: days in one half against labour hours in the other +0.00 (-0.09 to +0.08)
+  weight 1.00 on days: delivered days -27% (-36% to -16%), forecast -33%; labour hours -2% (-9% to +5%), forecast -5%; 62% of them chosen at even weights too
+  weight 0.75 on days: delivered days -23% (-33% to -10%), forecast -32%; labour hours -9% (-16% to -1%), forecast -15%; 75% of them chosen at even weights too
+  weight 0.50 on days: delivered days -17% (-29% to -1%), forecast -26%; labour hours -13% (-23% to -4%), forecast -24%; 100% of them chosen at even weights too
+  weight 0.25 on days: delivered days -6% (-20% to +10%), forecast -15%; labour hours -20% (-29% to -12%), forecast -29%; 78% of them chosen at even weights too
+  weight 0.00 on days: delivered days +0% (-15% to +17%), forecast -5%; labour hours -20% (-28% to -12%), forecast -30%; 70% of them chosen at even weights too
+  directed: days when chosen by it over when chosen by labour hours -27% (-36% to -15%); labour hours when chosen by it over when chosen by days -18% (-27% to -8%)
+  split 1 of 10
+  split 2 of 10
+  split 3 of 10
+  split 4 of 10
+  split 5 of 10
+  split 6 of 10
+  split 7 of 10
+  split 8 of 10
+  split 9 of 10
+  split 10 of 10
+  over 10 random halves, median (range): together +0.00 (-0.03 to +0.04); directed, the metric -0.296 (-0.363 to -0.218), the second -0.226 (-0.321 to -0.125) (in its units, below zero the choice by it better)

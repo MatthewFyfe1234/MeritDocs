@@ -1,4 +1,4 @@
-import { Bibliography } from '@/components/paper';
+import { Bibliography, Rev } from '@/components/paper';
 import type { PaperConfig } from '@/components/paper';
 import references from './references.json';
 import { Introduction } from './sections/introduction';
@@ -62,11 +62,11 @@ export const paper: PaperConfig = {
         <h2>Declaration of generative AI and AI-assisted technologies in the writing process</h2>
         <p>
           During the preparation of this work the author used large language models (Claude, Anthropic) to draw the
-          figures, to explore related work, to find and explore the data sources and to check the paper&rsquo;s consistency, and in drafting at the
-          templating stage. The implementation of the model and the tests behind Section 5 were built with the same
+          figures, to explore related work, to find and explore the data sources and to check the paper&rsquo;s consistency. The implementation of the model and the tests behind Section 5 were built with the same
           models, the implementation&rsquo;s model logic closely curated by the author. Section 5 is itself drafted
-          with them, a temporary placeholder pointing to the data reports. The rest of the text was written or
-          thoroughly revised by the author, who takes full responsibility for the content.
+          with them, a temporary placeholder pointing to the data reports. <Rev>The text was written by the author,
+          who used Claude to draft wording from the author&rsquo;s concepts and then revised it. The author takes full
+          responsibility for the content.</Rev>
         </p>
       </section>
       <Bibliography />

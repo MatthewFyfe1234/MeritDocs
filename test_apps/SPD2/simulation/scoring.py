@@ -10,6 +10,7 @@
    spearman     the rank correlation of two lists
    cramers_v    the association of two categorical lists, 0 none to 1 one fixing the other
    sign_test    the two-sided p of a split of wins and losses as uneven, each a coin toss
+   fold_sign_test  the same with the folds as the units, for projects that share a fold's past
    pinball      the quantile score of a forecast at r, a proper score: lower better, scaled by the actual
    interval     a bootstrap interval of a measure over cases, resampled with replacement
    checked      a warning where a forecast's scores look broken rather than poor, to check before writing it up"""
@@ -209,3 +210,31 @@ def sign_test(wins, losses):
         return min(1.0, math.erfc(z / math.sqrt(2)))
     tail = sum(math.comb(n, j) for j in range(k, n + 1)) / 2 ** n
     return min(1.0, 2 * tail)
+
+
+def fold_sign_test(cases, draws=20000, seed=0):
+    """Two-sided p of the wins less the losses, cases [(fold, +1 a win, -1 a loss, 0 a tie)], with each fold's net
+       flipped as one (2026-12-21): projects forecast from one past are not independent, so the fold, not the project,
+       is the unit a coin toss decides. Exact over every flip up to 16 folds with a net, drawn past that. With one
+       project a fold, as leave-one-out, it is sign_test."""
+    import itertools
+    import random
+    net = {}
+    for fold, s in cases:
+        net[fold] = net.get(fold, 0) + s
+    d = [v for v in net.values() if v]
+    if not d:
+        return 1.0
+    seen = abs(sum(d))
+    if len(d) <= 16:
+        flips = itertools.product((1, -1), repeat=len(d))
+        hits = sum(abs(sum(f * v for f, v in zip(fs, d))) >= seen for fs in flips)
+        return hits / 2 ** len(d)
+    rng = random.Random(seed)
+    hits = sum(abs(sum(v if rng.random() < 0.5 else -v for v in d)) >= seen for _ in range(draws))
+    return (hits + 1) / (draws + 1)
+
+
+def win(a, b):
+    """+1 where a is the smaller, -1 where b is, 0 a tie: one case of a sign test."""
+    return (a < b) - (a > b)

@@ -1,0 +1,12 @@
+
+descriptors-backoff20-less-base.MUSR-MUSR: llm-training MUSR, 500 projects tested
+  whole project: model 41%, baseline 45%, scored on 189 (forecast: model 346, baseline 189, both 189)
+  over at r 0.5 (nominal 0.50): model 0.37, baseline 0.44
+  over at r 0.8 (nominal 0.20): model 0.23, baseline 0.38
+  over at r 0.9 (nominal 0.10): model 0.17, baseline 0.36
+  step leaderboard (n 500): model 40%, plain 46%, over at r 0.5 / 0.8 0.43 / 0.24
+
+llm-training, whole project: typical error, each run on what it forecast | on the 346 projects every run forecast, with the share over at r 0.8
+  backoff 20: 346 of 500 forecast, 28% | 28%, 0.18
+  backoff 20 less base.MUSR: 346 of 500 forecast, 40% | 40%, 0.24
+  off: 346 of 500 forecast, 47% | 47%, 0.23

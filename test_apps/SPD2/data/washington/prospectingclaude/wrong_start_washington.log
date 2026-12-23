@@ -1,0 +1,26 @@
+washington days: the typical error on later projects of the estimate alone, 236% set at 0.5 times, 183% set at 1 times, 209% set at 2 times
+  records alone: 281% from 1, 264% from 2, 340% from 3, 247% from 5, 285% from 10, 269% from 20, 240% from 50, 199% from 100, 162% from 200
+  replaced
+    set at 0.5 times: 227% from 1, 251% from 2, 217% from 3, 245% from 5, 255% from 10, 242% from 20, 235% from 50, 210% from 100, 204% from 200; not as good as a right start by 200
+    set at 1 times: 187% from 1, 194% from 2, 174% from 3, 199% from 5, 188% from 10, 184% from 20, 198% from 50, 179% from 100, 174% from 200
+    set at 2 times: 216% from 1, 216% from 2, 218% from 3, 210% from 5, 208% from 10, 200% from 20, 209% from 50, 202% from 100, 185% from 200; not as good as a right start by 200
+  blended, k 5
+    set at 0.5 times: 228% from 1, 251% from 2, 215% from 3, 237% from 5, 253% from 10, 232% from 20, 236% from 50, 207% from 100, 204% from 200; not as good as a right start by 200
+    set at 1 times: 183% from 1, 195% from 2, 174% from 3, 191% from 5, 189% from 10, 182% from 20, 194% from 50, 178% from 100, 177% from 200
+    set at 2 times: 215% from 1, 216% from 2, 221% from 3, 206% from 5, 209% from 10, 197% from 20, 208% from 50, 195% from 100, 186% from 200; not as good as a right start by 200
+  blended, k 20
+    set at 0.5 times: 227% from 1, 252% from 2, 218% from 3, 238% from 5, 249% from 10, 231% from 20, 232% from 50, 205% from 100, 200% from 200; not as good as a right start by 200
+    set at 1 times: 184% from 1, 194% from 2, 174% from 3, 191% from 5, 185% from 10, 173% from 20, 195% from 50, 177% from 100, 174% from 200
+    set at 2 times: 215% from 1, 217% from 2, 221% from 3, 206% from 5, 204% from 10, 196% from 20, 209% from 50, 191% from 100, 186% from 200; not as good as a right start by 200
+  adjusted, k 5
+    set at 0.5 times: 234% from 1, 245% from 2, 204% from 3, 214% from 5, 201% from 10, 188% from 20, 197% from 50, 170% from 100, 187% from 200; as good as a right start from 100 records
+    set at 1 times: 201% from 1, 209% from 2, 187% from 3, 203% from 5, 190% from 10, 183% from 20, 189% from 50, 170% from 100, 188% from 200
+    set at 2 times: 212% from 1, 199% from 2, 202% from 3, 204% from 5, 191% from 10, 182% from 20, 191% from 50, 165% from 100, 188% from 200; as good as a right start from 200 records
+  adjusted, k 20
+    set at 0.5 times: 227% from 1, 249% from 2, 213% from 3, 223% from 5, 215% from 10, 204% from 20, 201% from 50, 176% from 100, 186% from 200; as good as a right start from 200 records
+    set at 1 times: 187% from 1, 197% from 2, 175% from 3, 200% from 5, 185% from 10, 179% from 20, 189% from 50, 171% from 100, 187% from 200
+    set at 2 times: 206% from 1, 209% from 2, 202% from 3, 199% from 5, 190% from 10, 178% from 20, 191% from 50, 167% from 100, 189% from 200; as good as a right start from 200 records
+  adjusted, k 5, less replaced, in points, 95% intervals over the draws
+    set at 0.5 times: +7 (-10 to +20) from 1, -6 (-25 to +10) from 2, -13 (-30 to +7) from 3, -31 (-42 to -6) from 5, -55 (-78 to -36) from 10, -54 (-81 to -34) from 20, -38 (-70 to -15) from 50, -40 (-60 to -24) from 100, -17 (-36 to +6) from 200
+    set at 1 times: +14 (-3 to +33) from 1, +14 (+0 to +28) from 2, +12 (+1 to +25) from 3, +4 (-7 to +21) from 5, +2 (-17 to +18) from 10, -2 (-22 to +19) from 20, -10 (-21 to +9) from 50, -9 (-24 to +7) from 100, +13 (-6 to +27) from 200
+    set at 2 times: -4 (-24 to +11) from 1, -17 (-34 to +3) from 2, -15 (-42 to +8) from 3, -6 (-27 to +13) from 5, -17 (-38 to +10) from 10, -18 (-36 to +10) from 20, -18 (-42 to +4) from 50, -37 (-56 to -5) from 100, +3 (-28 to +29) from 200

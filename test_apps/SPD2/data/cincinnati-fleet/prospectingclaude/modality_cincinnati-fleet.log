@@ -1,0 +1,78 @@
+cincinnati-fleet, days: 10 steps with 150+ records above zero; log errors leave-one-out, up to 400 projects a step; Silverman's test, multimodal where the bootstrap share < 0.05; whole units spread within the unit
+
+body-wait (340 tested)
+  nothing: 0 forecast, too few
+  descriptors: 216; unimodal (bootstrap share 0.63, critical bandwidth 0.41, spread sd 2.20)
+  descriptors and weekday: 182; unimodal (bootstrap share 0.89, critical bandwidth 0.44, spread sd 2.07)
+  descriptors and shop: 203; unimodal (bootstrap share 0.66, critical bandwidth 0.45, spread sd 2.25)
+  descriptors and placebo: 249; unimodal (bootstrap share 0.32, critical bandwidth 0.45, spread sd 1.87)
+
+body-work (400 tested)
+  nothing: 400; unimodal (bootstrap share 0.20, critical bandwidth 0.47, spread sd 1.87)
+  descriptors: 305; unimodal (bootstrap share 0.32, critical bandwidth 0.54, spread sd 2.12)
+  descriptors and weekday: 299; unimodal (bootstrap share 0.69, critical bandwidth 0.43, spread sd 2.28)
+  descriptors and shop: 295; unimodal (bootstrap share 0.26, critical bandwidth 0.52, spread sd 2.21)
+  descriptors and placebo: 322; unimodal (bootstrap share 0.56, critical bandwidth 0.46, spread sd 2.17)
+
+maintenance-wait (400 tested)
+  nothing: 0 forecast, too few
+  descriptors: 254; unimodal (bootstrap share 0.72, critical bandwidth 0.38, spread sd 1.88)
+  descriptors and weekday: 260; unimodal (bootstrap share 0.19, critical bandwidth 0.60, spread sd 2.05)
+  descriptors and shop: 276; unimodal (bootstrap share 0.78, critical bandwidth 0.35, spread sd 1.89)
+  descriptors and placebo: 355; unimodal (bootstrap share 0.30, critical bandwidth 0.36, spread sd 1.45)
+
+maintenance-work (400 tested)
+  nothing: 0 forecast, too few
+  descriptors: 324; unimodal (bootstrap share 0.98, critical bandwidth 0.30, spread sd 2.04)
+  descriptors and weekday: 313; unimodal (bootstrap share 0.30, critical bandwidth 0.52, spread sd 2.01)
+  descriptors and shop: 327; unimodal (bootstrap share 0.27, critical bandwidth 0.48, spread sd 1.90)
+  descriptors and placebo: 348; unimodal (bootstrap share 0.43, critical bandwidth 0.40, spread sd 1.57)
+
+new-wait (400 tested)
+  nothing: 400; unimodal (bootstrap share 0.07, critical bandwidth 0.47, spread sd 1.45)
+  descriptors: 337; unimodal (bootstrap share 0.41, critical bandwidth 0.38, spread sd 1.48)
+  descriptors and weekday: 323; unimodal (bootstrap share 0.10, critical bandwidth 0.38, spread sd 1.55)
+  descriptors and shop: 334; unimodal (bootstrap share 0.67, critical bandwidth 0.31, spread sd 1.48)
+  descriptors and placebo: 350; unimodal (bootstrap share 0.63, critical bandwidth 0.33, spread sd 1.68)
+
+new-work (400 tested)
+  nothing: 400; unimodal (bootstrap share 0.15, critical bandwidth 0.51, spread sd 1.78)
+  descriptors: 351; unimodal (bootstrap share 0.64, critical bandwidth 0.35, spread sd 1.93)
+  descriptors and weekday: 327; unimodal (bootstrap share 0.40, critical bandwidth 0.44, spread sd 2.03)
+  descriptors and shop: 349; unimodal (bootstrap share 0.45, critical bandwidth 0.39, spread sd 1.93)
+  descriptors and placebo: 356; unimodal (bootstrap share 0.54, critical bandwidth 0.41, spread sd 2.05)
+
+repair-wait (400 tested)
+  nothing: 0 forecast, too few
+  descriptors: 245; unimodal (bootstrap share 0.72, critical bandwidth 0.41, spread sd 1.97)
+  descriptors and weekday: 224; unimodal (bootstrap share 0.34, critical bandwidth 0.59, spread sd 2.13)
+  descriptors and shop: 253; unimodal (bootstrap share 0.57, critical bandwidth 0.47, spread sd 2.06)
+  descriptors and placebo: 351; unimodal (bootstrap share 0.21, critical bandwidth 0.38, spread sd 1.56)
+
+repair-work (400 tested)
+  nothing: 400; unimodal (bootstrap share 0.06, critical bandwidth 0.62, spread sd 1.68)
+  descriptors: 357; unimodal (bootstrap share 0.76, critical bandwidth 0.40, spread sd 1.94)
+  descriptors and weekday: 341; unimodal (bootstrap share 0.89, critical bandwidth 0.37, spread sd 2.15)
+  descriptors and shop: 346; unimodal (bootstrap share 0.83, critical bandwidth 0.37, spread sd 2.00)
+  descriptors and placebo: 368; unimodal (bootstrap share 0.48, critical bandwidth 0.43, spread sd 1.99)
+
+tires-wait (197 tested)
+  nothing: 0 forecast, too few
+  descriptors: 99 forecast, too few
+  descriptors and weekday: 68 forecast, too few
+  descriptors and shop: 99 forecast, too few
+  descriptors and placebo: 132 forecast, too few
+
+tires-work (400 tested)
+  nothing: 295; unimodal (bootstrap share 0.23, critical bandwidth 0.53, spread sd 1.46)
+  descriptors: 293; unimodal (bootstrap share 0.92, critical bandwidth 0.32, spread sd 2.34)
+  descriptors and weekday: 273; unimodal (bootstrap share 0.56, critical bandwidth 0.55, spread sd 2.32)
+  descriptors and shop: 293; unimodal (bootstrap share 0.94, critical bandwidth 0.32, spread sd 2.34)
+  descriptors and placebo: 337; unimodal (bootstrap share 0.69, critical bandwidth 0.37, spread sd 1.87)
+
+Steps multimodal, by setting
+  descriptors: 0 of 9
+  descriptors and weekday: 0 of 9
+  descriptors and shop: 0 of 9
+  descriptors and placebo: 0 of 9
+  nothing: 0 of 5

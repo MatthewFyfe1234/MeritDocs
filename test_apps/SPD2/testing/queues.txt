@@ -2,11 +2,11 @@
 # A limit within a type goes by each test's last run (lengths.txt): "supporting over 15 minutes: 5", or "over 2 GB".
 # A test never timed counts as over a length. Order: "longest first" or "shortest first", else as listed.
 
-# Main results: did the new masters and descriptors change the forecasts?
-main: 10
+# The evaluation's own results
+main: 14
 
-# Validation of the main results, and supporting findings
-supporting: 10
-supporting over 15 minutes: 6
+# Checks of them, and supporting findings
+supporting: 6
+supporting over 15 minutes: 16
 
 longest first

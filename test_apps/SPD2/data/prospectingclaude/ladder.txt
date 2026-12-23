@@ -78,3 +78,35 @@ bpic2012 turnaround, leave-one-out: 500 projects, 500 forecast by every rung; ty
   + agent, 5+ records at the step less + hour: +2.6%, 95% interval -1.9% to +9.6%
   + desc less whole, with the descriptors: +2.7%, 95% interval -3.3% to +7.4%
 
+== cincinnati-fleet  (made 2026-12-23 10:46)
+cincinnati-fleet days, leave-one-out: 500 projects, 491 forecast by every rung; typical error (share over at r 0.8)
+  whole: 100% (0.20)
+  steps: 100% (0.18)
+  + desc: 100% (0.21)
+  + weekday: 100% (0.21)
+  + agent: 100% (0.19)
+  + agent, 5+ records at the step: 100% (0.19)
+  whole, with the descriptors: 100% (0.22)
+  steps less whole: +0.0%, 95% interval +0.0% to +0.0%
+  + desc less steps: +0.0%, 95% interval +0.0% to +0.0%
+  + weekday less + desc: +0.0%, 95% interval +0.0% to +0.0%
+  + agent less + weekday: +0.0%, 95% interval +0.0% to +0.0%
+  + agent, 5+ records at the step less + weekday: +0.0%, 95% interval +0.0% to +0.0%
+  + desc less whole, with the descriptors: +0.0%, 95% interval +0.0% to +0.0%
+
+== llm-training  (made 2026-12-23 14:31)
+llm-training minutes, leave-one-out: 500 projects, 212 forecast by every rung; typical error (share over at r 0.8)
+  whole: 73% (0.12)
+  steps: 67% (0.18)
+  + desc: 19% (0.28)
+  + month: 28% (0.36)
+  + agent: 32% (0.40)
+  + agent, 5+ records at the step: 32% (0.40)
+  whole, with the descriptors: 22% (0.29)
+  steps less whole: -6.2%, 95% interval -10.2% to +1.3%
+  + desc less steps: -47.9%, 95% interval -59.1% to -36.1%
+  + month less + desc: +8.7%, 95% interval +2.4% to +16.7%
+  + agent less + month: +3.8%, 95% interval -3.5% to +11.4%
+  + agent, 5+ records at the step less + month: +4.2%, 95% interval -2.9% to +11.8%
+  + desc less whole, with the descriptors: -2.8%, 95% interval -6.5% to +1.9%
+

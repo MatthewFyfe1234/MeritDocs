@@ -59,7 +59,8 @@ CALENDARS = {"office": (9, 17), "weekdays": (0, 24)}    # the working hours of e
 RUNS = {"moodle": ("office", "test"), "bpic2012": ("office", "test"), "levy": ("office", "check"),
         "hot": ("office", "control"), "etp": ("office", "control"), "mimic-iv-hospital": ("office", "control"),
         "sf-buildings": ("weekdays", "test"), "msha": ("weekdays", "test"), "scales": ("weekdays", "test"),
-        "pharma": ("weekdays", "check")}
+        "pharma": ("weekdays", "check"),
+        "cincinnati-fleet": ("weekdays", "test")}         # the city's shops (2026-12-23); not MLPerf, run round the clock
 EPOCH = datetime(2000, 1, 3)                             # a Monday
 
 

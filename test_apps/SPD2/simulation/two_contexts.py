@@ -29,7 +29,10 @@ PAIRS = {"moodle": ("turnaround", 200, ("agent", generic("agent")), ("weekday", 
          "lade": ("minutes", 500, ("courier", generic("agent")), ("hour", generic("hour"))),
          "msha": ("hours", 300, ("office", generic("agent")), ("month", generic("month"))),
          "sf-buildings": ("days", 300, ("contractor", generic("agent")), ("month", generic("month"))),
-         "levy": ("hours", None, ("worker", levy("worker")), ("machine", levy("machine")))}
+         "levy": ("hours", None, ("worker", levy("worker")), ("machine", levy("machine"))),
+         # 2026-12-23
+         "cincinnati-fleet": ("days", 300, ("shop", generic("agent")), ("weekday", generic("weekday"))),
+         "llm-training": ("minutes", None, ("organisation", generic("agent")), ("month", generic("month")))}
 
 
 def run(dataset):

@@ -1,0 +1,25 @@
+
+descriptors-on-MATH Lvl 5: llm-training MATH Lvl 5, 500 projects tested
+  whole project: model 19%, baseline 46%, scored on 160 (forecast: model 346, baseline 160, both 160)
+  over at r 0.5 (nominal 0.50): model 0.59, baseline 0.66
+  over at r 0.8 (nominal 0.20): model 0.38, baseline 0.66
+  over at r 0.9 (nominal 0.10): model 0.30, baseline 0.65
+  step leaderboard (n 500): model 30%, plain 119%, over at r 0.5 / 0.8 0.58 / 0.39
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check baseline: exceeded at r 0.8 in 0.66
+
+descriptors-off-MATH Lvl 5: llm-training MATH Lvl 5, 500 projects tested
+  whole project: model 116%, baseline 150%, scored on 346 (forecast: model 346, baseline 346, both 346)
+  over at r 0.5 (nominal 0.50): model 0.74, baseline 0.75
+  over at r 0.8 (nominal 0.20): model 0.55, baseline 0.59
+  over at r 0.9 (nominal 0.10): model 0.39, baseline 0.41
+  step leaderboard (n 500): model 116%, plain 119%, over at r 0.5 / 0.8 0.74 / 0.55
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.55
+      check baseline: exceeded at r 0.8 in 0.59
+
+llm-training, whole project: typical error, each run on what it forecast | on the 346 projects every run forecast, with the share over at r 0.8
+  descriptors on: 346 of 500 forecast, 30% | 30%, 0.39
+  descriptors off: 346 of 500 forecast, 116% | 116%, 0.55
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check descriptors off: exceeded at r 0.8 in 0.55

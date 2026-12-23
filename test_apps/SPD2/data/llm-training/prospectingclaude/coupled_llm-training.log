@@ -1,0 +1,160 @@
+
+month against the descriptors: Cramer's V over all steps (by step)
+  pretraining.sequence length: 0.62 (evaluate 0.62, initialise 0.62, train 0.62)
+  model.parameters: 0.50 (evaluate 0.46, initialise 0.46, train 0.46, upload 0.18)
+  model.accelerator: 0.45 (evaluate 0.45, initialise 0.45, train 0.45)
+  model.batch size: 0.40 (evaluate 0.40, initialise 0.40, train 0.40)
+  model.corpus: 0.37 (evaluate 0.37, initialise 0.37, train 0.37)
+  model.warm-up steps: 0.36 (evaluate 0.36, initialise 0.36, train 0.36)
+  model.generation: 0.34 (upload 0.34)
+  model.accelerator memory: 0.33 (evaluate 0.33, initialise 0.33, train 0.33)
+  base.model: 0.26 (upload 0.26)
+  model.gradient accumulation: 0.24 (evaluate 0.24, initialise 0.24, train 0.24)
+  model.learning rate: 0.22 (evaluate 0.22, initialise 0.22, train 0.22)
+  merge.method: 0.20 (upload 0.20)
+  model.framework: 0.19 (evaluate 0.19, initialise 0.19, train 0.19)
+  finetuning.kind: 0.19 (upload 0.19)
+  model.architecture: 0.17 (upload 0.17)
+  publication.licence: 0.16 (upload 0.16)
+  model.datasets: 0.16 (upload 0.16)
+  model.optimiser: 0.16 (evaluate 0.16, initialise 0.16, train 0.16)
+  publication.chat template: 0.14 (upload 0.14)
+  model.nodes: 0.14 (evaluate 0.14, initialise 0.14, train 0.14)
+  model.accelerators: 0.12 (evaluate 0.12, initialise 0.12, train 0.12)
+  model.safeguards removed: 0.08 (upload 0.08)
+  model.precision: 0.08 (upload 0.08)
+  model.mixture of experts: 0.06 (upload 0.06)
+
+organisation against the descriptors: Cramer's V over all steps (by step)
+  model.batch size: 0.79 (evaluate 0.79, initialise 0.79, train 0.79)
+  pretraining.sequence length: 0.73 (evaluate 0.73, initialise 0.73, train 0.73)
+  model.framework: 0.69 (evaluate 0.69, initialise 0.69, train 0.69)
+  model.parameters: 0.67 (evaluate 0.38, initialise 0.38, train 0.38, upload 0.47)
+  model.warm-up steps: 0.66 (evaluate 0.66, initialise 0.66, train 0.66)
+  model.accelerators: 0.60 (evaluate 0.60, initialise 0.60, train 0.60)
+  model.optimiser: 0.60 (evaluate 0.60, initialise 0.60, train 0.60)
+  model.nodes: 0.60 (evaluate 0.60, initialise 0.60, train 0.60)
+  model.accelerator memory: 0.59 (evaluate 0.59, initialise 0.59, train 0.59)
+  publication.chat template: 0.58 (upload 0.58)
+  model.generation: 0.54 (upload 0.54)
+  model.accelerator: 0.51 (evaluate 0.51, initialise 0.51, train 0.51)
+  model.safeguards removed: 0.50 (upload 0.50)
+  model.learning rate: 0.48 (evaluate 0.48, initialise 0.48, train 0.48)
+  model.corpus: 0.46 (evaluate 0.46, initialise 0.46, train 0.46)
+  model.architecture: 0.46 (upload 0.46)
+  model.gradient accumulation: 0.44 (evaluate 0.44, initialise 0.44, train 0.44)
+  publication.licence: 0.43 (upload 0.43)
+  merge.method: 0.40 (upload 0.40)
+  model.precision: 0.40 (upload 0.40)
+  finetuning.kind: 0.39 (upload 0.39)
+  base.model: 0.35 (upload 0.35)
+  model.datasets: 0.34 (upload 0.34)
+  model.mixture of experts: 0.18 (upload 0.18)
+
+evaluation-minutes-cd-none: llm-training minutes, 500 projects tested
+  whole project: model 16%, baseline 16%, scored on 112 (forecast: model 115, baseline 112, both 112)
+  over at r 0.5 (nominal 0.50): model 0.40, baseline 0.41
+  over at r 0.8 (nominal 0.20): model 0.32, baseline 0.28
+  over at r 0.9 (nominal 0.10): model 0.24, baseline 0.21
+  step evaluate (n 247): model 18%, plain 50%, over at r 0.5 / 0.8 0.40 / 0.29
+  step initialise (n 247): model 43%, plain 47%, over at r 0.5 / 0.8 0.58 / 0.47
+  step train (n 247): model 14%, plain 53%, over at r 0.5 / 0.8 0.35 / 0.23
+  step upload (n 253): model 100%, plain 99%, over at r 0.5 / 0.8 0.08 / 0.08
+
+evaluation-minutes-cd-none-nodesc: llm-training minutes, 500 projects tested
+  whole project: model 85%, baseline 85%, scored on 493 (forecast: model 496, baseline 493, both 493)
+  over at r 0.5 (nominal 0.50): model 0.20, baseline 0.42
+  over at r 0.8 (nominal 0.20): model 0.09, baseline 0.10
+  over at r 0.9 (nominal 0.10): model 0.07, baseline 0.09
+  step evaluate (n 247): model 48%, plain 49%, over at r 0.5 / 0.8 0.22 / 0.04
+  step initialise (n 247): model 56%, plain 56%, over at r 0.5 / 0.8 0.49 / 0.22
+  step train (n 247): model 53%, plain 53%, over at r 0.5 / 0.8 0.32 / 0.19
+  step upload (n 253): model 99%, plain 99%, over at r 0.5 / 0.8 0.09 / 0.00
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: rarely exceeded at r 0.8 (0.09)
+
+cd-month: {'03': 273, '04': 1304, '05': 1592, '09': 859, '10': 3698, '11': 288, '01': 623, '02': 555, '06': 150, '07': 172, '08': 303, '12': 427}
+
+evaluation-minutes-cd-month: llm-training minutes, 500 projects tested
+  whole project: model 18%, baseline 16%, scored on 112 (forecast: model 115, baseline 112, both 112)
+  over at r 0.5 (nominal 0.50): model 0.38, baseline 0.41
+  over at r 0.8 (nominal 0.20): model 0.29, baseline 0.28
+  over at r 0.9 (nominal 0.10): model 0.22, baseline 0.21
+  step evaluate (n 247): model 20%, plain 50%, over at r 0.5 / 0.8 0.39 / 0.27
+  step initialise (n 247): model 45%, plain 47%, over at r 0.5 / 0.8 0.51 / 0.45
+  step train (n 247): model 14%, plain 53%, over at r 0.5 / 0.8 0.32 / 0.20
+  step upload (n 253): model 100%, plain 99%, over at r 0.5 / 0.8 0.08 / 0.08
+
+llm-training, whole project: typical error, each run on what it forecast | on the 115 projects every run forecast, with the share over at r 0.8
+  none: 115 of 500 forecast, 16% | 16%, 0.32
+  cd-month: 115 of 500 forecast, 19% | 19%, 0.29
+
+cd-month-nodesc: {'03': 273, '04': 1304, '05': 1592, '09': 859, '10': 3698, '11': 288, '01': 623, '02': 555, '06': 150, '07': 172, '08': 303, '12': 427}
+
+evaluation-minutes-cd-month-nodesc: llm-training minutes, 500 projects tested
+  whole project: model 92%, baseline 85%, scored on 493 (forecast: model 496, baseline 493, both 493)
+  over at r 0.5 (nominal 0.50): model 0.15, baseline 0.42
+  over at r 0.8 (nominal 0.20): model 0.08, baseline 0.10
+  over at r 0.9 (nominal 0.10): model 0.07, baseline 0.09
+  step evaluate (n 247): model 59%, plain 49%, over at r 0.5 / 0.8 0.18 / 0.02
+  step initialise (n 247): model 60%, plain 56%, over at r 0.5 / 0.8 0.43 / 0.29
+  step train (n 247): model 63%, plain 53%, over at r 0.5 / 0.8 0.29 / 0.16
+  step upload (n 253): model 100%, plain 99%, over at r 0.5 / 0.8 0.06 / 0.00
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: rarely exceeded at r 0.8 (0.08)
+
+llm-training, whole project: typical error, each run on what it forecast | on the 496 projects every run forecast, with the share over at r 0.8
+  none: 496 of 500 forecast, 85% | 85%, 0.09
+  cd-month-nodesc: 496 of 500 forecast, 92% | 92%, 0.07
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check none: rarely exceeded at r 0.8 (0.09)
+      check cd-month-nodesc: rarely exceeded at r 0.8 (0.07)
+
+cd-organisation: {'h10': 130, 'h12': 70, 'h200': 20, 'h116': 9, 'h204': 2, 'h299': 10, 'h142': 1, 'h11': 7, 'h348': 1, 'h140': 1, 'h392': 3, 'h38': 5, 'h327': 1, 'nvidia': 1065, 'intel-habanalabs': 45, 'h158': 3, 'nvidia-coreweave': 27, 'h102': 1, 'h1108': 2, 'h682': 2, 'h220': 3, 'h223': 19, 'h289': 1, 'h127': 13, 'h1208': 1, 'h272': 5, 'h128': 9, 'h1117': 1, 'azure-nvidia': 9, 'h362': 1, 'h56': 2, 'h599': 49, 'h598': 1, 'h79': 2, 'h110': 2, 'h349': 9, 'h162': 1, 'h67': 6, 'h224': 2, 'h173': 1, 'h155': 2, 'h156': 2, 'h113': 4, 'h473': 1, 'h194': 7, 'h20': 3, 'h246': 1, 'h123': 1, 'h82': 2, 'h255': 4, 'h317': 1, 'h1329': 1, 'h36': 1, 'h931': 1, 'h373': 16, 'h602': 1, 'h452': 2, 'h407': 3, 'h582': 1, 'h431': 1, 'h490': 1, 'h264': 8, 'h195': 2, 'h472': 7, 'h1142': 1, 'h579': 1, 'h347': 8, 'h1326': 1, 'h586': 3, 'h284': 5, 'h459': 1, 'h1046': 1, 'h14': 39, 'h164': 4, 'h550': 3, 'h992': 4, 'h216': 3, 'h345': 1, 'h358': 6, 'h370': 7, 'h1': 18, 'h760': 1, 'h630': 3, 'h419': 2, 'h165': 1, 'h149': 2, 'h66': 12, 'h29': 1, 'h183': 16, 'h711': 1, 'h569': 2, 'h540': 3, 'h461': 5, 'h408': 7, 'h80': 8, 'h983': 6, 'h791': 1, 'h1324': 2, 'h359': 42, 'h839': 4, 'h744': 2, 'h775': 2, 'h187': 3, 'h100': 2, 'h243': 6, 'h511': 1, 'h748': 1, 'h654': 1, 'h793': 1, 'h541': 8, 'h1322': 4, 'h583': 5, 'h512': 1, 'h1018': 4, 'h590': 1, 'h394': 55, 'h912': 3, 'h532': 54, 'h604': 4, 'h706': 2, 'h610': 2, 'h438': 1, 'h168': 2, 'h400': 8, 'h554': 1, 'h435': 1, 'h166': 2, 'h247': 1, 'h332': 3, 'h785': 1, 'h118': 2, 'h638': 4, 'h213': 1, 'h364': 19, 'h379': 14, 'h577': 6, 'h232': 5, 'h466': 5, 'h634': 1, 'h702': 1, 'h1011': 7, 'h650': 2, 'dell': 1014, 'h37': 3, 'h517': 2, 'h395': 1, 'h677': 4, 'h620': 1, 'oracle': 438, 'h815': 1, 'h417': 2, 'h207': 1, 'h1093': 5, 'h460': 7, 'h1299': 1, 'h265': 4, 'h279': 1, 'h454': 9, 'h222': 3, 'h543': 9, 'gigacomputing': 210, 'h424': 1, 'quanta-cloud-technology': 180, 'h432': 7, 'fujitsu': 60, 'h230': 3, 'supermicro': 840, 'hpe': 180, 'h421': 5, 'h42': 1, 'smc': 99, 'smc-ac-power': 99, 'smc-dc-power': 99, 'h481': 1, 'h387': 3, 'h436': 9, 'h901': 2, 'asustek': 120, 'h502': 1, 'h350': 2, 'h367': 1, 'red-hat': 30, 'h818': 16, 'h214': 12, 'h410': 1, 'h368': 1, 'h437': 2, 'h184': 9, 'h401': 13, 'h27': 13, 'h442': 5, 'h787': 2, 'h393': 2, 'h1306': 1, 'h146': 2, 'h15': 2, 'h412': 1, 'h399': 7, 'h780': 17, 'h144': 9, 'h689': 4, 'h501': 5, 'h429': 1, 'h76': 1, 'h567': 4, 'h420': 1, 'h488': 8, 'h897': 1, 'h474': 1, 'h1232': 1, 'h409': 9, 'h479': 8, 'h477': 1, 'h475': 4, 'h469': 1, 'h418': 9, 'h597': 2, 'h1062': 1, 'h624': 1, 'h1265': 1, 'h1041': 1, 'h439': 1, 'h360': 1, 'h389': 1, 'h398': 16, 'h416': 13, 'h391': 25, 'h596': 9, 'h1238': 4, 'h356': 5, 'h371': 1, 'h739': 1, 'h1217': 1, 'h545': 4, 'h777': 1, 'h857': 1, 'h406': 1, 'h354': 6, 'h478': 1, 'h427': 3, 'h595': 5, 'h1149': 1, 'h498': 6, 'h539': 3, 'h534': 1, 'h509': 1, 'h514': 2, 'h592': 1, 'h496': 1, 'h510': 48, 'h338': 1, 'h547': 18, 'h811': 5, 'h792': 1, 'h538': 12, 'h662': 1, 'h616': 2, 'h1227': 2, 'h548': 1, 'h21': 11, 'h553': 1, 'h45': 11, 'h556': 8, 'h564': 1, 'h566': 1, 'h585': 3, 'h860': 1, 'h679': 3, 'h568': 8, 'h578': 2, 'h810': 3, 'h584': 4, 'h603': 1, 'h1023': 1, 'h588': 2, 'h587': 1, 'h718': 3, 'h656': 1, 'h601': 1, 'h492': 2, 'h613': 2, 'h612': 1, 'h664': 1, 'h688': 1, 'h703': 1, 'h641': 1, 'h632': 1, 'h637': 10, 'h615': 4, 'h635': 1, 'h653': 1, 'h762': 2, 'h645': 1, 'h644': 1, 'h643': 1, 'h1239': 1, 'h730': 1, 'h1193': 2, 'h671': 1, 'h989': 1, 'h731': 1, 'h724': 7, 'h1064': 1, 'h657': 1, 'h1234': 1, 'clemson': 30, 'h914': 7, 'h1034': 2, 'h804': 1, 'h1450': 1, 'h244': 6, 'h668': 11, 'h720': 4, 'h680': 11, 'h690': 1, 'h700': 1, 'h683': 2, 'h686': 5, 'h685': 1, 'h947': 4, 'h946': 1, 'h446': 1, 'h1178': 1, 'h723': 18, 'h546': 6, 'h698': 1, 'h714': 2, 'h648': 24, 'h708': 1, 'h704': 4, 'h726': 1, 'h867': 6, 'h728': 4, 'h715': 3, 'h854': 6, 'h733': 5, 'h740': 4, 'h707': 6, 'h950': 2, 'h875': 1, 'h1085': 1, 'h820': 1, 'h1155': 66, 'h759': 1, 'h757': 1, 'h318': 1, 'h843': 1, 'h847': 2, 'h765': 10, 'h771': 2, 'h774': 5, 'h1186': 1, 'h770': 4, 'h965': 1, 'h324': 1, 'h742': 6, 'h784': 1, 'h782': 7, 'h794': 1, 'h789': 1, 'h930': 9, 'h1225': 2, 'h850': 3, 'h809': 1, 'h17': 2, 'h1348': 1, 'h816': 2, 'h840': 2, 'h817': 7, 'h832': 1, 'h825': 2, 'h819': 19, 'h830': 2, 'h834': 1, 'h898': 5, 'h835': 8, 'h836': 3, 'h1192': 2, 'h841': 4, 'h813': 1, 'h833': 3, 'h838': 10, 'h852': 1, 'azure': 30, 'h837': 1, 'h849': 1, 'h920': 1, 'h955': 2, 'h176': 1, 'h892': 12, 'h851': 8, 'h821': 9, 'lambda': 147, 'h971': 1, 'h863': 1, 'h864': 13, 'h1181': 2, 'h878': 8, 'h1073': 2, 'h734': 1, 'h1135': 1, 'h880': 3, 'h896': 2, 'h1021': 2, 'h888': 6, 'h560': 2, 'h887': 2, 'h889': 76, 'h886': 8, 'lenovo': 330, 'h903': 1, 'h1245': 2, 'h890': 2, 'h939': 1, 'h916': 5, 'h907': 2, 'h944': 2, 'h1128': 1, 'h1129': 2, 'h943': 4, 'h1250': 2, 'h990': 4, 'h935': 4, 'h937': 3, 'h894': 1, 'h1184': 3, 'h1010': 2, 'h1203': 1, 'h954': 6, 'h1060': 3, 'h951': 2, 'h987': 3, 'h980': 2, 'h1002': 4, 'h1057': 1, 'h966': 18, 'h1125': 1, 'h968': 7, 'h1008': 5, 'h976': 3, 'h979': 1, 'h973': 6, 'h1029': 5, 'h978': 1, 'h1007': 1, 'h1180': 1, 'h1004': 2, 'h988': 1, 'h993': 8, 'h1032': 1, 'h999': 1, 'h722': 2, 'h1222': 1, 'h995': 1, 'h1005': 18, 'h1012': 4, 'h1027': 3, 'h1055': 3, 'h1066': 2, 'h16': 4, 'h1067': 22, 'h471': 3, 'h1019': 2, 'h1270': 1, 'h1051': 11, 'h1026': 1, 'h1372': 1, 'h1030': 5, 'h1028': 11, 'h1054': 12, 'h1158': 1, 'h1037': 1, 'h1139': 2, 'h1039': 3, 'h1038': 1, 'h738': 1, 'h1168': 1, 'h1124': 1, 'h1050': 12, 'h1048': 9, 'h1044': 1, 'h1049': 1, 'h1040': 1, 'h1244': 1, 'h1070': 2, 'h1414': 1, 'h1224': 1, 'h1091': 1, 'h1068': 27, 'h1089': 1, 'h1112': 1, 'h1090': 1, 'h1102': 1, 'h611': 40, 'h1144': 2, 'h1095': 1, 'h1218': 1, 'h1096': 3, 'h1101': 1, 'h1104': 1, 'h1376': 1, 'h533': 41, 'h1100': 2, 'h1105': 1, 'h1107': 7, 'h549': 1, 'h1106': 2, 'h1114': 1, 'h1120': 1, 'h1145': 3, 'h1113': 3, 'h1156': 2, 'h1122': 4, 'h1183': 1, 'h1261': 1, 'h1179': 1, 'h1003': 7, 'h998': 1, 'h1241': 1, 'h1153': 1, 'h1229': 1, 'h1154': 4, 'h1177': 1, 'h1163': 4, 'h693': 1, 'h1171': 16, 'h938': 2, 'h1237': 104, 'h1137': 1, 'h1071': 2, 'h981': 2, 'h1197': 174, 'h1190': 1, 'h1191': 12, 'h1201': 2, 'h1370': 15, 'h1207': 1, 'h1199': 7, 'h1140': 8, 'h1205': 184, 'h1200': 5, 'h1204': 9, 'h1210': 2, 'h1214': 2, 'h967': 1, 'h1263': 1, 'h1215': 2, 'h1195': 3, 'h1243': 1, 'h1233': 4, 'h1194': 2, 'h1242': 8, 'h1240': 1, 'h1212': 16, 'h1248': 1, 'h1277': 6, 'h1256': 1, 'h1254': 1, 'h1278': 2, 'h1284': 16, 'h1275': 1, 'h1276': 9, 'h1267': 7, 'h1272': 1, 'h1291': 1, 'h1273': 2, 'h1335': 1, 'h1313': 2, 'h1321': 2, 'h1402': 1, 'h1279': 2, 'h1323': 1, 'h1282': 1, 'h1295': 1, 'h1280': 12, 'h1287': 1, 'h1359': 2, 'h1286': 17, 'h1353': 1, 'h1337': 1, 'h1296': 15, 'h1301': 1, 'h1305': 1, 'h1311': 2, 'h1262': 2, 'h1384': 3, 'h1350': 1, 'h1304': 2, 'h1316': 1, 'h1317': 1, 'h1318': 1, 'h1320': 2, 'h1424': 2, 'h1389': 1, 'h1281': 10, 'h1319': 2, 'h1327': 9, 'h1332': 1, 'h1403': 2, 'h1404': 4, 'h1339': 1, 'h1334': 1, 'h1346': 2, 'h1344': 1, 'h266': 2, 'h1345': 45, 'h1251': 1, 'h1351': 1, 'h1416': 2, 'h1361': 2, 'h1364': 4, 'h952': 1, 'h1429': 1, 'h1407': 2, 'h1363': 10, 'h1373': 1, 'h1366': 1, 'h1367': 1, 'h1436': 1, 'h1368': 1, 'h1385': 2, 'h1396': 3, 'h1374': 1, 'h1382': 1, 'h1378': 13, 'h1392': 1, 'h1380': 1, 'h1400': 1, 'h1406': 7, 'h1395': 1, 'h1391': 11, 'h1393': 11, 'h1388': 10, 'h1397': 1, 'h1387': 4, 'h1398': 33, 'h1413': 3, 'h1285': 12, 'h1434': 11, 'h1421': 1, 'h1412': 1, 'h1427': 1, 'h1371': 2, 'h1420': 2, 'h1419': 1, 'h1423': 2, 'h1266': 14, 'h1258': 1, 'h1432': 1, 'h858': 1, 'h1433': 1, 'h1448': 1, 'h1435': 4, 'h1439': 5, 'h383': 2, 'h1437': 1, 'h1444': 1, 'h1443': 1, 'h1441': 1, 'h1446': 1, 'h1438': 1, 'ibm-coreweave-nvidia': 45, 'amd': 240, 'scitix': 30, 'mangoboost': 240, 'nebius': 276, 'cisco': 240, 'krai': 150, 'university-of-florida': 348, 'wiwynn': 60, 'mitac': 30, 'verda': 30}
+
+evaluation-minutes-cd-organisation: llm-training minutes, 500 projects tested
+  whole project: model 15%, baseline 16%, scored on 112 (forecast: model 115, baseline 112, both 112)
+  over at r 0.5 (nominal 0.50): model 0.39, baseline 0.41
+  over at r 0.8 (nominal 0.20): model 0.30, baseline 0.28
+  over at r 0.9 (nominal 0.10): model 0.24, baseline 0.21
+  step evaluate (n 247): model 19%, plain 50%, over at r 0.5 / 0.8 0.38 / 0.28
+  step initialise (n 247): model 36%, plain 47%, over at r 0.5 / 0.8 0.57 / 0.50
+  step train (n 247): model 14%, plain 53%, over at r 0.5 / 0.8 0.29 / 0.19
+  step upload (n 253): model 100%, plain 99%, over at r 0.5 / 0.8 0.08 / 0.08
+
+llm-training, whole project: typical error, each run on what it forecast | on the 115 projects every run forecast, with the share over at r 0.8
+  none: 115 of 500 forecast, 16% | 16%, 0.32
+  cd-organisation: 115 of 500 forecast, 16% | 16%, 0.30
+
+cd-organisation-nodesc: {'h10': 130, 'h12': 70, 'h200': 20, 'h116': 9, 'h204': 2, 'h299': 10, 'h142': 1, 'h11': 7, 'h348': 1, 'h140': 1, 'h392': 3, 'h38': 5, 'h327': 1, 'nvidia': 1065, 'intel-habanalabs': 45, 'h158': 3, 'nvidia-coreweave': 27, 'h102': 1, 'h1108': 2, 'h682': 2, 'h220': 3, 'h223': 19, 'h289': 1, 'h127': 13, 'h1208': 1, 'h272': 5, 'h128': 9, 'h1117': 1, 'azure-nvidia': 9, 'h362': 1, 'h56': 2, 'h599': 49, 'h598': 1, 'h79': 2, 'h110': 2, 'h349': 9, 'h162': 1, 'h67': 6, 'h224': 2, 'h173': 1, 'h155': 2, 'h156': 2, 'h113': 4, 'h473': 1, 'h194': 7, 'h20': 3, 'h246': 1, 'h123': 1, 'h82': 2, 'h255': 4, 'h317': 1, 'h1329': 1, 'h36': 1, 'h931': 1, 'h373': 16, 'h602': 1, 'h452': 2, 'h407': 3, 'h582': 1, 'h431': 1, 'h490': 1, 'h264': 8, 'h195': 2, 'h472': 7, 'h1142': 1, 'h579': 1, 'h347': 8, 'h1326': 1, 'h586': 3, 'h284': 5, 'h459': 1, 'h1046': 1, 'h14': 39, 'h164': 4, 'h550': 3, 'h992': 4, 'h216': 3, 'h345': 1, 'h358': 6, 'h370': 7, 'h1': 18, 'h760': 1, 'h630': 3, 'h419': 2, 'h165': 1, 'h149': 2, 'h66': 12, 'h29': 1, 'h183': 16, 'h711': 1, 'h569': 2, 'h540': 3, 'h461': 5, 'h408': 7, 'h80': 8, 'h983': 6, 'h791': 1, 'h1324': 2, 'h359': 42, 'h839': 4, 'h744': 2, 'h775': 2, 'h187': 3, 'h100': 2, 'h243': 6, 'h511': 1, 'h748': 1, 'h654': 1, 'h793': 1, 'h541': 8, 'h1322': 4, 'h583': 5, 'h512': 1, 'h1018': 4, 'h590': 1, 'h394': 55, 'h912': 3, 'h532': 54, 'h604': 4, 'h706': 2, 'h610': 2, 'h438': 1, 'h168': 2, 'h400': 8, 'h554': 1, 'h435': 1, 'h166': 2, 'h247': 1, 'h332': 3, 'h785': 1, 'h118': 2, 'h638': 4, 'h213': 1, 'h364': 19, 'h379': 14, 'h577': 6, 'h232': 5, 'h466': 5, 'h634': 1, 'h702': 1, 'h1011': 7, 'h650': 2, 'dell': 1014, 'h37': 3, 'h517': 2, 'h395': 1, 'h677': 4, 'h620': 1, 'oracle': 438, 'h815': 1, 'h417': 2, 'h207': 1, 'h1093': 5, 'h460': 7, 'h1299': 1, 'h265': 4, 'h279': 1, 'h454': 9, 'h222': 3, 'h543': 9, 'gigacomputing': 210, 'h424': 1, 'quanta-cloud-technology': 180, 'h432': 7, 'fujitsu': 60, 'h230': 3, 'supermicro': 840, 'hpe': 180, 'h421': 5, 'h42': 1, 'smc': 99, 'smc-ac-power': 99, 'smc-dc-power': 99, 'h481': 1, 'h387': 3, 'h436': 9, 'h901': 2, 'asustek': 120, 'h502': 1, 'h350': 2, 'h367': 1, 'red-hat': 30, 'h818': 16, 'h214': 12, 'h410': 1, 'h368': 1, 'h437': 2, 'h184': 9, 'h401': 13, 'h27': 13, 'h442': 5, 'h787': 2, 'h393': 2, 'h1306': 1, 'h146': 2, 'h15': 2, 'h412': 1, 'h399': 7, 'h780': 17, 'h144': 9, 'h689': 4, 'h501': 5, 'h429': 1, 'h76': 1, 'h567': 4, 'h420': 1, 'h488': 8, 'h897': 1, 'h474': 1, 'h1232': 1, 'h409': 9, 'h479': 8, 'h477': 1, 'h475': 4, 'h469': 1, 'h418': 9, 'h597': 2, 'h1062': 1, 'h624': 1, 'h1265': 1, 'h1041': 1, 'h439': 1, 'h360': 1, 'h389': 1, 'h398': 16, 'h416': 13, 'h391': 25, 'h596': 9, 'h1238': 4, 'h356': 5, 'h371': 1, 'h739': 1, 'h1217': 1, 'h545': 4, 'h777': 1, 'h857': 1, 'h406': 1, 'h354': 6, 'h478': 1, 'h427': 3, 'h595': 5, 'h1149': 1, 'h498': 6, 'h539': 3, 'h534': 1, 'h509': 1, 'h514': 2, 'h592': 1, 'h496': 1, 'h510': 48, 'h338': 1, 'h547': 18, 'h811': 5, 'h792': 1, 'h538': 12, 'h662': 1, 'h616': 2, 'h1227': 2, 'h548': 1, 'h21': 11, 'h553': 1, 'h45': 11, 'h556': 8, 'h564': 1, 'h566': 1, 'h585': 3, 'h860': 1, 'h679': 3, 'h568': 8, 'h578': 2, 'h810': 3, 'h584': 4, 'h603': 1, 'h1023': 1, 'h588': 2, 'h587': 1, 'h718': 3, 'h656': 1, 'h601': 1, 'h492': 2, 'h613': 2, 'h612': 1, 'h664': 1, 'h688': 1, 'h703': 1, 'h641': 1, 'h632': 1, 'h637': 10, 'h615': 4, 'h635': 1, 'h653': 1, 'h762': 2, 'h645': 1, 'h644': 1, 'h643': 1, 'h1239': 1, 'h730': 1, 'h1193': 2, 'h671': 1, 'h989': 1, 'h731': 1, 'h724': 7, 'h1064': 1, 'h657': 1, 'h1234': 1, 'clemson': 30, 'h914': 7, 'h1034': 2, 'h804': 1, 'h1450': 1, 'h244': 6, 'h668': 11, 'h720': 4, 'h680': 11, 'h690': 1, 'h700': 1, 'h683': 2, 'h686': 5, 'h685': 1, 'h947': 4, 'h946': 1, 'h446': 1, 'h1178': 1, 'h723': 18, 'h546': 6, 'h698': 1, 'h714': 2, 'h648': 24, 'h708': 1, 'h704': 4, 'h726': 1, 'h867': 6, 'h728': 4, 'h715': 3, 'h854': 6, 'h733': 5, 'h740': 4, 'h707': 6, 'h950': 2, 'h875': 1, 'h1085': 1, 'h820': 1, 'h1155': 66, 'h759': 1, 'h757': 1, 'h318': 1, 'h843': 1, 'h847': 2, 'h765': 10, 'h771': 2, 'h774': 5, 'h1186': 1, 'h770': 4, 'h965': 1, 'h324': 1, 'h742': 6, 'h784': 1, 'h782': 7, 'h794': 1, 'h789': 1, 'h930': 9, 'h1225': 2, 'h850': 3, 'h809': 1, 'h17': 2, 'h1348': 1, 'h816': 2, 'h840': 2, 'h817': 7, 'h832': 1, 'h825': 2, 'h819': 19, 'h830': 2, 'h834': 1, 'h898': 5, 'h835': 8, 'h836': 3, 'h1192': 2, 'h841': 4, 'h813': 1, 'h833': 3, 'h838': 10, 'h852': 1, 'azure': 30, 'h837': 1, 'h849': 1, 'h920': 1, 'h955': 2, 'h176': 1, 'h892': 12, 'h851': 8, 'h821': 9, 'lambda': 147, 'h971': 1, 'h863': 1, 'h864': 13, 'h1181': 2, 'h878': 8, 'h1073': 2, 'h734': 1, 'h1135': 1, 'h880': 3, 'h896': 2, 'h1021': 2, 'h888': 6, 'h560': 2, 'h887': 2, 'h889': 76, 'h886': 8, 'lenovo': 330, 'h903': 1, 'h1245': 2, 'h890': 2, 'h939': 1, 'h916': 5, 'h907': 2, 'h944': 2, 'h1128': 1, 'h1129': 2, 'h943': 4, 'h1250': 2, 'h990': 4, 'h935': 4, 'h937': 3, 'h894': 1, 'h1184': 3, 'h1010': 2, 'h1203': 1, 'h954': 6, 'h1060': 3, 'h951': 2, 'h987': 3, 'h980': 2, 'h1002': 4, 'h1057': 1, 'h966': 18, 'h1125': 1, 'h968': 7, 'h1008': 5, 'h976': 3, 'h979': 1, 'h973': 6, 'h1029': 5, 'h978': 1, 'h1007': 1, 'h1180': 1, 'h1004': 2, 'h988': 1, 'h993': 8, 'h1032': 1, 'h999': 1, 'h722': 2, 'h1222': 1, 'h995': 1, 'h1005': 18, 'h1012': 4, 'h1027': 3, 'h1055': 3, 'h1066': 2, 'h16': 4, 'h1067': 22, 'h471': 3, 'h1019': 2, 'h1270': 1, 'h1051': 11, 'h1026': 1, 'h1372': 1, 'h1030': 5, 'h1028': 11, 'h1054': 12, 'h1158': 1, 'h1037': 1, 'h1139': 2, 'h1039': 3, 'h1038': 1, 'h738': 1, 'h1168': 1, 'h1124': 1, 'h1050': 12, 'h1048': 9, 'h1044': 1, 'h1049': 1, 'h1040': 1, 'h1244': 1, 'h1070': 2, 'h1414': 1, 'h1224': 1, 'h1091': 1, 'h1068': 27, 'h1089': 1, 'h1112': 1, 'h1090': 1, 'h1102': 1, 'h611': 40, 'h1144': 2, 'h1095': 1, 'h1218': 1, 'h1096': 3, 'h1101': 1, 'h1104': 1, 'h1376': 1, 'h533': 41, 'h1100': 2, 'h1105': 1, 'h1107': 7, 'h549': 1, 'h1106': 2, 'h1114': 1, 'h1120': 1, 'h1145': 3, 'h1113': 3, 'h1156': 2, 'h1122': 4, 'h1183': 1, 'h1261': 1, 'h1179': 1, 'h1003': 7, 'h998': 1, 'h1241': 1, 'h1153': 1, 'h1229': 1, 'h1154': 4, 'h1177': 1, 'h1163': 4, 'h693': 1, 'h1171': 16, 'h938': 2, 'h1237': 104, 'h1137': 1, 'h1071': 2, 'h981': 2, 'h1197': 174, 'h1190': 1, 'h1191': 12, 'h1201': 2, 'h1370': 15, 'h1207': 1, 'h1199': 7, 'h1140': 8, 'h1205': 184, 'h1200': 5, 'h1204': 9, 'h1210': 2, 'h1214': 2, 'h967': 1, 'h1263': 1, 'h1215': 2, 'h1195': 3, 'h1243': 1, 'h1233': 4, 'h1194': 2, 'h1242': 8, 'h1240': 1, 'h1212': 16, 'h1248': 1, 'h1277': 6, 'h1256': 1, 'h1254': 1, 'h1278': 2, 'h1284': 16, 'h1275': 1, 'h1276': 9, 'h1267': 7, 'h1272': 1, 'h1291': 1, 'h1273': 2, 'h1335': 1, 'h1313': 2, 'h1321': 2, 'h1402': 1, 'h1279': 2, 'h1323': 1, 'h1282': 1, 'h1295': 1, 'h1280': 12, 'h1287': 1, 'h1359': 2, 'h1286': 17, 'h1353': 1, 'h1337': 1, 'h1296': 15, 'h1301': 1, 'h1305': 1, 'h1311': 2, 'h1262': 2, 'h1384': 3, 'h1350': 1, 'h1304': 2, 'h1316': 1, 'h1317': 1, 'h1318': 1, 'h1320': 2, 'h1424': 2, 'h1389': 1, 'h1281': 10, 'h1319': 2, 'h1327': 9, 'h1332': 1, 'h1403': 2, 'h1404': 4, 'h1339': 1, 'h1334': 1, 'h1346': 2, 'h1344': 1, 'h266': 2, 'h1345': 45, 'h1251': 1, 'h1351': 1, 'h1416': 2, 'h1361': 2, 'h1364': 4, 'h952': 1, 'h1429': 1, 'h1407': 2, 'h1363': 10, 'h1373': 1, 'h1366': 1, 'h1367': 1, 'h1436': 1, 'h1368': 1, 'h1385': 2, 'h1396': 3, 'h1374': 1, 'h1382': 1, 'h1378': 13, 'h1392': 1, 'h1380': 1, 'h1400': 1, 'h1406': 7, 'h1395': 1, 'h1391': 11, 'h1393': 11, 'h1388': 10, 'h1397': 1, 'h1387': 4, 'h1398': 33, 'h1413': 3, 'h1285': 12, 'h1434': 11, 'h1421': 1, 'h1412': 1, 'h1427': 1, 'h1371': 2, 'h1420': 2, 'h1419': 1, 'h1423': 2, 'h1266': 14, 'h1258': 1, 'h1432': 1, 'h858': 1, 'h1433': 1, 'h1448': 1, 'h1435': 4, 'h1439': 5, 'h383': 2, 'h1437': 1, 'h1444': 1, 'h1443': 1, 'h1441': 1, 'h1446': 1, 'h1438': 1, 'ibm-coreweave-nvidia': 45, 'amd': 240, 'scitix': 30, 'mangoboost': 240, 'nebius': 276, 'cisco': 240, 'krai': 150, 'university-of-florida': 348, 'wiwynn': 60, 'mitac': 30, 'verda': 30}
+
+evaluation-minutes-cd-organisation-nodesc: llm-training minutes, 500 projects tested
+  whole project: model 85%, baseline 85%, scored on 493 (forecast: model 496, baseline 493, both 493)
+  over at r 0.5 (nominal 0.50): model 0.22, baseline 0.42
+  over at r 0.8 (nominal 0.20): model 0.09, baseline 0.10
+  over at r 0.9 (nominal 0.10): model 0.08, baseline 0.09
+  step evaluate (n 247): model 52%, plain 49%, over at r 0.5 / 0.8 0.27 / 0.04
+  step initialise (n 247): model 60%, plain 56%, over at r 0.5 / 0.8 0.50 / 0.24
+  step train (n 247): model 59%, plain 53%, over at r 0.5 / 0.8 0.36 / 0.20
+  step upload (n 253): model 99%, plain 99%, over at r 0.5 / 0.8 0.09 / 0.00
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: rarely exceeded at r 0.8 (0.09)
+
+llm-training, whole project: typical error, each run on what it forecast | on the 496 projects every run forecast, with the share over at r 0.8
+  none: 496 of 500 forecast, 85% | 85%, 0.09
+  cd-organisation-nodesc: 496 of 500 forecast, 86% | 86%, 0.09
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check none: rarely exceeded at r 0.8 (0.09)
+      check cd-organisation-nodesc: rarely exceeded at r 0.8 (0.09)
+
+llm-training, whole project: typical error, each run on what it forecast | on the 115 projects every run forecast, with the share over at r 0.8
+  none: 496 of 500 forecast, 85% | 45%, 0.06
+  month: 496 of 500 forecast, 92% | 53%, 0.03
+  organisation: 496 of 500 forecast, 86% | 47%, 0.06
+  descriptors: 115 of 500 forecast, 16% | 16%, 0.32
+  descriptors and month: 115 of 500 forecast, 19% | 19%, 0.29
+  descriptors and organisation: 115 of 500 forecast, 16% | 16%, 0.30
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check none: rarely exceeded at r 0.8 (0.06)
+      check month: rarely exceeded at r 0.8 (0.03)
+      check organisation: rarely exceeded at r 0.8 (0.06)

@@ -1,0 +1,26 @@
+llm-training minutes: the typical error on later projects of the estimate alone, 503% set at 0.5 times, 446% set at 1 times, 698% set at 2 times
+  records alone: 282% from 1, 10% from 2, 300% from 5, 227% from 10, 96% from 20, 32% from 50, 31% from 100, 47% from 200
+  replaced
+    set at 0.5 times: 570% from 1, 430% from 2, 496% from 3, 539% from 5, 593% from 10, 407% from 20, 697% from 50, 457% from 100, 312% from 200; not as good as a right start by 200
+    set at 1 times: 559% from 1, 350% from 2, 374% from 3, 441% from 5, 538% from 10, 552% from 20, 556% from 50, 351% from 100, 318% from 200
+    set at 2 times: 1148% from 1, 633% from 2, 479% from 3, 713% from 5, 754% from 10, 734% from 20, 866% from 50, 424% from 100, 370% from 200; not as good as a right start by 200
+  blended, k 5
+    set at 0.5 times: 570% from 1, 430% from 2, 496% from 3, 484% from 5, 593% from 10, 407% from 20, 728% from 50, 457% from 100, 303% from 200; not as good as a right start by 200
+    set at 1 times: 564% from 1, 350% from 2, 374% from 3, 429% from 5, 498% from 10, 531% from 20, 565% from 50, 346% from 100, 318% from 200
+    set at 2 times: 1148% from 1, 633% from 2, 479% from 3, 726% from 5, 655% from 10, 710% from 20, 1013% from 50, 424% from 100, 370% from 200; not as good as a right start by 200
+  blended, k 20
+    set at 0.5 times: 570% from 1, 408% from 2, 496% from 3, 484% from 5, 533% from 10, 368% from 20, 728% from 50, 457% from 100, 275% from 200; not as good as a right start by 200
+    set at 1 times: 557% from 1, 350% from 2, 374% from 3, 423% from 5, 460% from 10, 531% from 20, 565% from 50, 346% from 100, 309% from 200
+    set at 2 times: 1148% from 1, 633% from 2, 479% from 3, 726% from 5, 662% from 10, 710% from 20, 1112% from 50, 408% from 100, 370% from 200; not as good as a right start by 200
+  adjusted, k 5
+    set at 0.5 times: 508% from 1, 418% from 2, 467% from 3, 539% from 5, 460% from 10, 461% from 20, 570% from 50, 377% from 100, 315% from 200; not as good as a right start by 200
+    set at 1 times: 473% from 1, 406% from 2, 506% from 3, 553% from 5, 549% from 10, 487% from 20, 599% from 50, 361% from 100, 321% from 200
+    set at 2 times: 625% from 1, 508% from 2, 531% from 3, 780% from 5, 552% from 10, 494% from 20, 644% from 50, 349% from 100, 324% from 200; as good as a right start from 200 records
+  adjusted, k 20
+    set at 0.5 times: 583% from 1, 435% from 2, 504% from 3, 464% from 5, 486% from 10, 449% from 20, 561% from 50, 408% from 100, 326% from 200; not as good as a right start by 200
+    set at 1 times: 462% from 1, 344% from 2, 389% from 3, 483% from 5, 467% from 10, 449% from 20, 601% from 50, 361% from 100, 320% from 200
+    set at 2 times: 953% from 1, 566% from 2, 536% from 3, 770% from 5, 623% from 10, 606% from 20, 755% from 50, 369% from 100, 315% from 200; not as good as a right start by 200
+  adjusted, k 5, less replaced, in points, 95% intervals over the draws
+    set at 0.5 times: -62 (-780 to +63) from 1, -12 (-555 to +115) from 2, -30 (-174 to +1911) from 3, +1 (-140 to +1690) from 5, -134 (-268 to +2459) from 10, +54 (-135 to +1729) from 20, -127 (-240 to +2965) from 50, -80 (-189 to +1476) from 100, +3 (-249 to +462) from 200
+    set at 1 times: -86 (-1729 to +68) from 1, +56 (-1386 to +134) from 2, +132 (-175 to +1784) from 3, +112 (-986 to +1209) from 5, +11 (-408 to +1072) from 10, -66 (-251 to +820) from 20, +42 (-610 to +1017) from 50, +10 (-95 to +526) from 100, +3 (-140 to +362) from 200
+    set at 2 times: -523 (-4578 to +14) from 1, -125 (-4737 to -53) from 2, +52 (-2989 to +1211) from 3, +67 (-3427 to +825) from 5, -202 (-5053 to +78) from 10, -241 (-2292 to +223) from 20, -222 (-7297 to +72) from 50, -76 (-2849 to +14) from 100, -47 (-747 to +72) from 200

@@ -1,0 +1,16 @@
+  split 1 of 10
+llm-training: the quickest 7 and slowest 7 of 30 agents (first half); second half by model.parameters
+  under 3: too few
+  3 to 13: too few
+  14 to 69: too few
+  70 or more: top less bottom, minutes +0.05 in log (96 and 30 steps); outcome +0.049 (0 and 7 projects)
+  split 2 of 10
+  split 3 of 10
+  split 4 of 10
+  split 5 of 10
+  split 6 of 10
+  split 7 of 10
+  split 8 of 10
+  split 9 of 10
+  split 10 of 10
+  over 10 random halves, top less bottom in log, median (range): 3 to 13 -0.00 (-0.02 to +0.57); 70 or more +0.02 (-0.06 to +0.06)

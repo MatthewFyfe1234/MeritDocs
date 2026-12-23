@@ -1,0 +1,7 @@
+llm-training GPQA: 500 projects tested, saved in evaluation-GPQA.json
+  whole project: model 46%, baseline 14%, scored on 7 (forecast: model 13, baseline 7, both 7, of 500)
+  ratio error: model 73%, baseline 14%; the model closer on 1, further on 5, sign test p 0.219, by fold p 1 (2 folds)
+  over at r 0.5 (nominal 0.50): model 0.43, baseline 0.71
+  over at r 0.8 (nominal 0.20): model 0.00, baseline 0.29
+  over at r 0.9 (nominal 0.10): model 0.00, baseline 0.29
+  step leaderboard (n 500): model 61%, plain 64%, over at r 0.5 / 0.8 0.31 / 0.08

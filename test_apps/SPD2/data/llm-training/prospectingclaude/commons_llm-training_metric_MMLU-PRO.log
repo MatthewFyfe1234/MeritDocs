@@ -1,0 +1,5 @@
+llm-training MMLU-PRO: each organisation's later steps forecast from its own past, everyone's, and the two mixed; 280 of 323 steps every way forecasts, 38 organisations; 95% intervals over the organisations
+  all (280 steps, 38 organisations): own 21% (over at r 0.8 0.32); everyone 9% (over at r 0.8 0.25), less own -12.0 points (-40.9 to +0.6); mixed 11% (over at r 0.8 0.22), less own -10.4 points (-36.1 to -0.6); mixed, less everyone +1.6 points (-2.3 to +6.6)
+    the mix at k 5 17%, 20 11%, 80 10%, 320 9%, 1280 9% (the model's k 20; own alone is k 0, everyone's k infinite)
+  1 to 9 past projects (153 steps, 29 organisations): own 33% (over at r 0.8 0.39); everyone 15% (over at r 0.8 0.27), less own -18.1 points (-53.6 to +3.7); mixed 17% (over at r 0.8 0.26), less own -15.5 points (-48.9 to +0.1); mixed, less everyone +2.6 points (-10.1 to +5.9)
+  10 to 49 past projects (127 steps, 9 organisations, too few to trust the intervals): own 8% (over at r 0.8 0.23); everyone 7% (over at r 0.8 0.21), less own -1.0 points (-30.0 to +0.8); mixed 7% (over at r 0.8 0.17), less own -0.6 points (-17.1 to +0.0); mixed, less everyone +0.4 points (-1.8 to +18.4)

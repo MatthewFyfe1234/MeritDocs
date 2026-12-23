@@ -1,0 +1,11 @@
+
+descriptors-less-base.model-MMLU-PRO: llm-training MMLU-PRO, 500 projects tested
+  whole project: model 27%, baseline 24%, scored on 157 (forecast: model 201, baseline 160, both 157)
+  over at r 0.5 (nominal 0.50): model 0.54, baseline 0.48
+  over at r 0.8 (nominal 0.20): model 0.46, baseline 0.46
+  over at r 0.9 (nominal 0.10): model 0.46, baseline 0.46
+  step leaderboard (n 500): model 33%, plain 56%, over at r 0.5 / 0.8 0.52 / 0.45
+
+llm-training: not scored together, llm-training: made before its build of 2026-12-23 14:35, to be run again: descriptors-on-MMLU-PRO.json, descriptors-off-MMLU-PRO.json
+
+llm-training: not scored together, llm-training: made before its build of 2026-12-23 14:35, to be run again: descriptors-off-MMLU-PRO.json

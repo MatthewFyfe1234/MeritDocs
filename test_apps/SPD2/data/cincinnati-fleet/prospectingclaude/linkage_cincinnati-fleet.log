@@ -1,0 +1,11 @@
+cincinnati-fleet: the noise 2.72 in log, each effect 0.3; rank correlation of the agents' estimates with their true effects
+  made, 24 agents and tools, 20 records an agent:
+    own tool: together +0.34, plain +0.34, leak +0.37; pairs in order 0.62
+    two, linked: together +0.40, plain +0.40, leak +0.21; pairs in order 0.64
+    islands: together +0.40, plain +0.40, leak +0.13; pairs in order 0.65 within a group, 0.64 between groups
+    everyone's: together +0.42, plain +0.42, leak +0.05; pairs in order 0.65
+    islands, half the groups' agents better: together +0.44, plain +0.45, leak +0.14; pairs in order 0.65 within a group, 0.66 between groups; those groups' agents read as better by +0.05, truly +0.28
+    islands, half the groups' tools better: together +0.40, plain +0.40, leak +0.20; pairs in order 0.65 within a group, 0.64 between groups; those groups' agents read as better by +0.04, truly -0.01
+    everyone's, half the groups' agents better: together +0.43, plain +0.43, leak +0.07; pairs in order 0.63 within a group, 0.66 between groups; those groups' agents read as better by +0.06, truly +0.30
+  real, the department: 29803 steps, 23 agents with 10+ and 9 departments; 0% of them with one department only, 100% in the largest linked set
+    together +0.84, plain +0.72, leak +0.04; pairs in order 0.85

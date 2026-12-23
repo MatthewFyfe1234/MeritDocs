@@ -1,0 +1,5126 @@
+{
+ "rs": [
+  0.5,
+  0.8,
+  0.9
+ ],
+ "metric": "minutes",
+ "settings": {
+  "per_fold": 40,
+  "cap": 500,
+  "contexts": true,
+  "preparation": {
+   "folds": {
+    "kind": "time",
+    "months": 6,
+    "from": "2023-01"
+   }
+  }
+ },
+ "projects": [
+  {
+   "project": "hub-m201",
+   "fold": "2022 H2",
+   "actual": 0,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3360",
+   "fold": "2022 H2",
+   "actual": 216113.6,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m395",
+   "fold": "2022 H2",
+   "actual": 510242.5,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m4",
+   "fold": "2022 H2",
+   "actual": 217226.4,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m42",
+   "fold": "2022 H2",
+   "actual": 143538.6,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m43",
+   "fold": "2022 H2",
+   "actual": 166198.4,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m44",
+   "fold": "2022 H2",
+   "actual": 164521.6,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m5",
+   "fold": "2022 H2",
+   "actual": 210076.7,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m665",
+   "fold": "2022 H2",
+   "actual": 579930.7,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m703",
+   "fold": "2022 H2",
+   "actual": 387526.1,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m704",
+   "fold": "2022 H2",
+   "actual": 387522.0,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1150",
+   "fold": "2023 H1",
+   "actual": 4039.5,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m117",
+   "fold": "2023 H1",
+   "actual": 0,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m119",
+   "fold": "2023 H1",
+   "actual": 0,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m120",
+   "fold": "2023 H1",
+   "actual": 0,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m157",
+   "fold": "2023 H1",
+   "actual": 26311.0,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m16",
+   "fold": "2023 H1",
+   "actual": 184463.9,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m160",
+   "fold": "2023 H1",
+   "actual": 14441.1,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m165",
+   "fold": "2023 H1",
+   "actual": 47334.5,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m18",
+   "fold": "2023 H1",
+   "actual": 227395.9,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2016",
+   "fold": "2023 H1",
+   "actual": 320676.9,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2017",
+   "fold": "2023 H1",
+   "actual": 445858.5,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2027",
+   "fold": "2023 H1",
+   "actual": 16.8,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2030",
+   "fold": "2023 H1",
+   "actual": 17.3,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2031",
+   "fold": "2023 H1",
+   "actual": 26.8,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2032",
+   "fold": "2023 H1",
+   "actual": 35.7,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2033",
+   "fold": "2023 H1",
+   "actual": 46.4,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m288",
+   "fold": "2023 H1",
+   "actual": 5168.0,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3295",
+   "fold": "2023 H1",
+   "actual": 173903.2,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m461",
+   "fold": "2023 H1",
+   "actual": 3.6,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m534",
+   "fold": "2023 H1",
+   "actual": 106271.4,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m666",
+   "fold": "2023 H1",
+   "actual": 358834.5,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m732",
+   "fold": "2023 H1",
+   "actual": 401888.8,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m770",
+   "fold": "2023 H1",
+   "actual": 5921.9,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m797",
+   "fold": "2023 H1",
+   "actual": 0,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v3-0-intel-habanalabs-hls-gaudi2-n32-pt-gpt3--1",
+   "fold": "2023 H1",
+   "actual": 465.67799999999994,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v3-0-intel-habanalabs-hls-gaudi2-n32-pt-gpt3--2",
+   "fold": "2023 H1",
+   "actual": 445.818,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v3-0-intel-habanalabs-hls-gaudi2-n48-pt-gpt3--0",
+   "fold": "2023 H1",
+   "actual": 315.52299999999997,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v3-0-intel-habanalabs-hls-gaudi2-n48-pt-gpt3--1",
+   "fold": "2023 H1",
+   "actual": 329.31699999999995,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v3-0-nvidia-coreweave-coreweave-hgxh100-n192-ngc23-04-pytorch-gpt3--0",
+   "fold": "2023 H1",
+   "actual": 30.048,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v3-0-nvidia-coreweave-coreweave-hgxh100-n192-ngc23-04-pytorch-gpt3--1",
+   "fold": "2023 H1",
+   "actual": 33.471,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v3-0-nvidia-coreweave-coreweave-hgxh100-n192-ngc23-04-pytorch-gpt3--2",
+   "fold": "2023 H1",
+   "actual": 30.405,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v3-0-nvidia-coreweave-coreweave-hgxh100-n448-ngc23-04-pytorch-gpt3--0",
+   "fold": "2023 H1",
+   "actual": 23.419999999999998,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v3-0-nvidia-coreweave-coreweave-hgxh100-n448-ngc23-04-pytorch-gpt3--2",
+   "fold": "2023 H1",
+   "actual": 22.748,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v3-0-nvidia-coreweave-coreweave-hgxh100-n96-ngc23-04-pytorch-gpt3--0",
+   "fold": "2023 H1",
+   "actual": 51.62,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v3-0-nvidia-coreweave-coreweave-hgxh100-n96-ngc23-04-pytorch-gpt3--1",
+   "fold": "2023 H1",
+   "actual": 51.31399999999999,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v3-0-nvidia-coreweave-coreweave-hgxh100-n96-ngc23-04-pytorch-gpt3--2",
+   "fold": "2023 H1",
+   "actual": 51.608000000000004,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v3-0-nvidia-dgxh100-n64-nemo-gpt3--1",
+   "fold": "2023 H1",
+   "actual": 69.195,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v3-0-nvidia-dgxh100-n64-nemo-gpt3--2",
+   "fold": "2023 H1",
+   "actual": 69.19200000000001,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v3-0-nvidia-dgxh100-n96-nemo-gpt3--0",
+   "fold": "2023 H1",
+   "actual": 48.223,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v3-0-nvidia-dgxh100-n96-nemo-gpt3--1",
+   "fold": "2023 H1",
+   "actual": 50.004999999999995,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1",
+   "fold": "2023 H2",
+   "actual": 0,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m107",
+   "fold": "2023 H2",
+   "actual": 0,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m113",
+   "fold": "2023 H2",
+   "actual": 151031.9,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m13",
+   "fold": "2023 H2",
+   "actual": 334812.8,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m138",
+   "fold": "2023 H2",
+   "actual": 10012.4,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1493",
+   "fold": "2023 H2",
+   "actual": 0.7,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m156",
+   "fold": "2023 H2",
+   "actual": 3112.9,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1628",
+   "fold": "2023 H2",
+   "actual": 80427.8,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m177",
+   "fold": "2023 H2",
+   "actual": 106208.5,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1816",
+   "fold": "2023 H2",
+   "actual": 11.4,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1837",
+   "fold": "2023 H2",
+   "actual": 28.1,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1986",
+   "fold": "2023 H2",
+   "actual": 395077.7,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m223",
+   "fold": "2023 H2",
+   "actual": 8947.0,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m250",
+   "fold": "2023 H2",
+   "actual": 140649.5,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m30",
+   "fold": "2023 H2",
+   "actual": 320550.4,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3186",
+   "fold": "2023 H2",
+   "actual": 5.9,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m365",
+   "fold": "2023 H2",
+   "actual": 53107.9,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3688",
+   "fold": "2023 H2",
+   "actual": 702.8,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m399",
+   "fold": "2023 H2",
+   "actual": 1.1,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m406",
+   "fold": "2023 H2",
+   "actual": 70328.4,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m4209",
+   "fold": "2023 H2",
+   "actual": 21.8,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m46",
+   "fold": "2023 H2",
+   "actual": 181414.8,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m50",
+   "fold": "2023 H2",
+   "actual": 174022.9,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m535",
+   "fold": "2023 H2",
+   "actual": 8568.9,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m559",
+   "fold": "2023 H2",
+   "actual": 1283.4,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m584",
+   "fold": "2023 H2",
+   "actual": 151242.6,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m6",
+   "fold": "2023 H2",
+   "actual": 106168.3,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m670",
+   "fold": "2023 H2",
+   "actual": 4.1,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m694",
+   "fold": "2023 H2",
+   "actual": 231133.4,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m725",
+   "fold": "2023 H2",
+   "actual": 251321.4,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m87",
+   "fold": "2023 H2",
+   "actual": 30265.3,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m9",
+   "fold": "2023 H2",
+   "actual": 152754.4,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m925",
+   "fold": "2023 H2",
+   "actual": 23.7,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v3-1-azure-nvidia-nd-h100-v5-n1344-pytorch-gpt3--0",
+   "fold": "2023 H2",
+   "actual": 11.031,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v3-1-intel-habanalabs-hls-gaudi2-n32-pt-gpt3--1",
+   "fold": "2023 H2",
+   "actual": 242.60899999999998,
+   "model": {
+    "0.5": 448.65166666666664,
+    "0.8": 461.9169999999991,
+    "0.9": 463.4916666666667
+   },
+   "baseline": {
+    "0.5": 447.9469999999998,
+    "0.8": 461.74099999999976,
+    "0.9": 465.67799999999994
+   }
+  },
+  {
+   "project": "v3-1-nvidia-eos-dfw-n1024-ngc23-09-nemo-gpt3--0",
+   "fold": "2023 H2",
+   "actual": 9.790999999999999,
+   "model": {
+    "0.5": 0,
+    "0.8": 0,
+    "0.9": 0
+   },
+   "baseline": {
+    "0.5": -13.324770833332195,
+    "0.8": -12.458937499998903,
+    "0.9": -12.152937499998899
+   }
+  },
+  {
+   "project": "v3-1-nvidia-eos-dfw-n1280-ngc23-09-nemo-gpt3--1",
+   "fold": "2023 H2",
+   "actual": 10.365,
+   "model": {
+    "0.5": 7.80541266025784,
+    "0.8": 8.37507932692451,
+    "0.9": 8.702412660258098
+   },
+   "baseline": {
+    "0.5": 7.7820793269244515,
+    "0.8": 8.647912660257743,
+    "0.9": 8.953912660257748
+   }
+  },
+  {
+   "project": "v3-1-nvidia-eos-dfw-n1344-ngc23-09-nemo-gpt3--2",
+   "fold": "2023 H2",
+   "actual": 10.519000000000002,
+   "model": {
+    "0.5": 4.513091346155436,
+    "0.8": 5.08275801282211,
+    "0.9": 5.410091346155697
+   },
+   "baseline": {
+    "0.5": 4.489758012822017,
+    "0.8": 5.355591346155309,
+    "0.9": 5.661591346155314
+   }
+  },
+  {
+   "project": "v3-1-nvidia-eos-dfw-n768-ngc23-09-nemo-gpt3--0",
+   "fold": "2023 H2",
+   "actual": 9.825,
+   "model": {
+    "0.5": 8.987850961539042,
+    "0.8": 9.557517628205716,
+    "0.9": 9.884850961539303
+   },
+   "baseline": {
+    "0.5": 8.964517628205698,
+    "0.8": 9.83035096153899,
+    "0.9": 10.136350961538994
+   }
+  },
+  {
+   "project": "v3-1-nvidia-eos-n64-ngc23-09-nemo-gpt3--1",
+   "fold": "2023 H2",
+   "actual": 61.18,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1000",
+   "fold": "2024 H1",
+   "actual": 10627.8,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1063",
+   "fold": "2024 H1",
+   "actual": 185.9,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m112",
+   "fold": "2024 H1",
+   "actual": 297.0,
+   "model": {
+    "0.5": 41272.576674870914,
+    "0.8": 102100.55854901021,
+    "0.9": 240673.7180827863
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1203",
+   "fold": "2024 H1",
+   "actual": 34685.4,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1300",
+   "fold": "2024 H1",
+   "actual": 1538.2,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1412",
+   "fold": "2024 H1",
+   "actual": 9820.6,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1498",
+   "fold": "2024 H1",
+   "actual": 0,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1631",
+   "fold": "2024 H1",
+   "actual": 12947.2,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1795",
+   "fold": "2024 H1",
+   "actual": 659.0,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1982",
+   "fold": "2024 H1",
+   "actual": 47.3,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m214",
+   "fold": "2024 H1",
+   "actual": 134.4,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2349",
+   "fold": "2024 H1",
+   "actual": 0,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2768",
+   "fold": "2024 H1",
+   "actual": 2.5,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3104",
+   "fold": "2024 H1",
+   "actual": 4592.4,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m384",
+   "fold": "2024 H1",
+   "actual": 1364.6,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m432",
+   "fold": "2024 H1",
+   "actual": 22796.5,
+   "model": {
+    "0.5": 102990.35980534919,
+    "0.8": 163818.34167948848,
+    "0.9": 302391.5012132646
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m481",
+   "fold": "2024 H1",
+   "actual": 351.5,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m527",
+   "fold": "2024 H1",
+   "actual": 1477.1,
+   "model": {
+    "0.5": 2177599.2685964582,
+    "0.8": 2177905.0685965368,
+    "0.9": 2177905.0685965368
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m588",
+   "fold": "2024 H1",
+   "actual": 46908.7,
+   "model": {
+    "0.5": 118463.6,
+    "0.8": 118769.4000000788,
+    "0.9": 118769.4000000788
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m683",
+   "fold": "2024 H1",
+   "actual": 66376.6,
+   "model": {
+    "0.5": 49508.913985995256,
+    "0.8": 110336.89586013455,
+    "0.9": 248910.05539391068
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m749",
+   "fold": "2024 H1",
+   "actual": 5128.0,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m786",
+   "fold": "2024 H1",
+   "actual": 764.8,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m830",
+   "fold": "2024 H1",
+   "actual": 476.6,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m861",
+   "fold": "2024 H1",
+   "actual": 27919.3,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m934",
+   "fold": "2024 H1",
+   "actual": 3835.4,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m995",
+   "fold": "2024 H1",
+   "actual": 2895.5,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v4-0-dell-xe9680x8h100-sxm-80gb-llama2-70b-lora--5",
+   "fold": "2024 H1",
+   "actual": 30.311999999999998,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v4-0-gigacomputing-g593-sd1-pytorch-llama2-70b-lora--6",
+   "fold": "2024 H1",
+   "actual": 29.233,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v4-0-hpe-hpe-cray-xd670-gen11-h100-sxm5-80gb-n2-pytorch-24-04-llama2-70b-lora--6",
+   "fold": "2024 H1",
+   "actual": 20.034000000000002,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v4-0-nvidia-eos-n128-ngc24-04-nemo-llama2-70b-lora--8",
+   "fold": "2024 H1",
+   "actual": 2.341,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v4-0-nvidia-eos-ngc24-04-nemo-llama2-70b-lora--6",
+   "fold": "2024 H1",
+   "actual": 28.287999999999997,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v4-0-nvidia-l40s-n16-ngc24-04-nemo-llama2-70b-lora--6",
+   "fold": "2024 H1",
+   "actual": 22.296,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v4-0-oracle-1xbm-gpu-h100-8-llama2-70b-lora--7",
+   "fold": "2024 H1",
+   "actual": 33.452999999999996,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v4-0-red-hat-as-8125gs-tnhr-rhel9-4-llama2-70b-lora--7",
+   "fold": "2024 H1",
+   "actual": 31.338,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v4-0-smc-64xsmc-h100-sxm-80gb-llama2-70b-lora--5116-240510172752112363308_5",
+   "fold": "2024 H1",
+   "actual": 3.5949999999999998,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v4-0-smc-ac-power-1xsmc-h100-sxm-80gb-llama2-70b-lora--5027-240510020224961918558_5",
+   "fold": "2024 H1",
+   "actual": 29.473000000000003,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v4-0-smc-ac-power-8xsmc-h100-sxm-80gb-llama2-70b-lora--5742-240517053836692164828_4",
+   "fold": "2024 H1",
+   "actual": 6.849,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v4-0-smc-dc-power-64xsmc-h100-sxm-80gb-llama2-70b-lora--5730-240516232429153071029_8",
+   "fold": "2024 H1",
+   "actual": 3.6289999999999996,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v4-0-supermicro-as-8125gs-tnhr-8-h100-sxm-80gb-llama2-70b-lora--1",
+   "fold": "2024 H1",
+   "actual": 31.078,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v4-0-supermicro-sys-421ge-tnhr2-lcc-8-llama2-70b-lora--2",
+   "fold": "2024 H1",
+   "actual": 5.814,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1010",
+   "fold": "2024 H2",
+   "actual": 2840.2,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1178",
+   "fold": "2024 H2",
+   "actual": 0.2,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1322",
+   "fold": "2024 H2",
+   "actual": 4.6,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1455",
+   "fold": "2024 H2",
+   "actual": 590.6,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1578",
+   "fold": "2024 H2",
+   "actual": 6.9,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1681",
+   "fold": "2024 H2",
+   "actual": 4.7,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1786",
+   "fold": "2024 H2",
+   "actual": 0,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1911",
+   "fold": "2024 H2",
+   "actual": 1458.6,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2009",
+   "fold": "2024 H2",
+   "actual": 1499.9,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2162",
+   "fold": "2024 H2",
+   "actual": 339.4,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2241",
+   "fold": "2024 H2",
+   "actual": 783.0,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2361",
+   "fold": "2024 H2",
+   "actual": 38464.2,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2454",
+   "fold": "2024 H2",
+   "actual": 926.6,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2515",
+   "fold": "2024 H2",
+   "actual": 6.5,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2595",
+   "fold": "2024 H2",
+   "actual": 170.7,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2697",
+   "fold": "2024 H2",
+   "actual": 370.5,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2811",
+   "fold": "2024 H2",
+   "actual": 40868.5,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2899",
+   "fold": "2024 H2",
+   "actual": 25.8,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2981",
+   "fold": "2024 H2",
+   "actual": 313.8,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3095",
+   "fold": "2024 H2",
+   "actual": 4.5,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3192",
+   "fold": "2024 H2",
+   "actual": 362.8,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3297",
+   "fold": "2024 H2",
+   "actual": 0.3,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3453",
+   "fold": "2024 H2",
+   "actual": 10.1,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3525",
+   "fold": "2024 H2",
+   "actual": 5.1,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3580",
+   "fold": "2024 H2",
+   "actual": 5.1,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3709",
+   "fold": "2024 H2",
+   "actual": 92.7,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3802",
+   "fold": "2024 H2",
+   "actual": 22.6,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3873",
+   "fold": "2024 H2",
+   "actual": 66.0,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3939",
+   "fold": "2024 H2",
+   "actual": 131.1,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m4025",
+   "fold": "2024 H2",
+   "actual": 282.6,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m4115",
+   "fold": "2024 H2",
+   "actual": 21.3,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m4206",
+   "fold": "2024 H2",
+   "actual": 2275.4,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m4334",
+   "fold": "2024 H2",
+   "actual": 3122.4,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m982",
+   "fold": "2024 H2",
+   "actual": 7781.7,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v4-1-dell-8xxe9680x8h100-sxm-80gb-llama2-70b-lora--2",
+   "fold": "2024 H2",
+   "actual": 7.111000000000001,
+   "model": {
+    "0.5": 5.213763333333383,
+    "0.8": 5.874413333333741,
+    "0.9": 7.3272300000027
+   },
+   "baseline": {
+    "0.5": 5.2364633333326065,
+    "0.8": 5.8694133333336715,
+    "0.9": 7.897363333319718
+   }
+  },
+  {
+   "project": "v4-1-dell-xe9680x8h100-sxm-80gb-llama2-70b-lora--7",
+   "fold": "2024 H2",
+   "actual": 27.642,
+   "model": {
+    "0.5": 30.76496666666396,
+    "0.8": 31.425616666664318,
+    "0.9": 32.87843333333328
+   },
+   "baseline": {
+    "0.5": 30.78766666666327,
+    "0.8": 31.420616666664337,
+    "0.9": 33.44856666665038
+   }
+  },
+  {
+   "project": "v4-1-lambda-lambda-1cc-n4-h100-sxm-80gb-ngc24-04-nemo-llama2-70b-lora--240928173116824495865_3",
+   "fold": "2024 H2",
+   "actual": 9.953,
+   "model": {
+    "0.5": 51.87496333326678,
+    "0.8": 52.535613333267136,
+    "0.9": 53.988429999936095
+   },
+   "baseline": {
+    "0.5": 51.89766333326578,
+    "0.8": 52.53061333326685,
+    "0.9": 54.55856333325289
+   }
+  },
+  {
+   "project": "v4-1-nvidia-b200-preview-nemo-llama2-70b-lora--6",
+   "fold": "2024 H2",
+   "actual": 14.059999999999999,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v4-1-nvidia-h200-ngc24-09-nemo-llama2-70b-lora--5",
+   "fold": "2024 H2",
+   "actual": 24.444,
+   "model": {
+    "0.5": 25.509,
+    "0.8": 27.623,
+    "0.9": 28.002999999999997
+   },
+   "baseline": {
+    "0.5": 25.041,
+    "0.8": 28.131,
+    "0.9": 28.131
+   }
+  },
+  {
+   "project": "v4-1-quanta-cloud-technology-d74h-7u-llama2-70b-lora--4",
+   "fold": "2024 H2",
+   "actual": 27.893,
+   "model": {
+    "0.5": 30.081814881234568,
+    "0.8": 30.778972913045806,
+    "0.9": 31.388
+   },
+   "baseline": {
+    "0.5": 30.131722007162804,
+    "0.8": 30.45,
+    "0.9": 31.218344785906154
+   }
+  },
+  {
+   "project": "hub-m4153",
+   "fold": "2025 H1",
+   "actual": 9.8,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m4269",
+   "fold": "2025 H1",
+   "actual": 3.4,
+   "model": {
+    "0.5": 3445.6288156099145,
+    "0.8": 6000.0,
+    "0.9": 6100.0
+   },
+   "baseline": {
+    "0.5": 6038.6500000000015,
+    "0.8": 6100.0,
+    "0.9": 6100.0
+   }
+  },
+  {
+   "project": "hub-m4318",
+   "fold": "2025 H1",
+   "actual": 0,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m4350",
+   "fold": "2025 H1",
+   "actual": 76.2,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m4427",
+   "fold": "2025 H1",
+   "actual": 3.3,
+   "model": {
+    "0.5": 6.8114815631588534,
+    "0.8": 33.80816810636834,
+    "0.9": 33.80816810636834
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v5-0-amd-mi300x-epyc-9575f-pytorch-llama2-70b-lora--7",
+   "fold": "2025 H1",
+   "actual": 29.456,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v5-0-asustek-esc-n8-e11-n2-llama2-70b-lora--3",
+   "fold": "2025 H1",
+   "actual": 13.47,
+   "model": {
+    "0.5": 26.15142500000161,
+    "0.8": 28.274,
+    "0.9": 28.690425000001607
+   },
+   "baseline": {
+    "0.5": 25.762425000008598,
+    "0.8": 28.546999999999997,
+    "0.9": 29.054
+   }
+  },
+  {
+   "project": "v5-0-dell-1xxe7745x4h200-nvl-141gb-llama2-70b-lora--0",
+   "fold": "2025 H1",
+   "actual": 50.577,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v5-0-dell-1xxe9680lx8b200-sxm-180gb-llama2-70b-lora--7",
+   "fold": "2025 H1",
+   "actual": 15.813,
+   "model": {
+    "0.5": 14.143,
+    "0.8": 14.528,
+    "0.9": 15.456
+   },
+   "baseline": {
+    "0.5": 14.085,
+    "0.8": 15.725,
+    "0.9": 15.741
+   }
+  },
+  {
+   "project": "v5-0-dell-1xxe9680x8mi300x-llama2-70b-lora--4",
+   "fold": "2025 H1",
+   "actual": 33.112,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v5-0-dell-4xxe9712x4gb200-llama2-70b-lora--1",
+   "fold": "2025 H1",
+   "actual": 13.183,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v5-0-dell-8xxe9712x4gb200-llama2-70b-lora--8",
+   "fold": "2025 H1",
+   "actual": 9.771,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v5-0-dell-xe7740x8h200-nvl-141gb-llama2-70b-lora--5",
+   "fold": "2025 H1",
+   "actual": 26.116,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v5-0-gigacomputing-g893-sd1-pytorch-llama2-70b-lora--2",
+   "fold": "2025 H1",
+   "actual": 15.262,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v5-0-gigacomputing-g893-zx1-aax2-pytorch-llama2-70b-lora--9",
+   "fold": "2025 H1",
+   "actual": 22.511,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v5-0-hpe-hpe-cray-xd670-h200-sxm5-141gb-n2-24-09-llama2-70b-lora--6",
+   "fold": "2025 H1",
+   "actual": 15.403,
+   "model": {
+    "0.5": 23.689453968250618,
+    "0.8": 25.417253968249423,
+    "0.9": 25.716053968253416
+   },
+   "baseline": {
+    "0.5": 23.129453968253923,
+    "0.8": 26.017853968245934,
+    "0.9": 26.127453968253924
+   }
+  },
+  {
+   "project": "v5-0-ibm-coreweave-nvidia-carina-ngpu1536-ngc25-04-nemo-llama31-405b--0",
+   "fold": "2025 H1",
+   "actual": 42.541000000000004,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v5-0-lambda-1cc-b200-n1-ngc25-04-nemo-llama2-70b-lora--5",
+   "fold": "2025 H1",
+   "actual": 17.716,
+   "model": {
+    "0.5": 14.143,
+    "0.8": 14.528,
+    "0.9": 15.456
+   },
+   "baseline": {
+    "0.5": 14.085,
+    "0.8": 15.725,
+    "0.9": 15.741
+   }
+  },
+  {
+   "project": "v5-0-lenovo-sr780av3-8xb200-sxm-180gb-llama2-70b-lora--1",
+   "fold": "2025 H1",
+   "actual": 14.668999999999999,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v5-0-mangoboost-mi300x-llmboost-gpuboost-1node-llama2-70b-lora--8",
+   "fold": "2025 H1",
+   "actual": 30.43,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v5-0-mangoboost-mi300x-llmboost-gpuboost-4node-llama2-70b-lora--5",
+   "fold": "2025 H1",
+   "actual": 13.38,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v5-0-nvidia-eos-dfw-n304-ngc25-01-nemo-llama31-405b--0",
+   "fold": "2025 H1",
+   "actual": 64.82400000000001,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v5-0-nvidia-nyx-n1-ngc25-04-nemo-llama2-70b-lora--8",
+   "fold": "2025 H1",
+   "actual": 16.945,
+   "model": {
+    "0.5": 14.143,
+    "0.8": 14.528,
+    "0.9": 15.456
+   },
+   "baseline": {
+    "0.5": 14.085,
+    "0.8": 15.725,
+    "0.9": 15.741
+   }
+  },
+  {
+   "project": "v5-0-nvidia-tyche-ngpu512-ngc25-04-nemo-llama2-70b-lora--4",
+   "fold": "2025 H1",
+   "actual": 3.638,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v5-0-nvidia-tyche-ngpu8-ngc25-04-nemo-llama2-70b-lora--1",
+   "fold": "2025 H1",
+   "actual": 11.863,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v5-0-oracle-18xbm-gpu-gb200-4-llama2-70b-lora--8",
+   "fold": "2025 H1",
+   "actual": 4.6499999999999995,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v5-0-oracle-1xbm-gpu-gb200-4-llama2-70b-lora--5",
+   "fold": "2025 H1",
+   "actual": 25.308999999999997,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v5-0-oracle-1xbm-gpu-mi300x-8-llama2-70b-lora--2",
+   "fold": "2025 H1",
+   "actual": 27.8,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v5-0-oracle-2xbm-gpu-gb200-4-llama2-70b-lora--9",
+   "fold": "2025 H1",
+   "actual": 12.745,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v5-0-oracle-8xbm-gpu-b200-8-llama2-70b-lora--5",
+   "fold": "2025 H1",
+   "actual": 8.112,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v5-0-quanta-cloud-technology-d75t-7u-llama2-70b-lora--2",
+   "fold": "2025 H1",
+   "actual": 22.821,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v5-0-scitix-scitix-n8-ngc24-09-nemo-llama2-70b-lora--9",
+   "fold": "2025 H1",
+   "actual": 6.201,
+   "model": {
+    "0.5": 5.509158799957788,
+    "0.8": 7.0891097501546225,
+    "0.9": 8.626754935278253
+   },
+   "baseline": {
+    "0.5": 5.7030168460917,
+    "0.8": 6.4590168460917,
+    "0.9": 8.611016846091701
+   }
+  },
+  {
+   "project": "v5-0-supermicro-as-4125gs-tnhr2-lcc-llama2-70b-lora--6",
+   "fold": "2025 H1",
+   "actual": 23.064999999999998,
+   "model": {
+    "0.5": 24.038999999996655,
+    "0.8": 25.76679999999546,
+    "0.9": 26.065599999999453
+   },
+   "baseline": {
+    "0.5": 23.479,
+    "0.8": 26.36739999999201,
+    "0.9": 26.477
+   }
+  },
+  {
+   "project": "v5-0-supermicro-as-4126gs-nbr-lcc-n2-llama2-70b-lora--3",
+   "fold": "2025 H1",
+   "actual": 11.959000000000001,
+   "model": {
+    "0.5": 14.143,
+    "0.8": 14.528,
+    "0.9": 15.456
+   },
+   "baseline": {
+    "0.5": 14.085,
+    "0.8": 15.725,
+    "0.9": 15.741
+   }
+  },
+  {
+   "project": "v5-0-supermicro-as-a126gs-tnbr-n1-llama2-70b-lora--1",
+   "fold": "2025 H1",
+   "actual": 13.088,
+   "model": {
+    "0.5": 14.143,
+    "0.8": 14.528,
+    "0.9": 15.456
+   },
+   "baseline": {
+    "0.5": 14.085,
+    "0.8": 15.725,
+    "0.9": 15.741
+   }
+  },
+  {
+   "project": "v5-0-supermicro-sys-422ga-nbrt-lcc-llama2-70b-lora--6",
+   "fold": "2025 H1",
+   "actual": 15.387999999999998,
+   "model": {
+    "0.5": 14.143,
+    "0.8": 14.528,
+    "0.9": 15.456
+   },
+   "baseline": {
+    "0.5": 14.085,
+    "0.8": 15.725,
+    "0.9": 15.741
+   }
+  },
+  {
+   "project": "v5-0-supermicro-sys-a21ge-nbrt-llama2-70b-lora--3",
+   "fold": "2025 H1",
+   "actual": 16.518,
+   "model": {
+    "0.5": 14.143,
+    "0.8": 14.528,
+    "0.9": 15.456
+   },
+   "baseline": {
+    "0.5": 14.085,
+    "0.8": 15.725,
+    "0.9": 15.741
+   }
+  },
+  {
+   "project": "v5-1-amd-mi325x-epyc-9575f-pytorch-llama2-70b-llama2-70b-lora--3",
+   "fold": "2025 H1",
+   "actual": 22.032000000000004,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v5-1-cisco-1xc885a-m8-8xh200-sxm-141gb-llama2-70b-lora--2",
+   "fold": "2025 H1",
+   "actual": 23.490000000000002,
+   "model": {
+    "0.5": 25.509,
+    "0.8": 27.623,
+    "0.9": 28.002999999999997
+   },
+   "baseline": {
+    "0.5": 23.479,
+    "0.8": 26.36739999999201,
+    "0.9": 26.477
+   }
+  },
+  {
+   "project": "v5-1-cisco-hpf-n8-llama2-70b-lora--9",
+   "fold": "2025 H1",
+   "actual": 6.6499999999999995,
+   "model": {
+    "0.5": 6.606837134770435,
+    "0.8": 7.344625862909734,
+    "0.9": 8.063901531526353
+   },
+   "baseline": {
+    "0.5": 6.618403012751778,
+    "0.8": 7.105729870958776,
+    "0.9": 7.902008217220263
+   }
+  },
+  {
+   "project": "v5-1-amd-mi300x-epyc-9575f-pytorch-llama2-70b-llama2-70b-lora--7",
+   "fold": "2025 H2",
+   "actual": 28.479,
+   "model": {
+    "0.5": 29.492,
+    "0.8": 31.306,
+    "0.9": 34.123999999999995
+   },
+   "baseline": {
+    "0.5": 29.486000000000004,
+    "0.8": 31.579,
+    "0.9": 33.204
+   }
+  },
+  {
+   "project": "v5-1-amd-mi355x-epyc-9575f-pytorch-llama2-70b-lora--9",
+   "fold": "2025 H2",
+   "actual": 10.803,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v5-1-cisco-1xc885a-m8-8xmi350x-oam-288gb-llama2-70b-lora--4",
+   "fold": "2025 H2",
+   "actual": 13.069,
+   "model": {
+    "0.5": 12.97,
+    "0.8": 14.047,
+    "0.9": 14.274000000000001
+   },
+   "baseline": {
+    "0.5": 12.745,
+    "0.8": 14.275,
+    "0.9": 14.291
+   }
+  },
+  {
+   "project": "v5-1-cisco-2xc885a-m8-8xh200-sxm-141gb-llama2-70b-lora--8",
+   "fold": "2025 H2",
+   "actual": 13.031,
+   "model": {
+    "0.5": 23.5876999999897,
+    "0.8": 25.9414999999987,
+    "0.9": 26.32419999998689
+   },
+   "baseline": {
+    "0.5": 0.9252088109373329,
+    "0.8": 2.5337053581605655,
+    "0.9": 4.1305255258833835
+   }
+  },
+  {
+   "project": "v5-1-cisco-hpf-n8-llama31-8b--3",
+   "fold": "2025 H2",
+   "actual": 46.417,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v5-1-dell-1xxe9680lx8b200-sxm-180gb-llama31-8b--7",
+   "fold": "2025 H2",
+   "actual": 84.377,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v5-1-dell-1xxe9780x8b200-sxm-180gb-llama2-70b-lora--3",
+   "fold": "2025 H2",
+   "actual": 15.287,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v5-1-dell-1xxe9780x8b300-sxm-270gb-llama31-8b--7",
+   "fold": "2025 H2",
+   "actual": 94.363,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v5-1-dell-2xxe9685lx8b200-sxm-180gb-llama2-70b-lora--2",
+   "fold": "2025 H2",
+   "actual": 10.137,
+   "model": {
+    "0.5": 14.135830000006909,
+    "0.8": 15.144570000005928,
+    "0.9": 15.516050000002606
+   },
+   "baseline": {
+    "0.5": 14.041850000009054,
+    "0.8": 15.214600000004879,
+    "0.9": 15.496850000009053
+   }
+  },
+  {
+   "project": "v5-1-dell-xe9785l-8xmi355x-llama2-70b-lora--6",
+   "fold": "2025 H2",
+   "actual": 12.248000000000001,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v5-1-gigacomputing-g893-zx1-aax4-pytorch-llama31-8b--1",
+   "fold": "2025 H2",
+   "actual": 108.418,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v5-1-hpe-hpe-cray-xd670-h200-sxm5-141gb-n8-25-09-llama31-8b--6",
+   "fold": "2025 H2",
+   "actual": 40.007999999999996,
+   "model": {
+    "0.5": 319.8374166666667,
+    "0.8": 320.04675000000003,
+    "0.9": 320.27941666666675
+   },
+   "baseline": {
+    "0.5": 319.87475000000006,
+    "0.8": 320.03675000000004,
+    "0.9": 320.38441666666665
+   }
+  },
+  {
+   "project": "v5-1-krai-cray-xd670-h200-sxm5-141gb-n8-v5-0-llama2-70b-lora--1",
+   "fold": "2025 H2",
+   "actual": 4.680000000000001,
+   "model": {
+    "0.5": 23.5876999999897,
+    "0.8": 25.9414999999987,
+    "0.9": 26.32419999998689
+   },
+   "baseline": {
+    "0.5": -4.623938658572669,
+    "0.8": -3.0154421113494365,
+    "0.9": -1.4186219436266185
+   }
+  },
+  {
+   "project": "v5-1-krai-poweredge-xe9680-mi300x-192gb-n1-v5-1-llama2-70b-lora--5",
+   "fold": "2025 H2",
+   "actual": 32.438,
+   "model": {
+    "0.5": 29.492,
+    "0.8": 31.306,
+    "0.9": 34.123999999999995
+   },
+   "baseline": {
+    "0.5": 29.486000000000004,
+    "0.8": 31.579,
+    "0.9": 33.204
+   }
+  },
+  {
+   "project": "v5-1-lambda-gb300-n18-ngc25-04-nemo-llama31-8b--9",
+   "fold": "2025 H2",
+   "actual": 16.442999999999998,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v5-1-lenovo-sr680av4-8xb300-sxm-llama2-70b-lora--4",
+   "fold": "2025 H2",
+   "actual": 11.454,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v5-1-lenovo-sr780av3-8xb200-sxm-180gb-llama2-70b-lora--09",
+   "fold": "2025 H2",
+   "actual": 11.653,
+   "model": {
+    "0.5": 14.991709032671375,
+    "0.8": 15.33710794362588,
+    "0.9": 15.805354900704684
+   },
+   "baseline": {
+    "0.5": 15.027300896861021,
+    "0.8": 15.437265919282515,
+    "0.9": 16.024
+   }
+  },
+  {
+   "project": "v5-1-mangoboost-mi300x-llmboost-gpuboost-1node-llama2-70b-lora--3",
+   "fold": "2025 H2",
+   "actual": 29.409,
+   "model": {
+    "0.5": 30.042500000001095,
+    "0.8": 30.505000000001136,
+    "0.9": 31.05160000000167
+   },
+   "baseline": {
+    "0.5": 29.97620000000122,
+    "0.8": 30.43,
+    "0.9": 31.231200000001223
+   }
+  },
+  {
+   "project": "v5-1-mangoboost-mi325x-llmboost-gpuboost-1node-llama2-70b-lora--7",
+   "fold": "2025 H2",
+   "actual": 21.241,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v5-1-nebius-nebius-b200-n1-llama2-70b-lora--2",
+   "fold": "2025 H2",
+   "actual": 17.181,
+   "model": {
+    "0.5": 16.208630000004252,
+    "0.8": 17.21737000000327,
+    "0.9": 17.58884999999995
+   },
+   "baseline": {
+    "0.5": 16.11465000000573,
+    "0.8": 17.287400000001554,
+    "0.9": 17.56965000000573
+   }
+  },
+  {
+   "project": "v5-1-nebius-nebius-b200-n2-llama2-70b-lora--7",
+   "fold": "2025 H2",
+   "actual": 14.149000000000001,
+   "model": {
+    "0.5": 14.42523000000907,
+    "0.8": 15.433970000008088,
+    "0.9": 15.805450000004766
+   },
+   "baseline": {
+    "0.5": 14.331250000010611,
+    "0.8": 15.504000000006435,
+    "0.9": 15.78625000001061
+   }
+  },
+  {
+   "project": "v5-1-nebius-nebius-b200-n4-llama31-8b--02",
+   "fold": "2025 H2",
+   "actual": 29.863999999999997,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v5-1-nebius-nebius-b300-n1-llama31-8b--6",
+   "fold": "2025 H2",
+   "actual": 74.07300000000001,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v5-1-nvidia-theia-ngpu512-ngc25-09-nemo-llama31-8b--1",
+   "fold": "2025 H2",
+   "actual": 8.516,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v5-1-nvidia-theia-ngpu72-ngc25-09-nemo-llama31-8b--6",
+   "fold": "2025 H2",
+   "actual": 15.176,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v5-1-nvidia-tyche-ngpu512-ngc25-09-nemo-llama2-70b-lora--0",
+   "fold": "2025 H2",
+   "actual": 3.2830000000000004,
+   "model": {
+    "0.5": 3.793250638443274,
+    "0.8": 5.566640661435484,
+    "0.9": 6.148301095258408
+   },
+   "baseline": {
+    "0.5": 3.6102999999891643,
+    "0.8": 4.548287928882935,
+    "0.9": 5.53811548392159
+   }
+  },
+  {
+   "project": "v5-1-nvidia-tyche-ngpu72-ngc25-09-nemo-llama2-70b-lora--2",
+   "fold": "2025 H2",
+   "actual": 2.6350000000000002,
+   "model": {
+    "0.5": 6.342998837497432,
+    "0.8": 8.137175646723657,
+    "0.9": 8.71883608054658
+   },
+   "baseline": {
+    "0.5": 6.1808349852774835,
+    "0.8": 7.118822914171255,
+    "0.9": 8.108650469209909
+   }
+  },
+  {
+   "project": "v5-1-nvidia-tyche-ngpu8-ngc25-09-nemo-llama2-70b-lora--6",
+   "fold": "2025 H2",
+   "actual": 12.404,
+   "model": {
+    "0.5": 14.689669723999305,
+    "0.8": 16.48384653322553,
+    "0.9": 17.065506967048453
+   },
+   "baseline": {
+    "0.5": 14.527505871779338,
+    "0.8": 15.465493800673109,
+    "0.9": 16.455321355711764
+   }
+  },
+  {
+   "project": "v5-1-oracle-8xbm-gpu-b200-8-llama31-8b--1",
+   "fold": "2025 H2",
+   "actual": 20.034999999999997,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v5-1-quanta-cloud-technology-d75t-7u-llama2-70b-lora--5",
+   "fold": "2025 H2",
+   "actual": 22.138,
+   "model": {
+    "0.5": 22.814,
+    "0.8": 24.817,
+    "0.9": 25.154999999999998
+   },
+   "baseline": {
+    "0.5": 22.766,
+    "0.8": 25.291999999999998,
+    "0.9": 25.33
+   }
+  },
+  {
+   "project": "v5-1-supermicro-ars-121gl-nb3-llama2-70b-lora--01",
+   "fold": "2025 H2",
+   "actual": 4.3660000000000005,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v5-1-supermicro-as-4126gs-nbr-lcc-llama31-8b--5",
+   "fold": "2025 H2",
+   "actual": 84.201,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v5-1-supermicro-as-8126gs-nb3rt-llama31-8b--9",
+   "fold": "2025 H2",
+   "actual": 94.906,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v5-1-supermicro-sys-422gs-nbrt-lcc-llama2-70b-lora--4",
+   "fold": "2025 H2",
+   "actual": 12.021,
+   "model": {
+    "0.5": 14.863780000004311,
+    "0.8": 15.87252000000333,
+    "0.9": 16.244000000000007
+   },
+   "baseline": {
+    "0.5": 14.769799999999789,
+    "0.8": 15.942549999995613,
+    "0.9": 16.22479999999979
+   }
+  },
+  {
+   "project": "v5-1-supermicro-sys-822gs-nb3rt-llama2-70b-lora--09",
+   "fold": "2025 H2",
+   "actual": 11.540000000000001,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v5-1-university-of-florida-hpg-dgxb200x8-n16-llama2-70b-lora--3",
+   "fold": "2025 H2",
+   "actual": 5.948,
+   "model": {
+    "0.5": 0,
+    "0.8": 0,
+    "0.9": 0
+   },
+   "baseline": {
+    "0.5": -1.469388148622489,
+    "0.8": -1.0594231262009952,
+    "0.9": -0.4726890454835093
+   }
+  },
+  {
+   "project": "v5-1-university-of-florida-hpg-dgxb200x8-n2-llama2-70b-lora--7",
+   "fold": "2025 H2",
+   "actual": 8.149,
+   "model": {
+    "0.5": 13.910348238308789,
+    "0.8": 14.255747149263293,
+    "0.9": 14.723994106342097
+   },
+   "baseline": {
+    "0.5": 13.945940102498442,
+    "0.8": 14.355905124919936,
+    "0.9": 14.942639205637422
+   }
+  },
+  {
+   "project": "v5-1-university-of-florida-hpg-dgxb200x8-n32-llama31-8b--9",
+   "fold": "2025 H2",
+   "actual": 13.465000000000002,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "v5-1-university-of-florida-hpg-dgxb200x8-n8-llama2-70b-lora--0",
+   "fold": "2025 H2",
+   "actual": 7.4190000000000005,
+   "model": {
+    "0.5": 7.303778987828344,
+    "0.8": 7.649177898782846,
+    "0.9": 8.117424855861652
+   },
+   "baseline": {
+    "0.5": 7.3393708520180425,
+    "0.8": 7.749335874439536,
+    "0.9": 8.336069955157022
+   }
+  },
+  {
+   "project": "v5-1-verda-b200-8x8-ngc25-09-llama31-8b--5",
+   "fold": "2025 H2",
+   "actual": 21.701,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  }
+ ],
+ "summary": {
+  "0.5": {
+   "nominal": 0.5,
+   "slack": 0.15249857033260467,
+   "model": 0.3953488372093023,
+   "baseline": 0.46511627906976744
+  },
+  "0.8": {
+   "nominal": 0.19999999999999996,
+   "slack": 0.12199885626608373,
+   "model": 0.27906976744186046,
+   "baseline": 0.27906976744186046
+  },
+  "0.9": {
+   "nominal": 0.09999999999999998,
+   "slack": 0.09149914219956279,
+   "model": 0.18604651162790697,
+   "baseline": 0.23255813953488372
+  }
+ },
+ "typical": {
+  "model": 0.1555970805977403,
+  "baseline": 0.15094071707490234
+ },
+ "ratio": {
+  "model": 0.18262396521448276,
+  "baseline": 0.17273695420660284
+ },
+ "forecast": {
+  "model": 49,
+  "baseline": 43,
+  "both": 43
+ },
+ "paired": {
+  "closer": 20,
+  "further": 21,
+  "p": 1.0,
+  "fold p": 1.0,
+  "folds": 4
+ },
+ "folds": [
+  {
+   "name": "2022 H2",
+   "n": 11,
+   "past": 1,
+   "closed": 0,
+   "summary": {
+    "0.5": {
+     "nominal": 0.5,
+     "slack": 0.30151134457776363,
+     "model": null,
+     "baseline": null
+    },
+    "0.8": {
+     "nominal": 0.19999999999999996,
+     "slack": 0.2412090756622109,
+     "model": null,
+     "baseline": null
+    },
+    "0.9": {
+     "nominal": 0.09999999999999998,
+     "slack": 0.18090680674665816,
+     "model": null,
+     "baseline": null
+    }
+   },
+   "typical": {
+    "model": null,
+    "baseline": null
+   },
+   "ratio": {
+    "model": null,
+    "baseline": null
+   },
+   "forecast": {
+    "model": 0,
+    "baseline": 0,
+    "both": 0
+   },
+   "steps": {
+    "upload": {
+     "n": 11,
+     "summary": {
+      "0.5": {
+       "nominal": 0.5,
+       "slack": 0.30151134457776363,
+       "model": null,
+       "baseline": null
+      },
+      "0.8": {
+       "nominal": 0.19999999999999996,
+       "slack": 0.2412090756622109,
+       "model": null,
+       "baseline": null
+      },
+      "0.9": {
+       "nominal": 0.09999999999999998,
+       "slack": 0.18090680674665816,
+       "model": null,
+       "baseline": null
+      }
+     },
+     "typical": {
+      "model": null,
+      "baseline": null
+     },
+     "ratio": {
+      "model": null,
+      "baseline": null
+     },
+     "forecast": {
+      "model": 0,
+      "baseline": 0,
+      "both": 0
+     }
+    }
+   }
+  },
+  {
+   "name": "2023 H1",
+   "n": 40,
+   "past": 9,
+   "closed": 0,
+   "summary": {
+    "0.5": {
+     "nominal": 0.5,
+     "slack": 0.15811388300841897,
+     "model": null,
+     "baseline": null
+    },
+    "0.8": {
+     "nominal": 0.19999999999999996,
+     "slack": 0.12649110640673517,
+     "model": null,
+     "baseline": null
+    },
+    "0.9": {
+     "nominal": 0.09999999999999998,
+     "slack": 0.09486832980505137,
+     "model": null,
+     "baseline": null
+    }
+   },
+   "typical": {
+    "model": null,
+    "baseline": null
+   },
+   "ratio": {
+    "model": null,
+    "baseline": null
+   },
+   "forecast": {
+    "model": 0,
+    "baseline": 0,
+    "both": 0
+   },
+   "steps": {
+    "evaluate": {
+     "n": 16,
+     "summary": {
+      "0.5": {
+       "nominal": 0.5,
+       "slack": 0.25,
+       "model": null,
+       "baseline": null
+      },
+      "0.8": {
+       "nominal": 0.19999999999999996,
+       "slack": 0.19999999999999998,
+       "model": null,
+       "baseline": null
+      },
+      "0.9": {
+       "nominal": 0.09999999999999998,
+       "slack": 0.15,
+       "model": null,
+       "baseline": null
+      }
+     },
+     "typical": {
+      "model": null,
+      "baseline": null
+     },
+     "ratio": {
+      "model": null,
+      "baseline": null
+     },
+     "forecast": {
+      "model": 0,
+      "baseline": 0,
+      "both": 0
+     }
+    },
+    "initialise": {
+     "n": 16,
+     "summary": {
+      "0.5": {
+       "nominal": 0.5,
+       "slack": 0.25,
+       "model": null,
+       "baseline": null
+      },
+      "0.8": {
+       "nominal": 0.19999999999999996,
+       "slack": 0.19999999999999998,
+       "model": null,
+       "baseline": null
+      },
+      "0.9": {
+       "nominal": 0.09999999999999998,
+       "slack": 0.15,
+       "model": null,
+       "baseline": null
+      }
+     },
+     "typical": {
+      "model": null,
+      "baseline": null
+     },
+     "ratio": {
+      "model": null,
+      "baseline": null
+     },
+     "forecast": {
+      "model": 0,
+      "baseline": 0,
+      "both": 0
+     }
+    },
+    "train": {
+     "n": 16,
+     "summary": {
+      "0.5": {
+       "nominal": 0.5,
+       "slack": 0.25,
+       "model": null,
+       "baseline": null
+      },
+      "0.8": {
+       "nominal": 0.19999999999999996,
+       "slack": 0.19999999999999998,
+       "model": null,
+       "baseline": null
+      },
+      "0.9": {
+       "nominal": 0.09999999999999998,
+       "slack": 0.15,
+       "model": null,
+       "baseline": null
+      }
+     },
+     "typical": {
+      "model": null,
+      "baseline": null
+     },
+     "ratio": {
+      "model": null,
+      "baseline": null
+     },
+     "forecast": {
+      "model": 0,
+      "baseline": 0,
+      "both": 0
+     }
+    },
+    "upload": {
+     "n": 24,
+     "summary": {
+      "0.5": {
+       "nominal": 0.5,
+       "slack": 1.0,
+       "model": null,
+       "baseline": null
+      },
+      "0.8": {
+       "nominal": 0.19999999999999996,
+       "slack": 0.7999999999999999,
+       "model": null,
+       "baseline": null
+      },
+      "0.9": {
+       "nominal": 0.09999999999999998,
+       "slack": 0.6,
+       "model": null,
+       "baseline": null
+      }
+     },
+     "typical": {
+      "model": null,
+      "baseline": null
+     },
+     "ratio": {
+      "model": null,
+      "baseline": null
+     },
+     "forecast": {
+      "model": 0,
+      "baseline": 24,
+      "both": 0
+     }
+    }
+   }
+  },
+  {
+   "name": "2023 H2",
+   "n": 40,
+   "past": 142,
+   "closed": 21,
+   "summary": {
+    "0.5": {
+     "nominal": 0.5,
+     "slack": 0.4472135954999579,
+     "model": 0.8,
+     "baseline": 0.8
+    },
+    "0.8": {
+     "nominal": 0.19999999999999996,
+     "slack": 0.3577708763999663,
+     "model": 0.8,
+     "baseline": 0.6
+    },
+    "0.9": {
+     "nominal": 0.09999999999999998,
+     "slack": 0.2683281572999747,
+     "model": 0.6,
+     "baseline": 0.6
+    }
+   },
+   "typical": {
+    "model": 0.45924863758446605,
+    "baseline": 0.4583979801181834
+   },
+   "ratio": {
+    "model": 0.8492787434376576,
+    "baseline": 0.8463742070574458
+   },
+   "forecast": {
+    "model": 5,
+    "baseline": 5,
+    "both": 5
+   },
+   "steps": {
+    "evaluate": {
+     "n": 7,
+     "summary": {
+      "0.5": {
+       "nominal": 0.5,
+       "slack": 0.4472135954999579,
+       "model": 0.8,
+       "baseline": 0.2
+      },
+      "0.8": {
+       "nominal": 0.19999999999999996,
+       "slack": 0.3577708763999663,
+       "model": 0.8,
+       "baseline": 0.2
+      },
+      "0.9": {
+       "nominal": 0.09999999999999998,
+       "slack": 0.2683281572999747,
+       "model": 0.8,
+       "baseline": 0.0
+      }
+     },
+     "typical": {
+      "model": Infinity,
+      "baseline": 0.9044982698961938
+     },
+     "ratio": {
+      "model": Infinity,
+      "baseline": 6.954128440366971
+     },
+     "forecast": {
+      "model": 5,
+      "baseline": 7,
+      "both": 5
+     }
+    },
+    "initialise": {
+     "n": 7,
+     "summary": {
+      "0.5": {
+       "nominal": 0.5,
+       "slack": 0.4472135954999579,
+       "model": 0.2,
+       "baseline": 0.6
+      },
+      "0.8": {
+       "nominal": 0.19999999999999996,
+       "slack": 0.3577708763999663,
+       "model": 0.2,
+       "baseline": 0.2
+      },
+      "0.9": {
+       "nominal": 0.09999999999999998,
+       "slack": 0.2683281572999747,
+       "model": 0.2,
+       "baseline": 0.0
+      }
+     },
+     "typical": {
+      "model": 0.795100971710239,
+      "baseline": 0.26661529570410325
+     },
+     "ratio": {
+      "model": 3.662441065355072,
+      "baseline": 0.26854170680023115
+     },
+     "forecast": {
+      "model": 5,
+      "baseline": 7,
+      "both": 5
+     }
+    },
+    "train": {
+     "n": 7,
+     "summary": {
+      "0.5": {
+       "nominal": 0.5,
+       "slack": 0.4472135954999579,
+       "model": 0.8,
+       "baseline": 0.2
+      },
+      "0.8": {
+       "nominal": 0.19999999999999996,
+       "slack": 0.3577708763999663,
+       "model": 0.8,
+       "baseline": 0.0
+      },
+      "0.9": {
+       "nominal": 0.09999999999999998,
+       "slack": 0.2683281572999747,
+       "model": 0.8,
+       "baseline": 0.0
+      }
+     },
+     "typical": {
+      "model": Infinity,
+      "baseline": 0.9113611016825874
+     },
+     "ratio": {
+      "model": Infinity,
+      "baseline": 8.609972041006525
+     },
+     "forecast": {
+      "model": 5,
+      "baseline": 7,
+      "both": 5
+     }
+    },
+    "upload": {
+     "n": 33,
+     "summary": {
+      "0.5": {
+       "nominal": 0.5,
+       "slack": 1.0,
+       "model": null,
+       "baseline": null
+      },
+      "0.8": {
+       "nominal": 0.19999999999999996,
+       "slack": 0.7999999999999999,
+       "model": null,
+       "baseline": null
+      },
+      "0.9": {
+       "nominal": 0.09999999999999998,
+       "slack": 0.6,
+       "model": null,
+       "baseline": null
+      }
+     },
+     "typical": {
+      "model": null,
+      "baseline": null
+     },
+     "ratio": {
+      "model": null,
+      "baseline": null
+     },
+     "forecast": {
+      "model": 0,
+      "baseline": 33,
+      "both": 0
+     }
+    }
+   }
+  },
+  {
+   "name": "2024 H1",
+   "n": 40,
+   "past": 476,
+   "closed": 51,
+   "summary": {
+    "0.5": {
+     "nominal": 0.5,
+     "slack": 0.15811388300841897,
+     "model": 0.2,
+     "baseline": null
+    },
+    "0.8": {
+     "nominal": 0.19999999999999996,
+     "slack": 0.12649110640673517,
+     "model": 0.0,
+     "baseline": null
+    },
+    "0.9": {
+     "nominal": 0.09999999999999998,
+     "slack": 0.09486832980505137,
+     "model": 0.0,
+     "baseline": null
+    }
+   },
+   "typical": {
+    "model": 0.7786540406006429,
+    "baseline": null
+   },
+   "ratio": {
+    "model": 3.5178145682604436,
+    "baseline": null
+   },
+   "forecast": {
+    "model": 5,
+    "baseline": 0,
+    "both": 0
+   },
+   "steps": {
+    "evaluate": {
+     "n": 14,
+     "summary": {
+      "0.5": {
+       "nominal": 0.5,
+       "slack": 1.0,
+       "model": null,
+       "baseline": null
+      },
+      "0.8": {
+       "nominal": 0.19999999999999996,
+       "slack": 0.7999999999999999,
+       "model": null,
+       "baseline": null
+      },
+      "0.9": {
+       "nominal": 0.09999999999999998,
+       "slack": 0.6,
+       "model": null,
+       "baseline": null
+      }
+     },
+     "typical": {
+      "model": null,
+      "baseline": null
+     },
+     "ratio": {
+      "model": null,
+      "baseline": null
+     },
+     "forecast": {
+      "model": 0,
+      "baseline": 14,
+      "both": 0
+     }
+    },
+    "initialise": {
+     "n": 14,
+     "summary": {
+      "0.5": {
+       "nominal": 0.5,
+       "slack": 1.0,
+       "model": null,
+       "baseline": null
+      },
+      "0.8": {
+       "nominal": 0.19999999999999996,
+       "slack": 0.7999999999999999,
+       "model": null,
+       "baseline": null
+      },
+      "0.9": {
+       "nominal": 0.09999999999999998,
+       "slack": 0.6,
+       "model": null,
+       "baseline": null
+      }
+     },
+     "typical": {
+      "model": null,
+      "baseline": null
+     },
+     "ratio": {
+      "model": null,
+      "baseline": null
+     },
+     "forecast": {
+      "model": 0,
+      "baseline": 14,
+      "both": 0
+     }
+    },
+    "train": {
+     "n": 14,
+     "summary": {
+      "0.5": {
+       "nominal": 0.5,
+       "slack": 1.0,
+       "model": null,
+       "baseline": null
+      },
+      "0.8": {
+       "nominal": 0.19999999999999996,
+       "slack": 0.7999999999999999,
+       "model": null,
+       "baseline": null
+      },
+      "0.9": {
+       "nominal": 0.09999999999999998,
+       "slack": 0.6,
+       "model": null,
+       "baseline": null
+      }
+     },
+     "typical": {
+      "model": null,
+      "baseline": null
+     },
+     "ratio": {
+      "model": null,
+      "baseline": null
+     },
+     "forecast": {
+      "model": 0,
+      "baseline": 14,
+      "both": 0
+     }
+    },
+    "upload": {
+     "n": 26,
+     "summary": {
+      "0.5": {
+       "nominal": 0.5,
+       "slack": 0.4472135954999579,
+       "model": 0.2,
+       "baseline": 0.2
+      },
+      "0.8": {
+       "nominal": 0.19999999999999996,
+       "slack": 0.3577708763999663,
+       "model": 0.0,
+       "baseline": 0.0
+      },
+      "0.9": {
+       "nominal": 0.09999999999999998,
+       "slack": 0.2683281572999747,
+       "model": 0.0,
+       "baseline": 0.0
+      }
+     },
+     "typical": {
+      "model": 0.7786540406006429,
+      "baseline": 0.6349230498214371
+     },
+     "ratio": {
+      "model": 3.5178145682604436,
+      "baseline": 1.7391485535060207
+     },
+     "forecast": {
+      "model": 5,
+      "baseline": 26,
+      "both": 5
+     }
+    }
+   }
+  },
+  {
+   "name": "2024 H2",
+   "n": 40,
+   "past": 8566,
+   "closed": 688,
+   "summary": {
+    "0.5": {
+     "nominal": 0.5,
+     "slack": 0.4472135954999579,
+     "model": 0.2,
+     "baseline": 0.2
+    },
+    "0.8": {
+     "nominal": 0.19999999999999996,
+     "slack": 0.3577708763999663,
+     "model": 0.2,
+     "baseline": 0.2
+    },
+    "0.9": {
+     "nominal": 0.09999999999999998,
+     "slack": 0.2683281572999747,
+     "model": 0.0,
+     "baseline": 0.0
+    }
+   },
+   "typical": {
+    "model": 0.10151048432787406,
+    "baseline": 0.10217294804186583
+   },
+   "ratio": {
+    "model": 0.11297904155502336,
+    "baseline": 0.11380025564949237
+   },
+   "forecast": {
+    "model": 5,
+    "baseline": 5,
+    "both": 5
+   },
+   "steps": {
+    "evaluate": {
+     "n": 6,
+     "summary": {
+      "0.5": {
+       "nominal": 0.5,
+       "slack": 0.4472135954999579,
+       "model": 0.2,
+       "baseline": 0.0
+      },
+      "0.8": {
+       "nominal": 0.19999999999999996,
+       "slack": 0.3577708763999663,
+       "model": 0.2,
+       "baseline": 0.0
+      },
+      "0.9": {
+       "nominal": 0.09999999999999998,
+       "slack": 0.2683281572999747,
+       "model": 0.0,
+       "baseline": 0.0
+      }
+     },
+     "typical": {
+      "model": 0.10340842932223554,
+      "baseline": 0.21954355512696888
+     },
+     "ratio": {
+      "model": 0.11533504519127424,
+      "baseline": 0.2813014827018123
+     },
+     "forecast": {
+      "model": 5,
+      "baseline": 6,
+      "both": 5
+     }
+    },
+    "initialise": {
+     "n": 6,
+     "summary": {
+      "0.5": {
+       "nominal": 0.5,
+       "slack": 0.4472135954999579,
+       "model": 0.2,
+       "baseline": 0.4
+      },
+      "0.8": {
+       "nominal": 0.19999999999999996,
+       "slack": 0.3577708763999663,
+       "model": 0.2,
+       "baseline": 0.0
+      },
+      "0.9": {
+       "nominal": 0.09999999999999998,
+       "slack": 0.2683281572999747,
+       "model": 0.2,
+       "baseline": 0.0
+      }
+     },
+     "typical": {
+      "model": 0.14590502408809358,
+      "baseline": 0.22140221402214025
+     },
+     "ratio": {
+      "model": 0.17082997582594683,
+      "baseline": 0.28436018957345977
+     },
+     "forecast": {
+      "model": 5,
+      "baseline": 6,
+      "both": 5
+     }
+    },
+    "train": {
+     "n": 6,
+     "summary": {
+      "0.5": {
+       "nominal": 0.5,
+       "slack": 0.4472135954999579,
+       "model": 0.2,
+       "baseline": 0.0
+      },
+      "0.8": {
+       "nominal": 0.19999999999999996,
+       "slack": 0.3577708763999663,
+       "model": 0.0,
+       "baseline": 0.0
+      },
+      "0.9": {
+       "nominal": 0.09999999999999998,
+       "slack": 0.2683281572999747,
+       "model": 0.0,
+       "baseline": 0.0
+      }
+     },
+     "typical": {
+      "model": 0.06549070684812558,
+      "baseline": 0.1353837189945064
+     },
+     "ratio": {
+      "model": 0.0700803162986654,
+      "baseline": 0.15658243080625756
+     },
+     "forecast": {
+      "model": 5,
+      "baseline": 6,
+      "both": 5
+     }
+    },
+    "upload": {
+     "n": 34,
+     "summary": {
+      "0.5": {
+       "nominal": 0.5,
+       "slack": 1.0,
+       "model": null,
+       "baseline": null
+      },
+      "0.8": {
+       "nominal": 0.19999999999999996,
+       "slack": 0.7999999999999999,
+       "model": null,
+       "baseline": null
+      },
+      "0.9": {
+       "nominal": 0.09999999999999998,
+       "slack": 0.6,
+       "model": null,
+       "baseline": null
+      }
+     },
+     "typical": {
+      "model": null,
+      "baseline": null
+     },
+     "ratio": {
+      "model": null,
+      "baseline": null
+     },
+     "forecast": {
+      "model": 0,
+      "baseline": 34,
+      "both": 0
+     }
+    }
+   }
+  },
+  {
+   "name": "2025 H1",
+   "n": 40,
+   "past": 36961,
+   "closed": 2764,
+   "summary": {
+    "0.5": {
+     "nominal": 0.5,
+     "slack": 0.2672612419124244,
+     "model": 0.5,
+     "baseline": 0.5714285714285714
+    },
+    "0.8": {
+     "nominal": 0.19999999999999996,
+     "slack": 0.21380899352993948,
+     "model": 0.35714285714285715,
+     "baseline": 0.2857142857142857
+    },
+    "0.9": {
+     "nominal": 0.09999999999999998,
+     "slack": 0.16035674514745463,
+     "model": 0.2857142857142857,
+     "baseline": 0.2857142857142857
+    }
+   },
+   "typical": {
+    "model": 0.14000143550121594,
+    "baseline": 0.13681221157259493
+   },
+   "ratio": {
+    "model": 0.14675389254710447,
+    "baseline": 0.14771033013844515
+   },
+   "forecast": {
+    "model": 15,
+    "baseline": 14,
+    "both": 14
+   },
+   "steps": {
+    "evaluate": {
+     "n": 35,
+     "summary": {
+      "0.5": {
+       "nominal": 0.5,
+       "slack": 0.2773500981126146,
+       "model": 0.23076923076923078,
+       "baseline": 0.0
+      },
+      "0.8": {
+       "nominal": 0.19999999999999996,
+       "slack": 0.22188007849009164,
+       "model": 0.07692307692307693,
+       "baseline": 0.0
+      },
+      "0.9": {
+       "nominal": 0.09999999999999998,
+       "slack": 0.1664100588675687,
+       "model": 0.0,
+       "baseline": 0.0
+      }
+     },
+     "typical": {
+      "model": 0.15485203028217487,
+      "baseline": 0.4808544941555824
+     },
+     "ratio": {
+      "model": 0.1832247557003257,
+      "baseline": 0.9262422360248446
+     },
+     "forecast": {
+      "model": 13,
+      "baseline": 35,
+      "both": 13
+     }
+    },
+    "initialise": {
+     "n": 35,
+     "summary": {
+      "0.5": {
+       "nominal": 0.5,
+       "slack": 0.2773500981126146,
+       "model": 0.7692307692307693,
+       "baseline": 0.6923076923076923
+      },
+      "0.8": {
+       "nominal": 0.19999999999999996,
+       "slack": 0.22188007849009164,
+       "model": 0.6153846153846154,
+       "baseline": 0.46153846153846156
+      },
+      "0.9": {
+       "nominal": 0.09999999999999998,
+       "slack": 0.1664100588675687,
+       "model": 0.5384615384615384,
+       "baseline": 0.38461538461538464
+      }
+     },
+     "typical": {
+      "model": 0.5478320715760495,
+      "baseline": 0.6497424576894776
+     },
+     "ratio": {
+      "model": 1.2115677321156775,
+      "baseline": 1.4010600706713783
+     },
+     "forecast": {
+      "model": 13,
+      "baseline": 35,
+      "both": 13
+     }
+    },
+    "train": {
+     "n": 35,
+     "summary": {
+      "0.5": {
+       "nominal": 0.5,
+       "slack": 0.2773500981126146,
+       "model": 0.07692307692307693,
+       "baseline": 0.0
+      },
+      "0.8": {
+       "nominal": 0.19999999999999996,
+       "slack": 0.22188007849009164,
+       "model": 0.0,
+       "baseline": 0.0
+      },
+      "0.9": {
+       "nominal": 0.09999999999999998,
+       "slack": 0.1664100588675687,
+       "model": 0.0,
+       "baseline": 0.0
+      }
+     },
+     "typical": {
+      "model": 0.12390420244012641,
+      "baseline": 0.4722492223950233
+     },
+     "ratio": {
+      "model": 0.14142768722921395,
+      "baseline": 0.8948337784326366
+     },
+     "forecast": {
+      "model": 13,
+      "baseline": 35,
+      "both": 13
+     }
+    },
+    "upload": {
+     "n": 5,
+     "summary": {
+      "0.5": {
+       "nominal": 0.5,
+       "slack": 0.7071067811865476,
+       "model": 0.0,
+       "baseline": 0.0
+      },
+      "0.8": {
+       "nominal": 0.19999999999999996,
+       "slack": 0.565685424949238,
+       "model": 0.0,
+       "baseline": 0.0
+      },
+      "0.9": {
+       "nominal": 0.09999999999999998,
+       "slack": 0.42426406871192845,
+       "model": 0.0,
+       "baseline": 0.0
+      }
+     },
+     "typical": {
+      "model": 0.7572685729450338,
+      "baseline": 0.9906659236556143
+     },
+     "ratio": {
+      "model": 506.74216260371907,
+      "baseline": 106.15819964349376
+     },
+     "forecast": {
+      "model": 2,
+      "baseline": 5,
+      "both": 2
+     }
+    }
+   }
+  },
+  {
+   "name": "2025 H2",
+   "n": 40,
+   "past": 41990,
+   "closed": 3556,
+   "summary": {
+    "0.5": {
+     "nominal": 0.5,
+     "slack": 0.22941573387056177,
+     "model": 0.2631578947368421,
+     "baseline": 0.3684210526315789
+    },
+    "0.8": {
+     "nominal": 0.19999999999999996,
+     "slack": 0.1835325870964494,
+     "model": 0.10526315789473684,
+     "baseline": 0.21052631578947367
+    },
+    "0.9": {
+     "nominal": 0.09999999999999998,
+     "slack": 0.13764944032233706,
+     "model": 0.05263157894736842,
+     "baseline": 0.15789473684210525
+    }
+   },
+   "typical": {
+    "model": 0.1555970805977403,
+    "baseline": 0.14617139999952725
+   },
+   "ratio": {
+    "model": 0.1842687620121981,
+    "baseline": 0.17119524925663798
+   },
+   "forecast": {
+    "model": 19,
+    "baseline": 19,
+    "both": 19
+   },
+   "steps": {
+    "evaluate": {
+     "n": 40,
+     "summary": {
+      "0.5": {
+       "nominal": 0.5,
+       "slack": 0.22941573387056177,
+       "model": 0.42105263157894735,
+       "baseline": 0.21052631578947367
+      },
+      "0.8": {
+       "nominal": 0.19999999999999996,
+       "slack": 0.1835325870964494,
+       "model": 0.2631578947368421,
+       "baseline": 0.0
+      },
+      "0.9": {
+       "nominal": 0.09999999999999998,
+       "slack": 0.13764944032233706,
+       "model": 0.15789473684210525,
+       "baseline": 0.0
+      }
+     },
+     "typical": {
+      "model": 0.2090371817068741,
+      "baseline": 0.47720930232558134
+     },
+     "ratio": {
+      "model": 0.26428193193451266,
+      "baseline": 0.9128113879003557
+     },
+     "forecast": {
+      "model": 19,
+      "baseline": 40,
+      "both": 19
+     }
+    },
+    "initialise": {
+     "n": 40,
+     "summary": {
+      "0.5": {
+       "nominal": 0.5,
+       "slack": 0.22941573387056177,
+       "model": 0.2631578947368421,
+       "baseline": 0.631578947368421
+      },
+      "0.8": {
+       "nominal": 0.19999999999999996,
+       "slack": 0.1835325870964494,
+       "model": 0.2631578947368421,
+       "baseline": 0.21052631578947367
+      },
+      "0.9": {
+       "nominal": 0.09999999999999998,
+       "slack": 0.13764944032233706,
+       "model": 0.21052631578947367,
+       "baseline": 0.10526315789473684
+      }
+     },
+     "typical": {
+      "model": 0.34290080735214734,
+      "baseline": 0.44867437117607045
+     },
+     "ratio": {
+      "model": 0.4590649615256319,
+      "baseline": 0.47542627883650956
+     },
+     "forecast": {
+      "model": 19,
+      "baseline": 40,
+      "both": 19
+     }
+    },
+    "train": {
+     "n": 40,
+     "summary": {
+      "0.5": {
+       "nominal": 0.5,
+       "slack": 0.22941573387056177,
+       "model": 0.42105263157894735,
+       "baseline": 0.2631578947368421
+      },
+      "0.8": {
+       "nominal": 0.19999999999999996,
+       "slack": 0.1835325870964494,
+       "model": 0.3157894736842105,
+       "baseline": 0.10526315789473684
+      },
+      "0.9": {
+       "nominal": 0.09999999999999998,
+       "slack": 0.13764944032233706,
+       "model": 0.15789473684210525,
+       "baseline": 0.0
+      }
+     },
+     "typical": {
+      "model": 0.20415715593000808,
+      "baseline": 0.573450325502406
+     },
+     "ratio": {
+      "model": 0.25652948625627525,
+      "baseline": 1.1249849633104776
+     },
+     "forecast": {
+      "model": 19,
+      "baseline": 40,
+      "both": 19
+     }
+    }
+   }
+  }
+ ],
+ "steps": {
+  "evaluate": {
+   "n": 118,
+   "summary": {
+    "0.5": {
+     "nominal": 0.5,
+     "slack": 0.1543033499620919,
+     "model": 0.38095238095238093,
+     "baseline": 0.11904761904761904
+    },
+    "0.8": {
+     "nominal": 0.19999999999999996,
+     "slack": 0.12344267996967352,
+     "model": 0.2619047619047619,
+     "baseline": 0.023809523809523808
+    },
+    "0.9": {
+     "nominal": 0.09999999999999998,
+     "slack": 0.09258200997725514,
+     "model": 0.16666666666666666,
+     "baseline": 0.0
+    }
+   },
+   "typical": {
+    "model": 0.20672093083967247,
+    "baseline": 0.4941860465116279
+   },
+   "ratio": {
+    "model": 0.26060117357971313,
+    "baseline": 0.9777845260591745
+   },
+   "forecast": {
+    "model": 42,
+    "baseline": 102,
+    "both": 42
+   }
+  },
+  "initialise": {
+   "n": 118,
+   "summary": {
+    "0.5": {
+     "nominal": 0.5,
+     "slack": 0.1543033499620919,
+     "model": 0.40476190476190477,
+     "baseline": 0.6190476190476191
+    },
+    "0.8": {
+     "nominal": 0.19999999999999996,
+     "slack": 0.12344267996967352,
+     "model": 0.35714285714285715,
+     "baseline": 0.2619047619047619
+    },
+    "0.9": {
+     "nominal": 0.09999999999999998,
+     "slack": 0.09258200997725514,
+     "model": 0.30952380952380953,
+     "baseline": 0.16666666666666666
+    }
+   },
+   "typical": {
+    "model": 0.4394754826627527,
+    "baseline": 0.4395689736675054
+   },
+   "ratio": {
+    "model": 0.5854099212120778,
+    "baseline": 0.6314188478923579
+   },
+   "forecast": {
+    "model": 42,
+    "baseline": 102,
+    "both": 42
+   }
+  },
+  "train": {
+   "n": 118,
+   "summary": {
+    "0.5": {
+     "nominal": 0.5,
+     "slack": 0.1543033499620919,
+     "model": 0.3333333333333333,
+     "baseline": 0.14285714285714285
+    },
+    "0.8": {
+     "nominal": 0.19999999999999996,
+     "slack": 0.12344267996967352,
+     "model": 0.23809523809523808,
+     "baseline": 0.047619047619047616
+    },
+    "0.9": {
+     "nominal": 0.09999999999999998,
+     "slack": 0.09258200997725514,
+     "model": 0.16666666666666666,
+     "baseline": 0.0
+    }
+   },
+   "typical": {
+    "model": 0.16061805528185472,
+    "baseline": 0.529843214268578
+   },
+   "ratio": {
+    "model": 0.17228480080659658,
+    "baseline": 1.1242055879503885
+   },
+   "forecast": {
+    "model": 42,
+    "baseline": 102,
+    "both": 42
+   }
+  },
+  "upload": {
+   "n": 133,
+   "summary": {
+    "0.5": {
+     "nominal": 0.5,
+     "slack": 0.3779644730092272,
+     "model": 0.14285714285714285,
+     "baseline": 0.14285714285714285
+    },
+    "0.8": {
+     "nominal": 0.19999999999999996,
+     "slack": 0.30237157840738177,
+     "model": 0.0,
+     "baseline": 0.0
+    },
+    "0.9": {
+     "nominal": 0.09999999999999998,
+     "slack": 0.2267786838055363,
+     "model": 0.0,
+     "baseline": 0.0
+    }
+   },
+   "typical": {
+    "model": 0.7786540406006429,
+    "baseline": 0.9763448264817514
+   },
+   "ratio": {
+    "model": 3.5178145682604436,
+    "baseline": 41.27405050436668
+   },
+   "forecast": {
+    "model": 7,
+    "baseline": 122,
+    "both": 7
+   }
+  }
+ }
+}

@@ -16,6 +16,9 @@ than LEAST past projects match, as a context falls back, so its reference classe
    mimic-iv       what is known at arrival (2026-11-28): the patient's prior admissions, dependence on dialysis on
                   an earlier stay, the condition's lab at arrival (creatinine for renal failure, lactate for sepsis,
                   where drawn), one at a time and all, against what it reads now
+   cincinnati-fleet   (2026-12-23) the orders' estimated hours, which its downtime does not read (its labour hours
+                  and cost do): the repair's, the commonest, and every kind's, against what it reads now; MLPerf
+                  not, as it reads every descriptor it holds
 
    py -m simulation.new_descriptors <dataset>|all     writes the dataset's section of
                                                       data/prospectingclaude/new-descriptors.txt
@@ -72,6 +75,13 @@ RUNS = {
         "now": (SF_NOW, []),
         **{f"and {f}": (SF_NOW + [("permit", f)], [("permit", f)]) for f in SF_NEW},
         "and all five": (SF_NOW + [("permit", f) for f in SF_NEW], [("permit", f) for f in SF_NEW]),
+    }),
+    "cincinnati-fleet": ("downtime hours", {
+        "now": (lambda M: M["uses"]["downtime hours"], []),
+        "and the repair's estimated hours": (lambda M: M["uses"]["downtime hours"] | {("repair", "estimated hours")},
+                                             []),
+        "and every kind's estimated hours": (lambda M: M["uses"]["downtime hours"] | {
+            (k, "estimated hours") for k in ("maintenance", "repair", "tires", "body", "new")}, []),
     }),
 }
 

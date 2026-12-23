@@ -1,0 +1,12 @@
+
+descriptors-backoff5-BBH: llm-training BBH, 500 projects tested
+  whole project: model 15%, baseline 34%, scored on 160 (forecast: model 346, baseline 160, both 160)
+  over at r 0.5 (nominal 0.50): model 0.55, baseline 0.46
+  over at r 0.8 (nominal 0.20): model 0.41, baseline 0.44
+  over at r 0.9 (nominal 0.10): model 0.26, baseline 0.41
+  step leaderboard (n 500): model 22%, plain 46%, over at r 0.5 / 0.8 0.55 / 0.42
+
+llm-training, whole project: typical error, each run on what it forecast | on the 201 projects every run forecast, with the share over at r 0.8
+  on: 201 of 500 forecast, 35% | 35%, 0.45
+  backoff 5: 346 of 500 forecast, 22% | 19%, 0.42
+  off: 346 of 500 forecast, 46% | 43%, 0.38

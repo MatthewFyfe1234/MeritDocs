@@ -24,7 +24,7 @@ from simulation.scoring import beyond, error, q
 
 FALLBACK, SAMPLES, CAP = 20, 2000, 300
 DATASETS = ("dslib-it", "dslib-construction", "levy", "bpic2012", "scales", "sf-buildings", "msha", "wahis",
-            "taipei", "washington", "nyc-parks")
+            "taipei", "washington", "nyc-parks", "cincinnati-fleet", "llm-training")   # the last two 2026-12-23
 
 
 def run(dataset, metric, say):
@@ -64,7 +64,7 @@ def run(dataset, metric, say):
                         if sum((p in has[n]) == flag for p in at[s] if p != i) >= FALLBACK:
                             context = contexts[(n, flag)]
                     f = distribution(s, metric, i, fold.past, S, mu, T, context, uses=M["uses"].get(metric),
-                                     samples=SAMPLES, memo=shared)
+                                     combine=M.get("combine", {}).get(metric), samples=SAMPLES, memo=shared)
                     if f is not None:
                         rows.setdefault((s, n), {})[i] = (actual[(i, s)], q(f, 0.5), q(f, 0.8))
     say(f"{dataset} {metric}, at most {CAP} projects, {len(optional)} optional nodes")
@@ -91,12 +91,14 @@ def run(dataset, metric, say):
             f"worst {found[-1][1]} {found[-1][2]:.0%} to {found[-1][3]:.0%}")
 
 
-def main(which):
+def main(which, chosen=None):
     for dataset, metric, _ in RUNS:
         if dataset in DATASETS and which in ("all", dataset):
-            with across("node-presence.txt", dataset, list(DATASETS)):
+            metric = chosen or metric                    # metric=<m>, another of the dataset's (2026-12-23)
+            with across("node-presence.txt", dataset + (f" {metric}" if chosen else ""), list(DATASETS)):
                 run(dataset, metric, lambda s="": print(s, flush=True))
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1], next((a.split("=", 1)[1].replace("_", " ") for a in sys.argv[2:] if a.startswith("metric=")),
+                           None))

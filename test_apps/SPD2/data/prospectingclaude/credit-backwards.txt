@@ -1,26 +1,56 @@
-== mimic-iv-hospital  (made 2026-12-18 11:52)
+== mimic-iv-hospital  (made 2026-12-22 21:44)
 mimic-iv-hospital: 21 steps; credit's rank correlation between halves +0.42
   most credit (bad outcome rate, longest quarter less shortest): critical-care-nurse-critical-care-5 +0.174; general-physician-general-medicine-1 +0.079; vascular-surgeon-vascular-surgery-4 +0.055; orthopaedic-surgeon-orthopaedics-4 +0.054; cardiac-surgeon-cardiac-surgery-2 +0.052
   least: neurosurgeon-neurosurgery-2 -0.740; neurosurgeon-neurosurgery-5 -0.433; psychiatrist-psychiatry-addiction-1 -0.083; neurologist-neurology-4 -0.058; emergency-physician-emergency-medicine-5 -0.023
+  net of how the case ran at its other steps, 20 steps: rank correlation between halves +0.25; credit positive at 13 of 20 alone, 13 net
+    most credit net: critical-care-nurse-critical-care-5 +0.184; general-physician-general-medicine-1 +0.067; vascular-surgeon-vascular-surgery-4 +0.056; orthopaedic-surgeon-orthopaedics-4 +0.054; cardiac-surgeon-cardiac-surgery-2 +0.050
 
-== sf-buildings
+== sf-buildings  (made 2026-12-22 21:44)
 sf-buildings: 6 steps; credit's rank correlation between halves +0.83
   most credit (bad outcome rate, longest quarter less shortest): final +0.040; frame +0.037; foundation +0.029; review +0.014; close -0.028
   least: start -0.070; close -0.028; review +0.014; foundation +0.029; frame +0.037
+  net of how the case ran at its other steps, 6 steps: rank correlation between halves +1.00; credit positive at 4 of 6 alone, 4 net
+    most credit net: final +0.050; frame +0.027; foundation +0.022; review +0.010; close -0.038
 
-== scales
+== scales  (made 2026-12-22 21:44)
 scales: 11 steps; credit's rank correlation between halves +0.45
   most credit (bad outcome rate, longest quarter less shortest): answer +0.232; mtd-ruling +0.190; sj-ruling +0.125; sj +0.078; settlement +0.065
   least: sj-reply -0.082; serve -0.030; mtd -0.026; close -0.017; sj-response +0.030
+  net of how the case ran at its other steps, 11 steps: rank correlation between halves +0.52; credit positive at 7 of 11 alone, 7 net
+    most credit net: answer +0.221; mtd-ruling +0.191; sj-ruling +0.122; sj +0.079; mtd-response +0.061
 
-== wahis
+== wahis  (made 2026-12-22 21:44)
 wahis: 1 steps with 30+ projects in each half, too few
 
-== nyc-trees  (made 2026-12-18 19:18)
+== nyc-trees  (made 2026-12-22 21:44)
 nyc-trees: 7 steps; credit's rank correlation between halves +0.11
   most credit (bad outcome rate, longest quarter less shortest): remove +0.087; reinspect +0.044; close +0.033; bed +0.010; plant -0.020
   least: inspect -0.093; clear -0.088; plant -0.020; bed +0.010; close +0.033
+  net of how the case ran at its other steps, 7 steps: rank correlation between halves +0.14; credit positive at 4 of 7 alone, 4 net
+    most credit net: remove +0.091; reinspect +0.043; close +0.036; bed +0.014; plant -0.008
 
-== taipei  (made 2026-12-18 12:07)
+== taipei  (made 2026-12-22 21:44)
 taipei: 4 steps with 30+ projects in each half, too few
+
+== nyc-parks  (made 2026-12-22 21:44)
+nyc-parks: 4 steps with 30+ projects in each half, too few
+
+== cincinnati-fleet  (made 2026-12-22 21:44)
+cincinnati-fleet: 2 steps with 30+ projects in each half, too few
+
+== msha  (made 2026-12-22 21:44)
+msha: 6 steps; credit's rank correlation between halves +1.00
+  most credit (bad outcome rate, longest quarter less shortest): request +0.009; contest -0.029; finalise -0.058; assess -0.066; inspect -0.073
+  least: abate -0.421; inspect -0.073; assess -0.066; finalise -0.058; contest -0.029
+  net of how the case ran at its other steps, 6 steps: rank correlation between halves +1.00; credit positive at 1 of 6 alone, 1 net
+    most credit net: request +0.008; contest -0.029; finalise -0.062; assess -0.072; inspect -0.097
+
+== hot  (made 2026-12-22 21:44)
+hot: 2 steps with 30+ projects in each half, too few
+
+== moodle  (made 2026-12-22 21:44)
+moodle: 4 steps with 30+ projects in each half, too few
+
+== llm-training  (made 2026-12-23 14:09)
+llm-training: 1 steps with 30+ projects in each half, too few
 

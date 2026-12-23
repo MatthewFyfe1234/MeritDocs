@@ -1,0 +1,11 @@
+scales: the noise 0.89 in log, each effect 0.3; rank correlation of the agents' estimates with their true effects
+  made, 24 agents and tools, 20 records an agent:
+    own tool: together +0.60, plain +0.60, leak +0.62; pairs in order 0.72
+    two, linked: together +0.74, plain +0.70, leak +0.31; pairs in order 0.79
+    islands: together +0.76, plain +0.74, leak +0.21; pairs in order 0.82 within a group, 0.79 between groups
+    everyone's: together +0.80, plain +0.78, leak +0.05; pairs in order 0.81
+    islands, half the groups' agents better: together +0.77, plain +0.78, leak +0.21; pairs in order 0.83 within a group, 0.79 between groups; those groups' agents read as better by +0.12, truly +0.29
+    islands, half the groups' tools better: together +0.71, plain +0.66, leak +0.33; pairs in order 0.81 within a group, 0.77 between groups; those groups' agents read as better by +0.14, truly +0.00
+    everyone's, half the groups' agents better: together +0.84, plain +0.83, leak +0.06; pairs in order 0.82 within a group, 0.84 between groups; those groups' agents read as better by +0.22, truly +0.32
+  real, the case type: 38138 steps, 419 agents with 10+ and 6 case types; 46% of them with one case type only, 100% in the largest linked set
+    together +0.82, plain +0.68, leak -0.00; pairs in order 0.82

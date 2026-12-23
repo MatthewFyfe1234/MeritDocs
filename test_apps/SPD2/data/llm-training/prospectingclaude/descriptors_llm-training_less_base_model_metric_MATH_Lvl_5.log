@@ -1,0 +1,14 @@
+
+descriptors-less-base.model-MATH Lvl 5: llm-training MATH Lvl 5, 500 projects tested
+  whole project: model 70%, baseline 48%, scored on 157 (forecast: model 201, baseline 160, both 157)
+  over at r 0.5 (nominal 0.50): model 0.67, baseline 0.67
+  over at r 0.8 (nominal 0.20): model 0.64, baseline 0.66
+  over at r 0.9 (nominal 0.10): model 0.61, baseline 0.65
+  step leaderboard (n 500): model 74%, plain 109%, over at r 0.5 / 0.8 0.63 / 0.60
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.64
+      check baseline: exceeded at r 0.8 in 0.66
+
+llm-training: not scored together, llm-training: made before its build of 2026-12-23 14:35, to be run again: descriptors-on-MATH Lvl 5.json, descriptors-off-MATH Lvl 5.json
+
+llm-training: not scored together, llm-training: made before its build of 2026-12-23 14:35, to be run again: descriptors-off-MATH Lvl 5.json

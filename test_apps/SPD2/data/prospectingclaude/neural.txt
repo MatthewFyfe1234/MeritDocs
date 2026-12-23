@@ -1,3 +1,33 @@
+== moodle  (made 2026-12-22 18:32)
+moodle work: learnt from 18787 steps, read on the 1500 of 1500 later steps every forecast covers
+  median: typical error 188%, ratio error 531%, over at r 0.8 0.37
+  model: typical error 294%, ratio error 585%, over at r 0.8 0.38
+  model with the agent: typical error 247%, ratio error 518%, over at r 0.8 0.39
+  network: typical error 204%, ratio error 532%, over at r 0.8 0.37
+  network with the agent: typical error 134%, ratio error 464%, over at r 0.8 0.35
+  the network's error less the model's: -90.6 points (-112.2 to -63.2)
+  the network's error less the model's with the agent: -112.9 points (-153.5 to -87.0)
+
+== hot  (made 2026-12-22 18:32)
+hot work: learnt from 1543 steps, read on the 786 of 1500 later steps every forecast covers
+  median: typical error 76%, ratio error 167%, over at r 0.8 0.22
+  model: typical error 272%, ratio error 305%, over at r 0.8 0.62
+  model with the agent: typical error 229%, ratio error 292%, over at r 0.8 0.58
+  network: typical error 672%, ratio error 682%, over at r 0.8 0.72
+  network with the agent: typical error 228%, ratio error 257%, over at r 0.8 0.64
+  the network's error less the model's: +400.0 points (+351.8 to +444.0)
+  the network's error less the model's with the agent: -1.7 points (-59.5 to +29.3)
+
+== msha  (made 2026-12-22 18:32)
+msha hours: learnt from 17790 steps, read on the 1483 of 1500 later steps every forecast covers
+  median: typical error 44%, ratio error 62%, over at r 0.8 0.22
+  model: typical error 32%, ratio error 39%, over at r 0.8 0.19
+  model with the agent: typical error 29%, ratio error 34%, over at r 0.8 0.22
+  network: typical error 29%, ratio error 34%, over at r 0.8 0.18
+  network with the agent: typical error 25%, ratio error 29%, over at r 0.8 0.21
+  the network's error less the model's: -3.7 points (-5.0 to -2.1)
+  the network's error less the model's with the agent: -3.8 points (-5.6 to -2.2)
+
 == sf-buildings  (made 2026-12-18 14:59)
 sf-buildings days: learnt from 15781 steps, read on the 1468 of 1500 later steps every forecast covers
   median: typical error 95%, ratio error 159%, over at r 0.8 0.48
@@ -8,38 +38,79 @@ sf-buildings days: learnt from 15781 steps, read on the 1468 of 1500 later steps
   the network's error less the model's: -9.3 points (-12.4 to -4.5)
   the network's error less the model's with the agent: -8.7 points (-14.1 to -5.0)
 
-== taipei  (made 2026-12-18 14:59)
-taipei days: learnt from 8683 steps, read on the 1397 of 1500 later steps every forecast covers
-  median: typical error 69%, ratio error 78%, over at r 0.8 0.61
-  model: typical error 53%, ratio error 56%, over at r 0.8 0.62
-  model with the agent: typical error 54%, ratio error 57%, over at r 0.8 0.62
-  network: typical error 49%, ratio error 52%, over at r 0.8 0.57
-  network with the agent: typical error 43%, ratio error 46%, over at r 0.8 0.55
-  the network's error less the model's: -3.5 points (-7.2 to -0.8)
-  the network's error less the model's with the agent: -10.6 points (-13.5 to -7.3)
+== scales  (made 2026-12-22 18:32)
+scales duration: learnt from 8471 steps, read on the 1447 of 1500 later steps every forecast covers
+  median: typical error 60%, ratio error 88%, over at r 0.8 0.31
+  model: typical error 59%, ratio error 84%, over at r 0.8 0.34
+  model with the agent: typical error 60%, ratio error 86%, over at r 0.8 0.36
+  network: typical error 57%, ratio error 79%, over at r 0.8 0.32
+  network with the agent: typical error 54%, ratio error 76%, over at r 0.8 0.33
+  the network's error less the model's: -2.4 points (-6.2 to -0.1)
+  the network's error less the model's with the agent: -5.9 points (-9.1 to -3.5)
 
-== washington  (made 2026-12-18 14:58)
-washington days: learnt from 36724 steps, read on the 1340 of 1500 later steps every forecast covers
-  median: typical error 79%, ratio error 141%, over at r 0.8 0.21
-  model: typical error 78%, ratio error 144%, over at r 0.8 0.29
-  model with the agent: typical error 77%, ratio error 141%, over at r 0.8 0.29
-  network: typical error 67%, ratio error 111%, over at r 0.8 0.25
-  network with the agent: typical error 68%, ratio error 113%, over at r 0.8 0.28
-  the network's error less the model's: -11.3 points (-15.2 to -7.4)
-  the network's error less the model's with the agent: -9.5 points (-12.5 to -5.7)
+== taipei  (made 2026-12-22 20:55)
+taipei days: learnt from 8683 steps, read on the 1101 of 1500 later steps every forecast covers
+  median: typical error 72%, ratio error 76%, over at r 0.8 0.65
+  model: typical error 55%, ratio error 63%, over at r 0.8 0.68
+  model with the agent: typical error 55%, ratio error 63%, over at r 0.8 0.69
+  network: typical error 46%, ratio error 49%, over at r 0.8 0.59
+  network with the agent: typical error 53%, ratio error 55%, over at r 0.8 0.61
+  the network's error less the model's: -8.9 points (-14.2 to -3.6)
+  the network's error less the model's with the agent: -1.6 points (-8.0 to +3.2)
 
-== taipei trees  (made 2026-12-18 15:37)
-taipei days: learnt from 8683 steps, read on the 1397 of 1500 later steps every forecast covers
-  median: typical error 69%, ratio error 78%, over at r 0.8 0.61
-  model: typical error 53%, ratio error 56%, over at r 0.8 0.62
-  model with the agent: typical error 54%, ratio error 57%, over at r 0.8 0.62
-  network: typical error 49%, ratio error 52%, over at r 0.8 0.57
-  network with the agent: typical error 43%, ratio error 46%, over at r 0.8 0.55
-  boosted trees: typical error 52%, ratio error 55%, over at r 0.8 0.57
-  the network's error less the model's: -3.5 points (-7.2 to -0.8)
-  the network's error less the model's with the agent: -10.6 points (-13.5 to -7.3)
-  the trees' error less the model's: -0.1 points (-3.4 to +3.1)
-  the trees' error less the network's: +3.4 points (+0.8 to +6.4)
+== washington  (made 2026-12-22 20:55)
+washington days: learnt from 36688 steps, read on the 1051 of 1500 later steps every forecast covers
+  median: typical error 78%, ratio error 141%, over at r 0.8 0.20
+  model: typical error 77%, ratio error 151%, over at r 0.8 0.31
+  model with the agent: typical error 75%, ratio error 151%, over at r 0.8 0.32
+  network: typical error 69%, ratio error 114%, over at r 0.8 0.25
+  network with the agent: typical error 69%, ratio error 113%, over at r 0.8 0.25
+  the network's error less the model's: -7.5 points (-13.0 to -3.0)
+  the network's error less the model's with the agent: -6.2 points (-11.2 to -3.0)
+
+== nyc-trees  (made 2026-12-22 18:32)
+nyc-trees days: learnt from 16401 steps, read on the 1357 of 1500 later steps every forecast covers
+  median: typical error 77%, ratio error 108%, over at r 0.8 0.42
+  model: typical error 71%, ratio error 116%, over at r 0.8 0.46
+  model with the agent: typical error 70%, ratio error 110%, over at r 0.8 0.45
+  network: typical error 68%, ratio error 110%, over at r 0.8 0.43
+  network with the agent: typical error 89%, ratio error 122%, over at r 0.8 0.57
+  the network's error less the model's: -2.8 points (-6.0 to +0.5)
+  the network's error less the model's with the agent: +18.8 points (+13.3 to +23.2)
+
+== cincinnati-fleet  (made 2026-12-23 10:49)
+cincinnati-fleet downtime hours: learnt from 12025 steps, read on the 1156 of 1500 later steps every forecast covers
+  median: typical error 100%, ratio error 665%, over at r 0.8 0.23
+  model: typical error 100%, ratio error 607%, over at r 0.8 0.26
+  model with the agent: typical error 99%, ratio error 550%, over at r 0.8 0.27
+  network: typical error 100%, ratio error 647%, over at r 0.8 0.25
+  network with the agent: typical error 100%, ratio error 536%, over at r 0.8 0.25
+  the network's error less the model's: +0.2 points (+0.0 to +0.9)
+  the network's error less the model's with the agent: +1.0 points (+0.3 to +2.4)
+
+== llm-training  (made 2026-12-23 14:13)
+llm-training minutes: learnt from 3795 steps, read on the 349 of 1500 later steps every forecast covers
+  median: typical error 58%, ratio error 123%, over at r 0.8 0.12
+  model: typical error 27%, ratio error 34%, over at r 0.8 0.19
+  model with the agent: typical error 27%, ratio error 34%, over at r 0.8 0.21
+  network: typical error 29%, ratio error 38%, over at r 0.8 0.21
+  network with the agent: typical error 44%, ratio error 73%, over at r 0.8 0.17
+  the network's error less the model's: +1.9 points (-5.7 to +4.5)
+  the network's error less the model's with the agent: +17.1 points (+10.1 to +20.2)
+
+== taipei trees  (made 2026-12-22 20:55)
+taipei days: learnt from 8683 steps, read on the 1101 of 1500 later steps every forecast covers
+  median: typical error 72%, ratio error 76%, over at r 0.8 0.65
+  model: typical error 55%, ratio error 63%, over at r 0.8 0.68
+  model with the agent: typical error 55%, ratio error 63%, over at r 0.8 0.69
+  network: typical error 46%, ratio error 49%, over at r 0.8 0.59
+  network with the agent: typical error 53%, ratio error 55%, over at r 0.8 0.61
+  boosted trees: typical error 52%, ratio error 54%, over at r 0.8 0.61
+  the network's error less the model's: -8.9 points (-14.2 to -3.6)
+  the network's error less the model's with the agent: -1.6 points (-8.0 to +3.2)
+  boosted trees: depth 4, 58 trees kept of 78 grown, at most 400, stopped early
+  the trees' error less the model's: -3.1 points (-8.5 to +1.8)
+  the trees' error less the network's: +5.8 points (+2.6 to +8.8)
 
 == sf-buildings trees  (made 2026-12-18 15:37)
 sf-buildings days: learnt from 15781 steps, read on the 1468 of 1500 later steps every forecast covers
@@ -54,32 +125,33 @@ sf-buildings days: learnt from 15781 steps, read on the 1468 of 1500 later steps
   the trees' error less the model's: +1.6 points (-1.9 to +10.2)
   the trees' error less the network's: +10.8 points (+6.7 to +17.8)
 
-== washington trees  (made 2026-12-18 15:37)
-washington days: learnt from 36724 steps, read on the 1340 of 1500 later steps every forecast covers
-  median: typical error 79%, ratio error 141%, over at r 0.8 0.21
-  model: typical error 78%, ratio error 144%, over at r 0.8 0.29
-  model with the agent: typical error 77%, ratio error 141%, over at r 0.8 0.29
-  network: typical error 67%, ratio error 111%, over at r 0.8 0.25
-  network with the agent: typical error 68%, ratio error 113%, over at r 0.8 0.28
-  boosted trees: typical error 75%, ratio error 128%, over at r 0.8 0.24
-  the network's error less the model's: -11.3 points (-15.2 to -7.4)
-  the network's error less the model's with the agent: -9.5 points (-12.5 to -5.7)
-  the trees' error less the model's: -2.6 points (-6.4 to +0.8)
-  the trees' error less the network's: +8.7 points (+5.7 to +12.3)
+== washington trees  (made 2026-12-22 20:51)
+washington days: learnt from 36688 steps, read on the 1051 of 1500 later steps every forecast covers
+  median: typical error 78%, ratio error 141%, over at r 0.8 0.20
+  model: typical error 77%, ratio error 151%, over at r 0.8 0.31
+  model with the agent: typical error 75%, ratio error 151%, over at r 0.8 0.32
+  network: typical error 69%, ratio error 114%, over at r 0.8 0.25
+  network with the agent: typical error 69%, ratio error 113%, over at r 0.8 0.25
+  boosted trees: typical error 75%, ratio error 130%, over at r 0.8 0.23
+  the network's error less the model's: -7.5 points (-13.0 to -3.0)
+  the network's error less the model's with the agent: -6.2 points (-11.2 to -3.0)
+  boosted trees: depth 4, 265 trees kept of 285 grown, at most 400, stopped early
+  the trees' error less the model's: -1.9 points (-7.0 to +3.0)
+  the trees' error less the network's: +5.6 points (+2.3 to +10.1)
 
-== taipei trees deep  (made 2026-12-18 16:35)
-taipei days: learnt from 8683 steps, read on the 1397 of 1500 later steps every forecast covers
-  median: typical error 69%, ratio error 78%, over at r 0.8 0.61
-  model: typical error 53%, ratio error 56%, over at r 0.8 0.62
-  model with the agent: typical error 54%, ratio error 57%, over at r 0.8 0.62
-  network: typical error 49%, ratio error 52%, over at r 0.8 0.57
-  network with the agent: typical error 43%, ratio error 46%, over at r 0.8 0.55
-  boosted trees: typical error 64%, ratio error 65%, over at r 0.8 0.53
-  the network's error less the model's: -3.5 points (-7.2 to -0.8)
-  the network's error less the model's with the agent: -10.6 points (-13.5 to -7.3)
-  boosted trees: depth 7, 27 trees kept of 77 grown, at most 2000, stopped early
-  the trees' error less the model's: +11.0 points (+7.1 to +14.2)
-  the trees' error less the network's: +14.5 points (+10.9 to +17.5)
+== taipei trees deep  (made 2026-12-22 20:54)
+taipei days: learnt from 8683 steps, read on the 1101 of 1500 later steps every forecast covers
+  median: typical error 72%, ratio error 76%, over at r 0.8 0.65
+  model: typical error 55%, ratio error 63%, over at r 0.8 0.68
+  model with the agent: typical error 55%, ratio error 63%, over at r 0.8 0.69
+  network: typical error 46%, ratio error 49%, over at r 0.8 0.59
+  network with the agent: typical error 53%, ratio error 55%, over at r 0.8 0.61
+  boosted trees: typical error 56%, ratio error 57%, over at r 0.8 0.56
+  the network's error less the model's: -8.9 points (-14.2 to -3.6)
+  the network's error less the model's with the agent: -1.6 points (-8.0 to +3.2)
+  boosted trees: depth 7, 33 trees kept of 83 grown, at most 2000, stopped early
+  the trees' error less the model's: +0.4 points (-4.6 to +5.7)
+  the trees' error less the network's: +9.3 points (+5.8 to +12.6)
 
 == sf-buildings trees deep  (made 2026-12-18 16:35)
 sf-buildings days: learnt from 15781 steps, read on the 1468 of 1500 later steps every forecast covers
@@ -95,17 +167,37 @@ sf-buildings days: learnt from 15781 steps, read on the 1468 of 1500 later steps
   the trees' error less the model's: +2.7 points (-0.5 to +14.7)
   the trees' error less the network's: +12.0 points (+7.7 to +22.4)
 
-== washington trees deep  (made 2026-12-18 16:35)
-washington days: learnt from 36724 steps, read on the 1340 of 1500 later steps every forecast covers
-  median: typical error 79%, ratio error 141%, over at r 0.8 0.21
-  model: typical error 78%, ratio error 144%, over at r 0.8 0.29
-  model with the agent: typical error 77%, ratio error 141%, over at r 0.8 0.29
-  network: typical error 67%, ratio error 111%, over at r 0.8 0.25
-  network with the agent: typical error 68%, ratio error 113%, over at r 0.8 0.28
-  boosted trees: typical error 76%, ratio error 133%, over at r 0.8 0.23
-  the network's error less the model's: -11.3 points (-15.2 to -7.4)
-  the network's error less the model's with the agent: -9.5 points (-12.5 to -5.7)
-  boosted trees: depth 7, 68 trees kept of 118 grown, at most 2000, stopped early
-  the trees' error less the model's: -1.5 points (-5.7 to +2.8)
-  the trees' error less the network's: +9.8 points (+6.1 to +13.8)
+== washington trees deep  (made 2026-12-22 20:51)
+washington days: learnt from 36688 steps, read on the 1051 of 1500 later steps every forecast covers
+  median: typical error 78%, ratio error 141%, over at r 0.8 0.20
+  model: typical error 77%, ratio error 151%, over at r 0.8 0.31
+  model with the agent: typical error 75%, ratio error 151%, over at r 0.8 0.32
+  network: typical error 69%, ratio error 114%, over at r 0.8 0.25
+  network with the agent: typical error 69%, ratio error 113%, over at r 0.8 0.25
+  boosted trees: typical error 75%, ratio error 129%, over at r 0.8 0.23
+  the network's error less the model's: -7.5 points (-13.0 to -3.0)
+  the network's error less the model's with the agent: -6.2 points (-11.2 to -3.0)
+  boosted trees: depth 7, 144 trees kept of 194 grown, at most 2000, stopped early
+  the trees' error less the model's: -1.2 points (-5.9 to +3.7)
+  the trees' error less the network's: +6.3 points (+3.2 to +10.6)
+
+== llm-training IFEval  (made 2026-12-23 16:33)
+llm-training IFEval: learnt from 2185 steps, read on the 1500 of 1500 later steps every forecast covers
+  median: typical error 41%, ratio error 51%, over at r 0.8 0.25
+  model: typical error 33%, ratio error 38%, over at r 0.8 0.26
+  model with the agent: typical error 33%, ratio error 38%, over at r 0.8 0.26
+  network: typical error 21%, ratio error 23%, over at r 0.8 0.29
+  network with the agent: typical error 23%, ratio error 25%, over at r 0.8 0.33
+  the network's error less the model's: -12.4 points (-13.9 to -10.4)
+  the network's error less the model's with the agent: -10.3 points (-11.6 to -8.0)
+
+== llm-training MMLU-PRO  (made 2026-12-23 16:33)
+llm-training MMLU-PRO: learnt from 2190 steps, read on the 1500 of 1500 later steps every forecast covers
+  median: typical error 47%, ratio error 48%, over at r 0.8 0.29
+  model: typical error 31%, ratio error 36%, over at r 0.8 0.27
+  model with the agent: typical error 31%, ratio error 36%, over at r 0.8 0.27
+  network: typical error 18%, ratio error 20%, over at r 0.8 0.31
+  network with the agent: typical error 20%, ratio error 21%, over at r 0.8 0.36
+  the network's error less the model's: -12.7 points (-15.2 to -10.5)
+  the network's error less the model's with the agent: -10.8 points (-13.2 to -8.5)
 

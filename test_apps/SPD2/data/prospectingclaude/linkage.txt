@@ -1,0 +1,90 @@
+== levy  (made 2026-12-19 22:15)
+levy: the noise 0.97 in log, each effect 0.3; rank correlation of the agents' estimates with their true effects
+  made, 24 agents and tools, 20 records an agent:
+    own tool: together +0.59, plain +0.59, leak +0.58; pairs in order 0.72
+    two, linked: together +0.71, plain +0.66, leak +0.30; pairs in order 0.77
+    islands: together +0.72, plain +0.71, leak +0.21; pairs in order 0.79 within a group, 0.77 between groups
+    everyone's: together +0.77, plain +0.76, leak +0.06; pairs in order 0.80
+    islands, half the groups' agents better: together +0.73, plain +0.74, leak +0.19; pairs in order 0.80 within a group, 0.78 between groups; those groups' agents read as better by +0.11, truly +0.29
+    islands, half the groups' tools better: together +0.71, plain +0.67, leak +0.30; pairs in order 0.80 within a group, 0.77 between groups; those groups' agents read as better by +0.12, truly -0.01
+    everyone's, half the groups' agents better: together +0.80, plain +0.79, leak +0.06; pairs in order 0.80 within a group, 0.82 between groups; those groups' agents read as better by +0.19, truly +0.29
+  real, the machine: 314 steps, 4 agents with 10+, too few
+
+== washington  (made 2026-12-19 22:13)
+washington: the noise 1.38 in log, each effect 0.3; rank correlation of the agents' estimates with their true effects
+  made, 24 agents and tools, 20 records an agent:
+    own tool: together +0.53, plain +0.53, leak +0.53; pairs in order 0.69
+    two, linked: together +0.60, plain +0.58, leak +0.27; pairs in order 0.72
+    islands: together +0.65, plain +0.64, leak +0.18; pairs in order 0.75 within a group, 0.74 between groups
+    everyone's: together +0.63, plain +0.63, leak +0.03; pairs in order 0.73
+    islands, half the groups' agents better: together +0.64, plain +0.66, leak +0.22; pairs in order 0.75 within a group, 0.74 between groups; those groups' agents read as better by +0.09, truly +0.30
+    islands, half the groups' tools better: together +0.60, plain +0.57, leak +0.27; pairs in order 0.74 within a group, 0.72 between groups; those groups' agents read as better by +0.09, truly -0.01
+    everyone's, half the groups' agents better: together +0.69, plain +0.68, leak +0.06; pairs in order 0.74 within a group, 0.76 between groups; those groups' agents read as better by +0.14, truly +0.32
+  real, the agency: 37746 steps, 833 agents with 10+ and 1051 agencys; 2% of them with one agency only, 100% in the largest linked set
+    together +0.69, plain +0.65, leak +0.05; pairs in order 0.75
+
+== scales  (made 2026-12-19 22:13)
+scales: the noise 0.89 in log, each effect 0.3; rank correlation of the agents' estimates with their true effects
+  made, 24 agents and tools, 20 records an agent:
+    own tool: together +0.60, plain +0.60, leak +0.62; pairs in order 0.72
+    two, linked: together +0.74, plain +0.70, leak +0.31; pairs in order 0.79
+    islands: together +0.76, plain +0.74, leak +0.21; pairs in order 0.82 within a group, 0.79 between groups
+    everyone's: together +0.80, plain +0.78, leak +0.05; pairs in order 0.81
+    islands, half the groups' agents better: together +0.77, plain +0.78, leak +0.21; pairs in order 0.83 within a group, 0.79 between groups; those groups' agents read as better by +0.12, truly +0.29
+    islands, half the groups' tools better: together +0.71, plain +0.66, leak +0.33; pairs in order 0.81 within a group, 0.77 between groups; those groups' agents read as better by +0.14, truly +0.00
+    everyone's, half the groups' agents better: together +0.84, plain +0.83, leak +0.06; pairs in order 0.82 within a group, 0.84 between groups; those groups' agents read as better by +0.22, truly +0.32
+  real, the case type: 38138 steps, 419 agents with 10+ and 6 case types; 46% of them with one case type only, 100% in the largest linked set
+    together +0.82, plain +0.68, leak -0.00; pairs in order 0.82
+
+== mimic-iv-hospital  (made 2026-12-19 22:15)
+mimic-iv-hospital: the noise 1.68 in log, each effect 0.3; rank correlation of the agents' estimates with their true effects
+  made, 24 agents and tools, 20 records an agent:
+    own tool: together +0.49, plain +0.49, leak +0.46; pairs in order 0.67
+    two, linked: together +0.54, plain +0.52, leak +0.27; pairs in order 0.70
+    islands: together +0.57, plain +0.56, leak +0.21; pairs in order 0.72 within a group, 0.71 between groups
+    everyone's: together +0.58, plain +0.59, leak +0.07; pairs in order 0.72
+    islands, half the groups' agents better: together +0.58, plain +0.60, leak +0.16; pairs in order 0.70 within a group, 0.71 between groups; those groups' agents read as better by +0.09, truly +0.30
+    islands, half the groups' tools better: together +0.54, plain +0.52, leak +0.28; pairs in order 0.70 within a group, 0.69 between groups; those groups' agents read as better by +0.09, truly -0.01
+    everyone's, half the groups' agents better: together +0.64, plain +0.63, leak +0.06; pairs in order 0.72 within a group, 0.74 between groups; those groups' agents read as better by +0.12, truly +0.30
+  real, the unit: 7611 steps, 112 agents with 10+ and 12 units; 32% of them with one unit only, 100% in the largest linked set
+    together +0.56, plain +0.52, leak +0.01; pairs in order 0.70
+
+== taipei  (made 2026-12-19 22:15)
+taipei: the noise 0.44 in log, each effect 0.3; rank correlation of the agents' estimates with their true effects
+  made, 24 agents and tools, 20 records an agent:
+    own tool: together +0.66, plain +0.66, leak +0.63; pairs in order 0.74
+    two, linked: together +0.86, plain +0.76, leak +0.18; pairs in order 0.85
+    islands: together +0.87, plain +0.83, leak +0.23; pairs in order 0.90 within a group, 0.85 between groups
+    everyone's: together +0.93, plain +0.91, leak +0.00; pairs in order 0.90
+    islands, half the groups' agents better: together +0.84, plain +0.84, leak +0.24; pairs in order 0.89 within a group, 0.84 between groups; those groups' agents read as better by +0.15, truly +0.31
+    islands, half the groups' tools better: together +0.83, plain +0.76, leak +0.32; pairs in order 0.91 within a group, 0.82 between groups; those groups' agents read as better by +0.14, truly +0.00
+    everyone's, half the groups' agents better: together +0.94, plain +0.92, leak +0.01; pairs in order 0.90 within a group, 0.91 between groups; those groups' agents read as better by +0.26, truly +0.29
+  real, the district: 5811 steps, 142 agents with 10+ and 12 districts; 1% of them with one district only, 100% in the largest linked set
+    together +0.93, plain +0.88, leak +0.01; pairs in order 0.89
+
+== cincinnati-fleet  (made 2026-12-23 10:46)
+cincinnati-fleet: the noise 2.72 in log, each effect 0.3; rank correlation of the agents' estimates with their true effects
+  made, 24 agents and tools, 20 records an agent:
+    own tool: together +0.34, plain +0.34, leak +0.37; pairs in order 0.62
+    two, linked: together +0.40, plain +0.40, leak +0.21; pairs in order 0.64
+    islands: together +0.40, plain +0.40, leak +0.13; pairs in order 0.65 within a group, 0.64 between groups
+    everyone's: together +0.42, plain +0.42, leak +0.05; pairs in order 0.65
+    islands, half the groups' agents better: together +0.44, plain +0.45, leak +0.14; pairs in order 0.65 within a group, 0.66 between groups; those groups' agents read as better by +0.05, truly +0.28
+    islands, half the groups' tools better: together +0.40, plain +0.40, leak +0.20; pairs in order 0.65 within a group, 0.64 between groups; those groups' agents read as better by +0.04, truly -0.01
+    everyone's, half the groups' agents better: together +0.43, plain +0.43, leak +0.07; pairs in order 0.63 within a group, 0.66 between groups; those groups' agents read as better by +0.06, truly +0.30
+  real, the department: 29803 steps, 23 agents with 10+ and 9 departments; 0% of them with one department only, 100% in the largest linked set
+    together +0.84, plain +0.72, leak +0.04; pairs in order 0.85
+
+== llm-training  (made 2026-12-23 14:13)
+llm-training: the noise 1.38 in log, each effect 0.3; rank correlation of the agents' estimates with their true effects
+  made, 24 agents and tools, 20 records an agent:
+    own tool: together +0.54, plain +0.54, leak +0.54; pairs in order 0.70
+    two, linked: together +0.61, plain +0.59, leak +0.29; pairs in order 0.72
+    islands: together +0.63, plain +0.62, leak +0.20; pairs in order 0.75 within a group, 0.73 between groups
+    everyone's: together +0.67, plain +0.66, leak +0.08; pairs in order 0.75
+    islands, half the groups' agents better: together +0.63, plain +0.64, leak +0.19; pairs in order 0.74 within a group, 0.73 between groups; those groups' agents read as better by +0.10, truly +0.30
+    islands, half the groups' tools better: together +0.62, plain +0.60, leak +0.29; pairs in order 0.74 within a group, 0.73 between groups; those groups' agents read as better by +0.10, truly -0.01
+    everyone's, half the groups' agents better: together +0.70, plain +0.69, leak +0.10; pairs in order 0.74 within a group, 0.77 between groups; those groups' agents read as better by +0.15, truly +0.31
+  real, the corpus: 2247 steps, 29 agents with 10+ and 2 corpuss; 48% of them with one corpus only, 100% in the largest linked set
+    together +0.77, plain +0.71, leak +0.02; pairs in order 0.80
+

@@ -48,3 +48,66 @@ descriptors-only-case-type-nodes-duration: mimic-iv-hospital duration, scored by
   step vascular-surgeon-vascular-surgery-1 (n 21): model inf%, plain inf%, over at r 0.8 0.50
   step vascular-surgeon-vascular-surgery-2 (n 3): model 65%, plain 64%, over at r 0.8 0.33
 
+== llm-training model  (made 2026-12-23 14:14)
+
+descriptors-only-model-MMLU-PRO: llm-training MMLU-PRO, 500 projects tested
+  whole project: model 84%, baseline 88%, scored on 18 (forecast: model 18, baseline 18, both 18)
+  over at r 0.5 (nominal 0.50): model 0.17, baseline 0.44
+  over at r 0.8 (nominal 0.20): model 0.11, baseline 0.11
+  over at r 0.9 (nominal 0.10): model 0.06, baseline 0.11
+  step leaderboard (n 500): model 84%, plain 84%, over at r 0.5 / 0.8 0.17 / 0.11
+
+== llm-training MMLU-PRO MMLU-PRO  (made 2026-12-23 17:36)
+
+descriptors-only-MMLU-PRO-MMLU-PRO: llm-training MMLU-PRO, 500 projects tested
+  whole project: model 8%, baseline 8%, scored on 346 (forecast: model 346, baseline 346, both 346)
+  over at r 0.5 (nominal 0.50): model 0.56, baseline 0.61
+  over at r 0.8 (nominal 0.20): model 0.24, baseline 0.25
+  over at r 0.9 (nominal 0.10): model 0.09, baseline 0.11
+  step leaderboard (n 500): model 8%, plain 58%, over at r 0.5 / 0.8 0.56 / 0.24
+
+== llm-training GPQA GPQA  (made 2026-12-23 17:38)
+
+descriptors-only-GPQA-GPQA: llm-training GPQA, 500 projects tested
+  whole project: model 31%, baseline 30%, scored on 346 (forecast: model 346, baseline 346, both 346)
+  over at r 0.5 (nominal 0.50): model 0.61, baseline 0.58
+  over at r 0.8 (nominal 0.20): model 0.29, baseline 0.29
+  over at r 0.9 (nominal 0.10): model 0.20, baseline 0.20
+  step leaderboard (n 500): model 31%, plain 68%, over at r 0.5 / 0.8 0.61 / 0.29
+
+== llm-training IFEval IFEval  (made 2026-12-23 17:36)
+
+descriptors-only-IFEval-IFEval: llm-training IFEval, 500 projects tested
+  whole project: model 32%, baseline 28%, scored on 346 (forecast: model 346, baseline 346, both 346)
+  over at r 0.5 (nominal 0.50): model 0.38, baseline 0.40
+  over at r 0.8 (nominal 0.20): model 0.23, baseline 0.23
+  over at r 0.9 (nominal 0.10): model 0.16, baseline 0.18
+  step leaderboard (n 500): model 32%, plain 44%, over at r 0.5 / 0.8 0.38 / 0.23
+
+== llm-training BBH BBH  (made 2026-12-23 17:38)
+
+descriptors-only-BBH-BBH: llm-training BBH, 500 projects tested
+  whole project: model 10%, baseline 10%, scored on 346 (forecast: model 346, baseline 346, both 346)
+  over at r 0.5 (nominal 0.50): model 0.51, baseline 0.51
+  over at r 0.8 (nominal 0.20): model 0.20, baseline 0.20
+  over at r 0.9 (nominal 0.10): model 0.10, baseline 0.12
+  step leaderboard (n 500): model 10%, plain 46%, over at r 0.5 / 0.8 0.51 / 0.20
+
+== llm-training MATH Lvl 5 MATH Lvl 5  (made 2026-12-23 17:38)
+
+descriptors-only-MATH-Lvl-5-MATH Lvl 5: llm-training MATH Lvl 5, 500 projects tested
+  whole project: model 25%, baseline 24%, scored on 346 (forecast: model 346, baseline 346, both 346)
+  over at r 0.5 (nominal 0.50): model 0.42, baseline 0.45
+  over at r 0.8 (nominal 0.20): model 0.27, baseline 0.29
+  over at r 0.9 (nominal 0.10): model 0.24, baseline 0.25
+  step leaderboard (n 500): model 25%, plain 119%, over at r 0.5 / 0.8 0.42 / 0.27
+
+== llm-training MUSR MUSR  (made 2026-12-23 17:38)
+
+descriptors-only-MUSR-MUSR: llm-training MUSR, 500 projects tested
+  whole project: model 26%, baseline 30%, scored on 346 (forecast: model 346, baseline 346, both 346)
+  over at r 0.5 (nominal 0.50): model 0.48, baseline 0.47
+  over at r 0.8 (nominal 0.20): model 0.14, baseline 0.14
+  over at r 0.9 (nominal 0.10): model 0.08, baseline 0.09
+  step leaderboard (n 500): model 26%, plain 46%, over at r 0.5 / 0.8 0.48 / 0.14
+

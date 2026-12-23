@@ -98,7 +98,7 @@ def bounded_run(dataset, metric):
         fresh = False
     if not fresh:
         with bounded(dataset):
-            e = evaluation.evaluation(dataset, metric=metric)
+            e = evaluation.evaluation(dataset, metric=metric, contexts=True)
         path.write_text(json.dumps(e, indent=1, default=str), encoding="utf-8")
     return path
 

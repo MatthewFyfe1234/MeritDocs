@@ -22,18 +22,30 @@ share are taken, so a draw's pools are nested. Everyone's less own at each share
 95% interval over the parties resampled and the draws' range. "cap=<n>": n steps in place of CAP, to see how far a
 result rests on the steps sampled.
 
-   py -m simulation.commons <dataset>|all [curve] [cap=<n>]     writes the dataset's section (with the variant named)
-                                                                of data/prospectingclaude/commons.txt"""
+"shuffled" (2026-12-21), a negative control: the pool's values dealt afresh among its records at each step, so the pool
+keeps the step's level and spread but loses what ties a value to its case and its party; the party's own records stay
+as they are. everyone's and the mixed from the shuffled pool beside the real ones. Where the commons gain is the
+records' content, the shuffled pool's gain over own should mostly vanish; what is left is the step's level and the
+mixing itself. Pass mark, fixed before the first run: the real mixed beats the shuffled mixed (its typical error lower,
+the 95% interval over the parties below zero), and the shuffled mixed's gain over own is under half the real mixed's.
+
+   py -m simulation.commons <dataset>|all [curve|shuffled] [cap=<n>] [metric=<m>] [by=<node.descriptor>] [backoff=<k>]
+                                                                writes the dataset's section (with the variant named)
+                                                                of data/prospectingclaude/commons.txt; metric another
+                                                                than the outcome's (simulation.descriptors named); by,
+                                                                the results split by the projects' value of it too"""
 
 import random
 import sys
 import zlib
 
 import business
-from business.analysis.forecasting import distribution, percentile
+from business.analysis.forecasting import distribution as forecast, percentile
 from business.project import CONTEXT_K, mix
 from simulation import across, evenly
 from simulation.agent_view import View
+from simulation.descriptors import named
+from simulation.hooks import backed_off
 from simulation.diffusion_units import UNIT
 from simulation.outcomes import MEASURED, at_step, categorical, described
 from simulation.progress import Progress
@@ -50,7 +62,16 @@ PARTY = {"washington": ("agency", lambda M: at_step(M, "bid")),
          # the contractors, each project's at its main step (2026-12-18)
          "taipei": ("contractor", lambda M: at_step(M, "build")),
          "sf-buildings": ("contractor", lambda M: at_step(M, "frame")),
-         "nyc-parks": ("borough", lambda M: {p: v for p in M["selections"] if (v := described(M, p, "borough"))})}
+         "nyc-parks": ("borough", lambda M: {p: v for p in M["selections"] if (v := described(M, p, "borough"))}),
+         # the department whose vehicle it is, as predicted (data/cincinnati-fleet/SNN.md, 2026-12-21)
+         "cincinnati-fleet": ("department",
+                              lambda M: {p: v for p in M["selections"] if (v := described(M, p, "department"))}),
+         # the mine's operator, the agent abating its citations (2026-12-22); not HOT's mapping project, a descriptor
+         # the forecast and the like cases already match on, so a pool could add nothing (as Cincinnati's department)
+         "msha": ("operator", lambda M: at_step(M, "abate")),
+         # the submitting organisation, as predicted (data/llm-training/SNN.md, 2026-12-22); with the hub's models
+         # (2026-12-23) their uploader too
+         "llm-training": ("organisation", lambda M: {**at_step(M, "upload"), **at_step(M, "train")})}
 
 
 def pools(party):
@@ -66,12 +87,36 @@ def pools(party):
     return out
 
 
-def run(dataset, say, curve=False, cap=CAP):
-    metric = MEASURED[dataset]["metric"]
+def shuffled_past(past, metric, party, seed=0):
+    """The past with the values of the metric's records at party-named projects dealt afresh among them, step by step
+       (the negative control): each step's values kept, which record holds which drawn at random."""
+    import dataclasses
+    rng, by = random.Random(seed), {}
+    for k, r in enumerate(past):
+        if r.metric == metric and r.project in party and isinstance(r.value, (int, float)):
+            by.setdefault(r.step, []).append(k)
+    out = list(past)
+    for s in sorted(by):
+        ks = by[s]
+        values = [past[k].value for k in ks]
+        rng.shuffle(values)
+        for k, v in zip(ks, values):
+            out[k] = dataclasses.replace(past[k], value=v)
+    return out
+
+
+def run(dataset, say, curve=False, cap=CAP, control=False, metric=None, by=None, backoff=None):
+    metric = metric or MEASURED[dataset]["metric"]       # another of the dataset's metrics (2026-12-23: the scores)
     name, of = PARTY[dataset]
     view = View(dataset, metric)
     M = view.M
+    combine = M.get("combine", {}).get(metric)           # as the offer combines (2026-12-23: left out before)
+    fc = backed_off(backoff)(forecast) if backoff else forecast     # backing off to k like cases (hooks.backed_off)
+    like = M.get("like", {}).get(metric)                 # the like cases its forecast needs (2026-12-23)
+    distribution = lambda *a, **kw: fc(*a, combine=combine, like=like, **kw)
     party = of(M)
+    if control:
+        fake, fake_memo = shuffled_past(view.past, metric, party), {}
     if curve:
         drawn, pooled = pools(party), {}
     past = {}                                            # (party, step): its past projects
@@ -107,6 +152,12 @@ def run(dataset, say, curve=False, cap=CAP):
                 pooled[(g, k)].kept = True
             partial[k] = distribution(s, metric, i, view.past, S, mu, T, pooled[(g, k)], uses=uses, memo=memo,
                                       samples=SAMPLES)
+        if control:                                      # the pool shuffled; the own records, as they are, mixed in
+            fake_every = distribution(s, metric, i, fake, S, mu, T, uses=uses, memo=fake_memo, samples=SAMPLES)
+            if fake_every is None:
+                continue
+            h = len(past[(g, s)])
+            partial = {"shuffled": fake_every, "shuffled mixed": mix(own, fake_every, h, CONTEXT_K, f"{i}|{s}")}
         if any(f is None for f in partial.values()):
             continue
         h = len(past[(g, s)])
@@ -117,15 +168,24 @@ def run(dataset, say, curve=False, cap=CAP):
                                            *partial.items())})
     if curve:
         return curved(dataset, say, metric, name, steps, got, len(keys))
+    if control:
+        return controlled(dataset, say, metric, name, steps, got, len(keys))
     say(f"{dataset} {metric}: each {name}'s later steps forecast from its own past, everyone's, and the two mixed; "
         f"{len(got)} of {len(keys)} steps every way forecasts, {len({v[0] for v in got.values()})} {name}s; 95% "
         f"intervals over the {name}s")
     bands = [(lo, hi) for lo, hi in zip(SIZES, SIZES[1:] + (None,))]
-    for lo, hi in [(None, None)] + bands:
-        ks = [k for k, (_, h, _) in got.items() if lo is None or (h >= lo and (hi is None or h < hi))]
+    groups = [("all" if lo is None else f"{lo} to {hi - 1} past projects" if hi else f"{lo}+ past projects",
+               [k for k, (_, h, _) in got.items() if lo is None or (h >= lo and (hi is None or h < hi))])
+              for lo, hi in [(None, None)] + bands]
+    if by:                                               # the parties split by a descriptor of their projects
+        values = {}                                      # (2026-12-23: the leaderboard's official providers)
+        for k in got:
+            values.setdefault(str(described(M, k[0], by)), []).append(k)
+        groups += [(f"{by} {v}", ks) for v, ks in sorted(values.items())]
+    for label, ks in groups:
         if len(ks) < 30:
             continue
-        label = "all" if lo is None else f"{lo} to {hi - 1} past projects" if hi else f"{lo}+ past projects"
+        lo = None if label == "all" else 0
         err = lambda way, ks: typical([(steps[k], got[k][2][way][0]) for k in ks])
         by = {}
         for k in ks:
@@ -146,6 +206,38 @@ def run(dataset, say, curve=False, cap=CAP):
         if lo is None:                                   # the mix at other weights: k past projects to trust own half
             say("    the mix at k " + ", ".join(f"{k} {err(f'k {k}', ks):.0%}" for k in KS)
                 + f" (the model's k {CONTEXT_K}; own alone is k 0, everyone's k infinite)")
+
+
+def controlled(dataset, say, metric, name, steps, got, tried):
+    """The negative control: each way's typical error and over at r 0.8, each less own with its 95% interval over the
+       parties, the real mixed less the shuffled mixed, and the pass mark (see the module)."""
+    ks = list(got)
+    by = {}
+    for k in ks:
+        by.setdefault(got[k][0], []).append(k)
+    cases = list(by.values())
+    err = lambda way, ks: typical([(steps[k], got[k][2][way][0]) for k in ks])
+    flat = lambda cs: [k for c in cs for k in c]
+    say(f"{dataset} {metric}, the pool shuffled (a negative control): {len(ks)} of {tried} steps every way forecasts, "
+        f"{len(by)} {name}s{', too few to trust the intervals' if len(by) < 20 else ''}; typical error, over at r 0.8, "
+        f"less own (95% over the {name}s)")
+    gaps = {}
+    for way in ("own", "everyone", "mixed", "shuffled", "shuffled mixed"):
+        cell = f"  {way}: {err(way, ks):.0%}, {over([(steps[k], got[k][2][way][1]) for k in ks]):.2f}"
+        if way != "own":
+            gap = lambda cs, way=way: err(way, flat(cs)) - err("own", flat(cs))
+            gaps[way] = gap(cases)
+            span = interval(cases, gap, draws=500) if len(cases) >= 5 else None
+            cell += f", {100 * gaps[way]:+.1f} points" + (f" ({100 * span[0]:+.1f} to {100 * span[1]:+.1f})" if span else "")
+        say(cell)
+    real = lambda cs: err("mixed", flat(cs)) - err("shuffled mixed", flat(cs))
+    span = interval(cases, real, draws=500) if len(cases) >= 5 else None
+    say(f"  the mixed less the shuffled mixed: {100 * real(cases):+.1f} points"
+        + (f" ({100 * span[0]:+.1f} to {100 * span[1]:+.1f})" if span else ""))
+    passed = (span is not None and span[1] < 0 and gaps["mixed"] < 0
+              and gaps["shuffled mixed"] > 0.5 * gaps["mixed"])
+    say(f"  pass mark (the real mixed ahead of the shuffled, its interval below zero; the shuffled's gain under half "
+        f"the real's): {'passed' if passed else 'not passed'}")
 
 
 def curved(dataset, say, metric, name, steps, got, tried):
@@ -175,13 +267,22 @@ def curved(dataset, say, metric, name, steps, got, tried):
 def main(which, *how):
     if which not in ("all", *PARTY):
         sys.exit(f"commons: {which} is not one of {', '.join(PARTY)}")
-    curve = "curve" in how
+    curve, control = "curve" in how, "shuffled" in how
+    if curve and control:
+        sys.exit("commons: curve or shuffled, not both")
     cap = next((int(h.split("=", 1)[1]) for h in how if h.startswith("cap=")), CAP)
-    variant = " ".join(x for x in ("curve" if curve else "", f"cap {cap}" if cap != CAP else "") if x)
+    metric = next((h.split("=", 1)[1] for h in how if h.startswith("metric=")), None)
+    by = next((h.split("=", 1)[1] for h in how if h.startswith("by=")), None)
+    backoff = next((int(h.split("=", 1)[1]) for h in how if h.startswith("backoff=")), None)
+    variant = " ".join(x for x in ("curve" if curve else "", "shuffled" if control else "",
+                                   f"cap {cap}" if cap != CAP else "", metric or "", f"by {by}" if by else "",
+                                   f"backoff {backoff}" if backoff else "") if x)
     for dataset in PARTY:
         if which in ("all", dataset):
+            m = metric and named(dataset, metric)
             with across("commons.txt", f"{dataset} {variant}".strip(), list(PARTY)):
-                run(dataset, lambda s="": print(s, flush=True), curve, cap)
+                run(dataset, lambda s="": print(s, flush=True), curve, cap, control, m, by and named(dataset, by),
+                    backoff)
 
 
 if __name__ == "__main__":

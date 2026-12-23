@@ -1,124 +1,120 @@
 washington days: each step's time split; room in days, summed over its records (shares of all the steps' time); agents with 10+ steps
-  power (4110 steps, 10% of the time): case mix 23%; ranked agents' time 70% of the step's, unranked (agents under 10 steps) 30%
-      between agents 21% of what is left (shuffles as high 0 of 100), their order between halves +0.49; within an agent, a median 0.63 in log from its own median
-      room in the ranked time, diffusion first: diffusion 23%, optimisation 27%, innovation (left at the best) 50%; optimisation first: diffusion 16%, optimisation 34%, innovation (left at the best) 50%
-  plumbing (3062 steps, 9% of the time): case mix 15%; ranked agents' time 77% of the step's, unranked (agents under 10 steps) 23%
-      between agents 18% of what is left (shuffles as high 0 of 100), their order between halves +0.38; within an agent, a median 0.60 in log from its own median
-      room in the ranked time, diffusion first: diffusion 29%, optimisation 24%, innovation (left at the best) 46%; optimisation first: diffusion 20%, optimisation 33%, innovation (left at the best) 46%
-  carpentry (2981 steps, 7% of the time): case mix 20%; ranked agents' time 52% of the step's, unranked (agents under 10 steps) 48%
-      between agents 20% of what is left (shuffles as high 0 of 100), their order between halves +0.58; within an agent, a median 0.61 in log from its own median
-      room in the ranked time, diffusion first: diffusion 52%, optimisation 20%, innovation (left at the best) 28%; optimisation first: diffusion 36%, optimisation 36%, innovation (left at the best) 28%
-  sheet-metal (2973 steps, 5% of the time): case mix 15%; ranked agents' time 79% of the step's, unranked (agents under 10 steps) 21%
-      between agents 16% of what is left (shuffles as high 0 of 100), their order between halves +0.63; within an agent, a median 0.73 in log from its own median
-      room in the ranked time, diffusion first: diffusion 56%, optimisation 19%, innovation (left at the best) 24%; optimisation first: diffusion 38%, optimisation 38%, innovation (left at the best) 24%
-  drywall-finish (1993 steps, 5% of the time): case mix 27%; ranked agents' time 78% of the step's, unranked (agents under 10 steps) 22%
-      between agents 15% of what is left (shuffles as high 0 of 100), their order between halves +0.52; within an agent, a median 0.57 in log from its own median
-      room in the ranked time, diffusion first: diffusion 38%, optimisation 18%, innovation (left at the best) 43%; optimisation first: diffusion 29%, optimisation 28%, innovation (left at the best) 43%
-  paint (2151 steps, 4% of the time): case mix 10%; ranked agents' time 58% of the step's, unranked (agents under 10 steps) 42%
-      between agents 14% of what is left (shuffles as high 0 of 100), their order between halves +0.45; within an agent, a median 0.68 in log from its own median
-      room in the ranked time, diffusion first: diffusion 29%, optimisation 28%, innovation (left at the best) 43%; optimisation first: diffusion 21%, optimisation 36%, innovation (left at the best) 43%
-  roof (2127 steps, 4% of the time): case mix 21%; ranked agents' time 77% of the step's, unranked (agents under 10 steps) 23%
-      between agents 10% of what is left (shuffles as high 0 of 100), their order between halves +0.55; within an agent, a median 0.77 in log from its own median
-      room in the ranked time, diffusion first: diffusion 52%, optimisation 19%, innovation (left at the best) 29%; optimisation first: diffusion 34%, optimisation 37%, innovation (left at the best) 29%
-  drywall (1712 steps, 4% of the time): case mix 22%; ranked agents' time 70% of the step's, unranked (agents under 10 steps) 30%
-      between agents 11% of what is left (shuffles as high 0 of 100), their order between halves +0.60; within an agent, a median 0.57 in log from its own median
-      room in the ranked time, diffusion first: diffusion 41%, optimisation 20%, innovation (left at the best) 38%; optimisation first: diffusion 30%, optimisation 31%, innovation (left at the best) 38%
-  labouring (2248 steps, 4% of the time): case mix 4%; ranked agents' time 39% of the step's, unranked (agents under 10 steps) 61%
-      between agents 32% of what is left (shuffles as high 0 of 100), their order between halves +0.78; within an agent, a median 0.75 in log from its own median
-      room in the ranked time, diffusion first: diffusion 79%, optimisation 11%, innovation (left at the best) 10%; optimisation first: diffusion 52%, optimisation 38%, innovation (left at the best) 10%
-  sprinklers (1306 steps, 4% of the time): case mix 5%; ranked agents' time 88% of the step's, unranked (agents under 10 steps) 12%
-      between agents 10% of what is left (shuffles as high 0 of 100), their order between halves +0.51; within an agent, a median 0.62 in log from its own median
-      room in the ranked time, diffusion first: diffusion 33%, optimisation 22%, innovation (left at the best) 44%; optimisation first: diffusion 25%, optimisation 31%, innovation (left at the best) 44%
-  refrigeration (1189 steps, 3% of the time): case mix 31%; ranked agents' time 75% of the step's, unranked (agents under 10 steps) 25%
-      between agents 7% of what is left (shuffles as high 0 of 100), their order between halves +0.36; within an agent, a median 0.72 in log from its own median
-      room in the ranked time, diffusion first: diffusion 35%, optimisation 24%, innovation (left at the best) 40%; optimisation first: diffusion 25%, optimisation 35%, innovation (left at the best) 40%
-  pipe-insulation (1808 steps, 3% of the time): case mix 5%; ranked agents' time 94% of the step's, unranked (agents under 10 steps) 6%
-      between agents 7% of what is left (shuffles as high 0 of 100), their order between halves +0.56; within an agent, a median 0.85 in log from its own median
-      room in the ranked time, diffusion first: diffusion 53%, optimisation 20%, innovation (left at the best) 27%; optimisation first: diffusion 34%, optimisation 39%, innovation (left at the best) 27%
-  low-voltage (1266 steps, 3% of the time): case mix -4%; ranked agents' time 55% of the step's, unranked (agents under 10 steps) 45%
-      between agents 10% of what is left (shuffles as high 0 of 100), their order between halves +0.30; within an agent, a median 0.79 in log from its own median
-      room in the ranked time, diffusion first: diffusion 0%, optimisation 46%, innovation (left at the best) 54%; optimisation first: diffusion 0%, optimisation 46%, innovation (left at the best) 54%
-  survey (579 steps, 3% of the time): case mix 8%; ranked agents' time 55% of the step's, unranked (agents under 10 steps) 45%
-      between agents 7% of what is left (shuffles as high 5 of 100), their order between halves +0.21; within an agent, a median 0.59 in log from its own median
-      room in the ranked time, diffusion first: diffusion 0%, optimisation 27%, innovation (left at the best) 73%; optimisation first: diffusion 0%, optimisation 27%, innovation (left at the best) 73%
-  concrete-delivery (753 steps, 2% of the time): case mix 11%; ranked agents' time 90% of the step's, unranked (agents under 10 steps) 10%
-      between agents 5% of what is left (shuffles as high 0 of 100), their order between halves +0.06; within an agent, a median 0.66 in log from its own median
-      room in the ranked time, diffusion first: diffusion 0%, optimisation 35%, innovation (left at the best) 65%; optimisation first: diffusion 0%, optimisation 35%, innovation (left at the best) 65%
-  sewer-water (459 steps, 2% of the time): case mix -3%; ranked agents' time 24% of the step's, unranked (agents under 10 steps) 76%
-      between agents 15% of what is left (shuffles as high 1 of 100), their order between halves -0.09; within an agent, a median 0.42 in log from its own median
-      room in the ranked time, diffusion first: diffusion 0%, optimisation 23%, innovation (left at the best) 77%; optimisation first: diffusion 0%, optimisation 23%, innovation (left at the best) 77%
-  insulation (1620 steps, 2% of the time): case mix 30%; ranked agents' time 82% of the step's, unranked (agents under 10 steps) 18%
-      between agents 12% of what is left (shuffles as high 0 of 100), their order between halves +0.38; within an agent, a median 0.72 in log from its own median
-      room in the ranked time, diffusion first: diffusion 42%, optimisation 22%, innovation (left at the best) 35%; optimisation first: diffusion 27%, optimisation 38%, innovation (left at the best) 35%
-  glazing (1013 steps, 2% of the time): case mix 13%; ranked agents' time 70% of the step's, unranked (agents under 10 steps) 30%
-      between agents 13% of what is left (shuffles as high 0 of 100), their order between halves +0.45; within an agent, a median 0.64 in log from its own median
-      room in the ranked time, diffusion first: diffusion 16%, optimisation 26%, innovation (left at the best) 58%; optimisation first: diffusion 12%, optimisation 30%, innovation (left at the best) 58%
-  concrete (825 steps, 2% of the time): case mix 6%; ranked agents' time 25% of the step's, unranked (agents under 10 steps) 75%
-      between agents 19% of what is left (shuffles as high 0 of 100), their order between halves +0.22; within an agent, a median 0.62 in log from its own median
-      room in the ranked time, diffusion first: diffusion 0%, optimisation 27%, innovation (left at the best) 73%; optimisation first: diffusion 0%, optimisation 27%, innovation (left at the best) 73%
-  steel (687 steps, 2% of the time): case mix 11%; ranked agents' time 29% of the step's, unranked (agents under 10 steps) 71%
-      between agents 31% of what is left (shuffles as high 0 of 100), their order between halves +0.65; within an agent, a median 0.55 in log from its own median
-      room in the ranked time, diffusion first: diffusion 68%, optimisation 11%, innovation (left at the best) 21%; optimisation first: diffusion 55%, optimisation 24%, innovation (left at the best) 21%
-  landscape (541 steps, 2% of the time): case mix 10%; ranked agents' time 41% of the step's, unranked (agents under 10 steps) 59%
-      between agents 12% of what is left (shuffles as high 1 of 100), their order between halves +0.43; within an agent, a median 0.68 in log from its own median
-      room in the ranked time, diffusion first: diffusion 31%, optimisation 28%, innovation (left at the best) 42%; optimisation first: diffusion 22%, optimisation 36%, innovation (left at the best) 42%
-  haulage (776 steps, 2% of the time): case mix -6%; ranked agents' time 24% of the step's, unranked (agents under 10 steps) 76%
-      between agents 23% of what is left (shuffles as high 0 of 100), their order between halves +0.47; within an agent, a median 0.74 in log from its own median
-      room in the ranked time, diffusion first: diffusion 44%, optimisation 26%, innovation (left at the best) 31%; optimisation first: diffusion 33%, optimisation 36%, innovation (left at the best) 31%
-  ceiling (911 steps, 2% of the time): case mix 14%; ranked agents' time 75% of the step's, unranked (agents under 10 steps) 25%
-      between agents 4% of what is left (shuffles as high 5 of 100), their order between halves -0.08; within an agent, a median 0.60 in log from its own median
+  power (3615 steps, 11% of the time): case mix 16%; ranked agents' time 68% of the step's, unranked (agents under 10 steps) 32%
+      between agents 12% of what is left (shuffles as high 0 of 100), their order between halves +0.22; within an agent, a median 0.70 in log from its own median
+      room in the ranked time, diffusion first: diffusion 0%, optimisation 33%, innovation (left at the best) 67%; optimisation first: diffusion 0%, optimisation 33%, innovation (left at the best) 67%
+  plumbing (2615 steps, 9% of the time): case mix 8%; ranked agents' time 75% of the step's, unranked (agents under 10 steps) 25%
+      between agents 8% of what is left (shuffles as high 0 of 100), their order between halves +0.19; within an agent, a median 0.67 in log from its own median
+      room in the ranked time, diffusion first: diffusion 0%, optimisation 33%, innovation (left at the best) 67%; optimisation first: diffusion 0%, optimisation 33%, innovation (left at the best) 67%
+  carpentry (2682 steps, 7% of the time): case mix 22%; ranked agents' time 51% of the step's, unranked (agents under 10 steps) 49%
+      between agents 13% of what is left (shuffles as high 0 of 100), their order between halves +0.46; within an agent, a median 0.66 in log from its own median
+      room in the ranked time, diffusion first: diffusion 49%, optimisation 19%, innovation (left at the best) 31%; optimisation first: diffusion 33%, optimisation 35%, innovation (left at the best) 31%
+  sheet-metal (2655 steps, 6% of the time): case mix 11%; ranked agents' time 78% of the step's, unranked (agents under 10 steps) 22%
+      between agents 10% of what is left (shuffles as high 0 of 100), their order between halves +0.55; within an agent, a median 0.75 in log from its own median
+      room in the ranked time, diffusion first: diffusion 63%, optimisation 16%, innovation (left at the best) 21%; optimisation first: diffusion 40%, optimisation 38%, innovation (left at the best) 21%
+  drywall-finish (1659 steps, 5% of the time): case mix 3%; ranked agents' time 75% of the step's, unranked (agents under 10 steps) 25%
+      between agents 8% of what is left (shuffles as high 0 of 100), their order between halves +0.39; within an agent, a median 0.75 in log from its own median
+      room in the ranked time, diffusion first: diffusion 29%, optimisation 25%, innovation (left at the best) 46%; optimisation first: diffusion 21%, optimisation 33%, innovation (left at the best) 46%
+  paint (1834 steps, 4% of the time): case mix -9%; ranked agents' time 58% of the step's, unranked (agents under 10 steps) 42%
+      between agents 11% of what is left (shuffles as high 0 of 100), their order between halves +0.48; within an agent, a median 0.79 in log from its own median
+      room in the ranked time, diffusion first: diffusion 18%, optimisation 32%, innovation (left at the best) 50%; optimisation first: diffusion 13%, optimisation 37%, innovation (left at the best) 50%
+  roof (1839 steps, 4% of the time): case mix -1%; ranked agents' time 77% of the step's, unranked (agents under 10 steps) 23%
+      between agents 9% of what is left (shuffles as high 0 of 100), their order between halves +0.42; within an agent, a median 0.85 in log from its own median
+      room in the ranked time, diffusion first: diffusion 49%, optimisation 21%, innovation (left at the best) 30%; optimisation first: diffusion 31%, optimisation 40%, innovation (left at the best) 30%
+  labouring (1995 steps, 4% of the time): case mix -3%; ranked agents' time 40% of the step's, unranked (agents under 10 steps) 60%
+      between agents 33% of what is left (shuffles as high 0 of 100), their order between halves +0.69; within an agent, a median 0.79 in log from its own median
+      room in the ranked time, diffusion first: diffusion 87%, optimisation 6%, innovation (left at the best) 7%; optimisation first: diffusion 55%, optimisation 39%, innovation (left at the best) 7%
+  drywall (1389 steps, 4% of the time): case mix 3%; ranked agents' time 68% of the step's, unranked (agents under 10 steps) 32%
+      between agents 10% of what is left (shuffles as high 0 of 100), their order between halves +0.35; within an agent, a median 0.70 in log from its own median
+      room in the ranked time, diffusion first: diffusion 34%, optimisation 23%, innovation (left at the best) 42%; optimisation first: diffusion 25%, optimisation 33%, innovation (left at the best) 42%
+  sprinklers (1095 steps, 4% of the time): case mix 3%; ranked agents' time 86% of the step's, unranked (agents under 10 steps) 14%
+      between agents 7% of what is left (shuffles as high 0 of 100), their order between halves +0.39; within an agent, a median 0.80 in log from its own median
+      room in the ranked time, diffusion first: diffusion 29%, optimisation 26%, innovation (left at the best) 45%; optimisation first: diffusion 20%, optimisation 35%, innovation (left at the best) 45%
+  pipe-insulation (1624 steps, 3% of the time): case mix 12%; ranked agents' time 95% of the step's, unranked (agents under 10 steps) 5%
+      between agents 6% of what is left (shuffles as high 0 of 100), their order between halves +0.45; within an agent, a median 0.87 in log from its own median
+      room in the ranked time, diffusion first: diffusion 29%, optimisation 33%, innovation (left at the best) 38%; optimisation first: diffusion 19%, optimisation 43%, innovation (left at the best) 38%
+  refrigeration (947 steps, 3% of the time): case mix 25%; ranked agents' time 69% of the step's, unranked (agents under 10 steps) 31%
+      between agents 5% of what is left (shuffles as high 14 of 100), their order between halves +0.11; within an agent, a median 0.78 in log from its own median
       room in the ranked time, diffusion first: diffusion 0%, optimisation 34%, innovation (left at the best) 66%; optimisation first: diffusion 0%, optimisation 34%, innovation (left at the best) 66%
-  fence (763 steps, 2% of the time): case mix -17%; ranked agents' time 72% of the step's, unranked (agents under 10 steps) 28%
-      between agents 26% of what is left (shuffles as high 0 of 100), their order between halves +0.59; within an agent, a median 0.83 in log from its own median
-      room in the ranked time, diffusion first: diffusion 50%, optimisation 21%, innovation (left at the best) 28%; optimisation first: diffusion 33%, optimisation 39%, innovation (left at the best) 28%
-  flooring (1899 steps, 1% of the time): case mix -1%; ranked agents' time 62% of the step's, unranked (agents under 10 steps) 38%
-      between agents 18% of what is left (shuffles as high 0 of 100), their order between halves +0.57; within an agent, a median 0.87 in log from its own median
-      room in the ranked time, diffusion first: diffusion 53%, optimisation 25%, innovation (left at the best) 22%; optimisation first: diffusion 31%, optimisation 47%, innovation (left at the best) 22%
-  metalwork (369 steps, 1% of the time): case mix -7%; ranked agents' time 45% of the step's, unranked (agents under 10 steps) 55%
-      between agents 5% of what is left (shuffles as high 7 of 100), their order between halves +0.40; within an agent, a median 0.49 in log from its own median
-      room in the ranked time, diffusion first: diffusion 0%, optimisation 29%, innovation (left at the best) 71%; optimisation first: diffusion 0%, optimisation 29%, innovation (left at the best) 71%
-  masonry (686 steps, 1% of the time): case mix 10%; ranked agents' time 59% of the step's, unranked (agents under 10 steps) 41%
-      between agents 8% of what is left (shuffles as high 1 of 100), their order between halves +0.26; within an agent, a median 0.75 in log from its own median
-      room in the ranked time, diffusion first: diffusion 0%, optimisation 40%, innovation (left at the best) 60%; optimisation first: diffusion 0%, optimisation 40%, innovation (left at the best) 60%
-  traffic (237 steps, 1% of the time): case mix -20%; ranked agents' time 10% of the step's, unranked (agents under 10 steps) 90%
-      too few agents with 10+ steps
-  earthworks (640 steps, 1% of the time): case mix -16%; ranked agents' time 34% of the step's, unranked (agents under 10 steps) 66%
-      between agents 24% of what is left (shuffles as high 0 of 100), their order between halves +0.91; within an agent, a median 0.77 in log from its own median
-      room in the ranked time, diffusion first: diffusion 82%, optimisation 10%, innovation (left at the best) 8%; optimisation first: diffusion 43%, optimisation 49%, innovation (left at the best) 8%
-  abatement (507 steps, 1% of the time): case mix -17%; ranked agents' time 76% of the step's, unranked (agents under 10 steps) 24%
-      between agents 5% of what is left (shuffles as high 35 of 100), their order between halves +0.28; within an agent, a median 1.08 in log from its own median
-      room in the ranked time, diffusion first: diffusion 0%, optimisation 51%, innovation (left at the best) 49%; optimisation first: diffusion 0%, optimisation 51%, innovation (left at the best) 49%
-  elevator (265 steps, 1% of the time): case mix -40%; ranked agents' time 89% of the step's, unranked (agents under 10 steps) 11%
-      between agents 6% of what is left (shuffles as high 3 of 100), their order between halves +0.31; within an agent, a median 0.59 in log from its own median
-      room in the ranked time, diffusion first: diffusion 50%, optimisation 23%, innovation (left at the best) 26%; optimisation first: diffusion 33%, optimisation 40%, innovation (left at the best) 26%
-  casework (356 steps, 1% of the time): case mix 10%; ranked agents' time 65% of the step's, unranked (agents under 10 steps) 35%
-      between agents 4% of what is left (shuffles as high 62 of 100), their order between halves -0.02; within an agent, a median 0.62 in log from its own median
-      room in the ranked time, diffusion first: diffusion 0%, optimisation 35%, innovation (left at the best) 65%; optimisation first: diffusion 0%, optimisation 35%, innovation (left at the best) 65%
-  tile (408 steps, 1% of the time): case mix 0%; ranked agents' time 45% of the step's, unranked (agents under 10 steps) 55%
-      between agents 10% of what is left (shuffles as high 3 of 100), their order between halves +0.40; within an agent, a median 0.57 in log from its own median
-      room in the ranked time, diffusion first: diffusion 35%, optimisation 25%, innovation (left at the best) 40%; optimisation first: diffusion 25%, optimisation 35%, innovation (left at the best) 40%
-  markings (331 steps, 1% of the time): case mix -21%; ranked agents' time 76% of the step's, unranked (agents under 10 steps) 24%
-      between agents 4% of what is left (shuffles as high 50 of 100), their order between halves -0.25; within an agent, a median 1.04 in log from its own median
-      room in the ranked time, diffusion first: diffusion 0%, optimisation 35%, innovation (left at the best) 65%; optimisation first: diffusion 0%, optimisation 35%, innovation (left at the best) 65%
-  signs (224 steps, 1% of the time): case mix -12%; ranked agents' time 64% of the step's, unranked (agents under 10 steps) 36%
-      between agents 11% of what is left (shuffles as high 2 of 100), their order between halves +0.43; within an agent, a median 0.93 in log from its own median
-      room in the ranked time, diffusion first: diffusion 29%, optimisation 27%, innovation (left at the best) 44%; optimisation first: diffusion 17%, optimisation 39%, innovation (left at the best) 44%
-  plaster (262 steps, 1% of the time): case mix -21%; ranked agents' time 50% of the step's, unranked (agents under 10 steps) 50%
-      between agents 13% of what is left (shuffles as high 1 of 100), their order between halves +0.26; within an agent, a median 1.10 in log from its own median
+  low-voltage (1082 steps, 3% of the time): case mix -19%; ranked agents' time 51% of the step's, unranked (agents under 10 steps) 49%
+      between agents 7% of what is left (shuffles as high 3 of 100), their order between halves +0.38; within an agent, a median 0.87 in log from its own median
+      room in the ranked time, diffusion first: diffusion 37%, optimisation 32%, innovation (left at the best) 31%; optimisation first: diffusion 20%, optimisation 49%, innovation (left at the best) 31%
+  survey (445 steps, 2% of the time): case mix -38%; ranked agents' time 47% of the step's, unranked (agents under 10 steps) 53%
+      between agents 14% of what is left (shuffles as high 0 of 100), their order between halves +0.15; within an agent, a median 0.70 in log from its own median
+      room in the ranked time, diffusion first: diffusion 0%, optimisation 28%, innovation (left at the best) 72%; optimisation first: diffusion 0%, optimisation 28%, innovation (left at the best) 72%
+  concrete-delivery (591 steps, 2% of the time): case mix 4%; ranked agents' time 90% of the step's, unranked (agents under 10 steps) 10%
+      between agents 2% of what is left (shuffles as high 61 of 100), their order between halves +0.14; within an agent, a median 0.66 in log from its own median
+      room in the ranked time, diffusion first: diffusion 0%, optimisation 38%, innovation (left at the best) 62%; optimisation first: diffusion 0%, optimisation 38%, innovation (left at the best) 62%
+  insulation (1401 steps, 2% of the time): case mix 27%; ranked agents' time 85% of the step's, unranked (agents under 10 steps) 15%
+      between agents 8% of what is left (shuffles as high 0 of 100), their order between halves +0.07; within an agent, a median 0.76 in log from its own median
       room in the ranked time, diffusion first: diffusion 0%, optimisation 37%, innovation (left at the best) 63%; optimisation first: diffusion 0%, optimisation 37%, innovation (left at the best) 63%
-  machinery (72 steps, 0% of the time): case mix -46%; ranked agents' time 0% of the step's, unranked (agents under 10 steps) 100%
-      too few agents with 10+ steps
-  heating (196 steps, 0% of the time): case mix 0%; ranked agents' time 34% of the step's, unranked (agents under 10 steps) 66%
-      between agents 18% of what is left (shuffles as high 0 of 100), their order between halves -; within an agent, a median 0.72 in log from its own median
-      room: 3 agents with 3+ in each half, too few
-  other (139 steps, 0% of the time): case mix -23%; ranked agents' time 0% of the step's, unranked (agents under 10 steps) 100%
-      too few agents with 10+ steps
-  boiler (91 steps, 0% of the time): case mix -28%; ranked agents' time 39% of the step's, unranked (agents under 10 steps) 61%
-      too few agents with 10+ steps
-  cleaning (139 steps, 0% of the time): case mix -20%; ranked agents' time 55% of the step's, unranked (agents under 10 steps) 45%
-      between agents 25% of what is left (shuffles as high 1 of 100), their order between halves +0.20; within an agent, a median 1.08 in log from its own median
+  glazing (835 steps, 2% of the time): case mix -9%; ranked agents' time 67% of the step's, unranked (agents under 10 steps) 33%
+      between agents 9% of what is left (shuffles as high 0 of 100), their order between halves +0.21; within an agent, a median 0.67 in log from its own median
+      room in the ranked time, diffusion first: diffusion 0%, optimisation 30%, innovation (left at the best) 70%; optimisation first: diffusion 0%, optimisation 30%, innovation (left at the best) 70%
+  concrete (634 steps, 2% of the time): case mix -14%; ranked agents' time 21% of the step's, unranked (agents under 10 steps) 79%
+      between agents 10% of what is left (shuffles as high 14 of 100), their order between halves -0.07; within an agent, a median 0.97 in log from its own median
+      room in the ranked time, diffusion first: diffusion 0%, optimisation 26%, innovation (left at the best) 74%; optimisation first: diffusion 0%, optimisation 26%, innovation (left at the best) 74%
+  steel (546 steps, 2% of the time): case mix -24%; ranked agents' time 21% of the step's, unranked (agents under 10 steps) 79%
+      between agents 15% of what is left (shuffles as high 0 of 100), their order between halves +0.63; within an agent, a median 0.57 in log from its own median
+      room in the ranked time, diffusion first: diffusion 46%, optimisation 21%, innovation (left at the best) 34%; optimisation first: diffusion 32%, optimisation 35%, innovation (left at the best) 34%
+  sewer-water (327 steps, 2% of the time): case mix -53%; ranked agents' time 19% of the step's, unranked (agents under 10 steps) 81%
+      between agents 5% of what is left (shuffles as high 48 of 100), their order between halves -1.00; within an agent, a median 0.48 in log from its own median
+      room in the ranked time, diffusion first: diffusion 0%, optimisation 25%, innovation (left at the best) 75%; optimisation first: diffusion 0%, optimisation 25%, innovation (left at the best) 75%
+  landscape (427 steps, 2% of the time): case mix -31%; ranked agents' time 32% of the step's, unranked (agents under 10 steps) 68%
+      between agents 10% of what is left (shuffles as high 11 of 100), their order between halves -0.23; within an agent, a median 0.67 in log from its own median
       room in the ranked time, diffusion first: diffusion 0%, optimisation 41%, innovation (left at the best) 59%; optimisation first: diffusion 0%, optimisation 41%, innovation (left at the best) 59%
-  playground (215 steps, 0% of the time): case mix -21%; ranked agents' time 68% of the step's, unranked (agents under 10 steps) 32%
-      between agents 2% of what is left (shuffles as high 35 of 100), their order between halves -0.40; within an agent, a median 0.79 in log from its own median
-      room in the ranked time, diffusion first: diffusion 0%, optimisation 46%, innovation (left at the best) 54%; optimisation first: diffusion 0%, optimisation 46%, innovation (left at the best) 54%
-  all steps: ranked agents' time with room read 63% of all; in it, diffusion first: diffusion 33%, optimisation 25%, innovation (left at the best) 42%; optimisation first: diffusion 23%, optimisation 35%, innovation (left at the best) 42%
+  haulage (645 steps, 2% of the time): case mix -13%; ranked agents' time 17% of the step's, unranked (agents under 10 steps) 83%
+      between agents 12% of what is left (shuffles as high 2 of 100), their order between halves +0.15; within an agent, a median 0.79 in log from its own median
+      room in the ranked time, diffusion first: diffusion 0%, optimisation 44%, innovation (left at the best) 56%; optimisation first: diffusion 0%, optimisation 44%, innovation (left at the best) 56%
+  ceiling (737 steps, 2% of the time): case mix -15%; ranked agents' time 75% of the step's, unranked (agents under 10 steps) 25%
+      between agents 5% of what is left (shuffles as high 0 of 100), their order between halves +0.03; within an agent, a median 0.69 in log from its own median
+      room in the ranked time, diffusion first: diffusion 0%, optimisation 36%, innovation (left at the best) 64%; optimisation first: diffusion 0%, optimisation 36%, innovation (left at the best) 64%
+  fence (623 steps, 2% of the time): case mix -32%; ranked agents' time 70% of the step's, unranked (agents under 10 steps) 30%
+      between agents 14% of what is left (shuffles as high 0 of 100), their order between halves +0.77; within an agent, a median 0.85 in log from its own median
+      room in the ranked time, diffusion first: diffusion 47%, optimisation 24%, innovation (left at the best) 29%; optimisation first: diffusion 29%, optimisation 42%, innovation (left at the best) 29%
+  flooring (1696 steps, 2% of the time): case mix -23%; ranked agents' time 64% of the step's, unranked (agents under 10 steps) 36%
+      between agents 14% of what is left (shuffles as high 0 of 100), their order between halves +0.52; within an agent, a median 0.96 in log from its own median
+      room in the ranked time, diffusion first: diffusion 53%, optimisation 25%, innovation (left at the best) 22%; optimisation first: diffusion 31%, optimisation 47%, innovation (left at the best) 22%
+  masonry (558 steps, 1% of the time): case mix -22%; ranked agents' time 59% of the step's, unranked (agents under 10 steps) 41%
+      between agents 10% of what is left (shuffles as high 0 of 100), their order between halves +0.28; within an agent, a median 0.76 in log from its own median
+      room in the ranked time, diffusion first: diffusion 0%, optimisation 36%, innovation (left at the best) 64%; optimisation first: diffusion 0%, optimisation 36%, innovation (left at the best) 64%
+  metalwork (259 steps, 1% of the time): case mix -47%; ranked agents' time 43% of the step's, unranked (agents under 10 steps) 57%
+      too few agents with 10+ steps
+  earthworks (500 steps, 1% of the time): case mix -26%; ranked agents' time 29% of the step's, unranked (agents under 10 steps) 71%
+      between agents 16% of what is left (shuffles as high 0 of 100), their order between halves +0.88; within an agent, a median 0.93 in log from its own median
+      room in the ranked time, diffusion first: diffusion 77%, optimisation 14%, innovation (left at the best) 9%; optimisation first: diffusion 37%, optimisation 53%, innovation (left at the best) 9%
+  traffic (156 steps, 1% of the time): case mix -32%; ranked agents' time 0% of the step's, unranked (agents under 10 steps) 100%
+      too few agents with 10+ steps
+  abatement (427 steps, 1% of the time): case mix -28%; ranked agents' time 68% of the step's, unranked (agents under 10 steps) 32%
+      between agents 5% of what is left (shuffles as high 49 of 100), their order between halves -0.37; within an agent, a median 1.24 in log from its own median
+      room in the ranked time, diffusion first: diffusion 0%, optimisation 45%, innovation (left at the best) 55%; optimisation first: diffusion 0%, optimisation 45%, innovation (left at the best) 55%
+  elevator (201 steps, 1% of the time): case mix -39%; ranked agents' time 90% of the step's, unranked (agents under 10 steps) 10%
+      between agents 4% of what is left (shuffles as high 17 of 100), their order between halves -0.20; within an agent, a median 0.70 in log from its own median
+      room in the ranked time, diffusion first: diffusion 0%, optimisation 34%, innovation (left at the best) 66%; optimisation first: diffusion 0%, optimisation 34%, innovation (left at the best) 66%
+  casework (260 steps, 1% of the time): case mix -14%; ranked agents' time 64% of the step's, unranked (agents under 10 steps) 36%
+      between agents 7% of what is left (shuffles as high 7 of 100), their order between halves +0.54; within an agent, a median 0.60 in log from its own median
+      room in the ranked time, diffusion first: diffusion 0%, optimisation 25%, innovation (left at the best) 75%; optimisation first: diffusion 0%, optimisation 25%, innovation (left at the best) 75%
+  tile (288 steps, 1% of the time): case mix -31%; ranked agents' time 47% of the step's, unranked (agents under 10 steps) 53%
+      between agents 11% of what is left (shuffles as high 4 of 100), their order between halves +0.10; within an agent, a median 0.73 in log from its own median
+      room in the ranked time, diffusion first: diffusion 0%, optimisation 31%, innovation (left at the best) 69%; optimisation first: diffusion 0%, optimisation 31%, innovation (left at the best) 69%
+  markings (236 steps, 1% of the time): case mix -61%; ranked agents' time 67% of the step's, unranked (agents under 10 steps) 33%
+      between agents 3% of what is left (shuffles as high 49 of 100), their order between halves -0.20; within an agent, a median 1.18 in log from its own median
+      room in the ranked time, diffusion first: diffusion 0%, optimisation 42%, innovation (left at the best) 58%; optimisation first: diffusion 0%, optimisation 42%, innovation (left at the best) 58%
+  signs (167 steps, 1% of the time): case mix -21%; ranked agents' time 61% of the step's, unranked (agents under 10 steps) 39%
+      between agents 5% of what is left (shuffles as high 33 of 100), their order between halves -0.20; within an agent, a median 0.92 in log from its own median
+      room in the ranked time, diffusion first: diffusion 0%, optimisation 47%, innovation (left at the best) 53%; optimisation first: diffusion 0%, optimisation 47%, innovation (left at the best) 53%
+  plaster (182 steps, 0% of the time): case mix -34%; ranked agents' time 44% of the step's, unranked (agents under 10 steps) 56%
+      between agents 9% of what is left (shuffles as high 13 of 100), their order between halves -0.60; within an agent, a median 1.07 in log from its own median
+      room in the ranked time, diffusion first: diffusion 0%, optimisation 47%, innovation (left at the best) 53%; optimisation first: diffusion 0%, optimisation 47%, innovation (left at the best) 53%
+  other (79 steps, 0% of the time): case mix -42%; ranked agents' time 0% of the step's, unranked (agents under 10 steps) 100%
+      too few agents with 10+ steps
+  machinery (38 steps, 0% of the time): case mix -246%; ranked agents' time 0% of the step's, unranked (agents under 10 steps) 100%
+      too few agents with 10+ steps
+  heating (125 steps, 0% of the time): case mix 22%; ranked agents' time 33% of the step's, unranked (agents under 10 steps) 67%
+      too few agents with 10+ steps
+  playground (198 steps, 0% of the time): case mix -40%; ranked agents' time 58% of the step's, unranked (agents under 10 steps) 42%
+      too few agents with 10+ steps
+  boiler (50 steps, 0% of the time): case mix -44%; ranked agents' time 44% of the step's, unranked (agents under 10 steps) 56%
+      too few agents with 10+ steps
+  cleaning (84 steps, 0% of the time): case mix -32%; ranked agents' time 2% of the step's, unranked (agents under 10 steps) 98%
+      too few agents with 10+ steps
+  all steps: ranked agents' time with room read 61% of all; in it, diffusion first: diffusion 22%, optimisation 28%, innovation (left at the best) 49%; optimisation first: diffusion 14%, optimisation 36%, innovation (left at the best) 49%

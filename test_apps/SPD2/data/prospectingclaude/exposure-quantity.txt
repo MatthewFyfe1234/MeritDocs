@@ -26,3 +26,13 @@ sf-buildings days, experience as permit units: 41857 records with one agent
 bpic2012 work, experience as application amount: 46618 records with one agent
   no quantity counted: application.amount is on no instance that necessitates these steps, so the model's exposure by it is zero
 
+== cincinnati-fleet  (made 2026-12-23 10:43)
+cincinnati-fleet downtime hours, experience as repair estimated hours: 34586 records with one agent
+  trend, against the agent's own median (34571 records): rank correlation with the quantity worked before +0.033, with the count before +0.033
+  floor by quantity (2 steps): admitted (12061) typical 1.32, over r 0.8 0.22 | excluded (3308) typical 1.17, over r 0.8 0.20
+  floor by count (2 steps): admitted (12970) typical 1.36, over r 0.8 0.23 | excluded (2399) typical 1.09, over r 0.8 0.18
+
+== llm-training  (made 2026-12-23 14:14)
+llm-training minutes, experience as model accelerators: 9380 records with one agent
+  no quantity counted: model.accelerators is on no instance that necessitates these steps, so the model's exposure by it is zero
+

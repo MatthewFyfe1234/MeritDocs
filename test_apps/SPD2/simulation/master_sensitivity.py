@@ -43,7 +43,8 @@ from simulation.plans import step_plans
 from simulation.prospecting import model
 
 CAP, DRAWS = 300, 3
-DATASETS = ("dslib-it", "dslib-construction", "levy", "pharma", "scales", "sf-buildings", "msha")
+DATASETS = ("dslib-it", "dslib-construction", "levy", "pharma", "scales", "sf-buildings", "msha",
+            "cincinnati-fleet", "llm-training")                              # the last two 2026-12-23
 
 
 def acyclic(steps, arcs):

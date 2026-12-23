@@ -1,0 +1,13 @@
+llm-training IFEval, contexts off, on the 160 projects every arm's model and baseline forecast (of 500 tested):
+  arm      forecast  typical m / b    ratio m / b  over r 0.8 m / b
+  as is         346    23% / 20%      26% / 22%       0.21 / 0.47 
+  widen         346    23% / 20%      26% / 22%       0.21 / 0.47 
+  ridge         346    23% / 20%      26% / 22%       0.27 / 0.47 
+  robust        346    22% / 20%      25% / 22%       0.22 / 0.47 
+  shrink        346    30% / 20%      31% / 22%       0.26 / 0.47 
+  clamp         346    22% / 20%      26% / 22%       0.21 / 0.47 
+  widen less as is: ratio error, in points +0.1 (-0.5 to +0.6); pinball of the limit -0.000 (-0.001 to +0.001)
+  ridge less as is: ratio error, in points -0.5 (-3.5 to +1.7); pinball of the limit -0.003 (-0.005 to -0.000)
+  robust less as is: ratio error, in points -0.9 (-2.9 to +0.8); pinball of the limit +0.000 (-0.001 to +0.002)
+  shrink less as is: ratio error, in points +5.1 (+0.7 to +16.4); pinball of the limit +0.001 (-0.002 to +0.004)
+  clamp less as is: ratio error, in points -0.4 (-1.5 to +0.0); pinball of the limit -0.001 (-0.001 to -0.000)

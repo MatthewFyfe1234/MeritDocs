@@ -1,0 +1,8 @@
+replication (offset 1): 7801 projects eligible, 500 in the main run, 500 others tested, none in both
+replication (offset 1): 7801 projects eligible, 500 in the main run, 500 others tested, none in both
+bpic2012 turnaround, contexts off; chosen: bound; on the 500 projects both model arms and the baseline forecast (the model as it is forecast 500, chosen 500, of 500):
+  model as is              typical 77%, ratio 109%, over at r 0.8 0.34
+  chosen                   typical 71%, ratio 102%, over at r 0.8 0.29
+  baseline                 typical 72%, ratio 99%, over at r 0.8 0.29
+  chosen against model as is: closer on 277, further on 221, sign test p 0.014, by fold p 0.125 (4 folds)
+  chosen against baseline: closer on 224, further on 276, sign test p 0.022, by fold p 0.125 (4 folds)

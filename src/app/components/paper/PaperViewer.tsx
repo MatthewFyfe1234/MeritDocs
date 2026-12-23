@@ -35,14 +35,19 @@ const CSS = `
 .paper-figure { margin: 0 0 1em; break-inside: avoid; }
 .paper-figure svg, .paper-figure img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
 .paper-figure figcaption { font-size: 9.5pt; margin-top: 1.5mm; }
+.paper-example { position: relative; margin: 0 0 1em; padding: 0 7mm 0 0; }
+.paper-example::before { content: "example"; position: absolute; top: 0; right: 1.8mm; writing-mode: vertical-rl; font-size: 9pt; font-style: italic; color: #999; line-height: 1; }
+.paper-example::after { content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 1.2mm; background: #dccbb2; }
+.paper-example > :last-child { margin-bottom: 0; }
 
 .paper-bibliography h2 { margin-top: 1.8em; }
 .paper-bib-numbered { display: flex; padding-left: 0; text-indent: 0; }
 .paper-bib-num { flex: none; width: 10mm; }
 .paper-bib-entry { font-size: 10pt; padding-left: 8mm; text-indent: -8mm; margin-bottom: .5em !important; text-align: left !important; }
 
-.paper { counter-reset: sec def prop fig tab eq; }
-.paper-numbered h2 { counter-increment: sec; counter-reset: sub; }
+.paper { counter-reset: sec sub def prop fig tab eq; }
+/* counter-set, not counter-reset: a reset is scoped to the parent, so a section in a wrapper would not restart. */
+.paper-numbered h2 { counter-increment: sec; counter-set: sub 0; }
 .paper-numbered h2::before { content: counter(sec) "."; margin-right: .6em; }
 .paper-numbered h3 { counter-increment: sub; }
 .paper-numbered h3::before { content: counter(sec) "." counter(sub); margin-right: .6em; }
@@ -66,6 +71,12 @@ const CSS = `
 .paper-table-rotated td:nth-child(8), .paper-table-rotated td:nth-child(12), .paper-table-rotated thead tr:nth-child(2) th:nth-child(7), .paper-table-rotated thead tr:nth-child(2) th:nth-child(11), .paper-table-rotated thead tr:first-child th:nth-child(3), .paper-table-rotated thead tr:first-child th:nth-child(4) { border-left: 1px solid #999; }
 .paper-table-rotated.groups-444 td:nth-child(8), .paper-table-rotated.groups-444 td:nth-child(12), .paper-table-rotated.groups-444 thead tr:nth-child(2) th:nth-child(7), .paper-table-rotated.groups-444 thead tr:nth-child(2) th:nth-child(11) { border-left: none; }
 .paper-table-rotated.groups-444 td:nth-child(6), .paper-table-rotated.groups-444 td:nth-child(10), .paper-table-rotated.groups-444 thead tr:nth-child(2) th:nth-child(5), .paper-table-rotated.groups-444 thead tr:nth-child(2) th:nth-child(9) { border-left: 1px solid #999; }
+.paper-table-rotated.groups-4434 td:nth-child(8), .paper-table-rotated.groups-4434 td:nth-child(12), .paper-table-rotated.groups-4434 thead tr:nth-child(2) th:nth-child(7), .paper-table-rotated.groups-4434 thead tr:nth-child(2) th:nth-child(11) { border-left: none; }
+.paper-table-rotated.groups-4434 td:nth-child(6), .paper-table-rotated.groups-4434 td:nth-child(10), .paper-table-rotated.groups-4434 td:nth-child(13), .paper-table-rotated.groups-4434 thead tr:nth-child(2) th:nth-child(5), .paper-table-rotated.groups-4434 thead tr:nth-child(2) th:nth-child(9), .paper-table-rotated.groups-4434 thead tr:nth-child(2) th:nth-child(12), .paper-table-rotated.groups-4434 thead tr:first-child th:nth-child(5) { border-left: 1px solid #999; }
+.paper-table-rotated.groups-4554 td:nth-child(8), .paper-table-rotated.groups-4554 td:nth-child(12), .paper-table-rotated.groups-4554 thead tr:nth-child(2) th:nth-child(7), .paper-table-rotated.groups-4554 thead tr:nth-child(2) th:nth-child(11) { border-left: none; }
+.paper-table-rotated.groups-4554 td:nth-child(6), .paper-table-rotated.groups-4554 td:nth-child(11), .paper-table-rotated.groups-4554 td:nth-child(16), .paper-table-rotated.groups-4554 thead tr:nth-child(2) th:nth-child(5), .paper-table-rotated.groups-4554 thead tr:nth-child(2) th:nth-child(10), .paper-table-rotated.groups-4554 thead tr:nth-child(2) th:nth-child(15), .paper-table-rotated.groups-4554 thead tr:first-child th:nth-child(5) { border-left: 1px solid #999; }
+.paper-table-rotated.groups-676 td:nth-child(12), .paper-table-rotated.groups-676 thead tr:nth-child(2) th:nth-child(11) { border-left: none; }
+.paper-table-rotated.groups-676 td:nth-child(8), .paper-table-rotated.groups-676 td:nth-child(15), .paper-table-rotated.groups-676 thead tr:nth-child(2) th:nth-child(7), .paper-table-rotated.groups-676 thead tr:nth-child(2) th:nth-child(14) { border-left: 1px solid #999; }
 
 .paper-thm { margin: 0 0 1em; break-inside: avoid; }
 .paper-thm > :last-child { margin-bottom: 0; }

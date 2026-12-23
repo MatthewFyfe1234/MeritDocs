@@ -22,12 +22,11 @@ step's date (random halves of the projects where the dates are shifted, MIMIC-IV
 import math
 import statistics as st
 import sys
-import zlib
 
 from business.analysis.forecasting import distribution, percentile
 from business.analysis.experience import executed
 from business.project import context_of
-from simulation import across, each
+from simulation import across, each, hashed
 from simulation.agent_view import View, read
 from simulation.claims import collect
 from simulation.descriptors import RUNS
@@ -36,7 +35,8 @@ from simulation.scoring import beyond, q, shown
 from simulation.trust import spearman
 
 MIN, K, LIKE = 10, 20, 0.15
-AGENTS = ("levy", "lade", "hot", "msha", "sf-buildings", "bpic2012", "moodle", "scales", "wahis", "taipei")
+AGENTS = ("levy", "lade", "hot", "msha", "sf-buildings", "bpic2012", "moodle", "scales", "wahis", "taipei",
+          "cincinnati-fleet", "llm-training")                                # the last two 2026-12-23
 
 
 def own_found(view, i, steps, a):
@@ -69,7 +69,7 @@ def run(dataset, metric, per_fold, say):
                 a, t = who[(row["project"], s)]
                 points.append((a, s, t, row["project"], math.log(y / m)))
     if dataset == "mimic-iv-hospital":
-        first = lambda p: zlib.crc32(p[3].encode()) % 2 == 0
+        first = lambda p: hashed(p[3]) == 0
     else:
         times = sorted(p[2] for p in points if p[2])
         cut = times[len(times) // 2] if times else None

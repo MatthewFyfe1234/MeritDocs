@@ -1,0 +1,335 @@
+== llm-training GPQA less base.model  (made 2026-12-23 14:35)
+
+descriptors-less-base.model-GPQA: llm-training GPQA, 500 projects tested
+  whole project: model 65%, baseline 60%, scored on 157 (forecast: model 201, baseline 160, both 157)
+  over at r 0.5 (nominal 0.50): model 0.53, baseline 0.51
+  over at r 0.8 (nominal 0.20): model 0.47, baseline 0.46
+  over at r 0.9 (nominal 0.10): model 0.46, baseline 0.46
+  step leaderboard (n 500): model 67%, plain 64%, over at r 0.5 / 0.8 0.51 / 0.46
+
+llm-training: not scored together, llm-training: made before its build of 2026-12-23 14:35, to be run again: descriptors-on-GPQA.json, descriptors-off-GPQA.json
+
+llm-training: not scored together, llm-training: made before its build of 2026-12-23 14:35, to be run again: descriptors-off-GPQA.json
+
+== llm-training IFEval less base.model  (made 2026-12-23 14:35)
+
+descriptors-less-base.model-IFEval: llm-training IFEval, 500 projects tested
+  whole project: model 32%, baseline 22%, scored on 157 (forecast: model 201, baseline 160, both 157)
+  over at r 0.5 (nominal 0.50): model 0.56, baseline 0.50
+  over at r 0.8 (nominal 0.20): model 0.54, baseline 0.49
+  over at r 0.9 (nominal 0.10): model 0.54, baseline 0.47
+  step leaderboard (n 500): model 34%, plain 44%, over at r 0.5 / 0.8 0.56 / 0.53
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.54
+
+llm-training: not scored together, llm-training: made before its build of 2026-12-23 14:35, to be run again: descriptors-on-IFEval.json, descriptors-off-IFEval.json
+
+llm-training: not scored together, llm-training: made before its build of 2026-12-23 14:35, to be run again: descriptors-off-IFEval.json
+
+== llm-training MUSR less base.model  (made 2026-12-23 14:35)
+
+descriptors-less-base.model-MUSR: llm-training MUSR, 500 projects tested
+  whole project: model 38%, baseline 38%, scored on 157 (forecast: model 201, baseline 160, both 157)
+  over at r 0.5 (nominal 0.50): model 0.41, baseline 0.41
+  over at r 0.8 (nominal 0.20): model 0.36, baseline 0.36
+  over at r 0.9 (nominal 0.10): model 0.32, baseline 0.35
+  step leaderboard (n 500): model 45%, plain 51%, over at r 0.5 / 0.8 0.39 / 0.34
+
+llm-training: not scored together, llm-training: made before its build of 2026-12-23 14:35, to be run again: descriptors-on-MUSR.json, descriptors-off-MUSR.json
+
+llm-training: not scored together, llm-training: made before its build of 2026-12-23 14:35, to be run again: descriptors-off-MUSR.json
+
+== llm-training MMLU-PRO less base.model  (made 2026-12-23 14:35)
+
+descriptors-less-base.model-MMLU-PRO: llm-training MMLU-PRO, 500 projects tested
+  whole project: model 27%, baseline 24%, scored on 157 (forecast: model 201, baseline 160, both 157)
+  over at r 0.5 (nominal 0.50): model 0.54, baseline 0.48
+  over at r 0.8 (nominal 0.20): model 0.46, baseline 0.46
+  over at r 0.9 (nominal 0.10): model 0.46, baseline 0.46
+  step leaderboard (n 500): model 33%, plain 56%, over at r 0.5 / 0.8 0.52 / 0.45
+
+llm-training: not scored together, llm-training: made before its build of 2026-12-23 14:35, to be run again: descriptors-on-MMLU-PRO.json, descriptors-off-MMLU-PRO.json
+
+llm-training: not scored together, llm-training: made before its build of 2026-12-23 14:35, to be run again: descriptors-off-MMLU-PRO.json
+
+== llm-training MATH Lvl 5 less base.model  (made 2026-12-23 14:35)
+
+descriptors-less-base.model-MATH Lvl 5: llm-training MATH Lvl 5, 500 projects tested
+  whole project: model 70%, baseline 48%, scored on 157 (forecast: model 201, baseline 160, both 157)
+  over at r 0.5 (nominal 0.50): model 0.67, baseline 0.67
+  over at r 0.8 (nominal 0.20): model 0.64, baseline 0.66
+  over at r 0.9 (nominal 0.10): model 0.61, baseline 0.65
+  step leaderboard (n 500): model 74%, plain 109%, over at r 0.5 / 0.8 0.63 / 0.60
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.64
+      check baseline: exceeded at r 0.8 in 0.66
+
+llm-training: not scored together, llm-training: made before its build of 2026-12-23 14:35, to be run again: descriptors-on-MATH Lvl 5.json, descriptors-off-MATH Lvl 5.json
+
+llm-training: not scored together, llm-training: made before its build of 2026-12-23 14:35, to be run again: descriptors-off-MATH Lvl 5.json
+
+== llm-training BBH less base.model  (made 2026-12-23 14:35)
+
+descriptors-less-base.model-BBH: llm-training BBH, 500 projects tested
+  whole project: model 35%, baseline 34%, scored on 157 (forecast: model 201, baseline 160, both 157)
+  over at r 0.5 (nominal 0.50): model 0.49, baseline 0.46
+  over at r 0.8 (nominal 0.20): model 0.45, baseline 0.44
+  over at r 0.9 (nominal 0.10): model 0.43, baseline 0.43
+  step leaderboard (n 500): model 36%, plain 44%, over at r 0.5 / 0.8 0.48 / 0.45
+
+llm-training: not scored together, llm-training: made before its build of 2026-12-23 14:35, to be run again: descriptors-on-BBH.json, descriptors-off-BBH.json
+
+llm-training: not scored together, llm-training: made before its build of 2026-12-23 14:35, to be run again: descriptors-off-BBH.json
+
+== llm-training minutes less base.model  (made 2026-12-23 14:28)
+
+descriptors-less-base.model-minutes: llm-training minutes, 500 projects tested
+  whole project: model 23%, baseline 22%, scored on 135 (forecast: model 218, baseline 136, both 135)
+  over at r 0.5 (nominal 0.50): model 0.40, baseline 0.43
+  over at r 0.8 (nominal 0.20): model 0.30, baseline 0.31
+  over at r 0.9 (nominal 0.10): model 0.24, baseline 0.25
+  step evaluate (n 247): model 18%, plain 50%, over at r 0.5 / 0.8 0.40 / 0.29
+  step initialise (n 247): model 43%, plain 47%, over at r 0.5 / 0.8 0.58 / 0.47
+  step train (n 247): model 14%, plain 53%, over at r 0.5 / 0.8 0.35 / 0.23
+  step upload (n 253): model 100%, plain 99%, over at r 0.5 / 0.8 0.24 / 0.16
+
+llm-training, whole project: typical error, each run on what it forecast | on the 115 projects every run forecast, with the share over at r 0.8
+  on: 115 of 500 forecast, 16% | 16%, 0.32
+  less base.model: 218 of 500 forecast, 85% | 16%, 0.32
+  off: 496 of 500 forecast, 85% | 45%, 0.06
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check off: rarely exceeded at r 0.8 (0.06)
+
+llm-training, whole project: typical error, each run on what it forecast | on the 218 projects every run forecast, with the share over at r 0.8
+  less base.model: 218 of 500 forecast, 85% | 85%, 0.25
+  off: 496 of 500 forecast, 85% | 76%, 0.03
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check off: rarely exceeded at r 0.8 (0.03)
+
+== llm-training IFEval less base.model+base.IFEval  (made 2026-12-23 14:36)
+
+descriptors-less-base.model-base.IFEval-IFEval: llm-training IFEval, 500 projects tested
+  whole project: model 38%, baseline 24%, scored on 186 (forecast: model 226, baseline 189, both 186)
+  over at r 0.5 (nominal 0.50): model 0.51, baseline 0.51
+  over at r 0.8 (nominal 0.20): model 0.41, baseline 0.46
+  over at r 0.9 (nominal 0.10): model 0.39, baseline 0.43
+  step leaderboard (n 500): model 37%, plain 43%, over at r 0.5 / 0.8 0.54 / 0.45
+
+llm-training: not scored together, llm-training: made before its build of 2026-12-23 14:35, to be run again: descriptors-on-IFEval.json, descriptors-off-IFEval.json
+
+llm-training: not scored together, llm-training: made before its build of 2026-12-23 14:35, to be run again: descriptors-off-IFEval.json
+
+llm-training, whole project: typical error, each run on what it forecast | on the 201 projects every run forecast, with the share over at r 0.8
+  less base.model: 201 of 500 forecast, 34% | 34%, 0.53
+  less base.model, base.IFEval: 226 of 500 forecast, 37% | 34%, 0.44
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check less base.model: exceeded at r 0.8 in 0.53
+
+== llm-training MUSR less base.model+base.MUSR  (made 2026-12-23 14:36)
+
+descriptors-less-base.model-base.MUSR-MUSR: llm-training MUSR, 500 projects tested
+  whole project: model 46%, baseline 43%, scored on 186 (forecast: model 226, baseline 189, both 186)
+  over at r 0.5 (nominal 0.50): model 0.32, baseline 0.43
+  over at r 0.8 (nominal 0.20): model 0.22, baseline 0.37
+  over at r 0.9 (nominal 0.10): model 0.18, baseline 0.35
+  step leaderboard (n 500): model 50%, plain 53%, over at r 0.5 / 0.8 0.36 / 0.26
+
+llm-training: not scored together, llm-training: made before its build of 2026-12-23 14:35, to be run again: descriptors-on-MUSR.json, descriptors-off-MUSR.json
+
+llm-training: not scored together, llm-training: made before its build of 2026-12-23 14:35, to be run again: descriptors-off-MUSR.json
+
+llm-training, whole project: typical error, each run on what it forecast | on the 201 projects every run forecast, with the share over at r 0.8
+  less base.model: 201 of 500 forecast, 45% | 45%, 0.34
+  less base.model, base.MUSR: 226 of 500 forecast, 50% | 47%, 0.24
+
+== llm-training MATH Lvl 5 less base.model+base.MATH Lvl 5  (made 2026-12-23 14:36)
+
+descriptors-less-base.model-base.MATH-Lvl-5-MATH Lvl 5: llm-training MATH Lvl 5, 500 projects tested
+  whole project: model 75%, baseline 59%, scored on 186 (forecast: model 226, baseline 189, both 186)
+  over at r 0.5 (nominal 0.50): model 0.69, baseline 0.63
+  over at r 0.8 (nominal 0.20): model 0.59, baseline 0.62
+  over at r 0.9 (nominal 0.10): model 0.55, baseline 0.59
+  step leaderboard (n 500): model 78%, plain 109%, over at r 0.5 / 0.8 0.68 / 0.59
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.59
+      check baseline: exceeded at r 0.8 in 0.62
+
+llm-training: not scored together, llm-training: made before its build of 2026-12-23 14:35, to be run again: descriptors-on-MATH Lvl 5.json, descriptors-off-MATH Lvl 5.json
+
+llm-training: not scored together, llm-training: made before its build of 2026-12-23 14:35, to be run again: descriptors-off-MATH Lvl 5.json
+
+llm-training, whole project: typical error, each run on what it forecast | on the 201 projects every run forecast, with the share over at r 0.8
+  less base.model: 201 of 500 forecast, 74% | 74%, 0.60
+  less base.model, base.MATH Lvl 5: 226 of 500 forecast, 78% | 75%, 0.59
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check less base.model: exceeded at r 0.8 in 0.60
+      check less base.model, base.MATH Lvl 5: exceeded at r 0.8 in 0.59
+
+== llm-training MMLU-PRO less base.model+base.MMLU-PRO  (made 2026-12-23 14:36)
+
+descriptors-less-base.model-base.MMLU-PRO-MMLU-PRO: llm-training MMLU-PRO, 500 projects tested
+  whole project: model 39%, baseline 28%, scored on 186 (forecast: model 226, baseline 189, both 186)
+  over at r 0.5 (nominal 0.50): model 0.52, baseline 0.48
+  over at r 0.8 (nominal 0.20): model 0.33, baseline 0.47
+  over at r 0.9 (nominal 0.10): model 0.30, baseline 0.44
+  step leaderboard (n 500): model 42%, plain 57%, over at r 0.5 / 0.8 0.53 / 0.36
+
+llm-training: not scored together, llm-training: made before its build of 2026-12-23 14:35, to be run again: descriptors-on-MMLU-PRO.json, descriptors-off-MMLU-PRO.json
+
+llm-training: not scored together, llm-training: made before its build of 2026-12-23 14:35, to be run again: descriptors-off-MMLU-PRO.json
+
+llm-training, whole project: typical error, each run on what it forecast | on the 201 projects every run forecast, with the share over at r 0.8
+  less base.model: 201 of 500 forecast, 33% | 33%, 0.45
+  less base.model, base.MMLU-PRO: 226 of 500 forecast, 42% | 37%, 0.33
+
+== llm-training GPQA less base.model+base.GPQA  (made 2026-12-23 14:36)
+
+descriptors-less-base.model-base.GPQA-GPQA: llm-training GPQA, 500 projects tested
+  whole project: model 55%, baseline 65%, scored on 186 (forecast: model 226, baseline 189, both 186)
+  over at r 0.5 (nominal 0.50): model 0.46, baseline 0.50
+  over at r 0.8 (nominal 0.20): model 0.37, baseline 0.46
+  over at r 0.9 (nominal 0.10): model 0.33, baseline 0.45
+  step leaderboard (n 500): model 62%, plain 65%, over at r 0.5 / 0.8 0.49 / 0.40
+
+llm-training: not scored together, llm-training: made before its build of 2026-12-23 14:35, to be run again: descriptors-on-GPQA.json, descriptors-off-GPQA.json
+
+llm-training: not scored together, llm-training: made before its build of 2026-12-23 14:35, to be run again: descriptors-off-GPQA.json
+
+llm-training, whole project: typical error, each run on what it forecast | on the 201 projects every run forecast, with the share over at r 0.8
+  less base.model: 201 of 500 forecast, 67% | 67%, 0.46
+  less base.model, base.GPQA: 226 of 500 forecast, 62% | 60%, 0.39
+
+== llm-training BBH less base.model+base.BBH  (made 2026-12-23 14:36)
+
+descriptors-less-base.model-base.BBH-BBH: llm-training BBH, 500 projects tested
+  whole project: model 38%, baseline 36%, scored on 186 (forecast: model 226, baseline 189, both 186)
+  over at r 0.5 (nominal 0.50): model 0.38, baseline 0.46
+  over at r 0.8 (nominal 0.20): model 0.31, baseline 0.44
+  over at r 0.9 (nominal 0.10): model 0.27, baseline 0.42
+  step leaderboard (n 500): model 43%, plain 45%, over at r 0.5 / 0.8 0.41 / 0.34
+
+llm-training: not scored together, llm-training: made before its build of 2026-12-23 14:35, to be run again: descriptors-on-BBH.json, descriptors-off-BBH.json
+
+llm-training: not scored together, llm-training: made before its build of 2026-12-23 14:35, to be run again: descriptors-off-BBH.json
+
+llm-training, whole project: typical error, each run on what it forecast | on the 201 projects every run forecast, with the share over at r 0.8
+  less base.model: 201 of 500 forecast, 36% | 36%, 0.45
+  less base.model, base.BBH: 226 of 500 forecast, 43% | 38%, 0.32
+
+== llm-training MUSR less base.MUSR  (made 2026-12-23 16:18)
+
+descriptors-less-base.MUSR-MUSR: llm-training MUSR, 500 projects tested
+  whole project: model 41%, baseline 45%, scored on 189 (forecast: model 346, baseline 189, both 189)
+  over at r 0.5 (nominal 0.50): model 0.37, baseline 0.44
+  over at r 0.8 (nominal 0.20): model 0.23, baseline 0.38
+  over at r 0.9 (nominal 0.10): model 0.17, baseline 0.36
+  step leaderboard (n 500): model 40%, plain 46%, over at r 0.5 / 0.8 0.43 / 0.24
+
+llm-training, whole project: typical error, each run on what it forecast | on the 346 projects every run forecast, with the share over at r 0.8
+  on: 346 of 500 forecast, 28% | 28%, 0.18
+  less base.MUSR: 346 of 500 forecast, 40% | 40%, 0.24
+  off: 346 of 500 forecast, 47% | 47%, 0.23
+
+llm-training, whole project: typical error, each run on what it forecast | on the 346 projects every run forecast, with the share over at r 0.8
+  less base.MUSR: 346 of 500 forecast, 40% | 40%, 0.24
+  off: 346 of 500 forecast, 47% | 47%, 0.23
+
+== llm-training IFEval less base.IFEval  (made 2026-12-23 16:18)
+
+descriptors-less-base.IFEval-IFEval: llm-training IFEval, 500 projects tested
+  whole project: model 36%, baseline 25%, scored on 189 (forecast: model 346, baseline 189, both 189)
+  over at r 0.5 (nominal 0.50): model 0.63, baseline 0.52
+  over at r 0.8 (nominal 0.20): model 0.46, baseline 0.47
+  over at r 0.9 (nominal 0.10): model 0.39, baseline 0.44
+  step leaderboard (n 500): model 37%, plain 44%, over at r 0.5 / 0.8 0.67 / 0.49
+
+llm-training, whole project: typical error, each run on what it forecast | on the 346 projects every run forecast, with the share over at r 0.8
+  on: 346 of 500 forecast, 28% | 28%, 0.26
+  less base.IFEval: 346 of 500 forecast, 37% | 37%, 0.49
+  off: 346 of 500 forecast, 44% | 44%, 0.36
+
+llm-training, whole project: typical error, each run on what it forecast | on the 346 projects every run forecast, with the share over at r 0.8
+  less base.IFEval: 346 of 500 forecast, 37% | 37%, 0.49
+  off: 346 of 500 forecast, 44% | 44%, 0.36
+
+== llm-training GPQA less base.GPQA  (made 2026-12-23 16:18)
+
+descriptors-less-base.GPQA-GPQA: llm-training GPQA, 500 projects tested
+  whole project: model 48%, baseline 65%, scored on 189 (forecast: model 346, baseline 189, both 189)
+  over at r 0.5 (nominal 0.50): model 0.55, baseline 0.51
+  over at r 0.8 (nominal 0.20): model 0.33, baseline 0.47
+  over at r 0.9 (nominal 0.10): model 0.26, baseline 0.46
+  step leaderboard (n 500): model 65%, plain 68%, over at r 0.5 / 0.8 0.63 / 0.42
+
+llm-training, whole project: typical error, each run on what it forecast | on the 346 projects every run forecast, with the share over at r 0.8
+  on: 346 of 500 forecast, 36% | 36%, 0.37
+  less base.GPQA: 346 of 500 forecast, 65% | 65%, 0.42
+  off: 346 of 500 forecast, 68% | 68%, 0.38
+
+llm-training, whole project: typical error, each run on what it forecast | on the 346 projects every run forecast, with the share over at r 0.8
+  less base.GPQA: 346 of 500 forecast, 65% | 65%, 0.42
+  off: 346 of 500 forecast, 68% | 68%, 0.38
+
+== llm-training BBH less base.BBH  (made 2026-12-23 16:18)
+
+descriptors-less-base.BBH-BBH: llm-training BBH, 500 projects tested
+  whole project: model 37%, baseline 36%, scored on 189 (forecast: model 346, baseline 189, both 189)
+  over at r 0.5 (nominal 0.50): model 0.58, baseline 0.47
+  over at r 0.8 (nominal 0.20): model 0.44, baseline 0.44
+  over at r 0.9 (nominal 0.10): model 0.27, baseline 0.43
+  step leaderboard (n 500): model 39%, plain 46%, over at r 0.5 / 0.8 0.62 / 0.46
+
+llm-training, whole project: typical error, each run on what it forecast | on the 346 projects every run forecast, with the share over at r 0.8
+  on: 346 of 500 forecast, 12% | 12%, 0.26
+  less base.BBH: 346 of 500 forecast, 39% | 39%, 0.46
+  off: 346 of 500 forecast, 46% | 46%, 0.40
+
+llm-training, whole project: typical error, each run on what it forecast | on the 346 projects every run forecast, with the share over at r 0.8
+  less base.BBH: 346 of 500 forecast, 39% | 39%, 0.46
+  off: 346 of 500 forecast, 46% | 46%, 0.40
+
+== llm-training MATH Lvl 5 less base.MATH Lvl 5  (made 2026-12-23 16:18)
+
+descriptors-less-base.MATH-Lvl-5-MATH Lvl 5: llm-training MATH Lvl 5, 500 projects tested
+  whole project: model 133%, baseline 60%, scored on 189 (forecast: model 346, baseline 189, both 189)
+  over at r 0.5 (nominal 0.50): model 0.81, baseline 0.63
+  over at r 0.8 (nominal 0.20): model 0.63, baseline 0.62
+  over at r 0.9 (nominal 0.10): model 0.58, baseline 0.60
+  step leaderboard (n 500): model 152%, plain 119%, over at r 0.5 / 0.8 0.82 / 0.67
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.63
+      check baseline: exceeded at r 0.8 in 0.62
+
+llm-training, whole project: typical error, each run on what it forecast | on the 346 projects every run forecast, with the share over at r 0.8
+  on: 346 of 500 forecast, 30% | 30%, 0.39
+  less base.MATH Lvl 5: 346 of 500 forecast, 152% | 152%, 0.67
+  off: 346 of 500 forecast, 116% | 116%, 0.55
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check less base.MATH Lvl 5: exceeded at r 0.8 in 0.67; typical error 152%
+      check off: exceeded at r 0.8 in 0.55
+
+llm-training, whole project: typical error, each run on what it forecast | on the 346 projects every run forecast, with the share over at r 0.8
+  less base.MATH Lvl 5: 346 of 500 forecast, 152% | 152%, 0.67
+  off: 346 of 500 forecast, 116% | 116%, 0.55
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check less base.MATH Lvl 5: exceeded at r 0.8 in 0.67; typical error 152%
+      check off: exceeded at r 0.8 in 0.55
+
+== llm-training MMLU-PRO less base.MMLU-PRO  (made 2026-12-23 16:18)
+
+descriptors-less-base.MMLU-PRO-MMLU-PRO: llm-training MMLU-PRO, 500 projects tested
+  whole project: model 37%, baseline 29%, scored on 189 (forecast: model 346, baseline 189, both 189)
+  over at r 0.5 (nominal 0.50): model 0.60, baseline 0.49
+  over at r 0.8 (nominal 0.20): model 0.35, baseline 0.48
+  over at r 0.9 (nominal 0.10): model 0.32, baseline 0.45
+  step leaderboard (n 500): model 46%, plain 58%, over at r 0.5 / 0.8 0.65 / 0.43
+
+llm-training, whole project: typical error, each run on what it forecast | on the 346 projects every run forecast, with the share over at r 0.8
+  on: 346 of 500 forecast, 11% | 11%, 0.32
+  less base.MMLU-PRO: 346 of 500 forecast, 46% | 46%, 0.43
+  off: 346 of 500 forecast, 58% | 58%, 0.42
+
+llm-training, whole project: typical error, each run on what it forecast | on the 346 projects every run forecast, with the share over at r 0.8
+  less base.MMLU-PRO: 346 of 500 forecast, 46% | 46%, 0.43
+  off: 346 of 500 forecast, 58% | 58%, 0.42
+

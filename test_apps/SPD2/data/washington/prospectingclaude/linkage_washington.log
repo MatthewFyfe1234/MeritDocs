@@ -1,0 +1,11 @@
+washington: the noise 1.38 in log, each effect 0.3; rank correlation of the agents' estimates with their true effects
+  made, 24 agents and tools, 20 records an agent:
+    own tool: together +0.53, plain +0.53, leak +0.53; pairs in order 0.69
+    two, linked: together +0.60, plain +0.58, leak +0.27; pairs in order 0.72
+    islands: together +0.65, plain +0.64, leak +0.18; pairs in order 0.75 within a group, 0.74 between groups
+    everyone's: together +0.63, plain +0.63, leak +0.03; pairs in order 0.73
+    islands, half the groups' agents better: together +0.64, plain +0.66, leak +0.22; pairs in order 0.75 within a group, 0.74 between groups; those groups' agents read as better by +0.09, truly +0.30
+    islands, half the groups' tools better: together +0.60, plain +0.57, leak +0.27; pairs in order 0.74 within a group, 0.72 between groups; those groups' agents read as better by +0.09, truly -0.01
+    everyone's, half the groups' agents better: together +0.69, plain +0.68, leak +0.06; pairs in order 0.74 within a group, 0.76 between groups; those groups' agents read as better by +0.14, truly +0.32
+  real, the agency: 37746 steps, 833 agents with 10+ and 1051 agencys; 2% of them with one agency only, 100% in the largest linked set
+    together +0.69, plain +0.65, leak +0.05; pairs in order 0.75

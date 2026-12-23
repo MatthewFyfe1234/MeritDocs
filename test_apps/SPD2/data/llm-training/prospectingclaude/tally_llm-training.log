@@ -1,0 +1,91 @@
+
+evaluation-minutes-tally-none: llm-training minutes, 251 projects tested
+  whole project: model 16%, baseline 15%, scored on 43 (forecast: model 49, baseline 43, both 43)
+  over at r 0.5 (nominal 0.50): model 0.44, baseline 0.47
+  over at r 0.8 (nominal 0.20): model 0.33, baseline 0.28
+  over at r 0.9 (nominal 0.10): model 0.23, baseline 0.23
+  step evaluate (n 118): model 21%, plain 49%, over at r 0.5 / 0.8 0.43 / 0.31
+  step initialise (n 118): model 47%, plain 44%, over at r 0.5 / 0.8 0.45 / 0.40
+  step train (n 118): model 16%, plain 53%, over at r 0.5 / 0.8 0.40 / 0.29
+  step upload (n 133): model 78%, plain 98%, over at r 0.5 / 0.8 0.14 / 0.00
+
+tally-hour: {'23': 414, '20': 425, '08': 413, '11': 402, '10': 349, '09': 438, '15': 399, '16': 525, '06': 550, '18': 442, '19': 429, '14': 352, '04': 462, '00': 334, '21': 391, '13': 402, '01': 387, '05': 457, '12': 387, '02': 472, '22': 479, '17': 441, '03': 503, '07': 391}
+
+evaluation-minutes-tally-hour: llm-training minutes, 251 projects tested
+  whole project: model 17%, baseline 15%, scored on 43 (forecast: model 49, baseline 43, both 43)
+  over at r 0.5 (nominal 0.50): model 0.40, baseline 0.47
+  over at r 0.8 (nominal 0.20): model 0.33, baseline 0.28
+  over at r 0.9 (nominal 0.10): model 0.26, baseline 0.23
+  step evaluate (n 118): model 22%, plain 49%, over at r 0.5 / 0.8 0.43 / 0.31
+  step initialise (n 118): model 45%, plain 44%, over at r 0.5 / 0.8 0.45 / 0.40
+  step train (n 118): model 14%, plain 53%, over at r 0.5 / 0.8 0.38 / 0.24
+  step upload (n 133): model 78%, plain 98%, over at r 0.5 / 0.8 0.14 / 0.00
+
+tally-hour-placebo: {'17': 441, '14': 352, '01': 387, '22': 479, '08': 413, '04': 462, '10': 349, '12': 387, '09': 438, '00': 334, '15': 399, '05': 457, '16': 525, '20': 425, '21': 391, '06': 550, '23': 414, '18': 442, '03': 503, '13': 402, '07': 391, '11': 402, '19': 429, '02': 472}
+
+evaluation-minutes-tally-hour-placebo: llm-training minutes, 251 projects tested
+  whole project: model 24%, baseline 15%, scored on 43 (forecast: model 49, baseline 43, both 43)
+  over at r 0.5 (nominal 0.50): model 0.40, baseline 0.47
+  over at r 0.8 (nominal 0.20): model 0.40, baseline 0.28
+  over at r 0.9 (nominal 0.10): model 0.28, baseline 0.23
+  step evaluate (n 118): model 22%, plain 49%, over at r 0.5 / 0.8 0.33 / 0.29
+  step initialise (n 118): model 46%, plain 44%, over at r 0.5 / 0.8 0.43 / 0.40
+  step train (n 118): model 21%, plain 53%, over at r 0.5 / 0.8 0.21 / 0.19
+  step upload (n 133): model 78%, plain 98%, over at r 0.5 / 0.8 0.14 / 0.00
+
+tally-weekday: {'Wed': 2033, 'Thu': 2593, 'Fri': 1658, 'Mon': 940, 'Sat': 953, 'Tue': 1110, 'Sun': 957}
+
+evaluation-minutes-tally-weekday: llm-training minutes, 251 projects tested
+  whole project: model 20%, baseline 15%, scored on 43 (forecast: model 49, baseline 43, both 43)
+  over at r 0.5 (nominal 0.50): model 0.40, baseline 0.47
+  over at r 0.8 (nominal 0.20): model 0.37, baseline 0.28
+  over at r 0.9 (nominal 0.10): model 0.30, baseline 0.23
+  step evaluate (n 118): model 19%, plain 49%, over at r 0.5 / 0.8 0.33 / 0.29
+  step initialise (n 118): model 50%, plain 44%, over at r 0.5 / 0.8 0.48 / 0.48
+  step train (n 118): model 15%, plain 53%, over at r 0.5 / 0.8 0.33 / 0.26
+  step upload (n 133): model 87%, plain 98%, over at r 0.5 / 0.8 0.43 / 0.14
+
+tally-weekday-placebo: {'Mon': 940, 'Sat': 953, 'Wed': 2033, 'Fri': 1658, 'Thu': 2593, 'Sun': 957, 'Tue': 1110}
+
+evaluation-minutes-tally-weekday-placebo: llm-training minutes, 251 projects tested
+  whole project: model 17%, baseline 15%, scored on 43 (forecast: model 49, baseline 43, both 43)
+  over at r 0.5 (nominal 0.50): model 0.42, baseline 0.47
+  over at r 0.8 (nominal 0.20): model 0.37, baseline 0.28
+  over at r 0.9 (nominal 0.10): model 0.28, baseline 0.23
+  step evaluate (n 118): model 21%, plain 49%, over at r 0.5 / 0.8 0.31 / 0.29
+  step initialise (n 118): model 48%, plain 44%, over at r 0.5 / 0.8 0.43 / 0.43
+  step train (n 118): model 16%, plain 53%, over at r 0.5 / 0.8 0.31 / 0.29
+  step upload (n 133): model 100%, plain 98%, over at r 0.5 / 0.8 0.57 / 0.29
+
+tally-month: {'03': 273, '04': 1304, '05': 1592, '09': 859, '10': 3698, '11': 288, '01': 623, '02': 555, '06': 150, '07': 172, '08': 303, '12': 427}
+
+evaluation-minutes-tally-month: llm-training minutes, 251 projects tested
+  whole project: model 16%, baseline 15%, scored on 43 (forecast: model 49, baseline 43, both 43)
+  over at r 0.5 (nominal 0.50): model 0.40, baseline 0.47
+  over at r 0.8 (nominal 0.20): model 0.28, baseline 0.28
+  over at r 0.9 (nominal 0.10): model 0.19, baseline 0.23
+  step evaluate (n 118): model 21%, plain 49%, over at r 0.5 / 0.8 0.38 / 0.26
+  step initialise (n 118): model 44%, plain 44%, over at r 0.5 / 0.8 0.40 / 0.36
+  step train (n 118): model 16%, plain 53%, over at r 0.5 / 0.8 0.33 / 0.24
+  step upload (n 133): model 78%, plain 98%, over at r 0.5 / 0.8 0.14 / 0.00
+
+tally-month-placebo: {'10': 3698, '02': 555, '01': 623, '12': 427, '03': 273, '11': 288, '04': 1304, '08': 303, '09': 859, '07': 172, '05': 1592, '06': 150}
+
+evaluation-minutes-tally-month-placebo: llm-training minutes, 251 projects tested
+  whole project: model 17%, baseline 15%, scored on 43 (forecast: model 49, baseline 43, both 43)
+  over at r 0.5 (nominal 0.50): model 0.49, baseline 0.47
+  over at r 0.8 (nominal 0.20): model 0.40, baseline 0.28
+  over at r 0.9 (nominal 0.10): model 0.33, baseline 0.23
+  step evaluate (n 118): model 19%, plain 49%, over at r 0.5 / 0.8 0.40 / 0.33
+  step initialise (n 118): model 52%, plain 44%, over at r 0.5 / 0.8 0.48 / 0.43
+  step train (n 118): model 25%, plain 53%, over at r 0.5 / 0.8 0.43 / 0.36
+  step upload (n 133): model 92%, plain 98%, over at r 0.5 / 0.8 0.14 / 0.00
+
+llm-training, whole project: typical error, each run on what it forecast | on the 49 projects every run forecast, with the share over at r 0.8
+  none: 49 of 251 forecast, 20% | 20%, 0.29
+  tally-hour: 49 of 251 forecast, 23% | 23%, 0.29
+  tally-hour-placebo: 49 of 251 forecast, 31% | 31%, 0.35
+  tally-weekday: 49 of 251 forecast, 25% | 25%, 0.35
+  tally-weekday-placebo: 49 of 251 forecast, 19% | 19%, 0.37
+  tally-month: 49 of 251 forecast, 20% | 20%, 0.24
+  tally-month-placebo: 49 of 251 forecast, 20% | 20%, 0.35

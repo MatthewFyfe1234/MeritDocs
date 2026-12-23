@@ -28,7 +28,10 @@ from simulation.workers import when
 MIN = 10
 RUNS = [("hot", "work", ("task", "area")), ("levy", "hours", ("order", "quantity")),
         ("msha", "hours", ("inspection", "employees")), ("sf-buildings", "days", ("permit", "units")),
-        ("bpic2012", "work", ("application", "amount"))]
+        ("bpic2012", "work", ("application", "amount")),
+        # 2026-12-23: a repair order's estimated hours; a run's accelerators
+        ("cincinnati-fleet", "downtime hours", ("repair", "estimated hours")),
+        ("llm-training", "minutes", ("model", "accelerators"))]
 
 
 def run(dataset, metric, key, say):

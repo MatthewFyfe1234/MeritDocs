@@ -1,7 +1,163 @@
-== mimic-iv-hospital
+== mimic-iv-hospital  (made 2026-12-22 19:22)
 mimic-iv-hospital duration: each band forecast from the band before and from its own; median |log(actual / forecast)| on the steps both forecast
   2011 - 2013: from 2008 - 2010 0.782, from its own 0.781 (4771 steps); the earlier band closer on 50%
   2014 - 2016: from 2011 - 2013 0.789, from its own 0.752 (3614 steps); the earlier band closer on 48%
+    on the 3376 steps all four forecast: the band before 0.773, the two before 0.756, every band before 0.756, its own 0.741
   2017 - 2019: from 2014 - 2016 0.762, from its own 0.807 (3176 steps); the earlier band closer on 53%
+    on the 2808 steps all four forecast: the band before 0.742, the two before 0.742, every band before 0.736, its own 0.785
   2020 - 2022: from 2017 - 2019 0.784, from its own 0.764 (1171 steps); the earlier band closer on 49%
+    on the 1049 steps all four forecast: the band before 0.762, the two before 0.744, every band before 0.762, its own 0.749
+
+== sf-buildings  (made 2026-12-22 19:16)
+sf-buildings days: each band forecast from the band before and from its own; median |log(actual / forecast)| on the steps both forecast
+  2018: from 2017 0.830, from its own 0.830 (21519 steps); the earlier band closer on 50%
+
+== scales  (made 2026-12-22 19:16)
+scales duration: each band forecast from the band before and from its own; median |log(actual / forecast)| on the steps both forecast
+  2014: no step forecast both ways
+  2015: from 2014 0.949, from its own 0.605 (2235 steps); the earlier band closer on 24%
+    on the 2235 steps all four forecast: the band before 0.949, the two before 0.949, every band before 0.949, its own 0.605
+  2016: from 2015 0.560, from its own 0.576 (8749 steps); the earlier band closer on 45%
+    on the 8749 steps all four forecast: the band before 0.560, the two before 0.565, every band before 0.565, its own 0.576
+  2017: from 2016 0.573, from its own 0.560 (7967 steps); the earlier band closer on 44%
+    on the 7967 steps all four forecast: the band before 0.573, the two before 0.560, every band before 0.560, its own 0.560
+  2018: from 2017 0.585, from its own 0.560 (6713 steps); the earlier band closer on 46%
+    on the 6713 steps all four forecast: the band before 0.585, the two before 0.571, every band before 0.564, its own 0.560
+  2019: from 2018 0.554, from its own 0.554 (4241 steps); the earlier band closer on 42%
+    on the 4241 steps all four forecast: the band before 0.554, the two before 0.545, every band before 0.546, its own 0.554
+  2020: from 2019 0.560, from its own 0.591 (1253 steps); the earlier band closer on 45%
+    on the 1253 steps all four forecast: the band before 0.560, the two before 0.551, every band before 0.561, its own 0.591
+  2021: from 2020 0.847, from its own 0.582 (47 steps); the earlier band closer on 32%
+    on the 47 steps all four forecast: the band before 0.847, the two before 0.773, every band before 0.880, its own 0.582
+
+== nyc-trees  (made 2026-12-22 19:16)
+nyc-trees days: each band forecast from the band before and from its own; median |log(actual / forecast)| on the steps both forecast
+  2015: no step forecast both ways
+  2016: from 2015 0.847, from its own 0.733 (911 steps); the earlier band closer on 41%
+    on the 911 steps all four forecast: the band before 0.847, the two before 0.847, every band before 0.847, its own 0.733
+  2017: from 2016 1.202, from its own 0.649 (17437 steps); the earlier band closer on 28%
+    on the 17385 steps all four forecast: the band before 1.201, the two before 1.011, every band before 1.011, its own 0.649
+  2018: from 2017 0.818, from its own 0.716 (15264 steps); the earlier band closer on 45%
+    on the 15083 steps all four forecast: the band before 0.814, the two before 0.837, every band before 0.845, its own 0.714
+  2019: from 2018 0.812, from its own 0.673 (14357 steps); the earlier band closer on 43%
+    on the 14188 steps all four forecast: the band before 0.811, the two before 0.816, every band before 0.807, its own 0.671
+
+== taipei  (made 2026-12-22 19:16)
+taipei days: each band forecast from the band before and from its own; median |log(actual / forecast)| on the steps both forecast
+  1997: no step forecast both ways
+  1998: no step forecast both ways
+  1999: from 1998 0.834, from its own 1.073 (8 steps); the earlier band closer on 50%
+    on the 8 steps all four forecast: the band before 0.834, the two before 0.834, every band before 0.834, its own 1.073
+  2000: from 1999 0.897, from its own 0.445 (20 steps); the earlier band closer on 30%
+    on the 20 steps all four forecast: the band before 0.897, the two before 0.897, every band before 0.897, its own 0.445
+  2001: from 2000 0.633, from its own 0.521 (371 steps); the earlier band closer on 46%
+    on the 371 steps all four forecast: the band before 0.633, the two before 0.612, every band before 0.622, its own 0.521
+  2002: from 2001 0.575, from its own 0.560 (573 steps); the earlier band closer on 44%
+    on the 569 steps all four forecast: the band before 0.575, the two before 0.543, every band before 0.576, its own 0.560
+  2003: from 2002 0.516, from its own 0.541 (894 steps); the earlier band closer on 51%
+    on the 756 steps all four forecast: the band before 0.522, the two before 0.574, every band before 0.618, its own 0.525
+  2004: from 2003 0.594, from its own 0.518 (1112 steps); the earlier band closer on 44%
+    on the 1044 steps all four forecast: the band before 0.546, the two before 0.509, every band before 0.499, its own 0.497
+  2005: from 2004 0.504, from its own 0.452 (1381 steps); the earlier band closer on 46%
+    on the 1252 steps all four forecast: the band before 0.501, the two before 0.422, every band before 0.411, its own 0.452
+  2006: from 2005 0.486, from its own 0.501 (1281 steps); the earlier band closer on 50%
+    on the 1194 steps all four forecast: the band before 0.484, the two before 0.441, every band before 0.441, its own 0.499
+  2007: from 2006 0.503, from its own 0.475 (1210 steps); the earlier band closer on 48%
+    on the 1095 steps all four forecast: the band before 0.499, the two before 0.460, every band before 0.442, its own 0.470
+  2008: from 2007 0.584, from its own 0.527 (733 steps); the earlier band closer on 50%
+    on the 683 steps all four forecast: the band before 0.582, the two before 0.514, every band before 0.522, its own 0.532
+  2009: from 2008 0.576, from its own 0.515 (758 steps); the earlier band closer on 48%
+    on the 695 steps all four forecast: the band before 0.566, the two before 0.540, every band before 0.498, its own 0.509
+  2010: from 2009 0.496, from its own 0.529 (667 steps); the earlier band closer on 51%
+    on the 608 steps all four forecast: the band before 0.497, the two before 0.482, every band before 0.451, its own 0.532
+  2011: from 2010 0.575, from its own 0.602 (717 steps); the earlier band closer on 49%
+    on the 658 steps all four forecast: the band before 0.579, the two before 0.582, every band before 0.454, its own 0.594
+  2012: from 2011 0.598, from its own 0.390 (581 steps); the earlier band closer on 36%
+    on the 540 steps all four forecast: the band before 0.585, the two before 0.492, every band before 0.491, its own 0.390
+  2013: from 2012 0.440, from its own 0.482 (439 steps); the earlier band closer on 52%
+    on the 396 steps all four forecast: the band before 0.445, the two before 0.559, every band before 0.480, its own 0.489
+  2014: from 2013 0.454, from its own 0.389 (519 steps); the earlier band closer on 45%
+    on the 475 steps all four forecast: the band before 0.451, the two before 0.479, every band before 0.439, its own 0.387
+  2015: from 2014 0.447, from its own 0.438 (347 steps); the earlier band closer on 54%
+    on the 301 steps all four forecast: the band before 0.447, the two before 0.601, every band before 0.457, its own 0.456
+  2016: from 2015 0.461, from its own 0.445 (216 steps); the earlier band closer on 52%
+    on the 182 steps all four forecast: the band before 0.461, the two before 0.671, every band before 0.421, its own 0.443
+  2017: from 2016 0.453, from its own 0.467 (396 steps); the earlier band closer on 50%
+    on the 390 steps all four forecast: the band before 0.451, the two before 0.419, every band before 0.484, its own 0.473
+  2018: from 2017 0.504, from its own 0.403 (188 steps); the earlier band closer on 47%
+    on the 164 steps all four forecast: the band before 0.473, the two before 0.563, every band before 0.552, its own 0.409
+  2019: from 2018 0.452, from its own 0.347 (348 steps); the earlier band closer on 42%
+    on the 323 steps all four forecast: the band before 0.462, the two before 0.364, every band before 0.442, its own 0.338
+  2020: from 2019 0.351, from its own 0.358 (578 steps); the earlier band closer on 48%
+    on the 564 steps all four forecast: the band before 0.352, the two before 0.326, every band before 0.418, its own 0.358
+  2021: from 2020 0.329, from its own 0.352 (223 steps); the earlier band closer on 49%
+    on the 211 steps all four forecast: the band before 0.329, the two before 0.396, every band before 0.389, its own 0.352
+  2022: from 2021 0.331, from its own 0.178 (24 steps); the earlier band closer on 42%
+    on the 21 steps all four forecast: the band before 0.269, the two before 0.529, every band before 0.319, its own 0.199
+  2023: no step forecast both ways
+  2024: no step forecast both ways
+
+== cincinnati-fleet  (made 2026-12-23 10:26)
+cincinnati-fleet downtime hours: each band forecast from the band before and from its own; median |log(actual / forecast)| on the steps both forecast
+  2008: from 2007 2.617, from its own 2.355 (46 steps); the earlier band closer on 43%
+  2009: from 2008 1.092, from its own 0.891 (1399 steps); the earlier band closer on 46%
+    on the 1399 steps all four forecast: the band before 1.092, the two before 1.089, every band before 1.089, its own 0.891
+  2010: from 2009 0.783, from its own 0.730 (1492 steps); the earlier band closer on 45%
+    on the 1406 steps all four forecast: the band before 0.759, the two before 0.769, every band before 0.769, its own 0.705
+  2011: from 2010 1.075, from its own 1.119 (1216 steps); the earlier band closer on 52%
+    on the 1103 steps all four forecast: the band before 1.059, the two before 1.046, every band before 1.104, its own 1.103
+  2012: from 2011 2.474, from its own 1.899 (1429 steps); the earlier band closer on 42%
+    on the 1320 steps all four forecast: the band before 2.479, the two before 2.314, every band before 2.226, its own 1.840
+  2013: from 2012 2.275, from its own 2.361 (1434 steps); the earlier band closer on 53%
+    on the 1249 steps all four forecast: the band before 2.316, the two before 2.361, every band before 2.444, its own 2.366
+  2014: from 2013 2.181, from its own 1.991 (1416 steps); the earlier band closer on 45%
+    on the 1209 steps all four forecast: the band before 2.125, the two before 2.005, every band before 2.249, its own 1.915
+  2015: from 2014 1.963, from its own 1.825 (1614 steps); the earlier band closer on 46%
+    on the 1397 steps all four forecast: the band before 1.966, the two before 1.804, every band before 1.986, its own 1.833
+  2016: from 2015 1.806, from its own 1.698 (1657 steps); the earlier band closer on 44%
+    on the 1439 steps all four forecast: the band before 1.822, the two before 1.823, every band before 1.795, its own 1.703
+  2017: from 2016 1.836, from its own 1.821 (1503 steps); the earlier band closer on 50%
+    on the 1362 steps all four forecast: the band before 1.827, the two before 1.835, every band before 1.985, its own 1.862
+  2018: from 2017 1.931, from its own 1.662 (1621 steps); the earlier band closer on 45%
+    on the 1411 steps all four forecast: the band before 1.948, the two before 1.956, every band before 1.997, its own 1.671
+  2019: from 2018 1.580, from its own 1.575 (1663 steps); the earlier band closer on 53%
+    on the 1482 steps all four forecast: the band before 1.579, the two before 1.617, every band before 1.926, its own 1.604
+  2020: from 2019 1.480, from its own 1.445 (1615 steps); the earlier band closer on 44%
+    on the 1491 steps all four forecast: the band before 1.445, the two before 1.378, every band before 1.705, its own 1.427
+  2021: from 2020 1.593, from its own 1.566 (1508 steps); the earlier band closer on 52%
+    on the 1378 steps all four forecast: the band before 1.563, the two before 1.571, every band before 1.686, its own 1.618
+  2022: from 2021 1.599, from its own 1.540 (1654 steps); the earlier band closer on 46%
+    on the 1479 steps all four forecast: the band before 1.605, the two before 1.578, every band before 1.660, its own 1.516
+  2023: from 2022 1.369, from its own 1.477 (951 steps); the earlier band closer on 52%
+    on the 825 steps all four forecast: the band before 1.341, the two before 1.494, every band before 1.458, its own 1.432
+
+== msha  (made 2026-12-22 19:16)
+msha days: each band forecast from the band before and from its own; median |log(actual / forecast)| on the steps both forecast
+  2018: from 2017 0.260, from its own 0.225 (47969 steps); the earlier band closer on 47%
+
+== llm-training  (made 2026-12-23 14:12)
+llm-training minutes: each band forecast from the band before and from its own; median |log(actual / forecast)| on the steps both forecast
+  2023: from 2022 1.750, from its own 0.150 (9 steps); the earlier band closer on 0%
+  2024: from 2023 1.440, from its own 0.725 (321 steps); the earlier band closer on 19%
+    on the 321 steps all four forecast: the band before 1.440, the two before 1.440, every band before 1.440, its own 0.725
+  2025: from 2024 0.267, from its own 0.102 (1334 steps); the earlier band closer on 25%
+    on the 1331 steps all four forecast: the band before 0.267, the two before 0.267, every band before 0.267, its own 0.102
+
+== washington  (made 2026-12-22 19:16)
+washington days: each band forecast from the band before and from its own; median |log(actual / forecast)| on the steps both forecast
+  2016: from 2013 0.507, from its own 0.407 (435 steps); the earlier band closer on 46%
+  2017: no step forecast both ways
+  2018: no step forecast both ways
+  2019: from 2018 1.466, from its own 0.983 (993 steps); the earlier band closer on 37%
+    on the 993 steps all four forecast: the band before 1.466, the two before 1.394, every band before 1.391, its own 0.983
+  2020: from 2019 0.930, from its own 0.795 (8729 steps); the earlier band closer on 45%
+    on the 8718 steps all four forecast: the band before 0.930, the two before 0.931, every band before 0.931, its own 0.795
+  2021: from 2020 0.905, from its own 0.860 (9496 steps); the earlier band closer on 48%
+    on the 9285 steps all four forecast: the band before 0.898, the two before 0.847, every band before 0.841, its own 0.856
+  2022: from 2021 0.858, from its own 0.813 (9464 steps); the earlier band closer on 48%
+    on the 9036 steps all four forecast: the band before 0.850, the two before 0.810, every band before 0.793, its own 0.803
+  2023: from 2022 0.887, from its own 0.831 (10315 steps); the earlier band closer on 47%
+    on the 9885 steps all four forecast: the band before 0.875, the two before 0.839, every band before 0.804, its own 0.823
+  2024: from 2023 0.866, from its own 0.781 (9767 steps); the earlier band closer on 46%
+    on the 9303 steps all four forecast: the band before 0.865, the two before 0.807, every band before 0.788, its own 0.784
 

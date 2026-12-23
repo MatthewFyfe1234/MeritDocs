@@ -31,3 +31,66 @@ descriptors-categorical-without-case-type-duration: mimic-iv-hospital duration, 
 
 mimic-iv-hospital: not scored together, mimic-iv-hospital: made before its build of 2026-12-15 16:49, to be run again: descriptors-categorical-duration.json, descriptors-off-duration.json
 
+== llm-training IFEval  (made 2026-12-23 14:19)
+
+descriptors-categorical-without-safeguards-removed-IFEval: llm-training IFEval, 500 projects tested
+  whole project: model 49%, baseline 9%, scored on 8 (forecast: model 13, baseline 8, both 8)
+  over at r 0.5 (nominal 0.50): model 0.00, baseline 0.12
+  over at r 0.8 (nominal 0.20): model 0.00, baseline 0.00
+  over at r 0.9 (nominal 0.10): model 0.00, baseline 0.00
+  step leaderboard (n 500): model 50%, plain 49%, over at r 0.5 / 0.8 0.00 / 0.00
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: rarely exceeded at r 0.8 (0.00)
+      check baseline: rarely exceeded at r 0.8 (0.00)
+
+llm-training, whole project: typical error, each run on what it forecast | on the 13 projects every run forecast, with the share over at r 0.8
+  categorical: 13 of 500 forecast, 50% | 50%, 0.00
+  without safeguards removed: 13 of 500 forecast, 50% | 50%, 0.00
+  off: 346 of 500 forecast, 44% | 49%, 0.00
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check categorical: rarely exceeded at r 0.8 (0.00)
+      check without safeguards removed: rarely exceeded at r 0.8 (0.00)
+      check off: rarely exceeded at r 0.8 (0.00)
+
+== llm-training IFEval without base.model  (made 2026-12-23 14:22)
+
+descriptors-categorical-without-base.model-IFEval: llm-training IFEval, 500 projects tested
+  whole project: model 37%, baseline 37%, scored on 217 (forecast: model 228, baseline 217, both 217)
+  over at r 0.5 (nominal 0.50): model 0.53, baseline 0.57
+  over at r 0.8 (nominal 0.20): model 0.30, baseline 0.39
+  over at r 0.9 (nominal 0.10): model 0.26, baseline 0.38
+  step leaderboard (n 500): model 36%, plain 43%, over at r 0.5 / 0.8 0.54 / 0.31
+
+llm-training, whole project: typical error, each run on what it forecast | on the 13 projects every run forecast, with the share over at r 0.8
+  categorical: 13 of 500 forecast, 50% | 50%, 0.00
+  without base.model: 228 of 500 forecast, 36% | 49%, 0.00
+  off: 346 of 500 forecast, 44% | 49%, 0.00
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check categorical: rarely exceeded at r 0.8 (0.00)
+      check without base.model: rarely exceeded at r 0.8 (0.00)
+      check off: rarely exceeded at r 0.8 (0.00)
+
+== llm-training IFEval without base.model+safeguards removed  (made 2026-12-23 14:24)
+
+descriptors-categorical-without-base.model-safeguards-removed-IFEval: llm-training IFEval, 500 projects tested
+  whole project: model 34%, baseline 38%, scored on 230 (forecast: model 237, baseline 230, both 230)
+  over at r 0.5 (nominal 0.50): model 0.58, baseline 0.57
+  over at r 0.8 (nominal 0.20): model 0.29, baseline 0.38
+  over at r 0.9 (nominal 0.10): model 0.25, baseline 0.36
+  step leaderboard (n 500): model 34%, plain 43%, over at r 0.5 / 0.8 0.58 / 0.30
+
+llm-training, whole project: typical error, each run on what it forecast | on the 13 projects every run forecast, with the share over at r 0.8
+  categorical: 13 of 500 forecast, 50% | 50%, 0.00
+  without base.model: 228 of 500 forecast, 36% | 49%, 0.00
+  without base.model, safeguards removed: 237 of 500 forecast, 34% | 49%, 0.00
+  off: 346 of 500 forecast, 44% | 49%, 0.00
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check categorical: rarely exceeded at r 0.8 (0.00)
+      check without base.model: rarely exceeded at r 0.8 (0.00)
+      check without base.model, safeguards removed: rarely exceeded at r 0.8 (0.00)
+      check off: rarely exceeded at r 0.8 (0.00)
+
+llm-training, whole project: typical error, each run on what it forecast | on the 228 projects every run forecast, with the share over at r 0.8
+  without base.model: 228 of 500 forecast, 36% | 36%, 0.31
+  without base.model, safeguards removed: 237 of 500 forecast, 34% | 34%, 0.31
+

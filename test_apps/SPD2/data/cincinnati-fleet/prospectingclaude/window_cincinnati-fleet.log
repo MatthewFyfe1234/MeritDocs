@@ -1,0 +1,12 @@
+cincinnati-fleet days: 500 projects; typical error (share over at r 0.8, nominal 0.20)
+  forward, all: 471 scored, model 100% (0.25 over at r 0.8), baseline 100% (0.26)
+  others, all: 487 scored, model 100% (0.19 over at r 0.8), baseline 100% (0.20)
+  third 1, folds 2012 H2 to 2015 H2, the baseline's past 1019 to 7621 projects whole
+    forward: 154 scored, model 100% (0.38 over at r 0.8), baseline 119% (0.38)
+    others: 162 scored, model 100% (0.24 over at r 0.8), baseline 100% (0.27)
+  third 2, folds 2015 H2 to 2019 H1, the baseline's past 7621 to 15318 projects whole
+    forward: 161 scored, model 100% (0.14 over at r 0.8), baseline 100% (0.16)
+    others: 165 scored, model 100% (0.13 over at r 0.8), baseline 100% (0.12)
+  third 3, folds 2019 H1 to 2022 H2, the baseline's past 15318 to 22560 projects whole
+    forward: 156 scored, model 100% (0.23 over at r 0.8), baseline 100% (0.24)
+    others: 160 scored, model 100% (0.20 over at r 0.8), baseline 100% (0.22)

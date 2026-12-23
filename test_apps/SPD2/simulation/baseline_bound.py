@@ -43,7 +43,7 @@ from simulation.descriptors import Nothing
 from simulation.hooks import model
 from simulation.progress import Progress, records_by_project
 from simulation.running_bound import RUNS, bounded, capped, cutoff, filled, km
-from simulation.scoring import error, median, ratio_error, sign_test
+from simulation.scoring import error, fold_sign_test, median, ratio_error, sign_test, win
 
 RS = (0.5, 0.8, 0.9)
 
@@ -149,6 +149,14 @@ def run(dataset, metric, per_fold, cap, fill="draw", contexts=False, nodesc=Fals
     actual = {p["project"]: p["actual"] for p in bound["projects"]}
     has = lambda f: f is not None and f.get(0.5) is not None
     common = sorted((q for q in actual if all(q in a and has(a[q]) for a in arms.values())), key=str)
+    tag = (f"{'-cap' if cap else ''}{'-km' if fill == 'km' else ''}{'-contexts' if contexts else ''}"
+           f"{'-nodesc' if nodesc else ''}{'-only-' + '-'.join(keep) if keep else ''}{'-filed' if early else ''}")
+    name = f"baseline-bound{'-' + metric if metric != RUNS[dataset][0] else ''}{tag}.txt"
+    if not common:                                       # Taipei at filing (2026-12-22): nearly every selection grew
+        text = f"{dataset} {metric}{', selections at filing' if early else ''}: no project forecast by all four arms, so nothing to compare"
+        print(text, flush=True)
+        (results(dataset) / name).write_text(text + "\n", encoding="utf-8")
+        return
     lines = [f"{dataset} {metric}, contexts {'on' if contexts else 'off'}{', descriptors off' if nodesc else ''}{', only ' + ', '.join(keep) if keep else ''}{', selections at filing' if early else ''}; running projects added to the baseline's past, a fold: "
              f"{min(added)}-{max(added)}; on the {len(common)} projects all four forecast: typical error, ratio error, "
              "over at r 0.8"]
@@ -157,10 +165,11 @@ def run(dataset, metric, per_fold, cap, fill="draw", contexts=False, nodesc=Fals
                      f"{median([ratio_error(actual[q], f[q][0.5]) for q in common]):.0%}, "
                      f"{sum(actual[q] > f[q][0.8] for q in common) / len(common):.2f}")
     m, b = arms["model bounded"], arms["baseline bounded"]
-    w = sum(ratio_error(actual[q], m[q][0.5]) < ratio_error(actual[q], b[q][0.5]) for q in common)
-    l = sum(ratio_error(actual[q], m[q][0.5]) > ratio_error(actual[q], b[q][0.5]) for q in common)
+    fold = {p["project"]: p["fold"] for p in bound["projects"]}
+    signs = [(fold[q], win(ratio_error(actual[q], m[q][0.5]), ratio_error(actual[q], b[q][0.5]))) for q in common]
+    w, l = sum(s > 0 for _, s in signs), sum(s < 0 for _, s in signs)
     lines.append(f"  the model bounded against the baseline bounded: closer on {w}, further on {l}, sign test p "
-                 f"{sign_test(w, l):.3f}")
+                 f"{sign_test(w, l):.3f}, by fold p {fold_sign_test(signs):.3f} ({len({k for k, _ in signs})} folds)")
     # the bound scored so a forecast running long cannot gain (2026-12-08; the typical error, divided by the forecast,
     # flatters one): each arm bounded against itself as it is, whose median is the closer to the actual
     for side in ("model", "baseline"):
@@ -171,9 +180,6 @@ def run(dataset, metric, per_fold, cap, fill="draw", contexts=False, nodesc=Fals
                      f"{sign_test(w, l):.3g}")
     text = "\n".join(lines)
     print(text, flush=True)
-    tag = (f"{'-cap' if cap else ''}{'-km' if fill == 'km' else ''}{'-contexts' if contexts else ''}"
-           f"{'-nodesc' if nodesc else ''}{'-only-' + '-'.join(keep) if keep else ''}{'-filed' if early else ''}")
-    name = f"baseline-bound{'-' + metric if metric != RUNS[dataset][0] else ''}{tag}.txt"
     (results(dataset) / name).write_text(text + "\n", encoding="utf-8")
     # both arms bounded, saved for simulation.proper_scores (2026-12-08): each project's forecasts at r 0.5, 0.8 and
     # 0.9, the model's and the baseline's, on the projects all four arms forecast

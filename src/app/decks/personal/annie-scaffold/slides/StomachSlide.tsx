@@ -20,7 +20,7 @@ const findings = [
   'Calprotectin normal. Stool pathogens, parasites, C. difficile, Candida negative (Apr 2026)',
   'Coeliac panel negative (Apr 2026)',
   'Blood count normal, no anaemia (7 Dec 2026)',
-  'Calcium and phosphate slightly high; sodium, potassium, magnesium, albumin, kidneys normal (8 Oct 2026)',
+  'Calcium high: 2.52 (Oct), 2.66 (Dec 2026). Phosphate high: 1.60, 1.59. Sodium, potassium, magnesium, kidneys, CK normal',
 ];
 
 const taking = [
@@ -38,7 +38,7 @@ const questions = [
   'If H. pylori is back: bismuth quadruple or levofloxacin-based treatment, not clarithromycin again? She reacts to many medicines',
   'The constipation: what to do now?',
   'Nexium or famotidine: which, and for how long?',
-  'Calcium and phosphate slightly high: check vitamin D and PTH?',
+  'Why are calcium and phosphate high? Check PTH, vitamin D, ionised calcium and albumin?',
   'Crashes about 20 min after meals: is a gastric emptying study worthwhile?',
 ];
 

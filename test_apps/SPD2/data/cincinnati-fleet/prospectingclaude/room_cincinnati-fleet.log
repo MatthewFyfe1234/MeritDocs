@@ -1,0 +1,26 @@
+cincinnati-fleet days: each step's time split; room in days, summed over its records (shares of all the steps' time); agents with 10+ steps
+  repair-work (14672 steps, 70% of the time): case mix -34%; ranked agents' time 99% of the step's, unranked (agents under 10 steps) 1%
+      between agents 2% of what is left (shuffles as high 0 of 100), their order between halves +0.67; within an agent, a median 1.36 in log from its own median
+      room in the ranked time, diffusion first: diffusion 36%, optimisation 54%, innovation (left at the best) 10%; optimisation first: diffusion 7%, optimisation 83%, innovation (left at the best) 10%
+  body-work (754 steps, 12% of the time): case mix -38%; ranked agents' time 100% of the step's, unranked (agents under 10 steps) 0%
+      too few agents with 10+ steps
+  new-work (516 steps, 6% of the time): case mix -27%; ranked agents' time 100% of the step's, unranked (agents under 10 steps) 0%
+      too few agents with 10+ steps
+  maintenance-work (3558 steps, 5% of the time): case mix -106%; ranked agents' time 100% of the step's, unranked (agents under 10 steps) 0%
+      between agents 9% of what is left (shuffles as high 0 of 100), their order between halves +0.76; within an agent, a median 1.13 in log from its own median
+      room in the ranked time, diffusion first: diffusion 58%, optimisation 33%, innovation (left at the best) 9%; optimisation first: diffusion 13%, optimisation 78%, innovation (left at the best) 9%
+  repair-wait (2689 steps, 2% of the time): case mix -220%; ranked agents' time 100% of the step's, unranked (agents under 10 steps) 0%
+      between agents 3% of what is left (shuffles as high 0 of 100), their order between halves +0.20; within an agent, a median 1.22 in log from its own median
+      room in the ranked time, diffusion first: diffusion 0%, optimisation 58%, innovation (left at the best) 42%; optimisation first: diffusion 0%, optimisation 58%, innovation (left at the best) 42%
+  new-wait (449 steps, 1% of the time): case mix -30%; ranked agents' time 100% of the step's, unranked (agents under 10 steps) 0%
+      too few agents with 10+ steps
+  maintenance-wait (1623 steps, 1% of the time): case mix -218%; ranked agents' time 100% of the step's, unranked (agents under 10 steps) 0%
+      between agents 19% of what is left (shuffles as high 0 of 100), their order between halves +0.85; within an agent, a median 1.02 in log from its own median
+      room in the ranked time, diffusion first: diffusion 34%, optimisation 42%, innovation (left at the best) 24%; optimisation first: diffusion 14%, optimisation 62%, innovation (left at the best) 24%
+  tires-work (640 steps, 1% of the time): case mix -134%; ranked agents' time 100% of the step's, unranked (agents under 10 steps) 0%
+      too few agents with 10+ steps
+  body-wait (210 steps, 0% of the time): case mix -193%; ranked agents' time 100% of the step's, unranked (agents under 10 steps) 0%
+      too few agents with 10+ steps
+  tires-wait (97 steps, 0% of the time): case mix -188%; ranked agents' time 100% of the step's, unranked (agents under 10 steps) 0%
+      too few agents with 10+ steps
+  all steps: ranked agents' time with room read 79% of all; in it, diffusion first: diffusion 36%, optimisation 53%, innovation (left at the best) 11%; optimisation first: diffusion 8%, optimisation 81%, innovation (left at the best) 11%

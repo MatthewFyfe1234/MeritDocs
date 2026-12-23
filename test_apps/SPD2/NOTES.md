@@ -17,10 +17,12 @@ Temporary. Open items only; delete each once resolved or moved into the paper. A
 - Moodle: the floors (r 0.8 and experience shown, level not).
 - Sources table: the mines 6 steps and 9,490 agents, the courts 12 and 6,312, the outbreaks 14.
 - When their pages are written: the mines' final order is a period set by law; an outbreak's end means different things by country; ETP beside HOT and Moodle for self-selection.
+- Project-by-project p-values by block (EVALUATION.md Results, IMPLEMENTATION.md per domain): HOT's and the outbreaks' leads, and most per-domain gains, not beyond chance by block.
 
 ## To decide
 
-- Running steps counted as at least as long as they had run: in the model (business/ and the paper's Forecasting), every forward figure then rerun, or a sensitivity reported beside the forward figures.
+- The forecast at filing: at_filing keeps only the parts whose work had begun at the first record (DSLIB construction 16% of parts, the mines 24%, the machine shop and loans about 60%), so it is no general fix where a plan or routing is known in full. Per dataset (what each source knew up front), or the limit stated in EVALUATION.md.
+- The proposed changes, to the models in MODEL-CHANGES.md and to the code in IMPLEMENTATION-CHANGES.md.
 - HOT: in the main set, or kept only for experience counted from a volunteer's first task.
 - Texas's road contracts (data.texas.gov, h3h6-qwdh with de7b-7dna): save a copy each month, as only current contracts are kept.
 
@@ -30,7 +32,7 @@ Temporary. Open items only; delete each once resolved or moved into the paper. A
 
 - Tests to save their key figures to one file a dataset, the tables built from it and the figures left in prose checked against it: Moodle first (main evaluation, bounded comparison, floors).
 - Allocation simulated with and without the trace: agents given their recorded level and spread, the same projects run twice, contracts taken at random and by the lowest forecast; time and overruns compared. It rests on the agents' differences being real.
-- New datasets, fetched, to build in this order, rationale and master process first for review: cincinnati-fleet (for SNN, with nyc-trees). What each holds is in its source/SOURCES.md.
+- cincinnati-fleet: built 2026-12-21, the masters to review in the UI (data/cincinnati-fleet/RATIONALE.md), and the comeback's definition to decide (52% of visits with a repair as predicted); then its REPORT.md and the SNN tests against its predictions (SNN.md). What each holds is in its source/SOURCES.md.
 - nyc-parks: built 2026-12-18, the masters to review in the UI (data/nyc-parks/RATIONALE.md); then its main evaluation and the plan comparison.
 - Test code, when each next needs rerunning:
   - iv_preference: resample the agents; unit_did: the adopting unit against each other unit in turn.

@@ -1,0 +1,8 @@
+llm-training minutes, contexts off; running projects added to the baseline's past, a fold: 0-96; on the 113 projects all four forecast: typical error, ratio error, over at r 0.8
+  model as is       16%, 19%, 0.34
+  baseline as is    17%, 20%, 0.28
+  model bounded     17%, 20%, 0.34
+  baseline bounded  17%, 20%, 0.28
+  the model bounded against the baseline bounded: closer on 44, further on 62, sign test p 0.098, by fold p 0.125 (5 folds)
+  the model bounded against as it is: its median closer on 0, further on 1, sign test p 1
+  the baseline bounded against as it is: its median closer on 1, further on 0, sign test p 1

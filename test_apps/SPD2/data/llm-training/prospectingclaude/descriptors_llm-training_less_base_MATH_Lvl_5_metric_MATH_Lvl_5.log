@@ -1,0 +1,25 @@
+
+descriptors-less-base.MATH-Lvl-5-MATH Lvl 5: llm-training MATH Lvl 5, 500 projects tested
+  whole project: model 133%, baseline 60%, scored on 189 (forecast: model 346, baseline 189, both 189)
+  over at r 0.5 (nominal 0.50): model 0.81, baseline 0.63
+  over at r 0.8 (nominal 0.20): model 0.63, baseline 0.62
+  over at r 0.9 (nominal 0.10): model 0.58, baseline 0.60
+  step leaderboard (n 500): model 152%, plain 119%, over at r 0.5 / 0.8 0.82 / 0.67
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.63
+      check baseline: exceeded at r 0.8 in 0.62
+
+llm-training, whole project: typical error, each run on what it forecast | on the 346 projects every run forecast, with the share over at r 0.8
+  on: 346 of 500 forecast, 30% | 30%, 0.39
+  less base.MATH Lvl 5: 346 of 500 forecast, 152% | 152%, 0.67
+  off: 346 of 500 forecast, 116% | 116%, 0.55
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check less base.MATH Lvl 5: exceeded at r 0.8 in 0.67; typical error 152%
+      check off: exceeded at r 0.8 in 0.55
+
+llm-training, whole project: typical error, each run on what it forecast | on the 346 projects every run forecast, with the share over at r 0.8
+  less base.MATH Lvl 5: 346 of 500 forecast, 152% | 152%, 0.67
+  off: 346 of 500 forecast, 116% | 116%, 0.55
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check less base.MATH Lvl 5: exceeded at r 0.8 in 0.67; typical error 152%
+      check off: exceeded at r 0.8 in 0.55

@@ -62,9 +62,9 @@ wahis: 10756 projects with dated nodes, 5378 learnt from, 5378 forecast; 0 selec
 lade: 31391 projects with dated nodes, 15695 learnt from, 15696 forecast; 0 select a node after the cut
   forecast from a matching current selection for 15696 of 15696 projects, from matching descriptors too for 15656
 
-== taipei  (made 2026-12-17 01:09)
+== taipei  (made 2026-12-22 20:56)
 taipei: 6651 projects with dated nodes, 3325 learnt from, 3326 forecast; 5545 select a node after the cut
-  forecast from a matching current selection for 3326 of 3326 projects, from matching descriptors too for 789
+  forecast from a matching current selection for 3326 of 3326 projects, from matching descriptors too for 36
 
 == nyc-trees  (made 2026-12-18 18:02)
 nyc-trees: 38854 projects with dated nodes, 19427 learnt from, 19427 forecast; 23964 select a node after the cut
@@ -72,13 +72,24 @@ nyc-trees: 38854 projects with dated nodes, 19427 learnt from, 19427 forecast; 2
   Brier skill against the base rate, all pairs (204394): given the selection +0.118, given its descriptors too +0.318 (base rate's Brier 0.0328)
   Brier skill against the base rate, uncertain pairs (38826): given the selection +0.134, given its descriptors too +0.352 (base rate's Brier 0.0633)
 
-== washington  (made 2026-12-18 18:02)
-washington: 13018 projects with dated nodes, 6509 learnt from, 6509 forecast; 8632 select a node after the cut
-  forecast from a matching current selection for 3958 of 6509 projects, from matching descriptors too for 264
-  Brier skill against the base rate, all pairs (264819): given the selection +0.076, given its descriptors too +0.098 (base rate's Brier 0.0677)
-  Brier skill against the base rate, uncertain pairs (161710): given the selection +0.083, given its descriptors too +0.107 (base rate's Brier 0.1000)
+== washington  (made 2026-12-22 20:56)
+washington: 13018 projects with dated nodes, 6509 learnt from, 6509 forecast; 8602 select a node after the cut
+  forecast from a matching current selection for 3989 of 6509 projects, from matching descriptors too for 267
+  Brier skill against the base rate, all pairs (265041): given the selection +0.076, given its descriptors too +0.098 (base rate's Brier 0.0682)
+  Brier skill against the base rate, uncertain pairs (161915): given the selection +0.083, given its descriptors too +0.107 (base rate's Brier 0.1006)
 
 == nyc-parks  (made 2026-12-18 18:03)
 nyc-parks: 1774 projects with dated nodes, 887 learnt from, 887 forecast; 0 select a node after the cut
   forecast from a matching current selection for 887 of 887 projects, from matching descriptors too for 0
+
+== cincinnati-fleet  (made 2026-12-23 10:28)
+cincinnati-fleet: 33601 projects with dated nodes, 16800 learnt from, 16801 forecast; 14 select a node after the cut
+  forecast from a matching current selection for 16743 of 16801 projects, from matching descriptors too for 15480
+  Brier skill against the base rate, all pairs (4700): given the selection +0.000, given its descriptors too -0.000 (base rate's Brier 0.0009)
+
+== llm-training  (made 2026-12-23 14:14)
+llm-training: 6732 projects with dated nodes, 3366 learnt from, 3366 forecast; 2031 select a node after the cut
+  forecast from a matching current selection for 3366 of 3366 projects, from matching descriptors too for 2841
+  Brier skill against the base rate, all pairs (8323): given the selection +0.773, given its descriptors too +0.775 (base rate's Brier 0.1179)
+  Brier skill against the base rate, uncertain pairs (2045): given the selection +1.000, given its descriptors too +1.000 (base rate's Brier 0.3692)
 

@@ -18,9 +18,9 @@ const STATE_STYLE: Record<State, { bg: string; fg: string }> = {
 };
 
 const items: Inv[] = [
-  { name: 'Urgent bloods and ECG', importance: 'high', ease: 'easy', state: 'to do',
-    result: 'Oct 2026: normal except calcium and phosphate, both slightly high',
-    why: 'Weaker than ever, Dec 2026. Recheck minerals, glucose, CK, kidney function; add vitamin D and PTH for the calcium',
+  { name: 'Urgent bloods and ECG', importance: 'high', ease: 'easy', state: 'part done',
+    result: 'Bloods Dec 2026: calcium (2.66) and phosphate high, other minerals normal',
+    why: 'Weaker than ever, Dec 2026. Still needed: ECG, and PTH, vitamin D, ionised calcium and albumin to explain the calcium',
     where: 'Emergency department or any lab, now' },
   { name: 'Movement-disorder neurologist', importance: 'high', ease: 'easy', state: 'to do',
     why: 'Review the borderline 2015 DaTscan, examine for dystonia and functional signs, ask about Hashimoto\'s encephalopathy',

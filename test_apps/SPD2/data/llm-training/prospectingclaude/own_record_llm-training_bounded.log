@@ -1,0 +1,24 @@
+llm-training minutes: 0 projects whose steps overlapped left out, 2247 kept
+llm-training minutes: the rest forecast after k steps done, by the project's own record so far; typical error (share over at r 0.8), n checkpoints; b fitted on the projects finished before its fold began, 20 or more
+  after 1 done (n 983, 529 with b fitted): model 14% (0.25)
+    last    full 49% (0.38) | fitted 15% (0.25) | fading 15% (0.25) | evidence 23% (0.33); b 0.09
+    mean    full 49% (0.38) | fitted 15% (0.25) | fading 15% (0.25) | evidence 23% (0.33); b 0.09
+    recent  full 49% (0.38) | fitted 15% (0.25) | fading 15% (0.25) | evidence 23% (0.33); b 0.09
+    trend   full 49% (0.38) | fitted 15% (0.25) | fading 15% (0.25) | evidence 23% (0.33); b 0.09
+    placebo fitted 15% (0.24); b 0.01
+    paired, fitted mean: against the model closer in 192, further in 337; sign test p 2.98e-10 | against the placebo closer in 221, further in 308; sign test p 0.000179
+    paired, fitted recent: against the model closer in 192, further in 337; sign test p 2.98e-10 | against the placebo closer in 221, further in 308; sign test p 0.000179
+    check, earlier, either sign: 17% (0.25); b 0.03; against the model closer in 372, further in 611; sign test p 2.38e-14
+    check, earlier, robust: 16% (0.28); b -0.04; against the model closer in 461, further in 522; sign test p 0.0556
+    check, every other project: 49% (0.38); b 0.97; against the model closer in 267, further in 716; sign test p 5.37e-48
+  after 2 done (n 983, 983 with b fitted): model 19% (0.30)
+    last    full 9% (0.37) | fitted 13% (0.33) | fading 13% (0.33) | evidence 12% (0.31); b 0.56
+    mean    full 23% (0.36) | fitted 21% (0.33) | fading 21% (0.33) | evidence 21% (0.34); b 0.63
+    recent  full 18% (0.35) | fitted 19% (0.33) | fading 19% (0.33) | evidence 19% (0.33); b 0.73
+    trend   full 57% (0.54) | fitted 16% (0.32) | fading 16% (0.32) | evidence 22% (0.45); b 0.16
+    placebo fitted 24% (0.33); b 0.14
+    paired, fitted mean: against the model closer in 483, further in 500; sign test p 0.61 | against the placebo closer in 531, further in 452; sign test p 0.0128
+    paired, fitted recent: against the model closer in 544, further in 439; sign test p 0.0009 | against the placebo closer in 580, further in 403; sign test p 1.82e-08
+    check, earlier, either sign: 21% (0.33); b 0.63; against the model closer in 483, further in 500; sign test p 0.61
+    check, earlier, robust: 21% (0.33); b 0.56; against the model closer in 502, further in 481; sign test p 0.524
+    check, every other project: 23% (0.36); b 1.01; against the model closer in 440, further in 543; sign test p 0.00113

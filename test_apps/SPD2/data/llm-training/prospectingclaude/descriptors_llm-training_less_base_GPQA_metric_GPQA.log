@@ -1,0 +1,16 @@
+
+descriptors-less-base.GPQA-GPQA: llm-training GPQA, 500 projects tested
+  whole project: model 48%, baseline 65%, scored on 189 (forecast: model 346, baseline 189, both 189)
+  over at r 0.5 (nominal 0.50): model 0.55, baseline 0.51
+  over at r 0.8 (nominal 0.20): model 0.33, baseline 0.47
+  over at r 0.9 (nominal 0.10): model 0.26, baseline 0.46
+  step leaderboard (n 500): model 65%, plain 68%, over at r 0.5 / 0.8 0.63 / 0.42
+
+llm-training, whole project: typical error, each run on what it forecast | on the 346 projects every run forecast, with the share over at r 0.8
+  on: 346 of 500 forecast, 36% | 36%, 0.37
+  less base.GPQA: 346 of 500 forecast, 65% | 65%, 0.42
+  off: 346 of 500 forecast, 68% | 68%, 0.38
+
+llm-training, whole project: typical error, each run on what it forecast | on the 346 projects every run forecast, with the share over at r 0.8
+  less base.GPQA: 346 of 500 forecast, 65% | 65%, 0.42
+  off: 346 of 500 forecast, 68% | 68%, 0.38

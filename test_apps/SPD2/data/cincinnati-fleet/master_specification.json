@@ -1,0 +1,152 @@
+{
+  "id": "visit",
+  "name": "Visit",
+  "steps": [],
+  "descriptors": [
+    {
+      "name": "department",
+      "kind": "categorical"
+    },
+    {
+      "name": "meter",
+      "kind": "numerical"
+    }
+  ],
+  "children": [
+    {
+      "id": "maintenance",
+      "name": "Preventive maintenance",
+      "steps": [
+        "maintenance-wait",
+        "maintenance-work"
+      ],
+      "descriptors": [
+        {
+          "name": "reason",
+          "kind": "categorical"
+        },
+        {
+          "name": "priority",
+          "kind": "categorical"
+        },
+        {
+          "name": "warranty",
+          "kind": "categorical"
+        },
+        {
+          "name": "estimated hours",
+          "kind": "numerical"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "repair",
+      "name": "Repair",
+      "steps": [
+        "repair-wait",
+        "repair-work"
+      ],
+      "descriptors": [
+        {
+          "name": "reason",
+          "kind": "categorical"
+        },
+        {
+          "name": "priority",
+          "kind": "categorical"
+        },
+        {
+          "name": "warranty",
+          "kind": "categorical"
+        },
+        {
+          "name": "estimated hours",
+          "kind": "numerical"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "tires",
+      "name": "Tires",
+      "steps": [
+        "tires-wait",
+        "tires-work"
+      ],
+      "descriptors": [
+        {
+          "name": "reason",
+          "kind": "categorical"
+        },
+        {
+          "name": "priority",
+          "kind": "categorical"
+        },
+        {
+          "name": "warranty",
+          "kind": "categorical"
+        },
+        {
+          "name": "estimated hours",
+          "kind": "numerical"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "body",
+      "name": "Body, paint and glass",
+      "steps": [
+        "body-wait",
+        "body-work"
+      ],
+      "descriptors": [
+        {
+          "name": "reason",
+          "kind": "categorical"
+        },
+        {
+          "name": "priority",
+          "kind": "categorical"
+        },
+        {
+          "name": "warranty",
+          "kind": "categorical"
+        },
+        {
+          "name": "estimated hours",
+          "kind": "numerical"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "new",
+      "name": "New equipment",
+      "steps": [
+        "new-wait",
+        "new-work"
+      ],
+      "descriptors": [
+        {
+          "name": "reason",
+          "kind": "categorical"
+        },
+        {
+          "name": "priority",
+          "kind": "categorical"
+        },
+        {
+          "name": "warranty",
+          "kind": "categorical"
+        },
+        {
+          "name": "estimated hours",
+          "kind": "numerical"
+        }
+      ],
+      "children": []
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+mimic-iv-hospital, own pull taken out: 41 agents at a step (33 agents, 6 steps), duration and outcome; lower is better on both, 95% intervals
+  together: duration in one half against outcome in the other -0.14 (-0.34 to +0.09)
+  weight 1.00 on duration: delivered duration -9% (-58% to +39%), forecast -35%; outcome +3.9 points (-9.4 points to +19.4 points), forecast -0.8 points; 50% of them chosen at even weights too
+  weight 0.75 on duration: delivered duration -28% (-66% to +24%), forecast -34%; outcome -0.2 points (-10.3 points to +11.8 points), forecast -2.2 points; 62% of them chosen at even weights too
+  weight 0.50 on duration: delivered duration -20% (-59% to +25%), forecast -20%; outcome +0.3 points (-10.1 points to +11.8 points), forecast -5.2 points; 100% of them chosen at even weights too
+  weight 0.25 on duration: delivered duration +7% (-40% to +78%), forecast -9%; outcome -0.7 points (-11.8 points to +11.4 points), forecast -6.5 points; 75% of them chosen at even weights too
+  weight 0.00 on duration: delivered duration +43% (+9% to +113%), forecast +10%; outcome -0.4 points (-11.5 points to +9.7 points), forecast -6.5 points; 50% of them chosen at even weights too
+  directed: duration when chosen by it over when chosen by outcome -36% (-74% to +8%); outcome when chosen by it over when chosen by duration -4.3 points (-18.0 points to +5.1 points)

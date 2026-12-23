@@ -1,0 +1,175 @@
+== hot  (made 2026-12-20 13:48)
+hot, work: the change in a receiver's work when its giver changes
+  map to validate, both givers with 3+ pieces for others: 62 changes, 17 receivers
+    rank correlation: -0.04 (-0.25 to +0.22); p 0.604 against givers dealt afresh
+    slope: +0.17 (-1.17 to +1.87)
+    better giver in less worse, in log: -0.25 (-1.40 to +0.19)
+    the time taken after: -26% with the better, -5% with the worse
+  map to validate, both givers with 10+ pieces for others: 5 changes, 4 receivers, too few
+
+== moodle  (made 2026-12-20 13:43)
+moodle, work: the change in a receiver's work when its giver changes
+  develop to peer-review, both givers with 3+ pieces for others: 3152 changes, 69 receivers
+    rank correlation: +0.09 (+0.04 to +0.13); p 0.010 against givers dealt afresh
+    slope: +0.74 (+0.44 to +1.08)
+    better giver in less worse, in log: -0.39 (-0.67 to -0.15)
+    the time taken after: -18% with the better, +21% with the worse
+  develop to peer-review, both givers with 10+ pieces for others: 2420 changes, 63 receivers
+    rank correlation: +0.10 (+0.05 to +0.14); p 0.010 against givers dealt afresh
+    slope: +0.74 (+0.40 to +1.08)
+    better giver in less worse, in log: -0.42 (-0.68 to -0.12)
+    the time taken after: -21% with the better, +21% with the worse
+  peer-review to integrate, both givers with 3+ pieces for others: 9395 changes, 13 receivers
+    rank correlation: +0.06 (+0.04 to +0.08); p 0.010 against givers dealt afresh
+    slope: +0.48 (+0.31 to +0.64)
+    better giver in less worse, in log: -0.26 (-0.39 to -0.12)
+    the time taken after: -10% with the better, +16% with the worse
+  peer-review to integrate, both givers with 10+ pieces for others: 8296 changes, 13 receivers
+    rank correlation: +0.07 (+0.05 to +0.09); p 0.010 against givers dealt afresh
+    slope: +0.55 (+0.39 to +0.73)
+    better giver in less worse, in log: -0.30 (-0.44 to -0.15)
+    the time taken after: -11% with the better, +20% with the worse
+  integrate to test, both givers with 3+ pieces for others: 7977 changes, 62 receivers
+    rank correlation: -0.01 (-0.04 to +0.01); p 0.842 against givers dealt afresh
+    slope: -0.17 (-0.43 to +0.11)
+    better giver in less worse, in log: +0.01 (-0.10 to +0.14)
+    the time taken after: +3% with the better, +2% with the worse
+  integrate to test, both givers with 10+ pieces for others: 7846 changes, 62 receivers
+    rank correlation: -0.02 (-0.04 to +0.01); p 0.901 against givers dealt afresh
+    slope: -0.21 (-0.47 to +0.06)
+    better giver in less worse, in log: +0.02 (-0.10 to +0.14)
+    the time taken after: +4% with the better, +2% with the worse
+
+== sf-buildings  (made 2026-12-20 13:43)
+sf-buildings, days: the change in a receiver's work when its giver changes
+  foundation to frame, both givers with 3+ pieces for others: 0 changes, 0 receivers, too few
+  foundation to frame, both givers with 10+ pieces for others: 0 changes, 0 receivers, too few
+  frame to close, both givers with 3+ pieces for others: 0 changes, 0 receivers, too few
+  frame to close, both givers with 10+ pieces for others: 0 changes, 0 receivers, too few
+  close to final, both givers with 3+ pieces for others: 0 changes, 0 receivers, too few
+  close to final, both givers with 10+ pieces for others: 0 changes, 0 receivers, too few
+  frame to final, both givers with 3+ pieces for others: 0 changes, 0 receivers, too few
+  frame to final, both givers with 10+ pieces for others: 0 changes, 0 receivers, too few
+
+== nyc-trees  (made 2026-12-20 13:43)
+nyc-trees, days: the change in a receiver's work when its giver changes
+  remove to clear, both givers with 3+ pieces for others: 0 changes, 0 receivers, too few
+  remove to clear, both givers with 10+ pieces for others: 0 changes, 0 receivers, too few
+  prune to clear, both givers with 3+ pieces for others: 0 changes, 0 receivers, too few
+  prune to clear, both givers with 10+ pieces for others: 0 changes, 0 receivers, too few
+  bed to plant, both givers with 3+ pieces for others: 0 changes, 0 receivers, too few
+  bed to plant, both givers with 10+ pieces for others: 0 changes, 0 receivers, too few
+
+== scales  (made 2026-12-20 13:47)
+scales, duration: the change in a receiver's work when its giver changes
+  complaint to answer, both givers with 3+ pieces for others: 1103 changes, 394 receivers
+    rank correlation: +0.08 (+0.01 to +0.15); p 0.020 against givers dealt afresh
+    slope: +0.58 (+0.10 to +1.14)
+    better giver in less worse, in log: -0.07 (-0.16 to +0.02)
+    the time taken after: -2% with the better, +5% with the worse
+  complaint to answer, both givers with 10+ pieces for others: 500 changes, 193 receivers
+    rank correlation: +0.08 (-0.02 to +0.21); p 0.020 against givers dealt afresh
+    slope: +0.77 (-0.00 to +1.61)
+    better giver in less worse, in log: -0.06 (-0.23 to +0.06)
+    the time taken after: +1% with the better, +7% with the worse
+  serve to answer, both givers with 3+ pieces for others: 718 changes, 220 receivers
+    rank correlation: -0.00 (-0.08 to +0.10); p 0.535 against givers dealt afresh
+    slope: +0.06 (-0.65 to +0.98)
+    better giver in less worse, in log: +0.01 (-0.12 to +0.11)
+    the time taken after: +5% with the better, +4% with the worse
+  serve to answer, both givers with 10+ pieces for others: 369 changes, 113 receivers
+    rank correlation: +0.03 (-0.08 to +0.16); p 0.347 against givers dealt afresh
+    slope: +0.60 (-0.43 to +1.76)
+    better giver in less worse, in log: -0.03 (-0.18 to +0.12)
+    the time taken after: +5% with the better, +7% with the worse
+  answer to close, both givers with 3+ pieces for others: 746 changes, 45 receivers
+    rank correlation: +0.14 (+0.06 to +0.22); p 0.010 against givers dealt afresh
+    slope: +0.96 (+0.46 to +1.57)
+    better giver in less worse, in log: -0.28 (-0.47 to -0.08)
+    the time taken after: -11% with the better, +18% with the worse
+  answer to close, both givers with 10+ pieces for others: 97 changes, 31 receivers
+    rank correlation: +0.07 (-0.12 to +0.30); p 0.198 against givers dealt afresh
+    slope: +0.11 (-0.75 to +1.33)
+    better giver in less worse, in log: -0.12 (-0.59 to +0.28)
+    the time taken after: -2% with the better, +10% with the worse
+  mtd to mtd-ruling, both givers with 3+ pieces for others: 5 changes, 5 receivers, too few
+  mtd to mtd-ruling, both givers with 10+ pieces for others: 0 changes, 0 receivers, too few
+  mtd-ruling to answer, both givers with 3+ pieces for others: 0 changes, 0 receivers, too few
+  mtd-ruling to answer, both givers with 10+ pieces for others: 0 changes, 0 receivers, too few
+  sj-ruling to close, both givers with 3+ pieces for others: 0 changes, 0 receivers, too few
+  sj-ruling to close, both givers with 10+ pieces for others: 0 changes, 0 receivers, too few
+
+== taipei  (made 2026-12-20 13:48)
+taipei, days: the change in a receiver's work when its giver changes
+  apply to build, both givers with 3+ pieces for others: 1268 changes, 360 receivers
+    rank correlation: -0.04 (-0.10 to +0.03); p 0.901 against givers dealt afresh
+    slope: -0.28 (-0.76 to +0.24)
+    better giver in less worse, in log: +0.01 (-0.06 to +0.08)
+    the time taken after: +3% with the better, +1% with the worse
+  apply to build, both givers with 10+ pieces for others: 379 changes, 143 receivers
+    rank correlation: -0.06 (-0.19 to +0.07); p 0.921 against givers dealt afresh
+    slope: -0.48 (-1.33 to +0.41)
+    better giver in less worse, in log: +0.01 (-0.12 to +0.16)
+    the time taken after: +6% with the better, +5% with the worse
+
+== washington  (made 2026-12-20 13:48)
+washington, days: the change in a receiver's work when its giver changes
+  start to power, both givers with 3+ pieces for others: 455 changes, 118 receivers
+    rank correlation: +0.07 (-0.03 to +0.17); p 0.129 against givers dealt afresh
+    slope: +0.59 (-0.26 to +1.47)
+    better giver in less worse, in log: -0.25 (-0.57 to +0.09)
+    the time taken after: -9% with the better, +17% with the worse
+  start to power, both givers with 10+ pieces for others: 144 changes, 45 receivers
+    rank correlation: +0.05 (-0.11 to +0.26); p 0.347 against givers dealt afresh
+    slope: +0.33 (-1.20 to +1.93)
+    better giver in less worse, in log: -0.28 (-0.94 to +0.26)
+    the time taken after: -15% with the better, +12% with the worse
+  start to plumbing, both givers with 3+ pieces for others: 298 changes, 68 receivers
+    rank correlation: +0.10 (-0.05 to +0.23); p 0.099 against givers dealt afresh
+    slope: +0.75 (-0.62 to +1.68)
+    better giver in less worse, in log: -0.16 (-0.53 to +0.27)
+    the time taken after: -16% with the better, -1% with the worse
+  start to plumbing, both givers with 10+ pieces for others: 81 changes, 26 receivers
+    rank correlation: +0.23 (+0.01 to +0.50); p 0.040 against givers dealt afresh
+    slope: +1.52 (+0.06 to +3.32)
+    better giver in less worse, in log: -0.65 (-1.34 to -0.11)
+    the time taken after: -34% with the better, +28% with the worse
+  start to sheet-metal, both givers with 3+ pieces for others: 140 changes, 56 receivers
+    rank correlation: +0.07 (-0.09 to +0.24); p 0.178 against givers dealt afresh
+    slope: +0.57 (-0.64 to +2.38)
+    better giver in less worse, in log: -0.15 (-0.77 to +0.36)
+    the time taken after: -18% with the better, -6% with the worse
+  start to sheet-metal, both givers with 10+ pieces for others: 47 changes, 22 receivers, too few
+
+== msha  (made 2026-12-20 13:48)
+msha, days: the change in a receiver's work when its giver changes
+  inspect to abate, both givers with 3+ pieces for others: 308 changes, 158 receivers
+    rank correlation: +0.02 (-0.10 to +0.14); p 0.208 against givers dealt afresh
+    slope: +0.14 (-0.60 to +0.96)
+    better giver in less worse, in log: -0.10 (-0.52 to +0.27)
+    the time taken after: +6% with the better, +18% with the worse
+  inspect to abate, both givers with 10+ pieces for others: 194 changes, 114 receivers
+    rank correlation: -0.01 (-0.15 to +0.15); p 0.426 against givers dealt afresh
+    slope: -0.01 (-0.98 to +1.02)
+    better giver in less worse, in log: -0.03 (-0.58 to +0.46)
+    the time taken after: +26% with the better, +30% with the worse
+
+== bpic2012  (made 2026-12-20 13:43)
+bpic2012, work: the change in a receiver's work when its giver changes
+  leads to complete, both givers with 3+ pieces for others: 171 changes, 33 receivers
+    rank correlation: +0.13 (-0.02 to +0.24); p 0.079 against givers dealt afresh
+    slope: +1.07 (-0.37 to +2.46)
+    better giver in less worse, in log: -0.11 (-0.31 to +0.11)
+    the time taken after: -3% with the better, +8% with the worse
+  leads to complete, both givers with 10+ pieces for others: 44 changes, 23 receivers, too few
+  complete to offers, both givers with 3+ pieces for others: 112 changes, 18 receivers
+    rank correlation: -0.07 (-0.21 to +0.05); p 0.683 against givers dealt afresh
+    slope: -0.55 (-1.95 to +1.06)
+    better giver in less worse, in log: +0.09 (-0.13 to +0.35)
+    the time taken after: +32% with the better, +20% with the worse
+  complete to offers, both givers with 10+ pieces for others: 9 changes, 7 receivers, too few
+  offers to validate, both givers with 3+ pieces for others: 213 changes, 6 receivers, too few
+  offers to validate, both givers with 10+ pieces for others: 159 changes, 6 receivers, too few
+  validate to incomplete, both givers with 3+ pieces for others: 23 changes, 14 receivers, too few
+  validate to incomplete, both givers with 10+ pieces for others: 3 changes, 3 receivers, too few
+

@@ -6,6 +6,6 @@ sf-buildings days, contexts off, on the 450 projects every arm's model and the b
   bound + fallback, as is        model 68%, 101%, 0.41; baseline 99%, 150%, 0.57
   bound + fallback, calibrated   model 72%, 107%, 0.42; baseline 82%, 120%, 0.47
 bound + fallback, calibrated, project by project (ratio error):
-  against the baseline calibrated: closer on 254, further on 195, sign test p 0.006
-  against the baseline as it is: closer on 287, further on 162, sign test p 0.000
-  against the model as it is: closer on 275, further on 174, sign test p 0.000
+  against the baseline calibrated: closer on 254, further on 195, sign test p 0.006, by fold p 0.344 (7 folds)
+  against the baseline as it is: closer on 287, further on 162, sign test p 0.000, by fold p 0.016 (7 folds)
+  against the model as it is: closer on 275, further on 174, sign test p 0.000, by fold p 0.047 (7 folds)

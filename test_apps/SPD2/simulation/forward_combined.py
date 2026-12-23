@@ -21,7 +21,7 @@ import business
 import preparation
 from simulation import evaluation, fit_trials, results
 from simulation.running_bound import RUNS, bounded
-from simulation.scoring import error, median, ratio_error, sign_test
+from simulation.scoring import error, fold_sign_test, median, ratio_error, sign_test, win
 
 LEAST, RS = 30, (0.5, 0.8)
 fallback = lambda: fit_trials.trial(STEP_FALLBACK=True)
@@ -86,9 +86,11 @@ def main(dataset):
     for label, other in (("the baseline calibrated", forecasts[("as is", "baseline", "calibrated")]),
                          ("the baseline as it is", forecasts[("as is", "baseline", "as is")]),
                          ("the model as it is", forecasts[("as is", "model", "as is")])):
-        w = sum(ratio_error(actual[q], best[q][0.5]) < ratio_error(actual[q], other[q][0.5]) for q in common)
-        l = sum(ratio_error(actual[q], best[q][0.5]) > ratio_error(actual[q], other[q][0.5]) for q in common)
-        lines.append(f"  against {label}: closer on {w}, further on {l}, sign test p {sign_test(w, l):.3f}")
+        signs = [(runs["as is"][q]["fold"], win(ratio_error(actual[q], best[q][0.5]),
+                                                 ratio_error(actual[q], other[q][0.5]))) for q in common]
+        w, l = sum(s > 0 for _, s in signs), sum(s < 0 for _, s in signs)
+        lines.append(f"  against {label}: closer on {w}, further on {l}, sign test p {sign_test(w, l):.3f}, by fold p "
+                     f"{fold_sign_test(signs):.3f} ({len({k for k, _ in signs})} folds)")
     text = "\n".join(lines)
     print(text, flush=True)
     (results(dataset) / "forward-combined.txt").write_text(text + "\n", encoding="utf-8")

@@ -11,14 +11,24 @@ share of shuffles as high (p). Regression to the mean raises the real and the sh
 import random
 import sys
 
+from business.structure.derivation import derive
 from simulation import across
 from simulation.diffusion_units import follows, table
 from simulation.outcomes import band, load
 from simulation.scoring import shown
 
-MEASURES = {"wahis": ("vaccinate", "zone", "wildlife", "screen", "quarantine", "trace", "survey_out", "movement")}
-AT = {"wahis": "resolve"}
+MEASURES = {"wahis": ("vaccinate", "zone", "wildlife", "screen", "quarantine", "trace", "survey_out", "movement"),
+            # LLM production (2026-12-23): the hub's methods, as the steps a model's method necessitates, by uploader
+            "llm-training": ("merging", "fine-tuning", "continuing")}
+AT = {"wahis": "resolve", "llm-training": "upload"}
+# read from the steps the need necessitates, as half the hub's method steps are unrecorded (RATIONALE.md)
+NECESSITATED = {"llm-training"}
+# the projects that could run a measure (2026-12-23): the hub's models, MLPerf's runs never merging or fine-tuning
+AMONG = {"llm-training": "leaderboard"}
+# the share running none of them, read beside them (2026-12-23): the hub's models trained from scratch
+SCRATCH = {"llm-training": "from scratch"}
 SHUFFLES = 200
+FEW = 30                                                 # agent-years below which whether agents follow is not read
 
 
 def run(dataset, say):
@@ -26,19 +36,26 @@ def run(dataset, say):
     ran, who = {}, {}
     for r in M["trace"]:
         ran.setdefault(r.project, set()).add(r.step)
+    if dataset in NECESSITATED:                          # the steps its need necessitates, recorded or not
+        ran = {p: set(derive(M["selections"][p], M["mu"], M["G"]).steps) for p in ran}
+    if dataset in AMONG:                                 # only the projects that could run a measure
+        ran = {p: s for p, s in ran.items() if AMONG[dataset] in s}
+    for r in M["trace"]:
         if r.step == AT[dataset] and r.agents and len(r.agents) == 1:
             who[r.project] = next(iter(r.agents))
     year = {p: b for p in ran if (b := band(M, dataset, p))}
     years = sorted(set(year.values()))
     say(f"{dataset}: {len(year)} projects, {', '.join(years)}; each measure's share by year, then by agent")
     rng = random.Random(0)
-    for m in MEASURES[dataset]:
+    if dataset in SCRATCH:                               # none of the measures run: the hub's models from scratch
+        ran = {p: s | ({SCRATCH[dataset]} if not s & set(MEASURES[dataset]) else set()) for p, s in ran.items()}
+    for m in (*MEASURES[dataset], *([SCRATCH[dataset]] if dataset in SCRATCH else [])):
         by = [sum(m in ran[p] for p in year if year[p] == y) / max(1, sum(1 for p in year if year[p] == y)) for y in years]
         say(f"  {m}: " + " | ".join(f"{x:.0%}" for x in by))
         rows = [(who[p], year[p], int(m in ran[p])) for p in year if p in who]
         share = table(rows, years)
         real, n = follows(share, years)
-        if real is None:
+        if real is None or n < FEW:
             say(f"    follows: {n} agent-years, too few")
             continue
         beat = 0

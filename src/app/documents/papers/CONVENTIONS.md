@@ -33,6 +33,11 @@ Applies to every paper under `src/app/documents/papers/`. A paper's own `NOTES.m
 - Don't italicise terms the paper doesn't define, even central ones, or anything in the abstract.
 - General emphasis is not a use of italics.
 
+### Quotation marks
+
+- Put a term borrowed from another author in single quotes, with its citation: ‘the inside view’, ‘guard labour’. Where two such terms are paired, quote both.
+- Field terms in general use (credence goods, network effect) take no quotes.
+
 ## Abstract
 
 - No formatting and no author names beyond what is needed.
@@ -58,6 +63,16 @@ Applies to every paper under `src/app/documents/papers/`. A paper's own `NOTES.m
 - Keep a verb to one sense: "bound" for a value given on an instance, "carry" for a product on an arc, "typed" for products. Inside the definitions, avoid "define" for what the model does (use "specify").
 - Write the model's master objects at the level of the domain, not of a project.
 
+### The running example
+
+- After the definitions, carry one everyday example through the model's subsections (the cake in SNN, the kettle in TBP).
+- Give each subsection of the model a single purpose.
+- Open it in general terms, in a sentence or two, then bring in the example where it helps, in the text or in a figure whose caption explains it.
+
+### Applying the model
+
+- This subsection of the model handles non-obvious details of implementing the model: how to achieve, technically, things that come up regularly at the point of implementation.
+
 ## Claims and citations
 
 - Never misrepresent a cited author. Check the source before attributing a claim, a negative claim above all.
@@ -69,7 +84,7 @@ Applies to every paper under `src/app/documents/papers/`. A paper's own `NOTES.m
 
 ### Local copies of sources
 
-- Save every source you download to a `sources/` folder in the paper's own directory. Check for a copy there before downloading it again.
+- Save every source you download to the shared `papers/sources/` folder, named by its reference id. Check for a copy there before downloading it again.
 - Name the file by its citation key: `reijers2003.pdf`.
 - If the copy isn't the cited version, add what it is to the name: `flyvbjerg2021-summary.pdf`, `iec62264-preview.pdf`. Give a source with no citation key a descriptive name.
 - Check the first page against the reference before filing the copy.
@@ -82,6 +97,26 @@ Applies to every paper under `src/app/documents/papers/`. A paper's own `NOTES.m
 - In specification and process figures, draw a mapping as leaving its node horizontally, running along a trunk and then an in-lane channel, and entering a step at its top-left. Products enter at the top-centre or side. Products crossing the process boundary flow downward across the edge of the lanes. Shared routing lives in the paper's `figure-routing.ts`.
 - Draw unselected elements faded: `#f6f6f6` fill, `#cfcfcf` dashed stroke, `#bbb` text, `#dedede` mappings.
 - Keep worked numbers illustrative but not suspiciously exact: recorded values shouldn't match forecasts perfectly.
+
+## Related work
+
+- Bold-leader paragraphs. Use subsections only where the work splits into separate literatures with separate readers, each with its own table; the title's words are a natural split.
+- Open each subsection with a paragraph without a leader that names, with its authors, the framework the paper grounds itself in or follows the definitions of, and says in a sentence or two why it matters. If the paper's terms differ from the framework's, translate them once, in the model section.
+- Name each leader in the paper's terms, by the problem it addresses ("Extending a specification during execution"), using a field's own name where reframing it in the paper's terms would ask readers to move too far. Let the leader run into its sentence as the subject.
+- State what each prior approach does and exactly where it stops. Credit what the model builds on where it appears.
+- End each paragraph on a sentence comparing the model with the cluster ("In SPD, …").
+- Order paragraphs by the model's own concepts. The table orders its rows by column group instead.
+- Introduce the table with a sentence on the pattern to look for, and follow it with a short paragraph reading the gap from it: what no prior approach combines, and where each group falls short.
+- Discuss and cite every row of the table in the text.
+
+## Comparison tables
+
+- Group the columns under two to four headings. Order rows as a staircase by column group, left to right, keeping families together. The paper's own row goes last.
+- Caption: what is compared, then "{has} has the feature, {part} a partial form of it, or a family where only some members have it, blank absent. Marks record what each approach provides by design, not what has been shown to work."
+- Name a column so it needs no definition where possible. Define the rest in a paragraph below the table, and say so in the caption ("Columns not self-explanatory are defined below").
+- Columns are features of the approach, not of a domain. A single domain-specific column suggests the table covers that domain in full.
+- Give the same idea the same column name in every paper's table.
+- A row earns its place by a profile no other row gives, or by being the baseline readers will look for.
 
 ## Revision marks (papers under review)
 
@@ -111,6 +146,8 @@ Set `revisions: true` in the paper's config. Deletions aren't marked. Text insid
 
 ## Working together
 
+- Mark everything the author hasn't yet reviewed as draft (`className="paper-todo"`), and write it as the paper's own prose: the sentences proposed for that place. Never put notes on intent or instructions in the paper; those go in `NOTES.md` or in chat. "Done" from the author means promote it: remove the draft marking.
+- When proposing something in place of what was asked, say plainly that it replaces the request.
 - When asked "do you agree?" or "should we?", discuss first and edit on the go-ahead.
 - "Ok" approves the point agreed, not extras. Ask about those separately.
 - When condensing or rewriting, keep every settled decision and its wording.

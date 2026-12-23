@@ -32,6 +32,22 @@ A separate paper from SPD. SPD is a special case of production, oriented towards
   one special case.
 - Example: a molecule as the requirement, the chemical actors that would deliver it as the output.
 
+## Static nodes and impositions (possibly the paper's subject)
+
+- Two types of node. Static: settled, a bearer of others, whose descriptors condition what happens on it. Imposition: a change under way on something settled, to which steps are mapped. The cancer in the organ, the fire in the forest, the rot on the cill, a foundation being built.
+- The lifecycle version of SNN. SNN runs from a need to its delivery; here delivery is only a promotion, and the thing made goes on being acted upon. The lead example: a window cill, not painted in 10 years, rots in a given climate. Everything in the model is something done, never something omitted: exposure to moisture is a step in the shadow process, done by the weather over time, and it is what rots the cill. The bearer's descriptors (timber, detailing, orientation, the state of its paint) and the climate set how fast it goes.
+- The feedback between agentic and non-agentic processes. Non-agentic steps (exposure) change a node's descriptors. Past some degree an imposition is added as a node, which calls for an agent's step. Done, that step changes the descriptors back and the node is checked off. Until then exposure goes on accumulating, and the next, worse imposition is added: on the cill, soiling calls for cleaning, worn paint for maintenance, rot for replacement. So the state raises its own needs, with nobody having to ask.
+- To settle: whether the node added is the condition (soiling, worn paint, rot) with the work mapped from it, or the work itself (clean, maintain, replace). Leaning to the condition, as nodes map to steps. Also what sets the degree at which a node is added: a fixed limit, or the forecast of what comes next weighed by the owner's priorities.
+- Priorities then cover the whole life: painting every few years weighed against the rot it prevents, and a dearer cill against both.
+- An imposition ends by being promoted to a static node (a foundation on completion), removed (the rot cut out, the fire put out), or by consuming what bears it (the cill lost). A static node never turns back: a further change is a new imposition on it.
+- Shadow processes: degradation mapped as a process like any other, with steps, forecasts and descriptors that speed or slow it, though nobody commissions it. Production, degradation and remediation are then changes to one state, a tree of settled nodes with impositions live on it.
+- What follows: prevention is breaking a link in a shadow process, and can be weighed against repair. Maintenance is due where its forecast crosses a limit. Later damage traces back to the work that let it in, as production sets the shadow's pace.
+- Difficulty: shadow processes leave no records of their own, only what inspection finds, so what happens between inspections has to be inferred.
+- Promotion may simplify the model: a product received is a settled node, so its properties are descriptors like any others, and a fit has one kind of input in place of two. Each step's output becomes the ground the next one stands on. The state then guides work as a termite mound does, and the trace is its history.
+- Without agents or intentions (atoms in a box, a gas let in): the process is what unfolds. A possible ladder: settling, with no trace (a gas mixing); trace, where the past shapes what comes next (a crystal, a river's channel); selection, where traces are copied (life); foresight, where the outcome is forecast and the priorities chosen (production).
+- Neural networks have roots in the same physics (Hopfield networks, Boltzmann machines). Sources to find and check.
+- Examples: timber and damp, disease and treatment, and the New York trees, where failures rise with the years since pruning (EVIDENCE-SNN.md, "The best interval between maintenance").
+
 ## Education
 
 - Learn all education as pursued outcomes delivered through process: then learning cooking and learning

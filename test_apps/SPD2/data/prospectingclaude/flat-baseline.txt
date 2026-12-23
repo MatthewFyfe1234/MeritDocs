@@ -72,6 +72,21 @@ lade minutes: 500 projects from descriptors-on-minutes.json; forecast by the mod
 == mimic-iv-hospital  (made 2026-12-17 00:06)
 mimic-iv-hospital duration: 0 projects from descriptors-on-duration.json; forecast by the model 0, the matched baseline 0, the regression 0
 
-== taipei  (made 2026-12-17 01:10)
-taipei: no saved run descriptors-on-days.json
+== taipei  (made 2026-12-22 20:56)
+taipei days: 500 projects from descriptors-on-days.json; forecast by the model 352, the matched baseline 352, the regression 467
+  on the 352 all three forecast: model 42% (0.63) | matched 50% (0.63) | regression 42% (0.53)
+  on the 352 the model and the regression forecast: model 42% (0.63) | regression 42% (0.53); the model's median closer in 184, the regression's in 168, sign test p 0.424
+  model less regression: +0.2%, 95% interval -7.0% to +5.1%
+
+== cincinnati-fleet  (made 2026-12-23 10:29)
+cincinnati-fleet days: 500 projects from descriptors-on-days.json; forecast by the model 476, the matched baseline 472, the regression 500
+  on the 471 all three forecast: model 100% (0.25) | matched 100% (0.26) | regression 100% (0.15)
+  on the 476 the model and the regression forecast: model 100% (0.25) | regression 100% (0.15); the model's median closer in 263, the regression's in 213, sign test p 0.0246
+  model less regression: +0.0%, 95% interval +0.0% to +7.3%
+
+== llm-training  (made 2026-12-23 14:15)
+llm-training minutes: 500 projects from descriptors-on-minutes.json; forecast by the model 115, the matched baseline 112, the regression 493
+  on the 112 all three forecast: model 16% (0.32) | matched 16% (0.28) | regression 42% (0.09)
+  on the 115 the model and the regression forecast: model 16% (0.32) | regression 42% (0.10); the model's median closer in 73, the regression's in 42, sign test p 0.00493
+  model less regression: -26.2%, 95% interval -41.5% to -15.9%
 

@@ -1,0 +1,222 @@
+== hot  (made 2026-12-20 13:47)
+hot, work: the later step's average miss in log with what is known of the earlier, less without, as a share of it
+  map to validate: learnt from 616 projects, read on 745, the average miss with everyone's correction 1.79
+    as it is
+      what it recorded, outcome: +1.07% (+0.61 to +1.58), p 0.920
+      how it ran: -9.22% (-10.22 to -8.18), p 0.005
+      who did it: -1.02% (-1.54 to -0.54), p 0.005
+    the receiver's own miss out first
+      what it recorded, outcome: +0.62% (+0.27 to +1.02), p 0.930
+      how it ran: -10.90% (-12.31 to -9.41), p 0.005
+      who did it: -0.42% (-0.73 to -0.15), p 0.005
+    failing at validate (36%): the Brier score with it less without, as a share of that without (0.322)
+      what it recorded, outcome: -1.77% (-2.50 to -1.18), p 0.005
+      how it ran: -3.88% (-4.20 to -3.51), p 0.025
+      who did it: +0.14% (+0.05 to +0.26), p 1.000
+      who does it: +1.32% (+0.98 to +1.65), p 1.000
+
+== moodle  (made 2026-12-20 13:47)
+moodle, work: the later step's average miss in log with what is known of the earlier, less without, as a share of it
+  develop to peer-review: learnt from 1235 projects, read on 2786, the average miss with everyone's correction 2.12
+    as it is
+      how it ran: -1.90% (-2.67 to -1.10), p 0.005
+      who did it: -0.51% (-0.83 to -0.19), p 0.040
+    the receiver's own miss out first
+      how it ran: -2.16% (-2.95 to -1.34), p 0.005
+      who did it: -0.88% (-1.17 to -0.56), p 0.010
+  peer-review to integrate: learnt from 2958 projects, read on 2980, the average miss with everyone's correction 2.49
+    as it is
+      how it ran: -4.14% (-4.58 to -3.61), p 0.005
+      who did it: -0.50% (-0.81 to -0.18), p 0.284
+    the receiver's own miss out first
+      how it ran: -2.10% (-2.40 to -1.78), p 0.005
+      who did it: -0.39% (-0.68 to -0.11), p 0.209
+  integrate to test: learnt from 2613 projects, read on 2833, the average miss with everyone's correction 1.69
+    as it is
+      how it ran: -1.50% (-1.90 to -1.10), p 0.010
+      who did it: +1.33% (+0.91 to +1.73), p 1.000
+    the receiver's own miss out first
+      how it ran: -2.75% (-3.11 to -2.37), p 0.005
+      who did it: +0.69% (+0.53 to +0.87), p 0.995
+
+== sf-buildings  (made 2026-12-20 13:47)
+sf-buildings, days: the later step's average miss in log with what is known of the earlier, less without, as a share of it
+  foundation to frame: learnt from 251 projects, read on 948, the average miss with everyone's correction 1.18
+    as it is
+      what it recorded, failed: +0.30% (+0.21 to +0.37), p 0.652
+      how it ran: -0.78% (-1.15 to -0.41), p 0.055
+      who did it: -0.22% (-0.37 to -0.09), p 0.005
+    the receiver's own miss out first
+      what it recorded, failed: +0.02% (-0.03 to +0.06), p 0.318
+      how it ran: -0.54% (-0.99 to -0.11), p 0.060
+      who did it: -0.15% (-0.28 to -0.03), p 0.010
+    failing at frame (8%): the Brier score with it less without, as a share of that without (0.070)
+      what it recorded, failed: -0.07% (-0.49 to +0.31), p 0.119
+      how it ran: +0.25% (-0.50 to +1.03), p 0.289
+      who did it: +0.05% (-0.06 to +0.15), p 0.443
+      who does it: +0.05% (-0.06 to +0.15), p 0.393
+  frame to close: learnt from 752 projects, read on 1741, the average miss with everyone's correction 1.14
+    as it is
+      what it recorded, failed: -0.64% (-0.85 to -0.43), p 0.005
+      how it ran: -1.74% (-2.18 to -1.35), p 0.005
+      who did it: -1.11% (-1.45 to -0.80), p 0.005
+    the receiver's own miss out first
+      what it recorded, failed: -0.56% (-0.74 to -0.37), p 0.010
+      how it ran: -1.88% (-2.29 to -1.50), p 0.005
+      who did it: -0.72% (-0.98 to -0.49), p 0.005
+    failing at close (4%): the Brier score with it less without, as a share of that without (0.038)
+      what it recorded, failed: -0.38% (-0.99 to +0.23), p 0.005
+      how it ran: +0.20% (-0.18 to +0.60), p 0.313
+      who did it: -0.02% (-0.23 to +0.15), p 0.174
+      who does it: -0.02% (-0.23 to +0.15), p 0.139
+  close to final: learnt from 932 projects, read on 2848, the average miss with everyone's correction 1.04
+    as it is
+      what it recorded, failed: +0.27% (+0.25 to +0.29), p 0.682
+      how it ran: -0.56% (-0.79 to -0.35), p 0.085
+      who did it: -0.38% (-0.61 to -0.18), p 0.005
+    the receiver's own miss out first
+      what it recorded, failed: +0.08% (+0.07 to +0.10), p 0.716
+      how it ran: -0.51% (-0.72 to -0.32), p 0.194
+      who did it: -0.10% (-0.26 to +0.05), p 0.005
+    failing at final (11%): the Brier score with it less without, as a share of that without (0.097)
+      what it recorded, failed: -0.06% (-0.25 to +0.10), p 0.055
+      how it ran: +0.40% (+0.04 to +0.79), p 0.652
+      who did it: +0.25% (-0.05 to +0.52), p 0.692
+      who does it: +0.25% (-0.05 to +0.52), p 0.746
+  frame to final: learnt from 1353 projects, read on 2874, the average miss with everyone's correction 1.03
+    as it is
+      what it recorded, failed: -0.06% (-0.11 to -0.01), p 0.184
+      how it ran: -0.61% (-0.83 to -0.39), p 0.114
+      who did it: -0.62% (-0.94 to -0.30), p 0.005
+    the receiver's own miss out first
+      what it recorded, failed: -0.19% (-0.25 to -0.14), p 0.080
+      how it ran: -0.94% (-1.14 to -0.75), p 0.045
+      who did it: -0.02% (-0.22 to +0.19), p 0.065
+    failing at final (11%): the Brier score with it less without, as a share of that without (0.097)
+      what it recorded, failed: -0.26% (-0.51 to -0.04), p 0.005
+      how it ran: +0.31% (-0.10 to +0.76), p 0.632
+      who did it: -0.39% (-0.92 to +0.10), p 0.005
+      who does it: -0.39% (-0.92 to +0.10), p 0.005
+
+== nyc-trees  (made 2026-12-20 13:47)
+nyc-trees, days: the later step's average miss in log with what is known of the earlier, less without, as a share of it
+  remove to clear: 15 projects learnt from, 92 read on, too few
+  prune to clear: 2 projects learnt from, 16 read on, too few
+  bed to plant: learnt from 291 projects, read on 748, the average miss with everyone's correction 2.10
+    as it is
+      what it recorded, defect found: known on 21 later projects, too few or all alike
+      how it ran: -9.92% (-10.94 to -8.84), p 0.313
+      who did it: +0.01% (+0.00 to +0.04), p 0.761
+    the receiver's own miss out first
+      what it recorded, defect found: known on 21 later projects, too few or all alike
+      how it ran: -3.22% (-3.71 to -2.75), p 0.343
+      who did it: +0.02% (+0.00 to +0.05), p 0.736
+
+== scales  (made 2026-12-20 13:47)
+scales, duration: the later step's average miss in log with what is known of the earlier, less without, as a share of it
+  complaint to answer: learnt from 1686 projects, read on 2052, the average miss with everyone's correction 0.52
+    as it is
+      how it ran: known on 0 later projects, too few or all alike
+      who did it: -0.15% (-0.52 to +0.23), p 0.005
+    the receiver's own miss out first
+      how it ran: known on 0 later projects, too few or all alike
+      who did it: -0.17% (-0.53 to +0.16), p 0.005
+  serve to answer: learnt from 1134 projects, read on 1427, the average miss with everyone's correction 0.47
+    as it is
+      how it ran: -0.19% (-0.35 to -0.03), p 0.070
+      who did it: -0.30% (-0.90 to +0.28), p 0.005
+    the receiver's own miss out first
+      how it ran: -0.10% (-0.27 to +0.07), p 0.104
+      who did it: -0.26% (-0.75 to +0.23), p 0.005
+  answer to close: learnt from 751 projects, read on 2086, the average miss with everyone's correction 0.91
+    as it is
+      how it ran: -0.33% (-0.83 to +0.17), p 0.100
+      who did it: -0.28% (-0.51 to -0.04), p 0.025
+    the receiver's own miss out first
+      how it ran: +0.49% (+0.03 to +0.99), p 0.841
+      who did it: -0.12% (-0.34 to +0.09), p 0.139
+  mtd to mtd-ruling: learnt from 282 projects, read on 390, the average miss with everyone's correction 1.19
+    as it is
+      how it ran: -0.45% (-1.24 to +0.28), p 0.144
+      who did it: +0.32% (+0.03 to +0.64), p 0.886
+    the receiver's own miss out first
+      how it ran: -0.30% (-0.98 to +0.33), p 0.224
+      who did it: +0.33% (+0.04 to +0.63), p 0.920
+  mtd-ruling to answer: 61 projects learnt from, 115 read on, too few
+  sj-ruling to close: 3 projects learnt from, 64 read on, too few
+
+== taipei  (made 2026-12-20 13:48)
+taipei, days: the later step's average miss in log with what is known of the earlier, less without, as a share of it
+  apply to build: learnt from 1319 projects, read on 2190, the average miss with everyone's correction 0.59
+    as it is
+      how it ran: known on 0 later projects, too few or all alike
+      who did it: +0.58% (+0.36 to +0.80), p 0.970
+    the receiver's own miss out first
+      how it ran: known on 0 later projects, too few or all alike
+      who did it: +0.51% (+0.31 to +0.71), p 0.985
+
+== washington  (made 2026-12-20 13:48)
+washington, days: the later step's average miss in log with what is known of the earlier, less without, as a share of it
+  start to power: learnt from 1440 projects, read on 1835, the average miss with everyone's correction 1.10
+    as it is
+      how it ran: -0.09% (-0.40 to +0.20), p 0.378
+      who did it: -0.84% (-1.51 to -0.18), p 0.761
+    the receiver's own miss out first
+      how it ran: -0.10% (-0.41 to +0.20), p 0.174
+      who did it: -0.57% (-1.07 to -0.07), p 0.756
+  start to plumbing: learnt from 961 projects, read on 1204, the average miss with everyone's correction 1.08
+    as it is
+      how it ran: +0.50% (+0.02 to +0.99), p 0.915
+      who did it: -0.80% (-1.41 to -0.27), p 0.010
+    the receiver's own miss out first
+      how it ran: +0.46% (-0.02 to +0.92), p 0.831
+      who did it: -0.77% (-1.28 to -0.35), p 0.010
+  start to sheet-metal: learnt from 1315 projects, read on 1756, the average miss with everyone's correction 1.13
+    as it is
+      how it ran: +0.51% (+0.16 to +0.86), p 0.030
+      who did it: +0.42% (-0.12 to +0.95), p 0.358
+    the receiver's own miss out first
+      how it ran: +0.28% (+0.00 to +0.55), p 0.274
+      who did it: +0.64% (+0.13 to +1.05), p 0.736
+
+== msha  (made 2026-12-20 13:50)
+msha, days: the later step's average miss in log with what is known of the earlier, less without, as a share of it
+  inspect to abate: learnt from 627 projects, read on 655, the average miss with everyone's correction 1.18
+    as it is
+      how it ran: +0.39% (-0.45 to +1.38), p 0.716
+      who did it: +0.06% (-1.20 to +1.21), p 0.259
+    the receiver's own miss out first
+      how it ran: +0.32% (-0.51 to +1.27), p 0.687
+      who did it: +0.09% (-1.12 to +1.20), p 0.284
+
+== bpic2012  (made 2026-12-20 13:47)
+bpic2012, work: the later step's average miss in log with what is known of the earlier, less without, as a share of it
+  leads to complete: learnt from 1158 projects, read on 1316, the average miss with everyone's correction 0.66
+    as it is
+      how it ran: +0.08% (-0.58 to +0.82), p 0.318
+      who did it: +0.14% (-0.60 to +0.83), p 0.144
+    the receiver's own miss out first
+      how it ran: -0.24% (-0.94 to +0.58), p 0.015
+      who did it: +0.21% (-0.48 to +0.90), p 0.299
+  complete to offers: learnt from 1616 projects, read on 1913, the average miss with everyone's correction 1.25
+    as it is
+      how it ran: -1.86% (-2.91 to -0.89), p 0.005
+      who did it: -0.61% (-1.17 to -0.02), p 0.005
+    the receiver's own miss out first
+      how it ran: -1.62% (-2.51 to -0.75), p 0.005
+      who did it: -0.34% (-0.86 to +0.16), p 0.005
+  offers to validate: learnt from 1306 projects, read on 1583, the average miss with everyone's correction 0.66
+    as it is
+      how it ran: +0.15% (-0.23 to +0.52), p 0.632
+      who did it: +0.27% (-0.27 to +0.81), p 0.836
+    the receiver's own miss out first
+      how it ran: +0.41% (-0.07 to +0.86), p 0.955
+      who did it: +0.32% (-0.02 to +0.67), p 0.896
+  validate to incomplete: learnt from 621 projects, read on 845, the average miss with everyone's correction 1.06
+    as it is
+      how it ran: -2.89% (-4.72 to -1.04), p 0.005
+      who did it: -0.02% (-0.93 to +0.86), p 0.269
+    the receiver's own miss out first
+      how it ran: -2.33% (-4.18 to -0.50), p 0.005
+      who did it: -0.10% (-0.99 to +0.81), p 0.139
+

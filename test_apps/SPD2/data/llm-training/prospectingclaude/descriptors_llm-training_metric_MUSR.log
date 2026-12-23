@@ -1,0 +1,18 @@
+
+descriptors-on-MUSR: llm-training MUSR, 500 projects tested
+  whole project: model 29%, baseline 38%, scored on 160 (forecast: model 346, baseline 160, both 160)
+  over at r 0.5 (nominal 0.50): model 0.42, baseline 0.40
+  over at r 0.8 (nominal 0.20): model 0.16, baseline 0.37
+  over at r 0.9 (nominal 0.10): model 0.12, baseline 0.36
+  step leaderboard (n 500): model 28%, plain 46%, over at r 0.5 / 0.8 0.40 / 0.18
+
+descriptors-off-MUSR: llm-training MUSR, 500 projects tested
+  whole project: model 47%, baseline 48%, scored on 346 (forecast: model 346, baseline 346, both 346)
+  over at r 0.5 (nominal 0.50): model 0.56, baseline 0.57
+  over at r 0.8 (nominal 0.20): model 0.23, baseline 0.24
+  over at r 0.9 (nominal 0.10): model 0.13, baseline 0.18
+  step leaderboard (n 500): model 47%, plain 46%, over at r 0.5 / 0.8 0.56 / 0.23
+
+llm-training, whole project: typical error, each run on what it forecast | on the 346 projects every run forecast, with the share over at r 0.8
+  descriptors on: 346 of 500 forecast, 28% | 28%, 0.18
+  descriptors off: 346 of 500 forecast, 47% | 47%, 0.23

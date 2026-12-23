@@ -1,0 +1,6 @@
+hot work, contexts off; chosen: calibrate, fallback; on the 52 projects both model arms and the baseline forecast (the model as it is forecast 52, chosen 500, of 500):
+  model as is              typical 116%, ratio 162%, over at r 0.8 0.60
+  chosen                   typical 74%, ratio 141%, over at r 0.8 0.44
+  baseline (calibrated)    typical 443%, ratio 1220%, over at r 0.8 0.60
+  chosen against model as is: closer on 11, further on 8, sign test p 0.648, by fold p 0.750 (6 folds)
+  chosen against baseline: closer on 47, further on 5, sign test p 0.000, by fold p 0.062 (6 folds)

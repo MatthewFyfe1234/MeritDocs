@@ -96,6 +96,7 @@ def accumulate(ordered, own, products, ops, order=None):
     """X_m(v) at every step v, and the project's value X_m(star), for each sample.
 
        ordered is the process it runs along (see along), own gives each step's samples of y_m(s), products
+       (none at a step outside the metric's steps, which passes on what it receives, 2026-12-23)
        gives the values passed between each pair (see product_values), one value or a list, where a pair
        without one, as between a job's steps in an assumed order, takes the identity of extend. A product
        from outside carries its value from the identity; the products leaving the process, and the steps
@@ -124,6 +125,8 @@ def accumulate(ordered, own, products, ops, order=None):
                 merged = [ops.merge(a, ops.extend(b, y)) for a, b in zip(merged, X[u])]
         if v is OUTSIDE:
             project_value = merged
+        elif v not in own:                               # a step outside the metric's steps adds nothing to it
+            X[v] = merged
         elif fast:
             X[v] = [a + b for a, b in zip(merged, own[v])]
         else:

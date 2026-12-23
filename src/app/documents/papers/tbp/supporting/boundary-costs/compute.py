@@ -72,8 +72,8 @@ def freight_share(year=2025):
 
 def pay_shares(year):
     """Shares of pay (employment times mean annual wage, by sector and major group) for sales, services and
-       management, over all sectors and over the sectors outside the first band. A few small cells are suppressed
-       in the source and count as nothing."""
+       management, over all sectors and over the sectors outside the first band and transport. A few small cells are
+       suppressed in the source and count as nothing."""
     df = pd.read_excel(f'{SRC}/oews/sector/{SECTOR_FILES[year]}')
     df.columns = [c.upper() for c in df.columns]
     group = next(c for c in df.columns if 'GROUP' in c and not c.startswith('I_'))
@@ -86,8 +86,7 @@ def pay_shares(year):
         total = d['pay'].sum()
         return tuple(d[d['soc'].isin(codes)]['pay'].sum() / total * 100 for codes in GROUPS.values())
 
-    return (shares(df), shares(df[~df['NAICS'].isin(FIRST_BAND_SECTORS)]),
-            shares(df[~df['NAICS'].isin(FIRST_BAND_SECTORS | {TRANSPORT_SECTOR})]))
+    return shares(df), shares(df[~df['NAICS'].isin(FIRST_BAND_SECTORS | {TRANSPORT_SECTOR})])
 
 
 def main():
@@ -104,33 +103,22 @@ def main():
         print(y, round(sum(n[s][y] for s in GOVERNANCE) / n[GDP][y] * 100, 1))
 
     pay = {y: pay_shares(y) for y in SECTOR_FILES}
-    print('\nShares of pay, %: year, sales, services, management, the work itself (all sectors | outside the first band)')
-    for y, (everywhere, outside, _) in pay.items():
+    print('\nShares of pay, %: year, sales, services, management, the work itself '
+          '(all sectors | outside the first band and transport)')
+    for y, (everywhere, outside) in pay.items():
         print(y, *(round(x, 1) for x in (*everywhere, 100 - sum(everywhere))), '|',
               *(round(x, 1) for x in (*outside, 100 - sum(outside))))
 
-    print('\nBetween client and production, % of cost: year, first band, Figure 1, with governance; '
-          'then the 2025 bands')
-    for y, (_, outside, beyond) in pay.items():
+    print('\nFigure 1, % of cost: year, governance, first band, freight, sales, services, management, the work itself, '
+          'between client and production')
+    for y, (_, outside) in pay.items():
         trade, fire = ind[y]
         first = trade + fire - n[OWNER_OCCUPIED][y] / n[GDP][y] * 100
         gov = sum(n[s][y] for s in GOVERNANCE) / n[GDP][y] * 100
-        boundary = sum(outside) / 100
-        figure1 = first + (100 - first) * boundary
-        with_gov = first + gov + (100 - first - gov) * boundary
-        print(y, round(first, 1), round(figure1, 1), round(with_gov, 1))
-        if y == 2025:
-            print('  Figure 1 bands:', *(f'{k} {round((100 - first) * s / 100, 1)}' for k, s in zip(GROUPS, outside)),
-                  f'work {round((100 - first) * (1 - boundary), 1)}')
-            print('  with governance:', *(f'{k} {round((100 - first - gov) * s / 100, 1)}' for k, s in zip(GROUPS, outside)),
-                  f'work {round((100 - first - gov) * (1 - boundary), 1)}')
-            freight = freight_share(y)
-            rest, b2 = 100 - first - gov - freight, sum(beyond) / 100
-            print(f'  with governance and freight ({round(freight, 1)}), pay outside the first band and transport:',
-                  *(f'{k} {round(s, 1)}%' for k, s in zip(GROUPS, beyond)))
-            print('  bands:', f'first {round(first, 1)}, governance {round(gov, 1)}, freight {round(freight, 1)},',
-                  *(f'{k} {round(rest * s / 100, 1)},' for k, s in zip(GROUPS, beyond)),
-                  f'work {round(rest * (1 - b2), 1)}; before the work {round(100 - rest * (1 - b2), 1)}')
+        freight = freight_share(y)
+        rest = 100 - first - gov - freight
+        work = rest * (1 - sum(outside) / 100)
+        print(y, *(round(x, 1) for x in (gov, first, freight, *(rest * s / 100 for s in outside), work, 100 - work)))
 
 
 if __name__ == '__main__':

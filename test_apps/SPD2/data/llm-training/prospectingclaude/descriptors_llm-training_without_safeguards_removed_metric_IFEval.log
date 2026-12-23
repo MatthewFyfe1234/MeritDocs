@@ -1,0 +1,19 @@
+
+descriptors-categorical-without-safeguards-removed-IFEval: llm-training IFEval, 500 projects tested
+  whole project: model 49%, baseline 9%, scored on 8 (forecast: model 13, baseline 8, both 8)
+  over at r 0.5 (nominal 0.50): model 0.00, baseline 0.12
+  over at r 0.8 (nominal 0.20): model 0.00, baseline 0.00
+  over at r 0.9 (nominal 0.10): model 0.00, baseline 0.00
+  step leaderboard (n 500): model 50%, plain 49%, over at r 0.5 / 0.8 0.00 / 0.00
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: rarely exceeded at r 0.8 (0.00)
+      check baseline: rarely exceeded at r 0.8 (0.00)
+
+llm-training, whole project: typical error, each run on what it forecast | on the 13 projects every run forecast, with the share over at r 0.8
+  categorical: 13 of 500 forecast, 50% | 50%, 0.00
+  without safeguards removed: 13 of 500 forecast, 50% | 50%, 0.00
+  off: 346 of 500 forecast, 44% | 49%, 0.00
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check categorical: rarely exceeded at r 0.8 (0.00)
+      check without safeguards removed: rarely exceeded at r 0.8 (0.00)
+      check off: rarely exceeded at r 0.8 (0.00)

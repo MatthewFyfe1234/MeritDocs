@@ -6,16 +6,24 @@ unit's mean; the first stage, how far the preference moves the material (its cor
 estimate, the outcome's covariance with the preference over the material's, with its 95% interval resampling the
 projects. A weak first stage (F under 10) makes the estimate unreliable.
 
+The estimate holds only if the preference touches the outcome through the material alone, which no record can prove.
+What the records can show (2026-12-22, after a review) is whether the preference follows the case: its within-unit
+slope on each measure taken before the material (simulation.negative_control CONTROLS), less like cases, in standard
+deviations from an agent giving none of the one to an agent giving only it. Pass mark, fixed before its first run:
+every slope within 0.1 of zero, or the estimate is read as following the case.
+
    py -m simulation.iv_preference <dataset>|all     writes the dataset's section of
                                                     data/prospectingclaude/iv-preference.txt"""
 
 import random
+import statistics as st
 import sys
 
 from simulation import across
 from simulation.diffusion_units import UNIT
 from simulation.fluids import FLUIDS, given, giver, kidney
-from simulation.outcomes import categorical, expected_outcome, load, outcome
+from simulation.negative_control import CONTROLS
+from simulation.outcomes import categorical, expected_outcome, like, load, outcome, root
 
 OTHER = 5
 
@@ -65,6 +73,32 @@ def run(dataset, say):
             if len(draws) > 100 else ""
         say(f"  {name}: {f['names'][0]} less {f['names'][1]}, {est:+.3f}{ci} ({len(rows)} projects)" if est is not None
             else f"  {name}: no estimate")
+    say(f"  the preference against measures taken before the fluid (simulation.negative_control CONTROLS), within "
+        f"units, less like cases; in standard deviations from a caregiver giving none of {f['names'][0]} to one giving "
+        f"only it:")
+    for name in CONTROLS.get(dataset, ()):
+        values = {p: x for p in pref if isinstance(x := root(M, p).get(name), (int, float))}
+        if len(values) < 100:
+            say(f"    {name}: too few")
+            continue
+        groups = {}
+        for p, x in values.items():
+            groups.setdefault(like(M, dataset, p), []).append(x)
+        mean = {g: sum(v) / len(v) for g, v in groups.items()}
+        sd = st.pstdev(values.values()) or 1.0
+        rows = [(unit.get(p, "none"), pref[p], 0.0, (x - mean[like(M, dataset, p)]) / sd) for p, x in values.items()]
+        est = slope(rows)
+        draws = sorted(v for v in (slope([rng.choice(rows) for _ in rows]) for _ in range(500)) if v is not None)
+        say(f"    {name}: {est:+.2f} (95% {draws[int(0.025 * len(draws))]:+.2f} to "
+            f"{draws[int(0.975 * len(draws)) - 1]:+.2f}; {len(rows)} projects)" if est is not None and draws
+            else f"    {name}: no estimate")
+
+
+def slope(rows):
+    """The within-unit slope of y on the preference, rows [(unit, z, x, y)]."""
+    c = centred(rows)
+    zz = sum(z * z for z, _, _ in c)
+    return None if zz < 1e-12 else sum(z * y for z, _, y in c) / zz
 
 
 def main(which):

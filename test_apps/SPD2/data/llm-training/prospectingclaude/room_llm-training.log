@@ -1,0 +1,8 @@
+llm-training minutes: each step's time split; room in minutes, summed over its records (shares of all the steps' time); agents with 10+ steps
+  upload (1132 steps, 99% of the time): case mix 18%; ranked agents' time 16% of the step's, unranked (agents under 10 steps) 84%
+      between agents 2% of what is left (shuffles as high 83 of 100), their order between halves -0.47; within an agent, a median 0.43 in log from its own median
+      room in the ranked time, diffusion first: diffusion 0%, optimisation 47%, innovation (left at the best) 53%; optimisation first: diffusion 0%, optimisation 47%, innovation (left at the best) 53%
+  train (2247 steps, 1% of the time): case mix 96%; ranked agents' time 100% of the step's, unranked (agents under 10 steps) 0%
+      between agents 9% of what is left (shuffles as high 0 of 100), their order between halves -0.29; within an agent, a median 0.05 in log from its own median
+      room in the ranked time, diffusion first: diffusion 0%, optimisation 3%, innovation (left at the best) 97%; optimisation first: diffusion 0%, optimisation 3%, innovation (left at the best) 97%
+  all steps: ranked agents' time with room read 17% of all; in it, diffusion first: diffusion 0%, optimisation 45%, innovation (left at the best) 55%; optimisation first: diffusion 0%, optimisation 45%, innovation (left at the best) 55%

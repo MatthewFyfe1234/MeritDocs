@@ -1,12 +1,12 @@
-== washington  (made 2026-12-18 14:59)
-washington: 402 agents at a step (315 agents, 26 steps), days and labour hours; lower is better on both, 95% intervals
-  together: days in one half against labour hours in the other +0.04 (-0.04 to +0.12)
-  weight 1.00 on days: delivered days -30% (-41% to -20%), forecast -35%; labour hours -2% (-10% to +7%), forecast -5%; 57% of them chosen at even weights too
-  weight 0.75 on days: delivered days -26% (-36% to -15%), forecast -33%; labour hours -16% (-24% to -8%), forecast -15%; 75% of them chosen at even weights too
-  weight 0.50 on days: delivered days -21% (-32% to -9%), forecast -27%; labour hours -25% (-32% to -17%), forecast -26%; 100% of them chosen at even weights too
-  weight 0.25 on days: delivered days -12% (-23% to -1%), forecast -17%; labour hours -31% (-38% to -23%), forecast -30%; 82% of them chosen at even weights too
-  weight 0.00 on days: delivered days -4% (-16% to +8%), forecast -5%; labour hours -34% (-42% to -27%), forecast -31%; 67% of them chosen at even weights too
-  directed: days when chosen by it over when chosen by labour hours -27% (-36% to -17%); labour hours when chosen by it over when chosen by days -33% (-42% to -24%)
+== washington  (made 2026-12-22 20:53)
+washington: 349 agents at a step (272 agents, 23 steps), days and labour hours; lower is better on both, 95% intervals
+  together: days in one half against labour hours in the other +0.00 (-0.09 to +0.08)
+  weight 1.00 on days: delivered days -27% (-36% to -16%), forecast -33%; labour hours -2% (-9% to +5%), forecast -5%; 62% of them chosen at even weights too
+  weight 0.75 on days: delivered days -23% (-33% to -10%), forecast -32%; labour hours -9% (-16% to -1%), forecast -15%; 75% of them chosen at even weights too
+  weight 0.50 on days: delivered days -17% (-29% to -1%), forecast -26%; labour hours -13% (-23% to -4%), forecast -24%; 100% of them chosen at even weights too
+  weight 0.25 on days: delivered days -6% (-20% to +10%), forecast -15%; labour hours -20% (-29% to -12%), forecast -29%; 78% of them chosen at even weights too
+  weight 0.00 on days: delivered days +0% (-15% to +17%), forecast -5%; labour hours -20% (-28% to -12%), forecast -30%; 70% of them chosen at even weights too
+  directed: days when chosen by it over when chosen by labour hours -27% (-36% to -15%); labour hours when chosen by it over when chosen by days -18% (-27% to -8%)
 
 == nyc-trees  (made 2026-12-18 19:13)
 nyc-trees: 56 agents at a step (34 agents, 2 steps), days and cost; lower is better on both, 95% intervals
@@ -38,15 +38,15 @@ scales: 56 agents at a step (28 agents, 4 steps), duration and outcome; lower is
   weight 0.00 on duration: delivered duration +3% (-24% to +41%), forecast -3%; outcome -12.8 points (-21.3 points to -1.8 points), forecast -14.2 points; 54% of them chosen at even weights too
   directed: duration when chosen by it over when chosen by outcome -37% (-54% to -13%); outcome when chosen by it over when chosen by duration -13.2 points (-24.9 points to -0.6 points)
 
-== taipei  (made 2026-12-18 15:00)
-taipei: 62 agents at a step (62 agents, 1 steps), days and outcome; lower is better on both, 95% intervals
-  together: days in one half against outcome in the other +0.31 (+0.12 to +0.49)
-  weight 1.00 on days: delivered days -13% (-22% to -3%), forecast -13%; outcome -5.5 points (-11.5 points to -0.1 points), forecast -3.3 points; 80% of them chosen at even weights too
-  weight 0.75 on days: delivered days -13% (-21% to -3%), forecast -13%; outcome -5.0 points (-11.0 points to +0.3 points), forecast -3.7 points; 87% of them chosen at even weights too
-  weight 0.50 on days: delivered days -11% (-20% to -1%), forecast -12%; outcome -4.9 points (-11.2 points to +1.0 points), forecast -4.8 points; 100% of them chosen at even weights too
-  weight 0.25 on days: delivered days -14% (-21% to -7%), forecast -9%; outcome -7.8 points (-13.2 points to -2.9 points), forecast -6.1 points; 73% of them chosen at even weights too
-  weight 0.00 on days: delivered days -8% (-17% to +1%), forecast -5%; outcome -6.0 points (-11.7 points to -0.5 points), forecast -6.5 points; 53% of them chosen at even weights too
-  directed: days when chosen by it over when chosen by outcome -5% (-15% to +4%); outcome when chosen by it over when chosen by days -0.5 points (-5.4 points to +4.7 points)
+== taipei  (made 2026-12-22 20:56)
+taipei: 57 agents at a step (57 agents, 1 steps), days and outcome; lower is better on both, 95% intervals
+  together: days in one half against outcome in the other +0.23 (+0.02 to +0.42)
+  weight 1.00 on days: delivered days -10% (-15% to -4%), forecast -11%; outcome -3.8 points (-7.5 points to -0.0 points), forecast -2.8 points; 79% of them chosen at even weights too
+  weight 0.75 on days: delivered days -9% (-14% to -4%), forecast -11%; outcome -3.2 points (-7.0 points to +0.5 points), forecast -3.3 points; 86% of them chosen at even weights too
+  weight 0.50 on days: delivered days -9% (-19% to +3%), forecast -9%; outcome -6.5 points (-12.0 points to -1.3 points), forecast -5.0 points; 100% of them chosen at even weights too
+  weight 0.25 on days: delivered days -10% (-20% to +3%), forecast -7%; outcome -6.9 points (-12.2 points to -2.5 points), forecast -6.1 points; 79% of them chosen at even weights too
+  weight 0.00 on days: delivered days -6% (-18% to +6%), forecast -3%; outcome -6.5 points (-11.7 points to -2.2 points), forecast -6.5 points; 50% of them chosen at even weights too
+  directed: days when chosen by it over when chosen by outcome -4% (-14% to +8%); outcome when chosen by it over when chosen by days -2.7 points (-8.3 points to +2.3 points)
 
 == mimic-iv-hospital  (made 2026-12-18 15:00)
 mimic-iv-hospital: 41 agents at a step (33 agents, 6 steps), duration and outcome; lower is better on both, 95% intervals
@@ -57,4 +57,374 @@ mimic-iv-hospital: 41 agents at a step (33 agents, 6 steps), duration and outcom
   weight 0.25 on duration: delivered duration +9% (-37% to +78%), forecast -9%; outcome -0.7 points (-11.8 points to +11.4 points), forecast -6.5 points; 75% of them chosen at even weights too
   weight 0.00 on duration: delivered duration +42% (+10% to +111%), forecast +9%; outcome -0.4 points (-11.5 points to +9.7 points), forecast -6.5 points; 50% of them chosen at even weights too
   directed: duration when chosen by it over when chosen by outcome -36% (-73% to +8%); outcome when chosen by it over when chosen by duration -4.3 points (-18.0 points to +5.1 points)
+
+== msha  (made 2026-12-22 18:32)
+msha: 107 agents at a step (106 agents, 4 steps), days and outcome; lower is better on both, 95% intervals
+  together: days in one half against outcome in the other -0.06 (-0.23 to +0.11)
+  weight 1.00 on days: delivered days -23% (-30% to -14%), forecast -22%; outcome +2.6 points (-0.6 points to +6.0 points), forecast +1.2 points; 54% of them chosen at even weights too
+  weight 0.75 on days: delivered days -22% (-29% to -13%), forecast -21%; outcome -0.9 points (-4.5 points to +3.2 points), forecast -2.7 points; 73% of them chosen at even weights too
+  weight 0.50 on days: delivered days -13% (-20% to -6%), forecast -15%; outcome -3.9 points (-8.0 points to +0.5 points), forecast -7.0 points; 100% of them chosen at even weights too
+  weight 0.25 on days: delivered days -6% (-13% to -0%), forecast -6%; outcome -6.9 points (-10.1 points to -3.2 points), forecast -9.7 points; 69% of them chosen at even weights too
+  weight 0.00 on days: delivered days +1% (-7% to +12%), forecast +4%; outcome -9.2 points (-12.0 points to -6.7 points), forecast -10.1 points; 58% of them chosen at even weights too
+  directed: days when chosen by it over when chosen by outcome -24% (-34% to -14%); outcome when chosen by it over when chosen by days -11.9 points (-16.0 points to -8.2 points)
+
+== hot  (made 2026-12-22 18:32)
+hot: 28 agents at a step (25 agents, 2 steps), work and outcome; lower is better on both, 95% intervals
+  together: work in one half against outcome in the other -0.09 (-0.46 to +0.27)
+  weight 1.00 on work: delivered work -73% (-80% to -60%), forecast -64%; outcome +4.0 points (-4.8 points to +13.8 points), forecast +2.2 points; 33% of them chosen at even weights too
+  weight 0.75 on work: delivered work -70% (-80% to -57%), forecast -63%; outcome +3.0 points (-6.2 points to +14.8 points), forecast -0.1 points; 50% of them chosen at even weights too
+  weight 0.50 on work: delivered work -37% (-64% to +14%), forecast -39%; outcome -8.0 points (-18.9 points to -1.3 points), forecast -12.5 points; 100% of them chosen at even weights too
+  weight 0.25 on work: delivered work -37% (-64% to +14%), forecast -39%; outcome -8.0 points (-18.9 points to -1.3 points), forecast -12.5 points; 100% of them chosen at even weights too
+  weight 0.00 on work: delivered work -37% (-64% to +14%), forecast -39%; outcome -8.0 points (-18.9 points to -1.3 points), forecast -12.5 points; 100% of them chosen at even weights too
+  directed: work when chosen by it over when chosen by outcome -57% (-82% to -25%); outcome when chosen by it over when chosen by work -12.0 points (-27.1 points to -3.4 points)
+
+== moodle  (made 2026-12-22 18:32)
+moodle: 172 agents at a step (77 agents, 4 steps), work and outcome; lower is better on both, 95% intervals
+  together: work in one half against outcome in the other -0.01 (-0.15 to +0.12)
+  weight 1.00 on work: delivered work -77% (-82% to -69%), forecast -75%; outcome -0.6 points (-7.0 points to +5.3 points), forecast -1.2 points; 61% of them chosen at even weights too
+  weight 0.75 on work: delivered work -77% (-81% to -70%), forecast -73%; outcome -9.2 points (-16.9 points to -2.6 points), forecast -7.3 points; 78% of them chosen at even weights too
+  weight 0.50 on work: delivered work -72% (-79% to -60%), forecast -66%; outcome -13.4 points (-19.2 points to -7.9 points), forecast -11.6 points; 100% of them chosen at even weights too
+  weight 0.25 on work: delivered work -47% (-66% to -6%), forecast -43%; outcome -17.8 points (-23.3 points to -12.6 points), forecast -16.1 points; 73% of them chosen at even weights too
+  weight 0.00 on work: delivered work -21% (-51% to +36%), forecast -11%; outcome -19.3 points (-24.3 points to -14.4 points), forecast -17.3 points; 51% of them chosen at even weights too
+  directed: work when chosen by it over when chosen by outcome -70% (-83% to -52%); outcome when chosen by it over when chosen by work -18.7 points (-25.0 points to -12.9 points)
+
+== cincinnati-fleet  (made 2026-12-23 10:52)
+cincinnati-fleet: 32 agents at a step (18 agents, 2 steps), downtime hours and outcome; lower is better on both, 95% intervals
+  together: downtime hours in one half against outcome in the other -0.05 (-0.40 to +0.34)
+  weight 1.00 on downtime hours: delivered downtime hours -43% (-63% to -13%), forecast -44%; outcome +1.7 points (-2.2 points to +5.5 points), forecast -1.5 points; 57% of them chosen at even weights too
+  weight 0.75 on downtime hours: delivered downtime hours -32% (-61% to +21%), forecast -43%; outcome -7.1 points (-21.4 points to +3.4 points), forecast -6.6 points; 86% of them chosen at even weights too
+  weight 0.50 on downtime hours: delivered downtime hours -31% (-61% to +24%), forecast -38%; outcome -9.3 points (-22.6 points to +1.7 points), forecast -8.2 points; 100% of them chosen at even weights too
+  weight 0.25 on downtime hours: delivered downtime hours -1% (-53% to +56%), forecast -2%; outcome -13.9 points (-29.8 points to -3.1 points), forecast -12.7 points; 43% of them chosen at even weights too
+  weight 0.00 on downtime hours: delivered downtime hours -1% (-53% to +56%), forecast -2%; outcome -13.9 points (-29.8 points to -3.1 points), forecast -12.7 points; 43% of them chosen at even weights too
+  directed: downtime hours when chosen by it over when chosen by outcome -43% (-68% to +16%); outcome when chosen by it over when chosen by downtime hours -15.6 points (-31.7 points to -4.4 points)
+
+== llm-training  (made 2026-12-23 14:14)
+llm-training: 5 agents at a step with 10+ and 5+ in the halves, too few
+
+== taipei own  (made 2026-12-22 20:15)
+taipei, own pull taken out: 57 agents at a step (57 agents, 1 steps), days and outcome; lower is better on both, 95% intervals
+  together: days in one half against outcome in the other +0.23 (+0.02 to +0.42)
+  weight 1.00 on days: delivered days -10% (-15% to -4%), forecast -11%; outcome -3.8 points (-7.5 points to -0.0 points), forecast -2.8 points; 79% of them chosen at even weights too
+  weight 0.75 on days: delivered days -9% (-14% to -4%), forecast -11%; outcome -3.2 points (-7.0 points to +0.5 points), forecast -3.3 points; 86% of them chosen at even weights too
+  weight 0.50 on days: delivered days -9% (-19% to +3%), forecast -9%; outcome -6.5 points (-12.0 points to -1.3 points), forecast -5.0 points; 100% of them chosen at even weights too
+  weight 0.25 on days: delivered days -10% (-20% to +3%), forecast -7%; outcome -6.9 points (-12.2 points to -2.5 points), forecast -6.1 points; 79% of them chosen at even weights too
+  weight 0.00 on days: delivered days -6% (-18% to +6%), forecast -3%; outcome -6.5 points (-11.7 points to -2.2 points), forecast -6.5 points; 50% of them chosen at even weights too
+  directed: days when chosen by it over when chosen by outcome -4% (-14% to +8%); outcome when chosen by it over when chosen by days -2.7 points (-8.3 points to +2.3 points)
+
+== scales own  (made 2026-12-22 20:15)
+scales, own pull taken out: 56 agents at a step (28 agents, 4 steps), duration and outcome; lower is better on both, 95% intervals
+  together: duration in one half against outcome in the other +0.02 (-0.21 to +0.26)
+  weight 1.00 on duration: delivered duration -36% (-50% to -16%), forecast -33%; outcome +0.5 points (-8.4 points to +9.2 points), forecast -1.0 points; 62% of them chosen at even weights too
+  weight 0.75 on duration: delivered duration -34% (-45% to -18%), forecast -32%; outcome -0.4 points (-10.1 points to +9.7 points), forecast -4.2 points; 69% of them chosen at even weights too
+  weight 0.50 on duration: delivered duration -23% (-39% to +2%), forecast -24%; outcome -6.1 points (-12.4 points to +0.7 points), forecast -10.4 points; 100% of them chosen at even weights too
+  weight 0.25 on duration: delivered duration +2% (-28% to +42%), forecast -10%; outcome -13.7 points (-21.5 points to -3.8 points), forecast -13.7 points; 69% of them chosen at even weights too
+  weight 0.00 on duration: delivered duration +4% (-25% to +45%), forecast -4%; outcome -12.8 points (-21.3 points to -1.8 points), forecast -14.2 points; 54% of them chosen at even weights too
+  directed: duration when chosen by it over when chosen by outcome -38% (-55% to -13%); outcome when chosen by it over when chosen by duration -13.2 points (-24.9 points to -0.6 points)
+
+== hot own  (made 2026-12-22 20:15)
+hot, own pull taken out: 28 agents at a step (25 agents, 2 steps), work and outcome; lower is better on both, 95% intervals
+  together: work in one half against outcome in the other -0.08 (-0.43 to +0.29)
+  weight 1.00 on work: delivered work -74% (-81% to -61%), forecast -65%; outcome +4.0 points (-4.8 points to +13.8 points), forecast +2.2 points; 33% of them chosen at even weights too
+  weight 0.75 on work: delivered work -65% (-81% to -47%), forecast -59%; outcome -2.6 points (-9.2 points to +2.2 points), forecast -5.6 points; 67% of them chosen at even weights too
+  weight 0.50 on work: delivered work -39% (-66% to +13%), forecast -40%; outcome -8.0 points (-18.9 points to -1.3 points), forecast -12.5 points; 100% of them chosen at even weights too
+  weight 0.25 on work: delivered work -39% (-66% to +13%), forecast -40%; outcome -8.0 points (-18.9 points to -1.3 points), forecast -12.5 points; 100% of them chosen at even weights too
+  weight 0.00 on work: delivered work -39% (-66% to +13%), forecast -40%; outcome -8.0 points (-18.9 points to -1.3 points), forecast -12.5 points; 100% of them chosen at even weights too
+  directed: work when chosen by it over when chosen by outcome -57% (-83% to -24%); outcome when chosen by it over when chosen by work -12.0 points (-27.1 points to -3.4 points)
+
+== mimic-iv-hospital own  (made 2026-12-22 20:15)
+mimic-iv-hospital, own pull taken out: 41 agents at a step (33 agents, 6 steps), duration and outcome; lower is better on both, 95% intervals
+  together: duration in one half against outcome in the other -0.14 (-0.34 to +0.09)
+  weight 1.00 on duration: delivered duration -9% (-58% to +39%), forecast -35%; outcome +3.9 points (-9.4 points to +19.4 points), forecast -0.8 points; 50% of them chosen at even weights too
+  weight 0.75 on duration: delivered duration -28% (-66% to +24%), forecast -34%; outcome -0.2 points (-10.3 points to +11.8 points), forecast -2.2 points; 62% of them chosen at even weights too
+  weight 0.50 on duration: delivered duration -20% (-59% to +25%), forecast -20%; outcome +0.3 points (-10.1 points to +11.8 points), forecast -5.2 points; 100% of them chosen at even weights too
+  weight 0.25 on duration: delivered duration +7% (-40% to +78%), forecast -9%; outcome -0.7 points (-11.8 points to +11.4 points), forecast -6.5 points; 75% of them chosen at even weights too
+  weight 0.00 on duration: delivered duration +43% (+9% to +113%), forecast +10%; outcome -0.4 points (-11.5 points to +9.7 points), forecast -6.5 points; 50% of them chosen at even weights too
+  directed: duration when chosen by it over when chosen by outcome -36% (-74% to +8%); outcome when chosen by it over when chosen by duration -4.3 points (-18.0 points to +5.1 points)
+
+== sf-buildings own  (made 2026-12-22 20:14)
+sf-buildings, own pull taken out: 305 agents at a step (214 agents, 4 steps), days and outcome; lower is better on both, 95% intervals
+  together: days in one half against outcome in the other -0.07 (-0.16 to +0.03)
+  weight 1.00 on days: delivered days -44% (-51% to -35%), forecast -39%; outcome +0.2 points (-2.6 points to +3.2 points), forecast -0.6 points; 66% of them chosen at even weights too
+  weight 0.75 on days: delivered days -46% (-52% to -37%), forecast -38%; outcome -1.4 points (-4.1 points to +1.5 points), forecast -2.7 points; 80% of them chosen at even weights too
+  weight 0.50 on days: delivered days -37% (-45% to -26%), forecast -33%; outcome -3.9 points (-6.4 points to -1.3 points), forecast -5.0 points; 100% of them chosen at even weights too
+  weight 0.25 on days: delivered days -23% (-35% to -9%), forecast -23%; outcome -5.7 points (-7.4 points to -3.8 points), forecast -6.5 points; 77% of them chosen at even weights too
+  weight 0.00 on days: delivered days +1% (-16% to +20%), forecast -1%; outcome -6.2 points (-8.0 points to -4.3 points), forecast -7.1 points; 53% of them chosen at even weights too
+  directed: days when chosen by it over when chosen by outcome -44% (-54% to -32%); outcome when chosen by it over when chosen by days -6.4 points (-9.6 points to -3.4 points)
+
+== washington own  (made 2026-12-22 20:14)
+washington, own pull taken out: 349 agents at a step (272 agents, 23 steps), days and labour hours; lower is better on both, 95% intervals
+  together: days in one half against labour hours in the other +0.00 (-0.08 to +0.09)
+  weight 1.00 on days: delivered days -28% (-38% to -16%), forecast -34%; labour hours -3% (-10% to +4%), forecast -5%; 63% of them chosen at even weights too
+  weight 0.75 on days: delivered days -24% (-34% to -11%), forecast -33%; labour hours -9% (-17% to -1%), forecast -16%; 77% of them chosen at even weights too
+  weight 0.50 on days: delivered days -17% (-30% to -1%), forecast -27%; labour hours -13% (-22% to -3%), forecast -25%; 100% of them chosen at even weights too
+  weight 0.25 on days: delivered days -5% (-19% to +12%), forecast -16%; labour hours -20% (-28% to -12%), forecast -30%; 78% of them chosen at even weights too
+  weight 0.00 on days: delivered days +0% (-15% to +18%), forecast -6%; labour hours -21% (-29% to -12%), forecast -31%; 68% of them chosen at even weights too
+  directed: days when chosen by it over when chosen by labour hours -28% (-37% to -16%); labour hours when chosen by it over when chosen by days -18% (-28% to -8%)
+
+== moodle own  (made 2026-12-22 20:15)
+moodle, own pull taken out: 172 agents at a step (77 agents, 4 steps), work and outcome; lower is better on both, 95% intervals
+  together: work in one half against outcome in the other -0.01 (-0.15 to +0.12)
+  weight 1.00 on work: delivered work -78% (-83% to -70%), forecast -76%; outcome -0.1 points (-6.5 points to +6.2 points), forecast -0.4 points; 61% of them chosen at even weights too
+  weight 0.75 on work: delivered work -78% (-82% to -71%), forecast -74%; outcome -9.2 points (-16.9 points to -2.6 points), forecast -7.3 points; 78% of them chosen at even weights too
+  weight 0.50 on work: delivered work -73% (-80% to -61%), forecast -67%; outcome -13.4 points (-19.2 points to -7.9 points), forecast -11.6 points; 100% of them chosen at even weights too
+  weight 0.25 on work: delivered work -45% (-65% to -1%), forecast -40%; outcome -18.2 points (-23.8 points to -12.7 points), forecast -16.4 points; 73% of them chosen at even weights too
+  weight 0.00 on work: delivered work -21% (-52% to +36%), forecast -11%; outcome -19.3 points (-24.3 points to -14.4 points), forecast -17.3 points; 51% of them chosen at even weights too
+  directed: work when chosen by it over when chosen by outcome -72% (-84% to -53%); outcome when chosen by it over when chosen by work -19.2 points (-25.9 points to -12.6 points)
+
+== msha own  (made 2026-12-22 20:15)
+msha, own pull taken out: 107 agents at a step (106 agents, 4 steps), days and outcome; lower is better on both, 95% intervals
+  together: days in one half against outcome in the other -0.06 (-0.23 to +0.11)
+  weight 1.00 on days: delivered days -23% (-31% to -15%), forecast -23%; outcome +2.6 points (-0.6 points to +6.0 points), forecast +1.2 points; 54% of them chosen at even weights too
+  weight 0.75 on days: delivered days -22% (-30% to -14%), forecast -22%; outcome -0.9 points (-4.5 points to +3.2 points), forecast -2.7 points; 73% of them chosen at even weights too
+  weight 0.50 on days: delivered days -14% (-20% to -6%), forecast -16%; outcome -3.9 points (-8.0 points to +0.5 points), forecast -7.0 points; 100% of them chosen at even weights too
+  weight 0.25 on days: delivered days -6% (-12% to +0%), forecast -5%; outcome -7.2 points (-10.5 points to -3.6 points), forecast -9.8 points; 69% of them chosen at even weights too
+  weight 0.00 on days: delivered days +1% (-7% to +13%), forecast +4%; outcome -9.2 points (-12.0 points to -6.7 points), forecast -10.1 points; 58% of them chosen at even weights too
+  directed: days when chosen by it over when chosen by outcome -24% (-34% to -14%); outcome when chosen by it over when chosen by days -11.9 points (-16.0 points to -8.2 points)
+
+== scales splits 10  (made 2026-12-22 20:20)
+scales: 56 agents at a step (28 agents, 4 steps), duration and outcome; lower is better on both, 95% intervals
+  together: duration in one half against outcome in the other +0.02 (-0.21 to +0.25)
+  weight 1.00 on duration: delivered duration -35% (-49% to -16%), forecast -32%; outcome +0.5 points (-8.4 points to +9.2 points), forecast -1.0 points; 62% of them chosen at even weights too
+  weight 0.75 on duration: delivered duration -33% (-44% to -17%), forecast -31%; outcome -0.4 points (-10.1 points to +9.7 points), forecast -4.2 points; 69% of them chosen at even weights too
+  weight 0.50 on duration: delivered duration -22% (-38% to +2%), forecast -23%; outcome -6.1 points (-12.4 points to +0.7 points), forecast -10.4 points; 100% of them chosen at even weights too
+  weight 0.25 on duration: delivered duration +1% (-27% to +39%), forecast -10%; outcome -13.7 points (-21.5 points to -3.8 points), forecast -13.7 points; 69% of them chosen at even weights too
+  weight 0.00 on duration: delivered duration +3% (-24% to +41%), forecast -3%; outcome -12.8 points (-21.3 points to -1.8 points), forecast -14.2 points; 54% of them chosen at even weights too
+  directed: duration when chosen by it over when chosen by outcome -37% (-54% to -13%); outcome when chosen by it over when chosen by duration -13.2 points (-24.9 points to -0.6 points)
+  split 1 of 10
+  split 2 of 10
+  split 3 of 10
+  split 4 of 10
+  split 5 of 10
+  split 6 of 10
+  split 7 of 10
+  split 8 of 10
+  split 9 of 10
+  split 10 of 10
+  over 10 random halves, median (range): together +0.07 (+0.01 to +0.17); directed, the metric -0.282 (-0.590 to -0.184), the second -0.064 (-0.139 to +0.097) (in its units, below zero the choice by it better)
+
+== taipei splits 10  (made 2026-12-22 20:21)
+taipei: 57 agents at a step (57 agents, 1 steps), days and outcome; lower is better on both, 95% intervals
+  together: days in one half against outcome in the other +0.23 (+0.02 to +0.42)
+  weight 1.00 on days: delivered days -10% (-15% to -4%), forecast -11%; outcome -3.8 points (-7.5 points to -0.0 points), forecast -2.8 points; 79% of them chosen at even weights too
+  weight 0.75 on days: delivered days -9% (-14% to -4%), forecast -11%; outcome -3.2 points (-7.0 points to +0.5 points), forecast -3.3 points; 86% of them chosen at even weights too
+  weight 0.50 on days: delivered days -9% (-19% to +3%), forecast -9%; outcome -6.5 points (-12.0 points to -1.3 points), forecast -5.0 points; 100% of them chosen at even weights too
+  weight 0.25 on days: delivered days -10% (-20% to +3%), forecast -7%; outcome -6.9 points (-12.2 points to -2.5 points), forecast -6.1 points; 79% of them chosen at even weights too
+  weight 0.00 on days: delivered days -6% (-18% to +6%), forecast -3%; outcome -6.5 points (-11.7 points to -2.2 points), forecast -6.5 points; 50% of them chosen at even weights too
+  directed: days when chosen by it over when chosen by outcome -4% (-14% to +8%); outcome when chosen by it over when chosen by days -2.7 points (-8.3 points to +2.3 points)
+  split 1 of 10
+  split 2 of 10
+  split 3 of 10
+  split 4 of 10
+  split 5 of 10
+  split 6 of 10
+  split 7 of 10
+  split 8 of 10
+  split 9 of 10
+  split 10 of 10
+  over 10 random halves, median (range): together +0.17 (+0.11 to +0.23); directed, the metric -0.045 (-0.111 to -0.014), the second -0.040 (-0.065 to +0.007) (in its units, below zero the choice by it better)
+
+== washington splits 10  (made 2026-12-22 20:19)
+washington: 349 agents at a step (272 agents, 23 steps), days and labour hours; lower is better on both, 95% intervals
+  together: days in one half against labour hours in the other +0.00 (-0.09 to +0.08)
+  weight 1.00 on days: delivered days -27% (-36% to -16%), forecast -33%; labour hours -2% (-9% to +5%), forecast -5%; 62% of them chosen at even weights too
+  weight 0.75 on days: delivered days -23% (-33% to -10%), forecast -32%; labour hours -9% (-16% to -1%), forecast -15%; 75% of them chosen at even weights too
+  weight 0.50 on days: delivered days -17% (-29% to -1%), forecast -26%; labour hours -13% (-23% to -4%), forecast -24%; 100% of them chosen at even weights too
+  weight 0.25 on days: delivered days -6% (-20% to +10%), forecast -15%; labour hours -20% (-29% to -12%), forecast -29%; 78% of them chosen at even weights too
+  weight 0.00 on days: delivered days +0% (-15% to +17%), forecast -5%; labour hours -20% (-28% to -12%), forecast -30%; 70% of them chosen at even weights too
+  directed: days when chosen by it over when chosen by labour hours -27% (-36% to -15%); labour hours when chosen by it over when chosen by days -18% (-27% to -8%)
+  split 1 of 10
+  split 2 of 10
+  split 3 of 10
+  split 4 of 10
+  split 5 of 10
+  split 6 of 10
+  split 7 of 10
+  split 8 of 10
+  split 9 of 10
+  split 10 of 10
+  over 10 random halves, median (range): together +0.00 (-0.03 to +0.04); directed, the metric -0.296 (-0.363 to -0.218), the second -0.226 (-0.321 to -0.125) (in its units, below zero the choice by it better)
+
+== sf-buildings splits 10  (made 2026-12-22 20:19)
+sf-buildings: 305 agents at a step (214 agents, 4 steps), days and outcome; lower is better on both, 95% intervals
+  together: days in one half against outcome in the other -0.07 (-0.16 to +0.03)
+  weight 1.00 on days: delivered days -44% (-51% to -35%), forecast -39%; outcome +0.2 points (-2.6 points to +3.2 points), forecast -0.6 points; 66% of them chosen at even weights too
+  weight 0.75 on days: delivered days -45% (-52% to -37%), forecast -38%; outcome -1.4 points (-4.1 points to +1.5 points), forecast -2.7 points; 80% of them chosen at even weights too
+  weight 0.50 on days: delivered days -37% (-45% to -26%), forecast -33%; outcome -3.9 points (-6.4 points to -1.3 points), forecast -5.0 points; 100% of them chosen at even weights too
+  weight 0.25 on days: delivered days -23% (-35% to -9%), forecast -23%; outcome -5.7 points (-7.4 points to -3.8 points), forecast -6.5 points; 77% of them chosen at even weights too
+  weight 0.00 on days: delivered days +1% (-16% to +20%), forecast -1%; outcome -6.2 points (-8.0 points to -4.3 points), forecast -7.1 points; 53% of them chosen at even weights too
+  directed: days when chosen by it over when chosen by outcome -44% (-54% to -32%); outcome when chosen by it over when chosen by days -6.4 points (-9.6 points to -3.4 points)
+  split 1 of 10
+  split 2 of 10
+  split 3 of 10
+  split 4 of 10
+  split 5 of 10
+  split 6 of 10
+  split 7 of 10
+  split 8 of 10
+  split 9 of 10
+  split 10 of 10
+  over 10 random halves, median (range): together -0.05 (-0.09 to -0.02); directed, the metric -0.679 (-0.739 to -0.568), the second -0.057 (-0.071 to -0.033) (in its units, below zero the choice by it better)
+
+== hot splits 10  (made 2026-12-22 20:21)
+hot: 28 agents at a step (25 agents, 2 steps), work and outcome; lower is better on both, 95% intervals
+  together: work in one half against outcome in the other -0.09 (-0.46 to +0.27)
+  weight 1.00 on work: delivered work -73% (-80% to -60%), forecast -64%; outcome +4.0 points (-4.8 points to +13.8 points), forecast +2.2 points; 33% of them chosen at even weights too
+  weight 0.75 on work: delivered work -70% (-80% to -57%), forecast -63%; outcome +3.0 points (-6.2 points to +14.8 points), forecast -0.1 points; 50% of them chosen at even weights too
+  weight 0.50 on work: delivered work -37% (-64% to +14%), forecast -39%; outcome -8.0 points (-18.9 points to -1.3 points), forecast -12.5 points; 100% of them chosen at even weights too
+  weight 0.25 on work: delivered work -37% (-64% to +14%), forecast -39%; outcome -8.0 points (-18.9 points to -1.3 points), forecast -12.5 points; 100% of them chosen at even weights too
+  weight 0.00 on work: delivered work -37% (-64% to +14%), forecast -39%; outcome -8.0 points (-18.9 points to -1.3 points), forecast -12.5 points; 100% of them chosen at even weights too
+  directed: work when chosen by it over when chosen by outcome -57% (-82% to -25%); outcome when chosen by it over when chosen by work -12.0 points (-27.1 points to -3.4 points)
+  split 1 of 10
+  split 2 of 10
+  split 3 of 10
+  split 4 of 10
+  split 5 of 10
+  split 6 of 10
+  split 7 of 10
+  split 8 of 10
+  split 9 of 10
+  split 10 of 10
+  over 10 random halves, median (range): together -0.14 (-0.22 to -0.06); directed, the metric -1.174 (-1.570 to -0.665), the second -0.144 (-0.199 to -0.098) (in its units, below zero the choice by it better)
+
+== mimic-iv-hospital splits 10  (made 2026-12-22 20:21)
+mimic-iv-hospital: 41 agents at a step (33 agents, 6 steps), duration and outcome; lower is better on both, 95% intervals
+  together: duration in one half against outcome in the other -0.14 (-0.34 to +0.10)
+  weight 1.00 on duration: delivered duration -9% (-57% to +39%), forecast -34%; outcome +3.9 points (-9.4 points to +19.4 points), forecast -0.8 points; 50% of them chosen at even weights too
+  weight 0.75 on duration: delivered duration -28% (-65% to +23%), forecast -32%; outcome -0.2 points (-10.3 points to +11.8 points), forecast -2.2 points; 62% of them chosen at even weights too
+  weight 0.50 on duration: delivered duration -19% (-57% to +23%), forecast -19%; outcome +0.3 points (-10.1 points to +11.8 points), forecast -5.2 points; 100% of them chosen at even weights too
+  weight 0.25 on duration: delivered duration +9% (-37% to +78%), forecast -9%; outcome -0.7 points (-11.8 points to +11.4 points), forecast -6.5 points; 75% of them chosen at even weights too
+  weight 0.00 on duration: delivered duration +42% (+10% to +111%), forecast +9%; outcome -0.4 points (-11.5 points to +9.7 points), forecast -6.5 points; 50% of them chosen at even weights too
+  directed: duration when chosen by it over when chosen by outcome -36% (-73% to +8%); outcome when chosen by it over when chosen by duration -4.3 points (-18.0 points to +5.1 points)
+  split 1 of 10
+  split 2 of 10
+  split 3 of 10
+  split 4 of 10
+  split 5 of 10
+  split 6 of 10
+  split 7 of 10
+  split 8 of 10
+  split 9 of 10
+  split 10 of 10
+  over 10 random halves, median (range): together -0.09 (-0.20 to +0.17); directed, the metric -0.433 (-0.694 to +0.454), the second -0.067 (-0.128 to +0.016) (in its units, below zero the choice by it better)
+
+== moodle splits 10  (made 2026-12-22 20:21)
+moodle: 172 agents at a step (77 agents, 4 steps), work and outcome; lower is better on both, 95% intervals
+  together: work in one half against outcome in the other -0.01 (-0.15 to +0.12)
+  weight 1.00 on work: delivered work -77% (-82% to -69%), forecast -75%; outcome -0.6 points (-7.0 points to +5.3 points), forecast -1.2 points; 61% of them chosen at even weights too
+  weight 0.75 on work: delivered work -77% (-81% to -70%), forecast -73%; outcome -9.2 points (-16.9 points to -2.6 points), forecast -7.3 points; 78% of them chosen at even weights too
+  weight 0.50 on work: delivered work -72% (-79% to -60%), forecast -66%; outcome -13.4 points (-19.2 points to -7.9 points), forecast -11.6 points; 100% of them chosen at even weights too
+  weight 0.25 on work: delivered work -47% (-66% to -6%), forecast -43%; outcome -17.8 points (-23.3 points to -12.6 points), forecast -16.1 points; 73% of them chosen at even weights too
+  weight 0.00 on work: delivered work -21% (-51% to +36%), forecast -11%; outcome -19.3 points (-24.3 points to -14.4 points), forecast -17.3 points; 51% of them chosen at even weights too
+  directed: work when chosen by it over when chosen by outcome -70% (-83% to -52%); outcome when chosen by it over when chosen by work -18.7 points (-25.0 points to -12.9 points)
+  split 1 of 10
+  split 2 of 10
+  split 3 of 10
+  split 4 of 10
+  split 5 of 10
+  split 6 of 10
+  split 7 of 10
+  split 8 of 10
+  split 9 of 10
+  split 10 of 10
+  over 10 random halves, median (range): together -0.02 (-0.06 to -0.01); directed, the metric -1.218 (-1.692 to -1.032), the second -0.141 (-0.187 to -0.108) (in its units, below zero the choice by it better)
+
+== nyc-trees own  (made 2026-12-22 20:14)
+nyc-trees, own pull taken out: 56 agents at a step (34 agents, 2 steps), days and cost; lower is better on both, 95% intervals
+  together: days in one half against cost in the other -0.03 (-0.27 to +0.19)
+  weight 1.00 on days: delivered days -69% (-78% to -56%), forecast -56%; cost +0% (+0% to +0%), forecast +0%; 85% of them chosen at even weights too
+  weight 0.75 on days: delivered days -66% (-78% to -43%), forecast -53%; cost -0% (-0% to +0%), forecast -0%; 92% of them chosen at even weights too
+  weight 0.50 on days: delivered days -63% (-77% to -36%), forecast -51%; cost -0% (-0% to +0%), forecast -0%; 100% of them chosen at even weights too
+  weight 0.25 on days: delivered days -57% (-74% to -24%), forecast -46%; cost -0% (-0% to +0%), forecast -0%; 85% of them chosen at even weights too
+  weight 0.00 on days: delivered days +1% (-46% to +65%), forecast -4%; cost -0% (-0% to +0%), forecast -0%; 38% of them chosen at even weights too
+  directed: days when chosen by it over when chosen by cost -69% (-83% to -47%); cost when chosen by it over when chosen by days -0% (-0% to +0%)
+
+== msha splits 10  (made 2026-12-22 20:19)
+msha: 107 agents at a step (106 agents, 4 steps), days and outcome; lower is better on both, 95% intervals
+  together: days in one half against outcome in the other -0.06 (-0.23 to +0.11)
+  weight 1.00 on days: delivered days -23% (-30% to -14%), forecast -22%; outcome +2.6 points (-0.6 points to +6.0 points), forecast +1.2 points; 54% of them chosen at even weights too
+  weight 0.75 on days: delivered days -22% (-29% to -13%), forecast -21%; outcome -0.9 points (-4.5 points to +3.2 points), forecast -2.7 points; 73% of them chosen at even weights too
+  weight 0.50 on days: delivered days -13% (-20% to -6%), forecast -15%; outcome -3.9 points (-8.0 points to +0.5 points), forecast -7.0 points; 100% of them chosen at even weights too
+  weight 0.25 on days: delivered days -6% (-13% to -0%), forecast -6%; outcome -6.9 points (-10.1 points to -3.2 points), forecast -9.7 points; 69% of them chosen at even weights too
+  weight 0.00 on days: delivered days +1% (-7% to +12%), forecast +4%; outcome -9.2 points (-12.0 points to -6.7 points), forecast -10.1 points; 58% of them chosen at even weights too
+  directed: days when chosen by it over when chosen by outcome -24% (-34% to -14%); outcome when chosen by it over when chosen by days -11.9 points (-16.0 points to -8.2 points)
+  split 1 of 10
+  split 2 of 10
+  split 3 of 10
+  split 4 of 10
+  split 5 of 10
+  split 6 of 10
+  split 7 of 10
+  split 8 of 10
+  split 9 of 10
+  split 10 of 10
+  over 10 random halves, median (range): together -0.06 (-0.08 to -0.03); directed, the metric -0.268 (-0.396 to -0.227), the second -0.091 (-0.119 to -0.065) (in its units, below zero the choice by it better)
+
+== nyc-trees splits 10  (made 2026-12-22 20:17)
+nyc-trees: 56 agents at a step (34 agents, 2 steps), days and cost; lower is better on both, 95% intervals
+  together: days in one half against cost in the other -0.04 (-0.26 to +0.19)
+  weight 1.00 on days: delivered days -68% (-77% to -55%), forecast -55%; cost +0% (+0% to +0%), forecast +0%; 85% of them chosen at even weights too
+  weight 0.75 on days: delivered days -64% (-77% to -42%), forecast -52%; cost -0% (-0% to +0%), forecast -0%; 92% of them chosen at even weights too
+  weight 0.50 on days: delivered days -61% (-76% to -35%), forecast -50%; cost -0% (-0% to +0%), forecast -0%; 100% of them chosen at even weights too
+  weight 0.25 on days: delivered days -56% (-73% to -23%), forecast -45%; cost -0% (-0% to +0%), forecast -0%; 85% of them chosen at even weights too
+  weight 0.00 on days: delivered days +0% (-45% to +61%), forecast -4%; cost -0% (-0% to +0%), forecast -0%; 38% of them chosen at even weights too
+  directed: days when chosen by it over when chosen by cost -68% (-82% to -46%); cost when chosen by it over when chosen by days -0% (-0% to +0%)
+  split 1 of 10
+  split 2 of 10
+  split 3 of 10
+  split 4 of 10
+  split 5 of 10
+  split 6 of 10
+  split 7 of 10
+  split 8 of 10
+  split 9 of 10
+  split 10 of 10
+  over 10 random halves, median (range): together +0.02 (-0.05 to +0.13); directed, the metric -1.014 (-1.228 to -0.869), the second -0.000 (-0.006 to +0.001) (in its units, below zero the choice by it better)
+
+== cincinnati-fleet own  (made 2026-12-23 10:53)
+cincinnati-fleet, own pull taken out: 32 agents at a step (18 agents, 2 steps), downtime hours and outcome; lower is better on both, 95% intervals
+  together: downtime hours in one half against outcome in the other -0.03 (-0.40 to +0.37)
+  weight 1.00 on downtime hours: delivered downtime hours -46% (-64% to -19%), forecast -45%; outcome +0.0 points (-5.2 points to +5.0 points), forecast -2.3 points; 71% of them chosen at even weights too
+  weight 0.75 on downtime hours: delivered downtime hours -32% (-61% to +22%), forecast -44%; outcome -7.1 points (-21.4 points to +3.4 points), forecast -6.6 points; 71% of them chosen at even weights too
+  weight 0.50 on downtime hours: delivered downtime hours -25% (-57% to +31%), forecast -38%; outcome -10.5 points (-24.0 points to -0.5 points), forecast -8.6 points; 100% of them chosen at even weights too
+  weight 0.25 on downtime hours: delivered downtime hours -10% (-50% to +48%), forecast -15%; outcome -12.7 points (-27.2 points to -4.8 points), forecast -11.8 points; 71% of them chosen at even weights too
+  weight 0.00 on downtime hours: delivered downtime hours +0% (-53% to +58%), forecast -0%; outcome -13.9 points (-29.8 points to -3.1 points), forecast -12.7 points; 57% of them chosen at even weights too
+  directed: downtime hours when chosen by it over when chosen by outcome -46% (-71% to +9%); outcome when chosen by it over when chosen by downtime hours -13.9 points (-31.1 points to -2.4 points)
+
+== llm-training own  (made 2026-12-23 14:14)
+llm-training: 5 agents at a step with 10+ and 5+ in the halves, too few
+
+== cincinnati-fleet splits 10  (made 2026-12-23 10:53)
+cincinnati-fleet: 32 agents at a step (18 agents, 2 steps), downtime hours and outcome; lower is better on both, 95% intervals
+  together: downtime hours in one half against outcome in the other -0.05 (-0.40 to +0.34)
+  weight 1.00 on downtime hours: delivered downtime hours -43% (-63% to -13%), forecast -44%; outcome +1.7 points (-2.2 points to +5.5 points), forecast -1.5 points; 57% of them chosen at even weights too
+  weight 0.75 on downtime hours: delivered downtime hours -32% (-61% to +21%), forecast -43%; outcome -7.1 points (-21.4 points to +3.4 points), forecast -6.6 points; 86% of them chosen at even weights too
+  weight 0.50 on downtime hours: delivered downtime hours -31% (-61% to +24%), forecast -38%; outcome -9.3 points (-22.6 points to +1.7 points), forecast -8.2 points; 100% of them chosen at even weights too
+  weight 0.25 on downtime hours: delivered downtime hours -1% (-53% to +56%), forecast -2%; outcome -13.9 points (-29.8 points to -3.1 points), forecast -12.7 points; 43% of them chosen at even weights too
+  weight 0.00 on downtime hours: delivered downtime hours -1% (-53% to +56%), forecast -2%; outcome -13.9 points (-29.8 points to -3.1 points), forecast -12.7 points; 43% of them chosen at even weights too
+  directed: downtime hours when chosen by it over when chosen by outcome -43% (-68% to +16%); outcome when chosen by it over when chosen by downtime hours -15.6 points (-31.7 points to -4.4 points)
+  split 1 of 10
+  split 2 of 10
+  split 3 of 10
+  split 4 of 10
+  split 5 of 10
+  split 6 of 10
+  split 7 of 10
+  split 8 of 10
+  split 9 of 10
+  split 10 of 10
+  over 10 random halves, median (range): together -0.05 (-0.12 to +0.13); directed, the metric -0.467 (-0.805 to -0.275), the second -0.134 (-0.173 to -0.076) (in its units, below zero the choice by it better)
+
+== llm-training splits 10  (made 2026-12-23 14:14)
+llm-training: 5 agents at a step with 10+ and 5+ in the halves, too few
+  split 1 of 10
+  split 2 of 10
+  split 3 of 10
+  split 4 of 10
+  split 5 of 10
+  split 6 of 10
+  split 7 of 10
+  split 8 of 10
+  split 9 of 10
+  split 10 of 10
+  over 10 random halves, median (range): together -; directed, the metric -, the second - (in its units, below zero the choice by it better)
 

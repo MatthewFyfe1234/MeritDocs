@@ -1,79 +1,129 @@
-import { Figure } from '@/components/paper';
-import { AttributedStepFigure, TeaFigure, HarvestByOperatorFigure, HarvestByCombineFigure, HarvestByMoistureFigure } from '../figures';
+import { Cite, Figure } from '@/components/paper';
+import { AttributedStepFigure, CropCycleFigure, FertiliserForecastFigure, PartyPrioritiesFigure, PooledPrioritiesFigure } from '../figures';
+
+/** Table 2: Table 3's columns for the fertilising example. */
+const FERTILISE_GAINS = [
+  ['Farmer', 'quantity and timing applied, yield, surplus', 'apply the recommended rate', 'the farmer (less spent on fertiliser, cheaper cover and credit), the public'],
+  ['Buyer', 'how the grain was grown, its surplus and carbon', 'buy on the record', 'the buyer (a lower price as adoption spreads, assured provenance), the farmer'],
+  ['Insurer', "the farm's record against the forecast", 'price cover on it', 'the farmer (a premium on their own record), the insurer (less moral hazard)'],
+  ['Public', 'which fields leach', 'set its say and the bound', 'the public (less nitrate, less spent on treatment and repair)'],
+];
 
 export function WorkedExamples() {
   return (
     <>
-      <h2>Worked examples</h2>
+      <h2>Worked example</h2>
 
-      <h3>Making tea</h3>
+      <Figure caption="A crop cycle. A farmer requests a crop of milling wheat from a 40 ha field, and puts cost above yield, left. The need calls for the steps on the right, each level with the node it is mapped from along the dashed line, and arrows pass each step's output to the next. The two steps followed in this section, Fertilise and Harvest Field, are drawn in bold. Numbers are illustrative.">
+        <CropCycleFigure />
+      </Figure>
+
+      <h3>Fertilise</h3>
       <p>
-        A specification for tea has nodes such as hot water and tea, and optionally milk and/or sugar, and its steps include
-        Fill and Boil Kettle, Brew and Pour. We follow one node, hot water, whose descriptors are the number of cups (which sets the
-        volume required) and the target temperature. Among the steps it necessitates is Fill and Boil Kettle, whose metrics are the time taken, the
-        energy used and the water drawn, and the volume and temperature of its output, which Brew receives as an
-        input. Each record names the worker and the kettle, the material is water, and each record is timestamped.
+        <span className="paper-todo">Fertiliser insures the farmer against a poor harvest. Too little nitrogen costs
+        yield, while too much costs only the fertiliser, so farmers apply more than the crop is expected to take up.
+        What the crop does not take up leaches to rivers and groundwater, and acidifies the soil, at a cost borne by
+        others. Each farmer&rsquo;s choice is reasonable, and together they degrade what all depend on, a tragedy of
+        the commons.</span> Public money pays farmers to restore soil <Cite id="defra2026sfi" />, while the principle
+        that the polluter pays is hardly applied to farming, since diffuse pollution cannot be traced to its source{' '}
+        <Cite id="eca2021" />. <span className="paper-todo">The same holds for erosion, compaction and the loss of
+        organic matter; nitrate is the case followed here.</span>
       </p>
-
-      <Figure caption="Figure 2 instantiated for tea. The node hot water, carrying its descriptors, necessitates the step Fill and Boil Kettle, whose record names the worker, kettle and water involved and the metrics recorded, and whose output, hot water, passes to Brew.">
+      <p className="paper-todo">
+        Much of the record already exists. Spreaders map what they apply as they work, combines map yield as they
+        harvest and soils are tested every few years, but the records stay on the farm, or with the maker of the
+        machine, and are not read together.
+      </p>
+      <p className="paper-todo">
+        On the trace they are. Fertilise is mapped from the need, with the rate and timing it specifies, and the
+        spreader records the quantity applied beside them (Figure 9). Yield is recorded at Harvest Field. Across the
+        fields of the commons, the trace forecasts yield from the quantity applied and the field&rsquo;s descriptors,
+        among them the previous crop and the soil (Figure 10). Read forward, it gives the yield to expect at a rate.
+        Read back, it gives the least rate at which yield, at a given risk, meets the target. The relationship is
+        confounded, as more is applied where yields are poorer, and soil tests and past yields among the descriptors
+        reduce it.
+      </p>
+      <p className="paper-todo">
+        What remains is the risk the extra fertiliser was bought against, and an insurer can carry it. It covers
+        yield at the target, conditional on the conduct recorded, the quantity and timing applied, and prices the
+        cover on the farm&rsquo;s own record. A farmer who takes it has no reason to apply more than the recommended
+        rate. No party prescribes the method (Section 4.7), and the farmer chooses whether to take the cover
+        (Section 7.3). The insured yield is the standing crop, as losses at harvest fall to the pool of Section 6.2.
+      </p>
+      <Figure caption="Figure 3 instantiated for fertilising. The node ammonium nitrate, with the rate and timing the need specifies, necessitates the step Fertilise. Its record names the operator, spreader and fertiliser involved, when and in what conditions, and the metrics the spreader records as it works, among them the quantity applied, set beside the rate specified. Its output, the fertilised crop, passes to the steps that follow, and its effect is measured in yield at Harvest Field.">
         <AttributedStepFigure
-          node="Hot Water"
-          step="Fill and Boil Kettle"
-          descriptors={['number of cups', 'target temperature']}
-          resources={['worker', 'kettle', 'water']}
-          context={['timestamp']}
-          metrics={['time taken', 'energy used', 'water drawn', 'volume delivered', 'temperature reached']}
-          output="Hot Water"
+          node="Ammonium Nitrate"
+          step="Fertilise"
+          descriptors={['rate (kg N/ha)', 'timing']}
+          resources={['operator', 'spreader', 'ammonium nitrate']}
+          context={['timestamp', 'field', 'soil moisture']}
+          metrics={['quantity applied', 'area covered', 'overlap', 'time taken', 'fuel used']}
+          output="Fertilised Crop"
         />
       </Figure>
-
-      <p>
-        Take an office kitchen with two workers and two kettles, one of 3 kW and one of 2 kW. Each worker makes four
-        rounds, two with each kettle, and the rounds vary in the number of cups and the target temperature. Figure 5
-        shows the eight rounds and the time, energy and water drawn in them, by worker and by kettle. The same
-        records can be read by any component of the trace, each net of the others and of what the descriptors
-        demanded. The values are illustrative, and the figures show the form of the output, not that the estimator
-        recovers true effects.
-      </p>
-
-      <Figure caption="Eight rounds of tea. Hot water is stacked by round, each slab's height its number of cups and its shade its target temperature. Beside it, the time, energy and water drawn in Fill and Boil Kettle are each layered by worker, above, and by kettle, below. Each layer is that group's share of the metric, labelled with how far it lay above or below what the descriptors of its rounds would predict. The faster kettle saves time against its rounds, while water drawn, which depends on the worker, does not differ between kettles.">
-        <TeaFigure />
+      <Figure caption="Forecasting yield at Fertilise. Each point is one field, its yield at Harvest Field against the quantity of nitrogen applied, for wheat after wheat and after oilseed rape, each with its own fit. After wheat, the shaded band is the spread at the insured risk level. The recommended rate is the least at which the band&rsquo;s lower edge meets the target yield, below the typical application on the plateau. Values are illustrative.">
+        <FertiliserForecastFigure />
       </Figure>
-      <p>
-        The worker&rsquo;s effect appears mostly in the water drawn. An overfill wastes water, energy and time, and an
-        underfill shows as a shortfall in the volume delivered and calls for a second boil, recorded against the
-        same round. The kettle&rsquo;s effect appears in the rate at which it heats a given
-        volume. Because time is roughly the volume drawn multiplied by the kettle&rsquo;s time per litre, the effects multiply,
-        and the decomposition applies to the logarithms of the metrics. A shared kitchen, where staff use whichever
-        kettle is free, connects every worker with every kettle, so both effects can be separated. Where each person
-        keeps their own kettle, the two cannot be told apart. Once the kettles&rsquo; effects are well
-        estimated, a new member of staff is placed within a few rounds. Tap water is colder in winter, so the same
-        round takes longer and uses more energy in January. Read by month, from the timestamp, the season is estimated net of worker and
-        kettle, so no worker is penalised for it.
+      <p className="paper-todo">
+        The farmer weighs mostly cost and yield, and the public mostly the nitrate leached (Figure 11). Leaching is not measured at
+        the field but forecast from the surplus, the nitrogen applied less what the grain removes, both on the trace.
+        Given an equal say, the many farmers of a catchment would outweigh the one public. The public&rsquo;s say is
+        therefore set by its exposure, since the leaching from every field falls on it, here at 0.6 (Figure 12). Who
+        sets it is a question of governance (Section 7.3). The cost of removing nitrate from drinking water gives the
+        public&rsquo;s weight a price, and once the trace names the field, that cost can fall on its source.
       </p>
-      <p>
-        Water that cools between the two steps reaches Brew below the target temperature, and the tea is weaker. The
-        interval between the two records attributes the loss to the delay, not to the boil.
+      <Figure caption="Figure 6 instantiated for fertilising: the priorities of the farmer and the public over the same metrics. The farmer weighs mostly cost and yield, and the nitrate leached a little, as they bear little of its cost; the public weighs mostly the nitrate leached, and cost and yield through the price and supply of food. Each party&rsquo;s shares sum to one. Values are illustrative.">
+        <PartyPrioritiesFigure
+          metrics={['cost', 'yield', 'nitrate leached']}
+          parties={[
+            ['farmer', [0.5, 0.4, 0.1]],
+            ['public', [0.1, 0.2, 0.7]],
+          ]}
+          labelX={80}
+        />
+      </Figure>
+      <Figure caption="The priorities of Figure 11 pooled as in Figure 7, with the public given 0.6 of the say and the farmer 0.4. Each bar shows what each party contributes. Values are illustrative.">
+        <PooledPrioritiesFigure
+          metrics={['cost', 'yield', 'nitrate leached']}
+          parties={[
+            ['farmer', [0.5, 0.4, 0.1]],
+            ['public', [0.1, 0.2, 0.7]],
+          ]}
+          say={[0.4, 0.6]}
+          labelX={80}
+        />
+      </Figure>
+      <p className="paper-todo">
+        Each party gains from what the trace records of the others (Table 2). The private gains draw farmers in, and
+        the public gain follows without any farmer acting against their interest.
       </p>
-      <p>
-        The forecast for a given number of cups is a distribution of time, energy and water. A client wanting tea for
-        10 can read which workers and kettles deliver 10 cups closest to the volume required, and with the least
-        spread. A worker who reliably draws close to that volume is credited with the water, energy and time they save,
-        whether they are paid by the hour or by output.
-      </p>
-      <p>
-        A worker who starts filling by the cup markings draws less water, and their rounds come in better than the
-        forecast. Recorded as a change to the process, filling by the markings is identified in the rounds of every
-        worker who adopts it, and its originator is credited with the water, energy and time it saves across those
-        rounds, diminishing over executions, while the forecast tightens to the new level. A kettle maker whose
-        model heats faster sees the same comparison in the records for the kettle. The same record would let the maker be
-        paid for the hot water its kettles deliver, by the energy and time they save against the forecast, rather than
-        for the kettles it sells.
+      <Figure table caption={<>Table 3 instantiated for fertilising: what is read of each party, and who gains from it.</>}>
+        <table>
+          <thead>
+            <tr>{['Party read', 'The record shows', 'So it pays them to', 'Who gains'].map((h) => <th key={h} style={{ textAlign: 'left' }}>{h}</th>)}</tr>
+          </thead>
+          <tbody>
+            {FERTILISE_GAINS.map((row) => (
+              <tr key={row[0]}>
+                {row.map((cell, i) => <td key={i} style={{ textAlign: 'left', verticalAlign: 'top' }}>{cell}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </Figure>
+
+      <h3>Harvest</h3>
+      <p className="paper-todo">
+        Reducing cost, within a small commons. A farm owns a combine, idle most of the year, or hires or shares one and
+        waits its turn in the same weather window. A cooperative shares a combine under a shared risk agreement: its
+        pool compensates the member who waits, the loss from the delay read against what the records of the whole
+        cycle predict, so it is told apart from the loss from husbandry.
       </p>
 
+      {/* The previous harvest subsection, kept for 6.2 to draw on; delete once 6.2 is written.
       <h3>Harvesting a cereal crop</h3>
       <p>
-        The same applies where production is larger and its capture already instrumented. A specification
+        The model applies in the same way where production is larger and its capture already instrumented. The option space
         for a cereal crop contains several nodes, from sowing to storage. We follow one of them, the harvested crop,
         whose descriptors are the area of the field and the crop, here wheat or barley. Among the steps it
         necessitates is Harvest Field. The step
@@ -84,7 +134,7 @@ export function WorkedExamples() {
         record area, yield, fuel and position as they work.
       </p>
 
-      <Figure caption="Figure 2 instantiated for a cereal harvest. The node harvested crop, carrying its descriptors, necessitates the step Harvest Field, whose record names the operator, combine and standing crop involved and the metrics recorded, and whose output, grain in store, passes to Dry Grain.">
+      <Figure caption="Figure 3 instantiated for a cereal harvest. The node harvested crop, carrying its descriptors, necessitates the step Harvest Field, whose record names the operator, combine and standing crop involved and the metrics recorded, and whose output, grain in store, passes to Dry Grain.">
         <AttributedStepFigure
           node="Harvested Crop"
           step="Harvest Field"
@@ -100,7 +150,7 @@ export function WorkedExamples() {
         Take a contractor whose three operators use two models of combine across 36 fields of between 10 and 60
         hectares, on many farms. Each operator works both models, on both crops, harvested dry, moderate and damp.
         The values are illustrative, within the ranges field studies report for work rates and grain losses. Figures
-        7, 8 and 9 read the same records by operator, by combine and by the moisture of the standing crop, a property
+        9, 10 and 11 read the same records by operator, by combine and by the moisture of the standing crop, a property
         of the material.
       </p>
 
@@ -137,6 +187,7 @@ export function WorkedExamples() {
         operator who adopts it, diminishing over executions. A manufacturer whose combine loses less at the same work rate sees the same comparison in
         the records for the combine, across every contractor recording against the process.
       </p>
+      */}
     </>
   );
 }

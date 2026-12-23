@@ -354,3 +354,141 @@ levy hours, each step: typical error (share over at r 0.8), the plain median's b
   packing (n 155, plain 0%): neither 10% (0.21) | worker 10% (0.21) | machine 10% (0.21) | both 10% (0.21)
   round-grinding (n 93, plain 70%): neither 44% (0.26) | worker 55% (0.24) | machine 54% (0.22) | both 56% (0.22)
 
+== cincinnati-fleet  (made 2026-12-23 10:58)
+
+two-days-neither: cincinnati-fleet days, 500 projects tested
+  whole project: model 100%, baseline 100%, scored on 471 (forecast: model 476, baseline 472, both 471)
+  over at r 0.5 (nominal 0.50): model 0.46, baseline 0.51
+  over at r 0.8 (nominal 0.20): model 0.25, baseline 0.26
+  over at r 0.9 (nominal 0.10): model 0.18, baseline 0.19
+  step body-wait (n 16): model inf%, plain inf%, over at r 0.5 / 0.8 0.65 / 0.35
+  step body-work (n 16): model 93%, plain 94%, over at r 0.5 / 0.8 0.38 / 0.15
+  step maintenance-wait (n 146): model 110%, plain inf%, over at r 0.5 / 0.8 0.51 / 0.24
+  step maintenance-work (n 146): model 100%, plain inf%, over at r 0.5 / 0.8 0.47 / 0.19
+  step new-wait (n 17): model 110%, plain 200%, over at r 0.5 / 0.8 0.60 / 0.37
+  step new-work (n 17): model 183%, plain 533%, over at r 0.5 / 0.8 0.63 / 0.60
+  step repair-wait (n 343): model 1790%, plain inf%, over at r 0.5 / 0.8 0.52 / 0.26
+  step repair-work (n 343): model 100%, plain 100%, over at r 0.5 / 0.8 0.48 / 0.22
+  step tires-wait (n 34): model inf%, plain inf%, over at r 0.5 / 0.8 0.77 / 0.42
+  step tires-work (n 34): model 48763%, plain inf%, over at r 0.5 / 0.8 0.58 / 0.37
+
+two-days-shop: cincinnati-fleet days, 500 projects tested
+  whole project: model 100%, baseline 100%, scored on 471 (forecast: model 476, baseline 472, both 471)
+  over at r 0.5 (nominal 0.50): model 0.46, baseline 0.51
+  over at r 0.8 (nominal 0.20): model 0.26, baseline 0.26
+  over at r 0.9 (nominal 0.10): model 0.21, baseline 0.19
+  step body-wait (n 16): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.27
+  step body-work (n 16): model 80%, plain 94%, over at r 0.5 / 0.8 0.31 / 0.15
+  step maintenance-wait (n 146): model 180%, plain inf%, over at r 0.5 / 0.8 0.48 / 0.30
+  step maintenance-work (n 146): model 100%, plain inf%, over at r 0.5 / 0.8 0.45 / 0.23
+  step new-wait (n 17): model 110%, plain 200%, over at r 0.5 / 0.8 0.60 / 0.37
+  step new-work (n 17): model 648%, plain 533%, over at r 0.5 / 0.8 0.63 / 0.60
+  step repair-wait (n 343): model 246%, plain inf%, over at r 0.5 / 0.8 0.45 / 0.27
+  step repair-work (n 343): model 100%, plain 100%, over at r 0.5 / 0.8 0.50 / 0.23
+  step tires-wait (n 34): model inf%, plain inf%, over at r 0.5 / 0.8 0.77 / 0.42
+  step tires-work (n 34): model 48763%, plain inf%, over at r 0.5 / 0.8 0.58 / 0.37
+
+two-days-weekday: cincinnati-fleet days, 500 projects tested
+  whole project: model 100%, baseline 100%, scored on 471 (forecast: model 476, baseline 472, both 471)
+  over at r 0.5 (nominal 0.50): model 0.48, baseline 0.51
+  over at r 0.8 (nominal 0.20): model 0.30, baseline 0.26
+  over at r 0.9 (nominal 0.10): model 0.23, baseline 0.19
+  step body-wait (n 16): model 100%, plain inf%, over at r 0.5 / 0.8 0.31 / 0.31
+  step body-work (n 16): model 100%, plain 94%, over at r 0.5 / 0.8 0.54 / 0.38
+  step maintenance-wait (n 146): model 2980%, plain inf%, over at r 0.5 / 0.8 0.57 / 0.31
+  step maintenance-work (n 146): model 100%, plain inf%, over at r 0.5 / 0.8 0.43 / 0.23
+  step new-wait (n 17): model 133%, plain 200%, over at r 0.5 / 0.8 0.67 / 0.37
+  step new-work (n 17): model 409%, plain 533%, over at r 0.5 / 0.8 0.63 / 0.50
+  step repair-wait (n 343): model inf%, plain inf%, over at r 0.5 / 0.8 0.52 / 0.30
+  step repair-work (n 343): model 100%, plain 100%, over at r 0.5 / 0.8 0.51 / 0.30
+  step tires-wait (n 34): model inf%, plain inf%, over at r 0.5 / 0.8 0.63 / 0.53
+  step tires-work (n 34): model inf%, plain inf%, over at r 0.5 / 0.8 0.58 / 0.50
+
+two-days-both: cincinnati-fleet days, 500 projects tested
+  whole project: model 100%, baseline 100%, scored on 471 (forecast: model 476, baseline 472, both 471)
+  over at r 0.5 (nominal 0.50): model 0.46, baseline 0.51
+  over at r 0.8 (nominal 0.20): model 0.26, baseline 0.26
+  over at r 0.9 (nominal 0.10): model 0.21, baseline 0.19
+  step body-wait (n 16): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.27
+  step body-work (n 16): model 80%, plain 94%, over at r 0.5 / 0.8 0.38 / 0.15
+  step maintenance-wait (n 146): model 367%, plain inf%, over at r 0.5 / 0.8 0.48 / 0.28
+  step maintenance-work (n 146): model 100%, plain inf%, over at r 0.5 / 0.8 0.46 / 0.24
+  step new-wait (n 17): model 133%, plain 200%, over at r 0.5 / 0.8 0.67 / 0.37
+  step new-work (n 17): model 632%, plain 533%, over at r 0.5 / 0.8 0.63 / 0.53
+  step repair-wait (n 343): model 507%, plain inf%, over at r 0.5 / 0.8 0.46 / 0.27
+  step repair-work (n 343): model 100%, plain 100%, over at r 0.5 / 0.8 0.50 / 0.23
+  step tires-wait (n 34): model inf%, plain inf%, over at r 0.5 / 0.8 0.77 / 0.42
+  step tires-work (n 34): model 23555%, plain inf%, over at r 0.5 / 0.8 0.57 / 0.38
+
+cincinnati-fleet, whole project: typical error, each run on what it forecast | on the 476 projects every run forecast, with the share over at r 0.8
+  neither: 476 of 500 forecast, 100% | 100%, 0.25
+  shop: 476 of 500 forecast, 100% | 100%, 0.26
+  weekday: 476 of 500 forecast, 100% | 100%, 0.30
+  both: 476 of 500 forecast, 100% | 100%, 0.26
+
+cincinnati-fleet days, each step: typical error (share over at r 0.8), the plain median's beside
+  body-wait (n 16, plain inf%): neither inf% (0.35) | shop inf% (0.27) | weekday 100% (0.31) | both inf% (0.27)
+  body-work (n 16, plain 94%): neither 93% (0.15) | shop 80% (0.15) | weekday 100% (0.38) | both 80% (0.15)
+  maintenance-wait (n 146, plain inf%): neither 110% (0.24) | shop 180% (0.30) | weekday 2980% (0.31) | both 367% (0.28)
+  maintenance-work (n 146, plain inf%): neither 100% (0.19) | shop 100% (0.23) | weekday 100% (0.23) | both 100% (0.24)
+  new-wait (n 17, plain 200%): neither 110% (0.37) | shop 110% (0.37) | weekday 133% (0.37) | both 133% (0.37)
+  new-work (n 17, plain 533%): neither 183% (0.60) | shop 648% (0.60) | weekday 409% (0.50) | both 632% (0.53)
+  repair-wait (n 343, plain inf%): neither 1790% (0.26) | shop 246% (0.27) | weekday inf% (0.30) | both 507% (0.27)
+  repair-work (n 343, plain 100%): neither 100% (0.22) | shop 100% (0.23) | weekday 100% (0.30) | both 100% (0.23)
+  tires-wait (n 34, plain inf%): neither inf% (0.42) | shop inf% (0.42) | weekday inf% (0.53) | both inf% (0.42)
+  tires-work (n 34, plain inf%): neither 48763% (0.37) | shop 48763% (0.37) | weekday inf% (0.50) | both 23555% (0.38)
+
+== llm-training  (made 2026-12-23 14:08)
+
+two-minutes-neither: llm-training minutes, 500 projects tested
+  whole project: model 16%, baseline 16%, scored on 112 (forecast: model 115, baseline 112, both 112)
+  over at r 0.5 (nominal 0.50): model 0.40, baseline 0.41
+  over at r 0.8 (nominal 0.20): model 0.32, baseline 0.28
+  over at r 0.9 (nominal 0.10): model 0.24, baseline 0.21
+  step evaluate (n 247): model 18%, plain 50%, over at r 0.5 / 0.8 0.40 / 0.29
+  step initialise (n 247): model 43%, plain 47%, over at r 0.5 / 0.8 0.58 / 0.47
+  step train (n 247): model 14%, plain 53%, over at r 0.5 / 0.8 0.35 / 0.23
+  step upload (n 253): model 100%, plain 99%, over at r 0.5 / 0.8 0.08 / 0.08
+
+two-minutes-organisation: llm-training minutes, 500 projects tested
+  whole project: model 16%, baseline 16%, scored on 112 (forecast: model 115, baseline 112, both 112)
+  over at r 0.5 (nominal 0.50): model 0.38, baseline 0.41
+  over at r 0.8 (nominal 0.20): model 0.30, baseline 0.28
+  over at r 0.9 (nominal 0.10): model 0.22, baseline 0.21
+  step evaluate (n 247): model 19%, plain 50%, over at r 0.5 / 0.8 0.38 / 0.26
+  step initialise (n 247): model 38%, plain 47%, over at r 0.5 / 0.8 0.57 / 0.50
+  step train (n 247): model 14%, plain 53%, over at r 0.5 / 0.8 0.30 / 0.19
+  step upload (n 253): model 100%, plain 99%, over at r 0.5 / 0.8 0.08 / 0.08
+
+two-minutes-month: llm-training minutes, 500 projects tested
+  whole project: model 19%, baseline 16%, scored on 112 (forecast: model 115, baseline 112, both 112)
+  over at r 0.5 (nominal 0.50): model 0.38, baseline 0.41
+  over at r 0.8 (nominal 0.20): model 0.29, baseline 0.28
+  over at r 0.9 (nominal 0.10): model 0.21, baseline 0.21
+  step evaluate (n 247): model 20%, plain 50%, over at r 0.5 / 0.8 0.39 / 0.26
+  step initialise (n 247): model 45%, plain 47%, over at r 0.5 / 0.8 0.51 / 0.45
+  step train (n 247): model 14%, plain 53%, over at r 0.5 / 0.8 0.32 / 0.20
+  step upload (n 253): model 100%, plain 99%, over at r 0.5 / 0.8 0.08 / 0.08
+
+two-minutes-both: llm-training minutes, 500 projects tested
+  whole project: model 20%, baseline 16%, scored on 112 (forecast: model 115, baseline 112, both 112)
+  over at r 0.5 (nominal 0.50): model 0.37, baseline 0.41
+  over at r 0.8 (nominal 0.20): model 0.29, baseline 0.28
+  over at r 0.9 (nominal 0.10): model 0.21, baseline 0.21
+  step evaluate (n 247): model 20%, plain 50%, over at r 0.5 / 0.8 0.35 / 0.23
+  step initialise (n 247): model 40%, plain 47%, over at r 0.5 / 0.8 0.54 / 0.47
+  step train (n 247): model 15%, plain 53%, over at r 0.5 / 0.8 0.28 / 0.17
+  step upload (n 253): model 100%, plain 99%, over at r 0.5 / 0.8 0.08 / 0.08
+
+llm-training, whole project: typical error, each run on what it forecast | on the 115 projects every run forecast, with the share over at r 0.8
+  neither: 115 of 500 forecast, 16% | 16%, 0.32
+  organisation: 115 of 500 forecast, 17% | 17%, 0.30
+  month: 115 of 500 forecast, 19% | 19%, 0.28
+  both: 115 of 500 forecast, 21% | 21%, 0.28
+
+llm-training minutes, each step: typical error (share over at r 0.8), the plain median's beside
+  evaluate (n 247, plain 50%): neither 18% (0.29) | organisation 19% (0.26) | month 20% (0.26) | both 20% (0.23)
+  initialise (n 247, plain 47%): neither 43% (0.47) | organisation 38% (0.50) | month 45% (0.45) | both 40% (0.47)
+  train (n 247, plain 53%): neither 14% (0.23) | organisation 14% (0.19) | month 14% (0.20) | both 15% (0.17)
+  upload (n 253, plain 99%): neither 100% (0.08) | organisation 100% (0.08) | month 100% (0.08) | both 100% (0.08)
+

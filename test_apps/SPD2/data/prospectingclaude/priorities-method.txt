@@ -1,0 +1,31 @@
+== taipei  (made 2026-12-20 17:31)
+taipei: methods compared among like cases, lower is better on both aims
+  Reinforced concrete or Steel: 4847 Reinforced concrete and 507 Steel; 19% in cells with a choice: 786 Reinforced concrete and 223 Steel, 20 cells
+    Reinforced concrete less Steel: time to build +8.4% (-0.1% to +17.1%); time to the approval +3.5% (-8.4% to +17.4%)
+    chosen by time to build: delivered time to build -17.5% (p 0.005); time to the approval -8.4% (p 0.040)
+    chosen by time to the approval: delivered time to build -8.8% (p 0.015); time to the approval -5.8% (p 0.139)
+    apart: the two aims choose differently for 45% of the projects
+  Reinforced concrete or Steel reinforced concrete: 4847 Reinforced concrete and 392 Steel reinforced concrete; 18% in cells with a choice: 755 Reinforced concrete and 188 Steel reinforced concrete, 12 cells
+    Reinforced concrete less Steel reinforced concrete: time to build -10.4% (-15.5% to -4.5%); time to the approval +12.2% (+2.2% to +23.1%)
+    chosen by time to build: delivered time to build -10.3% (p 0.005); time to the approval +8.7% (p 0.995)
+    chosen by time to the approval: delivered time to build +7.2% (p 1.000); time to the approval -11.9% (p 0.020)
+    apart: the two aims choose differently for 78% of the projects
+  Steel or Steel reinforced concrete: 507 Steel and 392 Steel reinforced concrete; 22% in cells with a choice: 87 Steel and 108 Steel reinforced concrete, 5 cells
+    Steel less Steel reinforced concrete: time to build +6.6% (-1.5% to +16.7%); time to the approval +10.5% (-2.7% to +27.5%)
+    chosen by time to build: delivered time to build -5.1% (p 0.095); time to the approval -3.8% (p 0.204)
+    chosen by time to the approval: delivered time to build -1.2% (p 0.328); time to the approval +0.4% (p 0.433)
+    apart: the two aims choose differently for 35% of the projects
+
+== mimic-iv-hospital  (made 2026-12-20 17:55)
+mimic-iv-hospital: methods compared among like cases, lower is better on both aims
+  restrictive or liberal transfusion: 300 restrictive and 409 liberal; 60% in cells with a choice: 128 restrictive and 295 liberal, 14 cells
+    restrictive less liberal: time -7.9% (-24.2% to +11.7%); died or readmitted +5.8 points (-3.4 points to +15.1 points)
+    chosen by time: delivered time +5.1% (p 0.711); died or readmitted +0.5 points (p 0.547)
+    chosen by died or readmitted: delivered time +0.9% (p 0.502); died or readmitted -1.0 points (p 0.448)
+    apart: the two aims choose differently for 49% of the projects
+  balanced fluid or saline: 133 balanced and 1138 saline; 13% in cells with a choice: 48 balanced and 122 saline, 6 cells
+    balanced less saline: time +2.9% (-21.5% to +35.7%); died or readmitted +15.8 points (+2.8 points to +29.2 points)
+    chosen by time: delivered time +17.8% (p 0.856); died or readmitted -1.1 points (p 0.398)
+    chosen by died or readmitted: delivered time -1.4% (p 0.433); died or readmitted -11.5 points (p 0.035)
+    apart: the two aims choose differently for 47% of the projects
+

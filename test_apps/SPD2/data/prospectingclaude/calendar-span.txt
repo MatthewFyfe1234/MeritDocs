@@ -86,7 +86,21 @@ lade minutes: the actual elapsed along paths against the span, first start to la
     model (415): against the span 31%, over at r 0.8 0.19; against the actual along paths 31%, 0.19
     baseline (415): against the span 31%, over at r 0.8 0.19; against the actual along paths 31%, 0.19
 
-== taipei  (made 2026-12-17 01:09)
+== taipei  (made 2026-12-22 20:56)
 taipei days: the actual elapsed along paths against the span, first start to last end; typical error at r 0.5, share over at r 0.8
-  no saved evaluation (descriptors-on-days.json)
+  as built: 500 projects; the actual along paths / the span: median 1.00 (10th 1.00, 90th 1.00), under 0.9 in 0%
+    model (352): against the span 42%, over at r 0.8 0.63; against the actual along paths 42%, 0.63
+    baseline (352): against the span 50%, over at r 0.8 0.63; against the actual along paths 50%, 0.63
+
+== cincinnati-fleet  (made 2026-12-23 10:28)
+cincinnati-fleet days: the actual elapsed along paths against the span, first start to last end; typical error at r 0.5, share over at r 0.8
+  as built: 344 projects; the actual along paths / the span: median 1.00 (10th 1.00, 90th 1.00), under 0.9 in 0%
+    model (326): against the span 111%, over at r 0.8 0.36; against the actual along paths 111%, 0.36
+    baseline (321): against the span 151%, over at r 0.8 0.36; against the actual along paths 151%, 0.36
+
+== llm-training  (made 2026-12-23 14:15)
+llm-training minutes: the actual elapsed along paths against the span, first start to last end; typical error at r 0.5, share over at r 0.8
+  as built: 500 projects; the actual along paths / the span: median 1.00 (10th 0.00, 90th 1.12), under 0.9 in 50%
+    model (115): against the span 20%, over at r 0.8 0.21; against the actual along paths 16%, 0.32
+    baseline (112): against the span 20%, over at r 0.8 0.15; against the actual along paths 16%, 0.28
 

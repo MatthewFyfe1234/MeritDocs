@@ -1,46 +1,77 @@
-== mimic-iv-hospital
+== mimic-iv-hospital  (made 2026-12-22 20:13)
 mimic-iv-hospital: the quickest 48 and slowest 48 of 192 agents (first half); second half by comorbidities
-  none: top less bottom, duration -0.63 in log (171 and 446 steps); outcome +0.039 (120 and 289 projects)
-  1 to 2: top less bottom, duration -0.80 in log (36 and 29 steps); outcome +0.003 (24 and 26 projects)
-  3 or more: top less bottom, duration -0.95 in log (362 and 292 steps); outcome +0.075 (214 and 214 projects)
+  under 1: top less bottom, duration -0.63 in log (180 and 493 steps); outcome +0.098 (129 and 315 projects)
+  1 to 2: top less bottom, duration -0.65 in log (34 and 37 steps); outcome +0.045 (22 and 32 projects)
+  3 or more: top less bottom, duration -0.94 in log (361 and 309 steps); outcome +0.111 (217 and 226 projects)
 
-== sf-buildings
+== sf-buildings  (made 2026-12-22 20:03)
 sf-buildings: the quickest 139 and slowest 139 of 558 agents (first half); second half by stories
-  under 2: top less bottom, days -1.14 in log (105 and 97 steps); outcome +0.026 (67 and 70 projects)
-  2 to 3: top less bottom, days -0.99 in log (1721 and 1537 steps); outcome +0.046 (922 and 1016 projects)
-  4 or more: top less bottom, days -0.89 in log (935 and 1165 steps); outcome +0.031 (473 and 721 projects)
+  under 2: top less bottom, days -1.17 in log (107 and 98 steps); outcome +0.010 (69 and 72 projects)
+  2 to 3: top less bottom, days -0.99 in log (1859 and 1604 steps); outcome +0.046 (1003 and 1064 projects)
+  4 or more: top less bottom, days -0.84 in log (1152 and 1348 steps); outcome +0.034 (599 and 842 projects)
 
-== scales
+== scales  (made 2026-12-22 20:04)
 scales: the quickest 50 and slowest 50 of 200 agents (first half); second half by defendants
-  under 2: top less bottom, duration -0.54 in log (1606 and 1054 steps); outcome -0.140 (84 and 63 projects)
-  2 to 3: top less bottom, duration -0.45 in log (1052 and 682 steps); outcome -0.171 (78 and 63 projects)
-  4 or more: top less bottom, duration -0.45 in log (418 and 224 steps); outcome -0.241 (51 and 35 projects)
+  under 2: top less bottom, duration -0.49 in log (1830 and 1492 steps); outcome -0.102 (100 and 85 projects)
+  2 to 3: top less bottom, duration -0.41 in log (1179 and 978 steps); outcome -0.128 (91 and 77 projects)
+  4 or more: top less bottom, duration -0.33 in log (430 and 334 steps); outcome -0.209 (57 and 53 projects)
 
-== nyc-trees  (made 2026-12-18 19:18)
+== nyc-trees  (made 2026-12-22 20:03)
 nyc-trees: the quickest 26 and slowest 26 of 105 agents (first half); second half by tree.diameter
-  under 6: top less bottom, days -1.78 in log (873 and 907 steps); outcome +0.057 (41 and 61 projects)
-  6 to 17: top less bottom, days -1.70 in log (1109 and 1180 steps); outcome +0.117 (33 and 27 projects)
-  18 or more: top less bottom, days -1.95 in log (485 and 832 steps); outcome +0.066 (20 and 19 projects)
+  under 6: top less bottom, days -1.58 in log (1050 and 1057 steps); outcome +0.062 (40 and 65 projects)
+  6 to 17: top less bottom, days -1.47 in log (2276 and 1561 steps); outcome -0.058 (58 and 36 projects)
+  18 or more: top less bottom, days -1.62 in log (929 and 1032 steps); outcome +0.033 (39 and 24 projects)
 
-== taipei  (made 2026-12-18 12:24)
-taipei: the quickest 16 and slowest 16 of 64 agents (first half); second half by basement.levels
+== taipei  (made 2026-12-22 20:04)
+taipei: the quickest 14 and slowest 14 of 58 agents (first half); second half by basement.levels
   under 1: too few
-  1 to 2: top less bottom, days -0.23 in log (69 and 92 steps); outcome -0.172 (69 and 92 projects)
-  3 or more: top less bottom, days -0.36 in log (104 and 112 steps); outcome -0.087 (104 and 112 projects)
+  1 to 2: top less bottom, days -0.08 in log (78 and 77 steps); outcome -0.136 (78 and 77 projects)
+  3 or more: top less bottom, days -0.24 in log (110 and 105 steps); outcome -0.054 (110 and 105 projects)
 
-== washington  (made 2026-12-18 14:42)
-washington: the quickest 130 and slowest 130 of 522 agents (first half); second half by contract amount
-  under 100000: top less bottom, days -1.32 in log (805 and 681 steps)
-  100000 to 999999: top less bottom, days -0.77 in log (846 and 1064 steps)
-  1000000 or more: top less bottom, days -0.59 in log (786 and 916 steps)
+== washington  (made 2026-12-22 20:04)
+washington: the quickest 110 and slowest 110 of 440 agents (first half); second half by contract amount
+  under 100000: top less bottom, days -0.87 in log (648 and 1161 steps)
+  100000 to 999999: top less bottom, days -0.52 in log (932 and 1026 steps)
+  1000000 or more: top less bottom, days -0.30 in log (819 and 759 steps)
 
-== washington scaled  (made 2026-12-18 14:43)
+== msha  (made 2026-12-22 20:13)
+msha: the quickest 27 and slowest 27 of 111 agents (first half); second half by employees
+  under 3: top less bottom, days -0.59 in log (1112 and 903 steps); outcome -0.010 (1107 and 895 projects)
+  3 to 16: top less bottom, days -0.54 in log (3644 and 2302 steps); outcome +0.011 (3605 and 2275 projects)
+  17 or more: top less bottom, days -0.52 in log (1570 and 932 steps); outcome +0.016 (1530 and 895 projects)
+
+== hot  (made 2026-12-22 20:13)
+hot: the quickest 6 and slowest 6 of 26 agents (first half); second half by area
+  under 0.02: top less bottom, work -2.58 in log (19 and 37 steps); outcome +0.462 (19 and 37 projects)
+  0.02 to -0.75: top less bottom, work -1.96 in log (131 and 110 steps); outcome +0.049 (120 and 110 projects)
+  0.25 or more: top less bottom, work -2.31 in log (49 and 52 steps); outcome +0.029 (49 and 48 projects)
+
+== moodle  (made 2026-12-22 20:13)
+moodle: the quickest 21 and slowest 21 of 86 agents (first half); second half by description words
+  under 24: top less bottom, work -2.37 in log (1395 and 714 steps); outcome -0.020 (979 and 522 projects)
+  24 to 95: top less bottom, work -2.66 in log (3157 and 1507 steps); outcome +0.066 (2238 and 1125 projects)
+  96 or more: top less bottom, work -2.59 in log (1477 and 839 steps); outcome +0.049 (1037 and 626 projects)
+
+== cincinnati-fleet  (made 2026-12-23 10:45)
+cincinnati-fleet: the quickest 5 and slowest 5 of 23 agents (first half); second half by meter
+  under 15000: top less bottom, downtime hours +0.28 in log (362 and 165 steps); outcome -0.015 (81 and 117 projects)
+  15000 to 84999: top less bottom, downtime hours -0.66 in log (1260 and 902 steps); outcome +0.034 (584 and 701 projects)
+  85000 or more: top less bottom, downtime hours -0.33 in log (508 and 415 steps); outcome +0.016 (337 and 345 projects)
+
+== llm-training  (made 2026-12-23 14:31)
+llm-training: the quickest 7 and slowest 7 of 30 agents (first half); second half by model.parameters
+  under 3: too few
+  3 to 13: too few
+  14 to 69: too few
+  70 or more: top less bottom, minutes +0.05 in log (96 and 30 steps); outcome +0.049 (0 and 7 projects)
+
+== washington scaled  (made 2026-12-22 20:55)
 washington: the quickest quarter less the slowest, by contract amount; ranked on the first half, read on the second
-  the steps' usual spread (interquartile range, log): under 100000 2.13, 100000 to 999999 1.66, 1000000 or more 1.41
-  ranked over every band, in log: under 100000 -1.42, 100000 to 999999 -0.77, 1000000 or more -0.52; the last less the first +0.90 (95% +0.43 to +1.17)
-  ranked over every band, in usual spreads: under 100000 -0.71, 100000 to 999999 -0.48, 1000000 or more -0.37; the last less the first +0.33 (95% +0.11 to +0.48)
-  ranked within the band, in log: under 100000 -1.33, 100000 to 999999 -0.72, 1000000 or more -0.47; the last less the first +0.86 (95% +0.24 to +1.31)
-  ranked within the band, in usual spreads: under 100000 -0.65, 100000 to 999999 -0.49, 1000000 or more -0.36; the last less the first +0.29 (95% -0.06 to +0.48)
+  the steps' usual spread (interquartile range, log): under 100000 2.04, 100000 to 999999 1.78, 1000000 or more 1.60
+  ranked over every band, in log: under 100000 -0.91, 100000 to 999999 -0.56, 1000000 or more -0.26; the last less the first +0.64 (95% +0.38 to +0.86)
+  ranked over every band, in usual spreads: under 100000 -0.43, 100000 to 999999 -0.32, 1000000 or more -0.19; the last less the first +0.24 (95% +0.08 to +0.39)
+  ranked within the band, in log: under 100000 -0.92, 100000 to 999999 -0.55, 1000000 or more -0.22; the last less the first +0.70 (95% +0.20 to +1.00)
+  ranked within the band, in usual spreads: under 100000 -0.47, 100000 to 999999 -0.35, 1000000 or more -0.16; the last less the first +0.31 (95% +0.01 to +0.51)
 
 == sf-buildings scaled  (made 2026-12-18 14:43)
 sf-buildings: the quickest quarter less the slowest, by stories; ranked on the first half, read on the second
@@ -57,4 +88,267 @@ mimic-iv-hospital: the quickest quarter less the slowest, by comorbidities; rank
   ranked over every band, in usual spreads: under 1 -0.23, 1 to 2 -0.45, 3 or more -0.40; the last less the first -0.17 (95% -0.37 to +0.03)
   ranked within the band, in log: under 1 -0.64, 3 or more -0.80; the last less the first -0.15 (95% -0.79 to +0.61)
   ranked within the band, in usual spreads: under 1 -0.29, 3 or more -0.40; the last less the first -0.11 (95% -0.48 to +0.21)
+
+== mimic-iv-hospital own  (made 2026-12-22 20:13)
+mimic-iv-hospital, own pull taken out: the quickest 48 and slowest 48 of 192 agents (first half); second half by comorbidities
+  under 1: top less bottom, duration -0.63 in log (180 and 493 steps); outcome +0.098 (129 and 315 projects)
+  1 to 2: top less bottom, duration -0.65 in log (34 and 37 steps); outcome +0.045 (22 and 32 projects)
+  3 or more: top less bottom, duration -0.95 in log (361 and 309 steps); outcome +0.111 (217 and 226 projects)
+
+== scales own  (made 2026-12-22 20:13)
+scales, own pull taken out: the quickest 50 and slowest 50 of 200 agents (first half); second half by defendants
+  under 2: top less bottom, duration -0.49 in log (1830 and 1548 steps); outcome -0.102 (100 and 85 projects)
+  2 to 3: top less bottom, duration -0.41 in log (1179 and 1021 steps); outcome -0.116 (91 and 81 projects)
+  4 or more: top less bottom, duration -0.32 in log (430 and 338 steps); outcome -0.209 (57 and 53 projects)
+
+== sf-buildings own  (made 2026-12-22 20:13)
+sf-buildings, own pull taken out: the quickest 139 and slowest 139 of 558 agents (first half); second half by stories
+  under 2: top less bottom, days -1.17 in log (107 and 102 steps); outcome +0.013 (69 and 73 projects)
+  2 to 3: top less bottom, days -0.99 in log (1859 and 1611 steps); outcome +0.045 (1003 and 1068 projects)
+  4 or more: top less bottom, days -0.86 in log (1152 and 1346 steps); outcome +0.034 (599 and 841 projects)
+
+== taipei own  (made 2026-12-22 20:13)
+taipei, own pull taken out: the quickest 14 and slowest 14 of 58 agents (first half); second half by basement.levels
+  under 1: too few
+  1 to 2: top less bottom, days -0.08 in log (78 and 77 steps); outcome -0.136 (78 and 77 projects)
+  3 or more: top less bottom, days -0.25 in log (110 and 105 steps); outcome -0.054 (110 and 105 projects)
+
+== nyc-trees own  (made 2026-12-22 20:13)
+nyc-trees, own pull taken out: the quickest 26 and slowest 26 of 105 agents (first half); second half by tree.diameter
+  under 6: top less bottom, days -1.63 in log (1050 and 1057 steps); outcome +0.062 (40 and 65 projects)
+  6 to 17: top less bottom, days -1.54 in log (2276 and 1561 steps); outcome -0.058 (58 and 36 projects)
+  18 or more: top less bottom, days -1.71 in log (929 and 1032 steps); outcome +0.033 (39 and 24 projects)
+
+== hot own  (made 2026-12-22 20:13)
+hot, own pull taken out: the quickest 6 and slowest 6 of 26 agents (first half); second half by area
+  under 0.02: top less bottom, work -1.70 in log (19 and 126 steps); outcome +0.218 (19 and 126 projects)
+  0.02 to -0.75: top less bottom, work -2.15 in log (131 and 326 steps); outcome -0.103 (120 and 306 projects)
+  0.25 or more: top less bottom, work -2.20 in log (49 and 37 steps); outcome -0.005 (49 and 36 projects)
+
+== washington own  (made 2026-12-22 20:13)
+washington, own pull taken out: the quickest 110 and slowest 110 of 440 agents (first half); second half by contract amount
+  under 100000: top less bottom, days -0.91 in log (641 and 1158 steps)
+  100000 to 999999: top less bottom, days -0.54 in log (915 and 1024 steps)
+  1000000 or more: top less bottom, days -0.36 in log (868 and 775 steps)
+
+== moodle own  (made 2026-12-22 20:13)
+moodle, own pull taken out: the quickest 21 and slowest 21 of 86 agents (first half); second half by description words
+  under 24: top less bottom, work -2.56 in log (1395 and 714 steps); outcome -0.020 (979 and 522 projects)
+  24 to 95: top less bottom, work -2.80 in log (3157 and 1507 steps); outcome +0.066 (2238 and 1125 projects)
+  96 or more: top less bottom, work -2.74 in log (1477 and 839 steps); outcome +0.049 (1037 and 626 projects)
+
+== mimic-iv-hospital splits 10  (made 2026-12-22 20:19)
+  split 1 of 10
+mimic-iv-hospital: the quickest 48 and slowest 48 of 192 agents (first half); second half by comorbidities
+  under 1: top less bottom, duration -0.63 in log (180 and 493 steps); outcome +0.098 (129 and 315 projects)
+  1 to 2: top less bottom, duration -0.65 in log (34 and 37 steps); outcome +0.045 (22 and 32 projects)
+  3 or more: top less bottom, duration -0.94 in log (361 and 309 steps); outcome +0.111 (217 and 226 projects)
+  split 2 of 10
+  split 3 of 10
+  split 4 of 10
+  split 5 of 10
+  split 6 of 10
+  split 7 of 10
+  split 8 of 10
+  split 9 of 10
+  split 10 of 10
+  over 10 random halves, top less bottom in log, median (range): under 1 -0.69 (-0.90 to -0.41); 1 to 2 -0.51 (-1.94 to -0.29); 3 or more -0.95 (-1.07 to -0.76)
+
+== scales splits 10  (made 2026-12-22 20:20)
+  split 1 of 10
+scales: the quickest 50 and slowest 50 of 200 agents (first half); second half by defendants
+  under 2: top less bottom, duration -0.49 in log (1830 and 1492 steps); outcome -0.102 (100 and 85 projects)
+  2 to 3: top less bottom, duration -0.41 in log (1179 and 978 steps); outcome -0.128 (91 and 77 projects)
+  4 or more: top less bottom, duration -0.33 in log (430 and 334 steps); outcome -0.209 (57 and 53 projects)
+  split 2 of 10
+  split 3 of 10
+  split 4 of 10
+  split 5 of 10
+  split 6 of 10
+  split 7 of 10
+  split 8 of 10
+  split 9 of 10
+  split 10 of 10
+  over 10 random halves, top less bottom in log, median (range): under 2 -0.44 (-0.52 to -0.36); 2 to 3 -0.41 (-0.48 to -0.31); 4 or more -0.29 (-0.39 to -0.21)
+
+== taipei splits 10  (made 2026-12-22 20:21)
+  split 1 of 10
+taipei: the quickest 14 and slowest 14 of 58 agents (first half); second half by basement.levels
+  under 1: too few
+  1 to 2: top less bottom, days -0.08 in log (78 and 77 steps); outcome -0.136 (78 and 77 projects)
+  3 or more: top less bottom, days -0.24 in log (110 and 105 steps); outcome -0.054 (110 and 105 projects)
+  split 2 of 10
+  split 3 of 10
+  split 4 of 10
+  split 5 of 10
+  split 6 of 10
+  split 7 of 10
+  split 8 of 10
+  split 9 of 10
+  split 10 of 10
+  over 10 random halves, top less bottom in log, median (range): under 1 -0.48 (-0.48 to -0.48); 1 to 2 -0.07 (-0.22 to +0.02); 3 or more -0.26 (-0.35 to -0.12)
+
+== msha own  (made 2026-12-22 20:13)
+msha, own pull taken out: the quickest 27 and slowest 27 of 111 agents (first half); second half by employees
+  under 3: top less bottom, days -0.60 in log (1112 and 903 steps); outcome -0.010 (1107 and 895 projects)
+  3 to 16: top less bottom, days -0.56 in log (3644 and 2302 steps); outcome +0.011 (3605 and 2275 projects)
+  17 or more: top less bottom, days -0.55 in log (1570 and 932 steps); outcome +0.016 (1530 and 895 projects)
+
+== sf-buildings splits 10  (made 2026-12-22 20:19)
+  split 1 of 10
+sf-buildings: the quickest 139 and slowest 139 of 558 agents (first half); second half by stories
+  under 2: top less bottom, days -1.17 in log (107 and 98 steps); outcome +0.010 (69 and 72 projects)
+  2 to 3: top less bottom, days -0.99 in log (1859 and 1604 steps); outcome +0.046 (1003 and 1064 projects)
+  4 or more: top less bottom, days -0.84 in log (1152 and 1348 steps); outcome +0.034 (599 and 842 projects)
+  split 2 of 10
+  split 3 of 10
+  split 4 of 10
+  split 5 of 10
+  split 6 of 10
+  split 7 of 10
+  split 8 of 10
+  split 9 of 10
+  split 10 of 10
+  over 10 random halves, top less bottom in log, median (range): under 2 -1.09 (-1.25 to -0.70); 2 to 3 -0.91 (-1.00 to -0.80); 4 or more -0.91 (-0.96 to -0.84)
+
+== hot splits 10  (made 2026-12-22 20:21)
+  split 1 of 10
+hot: the quickest 6 and slowest 6 of 26 agents (first half); second half by area
+  under 0.02: top less bottom, work -2.58 in log (19 and 37 steps); outcome +0.462 (19 and 37 projects)
+  0.02 to -0.75: top less bottom, work -1.96 in log (131 and 110 steps); outcome +0.049 (120 and 110 projects)
+  0.25 or more: top less bottom, work -2.31 in log (49 and 52 steps); outcome +0.029 (49 and 48 projects)
+  split 2 of 10
+  split 3 of 10
+  split 4 of 10
+  split 5 of 10
+  split 6 of 10
+  split 7 of 10
+  split 8 of 10
+  split 9 of 10
+  split 10 of 10
+  over 10 random halves, top less bottom in log, median (range): under 0.02 -2.32 (-2.58 to -1.52); 0.02 to -0.75 -1.66 (-1.96 to -1.15); 0.25 or more -1.81 (-2.55 to -1.67)
+
+== nyc-trees splits 10  (made 2026-12-22 20:20)
+  split 1 of 10
+nyc-trees: the quickest 26 and slowest 26 of 105 agents (first half); second half by tree.diameter
+  under 6: top less bottom, days -1.58 in log (1050 and 1057 steps); outcome +0.062 (40 and 65 projects)
+  6 to 17: top less bottom, days -1.47 in log (2276 and 1561 steps); outcome -0.058 (58 and 36 projects)
+  18 or more: top less bottom, days -1.62 in log (929 and 1032 steps); outcome +0.033 (39 and 24 projects)
+  split 2 of 10
+  split 3 of 10
+  split 4 of 10
+  split 5 of 10
+  split 6 of 10
+  split 7 of 10
+  split 8 of 10
+  split 9 of 10
+  split 10 of 10
+  over 10 random halves, top less bottom in log, median (range): under 6 -1.56 (-1.64 to -1.53); 6 to 17 -1.51 (-1.59 to -1.47); 18 or more -1.66 (-1.72 to -1.58)
+
+== washington splits 10  (made 2026-12-22 20:20)
+  split 1 of 10
+washington: the quickest 110 and slowest 110 of 440 agents (first half); second half by contract amount
+  under 100000: top less bottom, days -0.87 in log (648 and 1161 steps)
+  100000 to 999999: top less bottom, days -0.52 in log (932 and 1026 steps)
+  1000000 or more: top less bottom, days -0.30 in log (819 and 759 steps)
+  split 2 of 10
+  split 3 of 10
+  split 4 of 10
+  split 5 of 10
+  split 6 of 10
+  split 7 of 10
+  split 8 of 10
+  split 9 of 10
+  split 10 of 10
+  over 10 random halves, top less bottom in log, median (range): under 100000 -0.77 (-0.87 to -0.56); 100000 to 999999 -0.52 (-0.68 to -0.38); 1000000 or more -0.37 (-0.50 to -0.23)
+
+== moodle splits 10  (made 2026-12-22 20:20)
+  split 1 of 10
+moodle: the quickest 21 and slowest 21 of 86 agents (first half); second half by description words
+  under 24: top less bottom, work -2.37 in log (1395 and 714 steps); outcome -0.020 (979 and 522 projects)
+  24 to 95: top less bottom, work -2.66 in log (3157 and 1507 steps); outcome +0.066 (2238 and 1125 projects)
+  96 or more: top less bottom, work -2.59 in log (1477 and 839 steps); outcome +0.049 (1037 and 626 projects)
+  split 2 of 10
+  split 3 of 10
+  split 4 of 10
+  split 5 of 10
+  split 6 of 10
+  split 7 of 10
+  split 8 of 10
+  split 9 of 10
+  split 10 of 10
+  over 10 random halves, top less bottom in log, median (range): under 24 -2.50 (-2.58 to -2.37); 24 to 95 -2.61 (-2.80 to -2.43); 96 or more -2.69 (-2.91 to -2.46)
+
+== msha splits 10  (made 2026-12-22 20:19)
+  split 1 of 10
+msha: the quickest 27 and slowest 27 of 111 agents (first half); second half by employees
+  under 3: top less bottom, days -0.59 in log (1112 and 903 steps); outcome -0.010 (1107 and 895 projects)
+  3 to 16: top less bottom, days -0.54 in log (3644 and 2302 steps); outcome +0.011 (3605 and 2275 projects)
+  17 or more: top less bottom, days -0.52 in log (1570 and 932 steps); outcome +0.016 (1530 and 895 projects)
+  split 2 of 10
+  split 3 of 10
+  split 4 of 10
+  split 5 of 10
+  split 6 of 10
+  split 7 of 10
+  split 8 of 10
+  split 9 of 10
+  split 10 of 10
+  over 10 random halves, top less bottom in log, median (range): under 3 -0.56 (-0.66 to -0.47); 3 to 16 -0.54 (-0.57 to -0.50); 17 or more -0.47 (-0.52 to -0.44)
+
+== taipei scaled  (made 2026-12-22 21:56)
+taipei: the quickest quarter less the slowest, by basement.levels; ranked on the first half, read on the second
+  the steps' usual spread (interquartile range, log): under 1 0.81, 1 to 2 0.57, 3 or more 0.54
+  ranked over every band, in log: 1 to 2 -0.07, 3 or more -0.27; the last less the first -0.21 (95% -0.36 to +0.04)
+  ranked over every band, in usual spreads: 1 to 2 -0.12, 3 or more -0.51; the last less the first -0.39 (95% -0.65 to +0.01)
+  ranked within the band, in log: 1 to 2 -0.01, 3 or more -0.29; the last less the first -0.29 (95% -0.57 to +0.07)
+  ranked within the band, in usual spreads: 1 to 2 -0.01, 3 or more -0.54; the last less the first -0.53 (95% -1.08 to +0.08)
+
+== cincinnati-fleet own  (made 2026-12-23 10:45)
+cincinnati-fleet, own pull taken out: the quickest 5 and slowest 5 of 22 agents (first half); second half by meter
+  under 15000: top less bottom, downtime hours +0.39 in log (272 and 180 steps); outcome +0.032 (48 and 129 projects)
+  15000 to 84999: top less bottom, downtime hours -0.78 in log (718 and 1107 steps); outcome +0.093 (329 and 837 projects)
+  85000 or more: top less bottom, downtime hours -0.67 in log (379 and 607 steps); outcome +0.013 (246 and 496 projects)
+
+== cincinnati-fleet splits 10  (made 2026-12-23 10:45)
+  split 1 of 10
+cincinnati-fleet: the quickest 5 and slowest 5 of 23 agents (first half); second half by meter
+  under 15000: top less bottom, downtime hours +0.28 in log (362 and 165 steps); outcome -0.015 (81 and 117 projects)
+  15000 to 84999: top less bottom, downtime hours -0.66 in log (1260 and 902 steps); outcome +0.034 (584 and 701 projects)
+  85000 or more: top less bottom, downtime hours -0.33 in log (508 and 415 steps); outcome +0.016 (337 and 345 projects)
+  split 2 of 10
+  split 3 of 10
+  split 4 of 10
+  split 5 of 10
+  split 6 of 10
+  split 7 of 10
+  split 8 of 10
+  split 9 of 10
+  split 10 of 10
+  over 10 random halves, top less bottom in log, median (range): under 15000 +0.19 (-1.38 to +0.53); 15000 to 84999 -0.59 (-0.88 to -0.28); 85000 or more -0.44 (-0.80 to -0.22)
+
+== llm-training own  (made 2026-12-23 14:14)
+llm-training, own pull taken out: the quickest 7 and slowest 7 of 30 agents (first half); second half by model.parameters
+  under 3: too few
+  3 to 13: too few
+  14 to 69: too few
+  70 or more: top less bottom, minutes +0.05 in log (96 and 30 steps); outcome +0.049 (0 and 7 projects)
+
+== llm-training splits 10  (made 2026-12-23 14:14)
+  split 1 of 10
+llm-training: the quickest 7 and slowest 7 of 30 agents (first half); second half by model.parameters
+  under 3: too few
+  3 to 13: too few
+  14 to 69: too few
+  70 or more: top less bottom, minutes +0.05 in log (96 and 30 steps); outcome +0.049 (0 and 7 projects)
+  split 2 of 10
+  split 3 of 10
+  split 4 of 10
+  split 5 of 10
+  split 6 of 10
+  split 7 of 10
+  split 8 of 10
+  split 9 of 10
+  split 10 of 10
+  over 10 random halves, top less bottom in log, median (range): 3 to 13 -0.00 (-0.02 to +0.57); 70 or more +0.02 (-0.06 to +0.06)
 

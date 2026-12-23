@@ -16,7 +16,8 @@ from simulation.window import others
 
 # (dataset, metric, projects tested), the datasets tested forward in time whose forecasts during progress changed
 RUNS = [("sf-buildings", "days", 500), ("scales", "duration", 500), ("wahis", "days", 500),
-        ("bpic2012", "turnaround", 500), ("msha", "days", 500), ("taipei", "days", 500)]
+        ("bpic2012", "turnaround", 500), ("msha", "days", 500), ("taipei", "days", 500),
+        ("cincinnati-fleet", "days", 500), ("llm-training", "minutes", 500)]          # 2026-12-23
 
 
 def main(which):

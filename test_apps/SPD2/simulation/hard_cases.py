@@ -3,17 +3,24 @@ the first random half of the projects (simulation.outcomes effects, MIN or more)
 second half, their project steps split by the difficulty at arrival (HARD, the selection root's descriptor or a
 node's, node.descriptor, in bands), the median residual of the top quarter's less the bottom's, and the same on the
 outcome (the mean outcome less its expected value). An advantage growing with difficulty is larger in the harder bands.
-"scaled" reads the gap against how much the steps vary in each band (see scaled; 2026-12-18).
+"scaled" reads the gap against how much the steps vary in each band (see scaled; 2026-12-18). The agents are ranked by
+their effects shrunk towards none by PULL records, n / (n + PULL), as simulation.matching_gain ranks them (2026-12-22,
+after a review: ranked raw, an agent with few records reaches the top or bottom quarter by chance). "own" and
+"splits=<n>" (2026-12-22, the same review), not with scaled, as in simulation.effects_hold: the agents' own pull on the
+forecast taken out in each half, and the gaps on n random halves with the median and range. Pass mark for both: the
+gap's direction from the easiest band to the hardest stays as in the plain run.
 
-   py -m simulation.hard_cases <dataset>|all [scaled]     writes the dataset's section (with the variant named) of
-                                                          data/prospectingclaude/hard-cases.txt"""
+   py -m simulation.hard_cases <dataset>|all [scaled] [own] [splits=<n>]     writes the dataset's section (with the
+                                                          variant named) of data/prospectingclaude/hard-cases.txt"""
 
 import random
 import statistics as st
 import sys
 
 from simulation import across
-from simulation.outcomes import MEASURED, MIN, described, effects, expected_outcome, half, load, outcome, residuals
+from simulation.matching_gain import PULL
+from simulation.outcomes import (MEASURED, MIN, described, effects, expected_outcome, half, load, options, outcome,
+                                 own_halves, residuals, salted, spread_of, variant)
 from simulation.scoring import q
 
 LEAST, BOOT = 20, 200
@@ -24,20 +31,47 @@ HARD = {"mimic-iv-hospital": ("comorbidities", (1, 3)),  # bands: under 1, 1 to 
         "nyc-trees": ("tree.diameter", (6, 18)),           # trunk diameter, inches: under 6, 6 to 17, 18 or more
         "taipei": ("basement.levels", (1, 3)),             # levels dug: none, 1 to 2, 3 or more (2026-12-18)
         # the contract's dollars, its size standing for difficulty; no outcome recorded (2026-12-18)
-        "washington": ("contract amount", (100_000, 1_000_000))}
+        "washington": ("contract amount", (100_000, 1_000_000)),
+        # (2026-12-22) the mine's employees, the task's area, the issue's description as filed: their quartiles
+        "msha": ("employees", (3, 17)), "hot": ("area", (0.02, 0.25)), "moodle": ("description words", (24, 96)),
+        # (2026-12-23) the vehicle's meter reading, its quartiles as the like cases'; the model's size, billions of
+        # parameters: under 3, 3 to 14, 14 to 70, 70 or more (2026-12-23, with the hub's models, mostly small; before
+        # 70 and 175, MLPerf's alone)
+        "cincinnati-fleet": ("meter", (15_000, 85_000)), "llm-training": ("model.parameters", (3, 14, 70))}
 
 
-def run(dataset, say):
+def shrunk(effect, n):
+    """An agent's effect shrunk towards none by its records, as the other tests choosing agents do."""
+    return effect * n / (n + PULL)
+
+
+def run(dataset, say, own=False, splits=1):
     M = load(dataset)
     out = outcome(M, dataset)
     exp = expected_outcome(M, dataset, out)
     res = residuals(M, dataset)
-    metric, _ = effects(res, out, exp, half)
-    ranked = sorted((a for a in metric if metric[a][1] >= MIN), key=lambda a: metric[a][0])
-    k = len(ranked) // 4
-    top, bottom = set(ranked[:k]), set(ranked[-k:])
     name, cuts = HARD[dataset]
     band = lambda p: sum((described(M, p, name) or 0) >= c for c in cuts)
+    labels = [f"under {cuts[0]}"] + [f"{a} to {b - 1}" for a, b in zip(cuts, cuts[1:])] + [f"{cuts[-1]} or more"]
+    got = []
+    for i in range(splits):
+        if splits > 1:
+            print(f"  split {i + 1} of {splits}", flush=True)
+        got.append(bands(dataset, own_halves(res, salted(i)) if own else res, out, exp, band, labels, salted(i),
+                         say if i == 0 else lambda s="": None, own))
+    if splits > 1:
+        say(f"  over {splits} random halves, top less bottom in log, median (range): " + "; ".join(
+            f"{labels[b]} {g[0]:+.2f} ({g[1]:+.2f} to {g[2]:+.2f})" for b in range(len(labels))
+            if (g := spread_of(x.get(b) for x in got))))
+
+
+def bands(dataset, res, out, exp, band, labels, half, say, own):
+    """{band: top less bottom on the metric}, ranked on the first half half gives, read on the other."""
+    metric, _ = effects(res, out, exp, half)
+    ranked = sorted((a for a in metric if metric[a][1] >= MIN), key=lambda a: shrunk(*metric[a]))
+    k = len(ranked) // 4
+    top, bottom = set(ranked[:k]), set(ranked[-k:])
+    name = HARD[dataset][0]
     rows = {}                                            # band -> group -> ([residuals], {projects})
     for p, s, who, e in res:
         if not half(p) and (who in top or who in bottom):
@@ -45,18 +79,20 @@ def run(dataset, say):
             r[0].append(e)
             if p in out:
                 r[1].add(p)
-    say(f"{dataset}: the quickest {k} and slowest {k} of {len(ranked)} agents (first half); second half by {name}")
-    labels = [f"under {cuts[0]}"] + [f"{a} to {b - 1}" for a, b in zip(cuts, cuts[1:])] + [f"{cuts[-1]} or more"]
+    say(f"{dataset}{', own pull taken out' if own else ''}: the quickest {k} and slowest {k} of {len(ranked)} agents "
+        f"(first half); second half by {name}")
+    gaps = {}
     for b in sorted(rows):
         t, w = rows[b][True], rows[b][False]
         if len(t[0]) < MIN or len(w[0]) < MIN:
             say(f"  {labels[b]}: too few")
             continue
-        gap = st.median(t[0]) - st.median(w[0])
+        gap = gaps[b] = st.median(t[0]) - st.median(w[0])
         mean = lambda ps: sum(out[p] - exp[p] for p in ps) / len(ps) if ps else 0.0
         say(f"  {labels[b]}: top less bottom, {MEASURED[dataset]['metric']} {gap:+.2f} in log ({len(t[0])} and "
             f"{len(w[0])} steps)" + (f"; outcome {mean(t[1]) - mean(w[1]):+.3f} ({len(t[1])} and {len(w[1])} projects)"
                                      if out else ""))
+    return gaps
 
 
 def spread(xs):
@@ -96,7 +132,7 @@ def scaled(dataset, say):
             for a in who:
                 learnt = [x[k] for x in by[a] if x[2] and (x[1] == b or not own)]
                 if len(learnt) >= MIN:
-                    ranked.append((st.median(learnt), a))
+                    ranked.append((shrunk(st.median(learnt), len(learnt)), a))
             ranked.sort()
             n = len(ranked) // 4
             t, w = ([x[k] for _, a in part for x in by[a] if not x[2] and x[1] == b]
@@ -125,11 +161,15 @@ def scaled(dataset, say):
 def main(which, *how):
     if which not in ("all", *HARD):                      # those with a difficulty set (2026-12-16; before, a KeyError)
         sys.exit(f"hard_cases: no difficulty set for {which}; one of {', '.join(HARD)}")
-    test, tag = (scaled, " scaled") if "scaled" in how else (run, "")
+    own, splits = options(how)
+    tag = " scaled" if "scaled" in how else f" {variant(own, splits)}" if variant(own, splits) else ""
     for dataset in HARD:
         if which in ("all", dataset):
             with across("hard-cases.txt", dataset + tag, list(HARD)):
-                test(dataset, lambda s="": print(s, flush=True))
+                if "scaled" in how:
+                    scaled(dataset, lambda s="": print(s, flush=True))
+                else:
+                    run(dataset, lambda s="": print(s, flush=True), own, splits)
 
 
 if __name__ == "__main__":

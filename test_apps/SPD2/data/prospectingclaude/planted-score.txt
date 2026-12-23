@@ -1,0 +1,19 @@
+== llm-training IFEval  (made 2026-12-23 14:58)
+llm-training IFEval: +5.0 points planted on each value in turn; the median shift of the forecast at r 0.5, planted less as recorded, in points
+  chat template yes, model: the planted +5.00 (n 512), the rest +0.00 (n 383)
+  chat template yes, baseline: the planted +5.00 (n 443), the rest +0.00 (n 269)
+  14B parameters or more, model: the planted +0.00 (n 191), the rest +0.00 (n 704)
+  14B parameters or more, baseline: the planted +0.53 (n 139), the rest +0.00 (n 573)
+
+== llm-training minutes  (made 2026-12-23 15:09)
+llm-training minutes: +5% planted on each value in turn; the median shift of the forecast at r 0.5, planted against as recorded, as a share
+  framework PyTorch, model: the planted +5.0% (n 231), the rest +0.0% (n 1537)
+  framework PyTorch, baseline: the planted +5.0% (n 244), the rest +0.0% (n 991)
+  512 accelerators or more, model: the planted +5.0% (n 114), the rest +0.0% (n 1654)
+  512 accelerators or more, baseline: the planted +5.0% (n 130), the rest +0.0% (n 1105)
+
+== llm-training IFEval only parameters  (made 2026-12-23 15:14)
+llm-training IFEval: +5.0 points planted on each value in turn; the median shift of the forecast at r 0.5, planted against as recorded, in points
+  14B parameters or more, model: the planted +0.00 (n 191), the rest +0.00 (n 704)
+  14B parameters or more, baseline: the planted +0.53 (n 139), the rest +0.00 (n 573)
+

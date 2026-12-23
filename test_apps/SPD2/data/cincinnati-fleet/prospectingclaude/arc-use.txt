@@ -1,0 +1,17 @@
+cincinnati-fleet: each arc, of the projects holding its source, those holding its target too (with no step they derived between the two ends, apart), and those passing its product on past the target; fewer than 10 following it marked *
+    maintenance-wait -> maintenance-work: 9435 of 9435 (100%; nothing between 9435, 100%), passed on 0, reasoned, City of Cincinnati, Fleet Services work orders (2a8x-bxjm): the order's dates
+    maintenance-work -> outside: 9435 of 9435 (100%; nothing between 9435, 100%), passed on 0, reasoned, City of Cincinnati, Fleet Services work orders (2a8x-bxjm): the order's dates
+    repair-wait -> repair-work: 24421 of 24421 (100%; nothing between 24421, 100%), passed on 0, reasoned, City of Cincinnati, Fleet Services work orders (2a8x-bxjm): the order's dates
+    repair-work -> outside: 24421 of 24421 (100%; nothing between 24421, 100%), passed on 0, reasoned, City of Cincinnati, Fleet Services work orders (2a8x-bxjm): the order's dates
+    tires-wait -> tires-work: 1746 of 1746 (100%; nothing between 1746, 100%), passed on 0, reasoned, City of Cincinnati, Fleet Services work orders (2a8x-bxjm): the order's dates
+    tires-work -> outside: 1746 of 1746 (100%; nothing between 1746, 100%), passed on 0, reasoned, City of Cincinnati, Fleet Services work orders (2a8x-bxjm): the order's dates
+    body-wait -> body-work: 1295 of 1295 (100%; nothing between 1295, 100%), passed on 0, reasoned, City of Cincinnati, Fleet Services work orders (2a8x-bxjm): the order's dates
+    body-work -> outside: 1295 of 1295 (100%; nothing between 1295, 100%), passed on 0, reasoned, City of Cincinnati, Fleet Services work orders (2a8x-bxjm): the order's dates
+    new-wait -> new-work: 840 of 840 (100%; nothing between 840, 100%), passed on 0, reasoned, City of Cincinnati, Fleet Services work orders (2a8x-bxjm): the order's dates
+    new-work -> outside: 840 of 840 (100%; nothing between 840, 100%), passed on 0, reasoned, City of Cincinnati, Fleet Services work orders (2a8x-bxjm): the order's dates
+    outside -> repair-wait: 24421 of 33601 (73%; nothing between 24421, 73%), passed on 0, reasoned, City of Cincinnati, Fleet Services work orders (2a8x-bxjm): the order's dates
+    outside -> maintenance-wait: 9435 of 33601 (28%; nothing between 9435, 28%), passed on 0, reasoned, City of Cincinnati, Fleet Services work orders (2a8x-bxjm): the order's dates
+    outside -> tires-wait: 1746 of 33601 (5%; nothing between 1746, 5%), passed on 0, reasoned, City of Cincinnati, Fleet Services work orders (2a8x-bxjm): the order's dates
+    outside -> body-wait: 1295 of 33601 (4%; nothing between 1295, 4%), passed on 0, reasoned, City of Cincinnati, Fleet Services work orders (2a8x-bxjm): the order's dates
+    outside -> new-wait: 840 of 33601 (2%; nothing between 840, 2%), passed on 0, reasoned, City of Cincinnati, Fleet Services work orders (2a8x-bxjm): the order's dates
+  0 of 15 arcs followed by fewer than 10 projects

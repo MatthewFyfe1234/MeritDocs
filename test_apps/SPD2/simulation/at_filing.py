@@ -56,8 +56,10 @@ def selections(M, dataset):
         inst = flatten(tree)
         start = lambda x: min((first[(i, s)] for s in M["mu"].steps.get(x["node"], ()) if (i, s) in first),
                               default=None)
-        keep = {x["id"] for x, _ in inst if start(x) is None or start(x) <= began[i]}
-        if len(keep) == len(inst):
+        # only what the selection the test reads holds (2026-12-21: "timed only" takes untimed work out, which the
+        # tree, read whole, would put back)
+        keep = {x["id"] for x, _ in inst if (start(x) is None or start(x) <= began[i]) and x["id"] in S.instances}
+        if len(keep) == len(S.instances):
             out[i] = S
         else:
             out[i] = read_selection(partial(tree, keep))
@@ -154,7 +156,10 @@ def main(dataset, metric, *how):
 
 @contextlib.contextmanager
 def at_filing(dataset):
-    M = business.load_model(dataset)
+    given = preparation.settings(dataset)
+    M = evaluation.leaving_out(business.load_model(dataset), given.get("leave out"))   # as the evaluation reads it
+    if given.get("timed only"):
+        M = evaluation.timed_only(M)
     filed, grew = selections(M, dataset)
     print(f"{dataset}: {grew} of {len(filed)} projects grew after filing", file=sys.stderr, flush=True)
     held, evaluation.FILED = evaluation.FILED, filed

@@ -5,7 +5,8 @@ steps the stages of Moodle's workflow as its tracker records them in statuses (S
 review, integration review and testing. Each stage but development has a "waiting for" status before its
 "in progress" one, so the time waiting and the time in progress are recorded apart, and their sum, the
 stage's turnaround, accumulates along the process. The first pass through each stage is taken; an issue
-that loops back (rework after review, a failed test) has its later passes left out. Who did a stage is
+that loops back (rework after review, a failed test) has its later passes left out, the loop recorded as the review
+or test failed. Who did a stage is
 the author of the change into its "in progress" status.
 
 Usage:
@@ -74,7 +75,11 @@ METRICS = [
     {"name": "turnaround", "kind": "numerical"},                    # hours, waiting and in progress
     {"name": "work", "kind": "numerical"},                          # hours in progress
     {"name": "wait", "kind": "numerical"},                          # hours waiting for the stage
+    # 1 where the issue went back to an earlier stage after this one's first pass, the review or test failed
+    # (2026-12-22, for the agents' outcome tests), at the stages that pass or fail the work
+    {"name": "failed", "kind": "numerical", "steps": ["peer-review", "test"]},
 ]
+CHECKS = ("peer-review", "test")                 # the stages that pass the work on or send it back
 
 # The columns read, by position in the dump's tables
 ISSUE = {"id": 0, "key": 2, "type": 8, "priority": 9, "created": 12, "project": 28}
@@ -200,6 +205,18 @@ def filed():
     return cached(FILED, [SOURCE], read)
 
 
+def failed(changes, kept):
+    """{check stage: 1 where the issue entered an earlier stage's statuses after the stage's first pass began, else
+       0}, for the CHECKS kept."""
+    out = {}
+    for n, (step, _, _, _, progress) in enumerate(STAGES):
+        if step in CHECKS and step in kept:
+            earlier = {s for _, _, _, w, p in STAGES[:n] for s in (w, p) if s}
+            k = next(j for j, (_, s, _) in enumerate(changes) if s == progress)
+            out[step] = int(any(s in earlier for _, s, _ in changes[k + 1:]))
+    return out
+
+
 def read_issues():
     issues, changes = extract()
     dropped, cases = Counter(), {}
@@ -207,8 +224,10 @@ def read_issues():
         st = stages(sorted(cs), dropped)
         if REQUIRED <= st.keys():
             r = issues[i]
-            cases[r["key"]] = {"stages": st, "type": r["type"] or "None", "priority": r["priority"] or "None"}
-    print(f"{len(cases)} issues; stages dropped as rework: {dict(dropped)}")
+            cases[r["key"]] = {"stages": st, "type": r["type"] or "None", "priority": r["priority"] or "None",
+                               "failed": failed(sorted(cs), st)}
+    fails = Counter((s, v) for c in cases.values() for s, v in c["failed"].items())
+    print(f"{len(cases)} issues; stages dropped as rework: {dict(dropped)}; failed: {dict(fails)}")
     return cases
 
 
@@ -239,6 +258,8 @@ def derive():
                 trace += [record(i, s, start, "turnaround", hours(start, end, 2), who),
                           record(i, s, start, "work", hours(work, end, 2), who),
                           record(i, s, start, "wait", hours(waiting, work, 2) if waiting else 0, who)]
+                if s in c["failed"]:
+                    trace.append(record(i, s, start, "failed", c["failed"][s], who))
     process = process_from_moves([(s, name, j, job_name[j]) for s, name, j, _, _ in STAGES], made, PRODUCT, METRICS)
     for a in process["arcs"]:                    # what comes in past development is a patch, not the issue (2026-11-30)
         if a["src"] is None and a["tgt"] != "develop":

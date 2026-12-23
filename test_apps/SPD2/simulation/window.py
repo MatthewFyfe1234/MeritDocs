@@ -28,17 +28,37 @@ from simulation.prospecting import pct, two
 RUNS = [("sf-buildings", "days", 300), ("scales", "duration", 300), ("wahis", "days", 300),
         ("bpic2012", "turnaround", 300), ("msha", "days", 300), ("moodle", "turnaround", 200), ("hot", "work", None),
         ("lade", "minutes", 500), ("pharma", "hours", None), ("etp", "turnaround", None),
-        ("taipei", "days", 300), ("washington", "days", 300), ("nyc-parks", "days", None)]
+        ("taipei", "days", 300), ("washington", "days", 300), ("nyc-parks", "days", None),
+        ("cincinnati-fleet", "days", 300), ("llm-training", "minutes", None)]        # 2026-12-23
+
+
+# the projects left out together (2026-12-23): MLPerf's runs of one submission, which share every descriptor and differ
+# by seed, so that a run is not forecast from its siblings ("<submission>--<run>")
+GROUP = {"llm-training": lambda p: p.split("--")[0]}
+
+
+def apart(dataset):
+    """project -> the group it is left out with (GROUP), else itself."""
+    return GROUP.get(dataset, lambda p: p)
 
 
 @contextlib.contextmanager
-def others(ids):
-    """preparation.folds replaced for a run: each of ids tested on every other project's records."""
+def others(ids, dataset=None):
+    """preparation.folds replaced for a run: each of ids tested on every other project's records, its group's left
+       out with it (GROUP)."""
     cut = preparation.folds
+    group = apart(dataset)
 
     def leave_one_out(M, given):
         every = set(M["selections"])
-        return [preparation.Fold(i, [i], M["trace"], every - {i}) for i in ids]
+        mine = {}
+        for p in every:
+            mine.setdefault(group(p), set()).add(p)
+        if all(len(v) == 1 for v in mine.values()):
+            return [preparation.Fold(i, [i], M["trace"], every - {i}) for i in ids]
+        siblings = lambda i: mine.get(group(i), {i}) - {i}          # in the trace's order, the siblings' records out
+        return [preparation.Fold(i, [i], [r for r in M["trace"] if r.project not in (s := siblings(i))], every - s - {i})
+                for i in ids]
     preparation.folds = leave_one_out
     try:
         yield
@@ -59,8 +79,8 @@ def run(dataset, metric, per_fold):
     order = {f.name: (k, len(f.closed)) for k, f in enumerate(preparation.folds(M, preparation.settings(dataset)))}
     forward = evaluation.evaluation(dataset, metric=metric, per_fold=per_fold, contexts=False)
     ids = [p["project"] for p in forward["projects"]]
-    with others(ids):
-        loo = evaluation.evaluation(dataset, metric=metric, contexts=False, cap=None)
+    with others(ids, dataset):
+        loo =evaluation.evaluation(dataset, metric=metric, contexts=False, cap=None)
     for tag, e in (("forward", forward), ("others", loo)):
         (results(dataset) / f"window-{metric}-{tag}.json").write_text(json.dumps(e, indent=1, default=str),
                                                                       encoding="utf-8")

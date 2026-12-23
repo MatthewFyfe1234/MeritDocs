@@ -1,0 +1,11 @@
+mimic-iv-hospital: the noise 1.68 in log, each effect 0.3; rank correlation of the agents' estimates with their true effects
+  made, 24 agents and tools, 20 records an agent:
+    own tool: together +0.49, plain +0.49, leak +0.46; pairs in order 0.67
+    two, linked: together +0.54, plain +0.52, leak +0.27; pairs in order 0.70
+    islands: together +0.57, plain +0.56, leak +0.21; pairs in order 0.72 within a group, 0.71 between groups
+    everyone's: together +0.58, plain +0.59, leak +0.07; pairs in order 0.72
+    islands, half the groups' agents better: together +0.58, plain +0.60, leak +0.16; pairs in order 0.70 within a group, 0.71 between groups; those groups' agents read as better by +0.09, truly +0.30
+    islands, half the groups' tools better: together +0.54, plain +0.52, leak +0.28; pairs in order 0.70 within a group, 0.69 between groups; those groups' agents read as better by +0.09, truly -0.01
+    everyone's, half the groups' agents better: together +0.64, plain +0.63, leak +0.06; pairs in order 0.72 within a group, 0.74 between groups; those groups' agents read as better by +0.12, truly +0.30
+  real, the unit: 7611 steps, 112 agents with 10+ and 12 units; 32% of them with one unit only, 100% in the largest linked set
+    together +0.56, plain +0.52, leak +0.01; pairs in order 0.70

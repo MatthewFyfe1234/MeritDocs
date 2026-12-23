@@ -1,0 +1,11 @@
+cincinnati-fleet labour hours: 500 projects tested, saved in evaluation-labour hours.json
+  whole project: model 51%, baseline 50%, scored on 473 (forecast: model 477, baseline 473, both 473, of 500)
+  ratio error: model 73%, baseline 72%; the model closer on 163, further on 185, sign test p 0.26, by fold p 0.387 (21 folds)
+  over at r 0.5 (nominal 0.50): model 0.49, baseline 0.48
+  over at r 0.8 (nominal 0.20): model 0.22, baseline 0.24
+  over at r 0.9 (nominal 0.10): model 0.14, baseline 0.15
+  step body-work (n 20): model 61%, plain 60%, over at r 0.5 / 0.8 0.70 / 0.23
+  step maintenance-work (n 140): model 15%, plain 50%, over at r 0.5 / 0.8 0.41 / 0.16
+  step new-work (n 19): model 86%, plain 203%, over at r 0.5 / 0.8 0.65 / 0.50
+  step repair-work (n 354): model 64%, plain 60%, over at r 0.5 / 0.8 0.48 / 0.23
+  step tires-work (n 27): model 36%, plain 71%, over at r 0.5 / 0.8 0.63 / 0.33

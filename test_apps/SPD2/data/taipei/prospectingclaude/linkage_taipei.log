@@ -1,0 +1,11 @@
+taipei: the noise 0.44 in log, each effect 0.3; rank correlation of the agents' estimates with their true effects
+  made, 24 agents and tools, 20 records an agent:
+    own tool: together +0.66, plain +0.66, leak +0.63; pairs in order 0.74
+    two, linked: together +0.86, plain +0.76, leak +0.18; pairs in order 0.85
+    islands: together +0.87, plain +0.83, leak +0.23; pairs in order 0.90 within a group, 0.85 between groups
+    everyone's: together +0.93, plain +0.91, leak +0.00; pairs in order 0.90
+    islands, half the groups' agents better: together +0.84, plain +0.84, leak +0.24; pairs in order 0.89 within a group, 0.84 between groups; those groups' agents read as better by +0.15, truly +0.31
+    islands, half the groups' tools better: together +0.83, plain +0.76, leak +0.32; pairs in order 0.91 within a group, 0.82 between groups; those groups' agents read as better by +0.14, truly +0.00
+    everyone's, half the groups' agents better: together +0.94, plain +0.92, leak +0.01; pairs in order 0.90 within a group, 0.91 between groups; those groups' agents read as better by +0.26, truly +0.29
+  real, the district: 5811 steps, 142 agents with 10+ and 12 districts; 1% of them with one district only, 100% in the largest linked set
+    together +0.93, plain +0.88, leak +0.01; pairs in order 0.89

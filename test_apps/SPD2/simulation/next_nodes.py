@@ -20,11 +20,10 @@ reads what one could add.
    py -m simulation.next_nodes <dataset>|all     writes the dataset's section of data/prospectingclaude/next-nodes.txt"""
 
 import sys
-import zlib
 from datetime import datetime
 
 import business
-from simulation import across, each
+from simulation import across, each, hashed
 from simulation.evaluation import case_mix
 from simulation.descriptors import RUNS
 
@@ -99,8 +98,8 @@ def run(dataset, say):
     reads = read(M)
     cut = split(M)
     if dataset == "mimic-iv-hospital":
-        learn = [p for p in cut if zlib.crc32(p.encode()) % 2 == 0]
-        test = [p for p in cut if zlib.crc32(p.encode()) % 2 == 1]
+        learn = [p for p in cut if hashed(p) == 0]
+        test = [p for p in cut if hashed(p) == 1]
     else:
         order = sorted(cut, key=lambda p: cut[p][3])
         learn, test = order[:len(order) // 2], order[len(order) // 2:]

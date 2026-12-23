@@ -1,0 +1,8 @@
+replication (offset 1): 7781 projects eligible, 500 in the main run, 500 others tested, none in both
+replication (offset 1): 7781 projects eligible, 500 in the main run, 500 others tested, none in both
+scales duration, contexts off; chosen: bound, calibrate, fallback; on the 348 projects both model arms and the baseline forecast (the model as it is forecast 448, chosen 496, of 500):
+  model as is              typical 48%, ratio 63%, over at r 0.8 0.36
+  chosen                   typical 42%, ratio 57%, over at r 0.8 0.26
+  baseline (calibrated)    typical 44%, ratio 61%, over at r 0.8 0.31
+  chosen against model as is: closer on 207, further on 140, sign test p 0.000, by fold p 0.125 (5 folds)
+  chosen against baseline: closer on 183, further on 165, sign test p 0.362, by fold p 0.500 (5 folds)

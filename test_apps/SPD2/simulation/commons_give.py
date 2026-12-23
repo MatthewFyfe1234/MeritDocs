@@ -94,10 +94,13 @@ def run(dataset, say):
                 + f" ({n} steps fed), takes {100 * takes:+.1f} ({m} steps)")
         read = [r for r in rows if r[2] is not None]
         hs, gs, ts = ([r[k] for r in read] for k in (1, 2, 3))
-        say(f"  over the {len(read)} {name}s feeding a step, rank correlation: gives with past size "
-            f"{shown(spearman(hs, gs))}, takes with past size {shown(spearman(hs, ts))}, gives with takes "
-            f"{shown(spearman(gs, ts))}; takes exactly zero, own and pooled alike, for "
-            f"{sum(r[3] == 0 for r in rows)} {name}s")
+        zero = f"takes exactly zero, own and pooled alike, for {sum(r[3] == 0 for r in rows)} {name}s"
+        if len(read) < 3:                                # (2026-12-23) the descriptors confine every match to the party
+            say(f"  {len(read)} {name}s feed another's step, too few to correlate; {zero}")
+        else:
+            say(f"  over the {len(read)} {name}s feeding a step, rank correlation: gives with past size "
+                f"{shown(spearman(hs, gs))}, takes with past size {shown(spearman(hs, ts))}, gives with takes "
+                f"{shown(spearman(gs, ts))}; {zero}")
     ordered = sorted(size, key=lambda g: (size[g], str(g)))
     quarter = max(1, len(ordered) // 4)
     for label, group in (("the largest quarter", set(ordered[-quarter:])),

@@ -16,10 +16,11 @@
    dates are real, each block of projects on the records dated before it, the baseline learning only from
    the projects whole by then, the model from every step recorded by then.
 
-   py -m simulation.evaluation <dataset> [metric] [per_fold] [nocontext] [offset=<n>] [sample=<n>|all]
+   py -m simulation.evaluation <dataset> [metric] [per_fold] [nocontext] [filed] [offset=<n>] [sample=<n>|all]
        runs it and saves the result in data/<dataset>/prospectingclaude/evaluation-<metric>.json
-       (evaluation-<metric>-nocontext.json with contexts off, -offset<n> with an offset, -sample<n> with the
-       preparation's sample replaced), printing the summary"""
+       (evaluation-<metric>-nocontext.json with contexts off, -filed with each project's selection at filing,
+       -offset<n> with an offset, -sample<n> with the preparation's sample replaced), printing the summary. Run
+       from the command line, contexts are on unless nocontext is given; called, off unless asked."""
 
 import importlib
 import json
@@ -77,7 +78,7 @@ def timed_only(M):
     return {**M, "selections": out}
 
 
-def evaluation(dataset_id, rs=RS, given=None, per_fold=None, metric=None, contexts=True, cap=CAP, keep_steps=False):
+def evaluation(dataset_id, rs=RS, given=None, per_fold=None, metric=None, contexts=False, cap=CAP, keep_steps=False):
     """{rs, metric, projects: [{project, fold, actual, model: {r: value}, baseline: {r: value}}],
        summary, typical, folds: [{name, n, summary, typical}]}: summary {r: {nominal, slack, model: share
        over, baseline: share over}}, typical {model, baseline}, the median of the projects' absolute
@@ -86,7 +87,9 @@ def evaluation(dataset_id, rs=RS, given=None, per_fold=None, metric=None, contex
        projects tested in each fold, evenly spaced through it, for a large dataset; at most
        cap over all (None for every project). metric: the metric
        tested, else the first by name. contexts: whether a step with a context is forecast in it once ready (see
-       business.offer), to compare against forecasts without. keep_steps (2026-12-18): each step's forecast kept too,
+       business.offer), to compare against forecasts without; off unless asked (2026-12-21; before, on), as a later
+       step's context is not known when the project is forecast whole, so on, the whole project's score has
+       hindsight. keep_steps (2026-12-18): each step's forecast kept too,
        as "step records", so two runs' steps can be compared on the same records."""
     given = preparation.settings(dataset_id) if given is None else given
     M = leaving_out(business.load_model(dataset_id), given.get("leave out"))
@@ -109,7 +112,7 @@ def evaluation(dataset_id, rs=RS, given=None, per_fold=None, metric=None, contex
     kinds = {(x.id, d.name): d.kind for x in M["T"].nodes.values() for d in x.descriptors}
     known = M["selections"] if FILED is None else {**M["selections"], **FILED}   # see FILED
     reads = baseline_reads(M, given, metric)
-    inputs = {i: whole(known[i], reads) for i in done}
+    inputs = {i: whole(known[i], reads, M.get("combine", {}).get(metric)) for i in done}
     ready = {}                                          # when each step became ready, known once it is: its start,
     for rec in M["trace"]:                               # however the importer dates the records (preparation.began)
         if rec.project in done and rec.time is not None:
@@ -172,7 +175,8 @@ def evaluation(dataset_id, rs=RS, given=None, per_fold=None, metric=None, contex
     # the settings that pick the sample (2026-11-29): a rerun with others tests other projects (simulation.progress.plan)
     settings = {"per_fold": per_fold, "cap": cap, "contexts": contexts, "preparation": given}
     return {"rs": list(rs), "metric": metric, "settings": settings, "projects": projects, **scores(projects, rs),
-            "folds": folds, "steps": by_step(steps, rs), **({"step records": steps} if keep_steps else {})}
+            "paired": paired(projects), "folds": folds, "steps": by_step(steps, rs),
+            **({"step records": steps} if keep_steps else {})}
 
 
 def by_steps(M, given, rs, per_fold, metric, contexts, cap, offset=0):
@@ -189,6 +193,7 @@ def by_steps(M, given, rs, per_fold, metric, contexts, cap, offset=0):
     own = records_by_project(M["trace"])
     metric = metric or sorted({r.metric for r in M["trace"]})[0]
     uses = M["uses"].get(metric)
+    combine = M.get("combine", {}).get(metric)               # as the offer combines (2026-12-23: left out before)
     have = {i for i in preparation.projects(M, given) if any(r.metric == metric for r in own.get(i, []))}
     planned = plan(preparation.folds(M, given), lambda i: i in have, per_fold, cap, offset)
     bar = Progress(f"{M.get('id', '')} {metric}, steps", sum(len(c) for _, c in planned))
@@ -223,7 +228,7 @@ def by_steps(M, given, rs, per_fold, metric, contexts, cap, offset=0):
                     if level is None:
                         continue
                 f = project.distribution(r.step, metric, i, fold.past, S, mu, T, context, uses=uses, memo=memo,
-                                         depends=depends, at=level)
+                                         depends=depends, at=level, combine=combine)
                 if categorical:                          # the values' shares, the model's and the step's past's
                     others = [y for p, y in at.get(r.step, {}).items() if p != i]
                     tested.append({"project": i, "step": r.step, "actual": r.value,
@@ -245,13 +250,16 @@ def by_steps(M, given, rs, per_fold, metric, contexts, cap, offset=0):
 
 
 def paired(tested):
-    """The model against the plain one case by case, on the cases both forecast (2026-12-01): how many the model's
-       median is closer to on ratio error (over and under alike), how many further, and the sign test's p."""
-    from simulation.scoring import sign_test
+    """The model against the other forecast case by case, on the cases both forecast (2026-12-01): how many the model's
+       median is closer to on ratio error (over and under alike), how many further, the sign test's p, and its p with
+       the folds as the units (scoring.fold_sign_test, 2026-12-21), as a fold's cases share one past."""
+    from simulation.scoring import fold_sign_test, sign_test, win
     both = [t for t in tested if t["model"].get(0.5) is not None and t["baseline"].get(0.5) is not None]
-    closer = sum(ratio_error(t["actual"], t["model"][0.5]) < ratio_error(t["actual"], t["baseline"][0.5]) for t in both)
-    further = sum(ratio_error(t["actual"], t["model"][0.5]) > ratio_error(t["actual"], t["baseline"][0.5]) for t in both)
-    return {"closer": closer, "further": further, "p": sign_test(closer, further)}
+    signs = [(t.get("fold"), win(ratio_error(t["actual"], t["model"][0.5]),
+                                 ratio_error(t["actual"], t["baseline"][0.5]))) for t in both]
+    closer, further = sum(s > 0 for _, s in signs), sum(s < 0 for _, s in signs)
+    return {"closer": closer, "further": further, "p": sign_test(closer, further), "fold p": fold_sign_test(signs),
+            "folds": len({f for f, _ in signs})}
 
 
 def categorical_scores(tested, least=50):
@@ -330,10 +338,11 @@ def baseline_reads(M, given, metric):
     return M["uses"].get(metric)
 
 
-def whole(selection, uses=None):
+def whole(selection, uses=None, combine=None):
     """A project's information as a whole: its descriptor values, {(node, name): [values]}, and the number
        of instances of each node it selects; where the dataset says what influences the metric (uses, see
-       forecasting.distribution), only those, so the baseline has the information the model has."""
+       forecasting.distribution), only those, so the baseline has the information the model has; a descriptor the
+       metric combines otherwise than by sum (combine, dataset.json's, 2026-12-23) as the model combines it."""
     D, n = {}, {}
     for x in selection.instances.values():
         if uses is None or x.node in uses:
@@ -341,6 +350,9 @@ def whole(selection, uses=None):
         for name, v in x.values.items():
             if uses is None or (x.node, name) in uses:
                 D.setdefault((x.node, name), []).append(v)
+    for d, f in (combine or {}).items():
+        if d in D:
+            D[d] = [f(D[d])]
     return D, n
 
 
@@ -448,11 +460,19 @@ def baseline(info, others, kinds, samples=SAMPLES, seed=0, least=1, widen=False)
     return [fitted(x) + rng.choice(residuals) for _ in range(samples)]
 
 
-def main(dataset_id, metric=None, per_fold=None, contexts=True):
+def main(dataset_id, metric=None, per_fold=None, contexts=True, filed=False):
     """Runs the evaluation, saves it beside the dataset and prints its summary: the typical errors over all and by
-       step, and the share over at each r, the model's and the baseline's."""
-    e = evaluation(dataset_id, per_fold=per_fold, metric=metric, contexts=contexts)
+       step, and the share over at each r, the model's and the baseline's. filed (2026-12-21): each project forecast
+       from its selection at filing (simulation.at_filing), the baseline's reference class too, saved with -filed."""
+    if filed:
+        from simulation.at_filing import at_filing
+        with at_filing(dataset_id):
+            e = evaluation(dataset_id, per_fold=per_fold, metric=metric, contexts=contexts)
+    else:
+        e = evaluation(dataset_id, per_fold=per_fold, metric=metric, contexts=contexts)
+    e["settings"]["filed"] = filed
     path = results(dataset_id) / (f"evaluation-{e['metric']}{'' if contexts else '-nocontext'}"
+                                  f"{'-filed' if filed else ''}"
                                   f"{f'-offset{OFFSET}' if OFFSET else ''}"
                                   f"{'' if SAMPLE is None else '-sample' + str(SAMPLE or 'all')}.json")
     path.write_text(json.dumps(e, indent=1, default=str), encoding="utf-8")
@@ -472,13 +492,18 @@ def main(dataset_id, metric=None, per_fold=None, contexts=True):
         print(f"  every step (n {a['forecast']['both']}): model {pct(a['typical'].get('model'))}, plain "
               f"{pct(a['typical'].get('baseline'))}, over at r 0.8 {over(a['summary'][0.8]['model'])} / "
               f"{over(a['summary'][0.8]['baseline'])}; closer than the plain {a['paired']['closer']}, further "
-              f"{a['paired']['further']}, sign test p {a['paired']['p']:.3f}")
+              f"{a['paired']['further']}, sign test p {a['paired']['p']:.3f}, by fold p {a['paired']['fold p']:.3f}")
     else:
         print(f"{dataset_id} {e['metric']}: {len(e['projects'])} projects tested, saved in {path.name}")
         c = e["forecast"]
         print(f"  whole project: model {pct(e['typical'].get('model'))}, baseline {pct(e['typical'].get('baseline'))}, "
               f"scored on {c['both'] if c['baseline'] else c['model']} (forecast: model {c['model']}, baseline "
               f"{c['baseline']}, both {c['both']}, of {len(e['projects'])})")
+        if c["baseline"]:
+            a = e["paired"]
+            print(f"  ratio error: model {pct(e['ratio'].get('model'))}, baseline {pct(e['ratio'].get('baseline'))}; "
+                  f"the model closer on {a['closer']}, further on {a['further']}, sign test p {a['p']:.3g}, by fold "
+                  f"p {a['fold p']:.3g} ({a['folds']} folds)")
     for r, v in e["summary"].items():
         print(f"  over at r {r} (nominal {v['nominal']:.2f}): model {over(v['model'])}, baseline {over(v['baseline'])}")
     for s, v in e["steps"].items():
@@ -490,6 +515,7 @@ if __name__ == "__main__":
     OFFSET = next((int(a.split("=", 1)[1]) for a in sys.argv[1:] if a.startswith("offset=")), 0)
     SAMPLE = next((0 if a.split("=", 1)[1] == "all" else int(a.split("=", 1)[1]) for a in sys.argv[1:]
                    if a.startswith("sample=")), None)
-    args = [a for a in sys.argv[1:] if not a.startswith(("offset=", "sample="))]
+    filed = "filed" in sys.argv[1:]
+    args = [a for a in sys.argv[1:] if not a.startswith(("offset=", "sample=")) and a != "filed"]
     main(args[0], args[1] if len(args) > 1 else None, int(args[2]) if len(args) > 2 else None,
-         contexts=not (len(args) > 3 and args[3] == "nocontext"))
+         contexts=not (len(args) > 3 and args[3] == "nocontext"), filed=filed)

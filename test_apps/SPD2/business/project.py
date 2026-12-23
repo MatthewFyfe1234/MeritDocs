@@ -174,7 +174,7 @@ def eligible_samples(s, m, everyone, elig, i, trace, selections, mu, T, step_con
 
 
 def project(i, r, T, G, mu, selections, agents, trace, floors=None, credited=None, given=None,
-            operators=None, order=None, uses=None, combine=None, memo=None, contexts=None, ready=None,
+            operators=None, order=None, uses=None, combine=None, memo=None, contexts=None, ready=None, like=None,
             holders=None, committed=None, step_contexts=None, least=1, weigh=None):
     """The Offer for project i at time t, its selection T-hat_t being selections[i], everything read at r:
        the steps' forecasts and the project's value with the empty context, pooling over who will do the
@@ -192,6 +192,7 @@ def project(i, r, T, G, mu, selections, agents, trace, floors=None, credited=Non
                   given
        combine    how each metric combines a descriptor's values over several instances, {metric:
                   combine} (see distribution), sum where none is given
+       like       the like cases each metric's forecast needs, {metric: k} (see distribution), any where none
        memo       the past projects' descriptors and records by step (see points), to share between
                   projects forecast from the same past and selections, a project's own records left
                   out as it is forecast
@@ -224,7 +225,7 @@ def project(i, r, T, G, mu, selections, agents, trace, floors=None, credited=Non
        the median of its forecast, until one is chosen. Each forecast is read at Q_r, or Q_1-r where
        more is better (see level)."""
     floors, credited, given, operators = floors or {}, credited or {}, given or {}, operators or {}
-    uses, combine, contexts, ready = uses or {}, combine or {}, contexts or {}, ready or {}
+    uses, combine, contexts, ready, like = uses or {}, combine or {}, contexts or {}, ready or {}, like or {}
     committed = committed or {}
     derived = with_derived(selections[i], T)             # derived descriptors' values, where a new selection
     if derived is not selections[i]:                     # leaves them unbound
@@ -253,7 +254,7 @@ def project(i, r, T, G, mu, selections, agents, trace, floors=None, credited=Non
         if metric.kind != "numerical":
             continue                                     # a categorical metric is not offered (see distribution)
         steps = [s for s in process.steps if metric.steps is None or s in metric.steps]
-        options = lambda s: dict(uses=uses.get(m), combine=combine.get(m), given=given.get((s, m)),
+        options = lambda s: dict(uses=uses.get(m), combine=combine.get(m), like=like.get(m), given=given.get((s, m)),
                                  depends=metric.depends, at=chosen(metric.depends, s))
         samples = {s: in_context_or_wider(s, m, i, trace, selections, mu, T, context.get(s), least, memo,
                                           **options(s))
@@ -278,7 +279,7 @@ def project(i, r, T, G, mu, selections, agents, trace, floors=None, credited=Non
     # their records are few (see eligible_samples)
     for_contract = {m: {s: eligible_samples(s, m, samples, elig[G.steps[s].job], i, trace, selections, mu, T,
                                             context.get(s), memo, uses=uses.get(m), combine=combine.get(m),
-                                            given=given.get((s, m)), depends=G.metrics[m].depends,
+                                            like=like.get(m), given=given.get((s, m)), depends=G.metrics[m].depends,
                                             at=chosen(G.metrics[m].depends, s))
                         for s, samples in steps.items()}
                     for m, steps in own.items()}
@@ -446,6 +447,8 @@ def delivery(i, process, G, mu, selections, trace, operators=None, order=None, f
             if v in recorded and m in recorded[v]:
                 arrived[m][v] = arriving(v, path, here, products, ops)
                 here[v] = accumulated[m][v] = ops.extend(arrived[m][v], recorded[v][m])
+            elif v in recorded and v not in measured:    # (2026-12-23) done, outside the metric's steps: adds
+                here[v] = arrived[m][v] = arriving(v, path, here, products, ops)     # nothing, passes it on
             elif v in ready:
                 arrived[m][v] = arriving(v, path, here, products, ops)
         if done and all(s in here for s in process.steps):

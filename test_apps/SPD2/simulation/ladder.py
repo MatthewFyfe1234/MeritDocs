@@ -11,7 +11,8 @@
               executor tests showing own records helping experienced agents and hurting newcomers
 
    and, beside them, the whole project with the descriptors, the baseline the paper compares against. Leave-one-out
-   (simulation.window), so the test window does not enter: an upper bound on a long history, alike for every rung.
+   (simulation.window), so the test window does not enter: an upper bound on a long history, alike for every rung;
+   the projects GROUP joins left out together (2026-12-23, MLPerf's submissions).
 
    Each rung against the one it adds to, with a 95% interval on the difference, the projects resampled
    (2026-12-08).
@@ -32,7 +33,9 @@ from simulation.window import others
 # dataset: (metric, the context read from the step's time, the agent's labels)
 RUNS = {"moodle": ("turnaround", "weekday", generic("agent")), "msha": ("days", "month", generic("agent")),
         "lade": ("minutes", "hour", generic("agent")), "sf-buildings": ("days", "month", generic("agent")),
-        "bpic2012": ("turnaround", "hour", generic("agent"))}
+        "bpic2012": ("turnaround", "hour", generic("agent")),
+        "cincinnati-fleet": ("days", "weekday", generic("agent")),                    # 2026-12-23
+        "llm-training": ("minutes", "month", generic("agent"))}
 N = 500
 
 
@@ -46,7 +49,7 @@ def run(dataset):
     every = lambda M: {**M["uses"], metric: evaluation.case_mix(M, metric)}   # as simulation.coupled
     go = lambda contexts: evaluation.evaluation(dataset, metric=metric, contexts=contexts, cap=None)
     runs = {}
-    with others(ids):
+    with others(ids, dataset):                           # a submission's runs left out together (simulation.window)
         with model(uses=Nothing()):
             bare = go(False)
         with model(uses=every):

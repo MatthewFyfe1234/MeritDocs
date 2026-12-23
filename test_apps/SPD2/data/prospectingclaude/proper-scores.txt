@@ -194,20 +194,20 @@ descriptors-on-days.json: 352 of 500 projects both forecast
   pinball: model 0.29, baseline 0.43; model less baseline, 95% -0.264 to -0.042
   over 0.8: model 0.63, baseline 0.63; model less baseline, 95% -0.034 to +0.036
 
-== washington  (made 2026-12-18 18:36)
+== washington  (made 2026-12-22 20:56)
 
 evaluation-days.json: 234 of 500 projects both forecast
-  typical: model 44%, baseline 53%; model less baseline, 95% -18 to +1 points
+  typical: model 44%, baseline 54%; model less baseline, 95% -18 to +1 points
   by actual: model 51%, baseline 56%; model less baseline, 95% -14 to +2 points
   log error: model 0.47, baseline 0.57; model less baseline, 95% -0.224 to +0.002
-  pinball: model 0.23, baseline 0.33; model less baseline, 95% -0.141 to -0.055
+  pinball: model 0.23, baseline 0.33; model less baseline, 95% -0.140 to -0.055
   over 0.8: model 0.29, baseline 0.33; model less baseline, 95% -0.085 to +0.004
 
 descriptors-on-days.json: 234 of 500 projects both forecast
-  typical: model 44%, baseline 53%; model less baseline, 95% -18 to +1 points
+  typical: model 44%, baseline 54%; model less baseline, 95% -18 to +1 points
   by actual: model 51%, baseline 56%; model less baseline, 95% -14 to +2 points
   log error: model 0.47, baseline 0.57; model less baseline, 95% -0.224 to +0.002
-  pinball: model 0.23, baseline 0.33; model less baseline, 95% -0.141 to -0.055
+  pinball: model 0.23, baseline 0.33; model less baseline, 95% -0.140 to -0.055
   over 0.8: model 0.29, baseline 0.33; model less baseline, 95% -0.085 to +0.004
 
 == nyc-parks  (made 2026-12-18 18:36)
@@ -225,6 +225,38 @@ descriptors-on-days.json: 73 of 500 projects both forecast
   log error: model 0.30, baseline 0.31; model less baseline, 95% -0.098 to +0.050
   pinball: model 0.19, baseline 0.21; model less baseline, 95% -0.058 to +0.002
   over 0.8: model 0.53, baseline 0.62; model less baseline, 95% -0.164 to -0.014
+
+== cincinnati-fleet  (made 2026-12-23 10:28)
+
+evaluation-days.json: 471 of 500 projects both forecast
+  typical: model 100%, baseline 100%; model less baseline, 95% +0 to +0 points
+  by actual: model 94%, baseline 95%; model less baseline, 95% -5 to +0 points
+  log error: model 1.48, baseline 1.62; model less baseline, 95% -0.345 to +0.005
+  pinball: model 1.09, baseline 1.18; model less baseline, 95% -0.145 to -0.034
+  over 0.8: model 0.25, baseline 0.26; model less baseline, 95% -0.021 to +0.001
+
+descriptors-on-days.json: 471 of 500 projects both forecast
+  typical: model 100%, baseline 100%; model less baseline, 95% +0 to +0 points
+  by actual: model 94%, baseline 95%; model less baseline, 95% -5 to +0 points
+  log error: model 1.48, baseline 1.62; model less baseline, 95% -0.345 to +0.005
+  pinball: model 1.09, baseline 1.18; model less baseline, 95% -0.145 to -0.034
+  over 0.8: model 0.25, baseline 0.26; model less baseline, 95% -0.021 to +0.001
+
+== llm-training  (made 2026-12-23 14:15)
+
+evaluation-minutes.json: 112 of 500 projects both forecast
+  typical: model 16%, baseline 16%; model less baseline, 95% -1 to +1 points
+  by actual: model 17%, baseline 17%; model less baseline, 95% -1 to +2 points
+  log error: model 0.17, baseline 0.17; model less baseline, 95% -0.014 to +0.020
+  pinball: model 0.77, baseline 0.80; model less baseline, 95% -0.081 to +0.005
+  over 0.8: model 0.32, baseline 0.28; model less baseline, 95% +0.000 to +0.098
+
+descriptors-on-minutes.json: 112 of 500 projects both forecast
+  typical: model 16%, baseline 16%; model less baseline, 95% -1 to +1 points
+  by actual: model 17%, baseline 17%; model less baseline, 95% -1 to +2 points
+  log error: model 0.17, baseline 0.17; model less baseline, 95% -0.014 to +0.020
+  pinball: model 0.77, baseline 0.80; model less baseline, 95% -0.081 to +0.005
+  over 0.8: model 0.32, baseline 0.28; model less baseline, 95% +0.000 to +0.098
 
 == etp  (made 2026-12-17 09:33)
 

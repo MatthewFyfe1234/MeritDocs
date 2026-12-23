@@ -34,22 +34,67 @@ scales outcome: 31 agents with 10+ in each half; rank correlation between halves
 nyc-trees days: 96 agents with 10+ in each half; rank correlation between halves +0.92, shuffled labels as high in 0 of 100 (p 0.010)
 nyc-trees outcome: 17 agents with 10+ in each half; rank correlation between halves +0.34, shuffled labels as high in 7 of 100 (p 0.079)
 
-== taipei  (made 2026-12-18 12:24)
-  shuffles 0 of 100
-  shuffles 20 of 100
-  shuffles 40 of 100
-  shuffles 60 of 100
-  shuffles 80 of 100
-taipei days: 49 agents with 10+ in each half; rank correlation between halves +0.40, shuffled labels as high in 0 of 100 (p 0.010)
-taipei outcome: 49 agents with 10+ in each half; rank correlation between halves +0.57, shuffled labels as high in 0 of 100 (p 0.010)
+== taipei  (made 2026-12-22 20:56)
+  split 1 of 1, shuffles 0 of 100
+  split 1 of 1, shuffles 20 of 100
+  split 1 of 1, shuffles 40 of 100
+  split 1 of 1, shuffles 60 of 100
+  split 1 of 1, shuffles 80 of 100
+taipei days: 43 agents with 10+ in each half; rank correlation between halves +0.47, shuffled labels as high in 0 of 100 (p 0.010)
+taipei outcome: 43 agents with 10+ in each half; rank correlation between halves +0.66, shuffled labels as high in 0 of 100 (p 0.010)
 
-== washington  (made 2026-12-18 14:42)
+== cincinnati-fleet  (made 2026-12-21 15:20)
   shuffles 0 of 100
   shuffles 20 of 100
   shuffles 40 of 100
   shuffles 60 of 100
   shuffles 80 of 100
-washington days: 412 agents with 10+ in each half; rank correlation between halves +0.54, shuffled labels as high in 0 of 100 (p 0.010)
+cincinnati-fleet downtime hours: 22 agents with 10+ in each half; rank correlation between halves +0.59, shuffled labels as high in 1 of 100 (p 0.020)
+cincinnati-fleet outcome: 19 agents with 10+ in each half; rank correlation between halves +0.68, shuffled labels as high in 0 of 100 (p 0.010)
+
+== msha  (made 2026-12-22 18:33)
+  shuffles 0 of 100
+  shuffles 20 of 100
+  shuffles 40 of 100
+  shuffles 60 of 100
+  shuffles 80 of 100
+msha days: 104 agents with 10+ in each half; rank correlation between halves +0.90, shuffled labels as high in 0 of 100 (p 0.010)
+msha outcome: 104 agents with 10+ in each half; rank correlation between halves +0.84, shuffled labels as high in 0 of 100 (p 0.010)
+
+== hot  (made 2026-12-22 18:33)
+  shuffles 0 of 100
+  shuffles 20 of 100
+  shuffles 40 of 100
+  shuffles 60 of 100
+  shuffles 80 of 100
+hot work: 23 agents with 10+ in each half; rank correlation between halves +0.81, shuffled labels as high in 0 of 100 (p 0.010)
+hot outcome: 23 agents with 10+ in each half; rank correlation between halves +0.95, shuffled labels as high in 0 of 100 (p 0.010)
+
+== moodle  (made 2026-12-22 18:33)
+  shuffles 0 of 100
+  shuffles 20 of 100
+  shuffles 40 of 100
+  shuffles 60 of 100
+  shuffles 80 of 100
+moodle work: 79 agents with 10+ in each half; rank correlation between halves +0.80, shuffled labels as high in 0 of 100 (p 0.010)
+moodle outcome: 79 agents with 10+ in each half; rank correlation between halves +0.80, shuffled labels as high in 0 of 100 (p 0.010)
+
+== llm-training  (made 2026-12-23 14:09)
+  split 1 of 1, shuffles 0 of 100
+  split 1 of 1, shuffles 20 of 100
+  split 1 of 1, shuffles 40 of 100
+  split 1 of 1, shuffles 60 of 100
+  split 1 of 1, shuffles 80 of 100
+llm-training minutes: 25 agents with 10+ in each half; rank correlation between halves -0.33, shuffled labels as high in 99 of 100 (p 0.990)
+llm-training outcome: 4 agents with 10+ in each half; rank correlation between halves -, shuffled labels as high in 0 of 100 (p 0.010)
+
+== washington  (made 2026-12-22 20:55)
+  split 1 of 1, shuffles 0 of 100
+  split 1 of 1, shuffles 20 of 100
+  split 1 of 1, shuffles 40 of 100
+  split 1 of 1, shuffles 60 of 100
+  split 1 of 1, shuffles 80 of 100
+washington days: 342 agents with 10+ in each half; rank correlation between halves +0.46, shuffled labels as high in 0 of 100 (p 0.010)
 
 == mimic-iv-hospital dates  (made 2026-12-18 11:51)
   shuffles 0 of 100
@@ -114,46 +159,1136 @@ nyc-trees outcome: 1 agents with 10+ in each half (early and late); rank correla
 nyc-trees days: 96 agents with 10+ in each half, within space.borough; rank correlation between halves +0.92, shuffled labels as high in 0 of 100 (p 0.010)
 nyc-trees outcome: 17 agents with 10+ in each half, within space.borough; rank correlation between halves +0.34, shuffled labels as high in 7 of 100 (p 0.079)
 
-== taipei dates  (made 2026-12-18 12:24)
-  shuffles 0 of 100
-  shuffles 20 of 100
-  shuffles 40 of 100
-  shuffles 60 of 100
-  shuffles 80 of 100
-taipei days: 35 agents with 10+ in each half (early and late); rank correlation between halves +0.15, shuffled labels as high in 15 of 100 (p 0.158)
-taipei outcome: 35 agents with 10+ in each half (early and late); rank correlation between halves +0.34, shuffled labels as high in 1 of 100 (p 0.020)
+== taipei dates  (made 2026-12-22 20:56)
+  split 1 of 1, shuffles 0 of 100
+  split 1 of 1, shuffles 20 of 100
+  split 1 of 1, shuffles 40 of 100
+  split 1 of 1, shuffles 60 of 100
+  split 1 of 1, shuffles 80 of 100
+taipei days: 34 agents with 10+ in each half (early and late); rank correlation between halves +0.46, shuffled labels as high in 1 of 100 (p 0.020)
+taipei outcome: 34 agents with 10+ in each half (early and late); rank correlation between halves +0.24, shuffled labels as high in 10 of 100 (p 0.109)
 
-== taipei within district  (made 2026-12-18 12:24)
-  shuffles 0 of 100
-  shuffles 20 of 100
-  shuffles 40 of 100
-  shuffles 60 of 100
-  shuffles 80 of 100
-taipei days: 49 agents with 10+ in each half, within district; rank correlation between halves +0.41, shuffled labels as high in 0 of 100 (p 0.010)
-taipei outcome: 49 agents with 10+ in each half, within district; rank correlation between halves +0.57, shuffled labels as high in 0 of 100 (p 0.010)
+== taipei within district  (made 2026-12-22 20:56)
+  split 1 of 1, shuffles 0 of 100
+  split 1 of 1, shuffles 20 of 100
+  split 1 of 1, shuffles 40 of 100
+  split 1 of 1, shuffles 60 of 100
+  split 1 of 1, shuffles 80 of 100
+taipei days: 43 agents with 10+ in each half, within district; rank correlation between halves +0.47, shuffled labels as high in 0 of 100 (p 0.010)
+taipei outcome: 43 agents with 10+ in each half, within district; rank correlation between halves +0.66, shuffled labels as high in 0 of 100 (p 0.010)
 
-== taipei within band  (made 2026-12-18 13:52)
-  shuffles 0 of 100
-  shuffles 20 of 100
-  shuffles 40 of 100
-  shuffles 60 of 100
-  shuffles 80 of 100
-taipei days: 49 agents with 10+ in each half, within band; rank correlation between halves +0.46, shuffled labels as high in 0 of 100 (p 0.010)
-taipei outcome: 49 agents with 10+ in each half, within band; rank correlation between halves +0.57, shuffled labels as high in 0 of 100 (p 0.010)
+== taipei within band  (made 2026-12-22 20:56)
+  split 1 of 1, shuffles 0 of 100
+  split 1 of 1, shuffles 20 of 100
+  split 1 of 1, shuffles 40 of 100
+  split 1 of 1, shuffles 60 of 100
+  split 1 of 1, shuffles 80 of 100
+taipei days: 43 agents with 10+ in each half, within band; rank correlation between halves +0.46, shuffled labels as high in 0 of 100 (p 0.010)
+taipei outcome: 43 agents with 10+ in each half, within band; rank correlation between halves +0.66, shuffled labels as high in 0 of 100 (p 0.010)
 
-== washington dates  (made 2026-12-18 14:42)
-  shuffles 0 of 100
-  shuffles 20 of 100
-  shuffles 40 of 100
-  shuffles 60 of 100
-  shuffles 80 of 100
-washington days: 365 agents with 10+ in each half (early and late); rank correlation between halves +0.48, shuffled labels as high in 0 of 100 (p 0.010)
+== washington dates  (made 2026-12-22 20:56)
+  split 1 of 1, shuffles 0 of 100
+  split 1 of 1, shuffles 20 of 100
+  split 1 of 1, shuffles 40 of 100
+  split 1 of 1, shuffles 60 of 100
+  split 1 of 1, shuffles 80 of 100
+washington days: 292 agents with 10+ in each half (early and late); rank correlation between halves +0.38, shuffled labels as high in 0 of 100 (p 0.010)
 
-== washington within band  (made 2026-12-18 14:42)
-  shuffles 0 of 100
-  shuffles 20 of 100
-  shuffles 40 of 100
-  shuffles 60 of 100
-  shuffles 80 of 100
-washington days: 412 agents with 10+ in each half, within band; rank correlation between halves +0.56, shuffled labels as high in 0 of 100 (p 0.010)
+== washington within band  (made 2026-12-22 20:55)
+  split 1 of 1, shuffles 0 of 100
+  split 1 of 1, shuffles 20 of 100
+  split 1 of 1, shuffles 40 of 100
+  split 1 of 1, shuffles 60 of 100
+  split 1 of 1, shuffles 80 of 100
+washington days: 342 agents with 10+ in each half, within band; rank correlation between halves +0.46, shuffled labels as high in 0 of 100 (p 0.010)
+
+== taipei alike  (made 2026-12-22 19:46)
+  split 1 of 1, shuffles 0 of 100
+  split 1 of 1, shuffles 20 of 100
+  split 1 of 1, shuffles 40 of 100
+  split 1 of 1, shuffles 60 of 100
+  split 1 of 1, shuffles 80 of 100
+taipei days: 43 agents with 10+ in each half; rank correlation between halves +0.47, shuffled labels within like cases as high in 0 of 100 (p 0.010)
+taipei outcome: 43 agents with 10+ in each half; rank correlation between halves +0.66, shuffled labels within like cases as high in 0 of 100 (p 0.010)
+
+== nyc-parks alike  (made 2026-12-22 19:46)
+  split 1 of 1, shuffles 0 of 100
+  split 1 of 1, shuffles 20 of 100
+  split 1 of 1, shuffles 40 of 100
+  split 1 of 1, shuffles 60 of 100
+  split 1 of 1, shuffles 80 of 100
+nyc-parks days: 0 agents with 10+ in each half; rank correlation between halves -, shuffled labels within like cases as high in 0 of 100 (p 0.010)
+nyc-parks outcome: 0 agents with 10+ in each half; rank correlation between halves -, shuffled labels within like cases as high in 0 of 100 (p 0.010)
+
+== wahis alike  (made 2026-12-22 19:46)
+  split 1 of 1, shuffles 0 of 100
+  split 1 of 1, shuffles 20 of 100
+  split 1 of 1, shuffles 40 of 100
+  split 1 of 1, shuffles 60 of 100
+  split 1 of 1, shuffles 80 of 100
+wahis days: 34 agents with 10+ in each half; rank correlation between halves -0.14, shuffled labels within like cases as high in 83 of 100 (p 0.832)
+wahis outcome: 34 agents with 10+ in each half; rank correlation between halves +0.94, shuffled labels within like cases as high in 0 of 100 (p 0.010)
+
+== mimic-iv-hospital alike  (made 2026-12-22 19:45)
+  split 1 of 1, shuffles 0 of 100
+  split 1 of 1, shuffles 20 of 100
+  split 1 of 1, shuffles 40 of 100
+  split 1 of 1, shuffles 60 of 100
+  split 1 of 1, shuffles 80 of 100
+mimic-iv-hospital duration: 101 agents with 10+ in each half; rank correlation between halves +0.55, shuffled labels within like cases as high in 0 of 100 (p 0.010)
+mimic-iv-hospital outcome: 37 agents with 10+ in each half; rank correlation between halves +0.02, shuffled labels within like cases as high in 30 of 100 (p 0.307)
+
+== hot alike  (made 2026-12-22 19:46)
+  split 1 of 1, shuffles 0 of 100
+  split 1 of 1, shuffles 20 of 100
+  split 1 of 1, shuffles 40 of 100
+  split 1 of 1, shuffles 60 of 100
+  split 1 of 1, shuffles 80 of 100
+hot work: 23 agents with 10+ in each half; rank correlation between halves +0.81, shuffled labels within like cases as high in 0 of 100 (p 0.010)
+hot outcome: 23 agents with 10+ in each half; rank correlation between halves +0.95, shuffled labels within like cases as high in 0 of 100 (p 0.010)
+
+== scales alike  (made 2026-12-22 19:46)
+  split 1 of 1, shuffles 0 of 100
+  split 1 of 1, shuffles 20 of 100
+  split 1 of 1, shuffles 40 of 100
+  split 1 of 1, shuffles 60 of 100
+  split 1 of 1, shuffles 80 of 100
+scales duration: 147 agents with 10+ in each half; rank correlation between halves +0.65, shuffled labels within like cases as high in 0 of 100 (p 0.010)
+scales outcome: 31 agents with 10+ in each half; rank correlation between halves +0.63, shuffled labels within like cases as high in 0 of 100 (p 0.010)
+
+== nyc-trees alike  (made 2026-12-22 19:46)
+  split 1 of 1, shuffles 0 of 100
+  split 1 of 1, shuffles 20 of 100
+  split 1 of 1, shuffles 40 of 100
+  split 1 of 1, shuffles 60 of 100
+  split 1 of 1, shuffles 80 of 100
+nyc-trees days: 96 agents with 10+ in each half; rank correlation between halves +0.92, shuffled labels within like cases as high in 0 of 100 (p 0.010)
+nyc-trees outcome: 17 agents with 10+ in each half; rank correlation between halves +0.34, shuffled labels within like cases as high in 7 of 100 (p 0.079)
+
+== sf-buildings alike  (made 2026-12-22 19:46)
+  split 1 of 1, shuffles 0 of 100
+  split 1 of 1, shuffles 20 of 100
+  split 1 of 1, shuffles 40 of 100
+  split 1 of 1, shuffles 60 of 100
+  split 1 of 1, shuffles 80 of 100
+sf-buildings days: 378 agents with 10+ in each half; rank correlation between halves +0.60, shuffled labels within like cases as high in 0 of 100 (p 0.010)
+sf-buildings outcome: 173 agents with 10+ in each half; rank correlation between halves +0.47, shuffled labels within like cases as high in 0 of 100 (p 0.010)
+
+== cincinnati-fleet alike  (made 2026-12-22 19:46)
+  split 1 of 1, shuffles 0 of 100
+  split 1 of 1, shuffles 20 of 100
+  split 1 of 1, shuffles 40 of 100
+  split 1 of 1, shuffles 60 of 100
+  split 1 of 1, shuffles 80 of 100
+cincinnati-fleet downtime hours: 22 agents with 10+ in each half; rank correlation between halves +0.59, shuffled labels within like cases as high in 8 of 100 (p 0.089)
+cincinnati-fleet outcome: 19 agents with 10+ in each half; rank correlation between halves +0.68, shuffled labels within like cases as high in 0 of 100 (p 0.010)
+
+== mimic-iv-hospital own  (made 2026-12-22 19:46)
+  split 1 of 1, shuffles 0 of 100
+  split 1 of 1, shuffles 20 of 100
+  split 1 of 1, shuffles 40 of 100
+  split 1 of 1, shuffles 60 of 100
+  split 1 of 1, shuffles 80 of 100
+mimic-iv-hospital duration: 101 agents with 10+ in each half, own pull taken out; rank correlation between halves +0.55, shuffled labels as high in 0 of 100 (p 0.010)
+mimic-iv-hospital outcome: 37 agents with 10+ in each half, own pull taken out; rank correlation between halves +0.02, shuffled labels as high in 45 of 100 (p 0.455)
+
+== wahis own  (made 2026-12-22 19:46)
+  split 1 of 1, shuffles 0 of 100
+  split 1 of 1, shuffles 20 of 100
+  split 1 of 1, shuffles 40 of 100
+  split 1 of 1, shuffles 60 of 100
+  split 1 of 1, shuffles 80 of 100
+wahis days: 34 agents with 10+ in each half, own pull taken out; rank correlation between halves -0.12, shuffled labels as high in 75 of 100 (p 0.752)
+wahis outcome: 34 agents with 10+ in each half, own pull taken out; rank correlation between halves +0.94, shuffled labels as high in 0 of 100 (p 0.010)
+
+== moodle alike  (made 2026-12-22 19:46)
+  split 1 of 1, shuffles 0 of 100
+  split 1 of 1, shuffles 20 of 100
+  split 1 of 1, shuffles 40 of 100
+  split 1 of 1, shuffles 60 of 100
+  split 1 of 1, shuffles 80 of 100
+moodle work: 79 agents with 10+ in each half; rank correlation between halves +0.80, shuffled labels within like cases as high in 0 of 100 (p 0.010)
+moodle outcome: 79 agents with 10+ in each half; rank correlation between halves +0.80, shuffled labels within like cases as high in 0 of 100 (p 0.010)
+
+== nyc-parks own  (made 2026-12-22 19:46)
+  split 1 of 1, shuffles 0 of 100
+  split 1 of 1, shuffles 20 of 100
+  split 1 of 1, shuffles 40 of 100
+  split 1 of 1, shuffles 60 of 100
+  split 1 of 1, shuffles 80 of 100
+nyc-parks days: 0 agents with 10+ in each half, own pull taken out; rank correlation between halves -, shuffled labels as high in 0 of 100 (p 0.010)
+nyc-parks outcome: 0 agents with 10+ in each half, own pull taken out; rank correlation between halves -, shuffled labels as high in 0 of 100 (p 0.010)
+
+== taipei own  (made 2026-12-22 19:46)
+  split 1 of 1, shuffles 0 of 100
+  split 1 of 1, shuffles 20 of 100
+  split 1 of 1, shuffles 40 of 100
+  split 1 of 1, shuffles 60 of 100
+  split 1 of 1, shuffles 80 of 100
+taipei days: 43 agents with 10+ in each half, own pull taken out; rank correlation between halves +0.47, shuffled labels as high in 0 of 100 (p 0.010)
+taipei outcome: 43 agents with 10+ in each half, own pull taken out; rank correlation between halves +0.66, shuffled labels as high in 0 of 100 (p 0.010)
+
+== msha alike  (made 2026-12-22 19:46)
+  split 1 of 1, shuffles 0 of 100
+  split 1 of 1, shuffles 20 of 100
+  split 1 of 1, shuffles 40 of 100
+  split 1 of 1, shuffles 60 of 100
+  split 1 of 1, shuffles 80 of 100
+msha days: 104 agents with 10+ in each half; rank correlation between halves +0.90, shuffled labels within like cases as high in 0 of 100 (p 0.010)
+msha outcome: 104 agents with 10+ in each half; rank correlation between halves +0.84, shuffled labels within like cases as high in 0 of 100 (p 0.010)
+
+== hot own  (made 2026-12-22 19:46)
+  split 1 of 1, shuffles 0 of 100
+  split 1 of 1, shuffles 20 of 100
+  split 1 of 1, shuffles 40 of 100
+  split 1 of 1, shuffles 60 of 100
+  split 1 of 1, shuffles 80 of 100
+hot work: 23 agents with 10+ in each half, own pull taken out; rank correlation between halves +0.83, shuffled labels as high in 0 of 100 (p 0.010)
+hot outcome: 23 agents with 10+ in each half, own pull taken out; rank correlation between halves +0.95, shuffled labels as high in 0 of 100 (p 0.010)
+
+== scales own  (made 2026-12-22 19:46)
+  split 1 of 1, shuffles 0 of 100
+  split 1 of 1, shuffles 20 of 100
+  split 1 of 1, shuffles 40 of 100
+  split 1 of 1, shuffles 60 of 100
+  split 1 of 1, shuffles 80 of 100
+scales duration: 147 agents with 10+ in each half, own pull taken out; rank correlation between halves +0.65, shuffled labels as high in 0 of 100 (p 0.010)
+scales outcome: 31 agents with 10+ in each half, own pull taken out; rank correlation between halves +0.63, shuffled labels as high in 0 of 100 (p 0.010)
+
+== nyc-trees own  (made 2026-12-22 19:46)
+  split 1 of 1, shuffles 0 of 100
+  split 1 of 1, shuffles 20 of 100
+  split 1 of 1, shuffles 40 of 100
+  split 1 of 1, shuffles 60 of 100
+  split 1 of 1, shuffles 80 of 100
+nyc-trees days: 96 agents with 10+ in each half, own pull taken out; rank correlation between halves +0.92, shuffled labels as high in 0 of 100 (p 0.010)
+nyc-trees outcome: 17 agents with 10+ in each half, own pull taken out; rank correlation between halves +0.34, shuffled labels as high in 7 of 100 (p 0.079)
+
+== sf-buildings own  (made 2026-12-22 19:46)
+  split 1 of 1, shuffles 0 of 100
+  split 1 of 1, shuffles 20 of 100
+  split 1 of 1, shuffles 40 of 100
+  split 1 of 1, shuffles 60 of 100
+  split 1 of 1, shuffles 80 of 100
+sf-buildings days: 378 agents with 10+ in each half, own pull taken out; rank correlation between halves +0.60, shuffled labels as high in 0 of 100 (p 0.010)
+sf-buildings outcome: 173 agents with 10+ in each half, own pull taken out; rank correlation between halves +0.47, shuffled labels as high in 0 of 100 (p 0.010)
+
+== cincinnati-fleet own  (made 2026-12-22 19:46)
+  split 1 of 1, shuffles 0 of 100
+  split 1 of 1, shuffles 20 of 100
+  split 1 of 1, shuffles 40 of 100
+  split 1 of 1, shuffles 60 of 100
+  split 1 of 1, shuffles 80 of 100
+cincinnati-fleet downtime hours: 21 agents with 10+ in each half, own pull taken out; rank correlation between halves +0.66, shuffled labels as high in 2 of 100 (p 0.030)
+cincinnati-fleet outcome: 18 agents with 10+ in each half, own pull taken out; rank correlation between halves +0.67, shuffled labels as high in 0 of 100 (p 0.010)
+
+== washington own  (made 2026-12-22 19:46)
+  split 1 of 1, shuffles 0 of 100
+  split 1 of 1, shuffles 20 of 100
+  split 1 of 1, shuffles 40 of 100
+  split 1 of 1, shuffles 60 of 100
+  split 1 of 1, shuffles 80 of 100
+washington days: 342 agents with 10+ in each half, own pull taken out; rank correlation between halves +0.45, shuffled labels as high in 0 of 100 (p 0.010)
+
+== moodle own  (made 2026-12-22 19:46)
+  split 1 of 1, shuffles 0 of 100
+  split 1 of 1, shuffles 20 of 100
+  split 1 of 1, shuffles 40 of 100
+  split 1 of 1, shuffles 60 of 100
+  split 1 of 1, shuffles 80 of 100
+moodle work: 79 agents with 10+ in each half, own pull taken out; rank correlation between halves +0.79, shuffled labels as high in 0 of 100 (p 0.010)
+moodle outcome: 79 agents with 10+ in each half, own pull taken out; rank correlation between halves +0.80, shuffled labels as high in 0 of 100 (p 0.010)
+
+== msha own  (made 2026-12-22 19:46)
+  split 1 of 1, shuffles 0 of 100
+  split 1 of 1, shuffles 20 of 100
+  split 1 of 1, shuffles 40 of 100
+  split 1 of 1, shuffles 60 of 100
+  split 1 of 1, shuffles 80 of 100
+msha days: 104 agents with 10+ in each half, own pull taken out; rank correlation between halves +0.90, shuffled labels as high in 0 of 100 (p 0.010)
+msha outcome: 104 agents with 10+ in each half, own pull taken out; rank correlation between halves +0.84, shuffled labels as high in 0 of 100 (p 0.010)
+
+== taipei splits 10  (made 2026-12-22 20:18)
+  split 1 of 10, shuffles 0 of 100
+  split 1 of 10, shuffles 20 of 100
+  split 1 of 10, shuffles 40 of 100
+  split 1 of 10, shuffles 60 of 100
+  split 1 of 10, shuffles 80 of 100
+  split 2 of 10, shuffles 0 of 100
+  split 2 of 10, shuffles 20 of 100
+  split 2 of 10, shuffles 40 of 100
+  split 2 of 10, shuffles 60 of 100
+  split 2 of 10, shuffles 80 of 100
+  split 3 of 10, shuffles 0 of 100
+  split 3 of 10, shuffles 20 of 100
+  split 3 of 10, shuffles 40 of 100
+  split 3 of 10, shuffles 60 of 100
+  split 3 of 10, shuffles 80 of 100
+  split 4 of 10, shuffles 0 of 100
+  split 4 of 10, shuffles 20 of 100
+  split 4 of 10, shuffles 40 of 100
+  split 4 of 10, shuffles 60 of 100
+  split 4 of 10, shuffles 80 of 100
+  split 5 of 10, shuffles 0 of 100
+  split 5 of 10, shuffles 20 of 100
+  split 5 of 10, shuffles 40 of 100
+  split 5 of 10, shuffles 60 of 100
+  split 5 of 10, shuffles 80 of 100
+  split 6 of 10, shuffles 0 of 100
+  split 6 of 10, shuffles 20 of 100
+  split 6 of 10, shuffles 40 of 100
+  split 6 of 10, shuffles 60 of 100
+  split 6 of 10, shuffles 80 of 100
+  split 7 of 10, shuffles 0 of 100
+  split 7 of 10, shuffles 20 of 100
+  split 7 of 10, shuffles 40 of 100
+  split 7 of 10, shuffles 60 of 100
+  split 7 of 10, shuffles 80 of 100
+  split 8 of 10, shuffles 0 of 100
+  split 8 of 10, shuffles 20 of 100
+  split 8 of 10, shuffles 40 of 100
+  split 8 of 10, shuffles 60 of 100
+  split 8 of 10, shuffles 80 of 100
+  split 9 of 10, shuffles 0 of 100
+  split 9 of 10, shuffles 20 of 100
+  split 9 of 10, shuffles 40 of 100
+  split 9 of 10, shuffles 60 of 100
+  split 9 of 10, shuffles 80 of 100
+  split 10 of 10, shuffles 0 of 100
+  split 10 of 10, shuffles 20 of 100
+  split 10 of 10, shuffles 40 of 100
+  split 10 of 10, shuffles 60 of 100
+  split 10 of 10, shuffles 80 of 100
+taipei days: 43 agents with 10+ in each half; rank correlation between halves +0.47, shuffled labels as high in 0 of 100 (p 0.010)
+  over 10 random halves: rank correlation median +0.47 (+0.30 to +0.71), p median 0.010 (0.010 to 0.040), p 0.05 or under in 10
+taipei outcome: 43 agents with 10+ in each half; rank correlation between halves +0.66, shuffled labels as high in 0 of 100 (p 0.010)
+  over 10 random halves: rank correlation median +0.51 (+0.24 to +0.66), p median 0.010 (0.010 to 0.089), p 0.05 or under in 9
+
+== nyc-parks splits 10  (made 2026-12-22 19:47)
+  split 1 of 10, shuffles 0 of 100
+  split 1 of 10, shuffles 20 of 100
+  split 1 of 10, shuffles 40 of 100
+  split 1 of 10, shuffles 60 of 100
+  split 1 of 10, shuffles 80 of 100
+  split 2 of 10, shuffles 0 of 100
+  split 2 of 10, shuffles 20 of 100
+  split 2 of 10, shuffles 40 of 100
+  split 2 of 10, shuffles 60 of 100
+  split 2 of 10, shuffles 80 of 100
+  split 3 of 10, shuffles 0 of 100
+  split 3 of 10, shuffles 20 of 100
+  split 3 of 10, shuffles 40 of 100
+  split 3 of 10, shuffles 60 of 100
+  split 3 of 10, shuffles 80 of 100
+  split 4 of 10, shuffles 0 of 100
+  split 4 of 10, shuffles 20 of 100
+  split 4 of 10, shuffles 40 of 100
+  split 4 of 10, shuffles 60 of 100
+  split 4 of 10, shuffles 80 of 100
+  split 5 of 10, shuffles 0 of 100
+  split 5 of 10, shuffles 20 of 100
+  split 5 of 10, shuffles 40 of 100
+  split 5 of 10, shuffles 60 of 100
+  split 5 of 10, shuffles 80 of 100
+  split 6 of 10, shuffles 0 of 100
+  split 6 of 10, shuffles 20 of 100
+  split 6 of 10, shuffles 40 of 100
+  split 6 of 10, shuffles 60 of 100
+  split 6 of 10, shuffles 80 of 100
+  split 7 of 10, shuffles 0 of 100
+  split 7 of 10, shuffles 20 of 100
+  split 7 of 10, shuffles 40 of 100
+  split 7 of 10, shuffles 60 of 100
+  split 7 of 10, shuffles 80 of 100
+  split 8 of 10, shuffles 0 of 100
+  split 8 of 10, shuffles 20 of 100
+  split 8 of 10, shuffles 40 of 100
+  split 8 of 10, shuffles 60 of 100
+  split 8 of 10, shuffles 80 of 100
+  split 9 of 10, shuffles 0 of 100
+  split 9 of 10, shuffles 20 of 100
+  split 9 of 10, shuffles 40 of 100
+  split 9 of 10, shuffles 60 of 100
+  split 9 of 10, shuffles 80 of 100
+  split 10 of 10, shuffles 0 of 100
+  split 10 of 10, shuffles 20 of 100
+  split 10 of 10, shuffles 40 of 100
+  split 10 of 10, shuffles 60 of 100
+  split 10 of 10, shuffles 80 of 100
+nyc-parks days: 0 agents with 10+ in each half; rank correlation between halves -, shuffled labels as high in 0 of 100 (p 0.010)
+nyc-parks outcome: 0 agents with 10+ in each half; rank correlation between halves -, shuffled labels as high in 0 of 100 (p 0.010)
+
+== wahis splits 10  (made 2026-12-22 20:17)
+  split 1 of 10, shuffles 0 of 100
+  split 1 of 10, shuffles 20 of 100
+  split 1 of 10, shuffles 40 of 100
+  split 1 of 10, shuffles 60 of 100
+  split 1 of 10, shuffles 80 of 100
+  split 2 of 10, shuffles 0 of 100
+  split 2 of 10, shuffles 20 of 100
+  split 2 of 10, shuffles 40 of 100
+  split 2 of 10, shuffles 60 of 100
+  split 2 of 10, shuffles 80 of 100
+  split 3 of 10, shuffles 0 of 100
+  split 3 of 10, shuffles 20 of 100
+  split 3 of 10, shuffles 40 of 100
+  split 3 of 10, shuffles 60 of 100
+  split 3 of 10, shuffles 80 of 100
+  split 4 of 10, shuffles 0 of 100
+  split 4 of 10, shuffles 20 of 100
+  split 4 of 10, shuffles 40 of 100
+  split 4 of 10, shuffles 60 of 100
+  split 4 of 10, shuffles 80 of 100
+  split 5 of 10, shuffles 0 of 100
+  split 5 of 10, shuffles 20 of 100
+  split 5 of 10, shuffles 40 of 100
+  split 5 of 10, shuffles 60 of 100
+  split 5 of 10, shuffles 80 of 100
+  split 6 of 10, shuffles 0 of 100
+  split 6 of 10, shuffles 20 of 100
+  split 6 of 10, shuffles 40 of 100
+  split 6 of 10, shuffles 60 of 100
+  split 6 of 10, shuffles 80 of 100
+  split 7 of 10, shuffles 0 of 100
+  split 7 of 10, shuffles 20 of 100
+  split 7 of 10, shuffles 40 of 100
+  split 7 of 10, shuffles 60 of 100
+  split 7 of 10, shuffles 80 of 100
+  split 8 of 10, shuffles 0 of 100
+  split 8 of 10, shuffles 20 of 100
+  split 8 of 10, shuffles 40 of 100
+  split 8 of 10, shuffles 60 of 100
+  split 8 of 10, shuffles 80 of 100
+  split 9 of 10, shuffles 0 of 100
+  split 9 of 10, shuffles 20 of 100
+  split 9 of 10, shuffles 40 of 100
+  split 9 of 10, shuffles 60 of 100
+  split 9 of 10, shuffles 80 of 100
+  split 10 of 10, shuffles 0 of 100
+  split 10 of 10, shuffles 20 of 100
+  split 10 of 10, shuffles 40 of 100
+  split 10 of 10, shuffles 60 of 100
+  split 10 of 10, shuffles 80 of 100
+wahis days: 34 agents with 10+ in each half; rank correlation between halves -0.14, shuffled labels as high in 78 of 100 (p 0.782)
+  over 10 random halves: rank correlation median -0.12 (-0.36 to +0.18), p median 0.782 (0.208 to 0.980), p 0.05 or under in 0
+wahis outcome: 34 agents with 10+ in each half; rank correlation between halves +0.94, shuffled labels as high in 0 of 100 (p 0.010)
+  over 10 random halves: rank correlation median +0.78 (+0.57 to +0.94), p median 0.010 (0.010 to 0.010), p 0.05 or under in 10
+
+== mimic-iv-hospital splits 10  (made 2026-12-22 20:17)
+  split 1 of 10, shuffles 0 of 100
+  split 1 of 10, shuffles 20 of 100
+  split 1 of 10, shuffles 40 of 100
+  split 1 of 10, shuffles 60 of 100
+  split 1 of 10, shuffles 80 of 100
+  split 2 of 10, shuffles 0 of 100
+  split 2 of 10, shuffles 20 of 100
+  split 2 of 10, shuffles 40 of 100
+  split 2 of 10, shuffles 60 of 100
+  split 2 of 10, shuffles 80 of 100
+  split 3 of 10, shuffles 0 of 100
+  split 3 of 10, shuffles 20 of 100
+  split 3 of 10, shuffles 40 of 100
+  split 3 of 10, shuffles 60 of 100
+  split 3 of 10, shuffles 80 of 100
+  split 4 of 10, shuffles 0 of 100
+  split 4 of 10, shuffles 20 of 100
+  split 4 of 10, shuffles 40 of 100
+  split 4 of 10, shuffles 60 of 100
+  split 4 of 10, shuffles 80 of 100
+  split 5 of 10, shuffles 0 of 100
+  split 5 of 10, shuffles 20 of 100
+  split 5 of 10, shuffles 40 of 100
+  split 5 of 10, shuffles 60 of 100
+  split 5 of 10, shuffles 80 of 100
+  split 6 of 10, shuffles 0 of 100
+  split 6 of 10, shuffles 20 of 100
+  split 6 of 10, shuffles 40 of 100
+  split 6 of 10, shuffles 60 of 100
+  split 6 of 10, shuffles 80 of 100
+  split 7 of 10, shuffles 0 of 100
+  split 7 of 10, shuffles 20 of 100
+  split 7 of 10, shuffles 40 of 100
+  split 7 of 10, shuffles 60 of 100
+  split 7 of 10, shuffles 80 of 100
+  split 8 of 10, shuffles 0 of 100
+  split 8 of 10, shuffles 20 of 100
+  split 8 of 10, shuffles 40 of 100
+  split 8 of 10, shuffles 60 of 100
+  split 8 of 10, shuffles 80 of 100
+  split 9 of 10, shuffles 0 of 100
+  split 9 of 10, shuffles 20 of 100
+  split 9 of 10, shuffles 40 of 100
+  split 9 of 10, shuffles 60 of 100
+  split 9 of 10, shuffles 80 of 100
+  split 10 of 10, shuffles 0 of 100
+  split 10 of 10, shuffles 20 of 100
+  split 10 of 10, shuffles 40 of 100
+  split 10 of 10, shuffles 60 of 100
+  split 10 of 10, shuffles 80 of 100
+mimic-iv-hospital duration: 101 agents with 10+ in each half; rank correlation between halves +0.55, shuffled labels as high in 0 of 100 (p 0.010)
+  over 10 random halves: rank correlation median +0.54 (+0.43 to +0.64), p median 0.010 (0.010 to 0.010), p 0.05 or under in 10
+mimic-iv-hospital outcome: 37 agents with 10+ in each half; rank correlation between halves +0.02, shuffled labels as high in 45 of 100 (p 0.455)
+  over 10 random halves: rank correlation median +0.03 (-0.14 to +0.28), p median 0.361 (0.010 to 0.911), p 0.05 or under in 3
+
+== hot splits 10  (made 2026-12-22 20:19)
+  split 1 of 10, shuffles 0 of 100
+  split 1 of 10, shuffles 20 of 100
+  split 1 of 10, shuffles 40 of 100
+  split 1 of 10, shuffles 60 of 100
+  split 1 of 10, shuffles 80 of 100
+  split 2 of 10, shuffles 0 of 100
+  split 2 of 10, shuffles 20 of 100
+  split 2 of 10, shuffles 40 of 100
+  split 2 of 10, shuffles 60 of 100
+  split 2 of 10, shuffles 80 of 100
+  split 3 of 10, shuffles 0 of 100
+  split 3 of 10, shuffles 20 of 100
+  split 3 of 10, shuffles 40 of 100
+  split 3 of 10, shuffles 60 of 100
+  split 3 of 10, shuffles 80 of 100
+  split 4 of 10, shuffles 0 of 100
+  split 4 of 10, shuffles 20 of 100
+  split 4 of 10, shuffles 40 of 100
+  split 4 of 10, shuffles 60 of 100
+  split 4 of 10, shuffles 80 of 100
+  split 5 of 10, shuffles 0 of 100
+  split 5 of 10, shuffles 20 of 100
+  split 5 of 10, shuffles 40 of 100
+  split 5 of 10, shuffles 60 of 100
+  split 5 of 10, shuffles 80 of 100
+  split 6 of 10, shuffles 0 of 100
+  split 6 of 10, shuffles 20 of 100
+  split 6 of 10, shuffles 40 of 100
+  split 6 of 10, shuffles 60 of 100
+  split 6 of 10, shuffles 80 of 100
+  split 7 of 10, shuffles 0 of 100
+  split 7 of 10, shuffles 20 of 100
+  split 7 of 10, shuffles 40 of 100
+  split 7 of 10, shuffles 60 of 100
+  split 7 of 10, shuffles 80 of 100
+  split 8 of 10, shuffles 0 of 100
+  split 8 of 10, shuffles 20 of 100
+  split 8 of 10, shuffles 40 of 100
+  split 8 of 10, shuffles 60 of 100
+  split 8 of 10, shuffles 80 of 100
+  split 9 of 10, shuffles 0 of 100
+  split 9 of 10, shuffles 20 of 100
+  split 9 of 10, shuffles 40 of 100
+  split 9 of 10, shuffles 60 of 100
+  split 9 of 10, shuffles 80 of 100
+  split 10 of 10, shuffles 0 of 100
+  split 10 of 10, shuffles 20 of 100
+  split 10 of 10, shuffles 40 of 100
+  split 10 of 10, shuffles 60 of 100
+  split 10 of 10, shuffles 80 of 100
+hot work: 23 agents with 10+ in each half; rank correlation between halves +0.81, shuffled labels as high in 0 of 100 (p 0.010)
+  over 10 random halves: rank correlation median +0.88 (+0.81 to +0.94), p median 0.010 (0.010 to 0.010), p 0.05 or under in 10
+hot outcome: 23 agents with 10+ in each half; rank correlation between halves +0.95, shuffled labels as high in 0 of 100 (p 0.010)
+  over 10 random halves: rank correlation median +0.94 (+0.75 to +0.95), p median 0.010 (0.010 to 0.010), p 0.05 or under in 10
+
+== scales splits 10  (made 2026-12-22 20:17)
+  split 1 of 10, shuffles 0 of 100
+  split 1 of 10, shuffles 20 of 100
+  split 1 of 10, shuffles 40 of 100
+  split 1 of 10, shuffles 60 of 100
+  split 1 of 10, shuffles 80 of 100
+  split 2 of 10, shuffles 0 of 100
+  split 2 of 10, shuffles 20 of 100
+  split 2 of 10, shuffles 40 of 100
+  split 2 of 10, shuffles 60 of 100
+  split 2 of 10, shuffles 80 of 100
+  split 3 of 10, shuffles 0 of 100
+  split 3 of 10, shuffles 20 of 100
+  split 3 of 10, shuffles 40 of 100
+  split 3 of 10, shuffles 60 of 100
+  split 3 of 10, shuffles 80 of 100
+  split 4 of 10, shuffles 0 of 100
+  split 4 of 10, shuffles 20 of 100
+  split 4 of 10, shuffles 40 of 100
+  split 4 of 10, shuffles 60 of 100
+  split 4 of 10, shuffles 80 of 100
+  split 5 of 10, shuffles 0 of 100
+  split 5 of 10, shuffles 20 of 100
+  split 5 of 10, shuffles 40 of 100
+  split 5 of 10, shuffles 60 of 100
+  split 5 of 10, shuffles 80 of 100
+  split 6 of 10, shuffles 0 of 100
+  split 6 of 10, shuffles 20 of 100
+  split 6 of 10, shuffles 40 of 100
+  split 6 of 10, shuffles 60 of 100
+  split 6 of 10, shuffles 80 of 100
+  split 7 of 10, shuffles 0 of 100
+  split 7 of 10, shuffles 20 of 100
+  split 7 of 10, shuffles 40 of 100
+  split 7 of 10, shuffles 60 of 100
+  split 7 of 10, shuffles 80 of 100
+  split 8 of 10, shuffles 0 of 100
+  split 8 of 10, shuffles 20 of 100
+  split 8 of 10, shuffles 40 of 100
+  split 8 of 10, shuffles 60 of 100
+  split 8 of 10, shuffles 80 of 100
+  split 9 of 10, shuffles 0 of 100
+  split 9 of 10, shuffles 20 of 100
+  split 9 of 10, shuffles 40 of 100
+  split 9 of 10, shuffles 60 of 100
+  split 9 of 10, shuffles 80 of 100
+  split 10 of 10, shuffles 0 of 100
+  split 10 of 10, shuffles 20 of 100
+  split 10 of 10, shuffles 40 of 100
+  split 10 of 10, shuffles 60 of 100
+  split 10 of 10, shuffles 80 of 100
+scales duration: 147 agents with 10+ in each half; rank correlation between halves +0.65, shuffled labels as high in 0 of 100 (p 0.010)
+  over 10 random halves: rank correlation median +0.65 (+0.59 to +0.71), p median 0.010 (0.010 to 0.010), p 0.05 or under in 10
+scales outcome: 31 agents with 10+ in each half; rank correlation between halves +0.63, shuffled labels as high in 0 of 100 (p 0.010)
+  over 10 random halves: rank correlation median +0.55 (+0.44 to +0.66), p median 0.010 (0.010 to 0.020), p 0.05 or under in 10
+
+== nyc-trees splits 10  (made 2026-12-22 20:17)
+  split 1 of 10, shuffles 0 of 100
+  split 1 of 10, shuffles 20 of 100
+  split 1 of 10, shuffles 40 of 100
+  split 1 of 10, shuffles 60 of 100
+  split 1 of 10, shuffles 80 of 100
+  split 2 of 10, shuffles 0 of 100
+  split 2 of 10, shuffles 20 of 100
+  split 2 of 10, shuffles 40 of 100
+  split 2 of 10, shuffles 60 of 100
+  split 2 of 10, shuffles 80 of 100
+  split 3 of 10, shuffles 0 of 100
+  split 3 of 10, shuffles 20 of 100
+  split 3 of 10, shuffles 40 of 100
+  split 3 of 10, shuffles 60 of 100
+  split 3 of 10, shuffles 80 of 100
+  split 4 of 10, shuffles 0 of 100
+  split 4 of 10, shuffles 20 of 100
+  split 4 of 10, shuffles 40 of 100
+  split 4 of 10, shuffles 60 of 100
+  split 4 of 10, shuffles 80 of 100
+  split 5 of 10, shuffles 0 of 100
+  split 5 of 10, shuffles 20 of 100
+  split 5 of 10, shuffles 40 of 100
+  split 5 of 10, shuffles 60 of 100
+  split 5 of 10, shuffles 80 of 100
+  split 6 of 10, shuffles 0 of 100
+  split 6 of 10, shuffles 20 of 100
+  split 6 of 10, shuffles 40 of 100
+  split 6 of 10, shuffles 60 of 100
+  split 6 of 10, shuffles 80 of 100
+  split 7 of 10, shuffles 0 of 100
+  split 7 of 10, shuffles 20 of 100
+  split 7 of 10, shuffles 40 of 100
+  split 7 of 10, shuffles 60 of 100
+  split 7 of 10, shuffles 80 of 100
+  split 8 of 10, shuffles 0 of 100
+  split 8 of 10, shuffles 20 of 100
+  split 8 of 10, shuffles 40 of 100
+  split 8 of 10, shuffles 60 of 100
+  split 8 of 10, shuffles 80 of 100
+  split 9 of 10, shuffles 0 of 100
+  split 9 of 10, shuffles 20 of 100
+  split 9 of 10, shuffles 40 of 100
+  split 9 of 10, shuffles 60 of 100
+  split 9 of 10, shuffles 80 of 100
+  split 10 of 10, shuffles 0 of 100
+  split 10 of 10, shuffles 20 of 100
+  split 10 of 10, shuffles 40 of 100
+  split 10 of 10, shuffles 60 of 100
+  split 10 of 10, shuffles 80 of 100
+nyc-trees days: 96 agents with 10+ in each half; rank correlation between halves +0.92, shuffled labels as high in 0 of 100 (p 0.010)
+  over 10 random halves: rank correlation median +0.94 (+0.90 to +0.96), p median 0.010 (0.010 to 0.010), p 0.05 or under in 10
+nyc-trees outcome: 17 agents with 10+ in each half; rank correlation between halves +0.34, shuffled labels as high in 7 of 100 (p 0.079)
+  over 10 random halves: rank correlation median +0.41 (-0.00 to +0.79), p median 0.040 (0.010 to 0.525), p 0.05 or under in 6
+
+== cincinnati-fleet splits 10  (made 2026-12-22 20:17)
+  split 1 of 10, shuffles 0 of 100
+  split 1 of 10, shuffles 20 of 100
+  split 1 of 10, shuffles 40 of 100
+  split 1 of 10, shuffles 60 of 100
+  split 1 of 10, shuffles 80 of 100
+  split 2 of 10, shuffles 0 of 100
+  split 2 of 10, shuffles 20 of 100
+  split 2 of 10, shuffles 40 of 100
+  split 2 of 10, shuffles 60 of 100
+  split 2 of 10, shuffles 80 of 100
+  split 3 of 10, shuffles 0 of 100
+  split 3 of 10, shuffles 20 of 100
+  split 3 of 10, shuffles 40 of 100
+  split 3 of 10, shuffles 60 of 100
+  split 3 of 10, shuffles 80 of 100
+  split 4 of 10, shuffles 0 of 100
+  split 4 of 10, shuffles 20 of 100
+  split 4 of 10, shuffles 40 of 100
+  split 4 of 10, shuffles 60 of 100
+  split 4 of 10, shuffles 80 of 100
+  split 5 of 10, shuffles 0 of 100
+  split 5 of 10, shuffles 20 of 100
+  split 5 of 10, shuffles 40 of 100
+  split 5 of 10, shuffles 60 of 100
+  split 5 of 10, shuffles 80 of 100
+  split 6 of 10, shuffles 0 of 100
+  split 6 of 10, shuffles 20 of 100
+  split 6 of 10, shuffles 40 of 100
+  split 6 of 10, shuffles 60 of 100
+  split 6 of 10, shuffles 80 of 100
+  split 7 of 10, shuffles 0 of 100
+  split 7 of 10, shuffles 20 of 100
+  split 7 of 10, shuffles 40 of 100
+  split 7 of 10, shuffles 60 of 100
+  split 7 of 10, shuffles 80 of 100
+  split 8 of 10, shuffles 0 of 100
+  split 8 of 10, shuffles 20 of 100
+  split 8 of 10, shuffles 40 of 100
+  split 8 of 10, shuffles 60 of 100
+  split 8 of 10, shuffles 80 of 100
+  split 9 of 10, shuffles 0 of 100
+  split 9 of 10, shuffles 20 of 100
+  split 9 of 10, shuffles 40 of 100
+  split 9 of 10, shuffles 60 of 100
+  split 9 of 10, shuffles 80 of 100
+  split 10 of 10, shuffles 0 of 100
+  split 10 of 10, shuffles 20 of 100
+  split 10 of 10, shuffles 40 of 100
+  split 10 of 10, shuffles 60 of 100
+  split 10 of 10, shuffles 80 of 100
+cincinnati-fleet downtime hours: 22 agents with 10+ in each half; rank correlation between halves +0.59, shuffled labels as high in 1 of 100 (p 0.020)
+  over 10 random halves: rank correlation median +0.62 (+0.55 to +0.73), p median 0.015 (0.010 to 0.040), p 0.05 or under in 10
+cincinnati-fleet outcome: 19 agents with 10+ in each half; rank correlation between halves +0.68, shuffled labels as high in 0 of 100 (p 0.010)
+  over 10 random halves: rank correlation median +0.73 (+0.65 to +0.84), p median 0.010 (0.010 to 0.020), p 0.05 or under in 10
+
+== sf-buildings splits 10  (made 2026-12-22 20:17)
+  split 1 of 10, shuffles 0 of 100
+  split 1 of 10, shuffles 20 of 100
+  split 1 of 10, shuffles 40 of 100
+  split 1 of 10, shuffles 60 of 100
+  split 1 of 10, shuffles 80 of 100
+  split 2 of 10, shuffles 0 of 100
+  split 2 of 10, shuffles 20 of 100
+  split 2 of 10, shuffles 40 of 100
+  split 2 of 10, shuffles 60 of 100
+  split 2 of 10, shuffles 80 of 100
+  split 3 of 10, shuffles 0 of 100
+  split 3 of 10, shuffles 20 of 100
+  split 3 of 10, shuffles 40 of 100
+  split 3 of 10, shuffles 60 of 100
+  split 3 of 10, shuffles 80 of 100
+  split 4 of 10, shuffles 0 of 100
+  split 4 of 10, shuffles 20 of 100
+  split 4 of 10, shuffles 40 of 100
+  split 4 of 10, shuffles 60 of 100
+  split 4 of 10, shuffles 80 of 100
+  split 5 of 10, shuffles 0 of 100
+  split 5 of 10, shuffles 20 of 100
+  split 5 of 10, shuffles 40 of 100
+  split 5 of 10, shuffles 60 of 100
+  split 5 of 10, shuffles 80 of 100
+  split 6 of 10, shuffles 0 of 100
+  split 6 of 10, shuffles 20 of 100
+  split 6 of 10, shuffles 40 of 100
+  split 6 of 10, shuffles 60 of 100
+  split 6 of 10, shuffles 80 of 100
+  split 7 of 10, shuffles 0 of 100
+  split 7 of 10, shuffles 20 of 100
+  split 7 of 10, shuffles 40 of 100
+  split 7 of 10, shuffles 60 of 100
+  split 7 of 10, shuffles 80 of 100
+  split 8 of 10, shuffles 0 of 100
+  split 8 of 10, shuffles 20 of 100
+  split 8 of 10, shuffles 40 of 100
+  split 8 of 10, shuffles 60 of 100
+  split 8 of 10, shuffles 80 of 100
+  split 9 of 10, shuffles 0 of 100
+  split 9 of 10, shuffles 20 of 100
+  split 9 of 10, shuffles 40 of 100
+  split 9 of 10, shuffles 60 of 100
+  split 9 of 10, shuffles 80 of 100
+  split 10 of 10, shuffles 0 of 100
+  split 10 of 10, shuffles 20 of 100
+  split 10 of 10, shuffles 40 of 100
+  split 10 of 10, shuffles 60 of 100
+  split 10 of 10, shuffles 80 of 100
+sf-buildings days: 378 agents with 10+ in each half; rank correlation between halves +0.60, shuffled labels as high in 0 of 100 (p 0.010)
+  over 10 random halves: rank correlation median +0.61 (+0.54 to +0.66), p median 0.010 (0.010 to 0.010), p 0.05 or under in 10
+sf-buildings outcome: 173 agents with 10+ in each half; rank correlation between halves +0.47, shuffled labels as high in 0 of 100 (p 0.010)
+  over 10 random halves: rank correlation median +0.48 (+0.41 to +0.54), p median 0.010 (0.010 to 0.010), p 0.05 or under in 10
+
+== washington splits 10  (made 2026-12-22 20:17)
+  split 1 of 10, shuffles 0 of 100
+  split 1 of 10, shuffles 20 of 100
+  split 1 of 10, shuffles 40 of 100
+  split 1 of 10, shuffles 60 of 100
+  split 1 of 10, shuffles 80 of 100
+  split 2 of 10, shuffles 0 of 100
+  split 2 of 10, shuffles 20 of 100
+  split 2 of 10, shuffles 40 of 100
+  split 2 of 10, shuffles 60 of 100
+  split 2 of 10, shuffles 80 of 100
+  split 3 of 10, shuffles 0 of 100
+  split 3 of 10, shuffles 20 of 100
+  split 3 of 10, shuffles 40 of 100
+  split 3 of 10, shuffles 60 of 100
+  split 3 of 10, shuffles 80 of 100
+  split 4 of 10, shuffles 0 of 100
+  split 4 of 10, shuffles 20 of 100
+  split 4 of 10, shuffles 40 of 100
+  split 4 of 10, shuffles 60 of 100
+  split 4 of 10, shuffles 80 of 100
+  split 5 of 10, shuffles 0 of 100
+  split 5 of 10, shuffles 20 of 100
+  split 5 of 10, shuffles 40 of 100
+  split 5 of 10, shuffles 60 of 100
+  split 5 of 10, shuffles 80 of 100
+  split 6 of 10, shuffles 0 of 100
+  split 6 of 10, shuffles 20 of 100
+  split 6 of 10, shuffles 40 of 100
+  split 6 of 10, shuffles 60 of 100
+  split 6 of 10, shuffles 80 of 100
+  split 7 of 10, shuffles 0 of 100
+  split 7 of 10, shuffles 20 of 100
+  split 7 of 10, shuffles 40 of 100
+  split 7 of 10, shuffles 60 of 100
+  split 7 of 10, shuffles 80 of 100
+  split 8 of 10, shuffles 0 of 100
+  split 8 of 10, shuffles 20 of 100
+  split 8 of 10, shuffles 40 of 100
+  split 8 of 10, shuffles 60 of 100
+  split 8 of 10, shuffles 80 of 100
+  split 9 of 10, shuffles 0 of 100
+  split 9 of 10, shuffles 20 of 100
+  split 9 of 10, shuffles 40 of 100
+  split 9 of 10, shuffles 60 of 100
+  split 9 of 10, shuffles 80 of 100
+  split 10 of 10, shuffles 0 of 100
+  split 10 of 10, shuffles 20 of 100
+  split 10 of 10, shuffles 40 of 100
+  split 10 of 10, shuffles 60 of 100
+  split 10 of 10, shuffles 80 of 100
+washington days: 342 agents with 10+ in each half; rank correlation between halves +0.46, shuffled labels as high in 0 of 100 (p 0.010)
+  over 10 random halves: rank correlation median +0.44 (+0.37 to +0.47), p median 0.010 (0.010 to 0.010), p 0.05 or under in 10
+
+== moodle splits 10  (made 2026-12-22 20:17)
+  split 1 of 10, shuffles 0 of 100
+  split 1 of 10, shuffles 20 of 100
+  split 1 of 10, shuffles 40 of 100
+  split 1 of 10, shuffles 60 of 100
+  split 1 of 10, shuffles 80 of 100
+  split 2 of 10, shuffles 0 of 100
+  split 2 of 10, shuffles 20 of 100
+  split 2 of 10, shuffles 40 of 100
+  split 2 of 10, shuffles 60 of 100
+  split 2 of 10, shuffles 80 of 100
+  split 3 of 10, shuffles 0 of 100
+  split 3 of 10, shuffles 20 of 100
+  split 3 of 10, shuffles 40 of 100
+  split 3 of 10, shuffles 60 of 100
+  split 3 of 10, shuffles 80 of 100
+  split 4 of 10, shuffles 0 of 100
+  split 4 of 10, shuffles 20 of 100
+  split 4 of 10, shuffles 40 of 100
+  split 4 of 10, shuffles 60 of 100
+  split 4 of 10, shuffles 80 of 100
+  split 5 of 10, shuffles 0 of 100
+  split 5 of 10, shuffles 20 of 100
+  split 5 of 10, shuffles 40 of 100
+  split 5 of 10, shuffles 60 of 100
+  split 5 of 10, shuffles 80 of 100
+  split 6 of 10, shuffles 0 of 100
+  split 6 of 10, shuffles 20 of 100
+  split 6 of 10, shuffles 40 of 100
+  split 6 of 10, shuffles 60 of 100
+  split 6 of 10, shuffles 80 of 100
+  split 7 of 10, shuffles 0 of 100
+  split 7 of 10, shuffles 20 of 100
+  split 7 of 10, shuffles 40 of 100
+  split 7 of 10, shuffles 60 of 100
+  split 7 of 10, shuffles 80 of 100
+  split 8 of 10, shuffles 0 of 100
+  split 8 of 10, shuffles 20 of 100
+  split 8 of 10, shuffles 40 of 100
+  split 8 of 10, shuffles 60 of 100
+  split 8 of 10, shuffles 80 of 100
+  split 9 of 10, shuffles 0 of 100
+  split 9 of 10, shuffles 20 of 100
+  split 9 of 10, shuffles 40 of 100
+  split 9 of 10, shuffles 60 of 100
+  split 9 of 10, shuffles 80 of 100
+  split 10 of 10, shuffles 0 of 100
+  split 10 of 10, shuffles 20 of 100
+  split 10 of 10, shuffles 40 of 100
+  split 10 of 10, shuffles 60 of 100
+  split 10 of 10, shuffles 80 of 100
+moodle work: 79 agents with 10+ in each half; rank correlation between halves +0.80, shuffled labels as high in 0 of 100 (p 0.010)
+  over 10 random halves: rank correlation median +0.77 (+0.67 to +0.81), p median 0.010 (0.010 to 0.010), p 0.05 or under in 10
+moodle outcome: 79 agents with 10+ in each half; rank correlation between halves +0.80, shuffled labels as high in 0 of 100 (p 0.010)
+  over 10 random halves: rank correlation median +0.76 (+0.70 to +0.80), p median 0.010 (0.010 to 0.010), p 0.05 or under in 10
+
+== msha splits 10  (made 2026-12-22 20:17)
+  split 1 of 10, shuffles 0 of 100
+  split 1 of 10, shuffles 20 of 100
+  split 1 of 10, shuffles 40 of 100
+  split 1 of 10, shuffles 60 of 100
+  split 1 of 10, shuffles 80 of 100
+  split 2 of 10, shuffles 0 of 100
+  split 2 of 10, shuffles 20 of 100
+  split 2 of 10, shuffles 40 of 100
+  split 2 of 10, shuffles 60 of 100
+  split 2 of 10, shuffles 80 of 100
+  split 3 of 10, shuffles 0 of 100
+  split 3 of 10, shuffles 20 of 100
+  split 3 of 10, shuffles 40 of 100
+  split 3 of 10, shuffles 60 of 100
+  split 3 of 10, shuffles 80 of 100
+  split 4 of 10, shuffles 0 of 100
+  split 4 of 10, shuffles 20 of 100
+  split 4 of 10, shuffles 40 of 100
+  split 4 of 10, shuffles 60 of 100
+  split 4 of 10, shuffles 80 of 100
+  split 5 of 10, shuffles 0 of 100
+  split 5 of 10, shuffles 20 of 100
+  split 5 of 10, shuffles 40 of 100
+  split 5 of 10, shuffles 60 of 100
+  split 5 of 10, shuffles 80 of 100
+  split 6 of 10, shuffles 0 of 100
+  split 6 of 10, shuffles 20 of 100
+  split 6 of 10, shuffles 40 of 100
+  split 6 of 10, shuffles 60 of 100
+  split 6 of 10, shuffles 80 of 100
+  split 7 of 10, shuffles 0 of 100
+  split 7 of 10, shuffles 20 of 100
+  split 7 of 10, shuffles 40 of 100
+  split 7 of 10, shuffles 60 of 100
+  split 7 of 10, shuffles 80 of 100
+  split 8 of 10, shuffles 0 of 100
+  split 8 of 10, shuffles 20 of 100
+  split 8 of 10, shuffles 40 of 100
+  split 8 of 10, shuffles 60 of 100
+  split 8 of 10, shuffles 80 of 100
+  split 9 of 10, shuffles 0 of 100
+  split 9 of 10, shuffles 20 of 100
+  split 9 of 10, shuffles 40 of 100
+  split 9 of 10, shuffles 60 of 100
+  split 9 of 10, shuffles 80 of 100
+  split 10 of 10, shuffles 0 of 100
+  split 10 of 10, shuffles 20 of 100
+  split 10 of 10, shuffles 40 of 100
+  split 10 of 10, shuffles 60 of 100
+  split 10 of 10, shuffles 80 of 100
+msha days: 104 agents with 10+ in each half; rank correlation between halves +0.90, shuffled labels as high in 0 of 100 (p 0.010)
+  over 10 random halves: rank correlation median +0.86 (+0.80 to +0.90), p median 0.010 (0.010 to 0.010), p 0.05 or under in 10
+msha outcome: 104 agents with 10+ in each half; rank correlation between halves +0.84, shuffled labels as high in 0 of 100 (p 0.010)
+  over 10 random halves: rank correlation median +0.86 (+0.82 to +0.90), p median 0.010 (0.010 to 0.010), p 0.05 or under in 10
+
+== washington alike  (made 2026-12-22 20:15)
+  split 1 of 1, shuffles 0 of 100
+  split 1 of 1, shuffles 20 of 100
+  split 1 of 1, shuffles 40 of 100
+  split 1 of 1, shuffles 60 of 100
+  split 1 of 1, shuffles 80 of 100
+washington days: 342 agents with 10+ in each half; rank correlation between halves +0.46, shuffled labels within like cases as high in 0 of 100 (p 0.010)
+
+== llm-training metric rounds  (made 2026-12-23 14:09)
+  split 1 of 1, shuffles 0 of 100
+  split 1 of 1, shuffles 20 of 100
+  split 1 of 1, shuffles 40 of 100
+  split 1 of 1, shuffles 60 of 100
+  split 1 of 1, shuffles 80 of 100
+llm-training rounds: 21 agents with 10+ in each half; rank correlation between halves +0.44, shuffled labels as high in 5 of 100 (p 0.059)
+llm-training outcome: 0 agents with 10+ in each half; rank correlation between halves -, shuffled labels as high in 0 of 100 (p 0.010)
+
+== llm-training own  (made 2026-12-23 14:08)
+  split 1 of 1, shuffles 0 of 100
+  split 1 of 1, shuffles 20 of 100
+  split 1 of 1, shuffles 40 of 100
+  split 1 of 1, shuffles 60 of 100
+  split 1 of 1, shuffles 80 of 100
+llm-training minutes: 25 agents with 10+ in each half, own pull taken out; rank correlation between halves -0.32, shuffled labels as high in 99 of 100 (p 0.990)
+llm-training outcome: 4 agents with 10+ in each half, own pull taken out; rank correlation between halves -, shuffled labels as high in 0 of 100 (p 0.010)
+
+== llm-training dates  (made 2026-12-23 14:09)
+  split 1 of 1, shuffles 0 of 100
+  split 1 of 1, shuffles 20 of 100
+  split 1 of 1, shuffles 40 of 100
+  split 1 of 1, shuffles 60 of 100
+  split 1 of 1, shuffles 80 of 100
+llm-training minutes: 13 agents with 10+ in each half (early and late); rank correlation between halves +0.09, shuffled labels as high in 61 of 100 (p 0.614)
+llm-training outcome: 3 agents with 10+ in each half (early and late); rank correlation between halves -, shuffled labels as high in 0 of 100 (p 0.010)
+
+== llm-training step initialise  (made 2026-12-23 14:09)
+  split 1 of 1, shuffles 0 of 100
+  split 1 of 1, shuffles 20 of 100
+  split 1 of 1, shuffles 40 of 100
+  split 1 of 1, shuffles 60 of 100
+  split 1 of 1, shuffles 80 of 100
+llm-training minutes: 21 agents with 10+ in each half; rank correlation between halves -0.04, shuffled labels as high in 54 of 100 (p 0.545)
+llm-training outcome: 0 agents with 10+ in each half; rank correlation between halves -, shuffled labels as high in 0 of 100 (p 0.010)
+
+== llm-training step evaluate  (made 2026-12-23 14:09)
+  split 1 of 1, shuffles 0 of 100
+  split 1 of 1, shuffles 20 of 100
+  split 1 of 1, shuffles 40 of 100
+  split 1 of 1, shuffles 60 of 100
+  split 1 of 1, shuffles 80 of 100
+llm-training minutes: 21 agents with 10+ in each half; rank correlation between halves -0.26, shuffled labels as high in 87 of 100 (p 0.871)
+llm-training outcome: 0 agents with 10+ in each half; rank correlation between halves -, shuffled labels as high in 0 of 100 (p 0.010)
+
+== cincinnati-fleet dates  (made 2026-12-23 10:26)
+  split 1 of 1, shuffles 0 of 100
+  split 1 of 1, shuffles 20 of 100
+  split 1 of 1, shuffles 40 of 100
+  split 1 of 1, shuffles 60 of 100
+  split 1 of 1, shuffles 80 of 100
+cincinnati-fleet downtime hours: 18 agents with 10+ in each half (early and late); rank correlation between halves -0.17, shuffled labels as high in 52 of 100 (p 0.525)
+cincinnati-fleet outcome: 14 agents with 10+ in each half (early and late); rank correlation between halves -0.10, shuffled labels as high in 72 of 100 (p 0.723)
+
+== llm-training alike  (made 2026-12-23 14:14)
+  split 1 of 1, shuffles 0 of 100
+  split 1 of 1, shuffles 20 of 100
+  split 1 of 1, shuffles 40 of 100
+  split 1 of 1, shuffles 60 of 100
+  split 1 of 1, shuffles 80 of 100
+llm-training minutes: 25 agents with 10+ in each half; rank correlation between halves -0.33, shuffled labels within like cases as high in 98 of 100 (p 0.980)
+llm-training outcome: 4 agents with 10+ in each half; rank correlation between halves -, shuffled labels within like cases as high in 0 of 100 (p 0.010)
+
+== llm-training splits 10  (made 2026-12-23 14:13)
+  split 1 of 10, shuffles 0 of 100
+  split 1 of 10, shuffles 20 of 100
+  split 1 of 10, shuffles 40 of 100
+  split 1 of 10, shuffles 60 of 100
+  split 1 of 10, shuffles 80 of 100
+  split 2 of 10, shuffles 0 of 100
+  split 2 of 10, shuffles 20 of 100
+  split 2 of 10, shuffles 40 of 100
+  split 2 of 10, shuffles 60 of 100
+  split 2 of 10, shuffles 80 of 100
+  split 3 of 10, shuffles 0 of 100
+  split 3 of 10, shuffles 20 of 100
+  split 3 of 10, shuffles 40 of 100
+  split 3 of 10, shuffles 60 of 100
+  split 3 of 10, shuffles 80 of 100
+  split 4 of 10, shuffles 0 of 100
+  split 4 of 10, shuffles 20 of 100
+  split 4 of 10, shuffles 40 of 100
+  split 4 of 10, shuffles 60 of 100
+  split 4 of 10, shuffles 80 of 100
+  split 5 of 10, shuffles 0 of 100
+  split 5 of 10, shuffles 20 of 100
+  split 5 of 10, shuffles 40 of 100
+  split 5 of 10, shuffles 60 of 100
+  split 5 of 10, shuffles 80 of 100
+  split 6 of 10, shuffles 0 of 100
+  split 6 of 10, shuffles 20 of 100
+  split 6 of 10, shuffles 40 of 100
+  split 6 of 10, shuffles 60 of 100
+  split 6 of 10, shuffles 80 of 100
+  split 7 of 10, shuffles 0 of 100
+  split 7 of 10, shuffles 20 of 100
+  split 7 of 10, shuffles 40 of 100
+  split 7 of 10, shuffles 60 of 100
+  split 7 of 10, shuffles 80 of 100
+  split 8 of 10, shuffles 0 of 100
+  split 8 of 10, shuffles 20 of 100
+  split 8 of 10, shuffles 40 of 100
+  split 8 of 10, shuffles 60 of 100
+  split 8 of 10, shuffles 80 of 100
+  split 9 of 10, shuffles 0 of 100
+  split 9 of 10, shuffles 20 of 100
+  split 9 of 10, shuffles 40 of 100
+  split 9 of 10, shuffles 60 of 100
+  split 9 of 10, shuffles 80 of 100
+  split 10 of 10, shuffles 0 of 100
+  split 10 of 10, shuffles 20 of 100
+  split 10 of 10, shuffles 40 of 100
+  split 10 of 10, shuffles 60 of 100
+  split 10 of 10, shuffles 80 of 100
+llm-training minutes: 25 agents with 10+ in each half; rank correlation between halves -0.33, shuffled labels as high in 99 of 100 (p 0.990)
+  over 10 random halves: rank correlation median -0.08 (-0.53 to +0.11), p median 0.861 (0.624 to 1.000), p 0.05 or under in 0
+llm-training outcome: 4 agents with 10+ in each half; rank correlation between halves -, shuffled labels as high in 0 of 100 (p 0.010)
+
+== llm-training metric IFEval step leaderboard agent upload batch least 5  (made 2026-12-23 17:38)
+llm-training: 2775 records, each read by its agent at upload
+  split 1 of 1, shuffles 0 of 100
+  split 1 of 1, shuffles 20 of 100
+  split 1 of 1, shuffles 40 of 100
+  split 1 of 1, shuffles 60 of 100
+  split 1 of 1, shuffles 80 of 100
+llm-training IFEval: 38 agents with 5+ in each half (by batch); rank correlation between halves +0.49, shuffled labels as high in 0 of 100 (p 0.010)
+llm-training outcome: 38 agents with 5+ in each half (by batch); rank correlation between halves +0.64, shuffled labels as high in 0 of 100 (p 0.010)
+
+== llm-training metric MMLU-PRO step leaderboard agent upload batch least 5  (made 2026-12-23 17:39)
+llm-training: 2778 records, each read by its agent at upload
+  split 1 of 1, shuffles 0 of 100
+  split 1 of 1, shuffles 20 of 100
+  split 1 of 1, shuffles 40 of 100
+  split 1 of 1, shuffles 60 of 100
+  split 1 of 1, shuffles 80 of 100
+llm-training MMLU-PRO: 38 agents with 5+ in each half (by batch); rank correlation between halves +0.44, shuffled labels as high in 1 of 100 (p 0.020)
+llm-training outcome: 38 agents with 5+ in each half (by batch); rank correlation between halves +0.64, shuffled labels as high in 0 of 100 (p 0.010)
+
+== llm-training metric BBH step leaderboard agent upload batch least 5  (made 2026-12-23 17:39)
+llm-training: 2777 records, each read by its agent at upload
+  split 1 of 1, shuffles 0 of 100
+  split 1 of 1, shuffles 20 of 100
+  split 1 of 1, shuffles 40 of 100
+  split 1 of 1, shuffles 60 of 100
+  split 1 of 1, shuffles 80 of 100
+llm-training BBH: 38 agents with 5+ in each half (by batch); rank correlation between halves +0.51, shuffled labels as high in 0 of 100 (p 0.010)
+llm-training outcome: 38 agents with 5+ in each half (by batch); rank correlation between halves +0.64, shuffled labels as high in 0 of 100 (p 0.010)
+
+== llm-training metric MATH Lvl 5 step leaderboard agent upload batch least 5  (made 2026-12-23 17:39)
+llm-training: 2688 records, each read by its agent at upload
+  split 1 of 1, shuffles 0 of 100
+  split 1 of 1, shuffles 20 of 100
+  split 1 of 1, shuffles 40 of 100
+  split 1 of 1, shuffles 60 of 100
+  split 1 of 1, shuffles 80 of 100
+llm-training MATH Lvl 5: 34 agents with 5+ in each half (by batch); rank correlation between halves +0.38, shuffled labels as high in 1 of 100 (p 0.020)
+llm-training outcome: 34 agents with 5+ in each half (by batch); rank correlation between halves +0.63, shuffled labels as high in 0 of 100 (p 0.010)
+
+== llm-training metric GPQA step leaderboard agent upload batch least 5  (made 2026-12-23 17:39)
+llm-training: 2643 records, each read by its agent at upload
+  split 1 of 1, shuffles 0 of 100
+  split 1 of 1, shuffles 20 of 100
+  split 1 of 1, shuffles 40 of 100
+  split 1 of 1, shuffles 60 of 100
+  split 1 of 1, shuffles 80 of 100
+llm-training GPQA: 35 agents with 5+ in each half (by batch); rank correlation between halves +0.15, shuffled labels as high in 15 of 100 (p 0.158)
+llm-training outcome: 35 agents with 5+ in each half (by batch); rank correlation between halves +0.55, shuffled labels as high in 0 of 100 (p 0.010)
+
+== llm-training metric MUSR step leaderboard agent upload batch least 5  (made 2026-12-23 17:39)
+llm-training: 2774 records, each read by its agent at upload
+  split 1 of 1, shuffles 0 of 100
+  split 1 of 1, shuffles 20 of 100
+  split 1 of 1, shuffles 40 of 100
+  split 1 of 1, shuffles 60 of 100
+  split 1 of 1, shuffles 80 of 100
+llm-training MUSR: 38 agents with 5+ in each half (by batch); rank correlation between halves +0.38, shuffled labels as high in 1 of 100 (p 0.020)
+llm-training outcome: 38 agents with 5+ in each half (by batch); rank correlation between halves +0.64, shuffled labels as high in 0 of 100 (p 0.010)
+
+== llm-training dates metric average step leaderboard agent upload least 5  (made 2026-12-23 17:38)
+llm-training: 2578 records, each read by its agent at upload
+  split 1 of 1, shuffles 0 of 100
+  split 1 of 1, shuffles 20 of 100
+  split 1 of 1, shuffles 40 of 100
+  split 1 of 1, shuffles 60 of 100
+  split 1 of 1, shuffles 80 of 100
+llm-training average: 18 agents with 5+ in each half (early and late); rank correlation between halves +0.26, shuffled labels as high in 5 of 100 (p 0.059)
+llm-training outcome: 18 agents with 5+ in each half (early and late); rank correlation between halves +0.55, shuffled labels as high in 0 of 100 (p 0.010)
+
+== llm-training metric average step leaderboard agent upload batch least 5  (made 2026-12-23 17:38)
+llm-training: 2578 records, each read by its agent at upload
+  split 1 of 1, shuffles 0 of 100
+  split 1 of 1, shuffles 20 of 100
+  split 1 of 1, shuffles 40 of 100
+  split 1 of 1, shuffles 60 of 100
+  split 1 of 1, shuffles 80 of 100
+llm-training average: 33 agents with 5+ in each half (by batch); rank correlation between halves +0.05, shuffled labels as high in 40 of 100 (p 0.406)
+llm-training outcome: 33 agents with 5+ in each half (by batch); rank correlation between halves +0.59, shuffled labels as high in 0 of 100 (p 0.010)
+
+== llm-training metric average step leaderboard agent upload batch  (made 2026-12-23 17:38)
+llm-training: 2578 records, each read by its agent at upload
+  split 1 of 1, shuffles 0 of 100
+  split 1 of 1, shuffles 20 of 100
+  split 1 of 1, shuffles 40 of 100
+  split 1 of 1, shuffles 60 of 100
+  split 1 of 1, shuffles 80 of 100
+llm-training average: 15 agents with 10+ in each half (by batch); rank correlation between halves -0.35, shuffled labels as high in 88 of 100 (p 0.881)
+llm-training outcome: 15 agents with 10+ in each half (by batch); rank correlation between halves +0.75, shuffled labels as high in 0 of 100 (p 0.010)
 

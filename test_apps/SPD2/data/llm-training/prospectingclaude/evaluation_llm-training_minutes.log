@@ -1,0 +1,10 @@
+llm-training minutes: 500 projects tested, saved in evaluation-minutes.json
+  whole project: model 23%, baseline 22%, scored on 135 (forecast: model 218, baseline 136, both 135, of 500)
+  ratio error: model 30%, baseline 28%; the model closer on 53, further on 73, sign test p 0.0901, by fold p 0.25 (5 folds)
+  over at r 0.5 (nominal 0.50): model 0.40, baseline 0.43
+  over at r 0.8 (nominal 0.20): model 0.30, baseline 0.31
+  over at r 0.9 (nominal 0.10): model 0.24, baseline 0.25
+  step evaluate (n 247): model 18%, plain 50%, over at r 0.5 / 0.8 0.40 / 0.29
+  step initialise (n 247): model 43%, plain 47%, over at r 0.5 / 0.8 0.58 / 0.47
+  step train (n 247): model 14%, plain 53%, over at r 0.5 / 0.8 0.35 / 0.23
+  step upload (n 253): model 100%, plain 99%, over at r 0.5 / 0.8 0.24 / 0.16

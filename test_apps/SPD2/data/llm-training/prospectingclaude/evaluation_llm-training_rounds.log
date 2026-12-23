@@ -1,0 +1,7 @@
+llm-training rounds: 500 projects tested, saved in evaluation-rounds.json
+  whole project: model 14%, baseline 14%, scored on 215 (forecast: model 215, baseline 215, both 215, of 500)
+  ratio error: model 14%, baseline 14%; the model closer on 36, further on 61, sign test p 0.0144, by fold p 0.5 (5 folds)
+  over at r 0.5 (nominal 0.50): model 0.68, baseline 0.68
+  over at r 0.8 (nominal 0.20): model 0.43, baseline 0.43
+  over at r 0.9 (nominal 0.10): model 0.37, baseline 0.37
+  step train (n 500): model 14%, plain 20%, over at r 0.5 / 0.8 0.68 / 0.43

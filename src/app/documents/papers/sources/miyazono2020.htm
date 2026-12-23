@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>SourceCred: An Introduction to Calculating Cred and Grain | Protocol Labs Research</title>
+
+    <link rel="canonical" href="index.html">
+    
+    
+
+    
+    <meta name="title" content="SourceCred: An Introduction to Calculating Cred and Grain | Protocol Labs Research">
+    <meta name="description" content="You may not know that Protocol Labs is a supporter of an open-source governance and sustainability project called SourceCred. As a participant in a small SourceCred meetup last month, I learned enough about the underlying algorithm that I wrote up an explainer for their documentation repo and thought it might be interesting to share it here as well.">
+    <meta name="image" property="og:image" content="https://research.protocol.ai/images/pl_research_card.png">
+    <meta name="author" content="Protocol Labs Research">
+
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SourceCred: An Introduction to Calculating Cred and Grain | Protocol Labs Research">
+    <meta name="twitter:description" content="You may not know that Protocol Labs is a supporter of an open-source governance and sustainability project called SourceCred. As a participant in a small SourceCred meetup last month, I learned enough about the underlying algorithm that I wrote up an explainer for their documentation repo and thought it might be interesting to share it here as well.">
+    <meta name="twitter:image" content="https://research.protocol.ai/images/pl_research_card.png">
+    <meta name="twitter:site" content="@ProtoResearch">
+
+    
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="SourceCred: An Introduction to Calculating Cred and Grain | Protocol Labs Research">
+    <meta property="og:description" content="You may not know that Protocol Labs is a supporter of an open-source governance and sustainability project called SourceCred. As a participant in a small SourceCred meetup last month, I learned enough about the underlying algorithm that I wrote up an explainer for their documentation repo and thought it might be interesting to share it here as well.">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:alt" content="Protocol Labs Research">
+    <meta property="og:site_name" content="Protocol Labs Research">
+    <meta property="og:url" content="https://research.protocol.ai/blog/2020/sourcecred-an-introduction-to-calculating-cred-and-grain/">
+    <meta property="og:locale" content="en_US">
+
+    
+    
+
+    <meta name="generator" content="Hugo 0.119.0">
+
+    
+    <link rel="stylesheet" href="../../../css/main.min.519f2d9273bb791bd3e6cd05d2a354c5a33f50a0c203cf421907888fd0a32092.css" integrity="sha256-UZ8tknO7eRvT5s0F0qNUxaM/UKDCA89CGQeIj9CjIJI=" media="screen, print">
+    <link rel="shortcut icon" href="../../../favicon.ico" type="image/x-icon">
+    <link rel="icon" href="../../../favicon.ico" type="image/x-icon">
+
+    
+    <link rel="stylesheet" type="text/css" href="../../../js/leaflet/leaflet.css" />
+    <script type="text/javascript" src="../../../js/leaflet/leaflet.js"></script>
+
+  </head>
+
+  <body class="font-body min-w-site text-base text-black leading-normal subpixel-antialiased antialiased">
+<div id="plrd-banner" style="position:sticky;top:0;z-index:9999;background:#0f172a;color:#fff;padding:10px 16px;text-align:center;font-family:inherit;font-size:15px;line-height:1.4;">Protocol Labs Research is now <strong>PL&nbsp;R&amp;D</strong> &mdash; <a href="https://www.plrd.org/" style="color:#7dd3fc;text-decoration:underline;">visit plrd.org &rarr;</a></div>
+
+    <div class="block"></div>
+
+<nav class="w-full top-0 z-30 bg-white opacity-100 text-big" data-selector="nav" on-swipe-left="toggleOffCanvasNav">
+  <div class="z-50 max-w-screen mx-auto px-4 md:px-10 py-4 md:py-8 flex justify-end items-center" data-selector="nav-contents">
+    <a href="../../../index.html" class="flex items-center mr-auto">
+      <img src="../../../images/pl_research_logo.svg" class="h-20 md:h-24" alt="Protocol Labs Research">
+    </a>
+
+    <div class="h-8 flex items-center md:hidden mt-0 pt-1" on-click="toggleOffCanvasNav">
+      <img src="../../../icons/menu.svg" width="20px">
+    </div>
+
+    <div class="hidden md:flex items-center w-auto -mr-4">
+      
+      
+        <div class="group relative inline-block align-middle mt-0 hover:text-blue">
+          <a href="../../../about.html" class="relative inline-block mx-4 align-middle">
+            <span>About</span>
+
+            
+
+            
+          </a>
+
+          
+        </div>
+      
+        <div class="group relative inline-block align-middle mt-0 hover:text-blue">
+          <a href="../../../people/index.html" class="relative inline-block mx-4 align-middle">
+            <span>People</span>
+
+            
+
+            
+          </a>
+
+          
+        </div>
+      
+        <div class="group relative inline-block align-middle mt-0 hover:text-blue">
+          <a href="../../../research.html" class="relative inline-block mx-4 align-middle">
+            <span>Research</span>
+
+            
+              <svg width="8" height="4" xmlns="http://www.w3.org/2000/svg" class="inline-block fill-current ml-1">
+  <path d="M0 0l4 4 4-4z" fill="currentColor" fill-rule="nonzero"/>
+</svg>
+
+            
+
+            
+          </a>
+
+          
+            <div class="hidden group-hover:block absolute top-100 bg-black w-40 p-4 z-30">
+              
+                <a href="../../../groups/index.html" class="relative block mt-0 hover:text-blue align-middle text-white mb-4">
+                  <span>Groups</span>
+
+                  
+                </a>
+              
+                <a href="../../../areas/index.html" class="relative block mt-0 hover:text-blue align-middle text-white mb-4">
+                  <span>Areas</span>
+
+                  
+                </a>
+              
+                <a href="../../../talks/index.html" class="relative block mt-0 hover:text-blue align-middle text-white mb-4">
+                  <span>Talks</span>
+
+                  
+                </a>
+              
+                <a href="../../../publications/index.html" class="relative block mt-0 hover:text-blue align-middle text-white mb-4">
+                  <span>Publications</span>
+
+                  
+                </a>
+              
+                <a href="../../../tutorials/index.html" class="relative block mt-0 hover:text-blue align-middle text-white mb-4">
+                  <span>Tutorials</span>
+
+                  
+                </a>
+              
+            </div>
+          
+        </div>
+      
+        <div class="group relative inline-block align-middle mt-0 hover:text-blue">
+          <a href="../../../outreach/index.html" class="relative inline-block mx-4 align-middle">
+            <span>Outreach</span>
+
+            
+
+            
+          </a>
+
+          
+        </div>
+      
+        <div class="group relative inline-block align-middle mt-0 hover:text-blue">
+          <a href="../../index.html" class="relative inline-block mx-4 align-middle">
+            <span>Blog</span>
+
+            
+
+            
+              <div class="absolute inset-x-0 border border-black"></div>
+            
+          </a>
+
+          
+        </div>
+      
+    </div>
+    <div class="h-8 flex items-center ml-8 mt-0 pt-1" id="search-button" onclick="showOffCanvasSearch()">
+      
+      <img src="../../../icons/search.svg" width="20px">
+    </div>
+  </div>
+
+</nav>
+
+    <div id="off-canvas-nav" class="z-50 fixed top-0 left-0 right-0 bottom-0 bg-white py-4 md:py-8 overflow-y-auto max-h-screen">
+  <div class="flex justify-between items-center mb-12 px-4 md:px-10" on-swipe-right="toggleOffCanvasNav">
+    <a href="../../../index.html" class="flex items-center mr-auto">
+      <img src="../../../images/pl_research_logo.svg" class="h-20 md:h-24" alt="Protocol Labs Research">
+    </a>
+
+    <div class="flex-shrink-0" on-click="toggleOffCanvasNav">
+      <svg width="20" height="20" viewBox="0 0 31 31" xmlns="http://www.w3.org/2000/svg" class="fill-current">
+  <path d="M1.354 1.354l28.284 28.284m-28.284 0L29.638 1.354" stroke="#131316" stroke-width="2" fill="none" fill-rule="evenodd"/>
+</svg>
+
+    </div>
+  </div>
+
+  
+  
+    <div class="relative pt-4 mb-4">
+
+      <a href="../../../about.html" class="font-light text-md relative inline-block align-middle mx-4 mb-4">
+        <span>About</span>
+
+        
+      </a>
+
+      
+    </div>
+  
+    <div class="relative pt-4 mb-4">
+
+      <a href="../../../people/index.html" class="font-light text-md relative inline-block align-middle mx-4 mb-4">
+        <span>People</span>
+
+        
+      </a>
+
+      
+    </div>
+  
+    <div class="relative pt-4 mb-4">
+
+      <a href="../../../research.html" class="font-light text-md relative inline-block align-middle mx-4 mb-4">
+        <span>Research</span>
+
+        
+      </a>
+
+      
+        <div class="flex flex-col items-start justify-start mb-4 pl-8 pt-4">
+          
+            <a href="../../../groups/index.html" class="inline-block font-light relative mb-4 text-gray-700">
+              <span>Groups</span>
+
+              
+            </a>
+          
+            <a href="../../../areas/index.html" class="inline-block font-light relative mb-4 text-gray-700">
+              <span>Areas</span>
+
+              
+            </a>
+          
+            <a href="../../../talks/index.html" class="inline-block font-light relative mb-4 text-gray-700">
+              <span>Talks</span>
+
+              
+            </a>
+          
+            <a href="../../../publications/index.html" class="inline-block font-light relative mb-4 text-gray-700">
+              <span>Publications</span>
+
+              
+            </a>
+          
+            <a href="../../../tutorials/index.html" class="inline-block font-light relative mb-4 text-gray-700">
+              <span>Tutorials</span>
+
+              
+            </a>
+          
+        </div>
+      
+    </div>
+  
+    <div class="relative pt-4 mb-4">
+
+      <a href="../../../outreach/index.html" class="font-light text-md relative inline-block align-middle mx-4 mb-4">
+        <span>Outreach</span>
+
+        
+      </a>
+
+      
+    </div>
+  
+    <div class="relative pt-4 mb-4">
+
+      <a href="../../index.html" class="font-light text-md relative inline-block align-middle mx-4 mb-4">
+        <span>Blog</span>
+
+        
+      </a>
+
+      
+    </div>
+  
+</div>
+
+    <div id="off-canvas-search" class="z-50 fixed top-0 left-0 right-0 bottom-0 bg-white py-4 md:py-8 overflow-y-auto max-h-screen">
+  <div class="relative max-w-screen mx-auto mb-12 px-4 md:px-10">
+    <div class="flex justify-between items-center mb-12" on-swipe-right="toggleOffCanvasSearch">
+      <a href="../../../index.html" class="flex items-center mr-auto">
+        <img src="../../../images/pl_research_logo.svg" class="h-20 md:h-24" alt="Protocol Labs Research">
+      </a>
+
+      <div class="flex-shrink-0" on-click="toggleOffCanvasSearch">
+        <svg width="20" height="20" viewBox="0 0 31 31" xmlns="http://www.w3.org/2000/svg" class="fill-current">
+  <path d="M1.354 1.354l28.284 28.284m-28.284 0L29.638 1.354" stroke="#131316" stroke-width="2" fill="none" fill-rule="evenodd"/>
+</svg>
+
+      </div>
+    </div>
+
+
+    <input id="searchInput" tabindex="0" class="outline-none leading-cavernous appearance-none bg-transparent border-b-2 border-black w-full pr-12 leading-tight h-12 mb-4" placeholder="Search">
+
+    <div class="md:w-2/3" id="searchResults">
+    </div>
+  </div>
+</div>
+
+
+
+
+<script type="text/javascript" src="../../../js/fuse.32195737929df2c8096e855a5789cbb3f1331224d9169e8705493e7008f47df8.js" integrity=sha256-MhlXN5Kd8sgJboVaV4nLs/EzEiTZFp6HBUk&#43;cAj0ffg&#61;></script>
+<script type="text/javascript" src="../../../js/fastsearch.5ba8d3afefd5d4e87cc5f154b30f3e25b190ea795789c6d5be34c0163d9422e9.js" integrity=sha256-W6jTr&#43;/V1Oh8xfFUsw8&#43;JbGQ6nlXicbVvjTAFj2UIuk&#61;></script>
+
+
+    <div class="w-full pb-24 md:pb-30">
+      
+  <div class="max-w-screen mx-auto px-4 md:px-10 pt-8">
+
+    <div class="flex flex-col items-center lg:items-start lg:flex-row lg:justify-between">
+
+      <div class="w-full mb-12 lg:w-3/5">
+
+        <div class="text-sm text-gray-700 mb-1">
+<span>2020-03-19</span>
+
+
+  
+    <span class="mx-0 text-blue">/</span>
+
+    <span><a class="hover:text-blue" href="../../../categories/blog/index.html">Blog</a></span>
+  
+
+
+</div>
+
+
+        <div class="text-lg md:text-larger mb-4 leading-tight">
+          SourceCred: an introduction to calculating cred and grain
+        </div>
+
+        
+
+
+  
+    <div class="text-sm text-gray-700">
+      <img class="inline-block mr-2" src="../../../images/icon/user.svg">
+      
+      
+        <span class="inline-block mb-0">
+            <a class="hover:text-blue" href="../../../authors/evan-miyazono/index.html">Evan Miyazono</a>
+              </span>
+    </div>
+  
+
+
+
+
+  
+
+
+
+
+  
+
+
+
+        <div class="page-content pt-8 mb-20">
+          <p><em>You may not know that Protocol Labs is a supporter of an open-source governance and sustainability project called <a href="https://sourcecred.io/">SourceCred</a>.  As a participant in a small SourceCred meetup last month, I learned enough about the underlying algorithm that I wrote up an explainer for their <a href="https://www.github.com/sourcecred/docs/">documentation repo</a> and thought it might be interesting to share it here as well.  Everyone at PL is incredibly excited by the potential of SourceCred; if you are too after reading this, I&rsquo;d strongly recommend visiting their <a href="https://discourse.sourcecred.io/">Discourse</a> or their <a href="https://discord.gg/cefmuPH">Discord</a>.  You&rsquo;ll get some cred just for stopping by the weekly community call in Discord on Tuesdays.  If that&rsquo;s got your curiosity, by all means, please read on.</em></p>
+<p> </p>
+<p>I’m starting from the assumption that you have some familiarity with the SourceCred project. If you don’t, then I’d suggest you check out Dandelion&rsquo;s <a href="https://www.youtube.com/watch?v=yVTqRLekRl4">20-minute talk (+Qs) from SustainWeb3</a>.</p>
+<p>I’m going to throw around a little math, but you should be able to get a solid intuition on this if you’re comfortable talking about a <a href="https://en.wikipedia.org/wiki/Graph_theory">graph</a> as a set of nodes and edges, where the edges connect nodes, can be directed, and can have weights. I’ll also explain <a href="https://en.wikipedia.org/wiki/PageRank">the PageRank algorithm</a>, which computes “importance” of nodes in a graph based on the “importance” of nodes connected to it, and I’ll motivate the intuition behind it as well when I cover it. Still, if you like having a strong formal background, Brilliant.com’s explanation of <a href="https://brilliant.org/wiki/markov-chains/#transition-matrices">Markov Chains</a>, <a href="https://brilliant.org/wiki/stationary-distributions/">Stationary Distributions</a> and <a href="https://brilliant.org/practice/basic-markov-chains">their quiz</a> are more than sufficient. If you just want to get to the explanation, I&rsquo;ll also define terms as they come up.</p>
+<h2 id="the-high-level-overview">The high-level overview</h2>
+<p>SourceCred takes information about contributions and generates what we call a contribution graph, and this post will first explain what that graph is and where it comes from. We then discuss how, from this contribution graph, SourceCred runs the CredRank algorithm to generate cred scores. This graph of cred is then used to distribute grain. The grain can then be kept or traded, and soon will be able to be used to influence the contribution graph. This overall process is diagrammed in the figure below.</p>
+<p><img src="sourcecred_overview1.svg" alt="SourceCred overview"></p>
+<blockquote>
+<p>Figure 1. A very high-level overview of how SourceCred allocates cred and grain, distinguishing between actions taken by contributors and those taken by the SourceCred algorithm.</p>
+</blockquote>
+<p>The rest of this document first outlines how collaboration data is gathered and structured, goes into how the exact amounts of cred and grain are calculated, and ends with some future directions SourceCred as a project is considering.</p>
+<h2 id="components-of-contributing-in-sourcecred">Components of contributing in SourceCred</h2>
+<p>SourceCred first generates a contribution graph from the input data. In this graph, a node is a contributor or contribution, and an edge represents some sort of connection between nodes. These connections are intended to include all possible ways in which a contribution or contributor on a platform can express dependencies, thanks, or flows of value. Examples would look like anything from a mention on a forum post to liking or merging a PR on GitHub.</p>
+<p>It&rsquo;s worth pausing for a moment to make a distinction.  In graph theory, a <strong>weighted graph</strong> has weights on the edges, whereas the SourceCred <strong>contribution graph</strong> has weights on both edges and nodes and a few extra features.  I&rsquo;ll probably manage not to talk about weighted graphs unless I&rsquo;m talking about an example from graph theory.</p>
+<h4 id="nodes">Nodes</h4>
+<p>Contributions are represented as nodes in the graph and are given addresses to identify them uniquely. These addresses include a prefix, which takes the form: <code>[organization making the plugin that generates the node] + [name of the plugin] + [type of contribution]</code> (e.g. topic/post/user/like).</p>
+<p>Contributors are also represented as nodes in the graph. These nodes are similarly prefixed and connected to contributions with directed edges, as illustrated in the figure below. For example, if an author node creates an issue, the author node gets an incoming edge from the issue node. Or if an author of a Discourse post mentions another contributor in the post, the post creates an outbound edge coming from the author.</p>
+<p>Lastly, initiatives are another type of node that serve as a high-level place to connect relevant nodes and discuss governance. An initiative is similar to a tracking issue but generalized across the contribution graph, providing a way to organize planned work for a well-scoped task.</p>
+<h4 id="weights">Weights</h4>
+<p>Both nodes and edges have weights, and an edge object in the SourceCred implementation can have forward and backward weight. We’ll get into what these weights mean shortly, but, for now, it’s worth noting that these weights can easily be set by address prefix. Setting by prefix is implemented as a multiplicative update; for example, setting issue comments to be worth twice an issue emoji reaction creates a 2:1 ratio that is preserved by decreasing GitHub’s edge weights by a factor of 2 relative to those of Discourse. Additionally, an edge can start and end on the same node (loops), which could be relevant when a piece of content is edited or a contribution references itself.</p>
+<p><img src="sourcecred_contribution_graph.svg" alt="SourceCred contribution graph"></p>
+<blockquote>
+<p>Figure 2: An example of a contribution graph, where the nodes include three different contributors, each making a contribution.  The directed, weighted edges are connections between the contributions. It’s a <a href="https://en.wikipedia.org/wiki/Graph_theory#Directed_graph">directed graph</a> with weights on nodes and edges.  How weights (in violet) are assigned will be covered in the section on generating the contribution graph.</p>
+</blockquote>
+<h4 id="timestamps">Timestamps</h4>
+<p>Additionally, because edges are associated with actions or events, they will always have a timestamp that corresponds to when the action or event occurred. Nodes don&rsquo;t need a timestamp since the edge will carry information about the moment of the contribution.</p>
+<h4 id="summary-up-to-this-point">Summary up to this point</h4>
+<p>We know about the components of the contribution graph, their properties, and how they fit together. Now let’s cover how they’re generated.</p>
+<h2 id="generating-the-contribution-graph">Generating the contribution graph</h2>
+<h4 id="plugins">Plugins</h4>
+<p>SourceCred uses APIs of collaboration platforms to gather information about contributions. There are currently plugins for GitHub and Discourse (<a href="https://github.com/sourcecred/sourcecred/tree/master/src/plugins">code</a>), and we’re enthusiastic about having more so that we can account for contributions in different venues. This includes Discord (in progress) and could extend to Twitter, Reddit, or citations on the <a href="https://arxiv.org/">arXiv</a> or <a href="https://eprint.iacr.org/">ePrint</a>.</p>
+<h4 id="weight-parameters">Weight parameters</h4>
+<p>Because these plugins incorporate data from all sorts of contributions and output a single directed graph with weights (for nodes and edges), there needs to be a way to compare actions quantitatively (e.g., authoring a GitHub issue vs. responding or referencing it). To accomplish this, there’s a set of constants that determine weights for nodes and edges. For an example set of constants, see the below figure, captured from <a href="https://cred.sourcecred.io/timeline/@sourcecred/">sourcecred.io/cred/timeline/@sourcecred/</a> (follow the link and click the “Show weight configuration” button).</p>
+<p><img src="sourcecred_weight_sliders.png" alt="SourceCred weight sliders"></p>
+<blockquote>
+<p>Figure 3. A set of weight sliders to set parameters controlling the relative weights of different contributions.</p>
+</blockquote>
+<p>Additionally, parameters, cred, and grain are all scoped to a community. This means that the community that supports a project sets and controls the parameters. For that matter, it’s worth reiterating that (lowercase) cred and grain generated for a project are specific to that project. SourceCred is about providing community control, keeping humans in the loop, both for gaming mitigation and general adaptability. At the bottom line, it’s important to keep the humans in control because good governance technology only works with the consent of the governed.</p>
+<h4 id="manual-input">Manual input</h4>
+<p>It’s also worth noting that not all contributions occur on platforms with automated data fetching; thus, the capability exists to individually add them to the contribution graph directly at this stage. There will always be data that has to be incorporated manually, and how to account for those contributions, especially those not easily quantified, remains an active area of discussion.</p>
+<h4 id="merging-graphs">Merging graphs</h4>
+<p>A plugin will use the API for the collaborative workspace app or platform to generate a graph of nodes and edges. One interesting caveat is that there isn&rsquo;t necessarily one most-intuitively correct way to merge two contribution graphs if they share either edges or nodes (i.e., how would we calculate the combined weight). Currently, a combined contribution graph is generated from the union of the nodes and edges from each plugin&rsquo;s contribution graph, with only each contributor&rsquo;s identities across platforms collapsed into one single identity.  If the nodes and edges of the contribution graph are found not to be disjoint, an error is thrown; however, it&rsquo;s expected that any given contribution or connection will only be captured on one platform.</p>
+<h4 id="summary-up-to-this-point-1">Summary up to this point</h4>
+<p>At this point, we’ve got data from all our sources combined in one directed graph, where contributions and contributors are nodes, and interactions and connections between nodes are edges. Both nodes and edges have a relative weight based on parameters the community has set, and we’re ready to run CredRank on the graph.</p>
+<h2 id="sourcecreds-credrank-algorithm---motivation">SourceCred’s CredRank algorithm - motivation</h2>
+<p>The goal of CredRank is to calculate the relative importance of nodes based on our contribution graph, specifically the weights of the nodes and edges.  We&rsquo;ll also cover some intermediate calculations shown in the figure below, which illustrates an expanded overview of SourceCred.  In particular, it includes adding some nodes for cred calculation and converting weights in our contribution graph to probabilities, in order to eventually run PageRank; a <a href="https://en.wikipedia.org/wiki/Markov_chain">Markov chain</a> is a set of states with probabilities describing the likelihood of transitioning between states.</p>
+<p><img src="sourcecred_overview2.svg" alt="SourceCred overview"></p>
+<blockquote>
+<p>Figure 4. An expanded illustration of the process by which SourceCred gathers data from collaboration platforms, generates a contribution graph, and runs CredRank to generate cred scores.  The CredRank algorithm is expanded in detail to distinguish steps of adding Markov nodes specific to SourceCred, generating a Markov Chain, and calculating the stationary distribution.</p>
+</blockquote>
+<p>Before going into those details, let&rsquo;s motivate the role of probabilities in calculating cred.</p>
+<h4 id="contribution-importance-as-a-stationary-distribution">Contribution importance as a stationary distribution</h4>
+<p>Starting from our contribution graph, we want to calculate cred, the relative importance of nodes.  We start with the intuition that any contribution&rsquo;s importance is explicitly validated by future contributions, and the strength of that validation is greater if it comes from contributions that are themselves more significant.</p>
+<p>As a metaphor, we can visualize cred flowing through the graph as water flowing through a watershed ecosystem of creeks, springs, and ponds:</p>
+<ul>
+<li>Water bubbles up at certain locations where there are springs feeding ponds.  These correspond to actions that mint cred.</li>
+<li>Water flows through streams connecting ponds.  The flow to downstream nodes is proportional to the strength of the connection.</li>
+<li>Additionally, water from all of these ponds seeps into the ground, replenishing the springs and providing a closed loop.</li>
+<li>Finally, the equilibrium water level in each pond is proportional to the relative importance of that node.</li>
+</ul>
+<p>The contribution graph tells us the size of various creek beds, but we want to know the distribution of destinations for the water that leaves each pond.  We can equate the paths a different water droplet can take to the transition probabilities in a Markov chain.  With these numbers, we can calculate the equilibrium distribution of water, called the stationary distribution on a Markov chain.</p>
+<p>We&rsquo;ll cover how we run this calculation after a brief digression on where cred comes from and a motivation for time-based cred.</p>
+<h4 id="on-the-origin-of-cred">On the origin of cred</h4>
+<p>The weights of the nodes are used to determine the amount of cred minted for each action (i.e., the rate at which each spring adds water).  This newly-minted cred flows to connected nodes, but the total amount of cred minted by contributions will be the total amount received by contributors.  In this way, the total amount of cred increases in proportion to the amount of cred-generating activity on the project itself.</p>
+<h4 id="cred-minting-philosophy">Cred-minting philosophy</h4>
+<p>As a matter of design philosophy, we believe cred should be minted at moments when there is a review of an action rather than the action itself.
+This reduces the danger of spam and reinforces the idea that contributors dictate what is valuable. For other projects adopting SourceCred, contributions that mint cred could also be actions performed by a moderator or maintainer.</p>
+<h4 id="motivating-time-based-cred">Motivating time-based cred</h4>
+<p>We believe that contributions should be valued based on their current impact, regardless of when the contribution was made.  As a result, a past action that was recently found to be valuable in the present should have new cred flow to it. In contrast, a buggy feature that was replaced for not being easily maintained should have its cred decrease.</p>
+<p>In order to accommodate these properties over time, we have adopted a model that creates &ldquo;epoch nodes&rdquo; that, in effect, act like time-bounded identities for each contributor for each time period.  The evolution of a user&rsquo;s cred over time can then be quickly evaluated by summing over epoch nodes without having to recalculate a stationary state.</p>
+<h2 id="sourcecreds-credrank-algorithm---calculation">SourceCred’s CredRank algorithm - calculation</h2>
+<p>Let&rsquo;s now describe this process in the concrete steps.</p>
+<h4 id="the-seed-node">The seed node</h4>
+<p>First, we add our flow from every node to replenish the groundwater.  We create a &ldquo;seed node&rdquo; to which all nodes transfer cred at a rate $\alpha$.  Note that, other than $\alpha$, the contribution graph only has weights at this point.  At the end of the next step, we&rsquo;ll convert all the weights to probabilities as well.  Because the groundwater supplies the springs, we create edges from the seed node to the various nodes in the contribution graph, where the weight of the new edge is the weight of the node.</p>
+<h4 id="time-epochs-and-fibration">Time epochs and fibration</h4>
+<p>Then we add epoch nodes to facilitate our calculation of cred over time.</p>
+<p>To simplify the computational overhead and storage required to compute cred over time, SourceCred is moving toward a fibration model where a node is added per contributor, per unit time (currently a week). In this model, epoch nodes intermediate flows to a user from any nodes during a period of time and have a fixed transition probability to the user’s node, $\beta$ (note that, like $\alpha$, this is also a probability, not a weight).</p>
+<p>A given user&rsquo;s epoch nodes are connected to each other with transition rates $\gamma_{forward}$ and $\gamma_{backward}$, connecting forward and backward in time, respectively.  These sets of edges in the Markov graph are referred to as &ldquo;webbing&rdquo; elsewhere.  These transition rates are shown below in Figure 5.</p>
+<p><img src="sourcecred_fibrations.svg" alt="SourceCred fibrations"></p>
+<blockquote>
+<p>Figure 5. An illustration of the original implementation of time-weighted cred (left), in which PageRank is recalculated at each time-step, incorporating only nodes from previous time intervals.  This is contrasted with the fibration model (right), in which an epoch node is added per epoch <strong>per contributor</strong> (orange), and cred flows to the contributor through the epoch nodes at rate $\beta$.  Additionally, each epoch node connects to that user&rsquo;s epoch node one step forward and backward in time at rate $\gamma$. The cred flows from each non-epoch node to the seed node at rate $\alpha$ (violet), and from the seed node according to the node weights (pink) are also shown.</p>
+</blockquote>
+<p>The motivation for these contributions is two-fold.  Firstly, your cred in the project should have some inertia over time, stabilized across epochs.  Additionally, if you make a contribution at the beginning of one epoch, some if not most of the work likely took place in a previous epoch, and thus some cred should flow between epochs.</p>
+<h4 id="finishing-conversion-to-a-markov-chain">Finishing conversion to a Markov chain</h4>
+<p>Each node now has a mix of transition probabilities and edge weights.  After checking that the transition probabilities sum to less than one, the remaining transition probability is then shared between the outbound edges in proportion to their weights.  For example, a node with outbound transition rate $\alpha=0.1$ and outbound edge weights of $\{1,1,2,4\}$ will have transition probabilities $\{0.1125,0.1125,0.225,0.45\}$ along those edges; note that probabilities preserve relative weights.</p>
+<p>At this point we can easily generate a pure Markov process from our modified contribution graph; all we have left to do is collapse any edges linking the same two nodes into one edge by summing the probabilities (i.e., two interactions that both flow cred from one node to another)</p>
+<h4 id="solving-for-the-stationary-distribution">Solving for the stationary distribution</h4>
+<p>It should be reasonably clear that our goal is to calculate the equilibrium amount for each of the $n$ nodes.  We have $n$ potential flows to all other nodes, all known.  Since the total flow is conserved (flow in = flow out for each node), we can write $n$ equations with $n$ unknowns, which we could solve for the equilibrium cred.<strong>†</strong></p>
+<h4 id="stationary-distribution-as-an-eigenvector">Stationary distribution as an eigenvector</h4>
+<p>If you’ve spent time in linear algebra land, you’ll be pleased to hear that common way to compute this (in algebraic graph theory) is to convert the graph to a matrix <em>P</em> where each entry $P_{uv}$ is the transition probability from node $u$ to node $v$. Each dimension corresponds to a node, and the matrix maps from all nodes to all nodes. Finding the stationary distribution is the same as finding <a href="https://www.youtube.com/watch?v=PFDu9oVAE-g">the eigenvector</a> of the transition matrix that corresponds to eigenvalue $1$; this eigenvector is the distribution of value to each node such that, if value flowed down each edge in proportion to its weight, the resulting value distribution would remain the same.</p>
+<h4 id="cred-from-a-stationary-distribution">Cred from a stationary distribution</h4>
+<p>Once we&rsquo;ve computed the stationary distribution, we have a &ldquo;raw score&rdquo; assigned to every node in the graph. These scores form a probability distribution, so they sum to 1. However, we want cred scores, which means that the &ldquo;total amount of cred&rdquo; should sum to the total amount of cred minting, i.e., the total node weights.</p>
+<p>Therefore, we compute $m$, the sum of all node weights in the graph, and $s$, the sum of all raw scores received by &ldquo;scoring nodes&rdquo; (typically users). Then, for any node $n$, its cred score $c_{n}$ is derived from its raw score $r_{n}$ by $c_{n} = r_{n} \times \frac{m}{s}$. This ensures that the sum of all users&rsquo; cred is equal to the total amount of cred that was minted.  The total amount of cred grows over time as the number of contributions that mint cred increases.</p>
+<p>We now discuss how grain, SourceCred&rsquo;s &ldquo;proof-of-support&rdquo; token, is calculated from this and distributed.</p>
+<h2 id="grain-dynamics">Grain dynamics</h2>
+<h4 id="how-grain-is-generated">How grain is generated</h4>
+<p>Once SourceCred calculates the cred for individual contributors, each contributor&rsquo;s cred is linked to an identity that is an amalgamation of their different identities across the platforms (e.g., GitHub handle or Discord username). A constant amount of SourceCred grain (<strong>¤</strong>) is produced per unit time, currently 15000¤ per week, and distributed according to two different mechanisms.</p>
+<ul>
+<li>20% of the grain is “fast” and is disbursed in proportion to the cred each node earned in the past week. This is intended to provide fast feedback.</li>
+<li>80% of the grain is “slow” and is disbursed in proportion to the difference between the total grain a user node has received and what that node’s proportional fair cred would be over the entire history.  This is intended to ensure that everyone is rewarded in proportion to their lifetime contribution.</li>
+</ul>
+<p>For example, if your past work was unrecognized until recently, your slow payment should reflect the recently recognized value of the contribution. Alternatively, if you joined this week, you’ll only have fast grain.  A change in the algorithm or weights may imply that a contributor was over-paid in the past and thus won&rsquo;t receive any slow payments for a while. The fast component can potentially over-distribute grain, but it will get diluted by other contributions.</p>
+<p>There are some interesting second-order dynamics here relating the rate of &ldquo;cred inflation&rdquo; vs. &ldquo;grain inflation&rdquo;:</p>
+<ul>
+<li>If grain is minted faster than cred, then the slow payment will pay all contributors (even inactive contributors) because the lifetime grain-per-cred value is increasing.</li>
+<li>If cred is inflated faster than grain, then the slow payment will only pay recipients of &ldquo;new&rdquo; cred, i.e., an inactive contributor whose cred stays constant will stop receiving slow payments (because they already reached target grain-per-cred for their amount of cred).</li>
+</ul>
+<h4 id="how-grain-is-traded">How grain is traded</h4>
+<p>Grain payouts are currently tracked in an observable notebook linked in <a href="https://discourse.sourcecred.io/t/sourcecred-contributor-payouts/298">this Discourse thread</a>.  We currently consider grain a &ldquo;preview&rdquo; or experimental balance, though we plan to honor it going forward.  As a result, actually receiving grain is an opt-in process.  If you opt in, there may be financial or tax liabilities; if you don&rsquo;t, it currently seems like grain is just a number in a list.  Additionally, grain distributions will vest over time in order to smooth out the peakiness of grain distribution, as described in <a href="https://discourse.sourcecred.io/t/grain-vesting/636">this Discourse thread</a>. Even now, grain can be sold or given. In fact, <a href="https://protocol.ai/">Protocol Labs</a> supports SourceCred by purchasing grain directly from contributors. At present, the transfer of grain is executed by recording changes to the observable notebook on GitHub <a href="https://github.com/sourcecred/cred">here</a>.</p>
+<h2 id="future-roadmap-features">Future roadmap features</h2>
+<h4 id="boosting">Boosting</h4>
+<p>The next big feature on <a href="https://discourse.sourcecred.io/t/sourcecred-beta-roadmap/422">the SourceCred roadmap</a> is boosting, outlined in <a href="https://discourse.sourcecred.io/t/cred-boosting/257">this discourse post</a>. The expectation is that anyone will be able to spend their grain by permanently staking it on a node. This action would increase that node’s weight and add an edge in the graph from the node back to the individual who boosted it. Boosting issues, PRs, or initiatives has the effect of increasing the visibility and importance of those nodes and can work to speculate on the future importance of fixing those bugs or adding those features.  Boosting users, alternatively, has the effect of sponsoring someone to work on the project.</p>
+<h4 id="erc20-grain">ERC20 grain</h4>
+<p>SourceCred also intends to create grain as an ERC20 token, outlined in <a href="https://discourse.sourcecred.io/t/an-erc20-to-track-grain/386">this discourse post</a>. It’s expected that running the cred calculation will be too heavy for a smart contract, but an oracle could provide the cred values to the chain, allowing both cred and grain to be accounted for on-chain.</p>
+<h4 id="meta-cred-and-meta-grain">Meta-cred and meta-grain</h4>
+<p>We also hope that other projects will adopt and use SourceCred, which will result in the creation of multiple project-specific cred and grain values. We should be able to create a meta-cred graph, where each node is a project (rather than a contribution) and edges are dependencies; at this point, meta-cred and meta-grain allow us to flow value across the complete ecosystem.</p>
+<h4 id="decentralized-governance">Decentralized governance</h4>
+<p>Using cred or grain for governance is not on the current roadmap, but it’s pretty intuitive how the system might work, with weights being set by a DAO. Decentralizing governance is definitely part of the plan, but the project isn’t quite ready for it yet.</p>
+<p>Additionally, it’s worth looking at GitHub for <a href="https://github.com/sourcecred/sourcecred/blob/master/README.md">the current project status</a>.</p>
+<p><strong>†</strong> It&rsquo;s worth noting that a Markov process is guaranteed a stationary distribution only if the process is ergodic and irreducible. Other than stating that our seed node makes our Markov process satisfy these, it&rsquo;s not worth considering at this depth. I would encourage a curious reader to continue their exploration of ergodicity on <a href="https://en.wikipedia.org/wiki/Ergodicity#Markov_chains">Wikipedia</a>, <a href="https://brilliant.org/wiki/ergodic-markov-chains/">Brilliant</a>, or your favorite reference.</p>
+
+        </div>
+
+        <div class="flex flex-row justify-between">
+
+          
+            <div class="block mb-8 md:w-1/2 group">
+              <div class="font-bold">
+                <img class="inline-block align-middle rotate-180 mr-2" src="../../../icons/chevron-pink.svg">
+                <span class="align-middle">Newer</span>
+              </div>
+
+              <div class="pl-5 text-blue hover:underline"><a href="../protocol-labs-launches-a-covid-19-open-innovation-grants-program/index.html">Protocol Labs launches a COVID-19 Open Innovation Grants program</a></div>
+            </div>
+          
+
+          
+            <div class="block pl-4 md:w-1/2 text-right ml-auto group">
+              <span class="w-1/2 font-bold ml-auto order-2">
+                <span class="align-middle">Older</span>
+                <img class="inline-block align-middle ml-2" src="../../../icons/chevron-pink.svg">
+              </span>
+
+              <div class="pr-5 text-blue hover:underline"><a href="../the-underlay-seeks-qualified-software-engineer/index.html">The Underlay seeks qualified software engineer</a></div>
+            </div>
+          
+        </div>
+      </div>
+
+      <div class="w-full md:w-1/4 mb-12 pt-12">
+        
+
+
+
+<div class="w-full bg-gray-300 border-black border-solid border-t-2 pb-8">
+
+  <p class="text-gray-700 px-4 md:px-8 pt-4 md:pt-8 mb-4 inline-block font-semibold">Share</p>
+
+  <div class="mb-4 pl-4 md:pl-8">
+    <img class="inline-block pr-2 inline-middle" src="../../../images/talks-page/mail-icon.svg">
+    <a href="mailto:?subject=Check%20out%20SourceCred%3a%20an%20introduction%20to%20calculating%20cred%20and%20grain.&body=SourceCred%3a%20an%20introduction%20to%20calculating%20cred%20and%20grain%2c%20by%20%40protocollabs%20%0a%0ahttps%3a%2f%2fresearch.protocol.ai%2fblog%2f2020%2fsourcecred-an-introduction-to-calculating-cred-and-grain%2f%0a" class="text-blue inline-block inline-middle text-sm hover:underline" aria-label="share on Email">Share via Email</a>
+  </div>
+
+  <div class="mb-4 pl-4 md:pl-8">
+    <img class="inline-block pr-2 inline-middle" src="../../../images/talks-page/twitter-icon.svg">
+    <a href="http://twitter.com/intent/tweet?text=SourceCred%3a%20an%20introduction%20to%20calculating%20cred%20and%20grain%2c%20by%20%40protocollabs%20%0a%0ahttps%3a%2f%2fresearch.protocol.ai%2fblog%2f2020%2fsourcecred-an-introduction-to-calculating-cred-and-grain%2f%0a" class="text-blue inline-block inline-middle text-sm hover:underline" aria-label="share on Twitter">Share on Twitter</a>
+  </div>
+
+  <div class="pl-4 md:pl-8">
+    <img class="inline-block pr-2 inline-middle" src="../../../images/talks-page/linkedin-icon.svg">
+    <a href="https://www.linkedin.com/shareArticle?mini=true&url=https%3a%2f%2fresearch.protocol.ai%2fblog%2f2020%2fsourcecred-an-introduction-to-calculating-cred-and-grain%2f&title=SourceCred%3a%20an%20introduction%20to%20calculating%20cred%20and%20grain&summary=SourceCred%3a%20an%20introduction%20to%20calculating%20cred%20and%20grain%2c%20by%20%40protocollabs%20%0a%0ahttps%3a%2f%2fresearch.protocol.ai%2fblog%2f2020%2fsourcecred-an-introduction-to-calculating-cred-and-grain%2f%0a&source=https://research.protocol.ai" class="text-blue inline-block inline-middle text-sm hover:underline" aria-label="share on LinkedIn">Share on LinkedIn</a>
+  </div>
+
+</div>
+
+      </div>
+    </div>
+  </div>
+
+    </div>
+
+    <footer class="w-full relative bg-black text-white" id="footer">
+  <div class="max-w-screen mx-auto pt-12 px-4 md:px-10 pb-8 flex items-start flex-col">
+
+    <div class="w-full flex flex-col pb-12 md:flex-row md:items-end">
+      <div class="flex flex-col items-start md:pr-4 flex-grow">
+        <div class="text-md leading-cavernous font-bold">Stay Informed</div>
+        <p class="pb-8 md:pb-0 w-4/5">Subscribe to our <a class="underline" href="../../../index.xml">RSS feed</a> or follow <a class="underline" href="https://twitter.com/ProtoResearch">@ProtoResearch</a> on Twitter.</p>
+      </div>
+    </div>
+
+    <div class="w-full pb-12 lg:flex lg:flex-row lg:items-center lg:justify-between">
+      <div class="tracking-tight leading-none pb-12 lg:pb-0">
+        <div>Protocol Labs</div>
+        <div class="font-semibold">Research</div>
+      </div>
+
+      <div class="column-count-2 md:flex">
+        
+        
+          <div class="w-auto pb-12 md:pl-8 md:pb-0 break-inside-avoid">
+            <a href="../../../about.html" class="relative text-sm inline-block align-middle hover:text-blue">
+              <span>About</span>
+
+              
+            </a>
+          </div>
+        
+          <div class="w-auto pb-12 md:pl-8 md:pb-0 break-inside-avoid">
+            <a href="../../../people/index.html" class="relative text-sm inline-block align-middle hover:text-blue">
+              <span>People</span>
+
+              
+            </a>
+          </div>
+        
+          <div class="w-auto pb-12 md:pl-8 md:pb-0 break-inside-avoid">
+            <a href="../../../research.html" class="relative text-sm inline-block align-middle hover:text-blue">
+              <span>Research</span>
+
+              
+            </a>
+          </div>
+        
+          <div class="w-auto pb-12 md:pl-8 md:pb-0 break-inside-avoid">
+            <a href="../../../outreach/index.html" class="relative text-sm inline-block align-middle hover:text-blue">
+              <span>Outreach</span>
+
+              
+            </a>
+          </div>
+        
+          <div class="w-auto pb-12 md:pl-8 md:pb-0 break-inside-avoid">
+            <a href="../../index.html" class="relative text-sm inline-block align-middle hover:text-blue">
+              <span>Blog</span>
+
+              
+            </a>
+          </div>
+        
+          <div class="w-auto pb-12 md:pl-8 md:pb-0 break-inside-avoid">
+            <a href="../../../contact/index.html" class="relative text-sm inline-block align-middle hover:text-blue">
+              <span>Contact</span>
+
+              
+            </a>
+          </div>
+        
+      </div>
+    </div>
+
+    <div class="w-full flex flex-col lg:flex-row lg:justify-between lg:items-center lg:flex-row-reverse">
+      <div class="w-full flex flex-row items-center pb-8 lg:pb-0 lg:w-auto">
+        <a href="https://protocol.ai" class="block">
+          <img srcset="../../../images/footer/logo@2x.png 2x, ../../../images/footer/logo.png" alt="Protocol Labs">
+        </a>
+
+        <img class="h-12 mx-4" src="../../../icons/vertical-divider-line.svg">
+
+        <a href="https://github.com/protocol/research">
+          <img class="block" src="../../../icons/github-footer.svg">
+        </a>
+
+        <img class="h-12 mx-4" src="../../../icons/vertical-divider-line.svg">
+
+        <a href="https://twitter.com/ProtoResearch">
+          <img class="block" src="../../../icons/twitter-footer.svg">
+        </a>
+
+      </div>
+
+      <div class="w-full text-sm text-gray-600 md:w-auto md:mr-auto">© Protocol Labs, Inc. | Except as <a href="../../../terms-of-service.html" class="inline-block underline">noted</a>, content licensed <a href="https://creativecommons.org/licenses/by/4.0/" class="inline-block underline">CC-BY 4.0.</a> | <a href="../../../terms-of-service.html" class="inline-block underline">Terms of service</a> | <a href="../../../privacy-policy.html" class="inline-block underline">Privacy policy</a></div>
+    </div>
+  </div>
+</footer>
+
+
+
+    
+    <script type="text/javascript" src="../../../js/mathjax-config.min.bc51b51f7bc3096413a1a47fa7e35b9e76b112d2221b0eb70f5cbab587be6bdb.js" integrity=sha256-vFG1H3vDCWQToaR/p&#43;NbnnaxEtIiGw63D1y6tYe&#43;a9s&#61;></script>
+    <script type="text/javascript" src="../../../mathjax/tex-chtml.js"></script>
+    
+    <script type="text/javascript" src="../../../js/bundle.min.ed8e95885fd75ca56683dd977b316a87c96165922c4d530ded358e434c264fb6.js" integrity=sha256-7Y6ViF/XXKVmg92XezFqh8lhZZIsTVMN7TWOQ0wmT7Y&#61;></script>
+
+    
+<script type="application/javascript">
+var doNotTrack = false;
+if (!doNotTrack) {
+	(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+	(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+	m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+	})(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+	ga('create', 'UA-96910779-16', 'auto');
+	
+	ga('send', 'pageview');
+}
+</script>
+  </body>
+</html>

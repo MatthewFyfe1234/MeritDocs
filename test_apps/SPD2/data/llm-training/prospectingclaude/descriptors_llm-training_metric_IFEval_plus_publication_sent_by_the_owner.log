@@ -1,0 +1,12 @@
+
+descriptors-plus-publication.sent-by-the-owner-IFEval: llm-training IFEval, 500 projects tested
+  whole project: model 34%, baseline 26%, scored on 68 (forecast: model 346, baseline 68, both 68)
+  over at r 0.5 (nominal 0.50): model 0.35, baseline 0.37
+  over at r 0.8 (nominal 0.20): model 0.22, baseline 0.31
+  over at r 0.9 (nominal 0.10): model 0.18, baseline 0.31
+  step leaderboard (n 500): model 28%, plain 44%, over at r 0.5 / 0.8 0.45 / 0.26
+
+llm-training, whole project: typical error, each run on what it forecast | on the 346 projects every run forecast, with the share over at r 0.8
+  on: 346 of 500 forecast, 28% | 28%, 0.26
+  plus publication.sent by the owner: 346 of 500 forecast, 28% | 28%, 0.26
+  off: 346 of 500 forecast, 44% | 44%, 0.36

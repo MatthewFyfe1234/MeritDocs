@@ -77,6 +77,40 @@ levy hours, the hour within each agent; at each step: share of the log value's v
   round-grinding (5 agents, 98 steps): 20.9% | 32.4% (23.8%, p 0.14) | 16.7%, 0 min
     within agents, times the agent's usual: 00 3.21 (n 2), 01 2.48 (n 2), 02 1.83 (n 1), 03 0.12 (n 1), 04 0.75 (n 2), 05 0.60 (n 1), 06 2.73 (n 5), 07 1.86 (n 7), 08 1.04 (n 6), 09 1.49 (n 3), 10 0.90 (n 8), 11 0.91 (n 3), 12 0.35 (n 7), 13 0.71 (n 8), 14 2.94 (n 2), 15 1.26 (n 6), 16 0.56 (n 6), 17 0.70 (n 3), 18 1.10 (n 5), 19 0.59 (n 4), 20 1.51 (n 6), 21 0.87 (n 5), 22 1.21 (n 3), 23 0.62 (n 2)
 
+== cincinnati-fleet  (made 2026-12-23 11:02)
+cincinnati-fleet days, the weekday within each agent; at each step: share of the log value's variance the weekday explains, across everyone | within agents (the placebos' mean, p) | the agent's own share
+  body-wait (2 agents, 340 steps): 5.3% | 5.2% (1.5%, p 0.01) | 4.4%, 0 min
+    within agents, times the agent's usual: Fri 1.42 (n 61), Mon 0.79 (n 82), Sat 0.80 (n 2), Thu 1.43 (n 67), Tue 0.71 (n 68), Wed 0.96 (n 60)
+  body-work (2 agents, 994 steps): 0.4% | 0.4% (0.5%, p 0.50) | 2.2%, 0 min
+    within agents, times the agent's usual: Fri 1.21 (n 151), Mon 0.90 (n 222), Sat 2.80 (n 2), Thu 1.01 (n 179), Tue 0.90 (n 230), Wed 1.08 (n 210)
+  maintenance-wait (15 agents, 2490 steps): 4.2% | 4.1% (0.2%, p 0.01) | 5.5%, 0 min
+    within agents, times the agent's usual: Fri 1.52 (n 397), Mon 0.82 (n 477), Sat 0.82 (n 13), Sun 0.60 (n 9), Thu 1.09 (n 523), Tue 0.83 (n 550), Wed 0.98 (n 521)
+  maintenance-work (15 agents, 4514 steps): 2.6% | 2.8% (0.2%, p 0.01) | 9.5%, 0 min
+    within agents, times the agent's usual: Fri 1.55 (n 728), Mon 0.82 (n 828), Sat 1.63 (n 76), Sun 0.86 (n 58), Thu 1.00 (n 882), Tue 0.87 (n 948), Wed 0.95 (n 994)
+  new-wait (2 agents, 526 steps): 1.9% | 2.3% (0.9%, p 0.05) | 2.0%, 0 min
+    within agents, times the agent's usual: Fri 0.98 (n 84), Mon 0.82 (n 120), Sat 0.95 (n 2), Thu 1.08 (n 116), Tue 0.82 (n 105), Wed 1.46 (n 99)
+  new-work (2 agents, 600 steps): 1.7% | 1.7% (1.0%, p 0.12) | 0.6%, 0 min
+    within agents, times the agent's usual: Fri 1.39 (n 110), Mon 0.94 (n 123), Sat 1.86 (n 12), Sun 7.73 (n 2), Thu 0.83 (n 111), Tue 0.88 (n 139), Wed 0.99 (n 103)
+  repair-wait (16 agents, 4464 steps): 3.3% | 3.1% (0.1%, p 0.01) | 7.4%, 0 min
+    within agents, times the agent's usual: Fri 1.51 (n 671), Mon 0.82 (n 929), Sat 0.67 (n 36), Sun 0.53 (n 37), Thu 1.07 (n 884), Tue 0.90 (n 989), Wed 0.99 (n 918)
+  repair-work (18 agents, 16977 steps): 0.6% | 0.6% (0.0%, p 0.01) | 2.0%, 0 min
+    within agents, times the agent's usual: Fri 1.31 (n 2613), Mon 0.89 (n 3321), Sat 1.04 (n 535), Sun 0.79 (n 418), Thu 1.04 (n 3176), Tue 0.91 (n 3508), Wed 0.99 (n 3406)
+  tires-wait (1 agents, 197 steps): 2.5% | 2.5% (2.1%, p 0.36) | 0.0%, 0 min
+    within agents, times the agent's usual: Fri 1.49 (n 29), Mon 1.08 (n 47), Thu 1.04 (n 38), Tue 0.78 (n 43), Wed 0.86 (n 40)
+  tires-work (1 agents, 876 steps): 3.1% | 3.1% (0.4%, p 0.01) | 0.0%, 0 min
+    within agents, times the agent's usual: Fri 1.79 (n 134), Mon 0.88 (n 205), Thu 0.91 (n 186), Tue 0.85 (n 182), Wed 0.96 (n 169)
+
+== llm-training  (made 2026-12-23 14:14)
+llm-training minutes, the month within each agent; at each step: share of the log value's variance the month explains, across everyone | within agents (the placebos' mean, p) | the agent's own share
+  evaluate (18 agents, 1940 steps): 2.2% | 1.9% (0.2%, p 0.01) | 26.1%, 0 min
+    within agents, times the agent's usual: 02 1.71 (n 10), 04 0.97 (n 387), 05 1.18 (n 361), 08 0.85 (n 35), 09 1.19 (n 177), 10 0.92 (n 970)
+  initialise (18 agents, 1940 steps): 2.8% | 6.8% (0.3%, p 0.01) | 23.8%, 0 min
+    within agents, times the agent's usual: 02 0.75 (n 10), 04 1.40 (n 387), 05 0.90 (n 361), 08 2.17 (n 35), 09 0.94 (n 177), 10 0.90 (n 970)
+  train (18 agents, 1940 steps): 1.7% | 2.4% (0.2%, p 0.01) | 16.7%, 0 min
+    within agents, times the agent's usual: 02 1.37 (n 10), 04 0.82 (n 387), 05 0.97 (n 361), 08 0.48 (n 35), 09 0.87 (n 177), 10 1.15 (n 970)
+  upload (49 agents, 1467 steps): 15.9% | 3.7% (0.7%, p 0.01) | 50.3%, 0 min
+    within agents, times the agent's usual: 01 0.69 (n 403), 02 1.09 (n 330), 03 0.61 (n 98), 04 12.20 (n 8), 05 3.77 (n 12), 06 2.38 (n 32), 07 0.94 (n 24), 08 1.71 (n 42), 09 1.32 (n 63), 10 1.23 (n 105), 11 1.22 (n 104), 12 1.12 (n 246)
+
 == moodle month  (made 2026-12-17 00:28)
 moodle turnaround, the month within each agent; at each step: share of the log value's variance the month explains, across everyone | within agents (the placebos' mean, p) | the agent's own share
   develop (69 agents, 6316 steps): 1.2% | 1.1% (0.2%, p 0.01) | 8.9%, 0 min

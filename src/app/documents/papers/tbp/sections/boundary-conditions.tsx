@@ -4,83 +4,38 @@ export function BoundaryConditions() {
   return (
     <>
       <h2>Boundary conditions</h2>
-      <p>
-        The boundary conditions fall into four groups, of scope, of estimation, of incentives and of governance and law.
+      <p className="paper-todo">
+        The boundary conditions fall into three groups, the model&rsquo;s limitations, incentives, and governance and law.
       </p>
 
-      <h3>Scope</h3>
+      <h3>Limitations</h3>
       <p>
-        <strong>Work that does not repeat.</strong> Forecasting and comparison depend on repeated execution of the
-        same step. Creative, bespoke and novel work produces few repetitions, so it has no forecast and no basis for
-        comparison until it begins to repeat. Innovation on existing steps is not affected, since a new method is
-        evaluated against the forecast of the step it executes.
+        <strong>Work that does not repeat</strong> gives little basis for comparing agents, and its forecasts stay
+        heuristic. This applies to the step rather than the product, since a one-off product may still be made of
+        steps that repeat. It is most common in creative and exploratory work.
       </p>
       <p>
-        <strong>Lagged and dispersed outcomes.</strong> Both examples are repetitive steps with immediate metrics. In
-        construction, healthcare and supply chains, outcomes such as durability, recovery or carbon arrive late, are
-        observed rarely for any combination of descriptor values, and depend on many earlier steps. Forecasts are then
-        wider, and effects take more executions to separate. Linking records through the outputs that pass between
-        steps relates a late outcome to the steps that preceded it, but separating their effects remains a question of
-        causal inference beyond the model.
+        <strong>Outcomes that arrive late</strong>, such as the durability of a building or a patient&rsquo;s
+        recovery, are observed rarely for any combination of descriptor values and depend on many earlier steps, so
+        separating the effects of those steps statistically takes many executions. The cause is often found more
+        readily by a person, who can follow the linked records back from the outcome to the steps that preceded it.
+        Their finding is a judgement, recorded and evaluated like any other (Section 4.1). Small effects spread over
+        many steps remain hard to separate by either means.
       </p>
-      <p>
-        <strong>Unrecorded dimensions.</strong> The multitask problem <Cite id="holmstrom1991" /> remains for
-        dimensions not recorded as metrics, which will be neglected. Where reward or eligibility is computed from a
-        score, the weights it applies are fixed again, and the problem returns for that use. A dimension unrecorded at one
-        step may be recorded at a later one, where the output it affected is received as an input, which partly
-        disciplines its neglect. Professors whose students scored higher in introductory courses have been found to
-        have students who did worse in follow-on courses, a cost visible only downstream <Cite id="carrell2010" />. In
-        software production, code written rose with coding agents without a matching rise in work completed, as
-        review, the step that received it, absorbed the gain <Cite id="chen2026" />.
-        How this composes across a network of steps is left to the companion construction. Recording more dimensions
-        narrows the gap without closing it, and contribution that resists measurement remains on the conventional basis while measurable work
-        advances.
-      </p>
+      <ToReview />
+    </>
+  );
+}
 
-      <h3>Estimation</h3>
-      <p>
-        <strong>Choice of work.</strong> Where workers choose their work and the descriptors omit part of its
-        difficulty, a worker can take instances easier than their descriptor values suggest and beat the forecast
-        without contributing more, as providers avoided sicker patients under published report
-        cards <Cite id="dranove2003" />. Effects are then biased toward those who choose well. Allocating a share of
-        work rather than offering all of it for selection, and comparing performance on chosen and allocated work,
-        reveals the bias, and richer descriptors reduce it.
-      </p>
-      <p>
-        <strong>Integrity of capture.</strong> Capture lies outside the model, but the model makes it harder to
-        game. The specification and its descriptors are set by a party other than the worker
-        performing the step, and conditions of materials are often measured by instrument, as the combine measures
-        the moisture of the crop. Records are independent
-        of the agent&rsquo;s own account. Reconciliation exposes inconsistent records, and an output is corroborated
-        when the next step or the client receives it. What remains is data that is wrong but consistent, which the
-        model cannot detect. Where capture is manual, generative AI lowers the cost of fabricating a consistent
-        record, so the record resists cheap claims most strongly where capture is instrumented. Instruments are not
-        neutral either. Diesel vehicles that met emissions limits on the test cycle were found to exceed them on the
-        road, because their software detected the test <Cite id="thompson2014" />. Telemetry controlled by a toolmaker
-        is a claim by an interested party, which matters where toolmakers also host the commons or shape its
-        definitions.
-      </p>
-      <p>
-        <strong>Non-stationarity.</strong> Workers learn, tools wear, materials vary by batch, and autonomous agents
-        change with each version. Effects estimated as fixed then describe an average over a period. Allowing effects
-        to drift with time or version addresses this at a cost in precision, and the identity of an autonomous agent
-        across versions has to be defined in the commons. Where autonomous agents perform a step at high volume, they
-        dominate the records from which its forecast is estimated, and workers are evaluated against a forecast set
-        largely by machines, unless the class of agent enters as a context.
-      </p>
-      <p>
-        <strong>Feedback.</strong> Once scores gate eligibility, the trace records behaviour shaped by those scores, and
-        the forecast is trained on it. Indicators used for decisions tend to be corrupted by the pressure they
-        create <Cite id="campbell1979" />, and models whose predictions influence the outcomes they predict converge
-        to something other than their original target <Cite id="perdomo2020" />. The allocated share of work supplies
-        records less shaped by the scores.
-      </p>
-
+/** The rest of the section, grey until reviewed; paragraphs move up into BoundaryConditions as they are done. */
+function ToReview() {
+  return (
+    <div className="paper-todo">
       <h3>Incentives</h3>
       <p>
         <strong>The ratchet effect.</strong> Because the trace shows what is achievable, workers may withhold output
         to avoid rates being cut <Cite id={['gibbons1987', 'roy1952', 'bouwens2011']} />. A change to the process is credited to whoever made it, across
-        the executions of those who adopt it (Section 4.5), so improving a step does not lower the innovator&rsquo;s
+        the executions of those who adopt it (Section 4.8), so improving a step does not lower the innovator&rsquo;s
         return. Workers who
         did not innovate are then evaluated against the tightened forecast, and their standing falls until they adopt
         the practice, for which training is the route. Difficulty is carried by descriptors and conditioned on, so
@@ -97,10 +52,7 @@ export function BoundaryConditions() {
         Variants used together share a gain that cannot always be split. A variant built on an earlier one raises the
         question of how its gain is shared along the chain, as with cumulative innovation under
         patents <Cite id="scotchmer1991" />, and the trace records the order in which variants were recorded, not
-        whether one was built on another. Gain measured against the forecast that held
-        before a change is confounded with trends and with concurrent changes, which comparison with executions not
-        using the variant controls. Detecting undeclared adoption from breaks in an agent&rsquo;s effect is itself an
-        inference about the agent, subject to the limits on inference in Section 6.4.
+        whether one was built on another.
       </p>
       <p>
         <strong>Crowding out.</strong> Measuring contribution and rewarding it can displace the intrinsic motivation
@@ -157,7 +109,7 @@ export function BoundaryConditions() {
       <p>
         <strong>Automating decisions.</strong> TBP remains distinct from algorithmic management only while decisions
         other than eligibility
-        remain with the parties. A deployment that automates selection or pay reconstitutes the central controller
+        remain with the parties. An implementation that automates selection or pay reconstitutes the central controller
         the model avoids.
       </p>
       <p>
@@ -165,6 +117,6 @@ export function BoundaryConditions() {
         verified, the commons governed and its definitions maintained. It replaces repeated, boundary-specific efforts
         with shared infrastructure.
       </p>
-    </>
+    </div>
   );
 }

@@ -1,0 +1,17 @@
+
+descriptors-backoff20-MATH Lvl 5: llm-training MATH Lvl 5, 500 projects tested
+  whole project: model 19%, baseline 46%, scored on 160 (forecast: model 346, baseline 160, both 160)
+  over at r 0.5 (nominal 0.50): model 0.59, baseline 0.66
+  over at r 0.8 (nominal 0.20): model 0.38, baseline 0.66
+  over at r 0.9 (nominal 0.10): model 0.30, baseline 0.65
+  step leaderboard (n 500): model 30%, plain 119%, over at r 0.5 / 0.8 0.58 / 0.39
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check baseline: exceeded at r 0.8 in 0.66
+
+llm-training, whole project: typical error, each run on what it forecast | on the 201 projects every run forecast, with the share over at r 0.8
+  on: 201 of 500 forecast, 74% | 74%, 0.60
+  backoff 20: 346 of 500 forecast, 30% | 24%, 0.37
+  off: 346 of 500 forecast, 116% | 106%, 0.53
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check on: exceeded at r 0.8 in 0.60
+      check off: exceeded at r 0.8 in 0.53

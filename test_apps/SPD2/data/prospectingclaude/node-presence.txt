@@ -103,14 +103,14 @@ taipei days, at most 300 projects, 3 optional nodes
   permit (230 forecast, 3 nodes tried): best basement, 68% to 68%, over at r 0.8 0.41 to 0.41 (n 230); 0 nodes gain 2 points or more, worst roof 68% to 68%
   start (227 forecast, 3 nodes tried): best basement, 69% to 69%, over at r 0.8 0.40 to 0.40 (n 227); 0 nodes gain 2 points or more, worst roof 69% to 69%
 
-== washington  (made 2026-12-18 17:44)
+== washington  (made 2026-12-22 20:26)
 washington days, at most 300 projects, 29 optional nodes
   abatement (11 forecast, 13 nodes tried): best sheet-metal, 95% to 80%, over at r 0.8 0.27 to 0.18 (n 11); 4 nodes gain 2 points or more, worst labouring 95% to 99%
   affidavits (240 forecast, 29 nodes tried): best sheet-metal, 72% to 69%, over at r 0.8 0.27 to 0.27 (n 226); 1 nodes gain 2 points or more, worst pipe-insulation 72% to 80%
   bid (269 forecast, 29 nodes tried): best carpentry, 100% to 100%, over at r 0.8 0.25 to 0.26 (n 260); 0 nodes gain 2 points or more, worst structure 100% to 100%
   carpentry (84 forecast, 27 nodes tried): best sheet-metal, 70% to 66%, over at r 0.8 0.38 to 0.35 (n 72); 2 nodes gain 2 points or more, worst structure 62% to 85%
   ceiling (15 forecast, 27 nodes tried): best plumbing, 76% to 71%, over at r 0.8 0.27 to 0.27 (n 11); 5 nodes gain 2 points or more, worst flooring 73% to 88%
-  close (86 forecast, 28 nodes tried): best sprinklers, 89% to 86%, over at r 0.8 0.37 to 0.39 (n 83); 1 nodes gain 2 points or more, worst roof 93% to 98%
+  close (83 forecast, 28 nodes tried): best carpentry, 88% to 83%, over at r 0.8 0.39 to 0.42 (n 77); 4 nodes gain 2 points or more, worst roof 89% to 96%
   concrete (12 forecast, 16 nodes tried): best glazing, 11408% to 87%, over at r 0.8 0.60 to 0.55 (n 10); 15 nodes gain 2 points or more, worst refrigeration 216% to 234%
   concrete-delivery (13 forecast, 24 nodes tried): best drywall, 79% to 33%, over at r 0.8 0.40 to 0.20 (n 10); 5 nodes gain 2 points or more, worst plumbing 79% to 100%
   drywall (20 forecast, 27 nodes tried): best electrical, 77% to 67%, over at r 0.8 0.26 to 0.26 (n 19); 4 nodes gain 2 points or more, worst plumbing 79% to 91%
@@ -142,4 +142,30 @@ nyc-parks days, at most 300 projects, 5 optional nodes
   design (87 forecast, 5 nodes tried): best building, 58% to 58%, over at r 0.8 0.42 to 0.42 (n 77); 0 nodes gain 2 points or more, worst playground 71% to 71%
   procure (73 forecast, 5 nodes tried): best building, 50% to 50%, over at r 0.8 0.62 to 0.62 (n 65); 0 nodes gain 2 points or more, worst playground 50% to 50%
   start (64 forecast, 5 nodes tried): best building, 98% to 98%, over at r 0.8 0.38 to 0.38 (n 56); 0 nodes gain 2 points or more, worst playground 100% to 100%
+
+== cincinnati-fleet  (made 2026-12-23 10:51)
+cincinnati-fleet days, at most 300 projects, 2 optional nodes
+  body-wait (11 forecast, 2 nodes tried): best maintenance, 325% to 325%, over at r 0.8 0.32 to 0.32 (n 11); 0 nodes gain 2 points or more, worst repair 325% to 325%
+  body-work (11 forecast, 2 nodes tried): best maintenance, 1880% to 1880%, over at r 0.8 0.45 to 0.45 (n 11); 0 nodes gain 2 points or more, worst repair 1880% to 1880%
+  maintenance-wait (75 forecast, 1 nodes tried): best repair, 100% to 100%, over at r 0.8 0.20 to 0.20 (n 75); 0 nodes gain 2 points or more, worst repair 100% to 100%
+  maintenance-work (75 forecast, 1 nodes tried): best repair, 429% to 429%, over at r 0.8 0.24 to 0.24 (n 75); 0 nodes gain 2 points or more, worst repair 429% to 429%
+  repair-wait (207 forecast, 1 nodes tried): best maintenance, 1713% to 1713%, over at r 0.8 0.29 to 0.29 (n 207); 0 nodes gain 2 points or more, worst maintenance 1713% to 1713%
+  repair-work (209 forecast, 1 nodes tried): best maintenance, 100% to 100%, over at r 0.8 0.20 to 0.20 (n 209); 0 nodes gain 2 points or more, worst maintenance 100% to 100%
+  tires-wait (13 forecast, 2 nodes tried): best maintenance, inf% to inf%, over at r 0.8 0.38 to 0.38 (n 13); 0 nodes gain 2 points or more, worst repair inf% to inf%
+  tires-work (13 forecast, 2 nodes tried): best maintenance, 100% to 100%, over at r 0.8 0.27 to 0.27 (n 13); 0 nodes gain 2 points or more, worst repair 100% to 100%
+
+== llm-training  (made 2026-12-23 14:14)
+llm-training minutes, at most 300 projects, 5 optional nodes
+  evaluate (51 forecast, 4 nodes tried): best base, 18% to 18%, over at r 0.8 0.31 to 0.31 (n 51); 0 nodes gain 2 points or more, worst publication 18% to 18%
+  initialise (51 forecast, 4 nodes tried): best base, 45% to 45%, over at r 0.8 0.45 to 0.45 (n 51); 0 nodes gain 2 points or more, worst publication 45% to 45%
+  train (51 forecast, 4 nodes tried): best base, 13% to 13%, over at r 0.8 0.22 to 0.22 (n 51); 0 nodes gain 2 points or more, worst publication 13% to 13%
+  upload (14 forecast, 4 nodes tried): best merge, 100% to 96%, over at r 0.8 0.14 to 0.21 (n 14); 1 nodes gain 2 points or more, worst lora 100% to 100%
+
+== llm-training IFEval  (made 2026-12-23 16:33)
+llm-training IFEval, at most 300 projects, 5 optional nodes
+  leaderboard (210 forecast, 4 nodes tried): best merge, 37% to 31%, over at r 0.8 0.37 to 0.36 (n 210); 1 nodes gain 2 points or more, worst base 37% to 40%
+
+== llm-training MMLU-PRO  (made 2026-12-23 16:33)
+llm-training MMLU-PRO, at most 300 projects, 5 optional nodes
+  leaderboard (210 forecast, 4 nodes tried): best merge, 31% to 24%, over at r 0.8 0.40 to 0.35 (n 210); 3 nodes gain 2 points or more, worst lora 31% to 31%
 

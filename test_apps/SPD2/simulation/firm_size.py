@@ -14,34 +14,59 @@ together with the levels named (simulation.learning slope), the residuals agains
                  fewer firms being slower. The project's whole span is not read: more firms give more
                  dates, so the last is later by counting alone
 
+   speed held    (2026-12-22, after Moodle's busier developers read quicker within themselves, the one such result)
+                 within the agent again, its own speed in the DAYS before held as well, in fifths (the mean of its
+                 residuals on the projects begun then): a quick spell may bring more work, and a quick spell lasts, so
+                 busy would read quick by itself. A slope still there with the speed held is not that; one gone is
+                 not shown to be size
+
    age           years since an agent's first project in the record, agents first seen AGED years into it, across
                  agents, the step's level in the year and band held (within an agent its age moves with the year);
                  then its size held as well, by its doubling
 
 Firm size is the work in the record, not its payroll or its work elsewhere; firm age is its age in the record.
 
-   py -m simulation.firm_size <dataset>|all     writes the dataset's section of data/prospectingclaude/firm-size.txt"""
+   clustered     (2026-12-22, after a review: planted among agents with their real levels and yearly spells,
+                 simulation.hardening_planted clustered, a slope reads with nothing planted far oftener than its
+                 interval allows, in the courts in 30% of worlds) the size and age readings above, each against NULL
+                 worlds of the same residuals dealt with each agent's level and yearly spells kept but no longer falling
+                 when it was large or old (simulation.outcomes clustered): the interval the real slope ± 1.96 of the
+                 worlds' spread, and p the share of worlds as far from zero. A reading counts where p is 0.05 or below.
+
+   py -m simulation.firm_size <dataset>|all [clustered]     writes the dataset's section of
+                                                            data/prospectingclaude/firm-size.txt"""
 
 import bisect
 import math
+import random
 import statistics as st
 import sys
 from datetime import datetime
 
+import numpy as np
+
 from simulation import across
 from simulation.hard_cases import HARD
-from simulation.learning import slope
-from simulation.outcomes import MEASURED, MIN, at_step, described, first, load, residuals
+from simulation.learning import apart, clipped, slope
+from simulation.outcomes import MEASURED, MIN, at_step, clustered, described, first, load, residuals
+from simulation.progress import Progress
 from simulation.step_specific import alike
 
+NULL = 200
+
 DAYS, AGED = 365, 2
-SIZE = ("washington", "sf-buildings", "taipei", "scales")
+SIZE = ("washington", "sf-buildings", "taipei", "scales", "msha", "hot", "moodle",     # the last 2026-12-22
+        "cincinnati-fleet", "llm-training")                                          # 2026-12-23
 FIRMS = {"washington": ("labour hours", "bid")}          # the other metric, and the client's step
 change = lambda b: f"{math.exp(b) - 1:+.1%}"
 told = lambda got: f"{change(got[0])} ({change(got[1])} to {change(got[2])})"
 
 
-def size(dataset, say, M, res, group, time):
+def measured(res, time):
+    """([(size, age or None, read for size)] for each residual, the record's first year): size the log2 of one more
+       than the agent's projects begun in the DAYS before, read from the year after the first; age the log2 of one
+       more than the years since its first project, for agents first seen AGED years or more into the record, so an
+       older agent's start is not cut short by the record's (2026-12-18)."""
     day = {p: datetime.fromisoformat(t[:10]).toordinal() for p, t in time.items()}
     begun = {}                                           # agent: the days its projects began, in order
     for p, _, who, _ in res:
@@ -51,34 +76,67 @@ def size(dataset, say, M, res, group, time):
     common = max(map(years.count, set(years)))
     start = min(int(y) for y in set(years) if years.count(y) >= common / 10)    # a few strays dated before it aside
     before = lambda who, d: bisect.bisect_left(begun[who], d) - bisect.bisect_left(begun[who], d - DAYS)
-    rows = [(who, (who, s), (s, group(p)), math.log2(before(who, day[p]) + 1), e) for p, s, who, e in res
-            if int(time[p][:4]) > start]
+    origin = datetime(start + AGED, 1, 1).toordinal()
+    return [(math.log2(before(who, day[p]) + 1),
+             math.log2((day[p] - begun[who][0]) / 365.25 + 1) if begun[who][0] >= origin else None,
+             int(time[p][:4]) > start) for p, s, who, e in res], start
+
+
+def speed(res, time):
+    """For each residual, the mean of its agent's residuals on projects begun in the DAYS before its own, None where
+       there were none."""
+    day = {p: datetime.fromisoformat(t[:10]).toordinal() for p, t in time.items()}
+    by = {}
+    for p, _, who, e in res:
+        by.setdefault(who, []).append((day[p], e))
+    sums = {}
+    for who, v in by.items():
+        v.sort()
+        total = [0.0]
+        for _, e in v:
+            total.append(total[-1] + e)
+        sums[who] = ([d for d, _ in v], total)
+    out = []
+    for p, _, who, _ in res:
+        days, total = sums[who]
+        a, b = bisect.bisect_left(days, day[p] - DAYS), bisect.bisect_left(days, day[p])
+        out.append((total[b] - total[a]) / (b - a) if b > a else None)
+    return out
+
+
+def size(dataset, say, M, res, group, time):
+    ms, start = measured(res, time)
+    recent = speed(res, time)
+    rows = [(who, (who, s), (s, group(p)), m[0], e, r) for (p, s, who, e), m, r in zip(res, ms, recent) if m[2]]
     count = {}
     for r in rows:
         count[r[1]] = count.get(r[1], 0) + 1
     metric = MEASURED[dataset]["metric"]
     if len(rows) >= 100:
-        who, _, cell, x, y = zip(*rows)
+        who, _, cell, x, y, _ = zip(*rows)
         say(f"  size, across agents ({len(rows)} steps, {len(set(who))} agents, a median {2 ** st.median(x) - 1:.0f} "
             f"projects in the year before): {metric} {told(slope(x, y, who, cell))} for each doubling")
     rows = [r for r in rows if count[r[1]] >= MIN]
     if len({r[0] for r in rows}) >= 10:
-        who, own, cell, x, y = zip(*rows)
+        who, own, cell, x, y, _ = zip(*rows)
         say(f"  size, within the agent ({len(rows)} steps, {len(set(who))} agents with {MIN}+ at a step): {metric} "
             f"{told(slope(x, y, who, own, cell))} for each doubling")
-    # age: years since the agent's first project in the record, agents first seen AGED years or more into it, so an
-    # older agent's start is not cut short by the record's (2026-12-18)
-    seen = {who: begun[who][0] for who in begun}
-    origin = datetime(start + AGED, 1, 1).toordinal()
-    rows = [(who, (s, group(p)), math.log2((day[p] - seen[who]) / 365.25 + 1), e) for p, s, who, e in res
-            if seen[who] >= origin]
+    rows = [r for r in rows if r[5] is not None]
+    if len({r[0] for r in rows}) >= 10:
+        who, own, cell, x, y, sp = zip(*rows)
+        cuts = st.quantiles(sp, n=5)
+        fifth = [bisect.bisect(cuts, v) for v in sp]
+        say(f"  size, within the agent, its speed in the year before held ({len(rows)} steps, {len(set(who))} "
+            f"agents): {metric} {told(slope(x, y, who, own, cell, fifth))} for each doubling")
+    # age: years since the agent's first project in the record, agents first seen AGED years or more into it
+    rows = [(who, (s, group(p)), m[1], e) for (p, s, who, e), m in zip(res, ms) if m[1] is not None]
     if len({r[0] for r in rows}) >= 10:
         who, cell, x, y = zip(*rows)
         say(f"  age, across agents ({len(rows)} steps, {len(set(who))} agents first seen from {start + AGED}, a median "
             f"{2 ** st.median(x) - 1:.1f} years old): {metric} {told(slope(x, y, who, cell))} for each doubling of "
             f"years plus one")
         # the size held too, by its doubling (2026-12-18): an older firm is often a bigger one
-        held = [round(math.log2(before(w, day[p]) + 1)) for p, s, w, e in res if seen[w] >= origin]
+        held = [round(m[0]) for m in ms if m[1] is not None]
         say(f"  age, its size held: {metric} {told(slope(x, y, who, cell, held))} for each doubling of years plus one")
 
 
@@ -115,14 +173,81 @@ def run(dataset, say):
         firms(dataset, say, M, res, group, time)
 
 
-def main(which):
+def against_clustered(dataset, say):
+    """The size and age readings against clustered null worlds (see "clustered" above)."""
+    M = load(dataset)
+    time = first(M)
+    name, cuts = HARD[dataset]
+    group = lambda p: (time[p][:4], sum((described(M, p, name) or 0) >= c for c in cuts))
+    res = [x for x in residuals(M, dataset) if x[0] in time]
+    ms, start = measured(res, time)
+    recent = speed(res, time)
+    count = {}
+    for (p, s, who, _), m in zip(res, ms):
+        if m[2]:
+            count[(who, s)] = count.get((who, s), 0) + 1
+    reads = {}                                           # name: (rows' indices, x, the groupings bar the speed's)
+    k = [i for i, m in enumerate(ms) if m[2]]
+    reads["size, across agents"] = (k, [(res[i][1], group(res[i][0])) for i in k])
+    k = [i for i in k if count[(res[i][2], res[i][1])] >= MIN]
+    if len({res[i][2] for i in k}) >= 10:
+        reads["size, within the agent"] = (k, [(res[i][2], res[i][1]) for i in k],
+                                           [(res[i][1], group(res[i][0])) for i in k])
+        k = [i for i in k if recent[i] is not None]
+        if len({res[i][2] for i in k}) >= 10:
+            reads["size, within the agent, its speed held"] = (k, [(res[i][2], res[i][1]) for i in k],
+                                                               [(res[i][1], group(res[i][0])) for i in k])
+    k = [i for i, m in enumerate(ms) if m[1] is not None]
+    if len({res[i][2] for i in k}) >= 10:
+        reads["age, across agents"] = (k, [(res[i][1], group(res[i][0])) for i in k])
+        reads["age, its size held"] = (k, [(res[i][1], group(res[i][0])) for i in k], [round(ms[i][0]) for i in k])
+    x_of = lambda r, i: ms[i][1] if r.startswith("age") else ms[i][0]
+    fixed = {r: (k, g, apart([x_of(r, i) for i in k], *g)) for r, (k, *g) in reads.items() if "speed" not in r}
+
+    def point(ys):
+        out = {}
+        for r, (k, g, a) in fixed.items():
+            b = apart(clipped([ys[i] for i in k]), *g)
+            out[r] = float(np.dot(a, b) / np.dot(a, a))
+        if "size, within the agent, its speed held" in reads:
+            k, *g = reads["size, within the agent, its speed held"]
+            sp = [e for e in speed([(p, s, who, y) for (p, s, who, _), y in zip(res, ys)], time)]
+            sp = [sp[i] for i in k]
+            cuts5 = st.quantiles(sp, n=5)
+            g = [*g, [bisect.bisect(cuts5, v) for v in sp]]
+            a = apart([ms[i][0] for i in k], *g)
+            out["size, within the agent, its speed held"] = float(np.dot(a, apart(clipped([ys[i] for i in k]), *g))
+                                                                  / np.dot(a, a))
+        return out
+
+    real = point([e for *_, e in res])
+    say(f"{dataset}: against the forecast, the year and the {name} band held; each reading against {NULL} worlds with "
+        f"each agent's level and yearly spells kept, no longer falling when it was large or old")
+    bar = Progress(f"{dataset} worlds", NULL)
+    null = {r: [] for r in real}
+    for w in range(NULL):
+        bar.step()
+        ys = clustered([s for _, s, _, _ in res], [who for _, _, who, _ in res], [e for *_, e in res],
+                       random.Random(f"{dataset} firm_size null {w}"), [time[p][:4] for p, *_ in res])
+        for r, v in point(ys).items():
+            null[r].append(v)
+    metric = MEASURED[dataset]["metric"]
+    for r, b in real.items():
+        sd = st.pstdev(null[r])
+        p = (1 + sum(abs(v) >= abs(b) for v in null[r])) / (1 + NULL)
+        say(f"  {r}: {metric} {told((b, b - 1.96 * sd, b + 1.96 * sd))} for each doubling, p {p:.3f}"
+            f"{'' if p <= 0.05 else ', does not count'}")
+
+
+def main(which, *how):
     if which not in ("all", *SIZE):
         sys.exit(f"firm_size: {which} is not one of {', '.join(SIZE)}")
+    kept = "clustered" in how
     for dataset in SIZE:
         if which in ("all", dataset):
-            with across("firm-size.txt", dataset, list(SIZE)):
-                run(dataset, lambda s="": print(s, flush=True))
+            with across("firm-size.txt", f"{dataset} clustered" if kept else dataset, list(SIZE)):
+                (against_clustered if kept else run)(dataset, lambda s="": print(s, flush=True))
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(*sys.argv[1:])

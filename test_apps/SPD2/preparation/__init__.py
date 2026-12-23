@@ -8,7 +8,8 @@
              whose steps had ended before it began (a record's value is known only then; when it ended is read
              as the importer dates its records, dataset.json's "records"), from any project, those still open
              included up to then; a project closed once its last step had ended; the first block is history
-             only. {"kind": "others"} (the default): each project tested on every other
+             only. "from": "YYYY-MM", the blocks of months counted from that month rather than the first
+             filing's (2026-12-22, MLPerf: calendar halves, so each block is one round). {"kind": "others"} (the default): each project tested on every other
              project's records, for data not ordered in time (MIMIC's dates are shifted per patient). Its
              own records stay in the past given, as a forecast never draws on them, so that a metric
              depending on another is read at the value the project recorded.
@@ -183,6 +184,8 @@ def _folds(M, given):
     months, span = given["folds"].get("months", 6), given["folds"].get("days")
     first = filed(M)
     start = min(first[i] for i in kept)
+    if given["folds"].get("from") and not span:          # months counted from a set month, at or before the first
+        start = min(start, date(*map(int, given["folds"]["from"].split("-")), 1))
     if span:                                             # blocks of days, from the first filing
         begin = lambda k: start + timedelta(days=k * span)
     else:

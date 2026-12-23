@@ -1,0 +1,25 @@
+llm-training: 3379 project steps, 47 agents with 10+, a median of 20 each; noise 1.38 in log against effects and hidden difficulty of 0.3; rank correlation with the true effects
+  picking:
+    0% allocated: all +0.76, allocated -, weighed +0.76
+    2% allocated: all +0.75, allocated +0.61 (on 11 agents), weighed +0.74
+    5% allocated: all +0.74, allocated +0.59 (on 22 agents), weighed +0.73
+    10% allocated: all +0.74, allocated +0.59 (on 31 agents), weighed +0.72
+    20% allocated: all +0.74, allocated +0.55 (on 41 agents), weighed +0.68
+    50% allocated: all +0.73, allocated +0.65 (on 47 agents), weighed +0.70
+    100% allocated: all +0.76, allocated +0.76 (on 47 agents), weighed +0.76
+  faint picking:
+    0% allocated: all +0.79, allocated -, weighed +0.79
+    2% allocated: all +0.76, allocated +0.67 (on 11 agents), weighed +0.76
+    5% allocated: all +0.77, allocated +0.60 (on 21 agents), weighed +0.77
+    10% allocated: all +0.77, allocated +0.56 (on 32 agents), weighed +0.73
+    20% allocated: all +0.79, allocated +0.63 (on 40 agents), weighed +0.74
+    50% allocated: all +0.76, allocated +0.66 (on 47 agents), weighed +0.72
+    100% allocated: all +0.79, allocated +0.79 (on 47 agents), weighed +0.79
+  the slow pick easy:
+    0% allocated: all +0.67, allocated -, weighed +0.67
+    2% allocated: all +0.65, allocated +0.62 (on 11 agents), weighed +0.65
+    5% allocated: all +0.67, allocated +0.59 (on 22 agents), weighed +0.65
+    10% allocated: all +0.69, allocated +0.61 (on 31 agents), weighed +0.68
+    20% allocated: all +0.72, allocated +0.64 (on 40 agents), weighed +0.69
+    50% allocated: all +0.76, allocated +0.71 (on 47 agents), weighed +0.71
+    100% allocated: all +0.81, allocated +0.81 (on 47 agents), weighed +0.81

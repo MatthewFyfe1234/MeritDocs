@@ -1,0 +1,16 @@
+scales duration: each band forecast from the band before and from its own; median |log(actual / forecast)| on the steps both forecast
+  2014: no step forecast both ways
+  2015: from 2014 0.949, from its own 0.605 (2235 steps); the earlier band closer on 24%
+    on the 2235 steps all four forecast: the band before 0.949, the two before 0.949, every band before 0.949, its own 0.605
+  2016: from 2015 0.560, from its own 0.576 (8749 steps); the earlier band closer on 45%
+    on the 8749 steps all four forecast: the band before 0.560, the two before 0.565, every band before 0.565, its own 0.576
+  2017: from 2016 0.573, from its own 0.560 (7967 steps); the earlier band closer on 44%
+    on the 7967 steps all four forecast: the band before 0.573, the two before 0.560, every band before 0.560, its own 0.560
+  2018: from 2017 0.585, from its own 0.560 (6713 steps); the earlier band closer on 46%
+    on the 6713 steps all four forecast: the band before 0.585, the two before 0.571, every band before 0.564, its own 0.560
+  2019: from 2018 0.554, from its own 0.554 (4241 steps); the earlier band closer on 42%
+    on the 4241 steps all four forecast: the band before 0.554, the two before 0.545, every band before 0.546, its own 0.554
+  2020: from 2019 0.560, from its own 0.591 (1253 steps); the earlier band closer on 45%
+    on the 1253 steps all four forecast: the band before 0.560, the two before 0.551, every band before 0.561, its own 0.591
+  2021: from 2020 0.847, from its own 0.582 (47 steps); the earlier band closer on 32%
+    on the 47 steps all four forecast: the band before 0.847, the two before 0.773, every band before 0.880, its own 0.582

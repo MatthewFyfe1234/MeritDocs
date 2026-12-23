@@ -1,120 +1,180 @@
-import { Cite, M } from '@/components/paper';
+import { Cite, Figure } from '@/components/paper';
+
+/** Table 3: the party read, what its record shows, what that rewards and who gains. */
+const GAINS = [
+  ['Client', 'payment, changes and delays', 'pay on time and specify clearly', 'the worker and the organisation'],
+  ['Organisation', 'delivery, and how it pays and supports its workers', 'deliver what it promises and treat workers well', 'the client and the worker'],
+  ['Worker', 'contribution, net of tools and conditions', 'work well, teach and share improvements', 'the client, other workers and the organisation'],
+  ['Toolmaker, material supplier', 'performance in use', 'make better and safer tools and materials', 'the client, the worker and the organisation'],
+  ['Educator', 'how those they trained go on to perform', 'teach what works', 'the worker and the organisation'],
+  ['All of them', 'carbon, waste and harm, at the step that causes them', 'reduce them, where a client or a bound gives them weight', 'the public'],
+];
 
 export function Implications() {
   return (
     <>
-      <h2>Implications and evidence</h2>
-      <p className="paper-todo">
-        Theoretical implications for the debates being entered, and the empirical observations that would
-        corroborate or disconfirm the model.
+      <h2>Implications</h2>
+      <h3>For the parties</h3>
+      <div>
+        <p>
+          Each party is read by the others, so each gains twice: it chooses on the records of others, and those others
+          have reason to improve because they are read (Table 3).
+        </p>
+        <Figure table caption={<>What is read of each party, and who gains from it.</>}>
+          <table>
+            <thead>
+              <tr>{['Party read', 'The record shows', 'So it pays them to', 'Who gains'].map((h) => <th key={h} style={{ textAlign: 'left' }}>{h}</th>)}</tr>
+            </thead>
+            <tbody>
+              {GAINS.map((row) => (
+                <tr key={row[0]}>
+                  {row.map((cell, i) => <td key={i} style={{ textAlign: 'left', verticalAlign: 'top' }}>{cell}</td>)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </Figure>
+      </div>
+
+      <p>
+        <strong>The client</strong> chooses a supplier on attributed records rather than on claims, so it can
+        compare suppliers it has never used, with a forecast on whichever recorded metrics it values, such as time,
+        cost or carbon. What is recorded of how, from what and by whom a product was made can be read from the trace.
+        The client&rsquo;s own record works in its favour too, since one that shows, for example, prompt payment can
+        expect better prices and its choice of suppliers.
       </p>
       <p>
-        Cooperatives are confined to small scale for two reasons the evidence identifies. Contribution among members
-        is assessed by mutual observation, which fails as membership grows <Cite id={['olson1965', 'hansmann1996']} />,
-        and pay compressed relative to contribution drives out higher-ability members <Cite id="burdin2014" />. Both are
-        consequences of the measurement gap, and TBP addresses each. Attribution against a shared process replaces
-        mutual observation, so assessing contribution no longer depends on members observing one another, and its cost
-        does not rise with membership. Proportionate reward then becomes possible without giving up cooperative
-        ownership, so higher-ability members are credited within the cooperative rather than leaving to be credited
-        elsewhere. And because the commons pools records across organisations, a small cooperative draws on enough
-        data to forecast and compare without first having to grow. What remains is the cost of collective
-        decision-making among members with diverse interests, which Hansmann <Cite id="hansmann1996" /> treats as the
-        binding constraint, and which attribution informs but does not remove, so the ceiling may fall less than the
-        measurement argument alone suggests. Compressed pay is also sometimes a value members choose, and TBP makes
-        proportionate reward possible without requiring it.
+        <strong>The organisation</strong> can demonstrate what it delivers and win work on it. It can choose its
+        workers, tools and clients on their records, weighing what each brings against how predictable it is, as a fast
+        worker may be erratic and a regular client slow to pay.
       </p>
       <p>
-        Within a single organisation, one party holds the trace, and as a process commons spans organisations, it
-        tends toward shared ownership of a worker&rsquo;s records by the worker and the organisation (Section 3).
-        Shared ownership changes the position of the worker. Where the worker holds their record, they can leave with
-        it, so the organisation cannot hold their reputation hostage and exit becomes a real option. Selection on the
-        trace continues, which is its purpose, but the arbitrary power Anderson <Cite id="anderson2017" /> describes
-        as private government is removed, since decisions on reward and selection are made against an agreed
-        yardstick the worker can see and carry. Because the gain from training is attributed to the trainer, training
-        is rewarded without the disincentive to help peers that relative evaluation creates.
+        The usual dynamics of age and scale change significantly. A new organisation normally lacks experience and a
+        reputation, while an established one tends to grow rigid and lose the alignment it began with. With a pooled
+        trace, the new one can forecast from the experience of others and build a reputation quickly, and the
+        established one can maintain alignment as it grows, without its management growing with it, since agents
+        coordinate through the trace. Scaling challenges within the cooperative model can also be better met, since attribution does not weaken with
+        size as mutual observation does, and proportionate reward can keep the higher-ability members who tend to
+        leave <Cite id="burdin2014" />. A standard model also leaves fewer
+        decisions to make collectively, as work is self-selected and pay can follow the record, which lowers the cost
+        that Hansmann <Cite id="hansmann1996" /> treats as the binding constraint. What remains is
+        largely how much to invest, since where to invest, in which capabilities, tools and materials, is evidenced by
+        the trace.
       </p>
       <p>
-        Where capture is instrumented at a fine grain, technique itself can be recorded, even where its holder cannot
-        state it, as surgical skill is assessed from the kinematics of surgical robots <Cite id="ismailfawaz2019" />,
-        and differences in technique bear on outcomes <Cite id="birkmeyer2013" />. A worker&rsquo;s telemetry then
-        serves as a reference against which others compare their own, learning where their technique departs from it,
-        and the gains of those who converge on it are credited to whoever recorded it, diminishing over executions, as
-        for a change to the process (Section 4.5). Training becomes in part a recorded contribution, separable from
-        the trainer&rsquo;s presence. The same reference can train an autonomous agent <Cite id="argall2009" />, whose
-        executions then credit the technique it learned from in the same way.
-      </p>
-      <p>
-        Because contribution is attributed to the agent who delivered it, compensation can be proportionate to it
-        rather than to the hours that stood in for it, under time rates or piece rates (Section 4.6). Output-based pay
-        raises productivity <Cite id={['lazear2000', 'shearer2004']} />, and TBP makes it available without requiring
-        it. Where contribution is not recorded to sufficient quality, pay remains on the conventional basis, so better
-        data is in the worker&rsquo;s own interest. Where steps are offered at a price, the trace makes the work a
-        market in steps. A step few agents are eligible for commands more, so its rate reflects the supply of
-        capability as well as the effort its forecast implies, and the same record shows where eligibility is scarce,
-        directing training toward it.
-      </p>
-      <p>
-        The trace serves those who supply or govern production as well as its parties. The records for each resource are
-        read by whoever supplies or governs it. Toolmakers and material manufacturers read the
-        performance of their products in use, net of the agents and conditions they were used under. Educators read
-        the executions of those they trained, net of the tools and materials they later worked with. Regulators read
-        the effect of a regulation in the records by jurisdiction or by date, and insurers can price risk on
-        recorded conduct rather than on broad categories <Cite id="rothschild1976" />. The same decomposition that
-        separates the worker from the tool separates the tool from the worker, so each reads its own effect from one
-        record. Because a tool&rsquo;s or material&rsquo;s effect is recorded net of the rest of the trace, its
-        supplier can be paid for the function it performs rather than for the product, the result-oriented
-        product-service system of the servitisation literature <Cite id="tukker2004" />.
-      </p>
-      <p>
-        Reading the records by context also directs innovation. A group that consistently outperforms marks a practice worth adopting,
-        and one that underperforms marks where improvement is possible. Which metric matters is set by selection. A
-        client choosing on a given metric, such as carbon or time, directs innovation toward it, and those who supply
-        or govern production innovate against the records for what they supply or govern in the same way. Best practice that competitors
-        can copy brings absolute improvement to all and relative improvement to none <Cite id="porter1996" />, so
-        spreading a practice erodes it as an advantage. Where its gain is measured across its adopters and credited to
-        its originator (Section 4.5), the originator gains from the spread instead.
-      </p>
-      <p>
-        The commons also changes the cost of verification. Where parties verify each factor bilaterally, the effort
-        grows with the number of verifying relationships times the number of factors, and where <M>{"p"}</M> parties
-        all deal with one another and each pair verifies every factor, with <M>{"p^2 f"}</M>. Recording each execution
-        once against a common process grows with <M>{"p f"}</M>, since every party reads from the same record rather
-        than establishing it again at each boundary. This assumes the capture is trusted, which reconciliation and
-        shared ownership support but do not guarantee (Section 6). Where pairs verify only some factors, the
-        saving is correspondingly smaller. Credit bureaus make the same move from bilateral to central
-        verification <Cite id="pagano1993" />. The saving is largest where relationships are dense, and smaller, though
-        still present, where each party deals with few others. It is net of the cost of governing the commons and
-        maintaining its definitions (Section 6).
-      </p>
-      <p>
-        Because routine and remedial processes record against the same specification, the trace links them within
-        each product&rsquo;s life and pools them across every product of its class. A deviation such as a forest fire
-        or a change in a patient&rsquo;s condition can then be related to the maintenance that preceded it, such as
-        thinning or diet. The trace supplies the linked records, subject to the limits on lagged outcomes set out in
-        Section 6.
+        <strong>The worker</strong> can take their record with them, so their value to a new employer is established
+        from the outset, rather than negotiated over years or held hostage by the last. They can
+        also choose an organisation on its record, as it chooses them on theirs. Decisions on reward
+        are made against criteria they can see, which reduces the arbitrary power
+        Anderson <Cite id="anderson2017" /> describes as &lsquo;private government&rsquo;.
       </p>
 
-      <p className="paper-todo">
-        Hosting the commons: the parties that read the trace (above) each have an interest in
-        hosting or initialising it.
-        Toolmakers, to obtain feedback on their tools. Insurers, to assess risk and incentivise its reduction.
-        Regulators, to observe the effect of regulation and improve it. Educators, to identify where their provision
-        can improve. Organisations involved in production. Workers and their unions, whose performance the commons
-        measures. Independent organisations and industry associations may also host, and the process may be
-        open-sourced, with hosting funded by a fee on each user. Under any of these arrangements, the process and the
-        orchestration of production become a commodity, to the client&rsquo;s benefit.
+      <p>
+        <strong>The public</strong> can express its priorities, such as carbon, waste and safety, to the regulator, and see in
+        the trace whether they have been enacted.
+      </p>
+      <p>
+        <strong>Regulators and insurers</strong> can act on harm and risk at the step that causes them, so a producer
+        answers for its own record rather than for an average. Regulators can limit or price an outcome there, rather
+        than prescribe a procedure, leaving the method to those who do the work. Best practice can then come from
+        the workers whose methods prove best in the trace. Regulators can also read the effect of a
+        rule in the records by jurisdiction or by date, and keep, change or withdraw it on what it did. Insurers can
+        price risk on recorded conduct, by step, tool, site and worker, rather than on broad categories such as a trade
+        or a workshop <Cite id="rothschild1976" />.
+      </p>
+      <p>
+        <strong>Suppliers and educators</strong> are also informed by the trace. The records for each resource are
+        read by whoever supplies it. Toolmakers and material manufacturers can read
+        the performance of their products in use, as educators can read the executions of those they trained. Each can
+        isolate the performance of what they offer, as shown for the worker (Section 4.5), and be
+        credited for the innovations they deliver (Section 4.8).
+      </p>
+
+      <h3>For the boundaries</h3>
+      <p>
+        <strong>The tragedy of the commons</strong> arises where each party weighs only its own priorities, so costs
+        that fall on others, such as carbon or waste, carry no weight in any choice. TBP provides a configurable set of
+        mechanisms against it. Where the parties&rsquo; priorities are combined (Section 4.6), those who bear such a
+        cost weigh it too, within the pooled weighting or as a bound that no party&rsquo;s priorities can trade away,
+        so the many can keep the one in check. Both rest on the cost being traced to the step that causes it and the
+        party that chose it, which supplies the monitoring on which governing a commons
+        depends <Cite id="ostrom1990" />.
+      </p>
+      <p>
+        <strong>Trust</strong> moves from the other party to the record. Where parties cannot see across a boundary,
+        they rely on trust in one another, built through reputation and relationships. Where every party reads the
+        same record, they can rely on the record instead, so parties who have never dealt with one another can deal
+        on what it shows. The record must then itself be trusted, which reconciliation, records kept by more than
+        one party and a ledger that no single party can alter <Cite id="catalini2020" /> support but do not
+        guarantee.
       </p>
       <p className="paper-todo">
-        Residual claim: Alchian and Demsetz <Cite id="alchian1972" /> justify the
-        monitor&rsquo;s residual claim by the monitor&rsquo;s role. Where attribution comes from a co-owned record on
-        a common process, monitoring remains but the monitor&rsquo;s privileged position is weakened, and with it the
-        ground for the residual claim. The claim is limited to the monitor&rsquo;s position. Attribution gives average
-        effects conditional on descriptors and co-workers, not each member&rsquo;s share of a given joint execution,
-        which in non-separable production has no unique value, so the problem of non-separability itself remains. Verifiability: in incomplete-contracts theory, control is allocated through
-        ownership because what is delivered cannot be verified <Cite id={['grossman1986', 'hart1990']} />. TBP
-        expands what is verifiable, and so changes how ownership and authority are allocated, as on-board computers
-        changed asset ownership in trucking <Cite id="bakerhubbard2004" />.
+        <strong>Verification</strong> becomes cheaper and wider with the commons. Where parties verify one another
+        directly, each pair checks every factor again, so the effort grows with the square of the number of parties.
+        Recorded once against a common process, it grows only with their number, since every party reads the same
+        record, as credit bureaus replaced checks between lenders with one shared record <Cite id="pagano1993" />.
+        The saving is largest where parties deal densely with one another, and it is net of the cost of governing the
+        commons (Section 7). The commons also widens what can be verified. Control is allocated through ownership
+        because what is delivered cannot be verified <Cite id={['grossman1986', 'hart1990']} />, so as more can be
+        verified, ownership is needed less to settle it, as on-board computers changed asset ownership in
+        trucking <Cite id="bakerhubbard2004" />.
       </p>
+      <p className="paper-todo">
+        <strong>The residual claim</strong>, the profit left once every other party is paid, goes to the owner.
+        Alchian and Demsetz <Cite id="alchian1972" /> justify this by the owner&rsquo;s role as monitor: where no one
+        can tell what each member of a team contributes, someone must monitor them, and holding the profit gives the
+        monitor reason to do it well. Where each contribution is recorded and the record is held in common, monitoring
+        no longer rests on one party&rsquo;s position, and this justification weakens. The output of a single joint
+        execution still has no unique division where the work cannot be separated.
+      </p>
+      <p>
+        <strong>The network effect</strong> adds value for every party, existing and new, with each party that joins,
+        and across kinds of party: a worker who joins improves the forecasts clients read, and a client adds work for
+        workers <Cite id="rochet2003" />. Forecasts improve with every execution and every product that shares a
+        step <Cite id="bajari2019" />, and practices that perform better are seen by more parties and spread further.
+      </p>
+      <p>
+        <strong>Hosting the commons</strong> may be done by any party with an interest in its records, such as a
+        toolmaker, insurer, government, educator or union. An organisation may run one internally or lead one that
+        others join, an industry association may run one for its members, or the process may be open-sourced. Where
+        the commons is shared, so is the cost of maintaining the process, which a levy on those who read the pooled
+        trace can fund.
+      </p>
+
+      <h3>For production</h3>
+      <p>
+        <strong>Pay</strong> can be proportionate to contribution rather than to the hours that stood in for it,
+        because contribution is attributed to the agent who delivered it. Under piece rates (which TBP makes
+        available without requiring) the record prices each execution. Under time rates it sets the rate, through
+        grading, progression or bonus. The record also allocates risk between the parties. Work whose forecast is
+        narrow can be taken at a fixed price, the agent keeping the gain from executing faster, while work whose
+        forecast is wide can stay on time rates, the risk held by the organisation. Through these mechanisms, workers can also be incentivised to provide
+        good records.
+      </p>
+      <p>
+        <strong>A market for steps</strong> follows from self-selection, whatever the method of employment: the pay
+        for each step rises or falls with the eligible agents willing to take it, so that no work goes
+        unclaimed <Cite id="rosen1986" />. Its rate then reflects the supply of capability as well as the effort its forecast implies.
+        Where eligibility is scarce, the higher rate raises the reward for innovation at that step, training included,
+        so improvement is drawn toward it. Its prices carry what the trace
+        has not recorded, as prices carry knowledge dispersed among those who trade <Cite id="hayek1945" />, so the
+        two complement each other.
+      </p>
+
+      <div className="paper-todo">
+      <p>
+        <strong>Gaming becomes harder</strong>, since it needs one of the two gaps set out in Section 4.6. A record
+        departs from what was delivered where it is false, but an execution is recorded by more than one party, such
+        as the agent who delivers an output and whoever receives it, and reconciliation catches records that do not
+        balance. The allocated share shows whether agents choose work easier than its descriptors say, as providers
+        turned away sicker patients once report cards on their outcomes were published <Cite id="dranove2003" />.
+        What a party values but the commons does not record stays open to gaming until it is added as a metric, and a
+        party that keeps returning to an option for reasons the records do not explain shows that something it values
+        is missing. Gaming remains possible where only one party observes what is recorded, where all who observe it
+        gain from it, as with the vehicles engineered to pass their emissions test (Section 2), and where both sides
+        misreport the descriptors alike. Withholding output to avoid a tighter forecast is taken up in Section 7.
+      </p>
+      </div>
     </>
   );
 }

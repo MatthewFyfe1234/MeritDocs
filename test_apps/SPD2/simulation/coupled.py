@@ -45,11 +45,14 @@ RUNS = {"moodle": (["turnaround"], 200, {"weekday": generic("weekday")}),
         "bpic2012": (["turnaround"], 300, {"hour": generic("hour"), "staff": generic("agent")}),
         "wahis": (["days"], 300, {"month": generic("month"), "reporter": generic("agent")}),
         "hot": (["work"], None, {"hour": generic("hour"), "mapper": generic("agent")}),
-        "pharma": (["hours"], None, {"weekday": generic("weekday")})}
+        "pharma": (["hours"], None, {"weekday": generic("weekday")}),
+        "cincinnati-fleet": (["days"], 300, {"weekday": generic("weekday"), "shop": generic("agent")}),   # 2026-12-23
+        "llm-training": (["minutes"], None, {"month": generic("month"), "organisation": generic("agent")})}
 
 # The context that names who did the work, for the pooled part: each agent's own records mixed with everyone's
 AGENT = {"levy": "worker", "msha": "office", "lade": "courier", "sf-buildings": "contractor",
-         "bpic2012": "staff", "wahis": "reporter", "hot": "mapper"}
+         "bpic2012": "staff", "wahis": "reporter", "hot": "mapper", "cincinnati-fleet": "shop",
+         "llm-training": "organisation"}
 
 
 def pooled(dataset, metric, per_fold, builders, all_descriptors, M, k=20):

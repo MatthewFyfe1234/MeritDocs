@@ -6,6 +6,6 @@ scales duration, contexts off, on the 346 projects every arm's model and the bas
   bound + fallback, as is        model 48%, 64%, 0.26; baseline 54%, 75%, 0.42
   bound + fallback, calibrated   model 48%, 63%, 0.31; baseline 48%, 70%, 0.32
 bound + fallback, calibrated, project by project (ratio error):
-  against the baseline calibrated: closer on 191, further on 153, sign test p 0.046
-  against the baseline as it is: closer on 182, further on 162, sign test p 0.306
-  against the model as it is: closer on 202, further on 143, sign test p 0.002
+  against the baseline calibrated: closer on 191, further on 153, sign test p 0.046, by fold p 0.250 (5 folds)
+  against the baseline as it is: closer on 182, further on 162, sign test p 0.306, by fold p 0.625 (5 folds)
+  against the model as it is: closer on 202, further on 143, sign test p 0.002, by fold p 0.250 (5 folds)

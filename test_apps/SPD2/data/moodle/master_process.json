@@ -101,6 +101,14 @@
     {
       "name": "wait",
       "kind": "numerical"
+    },
+    {
+      "name": "failed",
+      "kind": "numerical",
+      "steps": [
+        "peer-review",
+        "test"
+      ]
     }
   ]
 }

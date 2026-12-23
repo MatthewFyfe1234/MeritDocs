@@ -28,6 +28,12 @@ export function Figure({ caption, table, breakable, children }: {
   );
 }
 
+/** A dashed box labelled "example", setting a running example's figure and text apart from the general text. The box may
+ *  break across pages; a figure within it stays whole. */
+export function Example({ children }: { children: ReactNode }) {
+  return <div className="paper-example">{children}</div>;
+}
+
 function Thm({ kind, name, children }: { kind: 'def' | 'prop'; name?: string; children: ReactNode }) {
   return (
     <div className={`paper-thm paper-${kind}`}>

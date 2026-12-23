@@ -1,24 +1,25 @@
-run as: py -m simulation.unfolding taipei days 500 paired, 2026-12-17 01:21
+run as: py -m simulation.unfolding taipei days 500 paired, 2026-12-22 20:53
 taipei days: the amount still to come after k steps done, typical error (median |actual -
 forecast| / forecast at r 0.5) and share over the forecast at r 0.8 (nominal 0.20); n checkpoints.
-  left out: 0 projects whose steps overlapped (6140 kept); the whole-project forecast exhausted (no sample beyond the amount spent, scored as nothing still to come, a miss) at 122 checkpoints
-  after 1 done (n 447): model 35% (0.53) | adjusted 35% (0.53) | dependent - | baseline 39% (0.55) | remaining -
-      typical error in days: model 318.44 | adjusted 318.44 | baseline 337.67
-      paired: the model's median closer in 282, the baseline's in 154, tied 11; sign test p 9.05e-10
-  after 2 done (n 447): model 37% (0.53) | adjusted 55% (0.46) | dependent - | baseline 47% (0.55) | remaining -
-      typical error in days: model 279.13 | adjusted 525.60 | baseline 334.53
-      paired: the model's median closer in 283, the baseline's in 162, tied 2; sign test p 1.05e-08
-  after 3 done (n 447): model 40% (0.53) | adjusted 43% (0.38) | dependent - | baseline 61% (0.55) | remaining -
-      typical error in days: model 250.00 | adjusted 335.73 | baseline 327.22
-      paired: the model's median closer in 310, the baseline's in 137, tied 0; sign test p 1.72e-16
-  after 4 done (n 447): model 63% (0.46) | adjusted 55% (0.36) | dependent - | baseline 70% (0.25) | remaining -
-      typical error in days: model 47.86 | adjusted 51.58 | baseline 112.00
-      paired: the model's median closer in 323, the baseline's in 124, tied 0; sign test p 1.6e-21
+  left out: 0 projects whose steps overlapped (6140 kept); the whole-project forecast exhausted (no sample beyond the amount spent, scored as nothing still to come, a miss) at 121 checkpoints
+  after 1 done (n 346): model 41% (0.61) | adjusted 41% (0.61) | dependent - | baseline 47% (0.59) | remaining -
+      typical error in days: model 390.19 | adjusted 390.19 | baseline 419.50
+      paired: the model's median closer in 180, the baseline's in 145, tied 21; sign test p 0.0591
+  after 2 done (n 346): model 40% (0.59) | adjusted 63% (0.51) | dependent - | baseline 56% (0.59) | remaining -
+      typical error in days: model 321.91 | adjusted 563.80 | baseline 410.00
+      paired: the model's median closer in 227, the baseline's in 119, tied 0; sign test p 6.69e-09
+  after 3 done (n 346): model 40% (0.61) | adjusted 53% (0.45) | dependent - | baseline 72% (0.59) | remaining -
+      typical error in days: model 269.05 | adjusted 424.14 | baseline 407.00
+      paired: the model's median closer in 235, the baseline's in 111, tied 0; sign test p 2.33e-11
+  after 4 done (n 346): model 64% (0.49) | adjusted 57% (0.40) | dependent - | baseline 77% (0.35) | remaining -
+      typical error in days: model 49.66 | adjusted 55.50 | baseline 125.00
+      paired: the model's median closer in 261, the baseline's in 85, tied 0; sign test p 6.12e-22
   Checks (scores that may be broken rather than poor; look before writing up):
-      check model after 1: exceeded at r 0.8 in 0.53
-      check adjusted after 1: exceeded at r 0.8 in 0.53
-      check baseline after 1: exceeded at r 0.8 in 0.55
-      check model after 2: exceeded at r 0.8 in 0.53
-      check baseline after 2: exceeded at r 0.8 in 0.55
-      check model after 3: exceeded at r 0.8 in 0.53
-      check baseline after 3: exceeded at r 0.8 in 0.55
+      check model after 1: exceeded at r 0.8 in 0.61
+      check adjusted after 1: exceeded at r 0.8 in 0.61
+      check baseline after 1: exceeded at r 0.8 in 0.59
+      check model after 2: exceeded at r 0.8 in 0.59
+      check adjusted after 2: exceeded at r 0.8 in 0.51
+      check baseline after 2: exceeded at r 0.8 in 0.59
+      check model after 3: exceeded at r 0.8 in 0.61
+      check baseline after 3: exceeded at r 0.8 in 0.59

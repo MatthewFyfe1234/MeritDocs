@@ -1,0 +1,16 @@
+
+descriptors-categorical-without-base.model-IFEval: llm-training IFEval, 500 projects tested
+  whole project: model 37%, baseline 37%, scored on 217 (forecast: model 228, baseline 217, both 217)
+  over at r 0.5 (nominal 0.50): model 0.53, baseline 0.57
+  over at r 0.8 (nominal 0.20): model 0.30, baseline 0.39
+  over at r 0.9 (nominal 0.10): model 0.26, baseline 0.38
+  step leaderboard (n 500): model 36%, plain 43%, over at r 0.5 / 0.8 0.54 / 0.31
+
+llm-training, whole project: typical error, each run on what it forecast | on the 13 projects every run forecast, with the share over at r 0.8
+  categorical: 13 of 500 forecast, 50% | 50%, 0.00
+  without base.model: 228 of 500 forecast, 36% | 49%, 0.00
+  off: 346 of 500 forecast, 44% | 49%, 0.00
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check categorical: rarely exceeded at r 0.8 (0.00)
+      check without base.model: rarely exceeded at r 0.8 (0.00)
+      check off: rarely exceeded at r 0.8 (0.00)

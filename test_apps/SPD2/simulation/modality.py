@@ -66,7 +66,9 @@ RUNS = {"moodle": ("turnaround", {"weekday": generic("weekday")}),
         "pharma": ("hours", {"weekday": generic("weekday")}),
         "scales": ("duration", {"month": generic("month"), "agent": generic("agent")}),   # the step's, often a lawyer
         "sf-buildings": ("days", {"month": generic("month"), "contractor": generic("agent")}),
-        "wahis": ("days", {"month": generic("month"), "reporter": generic("agent")})}
+        "wahis": ("days", {"month": generic("month"), "reporter": generic("agent")}),
+        "cincinnati-fleet": ("days", {"weekday": generic("weekday"), "shop": generic("agent")}),     # 2026-12-23
+        "llm-training": ("minutes", {"month": generic("month"), "organisation": generic("agent")})}
 
 
 # ---- the modes ---------------------------------------------------------------------------------------------------

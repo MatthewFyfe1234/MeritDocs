@@ -37,7 +37,7 @@ from simulation.evaluation import baseline, baseline_reads, case_mix, whole
 
 RUNS = [("scales", "duration"), ("sf-buildings", "days"), ("bpic2012", "turnaround"), ("moodle", "turnaround"),
         ("levy", "hours"), ("dslib-construction", "duration"), ("msha", "days"), ("taipei", "days"),
-        ("washington", "days"), ("nyc-parks", "days")]
+        ("washington", "days"), ("nyc-parks", "days"), ("cincinnati-fleet", "days"), ("llm-training", "minutes")]
 # a node added only once its first step is done, so known in hindsight (RATIONALE.md): an arm with the course known
 # but it, so what knowing it gives a forecast shows apart (2026-12-16)
 HINDSIGHT = {"msha": "contest"}

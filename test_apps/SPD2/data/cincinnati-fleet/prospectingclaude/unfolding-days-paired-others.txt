@@ -1,0 +1,19 @@
+run as: py -m simulation.unfolding_others cincinnati-fleet, 2026-12-23 10:59
+cincinnati-fleet days: the amount still to come after k steps done, typical error (median |actual -
+forecast| / forecast at r 0.5) and share over the forecast at r 0.8 (nominal 0.20); n checkpoints.
+  left out: 1560 projects whose steps overlapped (21923 kept); the whole-project forecast exhausted (no sample beyond the amount spent, scored as nothing still to come, a miss) at 1 checkpoints
+  after 1 done (n 490): model 100% (0.20) | adjusted inf% (0.44) | dependent - | baseline 100% (0.13) | remaining -
+      typical error in days: model 4.26 | adjusted 3.94 | baseline 6.41
+      paired: the model's median closer in 288, the baseline's in 193, tied 9; sign test p 1.71e-05
+  after 2 done (n 32): model 100% (0.09) | adjusted inf% (0.70) | dependent - | baseline 100% (0.14) | remaining -
+      typical error in days: model 4.58 | adjusted 2.71 | baseline 3.03
+      paired: the model's median closer in 11, the baseline's in 21, tied 0; sign test p 0.11
+  after 3 done (n 32): model 100% (0.09) | adjusted inf% (0.69) | dependent - | baseline 100% (0.14) | remaining -
+      typical error in days: model 4.15 | adjusted 1.85 | baseline 3.67
+      paired: the model's median closer in 16, the baseline's in 16, tied 0; sign test p 1
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check adjusted after 1: typical error inf%
+      check model after 2: rarely exceeded at r 0.8 (0.09)
+      check adjusted after 2: exceeded at r 0.8 in 0.70; typical error inf%
+      check model after 3: rarely exceeded at r 0.8 (0.09)
+      check adjusted after 3: exceeded at r 0.8 in 0.69; typical error inf%

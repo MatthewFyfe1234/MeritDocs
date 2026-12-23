@@ -34,8 +34,16 @@ either; the whole-project baseline beside them.
 "trees" adds gradient-boosted trees (Boosted) to the first comparison, its section "<dataset> trees"; "deep" the same
 with more capacity (depth 7, up to 2,000 rounds), its section "<dataset> trees deep"; each states the trees kept.
 
-   py -m simulation.neural <dataset>|all [added|lead|projects|trees]     writes the dataset's section of
-                              data/prospectingclaude/neural.txt (neural-added.txt, neural-lead.txt, neural-projects.txt)"""
+"held" (2026-12-22, after a review: the network forecasts each step better than the model, so an agent's strength read
+against the model may be case mix the model misses): every second-half step done by one agent alone (no cap), PAPERWORK
+left out, its log ratio to the model's forecast and to the network's, both from the same past; each agent's median in
+two random halves of the projects (simulation.outcomes half), agents with 10 or more in each, the rank correlation
+between halves against the labels shuffled at each step (simulation.effects_hold), read against either forecast. Pass
+mark, fixed before its first run: where against the model p is 0.05 or under, against the network it is too.
+
+   py -m simulation.neural <dataset>|all [added|lead|projects|trees|held]     writes the dataset's section of
+                              data/prospectingclaude/neural.txt (neural-added.txt, neural-lead.txt, neural-projects.txt,
+                              neural-held.txt)"""
 
 import math
 import statistics as st
@@ -485,10 +493,11 @@ def standing_in(M, metric, bears, made, fell=None):
     return wrap
 
 
-def projects(dataset, say):
+def projects(dataset, say, metric=None):
     """The whole project: the evaluation's own folds and accumulation, the steps' forecasts the model's or the
-       network's."""
-    metric, per_fold = next((m, p) for d, m, p in WHOLE if d == dataset)
+       network's; the metric the dataset's whole-project one where none given."""
+    whole, per_fold = next((m, p) for d, m, p in WHOLE if d == dataset)
+    metric = metric or whole
     M, runs, fell = business.load_model(dataset), {}, set()
     runs["model"] = evaluation.evaluation(dataset, metric=metric, per_fold=per_fold, contexts=False)
     for bears, label in ((False, "network seeing the whole selection"), (True, "network seeing what bears on the step")):
@@ -581,18 +590,54 @@ def added(dataset, metric, say):
         say(f"    network from another start, nothing added: moved {change(nets['before'], nets['another start'], ks):.3f}")
 
 
+def held(dataset, metric, say):
+    """Agents' strengths read against the model's forecast and the network's (see "held" above)."""
+    import random
+    from simulation import effects_hold
+    from simulation.outcomes import PAPERWORK
+    view = View(dataset, metric)
+    M = view.M
+    total, _ = values(view.past, metric, M["selections"])
+    work = {(i, steps[0]): (a, v) for i, steps, a, v in view.work
+            if len(steps) == 1 and steps[0] not in PAPERWORK.get(dataset, ())}
+    keys = sorted(work)
+    bar, model = Progress(f"{dataset} steps by the model", len(keys)), {}
+    for i, s in keys:
+        bar.step()
+        f = view.forecast(i, (s,))
+        model[(i, s)] = read(f, 0.5) if f is not None else None
+    network = {k: v[0] for k, v in Trained(Inputs(M, metric, list(total)), total).forecast(keys).items()}
+    both = [k for k in keys if model.get(k) and model[k] > 0 and network.get(k) and work[k][1] > 0]
+    say(f"{dataset} {metric}: {len(both)} later steps by one agent, both forecasts from the past at the cut")
+    for name, f in (("the model", model), ("the network", network)):
+        res = [(p, s, work[(p, s)][0], math.log(work[(p, s)][1] / f[(p, s)])) for p, s in both]
+        (rho, n), _ = effects_hold.held(res, {}, {})
+        rng, beat = random.Random(0), 0
+        for k in range(effects_hold.SHUFFLES):
+            if k % 20 == 0:
+                print(f"  {name}: shuffles {k} of {effects_hold.SHUFFLES}", file=sys.stderr, flush=True)
+            r, _ = effects_hold.held(effects_hold.shuffled(res, rng), {}, {})[0]
+            beat += r is not None and rho is not None and r >= rho
+        say(f"  against {name}: {n} agents with 10+ in each half; rank correlation between halves "
+            f"{'-' if rho is None else f'{rho:+.2f}'}, shuffled labels as high in {beat} of {effects_hold.SHUFFLES} "
+            f"(p {(beat + 1) / (effects_hold.SHUFFLES + 1):.3f})")
+
+
 def main(which, *how):
     if which not in ("all", *RUNS):
         sys.exit(f"neural: {which} is not one of {', '.join(RUNS)}")
-    tests = {"added": added, "lead": lead, "projects": lambda dataset, _, say: projects(dataset, say)}
+    tests = {"added": added, "lead": lead, "projects": lambda dataset, m, say: projects(dataset, say, m), "held": held}
     kind = next((h for h in how if h in tests), None)
     TRY.update(h for h in how if h == "trees")           # boosted trees beside the network, its own section
     if "deep" in how:                                    # more capacity (2026-12-18): deeper, more rounds, longer patience
         TRY.add("trees")
         Boosted.DEPTH, Boosted.ROUNDS, Boosted.STALL = 7, 2000, 50
+    chosen = next((h.split("=", 1)[1].replace("_", " ") for h in how if h.startswith("metric=")), None)
     for dataset, metric in RUNS.items():
         if which in ("all", dataset):
+            metric = chosen or metric                    # metric=<m>, another of the dataset's (2026-12-23)
             key = (f"{dataset} trees deep" if "deep" in how else f"{dataset} trees") if TRY and not kind else dataset
+            key += f" {metric}" if chosen else ""
             with across(f"neural-{kind}.txt" if kind else "neural.txt", key, list(RUNS)):
                 tests.get(kind, run)(dataset, metric, lambda s="": print(s, flush=True))
 

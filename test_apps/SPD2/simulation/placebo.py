@@ -61,7 +61,7 @@ def main(dataset_id, metric, per_fold, salt=0):
     for name in LEVELS:
         forecasting.CONTEXTS["placebo-" + name] = shuffled(name, trace, salt)
     with model(contexts=lambda M: {s: "placebo-" + c for s, c in M["contexts"].items()}):
-        e = evaluation.evaluation(dataset_id, per_fold=per_fold, metric=metric)
+        e = evaluation.evaluation(dataset_id, per_fold=per_fold, metric=metric, contexts=True)
     folder = results(dataset_id)
     (folder / f"evaluation-{metric}-placebo{salt or ''}.json").write_text(json.dumps(e, indent=1, default=str),
                                                                        encoding="utf-8")

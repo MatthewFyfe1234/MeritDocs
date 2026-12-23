@@ -27,60 +27,60 @@ Not testable: credit backwards and teams (4 steps, 4 jobs); step-specific streng
 
 ### 1. Contractor strengths hold
 
-- Days: 49 contractors, +0.40 between halves (p 0.010); within district +0.41; early against late +0.15 over 35
-  (p 0.16), not clear of chance: over 25 years the ranking does not persist. Within the year +0.46 (p 0.010), so the
-  +0.40 is not the years each contractor built in, though days ran from 0.78 of the forecast in 2002 to 1.25 in 2014.
-- Outcome: +0.57 between halves (p 0.010), within district +0.57; early against late +0.34 (p 0.02), from +0.25
-  before the year was held: contractors' outcomes persist over time where their pace does not.
+- Days: 43 contractors, +0.47 between halves (p 0.010); within district +0.47; early against late +0.46 over 34
+  (p 0.020): over 25 years the ranking persists. Within the year +0.46 (p 0.010), so the +0.47 is not the years each
+  contractor built in, though days ran from 0.78 of the forecast in 2002 to 1.25 in 2014.
+- Outcome: +0.66 between halves (p 0.010), within district +0.66; early against late +0.24 (p 0.11), not clear of
+  chance: contractors' pace persists over time where their outcomes are not shown to.
 
 ### 2. The designer against the contractor
 
-- 840 buildings whose contractor and designer both have 10 or more (48 contractors, 40 designers). Of Build's residual
-  the contractor carries 10%, the designer 6%, the two 14%.
-- The designer's effect between halves is +0.13 alone, −0.14 with the contractor held, no higher than with designers
-  shuffled among each contractor's buildings (p 0.73): none seen.
-- The contractor's is at the edge of chance: +0.25 with the designer held (p 0.040 against contractors shuffled among
-  each designer's buildings), +0.23 within the year (p 0.069). It adds 8% of the variance where chance adds 6% (p
-  0.050, within the year 0.079). A lean towards the step's own agent, not shown.
+- 785 buildings whose contractor and designer both have 10 or more (45 contractors, 38 designers). Of Build's residual
+  the contractor carries 11%, the designer 6%, the two 14%.
+- The designer's effect between halves is +0.22 alone, +0.11 with the contractor held, no higher than with designers
+  shuffled among each contractor's buildings (p 0.31): none seen.
+- The contractor's is at the edge of chance: +0.21 with the designer held (p 0.11 against contractors shuffled among
+  each designer's buildings), +0.21 within the year (p 0.14). It adds 8% of the variance where chance adds 6% (p
+  0.050, within the year 0.040). A lean towards the step's own agent, not shown.
 - `across_partners taipei`, `within=building.zoning`: a contractor's effect under some designers against under others
-  +0.39 over 112 (+0.27 to +0.51), against +0.43 with designers shared, so it goes with the contractor. The designer's
-  carries less to other contractors, +0.10 over 128 (-0.03 to +0.23), against +0.20 shared. Holding the zoning, as
-  no client is recorded, changes neither (+0.37, +0.13).
+  +0.33 over 102 (+0.18 to +0.44), against +0.36 with designers shared, so it goes with the contractor. The designer's
+  carries less to other contractors, +0.12 over 114 (-0.00 to +0.29), against +0.18 shared. Holding the zoning, as
+  no client is recorded, changes neither (+0.32, +0.12).
 
 ### The contractor's effect or its caseload's
 
 `caseload taipei`
 
-- The office approves the permit before the contractor builds, yet contractors differ there between halves, +0.20 over
-  123 (95% interval +0.02 to +0.35, p 0.010), against +0.40 at Build: they are given different buildings.
-- One against the other +0.11 (-0.01 to +0.23), corrected for noise +0.40 (-0.04 to past 1): how much of a contractor's
-  effect is its caseload is open.
+- The office approves the permit before the contractor builds, and contractors do not differ there: +0.02 between
+  halves over 116 (95% interval -0.16 to +0.20, p 0.47), against +0.35 at Build. The permit's time does tell of
+  Build's (+0.23 over buildings), so no difference shows in the buildings contractors are given.
+- One against the other +0.05 (-0.11 to +0.18).
 
 ### 3. No all-rounder
 
-- 155 contractors: days effect against outcome effect +0.44; 14 of the quickest 38 among the best 38 (9.3 were they
-  unrelated). With the two read on different buildings +0.31 (95% interval +0.19 to +0.42, 125 contractors), corrected
-  for noise +0.82 (+0.55 to +1.25): quick contractors are quick through the occupancy approval too. Both are speed, and
+- 142 contractors: days effect against outcome effect +0.26; 12 of the quickest 35 among the best 35 (8.6 were they
+  unrelated). With the two read on different buildings +0.19 (95% interval +0.06 to +0.31, 121 contractors), corrected
+  for noise +0.52 (+0.17 to +1.01): quick contractors are quick through the occupancy approval too. Both are speed, and
   the masked owner may drive both, so the link is a firm's pace more than its quality.
 
 ### 4. Priorities reorder the ranking
 
-- Against the even weighting: all outcome shares 4 of the top 10 (+0.81), all days 8 (+0.85). Little reordering, as
-  the two effects go together (test 3).
+- Against the even weighting: all outcome shares 4 of the top 10 (+0.74), all days 5 (+0.81). The two effects go
+  together only loosely (test 3), so the top of the ranking moves with the weights.
 
 ### 5. Matching gain
 
-- One step: the first half's top quarter against the rest, forecast 15% fewer days, realised 18%.
+- One step: the first half's top quarter against the rest, forecast 13% fewer days, realised 8%.
 
 ### 6. Specialists on hard cases
 
-- The quickest quarter against the slowest, second half: 1 to 2 basement levels −0.23 in log, 3 or more −0.36: the
+- The quickest quarter against the slowest, second half: 1 to 2 basement levels −0.08 in log, 3 or more −0.24: the
   advantage grows with depth. None below too few.
 
 ### 7. Where the room is
 
-- Ranked from 5 buildings, 71% of Build's time is by ranked contractors (51% from 10). Diffusion 12% to 14%,
-  optimisation 15% to 17% in either order, 71% left at the best: little of the time is the contractors'.
+- Ranked from 5 buildings, 70% of Build's time is by ranked contractors (51% from 10). Diffusion 11% to 13%,
+  optimisation 15% to 18% in either order, 72% left at the best: little of the time is the contractors'.
 
 ### 8. Deadlines
 
@@ -99,15 +99,15 @@ Not testable: credit backwards and teams (4 steps, 4 jobs); step-specific streng
 ### 9. Batch size
 
 - New homes: a median 703 days a building on a permit of one, 410 of two, 200 of three to five, 85 of six or more,
-  Build itself about as long (703 to 821 days). The forecast already reads it (residuals +0.01 to +0.03).
+  Build itself about as long (703 to 821 days). The forecast already reads it (residuals −0.01 to +0.05).
 
 ### 10. Learning through the firm
 
-- Across contractors, Build against the forecast is flat with experience (−0.01 to +0.06). Within a contractor, later
-  buildings run longer (median rank correlation +0.30, 19% getting quicker), as Build ran longer over the years for
+- Across contractors, Build against the forecast is flat with experience (−0.02 to +0.06). Within a contractor, later
+  buildings run longer (median rank correlation +0.26, 20% getting quicker), as Build ran longer over the years for
   every firm (test 8).
-- With the years held (each residual less its year's median): across contractors +0.02 for a first building to −0.05
-  from the 21st; within a contractor +0.02, 46% getting quicker. No learning shown.
+- With the years held (each residual less its year's median): across contractors +0.02 for a first building to −0.03
+  from the 21st; within a contractor +0.08, 41% getting quicker. No learning shown.
 
 ### 11. Incentives spreading
 

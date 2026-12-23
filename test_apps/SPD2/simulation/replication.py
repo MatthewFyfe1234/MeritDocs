@@ -50,7 +50,7 @@ if kind == "values":
             print(f"    {k + 1} of {len(ids)}", file=sys.stderr, flush=True)
 else:
     from simulation import evaluation
-    e = evaluation.evaluation(dataset, per_fold=int(pf), metric=None if metric == "-" else metric)
+    e = evaluation.evaluation(dataset, per_fold=int(pf), metric=None if metric == "-" else metric, contexts=True)
     out = {str(p.get("project", k)): json.loads(json.dumps(p, sort_keys=True, default=str))
            for k, p in enumerate(e["projects"])}
 print(json.dumps(out, sort_keys=True, default=str))

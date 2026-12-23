@@ -26,7 +26,17 @@ nyc-parks: by year of the first record, 2001 (1), 2005 (3), 2006 (11), 2007 (15)
   days against forecast: - | 0.52 | 1.19 | 1.08 | 1.34 | 1.17 | 1.09 | 1.06 | 1.09 | 1.04 | 1.02 | 1.00 | 0.98 | 1.02 | 1.01 | 1.31 | 1.01 | 0.99 | 1.00 | 1.00 | 0.90 | 0.57 | 0.39; rank correlation with the band -0.14 (1003)
   acceptable after, bad outcome: 0.0% | 0.0% | 18.2% | 33.3% | 38.5% | 47.4% | 46.8% | 29.1% | 44.2% | 14.3% | 24.0% | 21.9% | 22.0% | 31.1% | 21.9% | 33.3% | 22.0% | 23.2% | 22.8% | 15.6% | 30.2% | 25.0% | -; rank correlation with the band -0.05 (1219)
 
-== washington  (made 2026-12-18 18:01)
+== cincinnati-fleet  (made 2026-12-21 15:20)
+cincinnati-fleet: by year of the first record, 2007 (2), 2008 (2361), 2009 (2152), 2010 (2217), 2011 (2113), 2012 (2188), 2013 (2141), 2014 (2225), 2015 (2276), 2016 (2259), 2017 (2162), 2018 (2196), 2019 (2103), 2020 (2003), 2021 (2000), 2022 (2122), 2023 (1081)
+  downtime hours against forecast: 0.04 | 0.60 | 0.42 | 0.49 | 0.72 | 0.41 | 0.78 | 0.65 | 0.75 | 0.56 | 0.61 | 0.83 | 1.07 | 0.92 | 1.08 | 0.94 | 0.80; rank correlation with the band +0.03 (27341)
+  comeback 1: 50.0% | 56.7% | 52.8% | 50.4% | 51.0% | 52.7% | 51.1% | 54.9% | 55.5% | 52.1% | 51.5% | 51.7% | 49.3% | 47.6% | 54.0% | 55.1% | 52.0%; rank correlation with the band -0.01 (24318)
+
+== llm-training  (made 2026-12-23 14:09)
+llm-training: by year of the first record, 2022 (32), 2023 (252), 2024 (3447), 2025 (3001)
+  minutes against forecast: 1.00 | 1.03 | 1.00 | 1.00; rank correlation with the band -0.02 (3780)
+  bad outcome: 100.0% | 55.2% | 23.3% | 22.4%; rank correlation with the band -0.10 (4485)
+
+== washington  (made 2026-12-22 20:52)
 washington: by year of the first record, 2013 (17), 2016 (71), 2017 (18), 2018 (21), 2019 (1324), 2020 (2078), 2021 (2203), 2022 (2306), 2023 (2459), 2024 (2521)
-  days against forecast: 1.00 | 1.03 | 0.96 | 1.11 | 0.87 | 0.95 | 1.04 | 1.07 | 1.01 | 0.92; rank correlation with the band +0.00 (12359)
+  days against forecast: 1.00 | 1.03 | 0.96 | 1.11 | 0.88 | 0.96 | 1.04 | 1.07 | 1.01 | 0.92; rank correlation with the band +0.00 (12358)
 

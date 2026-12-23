@@ -605,10 +605,10 @@ nyc-trees, whole project: typical error, each run on what it forecast | on the 4
   descriptors on: 474 of 500 forecast, 72% | 72%, 0.43
   descriptors off: 500 of 500 forecast, 88% | 86%, 0.40
 
-== washington  (made 2026-12-18 17:44)
+== washington  (made 2026-12-22 20:26)
 
 descriptors-on-days: washington days, 500 projects tested
-  whole project: model 44%, baseline 53%, scored on 234 (forecast: model 240, baseline 370, both 234)
+  whole project: model 44%, baseline 54%, scored on 234 (forecast: model 240, baseline 370, both 234)
   over at r 0.5 (nominal 0.50): model 0.45, baseline 0.51
   over at r 0.8 (nominal 0.20): model 0.29, baseline 0.33
   over at r 0.9 (nominal 0.10): model 0.20, baseline 0.26
@@ -620,7 +620,7 @@ descriptors-on-days: washington days, 500 projects tested
   step casework (n 21): model 23%, plain 61%, over at r 0.5 / 0.8 0.67 / 0.00
   step ceiling (n 55): model 82%, plain 68%, over at r 0.5 / 0.8 0.53 / 0.27
   step cleaning (n 12): model 90%, plain 244%, over at r 0.5 / 0.8 0.50 / 0.25
-  step close (n 219): model 77%, plain 91%, over at r 0.5 / 0.8 0.61 / 0.31
+  step close (n 215): model 76%, plain 90%, over at r 0.5 / 0.8 0.61 / 0.29
   step concrete (n 59): model 100%, plain 95%, over at r 0.5 / 0.8 0.38 / 0.23
   step concrete-delivery (n 57): model 97%, plain 92%, over at r 0.5 / 0.8 0.33 / 0.33
   step drywall (n 77): model 94%, plain 97%, over at r 0.5 / 0.8 0.61 / 0.39
@@ -672,7 +672,7 @@ descriptors-off-days: washington days, 500 projects tested
   step casework (n 21): model 59%, plain 61%, over at r 0.5 / 0.8 0.60 / 0.25
   step ceiling (n 55): model 84%, plain 86%, over at r 0.5 / 0.8 0.54 / 0.31
   step cleaning (n 12): model 91%, plain 96%, over at r 0.5 / 0.8 0.27 / 0.18
-  step close (n 219): model 87%, plain 87%, over at r 0.5 / 0.8 0.69 / 0.37
+  step close (n 215): model 88%, plain 88%, over at r 0.5 / 0.8 0.69 / 0.37
   step concrete (n 59): model 115%, plain 114%, over at r 0.5 / 0.8 0.58 / 0.47
   step concrete-delivery (n 57): model 152%, plain 152%, over at r 0.5 / 0.8 0.65 / 0.44
   step drywall (n 77): model 92%, plain 93%, over at r 0.5 / 0.8 0.58 / 0.34
@@ -747,6 +747,74 @@ nyc-parks, whole project: typical error, each run on what it forecast | on the 8
   descriptors off: 446 of 500 forecast, 49% | 28%, 0.28
   Checks (scores that may be broken rather than poor; look before writing up):
       check descriptors on: exceeded at r 0.8 in 0.54
+
+== cincinnati-fleet  (made 2026-12-23 10:26)
+
+descriptors-on-days: cincinnati-fleet days, 500 projects tested
+  whole project: model 100%, baseline 100%, scored on 471 (forecast: model 476, baseline 472, both 471)
+  over at r 0.5 (nominal 0.50): model 0.46, baseline 0.51
+  over at r 0.8 (nominal 0.20): model 0.25, baseline 0.26
+  over at r 0.9 (nominal 0.10): model 0.18, baseline 0.19
+  step body-wait (n 16): model inf%, plain inf%, over at r 0.5 / 0.8 0.65 / 0.35
+  step body-work (n 16): model 93%, plain 94%, over at r 0.5 / 0.8 0.38 / 0.15
+  step maintenance-wait (n 146): model 110%, plain inf%, over at r 0.5 / 0.8 0.51 / 0.24
+  step maintenance-work (n 146): model 100%, plain inf%, over at r 0.5 / 0.8 0.47 / 0.19
+  step new-wait (n 17): model 110%, plain 200%, over at r 0.5 / 0.8 0.60 / 0.37
+  step new-work (n 17): model 183%, plain 533%, over at r 0.5 / 0.8 0.63 / 0.60
+  step repair-wait (n 343): model 1790%, plain inf%, over at r 0.5 / 0.8 0.52 / 0.26
+  step repair-work (n 343): model 100%, plain 100%, over at r 0.5 / 0.8 0.48 / 0.22
+  step tires-wait (n 34): model inf%, plain inf%, over at r 0.5 / 0.8 0.77 / 0.42
+  step tires-work (n 34): model 48763%, plain inf%, over at r 0.5 / 0.8 0.58 / 0.37
+
+descriptors-off-days: cincinnati-fleet days, 500 projects tested
+  whole project: model 100%, baseline 100%, scored on 500 (forecast: model 500, baseline 500, both 500)
+  over at r 0.5 (nominal 0.50): model 0.54, baseline 0.57
+  over at r 0.8 (nominal 0.20): model 0.22, baseline 0.22
+  over at r 0.9 (nominal 0.10): model 0.13, baseline 0.12
+  step body-wait (n 16): model inf%, plain inf%, over at r 0.5 / 0.8 0.56 / 0.16
+  step body-work (n 16): model 100%, plain 97%, over at r 0.5 / 0.8 0.72 / 0.12
+  step maintenance-wait (n 146): model inf%, plain inf%, over at r 0.5 / 0.8 0.66 / 0.30
+  step maintenance-work (n 146): model inf%, plain inf%, over at r 0.5 / 0.8 0.71 / 0.20
+  step new-wait (n 17): model 200%, plain 200%, over at r 0.5 / 0.8 0.62 / 0.26
+  step new-work (n 17): model 1800%, plain 533%, over at r 0.5 / 0.8 0.59 / 0.35
+  step repair-wait (n 343): model inf%, plain inf%, over at r 0.5 / 0.8 0.60 / 0.60
+  step repair-work (n 343): model 100%, plain 100%, over at r 0.5 / 0.8 0.52 / 0.21
+  step tires-wait (n 34): model inf%, plain inf%, over at r 0.5 / 0.8 0.60 / 0.60
+  step tires-work (n 34): model inf%, plain inf%, over at r 0.5 / 0.8 0.72 / 0.24
+
+cincinnati-fleet, whole project: typical error, each run on what it forecast | on the 476 projects every run forecast, with the share over at r 0.8
+  descriptors on: 476 of 500 forecast, 100% | 100%, 0.25
+  descriptors off: 500 of 500 forecast, 100% | 100%, 0.21
+
+== llm-training  (made 2026-12-23 14:40)
+
+descriptors-on-minutes: llm-training minutes, 500 projects tested
+  whole project: model 23%, baseline 22%, scored on 135 (forecast: model 218, baseline 136, both 135)
+  over at r 0.5 (nominal 0.50): model 0.40, baseline 0.43
+  over at r 0.8 (nominal 0.20): model 0.30, baseline 0.31
+  over at r 0.9 (nominal 0.10): model 0.24, baseline 0.25
+  step evaluate (n 247): model 18%, plain 50%, over at r 0.5 / 0.8 0.40 / 0.29
+  step initialise (n 247): model 43%, plain 47%, over at r 0.5 / 0.8 0.58 / 0.47
+  step train (n 247): model 14%, plain 53%, over at r 0.5 / 0.8 0.35 / 0.23
+  step upload (n 253): model 100%, plain 99%, over at r 0.5 / 0.8 0.24 / 0.16
+
+descriptors-off-minutes: llm-training minutes, 500 projects tested
+  whole project: model 85%, baseline 85%, scored on 493 (forecast: model 496, baseline 493, both 493)
+  over at r 0.5 (nominal 0.50): model 0.20, baseline 0.42
+  over at r 0.8 (nominal 0.20): model 0.09, baseline 0.10
+  over at r 0.9 (nominal 0.10): model 0.07, baseline 0.09
+  step evaluate (n 247): model 48%, plain 49%, over at r 0.5 / 0.8 0.22 / 0.04
+  step initialise (n 247): model 56%, plain 56%, over at r 0.5 / 0.8 0.49 / 0.22
+  step train (n 247): model 53%, plain 53%, over at r 0.5 / 0.8 0.32 / 0.19
+  step upload (n 253): model 99%, plain 99%, over at r 0.5 / 0.8 0.09 / 0.00
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: rarely exceeded at r 0.8 (0.09)
+
+llm-training, whole project: typical error, each run on what it forecast | on the 218 projects every run forecast, with the share over at r 0.8
+  descriptors on: 218 of 500 forecast, 85% | 85%, 0.25
+  descriptors off: 496 of 500 forecast, 85% | 76%, 0.03
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check descriptors off: rarely exceeded at r 0.8 (0.03)
 
 == dslib-construction cost  (made 2026-12-17 09:09)
 
@@ -861,4 +929,210 @@ descriptors-off-doses per day: mimic-iv-hospital doses per day, scored by step
   step ward-nurse-inpatient-care-2 (n 500): model 35%, plain 35%, over at r 0.8 0.17
 
 mimic-iv-hospital: no project every run forecast
+
+== llm-training days  (made 2026-12-23 14:14)
+
+descriptors-on-days: llm-training days, 500 projects tested
+  whole project: model -, baseline -, scored on 0 (forecast: model 0, baseline 250, both 0)
+  over at r 0.5 (nominal 0.50): model -, baseline -
+  over at r 0.8 (nominal 0.20): model -, baseline -
+  over at r 0.9 (nominal 0.10): model -, baseline -
+  step continuing (n 4): model -, plain -, over at r 0.5 / 0.8 - / -
+  step fine-tuning (n 142): model -, plain -, over at r 0.5 / 0.8 - / -
+  step merging (n 85): model -, plain -, over at r 0.5 / 0.8 - / -
+
+descriptors-off-days: llm-training days, 500 projects tested
+  whole project: model 88%, baseline inf%, scored on 229 (forecast: model 231, baseline 493, both 229)
+  over at r 0.5 (nominal 0.50): model 0.21, baseline 0.98
+  over at r 0.8 (nominal 0.20): model 0.01, baseline 0.66
+  over at r 0.9 (nominal 0.10): model 0.00, baseline 0.48
+  step continuing (n 4): model 74%, plain 76%, over at r 0.5 / 0.8 0.00 / 0.00
+  step fine-tuning (n 142): model 81%, plain 81%, over at r 0.5 / 0.8 0.27 / 0.01
+  step merging (n 85): model 99%, plain 99%, over at r 0.5 / 0.8 0.12 / 0.01
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: rarely exceeded at r 0.8 (0.01)
+      check baseline: exceeded at r 0.8 in 0.66; typical error inf%
+
+llm-training: no project every run forecast
+
+== llm-training IFEval  (made 2026-12-23 17:36)
+
+descriptors-on-IFEval: llm-training IFEval, 500 projects tested
+  whole project: model 23%, baseline 20%, scored on 160 (forecast: model 346, baseline 160, both 160)
+  over at r 0.5 (nominal 0.50): model 0.46, baseline 0.49
+  over at r 0.8 (nominal 0.20): model 0.21, baseline 0.47
+  over at r 0.9 (nominal 0.10): model 0.17, baseline 0.47
+  step leaderboard (n 500): model 28%, plain 44%, over at r 0.5 / 0.8 0.46 / 0.26
+
+descriptors-off-IFEval: llm-training IFEval, 500 projects tested
+  whole project: model 44%, baseline 46%, scored on 346 (forecast: model 346, baseline 346, both 346)
+  over at r 0.5 (nominal 0.50): model 0.61, baseline 0.68
+  over at r 0.8 (nominal 0.20): model 0.36, baseline 0.36
+  over at r 0.9 (nominal 0.10): model 0.26, baseline 0.26
+  step leaderboard (n 500): model 44%, plain 44%, over at r 0.5 / 0.8 0.61 / 0.36
+
+llm-training, whole project: typical error, each run on what it forecast | on the 346 projects every run forecast, with the share over at r 0.8
+  descriptors on: 346 of 500 forecast, 28% | 28%, 0.26
+  descriptors off: 346 of 500 forecast, 44% | 44%, 0.36
+
+== llm-training MMLU-PRO  (made 2026-12-23 17:36)
+
+descriptors-on-MMLU-PRO: llm-training MMLU-PRO, 500 projects tested
+  whole project: model 7%, baseline 19%, scored on 160 (forecast: model 346, baseline 160, both 160)
+  over at r 0.5 (nominal 0.50): model 0.44, baseline 0.48
+  over at r 0.8 (nominal 0.20): model 0.24, baseline 0.46
+  over at r 0.9 (nominal 0.10): model 0.14, baseline 0.45
+  step leaderboard (n 500): model 11%, plain 58%, over at r 0.5 / 0.8 0.51 / 0.32
+
+descriptors-off-MMLU-PRO: llm-training MMLU-PRO, 500 projects tested
+  whole project: model 58%, baseline 60%, scored on 346 (forecast: model 346, baseline 346, both 346)
+  over at r 0.5 (nominal 0.50): model 0.64, baseline 0.64
+  over at r 0.8 (nominal 0.20): model 0.42, baseline 0.42
+  over at r 0.9 (nominal 0.10): model 0.18, baseline 0.18
+  step leaderboard (n 500): model 58%, plain 58%, over at r 0.5 / 0.8 0.64 / 0.42
+
+llm-training, whole project: typical error, each run on what it forecast | on the 346 projects every run forecast, with the share over at r 0.8
+  descriptors on: 346 of 500 forecast, 11% | 11%, 0.32
+  descriptors off: 346 of 500 forecast, 58% | 58%, 0.42
+
+== llm-training MATH Lvl 5  (made 2026-12-23 17:36)
+
+descriptors-on-MATH Lvl 5: llm-training MATH Lvl 5, 500 projects tested
+  whole project: model 19%, baseline 46%, scored on 160 (forecast: model 346, baseline 160, both 160)
+  over at r 0.5 (nominal 0.50): model 0.59, baseline 0.66
+  over at r 0.8 (nominal 0.20): model 0.38, baseline 0.66
+  over at r 0.9 (nominal 0.10): model 0.30, baseline 0.65
+  step leaderboard (n 500): model 30%, plain 119%, over at r 0.5 / 0.8 0.58 / 0.39
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check baseline: exceeded at r 0.8 in 0.66
+
+descriptors-off-MATH Lvl 5: llm-training MATH Lvl 5, 500 projects tested
+  whole project: model 116%, baseline 150%, scored on 346 (forecast: model 346, baseline 346, both 346)
+  over at r 0.5 (nominal 0.50): model 0.74, baseline 0.75
+  over at r 0.8 (nominal 0.20): model 0.55, baseline 0.59
+  over at r 0.9 (nominal 0.10): model 0.39, baseline 0.41
+  step leaderboard (n 500): model 116%, plain 119%, over at r 0.5 / 0.8 0.74 / 0.55
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.55
+      check baseline: exceeded at r 0.8 in 0.59
+
+llm-training, whole project: typical error, each run on what it forecast | on the 346 projects every run forecast, with the share over at r 0.8
+  descriptors on: 346 of 500 forecast, 30% | 30%, 0.39
+  descriptors off: 346 of 500 forecast, 116% | 116%, 0.55
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check descriptors off: exceeded at r 0.8 in 0.55
+
+== llm-training CO2 kg  (made 2026-12-23 14:14)
+
+descriptors-on-CO2 kg: llm-training CO2 kg, 500 projects tested
+  whole project: model 55%, baseline 58%, scored on 346 (forecast: model 346, baseline 346, both 346)
+  over at r 0.5 (nominal 0.50): model 0.49, baseline 0.47
+  over at r 0.8 (nominal 0.20): model 0.29, baseline 0.22
+  over at r 0.9 (nominal 0.10): model 0.15, baseline 0.13
+  step leaderboard (n 500): model 55%, plain 46%, over at r 0.5 / 0.8 0.49 / 0.29
+
+descriptors-off-CO2 kg: llm-training CO2 kg, 500 projects tested
+  whole project: model 46%, baseline 44%, scored on 346 (forecast: model 346, baseline 346, both 346)
+  over at r 0.5 (nominal 0.50): model 0.40, baseline 0.44
+  over at r 0.8 (nominal 0.20): model 0.09, baseline 0.09
+  over at r 0.9 (nominal 0.10): model 0.01, baseline 0.01
+  step leaderboard (n 500): model 46%, plain 46%, over at r 0.5 / 0.8 0.40 / 0.09
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: rarely exceeded at r 0.8 (0.09)
+      check baseline: rarely exceeded at r 0.8 (0.09)
+
+llm-training, whole project: typical error, each run on what it forecast | on the 346 projects every run forecast, with the share over at r 0.8
+  descriptors on: 346 of 500 forecast, 55% | 55%, 0.29
+  descriptors off: 346 of 500 forecast, 46% | 46%, 0.09
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check descriptors off: rarely exceeded at r 0.8 (0.09)
+
+== llm-training GPQA  (made 2026-12-23 17:36)
+
+descriptors-on-GPQA: llm-training GPQA, 500 projects tested
+  whole project: model 26%, baseline 58%, scored on 160 (forecast: model 346, baseline 160, both 160)
+  over at r 0.5 (nominal 0.50): model 0.47, baseline 0.50
+  over at r 0.8 (nominal 0.20): model 0.30, baseline 0.47
+  over at r 0.9 (nominal 0.10): model 0.17, baseline 0.46
+  step leaderboard (n 500): model 36%, plain 68%, over at r 0.5 / 0.8 0.55 / 0.37
+
+descriptors-off-GPQA: llm-training GPQA, 500 projects tested
+  whole project: model 68%, baseline 70%, scored on 346 (forecast: model 346, baseline 346, both 346)
+  over at r 0.5 (nominal 0.50): model 0.64, baseline 0.64
+  over at r 0.8 (nominal 0.20): model 0.38, baseline 0.35
+  over at r 0.9 (nominal 0.10): model 0.22, baseline 0.21
+  step leaderboard (n 500): model 68%, plain 68%, over at r 0.5 / 0.8 0.64 / 0.38
+
+llm-training, whole project: typical error, each run on what it forecast | on the 346 projects every run forecast, with the share over at r 0.8
+  descriptors on: 346 of 500 forecast, 36% | 36%, 0.37
+  descriptors off: 346 of 500 forecast, 68% | 68%, 0.38
+
+== llm-training MUSR  (made 2026-12-23 17:36)
+
+descriptors-on-MUSR: llm-training MUSR, 500 projects tested
+  whole project: model 29%, baseline 38%, scored on 160 (forecast: model 346, baseline 160, both 160)
+  over at r 0.5 (nominal 0.50): model 0.42, baseline 0.40
+  over at r 0.8 (nominal 0.20): model 0.16, baseline 0.37
+  over at r 0.9 (nominal 0.10): model 0.12, baseline 0.36
+  step leaderboard (n 500): model 28%, plain 46%, over at r 0.5 / 0.8 0.40 / 0.18
+
+descriptors-off-MUSR: llm-training MUSR, 500 projects tested
+  whole project: model 47%, baseline 48%, scored on 346 (forecast: model 346, baseline 346, both 346)
+  over at r 0.5 (nominal 0.50): model 0.56, baseline 0.57
+  over at r 0.8 (nominal 0.20): model 0.23, baseline 0.24
+  over at r 0.9 (nominal 0.10): model 0.13, baseline 0.18
+  step leaderboard (n 500): model 47%, plain 46%, over at r 0.5 / 0.8 0.56 / 0.23
+
+llm-training, whole project: typical error, each run on what it forecast | on the 346 projects every run forecast, with the share over at r 0.8
+  descriptors on: 346 of 500 forecast, 28% | 28%, 0.18
+  descriptors off: 346 of 500 forecast, 47% | 47%, 0.23
+
+== llm-training BBH  (made 2026-12-23 17:36)
+
+descriptors-on-BBH: llm-training BBH, 500 projects tested
+  whole project: model 9%, baseline 34%, scored on 160 (forecast: model 346, baseline 160, both 160)
+  over at r 0.5 (nominal 0.50): model 0.41, baseline 0.46
+  over at r 0.8 (nominal 0.20): model 0.24, baseline 0.44
+  over at r 0.9 (nominal 0.10): model 0.13, baseline 0.41
+  step leaderboard (n 500): model 12%, plain 46%, over at r 0.5 / 0.8 0.42 / 0.26
+
+descriptors-off-BBH: llm-training BBH, 500 projects tested
+  whole project: model 46%, baseline 56%, scored on 346 (forecast: model 346, baseline 346, both 346)
+  over at r 0.5 (nominal 0.50): model 0.60, baseline 0.65
+  over at r 0.8 (nominal 0.20): model 0.40, baseline 0.40
+  over at r 0.9 (nominal 0.10): model 0.20, baseline 0.20
+  step leaderboard (n 500): model 46%, plain 46%, over at r 0.5 / 0.8 0.60 / 0.40
+
+llm-training, whole project: typical error, each run on what it forecast | on the 346 projects every run forecast, with the share over at r 0.8
+  descriptors on: 346 of 500 forecast, 12% | 12%, 0.26
+  descriptors off: 346 of 500 forecast, 46% | 46%, 0.40
+
+== llm-training queue days  (made 2026-12-23 17:21)
+
+descriptors-on-queue days: llm-training queue days, 500 projects tested
+  whole project: model 100%, baseline 100%, scored on 346 (forecast: model 346, baseline 346, both 346)
+  over at r 0.5 (nominal 0.50): model 0.07, baseline 0.07
+  over at r 0.8 (nominal 0.20): model 0.01, baseline 0.01
+  over at r 0.9 (nominal 0.10): model 0.01, baseline 0.01
+  step leaderboard (n 500): model 100%, plain 100%, over at r 0.5 / 0.8 0.07 / 0.01
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: rarely exceeded at r 0.8 (0.01)
+      check baseline: rarely exceeded at r 0.8 (0.01)
+
+descriptors-off-queue days: llm-training queue days, 500 projects tested
+  whole project: model 100%, baseline 100%, scored on 346 (forecast: model 346, baseline 346, both 346)
+  over at r 0.5 (nominal 0.50): model 0.06, baseline 0.07
+  over at r 0.8 (nominal 0.20): model 0.01, baseline 0.01
+  over at r 0.9 (nominal 0.10): model 0.01, baseline 0.01
+  step leaderboard (n 500): model 100%, plain 100%, over at r 0.5 / 0.8 0.06 / 0.01
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: rarely exceeded at r 0.8 (0.01)
+      check baseline: rarely exceeded at r 0.8 (0.01)
+
+llm-training, whole project: typical error, each run on what it forecast | on the 346 projects every run forecast, with the share over at r 0.8
+  descriptors on: 346 of 500 forecast, 100% | 100%, 0.01
+  descriptors off: 346 of 500 forecast, 100% | 100%, 0.01
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check descriptors on: rarely exceeded at r 0.8 (0.01)
+      check descriptors off: rarely exceeded at r 0.8 (0.01)
 

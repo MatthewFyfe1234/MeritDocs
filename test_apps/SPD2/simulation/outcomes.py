@@ -12,13 +12,15 @@ model's forecast and the random halves of the projects.
                dataset's mean where fewer than MIN like cases)
    residuals   every project step one agent did alone, its log ratio to the model's forecast of it, leave-one-out
                (simulation.agent_view expected), [(project, step, agent, residual)]
-   half        a random half of the projects (crc32 of the id), True for the first"""
+   half        a random half of the projects (crc32 of the id), True for the first; where ids are
+               "<group>--<n>" (MLPerf: a submission's runs) by the group, so a group's projects fall together"""
 
 import math
 import zlib
 from datetime import datetime, timedelta
 
 import business
+from simulation import group, hashed
 from simulation.agent_view import expected, units
 
 MIN = 10
@@ -60,14 +62,75 @@ OUTCOMES = {"mimic-iv-hospital": {"metric": "duration",
             "nyc-parks": {"metric": "days",
                           "bad": [("acceptable after", lambda v: v < 0.8)],
                           "like": ("park type", "funding", (1_000_000, 5_000_000)),
-                          "band": YEAR}}
+                          "band": YEAR},
+            # the vehicle back for a repair within 30 days of the visit (the importer's "comeback", at the repair's
+            # work), like cases by department and meter reading (its quartiles); the shops read on downtime hours, as
+            # predicted (data/cincinnati-fleet/SNN.md, 2026-12-21)
+            "cincinnati-fleet": {"metric": "downtime hours",
+                                 "bad": [("comeback", 1)],
+                                 "like": ("department", "meter", (15_000, 85_000)),
+                                 "band": YEAR},
+            # an inspection citing a significant and substantial violation (30%), the inspector's finding, read from the
+            # selection; like cases by mine type and employees (its quartiles) (2026-12-22)
+            "msha": {"metric": "days",
+                     "of": lambda M, p: int(any((x.values.get("significant and substantial") or 0) > 0
+                                                for x in M["selections"][p].instances.values() if x.node == "violation")),
+                     "like": ("mine type", "employees", (3, 17)),
+                     "band": YEAR},
+            # a task the validator sent back, invalidated (29% of those validated), like cases by project and area
+            # (2026-12-22)
+            "hot": {"metric": "work",
+                    "bad": [("outcome@validate", "invalidated")],
+                    "like": ("project", "area", (0.02, 0.25)),
+                    "band": YEAR},
+            # an issue sent back by its peer review or its test (the importer's "failed"), like cases by priority and
+            # the words of its description as filed (2026-12-22)
+            "moodle": {"metric": "work",
+                       "bad": [("failed", 1)],
+                       "like": ("priority", "description words", (24, 96)),
+                       "band": YEAR},
+            # LLM production (2026-12-23): a leaderboard model in the bottom quarter of the six benchmarks' average
+            # over every model scored (see low_scores); MLPerf's runs, every one reaching its target, none; like cases
+            # by architecture and size in billions. Before (2026-12-22), MLPerf alone: no outcome, like cases the
+            # accelerator and the accelerators' count
+            "llm-training": {"metric": "minutes", "of": lambda M, p: low_scores(M).get(p),
+                             "like": ("model.architecture", "model.parameters", (3, 14)), "band": YEAR}}
 # those with no outcome recorded too, read by band and residuals alone (2026-12-17): Washington's public buildings, which
 # record nothing of the work's quality (2026-12-18)
-MEASURED = {**OUTCOMES, "washington": {"metric": "days", "bad": [], "band": YEAR}}
+# Its like cases (2026-12-22, after a review: the shuffle within like cases needs them): the contract type, the
+# project's kind, and the contract amount in hard_cases' bands
+MEASURED = {**OUTCOMES, "washington": {"metric": "days", "bad": [], "band": YEAR,
+                                       "like": ("contract type", "contract amount", (100_000, 1_000_000))}}
 # the steps of the office's paperwork, no agent's work, so left out wherever agents are read: an agency's own (bid,
 # close), the prime's wait for the first trade (start), and one whose agent is named by the time read (affidavits,
 # whichever firm filed last) (2026-12-18)
-PAPERWORK = {"washington": ("bid", "start", "affidavits", "close")}
+PAPERWORK = {"washington": ("bid", "start", "affidavits", "close"),
+             # MLPerf: its agents read at Train alone, as predicted (Initialise outside the score; Evaluate, since the
+             # master's remake, 2026-12-22, the run's own overhead); the hub's (2026-12-23) at Upload alone, the
+             # leaderboard's evaluation one scorer's for every model, the method's days the base's take-up
+             "llm-training": ("initialise", "evaluate", "leaderboard", "continuing", "fine-tuning", "merging")}
+SCORES = ["IFEval", "BBH", "MATH Lvl 5", "GPQA", "MUSR", "MMLU-PRO"]      # the leaderboard's, LLM production
+_low = {}
+
+
+def low_scores(M):
+    """{project: 1 where its six benchmarks' average is in the bottom quarter of the models of its year, else 0}, the
+       models with all six recorded (LLM production, 2026-12-23). Within the year, as later models score higher (over
+       every model, 55% of 2023's fell in the bottom quarter, 22% of 2025's): the outcome a model's quality for its
+       time, not its age."""
+    if id(M) not in _low:
+        got = {}
+        for r in M["trace"]:
+            if r.metric in SCORES and isinstance(r.value, (int, float)):
+                got.setdefault(r.project, {})[r.metric] = r.value
+        mean = {p: sum(v.values()) / len(SCORES) for p, v in got.items() if len(v) == len(SCORES)}
+        years = {}
+        for p, v in mean.items():
+            years.setdefault(band(M, "llm-training", p), []).append(v)
+        cut = {y: sorted(v)[len(v) // 4] for y, v in years.items()}
+        _low.clear()
+        _low[id(M)] = {p: int(v < cut[band(M, "llm-training", p)]) for p, v in mean.items()}
+    return _low[id(M)]
 
 
 _first = {}
@@ -149,6 +212,9 @@ def described(M, p, key):
 def outcome(M, dataset):
     """{project: 0 or 1}, the projects with any of the dataset's outcome metrics recorded; none where it records
        none (MEASURED)."""
+    if "of" in MEASURED[dataset]:                        # read from the selection (2026-12-22), or computed; None
+        of = MEASURED[dataset]["of"]                     # where not recorded (2026-12-23)
+        return {p: v for p in M["selections"] if (v := of(M, p)) is not None}
     bad, out = MEASURED[dataset]["bad"], {}
     for r in M["trace"]:
         for name, value in bad:                          # a value, or a test of the value
@@ -193,7 +259,7 @@ def cut(x, cuts):
 
 def like(M, dataset, p, held=False):
     """The like cases' key: the case's kind and a band of its size, with HELD's factors too where held."""
-    kind, number, cuts = OUTCOMES[dataset]["like"]
+    kind, number, cuts = MEASURED[dataset]["like"]
     key = (described(M, p, kind), cut(described(M, p, number), cuts))
     if held:
         key += tuple(cut(k(M, p) if callable(k) else described(M, p, k), c) for k, c in HELD.get(dataset, []))
@@ -216,12 +282,14 @@ def expected_outcome(M, dataset, out):
     return exp
 
 
-def residuals(M, dataset, label=None, field="agents", keep=None, metric=None):
-    """With field None, every project step, its agent None; else those of work, PAPERWORK left out. keep, given the
-       units, returns those to forecast, as a sample does (simulation.pilot). metric, one other than the dataset's
-       (MEASURED; 2026-12-18). A step forecast at zero (one timed at zero days) is left out."""
+def residuals(M, dataset, label=None, field="agents", keep=None, metric=None, every=False):
+    """With field None, every project step, its agent None; else those of work, PAPERWORK left out, unless every
+       (2026-12-23, for MLPerf's Initialise and Evaluate read by their agents). keep, given the units, returns those
+       to forecast, as a sample does (simulation.pilot). metric, one other than the dataset's (MEASURED; 2026-12-18).
+       A step forecast at zero (one timed at zero days) is left out."""
     metric = metric or MEASURED[dataset]["metric"]
-    recs = [u for u in units(M, metric, field=field) if not field or u[1] not in PAPERWORK.get(dataset, ())]
+    paper = () if every else PAPERWORK.get(dataset, ())
+    recs = [u for u in units(M, metric, field=field) if not field or u[1] not in paper]
     if keep:
         recs = keep(recs)
     exp = expected(M, metric, [(p, s) for p, s, *_ in recs], label or f"{dataset} expected")
@@ -239,7 +307,67 @@ def at_step(M, step):
 
 
 def half(p):
-    return zlib.crc32(p.encode()) % 2 == 0
+    return hashed(p) == 0
+
+
+def salted(k):
+    """The k-th random half of the projects, 0 the usual one (2026-12-22, after a review: one fixed half may be
+       lucky). By blake2b, not crc32: crc32 is linear, so a salt only flipped the half of every id of one length, and
+       where ids share a length every salted half was the usual one or its mirror."""
+    import hashlib
+    return half if k == 0 else (lambda p: hashlib.blake2b(f"{k} {group(p)}".encode(), digest_size=8).digest()[0] % 2 == 0)
+
+
+OWN = 0.9
+
+
+def own_out(res, keep=lambda p: True):
+    """The records keep allows, each agent's at a step moved by the pull its own records put on the step's forecast
+       (2026-12-22, after a review: where an agent does much of a step's work, its own records set the forecast and
+       pull its residuals toward nothing): with share w of the step's records and median residual m there, by
+       w m / (1 - w), as if the forecast were the step's level from the others alone; an agent with OWN or more of a
+       step's records left out there, as nothing else forecasts it. Read within what keep allows, so one half's
+       records do not move the other's."""
+    pull = own_pulls(res, keep)
+    return [(p, s, who, e + pull[s, who]) for p, s, who, e in res if keep(p) and pull[s, who] is not None]
+
+
+def own_pulls(res, keep=lambda p: True):
+    """{(step, agent): the pull own_out takes out, None where the agent is left out}, of the records keep allows."""
+    import statistics as st
+    at = {}
+    for p, s, who, e in res:
+        if keep(p):
+            at.setdefault(s, {}).setdefault(who, []).append(e)
+    pull = {}
+    for s, by in at.items():
+        n = sum(map(len, by.values()))
+        for who, v in by.items():
+            w = len(v) / n
+            pull[s, who] = None if w >= OWN else w * st.median(v) / (1 - w)
+    return pull
+
+
+def own_halves(res, split=half):
+    """own_out read in each half of split apart, both halves returned."""
+    return own_out(res, split) + own_out(res, lambda p: not split(p))
+
+
+def options(how):
+    """(own, splits) from a test's command-line words "own" and "splits=<n>"."""
+    return "own" in how, next((int(h.split("=", 1)[1]) for h in how if h.startswith("splits=")), 1)
+
+
+def variant(own, splits):
+    """The words naming those options in a test's section key."""
+    return " ".join(x for x in ("own" if own else "", f"splits {splits}" if splits > 1 else "") if x)
+
+
+def spread_of(xs):
+    """The median and range of readings, those None left out: (median, low, high), or None where there are none."""
+    import statistics as st
+    xs = [x for x in xs if x is not None]
+    return (st.median(xs), min(xs), max(xs)) if xs else None
 
 
 def effects(res, out, exp, keep=lambda p: True):
@@ -255,6 +383,39 @@ def effects(res, out, exp, keep=lambda p: True):
     metric = {a: (st.median(v), len(v)) for a, v in on.items()}
     outcome = {a: (sum(out[p] - exp[p] for p in v) / len(v), len(v)) for a, v in projects.items()}
     return metric, outcome
+
+
+def clustered(steps, groups, values, rng, periods=None):
+    """values dealt afresh at each step keeping their clustering (2026-12-22, after a review: dealt one by one, the
+       records of an agent or client no longer move together, so a planted test's intervals face less clustering
+       than the real records): each value taken as its group's mean at the step plus what is left, the groups' means
+       dealt among the step's groups and what is left among its records. With periods, the group's spells kept too
+       (a later review: an agent's quick and slow spells are clustering as well): each value as its group's mean, its
+       group's departure in the period from that, and what is left, the departures shuffled among the group's own
+       periods at the step, so its spells stay its own but no longer fall when they did. Returns the new values in
+       order; rng a random.Random."""
+    periods = periods or [None] * len(values)
+    cells = {}
+    for k, (s, g, t) in enumerate(zip(steps, groups, periods)):
+        cells.setdefault(s, {}).setdefault(g, {}).setdefault(t, []).append(k)
+    mean = lambda ks: sum(values[k] for k in ks) / len(ks)
+    got = [0.0] * len(values)
+    for by in cells.values():
+        means = {g: mean([k for ks in spells.values() for k in ks]) for g, spells in by.items()}
+        spell = {(g, t): mean(ks) - means[g] for g, spells in by.items() for t, ks in spells.items()}
+        left = [values[k] - means[g] - spell[g, t] for g, spells in by.items() for t, ks in spells.items() for k in ks]
+        rng.shuffle(left)
+        moved = list(means.values())
+        rng.shuffle(moved)
+        rest = iter(left)
+        for g, m in zip(by, moved):
+            ts = list(by[g])
+            swapped = [spell[g, t] for t in ts]
+            rng.shuffle(swapped)
+            for t, d in zip(ts, swapped):
+                for k in by[g][t]:
+                    got[k] = m + d + next(rest)
+    return got
 
 
 def load(dataset):

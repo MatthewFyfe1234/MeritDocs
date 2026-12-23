@@ -38,6 +38,7 @@ from simulation import across, evaluation
 from simulation.progress import records_by_project
 from simulation.prospecting import pct, two
 from simulation.scoring import typical
+from simulation.window import apart
 
 NS, TESTED, DRAWS = (10, 30, 100, 300, 1000, 3000), 200, 2
 
@@ -46,7 +47,8 @@ RUNS = [("dslib-it", "duration"), ("dslib-construction", "duration"), ("levy", "
         ("hot", "work"), ("moodle", "turnaround"), ("bpic2012", "turnaround"), ("scales", "duration"),
         ("sf-buildings", "days"), ("msha", "days"), ("wahis", "days"), ("lade", "minutes"),
         ("mimic-iv-hospital", "duration"), ("taipei", "days"), ("washington", "days"), ("nyc-parks", "days"),
-        ("nyc-trees", "days")]   # scored by steps, the plain one the step's past values
+        ("nyc-trees", "days"), ("cincinnati-fleet", "days"), ("llm-training", "minutes")]   # the last two 2026-12-23
+# scored by steps, the plain one the step's past values
 
 
 @contextlib.contextmanager
@@ -80,7 +82,9 @@ def run(dataset, metric, forward=False, bounded=False, sizes=NS):
     own = records_by_project(M["trace"])
     small = len(kept) < 2 * TESTED
     tested = kept if small else [kept[k * len(kept) // TESTED] for k in range(TESTED)]
-    pool = [p for p in kept if p not in set(tested)]
+    group = apart(dataset)                               # a tested run's siblings not drawn (simulation.window GROUP)
+    out = {group(p) for p in tested}
+    pool = [p for p in kept if group(p) not in out]
     if forward:                                          # the latest third tested, the past finished before them
         times = preparation.step_times(M)
         filed = preparation.filed(M)
@@ -114,7 +118,7 @@ def run(dataset, metric, forward=False, bounded=False, sizes=NS):
             if small:
                 folds = []
                 for i in tested:
-                    chosen = rng.sample([p for p in kept if p != i], n)
+                    chosen = rng.sample([p for p in kept if group(p) != group(i)], n)
                     folds.append(preparation.Fold(f"N {n} draw {d} {i}", [i], past(chosen), set(chosen)))
             else:
                 chosen = rng.sample(pool, n)
@@ -141,12 +145,13 @@ def run(dataset, metric, forward=False, bounded=False, sizes=NS):
               f"{len(projects)}; the model on all it forecast {pct(alone)}; on both: {both}", flush=True)
 
 
-def main(which, forward=False, bounded=False, cap=False, names=None, sizes=NS, fall=False):
+def main(which, forward=False, bounded=False, cap=False, names=None, sizes=NS, fall=False, chosen=None):
     from simulation.hooks import descriptor_fallback, model
     from simulation.running_bound import capped
     for dataset, metric in RUNS:
         if which in ("all", dataset) and not (forward and dataset == "mimic-iv-hospital"):    # dates shifted
-            key = f"{dataset} forward" if forward else dataset
+            metric = chosen or metric                    # metric=<m>, another of the dataset's (2026-12-23)
+            key = (f"{dataset} forward" if forward else dataset) + (f" {metric}" if chosen else "")
             q = 0.9 if cap is True else cap
             name = ("learning-curve" + ("-bounded" if bounded else "")
                     + ("" if not cap else "-cap" if q == 0.9 else f"-cap{q}")
@@ -181,4 +186,5 @@ if __name__ == "__main__":
     main(sys.argv[1] if len(sys.argv) > 1 else "all", "forward" in args, "bounded" in args,
          float(value("cap")) if value("cap") else "cap" in args,
          value("descriptors").split(",") if value("descriptors") else None,
-         (int(value("n")),) if value("n") else NS, "fallback" in args)
+         (int(value("n")),) if value("n") else NS, "fallback" in args,
+         value("metric").replace("_", " ") if value("metric") else None)

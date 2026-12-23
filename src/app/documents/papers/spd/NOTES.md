@@ -16,6 +16,7 @@
 - **Performance floor wording.** Eligibility looks back, but the floor reads the agent's forecast. Say it reads the agent's records at the job's descriptors, through its forecast (raw past values mix instance sizes). Wording only: a floor is an example of a criterion, needing no notation of its own.
 - **Well-formedness formula.** It only says every step is reached from somewhere; the prose claims each step "receives each input it needs". Quantify over each product a step requires (mind skipped steps), or weaken the prose.
 - **Products in the trace.** Records are step-keyed, so product values (now distributions) are never recorded, fitted or deviation-checked. Let a record's `s` be a step or a product, so ψ can be fitted to them. Evidence from SPD2: plaster drying before painting in DSLIB construction, a product time (median 54 days, 18% of a house's span), forecast from the other houses to within about 25 days against 54 for none (most other long gaps there are the contractor's phasing, not product times); and who did an earlier step explains part of the next step's variation (HOT validation 17%, Moodle peer review 7%, beyond shuffles), a quality the product could carry, though it barely sharpens the forecast.
+- **Context.** Align the definition with SNN's and TBP's: descriptors excluded, primary context (what a record names, including where it was recorded) and secondary context (data associated with it, on the trace or elsewhere).
 
 ## Framing and related work
 
@@ -32,6 +33,11 @@
 - **Not worked in the examples.** Products' values on arcs, categorical metrics, a job's forecast at `r` and a re-issued contract's recomputed forecasts are specified but not worked through in Sections 3.3 or 4. Work them or leave them.
 - **Symbol clash.** `A` (arc set in `T = (N, A)`) vs node `A` in Figures 1 and 2.
 - **Clinical example.** Re-offering the anaesthetist's job mid-operation reads as unrealistic, and choosing a dose from an observational fit will worry clinical reviewers. Consider a non-dosing metric or decision support. Also: choosing cisatracurium mid-operation implies no relaxant at induction.- **Job terms.** "Job", "skillset", "trade or role" and "contract" overlap, now alongside "tool functions" and qualifications for both agents and tools. Define job once at master and once at project level, and use those terms throughout (pair with the "Specification" item).
+- **Rename "selection" to "need" (90% decided; TBP and SNN proceed on this basis, no edits here yet).** "Self-selection" is established and describes how agents take work, so the nodes should give up the word "selection".
+  - Usage: a need is one node instance with its descriptor values (what, and how much); the project's needs are the whole set, now the selection. The process is derived from the project's needs, and each need necessitates its steps.
+  - A need belongs to a party, and one party's decision is the next's need: the developer needs a building, the engineer needs CLT to meet the constraints. An extension is a new need found during the work.
+  - When applied: `\hat{T}` can stay. Covers the Selection definition and what is stated through it (derivation, extension, project, well-formedness), the worked examples and figure labels. Reword the everyday verb ("each input it needs") so the term keeps one sense.
+  - Considered: project specification (long, shortens to the master's name), scope (what, not how much), case (a process run in process mining), requirement (close second; doesn't say whose).
 - **"Specification" for a project's selection.** Several uses mean the project's instance, not the master (search the sections for "specification"). Change case by case. Keep general comparisons ("derived from a specification"). Where the master is meant, say "master specification".
 
 ## Discussion

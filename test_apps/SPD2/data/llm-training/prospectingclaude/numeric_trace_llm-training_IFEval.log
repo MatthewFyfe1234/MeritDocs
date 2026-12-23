@@ -1,0 +1,33 @@
+llm-training IFEval: 4 projects with model.parameters 14 or more, 4 below, evenly spaced in id order; the forecast's median as recorded and with the model.parameters 14 or more planted (+5 points)
+  hub-m100 (model.parameters 16.376), step leaderboard: 5 categorical values, 0 past points matched
+    inputs: none
+    the fit kept: none (on 0 points); resampled
+    planted among the matched: 0 of 0; median none as recorded, none planted
+  hub-m2142 (model.parameters 14.77), step leaderboard: 6 categorical values, 34 past points matched (merged)
+    inputs: base.IFEval 36.945, model.generation 2, model.parameters 14.77
+    the fit kept: base.IFEval, model.generation, model.parameters (on 34 points); solved +28.5, +0.395, +2.77, +0.406
+    planted among the matched: 13 of 34; median 56.94 as recorded, 57.85 planted
+  hub-m3374 (model.parameters 14.77), step leaderboard: 6 categorical values, 12 past points matched
+    inputs: base.IFEval 81.578, model.datasets 1, model.generation 1, model.parameters 14.77
+    the fit kept: base.IFEval, model.datasets, model.generation, model.parameters (on 12 points); solved -0.45, +0.865, +1.41, +2.15, +0.0891
+    planted among the matched: 4 of 12; median 72.72 as recorded, 73.71 planted
+  hub-m4178 (model.parameters 14.766), step leaderboard: 5 categorical values, 160 past points matched
+    inputs: model.generation 0, model.parameters 14.766
+    the fit kept: model.generation, model.parameters (on 160 points); solved +41, +3.03, +0.249
+    planted among the matched: 89 of 160; median 46.14 as recorded, 50.54 planted
+  hub-m1 (model.parameters 8.538), step leaderboard: 5 categorical values, 3 past points matched
+    inputs: model.generation 0 (alike in all matched), model.parameters 8.538
+    the fit kept: model.parameters (on 3 points); solved +22.2, -0.226
+    planted among the matched: 0 of 3; median 20.29 as recorded, 20.29 planted
+  hub-m1940 (model.parameters 2.0), step leaderboard: 6 categorical values, 4 past points matched
+    inputs: model.generation 0 (alike in all matched), model.parameters 2 (alike in all matched)
+    the fit kept: none (on 4 points); solved +75.5
+    planted among the matched: 0 of 4; median 75.92 as recorded, 75.92 planted
+  hub-m2936 (model.parameters 8.03), step leaderboard: 5 categorical values, 191 past points matched (merged)
+    inputs: model.generation 0, model.parameters 8.03
+    the fit kept: model.generation, model.parameters (on 191 points); solved +67.4, +0.147, -0.335
+    planted among the matched: 61 of 191; median 70.8 as recorded, 72.33 planted
+  hub-m3978 (model.parameters 3.086), step leaderboard: 6 categorical values, 57 past points matched (merged)
+    inputs: model.generation 0, model.parameters 3.086
+    the fit kept: model.generation, model.parameters (on 57 points); solved +28.1, -5.74, +1.26
+    planted among the matched: 10 of 57; median 34.33 as recorded, 34.77 planted

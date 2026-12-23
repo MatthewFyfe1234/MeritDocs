@@ -56,6 +56,8 @@ RUNS = {
     "msha-time": ("msha", "days", 1000, None, True),
     "scales-time": ("scales", "duration", 1000, None, True),
     "sf-buildings-time": ("sf-buildings", "days", 1000, None, True),
+    "cincinnati-fleet": ("cincinnati-fleet", "days", 500, None, False),             # 2026-12-23
+    "llm-training": ("llm-training", "minutes", None, None, False),
 }
 SIGNALS = ("last", "mean", "recent", "trend")
 MAPPINGS = ("full", "fitted", "fading", "evidence")

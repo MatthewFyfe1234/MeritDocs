@@ -37,7 +37,8 @@ from simulation.coupled import generic
 # dataset: (metric, the context)
 RUNS = {"lade": ("minutes", "hour"), "moodle": ("turnaround", "weekday"), "bpic2012": ("turnaround", "hour"),
         "msha": ("days", "month"), "sf-buildings": ("days", "month"), "hot": ("work", "hour"),
-        "levy": ("hours", "hour")}
+        "levy": ("hours", "hour"),
+        "cincinnati-fleet": ("days", "weekday"), "llm-training": ("minutes", "month")}   # 2026-12-23
 MIN = 10
 SHUFFLES = 100
 

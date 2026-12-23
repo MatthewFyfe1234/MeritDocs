@@ -56,7 +56,9 @@ less one), charges over and under alike: a forecast double the actual and one ha
 (simulation/rescore.py, rescore.txt). The pinball loss on the log scale, a proper score, is reported too. Calibration is the share of projects over the forecast at r,
 against 1 - r; its margin for chance treats projects as independent, though a block's projects share one past, so it
 is narrower than it should be. Each comparison is scored on the projects both forecasts gave, with how many each gave
-beside it: a model forecasting few projects can look accurate on those.
+beside it: a model forecasting few projects can look accurate on those. Project by project, whose median is the closer
+on ratio error is tested by a sign test with the blocks as the units, as a block's projects share one past
+(leave-one-out, each project is its own); with few blocks it cannot reach 0.05, no lower than 0.125 with four.
 
 ## Changes and synthesis
 
@@ -69,7 +71,11 @@ activities, stages or measures recorded, so the mapping from specification to pr
 that the master objects can hold each domain, not that a specification written beforehand would select the right
 process. Agents are attributed where the source does not name who was responsible (in MIMIC-IV, whoever charted or
 ordered most). Projects missing a descriptor value are left out and counted, a missing value recorded as zero
-distorting any fit on it. Every importer keeps finished work only, so the latest projects lean to the quick ones.
+distorting any fit on it. Every importer keeps finished work only, so a block filed too late for its long projects to
+finish holds only the quick ones (late-blocks.txt: a block late where it ended less than the 90th percentile of the
+projects' spans before the last record). Most forward tests have no such block, their years cut before the end. The
+loans' and LaDe's last block is late: both forecasts' errors are lower there, the comparison between them as in the
+earlier blocks. The tablets' and HOT's late blocks are too few to read (6 batches, and no task both forecast).
 
 ## Results
 
@@ -119,7 +125,11 @@ On the ratio error, over and under alike (rescore.txt, the same projects), the v
 shop (41% against 51%), the outbreaks (97% against 115%), the permits (164% against 171%) and HOT (177% against
 1,039%); behind for the loans (99% against 87%) and the civil cases (77% against 71%); level for the tablets (5% each)
 and LaDe (33% against 34%). Moodle stays a little ahead (105% against 111%). The mines' hours fall further behind (59% against 45%), the model's median above the actual
-for 73% of inspections against the baseline's 55%: the typical error had flattered it.
+for 73% of inspections against the baseline's 55%: the typical error had flattered it. Project by project, by block
+(rescore.txt, 2026-12-21), the model is closer beyond chance for the machine shop (78 orders against 47, p 0.007), the
+blueprint proofs (210 against 131, p 0.010) and Moodle, contexts off (283 against 217, p 0.014); the baseline beyond
+chance nowhere, the loans' 216 against 283 resting at the floor four blocks allow (0.125). HOT's lead (39 against 11)
+and the outbreaks' (120 against 97) are not beyond chance by block (p 0.25 and 0.13).
 
 The pinball loss over r 0.5, 0.8 and 0.9, on the log scale so it is proper and no project's size weights it
 (proper-scores.txt; with intervals resampling whole folds, calibration-margin.txt): the model is ahead beyond chance

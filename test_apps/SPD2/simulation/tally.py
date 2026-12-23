@@ -24,7 +24,7 @@ PER_FOLD = 40
 LEAST, GAIN = 30, 0.02
 RUNS = {"levy": "hours", "pharma": "hours", "hot": "work", "moodle": "turnaround", "bpic2012": "turnaround",
         "scales": "duration", "sf-buildings": "days", "msha": "days", "wahis": "days", "lade": "minutes",
-        "etp": "turnaround", "taipei": "days"}
+        "etp": "turnaround", "taipei": "days", "cincinnati-fleet": "days", "llm-training": "minutes"}   # 2026-12-23
 
 
 def run(dataset):

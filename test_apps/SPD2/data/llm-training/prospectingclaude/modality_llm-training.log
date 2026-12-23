@@ -1,0 +1,43 @@
+llm-training, minutes: 4 steps with 150+ records above zero; log errors leave-one-out, up to 400 projects a step; Silverman's test, multimodal where the bootstrap share < 0.05
+
+evaluate (400 tested)
+  nothing: 400; unimodal (bootstrap share 0.09, critical bandwidth 0.30, spread sd 1.06)
+  descriptors: 397; unimodal (bootstrap share 0.17, critical bandwidth 0.05, spread sd 0.23)
+  descriptors and month: 397; multimodal (bootstrap share 0.01, critical bandwidth 0.05, spread sd 0.19)
+    the smaller mode, above +0.14: 66 records (17%), median actual 1.38 against 1.29
+  descriptors and organisation: 398; multimodal (bootstrap share 0.02, critical bandwidth 0.04, spread sd 0.29)
+    the smaller mode, above +0.14: 64 records (16%), median actual 1.35 against 1.34
+  descriptors and placebo: 394; unimodal (bootstrap share 0.56, critical bandwidth 0.04, spread sd 0.51)
+
+initialise (400 tested)
+  nothing: 400; unimodal (bootstrap share 0.15, critical bandwidth 0.23, spread sd 0.88)
+  descriptors: 393; unimodal (bootstrap share 0.42, critical bandwidth 0.08, spread sd 0.34)
+  descriptors and month: 400; unimodal (bootstrap share 0.15, critical bandwidth 0.04, spread sd 0.21)
+  descriptors and organisation: 400; unimodal (bootstrap share 0.86, critical bandwidth 0.02, spread sd 0.18)
+  descriptors and placebo: 393; unimodal (bootstrap share 0.44, critical bandwidth 0.09, spread sd 0.42)
+
+train (400 tested)
+  nothing: 400; multimodal (bootstrap share 0.01, critical bandwidth 0.40, spread sd 1.30)
+    the smaller mode, below -2.08: 44 records (11%), median actual 1.37 against 18.6
+  descriptors: 400; unimodal (bootstrap share 0.34, critical bandwidth 0.05, spread sd 0.26)
+  descriptors and month: 399; unimodal (bootstrap share 0.35, critical bandwidth 0.02, spread sd 0.16)
+  descriptors and organisation: 400; unimodal (bootstrap share 0.31, critical bandwidth 0.03, spread sd 0.31)
+  descriptors and placebo: 396; unimodal (bootstrap share 0.09, critical bandwidth 0.09, spread sd 0.33)
+  without the descriptors, the sides of the antimode (-2.08) by its value: Cramer's V 0.21 (shuffles as high 0.01); with it unimodal
+
+upload (400 tested)
+  nothing: 400; multimodal (bootstrap share 0.01, critical bandwidth 2.11, spread sd 3.67)
+    the smaller mode, below -1.38: 153 records (38%), median actual 7.9 against 5.02e+03
+  descriptors: 175; unimodal (bootstrap share 0.28, critical bandwidth 0.81, spread sd 2.73)
+  descriptors and month: 181; unimodal (bootstrap share 0.78, critical bandwidth 0.58, spread sd 2.77)
+  descriptors and organisation: 176; unimodal (bootstrap share 0.25, critical bandwidth 0.81, spread sd 2.76)
+  descriptors and placebo: 184; unimodal (bootstrap share 0.30, critical bandwidth 0.79, spread sd 3.09)
+  without the descriptors, the sides of the antimode (-1.38) by its value: Cramer's V 0.32 (shuffles as high 0.00); with it unimodal
+
+Steps multimodal, by setting
+  nothing: 2 of 4
+  descriptors: 0 of 4
+  descriptors and month: 1 of 4
+  descriptors and organisation: 1 of 4
+  descriptors and placebo: 0 of 4
+  a multimodal spread's sides told apart by the descriptors: 2 of 2

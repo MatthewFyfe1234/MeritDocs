@@ -62,9 +62,9 @@ def loans_every():
 def sample_swing():
     lines = ["The main evaluation on two samples of the same build, every project a different one:"]
     for dataset, (metric, per_fold) in SWING.items():
-        drawn = evaluation.evaluation(dataset, per_fold=per_fold, metric=metric)
+        drawn = evaluation.evaluation(dataset, per_fold=per_fold, metric=metric, contexts=True)
         with shifted():
-            other = evaluation.evaluation(dataset, per_fold=per_fold, metric=metric)
+            other = evaluation.evaluation(dataset, per_fold=per_fold, metric=metric, contexts=True)
         overlap = {p["project"] for p in drawn["projects"]} & {p["project"] for p in other["projects"]}
         lines += [f"{dataset} {metric} ({len(overlap)} projects in both):", line("as drawn", drawn),
                   line("shifted", other)]

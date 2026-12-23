@@ -96,7 +96,7 @@ def points(trace, s, m, i, selections, mu, context=None, depends=None, memo=None
 
 
 def distribution(s, m, i, trace, selections, mu, T, context=None, uses=None, combine=None,
-                 given=None, depends=None, at=None, samples=SAMPLES, seed=0, memo=None):
+                 given=None, depends=None, at=None, samples=SAMPLES, seed=0, memo=None, like=None):
     """y_m(s) ~ F_m(theta(D), s, c): samples of metric m at step s in project i, from a fit over R read
        at D(s, i).
 
@@ -111,6 +111,12 @@ def distribution(s, m, i, trace, selections, mu, T, context=None, uses=None, com
        at         the value of the metric depended on at which the forecast is read, a chosen dose, a
                   tuple of values matching depends where several; with none there is no forecast
        memo       the past projects' D and numbers, shared across the metrics forecast (see points)
+       like       the like cases the forecast needs, None for the dataset's (T.like, dataset.json's like cases,
+                  set as the model is loaded), 0 for any: where fewer past projects match, the
+                  categorical descriptor whose value in project i the fewest of the step's past projects
+                  share is read no more, one at a time, until that many match or none is left, the
+                  numerical ones scaling the cases that remain (2026-12-23: llm-training's scores, where
+                  matching on every categorical value at once left most models one like case or none)
 
        D(s, i) takes the instances the step serves and their ancestors, and those of any node bearing on
        the step from elsewhere in the selection (see bearing). A descriptor naming the steps it informs
@@ -127,11 +133,13 @@ def distribution(s, m, i, trace, selections, mu, T, context=None, uses=None, com
        step where few match (BASE_RATE_K); its share of each value is the forecast, which cannot be read at a
        percentile or accumulated, so a categorical metric is not offered (see project.project)."""
     drawn = asked = None
+    if like is None:                                     # the dataset's, as loaded (business.load_model), where none given
+        like = (getattr(T, "like", None) or {}).get(m)
     if memo is not None and given is None and depends is None and _kept(context):
         _guard(memo, trace, selections)
         drawn = _latest(memo, i, selections)
         asked = (s, m, context, None if uses is None else frozenset(uses), frozenset((combine or {}).items()),
-                 samples, seed, id(T))
+                 samples, seed, id(T), like)
         if asked in drawn:
             return list(drawn[asked])
     kinds = {(x.id, d.name): d.kind for x in T.nodes.values() for d in x.descriptors}
@@ -159,9 +167,19 @@ def distribution(s, m, i, trace, selections, mu, T, context=None, uses=None, com
 
     key, x = describe(own, numbers(s, i, selections, mu))
     memo = {} if memo is None else memo
-    points, values, group = _matching(s, m, i, trace, selections, mu, T, context, depends, memo, also, uses,
-                                      combine, own, key, describe, used)
+    points, values, group, shares = _matching(s, m, i, trace, selections, mu, T, context, depends, memo, also,
+                                              uses, combine, own, key, describe, used)
     matching = lambda: [(px, y) for p, px, y in points if p != i]      # read only where the fit kept does not serve
+    if like and uses is not None and sum(p != i for p, _, _ in points) < like:   # too few like cases: the
+        reads = set(uses)                                                           # rarest value let go
+        bound = sorted(d for d in own if d in reads and used(d) and kinds.get(d) == "categorical")
+        if bound:
+            d = min(bound, key=lambda d: shares(d, tuple(sorted(own[d]))))
+            found = distribution(s, m, i, trace, selections, mu, T, context, frozenset(reads - {d}), combine, given,
+                                 depends, at, samples, seed, memo, like)
+            if drawn is not None and found is not None:
+                drawn[asked] = tuple(found)
+            return found
 
     rng = random.Random(f"{seed}|{s}|{m}")               # each step and metric its own draws: one seed for all
                                                          # would draw like-sized steps alike, their samples, summed
@@ -368,7 +386,8 @@ def _matching(s, m, i, trace, selections, mu, T, context, depends, memo, also, u
        unbound, those matching it on the ones it binds, the unbound ones read nowhere. Returns them, every point's
        (project, value) at the step, for a categorical metric's base rate, and, where the context is kept, (a memo
        key, the points) for their fit kept in memo: key's group, or the groups matching i together, the same for
-       every project leaving the same descriptors unbound; else None.
+       every project leaving the same descriptors unbound; else None; and shares(d, v), how many of the step's past
+       projects hold value v of categorical descriptor d (see distribution's like).
 
        The step's past projects are described once for this reading and grouped by what they match on, in the
        memo: their D and numbers are fixed there, so each forecast reads only its own group, in the
@@ -404,6 +423,8 @@ def _matching(s, m, i, trace, selections, mu, T, context, depends, memo, also, u
                     insort(groups.setdefault(pkey, []), (p, px, y), key=lambda t: t[0])
                     insort(values, (p, y), key=lambda t: t[0])
             held.discard(p)
+    def shares(d, v):                                    # the past projects at the step holding v of descriptor d
+        return sum(sum(q != i for q, _, _ in members) for g, members in groups.items() if dict(g[0]).get(d) == v)
     served_i = {x.node for x in served(s, selections[i], mu)}
     unbound = {(x, d.name) for x in served_i for d in T.nodes[x].descriptors
                if (x, d.name) not in own and used((x, d.name))}
@@ -411,7 +432,7 @@ def _matching(s, m, i, trace, selections, mu, T, context, depends, memo, also, u
         merged = ("merged", reading, key, frozenset(unbound))
         kept = memo.get(merged) if _kept(context) else None
         if kept is not None and kept[0] == len(values):  # the same points as another project leaving these unbound
-            return kept[1], values, (merged, kept[1])
+            return kept[1], values, (merged, kept[1]), shares
         mine = dict(key[0])
         found = []
         for g, members in groups.items():
@@ -428,6 +449,6 @@ def _matching(s, m, i, trace, selections, mu, T, context, depends, memo, also, u
             if _kept(context):
                 memo[merged] = (len(values), found)
                 _used(memo, reading, len(found))
-            return found, values, (merged, found) if _kept(context) else None
+            return found, values, (merged, found) if _kept(context) else None, shares
     group = ((reading, key), groups[key]) if _kept(context) and key in groups else None
-    return groups.get(key, []), values, group
+    return groups.get(key, []), values, group, shares

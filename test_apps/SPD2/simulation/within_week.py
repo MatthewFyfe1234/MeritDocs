@@ -32,7 +32,7 @@ from simulation.progress import Progress
 # within one project; DSLIB construction names none)
 RUNS = {"levy": "hours", "moodle": "work", "etp": "turnaround", "hot": "work", "lade": "minutes", "msha": "hours",
         "sf-buildings": "days", "bpic2012": "work", "scales": "duration", "wahis": "days",
-        "taipei": "days"}
+        "taipei": "days", "cincinnati-fleet": "days", "llm-training": "minutes"}      # the last two 2026-12-23
 
 
 def run(dataset, metric, say):

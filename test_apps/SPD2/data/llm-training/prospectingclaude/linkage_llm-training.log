@@ -1,0 +1,11 @@
+llm-training: the noise 1.38 in log, each effect 0.3; rank correlation of the agents' estimates with their true effects
+  made, 24 agents and tools, 20 records an agent:
+    own tool: together +0.54, plain +0.54, leak +0.54; pairs in order 0.70
+    two, linked: together +0.61, plain +0.59, leak +0.29; pairs in order 0.72
+    islands: together +0.63, plain +0.62, leak +0.20; pairs in order 0.75 within a group, 0.73 between groups
+    everyone's: together +0.67, plain +0.66, leak +0.08; pairs in order 0.75
+    islands, half the groups' agents better: together +0.63, plain +0.64, leak +0.19; pairs in order 0.74 within a group, 0.73 between groups; those groups' agents read as better by +0.10, truly +0.30
+    islands, half the groups' tools better: together +0.62, plain +0.60, leak +0.29; pairs in order 0.74 within a group, 0.73 between groups; those groups' agents read as better by +0.10, truly -0.01
+    everyone's, half the groups' agents better: together +0.70, plain +0.69, leak +0.10; pairs in order 0.74 within a group, 0.77 between groups; those groups' agents read as better by +0.15, truly +0.31
+  real, the corpus: 2247 steps, 29 agents with 10+ and 2 corpuss; 48% of them with one corpus only, 100% in the largest linked set
+    together +0.77, plain +0.71, leak +0.02; pairs in order 0.80

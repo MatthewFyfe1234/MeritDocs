@@ -1,0 +1,8 @@
+llm-training: 2578 records, each read by its agent at upload
+  split 1 of 1, shuffles 0 of 100
+  split 1 of 1, shuffles 20 of 100
+  split 1 of 1, shuffles 40 of 100
+  split 1 of 1, shuffles 60 of 100
+  split 1 of 1, shuffles 80 of 100
+llm-training average: 15 agents with 10+ in each half (by batch); rank correlation between halves -0.35, shuffled labels as high in 88 of 100 (p 0.881)
+llm-training outcome: 15 agents with 10+ in each half (by batch); rank correlation between halves +0.75, shuffled labels as high in 0 of 100 (p 0.010)

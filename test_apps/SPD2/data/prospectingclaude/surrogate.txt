@@ -4,3 +4,10 @@ mimic-iv-hospital: 9623 projects with readmitted recorded, 18.3% Yes
   readmitted less expected, last creatinine against arrival: fell by a fifth or more +0.002 (1073); within a fifth -0.008 (2774); rose by a fifth or more +0.031 (600)
   the chain, balanced less saline: kidney injury +0.082, readmitted +0.046
 
+== llm-training  (made 2026-12-23 16:15)
+llm-training: 2247 runs with first evaluation recorded, 260 submissions; pass mark, set before the run: the early measure carries the late outcome where the within-submission rank correlation is positive and its interval above zero
+  rounds: within submissions, rank correlation +0.11 (+0.07 to +0.15), 2247 runs of 260 submissions
+    across each benchmark's runs: 70B +0.26 (1707); 8B +0.64 (390); 175B +0.36 (90); 405B +0.71 (60)
+  minutes: within submissions, rank correlation +0.10 (+0.06 to +0.15), 2247 runs of 260 submissions
+    across each benchmark's runs: 70B -0.18 (1707); 8B -0.44 (390); 175B -0.71 (90); 405B +0.17 (60)
+

@@ -5,6 +5,7 @@ network paper, which is broader (production with or without agents, condensed le
 
 ## Title
 
+- Live title is "Stigmergic Neural Networks: Running and Continuously Improving Product Delivery": "Product Delivery" where the text says production, and "sustained" missing. Update the options below or drop them.
 - Not settled. Options so far: "Trained by the Work"; "Stigmergic Project Delivery as a Neural Network"; "Delivery as Inference"; "The Process Is the Network".
 - Subtitle so far: "A Declarative, Incidentally Trained Neural Network", to grow with the properties below.
 - ENNP (evolutionary neural network for production): "evolutionary neural network" (ENN) is an established family where an algorithm evolves the network, so the name would place it there and hide what differs: people make the changes, the work trains it. Variants keeping that: evolving process network; human-evolved neural network; "a neural network that production evolves".
@@ -35,6 +36,7 @@ network paper, which is broader (production with or without agents, condensed le
 - Input: an extensible specification, as a selection. Output: an extensible, fully orchestrated delivery  (which steps, by whom, when, on what contracts).
 - Hidden layer: forecasting, carried through the process by accumulation.
 - Neuron: accumulation at a step. Merge (⊕) the incoming products' values, like the weighted sum; extend (⊗) by the step's own value, like the transform.
+- Layers: steps at the same depth of the process, by longest path from the input (mix, bake, cool, then spread and drape). Sparse and irregular: units connect only where a product passes, products can skip layers, and depth depends on the need. A layer's width is the parallelism the structure allows, set by the product dependencies, not concurrency at runtime. For the model's translation (Section 3) and Related work, Algorithms as network layers.
 - Weights: the descriptors' effect θ, fitted from the trace.
 - (⊕, ⊗) = (+, ×) gives the weighted sum; (max, +) gives elapsed time along the longest path, as in  morphological neural networks (Ritter and Sussner 1996). Message passing in graph networks (Xu et al. 2020).
 - Extension: findings extend the specification; the network re-runs on the extended input with what is  delivered held fixed.
@@ -44,8 +46,9 @@ network paper, which is broader (production with or without agents, condensed le
 - Declarative: the structure is written down by people.
 - Incidentally trained: people train it, but never act in order to; each record exists for the work's own sake, and outcomes are the labels. Includes machine-recorded steps (the combine), so "incidental" rather than "manual".
 - Continual: each delivery's trace updates the fits, which shape the next orchestration. The loop people mean by recursive; strictly continual learning, not recursive self-improvement.
-- Adaptive: the process can change, a change to the network's architecture, its originator credited (TBP 4.5). SPD does not handle innovation; this may be the difference that makes it more than a re-expression.
+- Adaptive: the process can change, a change to the network's architecture, its originator credited (TBP 4.7). SPD does not handle innovation; this may be the difference that makes it more than a re-expression.
 - Queryable: each metric is a query, a pass over the same network with its own operators (time along the longest path, cost summed, risk combined otherwise). One structure, many outputs.
+- Composed weights (candidate): each weight is the pooled effect plus each agent's, tool's and material's deviation (TBP's decomposition), read whole for a sparse forecast or apart to select and credit. A conventional weight blends every example opaquely (data attribution recovers it after the fact); here provenance is by construction, so who taught the network is on record and an agent's records can be withdrawn and the weight refitted.- Waits on arcs (candidate): a wait is derived, the gap from one step's end to the next's start, so it needs no step or record of its own (the leaderboard's Await: no work, no agent, derivable from the last commit and the submission). The candidate is to forecast it on the arc and attribute it to whoever holds the queue; Washington's waits were 10% of its overruns (SPD2 `interactions`). A model change from SPD: note in spd/ALIGNMENT.md if adopted.
 - Local learning suffices: each step fits on its own records, because each handover records the product's  properties, so a step's effect shows in its own records. End-to-end networks need back-propagation because nothing is recorded between units. Local learning does not negate the neural network claim (Hebbian learning); a layer on top (pooling across steps for sparse or new steps) would not either.
 
 ## What kind of thing it is
@@ -103,10 +106,11 @@ Continual learning is several mechanisms, on different timescales, all answering
 
 ## How it evolves
 
+- Artificial immune system: keeps the process from deteriorating as it evolves (named in the introduction, so the model needs a passage to back it). Candidate mapping: the forecast is what is normal, a record well outside it the foreign body, and a change is kept only if it beats the forecast. An established field (sources to find and check); say "deteriorating", not "regression", which this audience reads as the statistical method.
 - A skilled individual proposes a new process and tests it in their own work; its advantage on some metric is demonstrated in their use of it. That is the mutation and the first selection.
 - The proposer carries the exploration, inside work they were doing anyway, so the system needs no separate exploration budget. Evidence exists before anyone else adopts.
 - The variant is recorded as context, so once others adopt it the trace separates the method from the person: the gain shows across adopters, not just in its skilled originator's records.
-- Spread is adoption by peers who see the evidence; credit follows the spread (TBP 4.5).
+- Spread is adoption by peers who see the evidence; credit follows the spread (TBP 4.7).
 
 ## The query
 
@@ -123,6 +127,29 @@ Continual learning is several mechanisms, on different timescales, all answering
 - Holons (Koestler; holonic manufacturing, Van Brussel et al. 1998, PROSA): each unit is whole and part. A step at one granularity is a network of steps at a finer one (products granularity-relative in SPD), so the network nests: a network of networks.
 - Interpretable by construction: every unit is a named step, every weight a descriptor's effect. What  mechanistic interpretability tries to recover from a trained network is here written down first. A selling point to AI readers.
 - Federated learning trains locally and shares only updates. Here training is local too, but the trace is shared: the opposite choice about what is held in common.
+
+## Related work, Stigmergy (Section 2.2)
+
+- Write a paragraph under each bold leader, with citations. Table 2's marks are provisional until each is checked against its sources there.
+- Keep clear of TBP's ground (attribution, pay, the firm).
+- Clusters not yet in Table 2 or the leaders, to weigh:
+  - product configurators, PLM and ontologies;
+  - learning and experience curves;
+  - business process re-engineering, design of experiments and A/B tests in operations, open innovation;
+  - reputation systems;
+  - complex adaptive systems;
+  - practice-based evidence (healthcare).
+
+## Hard problems in neural networks that ease
+
+Choosing a real process as the architecture eases several at once. To place, likely the introduction or Discussion:
+
+- Opacity: the units are named steps, so where a forecast comes from can be seen.
+- Forgetting: each step learns from its own records, so new learning doesn't overwrite old. SPD2's `forgetting`: separate steps leave untouched work exactly as it was; where new work shares steps, only the kept trace prevents it.
+- Training data: the work leaves it anyway.
+- Fixed architecture: it grows when someone finds a better way of working.
+- Retention (candidate): no unit is pruned, so what was learned is kept when a condition returns.
+- The reversal of roles: most AI is pitched as doing the work in people's place. Here people do the work and improve the network, and it helps coordinate them and shows who contributed what. A message for allies beyond computer science.
 
 ## The problem (candidates)
 
@@ -142,7 +169,7 @@ Continual learning is several mechanisms, on different timescales, all answering
 
 - Diffusion and integration: two halves of one transfer. Diffusion is outward, a practice leaving where it was made and reaching others; integration is inward, what arrives taken in and made to fit with what is there. A practice takes hold only where both happen. Diffusion fails when the adopter cannot see the gain (no comparable evidence; Volden 2006, success copied when seen). Integration fails for want of capacity to absorb (Szulanski 1996, stickiness mostly at the receiving end) or because the one who must change is not the one who gains (harvest and drying). At larger scale, integration is a whole taking in its parts along the process (Lawrence and Lorsch 1967, differentiation and integration). The trace serves both: comparison across adopters, and downstream effects attributed back along the products.
 
-- Abstract bridge, from problem to SNN (agreed): "Gains in productivity have widened the space between parties rather than reaching those they serve. Production is measured by its parts, but its outcomes arise from their interactions, which no shared record shows." Then SNN as the record of the interactions. Answers the retort that SNN only raises productivity too: it records across boundaries, so a gain that only shifts cost shows as a shift. The CAS point: a system's behaviour arises from the interactions between its parts (Anderson 1972, "More is different"; Holland 1995, Hidden Order; Meadows, cited in TBP).
+- Abstract bridge, from problem to SNN (agreed): "Gains in productivity have widened the space between parties rather than reaching those they serve. Production is measured by its parts, but its outcomes arise from their interactions, which no shared record shows." Then SNN as the record of the interactions. Answers the retort that SNN only raises productivity too: it records across boundaries, so a gain that only shifts cost shows as a shift. The CAS point: a system's behaviour arises from the interactions between its parts (Anderson 1972, "More is different"; Holland 1995, Hidden Order; Meadows, cited in TBP). The first sentence is not in the current abstract: restore it, or note that it was dropped.
 - Local efficiency, wider gaps (sources unchecked): technology adopted inside a contest becomes an arms race, each party more productive and the space between growing. High-frequency trading's race for speed (Budish, Cramton and Shim 2015, QJE); the unit cost of financial intermediation about 2% for over a century despite computing (Philippon 2015, AER); healthcare billing software on both sides, US administration about a third of health spending (Himmelstein et al. 2020); positional arms races (Frank 2011; Hirsch 1976); rent-seeking (Tullock 1967; Krueger 1974; Baumol 1990, cited in TBP); the 1971 US broadcast cigarette advertising ban ending an arms race (Hamilton 1972). Generative AI cases in TBP (Galdin 2025, Chen 2026). Kranzberg: technology is neither good nor bad, nor neutral; the structure it enters decides. TBP's Motivation keeps the boundary half; SNN takes the societal half.
 - Escalation (introduction, not abstract): the gap creates demand for tools to bridge it, each side's tools widen it, and that creates demand for more. Senge's escalation archetype (The Fifth Discipline, 1990; Kim, "Systems Archetypes at a Glance"); Meadows, Thinking in Systems. Evidence (abstracts, releases and press only; check originals):
   - Hiring: applicants use AI to apply, employers AI to screen; reports of about three times as many applications per job (Fast Company, source unnamed); AI-written cover letters on Freelancer.com reduce employers' ability to select (Dartmouth and Princeton study; Galdin 2025 in TBP). Vendor surveys (Greenhouse, SAP) directional only.
@@ -227,7 +254,66 @@ CLT shows innovation and diffusion; the second example covers what it leaves: pr
 - Limits to state: dates banded; records not publishable, only results; readmission barely beats the base rate; who the client is (patient, payer, public) needs care for priorities.
 - Tests are SPD2 work (fluids outcome and diffusion, unexplained-spread ranking under priorities, the discharge levers); none run yet.
 
+### Alternative: building an LLM, for safety
+
+A frontier problem the field knows from inside. Its point is safety on behalf of the public: the public (through a regulator) is the party whose priorities weigh safety against capability and cost. Range: CLT an old industry slow to change, LLMs a new one moving too fast, the same model serving the public in both.
+- Lead with alignment, safety and energy following (4.2's opening, grey). Two levels: the model's alignment (SNN: the public's priority in the need, the trace showing which production choices yield aligned behaviour) and the producers' (TBP: developers racing on capability while the public bears the risk, misalignment between the exchange and the public, which attribution exposes). The example is where the two papers meet. Evidence gap: no source here measures alignment (the leaderboard's nearest is IFEval, instruction following), so the mechanism is claimed, not tested, unless a source of safety or alignment evaluations by model is found.
+- Data (checked 2026-12-22): the Open LLM Leaderboard (4,576 models, hundreds of uploaders, base model and lineage, method type, six benchmarks; no training time or cost, data named in under half the cards); MLPerf Training (about 20 submitters a round, timed steps within runs, disclosed options, 5 to 10 repeat runs; few agents); the modded-nanoGPT speedrun (92 records, 57 contributors, each change and its gain). OLMo and LLM360 not yet checked.
+- Derivatives inherit: the hub records fine-tunes that strip safeguards ("uncensored", "abliterated") and what is built on them, so lineage shows how far a weakened model spreads and through whose work.
+- Safety work credited: red-teamers and evaluators as agents with records, a failure found counting as a contribution.
+- Stigmergic in the open: on the hub uploaders build on each other's models uncoordinated, lineage a chain of traces, the leaderboard the signal steering what is built next; the speedrun's records are marks the next contributor picks up. MLPerf weaker (rounds, methods spreading through published code). The failure mode too: merging toward the top inflated scores by overfitting the benchmarks until the leaderboard was retired, a trace rewarding one metric gamed (for priorities set by the parties and outcomes checked after release). Verify the retirement's stated reasons before citing.
+- Scaling laws as a step's fit: a training run's loss forecast from parameters and tokens, numerical descriptors scaling the metric.
+- Lagged outcomes credited back: a benchmark drop or post-release failure traced along the products to the data mix, deduplication or fine-tuning set.
+- Rare harm: serious safety failures too rare in one lab's records, a trace shared across labs gathers enough.
+- Autonomous agents: AI agents running evaluations or writing code beside annotators and researchers, their version as context (the reversal of roles).
+- Innovation and the commons: a new optimiser or data filter as a new option kept on its recorded gain; labs keep records apart, so methods spread by papers and staff moving, not evidence.
+- Other frontier candidate: drug discovery (stronger lagged outcomes, a trial failure credited back to an assay or target; real rare harm; less familiar to ML readers).
+
+## Abstract, to polish later
+
+The substance is settled (2026-12-20): production run (estimation, planning, forecasting and control are inherent to the network; coordination is the weakest claim, as scheduling is not), improved and sustained (against rigidity and loss of alignment, more than loss of knowledge); the process as the architecture, trained by the work's own records; what the records show and what follows. Wording only from here:
+
+- "and the three are usually kept apart": drop the counting, "usually by separate means"?
+- "who performs well" does little: "who contributed what"? It sets up "contribution rewarded".
+- "the process of a domain": "of an operational domain"?
+- The comparison with other work, at the end.
+
 ## Open questions
 
-- Re-expression of SPD or extension (adaptivity)? Shapes the title and the claim.
+- Loops: a node's steps are taken once however often it is instanced, and the process is a fixed chain without loops, so iterative work (train and evaluate, design-make-test cycles, repeated inspections) is summed into single steps and the property handed on each round (an evaluation's accuracy to the next block) is lost. Whether SNN should allow a repeated step, unrolled as a recurrent network is, and what that does to the derivation.
+
+- Nelson and Winter line (markets select whole firms, so a good routine dies with a bad firm; the trace keeps it): move to the introduction?
+- SNN extends SPD (agreed 2026-12-19). SPD is scoped as the minimal framework to support data-driven project management, so what SNN adds (choice by priorities, innovation, learning across projects) was left out of it by design, not missed. To carry into the introduction's contribution paragraph and Related work's SPD paragraph.
+- Derived properties: cost is not recorded but derived (material used at its rate, time worked at its pay, and so on), so keep it out of the model's examples until derived properties are introduced. Decide where that is. The intro ("time and cost") and the worked example's metrics still use it.
+- How priorities act on each choice (process, tools, materials, agents and so on) is ill-defined and probably needs simulation before the calculations are fixed. For agents: do they rank who has first refusal, set an eligible subset, or both? Candidate to test: the forecasts at the chosen risk level, each relative to what is typical, summed by the shares, lowest best. Also to test: whether each choice can be made on its own or only together, since the best tool may depend on the agent, and time on the longest path. The Priorities definition already fixes a rule (shares summed, lower better): that fails for metrics where higher is better, and "typical" is undefined.
+- Where this paper departs from SPD is listed in spd/ALIGNMENT.md.
 - Recursive self-improvement: worth engaging, given the current attention, or only continual learning?
+
+## Review findings (2026-12-20)
+
+### Argument
+- Doming sponge: Fit and Learning say doming is recorded and traced to the baker, yet Innovation and diffusion needs a shift swap to find it. Pick one story (likely: doming not recorded, the swap separates the effects); fix Learning's "unseen context" sentence to match.
+- The cake's innovation (wrapping the tin) adds no option or steps, so it doesn't show the architecture growing (contribution 1, Innovation definition). Proposed: the damp cloth is a tool of Bake (not consumed), recorded as context, so the network separates its effect without the shift swap; leave architecture growth to CLT, where Masonry and CLT are a real option with steps of their own.
+- Weighted sum: with merge + and extend ×, accumulation gives (Σ inputs) × y, a common scaling, not a per-input weighted sum. Message passing (aggregate, then update by the fit) is the closer analogy.
+- Accumulation applies max and + to distributions without saying how. Carry the distribution (e.g. by sampling) and read the risk level on the whole; percentiles don't add.
+- Agents select themselves (intro, Agent) but Query's response has "the agents assigned".
+- The network's output is described three ways (estimation, planning, forecasting and control; the process; the orchestration). Control has no section in the model.
+- When an open option is settled: the project process keeps both alternatives, contribution 3 says priorities choose the process.
+- Trace shared across organisations: claimed in Related work (process mining), absent from the Trace definition and the model.
+- Layered limits (Discussion) aren't in the model: Priorities defines shares only.
+
+### Definitions and notation
+- Descriptor, Step and Product used throughout but undefined; Descriptor italicised in the intro.
+- Overview says every weight is a descriptor's effect; the Weight definition also covers properties of products received.
+- Innovation is defined by its outcome ("against its forecast", which a new option lacks); "a skill newly acquired by an agent" isn't an option.
+- X_m undeclared in prose; a step is s in Forecast and v in Accumulation; the s argument in F_m(θ(D), s, c) is redundant.
+- Process space sits after Metric, Priorities and Query, so "those options" reaches too far back.
+- No italics for defined terms in the model's opening narrative; option space appears only as "template" in the intro and abstract.
+- "back propagation" against "backpropagation"; "whoever selects" (abstract) is SPD's term; "The network is white box" should read "a white box".
+
+### Figures
+- Figure 3's caption "A is quicker": Figure 4 shows most of it was the sponge, so "appears quicker".
+
+### Citations
+- Missing entries: Ritter and Sussner 1996, SPD, TBP (credited in Innovation and diffusion), a primary source for stigmergy (Grassé).
+- papers/sources/jacobs1991.pdf has no reference entry in any paper.

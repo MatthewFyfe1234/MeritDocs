@@ -34,7 +34,11 @@ SHUFFLES, FEW = 200, 5
 EARLY = {"washington": ("bid", None), "taipei": ("permit", ("build",)),
          "sf-buildings": ("review", None),
          # the judges' steps: their cases are drawn at random, so an early effect here would be the test's own fault
-         "scales": ("serve", ("mtd-ruling", "sj-ruling", "close"))}
+         "scales": ("serve", ("mtd-ruling", "sj-ruling", "close")),
+         # (2026-12-22) the inspection, before the operator abates; the mapping, before the validator; the
+         # development, before the review, integration and test
+         "msha": ("inspect", ("abate",)), "hot": ("map", ("validate",)),
+         "moodle": ("develop", ("peer-review", "integrate", "test"))}
 CLIENT = {"washington": "bid"}
 
 

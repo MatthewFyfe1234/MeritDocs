@@ -1,0 +1,10 @@
+levy: the noise 0.97 in log, each effect 0.3; rank correlation of the agents' estimates with their true effects
+  made, 24 agents and tools, 20 records an agent:
+    own tool: together +0.59, plain +0.59, leak +0.58; pairs in order 0.72
+    two, linked: together +0.71, plain +0.66, leak +0.30; pairs in order 0.77
+    islands: together +0.72, plain +0.71, leak +0.21; pairs in order 0.79 within a group, 0.77 between groups
+    everyone's: together +0.77, plain +0.76, leak +0.06; pairs in order 0.80
+    islands, half the groups' agents better: together +0.73, plain +0.74, leak +0.19; pairs in order 0.80 within a group, 0.78 between groups; those groups' agents read as better by +0.11, truly +0.29
+    islands, half the groups' tools better: together +0.71, plain +0.67, leak +0.30; pairs in order 0.80 within a group, 0.77 between groups; those groups' agents read as better by +0.12, truly -0.01
+    everyone's, half the groups' agents better: together +0.80, plain +0.79, leak +0.06; pairs in order 0.80 within a group, 0.82 between groups; those groups' agents read as better by +0.19, truly +0.29
+  real, the machine: 314 steps, 4 agents with 10+, too few

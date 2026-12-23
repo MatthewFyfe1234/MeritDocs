@@ -35,7 +35,8 @@ from simulation.scoring import beyond, error
 
 METRIC = {"levy": "hours", "dslib-it": "cost", "dslib-construction": "cost",
           # the sources whose selections grow in execution (2026-12-05), at most CAP projects evenly spaced
-          "msha": "days", "scales": "duration", "mimic-iv-hospital": "duration"}
+          "msha": "days", "scales": "duration", "mimic-iv-hospital": "duration",
+          "cincinnati-fleet": "days"}                    # a visit's orders opened as it goes (2026-12-23)
 CAP = 500
 # the sources whose selection is the baseline schedule, every activity planned before the work starts
 # (importers.import_dslib, import_dslib_construction: each activity read from the schedule, its actuals from the last

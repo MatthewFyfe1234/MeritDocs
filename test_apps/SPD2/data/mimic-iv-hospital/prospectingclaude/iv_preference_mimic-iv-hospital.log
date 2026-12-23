@@ -1,4 +1,15 @@
 mimic-iv-hospital: 448 projects whose agent has 5+ others (36 agents); first stage within units, correlation of preference with balanced +0.20, F 19.2
-  died or readmitted: balanced less saline, +0.350 (95% -0.251 to +1.196) (448 projects)
-  died: balanced less saline, -0.075 (95% -0.301 to +0.069) (448 projects)
-  kidney injury: balanced less saline, +0.337 (95% -0.396 to +1.186) (326 projects)
+  died or readmitted: balanced less saline, +0.415 (95% -0.199 to +1.326) (448 projects)
+  died: balanced less saline, -0.085 (95% -0.322 to +0.064) (448 projects)
+  kidney injury: balanced less saline, +0.436 (95% -0.294 to +1.325) (326 projects)
+  the preference against measures taken before the fluid (simulation.negative_control CONTROLS), within units, less like cases; in standard deviations from a caregiver giving none of balanced to one giving only it:
+    creatinine: -0.51 (95% -1.14 to -0.07; 326 projects)
+    lactate: -0.36 (95% -0.96 to +0.34; 205 projects)
+    haemoglobin: +0.45 (95% -0.32 to +1.19; 319 projects)
+    bicarbonate: -0.25 (95% -0.83 to +0.27; 322 projects)
+    potassium: -0.52 (95% -1.24 to +0.16; 311 projects)
+    glucose: -0.63 (95% -1.29 to -0.01; 215 projects)
+    platelets: -0.19 (95% -0.95 to +0.63; 319 projects)
+    comorbidities: -0.12 (95% -0.70 to +0.39; 448 projects)
+    prior admissions: -0.20 (95% -0.56 to +0.21; 448 projects)
+    weight: +0.41 (95% -0.51 to +1.28; 165 projects)

@@ -15,10 +15,9 @@ context (2026-12-07; before, a percentile arm here, the agent's own level and sp
 import math
 import statistics as st
 import sys
-import zlib
 
 import business
-from simulation import across, each
+from simulation import across, each, hashed
 from simulation.agent_view import SHIFTED, expected, units
 from simulation.scoring import q                 # here for the tests importing it from risk (one copy, 2026-12-05)
 from simulation.trust import spearman
@@ -27,7 +26,8 @@ MIN = 10
 RUNS = [("levy", "hours", "agents"), ("levy", "hours", "tools"), ("lade", "minutes", "agents"), ("hot", "work", "agents"),
         ("msha", "hours", "agents"), ("sf-buildings", "days", "agents"), ("bpic2012", "work", "agents"),
         ("moodle", "work", "agents"), ("scales", "duration", "agents"), ("wahis", "days", "agents"),
-        ("taipei", "days", "agents"), ("washington", "days", "agents")]
+        ("taipei", "days", "agents"), ("washington", "days", "agents"),
+        ("llm-training", "minutes", "agents")]                                  # 2026-12-23
 
 
 def iqr(xs):
@@ -49,7 +49,7 @@ def run(dataset, metric, field, say):
     recs = units(M, metric, field=field)
     exp = expected(M, metric, [(p, s) for p, s, *_ in recs], f"{dataset} {field} expected")
     if dataset in SHIFTED:
-        first = lambda p, t: zlib.crc32(p.encode()) % 2 == 0
+        first = lambda p, t: hashed(p) == 0
     else:
         timed = sorted(t for *_, t, _ in recs if t)
         cut = timed[len(timed) // 2] if timed else None

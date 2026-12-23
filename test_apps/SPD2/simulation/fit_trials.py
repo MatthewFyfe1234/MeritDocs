@@ -18,6 +18,9 @@ in for the model's only while a trial runs (trial). Every switch off, it forecas
    CORRELATE       a project's steps drawn together: ("factor", rho), a shared latent per sample, each step's samples
                    reordered to follow it at rank correlation about rho; "project", each sample's deviations from one
                    past project, the same at every step (_shared)
+   CLAMP           a numerical step's samples below zero raised to zero, the rest as they are (2026-12-23; the
+                   fleet's 29.5% of step samples below zero, IMPLEMENTATION-CHANGES.md, Keep samples above zero)
+   CEILING         with CLAMP, a number the samples above are lowered to (2026-12-23: a score's 100)
 
    with trial(RATIO_FALLBACK=True): ...      the model's forecast replaced for the length of the block"""
 
@@ -33,11 +36,12 @@ from business.analysis.forecasting import (BASE_RATE_K, DEPENDS, SAMPLES, _guard
                                            descriptor_values, numbers)
 from business.structure.derivation import served
 
-LOG_FIT = WIDEN = STEP_FALLBACK = RATIO_FALLBACK = ROBUST = False
-SHRINK_K = RECENCY = RIDGE = BAG = CORRELATE = YEAR = None
+LOG_FIT = WIDEN = STEP_FALLBACK = RATIO_FALLBACK = ROBUST = CLAMP = False
+SHRINK_K = RECENCY = RIDGE = BAG = CORRELATE = YEAR = CEILING = None
+SEEN = None                                             # a list the like cases matched are appended to (hooks.backed_off)
 MODEL = F.distribution                                  # the model's forecast, as imported
 SWITCHES = ("LOG_FIT", "WIDEN", "SHRINK_K", "STEP_FALLBACK", "RATIO_FALLBACK", "ROBUST", "RECENCY", "RIDGE", "BAG",
-            "CORRELATE", "YEAR")
+            "CORRELATE", "YEAR", "CLAMP", "CEILING")
 
 
 @contextlib.contextmanager
@@ -64,11 +68,21 @@ def trial(**switches):
 
 
 def distribution(s, m, i, trace, selections, mu, T, context=None, uses=None, combine=None,
-                 given=None, depends=None, at=None, samples=SAMPLES, seed=0, memo=None):
+                 given=None, depends=None, at=None, samples=SAMPLES, seed=0, memo=None, like=None):
     """business.analysis.forecasting.distribution, with the switches (see the module)."""
-    if not any(globals()[k] for k in SWITCHES):          # every switch off: the model's own forecast, its kept fits
+    out = _switched(s, m, i, trace, selections, mu, T, context, uses, combine, given, depends, at, samples, seed, memo,
+                    like)
+    if CLAMP and out and not any(isinstance(y, str) for y in out):
+        return [min(CEILING, max(0.0, y)) if CEILING is not None else max(0.0, y) for y in out]
+    return out
+
+
+def _switched(s, m, i, trace, selections, mu, T, context=None, uses=None, combine=None,
+              given=None, depends=None, at=None, samples=SAMPLES, seed=0, memo=None, like=None):
+    """distribution with every switch but CLAMP."""
+    if not any(globals()[k] for k in SWITCHES if k not in ("CLAMP", "CEILING")):   # every switch off: the model's own forecast, its kept fits
         return MODEL(s, m, i, trace, selections, mu, T, context, uses, combine, given, depends, at, samples, seed,
-                     memo)                               # and all (2026-12-16; before, this copy, slower)
+                     memo, like)                         # and all (2026-12-16; before, this copy, slower)
     kinds ={(x.id, d.name): d.kind for x in T.nodes.values() for d in x.descriptors}
     informs = {(x.id, d.name): d.steps for x in T.nodes.values() for d in x.descriptors}
     combine = combine or {}
@@ -135,6 +149,16 @@ def distribution(s, m, i, trace, selections, mu, T, context=None, uses=None, com
             found += [(p, px, y) for p, px, y in groups.get(key, ()) if p != i]
             rows = sorted(found, key=lambda t: t[0])
     matching = [(px, y) for _, px, y in rows]
+    if SEEN is not None:                                 # the like cases matched, for a wrap counting them
+        SEEN.append(len(rows))
+    if like and uses is not None and len(rows) < like:   # too few like cases: the rarest value let go, as the model
+        bound = sorted(d for d in own if d in uses and used(d) and kinds.get(d) == "categorical")
+        if bound:
+            v = lambda d: tuple(sorted(own[d]))
+            shares = lambda d: sum(sum(q != i for q, _, _ in ms) for g, ms in groups.items() if dict(g[0]).get(d) == v(d))
+            d = min(bound, key=shares)
+            return _switched(s, m, i, trace, selections, mu, T, context, frozenset(uses) - {d}, combine, given,
+                             depends, at, samples, seed, memo, like)
     if YEAR and i in YEAR["times"]:                      # the filing date, in years, one more numerical input
         t = YEAR["times"]
         years = lambda q: t[q].year + (t[q].timetuple().tm_yday - 1) / 365.25

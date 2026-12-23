@@ -70,9 +70,11 @@ so an agent's speed here is largely when its contract closes its orders, not how
 
 ### 2. Agent strengths hold
 
-- Days: 96 agents, +0.93 between halves (p 0.010); within borough +0.91; early against late +0.73 (39 contracts).
+- Days: 96 agents, +0.93 between halves (p 0.010); in follow-ups designed after the first results, within borough
+  +0.91 and early against late +0.73 (39 contracts).
 - Defects found, at the work step since 2026-12-18 evening, with the years from the work to the inspection held: 17
-  agents, +0.34 (p 0.08), within borough the same; early against late one contract spans both, untestable.
+  agents, +0.34 (p 0.08); in the follow-ups, within borough the same, early against late untestable (one contract
+  spans both).
 
 ### 3. No all-rounder
 

@@ -1,0 +1,52 @@
+
+two-minutes-neither: llm-training minutes, 500 projects tested
+  whole project: model 16%, baseline 16%, scored on 112 (forecast: model 115, baseline 112, both 112)
+  over at r 0.5 (nominal 0.50): model 0.40, baseline 0.41
+  over at r 0.8 (nominal 0.20): model 0.32, baseline 0.28
+  over at r 0.9 (nominal 0.10): model 0.24, baseline 0.21
+  step evaluate (n 247): model 18%, plain 50%, over at r 0.5 / 0.8 0.40 / 0.29
+  step initialise (n 247): model 43%, plain 47%, over at r 0.5 / 0.8 0.58 / 0.47
+  step train (n 247): model 14%, plain 53%, over at r 0.5 / 0.8 0.35 / 0.23
+  step upload (n 253): model 100%, plain 99%, over at r 0.5 / 0.8 0.08 / 0.08
+
+two-minutes-organisation: llm-training minutes, 500 projects tested
+  whole project: model 16%, baseline 16%, scored on 112 (forecast: model 115, baseline 112, both 112)
+  over at r 0.5 (nominal 0.50): model 0.38, baseline 0.41
+  over at r 0.8 (nominal 0.20): model 0.30, baseline 0.28
+  over at r 0.9 (nominal 0.10): model 0.22, baseline 0.21
+  step evaluate (n 247): model 19%, plain 50%, over at r 0.5 / 0.8 0.38 / 0.26
+  step initialise (n 247): model 38%, plain 47%, over at r 0.5 / 0.8 0.57 / 0.50
+  step train (n 247): model 14%, plain 53%, over at r 0.5 / 0.8 0.30 / 0.19
+  step upload (n 253): model 100%, plain 99%, over at r 0.5 / 0.8 0.08 / 0.08
+
+two-minutes-month: llm-training minutes, 500 projects tested
+  whole project: model 19%, baseline 16%, scored on 112 (forecast: model 115, baseline 112, both 112)
+  over at r 0.5 (nominal 0.50): model 0.38, baseline 0.41
+  over at r 0.8 (nominal 0.20): model 0.29, baseline 0.28
+  over at r 0.9 (nominal 0.10): model 0.21, baseline 0.21
+  step evaluate (n 247): model 20%, plain 50%, over at r 0.5 / 0.8 0.39 / 0.26
+  step initialise (n 247): model 45%, plain 47%, over at r 0.5 / 0.8 0.51 / 0.45
+  step train (n 247): model 14%, plain 53%, over at r 0.5 / 0.8 0.32 / 0.20
+  step upload (n 253): model 100%, plain 99%, over at r 0.5 / 0.8 0.08 / 0.08
+
+two-minutes-both: llm-training minutes, 500 projects tested
+  whole project: model 20%, baseline 16%, scored on 112 (forecast: model 115, baseline 112, both 112)
+  over at r 0.5 (nominal 0.50): model 0.37, baseline 0.41
+  over at r 0.8 (nominal 0.20): model 0.29, baseline 0.28
+  over at r 0.9 (nominal 0.10): model 0.21, baseline 0.21
+  step evaluate (n 247): model 20%, plain 50%, over at r 0.5 / 0.8 0.35 / 0.23
+  step initialise (n 247): model 40%, plain 47%, over at r 0.5 / 0.8 0.54 / 0.47
+  step train (n 247): model 15%, plain 53%, over at r 0.5 / 0.8 0.28 / 0.17
+  step upload (n 253): model 100%, plain 99%, over at r 0.5 / 0.8 0.08 / 0.08
+
+llm-training, whole project: typical error, each run on what it forecast | on the 115 projects every run forecast, with the share over at r 0.8
+  neither: 115 of 500 forecast, 16% | 16%, 0.32
+  organisation: 115 of 500 forecast, 17% | 17%, 0.30
+  month: 115 of 500 forecast, 19% | 19%, 0.28
+  both: 115 of 500 forecast, 21% | 21%, 0.28
+
+llm-training minutes, each step: typical error (share over at r 0.8), the plain median's beside
+  evaluate (n 247, plain 50%): neither 18% (0.29) | organisation 19% (0.26) | month 20% (0.26) | both 20% (0.23)
+  initialise (n 247, plain 47%): neither 43% (0.47) | organisation 38% (0.50) | month 45% (0.45) | both 40% (0.47)
+  train (n 247, plain 53%): neither 14% (0.23) | organisation 14% (0.19) | month 14% (0.20) | both 15% (0.17)
+  upload (n 253, plain 99%): neither 100% (0.08) | organisation 100% (0.08) | month 100% (0.08) | both 100% (0.08)

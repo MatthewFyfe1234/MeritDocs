@@ -36,7 +36,10 @@ SHUFFLES = 200
 CLIENT = {"washington": ("agency", lambda M: (lambda m: m.get)(at_step(M, "bid"))),
           "taipei": ("district", lambda M: lambda p: described(M, p, "district")),
           "mimic-iv-hospital": ("unit", lambda M: (lambda m: m.get)(categorical(M, UNIT["mimic-iv-hospital"]))),
-          "scales": ("case type", lambda M: lambda p: described(M, p, "case type"))}
+          "scales": ("case type", lambda M: lambda p: described(M, p, "case type")),
+          # 2026-12-23: the department whose vehicle it is; MLPerf's benchmark, read by its corpus
+          "cincinnati-fleet": ("department", lambda M: lambda p: described(M, p, "department")),
+          "llm-training": ("corpus", lambda M: lambda p: described(M, p, "model.corpus"))}
 
 
 def width(v):

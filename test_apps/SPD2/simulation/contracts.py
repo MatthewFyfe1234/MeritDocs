@@ -33,13 +33,15 @@ from simulation.progress import Progress, records_by_project
 from simulation.scoring import beyond, error
 
 CAP = 300
-DATASETS = {"sf-buildings": "days", "scales": "duration", "levy": "hours", "moodle": "turnaround", "msha": "days"}
+DATASETS = {"sf-buildings": "days", "scales": "duration", "levy": "hours", "moodle": "turnaround", "msha": "days",
+            "cincinnati-fleet": "days", "llm-training": "minutes"}                    # the last two 2026-12-23
 # the verified sources, for the eligible agents' check (2026-12-05); DSLIB construction records no agents
 ELIGIBLE = {"dslib-it": "duration", "dslib-construction": "cost", "levy": "hours", "moodle": "turnaround",
             "etp": "turnaround",                        # work is recorded at the draft alone, not a whole job
             # every other source with agents (2026-12-05)
             "sf-buildings": "days", "scales": "duration", "msha": "days", "bpic2012": "turnaround", "hot": "work",
-            "wahis": "days", "lade": "minutes", "taipei": "days"}   # not MIMIC: its dates are shifted by patient
+            "wahis": "days", "lade": "minutes", "taipei": "days",   # not MIMIC: its dates are shifted by patient
+            "cincinnati-fleet": "days", "llm-training": "minutes"}  # 2026-12-23
 
 
 def eligible_run(dataset, metric, say, floor=0):

@@ -1,0 +1,14 @@
+
+descriptors-plus-finetuning.tagged-MMLU-PRO: llm-training MMLU-PRO, 500 projects tested
+  whole project: model 5%, baseline 17%, scored on 135 (forecast: model 346, baseline 135, both 135)
+  over at r 0.5 (nominal 0.50): model 0.51, baseline 0.56
+  over at r 0.8 (nominal 0.20): model 0.31, baseline 0.56
+  over at r 0.9 (nominal 0.10): model 0.16, baseline 0.55
+  step leaderboard (n 500): model 11%, plain 58%, over at r 0.5 / 0.8 0.51 / 0.32
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check baseline: exceeded at r 0.8 in 0.56
+
+llm-training, whole project: typical error, each run on what it forecast | on the 346 projects every run forecast, with the share over at r 0.8
+  on: 346 of 500 forecast, 11% | 11%, 0.32
+  plus finetuning.tagged: 346 of 500 forecast, 11% | 11%, 0.32
+  off: 346 of 500 forecast, 58% | 58%, 0.42

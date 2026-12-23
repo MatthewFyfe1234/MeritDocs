@@ -16,11 +16,10 @@ and simulation.two_contexts (2026-12-07; before, a percentile arm here, the valu
 import math
 import statistics as st
 import sys
-import zlib
 
 import business
 from business.analysis.forecasting import CONTEXTS
-from simulation import across, each
+from simulation import across, each, hashed
 from simulation.agent_view import SHIFTED, expected, units
 from simulation.risk import iqr, q, relative
 from simulation.trust import spearman
@@ -36,7 +35,7 @@ def run(dataset, metric, say):
     recs = [u for u in units(M, metric, field=None) if u[3]]
     exp = expected(M, metric, [(p, s) for p, s, *_ in recs], f"{dataset} expected")
     if dataset in SHIFTED:
-        first = lambda p, t: zlib.crc32(p.encode()) % 2 == 0
+        first = lambda p, t: hashed(p) == 0
         names = ["hour"]
     else:
         cut = sorted(t for *_, t, _ in recs)[len(recs) // 2]

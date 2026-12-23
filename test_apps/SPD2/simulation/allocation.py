@@ -42,7 +42,9 @@ RUNS = {"moodle": "work", "levy": "hours", "etp": "work",   # etp: the work read
         # every source with agents across projects (2026-12-05)
         "hot": "work", "lade": "minutes", "msha": "hours", "sf-buildings": "days", "bpic2012": "work",
         "scales": "duration", "wahis": "days", "taipei": "days",
-        "washington": "days"}                            # not MIMIC: its dates are shifted by patient
+        "washington": "days",                            # not MIMIC: its dates are shifted by patient
+        "nyc-trees": "days",                             # 2026-12-22
+        "cincinnati-fleet": "downtime hours", "llm-training": "minutes"}           # 2026-12-23
 
 
 def run(dataset, metric, say):

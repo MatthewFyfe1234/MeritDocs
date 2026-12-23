@@ -1,0 +1,9 @@
+llm-training days: 500 projects tested, saved in evaluation-days.json
+  whole project: model -, baseline -, scored on 0 (forecast: model 0, baseline 250, both 0, of 500)
+  ratio error: model -, baseline -; the model closer on 0, further on 0, sign test p 1, by fold p 1 (0 folds)
+  over at r 0.5 (nominal 0.50): model -, baseline -
+  over at r 0.8 (nominal 0.20): model -, baseline -
+  over at r 0.9 (nominal 0.10): model -, baseline -
+  step continuing (n 4): model -, plain -, over at r 0.5 / 0.8 - / -
+  step fine-tuning (n 142): model -, plain -, over at r 0.5 / 0.8 - / -
+  step merging (n 85): model -, plain -, over at r 0.5 / 0.8 - / -

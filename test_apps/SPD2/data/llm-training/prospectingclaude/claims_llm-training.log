@@ -1,0 +1,10 @@
+llm-training minutes: 215 projects
+  correlation: intraclass correlation of the steps' log errors within projects +0.77 (192 projects with 2+ steps); over r 0.8: steps 0.35, totals 0.33
+  order: the elapsed value, along paths 16% (over 0.33) against the steps' sum 16% (over 0.33); projects whose steps overlapped 0%
+  percentiles: totals over the r 0.8 of the sum 0.33, over the sum of r 0.8s 0.33 (nominal 0.20); the sum of r 0.8s 1.01 times the r 0.8 of the sum (median)
+  warning, half the steps done (215 projects, overruns 33%): any step over: raised 46%, followed by an overrun 53%, catching 72% of overruns; their sum over: raised 46%, followed by an overrun 53%, catching 72% of overruns
+  warning, half the steps done, the 20 already past the whole's r 0.8 left out (195 projects, overruns 27%): any step over: raised 43%, followed by an overrun 44%, catching 71% of overruns; their sum over: raised 43%, followed by an overrun 44%, catching 71% of overruns
+  warning, half the steps done, clean: the steps still to come over their own r 0.8 (215 projects, 27% of them): any step over: raised 46%, followed 25%, catching 42%; their sum over: raised 46%, followed 25%, catching 42%
+  warning, a third of the steps done (215 projects, overruns 33%): any step over: raised 46%, followed by an overrun 53%, catching 72% of overruns; their sum over: raised 46%, followed by an overrun 53%, catching 72% of overruns
+  warning, a third of the steps done, the 20 already past the whole's r 0.8 left out (195 projects, overruns 27%): any step over: raised 43%, followed by an overrun 44%, catching 71% of overruns; their sum over: raised 43%, followed by an overrun 44%, catching 71% of overruns
+  warning, a third of the steps done, clean: the steps still to come over their own r 0.8 (215 projects, 27% of them): any step over: raised 46%, followed 25%, catching 42%; their sum over: raised 46%, followed 25%, catching 42%

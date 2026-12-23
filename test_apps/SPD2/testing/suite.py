@@ -3,7 +3,7 @@
        py testing/suite.py                      run the list, staying open for whatever is added to it
 
    testing/queues.txt is the user's: how many tests of each type run at once, and limits within a type by a test's
-   last run in testing/lengths.txt (2026-12-17; before, a queue for each length, chosen when the test was listed).
+   last run in testing/lengths.txt.
 
        main: 5 at once
        supporting: 15 at once
@@ -14,9 +14,8 @@
    A test never timed counts as over a length limit, and under a memory one. A test a limit holds back waits while one
    under it starts. With shortest first or longest first, on its own line for every type or after a type's number for
    one, a type runs in that order by testing/lengths.txt, tests with no length known last; with neither, in the order
-   listed. The suite follows these numbers and never sets, lowers or holds back from them; it only shows the memory left. A
-   higher number starts more, a lower one stops nothing and starts no more until enough have ended, and 0, or no line
-   for a type, holds it.
+   listed. The suite follows these numbers and never sets them; it only shows the memory left. A higher number starts
+   more, a lower one stops nothing and starts no more until enough have ended, and 0, or no line for a type, holds it.
 
    testing/tests.txt is the tests to be run, under the type each belongs to:
 
@@ -27,15 +26,20 @@
        modality wahis
 
    A test is taken off the list once it has run, whether it ended well or failed; put back, it runs again. One that
-   prints nothing counts as failed. A line
-   starting with # is passed over. A line saying wait holds the tests below it, in that queue, until those above have
-   ended, for tests that read others' results. Both files are read again whenever they are saved.
+   prints nothing counts as failed, and one ended from outside as stopped. A line starting with # is passed over. A line
+   saying wait holds the tests below it, in that queue, until those above have ended, for tests that read others'
+   results. Both files are read again whenever they are saved.
 
    A test's output goes to <test>.log and its progress to <test>.err, in the prospectingclaude/ folder of the dataset
    it names, else data/prospectingclaude/. testing/status.txt shows what is running and what failed, and
    testing/log.txt keeps every start and end. testing/lengths.txt keeps how long each test last took, the most memory
-   it held and the projects it ran on, for ordering the list; how long depends on how many ran beside it. Closing the suite stops no test: opened again, it takes up those still
-   running, and runs again any that ended meanwhile, as how they ended is not known."""
+   it held and the projects it ran on, for ordering the list; how long depends on how many ran beside it.
+   testing/reset.txt, where there is one, holds a time ("2026-12-23 10:15:00"): the status counts only the tests ended
+   since (2026-12-23), so the done and failed counts start again from it; the log keeps everything.
+   testing/cleared.txt, the same, for the failed alone: those failed before it are left out (2026-12-23).
+
+   Closing the suite stops no test: opened again, it takes up those still running, and runs again any that ended
+   meanwhile, as how they ended is not known."""
 
 import ctypes
 import json
@@ -54,6 +58,7 @@ ROOT = HERE.parent
 DATA = ROOT / "data"
 COUNTS, LIST = HERE / "queues.txt", HERE / "tests.txt"
 STATUS, LOG, LENGTHS = HERE / "status.txt", HERE / "log.txt", HERE / "lengths.txt"
+RESET, CLEARED = HERE / "reset.txt", HERE / "cleared.txt"
 COUNT = re.compile(r"^([A-Za-z][\w -]*?):\s*(\d+)(?:\s+at once)?(?:[\s,]+(shortest|longest) first)?$")
 LIMIT = re.compile(r"^([A-Za-z][\w -]*?) over (\d+(?:\.\d+)?) (minutes|GB):\s*(\d+)(?:\s+at once)?$")
 ORDER = re.compile(r"^(shortest|longest) first$")
@@ -142,8 +147,7 @@ class Saved:
             saved = self.path.stat().st_mtime
             if saved != self.time and (self.time is None or time.time() - saved > SETTLE):
                 self.value, self.wrong = self.read()
-                self.time = saved                        # once read (2026-12-16; before, set first, so a file open
-                                                         # elsewhere for a moment was never read again until saved)
+                self.time = saved                        # only once read, so a file open elsewhere is tried again
         except (OSError, ValueError) as e:
             self.wrong = [str(e)]
 
@@ -161,7 +165,7 @@ def take_off(ended):
 
 def record(event, test, detail="", queue=""):
     line = f"{datetime.now():%Y-%m-%d %H:%M:%S}\t{event}\t{test}\t{detail}\t{queue}\n"
-    for _ in range(300):                                 # tried again for a minute while open elsewhere (2026-12-16)
+    for _ in range(300):                                 # tried again for a minute while open elsewhere
         try:
             with open(LOG, "a", encoding="utf-8") as f:
                 f.write(line)
@@ -227,7 +231,7 @@ def last_line(path):
 # ---- processes, asked of Windows ----
 
 kernel = ctypes.WinDLL("kernel32", use_last_error=True)
-READ, SET, ALIVE = 0x1000, 0x0200, 259
+READ, SET, ALIVE, KILLED = 0x1000, 0x0200, 259, 0xFFFFFFFF      # KILLED: the code of one ended from outside
 
 
 class Throttling(ctypes.Structure):
@@ -261,7 +265,7 @@ class Running:
     def __init__(self, test, pid, since):
         self.test, self.since, self.most = test, since, 0.0      # most: the most memory it has held, in GB
         self.handle = kernel.OpenProcess(READ | SET, False, pid)
-        # Windows saves power on a process with no window, keeping it to the slow cores: told not to (2026-12-16)
+        # Windows saves power on a process with no window, keeping it to the slow cores: told not to
         full = Throttling(1, 1, 0)
         kernel.SetProcessInformation(self.handle, 4, ctypes.byref(full), ctypes.sizeof(full))
 
@@ -355,7 +359,10 @@ def status(counts, queues, wrong, running, last):
         return f"  {r.minutes():5.0f} min {r.memory():4.1f} GB  {test}\n      {last_line(files(test)[1])[:110]}"
 
     listed = {key(t) for tests in queues.values() for t in tests}
-    ended = [e for k, e in last.items() if k not in listed]     # one put back on the list is still to run
+    since = RESET.read_text(encoding="utf-8").strip()[:19] if RESET.exists() else ""
+    cleared = CLEARED.read_text(encoding="utf-8").strip()[:19] if CLEARED.exists() else ""
+    ended = [e for k, e in last.items() if k not in listed and e[0] >= since   # one put back on the list is still to run
+             and not (e[1] == "failed" and e[0] < cleared)]
     for name in [*counts, *(q for q in queues if q not in counts)]:
         tests = [t for t in queues.get(name, []) if t != WAIT]
         on = [t for t in tests if key(t) in running]
@@ -409,10 +416,10 @@ def serve():
                 empty = code == 0 and not (log.exists() and log.stat().st_size)
                 why = ", printed nothing: does it cover this dataset?" if empty else \
                     "" if code == 0 else f", exit {code}: {last_line(files(r.test)[1])}"
-                code = code or int(empty)                # every test prints its result (2026-12-17)
+                code = code or int(empty)                # every test prints its result
                 queue = next((q for q, tests in queues.value.items() if k in map(key, tests)), "")
-                record("done" if code == 0 else "failed", r.test, (f"{r.minutes():.1f} min" + why).replace("\t", " "),
-                       queue)
+                event = "done" if code == 0 else "stopped" if code == KILLED else "failed"
+                record(event, r.test, (f"{r.minutes():.1f} min" + why).replace("\t", " "), queue)
                 if code == 0:
                     size = re.search(r"of (\d+) projects", last_line(files(r.test)[1]))
                     known = lengths()

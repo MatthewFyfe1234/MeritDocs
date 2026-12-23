@@ -6,10 +6,15 @@ across agents of the one with the other, beside the same agents' correlation wit
 the halves, the most a general strength could show. With the between-steps figure, its 95% interval from BOOT
 resamplings of the agents. "within=<by>" takes each residual within its step's group first (simulation.outcomes within),
 "band" the era: an agent of one era is quick or slow at every step with it, which reads as general (2026-12-18).
-"related" asks it by job: between the steps of one job against between jobs (see related).
+"related" asks it by job: between the steps of one job against between jobs (see related). "own" and "splits=<n>"
+(2026-12-22, after a review), not with related, as in simulation.effects_hold: the agents' own pull on the forecast taken
+out in each half, and both correlations on n random halves with the median and range. Pass mark for both: the between
+steps correlation stays below the within one, as in the plain run. "steps=<a>,<b>" (2026-12-23, for MLPerf's
+Initialise against Train, data/llm-training/SNN.md 12): those two steps' records alone, read by their agents even
+where one is PAPERWORK.
 
-   py -m simulation.step_specific <dataset>|all [related] [within=<by>]     writes the dataset's section (with the
-                                            variant named) of data/prospectingclaude/step-specific.txt"""
+   py -m simulation.step_specific <dataset>|all [related] [within=<by>] [own] [splits=<n>] [steps=<a>,<b>]     writes the dataset's
+                                            section (with the variant named) of data/prospectingclaude/step-specific.txt"""
 
 import random
 import statistics as st
@@ -17,7 +22,8 @@ import sys
 
 from simulation import across
 from simulation.agent_view import units
-from simulation.outcomes import MEASURED, MIN, half, load, residuals, within as taken_within
+from simulation.outcomes import (MEASURED, MIN, half, load, options, own_halves, residuals, salted, spread_of, variant,
+                                 within as taken_within)
 from simulation.scoring import shown, spearman
 
 BOOT = 1000
@@ -32,12 +38,12 @@ def alike(M, metric):
     return {k for ks in spans.values() if len(ks) > 1 for k in ks}
 
 
-def two_steps(res):
+def two_steps(res, split=half):
     """Each agent's effects at its two most worked steps, one read on each half of the projects, and at its most
        worked step on both halves: ([(effect, effect)], [(effect, effect)])."""
     at = {}                                            # agent -> step -> [(residual, first half)]
     for p, s, who, e in res:
-        at.setdefault(who, {}).setdefault(s, []).append((e, half(p)))
+        at.setdefault(who, {}).setdefault(s, []).append((e, split(p)))
     pairs, within = [], []
     for who, steps in at.items():
         worked = sorted((s for s in steps if len(steps[s]) >= MIN), key=lambda s: -len(steps[s]))
@@ -54,12 +60,20 @@ def two_steps(res):
     return pairs, within
 
 
-def run(dataset, say, by=None):
+def run(dataset, say, by=None, own=False, splits=1, steps=None):
     M = load(dataset)
-    res = residuals(M, dataset)
+    res = ([x for x in residuals(M, dataset, f"{dataset} expected every", every=True) if x[1] in steps] if steps
+           else residuals(M, dataset))
     if by:
         res = taken_within(M, dataset, res, by)
-    pairs, within = two_steps(res)
+    if splits > 1:                                       # the two readings over n random halves, then the usual
+        got = [two_steps(own_halves(res, salted(k)) if own else res, salted(k)) for k in range(splits)]
+        rho = lambda v: spearman(*zip(*v)) if len(v) >= 10 else None
+        a, b = spread_of(rho(g[0]) for g in got), spread_of(rho(g[1]) for g in got)
+        say(f"{dataset}: over {splits} random halves, between steps median "
+            + (f"{shown(a[0])} ({shown(a[1])} to {shown(a[2])})" if a else "-") + ", within the main step median "
+            + (f"{shown(b[0])} ({shown(b[1])} to {shown(b[2])})" if b else "-"))
+    pairs, within = two_steps(own_halves(res) if own else res)
     if len(pairs) < 10:
         say(f"{dataset}:{len(pairs)} agents with {MIN}+ at two steps and {MIN // 2}+ in the half each is read on, "
             f"too few")
@@ -67,7 +81,8 @@ def run(dataset, say, by=None):
     rng = random.Random(0)
     boot = [spearman(*zip(*[rng.choice(pairs) for _ in pairs])) for _ in range(BOOT)]
     boot = sorted(b for b in boot if b is not None)
-    say(f"{dataset}{f', within {by}' if by else ''}: {len(pairs)} agents with {MIN}+ project steps at two steps; rank "
+    say(f"{dataset}{f', within {by}' if by else ''}{', own pull taken out' if own else ''}: {len(pairs)} agents with "
+        f"{MIN}+ project steps at two steps; rank "
         f"correlation of their effect at one step (first half) with the other (second half) "
         f"{shown(spearman(*zip(*pairs)))}, 95% interval {shown(boot[int(0.025 * len(boot))])} to "
         f"{shown(boot[int(0.975 * len(boot)) - 1])}; within their main step "
@@ -119,12 +134,19 @@ def related(dataset, say, by=None):
 
 def main(which, *how):
     by = next((h.split("=", 1)[1] for h in how if h.startswith("within=")), None)
+    own, splits = options(how)
+    steps = next((tuple(h.split("=", 1)[1].split(",")) for h in how if h.startswith("steps=")), None)
     test, tag = (related, " related") if "related" in how else (run, "")
     for dataset in MEASURED:
         if which in ("all", dataset):
-            key = f"{dataset}{tag}" + (f" within {by}" if by else "")
+            key = f"{dataset}{tag}" + (f" within {by}" if by else "") + (f" {variant(own, splits)}"
+                                                                          if variant(own, splits) else "") + (
+                f" steps {','.join(steps)}" if steps else "")
             with across("step-specific.txt", key, list(MEASURED)):
-                test(dataset, lambda s="": print(s, flush=True), by)
+                if test is run:
+                    run(dataset, lambda s="": print(s, flush=True), by, own, splits, steps)
+                else:
+                    related(dataset, lambda s="": print(s, flush=True), by)
 
 
 if __name__ == "__main__":

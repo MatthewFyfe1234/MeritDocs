@@ -1,6 +1,7 @@
 washington OMWBE share: 500 projects tested, saved in evaluation-OMWBE share.json
-  whole project: model inf%, baseline 4016%, scored on 170 (forecast: model 177, baseline 291, both 170, of 500)
-  over at r 0.5 (nominal 0.50): model 0.46, baseline 0.50
-  over at r 0.8 (nominal 0.20): model 0.34, baseline 0.33
-  over at r 0.9 (nominal 0.10): model 0.29, baseline 0.24
-  step close (n 500): model inf%, plain inf%, over at r 0.5 / 0.8 0.47 / 0.36
+  whole project: model inf%, baseline 13211%, scored on 201 (forecast: model 203, baseline 312, both 201, of 500)
+  ratio error: model inf%, baseline inf%; the model closer on 43, further on 29, sign test p 0.125, by fold p 0.5 (4 folds)
+  over at r 0.5 (nominal 0.50): model 0.45, baseline 0.49
+  over at r 0.8 (nominal 0.20): model 0.35, baseline 0.32
+  over at r 0.9 (nominal 0.10): model 0.29, baseline 0.27
+  step close (n 500): model inf%, plain inf%, over at r 0.5 / 0.8 0.45 / 0.35

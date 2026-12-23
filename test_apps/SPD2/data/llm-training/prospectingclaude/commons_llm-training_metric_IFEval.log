@@ -1,0 +1,5 @@
+llm-training IFEval: each organisation's later steps forecast from its own past, everyone's, and the two mixed; 280 of 323 steps every way forecasts, 38 organisations; 95% intervals over the organisations
+  all (280 steps, 38 organisations): own 21% (over at r 0.8 0.44); everyone 21% (over at r 0.8 0.30), less own -0.4 points (-18.7 to +6.9); mixed 21% (over at r 0.8 0.30), less own +0.2 points (-17.4 to +8.5); mixed, less everyone +0.5 points (-3.1 to +5.5)
+    the mix at k 5 25%, 20 21%, 80 20%, 320 21%, 1280 20% (the model's k 20; own alone is k 0, everyone's k infinite)
+  1 to 9 past projects (153 steps, 29 organisations): own 29% (over at r 0.8 0.50); everyone 28% (over at r 0.8 0.34), less own -1.0 points (-25.2 to +14.7); mixed 28% (over at r 0.8 0.33), less own -0.9 points (-23.3 to +13.6); mixed, less everyone +0.1 points (-3.8 to +5.4)
+  10 to 49 past projects (127 steps, 9 organisations, too few to trust the intervals): own 16% (over at r 0.8 0.36); everyone 14% (over at r 0.8 0.24), less own -2.3 points (-16.4 to +2.4); mixed 12% (over at r 0.8 0.26), less own -4.1 points (-14.0 to +0.4); mixed, less everyone -1.8 points (-3.3 to +7.8)

@@ -4,6 +4,7 @@
    leaving_out(metric, change)
                           some descriptors left out of a metric's forecast, the rest read where they were
    forecasting(wrap)      the step forecast (business.project.distribution) replaced by wrap(the forecast)
+   backing_off(k)         the rarest categorical descriptors left out of a step's forecast until k like cases match
    credible(own, every, h, k, rng)
                           samples mixed from a group's own forecast and everyone's, own's share h / (h + k) for h of
                           the group's records, by the model's own rule (business.project.mix): the weighting the
@@ -131,6 +132,65 @@ def descriptor_fallback(descriptor, least=1):
             yield
     finally:
         evaluation.baseline = base
+
+
+def backed_off(k):
+    """A wrap for forecasting (2026-12-23, a review): where a step's forecast has fewer than k like cases, the
+       categorical descriptor whose value in the project the fewest of the step's past projects share is left out,
+       one at a time, until k match or none is left; the numbers then scale the cases that remain. Each
+       descriptor's values at the step are tallied once for each trace and step."""
+    from business.analysis import forecasting as F
+    from simulation import fit_trials
+    tallies = {}
+
+    def tally(trace, s, m, selections, mu, T, uses):
+        key = (id(trace), s, m)
+        held = tallies.get(key)
+        if held is None or held[0] is not trace:
+            out = {}
+            for p in {r.project for r in trace if r.step == s and r.metric == m}:
+                also = F.bearing(s, T, uses) - {x.node for x in F.served(s, selections[p], mu)}
+                for d, v in F.descriptor_values(s, p, selections, mu, also).items():
+                    out[(d, tuple(sorted(map(str, v))))] = out.get((d, tuple(sorted(map(str, v)))), 0) + 1
+            held = tallies[key] = (trace, out)
+        return held[1]
+
+    def wrap(forecast):
+        def tried(s, m, i, trace, selections, mu, T, context=None, **kw):
+            uses, first = kw.get("uses"), kw.get("uses")
+            while True:
+                seen, matching = [], F._matching
+
+                def counted(*a):
+                    out = matching(*a)
+                    seen.append(sum(1 for t in out[0] if t[0] != i))
+                    return out
+                F._matching = counted
+                fit_trials.SEEN = seen                   # a trial's copy of the forecast counts them itself
+                try:
+                    samples = forecast(s, m, i, trace, selections, mu, T, context, **{**kw, "uses": uses})
+                finally:
+                    F._matching, fit_trials.SEEN = matching, None
+                if (seen[-1] if seen else 0) >= k or not uses:
+                    return samples
+                kinds = {(x.id, d.name): d.kind for x in T.nodes.values() for d in x.descriptors}
+                also = F.bearing(s, T, uses) - {x.node for x in F.served(s, selections[i], mu)}
+                own = F.descriptor_values(s, i, selections, mu, also)
+                bound = sorted(d for d in own if d in uses and kinds.get(d) == "categorical")
+                if not bound:
+                    return samples
+                shared = tally(trace, s, m, selections, mu, T, first)
+                d = min(bound, key=lambda d: shared.get((d, tuple(sorted(map(str, own[d])))), 0))
+                uses = frozenset(uses) - {d}
+        return tried
+    return wrap
+
+
+@contextlib.contextmanager
+def backing_off(k):
+    """Every step forecast through backed_off(k)."""
+    with forecasting(backed_off(k)):
+        yield
 
 
 @contextlib.contextmanager

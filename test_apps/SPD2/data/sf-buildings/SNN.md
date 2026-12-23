@@ -89,4 +89,4 @@ Outcome: failed inspection, less its expected rate among like cases (permit type
 
 - Days, top less bottom in log: under 2, −1.14; 2 to 3, −0.99; 4 or more, −0.89.
 - Outcome: +0.026, +0.046, +0.031: the quickest fail a little more at every height (before: −0.037, −0.004, +0.013). No interval given, so a lean, not a finding.
-- The top contractors' advantage in days shrinks on taller buildings, the reverse of MIMIC, but not clearly against each band's usual spread (`scaled`): the last less the first +0.16 (95% interval −0.14 to +0.35).
+- The top contractors' advantage in days shrinks on taller buildings, the reverse of MIMIC, but not clearly against each band's usual spread (`scaled`, a follow-up designed after the first results): the last less the first +0.16 (95% interval −0.14 to +0.35).

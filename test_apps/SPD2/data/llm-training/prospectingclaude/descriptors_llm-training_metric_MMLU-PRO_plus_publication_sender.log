@@ -1,0 +1,12 @@
+
+descriptors-plus-publication.sender-MMLU-PRO: llm-training MMLU-PRO, 500 projects tested
+  whole project: model 7%, baseline 6%, scored on 10 (forecast: model 346, baseline 10, both 10)
+  over at r 0.5 (nominal 0.50): model 0.50, baseline 0.20
+  over at r 0.8 (nominal 0.20): model 0.40, baseline 0.20
+  over at r 0.9 (nominal 0.10): model 0.10, baseline 0.20
+  step leaderboard (n 500): model 11%, plain 58%, over at r 0.5 / 0.8 0.51 / 0.32
+
+llm-training, whole project: typical error, each run on what it forecast | on the 346 projects every run forecast, with the share over at r 0.8
+  on: 346 of 500 forecast, 11% | 11%, 0.32
+  plus publication.sender: 346 of 500 forecast, 11% | 11%, 0.32
+  off: 346 of 500 forecast, 58% | 58%, 0.42

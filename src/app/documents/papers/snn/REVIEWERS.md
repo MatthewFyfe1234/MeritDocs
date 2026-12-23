@@ -26,7 +26,7 @@ Leads for feedback on the paper. Activity checked December 2026.
   2025 chapter. The trace's credit to originators answers his question.
   https://econpapers.repec.org/RePEc:elg:eechap:22840_1
 - **Frank Geels** (Manchester, sustainability transitions). Multi-level perspective, strategic niche management:
-  the niche argument behind hemp. Visiting at Stockholm School of Economics to June 2026.
+  the niche argument behind hemp. Was visiting Stockholm School of Economics until June 2026; check his current base.
   https://research.manchester.ac.uk/en/persons/frank.geels/
 - **Christian Terwiesch** (Wharton, operations and innovation). Chair of Operations, Information and Decisions;
   co-directs the Mack Institute. Innovation Tournaments Handbook (2023), on choosing problems to solve.

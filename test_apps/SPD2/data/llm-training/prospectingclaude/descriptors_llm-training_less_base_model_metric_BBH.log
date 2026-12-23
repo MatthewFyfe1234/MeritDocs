@@ -1,0 +1,11 @@
+
+descriptors-less-base.model-BBH: llm-training BBH, 500 projects tested
+  whole project: model 35%, baseline 34%, scored on 157 (forecast: model 201, baseline 160, both 157)
+  over at r 0.5 (nominal 0.50): model 0.49, baseline 0.46
+  over at r 0.8 (nominal 0.20): model 0.45, baseline 0.44
+  over at r 0.9 (nominal 0.10): model 0.43, baseline 0.43
+  step leaderboard (n 500): model 36%, plain 44%, over at r 0.5 / 0.8 0.48 / 0.45
+
+llm-training: not scored together, llm-training: made before its build of 2026-12-23 14:35, to be run again: descriptors-on-BBH.json, descriptors-off-BBH.json
+
+llm-training: not scored together, llm-training: made before its build of 2026-12-23 14:35, to be run again: descriptors-off-BBH.json

@@ -1,0 +1,264 @@
+{
+  "id": "model",
+  "name": "Model",
+  "steps": [],
+  "descriptors": [
+    {
+      "name": "parameters",
+      "kind": "numerical"
+    },
+    {
+      "name": "target",
+      "kind": "numerical"
+    },
+    {
+      "name": "corpus",
+      "kind": "categorical"
+    },
+    {
+      "name": "accelerator",
+      "kind": "categorical"
+    },
+    {
+      "name": "accelerator memory",
+      "kind": "numerical"
+    },
+    {
+      "name": "accelerators",
+      "kind": "numerical"
+    },
+    {
+      "name": "nodes",
+      "kind": "numerical"
+    },
+    {
+      "name": "framework",
+      "kind": "categorical"
+    },
+    {
+      "name": "optimiser",
+      "kind": "categorical"
+    },
+    {
+      "name": "learning rate",
+      "kind": "numerical"
+    },
+    {
+      "name": "warm-up steps",
+      "kind": "numerical"
+    },
+    {
+      "name": "weight decay",
+      "kind": "numerical"
+    },
+    {
+      "name": "gradient clip",
+      "kind": "numerical"
+    },
+    {
+      "name": "batch size",
+      "kind": "numerical"
+    },
+    {
+      "name": "gradient accumulation",
+      "kind": "numerical"
+    },
+    {
+      "name": "architecture",
+      "kind": "categorical"
+    },
+    {
+      "name": "precision",
+      "kind": "categorical"
+    },
+    {
+      "name": "mixture of experts",
+      "kind": "categorical"
+    },
+    {
+      "name": "generation",
+      "kind": "numerical"
+    },
+    {
+      "name": "safeguards removed",
+      "kind": "categorical"
+    },
+    {
+      "name": "datasets",
+      "kind": "numerical"
+    },
+    {
+      "name": "official provider",
+      "kind": "categorical"
+    },
+    {
+      "name": "downloads",
+      "kind": "numerical"
+    },
+    {
+      "name": "likes",
+      "kind": "numerical"
+    }
+  ],
+  "children": [
+    {
+      "id": "pretraining",
+      "name": "Pretraining",
+      "steps": [
+        "initialise",
+        "train",
+        "evaluate"
+      ],
+      "descriptors": [
+        {
+          "name": "sequence length",
+          "kind": "numerical"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "lora",
+      "name": "LoRA fine-tuning",
+      "steps": [
+        "initialise",
+        "train",
+        "evaluate"
+      ],
+      "descriptors": [
+        {
+          "name": "rank",
+          "kind": "numerical"
+        },
+        {
+          "name": "alpha",
+          "kind": "numerical"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "scratch",
+      "name": "Trained from scratch",
+      "steps": [],
+      "descriptors": [],
+      "children": []
+    },
+    {
+      "id": "continued",
+      "name": "Continued pretraining",
+      "steps": [
+        "continuing"
+      ],
+      "descriptors": [],
+      "children": []
+    },
+    {
+      "id": "finetuning",
+      "name": "Fine-tuning",
+      "steps": [
+        "fine-tuning"
+      ],
+      "descriptors": [
+        {
+          "name": "kind",
+          "kind": "categorical"
+        },
+        {
+          "name": "tagged",
+          "kind": "categorical"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "merge",
+      "name": "Merge",
+      "steps": [
+        "merging"
+      ],
+      "descriptors": [
+        {
+          "name": "method",
+          "kind": "categorical"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "base",
+      "name": "Base model",
+      "steps": [],
+      "descriptors": [
+        {
+          "name": "model",
+          "kind": "categorical"
+        },
+        {
+          "name": "owner",
+          "kind": "categorical"
+        },
+        {
+          "name": "IFEval",
+          "kind": "numerical"
+        },
+        {
+          "name": "BBH",
+          "kind": "numerical"
+        },
+        {
+          "name": "MATH Lvl 5",
+          "kind": "numerical"
+        },
+        {
+          "name": "GPQA",
+          "kind": "numerical"
+        },
+        {
+          "name": "MUSR",
+          "kind": "numerical"
+        },
+        {
+          "name": "MMLU-PRO",
+          "kind": "numerical"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "publication",
+      "name": "Publication",
+      "steps": [
+        "upload",
+        "leaderboard"
+      ],
+      "descriptors": [
+        {
+          "name": "licence",
+          "kind": "categorical"
+        },
+        {
+          "name": "chat template",
+          "kind": "categorical"
+        },
+        {
+          "name": "sender",
+          "kind": "categorical"
+        },
+        {
+          "name": "sent by the owner",
+          "kind": "categorical"
+        },
+        {
+          "name": "failed requests",
+          "kind": "numerical"
+        },
+        {
+          "name": "weight type",
+          "kind": "categorical"
+        }
+      ],
+      "children": []
+    }
+  ]
+}

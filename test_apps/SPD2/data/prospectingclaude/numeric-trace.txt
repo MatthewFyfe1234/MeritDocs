@@ -1,0 +1,105 @@
+== llm-training minutes  (made 2026-12-23 15:12)
+llm-training minutes: 4 projects with model.accelerators 512 or more, 4 below, evenly spaced in id order; the forecast's median as recorded and with the model.accelerators 512 or more planted (+5%)
+  v3-0-nvidia-coreweave-coreweave-hgxh100-n192-ngc23-04-pytorch-gpt3--0 (model.accelerators 1536.0), step initialise: 4 categorical values, 50 past points matched
+    inputs: model.accelerator memory 80 (alike in all matched), model.accelerators 1536, model.batch size 3072, model.gradient accumulation 64, model.gradient clip 1 (alike in all matched), model.learning rate 2e-05, model.nodes 192, model.parameters 175 (alike in all matched), model.target 2.69 (alike in all matched), model.warm-up steps 132, model.weight decay 0.1 (alike in all matched), pretraining.sequence length 2048 (alike in all matched), pretraining 1 (alike in all matched)
+    the fit kept: model.accelerators, model.batch size, model.gradient accumulation, model.warm-up steps (on 50 points); solved +61.2, +0.000468, -0.0103, +0.00055, -0.185
+    planted among the matched: 47 of 50; median 6.326 as recorded, 6.683 planted
+  v4-0-smc-64xsmc-h100-sxm-80gb-llama2-70b-lora--5116-240510172752112363308_2 (model.accelerators 512.0), step initialise: 4 categorical values, 229 past points matched
+    inputs: lora.alpha 32 (alike in all matched), lora.rank 16 (alike in all matched), model.accelerator memory 80 (alike in all matched), model.accelerators 512, model.batch size 64, model.gradient accumulation 1, model.gradient clip 0.3 (alike in all matched), model.learning rate 0.0005, model.nodes 64, model.parameters 70 (alike in all matched), model.target 0.925 (alike in all matched), model.weight decay 0.0001 (alike in all matched), lora 1 (alike in all matched)
+    the fit kept: model.accelerators, model.batch size, model.gradient accumulation, model.learning rate (on 229 points); solved +2.22, +0.0152, -0.115, +0.15, -2.18e+03
+    planted among the matched: 39 of 229; median 1.648 as recorded, 1.722 planted
+  v4-1-oracle-512xbm-gpu-h100-8-llama2-70b-lora--1 (model.accelerators 512.0), step initialise: 4 categorical values, 229 past points matched
+    inputs: lora.alpha 32 (alike in all matched), lora.rank 16 (alike in all matched), model.accelerator memory 80 (alike in all matched), model.accelerators 512, model.batch size 64, model.gradient accumulation 1, model.gradient clip 0.3 (alike in all matched), model.learning rate 0.00035, model.nodes 64, model.parameters 70 (alike in all matched), model.target 0.925 (alike in all matched), model.weight decay 0.0001 (alike in all matched), lora 1 (alike in all matched)
+    the fit kept: model.accelerators, model.batch size, model.gradient accumulation, model.learning rate (on 229 points); solved +2.22, +0.0152, -0.116, +0.15, -2.16e+03
+    planted among the matched: 39 of 229; median 1.969 as recorded, 2.054 planted
+  v5-1-nebius-nebius-h200-n128-llama31-405b--2 (model.accelerators 1024.0), step initialise: 4 categorical values, 21 past points matched
+    inputs: model.accelerator memory 140, model.accelerators 1024, model.batch size 1152, model.gradient accumulation 72, model.gradient clip 1 (alike in all matched), model.learning rate 8e-05, model.nodes 128, model.parameters 405, model.target 5.6, model.warm-up steps 8000, model.weight decay 0.1 (alike in all matched), pretraining.sequence length 8192 (alike in all matched), pretraining 1 (alike in all matched)
+    the fit kept: model.accelerator memory, model.accelerators (on 21 points); solved +2.71e+03, -19.2, -0.00533
+    planted among the matched: 11 of 21; median 15.16 as recorded, 15.92 planted
+  v3-0-intel-habanalabs-hls-gaudi2-n32-pt-gpt3--0 (model.accelerators 256.0), step initialise: 4 categorical values, 14 past points matched
+    inputs: model.accelerator memory 96 (alike in all matched), model.accelerators 256, model.batch size 1536, model.gradient accumulation 384, model.gradient clip 1 (alike in all matched), model.learning rate 2e-05 (alike in all matched), model.nodes 32, model.parameters 175 (alike in all matched), model.target 2.69 (alike in all matched), model.warm-up steps 265, model.weight decay 0.1 (alike in all matched), pretraining.sequence length 2048 (alike in all matched), pretraining 1 (alike in all matched)
+    the fit kept: model.accelerators, model.batch size, model.gradient accumulation (on 14 points); solved +0.248, -0.011, +0.00962, -0.0225
+    planted among the matched: 3 of 14; median 3.528 as recorded, 3.526 planted
+  v4-1-supermicro-as-4125gs-tnhr2-lcc-1-llama2-70b-lora--8 (model.accelerators 8.0), step initialise: 4 categorical values, 238 past points matched
+    inputs: lora.alpha 32 (alike in all matched), lora.rank 16 (alike in all matched), model.accelerator memory 80 (alike in all matched), model.accelerators 8, model.batch size 8, model.gradient accumulation 4, model.gradient clip 0.3 (alike in all matched), model.learning rate 0.0004, model.nodes 1, model.parameters 70 (alike in all matched), model.target 0.925 (alike in all matched), model.weight decay 0.0001 (alike in all matched), lora 1 (alike in all matched)
+    the fit kept: model.accelerators, model.batch size, model.gradient accumulation, model.learning rate, model.nodes (on 238 points); solved -0.057, -0.29, -0.0191, -0.205, +5.63e+03, +2.33
+    planted among the matched: 20 of 238; median 1.177 as recorded, 1.177 planted
+  v5-0-supermicro-sys-821ge-tnhr-llama2-70b-lora--05 (model.accelerators 8.0), step initialise: 4 categorical values, 189 past points matched
+    inputs: lora.alpha 32 (alike in all matched), lora.rank 16 (alike in all matched), model.accelerator memory 141, model.accelerators 8, model.batch size 8, model.gradient accumulation 2, model.gradient clip 0.3 (alike in all matched), model.learning rate 0.0005 (alike in all matched), model.nodes 1, model.parameters 70 (alike in all matched), model.target 0.925 (alike in all matched), model.weight decay 0.0001 (alike in all matched), lora 1 (alike in all matched)
+    the fit kept: model.accelerator memory, model.accelerators, model.batch size, model.gradient accumulation (on 189 points); solved +507, -3.6, -0.0148, +0.11, +0.983
+    planted among the matched: 10 of 189; median 0.806 as recorded, 0.806 planted
+  v5-1-mangoboost-mi300x-llmboost-gpuboost-2node-llama2-70b-lora--0 (model.accelerators 16.0), step initialise: 4 categorical values, 49 past points matched
+    inputs: lora.alpha 32 (alike in all matched), lora.rank 16 (alike in all matched), model.accelerator memory 192 (alike in all matched), model.accelerators 16, model.batch size 8 (alike in all matched), model.gradient accumulation 1 (alike in all matched), model.gradient clip 0.3 (alike in all matched), model.learning rate 0.0005, model.nodes 2, model.parameters 70 (alike in all matched), model.target 0.925 (alike in all matched), model.weight decay 0.0001 (alike in all matched), lora 1 (alike in all matched)
+    the fit kept: model.accelerators, model.learning rate (on 49 points); solved +3.66, -0.000833, -4.26e+03
+    planted among the matched: 0 of 49; median 1.506 as recorded, 1.506 planted
+
+== llm-training IFEval  (made 2026-12-23 15:12)
+llm-training IFEval: 4 projects with model.parameters 14 or more, 4 below, evenly spaced in id order; the forecast's median as recorded and with the model.parameters 14 or more planted (+5 points)
+  hub-m100 (model.parameters 16.376), step leaderboard: 5 categorical values, 0 past points matched
+    inputs: none
+    the fit kept: none (on 0 points); resampled
+    planted among the matched: 0 of 0; median none as recorded, none planted
+  hub-m2142 (model.parameters 14.77), step leaderboard: 6 categorical values, 34 past points matched (merged)
+    inputs: base.IFEval 36.945, model.generation 2, model.parameters 14.77
+    the fit kept: base.IFEval, model.generation, model.parameters (on 34 points); solved +28.5, +0.395, +2.77, +0.406
+    planted among the matched: 13 of 34; median 56.94 as recorded, 57.85 planted
+  hub-m3374 (model.parameters 14.77), step leaderboard: 6 categorical values, 12 past points matched
+    inputs: base.IFEval 81.578, model.datasets 1, model.generation 1, model.parameters 14.77
+    the fit kept: base.IFEval, model.datasets, model.generation, model.parameters (on 12 points); solved -0.45, +0.865, +1.41, +2.15, +0.0891
+    planted among the matched: 4 of 12; median 72.72 as recorded, 73.71 planted
+  hub-m4178 (model.parameters 14.766), step leaderboard: 5 categorical values, 160 past points matched
+    inputs: model.generation 0, model.parameters 14.766
+    the fit kept: model.generation, model.parameters (on 160 points); solved +41, +3.03, +0.249
+    planted among the matched: 89 of 160; median 46.14 as recorded, 50.54 planted
+  hub-m1 (model.parameters 8.538), step leaderboard: 5 categorical values, 3 past points matched
+    inputs: model.generation 0 (alike in all matched), model.parameters 8.538
+    the fit kept: model.parameters (on 3 points); solved +22.2, -0.226
+    planted among the matched: 0 of 3; median 20.29 as recorded, 20.29 planted
+  hub-m1940 (model.parameters 2.0), step leaderboard: 6 categorical values, 4 past points matched
+    inputs: model.generation 0 (alike in all matched), model.parameters 2 (alike in all matched)
+    the fit kept: none (on 4 points); solved +75.5
+    planted among the matched: 0 of 4; median 75.92 as recorded, 75.92 planted
+  hub-m2936 (model.parameters 8.03), step leaderboard: 5 categorical values, 191 past points matched (merged)
+    inputs: model.generation 0, model.parameters 8.03
+    the fit kept: model.generation, model.parameters (on 191 points); solved +67.4, +0.147, -0.335
+    planted among the matched: 61 of 191; median 70.8 as recorded, 72.33 planted
+  hub-m3978 (model.parameters 3.086), step leaderboard: 6 categorical values, 57 past points matched (merged)
+    inputs: model.generation 0, model.parameters 3.086
+    the fit kept: model.generation, model.parameters (on 57 points); solved +28.1, -5.74, +1.26
+    planted among the matched: 10 of 57; median 34.33 as recorded, 34.77 planted
+
+== llm-training IFEval folds  (made 2026-12-23 15:17)
+llm-training IFEval: 4 projects with model.parameters 14 or more, 4 below, evenly spaced in id order; the forecast's median as recorded and with the model.parameters 14 or more planted (+5 points)
+  hub-m100 (model.parameters 16.376), step leaderboard: 5 categorical values, 0 past points matched
+    inputs: none
+    the fit kept: none (on 0 points); resampled
+    planted among the matched: 0 of 0; median none as recorded, none planted
+  hub-m2142 (model.parameters 14.77), step leaderboard: 6 categorical values, 1 past points matched (merged)
+    inputs: base.IFEval 36.945 (alike in all matched), model.generation 2 (alike in all matched), model.parameters 14.77 (alike in all matched)
+    the fit kept: none (on 1 points); resampled
+    planted among the matched: 0 of 1; median 43.77 as recorded, 43.77 planted
+  hub-m3374 (model.parameters 14.77), step leaderboard: 6 categorical values, 1 past points matched
+    inputs: base.IFEval 81.578 (alike in all matched), model.datasets 1 (alike in all matched), model.generation 1 (alike in all matched), model.parameters 14.77 (alike in all matched)
+    the fit kept: none (on 1 points); resampled
+    planted among the matched: 0 of 1; median 43.77 as recorded, 43.77 planted
+  hub-m4178 (model.parameters 14.766), step leaderboard: 5 categorical values, 143 past points matched
+    inputs: model.generation 0, model.parameters 14.766
+    the fit kept: model.generation, model.parameters (on 143 points); solved +42.4, +2.25, +0.182
+    planted among the matched: 82 of 143; median 47.19 as recorded, 50.99 planted
+  hub-m1 (model.parameters 8.538), step leaderboard: 5 categorical values, 0 past points matched
+    inputs: none
+    the fit kept: none (on 0 points); resampled
+    planted among the matched: 0 of 0; median none as recorded, none planted
+  hub-m1940 (model.parameters 2.0), step leaderboard: 6 categorical values, 0 past points matched
+    inputs: none
+    the fit kept: none (on 0 points); resampled
+    planted among the matched: 0 of 0; median none as recorded, none planted
+  hub-m2936 (model.parameters 8.03), step leaderboard: 5 categorical values, 8 past points matched
+    inputs: model.generation 0, model.parameters 8.03
+    the fit kept: model.generation, model.parameters (on 8 points); solved +61.4, +7.02, -0.631
+    planted among the matched: 1 of 8; median 53.88 as recorded, 53.88 planted
+  hub-m3978 (model.parameters 3.086), step leaderboard: 6 categorical values, 0 past points matched
+    inputs: none
+    the fit kept: none (on 0 points); resampled
+    planted among the matched: 0 of 0; median none as recorded, none planted
+

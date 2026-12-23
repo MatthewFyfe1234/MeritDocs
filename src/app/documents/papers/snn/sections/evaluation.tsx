@@ -3,8 +3,7 @@ export function Evaluation() {
     <>
       <h2>Evaluation</h2>
       <p className="paper-todo">
-        Depends on the open question in NOTES: the mapping shown, or the extensions (value, innovation, preference)
-        demonstrated.
+        Candidate: the healthcare example on MIMIC-IV (NOTES, Second example), with SPD2&rsquo;s results behind it.
       </p>
     </>
   );

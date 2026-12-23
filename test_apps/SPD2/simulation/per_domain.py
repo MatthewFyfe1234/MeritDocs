@@ -13,7 +13,11 @@ set by what the domain has, fixed here before any was run, against the model as 
 Scored on the projects both model arms and the baseline forecast; the combination against the model as it is and
 against the baseline (calibrated where the model is), project by project on ratio error.
 
-   py -m simulation.per_domain <dataset>      writes data/<dataset>/prospectingclaude/per-domain.txt"""
+   py -m simulation.per_domain <dataset> [offset=<n>]
+                                              writes data/<dataset>/prospectingclaude/per-domain.txt; with an
+                                              offset (2026-12-21), on projects other than the evaluation's sample,
+                                              which the trials behind the choices were seen on (progress.plan), to
+                                              per-domain-offset<n>.txt"""
 
 import contextlib
 import math
@@ -24,7 +28,7 @@ import preparation
 from simulation import evaluation, fit_trials, hooks, results
 from simulation.plan_mix import mix
 from simulation.running_bound import bounded
-from simulation.scoring import error, median, ratio_error, sign_test
+from simulation.scoring import error, fold_sign_test, median, ratio_error, sign_test, win
 
 CHOSEN = {  # dataset: (metric, per fold, techniques, the plan's descriptor)
     "dslib-it": ("duration", None, {"ratio", "plan", "fallback"}, "planned duration"),
@@ -44,6 +48,10 @@ CHOSEN = {  # dataset: (metric, per fold, techniques, the plan's descriptor)
     # 2026-12-01, by the same rule: no plan, leave-one-out (no running steps to bound), its spread at nominal (0.19
     # over at r 0.8), so only the fallback, as the machine shop's
     "mimic-iv-hospital": ("duration", None, {"fallback"}, None),    # the same, fixed before its first run
+    # 2026-12-23, fixed before their first runs: the fleet as the permits, dated steps running; MLPerf's runs read
+    # leave-one-out, so only the fallback
+    "cincinnati-fleet": ("days", 300, {"bound", "fallback", "calibrate"}, None),
+    "llm-training": ("minutes", None, {"fallback"}, None),
 }
 RS = (0.5, 0.8)
 LEAST = 30
@@ -86,7 +94,9 @@ def calibrated(ps, kind, dataset):
     return out
 
 
-def main(name):
+def main(name, *options):
+    offset = next((int(o.split("=", 1)[1]) for o in options if o.startswith("offset=")), 0)
+    evaluation.OFFSET = offset                           # projects other than those the choices were seen on
     metric, per_fold, chosen, planned = CHOSEN[name]
     dataset = "msha" if name == "msha-hours" else name
     runs = {}
@@ -116,14 +126,17 @@ def main(name):
                      f"{median([ratio_error(actual[q], g[q][0.5]) for q in common]):.0%}, over at r 0.8 "
                      f"{sum(actual[q] > g[q][0.8] for q in common) / len(common):.2f}")
     for label in [k for k in f if k != "chosen"]:
-        w = sum(ratio_error(actual[q], f["chosen"][q][0.5]) < ratio_error(actual[q], f[label][q][0.5]) for q in common)
-        l = sum(ratio_error(actual[q], f["chosen"][q][0.5]) > ratio_error(actual[q], f[label][q][0.5]) for q in common)
-        lines.append(f"  chosen against {label}: closer on {w}, further on {l}, sign test p {sign_test(w, l):.3f}")
+        signs = [(runs["as is"][q]["fold"], win(ratio_error(actual[q], f["chosen"][q][0.5]),
+                                                 ratio_error(actual[q], f[label][q][0.5]))) for q in common]
+        w, l = sum(s > 0 for _, s in signs), sum(s < 0 for _, s in signs)
+        lines.append(f"  chosen against {label}: closer on {w}, further on {l}, sign test p {sign_test(w, l):.3f}, "
+                     f"by fold p {fold_sign_test(signs):.3f} ({len({k for k, _ in signs})} folds)")
     text = "\n".join(lines)
     print(text, flush=True)
-    (results(dataset) / ("per-domain-hours.txt" if name == "msha-hours" else "per-domain.txt")).write_text(
+    tag = f"-offset{offset}" if offset else ""
+    (results(dataset) / (f"per-domain-hours{tag}.txt" if name == "msha-hours" else f"per-domain{tag}.txt")).write_text(
         text + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(*sys.argv[1:])

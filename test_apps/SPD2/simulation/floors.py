@@ -48,7 +48,8 @@ MIN, FEW, DRAWS, CAP = 10, 4, 50, 4000
 RUNS = [("levy", "hours"), ("lade", "minutes"), ("hot", "work"), ("msha", "hours"),
         ("sf-buildings", "days"), ("bpic2012", "work"), ("moodle", "work"), ("scales", "duration"), ("wahis", "days"),
         ("etp", "turnaround"),                           # the blueprint proofs, verified (2026-12-05)
-        ("mimic-iv-hospital", "duration"), ("taipei", "days"), ("washington", "days")]
+        ("mimic-iv-hospital", "duration"), ("taipei", "days"), ("washington", "days"),
+        ("cincinnati-fleet", "days"), ("llm-training", "minutes")]                     # 2026-12-23
 
 
 def run(dataset, metric, say, like=False, bounded=False):

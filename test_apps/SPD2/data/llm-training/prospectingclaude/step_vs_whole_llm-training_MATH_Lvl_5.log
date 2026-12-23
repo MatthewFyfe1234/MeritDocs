@@ -1,0 +1,6 @@
+llm-training MATH Lvl 5: 160 models both forecast; the median error in points, model | baseline
+  all: 2.43 | 5.36; the two more than 5 points apart on 88 (55%)
+  by method: finetuning 4.23 | 11.71 (n 101); merge 1.10 | 2.68 (n 52); scratch 14.14 | 1.21 (n 7)
+  by base scored: no 7.61 | 1.37 (n 17); yes 2.42 | 6.34 (n 143)
+  by bases: 0 14.14 | 1.21 (n 7); 1 4.84 | 6.95 (n 69); 2+ 1.28 | 4.83 (n 84)
+  by size band: 0 1.28 | 8.69 (n 37); 1 6.70 | 5.36 (n 33); 2 1.17 | 2.64 (n 59); 3 6.98 | 13.44 (n 27); 5 21.28 | 17.47 (n 4)

@@ -1,0 +1,7 @@
+llm-training MMLU-PRO: 500 projects tested, saved in evaluation-MMLU-PRO.json
+  whole project: model 51%, baseline 15%, scored on 7 (forecast: model 13, baseline 7, both 7, of 500)
+  ratio error: model 106%, baseline 17%; the model closer on 2, further on 5, sign test p 0.453, by fold p 1 (2 folds)
+  over at r 0.5 (nominal 0.50): model 0.00, baseline 0.29
+  over at r 0.8 (nominal 0.20): model 0.00, baseline 0.29
+  over at r 0.9 (nominal 0.10): model 0.00, baseline 0.29
+  step leaderboard (n 500): model 66%, plain 92%, over at r 0.5 / 0.8 0.15 / 0.15

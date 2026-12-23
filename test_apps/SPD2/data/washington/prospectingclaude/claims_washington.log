@@ -1,11 +1,11 @@
 washington days: 257 projects
-  correlation: intraclass correlation of the steps' log errors within projects +0.04 (251 projects with 2+ steps); over r 0.8: steps 0.27, totals 0.29
-  interaction: rank correlation of the project's log error with its distinct nodes -0.13, with how many others select the same nodes +0.12; over r 0.8 for the quarter with most nodes 0.23, the rarest quarter 0.22
-  order: the elapsed value, along paths 48% (over 0.27) against the steps' sum 52% (over 0.22); projects whose steps overlapped 46%
-  percentiles: totals over the r 0.8 of the sum 0.29, over the sum of r 0.8s 0.25 (nominal 0.20); the sum of r 0.8s 1.11 times the r 0.8 of the sum (median)
-  warning, half the steps done (257 projects, overruns 29%): any step over: raised 54%, followed by an overrun 37%, catching 69% of overruns; their sum over: raised 30%, followed by an overrun 58%, catching 59% of overruns
-  warning, half the steps done, the 19 already past the whole's r 0.8 left out (238 projects, overruns 24%): any step over: raised 51%, followed by an overrun 27%, catching 59% of overruns; their sum over: raised 24%, followed by an overrun 44%, catching 45% of overruns
-  warning, half the steps done, clean: the steps still to come over their own r 0.8 (257 projects, 25% of them): any step over: raised 54%, followed 19%, catching 43%; their sum over: raised 30%, followed 24%, catching 29%
-  warning, a third of the steps done (257 projects, overruns 29%): any step over: raised 36%, followed by an overrun 35%, catching 44% of overruns; their sum over: raised 24%, followed by an overrun 46%, catching 37% of overruns
-  warning, a third of the steps done, the 6 already past the whole's r 0.8 left out (251 projects, overruns 27%): any step over: raised 35%, followed by an overrun 33%, catching 42% of overruns; their sum over: raised 23%, followed by an overrun 42%, catching 35% of overruns
-  warning, a third of the steps done, clean: the steps still to come over their own r 0.8 (257 projects, 26% of them): any step over: raised 36%, followed 18%, catching 25%; their sum over: raised 24%, followed 20%, catching 18%
+  correlation: intraclass correlation of the steps' log errors within projects +0.06 (250 projects with 2+ steps); over r 0.8: steps 0.28, totals 0.30
+  interaction: rank correlation of the project's log error with its distinct nodes -0.10, with how many others select the same nodes +0.11; over r 0.8 for the quarter with most nodes 0.27, the rarest quarter 0.27
+  order: the elapsed value, along paths 48% (over 0.27) against the steps' sum 51% (over 0.22); projects whose steps overlapped 46%
+  percentiles: totals over the r 0.8 of the sum 0.30, over the sum of r 0.8s 0.26 (nominal 0.20); the sum of r 0.8s 1.13 times the r 0.8 of the sum (median)
+  warning, half the steps done (257 projects, overruns 30%): any step over: raised 54%, followed by an overrun 40%, catching 72% of overruns; their sum over: raised 30%, followed by an overrun 59%, catching 61% of overruns
+  warning, half the steps done, the 21 already past the whole's r 0.8 left out (236 projects, overruns 23%): any step over: raised 50%, followed by an overrun 29%, catching 62% of overruns; their sum over: raised 24%, followed by an overrun 44%, catching 45% of overruns
+  warning, half the steps done, clean: the steps still to come over their own r 0.8 (257 projects, 26% of them): any step over: raised 54%, followed 22%, catching 46%; their sum over: raised 30%, followed 27%, catching 31%
+  warning, a third of the steps done (257 projects, overruns 30%): any step over: raised 36%, followed by an overrun 40%, catching 49% of overruns; their sum over: raised 25%, followed by an overrun 48%, catching 41% of overruns
+  warning, a third of the steps done, the 6 already past the whole's r 0.8 left out (251 projects, overruns 28%): any step over: raised 35%, followed by an overrun 37%, catching 47% of overruns; their sum over: raised 24%, followed by an overrun 45%, catching 39% of overruns
+  warning, a third of the steps done, clean: the steps still to come over their own r 0.8 (257 projects, 26% of them): any step over: raised 36%, followed 23%, catching 31%; their sum over: raised 25%, followed 23%, catching 22%

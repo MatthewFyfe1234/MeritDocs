@@ -21,10 +21,10 @@ levy hours: 8 steps; spread around the model's forecast (interquartile range as 
 == pharma  (made 2026-12-17 08:29)
 pharma hours: 2 steps with 30+ projects forecast, too few
 
-== hot  (made 2026-12-17 08:29)
+== hot  (made 2026-12-22 18:32)
 hot work: 2 steps with 30+ projects forecast, too few
 
-== moodle  (made 2026-12-16 22:45)
+== moodle  (made 2026-12-22 18:32)
 moodle turnaround: 4 steps; spread around the model's forecast (interquartile range as a ratio) from 5.70 (integrate) to 83.03 (develop), median 17.27
   differ: chance spreads the steps as widely in 0 of 200 deals (p 0.005); persist: rank correlation between halves +1.00 over 4 steps
   where: turnaround left unexplained, spread x volume x median forecast, the top 4 of 4 steps
@@ -73,7 +73,7 @@ sf-buildings days: 6 steps; spread around the model's forecast (interquartile ra
      6. start: 2.7% (n 806, median forecast 90.8, spread 10.15)
   where, held between halves: rank correlation +0.60 over 6 steps; 6 of the top 6 shared
 
-== msha  (made 2026-12-16 21:49)
+== msha  (made 2026-12-22 18:32)
 msha days: 6 steps; spread around the model's forecast (interquartile range as a ratio) from 1.28 (finalise) to 6.30 (abate), median 2.11
   differ: chance spreads the steps as widely in 0 of 200 deals (p 0.005); persist: rank correlation between halves +0.94 over 6 steps
   where: days left unexplained, spread x volume x median forecast, the top 6 of 6 steps
@@ -107,14 +107,14 @@ mimic-iv-hospital duration: 24 steps; spread around the model's forecast (interq
     10. psychiatrist-psychiatry-addiction-2: 1.4% (n 890, median forecast 9.3, spread 3.14)
   where, held between halves: rank correlation +0.97 over 23 steps; 10 of the top 10 shared
 
-== taipei  (made 2026-12-17 01:11)
-taipei days: 4 steps; spread around the model's forecast (interquartile range as a ratio) from 1.76 (build) to 3.64 (start), median 2.93
-  differ: chance spreads the steps as widely in 0 of 200 deals (p 0.005); persist: rank correlation between halves +0.80 over 4 steps
+== taipei  (made 2026-12-22 18:32)
+taipei days: 4 steps; spread around the model's forecast (interquartile range as a ratio) from 1.82 (build) to 3.58 (start), median 3.07
+  differ: chance spreads the steps as widely in 0 of 200 deals (p 0.005); persist: rank correlation between halves +1.00 over 4 steps
   where: days left unexplained, spread x volume x median forecast, the top 4 of 4 steps
-     1. build: 45.2% (n 6456, median forecast 631.8, spread 1.76)
-     2. start: 22.6% (n 6399, median forecast 139.8, spread 3.64)
-     3. permit: 19.0% (n 6362, median forecast 134.8, spread 3.11)
-     4. approve: 13.3% (n 6385, median forecast 105.0, spread 2.76)
+     1. build: 45.9% (n 5818, median forecast 669.9, spread 1.82)
+     2. start: 21.2% (n 5758, median forecast 146.4, spread 3.58)
+     3. permit: 20.4% (n 5701, median forecast 153.0, spread 3.27)
+     4. approve: 12.6% (n 5685, median forecast 106.0, spread 2.88)
   where, held between halves: rank correlation +0.80 over 4 steps; 4 of the top 4 shared
 
 == nyc-trees  (made 2026-12-18 17:58)
@@ -133,7 +133,7 @@ nyc-trees days: 11 steps; spread around the model's forecast (interquartile rang
     10. guard: 0.1% (n 76, median forecast 83.2, spread 3.48)
   where, held between halves: rank correlation +0.96 over 10 steps; 10 of the top 10 shared
 
-== washington  (made 2026-12-18 18:00)
+== washington  (made 2026-12-22 20:51)
 washington days: 46 steps; spread around the model's forecast (interquartile range as a ratio) from 3.45 (carpentry) to 17.82 (cleaning), median 5.18
   differ: chance spreads the steps as widely in 0 of 200 deals (p 0.005); persist: rank correlation between halves +0.64 over 46 steps
   where: days left unexplained, spread x volume x median forecast, the top 10 of 46 steps
@@ -145,8 +145,8 @@ washington days: 46 steps; spread around the model's forecast (interquartile ran
      6. plumbing: 5.5% (n 3214, median forecast 156.9, spread 3.91)
      7. earthworks: 4.4% (n 1570, median forecast 259.0, spread 3.94)
      8. start: 4.1% (n 10366, median forecast 29.3, spread 5.49)
-     9. close: 3.9% (n 4957, median forecast 57.0, spread 5.82)
-    10. haulage: 3.9% (n 1503, median forecast 251.6, spread 3.70)
+     9. haulage: 3.9% (n 1503, median forecast 251.6, spread 3.70)
+    10. close: 3.8% (n 4814, median forecast 56.5, spread 5.79)
   where, held between halves: rank correlation +0.98 over 46 steps; 9 of the top 10 shared
 
 == nyc-parks  (made 2026-12-18 18:02)
@@ -158,4 +158,30 @@ nyc-parks days: 4 steps; spread around the model's forecast (interquartile range
      3. construct: 25.6% (n 817, median forecast 364.4, spread 2.20)
      4. start: 6.6% (n 708, median forecast 62.0, spread 3.97)
   where, held between halves: rank correlation +0.80 over 4 steps; 4 of the top 4 shared
+
+== cincinnati-fleet  (made 2026-12-21 15:20)
+cincinnati-fleet days: 10 steps; spread around the model's forecast (interquartile range as a ratio) from 7.11 (new-wait) to 16.53 (repair-work), median 11.92
+  differ: chance spreads the steps as widely in 4 of 200 deals (p 0.025); persist: rank correlation between halves +0.33 over 10 steps
+  where: days left unexplained, spread x volume x median forecast, the top 10 of 10 steps
+     1. repair-work: 54.8% (n 14778, median forecast 4.5, spread 16.53)
+     2. body-work: 24.9% (n 756, median forecast 40.2, spread 16.14)
+     3. new-work: 13.4% (n 516, median forecast 41.1, spread 8.60)
+     4. maintenance-work: 3.5% (n 3558, median forecast 1.4, spread 10.47)
+     5. new-wait: 1.3% (n 449, median forecast 5.0, spread 7.11)
+     6. tires-work: 0.8% (n 640, median forecast 1.6, spread 14.52)
+     7. maintenance-wait: 0.5% (n 1623, median forecast 0.5, spread 11.22)
+     8. repair-wait: 0.4% (n 2710, median forecast 0.2, spread 12.52)
+     9. body-wait: 0.2% (n 212, median forecast 1.3, spread 11.61)
+    10. tires-wait: 0.1% (n 97, median forecast 0.8, spread 12.24)
+  where, held between halves: rank correlation +0.96 over 10 steps; 10 of the top 10 shared
+
+== llm-training  (made 2026-12-23 14:08)
+llm-training minutes: 4 steps; spread around the model's forecast (interquartile range as a ratio) from 1.13 (train) to 7.96 (upload), median 1.16
+  differ: chance spreads the steps as widely in 0 of 200 deals (p 0.005); persist: rank correlation between halves too few steps in both halves
+  where: minutes left unexplained, spread x volume x median forecast, the top 4 of 4 steps
+     1. upload: 99.8% (n 1533, median forecast 1047.0, spread 7.96)
+     2. train: 0.1% (n 2247, median forecast 17.7, spread 1.13)
+     3. initialise: 0.0% (n 2207, median forecast 1.6, spread 1.18)
+     4. evaluate: 0.0% (n 2234, median forecast 1.3, spread 1.14)
+  where, held between halves: too few steps for a rank correlation; first in the earlier half train, in the later train (of 3)
 

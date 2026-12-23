@@ -22,7 +22,13 @@ from simulation.scoring import interval
 YEAR, FEW = 365, 5
 LEAVERS = {"washington": "bid",                          # the agency
            "taipei": "apply",                            # the designer: a contractor leaving its designers (2026-12-18)
-           "scales": "close"}                            # the judge: an attorney leaving the judges it appeared before
+           "scales": "close",                            # the judge: an attorney leaving the judges it appeared before
+           # (2026-12-22) the inspecting office: an operator or other leaving the offices that inspected its mines; the
+           # integrator: a developer or reviewer leaving the integrators who took its work
+           "msha": "inspect", "moodle": "integrate",
+           # (2026-12-22, a second source for Moodle's lead) the validator: a mapper leaving the validators who checked
+           # its tasks
+           "hot": "validate"}
 
 
 def change(rows, day, clients, at, step, gone):
@@ -39,19 +45,21 @@ def change(rows, day, clients, at, step, gone):
     return (mid[(True, True)] - mid[(True, False)]) - (mid[(False, True)] - mid[(False, False)])
 
 
-def run(dataset, say):
-    M = load(dataset)
+def prepared(M, dataset):
+    """(rows [(project, step, agent, residual, client)], {project: its first day}, the last day)."""
     client, time = at_step(M, LEAVERS[dataset]), first(M)
     day = {p: datetime.fromisoformat(t[:10]).toordinal() for p, t in time.items()}
     rows = [(p, s, who, e, client[p]) for p, s, who, e in residuals(M, dataset) if p in day and p in client]
-    end = max(day[p] for p, *_ in rows)
+    return rows, day, max(day[p] for p, *_ in rows)
+
+
+def agents(rows, day, end):
+    """[(agent, whether it left, its most worked step, the date read, its clients by then)], agents with MIN or more
+       steps; a stayer read at a date drawn from its projects' middle half."""
     by = {}
     for p, s, who, e, c in rows:
         by.setdefault(who, []).append((day[p], s, c))
-    at_steps = {}
-    for x in rows:
-        at_steps.setdefault(x[1], []).append(x)
-    rng, read, own = random.Random(0), {True: [], False: []}, {}
+    rng, out = random.Random(0), []
     for who, xs in sorted(by.items()):
         if len(xs) < MIN:
             continue
@@ -61,18 +69,40 @@ def run(dataset, say):
         steps = [s for _, s, _ in xs]
         step = max(set(steps), key=steps.count)
         at = last if left else xs[rng.randrange(len(xs) // 4, 3 * len(xs) // 4)][0]
-        clients = {c for d, _, c in xs if d <= at}
+        out.append((who, left, step, at, {c for d, _, c in xs if d <= at}))
+    return out
+
+
+def reading(rows, day, chosen):
+    """({left: [the change read]}, {index among the leavers read: its own effect at the step before it left})."""
+    at_steps = {}
+    for x in rows:
+        at_steps.setdefault(x[1], []).append(x)
+    read, own = {True: [], False: []}, {}
+    for who, left, step, at, clients in chosen:
         got = change(at_steps, day, clients, at, step, who)
         if got is not None:
             read[left].append(got)
             if left:                                     # its own effect at the step before it left (2026-12-18)
                 own[len(read[True]) - 1] = st.median(e for p, s, w, e, _ in at_steps[step] if w == who and day[p] <= at)
+    return read, own
+
+
+def gap(cs):
+    """The leavers' mean change less the stayers', cs [(left, change)]."""
+    mean = lambda v: sum(v) / len(v) if v else None
+    a, b = mean([x for k, x in cs if k]), mean([x for k, x in cs if not k])
+    return None if a is None or b is None else a - b
+
+
+def run(dataset, say):
+    M = load(dataset)
+    rows, day, end = prepared(M, dataset)
+    read, own = reading(rows, day, agents(rows, day, end))
     if min(map(len, read.values())) < 10:
         say(f"{dataset}: {len(read[True])} leavers and {len(read[False])} stayers read, too few")
         return
     mean = lambda v: sum(v) / len(v) if v else None
-    gap = lambda cs: (lambda a, b: None if a is None or b is None else a - b)(
-        mean([x for k, x in cs if k]), mean([x for k, x in cs if not k]))
     cases = [(k, x) for k, v in read.items() for x in v]
     low, high = interval(cases, gap)
     say(f"{dataset}: {len(read[True])} agents leaving the record, {len(read[False])} staying; at the step each worked "

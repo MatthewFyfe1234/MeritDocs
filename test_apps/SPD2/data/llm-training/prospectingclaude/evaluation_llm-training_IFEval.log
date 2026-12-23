@@ -1,0 +1,7 @@
+llm-training IFEval: 500 projects tested, saved in evaluation-IFEval.json
+  whole project: model 43%, baseline 11%, scored on 7 (forecast: model 13, baseline 7, both 7, of 500)
+  ratio error: model 74%, baseline 11%; the model closer on 1, further on 6, sign test p 0.125, by fold p 1 (2 folds)
+  over at r 0.5 (nominal 0.50): model 0.14, baseline 0.14
+  over at r 0.8 (nominal 0.20): model 0.14, baseline 0.14
+  over at r 0.9 (nominal 0.10): model 0.14, baseline 0.14
+  step leaderboard (n 500): model 46%, plain 49%, over at r 0.5 / 0.8 0.15 / 0.08

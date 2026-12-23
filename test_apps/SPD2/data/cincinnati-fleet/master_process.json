@@ -1,0 +1,229 @@
+{
+  "jobs": [
+    {
+      "id": "maintenance",
+      "name": "Maintenance"
+    },
+    {
+      "id": "repair",
+      "name": "Repair"
+    },
+    {
+      "id": "tires",
+      "name": "Tires"
+    },
+    {
+      "id": "body",
+      "name": "Body, paint and glass"
+    },
+    {
+      "id": "new",
+      "name": "New equipment fitting"
+    }
+  ],
+  "steps": [
+    {
+      "id": "maintenance-wait",
+      "name": "Preventive maintenance: wait for labour",
+      "job": "maintenance"
+    },
+    {
+      "id": "maintenance-work",
+      "name": "Preventive maintenance: work",
+      "job": "maintenance"
+    },
+    {
+      "id": "repair-wait",
+      "name": "Repair: wait for labour",
+      "job": "repair"
+    },
+    {
+      "id": "repair-work",
+      "name": "Repair: work",
+      "job": "repair"
+    },
+    {
+      "id": "tires-wait",
+      "name": "Tires: wait for labour",
+      "job": "tires"
+    },
+    {
+      "id": "tires-work",
+      "name": "Tires: work",
+      "job": "tires"
+    },
+    {
+      "id": "body-wait",
+      "name": "Body, paint and glass: wait for labour",
+      "job": "body"
+    },
+    {
+      "id": "body-work",
+      "name": "Body, paint and glass: work",
+      "job": "body"
+    },
+    {
+      "id": "new-wait",
+      "name": "New equipment: wait for labour",
+      "job": "new"
+    },
+    {
+      "id": "new-work",
+      "name": "New equipment: work",
+      "job": "new"
+    }
+  ],
+  "arcs": [
+    {
+      "product": "Vehicle at the shop for preventive maintenance",
+      "src": null,
+      "tgt": "maintenance-wait",
+      "basis": "reasoned",
+      "source": "City of Cincinnati, Fleet Services work orders (2a8x-bxjm): the order's dates"
+    },
+    {
+      "product": "Vehicle in preventive maintenance",
+      "src": "maintenance-wait",
+      "tgt": "maintenance-work",
+      "basis": "reasoned",
+      "source": "City of Cincinnati, Fleet Services work orders (2a8x-bxjm): the order's dates"
+    },
+    {
+      "product": "Preventive maintenance done",
+      "src": "maintenance-work",
+      "tgt": null,
+      "basis": "reasoned",
+      "source": "City of Cincinnati, Fleet Services work orders (2a8x-bxjm): the order's dates"
+    },
+    {
+      "product": "Vehicle at the shop for repair",
+      "src": null,
+      "tgt": "repair-wait",
+      "basis": "reasoned",
+      "source": "City of Cincinnati, Fleet Services work orders (2a8x-bxjm): the order's dates"
+    },
+    {
+      "product": "Vehicle in repair",
+      "src": "repair-wait",
+      "tgt": "repair-work",
+      "basis": "reasoned",
+      "source": "City of Cincinnati, Fleet Services work orders (2a8x-bxjm): the order's dates"
+    },
+    {
+      "product": "Repair done",
+      "src": "repair-work",
+      "tgt": null,
+      "basis": "reasoned",
+      "source": "City of Cincinnati, Fleet Services work orders (2a8x-bxjm): the order's dates"
+    },
+    {
+      "product": "Vehicle at the shop for tires",
+      "src": null,
+      "tgt": "tires-wait",
+      "basis": "reasoned",
+      "source": "City of Cincinnati, Fleet Services work orders (2a8x-bxjm): the order's dates"
+    },
+    {
+      "product": "Vehicle in tires",
+      "src": "tires-wait",
+      "tgt": "tires-work",
+      "basis": "reasoned",
+      "source": "City of Cincinnati, Fleet Services work orders (2a8x-bxjm): the order's dates"
+    },
+    {
+      "product": "Tires done",
+      "src": "tires-work",
+      "tgt": null,
+      "basis": "reasoned",
+      "source": "City of Cincinnati, Fleet Services work orders (2a8x-bxjm): the order's dates"
+    },
+    {
+      "product": "Vehicle at the shop for body, paint and glass",
+      "src": null,
+      "tgt": "body-wait",
+      "basis": "reasoned",
+      "source": "City of Cincinnati, Fleet Services work orders (2a8x-bxjm): the order's dates"
+    },
+    {
+      "product": "Vehicle in body, paint and glass",
+      "src": "body-wait",
+      "tgt": "body-work",
+      "basis": "reasoned",
+      "source": "City of Cincinnati, Fleet Services work orders (2a8x-bxjm): the order's dates"
+    },
+    {
+      "product": "Body, paint and glass done",
+      "src": "body-work",
+      "tgt": null,
+      "basis": "reasoned",
+      "source": "City of Cincinnati, Fleet Services work orders (2a8x-bxjm): the order's dates"
+    },
+    {
+      "product": "Vehicle at the shop for new equipment",
+      "src": null,
+      "tgt": "new-wait",
+      "basis": "reasoned",
+      "source": "City of Cincinnati, Fleet Services work orders (2a8x-bxjm): the order's dates"
+    },
+    {
+      "product": "Vehicle in new equipment",
+      "src": "new-wait",
+      "tgt": "new-work",
+      "basis": "reasoned",
+      "source": "City of Cincinnati, Fleet Services work orders (2a8x-bxjm): the order's dates"
+    },
+    {
+      "product": "New equipment done",
+      "src": "new-work",
+      "tgt": null,
+      "basis": "reasoned",
+      "source": "City of Cincinnati, Fleet Services work orders (2a8x-bxjm): the order's dates"
+    }
+  ],
+  "metrics": [
+    {
+      "name": "days",
+      "kind": "numerical"
+    },
+    {
+      "name": "downtime hours",
+      "kind": "numerical",
+      "steps": [
+        "maintenance-work",
+        "repair-work",
+        "tires-work",
+        "body-work",
+        "new-work"
+      ]
+    },
+    {
+      "name": "labour hours",
+      "kind": "numerical",
+      "steps": [
+        "maintenance-work",
+        "repair-work",
+        "tires-work",
+        "body-work",
+        "new-work"
+      ]
+    },
+    {
+      "name": "cost",
+      "kind": "numerical",
+      "steps": [
+        "maintenance-work",
+        "repair-work",
+        "tires-work",
+        "body-work",
+        "new-work"
+      ]
+    },
+    {
+      "name": "comeback",
+      "kind": "numerical",
+      "steps": [
+        "repair-work"
+      ]
+    }
+  ]
+}

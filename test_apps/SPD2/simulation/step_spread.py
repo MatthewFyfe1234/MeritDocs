@@ -19,10 +19,9 @@ import math
 import random
 import statistics as st
 import sys
-import zlib
 
 import business
-from simulation import across, each
+from simulation import across, each, hashed
 from simulation.agent_view import SHIFTED, expected
 from simulation.descriptors import RUNS
 from simulation.risk import iqr
@@ -46,7 +45,7 @@ def run(dataset, metric, say):
     resid, forecast = {}, {}                             # step -> [(residual, first half)], and its forecasts
     for (p, s), (v, t) in sorted(done.items()):
         if (p, s) in exp:
-            half = zlib.crc32(p.encode()) % 2 == 0 if dataset in SHIFTED else t
+            half = hashed(p) == 0 if dataset in SHIFTED else t
             resid.setdefault(s, []).append((math.log(v / exp[(p, s)]), half))
             forecast.setdefault(s, []).append(exp[(p, s)])
     if dataset not in SHIFTED:
@@ -97,9 +96,6 @@ def where(steps, forecast, both, metric, say):
     for k, (s, u) in enumerate(ranked[:TOP], 1):
         say(f"    {k:>2}. {s}: {100 * u / total:.1f}% (n {len(steps[s])}, median forecast "
             f"{st.median(forecast[s]):.1f}, spread {math.exp(iqr([e for e, _ in steps[s]])):.2f})")
-    if len(both) < 4:
-        say("  where, held between halves: too few steps in both halves")
-        return
     halves = []
     for first in (True, False):
         part = {}
@@ -107,6 +103,13 @@ def where(steps, forecast, both, metric, say):
             pairs = [(e, f) for (e, h), f in zip(v, forecast[s]) if h == first]
             part[s] = len(pairs) * st.median(f for _, f in pairs) * iqr([e for e, _ in pairs])
         halves.append(part)
+    if len(both) < 4:
+        # too few for a rank correlation; with two or three, the step first in each half (2026-12-22, for MLPerf's
+        # three steps, whose prediction asks just that)
+        say("  where, held between halves: too few steps for a rank correlation" + (
+            "; first in the earlier half " + max(halves[0], key=halves[0].get) + ", in the later "
+            + max(halves[1], key=halves[1].get) + f" (of {len(both)})" if len(both) >= 2 else ""))
+        return
     names = sorted(both)
     rho = spearman([halves[0][s] for s in names], [halves[1][s] for s in names])
     top = lambda part: {s for s, _ in sorted(part.items(), key=lambda kv: -kv[1])[:TOP]}

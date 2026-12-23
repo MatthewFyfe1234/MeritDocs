@@ -6,15 +6,26 @@ r 0.8, and each step's against its plain median.
    py -m simulation.descriptors <dataset>|all [kinds] [metric=<m>]     writes the dataset's section of
                                     data/prospectingclaude/descriptors.txt (descriptors-kinds.txt); with another metric
                                     than the dataset's usual one, a section "<dataset> <m>" of its own (2026-11-30)
-   py -m simulation.descriptors <dataset> without=<descriptor>     the categorical descriptors without that one
-                                    (see without), its section of data/prospectingclaude/descriptors-without.txt
+   A name's spaces may be written as underscores, as the suite splits a test's line on spaces (see named).
+   py -m simulation.descriptors <dataset> without=<descriptor>[,...]     the categorical descriptors without those
+                                    (see without), its section of data/prospectingclaude/descriptors-without.txt; a
+                                    descriptor as its name, or as <node>.<name> where nodes share the name
+   py -m simulation.descriptors <dataset> [metric=<m>] less=<descriptor>[,...]     every descriptor less those (see
+                                    less), its section of data/prospectingclaude/descriptors-less.txt
    py -m simulation.descriptors <dataset> only=<descriptor>[,...][,nodes]     only those (and every node, with nodes;
-                                    see only), its section of data/prospectingclaude/descriptors-only.txt"""
+                                    see only), its section of data/prospectingclaude/descriptors-only.txt
+   py -m simulation.descriptors <dataset> [metric=<m>] backoff=<k> [less=<descriptor>[,...]]     every descriptor
+                                    (less those), backing off to k like cases (see backoff), its section of
+                                    data/prospectingclaude/descriptors-backoff.txt
+   py -m simulation.descriptors <dataset> [metric=<m>] plus=<node.descriptor>[,...]     every descriptor and those
+                                    (see plus), its section of data/prospectingclaude/descriptors-plus.txt"""
 
+import json
 import sys
+from pathlib import Path
 
 from simulation import across
-from simulation.hooks import leaving_out, reads
+from simulation.hooks import backing_off, leaving_out, reads
 from simulation.prospecting import common, evaluate, model
 
 # (dataset, metric, projects a fold) as in the earlier runs
@@ -23,7 +34,8 @@ RUNS = [("dslib-it", "duration", None), ("dslib-construction", "duration", None)
         ("bpic2012", "turnaround", 300), ("scales", "duration", 300), ("sf-buildings", "days", 300),
         ("msha", "days", 300), ("wahis", "days", 300), ("lade", "minutes", 500),
         ("mimic-iv-hospital", "duration", None), ("taipei", "days", 300), ("nyc-trees", "days", 300),
-        ("washington", "days", 300), ("nyc-parks", "days", None)]
+        ("washington", "days", 300), ("nyc-parks", "days", None), ("cincinnati-fleet", "days", 300),
+        ("llm-training", "minutes", None)]
 
 
 class Nothing(dict):
@@ -49,6 +61,40 @@ def run(dataset, metric, per_fold):
                      "descriptors off": f"descriptors-off-{metric}.json"})
 
 
+def backoff(dataset, metric, per_fold, k, names=None):
+    """Every descriptor, the rarest categorical ones left out of a step's forecast until k like cases match
+       (hooks.backing_off, 2026-12-23), scored beside on and off; with names, every descriptor less those (see
+       less), backing off the same, scored beside the run backing off with them."""
+    mine = f"descriptors-backoff{k}-{metric}"
+    if not names:
+        with backing_off(k):
+            evaluate(dataset, mine, metric, per_fold, contexts=False)
+        common(dataset, {"on": f"descriptors-on-{metric}.json", f"backoff {k}": f"{mine}.json",
+                         "off": f"descriptors-off-{metric}.json"})
+        return
+
+    def change(M):
+        return {**M["uses"], metric: {x for x in reads(M, metric)
+                                      if not (isinstance(x, tuple) and (x[1] in names or f"{x[0]}.{x[1]}" in names))}}
+    label = f"descriptors-backoff{k}-less-{'-'.join(n.replace(' ', '-') for n in names)}-{metric}"
+    with leaving_out(metric, change), backing_off(k):
+        evaluate(dataset, label, metric, per_fold, contexts=False)
+    common(dataset, {f"backoff {k}": f"{mine}.json", f"backoff {k} less {', '.join(names)}": f"{label}.json",
+                     "off": f"descriptors-off-{metric}.json"})
+
+
+def plus(dataset, metric, per_fold, names):
+    """Every descriptor the metric reads and those too (2026-12-23): whether one read by no metric, such as who made a
+       material (llm-training's base.owner), bears on the metric beyond what it reads; scored beside on and off."""
+    def change(M):
+        return {**M["uses"], metric: set(reads(M, metric)) | {tuple(n.split(".", 1)) for n in names}}
+    label = f"descriptors-plus-{'-'.join(n.replace(' ', '-') for n in names)}-{metric}"
+    with model(uses=change):
+        evaluate(dataset, label, metric, per_fold, contexts=False)
+    common(dataset, {"on": f"descriptors-on-{metric}.json", f"plus {', '.join(names)}": f"{label}.json",
+                     "off": f"descriptors-off-{metric}.json"})
+
+
 def of_kind(metric, kind):
     """uses with the metric influenced only by the descriptors of one kind: "numerical" (with the number of each
        node's instances, which scale as numbers do) or "categorical"; within those the dataset names, if any."""
@@ -66,19 +112,70 @@ def kinds(dataset, metric, per_fold):
     common(dataset, {k: f"descriptors-{k}-{metric}.json" for k in ("on", "numerical", "categorical", "off")})
 
 
-def without(dataset, metric, per_fold, name):
-    """The categorical descriptors without one of them (2026-12-02): how much of their gain that one carries, a
-       descriptor known only in hindsight, say (mimic-iv-hospital's case type, coded at discharge)."""
+def labelled(names, metric):
+    return f"descriptors-categorical-without-{'-'.join(n.replace(' ', '-') for n in names)}-{metric}"
+
+
+def without(dataset, metric, per_fold, names):
+    """The categorical descriptors without some of them (2026-12-02): how much of their gain they carry, a
+       descriptor known only in hindsight, say (mimic-iv-hospital's case type, coded at discharge). With several
+       (2026-12-23), scored beside the run without all but the last, if saved, so that one descriptor alone differs
+       where the first ones limit which projects are forecast (llm-training's base)."""
     kind = of_kind(metric, "categorical")
 
     def change(M):
         uses = kind(M)
-        return {**uses, metric: {k for k in uses[metric] if not (isinstance(k, tuple) and k[1] == name)}}
-    label = f"descriptors-categorical-without-{name.replace(' ', '-')}-{metric}"
+        return {**uses, metric: {k for k in uses[metric]
+                                 if not (isinstance(k, tuple) and (k[1] in names or f"{k[0]}.{k[1]}" in names))}}
+    label = labelled(names, metric)
     with leaving_out(metric, change):
         evaluate(dataset, label, metric, per_fold, contexts=False)
-    common(dataset, {"categorical": f"descriptors-categorical-{metric}.json",
-                     f"without {name}": f"{label}.json", "off": f"descriptors-off-{metric}.json"})
+    runs = {"categorical": f"descriptors-categorical-{metric}.json"}
+    if len(names) > 1:
+        runs[f"without {', '.join(names[:-1])}"] = f"{labelled(names[:-1], metric)}.json"
+    common(dataset, {**runs, f"without {', '.join(names)}": f"{label}.json", "off": f"descriptors-off-{metric}.json"})
+    if len(names) > 1:                                   # the last one alone differs, on the projects both forecast
+        common(dataset, {k: v for k, v in runs.items() if k != "categorical"} |
+               {f"without {', '.join(names)}": f"{label}.json"})
+
+
+def less(dataset, metric, per_fold, names):
+    """Every descriptor less some (2026-12-23): where one limits which projects are forecast, as llm-training's base,
+       whether the rest forecast the projects it left out; scored beside the descriptors on and off."""
+    def change(M):
+        return {**M["uses"], metric: {k for k in reads(M, metric)
+                                      if not (isinstance(k, tuple) and (k[1] in names or f"{k[0]}.{k[1]}" in names))}}
+    label = lambda ns: f"descriptors-less-{'-'.join(n.replace(' ', '-') for n in ns)}-{metric}"
+    with leaving_out(metric, change):
+        evaluate(dataset, label(names), metric, per_fold, contexts=False)
+    mine = {f"less {', '.join(names)}": f"{label(names)}.json"}
+    common(dataset, {"on": f"descriptors-on-{metric}.json", **mine, "off": f"descriptors-off-{metric}.json"})
+    common(dataset, {**mine, "off": f"descriptors-off-{metric}.json"})
+    if len(names) > 1:                                   # the last one alone differs (2026-12-23: the base's score)
+        common(dataset, {f"less {', '.join(names[:-1])}": f"{label(names[:-1])}.json", **mine})
+
+
+def named(dataset, text):
+    """A name as the suite passes it (2026-12-23): as written where the dataset has it (WAHIS's survey_out), else
+       with its underscores as spaces where that is the dataset's (MATH_Lvl_5); a <node>.<name> part by part."""
+    names = set()
+
+    def walk(x):
+        if isinstance(x, dict):
+            names.update(v for k, v in x.items() if k in ("name", "id") and isinstance(v, str))
+            for v in x.values():
+                walk(v)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v)
+    for f in Path("data", dataset).glob("master_*.json"):
+        walk(json.loads(f.read_text(encoding="utf-8")))
+
+    def one(t):
+        return t if t in names or t.replace("_", " ") not in names else t.replace("_", " ")
+    if text in names or "." not in text:
+        return one(text)
+    return ".".join(one(t) for t in text.split(".", 1))
 
 
 def only(dataset, metric, per_fold, names):
@@ -98,25 +195,48 @@ def only(dataset, metric, per_fold, names):
         evaluate(dataset, label, metric, per_fold, contexts=False)
 
 
-def main(which, split=False, metric=None, leave=None, keep=None):
+def main(which, split=False, metric=None, leave=None, keep=None, drop=None, k=None, add=None):
     for dataset, usual, per_fold in RUNS:
         if which not in ("all", dataset):
             continue
+        if add:
+            m = named(dataset, metric) if metric else usual
+            add = [named(dataset, n) for n in add]
+            with across("descriptors-plus.txt", f"{dataset} {m} plus {'+'.join(add)}", [d for d, *_ in RUNS]):
+                plus(dataset, m, per_fold, add)
+            continue
+        if k:
+            m = named(dataset, metric) if metric else usual
+            drop = drop and [named(dataset, n) for n in drop]
+            with across("descriptors-backoff.txt", f"{dataset} {m} backoff {k}"
+                        + (f" less {'+'.join(drop)}" if drop else ""), [d for d, *_ in RUNS]):
+                backoff(dataset, m, per_fold, k, drop)
+            continue
         name = ("descriptors-only.txt" if keep else "descriptors-without.txt" if leave
-                else "descriptors-kinds.txt" if split else "descriptors.txt")
-        m = metric or usual
-        with across(name, f"{dataset} {'+'.join(keep)}" if keep else dataset if m == usual else f"{dataset} {m}",
+                else "descriptors-less.txt" if drop else "descriptors-kinds.txt" if split else "descriptors.txt")
+        m = named(dataset, metric) if metric else usual
+        leave = leave and [named(dataset, n) for n in leave]
+        keep = keep and [n if n == "nodes" else named(dataset, n) for n in keep]
+        drop = drop and [named(dataset, n) for n in drop]
+        with across(name, f"{dataset} {'+'.join(keep)}" + ("" if m == usual else f" {m}") if keep else f"{dataset} {m} without {'+'.join(leave)}" if leave
+                    else f"{dataset} {m} less {'+'.join(drop)}" if drop
+                    else dataset if m == usual else f"{dataset} {m}",
                     [d for d, *_ in RUNS]):
             if keep:
                 only(dataset, m, per_fold, keep)
             elif leave:
                 without(dataset, m, per_fold, leave)
+            elif drop:
+                less(dataset, m, per_fold, drop)
             else:
                 (kinds if split else run)(dataset, m, per_fold)
 
 
 if __name__ == "__main__":
-    args = sys.argv[2:]
+    args = sys.argv[2:]                                  # names resolved per dataset (named)
     main(sys.argv[1], "kinds" in args, next((a.split("=", 1)[1] for a in args if a.startswith("metric=")), None),
-         next((a.split("=", 1)[1] for a in args if a.startswith("without=")), None),
-         next((a.split("=", 1)[1].split(",") for a in args if a.startswith("only=")), None))
+         next((a.split("=", 1)[1].split(",") for a in args if a.startswith("without=")), None),
+         next((a.split("=", 1)[1].split(",") for a in args if a.startswith("only=")), None),
+         next((a.split("=", 1)[1].split(",") for a in args if a.startswith("less=")), None),
+         next((int(a.split("=", 1)[1]) for a in args if a.startswith("backoff=")), None),
+         next((a.split("=", 1)[1].split(",") for a in args if a.startswith("plus=")), None))

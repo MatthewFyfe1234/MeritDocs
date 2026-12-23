@@ -1,0 +1,26 @@
+msha days: the typical error on later projects of the estimate alone, 129% set at 0.5 times, 69% set at 1 times, 100% set at 2 times
+  records alone: 67% from 1, 133% from 2, 77% from 3, 100% from 5, 79% from 10, 82% from 20, 93% from 50, 80% from 100, 75% from 200
+  replaced
+    set at 0.5 times: 100% from 1, 136% from 2, 100% from 3, 120% from 5, 100% from 10, 100% from 20, 100% from 50, 84% from 100, 77% from 200; as good as a right start from 50 records
+    set at 1 times: 67% from 1, 100% from 2, 69% from 3, 100% from 5, 85% from 10, 93% from 20, 98% from 50, 81% from 100, 75% from 200
+    set at 2 times: 100% from 1, 115% from 2, 100% from 3, 100% from 5, 100% from 10, 100% from 20, 100% from 50, 84% from 100, 76% from 200; as good as a right start from 50 records
+  blended, k 5
+    set at 0.5 times: 122% from 1, 122% from 2, 100% from 3, 101% from 5, 89% from 10, 94% from 20, 88% from 50, 81% from 100, 77% from 200; as good as a right start from 50 records
+    set at 1 times: 64% from 1, 76% from 2, 57% from 3, 72% from 5, 59% from 10, 78% from 20, 90% from 50, 78% from 100, 75% from 200
+    set at 2 times: 100% from 1, 100% from 2, 100% from 3, 100% from 5, 86% from 10, 78% from 20, 93% from 50, 78% from 100, 77% from 200; as good as a right start from 100 records
+  blended, k 20
+    set at 0.5 times: 128% from 1, 132% from 2, 119% from 3, 110% from 5, 92% from 10, 100% from 20, 83% from 50, 77% from 100, 74% from 200; as good as a right start from 200 records
+    set at 1 times: 64% from 1, 69% from 2, 63% from 3, 69% from 5, 59% from 10, 66% from 20, 81% from 50, 71% from 100, 73% from 200
+    set at 2 times: 100% from 1, 105% from 2, 100% from 3, 100% from 5, 100% from 10, 94% from 20, 71% from 50, 78% from 100, 77% from 200; not as good as a right start by 200
+  adjusted, k 5
+    set at 0.5 times: 102% from 1, 100% from 2, 90% from 3, 84% from 5, 59% from 10, 74% from 20, 75% from 50, 62% from 100, 64% from 200; as good as a right start from 10 records
+    set at 1 times: 68% from 1, 74% from 2, 62% from 3, 67% from 5, 59% from 10, 74% from 20, 77% from 50, 62% from 100, 62% from 200
+    set at 2 times: 94% from 1, 85% from 2, 80% from 3, 81% from 5, 77% from 10, 74% from 20, 80% from 50, 60% from 100, 61% from 200; as good as a right start from 100 records
+  adjusted, k 20
+    set at 0.5 times: 124% from 1, 122% from 2, 112% from 3, 100% from 5, 67% from 10, 89% from 20, 74% from 50, 68% from 100, 65% from 200; as good as a right start from 200 records
+    set at 1 times: 66% from 1, 71% from 2, 60% from 3, 72% from 5, 64% from 10, 69% from 20, 77% from 50, 61% from 100, 62% from 200
+    set at 2 times: 99% from 1, 100% from 2, 94% from 3, 90% from 5, 91% from 10, 70% from 20, 74% from 50, 56% from 100, 58% from 200; not as good as a right start by 200
+  adjusted, k 5, less replaced, in points, 95% intervals over the draws
+    set at 0.5 times: +2 (-9 to +18) from 1, -36 (-57 to -5) from 2, -10 (-36 to +0) from 3, -36 (-92 to -10) from 5, -41 (-41 to -17) from 10, -26 (-41 to -7) from 20, -25 (-32 to -3) from 50, -22 (-34 to -2) from 100, -13 (-28 to +0) from 200
+    set at 1 times: +2 (-22 to +9) from 1, -26 (-34 to -2) from 2, -7 (-30 to +1) from 3, -33 (-43 to +0) from 5, -26 (-43 to -4) from 10, -19 (-30 to +4) from 20, -21 (-29 to +0) from 50, -19 (-30 to +3) from 100, -14 (-25 to +3) from 200
+    set at 2 times: -6 (-25 to +6) from 1, -29 (-66 to -2) from 2, -20 (-36 to +8) from 3, -19 (-46 to +0) from 5, -23 (-38 to -1) from 10, -26 (-41 to +0) from 20, -20 (-34 to +0) from 50, -24 (-36 to -2) from 100, -15 (-28 to +3) from 200

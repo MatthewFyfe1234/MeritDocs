@@ -68,6 +68,14 @@ IMPLEMENTATION.md       how the code implements what the paper leaves open, the 
 NOTES.md                open items only
 ```
 
+## Writing tests
+
+- A new test states its pass mark in its docstring before its first run, and prints whether it passed. The mark is not
+  changed once it has run; a test with a new mark is a new test.
+- Every result is reported, a null or a miss included, in the dataset's RESULTS.md, or SNN.md for the SNN tests.
+- Where projects in a fold share one past, a p-value treats the fold as the unit (`scoring.fold_sign_test`).
+- A new dataset's predictions are written in its SNN.md before its importer and masters (data/cincinnati-fleet/SNN.md).
+
 ## Rerunning tests
 
 - An evaluation's sample (`simulation.progress.plan`) depends on its settings: the per-fold limit and the cap of 500

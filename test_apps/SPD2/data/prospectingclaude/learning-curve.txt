@@ -23,7 +23,7 @@ pharma hours: 200 projects tested, from N past projects, 2 draws each; typical e
   N 300: forecast by the model 386, the baseline 386, both 386, of 400; the model on all it forecast 5%; on both: model 5% (0.23), baseline 5% (0.24)
   N 736: forecast by the model 198, the baseline 198, both 198, of 200; the model on all it forecast 4%; on both: model 4% (0.21), baseline 4% (0.22)
 
-== hot  (made 2026-12-17 09:27)
+== hot  (made 2026-12-22 18:32)
 hot work: 200 projects tested, from N past projects, 2 draws each; typical error (share over at r 0.8)
   N 10: forecast by the model 300, the baseline 300, both 300, of 400; the model on all it forecast 82%; on both: model 82% (0.21), baseline 79% (0.22)
   N 30: forecast by the model 400, the baseline 400, both 400, of 400; the model on all it forecast 70%; on both: model 70% (0.25), baseline 70% (0.23)
@@ -102,7 +102,7 @@ lade minutes: 200 projects tested, from N past projects, 2 draws each; typical e
   N 3000: forecast by the model 400, the baseline 400, both 400, of 400; the model on all it forecast 33%; on both: model 33% (0.23), baseline 33% (0.23)
   N 31191: forecast by the model 200, the baseline 200, both 200, of 200; the model on all it forecast 34%; on both: model 34% (0.24), baseline 33% (0.24)
 
-== mimic-iv-hospital
+== mimic-iv-hospital  (made 2026-12-22 18:37)
 mimic-iv-hospital duration: 200 projects tested, from N past projects, 2 draws each; typical error (share over at r 0.8)
   N 10: steps forecast by the model 56, the plain one 1621, both 56; typical error on both, model 67%, plain 64%
   N 30: steps forecast by the model 172, the plain one 1678, both 172; typical error on both, model 84%, plain 64%
@@ -122,15 +122,15 @@ taipei days: 200 projects tested, from N past projects, 2 draws each; typical er
   N 3000: forecast by the model 337, the baseline 337, both 337, of 400; the model on all it forecast 32%; on both: model 32% (0.31), baseline 35% (0.31)
   N 5940: forecast by the model 178, the baseline 178, both 178, of 200; the model on all it forecast 31%; on both: model 31% (0.29), baseline 30% (0.28)
 
-== washington  (made 2026-12-18 17:44)
+== washington  (made 2026-12-22 20:26)
 washington days: 200 projects tested, from N past projects, 2 draws each; typical error (share over at r 0.8)
   N 10: forecast by the model 12, the baseline 25, both 10, of 400; the model on all it forecast 38%; on both: model 38% (0.60), baseline 38% (0.70)
   N 30: forecast by the model 25, the baseline 60, both 14, of 400; the model on all it forecast 63%; on both: model 57% (0.36), baseline 65% (0.29)
   N 100: forecast by the model 61, the baseline 133, both 57, of 400; the model on all it forecast 54%; on both: model 53% (0.18), baseline 55% (0.26)
   N 300: forecast by the model 106, the baseline 211, both 101, of 400; the model on all it forecast 62%; on both: model 57% (0.17), baseline 59% (0.22)
   N 1000: forecast by the model 165, the baseline 278, both 157, of 400; the model on all it forecast 52%; on both: model 52% (0.11), baseline 47% (0.17)
-  N 3000: forecast by the model 237, the baseline 340, both 229, of 400; the model on all it forecast 48%; on both: model 49% (0.13), baseline 46% (0.20)
-  N 12691: forecast by the model 163, the baseline 190, both 162, of 200; the model on all it forecast 42%; on both: model 42% (0.17), baseline 45% (0.24)
+  N 3000: forecast by the model 237, the baseline 340, both 229, of 400; the model on all it forecast 48%; on both: model 49% (0.13), baseline 45% (0.20)
+  N 12691: forecast by the model 163, the baseline 190, both 162, of 200; the model on all it forecast 42%; on both: model 42% (0.17), baseline 46% (0.24)
 
 == nyc-parks  (made 2026-12-18 17:58)
 nyc-parks days: 200 projects tested, from N past projects, 2 draws each; typical error (share over at r 0.8)
@@ -141,15 +141,35 @@ nyc-parks days: 200 projects tested, from N past projects, 2 draws each; typical
   N 1000: forecast by the model 148, the baseline 136, both 136, of 342; the model on all it forecast 25%; on both: model 26% (0.41), baseline 26% (0.43)
   N 1096: forecast by the model 76, the baseline 70, both 70, of 171; the model on all it forecast 26%; on both: model 26% (0.39), baseline 25% (0.41)
 
-== nyc-trees  (made 2026-12-18 17:44)
+== nyc-trees  (made 2026-12-22 18:32)
 nyc-trees days: 200 projects tested, from N past projects, 2 draws each; typical error (share over at r 0.8)
-  N 10: forecast by the model 272, the baseline 281, both 272, of 400; the model on all it forecast 93%; on both: model 93% (0.42), baseline 93% (0.47)
-  N 30: forecast by the model 322, the baseline 333, both 322, of 400; the model on all it forecast 58%; on both: model 58% (0.24), baseline 59% (0.22)
-  N 100: forecast by the model 350, the baseline 361, both 350, of 400; the model on all it forecast 59%; on both: model 59% (0.26), baseline 57% (0.22)
-  N 300: forecast by the model 364, the baseline 375, both 364, of 400; the model on all it forecast 59%; on both: model 59% (0.25), baseline 63% (0.23)
-  N 1000: forecast by the model 379, the baseline 386, both 379, of 400; the model on all it forecast 55%; on both: model 55% (0.23), baseline 56% (0.22)
-  N 3000: forecast by the model 389, the baseline 392, both 389, of 400; the model on all it forecast 54%; on both: model 54% (0.22), baseline 57% (0.20)
-  N 38133: forecast by the model 198, the baseline 199, both 198, of 200; the model on all it forecast 61%; on both: model 61% (0.22), baseline 61% (0.20)
+  N 10: forecast by the model 270, the baseline 279, both 270, of 396; the model on all it forecast 93%; on both: model 93% (0.42), baseline 65% (0.44)
+  N 30: forecast by the model 320, the baseline 331, both 320, of 396; the model on all it forecast 58%; on both: model 58% (0.23), baseline 58% (0.22)
+  N 100: forecast by the model 348, the baseline 359, both 348, of 396; the model on all it forecast 58%; on both: model 58% (0.25), baseline 58% (0.23)
+  N 300: forecast by the model 362, the baseline 373, both 362, of 396; the model on all it forecast 58%; on both: model 58% (0.24), baseline 61% (0.23)
+  N 1000: forecast by the model 377, the baseline 384, both 377, of 396; the model on all it forecast 54%; on both: model 54% (0.23), baseline 56% (0.21)
+  N 3000: forecast by the model 386, the baseline 389, both 386, of 396; the model on all it forecast 54%; on both: model 54% (0.21), baseline 56% (0.20)
+  N 38133: forecast by the model 196, the baseline 197, both 196, of 198; the model on all it forecast 61%; on both: model 61% (0.22), baseline 61% (0.21)
+
+== cincinnati-fleet  (made 2026-12-23 10:46)
+cincinnati-fleet days: 200 projects tested, from N past projects, 2 draws each; typical error (share over at r 0.8)
+  N 10: forecast by the model 72, the baseline 72, both 68, of 398; the model on all it forecast inf%; on both: model inf% (0.64), baseline inf% (0.64)
+  N 30: forecast by the model 149, the baseline 148, both 147, of 398; the model on all it forecast inf%; on both: model inf% (0.61), baseline inf% (0.62)
+  N 100: forecast by the model 261, the baseline 260, both 256, of 398; the model on all it forecast 100%; on both: model 100% (0.42), baseline 100% (0.45)
+  N 300: forecast by the model 308, the baseline 302, both 301, of 398; the model on all it forecast 100%; on both: model 100% (0.33), baseline 100% (0.33)
+  N 1000: forecast by the model 355, the baseline 350, both 349, of 398; the model on all it forecast 100%; on both: model 100% (0.26), baseline 100% (0.29)
+  N 3000: forecast by the model 373, the baseline 374, both 372, of 398; the model on all it forecast 100%; on both: model 100% (0.28), baseline 100% (0.29)
+  N 23475: forecast by the model 197, the baseline 197, both 197, of 199; the model on all it forecast 100%; on both: model 100% (0.29), baseline 100% (0.27)
+
+== llm-training  (made 2026-12-23 14:31)
+llm-training minutes: 200 projects tested, from N past projects, 2 draws each; typical error (share over at r 0.8)
+  N 10: forecast by the model 12, the baseline 11, both 11, of 270; the model on all it forecast 60%; on both: model 40% (0.55), baseline 40% (0.55)
+  N 30: forecast by the model 48, the baseline 48, both 48, of 270; the model on all it forecast 60%; on both: model 60% (0.44), baseline 60% (0.44)
+  N 100: forecast by the model 91, the baseline 90, both 90, of 270; the model on all it forecast 33%; on both: model 32% (0.38), baseline 32% (0.38)
+  N 300: forecast by the model 129, the baseline 126, both 126, of 270; the model on all it forecast 25%; on both: model 21% (0.42), baseline 24% (0.41)
+  N 1000: forecast by the model 145, the baseline 143, both 143, of 270; the model on all it forecast 25%; on both: model 24% (0.41), baseline 24% (0.44)
+  N 3000: forecast by the model 164, the baseline 162, both 162, of 270; the model on all it forecast 24%; on both: model 22% (0.33), baseline 24% (0.38)
+  N 5967: forecast by the model 89, the baseline 87, both 87, of 135; the model on all it forecast 27%; on both: model 27% (0.32), baseline 27% (0.37)
 
 == levy forward  (made 2026-12-17 09:26)
 levy hours, forward: 75 of the latest third tested, filed from 2012-02-27; 96 projects finished before then to draw the past from
@@ -243,15 +263,15 @@ dslib-construction duration, forward: 8 of the latest third tested, filed from 2
 dslib-construction duration: 8 projects tested, from N past projects, 2 draws each; typical error (share over at r 0.8)
   N 0: forecast by the model 0, the baseline 0, both 0, of 8; the model on all it forecast -; on both: none both forecast
 
-== taipei forward  (made 2026-12-17 01:21)
+== taipei forward  (made 2026-12-22 20:43)
 taipei days, forward: 200 of the latest third tested, filed from 2010-09-10; 2831 projects finished before then to draw the past from
 taipei days: 200 projects tested, from N past projects, 2 draws each; typical error (share over at r 0.8)
-  N 10: forecast by the model 214, the baseline 214, both 214, of 400; the model on all it forecast 48%; on both: model 48% (0.67), baseline 50% (0.70)
-  N 30: forecast by the model 247, the baseline 247, both 247, of 400; the model on all it forecast 69%; on both: model 69% (0.75), baseline 80% (0.74)
-  N 100: forecast by the model 305, the baseline 305, both 305, of 400; the model on all it forecast 72%; on both: model 72% (0.80), baseline 71% (0.77)
-  N 300: forecast by the model 334, the baseline 334, both 334, of 400; the model on all it forecast 60%; on both: model 60% (0.75), baseline 59% (0.75)
-  N 1000: forecast by the model 367, the baseline 367, both 367, of 400; the model on all it forecast 53%; on both: model 53% (0.71), baseline 57% (0.65)
-  N 2831: forecast by the model 191, the baseline 191, both 191, of 200; the model on all it forecast 43%; on both: model 43% (0.65), baseline 49% (0.60)
+  N 10: forecast by the model 82, the baseline 82, both 82, of 400; the model on all it forecast 34%; on both: model 34% (0.65), baseline 35% (0.64)
+  N 30: forecast by the model 116, the baseline 116, both 116, of 400; the model on all it forecast 56%; on both: model 56% (0.84), baseline 45% (0.81)
+  N 100: forecast by the model 186, the baseline 186, both 186, of 400; the model on all it forecast 64%; on both: model 64% (0.73), baseline 65% (0.68)
+  N 300: forecast by the model 228, the baseline 228, both 228, of 400; the model on all it forecast 58%; on both: model 58% (0.71), baseline 60% (0.67)
+  N 1000: forecast by the model 286, the baseline 286, both 286, of 400; the model on all it forecast 54%; on both: model 54% (0.72), baseline 54% (0.71)
+  N 2831: forecast by the model 162, the baseline 162, both 162, of 200; the model on all it forecast 51%; on both: model 51% (0.75), baseline 53% (0.73)
 
 == nyc-trees forward  (made 2026-12-18 11:09)
 nyc-trees days, forward: 200 of the latest third tested, filed from 2018-11-20; 16999 projects finished before then to draw the past from
@@ -263,4 +283,46 @@ nyc-trees days: 200 projects tested, from N past projects, 2 draws each; typical
   N 1000: forecast by the model 351, the baseline 359, both 351, of 400; the model on all it forecast 65%; on both: model 65% (0.40), baseline 69% (0.42)
   N 3000: forecast by the model 370, the baseline 377, both 370, of 400; the model on all it forecast 65%; on both: model 65% (0.36), baseline 67% (0.37)
   N 16999: forecast by the model 191, the baseline 192, both 191, of 200; the model on all it forecast 66%; on both: model 66% (0.37), baseline 66% (0.38)
+
+== llm-training forward  (made 2026-12-23 14:08)
+llm-training minutes, forward: 200 of the latest third tested, filed from 2025-02-03; 4198 projects finished before then to draw the past from
+llm-training minutes: 200 projects tested, from N past projects, 2 draws each; typical error (share over at r 0.8)
+  N 10: forecast by the model 4, the baseline 4, both 4, of 334; the model on all it forecast 67%; on both: model 67% (0.00), baseline 67% (0.00)
+  N 30: forecast by the model 9, the baseline 9, both 9, of 334; the model on all it forecast 79%; on both: model 79% (0.22), baseline 80% (0.22)
+  N 100: forecast by the model 70, the baseline 70, both 70, of 334; the model on all it forecast 12%; on both: model 12% (0.31), baseline 12% (0.31)
+  N 300: forecast by the model 59, the baseline 56, both 56, of 334; the model on all it forecast 17%; on both: model 15% (0.20), baseline 14% (0.20)
+  N 1000: forecast by the model 57, the baseline 56, both 56, of 334; the model on all it forecast 14%; on both: model 14% (0.21), baseline 15% (0.21)
+  N 3000: forecast by the model 74, the baseline 70, both 70, of 334; the model on all it forecast 12%; on both: model 11% (0.23), baseline 11% (0.23)
+  N 4198: forecast by the model 37, the baseline 35, both 35, of 167; the model on all it forecast 12%; on both: model 11% (0.20), baseline 11% (0.09)
+
+== cincinnati-fleet forward  (made 2026-12-23 10:39)
+cincinnati-fleet days, forward: 200 of the latest third tested, filed from 2019-02-26; 15676 projects finished before then to draw the past from
+cincinnati-fleet days: 200 projects tested, from N past projects, 2 draws each; typical error (share over at r 0.8)
+  N 10: forecast by the model 70, the baseline 69, both 69, of 396; the model on all it forecast 100%; on both: model 100% (0.53), baseline 120% (0.53)
+  N 30: forecast by the model 145, the baseline 142, both 142, of 396; the model on all it forecast 100%; on both: model 100% (0.48), baseline 118% (0.49)
+  N 100: forecast by the model 209, the baseline 204, both 204, of 396; the model on all it forecast 100%; on both: model 100% (0.38), baseline 100% (0.40)
+  N 300: forecast by the model 283, the baseline 278, both 278, of 396; the model on all it forecast 100%; on both: model 100% (0.41), baseline 199% (0.42)
+  N 1000: forecast by the model 343, the baseline 338, both 338, of 396; the model on all it forecast 100%; on both: model 100% (0.28), baseline 100% (0.27)
+  N 3000: forecast by the model 361, the baseline 359, both 359, of 396; the model on all it forecast 100%; on both: model 100% (0.26), baseline 100% (0.28)
+  N 15676: forecast by the model 186, the baseline 186, both 186, of 198; the model on all it forecast 100%; on both: model 100% (0.28), baseline 100% (0.28)
+
+== llm-training IFEval  (made 2026-12-23 16:33)
+llm-training IFEval: 200 projects tested, from N past projects, 2 draws each; typical error (share over at r 0.8)
+  N 10: forecast by the model 100, the baseline 10, both 10, of 138; the model on all it forecast 31%; on both: model 45% (0.20), baseline 32% (0.30)
+  N 30: forecast by the model 131, the baseline 26, both 26, of 138; the model on all it forecast 45%; on both: model 37% (0.12), baseline 14% (0.50)
+  N 100: forecast by the model 136, the baseline 39, both 39, of 138; the model on all it forecast 29%; on both: model 22% (0.33), baseline 12% (0.46)
+  N 300: forecast by the model 138, the baseline 82, both 82, of 138; the model on all it forecast 20%; on both: model 19% (0.26), baseline 14% (0.43)
+  N 1000: forecast by the model 138, the baseline 110, both 110, of 138; the model on all it forecast 17%; on both: model 18% (0.29), baseline 15% (0.37)
+  N 3000: forecast by the model 138, the baseline 123, both 123, of 138; the model on all it forecast 14%; on both: model 13% (0.24), baseline 12% (0.25)
+  N 5967: forecast by the model 69, the baseline 64, both 64, of 69; the model on all it forecast 14%; on both: model 13% (0.22), baseline 11% (0.31)
+
+== llm-training MMLU-PRO  (made 2026-12-23 16:33)
+llm-training MMLU-PRO: 200 projects tested, from N past projects, 2 draws each; typical error (share over at r 0.8)
+  N 10: forecast by the model 100, the baseline 10, both 10, of 138; the model on all it forecast 25%; on both: model 57% (0.30), baseline 83% (0.40)
+  N 30: forecast by the model 131, the baseline 26, both 26, of 138; the model on all it forecast 31%; on both: model 15% (0.62), baseline 53% (0.40)
+  N 100: forecast by the model 136, the baseline 39, both 39, of 138; the model on all it forecast 18%; on both: model 10% (0.36), baseline 16% (0.33)
+  N 300: forecast by the model 138, the baseline 82, both 82, of 138; the model on all it forecast 11%; on both: model 7% (0.16), baseline 18% (0.34)
+  N 1000: forecast by the model 138, the baseline 110, both 110, of 138; the model on all it forecast 10%; on both: model 10% (0.27), baseline 16% (0.39)
+  N 3000: forecast by the model 138, the baseline 123, both 123, of 138; the model on all it forecast 9%; on both: model 8% (0.21), baseline 11% (0.31)
+  N 5967: forecast by the model 69, the baseline 64, both 64, of 69; the model on all it forecast 8%; on both: model 8% (0.23), baseline 6% (0.28)
 

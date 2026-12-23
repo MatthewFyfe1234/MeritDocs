@@ -16,8 +16,22 @@ the trace would speed up. The clients (CLIENT): Washington's agencies, which mus
 responsible bidder (RCW 39.04.010), so selection there follows price by law. Taipei's districts and the permits were
 dropped (2026-12-18): a district chooses no one, the owners do, and the permits record no client.
 
+With uptake (2026-12-23), where no client chooses (UPTAKE: the hub's models, chosen by those who download them): does a
+model whose owner has the better record get more of the uptake? The owner's record, the share of its earlier models
+(PAST or more, by their first records) that came out badly (simulation.outcomes outcome: the bottom quarter of their
+year's scores); the uptake, the log of one plus the model's count, a count to the day it was read, so held by its age,
+within cells of the quarter it began and its size band (below, between and above the bounds), cells of three or more:
+
+   follows   the rank correlation of record against uptake, both less the cell's median; negative where the owners
+             with fewer bad models get more. Against the records shuffled within each cell (SHUFFLES times), the share
+             as far below zero (p)
+   halves    the median uptake less the cell's of the better half of each cell and of the worse, as a ratio
+
+Pass mark, fixed before the first run: follows below zero with p 0.05 or under.
+
    py -m simulation.selection_follows <dataset>|all     writes the dataset's section of
-                                                        data/prospectingclaude/selection-follows.txt"""
+                                                        data/prospectingclaude/selection-follows.txt
+   py -m simulation.selection_follows <dataset> uptake  its section "<dataset> uptake\""""
 
 import bisect
 import math
@@ -26,11 +40,13 @@ import statistics as st
 import sys
 
 from simulation import across
-from simulation.outcomes import at_step, first, load, residuals
+from simulation.outcomes import at_step, described, first, load, outcome, residuals
 from simulation.scoring import spearman
 
 PAST, SHUFFLES = 5, 200
 CLIENT = {"washington": ("agency", lambda M: (lambda m: m.get)(at_step(M, "bid")))}
+# (the owner's step, the uptake's root descriptor, the size's, its bands' bounds)
+UPTAKE = {"llm-training": ("upload", "downloads", "parameters", (3, 14))}
 
 
 def cells(res, client, year, last):
@@ -101,14 +117,65 @@ def run(dataset, say):
         f"{share(kept[False]):.0%} ({len(kept[False])})")
 
 
-def main(which):
-    if which not in ("all", *CLIENT):
-        sys.exit(f"selection_follows: {which} is not one of {', '.join(CLIENT)}")
-    for dataset in CLIENT:
+def uptake(dataset, say):
+    M = load(dataset)
+    step, count, size, (low, high) = UPTAKE[dataset]
+    owner, time, bad = at_step(M, step), first(M), outcome(M, dataset)
+    earlier, rows = {}, []
+    for t, p in sorted((time[p], p) for p in owner if p in time):
+        o = owner[p]
+        n, s = described(M, p, count), described(M, p, size)
+        past = earlier.get(o, [])
+        if len(past) >= PAST and isinstance(n, (int, float)) and isinstance(s, (int, float)):
+            band = "small" if s < low else "middle" if s < high else "large"
+            quarter = f"{t[:4]} {(int(t[5:7]) - 1) // 3 + 1}"
+            rows.append(((quarter, band), sum(past) / len(past), math.log1p(n)))
+        if p in bad:
+            earlier.setdefault(o, []).append(bad[p])
+    by = {}
+    for c, record, up in rows:
+        by.setdefault(c, []).append((record, up))
+    by = {c: v for c, v in by.items() if len(v) >= 3}
+    if not by:
+        say(f"{dataset} uptake: no cell has three models whose owners have {PAST}+ earlier scored models")
+        return
+
+    def centred_up(rng=None):
+        xs, ys = [], []
+        for v in by.values():
+            record = [r for r, _ in v]
+            if rng:
+                rng.shuffle(record)
+            mr, mu = st.median(record), st.median(u for _, u in v)
+            xs += [r - mr for r in record]
+            ys += [u - mu for _, u in v]
+        return xs, ys
+    xs, ys = centred_up()
+    rho = spearman(xs, ys)
+    rng = random.Random(0)
+    below = sum(spearman(*centred_up(rng)) <= rho for _ in range(SHUFFLES))
+    better = [y for x, y in zip(xs, ys) if x < 0]
+    worse = [y for x, y in zip(xs, ys) if x > 0]
+    say(f"{dataset} uptake: {len(xs)} models in {len(by)} cells of the quarter begun and size, owners with {PAST}+ "
+        f"earlier scored models; {count} held by age and size")
+    say(f"  follows: the owner's share of bad models against {count} {rho:+.3f}; shuffled records as low in {below} of "
+        f"{SHUFFLES} (p {(below + 1) / (SHUFFLES + 1):.3f}); pass mark (below zero, p 0.05 or under): "
+        f"{'passed' if rho < 0 and (below + 1) / (SHUFFLES + 1) <= 0.05 else 'not passed'}")
+    if better and worse:
+        say(f"  halves: the better record's models {math.exp(st.median(better)):.2f} times the cell's {count} "
+            f"({len(better)}), the worse {math.exp(st.median(worse)):.2f} ({len(worse)})")
+
+
+def main(which, how=None):
+    table = UPTAKE if how == "uptake" else CLIENT
+    if which not in ("all", *table) or how not in (None, "uptake"):
+        sys.exit(f"selection_follows: {which} is not one of {', '.join(table)}, or {how} is not uptake")
+    for dataset in table:
         if which in ("all", dataset):
-            with across("selection-follows.txt", dataset, list(CLIENT)):
-                run(dataset, lambda s="": print(s, flush=True))
+            with across("selection-follows.txt", f"{dataset} uptake" if how else dataset,
+                        [*CLIENT, *(f"{d} uptake" for d in UPTAKE)]):
+                (uptake if how else run)(dataset, lambda s="": print(s, flush=True))
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(*sys.argv[1:3])

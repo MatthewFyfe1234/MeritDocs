@@ -20,6 +20,7 @@ import hashlib
 import json
 import os
 import pickle
+import statistics
 from pathlib import Path
 
 from business.analysis.accumulation import TIME
@@ -99,16 +100,21 @@ def _saved_model(dataset_id, path, stamp):
                     M = pickle.load(f)
                 finally:
                     gc.enable()
-                return {**M, "operators": _operators(read(path / "dataset.json"))}
+                settings = read(path / "dataset.json")
+                M = {**M, "operators": _operators(settings), "combine": _combine(settings),
+                     "like": settings.get("like cases", {})}
+                M["T"].like = M["like"]                  # read by the forecast wherever it is called (see distribution)
+                return M
     except (OSError, EOFError, pickle.UnpicklingError):
         pass
     M = _read_model(dataset_id, path)
+    M["T"].like = M["like"]                              # read by the forecast wherever it is called (see distribution)
     beside = file.with_name(f"model-{os.getpid()}.new")  # written beside and put in its place whole
     try:
         file.parent.mkdir(exist_ok=True)
         with open(beside, "wb") as f:
             f.write(mark)
-            pickle.dump({k: v for k, v in M.items() if k != "operators"}, f, 5)
+            pickle.dump({k: v for k, v in M.items() if k not in ("operators", "combine", "like")}, f, 5)
         os.replace(beside, file)
     except OSError:                                      # another process has it open: saved another time
         beside.unlink(missing_ok=True)
@@ -118,6 +124,17 @@ def _saved_model(dataset_id, path, stamp):
 def _operators(settings):
     """Each accumulated metric's Operators, named in dataset.json."""
     return {m: OPERATORS[name] for m, name in settings.get("operators", {}).items()}
+
+
+# how a numerical descriptor's values over several instances of its node combine for a metric (see distribution)
+COMBINE = {"sum": sum, "mean": statistics.fmean, "max": max, "min": min}
+
+
+def _combine(settings):
+    """Each metric's combine, from dataset.json's {metric: {"node.descriptor": "sum"|"mean"|"max"|"min"}} (2026-12-23:
+       a merge's bases' scores averaged, not summed), {metric: {(node, descriptor): function}}; sum where none."""
+    return {m: {tuple(k.split(".", 1)): COMBINE[name] for k, name in given.items()}
+            for m, given in settings.get("combine", {}).items()}
 
 
 def _read_model(dataset_id, path):
@@ -149,6 +166,8 @@ def _read_model(dataset_id, path):
         "credited": parts.get("credited", {}),           # n-tilde_a(s), exposure credited by hand: {agent: {step: amount}}
         "given": parts.get("given", {}),                 # given forecasts: {step: {metric: value}}
         "operators": _operators(settings),
+        "combine": _combine(settings),
+        "like": settings.get("like cases", {}),          # {metric: the like cases its forecast needs} (see distribution)
         "uses": read_uses(settings.get("uses", {}), G),
         "contexts": settings.get("contexts", {}),        # {step: context name} (see CONTEXTS)
         "least": settings.get("least", 1),               # the past projects a context needs, the wider one's
@@ -204,7 +223,8 @@ def offer(M, selections, i, r, memo=None, ready=None, holders=None, committed=No
                 given[(s, m)] = y
     return project(i, r, M["T"], M["G"], M["mu"], selections, M["agents"], M["trace"],
                    floors=M["floors"], credited=credited, given=given, operators=M["operators"],
-                   uses=M["uses"], memo=memo, contexts=M["contexts"], ready=ready, holders=holders,
+                   uses=M["uses"], combine=M.get("combine"), like=M.get("like"), memo=memo, contexts=M["contexts"], ready=ready,
+                   holders=holders,
                    committed=committed, step_contexts=step_contexts, least=max(least, M.get("least", 1)),
                    weigh=weigh)
 

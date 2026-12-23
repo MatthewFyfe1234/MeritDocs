@@ -1,0 +1,13 @@
+llm-training minutes: 0 projects whose steps overlapped left out, 2247 kept
+run as: py -m simulation.unfolding_others llm-training, 2026-12-23 14:11
+llm-training minutes: the amount still to come after k steps done, typical error (median |actual -
+forecast| / forecast at r 0.5) and share over the forecast at r 0.8 (nominal 0.20); n checkpoints.
+  left out: 0 projects whose steps overlapped (2247 kept); the whole-project forecast exhausted (no sample beyond the amount spent, scored as nothing still to come, a miss) at 0 checkpoints
+  after 1 done (n 333): model 5% (0.23) | adjusted 14% (0.34) | dependent - | baseline 6% (0.19) | remaining -
+      typical error in minutes: model 0.67 | adjusted 1.89 | baseline 0.79
+      paired: the model's median closer in 167, the baseline's in 166, tied 0; sign test p 1
+  after 2 done (n 333): model 5% (0.20) | adjusted 9% (0.23) | dependent - | baseline 47% (0.09) | remaining -
+      typical error in minutes: model 0.07 | adjusted 0.09 | baseline 0.66
+      paired: the model's median closer in 300, the baseline's in 33, tied 0; sign test p 4.99e-55
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check baseline after 2: rarely exceeded at r 0.8 (0.09); typical error 47% against 6% at the checkpoint before

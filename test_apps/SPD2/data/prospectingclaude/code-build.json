@@ -1,6 +1,6 @@
 {
- "fingerprint": "42d051fea5aced73c8b5cf4de8156f1a25d8c6969f8bf12720bac12f1a45d047",
- "since": "2026-12-17T11:11:21",
+ "fingerprint": "68dfb5114bf10cad0a706bd009332b02350010738b43787a5dd6d878a677e6af",
+ "since": "2026-12-23T16:28:34",
  "accepted": [
   {
    "at": "2026-12-05T22:01:54",
@@ -221,6 +221,10 @@
   {
    "at": "2026-12-18T17:19:07",
    "reason": "descriptors: nyc-parks added to RUNS; moves no other dataset's figure"
+  },
+  {
+   "at": "2026-12-23T09:58:11",
+   "reason": "preparation folds 'from' (2026-12-22): read only where dataset.json sets it, llm-training alone; no other figure moves"
   }
  ],
  "modules": {
@@ -230,12 +234,13 @@
    "before": "2026-12-07T08:40:38"
   },
   "running_bound": {
-   "fingerprint": "947229ca7bdcedd96d78cb118bba9ae44fa2e39955c04206882eb97eff097980",
-   "since": "2026-12-08T23:27:23"
+   "fingerprint": "72021b1fc7918574fe76c9e721266276f533911e4492982abd090efa6a61943c",
+   "since": "2026-12-18T17:21:44",
+   "before": "2026-12-08T23:27:23"
   },
   "agent_view": {
-   "fingerprint": "4620ccf8105a6e744252a04f5115f9d9477291b1c2e8fc1efd7c9ed2a108493d",
-   "since": "2026-12-16T21:35:30",
+   "fingerprint": "cb77ffd0932a93afe20966db60d0748784f7c22029fe5a5ab41c64df3d43c51c",
+   "since": "2026-12-22T22:09:24",
    "before": "2026-12-16T21:35:30"
   },
   "contexting": {
@@ -247,8 +252,8 @@
    "since": "2026-12-10T09:46:12"
   },
   "outcomes": {
-   "fingerprint": "49d4f609a274106054b58e6cdf67abedcd44214aa5597eda82b313d7969b770c",
-   "since": "2026-12-18T12:24:32",
+   "fingerprint": "e2041a43d4e644fef3b567e471cdbe1544d174cc8c2e0cc4beaa69056999184c",
+   "since": "2026-12-23T09:40:00",
    "before": "2026-12-18T12:24:32"
   },
   "fluids": {
@@ -265,8 +270,9 @@
    "since": "2026-12-10T09:46:12"
   },
   "descriptors": {
-   "fingerprint": "4fdcb8de536522054eff367b11f52accc3a85a2a3f9a3d5ec82208a4a4cbadc4",
-   "since": "2026-12-05T20:02:46"
+   "fingerprint": "6c1e9648dbccd1f3f62adb786bf30f46aac0524f272d4ad581324542932f760a",
+   "since": "2026-12-22T21:41:32",
+   "before": "2026-12-05T20:02:46"
   },
   "window": {
    "fingerprint": "444a6926b4116aaaeaebe554bced608c417e81435f423d2cc9431ba523146990",
@@ -278,5 +284,6 @@
    "since": "2026-12-05T20:00:48",
    "before": "2026-12-05T20:00:48"
   }
- }
+ },
+ "before": "2026-12-23T16:10:42"
 }

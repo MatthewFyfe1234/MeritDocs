@@ -13,7 +13,7 @@ import sys
 from simulation import across
 from simulation.discharge_hour import LEVER
 from simulation.fluids import FLUIDS, given
-from simulation.outcomes import MEASURED, band, load, residuals
+from simulation.outcomes import MEASURED, band, load, outcome, residuals
 from simulation.scoring import shown, spearman
 
 TRENDS = {d: o for d, o in MEASURED.items() if o.get("band")}
@@ -35,7 +35,9 @@ def run(dataset, say):
         decision = LEVER[dataset][1]
         series["decision hour"] = {r.project: int(str(r.time)[11:13]) + int(str(r.time)[14:16]) / 60
                                    for r in M["trace"] if r.metric == decision and r.time}
-    for full, value in TRENDS[dataset]["bad"]:
+    if "of" in TRENDS[dataset]:                          # an outcome read from the selection (2026-12-22)
+        series["bad outcome"] = {p: float(y) for p, y in outcome(M, dataset).items()}
+    for full, value in TRENDS[dataset].get("bad", ()):
         metric, _, step = full.partition("@")            # "metric@step": that step's records (simulation.outcomes)
         name = f"{full}, bad outcome" if callable(value) else f"{full} {value}"
         series[name] = {r.project: float(value(r.value) if callable(value) else r.value == value) for r in M["trace"]

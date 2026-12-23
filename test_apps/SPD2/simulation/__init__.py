@@ -48,6 +48,18 @@ def across(name, dataset, order):
     section(results(None) / name, dataset, buf.getvalue(), order)
 
 
+def group(p):
+    """The id random halves and folds are drawn by: the part before "--", where ids are "<group>--<n>" (MLPerf: a
+       submission's runs, so they fall together; 2026-12-22), else the id (no other dataset's has one)."""
+    return p.split("--", 1)[0]
+
+
+def hashed(p, n=2):
+    """The project's share of n by crc32 of its group: 0 the first half where n is 2."""
+    import zlib
+    return zlib.crc32(group(p).encode()) % n
+
+
 def evenly(items, n):
     """At most n of the items, evenly spaced over them all (2026-12-16; items[::len // n][:n], used before, kept only
        the earliest where the stride rounds down, the first half of them at 1.9 n)."""

@@ -1,0 +1,6 @@
+llm-training IFEval: 160 models both forecast; the median error in points, model | baseline
+  all: 12.54 | 10.64; the two more than 5 points apart on 114 (71%)
+  by method: finetuning 17.03 | 22.09 (n 101); merge 2.22 | 4.23 (n 52); scratch 20.56 | 2.40 (n 7)
+  by base scored: no 13.53 | 3.31 (n 17); yes 12.42 | 11.56 (n 143)
+  by bases: 0 20.56 | 2.40 (n 7); 1 14.42 | 15.39 (n 69); 2+ 9.36 | 9.42 (n 84)
+  by size band: 0 21.77 | 31.58 (n 37); 1 10.68 | 12.96 (n 33); 2 3.66 | 4.63 (n 59); 3 20.93 | 16.50 (n 27); 5 13.50 | 5.35 (n 4)

@@ -22,10 +22,10 @@ import os
 import random
 import sys
 import time
-import zlib
 
 import business
 import preparation
+from simulation import hashed
 from business import DATA
 from business.analysis.accumulation import total
 from business.analysis.experience import experience_table
@@ -55,7 +55,7 @@ class View:
             if p in kept:
                 start[p] = min(start.get(p, a), a)
         if dataset in SHIFTED:
-            self.first = lambda p: p in kept and zlib.crc32(p.encode()) % 2 == 0
+            self.first = lambda p: p in kept and hashed(p) == 0
             ended = lambda r: self.first(r.project)
         else:
             cut = sorted(start.values())[len(start) // 2]

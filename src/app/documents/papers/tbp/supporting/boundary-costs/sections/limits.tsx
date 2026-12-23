@@ -4,8 +4,8 @@ export function Limits() {
       <h2>Limits</h2>
       <ul>
         <li>
-          <strong>Industry, not activity.</strong> The first band counts whole industries. It includes real service
-          within them and misses boundary work done in other industries, such as advertising, which is counted in
+          <strong>Industry, not activity.</strong> The trade and FIRE band and freight count whole
+          industries. They include real service within them and miss boundary work done in other industries, such as advertising, which is counted in
           professional services.
         </li>
         <li>

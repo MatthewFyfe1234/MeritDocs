@@ -1,69 +1,136 @@
-import { Proposition } from '@/components/paper';
+import { Cite, Proposition } from '@/components/paper';
 
 export function Propositions() {
   return (
     <>
       <h2>Propositions</h2>
-      <p className="paper-todo">
-        Order: stigmergy, pay and verification cost rest only on the model, and each contributes to performance.
-        Performance, growing with the number of parties and helped by the cheapening of claims, draws the commons to
-        scale. At scale across organisations, ownership of the trace is shared, and with attribution, proportionate
-        pay and pooled records, the limit on cooperative scale eases. Open the section by stating this structure.
+      <p>
+        Each proposition is stated so as to be falsifiable, with the observation that would disconfirm it. The first
+        four follow from the model, and the rest concern its wider effects, on the commons, on organisations and
+        on the public.
       </p>
-      <p className="paper-todo">
-        Proposition (stigmergy): stigmergic coordination emerges from the model. Agents read the trace and self-select
-        their work, their executions add to the trace, and the trace guides subsequent eligibility; reduced management overhead follows. Disconfirmed by: selection that does not respond to the
-        trace, or coordination that still depends on instruction.
+
+      <p>
+        In the model, the functions of the manager&rsquo;s role pass elsewhere: stating needs and priorities to the
+        client, allocating work to the agents who self-select it, monitoring it to the trace, judging who is fit for it
+        to the agent&rsquo;s record of experience and performance, and training to experienced agents.
       </p>
-      <p className="paper-todo">
-        Proposition (pay): pay proportionate to attributed performance draws workers who expect to perform well and
-        improves the performance of existing workers, as they know their pay follows their outcomes. Disconfirmed by:
-        no gain in performance where pay moves to attributed records. Argue from lazear2000 (sorting and incentive
-        effects) and shearer2004.
-      </p>
-      <p className="paper-todo">
-        Proposition (verification cost): where parties verify one another bilaterally, verification grows with the
-        number of verifying pairs times the number of factors, up to p²f where all p parties deal with one another;
-        recorded once against a common process and read by all, it grows with pf. State with a short derivation, net
-        of the cost of governing the commons, and assuming trusted capture. Disconfirmed by: verification effort
-        that does not fall as parties move from bilateral checks to the shared record. Argue from the verification
-        paragraph in Implications (pagano1993 for the same move in credit reporting).
-      </p>
-      <p className="paper-todo">
-        Proposition (performance): parties working through a commons deliver better value than those outside it,
-        through reduced overhead, better forecasts and selection, and credited innovation. Disconfirmed by: no
-        difference in delivered value between parties inside and outside a commons.
-      </p>
-      <p className="paper-todo">
-        Scale: argue from three forces. The network effect and unravelling (moved from Related work), and the
-        cheapening of claims: as generative AI lowers the cost of claims but not of instrumented records, claims
-        carry less information and records gain value relative to them, hastening selection on the trace (the
-        Motivation's generative AI paragraph; spence1973, simon1971, galdin2025). Add to the disconfirmation: no
-        shift toward selection on records as claims cheapen.
-      </p>
-      <Proposition name="Scale">
+      <Proposition name="Reduced overhead">
         <p>
-          Within an operational domain, the network effect draws a process commons toward the domain&rsquo;s full
-          scale, subject to the aggregation competition law requires (Sections 3 and 6). It would be disconfirmed by commons that remain fragmented among parties executing the
-          same steps, where parties can join on the same terms.
+          Coordinating work through the trace costs less than managing it, within a single organisation as well as
+          across several.
+        </p>
+        <p>
+          <strong>Disconfirmed if</strong> the functions passed elsewhere, with the keeping of the trace, cost as much
+          as the management they replace.
         </p>
       </Proposition>
-      <Proposition name="Ownership">
+
+      <p>
+        Attribution enables an agent&rsquo;s contribution, on each metric, to be isolated from its context accurately
+        enough that compensation can be fairly established.
+      </p>
+      <Proposition name="Aligned incentives">
         <p>
-          As a process commons spans organisations, employers converge on pooling records, and the dependence of data
-          quality on worker cooperation extends this to shared ownership of the trace with the worker (Section 3). It would be disconfirmed by commons spanning organisations in which
-          employers retain exclusive control of records.
+          Pay in proportion to attributed contribution attracts more productive workers and improves the performance of
+          existing ones, as paying for output has been shown to do <Cite id={['lazear2000', 'shearer2004']} />.
+        </p>
+        <p>
+          <strong>Disconfirmed if</strong> performance does not improve where pay moves to attributed records.
         </p>
       </Proposition>
-      <p className="paper-todo">
-        Proposition (cooperative scale): attribution against a shared process eases the limit on the scale of
-        cooperative organisation. It replaces mutual observation, so the cost of assessing contribution does not rise
-        with membership, proportionate reward keeps higher-ability members without giving up cooperative ownership,
-        and pooled records let a small cooperative forecast and compare without first growing. Collective
-        decision-making remains (hansmann1996). Disconfirmed by: cooperatives in a commons losing higher-ability
-        members, or meeting the same ceiling on size, as those outside it. Argue from the cooperatives paragraph in
-        Implications.
+
+        <p>
+          Attribution enables the gain from an innovation to be isolated across all who adopt it, and credited to the
+          innovator. One kept private improves only the innovator&rsquo;s own work.
+        </p>
+        <Proposition name="Innovation diffusion">
+          <p>
+            Crediting innovators when others adopt their innovations makes sharing pay better than keeping an
+            innovation private, so innovations diffuse faster.
+          </p>
+          <p>
+            <strong>Disconfirmed if</strong> innovations diffuse no faster where innovators are credited than where
+            they are not.
+          </p>
+        </Proposition>
+
+      <p>
+        Claims inform only while they are costly to make <Cite id="spence1973" />, and are checked again at every
+        boundary. Work recorded once can be read by all parties, as lenders rely on credit
+        bureaus <Cite id="jappelli2000" />.
       </p>
+      <Proposition name="Demonstrable value">
+        <p>
+          Reading a shared record costs less than making and evaluating claims, and is a more reliable guide to value.
+        </p>
+        <p>
+          <strong>Disconfirmed if</strong> choices made on the record cost as much as those made on claims, or turn out
+          no better.
+        </p>
+      </Proposition>
+
+      <p>
+        The gains above draw parties to the commons, and the records of each that joins improve the forecasts of the
+        rest. Employers would each rather withhold their own records <Cite id="greenwald1986" />, but they gain from
+        each other&rsquo;s when hiring, and where clients select on the trace, absence from it is taken as a sign of
+        poor quality <Cite id={['grossman1981', 'milgrom1981']} />.
+      </p>
+      <Proposition name="Growing commons">
+        <p>
+          A process commons tends to spread among those whose existing work its process describes, as employers give up
+          exclusive control of their records in return for access to the pooled trace.
+        </p>
+        <p>
+          <strong>Disconfirmed if</strong> employers doing the same work stay out of commons they could join on the
+          same terms, rather than share control of their records.
+        </p>
+      </Proposition>
+
+      <p>
+        An organisation may add mechanisms to rank, hide or allocate work, moving the system towards algorithmic
+        management, but they add cost and break down trust.
+      </p>
+      <Proposition name="Prevailing stigmergy">
+        <p>
+          Among organisations that adopt TBP, those whose agents self-select their work from the trace tend
+          to do better than those that add mechanisms to steer them.
+        </p>
+        <p>
+          <strong>Disconfirmed if</strong> organisations that add such mechanisms keep their workers and clients as
+          well as those that do not.
+        </p>
+      </Proposition>
+
+      <p>
+        As organisations grow, individual contribution becomes harder to observe <Cite id="olson1965" />. Attribution
+        keeps it visible at any size.
+      </p>
+      <Proposition name="Aligned scale">
+        <p>
+          Alignment falls less as an organisation grows where contribution is attributed, whatever its structure.
+        </p>
+        <p>
+          <strong>Disconfirmed if</strong> alignment falls with size as much where contribution is attributed as where
+          it is not.
+        </p>
+      </Proposition>
+
+      <p>
+        Costs that fall on the public, such as carbon and waste, are regulated by the state, which cannot observe or
+        control them at the step that causes them. Shared resources are sustained where users monitor them and set
+        their own rules <Cite id="ostrom1990" />, and the trace lets them do so.
+      </p>
+      <Proposition name="Agreed bounds">
+        <p>
+          Where costs borne by the public are attributed and visible, the parties to a commons tend to agree bounds on
+          them.
+        </p>
+        <p>
+          <strong>Disconfirmed if</strong> bounds are agreed no more often where such costs are attributed than where
+          they are not.
+        </p>
+      </Proposition>
     </>
   );
 }

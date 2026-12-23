@@ -1,0 +1,6 @@
+scales duration, contexts off; chosen: bound, calibrate, fallback; on the 346 projects both model arms and the baseline forecast (the model as it is forecast 446, chosen 494, of 500):
+  model as is              typical 56%, ratio 72%, over at r 0.8 0.38
+  chosen                   typical 48%, ratio 63%, over at r 0.8 0.31
+  baseline (calibrated)    typical 48%, ratio 70%, over at r 0.8 0.32
+  chosen against model as is: closer on 202, further on 143, sign test p 0.002, by fold p 0.250 (5 folds)
+  chosen against baseline: closer on 191, further on 153, sign test p 0.046, by fold p 0.250 (5 folds)
