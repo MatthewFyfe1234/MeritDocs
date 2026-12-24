@@ -291,7 +291,7 @@ The substance is settled (2026-12-20): production run (estimation, planning, for
 - Where this paper departs from SPD is listed in spd/ALIGNMENT.md.
 - Team: SPD's and SNN's text has a product "complete a team's work" and an option decide "which teams and steps follow", but neither paper defines a team. Define it (a group of jobs?) or cut it.
 - Job, not skillset: "skillset" stays free for an organisation's skillsets (out of scope here). Cost: in job-shop scheduling a job is an item's route through machines, nearly the reverse; the definition's "define one skillset" carries the meaning.
-- Innovation's keep-test (its recorded effect, net of the rest of the trace, improves a metric against its forecast) is out of the definition, which now only bounds scope; it belongs in a Change subsection, still to write.- An extension reaching a step already complete: SPD discusses it in its Section 6; SNN has no passage for it yet. Place one, likely with Execution or the Discussion.
+- Innovation's keep-test (its recorded effect, net of the rest of the trace, improves a metric against its forecast) is out of the definition, which now only bounds scope; it belongs in the Innovation and diffusion subsection.- An extension reaching a step already complete: SPD discusses it in its Section 6; SNN has no passage for it yet. Place one, likely in the Control subsection.
 - Recursive self-improvement: worth engaging, given the current attention, or only continual learning?
 
 ## Review findings (2026-12-20)

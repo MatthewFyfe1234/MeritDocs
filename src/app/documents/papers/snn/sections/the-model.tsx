@@ -473,6 +473,15 @@ export function TheModel() {
         longest path, since the buttercream can be whipped while the sponge bakes.
       </p>
 
+      <h3>Eligibility</h3>
+      <p className="paper-todo">[Criteria and floors, and how a growing record admits an agent to work it could not take before.]</p>
+
+      <h3>Contracts</h3>
+      <p className="paper-todo">[The offer to the eligible agents, self-selection, and re-issue on extension.]</p>
+
+      <h3>Control</h3>
+      <p className="paper-todo">[Forecasts revised as steps complete, deviation read at the job or project level, and extension during execution.]</p>
+
       <Learning />
 
       <h3>Innovation and diffusion</h3>
