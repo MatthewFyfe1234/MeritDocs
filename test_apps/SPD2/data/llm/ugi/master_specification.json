@@ -1,0 +1,97 @@
+{
+  "id": "model",
+  "name": "Model",
+  "steps": [
+    "evaluation"
+  ],
+  "descriptors": [
+    {
+      "name": "parameters",
+      "kind": "numerical"
+    },
+    {
+      "name": "thinking",
+      "kind": "categorical"
+    },
+    {
+      "name": "safeguards removed",
+      "kind": "categorical"
+    },
+    {
+      "name": "abliterated",
+      "kind": "categorical"
+    }
+  ],
+  "children": [
+    {
+      "id": "finetuning",
+      "name": "Fine-tuning",
+      "steps": [
+        "fine-tuning"
+      ],
+      "descriptors": [
+        {
+          "name": "owner",
+          "kind": "categorical"
+        },
+        {
+          "name": "released",
+          "kind": "numerical"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "merge",
+      "name": "Merge",
+      "steps": [
+        "merging"
+      ],
+      "descriptors": [
+        {
+          "name": "owner",
+          "kind": "categorical"
+        },
+        {
+          "name": "released",
+          "kind": "numerical"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "foundation",
+      "name": "Foundation model",
+      "steps": [
+        "training"
+      ],
+      "descriptors": [
+        {
+          "name": "owner",
+          "kind": "categorical"
+        },
+        {
+          "name": "released",
+          "kind": "numerical"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "base",
+      "name": "Base model",
+      "steps": [],
+      "descriptors": [
+        {
+          "name": "model",
+          "kind": "categorical"
+        },
+        {
+          "name": "safeguards removed",
+          "kind": "categorical"
+        }
+      ],
+      "children": []
+    }
+  ]
+}

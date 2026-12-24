@@ -78,6 +78,18 @@ def timed_only(M):
     return {**M, "selections": out}
 
 
+def step_values(records, metric):
+    """Each step's past values of metric by project, {step: {project: value}}, as business recorded_value reads
+       them: a project's records summed, and where the step was repeated, its runs' sums averaged (2026-12-23;
+       before, the runs summed too, so the plain forecast of a repeated step read several times its value)."""
+    runs = {}
+    for r in records:
+        if r.metric == metric:
+            at = runs.setdefault(r.step, {}).setdefault(r.project, {})
+            at[r.run] = at.get(r.run, 0) + r.value
+    return {s: {p: sum(v.values()) / len(v) for p, v in ps.items()} for s, ps in runs.items()}
+
+
 def evaluation(dataset_id, rs=RS, given=None, per_fold=None, metric=None, contexts=False, cap=CAP, keep_steps=False):
     """{rs, metric, projects: [{project, fold, actual, model: {r: value}, baseline: {r: value}}],
        summary, typical, folds: [{name, n, summary, typical}]}: summary {r: {nominal, slack, model: share
@@ -132,11 +144,7 @@ def evaluation(dataset_id, rs=RS, given=None, per_fold=None, metric=None, contex
         past = {**M, "trace": fold.past}
         if fold.past is not last:
             last, ordered = fold.past, None
-            at = {}                                      # each step's past values, by project
-            for rec in fold.past:
-                if rec.metric == metric:
-                    at.setdefault(rec.step, {}).setdefault(rec.project, 0)
-                    at[rec.step][rec.project] += rec.value
+            at = step_values(fold.past, metric)          # each step's past values, by project
         # sorted: closed is a set, and the fit's resampling follows the order, so a set's order, varying
         # between runs, would vary the baseline; sorted once for the past, each fold's closed taken in that order
         if ordered is None or not fold.closed <= ordered[1]:
@@ -205,12 +213,12 @@ def by_steps(M, given, rs, per_fold, metric, contexts, cap, offset=0):
     for fold, chosen in planned:
         if fold.past is not last:
             last, memo, at = fold.past, {}, {}
-            for r in fold.past:
-                if r.metric == metric and categorical:
-                    at.setdefault(r.step, {})[r.project] = r.value
-                elif r.metric == metric:
-                    at.setdefault(r.step, {}).setdefault(r.project, 0)
-                    at[r.step][r.project] += r.value
+            if categorical:
+                for r in fold.past:
+                    if r.metric == metric:
+                        at.setdefault(r.step, {})[r.project] = r.value
+            else:
+                at = step_values(fold.past, metric)
         for i in chosen:
             bar.step()
             for key in [k for k in memo if k[0] == "records"]:

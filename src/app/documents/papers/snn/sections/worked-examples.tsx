@@ -1,5 +1,5 @@
 import { Cite, Figure } from '@/components/paper';
-import { CltMasterFigure } from '../figures';
+import { CltForecastFigure, CltMasterFigure, CltStepFigure, LlmAuthoringFigure, LlmMasterFigure, LlmPrioritiesFigure } from '../figures';
 
 export function WorkedExamples() {
   return (
@@ -15,74 +15,101 @@ export function WorkedExamples() {
       <p>
         In construction new methods diffuse slowly, skilled workers are scarce <Cite id="farmer2016" />, and there
         is pressure to cut waste, carbon and the harm done to those who do the work: construction produces 38 per
-        cent of the EU&rsquo;s waste <Cite id="eurostat2026" />, buildings account for 37 per cent of global
-        CO<sub>2</sub> emissions <Cite id="unep2022" />, and construction accounts for about 30 per cent of fatal
-        injuries at work <Cite id="ilo2015" />. Each of these depends on knowing how work performs across many
-        projects, while records are kept, if at all, by each firm for itself, and the industry&rsquo;s structure hampers learning
-        across projects <Cite id="dubois2002" />.
+        cent of the EU&rsquo;s waste <Cite id="eurostat2026" />, producing the materials buildings are made of
+        accounts for about a tenth of global CO<sub>2</sub> emissions <Cite id="unep2022" />, and construction
+        accounts for about 30 per cent of fatal injuries at work <Cite id="ilo2015" />. Reducing each of these depends
+        on identifying its sources and comparing them across every context of the work. Where records are kept at
+        all, each firm keeps them for itself, and the industry&rsquo;s structure hampers learning across projects{' '}
+        <Cite id="dubois2002" />.
       </p>
       <p>
-        To demonstrate the model, we take an example from construction in which an innovation exists but its
-        diffusion is the bottleneck, held back by several constraints, among them insurers&rsquo; lack of a
-        performance record and the scarcity of trained builders. The example compares cross-laminated timber, as a
-        structural system, with concrete blockwork.
+        Here we compare two structural systems that compete for the same role, the external walls of a house:
+        concrete blockwork, the conventional system, and cross-laminated timber (CLT), an emerging system whose introduction
+        is held back by insurers, scarce skills, designers&rsquo; reluctance to specify it and a lack of data on its performance{' '}
+        <Cite id="defra2025" />.
       </p>
-      <p className="paper-todo">
-        Option space: House as root (location), with Foundation (area, load), External Wall (length, height,
-        U-value) and Roof (span, pitch). External Wall has two children, Masonry and CLT, a third generation; the selection
-        includes one. Further systems (floors, internal walls and the like) faded and cut off
-        at the edge, to show the larger product. Illustrative numbers.
-      </p>
-      <p className="paper-todo">
-        Process space, four skillsets: Groundworker (Excavate, Pour Foundation), preceding the walls; Bricklayer (Set
-        Out, Lay Blockwork, Fix Wall Plate), the conventional approach, its walls passing on after the mortar cures;
-        CLT Installer (Fix Sole Plate, Erect Panels), the new approach; Roofer (Erect Trusses, Tile), receiving the
-        walls either delivers. Masonry and
-        CLT each map to their own lane, the process variant for that node; the query&rsquo;s priorities choose which
-        step is selected. Material
-        usage is known through delivery, a derivation from the need being only a naive start. Metrics: time,
-        cost, embodied carbon.
-      </p>
-      <Figure caption="A fragment of a house's option space, left, mapped to its process space by skillset, right. External Wall has two alternatives, Masonry and CLT, each necessitating its own steps. The foundation passes to the first step of either, and either variant's walls pass to the roofer, masonry's after the mortar cures. Faded parts belong to the larger product, cut off at the edge.">
+      <Figure caption="An illustration of how a house is specified, left, and the process of its delivery, right, with the two systems for its external walls outlined, masonry in blue and CLT in rust. Faded parts belong to the larger product.">
         <CltMasterFigure />
       </Figure>
-      <p className="paper-todo">
-        Queries: prioritising carbon, time and cost in turn, each forecasting both alternatives. Overall speed is read
-        along the longest path, not at the wall step: masonry cures, so the roofer starts later.
+      <p>
+        Figure 6 focuses one step, Lay Blockwork, with its metrics: time, embodied carbon and waste, from which
+        cost can be derived. Each unit of material delivered to the step carries its carbon factor, from the
+        product&rsquo;s environmental declaration. The step adds carbon of its own through the tools used, the plant&rsquo;s fuel and
+        running hours read from its telematics, and its time and waste are recorded as the work is done. Each
+        delivery&rsquo;s metrics are recorded against the step, its crew, its tools and its materials.
       </p>
-      <p className="paper-todo">
-        Innovation: CLT is the new approach. Its claimed benefits (lower carbon, faster overall construction, lighter
-        structure and smaller foundations, less waste) are tested in the trace, net of crew, site and weather, and
-        credited by its gain (TBP). Carbon is the big picture, beyond construction.
+      <Figure caption="One step of the house, Lay Blockwork, with its record overlaid by metric. Each row is a resource of the delivery, with the source of its data; each cell is what it adds to the step's time, embodied carbon or waste. The materials carry their carbon factor from the product's environmental declaration (EPD), and the plant reports its fuel and running hours by telematics as it is used.">
+        <CltStepFigure />
+      </Figure>
+      <p>
+        As deliveries accumulate, their records forecast the step from its descriptors, and the forecast is
+        reconciled for those involved in a delivery (Figure 7): here a quicker bricklayer who wastes more, with
+        lower-carbon blocks. The forecasts of each step combine along the process into a forecast for the house, so
+        the choice of crew, materials and tools at each step is weighed against the query&rsquo;s priorities.
       </p>
-      <p className="paper-todo">
-        Diffusion: masonry is eminently insurable, CLT hard to insure (fire, moisture during construction). Records of
-        performance let insurers price the risk; crews earn CLT records alongside experienced ones, so each project
-        trains the next workforce. Demand that prioritises carbon sustains CLT while it is small and costlier.
+      <Figure caption="The forecast metrics of Lay Blockwork against the wall's length, each line labelled with its values at either end. Left, with no context; right, reconciled for one delivery, its bricklayer, blocks and mixer, with the left's lines faded behind. Numbers are illustrative.">
+        <CltForecastFigure />
+      </Figure>
+      <p>
+        Similarly, across many projects the trace includes both systems, many workers and every season. It shows that CLT
+        houses are built faster overall and can be erected in cold weather when mortar cannot be laid, and that CLT costs more but embodies less carbon and leaves less waste on site. The trace also shows which workers and tools perform better at each step.
       </p>
-      <p className="paper-todo">
-        Few installers are eligible to erect panels, so as demand for CLT grows the step could command more. A
-        bricklayer sees what it pays and what it takes to qualify, trains alongside an experienced crew, and leaves
-        with a record of their own. [Pay and the market in steps: TBP.]
-      </p>
-      <p className="paper-todo">
-        Lagged outcomes: moisture damage found later is recorded against the original delivery and attributed like
-        any other. Across many houses, damage that follows the location is climate, damage that follows a crew is
-        their work. The condition is connectedness.
+      <p>
+        Open to all, the trace can inform the work of many parties. Firms identify their strengths and weaknesses against others
+        on like work, benchmarks are set by what the best deliveries achieve, and insurers and designers find the
+        record CLT lacked. Innovations that prove themselves diffuse, and workers train in the steps where demand grows,
+        CLT&rsquo;s installers among them.
       </p>
       <h3>Large language models</h3>
-      <p className="paper-todo">
-        In the production of large language models two concerns stand out. The first is alignment, that a model
-        pursues what people intend <Cite id="ngo2024" />: on it rest risks the public bears without choosing them,
-        from misuse to the loss of control <Cite id="bengio2025" />, and safeguards trained into a model can be
-        removed by fine-tuning it on as few as ten examples <Cite id="qi2024" />. The second is energy: data
-        centres used about 1.5 per cent of the world&rsquo;s electricity in 2024, set to more than double by 2030{' '}
-        <Cite id="iea2025" />. Each of these depends on knowing how a model was produced and how each choice in its
-        production performs, while developers disclose least about the data and compute used in training{' '}
-        <Cite id="wan2025" />, and benchmark scores overstate a model where its test data has leaked into its training{' '}
-        <Cite id="xu2024" />.
+      <p>
+        In the production of large language models new models are built on earlier ones, and there is
+        pressure to keep them aligned and to cut the energy they use. Alignment, that a model pursues what people
+        intend <Cite id="ngo2024" />, bears on risks the public bears without choosing them, from misuse to the loss
+        of control <Cite id="bengio2025" />. Data centres used about 1.5 per cent of the world&rsquo;s
+        electricity in 2024, set to more than double by 2030 <Cite id="iea2025" />. Reducing each of these depends on identifying its sources in how models are produced
+        and comparing them.
       </p>
-      <p className="paper-todo">[To draft: building a large language model, for safety (NOTES.md).]</p>
+      <p className="paper-todo">
+        This example shows how the priorities of two parties over one product, the developer and the public, are
+        reconciled, and how an outcome measured late in the process is traced to the step that most determines it,
+        including in the models fine-tuned after release. Figure 8 illustrates how a model is specified and the
+        process of its delivery; the public records hold parts of it, which the data reports map.
+      </p>
+      <Figure caption="An illustration of how a large language model is specified, left, and the process of its delivery, right.">
+        <LlmMasterFigure />
+      </Figure>
+      <p className="paper-todo">
+        The developer and the public weigh the model differently. The developer weighs capability, cost and time; the
+        public weighs alignment and the energy the model uses. Plans that score well for one score less well for the
+        other, and a query combining the two sets chooses between them (Figure 9).
+      </p>
+      <Figure caption="Two sets of priorities over the same model and their combination, left, and the plans they choose between, right. Each point is a plan, a choice of agents, materials and tools at each step, scored by its forecasts under each set. On the line, neither party's score can rise without the other's falling; each party's best lies at an end of it, and the combined priorities choose between. Numbers are illustrative.">
+        <LlmPrioritiesFigure />
+      </Figure>
+      <p className="paper-todo">
+        Alignment is measured at Benchmark Testing, and its forecast takes the records of the steps before it as
+        context. Several bear on it: the demonstrations and preferences of the annotators, the graders reinforcement
+        is scored by, and the data the model learns from. The weights learnt for each show which steps a result
+        depends on. At release, the tuning steps weigh most. A model fine-tuned downstream takes the released model
+        as its material, so the trace follows alignment along the lineage, and there Filter weighs most: safeguards
+        learnt in tuning can be removed by fine-tuning on as few as ten examples <Cite id="qi2024" />, while
+        knowledge filtered from the pretraining data stays absent through thousands of steps of
+        it <Cite id="obrien2025" />. Energy, recorded at each step, is traced likewise, most of it to Pretrain.
+      </p>
+      <p className="paper-todo">
+        Within Filter, the trace links the deliveries of particular agents to alignment that lasts along the lineage.
+        Invited to set out their process, such an agent adds finer steps under Filter (Figure 10), which others can
+        adopt, and the records of those who do show whether it holds in their work.
+      </p>
+      <Figure caption="Filter set out as a finer process by an agent whose deliveries the trace links to lasting alignment. The steps are added within the same skillset, and the step's product, the corpus, is unchanged.">
+        <LlmAuthoringFigure />
+      </Figure>
+      <p className="paper-todo">
+        The public&rsquo;s score of each plan is read from the same trace as the developer&rsquo;s, so their
+        priorities are combined on the record rather than on assurances. Safety institutes and those who fine-tune
+        the released model read the same records, and a safeguard removed downstream is traced to the work that
+        removed it.
+      </p>
     </>
   );
 }

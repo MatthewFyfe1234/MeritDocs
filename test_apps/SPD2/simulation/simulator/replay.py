@@ -17,6 +17,12 @@ from simulation.simulator.builder import change
 from simulation.simulator.events import emit
 
 
+def shown(y):
+    """A value as the log shows it: a number to two places, a category as it is (2026-12-23, the speedrun's
+       accepted)."""
+    return round(y, 2) if isinstance(y, (int, float)) else y
+
+
 def replay(dataset_id, i, r):
     """Project i as a run for the page to play back: its process, offer and events, each job's holder,
        {job: agent}, every agent recorded at each step, {step: [agent]}, everyone who worked on each job,
@@ -65,11 +71,11 @@ def replay(dataset_id, i, r):
             emit(log, "in context", [s], step=G.steps[s].name, value=contexts[s])
         for m, y in delivered.recorded[s].items():
             forecast = offered.forecasts[s].get(m) if offered else None
-            emit(log, "recorded", [s], step=G.steps[s].name, metric=m, actual=round(y, 2),
-                 forecast="no" if forecast is None else round(forecast, 2))
+            emit(log, "recorded", [s], step=G.steps[s].name, metric=m, actual=shown(y),
+                 forecast="no" if forecast is None else shown(forecast))
     for m, y in delivered.value.items():
         forecast = offered.value.get(m) if offered else None
-        emit(log, "delivered", [], project=i, metric=m, actual=round(y, 2),
-             forecast="no" if forecast is None else round(forecast, 2))
+        emit(log, "delivered", [], project=i, metric=m, actual=shown(y),
+             forecast="no" if forecast is None else shown(forecast))
 
     return process, offered, taken, agents_at, crew, delivered, executed, log, business.experience(past), contexts

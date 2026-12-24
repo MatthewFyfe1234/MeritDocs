@@ -35,7 +35,7 @@ RUNS = [("dslib-it", "duration", None), ("dslib-construction", "duration", None)
         ("msha", "days", 300), ("wahis", "days", 300), ("lade", "minutes", 500),
         ("mimic-iv-hospital", "duration", None), ("taipei", "days", 300), ("nyc-trees", "days", 300),
         ("washington", "days", 300), ("nyc-parks", "days", None), ("cincinnati-fleet", "days", 300),
-        ("llm-training", "minutes", None)]
+        ("llm-training", "minutes", None), ("modded-nanogpt", "minutes", None)]
 
 
 class Nothing(dict):
@@ -168,7 +168,8 @@ def named(dataset, text):
         elif isinstance(x, list):
             for v in x:
                 walk(v)
-    for f in Path("data", dataset).glob("master_*.json"):
+    from business import dataset_dir
+    for f in dataset_dir(dataset).glob("master_*.json"):
         walk(json.loads(f.read_text(encoding="utf-8")))
 
     def one(t):

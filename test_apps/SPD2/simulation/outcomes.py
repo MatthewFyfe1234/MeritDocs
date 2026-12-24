@@ -94,7 +94,11 @@ OUTCOMES = {"mimic-iv-hospital": {"metric": "duration",
             # by architecture and size in billions. Before (2026-12-22), MLPerf alone: no outcome, like cases the
             # accelerator and the accelerators' count
             "llm-training": {"metric": "minutes", "of": lambda M, p: low_scores(M).get(p),
-                             "like": ("model.architecture", "model.parameters", (3, 14)), "band": YEAR}}
+                             "like": ("model.architecture", "model.parameters", (3, 14)), "band": YEAR},
+            # the speedrun (2026-12-23): an attempt not accepted at Review; like cases by the change and the steps
+            # trained for (its quartiles)
+            "modded-nanogpt": {"metric": "minutes", "bad": [("accepted@review", "no")],
+                               "like": ("model.change", "model.steps", (1500, 3200)), "band": YEAR}}
 # those with no outcome recorded too, read by band and residuals alone (2026-12-17): Washington's public buildings, which
 # record nothing of the work's quality (2026-12-18)
 # Its like cases (2026-12-22, after a review: the shuffle within like cases needs them): the contract type, the

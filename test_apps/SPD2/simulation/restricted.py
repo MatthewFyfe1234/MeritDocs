@@ -12,18 +12,24 @@ own past mixed with a pool at the own share h / (h + k) (business.project mix), 
 Each way's typical error and its difference from the party's own records alone and from the open commons, 95% intervals
 over the parties. The hospital's dates are shifted, so only its averages are read.
 
-   py -m simulation.restricted <dataset>|all     writes the dataset's section of
+Since 2026-12-23 (a review, for the hub's scores) as simulation.commons: metric another than the outcome's, backoff
+to k like cases; and delays, the lags in days in place of a year and two.
+
+   py -m simulation.restricted <dataset>|all [metric=<m>] [backoff=<k>] [delays=<days>,<days>]     writes the
+                                                 dataset's section (with the variant named) of
                                                  data/prospectingclaude/restricted.txt"""
 
 import sys
 from datetime import timedelta
 
 import preparation
-from business.analysis.forecasting import distribution, percentile
+from business.analysis.forecasting import distribution as forecast, percentile
 from business.project import CONTEXT_K, mix
 from simulation import across, evenly
 from simulation.agent_view import SHIFTED, View
 from simulation.commons import CAP, PARTY
+from simulation.descriptors import named
+from simulation.hooks import backed_off
 from simulation.outcomes import MEASURED
 from simulation.progress import Progress
 from simulation.scoring import interval, typical
@@ -33,10 +39,15 @@ DATASETS = ("washington", "scales", "sf-buildings", "taipei", "mimic-iv-hospital
             "cincinnati-fleet", "llm-training")                    # the last two 2026-12-23
 
 
-def run(dataset, say):
-    metric, (name, of) = MEASURED[dataset]["metric"], PARTY[dataset]
+def run(dataset, say, metric=None, backoff=None, delays_in=None):
+    metric, (name, of) = metric or MEASURED[dataset]["metric"], PARTY[dataset]
     view = View(dataset, metric)
     M = view.M
+    combine = M.get("combine", {}).get(metric)           # as simulation.commons reads another metric (2026-12-23)
+    like = M.get("like", {}).get(metric)
+    fc = backed_off(backoff)(forecast) if backoff else forecast
+    distribution = lambda *a, **kw: fc(*a, combine=combine, like=like, **kw)
+    lags = delays_in or tuple(365 * y for y in YEARS)
     party, times = of(M), preparation.step_times(M)
     past, steps = {}, {}
     for r in view.past:
@@ -50,10 +61,11 @@ def run(dataset, say):
     delays = {}
     if dataset not in SHIFTED:
         cut = max(times[(r.project, r.step)][1] for r in view.past if (r.project, r.step) in times)
-        for y in YEARS:
-            delays[f"{y} year{'s' if y > 1 else ''}"] = {
+        for d in lags:
+            label = f"{d // 365} year{'s' if d > 365 else ''}" if d % 365 == 0 else f"{d} days"
+            delays[label] = {
                 (r.project, r.step) for r in view.past
-                if (r.project, r.step) in times and times[(r.project, r.step)][1] <= cut - timedelta(days=365 * y)}
+                if (r.project, r.step) in times and times[(r.project, r.step)][1] <= cut - timedelta(days=d)}
     S, mu, T, uses = M["selections"], M["mu"], M["T"], M["uses"].get(metric)
     contexts, memo, got = {}, {}, {}
 
@@ -97,14 +109,20 @@ def run(dataset, say):
         say(cell)
 
 
-def main(which):
+def main(which, *how):
     if which not in ("all", *DATASETS):
         sys.exit(f"restricted: {which} is not one of {', '.join(DATASETS)}")
+    metric = next((h.split("=", 1)[1] for h in how if h.startswith("metric=")), None)
+    backoff = next((int(h.split("=", 1)[1]) for h in how if h.startswith("backoff=")), None)
+    delays = next((tuple(int(d) for d in h.split("=", 1)[1].split(",")) for h in how if h.startswith("delays=")),
+                  None)
+    variant = " ".join(x for x in (metric or "", f"backoff {backoff}" if backoff else "",
+                                   f"delays {','.join(map(str, delays))}" if delays else "") if x)
     for dataset in DATASETS:
         if which in ("all", dataset):
-            with across("restricted.txt", dataset, list(DATASETS)):
-                run(dataset, lambda s="": print(s, flush=True))
+            with across("restricted.txt", f"{dataset} {variant}".strip(), list(DATASETS)):
+                run(dataset, lambda s="": print(s, flush=True), metric and named(dataset, metric), backoff, delays)
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(*sys.argv[1:])

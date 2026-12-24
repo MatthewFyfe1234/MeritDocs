@@ -164,11 +164,15 @@ def instance(project, node, values=None, children=(), key=None):
     return {"id": f"{project}-{key or node}", "node": node, "values": values or {}, "children": list(children)}
 
 
-def record(project, step, time, metric, value, agents=None, tools=None, materials=None):
+def record(project, step, time, metric, value, agents=None, tools=None, materials=None, run=None):
     """A trace record: metric's value at the step in the project, at the time, naming its agents, tools and
-       materials (None where unrecorded, as distinct from an empty list, none used)."""
-    return {"project": project, "step": step, "time": time, "agents": agents, "tools": tools, "materials": materials,
-            "metric": metric, "value": value}
+       materials (None where unrecorded, as distinct from an empty list, none used); run, where given, the repeat
+       of the step it records (business.analysis.trace)."""
+    out = {"project": project, "step": step, "time": time, "agents": agents, "tools": tools, "materials": materials,
+           "metric": metric, "value": value}
+    if run is not None:
+        out["run"] = run
+    return out
 
 
 def natural(id):
@@ -279,8 +283,8 @@ def declare_all():
     """Each dataset's "records" written from its importer's RECORDS, without re-importing: what build writes at
        ingestion, for datasets imported before it did."""
     import importlib
-    from business import DATA
-    for path in sorted(DATA.glob("*/dataset.json")):
+    from business import folders
+    for path in sorted(d / "dataset.json" for d in folders().values()):
         name = json.loads(path.read_text(encoding="utf-8")).get("importer")
         if not name:
             continue

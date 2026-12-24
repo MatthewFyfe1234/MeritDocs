@@ -103,3 +103,53 @@ llm-training IFEval: 4 projects with model.parameters 14 or more, 4 below, evenl
     the fit kept: none (on 0 points); resampled
     planted among the matched: 0 of 0; median none as recorded, none planted
 
+== llm-training BBH copy  (made 2026-12-23 17:50)
+llm-training BBH: 12 of the 1353 models whose bases all carry the score, each from its fold's past, reading the bases' score alone
+  hub-m1001: no forecast
+  hub-m1390: actual 42.09, bases 41.61, forecast 41.02 (80% 34.79 to 46.22); 160 past points matched, median child less base +0.02
+    inputs 41.612; kept [0] on 160 points; solved +1.57, +0.941
+  hub-m1709: actual 4.72, bases 3.71, forecast 5.34 (80% -0.89 to 10.53); 160 past points matched, median child less base +0.02
+    inputs 3.708; kept [0] on 160 points; solved +1.57, +0.941
+  hub-m2069: no forecast
+  hub-m2424: actual 33.51, bases 33.51, forecast 33.40 (80% 27.16 to 38.59); 160 past points matched, median child less base +0.02
+    inputs 33.513; kept [0] on 160 points; solved +1.57, +0.941
+  hub-m2632: actual 32.86, bases 33.12, forecast 33.03 (80% 26.80 to 38.22); 160 past points matched, median child less base +0.02
+    inputs 33.123; kept [0] on 160 points; solved +1.57, +0.941
+  hub-m2908: no forecast
+  hub-m3226: actual 6.10, bases 6.36, forecast 7.84 (80% 1.60 to 13.03); 160 past points matched, median child less base +0.02
+    inputs 6.3595; kept [0] on 160 points; solved +1.57, +0.941
+  hub-m3572: actual 37.81, bases 37.67, forecast 37.31 (80% 31.08 to 42.51); 160 past points matched, median child less base +0.02
+    inputs 37.6717; kept [0] on 160 points; solved +1.57, +0.941
+  hub-m3908: actual 48.29, bases 49.27, forecast 48.23 (80% 41.99 to 53.42); 160 past points matched, median child less base +0.02
+    inputs 49.268; kept [0] on 160 points; solved +1.57, +0.941
+  hub-m4140: actual 35.72, bases 35.71, forecast 35.47 (80% 29.23 to 40.66); 160 past points matched, median child less base +0.02
+    inputs 35.7133; kept [0] on 160 points; solved +1.57, +0.941
+  hub-m4479: actual 50.51, bases 50.59, forecast 49.47 (80% 43.24 to 54.66); 160 past points matched, median child less base +0.02
+    inputs 50.587; kept [0] on 160 points; solved +1.57, +0.941
+  median error, forecast 0.50, copy 0.26
+
+== llm-training MMLU-PRO copy  (made 2026-12-23 17:50)
+llm-training MMLU-PRO: 12 of the 1353 models whose bases all carry the score, each from its fold's past, reading the bases' score alone
+  hub-m1001: no forecast
+  hub-m1390: actual 31.80, bases 33.86, forecast 33.21 (80% 29.03 to 36.97); 160 past points matched, median child less base -0.89
+    inputs 33.8615; kept [0] on 160 points; solved -0.104, +0.963
+  hub-m1709: actual 1.27, bases 1.05, forecast 1.62 (80% -2.55 to 5.38); 160 past points matched, median child less base -0.89
+    inputs 1.051; kept [0] on 160 points; solved -0.104, +0.963
+  hub-m2069: no forecast
+  hub-m2424: actual 31.34, bases 31.33, forecast 30.77 (80% 26.59 to 34.53); 160 past points matched, median child less base -0.89
+    inputs 31.327; kept [0] on 160 points; solved -0.104, +0.963
+  hub-m2632: actual 32.56, bases 32.55, forecast 31.94 (80% 27.77 to 35.70); 160 past points matched, median child less base -0.89
+    inputs 32.5455; kept [0] on 160 points; solved -0.104, +0.963
+  hub-m2908: no forecast
+  hub-m3226: actual 6.56, bases 8.97, forecast 9.25 (80% 5.08 to 13.01); 160 past points matched, median child less base -0.89
+    inputs 8.9745; kept [0] on 160 points; solved -0.104, +0.963
+  hub-m3572: actual 31.25, bases 31.39, forecast 30.83 (80% 26.66 to 34.59); 160 past points matched, median child less base -0.89
+    inputs 31.3938; kept [0] on 160 points; solved -0.104, +0.963
+  hub-m3908: actual 47.14, bases 47.02, forecast 45.87 (80% 41.70 to 49.64); 160 past points matched, median child less base -0.89
+    inputs 47.021; kept [0] on 160 points; solved -0.104, +0.963
+  hub-m4140: actual 38.05, bases 37.63, forecast 36.84 (80% 32.66 to 40.60); 160 past points matched, median child less base -0.89
+    inputs 37.6323; kept [0] on 160 points; solved -0.104, +0.963
+  hub-m4479: actual 48.90, bases 48.71, forecast 47.50 (80% 43.33 to 51.26); 160 past points matched, median child less base -0.89
+    inputs 48.711; kept [0] on 160 points; solved -0.104, +0.963
+  median error, forecast 1.21, copy 0.19
+

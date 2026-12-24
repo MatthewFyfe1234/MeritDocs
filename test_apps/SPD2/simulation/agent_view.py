@@ -143,7 +143,7 @@ def _fingerprint(dataset):
     """The dataset's build and the shared forecasting code (simulation.reproduce's), so a cache made before either
        changed is not read."""
     from simulation import reproduce
-    h = hashlib.sha256(reproduce.fingerprint(DATA / dataset).encode())
+    h = hashlib.sha256(reproduce.fingerprint(business.dataset_dir(dataset)).encode())
     for f in reproduce.code_files():
         h.update(f.read_bytes())
     return h.hexdigest()
@@ -173,7 +173,7 @@ class Cache:
         self.on = dataset is not None and M is business.load_model(dataset)
         self.known, self.new, self.saved = {}, {}, time.time()
         if self.on:
-            self.fp, self.path = _fingerprint(dataset), DATA / dataset / "cache" / f"{name}.json"
+            self.fp, self.path = _fingerprint(dataset), business.dataset_dir(dataset) / "cache" / f"{name}.json"
             self.known = self._read()
 
     def _read(self):

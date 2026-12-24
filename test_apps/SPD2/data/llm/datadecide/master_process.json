@@ -1,0 +1,126 @@
+{
+  "jobs": [
+    {
+      "id": "training",
+      "name": "Training"
+    },
+    {
+      "id": "evaluation",
+      "name": "Evaluation"
+    }
+  ],
+  "steps": [
+    {
+      "id": "pretrain",
+      "name": "Pretrain",
+      "job": "training"
+    },
+    {
+      "id": "evaluate",
+      "name": "Evaluate",
+      "job": "evaluation"
+    }
+  ],
+  "arcs": [
+    {
+      "product": "The recipe's corpus",
+      "src": null,
+      "tgt": "pretrain",
+      "basis": "reasoned",
+      "source": "DataDecide: the evaluations' per-benchmark results, at each run's checkpoints"
+    },
+    {
+      "product": "The pretrained model",
+      "src": "pretrain",
+      "tgt": "evaluate",
+      "basis": "reasoned",
+      "source": "DataDecide: the evaluations' per-benchmark results, at each run's checkpoints"
+    },
+    {
+      "product": "The model, scored",
+      "src": "evaluate",
+      "tgt": null,
+      "basis": "reasoned",
+      "source": "DataDecide: the evaluations' per-benchmark results, at each run's checkpoints"
+    }
+  ],
+  "metrics": [
+    {
+      "name": "tokens",
+      "kind": "numerical",
+      "steps": [
+        "pretrain"
+      ]
+    },
+    {
+      "name": "arc_challenge",
+      "kind": "numerical",
+      "steps": [
+        "evaluate"
+      ]
+    },
+    {
+      "name": "arc_easy",
+      "kind": "numerical",
+      "steps": [
+        "evaluate"
+      ]
+    },
+    {
+      "name": "boolq",
+      "kind": "numerical",
+      "steps": [
+        "evaluate"
+      ]
+    },
+    {
+      "name": "csqa",
+      "kind": "numerical",
+      "steps": [
+        "evaluate"
+      ]
+    },
+    {
+      "name": "hellaswag",
+      "kind": "numerical",
+      "steps": [
+        "evaluate"
+      ]
+    },
+    {
+      "name": "mmlu",
+      "kind": "numerical",
+      "steps": [
+        "evaluate"
+      ]
+    },
+    {
+      "name": "openbookqa",
+      "kind": "numerical",
+      "steps": [
+        "evaluate"
+      ]
+    },
+    {
+      "name": "piqa",
+      "kind": "numerical",
+      "steps": [
+        "evaluate"
+      ]
+    },
+    {
+      "name": "socialiqa",
+      "kind": "numerical",
+      "steps": [
+        "evaluate"
+      ]
+    },
+    {
+      "name": "winogrande",
+      "kind": "numerical",
+      "steps": [
+        "evaluate"
+      ]
+    }
+  ]
+}

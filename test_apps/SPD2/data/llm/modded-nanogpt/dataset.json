@@ -1,0 +1,19 @@
+{
+  "name": "NanoGPT speedrun",
+  "description": "The NanoGPT speedrun's short track: each project the production of a record, an attempt to train a GPT-2 small model to 3.28 validation loss on FineWeb, on 8 H100s, faster than the record it builds on; the README's records the accepted ones, the pull requests claiming a record that none matches the others. Devised, optimised or tuned from the record built on (days), trained over seeds (each a run, in minutes, with its final validation loss), and reviewed as a pull request (days, and whether accepted); the model's components its code has the nodes, their alternatives their descriptors, the optimisers and kernels the tools, the contributors and the commenters the agents.",
+  "importer": "importers.import_modded_nanogpt",
+  "operators": {"minutes": "time", "days": "time"},
+  "uses": {
+           "days": ["devise", "optimise", "tune"],
+           "minutes": ["token-embedding", "attention", "mlp", "output-head", "position-encoding", "value-embeddings", "bigram-hash-embedding", "skip-connections", "token-embedding.smear", "output-head.backout", "position-encoding.kind", "attention.kind", "attention.QK-norm", "attention.gate", "attention.paired heads", "attention.XSA", "mlp.activation", "skip-connections.form", "output-head.logit softcap", "output-head.multi-token prediction"],
+           "final loss": ["token-embedding", "attention", "mlp", "output-head", "position-encoding", "value-embeddings", "bigram-hash-embedding", "skip-connections", "token-embedding.smear", "output-head.backout", "position-encoding.kind", "attention.kind", "attention.QK-norm", "attention.gate", "attention.paired heads", "attention.XSA", "mlp.activation", "skip-connections.form", "output-head.logit softcap", "output-head.multi-token prediction"]
+  },
+  "preparation": {"folds": {"kind": "time", "days": 7}},
+  "credit": {
+    "source": "Keller Jordan and contributors, modded-nanogpt",
+    "url": "https://github.com/KellerJordan/modded-nanogpt",
+    "citation": "Jordan, K. et al. modded-nanogpt: the NanoGPT speedrun, records, run logs and pull requests, GitHub, downloaded December 2026.",
+    "verify": "Check the repository's licence (MIT) for the logs' use before publishing."
+  },
+  "records": {"dated": "start", "elapsed": "days", "hours per unit": 24}
+}

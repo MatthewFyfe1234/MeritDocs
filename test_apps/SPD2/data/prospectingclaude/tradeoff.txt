@@ -1,0 +1,46 @@
+== llm-training energy  (made 2026-12-24 11:14)
+86 runs with train's minutes and energy; by benchmark, the rank correlation of minutes with energy (95% interval), and the runs on the front:
+  GovReport (80 runs): -0.85 (-0.89 to -0.77); front 6: 1.7 min 9.1 kWh (512), 1.7 min 9.0 kWh (512), 3.4 min 3.2 kWh (64), 9.7 min 1.6 kWh (8), 9.8 min 1.6 kWh (8), 9.8 min 1.6 kWh (8)
+    by accelerators, median minutes, energy kWh: 8 (30) 24.9, 2.9; 64 (30) 4.6, 3.6; 512 (20) 1.7, 9.3
+  C4 (6 runs): +0.00; front 2: 51.7 min 374.8 kWh (512), 51.7 min 374.4 kWh (512)
+    by accelerators, median minutes, energy kWh: 512 (6) 51.7, 377.7
+pass mark -0.3 or less, each benchmark with 20 or more runs: passed
+
+== llm-training scores  (made 2026-12-24 11:14)
+4485 models scored on all six; IFEval against the others' mean, rank correlation over all +0.65; within each method and size band with 30 or more:
+  finetuning, size 0 (533): +0.57
+  finetuning, size 1 (666): +0.62
+  finetuning, size 2 (746): +0.42
+  finetuning, size 3 (340): +0.38
+  finetuning, size 4 (44): +0.24
+  finetuning, size 5 (127): +0.55
+  merge, size 0 (104): +0.52
+  merge, size 1 (451): +0.66
+  merge, size 2 (780): +0.50
+  merge, size 3 (331): +0.29
+  scratch, size 0 (109): +0.51
+  scratch, size 1 (85): +0.67
+  scratch, size 2 (31): +0.29
+median +0.51 over 13 groups; pass mark -0.1 or less: not passed
+
+== llm-training choice  (made 2026-12-24 11:20)
+GovReport: 80 runs, 0 forecast by the model and the rule from their folds' past
+pass mark: not readable
+
+== llm-training choice others  (made 2026-12-24 11:28)
+GovReport: 80 runs, 80 forecast by the model and the rule from their folds' past
+  6 runs on the actual front
+  weight on time 0.0: the model's choice 25.0 min 3.0 kWh (8), regret 1.17; the rule's regret 1.17; random 1.67
+  weight on time 0.1: the model's choice 9.8 min 1.6 kWh (8), regret 0.00; the rule's regret 1.15; random 1.45
+  weight on time 0.2: the model's choice 9.8 min 1.6 kWh (8), regret 0.00; the rule's regret 1.13; random 1.23
+  weight on time 0.3: the model's choice 9.8 min 1.6 kWh (8), regret 0.00; the rule's regret 1.10; random 1.02
+  weight on time 0.4: the model's choice 4.6 min 3.7 kWh (64), regret 0.61; the rule's regret 0.61; random 0.80
+  weight on time 0.5: the model's choice 3.9 min 3.8 kWh (64), regret 0.33; the rule's regret 0.39; random 0.58
+  weight on time 0.6: the model's choice 3.9 min 3.8 kWh (64), regret 0.19; the rule's regret 0.27; random 0.48
+  weight on time 0.7: the model's choice 1.7 min 9.5 kWh (512), regret 0.10; the rule's regret 0.10; random 0.50
+  weight on time 0.8: the model's choice 1.7 min 9.5 kWh (512), regret 0.04; the rule's regret 0.04; random 0.72
+  weight on time 0.9: the model's choice 1.7 min 9.5 kWh (512), regret 0.04; the rule's regret 0.04; random 1.00
+  weight on time 1.0: the model's choice 1.7 min 9.3 kWh (512), regret 0.03; the rule's regret 0.03; random 1.28
+mean regret: the model 0.23, the rule 0.55, random 0.97; the model's choice on the front at 0 of 11 weights
+pass mark on the front at 8 or more and under half random's regret: not passed
+

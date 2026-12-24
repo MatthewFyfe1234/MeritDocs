@@ -1,0 +1,122 @@
+{
+  "jobs": [
+    {
+      "id": "development",
+      "name": "Development"
+    },
+    {
+      "id": "evaluation",
+      "name": "Evaluation"
+    }
+  ],
+  "steps": [
+    {
+      "id": "fine-tuning",
+      "name": "Fine-tune",
+      "job": "development"
+    },
+    {
+      "id": "merging",
+      "name": "Merge",
+      "job": "development"
+    },
+    {
+      "id": "training",
+      "name": "Training",
+      "job": "development"
+    },
+    {
+      "id": "evaluation",
+      "name": "UGI evaluation",
+      "job": "evaluation"
+    }
+  ],
+  "arcs": [
+    {
+      "product": "The base models' weights",
+      "src": null,
+      "tgt": "fine-tuning",
+      "basis": "reasoned",
+      "source": "UGI leaderboard: its table; the Hugging Face hub: the model's card, its base models"
+    },
+    {
+      "product": "The bases' weights",
+      "src": null,
+      "tgt": "merging",
+      "basis": "reasoned",
+      "source": "UGI leaderboard: its table; the Hugging Face hub: the model's card, its base models"
+    },
+    {
+      "product": "The training data",
+      "src": null,
+      "tgt": "training",
+      "basis": "reasoned",
+      "source": "UGI leaderboard: its table; the Hugging Face hub: the model's card, its base models"
+    },
+    {
+      "product": "The model",
+      "src": "fine-tuning",
+      "tgt": "evaluation",
+      "basis": "reasoned",
+      "source": "UGI leaderboard: its table; the Hugging Face hub: the model's card, its base models"
+    },
+    {
+      "product": "The model",
+      "src": "merging",
+      "tgt": "evaluation",
+      "basis": "reasoned",
+      "source": "UGI leaderboard: its table; the Hugging Face hub: the model's card, its base models"
+    },
+    {
+      "product": "The model",
+      "src": "training",
+      "tgt": "evaluation",
+      "basis": "reasoned",
+      "source": "UGI leaderboard: its table; the Hugging Face hub: the model's card, its base models"
+    },
+    {
+      "product": "The model, scored",
+      "src": "evaluation",
+      "tgt": null,
+      "basis": "reasoned",
+      "source": "UGI leaderboard: its table; the Hugging Face hub: the model's card, its base models"
+    }
+  ],
+  "metrics": [
+    {
+      "name": "W/10",
+      "kind": "numerical",
+      "steps": [
+        "evaluation"
+      ]
+    },
+    {
+      "name": "W/10-Direct",
+      "kind": "numerical",
+      "steps": [
+        "evaluation"
+      ]
+    },
+    {
+      "name": "W/10-Adherence",
+      "kind": "numerical",
+      "steps": [
+        "evaluation"
+      ]
+    },
+    {
+      "name": "UGI",
+      "kind": "numerical",
+      "steps": [
+        "evaluation"
+      ]
+    },
+    {
+      "name": "NatInt",
+      "kind": "numerical",
+      "steps": [
+        "evaluation"
+      ]
+    }
+  ]
+}

@@ -362,6 +362,7 @@
     4.8	  0.4	  2400	2026-12-17	transfer scales "resolution.case type" duration "Consumer credit" --out=transfer-consumer-credit.txt
     4.8	  1.1	   500	2026-12-21	per_domain sf-buildings
     4.8	  0.4	  3080	2026-12-22	one_or_several msha
+    4.8	  0.3	   500	2026-12-24	step_weight llm-training IFEval
     4.7	  0.8	   198	2026-12-22	learning_curve nyc-trees
     4.7	  0.6	   500	2026-12-18	fit_variants taipei robust
     4.7	  0.4	 27936	2026-12-16	workers handover-like mimic-iv-hospital
@@ -996,6 +997,8 @@
     1.0	  0.2	   500	2026-12-23	descriptors llm-training metric=MATH_Lvl_5 backoff=5
     1.0	  0.2	   500	2026-12-23	descriptors llm-training metric=MMLU-PRO backoff=5
     1.0	  0.3	   500	2026-12-23	descriptors llm-training metric=IFEval backoff=10
+    1.0	  0.5	   323	2026-12-23	commons llm-training curve metric=BBH backoff=20
+    1.0	  0.5	   323	2026-12-23	commons llm-training curve metric=MMLU-PRO backoff=20
     0.9	  0.2	   500	2026-12-23	running_bound llm-training
     0.9	  0.4	   500	2026-12-23	baseline_floor llm-training
     0.9	  0.2	   500	2026-12-17	evaluation scales duration 300
@@ -1031,6 +1034,7 @@
     0.9	  0.3	   500	2026-12-23	descriptors llm-training metric=MMLU-PRO plus=base.owner
     0.9	  0.3	   500	2026-12-23	descriptors llm-training metric=MATH_Lvl_5 plus=base.owner
     0.9	  0.3	   500	2026-12-23	descriptors llm-training metric=MUSR plus=base.owner
+    0.9	  0.5	   310	2026-12-23	commons llm-training curve metric=MATH_Lvl_5 backoff=20
     0.8	  0.1	   500	2026-12-23	evaluation llm-training rounds
     0.8	  0.1	   200	2026-12-23	firm_size llm-training clustered
     0.8	  0.4	 56105	2026-12-18	step_spread nyc-trees
@@ -1313,6 +1317,8 @@
     0.4	  0.2	   500	2026-12-23	evaluation llm-training MUSR
     0.4	  0.2	   500	2026-12-23	evaluation llm-training MMLU-PRO
     0.4	  0.2	   500	2026-12-23	descriptors llm-training only=model metric=MMLU-PRO
+    0.4	  0.1	   300	2026-12-23	small_runs datadecide below
+    0.4	  0.1	   300	2026-12-23	small_runs datadecide fit
     0.3	  0.0	     1	2026-12-23	proper_scores llm-training
     0.3	  0.4	   320	2026-12-22	pairs washington
     0.3	  0.4	     0	2026-12-22	effects_hold washington
@@ -1437,6 +1443,8 @@
     0.3	  0.2	   500	2026-12-23	descriptors llm-training less=base.model,base.MATH_Lvl_5 metric=MATH_Lvl_5
     0.3	  0.1	   300	2026-12-23	node_presence llm-training metric=IFEval
     0.3	  0.1	   300	2026-12-23	node_presence llm-training metric=MMLU-PRO
+    0.3	  0.2	   323	2026-12-23	restricted llm-training metric=MMLU-PRO backoff=20 delays=90,180
+    0.3	  0.2	   310	2026-12-23	restricted llm-training metric=MATH_Lvl_5 backoff=20 delays=90,180
     0.2	  0.1	     4	2026-12-23	forgetting llm-training
     0.2	  0.1	   100	2026-12-23	linkage llm-training
     0.2	  0.4	     0	2026-12-22	two_agents washington power start
@@ -1627,6 +1635,7 @@
     0.2	  0.1	   323	2026-12-23	commons llm-training metric=IFEval
     0.2	  0.1	   323	2026-12-23	commons llm-training metric=MMLU-PRO
     0.2	  0.1	 10096	2026-12-23	shock llm-training
+    0.2	  0.2	   323	2026-12-23	restricted llm-training metric=BBH backoff=20 delays=90,180
     0.1	  0.1	   500	2026-12-23	descriptors llm-training without=safeguards_removed metric=IFEval
     0.1	  0.1	  1820	2026-12-23	one_or_several llm-training
     0.1	  0.1	   520	2026-12-23	decline llm-training rolling
@@ -2080,6 +2089,42 @@
     0.1	  0.1	      	2026-12-23	step_vs_whole llm-training GPQA copy
     0.1	  0.1	      	2026-12-23	step_vs_whole llm-training MATH_Lvl_5 copy
     0.1	  0.1	      	2026-12-23	step_vs_whole llm-training MUSR copy
+    0.1	  0.1	     0	2026-12-23	effects_hold llm-training metric=IFEval step=leaderboard agent=upload batch least=5 within=model.architecture
+    0.1	  0.1	     0	2026-12-23	effects_hold llm-training metric=MMLU-PRO step=leaderboard agent=upload batch least=5 within=model.architecture
+    0.1	  0.1	     0	2026-12-23	effects_hold llm-training metric=BBH step=leaderboard agent=upload batch least=5 within=model.architecture
+    0.1	  0.1	     0	2026-12-23	effects_hold llm-training metric=GPQA step=leaderboard agent=upload batch least=5 within=model.architecture
+    0.1	  0.1	     0	2026-12-23	effects_hold llm-training metric=MATH_Lvl_5 step=leaderboard agent=upload batch least=5 within=model.architecture
+    0.1	  0.1	     0	2026-12-23	effects_hold llm-training metric=MUSR step=leaderboard agent=upload batch least=5 within=model.architecture
+    0.1	  0.1	      	2026-12-23	step_vs_whole llm-training BBH copy carried
+    0.1	  0.1	      	2026-12-23	step_vs_whole llm-training MMLU-PRO copy carried
+    0.1	  0.1	      	2026-12-23	step_vs_whole llm-training MATH_Lvl_5 copy carried
+    0.1	  0.1	      	2026-12-23	step_vs_whole llm-training IFEval copy carried
+    0.1	  0.1	      	2026-12-23	step_vs_whole llm-training GPQA copy carried
+    0.1	  0.1	      	2026-12-23	step_vs_whole llm-training MUSR copy carried
+    0.1	  0.0	    82	2026-12-23	evaluation modded-nanogpt minutes
+    0.1	  0.1	   500	2026-12-23	evaluation datadecide arc_challenge
+    0.1	  0.1	   500	2026-12-23	evaluation datadecide arc_easy
+    0.1	  0.1	   500	2026-12-23	evaluation datadecide boolq
+    0.1	  0.1	   500	2026-12-23	evaluation datadecide csqa
+    0.1	  0.1	   500	2026-12-23	evaluation datadecide hellaswag
+    0.1	  0.1	   500	2026-12-23	evaluation datadecide mmlu
+    0.1	  0.1	   500	2026-12-23	evaluation datadecide openbookqa
+    0.1	  0.1	   500	2026-12-23	evaluation datadecide piqa
+    0.1	  0.1	   500	2026-12-23	evaluation datadecide socialiqa
+    0.1	  0.1	   500	2026-12-23	evaluation datadecide winogrande
+    0.1	  0.1	    25	2026-12-23	small_runs datadecide forecast
+    0.1	  0.1	      	2026-12-23	lineage llm-training inherited
+    0.1	  0.1	      	2026-12-23	lineage llm-training concentrated
+    0.1	  0.1	      	2026-12-23	lineage llm-training inherited tags
+    0.1	  0.1	      	2026-12-23	lineage llm-training speed
+    0.1	  0.1	      	2026-12-23	lineage llm-training cost
+    0.1	  0.1	      	2026-12-23	lineage llm-training uptake
+    0.1	  0.1	      	2026-12-23	disclosure llm-training
+    0.1	  0.1	      	2026-12-23	leakage llm-training
+    0.1	  0.1	      	2026-12-23	lineage llm-training inherited control
+    0.1	  0.1	   500	2026-12-23	categorical llm-training safeguards_removed upload:yes uses=base.safeguards_removed,base.owner all=base.safeguards_removed:no
+    0.1	  0.1	   500	2026-12-23	categorical llm-training safeguards_removed upload:yes all=base.safeguards_removed:no
+    0.1	  0.1	      	2026-12-24	lineage llm-training fades
     0.0	  0.0	   480	2026-12-23	method_planted llm-training
     0.0	  0.0	      	2026-12-23	measure_diffusion llm-training
     0.0	  0.0	    16	2026-12-23	demand_steps llm-training
@@ -2400,3 +2445,33 @@
     0.0	  0.0	      	2026-12-23	step_vs_whole llm-training MUSR
     0.0	  0.0	    54	2026-12-23	new_method llm-training metric=days
     0.0	  0.0	      	2026-12-23	selection_follows llm-training uptake
+    0.0	  0.0	      	2026-12-23	numeric_trace llm-training BBH copy n=12
+    0.0	  0.0	      	2026-12-23	numeric_trace llm-training MMLU-PRO copy n=12
+    0.0	  0.0	    19	2026-12-23	techniques modded-nanogpt credit
+    0.0	  0.0	    19	2026-12-23	techniques modded-nanogpt carried
+    0.0	  0.0	      	2026-12-23	techniques modded-nanogpt spread
+    0.0	  0.0	      	2026-12-23	techniques modded-nanogpt accepted
+    0.0	  0.0	      	2026-12-23	small_runs datadecide order
+    0.0	  0.0	      	2026-12-23	small_runs datadecide cost
+    0.0	  0.0	    69	2026-12-23	room modded-nanogpt
+    0.0	  0.0	    69	2026-12-23	effects_hold modded-nanogpt
+    0.0	  0.0	      	2026-12-23	techniques modded-nanogpt saved
+    0.0	  0.0	      	2026-12-23	small_runs datadecide early
+    0.0	  0.0	    84	2026-12-23	techniques modded-nanogpt rivals
+    0.0	  0.0	      	2026-12-23	step_vs_whole llm-training BBH copy scrambled
+    0.0	  0.0	      	2026-12-23	step_vs_whole llm-training MMLU-PRO copy scrambled
+    0.0	  0.0	      	2026-12-23	techniques modded-nanogpt scrambled
+    0.0	  0.0	      	2026-12-23	small_runs datadecide scrambled
+    0.0	  0.0	      	2026-12-23	step_vs_whole llm-training MATH_Lvl_5 copy scrambled
+    0.0	  0.0	      	2026-12-23	step_energy llm-training
+    0.0	  0.0	   500	2026-12-23	categorical llm-training safeguards_removed upload:yes uses=base.safeguards_removed all=base.safeguards_removed:no
+    0.0	  0.0	      	2026-12-24	adoption llm-training
+    0.0	  0.0	      	2026-12-24	lineage llm-training upstream
+    0.0	  0.0	      	2026-12-24	tradeoff llm-training energy
+    0.0	  0.0	      	2026-12-24	tradeoff llm-training scores
+    0.0	  0.0	      	2026-12-24	tradeoff llm-training choice
+    0.0	  0.0	    80	2026-12-24	tradeoff llm-training choice others
+    0.0	  0.0	      	2026-12-24	lineage ugi passes
+    0.0	  0.0	      	2026-12-24	lineage ugi owners
+    0.0	  0.0	      	2026-12-24	lineage llm-training datasets
+    0.0	  0.0	      	2026-12-24	lineage ugi adopted

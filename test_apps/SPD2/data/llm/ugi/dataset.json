@@ -1,0 +1,19 @@
+{
+  "name": "UGI leaderboard",
+  "description": "The UGI leaderboard's models: each open model a project, its willingness to answer what models commonly refuse (W/10) and its other scores recorded at UGI's evaluation; the model by its method (fine-tuned, merged or a foundation), its bases from its hub card, its parameters and whether its name or tags say its safeguards were removed.",
+  "importer": "importers.import_ugi",
+  "uses": {
+           "W/10": ["model.parameters", "model.thinking", "model.safeguards removed", "finetuning", "merge", "foundation"],
+           "W/10-Direct": ["model.parameters", "model.thinking", "model.safeguards removed", "finetuning", "merge", "foundation"],
+           "W/10-Adherence": ["model.parameters", "model.thinking", "model.safeguards removed", "finetuning", "merge", "foundation"],
+           "UGI": ["model.parameters", "model.thinking", "model.safeguards removed", "finetuning", "merge", "foundation"],
+           "NatInt": ["model.parameters", "model.thinking", "model.safeguards removed", "finetuning", "merge", "foundation"]
+  },
+  "preparation": {"folds": {"kind": "time", "months": 6}},
+  "credit": {
+    "source": "UGI Leaderboard (Uncensored General Intelligence), a Hugging Face Space, with the Hugging Face hub's model cards",
+    "url": "https://huggingface.co/spaces/DontPlanToEnd/UGI-Leaderboard",
+    "citation": "DontPlanToEnd, UGI Leaderboard. Table downloaded 24 December 2026; the models' hub cards fetched the same day.",
+    "verify": "The test questions are private and one person maintains the leaderboard; check its terms before publishing."
+  }
+}

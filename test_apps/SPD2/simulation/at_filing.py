@@ -39,7 +39,7 @@ from simulation.derivations import flatten, partial
 
 def selections(M, dataset):
     """{project: its selection at filing}, and how many projects lost a part."""
-    trees = json.loads((DATA / dataset / "selections.json").read_text(encoding="utf-8"))
+    trees = json.loads((business.dataset_dir(dataset) /"selections.json").read_text(encoding="utf-8"))
     first, began = {}, {}
     for r in M["trace"]:
         if r.time:
@@ -117,8 +117,8 @@ def known_after(dataset, step, days):
     """{project: its selection as expected the given days after the step ended}, the selection as it ended where the
        step is untimed."""
     M = business.load_model(dataset)
-    trees = json.loads((DATA / dataset / "selections.json").read_text(encoding="utf-8"))
-    events = json.loads((DATA / dataset / "source" / "arrivals.json").read_text(encoding="utf-8"))
+    trees = json.loads((business.dataset_dir(dataset) /"selections.json").read_text(encoding="utf-8"))
+    events = json.loads((business.dataset_dir(dataset) /"source" / "arrivals.json").read_text(encoding="utf-8"))
     times = preparation.step_times(M)
     given = preparation.settings(dataset)
     timed = evaluation.timed_only(M)["selections"] if given.get("timed only") else M["selections"]

@@ -1,0 +1,10 @@
+86 runs with power measured, 4 agents; median power, kW: evaluate 47.1, initialise 6.5, train 53.1
+  train above initialise: 34 of 40 runs, 85%; pass mark 90%
+  train above evaluate: 86 of 86 runs, 100%; pass mark 75%
+  dell (10 runs): evaluate 59.4, initialise 52.1, train 65.2
+  lenovo (10 runs): evaluate 9.5, initialise 9.8, train 9.6
+  smc-ac-power (33 runs): evaluate 47.3, initialise 4.8, train 53.1
+  smc-dc-power (33 runs): evaluate 46.3, initialise 4.6, train 52.2
+  evaluate: a median 10.9% of the energy measured whole, 12.1% of those steps' minutes
+  train: a median 89.1% of the energy measured whole, 87.9% of those steps' minutes
+pass mark both: not passed

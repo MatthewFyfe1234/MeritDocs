@@ -1,0 +1,15 @@
+4485 models scored on all six; IFEval against the others' mean, rank correlation over all +0.65; within each method and size band with 30 or more:
+  finetuning, size 0 (533): +0.57
+  finetuning, size 1 (666): +0.62
+  finetuning, size 2 (746): +0.42
+  finetuning, size 3 (340): +0.38
+  finetuning, size 4 (44): +0.24
+  finetuning, size 5 (127): +0.55
+  merge, size 0 (104): +0.52
+  merge, size 1 (451): +0.66
+  merge, size 2 (780): +0.50
+  merge, size 3 (331): +0.29
+  scratch, size 0 (109): +0.51
+  scratch, size 1 (85): +0.67
+  scratch, size 2 (31): +0.29
+median +0.51 over 13 groups; pass mark -0.1 or less: not passed

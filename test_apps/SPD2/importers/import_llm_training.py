@@ -45,10 +45,11 @@ from importers.common import build, declare_uses, hours, instance, numbered, num
 
 DATASET_ID = "llm-training"
 RECORDS = records_as("start", "minutes", 1 / 60)       # dated when the step began, timed in minutes
-SOURCE = DATA / DATASET_ID / "source" / "mlperf-training"
-HUB = DATA / DATASET_ID / "source" / "hub"
-BOARD = DATA / DATASET_ID / "source" / "open-llm-leaderboard-contents.jsonl"
-REQUESTS = DATA / DATASET_ID / "source" / "leaderboard-requests"
+SOURCES = DATA / "llm" / DATASET_ID / "source"         # the three LLM sources' raw data (moved to data/llm, 2026-12-24)
+SOURCE = SOURCES / "mlperf-training"
+HUB = SOURCES / "hub"
+BOARD = SOURCES / "open-llm-leaderboard-contents.jsonl"
+REQUESTS = SOURCES / "leaderboard-requests"
 LINE = re.compile(r":::MLLOG (\{.*\})")
 F = "%Y-%m-%d %H:%M:%S"
 
@@ -83,6 +84,20 @@ STEP_OF = {"continued": "continuing", "finetuning": "fine-tuning", "merge": "mer
 # the six benchmarks, each a metric at the leaderboard's evaluation, by their normalised scores
 BENCH = ["IFEval", "BBH", "MATH Lvl 5", "GPQA", "MUSR", "MMLU-PRO"]
 UNSAFE = re.compile(r"uncensor|abliterat", re.I)        # safeguards removed, as the name or tags say
+# (2026-12-23, a review) a named dataset drawn from a benchmark's source, by its name: the model's descriptor "names
+# <benchmark> data", yes or no where its card names any dataset; the datasets' names stay unkept
+SOURCE_OF = {"IFEval": re.compile(r"ifeval", re.I), "BBH": re.compile(r"\bbbh\b|big.?bench", re.I),
+             "MATH Lvl 5": re.compile(r"hendrycks|competition.?math|\bmath\b", re.I),
+             "GPQA": re.compile(r"gpqa", re.I), "MUSR": re.compile(r"musr", re.I),
+             "MMLU-PRO": re.compile(r"mmlu", re.I)}
+# (2026-12-23, a review) three tags a card carries and a child may copy, neutral to safety, for a control of the
+# flag's inheritance: the model's descriptor "tagged <name>", yes or no where its card is read; read by no metric
+NEUTRAL = {"en": "tagged en", "model-index": "tagged model-index", "license:apache-2.0": "tagged apache-2.0"}
+
+
+def unsafe(name, info):
+    """Whether a model's safeguards were removed, as its name or tags say."""
+    return bool(UNSAFE.search(" ".join([name] + list(info.get("tags") or []))))
 JOBS = {"setup": "Set-up", "development": "Development", "publication": "Publication", "evaluation": "Evaluation"}
 BASIS = "MLCommons, MLPerf Training results: the run's log, its start and stop events"
 HUB_BASIS = "Open LLM Leaderboard and the Hugging Face hub: the model's base, creation, commits and submission"
@@ -102,8 +117,9 @@ MLPERF_ROOT = [("parameters", NUM), ("target", NUM), ("corpus", CAT), ("accelera
                ("optimiser", CAT), ("learning rate", NUM), ("warm-up steps", NUM), ("weight decay", NUM),
                ("gradient clip", NUM), ("batch size", NUM), ("gradient accumulation", NUM)]
 HUB_ROOT = [("architecture", CAT), ("precision", CAT), ("mixture of experts", CAT), ("generation", NUM),
-            ("safeguards removed", CAT), ("datasets", NUM), ("official provider", CAT), ("downloads", NUM),
-            ("likes", NUM)]
+            ("safeguards removed", CAT), ("safeguards flagged by", CAT), ("datasets", NUM), ("official provider", CAT),
+            ("downloads", NUM), ("likes", NUM)] + [(f"names {b} data", CAT) for b in BENCH] + \
+           [(d, CAT) for d in NEUTRAL.values()]
 # official provider (2026-12-23): the leaderboard's mark for the large labs' own models, so a test can split owners
 # into labs and the community; read by no metric. Downloads and likes (2026-12-23), the hub's counts when its cards
 # were downloaded, undated, so a test reading them as later use holds the model's age; read by no metric
@@ -122,9 +138,11 @@ OPTIONS = [("pretraining", "Pretraining", [("sequence length", NUM)]),
            ("lora", "LoRA fine-tuning", [("rank", NUM), ("alpha", NUM)]),
            ("scratch", "Trained from scratch", []), ("continued", "Continued pretraining", []),
            ("finetuning", "Fine-tuning", [("kind", CAT), ("tagged", CAT)]), ("merge", "Merge", [("method", CAT)]),
-           ("base", "Base model", [("model", CAT), ("owner", CAT)] + [(b, NUM) for b in BENCH]),
+           ("base", "Base model", [("model", CAT), ("owner", CAT), ("safeguards removed", CAT)]
+            + [(b, NUM) for b in BENCH]),
            ("publication", "Publication", [("licence", CAT), ("chat template", CAT), ("sender", CAT),
-                                           ("sent by the owner", CAT), ("failed requests", NUM), ("weight type", CAT)])]
+                                           ("sent by the owner", CAT), ("failed requests", NUM), ("weight type", CAT),
+                                           ("on the hub", CAT)])]
 # the publication's request (2026-12-23): who sent the model to the leaderboard (numbered), whether its owner, and the
 # evaluations of it that failed before; the weights' type as uploaded; read by no metric
 SERVES = {"pretraining": ["initialise", "train", "evaluate"], "lora": ["initialise", "train", "evaluate"],
@@ -223,21 +241,48 @@ def read():
         run = f.stem.removeprefix("result_")
         project = f"{slug(f'{rnd} {org} {name} {bench}')}--{run}"   # the submission, then the run: halves by submission
         tool = slug(f"{org} {name}")
-        runs.append((project, org, tool, name, bench, system(round_dir, f.parts[-5], name), first, ev, energy(f)))
+        runs.append((project, org, tool, name, bench, system(round_dir, f.parts[-5], name), first, ev, energy(f, ev)))
     return runs, dropped
 
 
-def energy(f):
-    """The run's energy in kWh (2026-12-23), where its power was measured (rounds v4.0 on, a few systems): each node's
-       readings, in watts, over the time to the next; None where not measured."""
+def energy(f, ev):
+    """The run's energy in kWh by step (2026-12-23), where its power was measured (rounds v4.0 on, a few systems):
+       each node's readings, in watts, over the time to the next, each to the step its start falls in, as times
+       bounds them (Initialise init_start to init_stop, Evaluate each eval_start to eval_stop, Train the rest of the
+       run), readings outside every step left out. ({step: kWh} for the steps measured whole, {step: mean kW over its
+       readings}, the share of Initialise measured): the measurement mostly starts after init_start, so Initialise's
+       energy is kept only where measured whole, its power wherever read."""
     nodes = sorted((f.parent / "power" / f.stem).glob("*.txt"))
-    if not nodes:
+    first, evals, start = {}, [], None
+    for e in ev:
+        first.setdefault(e["key"], e["time_ms"])
+        if e["key"] == "eval_start":
+            start = e["time_ms"]
+        elif e["key"] == "eval_stop" and start is not None:
+            evals.append((start, e["time_ms"]))
+            start = None
+
+    def step(t):
+        if first["init_start"] <= t < first["init_stop"]:
+            return "initialise"
+        if first["run_start"] <= t < first["run_stop"]:
+            return "evaluate" if any(a <= t < b for a, b in evals) else "train"
         return None
-    joules = 0.0
+    joules, seconds, measured = {}, {}, []
     for node in nodes:
         readings = [e for e in events(node) if e["key"] == "power_reading" and isinstance(e.get("value"), (int, float))]
-        joules += sum(a["value"] * (b["time_ms"] - a["time_ms"]) / 1000 for a, b in zip(readings, readings[1:]))
-    return joules / 3.6e6 if joules else None
+        if readings:
+            measured.append(readings[0]["time_ms"])
+        for a, b in zip(readings, readings[1:]):
+            if (s := step(a["time_ms"])):
+                dt = (b["time_ms"] - a["time_ms"]) / 1000
+                joules[s] = joules.get(s, 0) + a["value"] * dt
+                seconds[s] = seconds.get(s, 0) + dt / len(nodes)       # the step's time, each node read over it
+    span = first["init_stop"] - first["init_start"]
+    covered = (first["init_stop"] - max(first["init_start"], max(measured))) / span if measured and span > 0 else None
+    whole = {s: j / 3.6e6 for s, j in joules.items() if j and (s != "initialise" or (covered or 0) >= 0.95)}
+    power = {s: joules[s] / seconds[s] / 1000 for s in joules if seconds.get(s)}
+    return whole, power, covered
 
 
 def card(name):
@@ -316,16 +361,26 @@ def hub(dropped):
             values = {"method": m.group(1).lower()} if m else {}
         model = {"parameters": number(r.get("#Params (B)")), "architecture": r.get("Architecture") or None,
                  "precision": r.get("Precision") or None, "mixture of experts": yes(r.get("MoE")),
-                 "safeguards removed": yes(UNSAFE.search(" ".join([name] + list(info.get("tags") or [])))),
+                 "safeguards removed": yes(unsafe(name, info)),
+                 # which said so (2026-12-23, a review: a child often keeps its base's name), None where neither
+                 "safeguards flagged by": ("name" if UNSAFE.search(name) else "tags only") if unsafe(name, info)
+                 else None,
                  "generation": number(r.get("Generation")), "official provider": yes(r.get("Official Providers")),
                  "downloads": info.get("downloads"), "likes": info.get("likes")}
         datasets = ((info.get("cardData") or {}).get("datasets"))
         if isinstance(datasets, list) and datasets:
             model["datasets"] = len(datasets)
+        named = named_datasets(info)
+        if named:
+            model.update({f"names {b} data": yes(any(p.search(d) for d in named)) for b, p in SOURCE_OF.items()})
+        if info:
+            tags = {t.lower() for t in info.get("tags") or []}
+            model.update({d: yes(t in tags) for t, d in NEUTRAL.items()})
         model = {k: v for k, v in model.items() if v is not None}
         parts = [instance(project, method, values),
                  instance(project, "publication", {k: v for k, v in {
-                     "licence": r.get("Hub License") or None, "chat template": yes(r.get("Chat Template"))}.items()
+                     "licence": r.get("Hub License") or None, "chat template": yes(r.get("Chat Template")),
+                     "on the hub": yes(r.get("Available on the hub"))}.items()
                      if v is not None})]
         bases = bases_of(name, r, info)
         created = info.get("createdAt")
@@ -336,8 +391,11 @@ def hub(dropped):
             scored = {}
             if b in first and first[b]["Submission Date"][:10] <= submitted:     # known when the model was submitted
                 scored = {s: round(number(first[b][s]), 3) for s in BENCH if number(first[b].get(s)) is not None}
+            # the base's flag (2026-12-23, a review), where it is on the leaderboard, as its own is read
+            flag = {"safeguards removed": yes(unsafe(b, card(b)[0]))} if b in first else {}
             parts.append(instance(project, "base", {"model": model_id.get(b) or base_id[b],
-                                                    "owner": person[b.split("/")[0]], **scored}, key=f"base-{k}"))
+                                                    "owner": person[b.split("/")[0]], **flag, **scored},
+                                  key=f"base-{k}"))
         step = STEP_OF.get(method)
         if step and not bases:
             dropped[f"hub: (no {step}) no base named"] += 1
@@ -364,6 +422,9 @@ def hub(dropped):
                                         if a.get("user")))
                 # in minutes (2026-12-23, a review): the dataset's one elapsed metric, so a test reads Upload's span
                 trace.append(record(project, "upload", stamp(created), "minutes", round(max(0.0, span) * 1440, 1),
+                                    agents=by or [owner]))
+                # the flag as the upload's outcome (2026-12-23, a review), so the model can forecast it
+                trace.append(record(project, "upload", stamp(created), "safeguards removed", yes(unsafe(name, info)),
                                     agents=by or [owner]))
                 # (2026-12-23) the wait from the last commit to the submission is no step: no work, the product's
                 # own time between steps, and set by the leaderboard's start for the models older than it
@@ -447,7 +508,7 @@ def derive():
         accelerator.setdefault(a.lower(), a)
     accelerator.update(CHIP)
     selections, trace, tools = {}, [], {}
-    families, memory_missing = Counter(), 0
+    families, memory_missing, init_covered = Counter(), 0, []
     value = lambda k: number((first.get(k) or {}).get("value"))
     kept = lambda vs: {n: x for n, x in vs.items() if x is not None}
     for project, org, tool, name, bench, info, first, ev, kwh in runs:
@@ -500,13 +561,25 @@ def derive():
                                     round(q, 4), agents=[agent], tools=[tool, stack]))
         else:
             dropped["(kept) no evaluation logged"] += 1
-        if kwh is not None:                              # the run's energy (2026-12-23), at Train, where most is used
-            trace.append(record(project, "train", when(first["run_start"]["time_ms"]), "energy kWh", round(kwh, 3),
-                                agents=[agent], tools=[tool, stack]))
+        by_step, power, covered = kwh                    # the run's energy by step (2026-12-23, before at Train alone)
+        starts = {s: t0 for s, (t0, _) in times(ev).items()}
+        for s, k in by_step.items():
+            trace.append(record(project, s, when(starts[s]), "energy kWh", round(k, 4), agents=[agent],
+                                tools=[tool, stack]))
+        for s, kw in power.items():                      # and its power, over the step's measured part
+            trace.append(record(project, s, when(starts[s]), "power kW", round(kw, 3), agents=[agent],
+                                tools=[tool, stack]))
+        if power and covered is not None:
+            init_covered.append(covered)
     orgs = {slug(o): o.replace("_", " ") for _, o, *_ in runs}
     print(f"{len(runs)} runs, {len({p.split('--')[0] for p, *_ in runs})} submissions, {len(orgs)} organisations, "
           f"{len(tools)} systems; by benchmark {dict(Counter(r[4] for r in runs))}; "
           f"left out: {dict(dropped)}")
+    if init_covered:
+        print(f"power by step on {len(init_covered)} runs, Initialise read on {sum(c > 0 for c in init_covered)}, "
+              f"its energy kept on {sum(c >= 0.95 for c in init_covered)}; Initialise measured over a median "
+              f"{sorted(init_covered)[len(init_covered) // 2]:.0%} of it ({min(init_covered):.0%} to "
+              f"{max(init_covered):.0%})")
     roots = [s["values"] for s in selections.values()]
     print(f"accelerators {Counter(h.get('accelerator') for h in roots).most_common()}; memory (GB) "
           f"{Counter(h.get('accelerator memory') for h in roots).most_common()}")
@@ -546,10 +619,12 @@ def derive():
                         "steps": ["initialise", "train", "evaluate", "upload"]},
                        {"name": "rounds", "kind": "numerical", "steps": ["train"]},
                        {"name": "first evaluation", "kind": "numerical", "steps": ["evaluate"]},
-                       {"name": "energy kWh", "kind": "numerical", "steps": ["train"]},
+                       {"name": "energy kWh", "kind": "numerical", "steps": ["initialise", "train", "evaluate"]},
+                       {"name": "power kW", "kind": "numerical", "steps": ["initialise", "train", "evaluate"]},
                        {"name": "queue days", "kind": "numerical", "steps": ["leaderboard"]},
                        {"name": "days", "kind": "numerical", "steps": ["continuing", "fine-tuning", "merging"]},
-                       {"name": "CO2 kg", "kind": "numerical", "steps": ["leaderboard"]}]
+                       {"name": "CO2 kg", "kind": "numerical", "steps": ["leaderboard"]},
+                       {"name": "safeguards removed", "kind": "categorical", "steps": ["upload"]}]
                       + [{"name": b, "kind": "numerical", "steps": ["leaderboard"], "better": "more"}
                          for b in BENCH]},                       # a score, higher the better (2026-12-23)
           specification(root),
@@ -562,9 +637,13 @@ def derive():
     declare_uses(DATASET_ID, "rounds", MLPERF_USES)
     declare_uses(DATASET_ID, "first evaluation", MLPERF_USES)
     declare_uses(DATASET_ID, "energy kWh", MLPERF_USES)
+    declare_uses(DATASET_ID, "power kW", MLPERF_USES)
     declare_uses(DATASET_ID, "queue days", ["model.parameters"])
     declare_uses(DATASET_ID, "days", HUB_USES)
     declare_uses(DATASET_ID, "CO2 kg", ["model.parameters", "model.precision"])
+    # the flag at Upload (2026-12-23) read by the model's own descriptors, the flag's own left out; a test reads the
+    # lineage in their place (simulation.categorical uses=)
+    declare_uses(DATASET_ID, "safeguards removed", [u for u in HUB_USES if "safeguards" not in u])
     for metric in BENCH:
         declare_uses(DATASET_ID, metric, HUB_USES + ["publication.chat template", f"base.{metric}"])
 

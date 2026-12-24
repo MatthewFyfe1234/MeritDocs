@@ -49,7 +49,7 @@ def main(dataset):
     metric = METRIC[dataset]
     M = business.load_model(dataset)
     G, mu = M["G"], M["mu"]
-    trees = json.loads((DATA / dataset / "selections.json").read_text(encoding="utf-8"))
+    trees = json.loads((business.dataset_dir(dataset) / "selections.json").read_text(encoding="utf-8"))
     job_of = {s: x.job for s, x in G.steps.items()}
     first, actual = {}, {}
     for r in M["trace"]:

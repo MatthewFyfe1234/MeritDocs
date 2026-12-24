@@ -1,0 +1,10 @@
+246 chains of a model, its one base and that base's one base, scored; by method of the child: finetuning 197, merge 41, continued 6, scratch 2
+each score, the share of the parent's change the child keeps (slope, 95% interval), the chains:
+  IFEval: 0.74 (0.65 to 0.82), 246
+  BBH: 0.62 (0.35 to 0.85), 246
+  MATH Lvl 5: 0.57 (0.48 to 0.66), 246
+  GPQA: 0.51 (0.39 to 0.62), 246
+  MUSR: 0.45 (0.35 to 0.55), 246
+  MMLU-PRO: 0.66 (0.47 to 0.87), 246
+IFEval less MMLU-PRO: +0.08 (-0.16 to +0.31), 246 chains
+pass mark IFEval's below MMLU-PRO's, the interval below zero: not passed

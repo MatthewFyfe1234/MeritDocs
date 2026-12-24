@@ -15,7 +15,6 @@
 import json
 
 import business
-from business import DATA
 from simulation import results
 from business.structure.derivation import derive, late
 from business.structure.specification import read_selection
@@ -57,11 +56,11 @@ def partial(tree, keep):
 
 def main():
     lines = ["Derivation and extension, every project of every dataset"]
-    for d in sorted(p.name for p in DATA.iterdir() if (p / "selections.json").is_file()):
+    for d in sorted(n for n, p in business.folders().items() if (p / "selections.json").is_file()):
         if d == "generic":
             continue
         M = business.load_model(d)
-        trees = json.loads((DATA / d / "selections.json").read_text(encoding="utf-8"))
+        trees = json.loads((business.dataset_dir(d) / "selections.json").read_text(encoding="utf-8"))
         from simulation.trust import starts
         first = starts(M)                                # each step's start, however its records are dated
         variants, selections, grown, broken, lates, pairs = set(), set(), 0, 0, 0, {}

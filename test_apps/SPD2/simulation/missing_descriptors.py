@@ -12,7 +12,7 @@ Usage:
 import json
 from collections import Counter
 
-from business import DATA
+from business import DATA, folders
 from simulation import results
 
 OUT = results() / "missing-descriptors.txt"
@@ -26,7 +26,7 @@ def instances(tree):
 
 def categorical_none(dataset):
     """Each descriptor's count of "None" values, over the instances of its node, and the instances counted."""
-    S = json.loads((DATA / dataset / "selections.json").read_text(encoding="utf-8"))
+    S = json.loads((folders()[dataset] / "selections.json").read_text(encoding="utf-8"))
     none, seen = Counter(), Counter()
     for tree in S.values():
         for x in instances(tree):
@@ -75,7 +75,7 @@ def main():
     say = lambda s="": (print(s, flush=True), lines.append(s))
     say("Missing descriptor values among the projects kept: count, of the instances, and share.")
     numeric = {"sf-buildings": sf, "msha": msha, "wahis": wahis}
-    for d in sorted(p.name for p in DATA.iterdir() if (p / "selections.json").is_file()):
+    for d in sorted(n for n, p in folders().items() if (p / "selections.json").is_file()):
         cats, n = categorical_none(d)
         rows = {f"{node}.{name}": v for (node, name), v in cats.items()}
         if d in numeric:

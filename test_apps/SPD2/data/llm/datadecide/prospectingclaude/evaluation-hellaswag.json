@@ -1,0 +1,105 @@
+{
+ "rs": [
+  0.5,
+  0.8,
+  0.9
+ ],
+ "metric": "hellaswag",
+ "settings": {
+  "per_fold": null,
+  "cap": 500,
+  "contexts": true,
+  "preparation": {
+   "folds": {
+    "kind": "order",
+    "descriptor": "model.parameters"
+   },
+   "score": "steps"
+  },
+  "filed": false
+ },
+ "projects": [],
+ "summary": {},
+ "typical": {},
+ "folds": [],
+ "steps": {
+  "evaluate": {
+   "n": 1500,
+   "summary": {
+    "0.5": {
+     "nominal": 0.5,
+     "slack": 0.025819888974716113,
+     "model": 0.22933333333333333,
+     "baseline": 0.9453333333333334
+    },
+    "0.8": {
+     "nominal": 0.19999999999999996,
+     "slack": 0.02065591117977289,
+     "model": 0.17933333333333334,
+     "baseline": 0.838
+    },
+    "0.9": {
+     "nominal": 0.09999999999999998,
+     "slack": 0.015491933384829666,
+     "model": 0.15733333333333333,
+     "baseline": 0.7453333333333333
+    }
+   },
+   "typical": {
+    "model": 0.03642791400716282,
+    "baseline": 0.09075284366256295
+   },
+   "ratio": {
+    "model": 0.03705474150783694,
+    "baseline": 0.09075284366256287
+   },
+   "forecast": {
+    "model": 1500,
+    "baseline": 1500,
+    "both": 1500
+   }
+  }
+ },
+ "every_step": {
+  "summary": {
+   "0.5": {
+    "nominal": 0.5,
+    "slack": 0.025819888974716113,
+    "model": 0.22933333333333333,
+    "baseline": 0.9453333333333334
+   },
+   "0.8": {
+    "nominal": 0.19999999999999996,
+    "slack": 0.02065591117977289,
+    "model": 0.17933333333333334,
+    "baseline": 0.838
+   },
+   "0.9": {
+    "nominal": 0.09999999999999998,
+    "slack": 0.015491933384829666,
+    "model": 0.15733333333333333,
+    "baseline": 0.7453333333333333
+   }
+  },
+  "typical": {
+   "model": 0.03642791400716282,
+   "baseline": 0.09075284366256295
+  },
+  "ratio": {
+   "model": 0.03705474150783694,
+   "baseline": 0.09075284366256287
+  },
+  "forecast": {
+   "model": 1500,
+   "baseline": 1500,
+   "both": 1500
+  },
+  "paired": {
+   "closer": 1104,
+   "further": 396,
+   "p": 1.899846330495928e-74,
+   "fold p": 0.00537109375,
+   "folds": 13
+  }
+ }
+}

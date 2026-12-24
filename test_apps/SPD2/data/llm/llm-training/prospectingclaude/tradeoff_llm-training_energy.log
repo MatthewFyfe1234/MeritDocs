@@ -1,0 +1,6 @@
+86 runs with train's minutes and energy; by benchmark, the rank correlation of minutes with energy (95% interval), and the runs on the front:
+  GovReport (80 runs): -0.85 (-0.89 to -0.77); front 6: 1.7 min 9.1 kWh (512), 1.7 min 9.0 kWh (512), 3.4 min 3.2 kWh (64), 9.7 min 1.6 kWh (8), 9.8 min 1.6 kWh (8), 9.8 min 1.6 kWh (8)
+    by accelerators, median minutes, energy kWh: 8 (30) 24.9, 2.9; 64 (30) 4.6, 3.6; 512 (20) 1.7, 9.3
+  C4 (6 runs): +0.00; front 2: 51.7 min 374.8 kWh (512), 51.7 min 374.4 kWh (512)
+    by accelerators, median minutes, energy kWh: 512 (6) 51.7, 377.7
+pass mark -0.3 or less, each benchmark with 20 or more runs: passed

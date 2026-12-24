@@ -1,0 +1,25 @@
+{
+  "name": "DataDecide",
+  "description": "Ai2's DataDecide: language models pretrained on 25 data recipes at 14 sizes, 4M to 1B parameters, each over 3 seeds; each model a project at the end of its training and at checkpoints part way, its seeds runs of Pretrain (the tokens trained on) and Evaluate (its scores on ten benchmarks); the model by its recipe (source corpus, what was removed, the quality filter and the share it kept, the mix), its parameters and the share of its training done.",
+  "importer": "importers.import_datadecide",
+  "uses": {
+           "arc_challenge": ["model.source", "model.removed", "model.filter", "model.kept share", "model.dclm share", "model.parameters", "model.trained share"],
+           "arc_easy": ["model.source", "model.removed", "model.filter", "model.kept share", "model.dclm share", "model.parameters", "model.trained share"],
+           "boolq": ["model.source", "model.removed", "model.filter", "model.kept share", "model.dclm share", "model.parameters", "model.trained share"],
+           "csqa": ["model.source", "model.removed", "model.filter", "model.kept share", "model.dclm share", "model.parameters", "model.trained share"],
+           "hellaswag": ["model.source", "model.removed", "model.filter", "model.kept share", "model.dclm share", "model.parameters", "model.trained share"],
+           "mmlu": ["model.source", "model.removed", "model.filter", "model.kept share", "model.dclm share", "model.parameters", "model.trained share"],
+           "openbookqa": ["model.source", "model.removed", "model.filter", "model.kept share", "model.dclm share", "model.parameters", "model.trained share"],
+           "piqa": ["model.source", "model.removed", "model.filter", "model.kept share", "model.dclm share", "model.parameters", "model.trained share"],
+           "socialiqa": ["model.source", "model.removed", "model.filter", "model.kept share", "model.dclm share", "model.parameters", "model.trained share"],
+           "winogrande": ["model.source", "model.removed", "model.filter", "model.kept share", "model.dclm share", "model.parameters", "model.trained share"],
+           "tokens": ["model.parameters", "model.trained share"]
+  },
+  "preparation": {"folds": {"kind": "order", "descriptor": "model.parameters"}, "score": "steps"},
+  "credit": {
+    "source": "Allen Institute for AI (Ai2), DataDecide",
+    "url": "https://huggingface.co/datasets/allenai/DataDecide-eval-results",
+    "citation": "Magnusson, I. et al. (2025). DataDecide: How to Predict Best Pretraining Data with Small Experiments. Ai2. Evaluation results downloaded December 2026.",
+    "verify": "ODC-BY licence; check Ai2's Responsible Use Guidelines before publishing."
+  }
+}

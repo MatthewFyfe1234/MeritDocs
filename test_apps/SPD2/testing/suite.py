@@ -211,8 +211,10 @@ def keep_lengths(known):
 def files(test):
     """A test's output and progress files."""
     words = shlex.split(test)
-    known = len(words) > 1 and (DATA / words[1] / "dataset.json").exists()
-    folder = (DATA / words[1] if known else DATA) / "prospectingclaude"
+    # the dataset's folder, in data or a group of it (data/llm, 2026-12-24), as business.folders finds it
+    home = next((d for d in (DATA / words[1], *DATA.glob(f"*/{words[1]}")) if (d / "dataset.json").is_file()),
+                None) if len(words) > 1 and words[1].strip("./\\*") == words[1] else None
+    folder = (home or DATA) / "prospectingclaude"
     folder.mkdir(exist_ok=True)
     return folder / f"{key(test)}.log", folder / f"{key(test)}.err"
 

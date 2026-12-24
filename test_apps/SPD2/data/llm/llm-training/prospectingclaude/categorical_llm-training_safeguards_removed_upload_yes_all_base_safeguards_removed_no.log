@@ -1,0 +1,4 @@
+llm-training safeguards removed, at most 500 projects, reading continued, finetuning, finetuning.kind, merge, merge.method, model.architecture, model.datasets, model.generation, model.mixture of experts, model.parameters, model.precision, scratch
+  upload, yes (326 forecast, 7% took it): Brier model 0.065, base rate 0.065, skill -0.01
+    where every base.safeguards removed is no (143, 2.8% took it): Brier model 0.029, base rate 0.028, skill -0.04
+    calibration: 0.0-0.1: forecast 0.02, took 0.07 (n 312) | 0.1-0.2: forecast 0.11, took 0.10 (n 10) | 0.2-0.3: forecast 0.23, took 0.00 (n 4)

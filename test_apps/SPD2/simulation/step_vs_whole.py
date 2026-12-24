@@ -7,7 +7,8 @@
    py -m simulation.step_vs_whole <dataset> <metric> [<run>]     writes its section of
                                     data/prospectingclaude/step-vs-whole.txt; run another saved one,
                                     descriptors-<run>-<metric>.json (backoff5, say), than on
-   py -m simulation.step_vs_whole <dataset> <metric> copy     against copying the bases' score (copied)"""
+   py -m simulation.step_vs_whole <dataset> <metric> copy [carried|scrambled]     against copying the bases' score
+                                    (copied), with the score carried from the bases (carry), or the links broken"""
 
 import sys
 
@@ -53,7 +54,32 @@ def run(dataset, metric, which="on"):
                                          for k, v in sorted(groups.items())))
 
 
-def copied(dataset, metric, which="on"):
+def carry(dataset, M, metric, base, tested, step="leaderboard"):
+    """{model: the forecast's median} with the bases' score carried (2026-12-23, a review): the score as the bases'
+       arriving at the method and the step forecasting only the change. Each past model's record the change, its score
+       less its bases' mean (the models whose bases all carry it; the rest's records left out), forecast by the model
+       from the fold's past with every descriptor the score reads but the bases' score, backing off as the dataset
+       sets; the bases' mean added back. Not the master's: the change is tried here before the master is changed."""
+    import dataclasses
+    from business.analysis.forecasting import distribution
+    uses = set(M["uses"].get(metric) or ()) - {("base", metric)}
+    out = {}
+    for fold in preparation.folds(M, preparation.settings(dataset)):
+        want = [i for i in fold.tested if i in tested]
+        if not want:
+            continue
+        past = [dataclasses.replace(r, value=r.value - base[r.project]) if r.metric == metric else r
+                for r in fold.past if r.metric != metric or (r.project in base and isinstance(r.value, (int, float)))]
+        memo = {}
+        for i in want:
+            f = distribution(step, metric, i, past, M["selections"], M["mu"], M["T"], uses=uses, memo=memo)
+            if f:
+                out[i] = median(f) + base[i]
+    print(f"  carried: {len(out)} of {len(tested)} forecast", flush=True)
+    return out
+
+
+def copied(dataset, metric, which="on", with_change=False, scramble=False):
     """Against copying the material (2026-12-23, a review): the rival "the model scores what its bases scored", their
        mean, on the models the saved run forecast whose bases all carry the score; the model's median error in points
        less the copy's, with its 95% interval resampling the models, and the same of the model reading the bases' score
@@ -62,7 +88,11 @@ def copied(dataset, metric, which="on"):
        known before the score (the method, a fine-tune's tag, the precision, the weights' type as uploaded) and, as
        asked, by how far the model's score ended from its bases' (2 points or less, more), a split by the outcome,
        where the copy fails by construction. Pass mark, fixed before the first run: the model below the copy and
-       below the copy and shift, each interval below zero, on BBH, MMLU-PRO and MATH Lvl 5."""
+       below the copy and shift, each interval below zero, on BBH, MMLU-PRO and MATH Lvl 5. With carried, the score
+       carried from the bases (carry); pass mark, fixed before its first run: carried below the copy, the interval
+       below zero, on BBH, MMLU-PRO and MATH Lvl 5. With scrambled (2026-12-23, a review), the links broken: each
+       model's copy dealt afresh among the models of its size band (the bands as run's), its median error against the
+       real copy's; pass mark, fixed before its first run (SNN.md 13): twice or more."""
     runs = {"model": f"descriptors-{which}-{metric}.json",
             "bases alone": f"descriptors-only-{metric.replace(' ', '-')}-{metric}.json"}
     saved = {}
@@ -85,6 +115,16 @@ def copied(dataset, metric, which="on"):
         return sum(scores) / len(scores), next((x.node for x in inst if x.node in METHODS), "none") + (
             f" {tag}" if tag else "")
     of = {i: m for i in M["selections"] if (m := made(i))}
+    scrambled = {}                                       # each model's copy dealt afresh within its size band
+    if scramble:
+        import random
+        rng, bands = random.Random(0), {}
+        for i in sorted(of):
+            bands.setdefault(cut(described(M, i, "model.parameters"), (3, 8, 14, 33, 70)), []).append(i)
+        for ids in bands.values():
+            dealt = [of[i][0] for i in ids]
+            rng.shuffle(dealt)
+            scrambled.update(zip(ids, dealt))
     # the shift rival: the copy plus the median shift of the children made the same way before, in the model's own fold
     shift = {}
     for fold in preparation.folds(M, preparation.settings(dataset)):
@@ -95,13 +135,15 @@ def copied(dataset, metric, which="on"):
         for i in fold.tested:
             if i in of and len(moved.get(of[i][1], ())) >= 5:
                 shift[i] = median(moved[of[i][1]])
+    carried = carry(dataset, M, metric, {i: c for i, (c, _) in of.items()},
+                    {i for i in saved["model"] if i in of}) if with_change else {}
     rows = {}
     for i, p in saved["model"].items():
         if i not in of:
             continue
         copy, method = of[i]
         rows[i] = {"actual": p["actual"], "copy": copy, "model": p["model"]["0.5"],
-                   "copy and shift": copy + shift[i] if i in shift else None,
+                   "copy and shift": copy + shift[i] if i in shift else None, "carried": carried.get(i),
                    "bases alone": saved.get("bases alone", {}).get(i, {}).get("model", {}).get("0.5"),
                    "method": method, "precision": described(M, i, "model.precision") or "none",
                    "weight type": described(M, i, "publication.weight type") or "none",
@@ -120,7 +162,7 @@ def copied(dataset, metric, which="on"):
     def line(label, rs):
         cells = [f"copy {median([abs(r['actual'] - r['copy']) for r in rs]):.2f}"]
         for side, rival in (("copy and shift", "copy"), ("model", "copy"), ("model", "copy and shift"),
-                            ("bases alone", "copy")):
+                            ("bases alone", "copy"), ("carried", "copy")):
             got = [r for r in rs if r[side] is not None and r[rival] is not None]
             if len(got) >= 10:
                 low, high = interval(got, less(side, rival), draws=1000) or (float("nan"),) * 2
@@ -128,6 +170,13 @@ def copied(dataset, metric, which="on"):
                              f"{less(side, rival)(got):+.2f} ({low:+.2f} to {high:+.2f}, n {len(got)})")
         print(f"  {label} (n {len(rs)}): " + "; ".join(cells))
     every = list(rows.values())
+    if scramble:
+        real = median([abs(r["actual"] - r["copy"]) for r in every])
+        broken = median([abs(r["actual"] - scrambled[i]) for i, r in rows.items()])
+        print(f"  the links broken (each copy from a random model's bases in its size band): copy {real:.2f}, "
+              f"scrambled {broken:.2f}, {broken / real if real else float('inf'):.1f} times; pass mark twice or "
+              f"more: {'passed' if broken >= 2 * real else 'not passed'}")
+        return
     line("all", every)
     for by in ("method", "precision", "weight type", "moved"):
         groups = {}
@@ -140,11 +189,16 @@ def copied(dataset, metric, which="on"):
 
 def main(dataset, metric, which="on", how=None):
     if which == "copy":
-        which, how = "on", "copy"
+        which, how = "on", "copy" if how is None else how
+    change, scramble = how == "carried", how == "scrambled"
     metric = named(dataset, metric)
     with across("step-vs-whole.txt", f"{dataset} {metric}" + ("" if which == "on" else f" {which}")
-                + (" copy" if how else ""), [dataset]):
-        (copied if how else run)(dataset, metric, which)
+                + (" copy" if how else "") + (" carried" if change else "") + (" scrambled" if scramble else ""),
+                [dataset]):
+        if how:
+            copied(dataset, metric, which, change, scramble)
+        else:
+            run(dataset, metric, which)
 
 
 if __name__ == "__main__":

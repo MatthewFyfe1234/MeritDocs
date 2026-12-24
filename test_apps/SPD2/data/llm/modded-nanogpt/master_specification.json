@@ -1,0 +1,173 @@
+{
+  "id": "model",
+  "name": "Model",
+  "steps": [
+    "train",
+    "review"
+  ],
+  "descriptors": [
+    {
+      "name": "change",
+      "kind": "categorical"
+    },
+    {
+      "name": "steps",
+      "kind": "numerical"
+    }
+  ],
+  "children": [
+    {
+      "id": "devise",
+      "name": "New technique",
+      "steps": [
+        "devise"
+      ],
+      "descriptors": [],
+      "children": []
+    },
+    {
+      "id": "optimise",
+      "name": "Systems change",
+      "steps": [
+        "optimise"
+      ],
+      "descriptors": [],
+      "children": []
+    },
+    {
+      "id": "tune",
+      "name": "Tuning",
+      "steps": [
+        "tune"
+      ],
+      "descriptors": [],
+      "children": []
+    },
+    {
+      "id": "token-embedding",
+      "name": "Token embedding",
+      "steps": [
+        "train"
+      ],
+      "children": [],
+      "descriptors": [
+        {
+          "name": "smear",
+          "kind": "categorical"
+        }
+      ]
+    },
+    {
+      "id": "attention",
+      "name": "Attention",
+      "steps": [
+        "train"
+      ],
+      "children": [],
+      "descriptors": [
+        {
+          "name": "kind",
+          "kind": "categorical"
+        },
+        {
+          "name": "QK-norm",
+          "kind": "categorical"
+        },
+        {
+          "name": "gate",
+          "kind": "categorical"
+        },
+        {
+          "name": "paired heads",
+          "kind": "categorical"
+        },
+        {
+          "name": "XSA",
+          "kind": "categorical"
+        }
+      ]
+    },
+    {
+      "id": "mlp",
+      "name": "MLP",
+      "steps": [
+        "train"
+      ],
+      "children": [],
+      "descriptors": [
+        {
+          "name": "activation",
+          "kind": "categorical"
+        }
+      ]
+    },
+    {
+      "id": "output-head",
+      "name": "Output head",
+      "steps": [
+        "train"
+      ],
+      "children": [],
+      "descriptors": [
+        {
+          "name": "backout",
+          "kind": "categorical"
+        },
+        {
+          "name": "logit softcap",
+          "kind": "categorical"
+        },
+        {
+          "name": "multi-token prediction",
+          "kind": "categorical"
+        }
+      ]
+    },
+    {
+      "id": "position-encoding",
+      "name": "Position encoding",
+      "steps": [
+        "train"
+      ],
+      "children": [],
+      "descriptors": [
+        {
+          "name": "kind",
+          "kind": "categorical"
+        }
+      ]
+    },
+    {
+      "id": "value-embeddings",
+      "name": "Value embeddings",
+      "steps": [
+        "train"
+      ],
+      "children": [],
+      "descriptors": []
+    },
+    {
+      "id": "bigram-hash-embedding",
+      "name": "Bigram hash embedding",
+      "steps": [
+        "train"
+      ],
+      "children": [],
+      "descriptors": []
+    },
+    {
+      "id": "skip-connections",
+      "name": "Skip connections",
+      "steps": [
+        "train"
+      ],
+      "children": [],
+      "descriptors": [
+        {
+          "name": "form",
+          "kind": "categorical"
+        }
+      ]
+    }
+  ]
+}

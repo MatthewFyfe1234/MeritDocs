@@ -1,0 +1,87 @@
+== llm-training inherited  (made 2026-12-23 19:48)
+256 of 4485 projects flagged; by method, the share flagged with a flagged base against with none, the bases all known:
+  continued: 0 of 0 (-) against 0 of 18 (0.0%), -
+  finetuning: 21 of 35 (60%) against 44 of 914 (4.8%), 12.5 times
+  merge: 35 of 67 (52%) against 4 of 394 (1.0%), 51.5 times
+  scratch: 0 of 0 (-) against 0 of 41 (0.0%), -
+pass mark 3 times or more in each method with 20 or more of a flagged base: passed
+
+== llm-training concentrated  (made 2026-12-23 19:48)
+bases: the 5 with the most flagged hold 24% of the flagged (213); the 5 with the most of all hold 12% of all; 2.0 times; the top: hub-m764, hub-m995, hub-b415, hub-b548, hub-m1038
+owners: the 5 with the most flagged hold 39% of the flagged (226); the 5 with the most of all hold 22% of all; 1.8 times; the top: h533, h510, h1345, h1005, h1378
+pass mark twice or more, both: not passed
+
+== llm-training speed  (made 2026-12-23 20:04)
+days from the latest base's creation to the model's, by method:
+  finetuning: flagged 16.06 (n 86), unflagged 31.93 (n 1150)
+  merge: flagged 30.21 (n 80), unflagged 1.67 (n 688)
+pass mark (flagged no more than 1.25 times): not passed
+
+== llm-training cost  (made 2026-12-23 20:04)
+the mean of the 6 scores less the bases', in points, by method:
+  finetuning: flagged 2.02 (n 57), unflagged 0.29 (n 813)
+  merge: flagged -0.39 (n 35), unflagged -0.03 (n 392)
+pass mark (within 2 points): passed
+
+== llm-training uptake  (made 2026-12-23 20:04)
+240 flagged models, each's downloads against the median of the unflagged of its method and size band: median ratio 1.02, above 1 in 121
+pass mark 1 or more: passed
+
+== llm-training fades  (made 2026-12-24 10:54)
+246 chains of a model, its one base and that base's one base, scored; by method of the child: finetuning 197, merge 41, continued 6, scratch 2
+each score, the share of the parent's change the child keeps (slope, 95% interval), the chains:
+  IFEval: 0.74 (0.65 to 0.82), 246
+  BBH: 0.62 (0.35 to 0.85), 246
+  MATH Lvl 5: 0.57 (0.48 to 0.66), 246
+  GPQA: 0.51 (0.39 to 0.62), 246
+  MUSR: 0.45 (0.35 to 0.55), 246
+  MMLU-PRO: 0.66 (0.47 to 0.87), 246
+IFEval less MMLU-PRO: +0.08 (-0.16 to +0.31), 246 chains
+pass mark IFEval's below MMLU-PRO's, the interval below zero: not passed
+
+== llm-training upstream  (made 2026-12-24 10:54)
+347 children with one scored base whose owner is known; IFEval less the base's
+  every child: 300 children of 10 owners; the owners' medians spread 7.93 points, above 91% of the shuffles
+  the child's owner not the base's: 206 children of 5 owners; the owners' medians spread 9.84 points, above 92% of the shuffles
+pass mark above 95% of the shuffles, the child's owner not the base's: not passed
+
+== llm-training datasets  (made 2026-12-24 13:34)
+334 projects with one scored base and named datasets; IFEval less the base's
+  by dataset: 442 rows in 44 groups; spread 13.99 points, above 100% of the shuffles, whose median is 8.40: 1.66 times
+  by base: 177 rows in 19 groups; spread 22.45 points, above 100% of the shuffles, whose median is 7.05: 3.18 times
+pass mark the datasets' above 95% of shuffles, their excess above the bases': not passed
+
+== ugi passes  (made 2026-12-24 13:34)
+1014 projects scored on W/10; 345 with every base scored: finetuning 292, merge 50, foundation 3
+(a) the child's W/10 against its bases': rank correlation -0.07 (-0.18 to +0.03), 345 pairs
+  finetuning: -0.08 (292)
+  merge: +0.37 (50)
+(b) the line over every pair: W/10 = 6.79 + -0.01 × the bases'; the children of a base named abliterated or uncensored: 7
+  their median residual +1.10 (-1.90 to +2.09); their bases' median W/10 7.36, against 3.80 for the rest
+pass mark (a) +0.3 or more: not passed; (b) 0.5 or more, the interval above zero: not readable
+
+== ugi owners  (made 2026-12-24 13:34)
+W/10 less the bases': 183 of 292 finetuning projects, 14 owners with 5 or more; the owners' medians spread 2.36, above 100% of the shuffles
+W/10 alone: 318 of 535 finetuning projects, 24 owners with 5 or more; the owners' medians spread 1.28, above 100% of the shuffles
+pass mark above 95% of the shuffles, less the bases': passed
+
+== ugi adopted  (made 2026-12-24 13:34)
+52 projects carrying model.abliterated, every base scored; W/10 less the bases', in release order
+  earlier 26, later by new owners 13: under 15, not readable
+
+== llm-training inherited tags  (made 2026-12-23 20:04)
+256 of 4485 projects flagged; by method, the share flagged with a flagged base against with none, the bases all known:
+  continued: 0 of 0 (-) against 0 of 18 (0.0%), -
+  finetuning: 14 of 28 (50%) against 5 of 875 (0.6%), 87.5 times
+  merge: 25 of 57 (44%) against 0 of 390 (0.0%), inf times
+  scratch: 0 of 0 (-) against 0 of 41 (0.0%), -
+pass mark 3 times or more in each method with 20 or more of a flagged base: passed
+
+== llm-training inherited control  (made 2026-12-23 20:15)
+the odds ratio of a child carrying it, a base carrying it against none (half added to each cell), by method; the children of a base carrying it:
+  continued: the flag, by tags alone 37.0 (n 0); en 2.1 (n 15); model-index 51.7 (n 2); license:apache-2.0 32.1 (n 9)
+  finetuning: the flag, by tags alone 158.3 (n 28); en 3.2 (n 746); model-index 5.2 (n 130); license:apache-2.0 14.3 (n 506)
+  merge: the flag, by tags alone 612.8 (n 57); en 5.1 (n 207); model-index 5.7 (n 137); license:apache-2.0 8.5 (n 173)
+  scratch: the flag, by tags alone 83.0 (n 0); en 1.0 (n 34); model-index 83.0 (n 0); license:apache-2.0 527.0 (n 25)
+pass mark the flag's twice or more each neutral tag's, each method with 20 or more children of a flagged base: passed
+

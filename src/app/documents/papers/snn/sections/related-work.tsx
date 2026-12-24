@@ -18,7 +18,7 @@ export function RelatedWork() {
         connectivity, rules for propagating and activating values, a learning rule and an environment, each matched
         to the model&rsquo;s terms in Section 3. On that ground the model is a neural network whose connectivity is
         declared and grows with what can be delivered, whose learning rule fits each unit on its own records
-        throughout use, and whose environment sets the priorities each output is read under.
+        throughout use, and whose environment, a stream of queries, sets the priorities each output is read under.
       </p>
       <p className="paper-todo"><strong>Network.</strong></p>
       <p>
@@ -222,7 +222,7 @@ export function RelatedWork() {
         build a program from the dependencies of what is asked for <Cite id="feldman1979" />, and
         computer-interpretable guidelines derive a patient&rsquo;s pathway from their condition{' '}
         <Cite id="peleg2013" />. In these the derived process is a plan to be carried out. In the model the mapping
-        from option space to process space is the network&rsquo;s architecture, so the project process derived for a
+        from option space to process space is the network&rsquo;s architecture, so the executable derived for a
         need is also the network that forecasts it, each step carrying a fit trained on its own records, and the
         option space extends as new options are added.
       </p>

@@ -1,0 +1,38 @@
+== llm-training IFEval  (made 2026-12-24 10:40)
+tuning: leaves out finetuning, finetuning.kind, merge, merge.method, model.datasets, publication.chat template; not read, so no change: finetuning.tagged
+base: leaves out base.IFEval, continued, model.architecture, model.generation, model.mixture of experts, model.parameters, scratch
+
+1 of 3: every descriptor
+
+step-weight-on-IFEval: llm-training IFEval, 500 projects tested
+  whole project: model 23%, baseline 20%, scored on 160 (forecast: model 346, baseline 160, both 160)
+  over at r 0.5 (nominal 0.50): model 0.46, baseline 0.49
+  over at r 0.8 (nominal 0.20): model 0.21, baseline 0.47
+  over at r 0.9 (nominal 0.10): model 0.17, baseline 0.47
+  step leaderboard (n 500): model 28%, plain 44%, over at r 0.5 / 0.8 0.46 / 0.26
+
+2 of 3: less the tuning's
+
+step-weight-less-tuning-IFEval: llm-training IFEval, 500 projects tested
+  whole project: model 26%, baseline 32%, scored on 292 (forecast: model 346, baseline 292, both 292)
+  over at r 0.5 (nominal 0.50): model 0.37, baseline 0.50
+  over at r 0.8 (nominal 0.20): model 0.27, baseline 0.46
+  over at r 0.9 (nominal 0.10): model 0.20, baseline 0.43
+  step leaderboard (n 500): model 30%, plain 44%, over at r 0.5 / 0.8 0.39 / 0.28
+
+3 of 3: less the base's
+
+step-weight-less-base-IFEval: llm-training IFEval, 500 projects tested
+  whole project: model 45%, baseline 37%, scored on 318 (forecast: model 346, baseline 318, both 318)
+  over at r 0.5 (nominal 0.50): model 0.71, baseline 0.61
+  over at r 0.8 (nominal 0.20): model 0.49, baseline 0.39
+  over at r 0.9 (nominal 0.10): model 0.40, baseline 0.25
+  step leaderboard (n 500): model 45%, plain 44%, over at r 0.5 / 0.8 0.72 / 0.49
+
+llm-training IFEval, backing off to 20: the median absolute error in points, each run on what it forecast | on the 346 models all three forecast
+  every descriptor: 346 forecast, 15.50 | 15.50
+  less the tuning's: 346 forecast, 14.32 | 14.32
+  less the base's: 346 forecast, 17.78 | 17.78
+  less the tuning's less less the base's: -3.46 (-5.13 to -1.45)
+pass mark the tuning's raising it more, the interval above zero: not passed
+

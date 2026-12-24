@@ -1,7 +1,7 @@
 """SPD2 business layer.
 
-Each dataset lives in data/<id>/: dataset.json (its name and settings, such as which metrics accumulate
-along paths) and the model's JSON files, PARTS, written with write_model().
+Each dataset lives in data/<id>/, or in a group's folder, data/<group>/<id>/ (folders): dataset.json (its name and
+settings, such as which metrics accumulate along paths) and the model's JSON files, PARTS, written with write_model().
 
 list_datasets()        the datasets, as [{id, name, credit}]
 load_model(id)         one dataset's model, checked (see checks) and read
@@ -42,11 +42,23 @@ REQUIRED = ["master_specification", "master_process"]
 OPERATORS = {"time": TIME}                       # the operators a dataset.json may name for a metric
 
 
+def folders():
+    """{dataset id: its folder}: each folder of data holding a dataset.json, or within a group, a folder of data
+       holding none (2026-12-24: data/llm, the three LLM sources), its id the folder's name."""
+    out = {}
+    for d in DATA.iterdir():
+        if (d / "dataset.json").is_file():
+            out[d.name] = d
+        elif d.is_dir():
+            out.update({g.name: g for g in d.iterdir() if (g / "dataset.json").is_file()})
+    return out
+
+
 def dataset_dir(dataset_id):
-    path = (DATA / dataset_id).resolve()
-    if path.parent != DATA or not (path / "dataset.json").is_file():
+    path = folders().get(dataset_id)
+    if path is None:
         raise KeyError(dataset_id)
-    return path
+    return path.resolve()
 
 
 # The order the datasets are listed in: the generic one, Vanhoucke's, the hospital, software, then cases handled
@@ -60,7 +72,7 @@ def list_datasets():
     """The datasets, in ORDER, each with its name and its credit (its source and citation), if any."""
     rank = lambda d: (ORDER.index(d.name) if d.name in ORDER else len(ORDER), d.name)
     return [{"id": d.name, **{k: v for k, v in read(d / "dataset.json").items() if k in ("name", "credit")}}
-            for d in sorted(DATA.iterdir(), key=rank) if (d / "dataset.json").is_file()]
+            for d in sorted(folders().values(), key=rank)]
 
 
 def dataset_info(dataset_id):
@@ -247,7 +259,7 @@ def experience(M):
 
 
 def write_model(dataset_id, **parts):
-    path = DATA / dataset_id
+    path = folders().get(dataset_id, DATA / dataset_id)
     for part, obj in parts.items():
         if part not in PARTS:
             raise ValueError(f"unknown model part {part!r}")

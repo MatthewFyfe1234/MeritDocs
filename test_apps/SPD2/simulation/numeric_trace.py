@@ -7,7 +7,9 @@
 
    folds: each project forecast from its fold's past (preparation.fold_of), as the evaluation forecasts it.
 
-   py -m simulation.numeric_trace <dataset> <metric> [n=<projects>] [folds]
+   copy: against copying the bases' score (copied).
+
+   py -m simulation.numeric_trace <dataset> <metric> [n=<projects>] [folds|copy]
                                                                          writes its section of
                                                                          data/prospectingclaude/numeric-trace.txt"""
 
@@ -109,12 +111,54 @@ def run(dataset, metric, n, folds=False):
                   f"median {mid(seen['samples'])} as recorded, {mid(again['samples'])} planted")
 
 
+def copied(dataset, metric, n):
+    """Against copying the bases' score (2026-12-23, after step_vs_whole copy: the model reading the base's score alone
+       trails the copy): n models whose bases all carry the score, evenly spaced in id order, each forecast from its
+       fold's past reading the bases' score alone; the actual, the bases' mean, the forecast's median, the past points
+       matched with their median child less base, and the fit's inputs and coefficients."""
+    import preparation
+    M = load(dataset)
+    given = preparation.settings(dataset)
+    first, base = {}, {}
+    for r in M["trace"]:
+        if r.metric == metric and isinstance(r.value, (int, float)):
+            first.setdefault(r.project, (r.step, r.value))
+    for p in first:
+        scores = [x.values.get(metric) for x in M["selections"][p].instances.values() if x.node == "base"]
+        if scores and all(isinstance(v, (int, float)) for v in scores):
+            base[p] = sum(scores) / len(scores)
+    ps = sorted(base)
+    print(f"{dataset} {metric}: {n} of the {len(ps)} models whose bases all carry the score, each from its fold's past, "
+          f"reading the bases' score alone")
+    errors = []
+    for p in [ps[j * len(ps) // n] for j in range(n)]:
+        step, actual = first[p]
+        past = preparation.fold_of(M, given, p).past
+        seen = watched(p, step, metric, M, {("base", metric)}, past)
+        f = seen["samples"]
+        if not f:
+            print(f"  {p}: no forecast")
+            continue
+        points = seen.get("points", [])
+        shift = [y - base[q] for q, _, y in points if q in base and isinstance(y, (int, float))]
+        errors.append((abs(actual - median(f)), abs(actual - base[p])))
+        print(f"  {p}: actual {actual:.2f}, bases {base[p]:.2f}, forecast {median(f):.2f} "
+              f"(80% {sorted(f)[int(0.1 * len(f))]:.2f} to {sorted(f)[int(0.9 * len(f))]:.2f}); "
+              f"{len(points)} past points matched{', median child less base ' + format(median(shift), '+.2f') if shift else ''}")
+        print(f"    inputs {', '.join(f'{v:g}' for v in seen.get('x', [])) or 'none'}; kept "
+              f"{seen.get('kept')} on {seen.get('n', 0)} points; "
+              + ("resampled" if seen.get("b") is None else "solved " + ", ".join(f"{w:+.3g}" for w in seen["b"])))
+    if errors:
+        print(f"  median error, forecast {median([a for a, _ in errors]):.2f}, copy {median([b for _, b in errors]):.2f}")
+
+
 def main(dataset, metric, *how):
     metric = named(dataset, metric)
     n = next((int(h.split("=", 1)[1]) for h in how if h.startswith("n=")), N)
-    folds = "folds" in how
-    with across("numeric-trace.txt", f"{dataset} {metric}" + (" folds" if folds else ""), [dataset]):
-        run(dataset, metric, n, folds)
+    folds, copy = "folds" in how, "copy" in how
+    with across("numeric-trace.txt", f"{dataset} {metric}" + (" folds" if folds else "") + (" copy" if copy else ""),
+                [dataset]):
+        copied(dataset, metric, n) if copy else run(dataset, metric, n, folds)
 
 
 if __name__ == "__main__":

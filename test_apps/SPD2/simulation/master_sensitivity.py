@@ -33,7 +33,7 @@ import statistics as st
 import sys
 from dataclasses import replace
 
-from business import DATA
+from business import dataset_dir
 from business.structure.mapping import Mapping
 from business.structure.process import Arc, MasterProcess, Metric, Step
 from business.structure.specification import Descriptor
@@ -71,7 +71,7 @@ def rank(G):
 
 
 def reasoned(dataset):
-    data = json.loads((DATA / dataset / "master_process.json").read_text(encoding="utf-8"))
+    data = json.loads((dataset_dir(dataset) / "master_process.json").read_text(encoding="utf-8"))
     return {(a["src"], a["tgt"]) for a in data["arcs"] if a.get("basis") == "reasoned"}
 
 

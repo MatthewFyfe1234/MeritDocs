@@ -61,7 +61,7 @@ def run(dataset, metric, limit, cap):
     M = business.load_model(dataset)
     given = preparation.settings(dataset)
     kinds = {(x.id, d.name): d.kind for x in M["T"].nodes.values() for d in x.descriptors}
-    trees = json.loads((DATA / dataset / "selections.json").read_text(encoding="utf-8"))
+    trees = json.loads((business.dataset_dir(dataset) / "selections.json").read_text(encoding="utf-8"))
     tree = lambda i: trees.get(i, trees.get(str(i)))
     times = preparation.step_times(M)
     uses = M["uses"].get(metric)

@@ -4,8 +4,12 @@
    the Brier score against the base rate (the value's share at the step in the past, no descriptors), and calibration,
    the projects binned by forecast share, each bin's forecast against the share that took the value.
 
-   py -m simulation.categorical <dataset> <metric> <step:value,...>     writes the dataset's section of
-                                                                        data/prospectingclaude/categorical.txt"""
+   py -m simulation.categorical <dataset> <metric> <step:value,...> [uses=<descriptor>,...]
+                                [all=<node.descriptor>:<value>]     writes the dataset's section (with the options
+                                                                    named) of data/prospectingclaude/categorical.txt
+   uses (2026-12-23, a review): the metric read by those descriptors in place of the dataset's; all: scored too on the
+   projects where every instance of the node has the value (the hub's new removals, every base unflagged). Spaces as
+   underscores (simulation.descriptors named)."""
 
 import statistics as st
 import sys
@@ -14,14 +18,23 @@ import business
 import preparation
 from business.analysis.forecasting import distribution, recorded_value
 from simulation import across
+from simulation.descriptors import named
 from simulation.progress import Memo, Progress, plan, records_by_project
 
 BINS = (0, 0.1, 0.2, 0.3, 0.5, 1.01)
 
 
-def run(dataset, metric, targets, say):
+def every(M, i, key, value):
+    """Whether project i has an instance of key's node and every one of them has the value."""
+    node, name = key.split(".", 1)
+    got = [x.values.get(name) for x in M["selections"][i].instances.values() if x.node == node]
+    return bool(got) and all(v == value for v in got)
+
+
+def run(dataset, metric, targets, say, uses=None, subset=None):
     M = business.load_model(dataset)
     S, mu, T = M["selections"], M["mu"], M["T"]
+    uses = uses if uses is not None else M["uses"].get(metric)
     own = records_by_project(M["trace"])
     actual = {(i, s): recorded_value(rs, s, i, metric) for i, rs in own.items() for s in {r.step for r in rs}
               if any(r.metric == metric and r.step == s for r in rs)}
@@ -42,7 +55,7 @@ def run(dataset, metric, targets, say):
             for s, value in targets.items():
                 if (i, s) not in actual or not past[s]:
                     continue
-                samples = distribution(s, metric, i, fold.past, S, mu, T, uses=M["uses"].get(metric), memo=shared)
+                samples = distribution(s, metric, i, fold.past, S, mu, T, uses=uses, memo=shared)
                 if samples is None:
                     continue
                 # the base rate without the project's own value, which the leave-one-out folds' past holds
@@ -52,17 +65,23 @@ def run(dataset, metric, targets, say):
                 if not others:
                     continue
                 rows[s].append((samples.count(value) / len(samples), others.count(value) / len(others),
-                                actual[(i, s)] == value))
-    say(f"{dataset} {metric}, at most {sum(len(c) for _, c in planned)} projects")
+                                actual[(i, s)] == value, subset is None or every(M, i, *subset)))
+    say(f"{dataset} {metric}, at most {sum(len(c) for _, c in planned)} projects"
+        + ("" if uses is None else f", reading {', '.join(sorted('.'.join(u) if isinstance(u, tuple) else u for u in uses)) or 'nothing'}"))
     for s, value in targets.items():
         r = rows[s]
         if not r:
             say(f"  {s}, {value}: no forecast")
             continue
-        brier = lambda k: st.mean((x[k] - x[2]) ** 2 for x in r)
+        brier = lambda k, rs=r: st.mean((x[k] - x[2]) ** 2 for x in rs)
         model, base = brier(0), brier(1)
         say(f"  {s}, {value} ({len(r)} forecast, {st.mean(x[2] for x in r):.0%} took it): Brier model {model:.3f}, "
             f"base rate {base:.3f}, skill {1 - model / base:+.2f}")
+        part = [x for x in r if x[3]]
+        if subset is not None and part:
+            m, b = brier(0, part), brier(1, part)
+            say(f"    where every {subset[0]} is {subset[1]} ({len(part)}, {st.mean(x[2] for x in part):.1%} took "
+                f"it): Brier model {m:.3f}, base rate {b:.3f}, skill {1 - m / b if b else float('nan'):+.2f}")
         cells = []
         for lo, hi in zip(BINS, BINS[1:]):
             b = [x for x in r if lo <= x[0] < hi]
@@ -72,11 +91,18 @@ def run(dataset, metric, targets, say):
         say("    calibration: " + " | ".join(cells))
 
 
-def main(dataset, metric, targets):
+def main(dataset, metric, targets, *how):
+    metric = named(dataset, metric)
     targets = dict(t.split(":", 1) for t in targets.split(","))
-    with across("categorical.txt", dataset, [dataset]):
-        run(dataset, metric, targets, lambda s="": print(s, flush=True))
+    given = {h.split("=", 1)[0]: h.split("=", 1)[1] for h in how if "=" in h}
+    # a descriptor as the model's uses hold it, (node, name); a bare node as itself
+    uses = frozenset(tuple(n.split(".", 1)) if "." in n else n for n in
+                     (named(dataset, u) for u in given["uses"].split(","))) if "uses" in given else None
+    subset = tuple(named(dataset, x) for x in given["all"].split(":", 1)) if "all" in given else None
+    section = dataset if not how else f"{dataset} {metric} {' '.join(how)}"
+    with across("categorical.txt", section, [dataset]):
+        run(dataset, metric, targets, lambda s="": print(s, flush=True), uses, subset)
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:4])
+    main(*sys.argv[1:])

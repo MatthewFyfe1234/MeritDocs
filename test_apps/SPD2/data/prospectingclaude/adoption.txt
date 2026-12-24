@@ -1,0 +1,22 @@
+== llm-training  (made 2026-12-24 10:40)
+the median gain over the bases (the six scores' mean, in points) by kind: finetuning +0.32 (842), merge -0.05 (427)
+each method's median advantage over its kind, the earlier half against the later half's owners new to it:
+  merge slerp (227): early -0.04 (113, to 2024-12-30), late new -4.13 (53 of 114)
+  finetuning dpo (99): early +0.27 (49, to 2025-01-07), late new - (0 of 50)
+  finetuning sft (75): early -0.50 (37, to 2024-12-29), late new -4.23 (9 of 38)
+  merge model_stock (58): early -0.03 (29, to 2025-02-03), late new +0.87 (25 of 29)
+  merge ties (26): early +3.15 (13, to 2024-12-23), late new -0.13 (9 of 13)
+  merge passthrough (14): early +0.08 (7, to 2024-09-08), late new -4.40 (7 of 7)
+  merge sce (12): early -27.09 (6, to 2025-02-25), late new +0.64 (4 of 6)
+  merge dare_ties (11): early +2.11 (5, to 2024-11-24), late new +1.15 (1 of 6)
+  finetuning orpo (8): early -1.70 (4, to 2024-04-26), late new -6.63 (2 of 4)
+  merge della (6): early -1.47 (3, to 2024-12-19), late new +3.66 (3 of 3)
+  merge linear (5): early +5.28 (2, to 2025-02-27), late new +0.91 (3 of 3)
+  merge della_linear (4): early +2.07 (2, to 2024-12-23), late new - (0 of 2)
+  merge dare_linear (2): early -21.73 (1, to 2025-02-25), late new +0.30 (1 of 1)
+  merge arcee_fusion (2): early +0.53 (1, to 2025-03-06), late new - (0 of 1)
+  merge task_swapping (1): early - (0, to -), late new -4.19 (1 of 1)
+  merge task_arithmetic (1): early - (0, to -), late new +8.94 (1 of 1)
+2 methods with 10 or more in each half: rank correlation -, the same side of the kind in 1 of 2
+pass mark +0.5 or more over 5 or more methods: not readable
+

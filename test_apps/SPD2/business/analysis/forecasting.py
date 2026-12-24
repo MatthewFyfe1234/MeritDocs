@@ -56,13 +56,19 @@ def recorded_value(trace, s, i, m, context=None):
     """y_m(s, i): step s's records for metric m in project i combined, keeping only those that match the
        context; None where there are none. context(record) says whether a record matches c, and None is
        the empty context. A numerical metric's records are summed; a categorical one's give their most
-       common value, the first recorded among equals."""
-    ys = [r.value for r in trace
+       common value, the first recorded among equals. Where the step was repeated (2026-12-23: a speedrun
+       record's seeds, each a run of its Train), a numerical metric is the mean over the runs of each run's
+       sum, so repeats are read as samples of the step, not as more of it."""
+    rs = [r for r in trace
           if r.project == i and r.step == s and r.metric == m and (context is None or context(r))]
-    if not ys:
+    if not rs:
         return None
+    ys = [r.value for r in rs]
     if all(isinstance(y, (int, float)) for y in ys):
-        return sum(ys)
+        runs = {}
+        for r in rs:
+            runs[r.run] = runs.get(r.run, 0) + r.value
+        return sum(runs.values()) / len(runs) if len(runs) > 1 else sum(ys)
     return max(dict.fromkeys(ys), key=ys.count)
 
 

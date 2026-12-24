@@ -88,6 +88,15 @@ moodle outcome: 79 agents with 10+ in each half; rank correlation between halves
 llm-training minutes: 25 agents with 10+ in each half; rank correlation between halves -0.33, shuffled labels as high in 99 of 100 (p 0.990)
 llm-training outcome: 4 agents with 10+ in each half; rank correlation between halves -, shuffled labels as high in 0 of 100 (p 0.010)
 
+== modded-nanogpt  (made 2026-12-23 18:51)
+  split 1 of 1, shuffles 0 of 100
+  split 1 of 1, shuffles 20 of 100
+  split 1 of 1, shuffles 40 of 100
+  split 1 of 1, shuffles 60 of 100
+  split 1 of 1, shuffles 80 of 100
+modded-nanogpt minutes: 0 agents with 10+ in each half; rank correlation between halves -, shuffled labels as high in 0 of 100 (p 0.010)
+modded-nanogpt outcome: 0 agents with 10+ in each half; rank correlation between halves -, shuffled labels as high in 0 of 100 (p 0.010)
+
 == washington  (made 2026-12-22 20:55)
   split 1 of 1, shuffles 0 of 100
   split 1 of 1, shuffles 20 of 100
@@ -1291,4 +1300,64 @@ llm-training: 2578 records, each read by its agent at upload
   split 1 of 1, shuffles 80 of 100
 llm-training average: 15 agents with 10+ in each half (by batch); rank correlation between halves -0.35, shuffled labels as high in 88 of 100 (p 0.881)
 llm-training outcome: 15 agents with 10+ in each half (by batch); rank correlation between halves +0.75, shuffled labels as high in 0 of 100 (p 0.010)
+
+== llm-training within model.architecture metric GPQA step leaderboard agent upload batch least 5  (made 2026-12-23 17:50)
+llm-training: 2643 records, each read by its agent at upload
+  split 1 of 1, shuffles 0 of 100
+  split 1 of 1, shuffles 20 of 100
+  split 1 of 1, shuffles 40 of 100
+  split 1 of 1, shuffles 60 of 100
+  split 1 of 1, shuffles 80 of 100
+llm-training GPQA: 35 agents with 5+ in each half (by batch), within model.architecture; rank correlation between halves +0.13, shuffled labels as high in 19 of 100 (p 0.198)
+llm-training outcome: 35 agents with 5+ in each half (by batch), within model.architecture; rank correlation between halves +0.55, shuffled labels as high in 0 of 100 (p 0.010)
+
+== llm-training within model.architecture metric MATH Lvl 5 step leaderboard agent upload batch least 5  (made 2026-12-23 17:50)
+llm-training: 2688 records, each read by its agent at upload
+  split 1 of 1, shuffles 0 of 100
+  split 1 of 1, shuffles 20 of 100
+  split 1 of 1, shuffles 40 of 100
+  split 1 of 1, shuffles 60 of 100
+  split 1 of 1, shuffles 80 of 100
+llm-training MATH Lvl 5: 34 agents with 5+ in each half (by batch), within model.architecture; rank correlation between halves +0.34, shuffled labels as high in 1 of 100 (p 0.020)
+llm-training outcome: 34 agents with 5+ in each half (by batch), within model.architecture; rank correlation between halves +0.63, shuffled labels as high in 0 of 100 (p 0.010)
+
+== llm-training within model.architecture metric MMLU-PRO step leaderboard agent upload batch least 5  (made 2026-12-23 17:50)
+llm-training: 2778 records, each read by its agent at upload
+  split 1 of 1, shuffles 0 of 100
+  split 1 of 1, shuffles 20 of 100
+  split 1 of 1, shuffles 40 of 100
+  split 1 of 1, shuffles 60 of 100
+  split 1 of 1, shuffles 80 of 100
+llm-training MMLU-PRO: 38 agents with 5+ in each half (by batch), within model.architecture; rank correlation between halves +0.39, shuffled labels as high in 0 of 100 (p 0.010)
+llm-training outcome: 38 agents with 5+ in each half (by batch), within model.architecture; rank correlation between halves +0.64, shuffled labels as high in 0 of 100 (p 0.010)
+
+== llm-training within model.architecture metric MUSR step leaderboard agent upload batch least 5  (made 2026-12-23 17:50)
+llm-training: 2774 records, each read by its agent at upload
+  split 1 of 1, shuffles 0 of 100
+  split 1 of 1, shuffles 20 of 100
+  split 1 of 1, shuffles 40 of 100
+  split 1 of 1, shuffles 60 of 100
+  split 1 of 1, shuffles 80 of 100
+llm-training MUSR: 38 agents with 5+ in each half (by batch), within model.architecture; rank correlation between halves +0.37, shuffled labels as high in 1 of 100 (p 0.020)
+llm-training outcome: 38 agents with 5+ in each half (by batch), within model.architecture; rank correlation between halves +0.64, shuffled labels as high in 0 of 100 (p 0.010)
+
+== llm-training within model.architecture metric BBH step leaderboard agent upload batch least 5  (made 2026-12-23 17:50)
+llm-training: 2777 records, each read by its agent at upload
+  split 1 of 1, shuffles 0 of 100
+  split 1 of 1, shuffles 20 of 100
+  split 1 of 1, shuffles 40 of 100
+  split 1 of 1, shuffles 60 of 100
+  split 1 of 1, shuffles 80 of 100
+llm-training BBH: 38 agents with 5+ in each half (by batch), within model.architecture; rank correlation between halves +0.45, shuffled labels as high in 0 of 100 (p 0.010)
+llm-training outcome: 38 agents with 5+ in each half (by batch), within model.architecture; rank correlation between halves +0.64, shuffled labels as high in 0 of 100 (p 0.010)
+
+== llm-training within model.architecture metric IFEval step leaderboard agent upload batch least 5  (made 2026-12-23 17:50)
+llm-training: 2775 records, each read by its agent at upload
+  split 1 of 1, shuffles 0 of 100
+  split 1 of 1, shuffles 20 of 100
+  split 1 of 1, shuffles 40 of 100
+  split 1 of 1, shuffles 60 of 100
+  split 1 of 1, shuffles 80 of 100
+llm-training IFEval: 38 agents with 5+ in each half (by batch), within model.architecture; rank correlation between halves +0.39, shuffled labels as high in 1 of 100 (p 0.020)
+llm-training outcome: 38 agents with 5+ in each half (by batch), within model.architecture; rank correlation between halves +0.64, shuffled labels as high in 0 of 100 (p 0.010)
 

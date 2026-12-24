@@ -12,7 +12,9 @@
              filing's (2026-12-22, MLPerf: calendar halves, so each block is one round). {"kind": "others"} (the default): each project tested on every other
              project's records, for data not ordered in time (MIMIC's dates are shifted per patient). Its
              own records stay in the past given, as a forecast never draws on them, so that a metric
-             depending on another is read at the value the project recorded.
+             depending on another is read at the value the project recorded. {"kind": "order", "descriptor":
+             "node.name"} (2026-12-23, DataDecide's sizes): blocks by the descriptor's value, each tested on the
+             records of the projects below it alone, the smallest history only, so a size is held out whole.
      sample  n: with folds of others, only n projects tested, evenly spaced through them by id, each still
              forecast from every other project's records; for a dataset too large to test every project.
      history {"descriptor": "node.name", "months": n}: with folds in time, the projects filed in the first n
@@ -136,7 +138,21 @@ def fold_of(M, given, i):
         start = filed(M)[i]
         before = [r for r in M["trace"] if r.project != i and (ended(M, r) or start) < start]   # ended by then
         return Fold(i, [i], before, set())
+    if given.get("folds", {}).get("kind") == "order":
+        found = next((f for f in folds(M, given) if i in f.tested), None)
+        if found:
+            return found
+        rank = ranked(M, given)
+        below = {p for p, v in rank.items() if v < rank.get(i, float("-inf"))}
+        return Fold(i, [i], [r for r in M["trace"] if r.project in below], below)
     return Fold(i, [i], M["trace"], AllBut(frozenset(M["selections"]), i))
+
+
+def ranked(M, given):
+    """Each project's value of the descriptor the folds of "order" go by ("node.name"), those binding it."""
+    node, name = given["folds"]["descriptor"].split(".", 1)
+    return {i: x.values[name] for i, s in M["selections"].items() for x in s.instances.values()
+            if x.node == node and name in x.values}
 
 
 def history(M, given, first, kept):
@@ -179,6 +195,15 @@ def _folds(M, given):
         tested = kept if not n or len(kept) <= n else [kept[k * len(kept) // n] for k in range(n)]
         every, order = frozenset(kept), tuple(sorted(kept))
         return [Fold(i, [i], M["trace"], AllBut(every, i, order)) for i in tested]
+    if kind == "order":                                  # each value tested on the records of the values below it
+        rank = {i: v for i, v in ranked(M, given).items() if i in set(kept)}
+        values = sorted(set(rank.values()))
+        out = []
+        for v in values[1:]:
+            below = {i for i, w in rank.items() if w < v}
+            out.append(Fold(f"{v:g}", sorted(i for i, w in rank.items() if w == v),
+                            [r for r in M["trace"] if r.project in below], below))
+        return out
     if kind != "time":
         raise ValueError(f"preparation: unknown kind of folds {kind!r}")
     months, span = given["folds"].get("months", 6), given["folds"].get("days")

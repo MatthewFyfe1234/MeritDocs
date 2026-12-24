@@ -1,4 +1,4 @@
-import { mappingPath, terminalIn, type Box } from '../spd/figure-routing';
+import { mappingPath, terminalIn, terminalOut, type Box } from '../spd/figure-routing';
 
 /** The cake, the model section's running example. Filled parts are chosen, outlined ones an option left open with its
  *  alternatives both active, and faded ones not called for. */
@@ -9,63 +9,6 @@ const fill = (s: State) => (s === 'chosen' ? '#e3d6c3' : s === 'open' ? '#fff' :
 const text = (s: State) => (s === 'off' ? '#bbb' : '#4a3c28');
 const dash = (s: State) => (s === 'off' ? '3 2' : undefined);
 
-// [x, y, label (by line), state]
-const cakeUnits: Record<string, [number, number, string[], State]> = {
-  mix: [276, 164, ['Mix'], 'chosen'],
-  bake: [335, 164, ['Bake'], 'chosen'],
-  cool: [394, 164, ['Cool'], 'chosen'],
-  whip: [464, 98, ['Whip'], 'open'],
-  spread: [532, 98, ['Spread'], 'open'],
-  roll: [464, 230, ['Roll'], 'open'],
-  drape: [532, 230, ['Drape'], 'open'],
-  fruit: [607, 164, ['Place', 'Fruit'], 'chosen'],
-  candles: [689, 164, ['Place', 'Candles'], 'off'],
-};
-const cakeLinks: [string, string][] = [
-  ['mix', 'bake'], ['bake', 'cool'], ['whip', 'spread'], ['roll', 'drape'], ['cool', 'spread'], ['cool', 'drape'],
-  ['spread', 'fruit'], ['drape', 'fruit'], ['fruit', 'candles'],
-];
-
-/** The cake's network, its steps in shaded groups by skillset from `top` to `bottom`. `id` keeps each figure's
- *  arrowheads its own. */
-function CakeNetwork({ id, top, bottom }: { id: string; top: number; bottom: number }) {
-  const R = 9;
-  // [x, width, skillset]
-  const groups: [number, number, string][] = [[246, 178, 'Baker'], [436, 124, 'Confectioner'], [572, 152, 'Decorator']];
-  // The upper row's units are labelled above, so links between rows cross no labels.
-  const upper = (y: number) => y < 120;
-  return (
-    <>
-      <defs>
-        {([['', BROWN], ['F', OFF]] as const).map(([suffix, colour]) => (
-          <marker key={suffix} id={`${id}${suffix}`} markerUnits="userSpaceOnUse" viewBox="0 0 7 7" markerWidth="8.4" markerHeight="8.4" refX="5.5" refY="3" orient="auto">
-            <path d="M0,0 L6,3 L0,6 Z" fill={colour} />
-          </marker>
-        ))}
-      </defs>
-      {groups.map(([x, w, label]) => (
-        <g key={label}>
-          <rect x={x} y={top} width={w} height={bottom - top} rx={5} fill="#f6f2ec" stroke="#e2d8c9" />
-          <text x={x + w / 2} y={top + 13} fontSize={8.5} fill="#8f8270" textAnchor="middle" fontStyle="italic">{label}</text>
-        </g>
-      ))}
-      {cakeLinks.map(([a, b]) => {
-        const [ax, ay] = cakeUnits[a], [bx, by, , s] = cakeUnits[b];
-        const d = Math.hypot(bx - ax, by - ay), ux = (bx - ax) / d, uy = (by - ay) / d;
-        return (
-          <line key={`${a}-${b}`} x1={ax + ux * R} y1={ay + uy * R} x2={bx - ux * (R + 2)} y2={by - uy * (R + 2)}
-            stroke={line(s)} strokeWidth={1.2} strokeDasharray={dash(s)} markerEnd={`url(#${id}${s === 'off' ? 'F' : ''})`} />
-        );
-      })}
-      {Object.entries(cakeUnits).map(([key, [x, y, label, s]]) => (
-        <g key={key}>
-          <circle cx={x} cy={y} r={R} fill={fill(s)} stroke={line(s)} strokeWidth={1.2} strokeDasharray={dash(s)} />
-          {label.map((l, i) => <text key={l} x={x} y={(upper(y) ? y - 14 - (label.length - 1) * 9.5 : y + 22) + i * 9.5} fontSize={8.5} fill={text(s)} textAnchor="middle">{l}</text>)}
-        </g>
-      ))}
-    </>
-  );
-}
 
 /** One step's forecasts, the time and waste of spreading buttercream against the sponge's diameter: from starting rules
  *  with their likely range or, where `learnt`, from the records of two confectioners, A the quicker and B the less
@@ -184,9 +127,32 @@ export function DiffusionFigure() {
   );
 }
 
-/** Creating a query: a need chosen from the option space and a set of priorities (left), and the part of the network
- *  the need activates (right). */
+/** Creating a query: a need chosen from the option space and a set of priorities (left), mapped to the steps it
+ *  calls for in the process space by skillset (right), in the conventions of SPD's master figures. Chosen steps are
+ *  filled, the open alternatives' steps outlined, and the step not called for faded. */
 export function QueryFigure() {
+  const W = 76, H = 22, LT = 30, LANE = 56;
+  const laneY = (i: number) => LT + i * LANE + LANE / 2;
+  // [center x, lane, label, state]
+  const steps: [number, number, string, State][] = [
+    [372, 0, 'Mix', 'chosen'], [460, 0, 'Bake', 'chosen'], [548, 0, 'Cool', 'chosen'],
+    [460, 1, 'Whip', 'open'], [548, 1, 'Spread', 'open'], [636, 1, 'Roll', 'open'], [724, 1, 'Drape', 'open'],
+    [724, 2, 'Place Fruit', 'chosen'], [812, 2, 'Place Candles', 'off'],
+  ];
+  const box = (label: string): Box => {
+    const [cx, lane] = steps.find(s => s[2] === label)!;
+    return { cx, cy: laneY(lane), w: W, h: H };
+  };
+  const state = (label: string) => steps.find(s => s[2] === label)![3];
+  const arrow = (from: string, to: string) => {
+    const a = box(from), b = box(to), s = state(to);
+    return <line key={`${from}-${to}`} x1={a.cx + W / 2} y1={a.cy} x2={b.cx - W / 2 - 2} y2={b.cy} stroke={line(s)} strokeWidth={1.2} strokeDasharray={dash(s)} markerEnd={`url(#snQa${s === 'off' ? 'F' : ''})`} />;
+  };
+  const map = (from: [number, number], trunk: number, targets: [string, number][], faded = false) => (
+    <path d={mappingPath(from, trunk, targets.map(([l, channelY]) => ({ channelY, box: box(l) })))} stroke={faded ? '#dedede' : '#999'} strokeWidth={0.8} strokeDasharray="3 2" fill="none" />
+  );
+  const cakeOut = terminalOut(box('Place Fruit'));
+  const prod = { stroke: '#157f8f', strokeWidth: 1, strokeDasharray: '4 2', fill: 'none', markerEnd: 'url(#snQr)' };
   // [x, y, label, state]
   const nodes: [number, number, string, State][] = [
     [14, 46, 'Cake', 'chosen'],
@@ -201,9 +167,22 @@ export function QueryFigure() {
   const priorities: [string, number][] = [['time', 0.6], ['waste', 0.4]];
 
   return (
-    <svg viewBox="0 0 730 328" style={{ width: '100%', height: 'auto', display: 'block', margin: '0.5rem auto' }}>
+    <svg viewBox="0 0 870 328" style={{ width: '100%', height: 'auto', display: 'block', margin: '0.5rem auto' }}>
+      <defs>
+        {([['snQa', BROWN], ['snQaF', OFF], ['snQr', '#157f8f']] as const).map(([mid, colour]) => (
+          <marker key={mid} id={mid} markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill={colour} /></marker>
+        ))}
+      </defs>
       <text x={93} y={14} fontSize={10} fill="#777" textAnchor="middle" fontStyle="italic">Query</text>
-      <text x={478} y={14} fontSize={10} fill="#777" textAnchor="middle" fontStyle="italic">Network</text>
+      <text x={556} y={14} fontSize={10} fill="#777" textAnchor="middle" fontStyle="italic">Process space, by skillset</text>
+
+      {/* Lanes by skillset, bordered, as in SPD's master figures. */}
+      {['Baker', 'Confectioner', 'Decorator'].map((name, i) => (
+        <g key={name}>
+          <rect x={250} y={LT + i * LANE} width={612} height={LANE} fill={i % 2 ? '#f3f1ec' : '#faf9f7'} stroke="#e6e4e0" strokeWidth={1} />
+          <text x={324} y={laneY(i) + 3} fontSize={8.5} fill="#999" textAnchor="end" fontStyle="italic">{name}</text>
+        </g>
+      ))}
 
       {/* The query: the need above, the priorities below. */}
       <rect x={1} y={22} width={184} height={304} rx={4} fill="#faf9f7" stroke="#ddd9d2" />
@@ -217,8 +196,7 @@ export function QueryFigure() {
         </g>
       ))}
       <text x={34} y={99} fontSize={8} fill="#888" fontStyle="italic">diameter 20 cm</text>
-      <path d="M134,141 H139 V165 H134" stroke={BROWN} fill="none" />
-      <text x={144} y={156} fontSize={8} fill={BROWN} fontStyle="italic">left open</text>
+      <text x={120} y={121} fontSize={8} fill={BROWN} fontStyle="italic">left open</text>
 
       <line x1={1} y1={260} x2={185} y2={260} stroke="#ddd9d2" />
       <text x={14} y={277} fontSize={9} fill="#777" fontStyle="italic">Priorities</text>
@@ -230,22 +208,48 @@ export function QueryFigure() {
         </g>
       ))}
 
-      {/* The need activates its steps. */}
-      <line x1={188} y1={164} x2={238} y2={164} stroke="#777" markerEnd="url(#snQa)" />
-      <text x={212} y={157} fontSize={8} fill="#777" textAnchor="middle" fontStyle="italic">activates</text>
+      {/* Mappings: each node of the need to the steps it calls for, by trunk and in-lane channel. */}
+      {map([114, 79], 196, [['Mix', 36], ['Bake', 36], ['Cool', 36]])}
+      {map([130, 141], 204, [['Whip', 97], ['Spread', 97]])}
+      {map([130, 165], 212, [['Roll', 92], ['Drape', 92]])}
+      {map([130, 213], 220, [['Place Fruit', 148]])}
+      {map([130, 237], 228, [['Place Candles', 153]], true)}
 
-      <CakeNetwork id="snQa" top={52} bottom={262} />
+      {/* Precedence within each lane */}
+      {arrow('Mix', 'Bake')}
+      {arrow('Bake', 'Cool')}
+      {arrow('Whip', 'Spread')}
+      {arrow('Roll', 'Drape')}
+      {arrow('Place Fruit', 'Place Candles')}
+
+      {/* Products: the sponge to either topping, the iced cake to the decorator, the cake out of the process. */}
+      <path d={`M548,${laneY(0) + 11} V${laneY(1) - 13}`} {...prod} />
+      <path d={`M586,${laneY(0)} H724 V${laneY(1) - 13}`} {...prod} />
+      <text x={655} y={laneY(0) - 5} fontSize={7.5} fill="#157f8f" textAnchor="middle">sponge</text>
+      <path d={`M724,${laneY(1) + 11} V${laneY(2) - 13}`} {...prod} />
+      <path d={`M548,${laneY(1) + 11} V${laneY(2)} H684`} {...prod} />
+      <text x={616} y={laneY(2) - 5} fontSize={7.5} fill="#157f8f" textAnchor="middle">topped sponge</text>
+      <line {...cakeOut} {...prod} />
+      <text x={cakeOut.x1 + 6} y={cakeOut.y2 - 4} fontSize={7.5} fill="#157f8f">cake</text>
+
+      {steps.map(([cx, lane, label, s]) => (
+        <g key={label}>
+          <rect x={cx - W / 2} y={laneY(lane) - H / 2} width={W} height={H} rx={3} fill={fill(s)} stroke={line(s)} strokeWidth={1} strokeDasharray={dash(s)} />
+          <text x={cx} y={laneY(lane) + 3} fontSize={label.length > 11 ? 8 : 9} fill={text(s)} textAnchor="middle">{label}</text>
+        </g>
+      ))}
     </svg>
   );
 }
 
 /** Worked example: a fragment of a house's option space (left) mapped to its process space by skillset
  *  (right), in the conventions of SPD's master figures. External Wall has two children, Masonry and CLT, each
- *  mapping to its own lane; the foundation passes to the first step of either,
+ *  mapping to its own lanes; CLT's panels, cut to the house's design, are made off site by the fabricator and pass
+ *  to the installer; the foundation passes to the first step of either,
  *  and either variant's walls pass to the roofer. Masonry's walls carry a product time, the mortar curing. Floors,
  *  Internal Walls and the steps after the roof are faded and cut off at the edge, as part of the larger product. */
 export function CltMasterFigure() {
-  const W = 80, H = 22, SW = 84;
+  const W = 80, H = 22, SW = 80;
   // [center x, center y, label, faded]
   const steps: [number, number, string, boolean][] = [
     [280, 60, 'Excavate', false],
@@ -253,11 +257,12 @@ export function CltMasterFigure() {
     [472, 112, 'Set Out', false],
     [568, 112, 'Lay Blockwork', false],
     [664, 112, 'Fix Wall Plate', false],
-    [472, 164, 'Fix Sole Plate', false],
-    [568, 164, 'Erect Panels', false],
-    [472, 216, 'Erect Trusses', false],
-    [568, 216, 'Tile', false],
-    [664, 216, 'First Fix', true],
+    [472, 164, 'Fabricate Panels', false],
+    [472, 216, 'Fix Sole Plate', false],
+    [568, 216, 'Erect Panels', false],
+    [472, 268, 'Erect Trusses', false],
+    [568, 268, 'Tile', false],
+    [664, 268, 'First Fix', true],
   ];
   const box = (label: string): Box => {
     const [cx, cy] = steps.find(s => s[2] === label)!;
@@ -265,13 +270,13 @@ export function CltMasterFigure() {
   };
   // [x, y, label, faded, descriptors]
   const specNodes: [number, number, string, boolean, string][] = [
-    [4, 34, 'House', false, 'location'],
-    [20, 76, 'Foundation', false, 'area, load'],
-    [20, 118, 'External Wall', false, 'length, height, U-value'],
-    [36, 160, 'Masonry', false, ''],
-    [36, 196, 'CLT', false, ''],
-    [20, 232, 'Roof', false, 'span, pitch'],
-    [20, 274, 'Floors', true, ''],
+    [8, 42, 'House', false, 'location'],
+    [24, 80, 'Foundation', false, 'area, load'],
+    [24, 118, 'External Wall', false, 'length, height'],
+    [40, 158, 'Masonry', false, ''],
+    [40, 192, 'CLT', false, ''],
+    [24, 226, 'Roof', false, 'span, pitch'],
+    [24, 264, 'Floors', true, ''],
   ];
   const specIn = terminalIn(box('Excavate'));
   const pre = (faded: boolean) => (faded ? '#cfcfcf' : '#8a6d4a');
@@ -288,34 +293,38 @@ export function CltMasterFigure() {
         <marker id="snPr" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#157f8f" /></marker>
       </defs>
 
-      {/* Lanes run past the right edge, cut off as part of the larger process. */}
-      {['Groundworker', 'Bricklayer', 'CLT Installer', 'Roofer'].map((name, i) => (
+      {/* Lanes end within the figure, bordered, as in SPD's master figures. */}
+      {['Groundworker', 'Bricklayer', 'CLT Fabricator', 'CLT Installer', 'Roofer'].map((name, i) => (
         <g key={name}>
-          <rect x={160} y={34 + i * 52} width={600} height={52} fill={i % 2 ? '#f3f1ec' : '#faf9f7'} stroke="#e6e4e0" strokeWidth={1} />
+          <rect x={160} y={34 + i * 52} width={566} height={52} fill={i % 2 ? '#f3f1ec' : '#faf9f7'} stroke="#e6e4e0" strokeWidth={1} />
           <text x={236} y={63 + i * 52} fontSize={8.5} fill="#999" textAnchor="end" fontStyle="italic">{name}</text>
         </g>
       ))}
 
-      <text x={60} y={20} fontSize={9} fill="#999" textAnchor="middle" fontStyle="italic">Option space</text>
+      <text x={66} y={20} fontSize={9} fill="#999" textAnchor="middle" fontStyle="italic">Option space</text>
       <text x={470} y={20} fontSize={9} fill="#999" textAnchor="middle" fontStyle="italic">Process space, by skillset</text>
 
+      {/* The option space framed, as the need is in Figure 1, level with the lanes. */}
+      <rect x={0.5} y={34} width={132} height={260} rx={4} fill="#faf9f7" stroke="#ddd9d2" />
+
       {/* Specification tree */}
-      <path d="M12,56 V243 H20 M12,87 H20 M12,129 H20" stroke="#aaa" strokeWidth={1} fill="none" />
-      <path d="M28,140 V207 H36 M28,171 H36" stroke="#aaa" strokeWidth={1} fill="none" />
-      <path d="M12,243 V285 H20" stroke="#dedede" strokeWidth={1} strokeDasharray="3 2" fill="none" />
+      <path d="M16,64 V237 H24 M16,91 H24 M16,129 H24" stroke="#aaa" strokeWidth={1} fill="none" />
+      <path d="M32,140 V203 H40 M32,169 H40" stroke="#aaa" strokeWidth={1} fill="none" />
+      <path d="M16,237 V275 H24" stroke="#dedede" strokeWidth={1} strokeDasharray="3 2" fill="none" />
 
       {/* Mappings: each of External Wall's alternatives reaches its own lane. */}
-      <path d={mappingPath([104, 87], 124, [
+      <path d={mappingPath([104, 91], 136, [
         ...['Excavate', 'Pour Foundation'].map(l => ({ channelY: 44, box: box(l) })),
       ])} stroke="#999" strokeWidth={0.8} strokeDasharray="3 2" fill="none" />
-      <path d={mappingPath([120, 171], 132, [
+      <path d={mappingPath([120, 169], 142, [
         ...['Set Out', 'Lay Blockwork', 'Fix Wall Plate'].map(l => ({ channelY: 96, box: box(l) })),
       ])} stroke="#999" strokeWidth={0.8} strokeDasharray="3 2" fill="none" />
-      <path d={mappingPath([120, 207], 140, [
-        ...['Fix Sole Plate', 'Erect Panels'].map(l => ({ channelY: 148, box: box(l) })),
+      <path d={mappingPath([120, 203], 148, [
+        { channelY: 148, box: box('Fabricate Panels') },
+        ...['Fix Sole Plate', 'Erect Panels'].map(l => ({ channelY: 200, box: box(l) })),
       ])} stroke="#999" strokeWidth={0.8} strokeDasharray="3 2" fill="none" />
-      <path d={mappingPath([104, 243], 148, [
-        ...['Erect Trusses', 'Tile'].map(l => ({ channelY: 200, box: box(l) })),
+      <path d={mappingPath([104, 237], 154, [
+        ...['Erect Trusses', 'Tile'].map(l => ({ channelY: 252, box: box(l) })),
       ])} stroke="#999" strokeWidth={0.8} strokeDasharray="3 2" fill="none" />
 
       {/* Precedence within each lane */}
@@ -325,28 +334,36 @@ export function CltMasterFigure() {
       {arrow('Fix Sole Plate', 'Erect Panels')}
       {arrow('Erect Trusses', 'Tile')}
       {arrow('Tile', 'First Fix', true)}
-      <line x1={704} y1={216} x2={730} y2={216} stroke="#cfcfcf" strokeWidth={1.2} />
 
-      {/* Products: the foundation to the first step of either variant, either variant's walls to the roofer. */}
-      <path d="M376,71 V112 H430 M376,112 V164 H430" stroke="#157f8f" strokeWidth={1} strokeDasharray="4 2" fill="none" />
+      {/* Products: the foundation to the first step of either variant, the fabricator's panels to the installer,
+          either variant's walls to the roofer. */}
+      <path d="M376,71 V112 H430 M376,112 V216 H430" stroke="#157f8f" strokeWidth={1} strokeDasharray="4 2" fill="none" />
       <line x1={420} y1={112} x2={430} y2={112} stroke="#157f8f" strokeWidth={1} markerEnd="url(#snPr)" />
-      <line x1={420} y1={164} x2={430} y2={164} stroke="#157f8f" strokeWidth={1} markerEnd="url(#snPr)" />
+      <line x1={420} y1={216} x2={430} y2={216} stroke="#157f8f" strokeWidth={1} markerEnd="url(#snPr)" />
       <text x={381} y={90} fontSize={7.5} fill="#157f8f" textAnchor="start">foundation</text>
-      <path d="M664,123 V192 H472 V203" stroke="#157f8f" strokeWidth={1} strokeDasharray="4 2" fill="none" markerEnd="url(#snPr)" />
-      <path d="M568,175 V192" stroke="#157f8f" strokeWidth={1} strokeDasharray="4 2" fill="none" />
-      <text x={670} y={150} fontSize={7.5} fill="#157f8f" textAnchor="start">walls, curing</text>
-      <text x={562} y={187} fontSize={7.5} fill="#157f8f" textAnchor="end">walls</text>
+      <path d="M512,164 H568 V203" stroke="#157f8f" strokeWidth={1} strokeDasharray="4 2" fill="none" markerEnd="url(#snPr)" />
+      <text x={540} y={158} fontSize={7.5} fill="#157f8f" textAnchor="middle">panels</text>
+      <path d="M664,123 V244 H472 V255" stroke="#157f8f" strokeWidth={1} strokeDasharray="4 2" fill="none" markerEnd="url(#snPr)" />
+      <path d="M568,227 V244" stroke="#157f8f" strokeWidth={1} strokeDasharray="4 2" fill="none" />
+      <text x={670} y={180} fontSize={7.5} fill="#157f8f" textAnchor="start">walls, curing</text>
+      <text x={562} y={240} fontSize={7.5} fill="#157f8f" textAnchor="end">walls</text>
 
       {/* Product crossing the process boundary: the specification in. */}
       <line {...specIn} stroke="#157f8f" strokeWidth={1} strokeDasharray="4 2" markerEnd="url(#snPr)" />
       <text x={specIn.x1 + 6} y={specIn.y1 + 8} fontSize={7.5} fill="#157f8f" textAnchor="start">house need</text>
+
+      {/* The two variants, each outlined in its own colour around its node and the steps it necessitates. */}
+      {([['#4a78b5', [[36, 154, 88, 30], [426, 98, 284, 28]]], ['#b5603a', [[36, 188, 88, 30], [426, 149, 188, 82]]]] as [string, number[][]][]).map(([colour, rects]) =>
+        rects.map(([x, y, w, h], i) => (
+          <rect key={`${colour}${i}`} x={x} y={y} width={w} height={h} rx={5} fill="none" stroke={colour} strokeWidth={1.1} strokeDasharray="5 3" />
+        )))}
 
       {specNodes.map(([x, y, label, faded, desc], i) => (
         <g key={`s${i}`}>
           <rect x={x} y={y} width={SW} height={22} rx={3} fill={faded ? '#f6f6f6' : '#efe9e0'} stroke={faded ? '#cfcfcf' : '#8a6d4a'} strokeWidth={1} strokeDasharray={faded ? '3 2' : undefined} />
           <text x={x + SW / 2} y={y + 14} fontSize={9} fill={faded ? '#bbb' : '#4a3c28'} textAnchor="middle">{label}</text>
           {/* A node with children sets its descriptors clear of the branch to them. */}
-          {desc && <text x={label === 'External Wall' ? 34 : x + SW / 2} y={y + 31} fontSize={7} fill="#999" textAnchor={label === 'External Wall' ? 'start' : 'middle'} fontStyle="italic">{desc}</text>}
+          {desc && <text x={label === 'External Wall' ? 38 : x + SW / 2} y={y + 31} fontSize={7} fill="#999" textAnchor={label === 'External Wall' ? 'start' : 'middle'} fontStyle="italic">{desc}</text>}
         </g>
       ))}
 
@@ -356,6 +373,397 @@ export function CltMasterFigure() {
           <text x={cx} y={cy + 3} fontSize={9} fill={faded ? '#bbb' : '#4a3c28'} textAnchor="middle">{label}</text>
         </g>
       ))}
+    </svg>
+  );
+}
+
+/** Worked example: one step of CltMasterFigure, Lay Blockwork, with its record overlaid by metric, in the
+ *  conventions of TBP's attributed step. The node Masonry, with External Wall's descriptors, maps to the step. The
+ *  record's rows are the crew, materials and tools of a delivery, each with the source its data comes from; its
+ *  columns are the step's metrics, and each cell is what that row adds to the metric. Telematics, the signals plant
+ *  gives while in use, is picked out in teal. The walls pass on, curing, to Fix Wall Plate. */
+export function CltStepFigure() {
+  const metrics = ['time', 'carbon', 'waste'];
+  const mx = (i: number) => 350 + i * 62;
+  // [context, source, telemetric, cells by metric]
+  const rows: [string, string, boolean, string[]][] = [
+    ['bricklayer', 'timesheet', false, ['hours', '', '']],
+    ['blocks', 'delivery, EPD', false, ['', 'per block', 'delivered − laid']],
+    ['mortar', 'delivery, EPD', false, ['', 'per tonne', 'mixed − used']],
+    ['mixer', 'telematics', true, ['', 'fuel burnt', '']],
+    ['telehandler', 'telematics', true, ['', 'fuel burnt', '']],
+  ];
+  const top = 28, h = 166, mid = top + h / 2;
+  return (
+    <svg viewBox="10 4 632 196" style={{ width: '100%', height: 'auto', display: 'block', margin: '0.5rem auto' }}>
+      <defs>
+        <marker id="snSa" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#157f8f" /></marker>
+      </defs>
+      <text x={75} y={18} fontSize={10} fill="#999" textAnchor="middle" fontStyle="italic">Need</text>
+      <text x={350} y={18} fontSize={10} fill="#999" textAnchor="middle" fontStyle="italic">Process</text>
+
+      {/* The node, with External Wall's descriptors */}
+      <rect x={20} y={top} width={110} height={h} rx={3} fill="#efe9e0" stroke="#8a6d4a" strokeWidth={1} />
+      <text x={75} y={45} fontSize={10} fill="#4a3c28" textAnchor="middle">Masonry</text>
+      <rect x={30} y={54} width={90} height={54} rx={2} fill="#faf9f7" stroke="#d9d5ce" strokeWidth={1} />
+      <text x={38} y={66} fontSize={8.5} fill="#999" fontStyle="italic">descriptors</text>
+      <text x={38} y={81} fontSize={9.5} fill="#8a6d4a">length</text>
+      <text x={38} y={95} fontSize={9.5} fill="#8a6d4a">height</text>
+      <path d={`M130,${mid} H170`} stroke="#999" strokeWidth={0.8} strokeDasharray="3 2" fill="none" />
+
+      {/* The step, its record overlaid by metric */}
+      <rect x={170} y={top} width={360} height={h} rx={3} fill="#efe9e0" stroke="#8a6d4a" strokeWidth={1} />
+      <text x={350} y={45} fontSize={10} fill="#4a3c28" textAnchor="middle">Lay Blockwork</text>
+      <rect x={180} y={54} width={340} height={130} rx={2} fill="#faf9f7" stroke="#d9d5ce" strokeWidth={1} />
+      <text x={188} y={66} fontSize={8.5} fill="#999" fontStyle="italic">record</text>
+      <text x={188} y={84} fontSize={8} fill="#aaa" fontStyle="italic">context</text>
+      <text x={252} y={84} fontSize={8} fill="#aaa" fontStyle="italic">source</text>
+      {metrics.map((m, i) => (
+        <text key={m} x={mx(i)} y={84} fontSize={9.5} fontWeight={600} fill="#444" textAnchor="middle">{m}</text>
+      ))}
+      <line x1={188} y1={90} x2={512} y2={90} stroke="#e2ded7" />
+      <line x1={328} y1={72} x2={328} y2={178} stroke="#e2ded7" />
+      {rows.map(([ctx, src, tele, cells], r) => {
+        const y = 105 + r * 18;
+        return (
+          <g key={ctx}>
+            <text x={188} y={y} fontSize={9.5} fill="#666">{ctx}</text>
+            <text x={252} y={y} fontSize={9} fill={tele ? '#157f8f' : '#888'} fontStyle="italic">{src}</text>
+            {cells.map((c, i) => (
+              <text key={i} x={mx(i)} y={y} fontSize={c.length > 10 ? 8.5 : 9} fill={c ? '#444' : '#ccc'} textAnchor="middle">{c || '·'}</text>
+            ))}
+          </g>
+        );
+      })}
+
+      {/* The output, passed on curing */}
+      <path d={`M530,${mid} H556`} stroke="#157f8f" strokeWidth={1} strokeDasharray="4 2" fill="none" markerEnd="url(#snSa)" />
+      <text x={562} y={mid - 7} fontSize={8.5} fill="#999" fontStyle="italic">output</text>
+      <text x={562} y={mid + 6} fontSize={9.5} fill="#4a3c28">walls, curing</text>
+      <text x={562} y={mid + 19} fontSize={8.5} fill="#999">to Fix Wall Plate</text>
+    </svg>
+  );
+}
+
+/** Worked example: the forecast metrics of Lay Blockwork against the wall's length, at a set height, one line per
+ *  metric and no y-axis, each line labelled with its values at either end. Left, with no context; right, reconciled
+ *  for one delivery, its bricklayer, blocks and mixer, with the left's lines faded behind. Each metric keeps one
+ *  scale across both panels, in its own band. Numbers are illustrative. */
+export function CltForecastFigure() {
+  const W = 230, TOP = 28, BAND = 40, BASE = TOP + 3 * BAND + 8, L0 = 4, L1 = 16, HEIGHT = 2.6;
+  const area = (l: number) => l * HEIGHT;
+  const thousands = (v: number) => Math.round(v).toLocaleString('en-GB');
+  // [name, colour, max, format, no-context forecast, reconciled forecast], each a function of wall area
+  const metrics: [string, string, number, (v: number) => string, (a: number) => number, (a: number) => number][] = [
+    ['time', '#157f8f', 23, v => `${Math.round(v)} h`, a => 1 + 0.5 * a, a => 1 + 0.42 * a],
+    ['carbon', '#3f6f9f', 960, v => `${thousands(Math.round(v / 10) * 10)} kg`, a => 22 * a, a => 19 * a],
+    ['waste', '#6b4c9a', 25, v => `${Math.round(v)} blocks`, a => 4 + 0.35 * a, a => 5 + 0.45 * a],
+  ];
+  const panels = [
+    { x0: 96, title: 'no context', reconciled: false },
+    { x0: 470, title: 'this bricklayer, blocks and mixer', reconciled: true },
+  ];
+  return (
+    <svg viewBox="0 0 766 188" style={{ width: '100%', height: 'auto', display: 'block', margin: '0.5rem auto' }}>
+      {metrics.map(([name], i) => (
+        <text key={name} x={8} y={TOP + i * BAND + BAND / 2 + 3} fontSize={9} fill="#777" fontStyle="italic">{name}</text>
+      ))}
+      {panels.map(({ x0, title, reconciled }) => {
+        const px = (l: number) => x0 + ((l - L0) / (L1 - L0)) * W;
+        return (
+          <g key={title}>
+            <text x={x0 + W / 2} y={14} fontSize={9.5} fill="#777" textAnchor="middle" fontStyle="italic">{title}</text>
+            <line x1={x0} y1={BASE} x2={x0 + W} y2={BASE} stroke="#999" />
+            {[4, 10, 16].map(l => <text key={l} x={px(l)} y={BASE + 12} fontSize={8.5} fill="#777" textAnchor="middle">{l}</text>)}
+            <text x={x0 + W / 2} y={BASE + 27} fontSize={9} fill="#777" textAnchor="middle" fontStyle="italic">wall length (m), at {HEIGHT} m high</text>
+            {metrics.map(([name, colour, max, fmt, general, own], i) => {
+              const py = (v: number) => TOP + (i + 1) * BAND - 4 - (v / max) * (BAND - 10);
+              const line = (f: (a: number) => number) => [px(L0), py(f(area(L0))), px(L1), py(f(area(L1)))];
+              const [ax, ay, bx, by] = line(reconciled ? own : general);
+              const f = reconciled ? own : general;
+              return (
+                <g key={name}>
+                  {reconciled && (() => {
+                    const [gx, gy, hx, hy] = line(general);
+                    return <line x1={gx} y1={gy} x2={hx} y2={hy} stroke="#c8c8c8" strokeWidth={1.2} strokeDasharray="4 3" />;
+                  })()}
+                  <line x1={ax} y1={ay} x2={bx} y2={by} stroke={colour} strokeWidth={1.7} />
+                  <text x={ax - 6} y={ay + 3} fontSize={8.5} fill={colour} textAnchor="end">{fmt(f(area(L0)))}</text>
+                  <text x={bx + 6} y={by + 3} fontSize={8.5} fill={colour}>{fmt(f(area(L1)))}</text>
+                </g>
+              );
+            })}
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+/** Worked example: an idealised fragment of a large language model's option space (left) mapped to its process
+ *  space by skillset (right), in the conventions of CltMasterFigure. The model's size, corpus and tokens are root
+ *  descriptors, necessitating curation and filtering, and its access, open weights or an interface, sets how it is
+ *  released; the architecture necessitates pretraining; post-training holds instruction, preference and
+ *  reinforcement tuning. Six skillsets: data, pretraining, post-training, annotators (demonstrations and
+ *  preferences), testers (graders for known outcomes, and benchmark testing) and publication. The capabilities
+ *  required, safety among them, shape curation, the graders and the testing. A step receiving a product from
+ *  another lane sits in the column of the step it comes from, as in SPD's master figures. */
+export function LlmMasterFigure() {
+  const W = 80, H = 22, SW = 80, LANE = 60, LT = 34;
+  const laneY = (i: number) => LT + i * LANE + LANE / 2;
+  // [center x, center y, label, faded]
+  const steps: [number, number, string, boolean][] = [
+    [280, laneY(0), 'Curate', false],
+    [376, laneY(0), 'Filter', false],
+    [376, laneY(1), 'Train Tokenizer', false],
+    [472, laneY(1), 'Pretrain', false],
+    [472, laneY(2), 'Instruction Tune', false],
+    [568, laneY(2), 'Preference Tune', false],
+    [664, laneY(2), 'Reinforce', false],
+    [376, laneY(3), 'Write Demonstrations', false],
+    [472, laneY(3), 'Collect Preferences', false],
+    [664, laneY(4), 'Build Graders', false],
+    [760, laneY(4), 'Benchmark Testing', false],
+    [760, laneY(5), 'Release', false],
+  ];
+  const box = (label: string): Box => {
+    const [cx, cy] = steps.find(s => s[2] === label)!;
+    return { cx, cy, w: W, h: H };
+  };
+  // [x, y, label, faded, descriptors]
+  const specNodes: [number, number, string, boolean, string][] = [
+    [8, 42, 'Model', false, 'parameters, corpus, tokens, access'],
+    [24, 89, 'Tokenizer', false, 'vocabulary'],
+    [24, 136, 'Architecture', false, 'layers, width'],
+    [24, 183, 'Post-training', false, ''],
+    [40, 230, 'Instruction', false, ''],
+    [40, 270, 'Preference', false, ''],
+    [40, 310, 'Reinforcement', false, ''],
+    [24, 352, 'Capabilities', false, 'domains, languages, safety'],
+  ];
+  const specIn = terminalIn(box('Curate'));
+  const modelOut = terminalOut(box('Release'));
+  const pre = '#8a6d4a';
+  const arrow = (from: string, to: string) => {
+    const a = box(from), b = box(to);
+    return <line x1={a.cx + W / 2} y1={a.cy} x2={b.cx - W / 2 - 2} y2={b.cy} stroke={pre} strokeWidth={1.2} markerEnd="url(#snLPa)" />;
+  };
+  // [label, channel y] for each step a node necessitates
+  const map = (from: [number, number], trunk: number, targets: [string, number][]) => (
+    <path d={mappingPath(from, trunk, targets.map(([l, channelY]) => ({ channelY, box: box(l) })))} stroke="#999" strokeWidth={0.8} strokeDasharray="3 2" fill="none" />
+  );
+  return (
+    <svg viewBox="0 0 850 420" style={{ width: '100%', height: 'auto', display: 'block', margin: '0.5rem auto' }}>
+      <defs>
+        <marker id="snLPa" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#8a6d4a" /></marker>
+        <marker id="snLPr" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#157f8f" /></marker>
+      </defs>
+
+      {/* Lanes end within the figure, bordered, as in SPD's master figures. */}
+      {/* Skillsets named as roles, each label wrapped to its own lines. */}
+      {[['Data', 'Engineer'], ['Pretraining', 'Engineer'], ['Post-training', 'Engineer'], ['Annotator'], ['Evaluator'], ['Release', 'Engineer']].map((lines, i) => (
+        <g key={lines.join(' ')}>
+          <rect x={160} y={LT + i * LANE} width={680} height={LANE} fill={i % 2 ? '#f3f1ec' : '#faf9f7'} stroke="#e6e4e0" strokeWidth={1} />
+          <text y={laneY(i) + 3 - (lines.length - 1) * 5} fontSize={8.5} fill="#999" textAnchor="end" fontStyle="italic">
+            {lines.map((l, j) => <tspan key={l} x={236} dy={j ? 10 : 0}>{l}</tspan>)}
+          </text>
+        </g>
+      ))}
+
+      <text x={63} y={20} fontSize={9} fill="#999" textAnchor="middle" fontStyle="italic">Option space</text>
+      <text x={560} y={20} fontSize={9} fill="#999" textAnchor="middle" fontStyle="italic">Process space, by skillset</text>
+
+      {/* The option space framed, as the need is in Figure 1, level with the lanes. */}
+      <rect x={0.5} y={LT} width={126} height={6 * LANE} rx={4} fill="#faf9f7" stroke="#ddd9d2" />
+
+      {/* Specification tree */}
+      <path d="M16,64 V363 H24 M16,100 H24 M16,147 H24 M16,194 H24" stroke="#aaa" strokeWidth={1} fill="none" />
+      <path d="M32,205 V321 H40 M32,241 H40 M32,281 H40" stroke="#aaa" strokeWidth={1} fill="none" />
+
+      {/* Mappings: each node to the steps it necessitates, in channels of their own within each lane, so each
+          node's reach stays legible. */}
+      {map([88, 53], 130, [['Curate', 42], ['Filter', 42]])}
+      {map([104, 100], 134, [['Train Tokenizer', 99]])}
+      {map([104, 147], 138, [['Pretrain', 103]])}
+      {map([120, 241], 142, [['Instruction Tune', 159], ['Write Demonstrations', 219]])}
+      {map([120, 281], 146, [['Preference Tune', 163], ['Collect Preferences', 223]])}
+      {map([120, 321], 150, [['Reinforce', 167], ['Build Graders', 279]])}
+      {map([104, 363], 158, [['Curate', 49], ['Build Graders', 283], ['Benchmark Testing', 283]])}
+      {map([88, 53], 154, [['Release', 342]])}
+
+      {/* Precedence within each lane */}
+      {arrow('Curate', 'Filter')}
+      {arrow('Train Tokenizer', 'Pretrain')}
+      {arrow('Instruction Tune', 'Preference Tune')}
+      {arrow('Preference Tune', 'Reinforce')}
+
+      {/* Products between lanes: the corpus to pretraining, the tester's preferences and graders up to the tuning
+          that uses them, the tuned model down to the benchmark and the evaluated model to release. */}
+      {/* The corpus to the tokenizer and on to pretraining, which also receives the tokenizer. */}
+      <path d={`M376,${laneY(0) + 11} V${laneY(1) - 13} M376,90 H472 V${laneY(1) - 13}`} stroke="#157f8f" strokeWidth={1} strokeDasharray="4 2" fill="none" />
+      <line x1={376} y1={laneY(1) - 15} x2={376} y2={laneY(1) - 13} stroke="#157f8f" markerEnd="url(#snLPr)" />
+      <line x1={472} y1={laneY(1) - 15} x2={472} y2={laneY(1) - 13} stroke="#157f8f" markerEnd="url(#snLPr)" />
+      <text x={424} y={86} fontSize={7.5} fill="#157f8f" textAnchor="middle">corpus</text>
+      {/* The base model to post-training; the annotators' demonstrations and preferences up to the tuning that
+          uses them, and the outputs they compare down from it; the testers' graders up to reinforcement. */}
+      <path d={`M472,${laneY(1) + 11} V${laneY(2) - 13}`} stroke="#157f8f" strokeWidth={1} strokeDasharray="4 2" fill="none" markerEnd="url(#snLPr)" />
+      <text x={478} y={laneY(1) + 33} fontSize={7.5} fill="#157f8f" textAnchor="start">base model</text>
+      <path d={`M376,${laneY(3) - 11} V${laneY(2)} H430`} stroke="#157f8f" strokeWidth={1} strokeDasharray="4 2" fill="none" markerEnd="url(#snLPr)" />
+      <text x={382} y={laneY(2) + 28} fontSize={7.5} fill="#157f8f" textAnchor="start">demonstrations</text>
+      <path d={`M472,${laneY(2) + 11} V${laneY(3) - 13}`} stroke="#157f8f" strokeWidth={1} strokeDasharray="4 2" fill="none" markerEnd="url(#snLPr)" />
+      <text x={478} y={laneY(2) + 33} fontSize={7.5} fill="#157f8f" textAnchor="start">outputs</text>
+      <path d={`M512,${laneY(3)} H568 V${laneY(2) + 13}`} stroke="#157f8f" strokeWidth={1} strokeDasharray="4 2" fill="none" markerEnd="url(#snLPr)" />
+      <text x={540} y={laneY(3) - 4} fontSize={7.5} fill="#157f8f" textAnchor="middle">preferences</text>
+      <path d={`M416,${laneY(0)} H616 V${laneY(4)} H622`} stroke="#157f8f" strokeWidth={1} strokeDasharray="4 2" fill="none" markerEnd="url(#snLPr)" />
+      <text x={520} y={laneY(0) - 4} fontSize={7.5} fill="#157f8f" textAnchor="middle">problems</text>
+      <path d={`M664,${laneY(4) - 11} V${laneY(2) + 13}`} stroke="#157f8f" strokeWidth={1} strokeDasharray="4 2" fill="none" markerEnd="url(#snLPr)" />
+      <text x={670} y={laneY(3) + 3} fontSize={7.5} fill="#157f8f" textAnchor="start">graders</text>
+      <path d={`M704,${laneY(2)} H760 V${laneY(4) - 13}`} stroke="#157f8f" strokeWidth={1} strokeDasharray="4 2" fill="none" markerEnd="url(#snLPr)" />
+      <text x={732} y={laneY(2) - 5} fontSize={7.5} fill="#157f8f" textAnchor="middle">tuned model</text>
+      <path d={`M760,${laneY(4) + 11} V${laneY(5) - 13}`} stroke="#157f8f" strokeWidth={1} strokeDasharray="4 2" fill="none" markerEnd="url(#snLPr)" />
+      <text x={766} y={laneY(4) + 33} fontSize={7.5} fill="#157f8f" textAnchor="start">evaluated model</text>
+
+      {/* Product crossing the process boundary: the released model out, to be the material of further fine-tunes. */}
+      <line {...modelOut} stroke="#157f8f" strokeWidth={1} strokeDasharray="4 2" markerEnd="url(#snLPr)" />
+      <text x={modelOut.x1 + 6} y={modelOut.y2 - 4} fontSize={7.5} fill="#157f8f" textAnchor="start">released model</text>
+
+      {/* Product crossing the process boundary: the specification in. */}
+      <line {...specIn} stroke="#157f8f" strokeWidth={1} strokeDasharray="4 2" markerEnd="url(#snLPr)" />
+      <text x={specIn.x1 + 6} y={specIn.y1 + 8} fontSize={7.5} fill="#157f8f" textAnchor="start">model need</text>
+
+      {specNodes.map(([x, y, label, faded, desc], i) => (
+        <g key={`s${i}`}>
+          <rect x={x} y={y} width={SW} height={22} rx={3} fill={faded ? '#f6f6f6' : '#efe9e0'} stroke={faded ? '#cfcfcf' : '#8a6d4a'} strokeWidth={1} strokeDasharray={faded ? '3 2' : undefined} />
+          <text x={x + SW / 2} y={y + 14} fontSize={9} fill={faded ? '#bbb' : '#4a3c28'} textAnchor="middle">{label}</text>
+          {/* A node with children sets its descriptors clear of the branch to them. */}
+          {desc && <text x={label === 'Model' ? 20 : x + SW / 2} y={y + 31} fontSize={label === 'Model' ? 6.5 : 7} fill="#999" textAnchor={label === 'Model' ? 'start' : 'middle'} fontStyle="italic">{desc}</text>}
+        </g>
+      ))}
+
+      {steps.map(([cx, cy, label, faded], i) => (
+        <g key={`p${i}`}>
+          <rect x={cx - W / 2} y={cy - H / 2} width={W} height={H} rx={3} fill={faded ? '#f6f6f6' : '#efe9e0'} stroke={faded ? '#cfcfcf' : '#8a6d4a'} strokeWidth={1} strokeDasharray={faded ? '3 2' : undefined} />
+          <text x={cx} y={cy + 3} fontSize={label.length > 16 ? 7.5 : 9} fill={faded ? '#bbb' : '#4a3c28'} textAnchor="middle">{label}</text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+/** Worked example: two sets of priorities over the same model, the developer's and the public's, and a query that
+ *  combines them. Each point is a plan, a choice of agents, materials and tools at each step, scored by its forecasts
+ *  under each set. The frontier joins the plans neither party can improve on without the other losing; each party's
+ *  best lies at an end of it, and the combined priorities choose between. Numbers are illustrative. */
+export function LlmPrioritiesFigure() {
+  const X0 = 330, X1 = 710, TOP = 30, BASE = 206, LO = 0.2;
+  const px = (a: number) => X0 + (a - LO) * (X1 - X0) / (1 - LO);
+  const py = (s: number) => BASE - (s - LO) * (BASE - TOP) / (1 - LO);
+  // [public's score, developer's score]; the frontier first, in order along it
+  const frontier: [number, number][] = [[0.3, 0.92], [0.45, 0.88], [0.62, 0.78], [0.68, 0.7], [0.78, 0.57], [0.86, 0.42], [0.92, 0.28]];
+  const inner: [number, number][] = [
+    [0.25, 0.7], [0.35, 0.6], [0.4, 0.78], [0.5, 0.55], [0.55, 0.68], [0.6, 0.45], [0.7, 0.5], [0.75, 0.35],
+    [0.45, 0.4], [0.65, 0.6], [0.72, 0.25], [0.3, 0.5],
+  ];
+  const ends: [[number, number], string, 'start' | 'end'][] = [
+    [frontier[0], 'developer’s best', 'start'], [frontier[2], 'combined', 'start'], [frontier[6], 'public’s best', 'end'],
+  ];
+  const sets: [string, [string, number][]][] = [
+    ['Developer’s priorities', [['capability', 0.5], ['cost', 0.3], ['time', 0.2]]],
+    ['Public’s priorities', [['alignment', 0.7], ['energy', 0.3]]],
+  ];
+  return (
+    <svg viewBox="0 0 730 238" style={{ width: '100%', height: 'auto', display: 'block', margin: '0.5rem auto' }}>
+      {/* The two sets of priorities and their combination, framed as the query is in Figure 1. */}
+      <rect x={1} y={22} width={240} height={192} rx={4} fill="#faf9f7" stroke="#ddd9d2" />
+      {sets.map(([title, rows], k) => {
+        const y0 = k ? 124 : 22;
+        return (
+          <g key={title}>
+            {k > 0 && <line x1={1} y1={y0} x2={241} y2={y0} stroke="#ddd9d2" />}
+            <text x={14} y={y0 + 18} fontSize={9} fill="#777" fontStyle="italic">{title}</text>
+            {rows.map(([m, share], i) => (
+              <g key={m}>
+                <text x={74} y={y0 + 38 + i * 18} fontSize={9} fill="#4a3c28" textAnchor="end">{m}</text>
+                <rect x={80} y={y0 + 29.5 + i * 18} width={share * 200} height={11} fill="#8d93a3" />
+                <text x={85 + share * 200} y={y0 + 38 + i * 18} fontSize={8.5} fill="#666">{share}</text>
+              </g>
+            ))}
+          </g>
+        );
+      })}
+      <line x1={1} y1={188} x2={241} y2={188} stroke="#ddd9d2" />
+      <text x={14} y={205} fontSize={9} fill="#777" fontStyle="italic">Combined</text>
+      <text x={80} y={205} fontSize={8.5} fill="#666">each set weighted 0.5</text>
+
+      {/* The plans, scored under each set. */}
+      <path d={`M${X0},${TOP} V${BASE} H${X1}`} stroke="#999" fill="none" />
+      {[0.2, 0.4, 0.6, 0.8, 1].map(a => <text key={a} x={px(a)} y={BASE + 12} fontSize={8.5} fill="#777" textAnchor="middle">{a.toFixed(1)}</text>)}
+      {[0.2, 0.4, 0.6, 0.8, 1].map(s => <text key={s} x={X0 - 5} y={py(s) + 3} fontSize={8.5} fill="#777" textAnchor="end">{s.toFixed(1)}</text>)}
+      <text x={(X0 + X1) / 2} y={BASE + 27} fontSize={9} fill="#777" textAnchor="middle" fontStyle="italic">public&rsquo;s score</text>
+      <text transform={`translate(${X0 - 26},${(TOP + BASE) / 2}) rotate(-90)`} fontSize={9} fill="#777" textAnchor="middle" fontStyle="italic">developer&rsquo;s score</text>
+      <path d={`M${frontier.map(([a, s]) => `${px(a)},${py(s)}`).join(' L')}`} stroke={BROWN} strokeWidth={1.2} fill="none" />
+      {inner.map(([a, s], i) => <circle key={`i${i}`} cx={px(a)} cy={py(s)} r={2.8} fill="#fff" stroke="#bbb" />)}
+      {frontier.map(([a, s], i) => <circle key={`f${i}`} cx={px(a)} cy={py(s)} r={2.8} fill={BROWN} />)}
+      {ends.map(([[a, s], label, anchor]) => (
+        <g key={label}>
+          <circle cx={px(a)} cy={py(s)} r={6} fill="none" stroke={BROWN} strokeWidth={1.2} />
+          <text x={px(a) + (anchor === 'start' ? 9 : -9)} y={py(s) - 6} fontSize={8} fill={BROWN} fontStyle="italic" textAnchor={anchor}>{label}</text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+/** Worked example: Filter set out by its agent. The data engineer whose filtering the trace links to alignment
+ *  further down the lineage sets out the step as a finer process of their own, within the same skillset, so others
+ *  can adopt it. */
+export function LlmAuthoringFigure() {
+  const W = 80, H = 22, AUTH = '#4f7f4f';
+  const prod = { stroke: '#157f8f', strokeWidth: 1, strokeDasharray: '4 2', fill: 'none', markerEnd: 'url(#snAr)' };
+  const stepBox = (cx: number, cy: number, label: string) => (
+    <g key={label}>
+      <rect x={cx - W / 2} y={cy - H / 2} width={W} height={H} rx={3} fill="#efe9e0" stroke={BROWN} />
+      <text x={cx} y={cy + 3} fontSize={label.length > 14 ? 8 : 9} fill="#4a3c28" textAnchor="middle">{label}</text>
+    </g>
+  );
+  const arrow = (x1: number, x2: number, y: number) => (
+    <line x1={x1 + W / 2} y1={y} x2={x2 - W / 2 - 2} y2={y} stroke={BROWN} strokeWidth={1.2} markerEnd="url(#snAa)" />
+  );
+  const lane = (y: number, h: number) => (
+    <>
+      <rect x={10} y={y} width={700} height={h} fill="#faf9f7" stroke="#e6e4e0" />
+      <text y={y + h / 2 - 2} fontSize={8.5} fill="#999" textAnchor="end" fontStyle="italic">
+        <tspan x={86}>Data</tspan><tspan x={86} dy={10}>Engineer</tspan>
+      </text>
+    </>
+  );
+  const sub = ['Deduplicate', 'Score Quality', 'Match Blocklist', 'Classify Flagged'];
+  const subX = (i: number) => 150 + i * 96;
+  return (
+    <svg viewBox="0 0 730 172" style={{ width: '100%', height: 'auto', display: 'block', margin: '0.5rem auto' }}>
+      <defs>
+        <marker id="snAa" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill={BROWN} /></marker>
+        <marker id="snAr" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#157f8f" /></marker>
+      </defs>
+
+      {/* The step as it stands in the master. */}
+      {lane(10, 52)}
+      {stepBox(150, 36, 'Curate')}
+      {stepBox(246, 36, 'Filter')}
+      {arrow(150, 246, 36)}
+      <line x1={286} y1={36} x2={380} y2={36} {...prod} />
+      <text x={333} y={31} fontSize={7.5} fill="#157f8f" textAnchor="middle">corpus</text>
+      <rect x={202} y={21} width={88} height={30} rx={5} fill="none" stroke={AUTH} strokeWidth={1.1} strokeDasharray="5 3" />
+
+      {/* The step set out as a finer process by its agent. */}
+      <path d="M202,51 L10,100 M290,51 L710,100" stroke={AUTH} strokeWidth={0.8} strokeDasharray="3 2" fill="none" />
+      {lane(100, 62)}
+      <rect x={10} y={100} width={700} height={62} fill="none" stroke={AUTH} strokeWidth={1.1} strokeDasharray="5 3" />
+      <text x={704} y={112} fontSize={8} fill={AUTH} textAnchor="end" fontStyle="italic">Filter, set out by its agent</text>
+      {sub.map((l, i) => stepBox(subX(i), 134, l))}
+      {sub.slice(1).map((l, i) => <g key={l}>{arrow(subX(i), subX(i + 1), 134)}</g>)}
+      <line x1={subX(3) + W / 2} y1={134} x2={subX(3) + W / 2 + 90} y2={134} {...prod} />
+      <text x={subX(3) + W / 2 + 45} y={129} fontSize={7.5} fill="#157f8f" textAnchor="middle">corpus</text>
     </svg>
   );
 }

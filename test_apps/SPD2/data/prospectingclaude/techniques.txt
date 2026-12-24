@@ -1,0 +1,60 @@
+== modded-nanogpt credit  (made 2026-12-23 19:09)
+23 techniques arriving at 19 projects; the gain in log minutes, 95% over the runs, against the forecast and against the project built on:
+  r5: Attention: QK-norm yes, MLP: activation ReLU²: no forecast; against r4 -0.386
+  r10: Output head: logit softcap yes: no forecast; against r9 -0.058
+  r11: Skip connections, Skip connections: form U-net: no forecast; against r10 -0.076
+  r12: Attention: kind sliding window, flex attention: no forecast; against r11 -0.362
+  r14: Value embeddings: no forecast; against r13 -0.055 ± 0.001
+  r19: low precision: -0.203; against r18 -0.081
+  r27: triton kernels: -0.060; against r26 -0.025
+  r29: Attention: gate yes, flash attention 3: no forecast; against r28 -0.030 ± 0.002
+  r31: Position encoding: kind rotary with YaRN: no forecast; against r30 -0.027 ± 0.003
+  r34: Token embedding: smear yes: no forecast; against r33 -0.007 ± 0.001
+  r38: polar express: -0.020 ± 0.000; against r37 +0.002 ± 0.001
+  r40: Output head: backout yes: no forecast; against r39 -0.043 ± 0.001
+  r41: normuon: +0.000 ± 0.001; against r40 +0.000 ± 0.001
+  r43: cautious weight decay: -0.022 ± 0.001; against r42 -0.015 ± 0.001
+  r53: Output head: multi-token prediction yes: no forecast; against r52 -0.019 ± 0.001
+  r58: Attention: paired heads yes: no forecast; against r57 -0.036 ± 0.001
+  r62: Bigram hash embedding: no forecast; against r61 -0.059 ± 0.006
+  r81: Skip connections: form MUDD: no forecast; against r80 -0.123 ± 0.001
+  r82: Attention: XSA yes: no forecast; against r81 -0.026 ± 0.002
+credited against the forecast (interval below zero): 2 of 23, 9%: polar express, cautious weight decay; pass mark half: not passed
+credited against the project built on (interval below zero): 12 of 23, 52%: Value embeddings, Attention: gate yes, flash attention 3, Position encoding: kind rotary with YaRN, Token embedding: smear yes, Output head: backout yes, cautious weight decay, Output head: multi-token prediction yes, Attention: paired heads yes, Bigram hash embedding, Skip connections: form MUDD, Attention: XSA yes; pass mark half: passed
+
+== modded-nanogpt carried  (made 2026-12-23 19:09)
+11 contributors credited; their credit at their own projects against carried on every later project keeping it, rank correlation +0.88
+  h7: alone +0.417, carried +21.14
+  h2: alone +0.251, carried +20.78
+  h5: alone +0.193, carried +16.20
+  h19: alone +0.182, carried +7.14
+  h6: alone +0.076, carried +5.67
+  h10: alone +0.081, carried +5.64
+  h21: alone +0.052, carried +2.70
+  h20: alone +0.025, carried +1.54
+  h44: alone +0.123, carried +0.74
+  h45: alone +0.026, carried +0.15
+pass mark below +0.8: not passed
+
+== modded-nanogpt spread  (made 2026-12-23 19:01)
+projects with 3 or more runs: 13 bringing a technique, 53 not; the runs' interquartile range of log minutes, median 0.0008 against 0.0008, ratio 1.04
+pass mark a fifth or more wider: not passed
+
+== modded-nanogpt saved  (made 2026-12-23 19:09)
+minutes saved from r4 to r92, 21.65, by kind of change: new method 19.81 (91%), software 1.09 (5%), tuning 0.76 (3%)
+each project's saving, log(before / after), by kind: new method 72 projects, mean 0.044, median 0.015, tuning 10 projects, mean 0.024, median 0.017, software 2 projects, mean 0.053, median 0.053
+pass mark the new methods' share over half: passed
+
+== modded-nanogpt accepted  (made 2026-12-23 19:01)
+projects with the outcome: 53 necessitating devise, accepted 81%; 55 necessitating tune or optimise alone, accepted 89%; not accepted 10 and 6
+pass mark 10 points or more lower: not passed
+
+== modded-nanogpt rivals  (made 2026-12-23 19:18)
+65 records forecast from the earlier ones, with 5 records before; median ratio error, in log minutes: model 0.047, copy 0.014, copy and shift 0.012
+  the model's less the copy's +0.033 (+0.015 to +0.061)
+  the model's less the copy and shift's +0.035 (+0.016 to +0.060)
+pass mark each interval below zero: not passed
+
+== modded-nanogpt scrambled  (made 2026-12-23 19:23)
+84 projects; median ratio error in log minutes of the copy, from the project built on 0.020, from a random earlier one 0.410, 20.5 times; pass mark twice or more: passed (a control, passing by construction where each is faster)
+

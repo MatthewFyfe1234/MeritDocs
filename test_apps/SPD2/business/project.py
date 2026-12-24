@@ -147,12 +147,13 @@ def job_distribution(j, project, G, own, operators=None, products=None, order=No
             found[m] = total(samples, S_j)
             continue
         ops = operators[m]
-        ordered = along(project, G, ops, order)
-        alone = ProjectProcess(S_j, {(u, v) for u, v in ordered.precedence if u in S_j and v in S_j})
-        within = {(u, v): y for (u, v), y in products.get(m, {}).items() if u in S_j and v in S_j}
-        X, _ = accumulate(alone, {s: samples[s] for s in S_j}, within, ops)
+        S_m = {s for s in S_j if s in samples}           # the job's steps measuring m (2026-12-23: the speedrun's
+        ordered = along(project, G, ops, order)          # Research lane, Devise in days and Train in minutes)
+        alone = ProjectProcess(S_m, {(u, v) for u, v in ordered.precedence if u in S_m and v in S_m})
+        within = {(u, v): y for (u, v), y in products.get(m, {}).items() if u in S_m and v in S_m}
+        X, _ = accumulate(alone, {s: samples[s] for s in S_m}, within, ops)
         runs = [ops.merge_identity] * len(next(iter(X.values())))
-        for s in S_j:
+        for s in S_m:
             runs = [ops.merge(a, b) for a, b in zip(runs, X[s])]
         found[m] = runs
     return found

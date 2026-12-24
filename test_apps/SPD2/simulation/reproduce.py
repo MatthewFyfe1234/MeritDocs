@@ -31,7 +31,7 @@ import subprocess
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from business import DATA
+from business import DATA, folders
 from simulation import sections_of
 
 ROOT = DATA.parent
@@ -207,7 +207,8 @@ _logs = []                                               # the suite's logs, rea
 def logged():
     """What each test run by the suite printed (<test>.log), [(when it last wrote, the text)], oldest first."""
     if not _logs:
-        for path in [*DATA.glob("*/prospectingclaude/*.log"), *DATA.glob("prospectingclaude/*.log")]:
+        for path in [*(p for d in folders().values() for p in (d / "prospectingclaude").glob("*.log")),
+                     *DATA.glob("prospectingclaude/*.log")]:
             if path.stat().st_size:
                 _logs.append((datetime.fromtimestamp(path.stat().st_mtime),
                               same(path.read_text(encoding="utf-8", errors="replace"))))
@@ -248,7 +249,7 @@ def began(name, when, dataset=None):
                 if f'"{own(p.stem)}' in text:
                     _names.append((module, re.compile(re.escape(own(p.stem)) + r"[\w.+-]*\.txt$")))
     writes = {module for module, pattern in _names if pattern.fullmatch(name)}
-    ids = {p.name for p in DATA.iterdir()}
+    ids = set(folders())
     starts = []
     for start, end, test in runs():
         if start <= when <= end + timedelta(minutes=1):
@@ -288,20 +289,21 @@ def dates(path):
 
 
 def main():
-    datasets = sorted(p.name for p in DATA.iterdir() if (p / "trace.json").is_file() and p.name != "generic")
+    F = folders()
+    datasets = sorted(n for n, p in F.items() if (p / "trace.json").is_file() and n != "generic")
     code = code_built()
-    builds = {d: max(built(DATA / d), code) for d in datasets}     # the later of the data's build and the code's
+    builds = {d: max(built(F[d]), code) for d in datasets}     # the later of the data's build and the code's
     docs = [ROOT / "EVALUATION.md", ROOT / "EVIDENCE.md", ROOT / "EVIDENCE-SNN.md", ROOT / "IMPLEMENTATION.md"] + [
-        DATA / d / f for d in datasets for f in ("RESULTS.md", "REPORT.md", "SNN.md")]
+        F[d] / f for d in datasets for f in ("RESULTS.md", "REPORT.md", "SNN.md")]
     cited = {}                                           # result file: the write-ups citing it
     for doc in docs:
         if not doc.is_file():
             continue
-        here = doc.parent.name if doc.parent.parent == DATA else None
+        here = doc.parent.name if F.get(doc.parent.name) == doc.parent else None
         for name in set(CITED.findall(doc.read_text(encoding="utf-8"))):
-            places = ([DATA / here / "prospectingclaude" / name] if here else []) + \
+            places = ([F[here] / "prospectingclaude" / name] if here else []) + \
                      [DATA / "prospectingclaude" / name] + \
-                     ([DATA / d / "prospectingclaude" / name for d in datasets] if not here else [])
+                     ([F[d] / "prospectingclaude" / name for d in datasets] if not here else [])
             for path in places:
                 if path.is_file():
                     cited.setdefault(path, set()).add(doc.relative_to(ROOT).as_posix())

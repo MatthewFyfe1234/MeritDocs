@@ -432,6 +432,11 @@ llm-training minutes: each step's time split; room in minutes, summed over its r
       room in the ranked time, diffusion first: diffusion 0%, optimisation 3%, innovation (left at the best) 97%; optimisation first: diffusion 0%, optimisation 3%, innovation (left at the best) 97%
   all steps: ranked agents' time with room read 17% of all; in it, diffusion first: diffusion 0%, optimisation 45%, innovation (left at the best) 55%; optimisation first: diffusion 0%, optimisation 45%, innovation (left at the best) 55%
 
+== modded-nanogpt  (made 2026-12-23 18:51)
+modded-nanogpt minutes: each step's time split; room in minutes, summed over its records (shares of all the steps' time); agents with 10+ steps
+  train (69 steps, 100% of the time): case mix -17%; ranked agents' time 22% of the step's, unranked (agents under 10 steps) 78%
+      too few agents with 10+ steps
+
 == taipei min 5  (made 2026-12-22 20:56)
 taipei days: each step's time split; room in days, summed over its records (shares of all the steps' time); agents with 5+ steps
   build (5812 steps, 100% of the time): case mix -5%; ranked agents' time 70% of the step's, unranked (agents under 5 steps) 30%

@@ -53,6 +53,7 @@ Applies to every paper under `src/app/documents/papers/`. A paper's own `NOTES.m
 - Definitions state what a thing is. Implications, examples and limitations go elsewhere.
 - Don't state a result as a proposition unless it proves something the definitions don't already say.
 - Keep notation only where it is used. Don't formalise an aside.
+- Grey notation (`paper-todo`) is notation never used in the paper; notation used elsewhere in the paper is not grey. Grey only the symbols and displayed equations, never the words of the sentence around them.
 - Limitations of the model go in Limitations, not in the contributions.
 - Give parallel objects parallel definitions, in the same order: what it breaks down, how its parts relate, its notation with the symbol for a single member ("a single one written $x$"), and what each member has.
 - Place an attribute's definition straight after the object it belongs to, as Descriptor after the specification.
@@ -94,6 +95,7 @@ Applies to every paper under `src/app/documents/papers/`. A paper's own `NOTES.m
 - Figures and text must agree. A change to one means checking the other.
 - Redesign one figure and confirm it before changing its siblings.
 - Numbers, labels and terms in a figure match the text and tables.
+- The caption explains the figure; the surrounding prose integrates it into the narrative, tying it to what comes before and to the process, without restating what the caption says.
 - In specification and process figures, draw a mapping as leaving its node horizontally, running along a trunk and then an in-lane channel, and entering a step at its top-left. Products enter at the top-centre or side. Products crossing the process boundary flow downward across the edge of the lanes. Shared routing lives in the paper's `figure-routing.ts`.
 - Draw unselected elements faded: `#f6f6f6` fill, `#cfcfcf` dashed stroke, `#bbb` text, `#dedede` mappings.
 - Keep worked numbers illustrative but not suspiciously exact: recorded values shouldn't match forecasts perfectly.

@@ -454,3 +454,27 @@ llm-training IFEval: each organisation's later steps forecast from its own past,
   1 to 9 past projects (154 steps, 30 organisations): own 29% (over at r 0.8 0.49); everyone 28% (over at r 0.8 0.34), less own -1.0 points (-22.3 to +16.2); mixed 28% (over at r 0.8 0.32), less own -0.9 points (-19.8 to +15.4); mixed, less everyone +0.1 points (-3.8 to +6.3)
   10 to 49 past projects (127 steps, 9 organisations, too few to trust the intervals): own 16% (over at r 0.8 0.36); everyone 14% (over at r 0.8 0.24), less own -2.3 points (-16.1 to +2.2); mixed 12% (over at r 0.8 0.26), less own -4.4 points (-15.6 to +0.2); mixed, less everyone -2.1 points (-2.7 to +7.3)
 
+== llm-training curve MATH_Lvl_5 backoff 20  (made 2026-12-23 19:23)
+llm-training MATH Lvl 5, the pool's size: 268 of 310 steps every pool forecasts, 37 organisations; own 55%; everyone's less own at each share of the other organisations, the mean of 5 draws, 95% interval over the organisations, the draws' range
+  10%: -27.2 points (-48.0 to -3.3), draws -29.8 to -25.1
+  25%: -23.3 points (-41.3 to -0.2), draws -26.3 to -18.4
+  50%: -18.5 points (-35.0 to +1.8), draws -21.7 to -14.4
+  75%: -18.5 points (-36.0 to +1.3), draws -23.0 to -16.8
+  all: -18.9 points (-37.1 to +0.3)
+
+== llm-training curve MMLU-PRO backoff 20  (made 2026-12-23 19:23)
+llm-training MMLU-PRO, the pool's size: 280 of 323 steps every pool forecasts, 38 organisations; own 21%; everyone's less own at each share of the other organisations, the mean of 5 draws, 95% interval over the organisations, the draws' range
+  10%: -10.1 points (-36.2 to +0.6), draws -12.3 to -6.4
+  25%: -9.8 points (-36.6 to +1.3), draws -10.9 to -8.3
+  50%: -9.1 points (-35.8 to +1.6), draws -10.6 to -6.9
+  75%: -8.9 points (-35.2 to +1.3), draws -11.4 to -7.0
+  all: -12.0 points (-40.9 to +0.6)
+
+== llm-training curve BBH backoff 20  (made 2026-12-23 19:23)
+llm-training BBH, the pool's size: 280 of 323 steps every pool forecasts, 38 organisations; own 12%; everyone's less own at each share of the other organisations, the mean of 5 draws, 95% interval over the organisations, the draws' range
+  10%: -3.1 points (-37.2 to +0.8), draws -4.8 to -1.3
+  25%: -1.9 points (-36.2 to +2.0), draws -4.9 to +1.7
+  50%: -2.7 points (-34.5 to +3.3), draws -4.1 to -1.1
+  75%: -2.2 points (-34.6 to +2.8), draws -4.1 to -0.7
+  all: -4.2 points (-36.8 to +1.2)
+

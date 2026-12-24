@@ -1,0 +1,43 @@
+{
+  "id": "model",
+  "name": "Model",
+  "steps": [
+    "pretrain",
+    "evaluate"
+  ],
+  "descriptors": [
+    {
+      "name": "recipe",
+      "kind": "categorical"
+    },
+    {
+      "name": "source",
+      "kind": "categorical"
+    },
+    {
+      "name": "removed",
+      "kind": "categorical"
+    },
+    {
+      "name": "filter",
+      "kind": "categorical"
+    },
+    {
+      "name": "kept share",
+      "kind": "numerical"
+    },
+    {
+      "name": "dclm share",
+      "kind": "numerical"
+    },
+    {
+      "name": "parameters",
+      "kind": "numerical"
+    },
+    {
+      "name": "trained share",
+      "kind": "numerical"
+    }
+  ],
+  "children": []
+}
