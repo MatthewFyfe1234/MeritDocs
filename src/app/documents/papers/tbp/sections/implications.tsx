@@ -95,7 +95,7 @@ export function Implications() {
         <strong>The tragedy of the commons</strong> arises where each party weighs only its own priorities, so costs
         that fall on others, such as carbon or waste, carry no weight in any choice. TBP provides a configurable set of
         mechanisms against it. Where the parties&rsquo; priorities are combined (Section 4.6), those who bear such a
-        cost weigh it too, within the pooled weighting or as a bound that no party&rsquo;s priorities can trade away,
+        cost weigh it too, within the resolved priorities or as a bound that no party&rsquo;s priorities can trade away,
         so the many can keep the one in check. Both rest on the cost being traced to the step that causes it and the
         party that chose it, which supplies the monitoring on which governing a commons
         depends <Cite id="ostrom1990" />.
@@ -114,7 +114,7 @@ export function Implications() {
         Recorded once against a common process, it grows only with their number, since every party reads the same
         record, as credit bureaus replaced checks between lenders with one shared record <Cite id="pagano1993" />.
         The saving is largest where parties deal densely with one another, and it is net of the cost of governing the
-        commons (Section 7). The commons also widens what can be verified. Control is allocated through ownership
+        commons. The commons also widens what can be verified. Control is allocated through ownership
         because what is delivered cannot be verified <Cite id={['grossman1986', 'hart1990']} />, so as more can be
         verified, ownership is needed less to settle it, as on-board computers changed asset ownership in
         trucking <Cite id="bakerhubbard2004" />.
@@ -159,6 +159,19 @@ export function Implications() {
         so improvement is drawn toward it. Its prices carry what the trace
         has not recorded, as prices carry knowledge dispersed among those who trade <Cite id="hayek1945" />, so the
         two complement each other.
+      </p>
+      <p className="paper-todo">
+        <strong>Jobs can form around strengths</strong>, since a record by step shows a worker&rsquo;s strengths and
+        weaknesses rather than a single rank, so even a weaker worker learns which kinds of step they do best and can
+        move toward work with more of them. Where those good at one kind of step, such as visualisation, prove clearly
+        separable from those good at others, such as communication or computation, regrouping the steps into jobs that
+        match is an innovation, credited like any other.
+      </p>
+      <p className="paper-todo">
+        <strong>Routines that outlive firms</strong> follow from selecting them step by step. In evolutionary
+        economics routines are what markets select, but markets select whole firms, so a good routine is lost with a
+        bad firm <Cite id={['nelson1982', 'nelson2002']} />. With the commons, a routine that performs well outlasts
+        the firm that held it.
       </p>
 
       <div className="paper-todo">

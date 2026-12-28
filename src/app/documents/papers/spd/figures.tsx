@@ -404,9 +404,9 @@ export function MasterMapFigure() {
   const specIn = terminalIn(box('Design Panel'));
   const panelOut = terminalOut(box('Stack Panel'));
   const specNodes: [number, number, string, boolean][] = [
-    [8, 34, 'Panel Set', false],
-    [24, 78, 'Panel', false],
-    [40, 122, 'Sheathing', true],
+    [8, 44, 'Panel Set', false],
+    [24, 88, 'Panel', false],
+    [40, 132, 'Sheathing', true],
   ];
   return (
     <svg viewBox="0 0 680 222" style={{ width: '100%', height: 'auto', display: 'block', margin: '0.5rem auto' }}>
@@ -426,15 +426,18 @@ export function MasterMapFigure() {
       <text x={66} y={20} fontSize={9} fill="#999" textAnchor="middle" fontStyle="italic">Specification</text>
       <text x={405} y={20} fontSize={9} fill="#999" textAnchor="middle" fontStyle="italic">Process, by skillset</text>
 
-      <path d="M18,56 V89 H24" stroke="#aaa" strokeWidth={1} fill="none" />
-      <path d="M34,100 V133 H40" stroke="#dedede" strokeWidth={1} strokeDasharray="3 2" fill="none" />
+      {/* The specification framed level with the lanes. */}
+      <rect x={0.5} y={30} width={132} height={168} rx={4} fill="#faf9f7" stroke="#ddd9d2" />
 
-      <path d={mappingPath([108, 89], 196, [
+      <path d="M18,66 V99 H24" stroke="#aaa" strokeWidth={1} fill="none" />
+      <path d="M34,110 V143 H40" stroke="#dedede" strokeWidth={1} strokeDasharray="3 2" fill="none" />
+
+      <path d={mappingPath([108, 99], 196, [
         { channelY: 40, box: box('Design Panel') },
         { channelY: 98, box: box('Cut Framing') },
         ...['Mark Out', 'Lay Out', 'Nail Frame', 'Stack Panel'].map(l => ({ channelY: 150, box: box(l) })),
       ])} stroke="#999" strokeWidth={0.8} strokeDasharray="3 2" fill="none" />
-      <path d={mappingPath([124, 133], 140, [
+      <path d={mappingPath([124, 143], 140, [
         { channelY: 91, box: box('Cut Sheathing') },
         { channelY: 191, box: box('Fix Sheathing') },
       ])} stroke="#dedede" strokeWidth={0.8} strokeDasharray="3 2" fill="none" />
@@ -500,13 +503,13 @@ export function PatientMasterFigure({ stage = 0 }: { stage?: 0 | 1 | 2 }) {
   const prodM = (faded: boolean) => (faded ? 'url(#pmPrF)' : 'url(#pmPr)');
 
   const specNodes: [number, number, number, string, boolean][] = [
-    [4, 36, 80, 'Patient', false],
-    [20, 73, 80, 'Abdomen', false],
+    [12, 44, 80, 'Patient', false],
+    [28, 78, 80, 'Abdomen', false],
     // Sibling structures span the concept: a lining and space, a tissue region, and an organ.
-    [36, 110, 80, 'Peritoneum', true],
-    [36, 147, 80, 'Abdominal Wall', true],
-    [36, 184, 80, 'Biliary Tract', bili],
-    [52, 221, 80, 'Gallstones', gall],
+    [44, 112, 80, 'Peritoneum', true],
+    [44, 146, 80, 'Abdominal Wall', true],
+    [44, 180, 80, 'Biliary Tract', bili],
+    [60, 214, 80, 'Gallstones', gall],
   ];
   const steps: [number, number, string, boolean][] = [
     [280, 60, 'Triage', false],
@@ -522,6 +525,9 @@ export function PatientMasterFigure({ stage = 0 }: { stage?: 0 | 1 | 2 }) {
     const [cx, cy] = steps.find(s => s[2] === label)!;
     return { cx, cy, w: W, h: H };
   };
+  // The process side sits DX to the right of its coordinates, leaving the specification's panel room.
+  const DX = 16;
+  const boxAt = (label: string): Box => ({ ...box(label), cx: box(label).cx + DX });
   const patientIn = terminalIn(box('Triage'));
   const patientOut = terminalOut(box('Recover'), 29);
   return (
@@ -536,6 +542,7 @@ export function PatientMasterFigure({ stage = 0 }: { stage?: 0 | 1 | 2 }) {
         </pattern>
       </defs>
 
+      <g transform={`translate(${DX} 0)`}>
       <rect x={160} y={34} width={480} height={52} fill="#faf9f7" stroke="#e6e4e0" strokeWidth={1} />
       <rect x={160} y={86} width={480} height={52} fill="#f3f1ec" stroke="#e6e4e0" strokeWidth={1} />
       <rect x={160} y={138} width={480} height={52} fill="#faf9f7" stroke="#e6e4e0" strokeWidth={1} />
@@ -544,32 +551,36 @@ export function PatientMasterFigure({ stage = 0 }: { stage?: 0 | 1 | 2 }) {
       <text x={230} y={115} fontSize={8.5} fill="#999" textAnchor="end" fontStyle="italic" className="paper-rev-svg-minor">Physician</text>
       <text x={230} y={167} fontSize={8.5} fill="#999" textAnchor="end" fontStyle="italic">Surgeon</text>
       <text x={230} y={219} fontSize={8.5} fill="#999" textAnchor="end" fontStyle="italic">Anaesthetist</text>
+      </g>
 
-      <text x={68} y={22} fontSize={9} fill="#999" textAnchor="middle" fontStyle="italic">Master specification</text>
-      <text x={400} y={22} fontSize={9} fill="#999" textAnchor="middle" fontStyle="italic">Master process, by skillset</text>
-      <text x={52} y={68} fontSize={7} fill="#999" textAnchor="middle" fontStyle="italic" className="paper-rev-svg-minor">age, weight</text>
-      <text x={68} y={105} fontSize={7} fill="#999" textAnchor="middle" fontStyle="italic" className="paper-rev-svg">site, severity</text>
-      <text x={52} y={216} fontSize={7} fill={bili ? '#ccc' : '#999'} textAnchor="start" fontStyle="italic" className="paper-rev-svg">wall thickness, duct width</text>
+      <text x={76} y={22} fontSize={9} fill="#999" textAnchor="middle" fontStyle="italic">Master specification</text>
+      <text x={400 + DX} y={22} fontSize={9} fill="#999" textAnchor="middle" fontStyle="italic">Master process, by skillset</text>
+      {/* The specification framed level with the lanes. */}
+      <rect x={0.5} y={34} width={151.5} height={208} rx={4} fill="#faf9f7" stroke="#ddd9d2" />
+      <text x={60} y={75} fontSize={7} fill="#999" textAnchor="middle" fontStyle="italic" className="paper-rev-svg-minor">age, weight</text>
+      <text x={76} y={109} fontSize={7} fill="#999" textAnchor="middle" fontStyle="italic" className="paper-rev-svg">site, severity</text>
+      <text x={60} y={211} fontSize={7} fill={bili ? '#ccc' : '#999'} textAnchor="start" fontStyle="italic" className="paper-rev-svg">wall thickness, duct width</text>
 
-      <path d="M12,58 V84 H20" stroke={tree(false)} strokeWidth={1} fill="none" />
-      <path d="M30,95 V195" stroke={tree(true)} strokeWidth={1} strokeDasharray="3 2" fill="none" />
-      <path d="M30,121 H36" stroke={tree(true)} strokeWidth={1} strokeDasharray="3 2" fill="none" />
-      <path d="M30,158 H36" stroke={tree(true)} strokeWidth={1} strokeDasharray="3 2" fill="none" />
-      <path d="M30,195 H36" stroke={tree(bili)} strokeWidth={1} strokeDasharray={bili ? '3 2' : undefined} fill="none" />
-      <path d="M46,206 V232 H52" stroke={tree(gall)} strokeWidth={1} strokeDasharray={gall ? '3 2' : undefined} fill="none" />
+      <path d="M20,66 V89 H28" stroke={tree(false)} strokeWidth={1} fill="none" />
+      <path d="M38,100 V191" stroke={tree(true)} strokeWidth={1} strokeDasharray="3 2" fill="none" />
+      <path d="M38,123 H44" stroke={tree(true)} strokeWidth={1} strokeDasharray="3 2" fill="none" />
+      <path d="M38,157 H44" stroke={tree(true)} strokeWidth={1} strokeDasharray="3 2" fill="none" />
+      <path d="M38,191 H44" stroke={tree(bili)} strokeWidth={1} strokeDasharray={bili ? '3 2' : undefined} fill="none" />
+      <path d="M54,202 V225 H60" stroke={tree(gall)} strokeWidth={1} strokeDasharray={gall ? '3 2' : undefined} fill="none" />
 
-      <path d={mappingPath([100, 84], 140, [
-        { channelY: 40, box: box('Triage') },
-        { channelY: 97, box: box('Assess') },
+      <path d={mappingPath([108, 89], 156, [
+        { channelY: 40, box: boxAt('Triage') },
+        { channelY: 97, box: boxAt('Assess') },
       ])} stroke={map(false)} strokeWidth={0.8} strokeDasharray="3 2" fill="none" />
-      <path d={mappingPath([116, 195], 146, [
-        { channelY: 92, box: box('Scan') },
+      <path d={mappingPath([124, 191], 162, [
+        { channelY: 92, box: boxAt('Scan') },
       ])} stroke={map(bili)} strokeWidth={0.8} strokeDasharray="3 2" fill="none" />
-      <path d={mappingPath([132, 232], 152, [
-        ...['Plan', 'Resect'].map(l => ({ channelY: 144, box: box(l) })),
-        ...['Prepare', 'Induce', 'Recover'].map(l => ({ channelY: 196, box: box(l) })),
+      <path d={mappingPath([140, 225], 168, [
+        ...['Plan', 'Resect'].map(l => ({ channelY: 144, box: boxAt(l) })),
+        ...['Prepare', 'Induce', 'Recover'].map(l => ({ channelY: 196, box: boxAt(l) })),
       ])} stroke={map(gall)} strokeWidth={0.8} strokeDasharray="3 2" fill="none" />
 
+      <g transform={`translate(${DX} 0)`}>
       <line x1={398} y1={112} x2={432} y2={112} stroke={pre(bili)} strokeWidth={1.2} markerEnd={preM(bili)} />
       <line x1={358} y1={164} x2={392} y2={164} stroke={pre(gall)} strokeWidth={1.2} markerEnd={preM(gall)} />
       <line x1={358} y1={216} x2={392} y2={216} stroke={pre(gall)} strokeWidth={1.2} markerEnd={preM(gall)} />
@@ -592,6 +603,7 @@ export function PatientMasterFigure({ stage = 0 }: { stage?: 0 | 1 | 2 }) {
       <text x={patientIn.x1 + 6} y={patientIn.y1 + 8} fontSize={7.5} fill={prod(false)} textAnchor="start" className="paper-rev-svg">patient</text>
       <line {...patientOut} stroke={prod(gall)} strokeWidth={1} strokeDasharray="4 2" markerEnd={prodM(gall)} />
       <text x={patientOut.x1 + 6} y={patientOut.y2 - 4} fontSize={7.5} fill={prod(gall)} textAnchor="start" className="paper-rev-svg">recovered patient</text>
+      </g>
 
       {specNodes.map(([x, y, w, label, faded], i) => (
         <g key={`s${i}`}>
@@ -601,7 +613,7 @@ export function PatientMasterFigure({ stage = 0 }: { stage?: 0 | 1 | 2 }) {
       ))}
 
       {steps.map(([cx, cy, label, faded], i) => (
-        <g key={`p${i}`}>
+        <g key={`p${i}`} transform={`translate(${DX} 0)`}>
           <rect x={cx - W / 2} y={cy - H / 2} width={W} height={H} rx={3} fill={faded ? '#f6f6f6' : '#efe9e0'} stroke={faded ? '#cfcfcf' : '#8a6d4a'} strokeWidth={1} strokeDasharray={faded ? '3 2' : undefined} />
           {executed.includes(label) && <rect x={cx - W / 2} y={cy - H / 2} width={W} height={H} rx={3} fill={`url(#pmHatch${stage})`} />}
           <text x={cx} y={cy + 3} fontSize={9} fill={faded ? '#bbb' : '#4a3c28'} textAnchor="middle" className={revClass(label)}>{label}</text>
@@ -626,10 +638,10 @@ function squiggle([ax, ay]: [number, number], [bx, by]: [number, number], teeth 
 export function MasterInstanceFigure() {
   const W = MI_W, H = MI_H;
   const specNodes: [number, number, number, string, boolean][] = [
-    [30, 30, 46, 'S', false],
+    [42, 36, 46, 'S', false],
     [58, 66, 46, 'A', false],
-    [86, 102, 46, 'B', false],                   // B and C are A's systems, a level below it
-    [86, 138, 46, 'C', true],
+    [74, 96, 40, 'B', false],                    // B and C are A's systems, a level below it
+    [74, 126, 40, 'C', true],
   ];
   const steps: [number, number, string, boolean][] = [
     [MI_P1.cx, MI_P1.cy, 'p2', false],
@@ -662,18 +674,21 @@ export function MasterInstanceFigure() {
       <text x={630} y={117} fontSize={8.5} fill="#999" textAnchor="end" fontStyle="italic">Skillset 2</text>
       <text x={630} y={173} fontSize={8.5} fill="#999" textAnchor="end" fontStyle="italic">Skillset 3</text>
 
-      <text x={67} y={18} fontSize={9} fill="#999" textAnchor="middle" fontStyle="italic">Master specification</text>
+      <text x={78} y={18} fontSize={9} fill="#999" textAnchor="middle" fontStyle="italic">Master specification</text>
       <text x={420} y={18} fontSize={9} fill="#999" textAnchor="middle" fontStyle="italic">Master process, by skillset</text>
 
-      <path d="M40,54 V78 H58 M68,90 V114 H86" stroke="#aaa" strokeWidth={1} fill="none" />
-      <path d="M68,114 V150 H86" stroke="#dedede" strokeWidth={1} strokeDasharray="3 2" fill="none" />
+      {/* The specification framed level with the lanes. */}
+      <rect x={34.5} y={30} width={87.5} height={168} rx={4} fill="#faf9f7" stroke="#ddd9d2" />
 
-      <path d={mappingPath([76, 42], 112, [{ channelY: 34, box: box('p1') }])} stroke="#999" strokeWidth={0.8} strokeDasharray="3 2" fill="none" />
+      <path d="M52,60 V78 H58 M68,90 V108 H74" stroke="#aaa" strokeWidth={1} fill="none" />
+      <path d="M68,108 V138 H74" stroke="#dedede" strokeWidth={1} strokeDasharray="3 2" fill="none" />
+
+      <path d={mappingPath([88, 48], 124, [{ channelY: 34, box: box('p1') }])} stroke="#999" strokeWidth={0.8} strokeDasharray="3 2" fill="none" />
       <path d={polylinesPath(MI_A_MAP)} stroke="#999" strokeWidth={0.8} strokeDasharray="3 2" fill="none" />
       {/* A's other steps, p4 and r2, on a trunk clear of B and C */}
       <path d={mappingPath([104, 78], 140, [{ channelY: 46, box: box('p4') }, { channelY: 146, box: box('r2') }])} stroke="#999" strokeWidth={0.8} strokeDasharray="3 2" fill="none" />
-      <path d={mappingPath([132, 114], 148, [{ channelY: 97, box: box('q1') }])} stroke="#999" strokeWidth={0.8} strokeDasharray="3 2" fill="none" />
-      <path d={mappingPath([132, 150], 166, [{ channelY: 40, box: box('p3') }, { channelY: 153, box: box('r1') }])} stroke="#dedede" strokeWidth={0.8} strokeDasharray="3 2" fill="none" />
+      <path d={mappingPath([114, 108], 148, [{ channelY: 97, box: box('q1') }])} stroke="#999" strokeWidth={0.8} strokeDasharray="3 2" fill="none" />
+      <path d={mappingPath([114, 138], 166, [{ channelY: 40, box: box('p3') }, { channelY: 153, box: box('r1') }])} stroke="#dedede" strokeWidth={0.8} strokeDasharray="3 2" fill="none" />
 
       <line x1={316} y1={73} x2={316} y2={101} stroke="#157f8f" strokeWidth={1} strokeDasharray="4 2" markerEnd="url(#miPr)" />
       <line x1={271} y1={62} x2={283} y2={62} stroke="#8a6d4a" strokeWidth={1.2} markerEnd="url(#miPa)" />

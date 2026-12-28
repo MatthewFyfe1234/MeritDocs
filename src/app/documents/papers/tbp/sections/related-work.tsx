@@ -15,6 +15,7 @@ export function RelatedWork() {
         rests on the cost of contracting through the market <Cite id="coase1937" /> and on investments specific to a
         relationship, which expose each party to hold-up <Cite id="williamson1985" />.
       </p>
+      <p><strong>The firm.</strong></p>
       <p>
         <strong>Scaling without a monitor</strong> has limits, evident in worker-owned cooperatives and in firms that
         remove managerial hierarchy. As a group grows, each member&rsquo;s contribution becomes harder to observe, so
@@ -27,23 +28,6 @@ export function RelatedWork() {
         weaken with size.
       </p>
 
-      <p className="paper-todo">
-        <strong>Paying against a proxy</strong> distorts effort away from what the proxy fails to capture, the central
-        result of multitask agency theory <Cite id="holmstrom1991" />, framed by
-        Baker <Cite id={['baker1992', 'baker2002']} /> as the angle between a proxy and the value it stands in for.
-        Barzel <Cite id="barzel1982" />, writing before the agency formalism, treats goods as bundles of attributes
-        that are costly to measure, so that coarse proxy pricing dissipates value through sorting and through the
-        suppression of unmeasured attributes, the closest precedent for this paper. Organisations meet delivery on
-        dimensions a single proxy cannot span in four well-studied ways, each at a price: relational
-        contracts <Cite id={['levin2003', 'bakergibbons2002']} />, which depend on repeated interaction and a
-        principal who can observe the whole; professional norms and intrinsic
-        motivation <Cite id={['benabou2006', 'akerlof2005']} />, which the proxies meant to reinforce them can crowd
-        out <Cite id={['deci1999', 'benabou2003']} />; regulation and audit, with a separate monitoring apparatus for
-        each obligation; and job design, which separates conflicting tasks into specialised
-        roles <Cite id={['holmstrom1991', 'corts2007']} />, at the cost of the silos taken up below. In TBP each
-        recorded metric is weighed by the party making the selection, so the angle between measure and value is set
-        by the party that holds the value.
-      </p>
       <p>
         <strong>Claims</strong> pass in each direction at every boundary. Where quality cannot be observed, those
         choosing pay for the average and the better withdraw, whether sellers of goods <Cite id="akerlof1970" /> or
@@ -53,7 +37,7 @@ export function RelatedWork() {
         checked pays for it, as auditors chosen and paid by polluting plants reported them as just meeting the limit
         when they did not <Cite id="duflo2013" />. Where disclosure can be verified, withholding is read as poor
         quality, so disclosure unravels <Cite id={['grossman1981', 'milgrom1981']} />. In TBP, a shared record
-        replaces the claim and makes disclosure verifiable.
+        makes claims checkable and disclosure verifiable.
       </p>
 
       <p>
@@ -63,18 +47,15 @@ export function RelatedWork() {
         connected <Cite id="bushman1995" />. The silo has been modelled as a friction in
         communication <Cite id="alonso2008" />, and studies of supply relationships treat it as private information
         segmented at a boundary <Cite id="baiman2002" />.{' '}
-        <span className="paper-todo">
-          Open-book accounting opens a supplier&rsquo;s costs to its buyer, to cut cost and build trust, but it runs
-          one way, covers costs rather than the work, and often fails <Cite id="kajuter2005" />. Between partners in
-          an alliance, learning together needs each to be open, while each gains more by learning from the other
-          than by teaching it <Cite id="larsson1998" />.
-        </span>{' '}
+        Open-book accounting opens a supplier&rsquo;s costs to its buyer, to cut cost and build trust, but it runs
+        one way, covers costs rather than the work, and often fails <Cite id="kajuter2005" />.{' '}
         The loss from divergent interests between principal and
         agent arises from the agent&rsquo;s action being unobservable, and with full observability a contract
-        achieves the first best despite them <Cite id="holmstrom1979" />. In TBP, the trace is read on both sides
+        achieves the first best despite them <Cite id="holmstrom1979" />. In TBP, the trace can be read on both sides
         of every boundary, so one record addresses the silo, the measurement gap and misalignment together.
       </p>
 
+      <p><strong>Measurement.</strong></p>
       <p>
         <strong>Measuring work</strong> step by step has historically served management&rsquo;s control of workers.
         Taylor timed and broke down each task so that management could prescribe &lsquo;the one best way&rsquo; to do
@@ -90,10 +71,18 @@ export function RelatedWork() {
         are rarely explicit and vary with the purposes of the rater <Cite id="murphy1995" />, and because it cannot be
         verified, it is only as credible as the evaluator <Cite id="bakergibbons1994" />. Evaluation against peers can
         discourage cooperation, since helping a peer raises the standard one is judged
-        against <Cite id="lazear1989" />. Algorithmic management combines the two: it evaluates from data at scale,
-        but its criteria are hidden in the platform, which also owns the record{' '}
-        <Cite id={['kellogg2020', 'rosenblat2016']} />. In TBP, work is still recorded step by step, but the criteria
+        against <Cite id="lazear1989" />. In TBP, work is still recorded step by step, but the criteria
         for judging it are stated openly and shared by every party that records against the process.
+      </p>
+
+      <p>
+        <strong>Paying against a proxy</strong> distorts effort toward what the proxy records and away from what it
+        misses, the central result of multitask agency theory <Cite id="holmstrom1991" />, framed by
+        Baker <Cite id={['baker1992', 'baker2002']} /> as the angle between a proxy and the value it stands in for.
+        Barzel <Cite id="barzel1982" /> treats goods as bundles of attributes that are costly to measure, so that
+        pricing on a few dissipates value through the suppression of the rest. In TBP, work can be read on any number of
+        metrics, weighed by priorities that the parties state openly and can balance between them, so the reward
+        need not rest on one measure.
       </p>
 
       <p>
@@ -115,6 +104,7 @@ export function RelatedWork() {
         basis for evaluating and selecting those who do the work, across organisations, and not only for coordinating
         them.
       </p>
+      <p><strong>Attribution.</strong></p>
       <p>
         <strong>Attribution from records</strong> builds on accounting and labour economics. The
         resource&ndash;event&ndash;agent model of accounting ties each economic event to the resources and agents
@@ -125,11 +115,12 @@ export function RelatedWork() {
         for the bias where few move <Cite id="kline2020" />. Open-source development keeps records of whose work went
         where that are visible beyond the organisation: developers judge unfamiliar contributors from their
         activity <Cite id="marlow2013" />, but a record built from code commits misses work such as finding bugs and
-        managing the community <Cite id="young2021" />. In TBP, the effects of agent, tool and material are
+        managing the community <Cite id="young2021" />. In TBP, the effects of agent, tool and material can be
         estimated together, each net of the others, against a forecast that allows for the details of each job, from
         records pooled across organisations.
       </p>
 
+      <p><strong>Coordination.</strong></p>
       <p>
         <strong>Coordination</strong> is the management of dependencies between activities, such as the resources they
         share and the output one passes to another, which must be usable by the activity that
@@ -155,68 +146,82 @@ export function RelatedWork() {
         themselves <Cite id="masood2021" />. In TBP, eligible agents self-select against the forecast, on their record
         rather than their own assessment.
       </p>
-      <p className="paper-todo">
-        <strong>Crediting improvement.</strong> Improvements stall where pay cannot credit those who bear their
-        cost <Cite id="atkin2017" />. Where the record shows what is achievable, workers may withhold output to avoid
-        rates being cut <Cite id={['gibbons1987', 'roy1952', 'bouwens2011']} />. A gain built on an earlier one
-        raises the question of how it is shared along the chain, as with cumulative innovation under
-        patents <Cite id="scotchmer1991" />. Best practice that competitors can copy brings absolute improvement to
-        all and relative improvement to none <Cite id="porter1996" />.
+      <p><strong>Improvement.</strong></p>
+      <p>
+        <strong>Crediting improvement</strong> matters where workers bear the cost of adopting it and others gain:
+        football cutters paid by the piece resisted adopting a die that wasted less material, until paid to
+        demonstrate it <Cite id="atkin2017" />. Workers may hold output back where showing what is achievable leads to their
+        rates being cut or their targets raised <Cite id={['gibbons1987', 'roy1952', 'bouwens2011']} />. Best practice that competitors can copy brings absolute improvement
+        to all and relative improvement to none <Cite id="porter1996" />. In TBP, an innovation is credited to whoever
+        made it, by its effect on the executions of those who adopt it, so its spread adds to its originator&rsquo;s
+        credit.
       </p>
-      <p className="paper-todo">
-        <strong>Crediting contributions from records</strong> has been tried in online and cooperative projects.
-        SourceCred builds a graph of a project&rsquo;s contributions and contributors, and ranks them with a variant of
-        PageRank to distribute credit <Cite id="miyazono2020" />. Distributed cooperative organisations track pro bono,
-        paid and care work as separate streams of value, down to the hours spent on care <Cite id="troncoso2019" />. In
-        TBP, a contribution is credited by its measured effect on the executions that use it.
+      <p>
+        <strong>Schemes for crediting improvement</strong> each reach only part of it. Patents reward an inventor by
+        excluding others, so an improvement spreads only under licence <Cite id="scotchmer1991" />. Science rewards
+        discovery with recognition, counted in citations, which record reuse but not its effect <Cite id="merton1957" />.
+        Suggestion schemes pay employees for ideas their managers adopt, usually once <Cite id="fairbank2001" />, and
+        kaizen makes improvement part of everyday work, largely within one manufacturing firm <Cite id="imai1986" />.
+        In TBP, an improvement is credited by its measured effect on the executions of each adopter, wherever they
+        work.
       </p>
-      <p className="paper-todo">
+      <p><strong>Transparency.</strong></p>
+      <p>
         <strong>Records in alternative economies</strong> have been proposed before. Project Cybersyn, in Allende&rsquo;s
-        Chile, built a network to carry economic data rapidly between the government and the factory floor, to
+        Chile, built a network to carry economic data rapidly from the factory floor to the government, to
         regulate the nationalised sector <Cite id="medina2006" />. Cockshott and Cottrell propose computing the labour
         content of goods and paying workers in labour tokens for the hours they work <Cite id="cockshott1993" />. In
         participatory economics, pay follows effort as judged by one&rsquo;s workmates, and worker councils balance
-        jobs for desirability and empowerment <Cite id="hahnel2016" />. In TBP, the record is of the contribution of
-        each agent, tool and material at each step, rather than of hours or of effort judged by peers, and every party
-        reads it, not a planner alone.
+        jobs for desirability and empowerment <Cite id="hahnel2016" />. In TBP, the record can be of each agent&rsquo;s
+        contribution at each step, rather than of hours or of effort judged by peers, and is judged against criteria
+        open to all.
+      </p>
+      <p>
+        <strong>Transparency of records</strong> is often one-directional or uninformative. Algorithmic management evaluates workers
+        from data at scale, but hides its criteria in the platform, which also owns the
+        record <Cite id={['kellogg2020', 'rosenblat2016']} />. Workers in the EU and UK have rights of access to
+        records of their work and to carry them elsewhere, though not necessarily to evaluations derived from
+        them <Cite id={['gdpr2016', 'wp29portability2017']} />, and lenders pooling records may share only default
+        information and keep what they know of good borrowers <Cite id="padilla2000" />. Rewards can erode
+        people&rsquo;s own motivation for their work where they feel like control, and support it where they show
+        people how well they are doing <Cite id={['deci1999', 'benabou2003']} />. In TBP, every
+        party sees the criteria, and can see the same records.
       </p>
 
-      <p className="paper-todo">
-        <strong>Commons governance.</strong> The process commons draws on several bodies of work.
-        Ostrom <Cite id="ostrom1990" /> showed that shared resources can be governed by those who use them, without
-        central authority or private ownership, under conditions she set out as design principles, and Hess and
-        Ostrom <Cite id="hess2007" /> extended the analysis to knowledge held in common. Benkler <Cite id="benkler2002" /> identifies
+      <p><strong>Commons.</strong></p>
+      <p>
+        <strong>Commons governance</strong> by those who use a shared resource, without central authority or private
+        ownership, succeeds under conditions Ostrom set out as design principles <Cite id="ostrom1990" />. Hess and Ostrom
+        extended the analysis to knowledge held in common <Cite id="hess2007" />. Benkler <Cite id="benkler2002" /> identifies
         &lsquo;commons-based peer production&rsquo; as a mode of production alongside markets and firms, coordinated by neither
         price nor managerial command. Data commons, data
         cooperatives and data trusts pool data on behalf of those they describe <Cite id={['hardjono2019', 'delacroix2019']} />. Industries already maintain shared definitions
         of work, in classification systems and standard methods of measurement <Cite id={['iso12006', 'nrm2021']} />.
         The MIT Process Handbook catalogued generic processes in a repository shared across
         organisations <Cite id="malone1999" />, the closest precedent for a process commons, though it records
-        processes and not their execution.
+        processes and not their execution. In TBP, the record of execution supplies the monitoring Ostrom&rsquo;s
+        principles call for.
       </p>
-      <p className="paper-todo">
-        <strong>Network effects.</strong> A shared resource gains value with each participant <Cite id="katz1985" />,
-        pooled data in particular <Cite id="gregory2021" />, and where several sides gain from one another, each
-        side&rsquo;s participation raises the value to the rest <Cite id="rochet2003" />. Section 8.2 sets out the
-        network effect of a process commons.
-      </p>
-
-      <p className="paper-todo">
-        <strong>Ownership of records</strong> divides workers and employers: a portable record improves a worker&rsquo;s
-        outside options, while private knowledge of their workers gives employers bargaining
-        power <Cite id="greenwald1986" /> and protects their investment in training <Cite id="acemoglu1998" />. Records
+      <p>
+        <strong>Ownership of a worker&rsquo;s record</strong> by their employer gives employers bargaining
+        power <Cite id="greenwald1986" /> and protects their investment in training <Cite id="acemoglu1998" />, while a
+        portable record would improve the worker&rsquo;s outside options. Records
         also carry poorly between employers. Firms rate their workers in different ways, so that ratings rise with
         experience in some firms and fall in others <Cite id="frederiksen2017" />, and each firm weighs general skills
         in its own proportions <Cite id="lazear2009" />. Credit reporting pools records among competing lenders, each
-        gaining access only by contributing its own <Cite id={['pagano1993', 'jappelli2000', 'jappelli2002']} />,
-        though lenders may share only default information and keep what they know of good
-        borrowers <Cite id="padilla2000" />. Workers in the EU and UK have rights of access to records of their work
-        and to carry them elsewhere, though not necessarily to evaluations derived from
-        them <Cite id={['gdpr2016', 'wp29portability2017']} />. In TBP, every employer&rsquo;s records are made against
-        the same steps, and the score used for eligibility is held in the commons rather than by any one employer.
+        gaining access only by contributing its own <Cite id={['pagano1993', 'jappelli2000', 'jappelli2002']} />. In
+        TBP, records made against the same steps in an open commons carry between employers, and are owned jointly
+        by worker and employer.
+      </p>
+      <p>
+        <strong>Network effects</strong> raise a product&rsquo;s value to each user as others adopt
+        it <Cite id="katz1985" />, and more so where their data improves the predictions it gives
+        everyone <Cite id="gregory2021" />. Where several sides gain from one another, each side&rsquo;s participation
+        raises the value to the rest <Cite id="rochet2003" />. In TBP, each party&rsquo;s records can improve the
+        forecasts every party draws on (Section 8.2).
       </p>
 
-      <p className="paper-todo">
+      <p>
         Table 1 compares prior approaches to judging and recording contribution.
       </p>
       <Figure table caption={<>Prior approaches against features of evaluation, of the record and of decision and improvement. {has} has the feature, {part} a partial form of it, or a family where only some members have it, blank absent. Marks record what each approach provides by design, not what has been shown to work. Columns not self-explanatory are defined below.</>}>
@@ -261,7 +266,7 @@ export function RelatedWork() {
           ]}
         />
       </Figure>
-      <p className="paper-todo">
+      <p>
         Columns of Table 1 that need a definition. <em>Net of tools and materials</em>: an agent&rsquo;s effect is
         estimated apart from those of the tools, materials and other resources involved. <em>Forecast from
         descriptors</em>: the expected outcome is conditioned on the features of each instance of the work.{' '}
@@ -270,8 +275,6 @@ export function RelatedWork() {
         decide</em>: those who use the record choose for themselves, rather than a manager choosing for them.{' '}
         <em>Eligibility by criteria</em>: who may take work is set by stated criteria on their record.{' '}
         <em>Improvement credited</em>: an agent who improves the method is credited when others gain from it.
-        Licensing and verifiable credentials, patents, citation and suggestion schemes, and data cooperatives are rows
-        without prose yet, and employment verification joins credit reporting.
       </p>
     </>
   );

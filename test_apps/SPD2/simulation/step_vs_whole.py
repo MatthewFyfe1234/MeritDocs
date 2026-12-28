@@ -7,8 +7,9 @@
    py -m simulation.step_vs_whole <dataset> <metric> [<run>]     writes its section of
                                     data/prospectingclaude/step-vs-whole.txt; run another saved one,
                                     descriptors-<run>-<metric>.json (backoff5, say), than on
-   py -m simulation.step_vs_whole <dataset> <metric> copy [carried|scrambled]     against copying the bases' score
-                                    (copied), with the score carried from the bases (carry), or the links broken"""
+   py -m simulation.step_vs_whole <dataset> <metric> copy [carried|scrambled|fitted]     against copying the bases'
+                                    score (copied), with the score carried from the bases (carry), the links broken,
+                                    or the bases' score weighted by a fitted b"""
 
 import sys
 
@@ -79,7 +80,10 @@ def carry(dataset, M, metric, base, tested, step="leaderboard"):
     return out
 
 
-def copied(dataset, metric, which="on", with_change=False, scramble=False):
+FIT_LEAST = 20
+
+
+def copied(dataset, metric, which="on", with_change=False, scramble=False, fit_weight=False):
     """Against copying the material (2026-12-23, a review): the rival "the model scores what its bases scored", their
        mean, on the models the saved run forecast whose bases all carry the score; the model's median error in points
        less the copy's, with its 95% interval resampling the models, and the same of the model reading the bases' score
@@ -92,7 +96,10 @@ def copied(dataset, metric, which="on", with_change=False, scramble=False):
        carried from the bases (carry); pass mark, fixed before its first run: carried below the copy, the interval
        below zero, on BBH, MMLU-PRO and MATH Lvl 5. With scrambled (2026-12-23, a review), the links broken: each
        model's copy dealt afresh among the models of its size band (the bands as run's), its median error against the
-       real copy's; pass mark, fixed before its first run (SNN.md 13): twice or more."""
+       real copy's; pass mark, fixed before its first run (SNN.md 13): twice or more. With fitted (2026-12-28), SNN's
+       form: the bases' score an input weighted by a fitted b (the fitted dict above), its r 0.8 from the fit's
+       residuals; pass mark, fixed before its first run (SNN.md 37): the fitted below the copy, the interval below
+       zero, on each of BBH, MMLU-PRO and MATH Lvl 5."""
     runs = {"model": f"descriptors-{which}-{metric}.json",
             "bases alone": f"descriptors-only-{metric.replace(' ', '-')}-{metric}.json"}
     saved = {}
@@ -137,6 +144,24 @@ def copied(dataset, metric, which="on", with_change=False, scramble=False):
                 shift[i] = median(moved[of[i][1]])
     carried = carry(dataset, M, metric, {i: c for i, (c, _) in of.items()},
                     {i for i in saved["model"] if i in of}) if with_change else {}
+    # the bases' score weighted (2026-12-28, SNN.md 37): score = a + b x, x the bases' mean, a and b least squares over
+    # the fold's past children made the same way (FIT_LEAST or more, else every past child), the weight b fitted
+    fitted = {}
+    if fit_weight:
+        from simulation.small_runs import weighted
+        for fold in preparation.folds(M, preparation.settings(dataset)):
+            pts = {}
+            for r in fold.past:
+                if r.metric == metric and r.project in of and isinstance(r.value, (int, float)):
+                    pts[r.project] = (of[r.project][0], r.value)
+            every = list(pts.values())
+            for i in fold.tested:
+                if i not in of or i not in saved["model"]:
+                    continue
+                same = [v for p, v in pts.items() if of[p][1] == of[i][1]]
+                use = same if len(same) >= FIT_LEAST else every
+                if len(use) >= FIT_LEAST:
+                    fitted[i] = weighted(use, of[i][0])
     rows = {}
     for i, p in saved["model"].items():
         if i not in of:
@@ -144,6 +169,8 @@ def copied(dataset, metric, which="on", with_change=False, scramble=False):
         copy, method = of[i]
         rows[i] = {"actual": p["actual"], "copy": copy, "model": p["model"]["0.5"],
                    "copy and shift": copy + shift[i] if i in shift else None, "carried": carried.get(i),
+                   "fitted": fitted[i][0] if i in fitted else None, "fitted 0.8": fitted[i][1] if i in fitted else None,
+                   "model 0.8": p["model"].get("0.8"),
                    "bases alone": saved.get("bases alone", {}).get(i, {}).get("model", {}).get("0.5"),
                    "method": method, "precision": described(M, i, "model.precision") or "none",
                    "weight type": described(M, i, "publication.weight type") or "none",
@@ -162,7 +189,8 @@ def copied(dataset, metric, which="on", with_change=False, scramble=False):
     def line(label, rs):
         cells = [f"copy {median([abs(r['actual'] - r['copy']) for r in rs]):.2f}"]
         for side, rival in (("copy and shift", "copy"), ("model", "copy"), ("model", "copy and shift"),
-                            ("bases alone", "copy"), ("carried", "copy")):
+                            ("bases alone", "copy"), ("carried", "copy"), ("fitted", "copy"),
+                            ("fitted", "copy and shift"), ("fitted", "model")):
             got = [r for r in rs if r[side] is not None and r[rival] is not None]
             if len(got) >= 10:
                 low, high = interval(got, less(side, rival), draws=1000) or (float("nan"),) * 2
@@ -178,6 +206,16 @@ def copied(dataset, metric, which="on", with_change=False, scramble=False):
               f"more: {'passed' if broken >= 2 * real else 'not passed'}")
         return
     line("all", every)
+    if fit_weight:
+        for side in ("fitted", "model"):
+            rs = [r for r in every if r[side] is not None and r[side + " 0.8"] is not None]
+            if rs:
+                print(f"  {side} over its r 0.8: {sum(r['actual'] > r[side + ' 0.8'] for r in rs) / len(rs):.2f} "
+                      f"(n {len(rs)}, nominal 0.20)")
+        rs = [r for r in every if r["fitted"] is not None]
+        low, high = interval(rs, less("fitted"), draws=1000) or (float("nan"),) * 2
+        print(f"  pass mark the fitted below the copy, the interval below zero: "
+              f"{'passed' if high < 0 else 'not passed'} ({low:+.2f} to {high:+.2f})")
     for by in ("method", "precision", "weight type", "moved"):
         groups = {}
         for r in every:
@@ -190,13 +228,13 @@ def copied(dataset, metric, which="on", with_change=False, scramble=False):
 def main(dataset, metric, which="on", how=None):
     if which == "copy":
         which, how = "on", "copy" if how is None else how
-    change, scramble = how == "carried", how == "scrambled"
+    change, scramble, fit_weight = how == "carried", how == "scrambled", how == "fitted"
     metric = named(dataset, metric)
     with across("step-vs-whole.txt", f"{dataset} {metric}" + ("" if which == "on" else f" {which}")
-                + (" copy" if how else "") + (" carried" if change else "") + (" scrambled" if scramble else ""),
-                [dataset]):
+                + (" copy" if how else "") + (" carried" if change else "") + (" scrambled" if scramble else "")
+                + (" fitted" if fit_weight else ""), [dataset]):
         if how:
-            copied(dataset, metric, which, change, scramble)
+            copied(dataset, metric, which, change, scramble, fit_weight)
         else:
             run(dataset, metric, which)
 

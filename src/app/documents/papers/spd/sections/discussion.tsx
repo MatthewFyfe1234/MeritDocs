@@ -54,7 +54,7 @@ export function Discussion() {
           short, while the process, with the metrics and outputs each step should give, lets activity
           logs <Cite id="chan2024" /> be read and a failure located. An AI that a person uses
           to perform a step is instead a tool, recorded against the steps it is used in. A new model version has no
-          history of its own, and so starts from a given forecast, as Section 3 sets out.
+          history of its own, and so <Rev minor>its forecasts start from the heuristic</Rev>, as Section 3 sets out.
         </p>
         <p>
           <strong>Aligned objectives</strong> follow because each record is attributed to those who produced it,

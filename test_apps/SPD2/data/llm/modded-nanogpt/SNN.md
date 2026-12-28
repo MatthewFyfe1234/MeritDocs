@@ -55,6 +55,13 @@ and its baseline level at 9%).
    earlier record in place of the one built on. Pass if the copy's median ratio error at least doubles. Passes by
    construction, as every record is faster than those before, so a check of the test, not evidence.
 
+Written 2026-12-28, after a review of 1 to 9's results, before any run of it.
+
+10. SNN's form against the copy (`techniques incoming`): each record's minutes forecast as log y = a + b log x, x the
+    minutes of the record built on, a and b least squares over the earlier records and their own bases (10 or more);
+    its r 0.8 from the fit's residuals. Pass if its median ratio error is below the copy's and the copy and shift's,
+    each 95% interval below zero. Expected to beat the copy and to be level with the copy and shift.
+
 Not predicted: whether a record keeps what earlier records showed to pay, as a record is accepted only if faster and
 builds on the one before, so it holds by construction; whether records building on the largest gains gain most, as
 gains shrink as the time falls, which would read the wrong way by that alone.
@@ -128,3 +135,10 @@ record built on is the simple rule, and the model does not read it.
 ### 9. The link broken, a control: passed
 
 `techniques scrambled`: the copy's error from the record built on 0.020, from a random earlier record 0.410.
+
+### 10. SNN's form against the copy (`techniques incoming`): not passed
+
+Run 2026-12-28, 74 records: median ratio error in log minutes, the fitted form 0.023, the copy 0.015, the copy and
+shift 0.013, the model 0.046. The fitted form is behind the copy (+0.009, +0.000 to +0.012) and the copy and shift
+(+0.010, +0.001 to +0.015), and ahead of the model (−0.024, −0.051 to −0.006). Its r 0.8 is too wide: 3% of actuals
+fall outside, against 20%. Reading the record built on is what counts, and a fitted weight only adds noise to it.

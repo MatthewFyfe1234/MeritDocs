@@ -5,10 +5,10 @@ import { StepForecastFigure } from '../figures';
 export function Learning() {
   return (
     <>
-      <h3>Learning</h3>
+      <h3>Learning from records</h3>
       <p>
         As projects accumulate, their records teach in several directions. Each ties its metrics to its context, so a
-        result can be traced to its source. The forecast is corrected (Figure 3),
+        result can be traced to its source. The forecast is corrected (Figure 5),
         agents see where they could improve, and the effects of tools, conditions and earlier steps are told apart. Risk is learned as well as rates, since the spread of the records shows how far the work may overrun,
         which a price must allow for.{' '}
         <span className="paper-todo">Rare outcomes are learned too. An accident is too rare in one firm&rsquo;s

@@ -7,7 +7,7 @@ export function Introduction() {
         finding where it falls short, trying something better and spreading what works. Sustaining it involves
         keeping those who do the work aligned, and their practice open to change, as the organisation grows and ages.
         Each is given its own people, systems and records, while drawing on similar information about how the work is
-        done, how well it is done by each measure, and the range across those who do it.
+        done, how well it is done by each measure and the range across those who do it.
       </p>
       <p className="paper-todo">
         Optimisation, innovation and diffusion each depend on measuring process against chosen metrics. Those
@@ -22,6 +22,10 @@ export function Introduction() {
         rather than measured contribution. Innovation is counted by its inputs and announcements, rather than directed
         to where it is needed and judged by what it achieves. New methods are hard to prove and slow to spread. Each
         lacks a shared record of what work contributes.
+      </p>
+      <p className="paper-todo">
+        A product is intrinsically linked to the process that delivers it. Through executing that process, lessons are
+        learned and experience is gained.
       </p>
       <p>
         In Stigmergic Neural Networks (SNN), the running of production and its improvement both emerge from the same
@@ -47,7 +51,7 @@ export function Introduction() {
       </p>
       <p>
         The process, with the data recorded against it, is the network&rsquo;s output and also a reference for those who
-        do the work. It serves as a guide to how work is done, a benchmark of what good performance looks like, and a
+        do the work. It serves as a guide to how work is done, a benchmark of what good performance looks like and a
         directory of who does each step best, and with which tools and materials. What counts as best depends on the{' '}
         <em>priorities</em> each need carries, such as time, cost or carbon. Forecasts of the materials each need will
         use also inform the stock to hold.
@@ -60,21 +64,28 @@ export function Introduction() {
       <div className="paper-todo">
         <ol>
           <li>
-            <strong>Architecture that grows with its input.</strong> Networks that grow usually add units for capacity
-            or for a new task. Here an innovation adds an option to the option space, and the steps that deliver it to
-            the process space, and what other steps have learned is untouched.
+            <strong>Architecture that grows with its input and its methods.</strong> Networks that grow usually add
+            units for capacity or for a new task. Here a new option extends the option space, with the steps that
+            deliver it, and an innovation adds a variant beside the steps already there, so what other steps have
+            learned is untouched.
           </li>
           <li>
             <strong>Local training.</strong> Each step learns from its own records, as its metrics are recorded
             against it, so no error is passed back through the network.
           </li>
           <li>
-            <strong>Process chosen by priorities.</strong> Each need carries its own priorities, so one network can
-            return different processes and agents for the same product.
+            <strong>Forecasts carried through the network.</strong> Each step&rsquo;s forecast is a distribution, and
+            accumulation carries it forward for each metric, each combined its own way, so the whole is forecast from
+            its steps.
           </li>
           <li>
-            <strong>Improvement directed by the network.</strong> Performance across steps, read against priorities,
-            shows where innovation is most needed, and each change is kept or dropped on its records.
+            <strong>Process chosen by priorities.</strong> Each query carries its own priorities, so one network
+            returns a different process for the same product under each.
+          </li>
+          <li>
+            <strong>Improvement as a by-product.</strong> The evidence for optimisation and innovation is recorded in
+            the normal running of the work, each execution with its context, so each party can read where
+            optimisation is possible and whether a new method holds in others&rsquo; work.
           </li>
           <li>
             <strong>White box by construction.</strong> Every unit and weight has a meaning before training, so nothing

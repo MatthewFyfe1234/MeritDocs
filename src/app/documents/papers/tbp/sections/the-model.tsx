@@ -1,5 +1,5 @@
-import { Cite, Example, Figure, M, Eq } from '@/components/paper';
-import { AttributedStepFigure, KettleAttributionFigure, KettleForecastFigure, PartyPrioritiesFigure, PooledPrioritiesFigure, RequestFigure } from '../figures';
+import { Example, Figure, M, Eq } from '@/components/paper';
+import { AttributedStepFigure, InnovationFigure, KettleAttributionFigure, KettleForecastFigure, PartyPrioritiesFigure, PooledPrioritiesFigure, RequestFigure } from '../figures';
 
 export function TheModel() {
   return (
@@ -24,184 +24,193 @@ export function TheModel() {
 
       <h3>Definitions</h3>
       <p className="paper-todo">
-        <strong>Option space.</strong> Everything that can be asked for, as a set of nodes <M>{"N"}</M>, the possible
-        elements of a product.
+        The definitions follow the model&rsquo;s stages, each drawing only on those before it: the domain, given
+        before any production; the request; the derivation of its process; the records; forecasting and attribution; delivery; and change.
       </p>
 
+      <h4>Domain</h4>
       <p>
-        <strong>Descriptor.</strong> An attribute of a node of the option space, either numerical, such as its area, or categorical, such
-        as a grade of material. A node carries descriptors <M>{"D = (d_1, \\dots, d_k)"}</M>. Numerical descriptors
-        scale the distribution of the metrics at the steps the node necessitates. Categorical descriptors select among
-        distributions, each category having its own, without changing the steps.
+        <strong>Step <M>{"(s)"}</M>.</strong> The smallest unit of work the model forecasts. It has a name indicative of
+        the activity undertaken, draws on products from other steps or from outside the process, and may pass a product on. It requires
+        qualifications <M>{"\\mathrm{Qual}_c(s)"}</M> of its context <M>{"c"}</M> to be eligible to execute it, such as
+        an agent&rsquo;s licence, a tool&rsquo;s function, a material&rsquo;s certificate or a time within working
+        hours. Some are requirements of the process, such as a registered gas engineer to fit a boiler, and others are
+        set by a party using it, such as an organisation&rsquo;s working hours.
       </p>
       <p>
-        <strong>Process space.</strong> The steps that can deliver those options, written <M>{"N_s"}</M>, with a single
-        step written <M>{"s"}</M>.
-      </p>
-
-      <p>
-        <strong>Step.</strong> A unit of the process space, defined by its output rather than its method, performed by an
-        agent with tools and materials.
+        <strong>Process space <M>{"(G)"}</M>.</strong> An acyclic directed graph that breaks delivery down into its
+        possible steps. Each arc carries the product of one step to another, determining their precedence.
+        Write it <M>{"G = (N_s, A_p)"}</M>: <M>{"N_s"}</M> the steps and <M>{"A_p"}</M> the products.
       </p>
       <p>
-        <strong>Mapping.</strong> The association of each node of the option space with the steps it necessitates.
-        A given node always necessitates the same steps. Write it as a map from nodes to sets of steps.
+        <strong>Metric <M>{"(m)"}</M>.</strong> A recorded property applicable across the process space&rsquo;s steps
+        and products, and the agents, materials and tools they use, written <M>{"m"}</M>, its value
+        written <M>{"y"}</M>, and the metrics written <M>{"N_m"}</M>. It is either numerical or categorical, such as
+        time, the energy or material used, or a clinical outcome.
+      </p>
+      <p>
+        <strong>Product.</strong> Something made or worked on for the need, either delivered by a unit of work,
+        or supplied to it from outside the process. Products that leave the
+        process fulfil the need. Each product is carried
+        by an arc <M>{"e \\in A_p"}</M> from the step that delivers it to each step that requires it. A product may
+        have metrics, such as the time concrete takes to set before the step it reaches can begin.
+      </p>
+      <p>
+        <strong>Option space <M>{"(T)"}</M>.</strong> A rooted tree that breaks down all that can be delivered into
+        its possible options, each a part, a feature or a condition of what lies above it. Its root is the deliverable
+        as a whole. The root and the options are its nodes. Write
+        it <M>{"T"}</M>, with <M>{"N"}</M> its nodes, a single one written <M>{"x"}</M>. Descriptors are specified for
+        each node.
+      </p>
+      <p>
+        A node is also a product where a step makes it and passes it on. An option that only routes the work (a body
+        region or a structural material) decides which teams and steps follow.
+      </p>
+      <p>
+        <strong>Descriptor <M>{"(d)"}</M>.</strong> An attribute attached to a node of the option space, either
+        numerical or categorical. A node <M>{"x"}</M>&rsquo;s descriptors are
+        written <M>{"D_x = (d_1, \\dots, d_k)"}</M>; on an instance each may take a value. A descriptor may be derived
+        from others.
+      </p>
+      <p>
+        <strong>Mapping <M>{"(\\mu)"}</M>.</strong> A deterministic association of each node of the option space with
+        the steps in the process space it necessitates, so a given node always necessitates the same steps. A step may
+        be necessitated by more than one node, so the steps of different nodes may overlap. Write it as a
+        map <M>{"\\mu : N \\to 2^{N_s}"}</M>, from the nodes to the sets of steps they necessitate.
       </p>
 
       <Eq>{"\\mu : N \\to 2^{N_s}"}</Eq>
 
       <p>
-        <strong>Need.</strong> The desired state of a product, for a client or a production batch, as nodes of the
-        option space with values for their descriptors. A deviation of the product from that state calls for the
-        steps that close it. Delivery closes the deviation from nothing, and maintenance closes deviations that arise
-        over the product&rsquo;s life, so a single need serves the whole lifecycle of a product, whether a
-        building, a patient&rsquo;s health or a forest.
+        <strong>Agent <M>{"(a)"}</M>.</strong> Any entity, such as a person, a crew or an autonomous system, that can
+        select itself for work and performs steps using tools and materials, written <M>{"a"}</M>.
       </p>
       <p>
-        <strong>Process.</strong> The part of the process space that a need calls for, obtained through the
-        mapping.
+        <strong>Tool <M>{"(g)"}</M>.</strong> A generic input, not made for the need, that provides a function a step
+        requires, such as equipment, software, a vehicle, or a consumable like sandpaper or a face mask,
+        written <M>{"g"}</M>.
+      </p>
+      <p>
+        <strong>Material <M>{"(w)"}</M>.</strong> A generic input, not made for the need, that its steps apply to or
+        embody in the product, such as timber, a fastener, paint or a dose of a drug, written <M>{"w"}</M>. Its type is
+        recorded as context, and its quantity is a metric, with a minimum derivable from the descriptors and waste
+        typically expected in the steps that require it.
       </p>
 
+      <h4>Request</h4>
       <p>
-        <strong>Metric.</strong> A quantity recorded at a step, such as the time taken. A step
-        records <M>{"M = (m_1, \\dots, m_n)"}</M>, and the descriptors of the node that necessitates it scale those
-        metrics.
+        <strong>Need <M>{"(\\hat{T})"}</M>.</strong> What a project is to deliver: a forest <M>{"\\hat{T}"}</M> of
+        instances of the option space. Each tree is one unit of the product, to be made or remedied, each node below its
+        root instanced any number of times (none included), but only under an instance of its parent. Each instance <M>{"\\hat{x}"}</M> of a node <M>{"x"}</M> has its own descriptor values.
       </p>
       <p>
-        <strong>Priorities.</strong> The importance a party gives each metric, as shares of a total,
-        written <M>{"\\omega"}</M>. Applied to the forecast metrics, each read relative to what is typical so that
-        all share a scale, they compare the resources or methods that could deliver a step.
+        <strong>Risk level <M>{"(r)"}</M>.</strong> The level at which a party&rsquo;s forecasts are read,
+        written <M>{"r"}</M>, <M>{"1 - r"}</M> being the tolerated risk of a worse outcome.
       </p>
+      <p>
+        <strong>Priorities <M>{"(\\pi)"}</M>.</strong> The importance a party gives each metric, as shares of a total.
+        Write <M>{"\\pi_m"}</M> for the share given to metric <M>{"m"}</M>.
+      </p>
+      <p>
+        <strong>Request.</strong> A need with a risk level and a set of priorities. The response is the forecasts, the
+        executable and its contracts, offered to the eligible agents.
+      </p>
+
+      <h4>Derivation</h4>
+      <p>
+        <strong>Executable <M>{"(G_{\\hat{T}})"}</M>.</strong> The project&rsquo;s process, its steps and their order,
+        derived from the need through the mapping. Each distinct node instanced in <M>{"\\hat{T}"}</M> necessitates its
+        steps through the mapping, and together these are the project&rsquo;s steps <M>{"N_{\\hat{T}}"}</M>. Each step
+        appears once and is executed as many times as the instances of its nodes, or their descriptor values, require,
+        such as a dose at each interval a course sets.
+      </p>
+
+      <h4>Records</h4>
+      <p>
+        <strong>Trace <M>{"(\\tau)"}</M>.</strong> An accumulating set of records, written <M>{"\\tau"}</M>, committed as
+        agents execute the steps of projects. Each record is one metric&rsquo;s value at one execution of a step. It ties
+        a project <M>{"i"}</M>, the step <M>{"s"}</M> executed in it at <M>{"t"}</M> and place <M>{"\\ell"}</M>, the
+        materials <M>{"w"}</M> and tools <M>{"g"}</M> drawn on and the agents <M>{"a"}</M> that executed it, to one
+        metric <M>{"m"}</M> and its value <M>{"y"}</M>. Beyond the project, step, metric and value, any field may go
+        unrecorded. A partial record is useful in proportion to what it holds.
+      </p>
+
+      <Eq>{"\\tau = \\bigl\\{\\,(i,\\ s,\\ t,\\ \\ell,\\ w,\\ g,\\ a,\\ m,\\ y)\\,\\bigr\\}"}</Eq>
+
+      <p>
+        <strong>Context <M>{"(c)"}</M>.</strong> Anything, beyond the descriptors the need specifies, that a fit can be
+        conditioned on, such as an agent, a test result or the weather, written <M>{"c"}</M>. A context naming a single agent, tool or material is
+        written by its symbol in place of <M>{"c"}</M>, such as <M>{"a"}</M>, <M>{"g"}</M> or <M>{"w"}</M>.
+      </p>
+
+      <h4>Forecasting</h4>
+      <p>
+        <strong>Fit.</strong> For each metric of a step or of a product it delivers, a function from the
+        descriptors stated to bear on the metric and the metrics of the products the step draws on to the metric&rsquo;s
+        distribution. It is initialised from a heuristic and refined on the step&rsquo;s records matching a context.
+      </p>
+      <p>
+        <strong>Forecast <M>{"(\\hat{y}_m(s, D))"}</M>.</strong> A metric&rsquo;s predicted value at a step, its fit read at the risk
+        level <M>{"r"}</M>, written <M>{"\\hat{y}_m(s, D)"}</M>. The fit is read at its <M>{"r"}</M>-percentile <M>{"Q_r"}</M>,
+        with <M>{"Q_{1-r}"}</M> read instead for a metric where more is better. A categorical metric is forecast as its
+        distribution over its categories, read as the probability of each, and has no percentile.
+      </p>
+
+      <h4>Delivery</h4>
       <p className="paper-todo">
-        <strong>Request.</strong> A need plus a set of priorities (a query in SNN).
-      </p>
-      <p>
-        <strong>Output.</strong> The state of the product a step delivers, such as water at a target temperature in a
-        required volume. Measures taken of it, such as the volume and temperature of water delivered, are metrics. The
-        output of one step is received as an input by the steps that follow.
-      </p>
-      <p>
-        <strong>Resource.</strong> An agent, tool or material drawn on by a step. Each carries metrics of its own,
-        such as an agent&rsquo;s hours worked.
-      </p>
-      <p>
-        <strong>Agent.</strong> A resource that performs steps, written <M>{"a"}</M>, whether a functional group, an
-        individual or an autonomous system such as a generative AI. In this
-        paper an agent is typically a worker. Where the agent is a functional group, attribution within it requires
-        records at a finer grain.
-      </p>
-      <p>
-        <strong>Tool.</strong> A resource that a step uses without consuming it, such as a kettle, written{' '}
-        <M>{"g"}</M>.
-      </p>
-      <p>
-        <strong>Material.</strong> A resource that a step consumes, such as water, written <M>{"w"}</M>.
-      </p>
-      <p>
-        <strong>Record.</strong> One execution of a step, logged against time <M>{"t"}</M> and
-        location <M>{"\\ell"}</M>. It ties the
-        metrics <M>{"M"}</M> recorded at step <M>{"s"}</M>, under descriptor values <M>{"D"}</M>, to the
-        materials <M>{"w"}</M>, tools <M>{"g"}</M> and agent <M>{"a"}</M> involved, in delivery instance <M>{"i"}</M>.
-        Records carry, or link to, further attributes of the instance and of the resources, such as how an agent
-        was trained. Where an input is the output of an earlier step, the record
-        identifies it, linking the two records. A record captures what was delivered, independent of any
-        agent&rsquo;s own account of it. Where capture is instrumented, a record holds the events within an execution as
-        well as its totals. <span className="paper-todo">Judgements, such as certifying a worker, overriding a
-        forecast or revising a mapping, are recorded as attributable events, and evaluated by their outcomes like any
-        other contribution.</span>
-      </p>
-      <p>
-        <strong>Trace.</strong> The accumulated set of records.
+        <strong>Eligibility <M>{"(\\mathrm{Elig})"}</M>.</strong> Whether a context may take part in a step&rsquo;s
+        work, resting first on the qualifications the step requires of it and then on its experience or performance, set through
+        criteria. A criterion admits a context where its experience or its performance lies in a set of admissible
+        values. It is set on a node and applies at each step the node necessitates in a project whose need instances it.
+        In the simplest case, an agent is eligible for a step if it meets the qualifications and its executions of the
+        step, <M>{"n_a(s)"}</M>, reach a floor <M>{"\\lambda_s"}</M>. A criterion on performance may instead combine the
+        agent&rsquo;s effects on several metrics by priorities.
       </p>
 
-      <Eq>{"\\tau = \\bigl\\{\\,(i,\\ s,\\ t,\\ \\ell,\\ D,\\ w,\\ g,\\ a,\\ M)\\,\\bigr\\}"}</Eq>
+      <Eq>{"\\mathrm{Elig}(s) = \\{\\, a : a \\text{ meets } \\mathrm{Qual}_a(s),\\ n_a(s) \\geq \\lambda_s \\,\\}"}</Eq>
 
-      <p>
-        <strong>Forecast.</strong> The metrics to expect at a step, given the descriptor values of the next instance.
-        It is initialised from heuristic rules and reconciled against records as they accumulate, becoming a learned
-        distribution drawn from the trace, with <M>{"\\theta"}</M> the weights of the descriptors.
-      </p>
-
-      <Eq>{"M(s) \\,\\sim\\, \\mathcal{F}\\bigl(\\theta(D),\\ s\\bigr)"}</Eq>
-
-      <p>
-        <strong>Weight.</strong> The effect of a descriptor on a metric at a step, learned from the trace,
-        written <M>{"\\theta"}</M>.
-      </p>
-
-      <p>
-        An execution is evaluated against its forecast. The forecast is estimated jointly with the effects of the
-        resources involved, so that each is read net of the others and the forecast is not confounded by who took
-        which work, provided the descriptors capture what the choice of work depends on <Cite id="dranove2003" />. In its simplest, additive form, the deviation of an
-        execution from its forecast on each metric <M>{"k"}</M> decomposes into an agent effect, a tool effect, a
-        material effect and noise.
-      </p>
-
-      <Eq>{"M_k - \\hat{M}_k(s, D) = \\alpha_{a,k} + \\beta_{g,k} + \\gamma_{w,k} + \\varepsilon_k"}</Eq>
-
-      <p>
-        <strong>Context.</strong> Anything, beyond the descriptors the need specifies, that a forecast can be
-        conditioned on. Primary context is what a record names: the agent, tool and material involved, and when and
-        where it was recorded. Secondary context is any data associated with what a record names, whether on the trace
-        or held elsewhere, such as an agent&rsquo;s training, certification or experience, the version of an
-        autonomous agent, a tool&rsquo;s age or maintenance, a material&rsquo;s supplier or batch, a team&rsquo;s
-        size, the conditions where the work was done, such as the weather, or the output of a preceding step and who
-        delivered it. Either may be used alone, in combination, as a crew working together, or as a set, such as the
-        agents eligible for a step, a record matching a set where it names any member. Not all context need be
-        recorded each time, but the richer it is, the better the forecast. A context enters the
-        decomposition above as a further term <M>{"\\delta_h"}</M>, estimated jointly with the effects of the
-        resources, so that each value <M>{"h"}</M> is compared net of the others and conditioned on the descriptor
-        values.
-      </p>
-
-      <p>
-        <strong>Score.</strong> A combination of items from an agent&rsquo;s records at a step, with explicit priorities,
-        used to evaluate and compare agents. It may be a single count, such as the number of executions of the step,
-        or combine effects on several metrics and their spread. The score used for eligibility is held in the commons,
-        and each party making a selection may apply its own.
+      <p className="paper-todo">
+        <strong>Contract.</strong> The work at a step, offered to every eligible agent and binding on whichever
+        self-selects it. It comprises the products the step draws on and delivers, its qualifications and its forecasts,
+        read at <M>{"r"}</M> over the eligible agents, which stand as agreed.
       </p>
       <p>
-        <strong>Eligibility.</strong> The agents permitted to self-select a step, those whose score at the step meets its
-        threshold <M>{"\\lambda_s"}</M>. <span className="paper-todo">It rests also on what an agent holds before the
-        trace bears on it, such as a qualification brought from outside, which the model takes as given: the steps an
-        agent&rsquo;s qualifications admit it to are written <M>{"\\mathrm{Qual}(a)"}</M>.</span>{' '}
-        <span className="paper-todo">Work at the step is offered to them against its
-        forecast, and binds whichever self-selects it.</span>
+        <strong>Project.</strong> Agents applying the process derived from a given need, using tools and materials, to
+        bring a product from an initial state to a desired state. That process and context, bundled into contracts,
+        produce records in execution, which drive the forecasts of contracts on future projects.
       </p>
 
-      <Eq>{"\\mathrm{Elig}(s) = \\{\\, a : s \\in \\mathrm{Qual}(a),\\ \\mathrm{score}_a(s) \\geq \\lambda_s \\,\\}"}</Eq>
-
-      <p>
-        <strong>Innovation.</strong> A contribution that improves how steps are executed rather than executing
-        them, such as revising the process or its terminology, improving documentation, introducing a method, tool or
-        material, or improving another agent&rsquo;s execution. It is evaluated by its effect on subsequent executions
-        and credited to whoever made it.
+      <h4>Change</h4>
+      <p className="paper-todo">
+        <strong>Innovation.</strong> A change to how work is done that affects metrics recorded in the trace, such as
+        revising the process, introducing a technique, tool or material, or training another agent. It is credited to
+        whoever made it, by its effect on subsequent executions.
       </p>
 
       <h3>Request creation</h3>
       <p>
-        Production begins with a request (Figure 2). Its need is defined directly by the client, or by the
+        Production begins with a request (Figure 3). Its need is defined directly by the client, or by the
         organisation that produces or commissions the work, and calls for the steps that deliver it<span className="paper-todo">, drawn here for illustration only</span>. Its priorities may
         be set by the same party, though other parties will often have priorities of their own (Section 4.6).
       </p>
       <Example>
-      <Figure caption="A request for a round of tea. Someone asks for four cups, two of them with milk, and wants them soon, so puts time above energy, left. The need calls for the steps on the right, each level with the node it is mapped from along the dashed line, and the milk adds a step of its own. Arrows pass each step's output to the next. Faded parts are in the option space but not asked for. Numbers are illustrative.">
+      <Figure caption="A request for a round of tea: the need for four cups of black tea, two of them whitened with dairy milk, with its priorities (left), and the steps the need calls for (right), each mapped from its node along the dashed line. Arrows pass each step's output to the next. Faded parts are in the option space but not asked for. Values are illustrative.">
         <RequestFigure />
       </Figure>
       </Example>
 
       <h3>Recording</h3>
       <p>
-        The rest of this section follows a single step of the process (Figure 3). Each execution of the step leaves a record, which ties its metrics to its context and to
+        The rest of this section follows a single step of the process (Figure 4). Each execution of the step leaves a record, which ties its metrics to its context and to
         the descriptors of the node that necessitates it. It links to the records of the steps whose outputs it
-        received. Together the records form the trace, which can be read forward, to
+        drew on. Together the records form the trace, which can be read forward, to
         forecast work to come, and back, to measure what each part of the context contributed.
       </p>
-      <Figure caption="One step of the round in Figure 2. The node hot water, with its descriptors, necessitates the step Fill and Boil Kettle along the dashed line. The step's record names the worker, kettle and water involved and when, beside the step's metrics. Its output, hot water, has metrics of its own and passes to Brew.">
+      <Figure caption="One step of the round in Figure 3. The node cup, instanced four times, with its descriptor, necessitates the step Fill and Boil Kettle along the dashed line. The step's record names the worker, kettle and water involved and when, beside the step's metrics. Its output, hot water, has metrics of its own and passes to Brew.">
         <AttributedStepFigure
-          node="Hot Water"
+          node="Cup"
           step="Fill and Boil Kettle"
-          descriptors={['number of cups', 'target temperature']}
+          descriptors={['kind of tea']}
           resources={['worker', 'kettle', 'water']}
           context={['timestamp']}
           metrics={['time taken', 'energy used', 'water drawn']}
@@ -211,47 +220,57 @@ export function TheModel() {
       </Figure>
 
       <h3>Forecasting</h3>
-      <p className="paper-todo">
-        Over many executions, the records show how each metric varies with the descriptors, scaling with the numerical
-        ones and differing between the categories of the categorical ones (Figure 4). That
-        relationship, <M>{"\\theta"}</M>, gives the step&rsquo;s
-        forecast <M>{"\\hat{M}(s, D)"}</M> for a new need, as a range as well as an expected value, so risk is learned
+      <p>
+        Over many executions, the records show how each metric varies with the need, scaling with the number of
+        instances and the numerical descriptors and differing between the categories of the categorical ones (Figure 5). That
+        relationship, the fit, gives the step&rsquo;s
+        forecast <M>{"\\hat{y}_m(s, D)"}</M> for a new need, as a range as well as an expected value, so risk is learned
         along with rates. With few records, forecasts rest on heuristic rules, and they sharpen as records
         accumulate.
       </p>
-      <Figure caption="Rounds of tea, each a point of the number of cups and the time taken to fill and boil the kettle. Time scales with the number of cups, a numerical descriptor. The kettle has two settings, 80°C for green tea and 100°C for black, so target temperature acts as a categorical descriptor, and each setting has its own fit. The line is the expected time and the scatter about it the spread. Values are illustrative.">
+      <Figure caption="Rounds of tea, each a point of the number of cups and the time taken to fill and boil the kettle (left). Time scales with the number of cups, the instances of the cup. The kettle has two settings, 80°C for green tea and 100°C for black, so the kind of tea is a categorical descriptor, and each setting has its own fit, the line the expected time and the scatter about it the spread. The forecast for a request of four cups at 100°C (right) is that spread, read at its expected time and at the risk level r = 0.8. Values are illustrative.">
         <KettleForecastFigure />
       </Figure>
 
       <h3>Attribution</h3>
       <p>
-        Part of the spread about a forecast is due to context, and can be attributed to it
-        where contexts occur in different combinations. In an immature trace, with few records and few links, contributions cannot be reliably
-        separated. In a mature trace, a new context joins records whose other contributions are
-        already well estimated, so its own contribution can be established from few observations.{' '}
-        <span className="paper-todo">Criteria help too: an agent admitted to more demanding work has records from
-        the work it did before, which helps separate its effect from the demands of the work.</span>
+        An execution&rsquo;s metrics are evaluated against the forecast for the empty context, estimated jointly
+        with the effects of each context involved, to avoid confounding, provided the descriptors capture what the choice of work depends on. In its simplest, additive form, the deviation of an
+        execution from its forecast on each metric <M>{"m"}</M> decomposes into an agent effect, a tool effect, a
+        material effect and noise. Beyond the additive form, how a joint effect is divided is a stated convention.
       </p>
-      <p className="paper-todo">
-        Where capture is instrumented, a record also holds the order of events within an execution, which can show a
-        cause directly. For example, a tool that overheats before it fails points to the tool, or to how it was used, from far
+
+      <Eq>{"y_m - \\hat{y}_m(s, D) = \\alpha_{a,m} + \\beta_{g,m} + \\gamma_{w,m} + \\varepsilon_m"}</Eq>
+
+      <p>
+        Part of the spread about a forecast is due to context. The key to separating it is sufficient mixing of
+        contexts, each sharing executions with the others, directly or through a chain of others. This is
+        achievable in a mature trace, with many records, though in some cases it may need intervention. Where
+        contexts are well mixed, a new context joins records whose other contributions are already well estimated,
+        so its own can be estimated from few observations.{' '}
+        Criteria help too, as an agent admitted to more demanding work brings records from
+        the work it did before, which help separate its effect from the demands of the work.
+      </p>
+      <p>
+        Where capture is instrumented, a record also holds signals over the course of an execution, which can point to
+        a cause. A tool that overheats before it fails points to the tool, or to how it was used, from far
         fewer executions than totals alone would need.
       </p>
       <p>
-        Take an office kitchen with two workers and two kettles, one of 3 kW and one of 2 kW. Figure 5 reads the same
+        Take an office kitchen with two workers and two kettles, one of 3 kW and one of 2 kW. Figure 6 reads the same
         rounds by worker and by kettle. The worker&rsquo;s effect is in how much water they draw. An overfill takes
         longer to boil and wastes energy, while an underfill leaves the volume short and calls for a second boil,
         recorded against the same round. A worker who reliably draws close to the volume required is credited with the
         energy and time they save. The kettle&rsquo;s effect is in the
         time it takes to heat a given volume.
       </p>
-      <Figure caption="Sixteen rounds of tea, each a point, all to the same target temperature. Each worker makes rounds of two to five cups, once with each kettle. The same points are coloured by worker, left, and by kettle, right. The solid line is the forecast from the number of cups, and each dashed line is the forecast scaled by the effect of that worker or kettle. Time taken, above, differs by both. Water drawn, below, differs by worker and hardly at all by kettle. Values are illustrative.">
+      <Figure caption="Sixteen rounds of tea, each a point, all to the same target temperature. Each worker makes rounds of two to five cups, once with each kettle. The same points are coloured by worker (left) and by kettle (right), with time taken above and water drawn below. The solid line is the forecast from the number of cups, and each dashed line is the forecast scaled by the effect of that worker or kettle. Values are illustrative.">
         <KettleAttributionFigure />
       </Figure>
       <p>
         Where staff use whichever kettle is free, every worker has records with every kettle, so the effect of each can
         be separated. Where each person keeps their own kettle, the two cannot be told apart. Once the kettles&rsquo;
-        effects are well estimated, a new member of staff is placed within a few rounds. Tap water is colder in
+        effects are well estimated, a new member of staff is placed within ten or so rounds. Tap water is colder in
         winter, so the same round takes longer and uses more energy in January. Read by month, from the timestamp,
         the season is estimated net of worker and kettle, so no worker is penalised for it.
       </p>
@@ -259,16 +278,17 @@ export function TheModel() {
       <h3>Alignment</h3>
       <p className="paper-todo">
         Each party weighs the forecast metrics of the options open to it by its own priorities. In the simplest form,
-        party <M>{"p"}</M> values option <M>{"o"}</M> at step <M>{"s"}</M> by the weighted sum of its forecast
-        metrics, each read relative to what is typical, <M>{"\\bar{m}_k"}</M>, lower being better. For a metric
-        where more is better, such as the temperature of the tea, the ratio is inverted.
+        party <M>{"p"}</M> values option <M>{"o"}</M> at step <M>{"s"}</M> by the sum of its forecast
+        metrics, each scaled by its priority <M>{"\\pi_{p,m}"}</M> and read relative to what is
+        typical, <M>{"\\bar{y}_m"}</M>, lower being better. For a metric where more is better, such as the temperature
+        of the tea, the ratio is inverted.
       </p>
-      <Eq>{"V_p(o) = \\sum_k \\omega_{p,k}\\, \\frac{\\hat{m}_k(s, D, o)}{\\bar{m}_k}"}</Eq>
+      <Eq>{"V_p(o) = \\sum_m \\pi_{p,m}\\, \\frac{\\hat{y}_m(s, D, o)}{\\bar{y}_m}"}</Eq>
       <p className="paper-todo">
-        Where cost is among the metrics, the ratio of two weights is the price of one metric in the other, so a party
-        that weighs time at <M>{"\\omega_{p,t}"}</M> and cost at <M>{"\\omega_{p,c}"}</M> would pay
-        up to <M>{"(\\omega_{p,t} / \\omega_{p,c})(\\bar{m}_c / \\bar{m}_t)"}</M> for each unit of time saved. If cost
-        carries twice the share of time, saving a tenth of the typical time is worth a twentieth of the typical cost.
+        Where cost is among the metrics, the ratio of two priorities is the price of one metric in the other, so a
+        party that weighs time at <M>{"\\pi_{p,t}"}</M> and cost at <M>{"\\pi_{p,c}"}</M> would pay
+        up to <M>{"(\\pi_{p,t} / \\pi_{p,c})(\\bar{y}_c / \\bar{y}_t)"}</M> for each unit of time saved. If cost
+        carries twice the priority of time, saving a tenth of the typical time is worth a twentieth of the typical cost.
         A price can therefore settle a difference between two parties&rsquo; priorities, and the prices agreed show
         the rates they hold in practice. Other
         forms are possible within a party: weighing spread as well as the expected value, so that a party may be
@@ -282,8 +302,9 @@ export function TheModel() {
       <p className="paper-todo">
         Between parties, the priorities differ, and they may be combined in several ways. Work may go
         ahead where it is acceptable to each party, with price as a transfer between them. The parties&rsquo;
-        priorities may be pooled into one weighting, each party&rsquo;s value weighted by its
-        say <M>{"\\lambda_p"}</M>, the says summing to one, and the option of lowest pooled value chosen (Figure 7).
+        priorities may be resolved into one set, each party&rsquo;s value scaled by its
+        say <M>{"\\lambda_p"}</M>, the says summing to one and following, for instance, each party&rsquo;s exposure
+        to the outcome, and the option of lowest resolved value chosen (Figure 8).
       </p>
       <Eq>{"V(o) = \\sum_p \\lambda_p V_p(o)"}</Eq>
       <p className="paper-todo">
@@ -293,17 +314,17 @@ export function TheModel() {
         and methods are in demand, as developed in the companion paper.
       </p>
       <p className="paper-todo">
-        In the kitchen, the drinker wants tea soon, hot and of the right strength, and weighs time and temperature,
-        as in Figure 2. The maker wants little effort and few interruptions, and would rather make one large round
+        In the kitchen, the drinker wants tea soon, hot and of the right strength, and prioritises time and temperature,
+        as in Figure 3. The maker wants little effort and few interruptions, and would rather make one large round
         than several small ones, and fill the kettle to the top than measure it. Whoever pays for the electricity
-        weighs energy. An overfill suits the maker, costs the payer and slows the drinker&rsquo;s tea. In an office
+        prioritises energy. An overfill suits the maker, costs the payer and slows the drinker&rsquo;s tea. In an office
         the difference is settled informally, by a rota or by taking turns. In a caf&eacute; it is settled by price,
         as the customer pays more for faster service. The same records serve both.
       </p>
-      <Figure caption="The priorities of the three parties to a round of tea, over the same metrics. The drinker weighs how soon the tea comes and how hot it is, the maker their own time, and whoever pays for the electricity mostly energy. Numbers are illustrative.">
+      <Figure caption="The priorities of the three parties to a round of tea, over the same metrics. Each party&rsquo;s shares sum to one. Values are illustrative.">
         <PartyPrioritiesFigure />
       </Figure>
-      <Figure caption="The priorities of Figure 6 pooled into one weighting, each party given an equal say: each party&rsquo;s shares are weighted by a third and summed, and each bar shows what each party contributes. The pooled shares sum to one.">
+      <Figure caption="The priorities of Figure 7 resolved into one set, each party given an equal say: each party&rsquo;s shares are scaled by a third and summed, and each bar shows what each party contributes. The resolved shares sum to one.">
         <PooledPrioritiesFigure />
       </Figure>
 
@@ -333,29 +354,25 @@ export function TheModel() {
 
       <h3>Crediting innovation</h3>
       <p>
-        A change to the process is recorded in the commons as a variant of the step, proposed by the worker who made
-        it and credited to them. Executions that use
-        the changed process are identified in the trace, so its gain is measured across every worker who adopts it,{' '}
-        <span className="paper-todo">against executions without it over the same period.</span> The originator is credited with that gain over subsequent
-        executions, diminishing as executions accumulate.{' '}<span className="paper-todo">Training is credited in the
-        same way: it is recorded as context of the agent, so a trainer is credited with the measured gain in the
-        executions of those they train.</span> Meanwhile the forecast tightens to the new level, so the improvement becomes part of
-        what every execution is evaluated against, and selection reads an accurate forecast throughout.{' '}
-        <span className="paper-todo">The adoption of separate innovations is staggered, in time or across groups of
-        workers, sufficiently that the effect of each can be evaluated.</span>
+        Within the commons, any party can see where improvement can be made, in its own work or beyond it. In turn,
+        changes that are made are visible, so parties can see their benefits, and every innovation can be credited to
+        its originator&rsquo;s record, shown in a toolmaker&rsquo;s sales, a worker&rsquo;s pay or a
+        regulator&rsquo;s track record.
+      </p>
+      <p>
+        Executions that use an innovation are identified in the trace, so its gain is measured across every adopter.
+        The gain is shared among the originator, the adopter and the adopter&rsquo;s organisation, the
+        originator&rsquo;s share diminishing as executions accumulate, while the forecast moves to the new level, so the gain becomes part of what every
+        execution is evaluated against.
       </p>
       <p className="paper-todo">
-        In the kitchen, a worker who starts filling by the cup markings draws less water, and their rounds come in
-        better than the forecast. Recorded as a change to the process, filling by the markings is identified in the
-        rounds of every worker who adopts it, and its originator is credited with the energy and time it saves
-        across those rounds. A kettle maker whose model heats faster sees the same comparison in the records for the
-        kettle.
-      </p>
-      <p className="paper-todo">
-        Innovation figure (to be drawn, after which the later figure numbers in the text shift by one): an innovation event, subsequent executions better than the forecast that held before
-        it, the shaded gain across adopters credited to the innovator, tapering over executions, while the forecast adjusts to the new level. In the style
-        of Figure 3.
-      </p>
+        In the kitchen, a worker who starts filling the kettle by the cup markings boils only the water the round
+        needs, and their rounds come in under the forecast for time. Recorded in the commons, the change is
+        visible to every kitchen that shares the process. Each that adopts it saves on every round, and its
+        originator shares in those savings, in every kitchen that takes it up.      </p>
+      <Figure caption="Time per round in the kitchens that adopt filling by the cup markings. After the innovation, rounds fall below the forecast that held before, and the forecast moves down to the new level. The gain between the two is shared. The adopter gains while the forecast lags, the originator's part tapers as rounds accumulate, and the organisation keeps the rest, which passes to the client through price where steps are priced. Values are illustrative.">
+        <InnovationFigure />
+      </Figure>
 
       <h3>Applying the model</h3>
       <p>
@@ -364,13 +381,13 @@ export function TheModel() {
         move as its records accumulate, and the spread can be fitted as well as the expected value.
       </p>
       <p>
-        <strong>Reconciliation</strong> checks the trace against the metrics each resource carries of its own. An
+        <strong>Reconciliation</strong> checks the trace against the metrics each context carries of its own. An
         agent&rsquo;s hours worked should approximate the hours of the executions it is recorded at, and the materials
         consumed across steps should approximate the fall in each material&rsquo;s stock. A discrepancy shows that the
         trace is incomplete or wrong, though not necessarily where. The use of a material at a step often has a
         minimum derivable from the descriptors, as the water boiled for a round of tea is at least what fills its
         cups, and use below it suggests a record is wrong. The totals also help the fit, since what is recorded at each
-        step should add up to what each resource recorded overall.
+        step should add up to what each context recorded overall.
       </p>
       <p>
         <strong>Meeting a criterion</strong> an agent does not yet meet can be done through work under supervision or
@@ -387,8 +404,7 @@ export function TheModel() {
         The model applies to any step that repeats, and to any metric its records carry. It formalises a single step:
         how needs and processes are structured, and how steps combine, are left to the companion paper. Governance is
         outside it too: who holds the commons, who owns the trace, and how the levers are set. The levers are how work
-        is settled when several eligible agents self-select it, the allocated share, the thresholds and the priorities
-        of the score, how the parties&rsquo; priorities are combined, and the rate at which an innovation&rsquo;s
+        is settled when several eligible agents self-select it, the allocated share, the criteria for eligibility, how the parties&rsquo; priorities are combined, and the rate at which an innovation&rsquo;s
         credit diminishes. How records are captured and the system implemented are left open, as is the choice of
         fit.
       </p>

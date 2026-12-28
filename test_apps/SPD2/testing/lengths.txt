@@ -481,6 +481,10 @@
     3.4	  0.2	  2400	2026-12-22	method_planted sf-buildings 200
     3.4	  0.2	     0	2026-12-22	effects_hold mimic-iv-hospital splits=10
     3.4	  0.3	   135	2026-12-23	learning_curve llm-training fallback
+    3.4	  0.3	   500	2026-12-28	descriptors llm-training metric=BBH
+    3.4	  0.3	   500	2026-12-28	descriptors llm-training metric=MMLU-PRO
+    3.4	  0.3	   500	2026-12-28	descriptors llm-training metric=IFEval
+    3.4	  0.3	   500	2026-12-28	descriptors llm-training metric=MATH_Lvl_5
     3.3	  0.2	  2272	2026-12-23	planted_score llm-training IFEval
     3.3	  0.6	   500	2026-12-22	at_filing washington days 300 after=start
     3.3	  0.3	   500	2026-12-21	forward_combined scales
@@ -591,9 +595,6 @@
     2.6	  0.4	   300	2026-12-23	contracts cincinnati-fleet eligible floor=5
     2.6	  0.3	  3080	2026-12-23	one_or_several cincinnati-fleet
     2.6	  0.7	   500	2026-12-23	fit_variants sf-buildings clamp
-    2.6	  0.3	   500	2026-12-23	descriptors llm-training metric=MATH_Lvl_5
-    2.6	  0.3	   500	2026-12-23	descriptors llm-training metric=MMLU-PRO
-    2.6	  0.3	   500	2026-12-23	descriptors llm-training metric=BBH
     2.5	  0.2	   200	2026-12-22	learning_curve taipei forward
     2.5	  0.2	   500	2026-12-21	baseline_bound scales cap
     2.5	  0.2	   500	2026-12-21	per_domain bpic2012
@@ -613,7 +614,6 @@
     2.5	  0.3	  2400	2026-12-22	method_planted cincinnati-fleet 200
     2.5	  0.4	   500	2026-12-23	reissue cincinnati-fleet
     2.5	  0.5	   500	2026-12-23	fit_variants cincinnati-fleet clamp
-    2.5	  0.3	   500	2026-12-23	descriptors llm-training metric=IFEval
     2.5	  0.3	   500	2026-12-23	descriptors llm-training metric=GPQA
     2.5	  0.3	   500	2026-12-23	descriptors llm-training metric=MUSR
     2.4	  0.3	   500	2026-12-22	settled taipei
@@ -698,6 +698,8 @@
     2.0	  0.2	   167	2026-12-23	learning_curve llm-training forward bounded cap descriptors=categorical
     2.0	  0.3	   500	2026-12-23	per_domain llm-training
     2.0	  0.3	   500	2026-12-23	fit_variants llm-training fallback
+    2.0	  0.2	   500	2026-12-28	descriptors llm-training metric=BBH only=BBH
+    2.0	  0.2	   500	2026-12-28	descriptors llm-training metric=MATH_Lvl_5 only=MATH_Lvl_5
     1.9	  0.6	   500	2026-12-18	evaluation washington days 300
     1.9	  0.4	   200	2026-12-17	at_start scales
     1.9	  0.4	   500	2026-12-17	prospecting wahis-contexts
@@ -784,9 +786,9 @@
     1.6	  0.3	   880	2026-12-23	decline cincinnati-fleet started
     1.6	  0.2	   500	2026-12-23	descriptors llm-training kinds
     1.6	  0.2	   167	2026-12-23	learning_curve llm-training forward
-    1.6	  0.2	   500	2026-12-23	descriptors llm-training metric=BBH only=BBH
     1.6	  0.2	   500	2026-12-23	descriptors llm-training metric=GPQA only=GPQA
-    1.6	  0.2	   500	2026-12-23	descriptors llm-training metric=MATH_Lvl_5 only=MATH_Lvl_5
+    1.6	  0.2	   500	2026-12-28	descriptors llm-training metric=MMLU-PRO only=MMLU-PRO
+    1.6	  0.2	   500	2026-12-28	descriptors llm-training metric=IFEval only=IFEval
     1.5	  0.4	   500	2026-12-18	claims taipei
     1.5	  0.5	   500	2026-12-17	evaluation sf-buildings days 300
     1.5	  0.3	   500	2026-12-17	claims bpic2012
@@ -914,8 +916,6 @@
     1.2	  0.3	   500	2026-12-23	descriptors llm-training metric=IFEval plus=finetuning.tagged
     1.2	  0.3	   500	2026-12-23	descriptors llm-training metric=IFEval plus=publication.sent_by_the_owner
     1.2	  0.3	   500	2026-12-23	descriptors llm-training metric=MMLU-PRO plus=publication.failed_requests
-    1.2	  0.2	   500	2026-12-23	descriptors llm-training metric=MMLU-PRO only=MMLU-PRO
-    1.2	  0.2	   500	2026-12-23	descriptors llm-training metric=IFEval only=IFEval
     1.1	  0.2	   500	2026-12-23	baseline_bound llm-training km
     1.1	  0.2	   500	2026-12-23	baseline_bound llm-training cap
     1.1	  0.2	   500	2026-12-23	baseline_bound llm-training
@@ -1098,6 +1098,9 @@
     0.7	  0.3	      	2026-12-23	neural cincinnati-fleet
     0.7	  0.2	    12	2026-12-23	whole_network llm-training
     0.7	  0.2	  4485	2026-12-23	effects_hold llm-training metric=MMLU-PRO step=leaderboard agent=upload batch least=5
+    0.7	  0.1	   300	2026-12-28	small_runs datadecide unseen
+    0.7	  0.1	   300	2026-12-28	small_runs datadecide relative
+    0.7	  0.1	   300	2026-12-28	small_runs datadecide calibrated
     0.6	  0.2	   500	2026-12-22	baseline_bound taipei cap filed
     0.6	  0.4	  2264	2026-12-22	floors washington
     0.6	  0.2	      	2026-12-22	neural taipei deep
@@ -1236,6 +1239,8 @@
     0.5	  0.3	    20	2026-12-23	structure_pays cincinnati-fleet
     0.5	  0.1	     0	2026-12-23	effects_hold llm-training splits=10
     0.5	  0.2	   500	2026-12-23	evaluation llm-training days
+    0.5	  0.1	   300	2026-12-28	small_runs datadecide incoming
+    0.5	  0.1	   300	2026-12-28	small_runs datadecide checkpoint
     0.4	  0.2	   500	2026-12-23	evaluation llm-training minutes
     0.4	  0.2	   500	2026-12-23	descriptors llm-training kinds metric=IFEval
     0.4	  0.4	   200	2026-12-22	across_partners washington within=client
@@ -1636,6 +1641,7 @@
     0.2	  0.1	   323	2026-12-23	commons llm-training metric=MMLU-PRO
     0.2	  0.1	 10096	2026-12-23	shock llm-training
     0.2	  0.2	   323	2026-12-23	restricted llm-training metric=BBH backoff=20 delays=90,180
+    0.2	  0.1	    20	2026-12-28	structure_pays llm-training without=upload
     0.1	  0.1	   500	2026-12-23	descriptors llm-training without=safeguards_removed metric=IFEval
     0.1	  0.1	  1820	2026-12-23	one_or_several llm-training
     0.1	  0.1	   520	2026-12-23	decline llm-training rolling
@@ -2125,6 +2131,15 @@
     0.1	  0.1	   500	2026-12-23	categorical llm-training safeguards_removed upload:yes uses=base.safeguards_removed,base.owner all=base.safeguards_removed:no
     0.1	  0.1	   500	2026-12-23	categorical llm-training safeguards_removed upload:yes all=base.safeguards_removed:no
     0.1	  0.1	      	2026-12-24	lineage llm-training fades
+    0.1	  0.2	      	2026-12-26	acquired mimic-iv-hospital risk
+    0.1	  0.2	      	2026-12-26	acquired mimic-iv-hospital cost
+    0.1	  0.2	      	2026-12-26	acquired mimic-iv-hospital units
+    0.1	  0.1	      	2026-12-28	lineage llm-training within
+    0.1	  0.1	    25	2026-12-28	small_runs datadecide priorities
+    0.1	  0.1	      	2026-12-28	step_vs_whole llm-training BBH copy fitted
+    0.1	  0.1	      	2026-12-28	step_vs_whole llm-training MMLU-PRO copy fitted
+    0.1	  0.1	      	2026-12-28	step_vs_whole llm-training MATH_Lvl_5 copy fitted
+    0.1	  0.1	      	2026-12-28	step_vs_whole llm-training IFEval copy fitted
     0.0	  0.0	   480	2026-12-23	method_planted llm-training
     0.0	  0.0	      	2026-12-23	measure_diffusion llm-training
     0.0	  0.0	    16	2026-12-23	demand_steps llm-training
@@ -2475,3 +2490,11 @@
     0.0	  0.0	      	2026-12-24	lineage ugi owners
     0.0	  0.0	      	2026-12-24	lineage llm-training datasets
     0.0	  0.0	      	2026-12-24	lineage ugi adopted
+    0.0	  0.0	      	2026-12-26	acquired mimic-iv-hospital years
+    0.0	  0.0	    84	2026-12-28	techniques modded-nanogpt incoming
+    0.0	  0.0	      	2026-12-28	small_runs datadecide both
+    0.0	  0.0	      	2026-12-28	lineage llm-training shifted
+    0.0	  0.0	      	2026-12-28	lineage llm-training shifted forward
+    0.0	  0.0	      	2026-12-28	lineage llm-training shifted BBH
+    0.0	  0.0	      	2026-12-28	lineage llm-training shifted MMLU-PRO
+    0.0	  0.0	      	2026-12-28	lineage llm-training shifted MATH_Lvl_5

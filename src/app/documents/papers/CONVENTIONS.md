@@ -50,7 +50,7 @@ Applies to every paper under `src/app/documents/papers/`. A paper's own `NOTES.m
 
 - Open the model section with an overview before the definitions: what the model is, how it works, then its properties and scope.
 - One concept to a definition, with a bold run-in name.
-- Definitions state what a thing is. Implications, examples and limitations go elsewhere.
+- Definitions state what a thing is. Implications and limitations go elsewhere. Brief examples are fine, with "such as" inside the sentence, where they make a general term concrete.
 - Don't state a result as a proposition unless it proves something the definitions don't already say.
 - Keep notation only where it is used. Don't formalise an aside.
 - Grey notation (`paper-todo`) is notation never used in the paper; notation used elsewhere in the paper is not grey. Grey only the symbols and displayed equations, never the words of the sentence around them.
@@ -60,7 +60,8 @@ Applies to every paper under `src/app/documents/papers/`. A paper's own `NOTES.m
 - Mark an instance with a hat: $\hat{x}$ is an instance of $x$, and $\hat{T}$ of $T$. Keep hats off metrics, forecasts and other quantities, where readers take a hat to mean an estimate ($\hat{y}$).
 - Mark another object of the same kind with a prime, instance or not: $i'$ is another project, $\hat{T}'$ another selection.
 - Before introducing a symbol, check it isn't already in use, including in figures and examples.
-- Declare every symbol in the prose once and only once, at or before its first use in an equation ("written $X$"). Don't re-declare it in a later definition; refer to it by name.
+- Place each displayed equation straight after the paragraph that introduces it, splitting a long definition into paragraphs as SPD's Forecast does, not gathering its equations at the end.
+- Declare every symbol in the prose once, at or before its first use in an equation ("written $X$"). Later, a symbol may follow its term as a reminder ("the arc $e$"), but don't re-declare it.
 - Keep a verb to one sense: "bound" for a value given on an instance, "carry" for a product on an arc, "typed" for products. Inside the definitions, avoid "define" for what the model does (use "specify").
 - Write the model's master objects at the level of the domain, not of a project.
 
@@ -68,6 +69,7 @@ Applies to every paper under `src/app/documents/papers/`. A paper's own `NOTES.m
 
 - After the definitions, carry one everyday example through the model's subsections (the cake in SNN, the kettle in TBP).
 - Give each subsection of the model a single purpose.
+- Name a subsection by what is done, including the defined term it rests on, so it doesn't repeat a definition's name: "Assessing eligibility", "Creating contracts", "Controlling projects", "Learning from records".
 - Open it in general terms, in a sentence or two, then bring in the example where it helps, in the text or in a figure whose caption explains it.
 
 ### Applying the model
@@ -105,8 +107,14 @@ Applies to every paper under `src/app/documents/papers/`. A paper's own `NOTES.m
 - Bold-leader paragraphs. Use subsections only where the work splits into separate literatures with separate readers, each with its own table; the title's words are a natural split.
 - Open each subsection with a paragraph without a leader that names, with its authors, the framework the paper grounds itself in or follows the definitions of, and says in a sentence or two why it matters. If the paper's terms differ from the framework's, translate them once, in the model section.
 - Name each leader in the paper's terms, by the problem it addresses ("Extending a specification during execution"), using a field's own name where reframing it in the paper's terms would ask readers to move too far. Let the leader run into its sentence as the subject.
-- State what each prior approach does and exactly where it stops. Credit what the model builds on where it appears.
-- End each paragraph on a sentence comparing the model with the cluster ("In SPD, …").
+- Cite theory and approaches the model relates to. Evidence of the problem goes in the Motivation.
+- No roadmap sentences within a subsection ("X, Y and Z are taken in turn"): the leaders show the structure. The opening of Related work may point to its subsections and tables.
+- Keep a paragraph to one point. Don't discuss the same source or point twice; point to where it is. The same difference from different sources may close more than one paragraph.
+- State what each prior approach does and exactly where it stops. Give a contrast shared by the cluster only where it holds for every source; otherwise give each its own. Credit what the model builds on where it appears.
+- Put a citation straight after the term or approach it supports, not at the end of the clause describing it, unless it backs a specific claim, which it then follows.
+- An opening sentence that names fields must match the sources that follow, in order; otherwise say "several fields".
+- Place the model by naming the structures readers know, with their sources (a feature tree, an activity-on-node network), and say how it modifies them.
+- End each paragraph on a sentence comparing the model with the cluster ("In SPD, …"), answering the same kind of thing the cluster does: runtime change with extension, not innovation. The model's general difference, the process as the network's architecture, goes there, after the sources' own differences.
 - Order paragraphs by the model's own concepts. The table orders its rows by column group instead.
 - Introduce the table with a sentence on the pattern to look for, and follow it with a short paragraph reading the gap from it: what no prior approach combines, and where each group falls short.
 - Discuss and cite every row of the table in the text.

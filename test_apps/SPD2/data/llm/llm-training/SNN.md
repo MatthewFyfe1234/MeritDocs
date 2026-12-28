@@ -195,6 +195,41 @@ new to it.
     if the later new owners' median rise has its interval above zero and is no more than 1 point below the earlier
     half's, with 15 or more in each.
 
+Added 2026-12-28, after a review of the results, before any run of these. Seen by then: every result below, among them
+the copy against the model and the score carried (RESULTS.md, Backing off), 28, 35 and `structure_pays` on minutes.
+
+37. SNN's form against the copy (`step_vs_whole <score> copy fitted`): on the models whose bases all carry the score, the
+    score forecast as a + b x, x the bases' mean, a and b least squares over the fold's past children made the same
+    way (20 or more, else every past child), the weight on the incoming score fitted rather than fixed at 1 (as
+    carried) or read through like cases (as the model); its r 0.8 from the fit's residuals. Pass if its median error
+    in points is below the copy's, the 95% interval below zero, on each of BBH, MMLU-PRO and MATH Lvl 5. IFEval
+    reported beside, with the over at r 0.8 of the fitted and the model. Expected to miss: most children sit on
+    their base, so b near 1 and a near 0 is the copy.
+38. The process against a plain network, Upload left out (`structure_pays llm-training without=upload`): every project
+    with an Upload record left out of learning and forecasting, so MLPerf's runs alone. Pass if the process's typical
+    ratio error is below the plain network's at the largest number of projects, in every draw. Expected to pass
+    narrowly or level: three steps in a chain carry little the whole does not.
+39. What a model is tuned on, its base held fixed (`lineage within`): of 35's models, those under a base with 2 or
+    more of them, IFEval less the base's, less the median of that base's children, by dataset, shuffled 1,000 times
+    within bases. Pass if above 95% of the shuffles, read on 3 or more datasets each spanning 2 or more bases.
+    Expected not readable: few datasets recur across bases.
+
+Added 2026-12-28, after 37 to 39's results, before any run of it.
+
+40. What a model is tuned on, as a forecast (`lineage shifted`): of 35's models, each forecast as its base's IFEval
+    plus the median, over its datasets, of each dataset's median gain among the other models naming it (4 or more),
+    the model itself left out; against the copy, the base's IFEval, and the copy and shift, plus the median gain of
+    every other such model. Left out one at a time, not forward in time, so later models inform earlier ones. Pass
+    if its median error is below both, each 95% interval below zero. Expected to beat the copy and shift and not the
+    copy: 39's effect is narrow, and most models stay on their base (37).
+
+Added 2026-12-28, after 40's result, before any run of these.
+
+41. 40 forward in time (`lineage shifted forward`): as 40, the other models only those whole before the model's fold.
+    Pass as 40. Expected to pass with fewer models forecast, the shift learnt from fewer and earlier models.
+42. 40 on the other scores (`lineage shifted BBH`, `MMLU-PRO`, `MATH_Lvl_5`): as 40, each score in place of IFEval.
+    Pass as 40, on each. Expected not to pass: fine-tuning moves these little (37), so the copy is hard to beat.
+
 Dropped before any run, the tests unable to read these masters: 3 on the first master, as `step_spread` needs three
 steps or more and it had two (the remade master has three, so it runs there, Train read for Train to target); 5, as `all_rounder` reads time against an outcome and these runs record none (the question it was
 meant to ask, one strength across both steps, is `step_specific`'s, predicted as 12).
@@ -695,3 +730,53 @@ records a model's IFEval follows what it is built on before what it is tuned on.
 52 models named abliterated with every base scored and a release date: 26 earlier, and of the later 26, 13 by owners
 new to it, under the 15 set before the run. Of the 75 named abliterated, 14 name no base and 9 a base UGI has not
 scored. The count made beforehand from the table, 54 with 17 new, was not the build's.
+
+### 37. SNN's form against the copy (`step_vs_whole <score> copy fitted`): not passed, as expected
+
+Run 2026-12-28 on saved evaluations remade for the build, 210 models per score. Median error in points, the fitted
+form less the copy: BBH +0.37 (+0.15 to +0.70), behind; MMLU-PRO +0.53 (−0.01 to +0.92) and MATH Lvl 5 −0.24 (−0.61
+to +0.64), level. Against the copy and shift it is level on BBH and MATH Lvl 5 and behind on MMLU-PRO (+0.51). Beside
+it, IFEval: 15.32 against the copy's 7.28, behind, and level with the model. Against the model it is level on all
+four. Its r 0.8 is about right: 10%, 28%, 23% and 17% fall outside, against 20% (the model 21%, 30%, 40%, 22%). Where
+a child stays within 2 points of its base the fitted form misses most, up to 8.45 points on IFEval against the copy's
+0.76: the fit pulls every child toward the past children's average and away from its own base. Only DPO fine-tunes,
+17 of them, fit better than the copy (MMLU-PRO 1.23 against 2.60). On the hub the copy of the base is the form to
+beat.
+
+### 38. The process against a plain network, Upload left out (`structure_pays llm-training without=upload`): not passed, level
+
+Run 2026-12-28. 3,503 projects left out; of MLPerf's, 659 begun by the cut, all finished, 800 forecast later. Typical
+ratio error, the process against the plain network: 44% against 51% at 50 projects (+7.0 points, −2.4 to +20.3), 47%
+against 48% at 100 (+0.6, −19.8 to +12.0), 34% against both at 500 (+0.0, −3.6 to +2.9). Links dealt at random 34%,
+past wholes 92%. The earlier gap of 603% against 137% was Upload's: on MLPerf alone the process is level with the
+network.
+
+### 39. What a model is tuned on, its base held fixed (`lineage within`): passed
+
+Run 2026-12-28, against the expectation that it would not be readable. Of the 334, 252 sit under 49 bases with 2 or
+more; 32 datasets have 5 or more rows, 23 of them spanning 2 or more bases, 317 rows. The datasets' medians spread
+11.08 points, above 97% of the 1,000 shuffles within bases (median 9.51). With the base held fixed, what a model is
+tuned on still bears on its IFEval, but narrowly, 1.17 times the shuffles' median against 35's 1.66 across bases:
+much of 35's dataset effect was the base's.
+
+### 40. What a model is tuned on, as a forecast (`lineage shifted`): passed
+
+Run 2026-12-28, against the expectation that it would not beat the copy. Of the 334, 197 name a dataset 4 or more
+others name. Median IFEval error: the base plus its datasets' shift 5.57 points, the copy 8.46, the copy and shift
+8.51; less the copy −2.89 (−5.41 to −0.48), less the copy and shift −2.95 (−5.67 to −0.45). The gain is on the 163
+that moved more than 2 points from their base (8.30 against 13.40); on the 34 that stayed, the copy is closer (0.96
+against 1.87). What a model is tuned on improves its forecast, where its datasets are known and shared. Left out one
+at a time, so later models inform earlier ones; a forward-in-time run would make it a forecast proper.
+
+### 41. 40 forward in time (`lineage shifted forward`): not readable
+
+Run 2026-12-28. Only 8 of the 334 name a dataset that 4 or more models finished before their fold also name, under
+the 20 needed. The models naming datasets come late and close together, so forward in time there is too little
+before them; 40 stands as a leave-one-out reading, not a forecast.
+
+### 42. 40 on the other scores (`lineage shifted`, BBH, MMLU-PRO, MATH Lvl 5): not passed, as expected
+
+Run 2026-12-28, the same 197 models. Median error, the datasets' shift less the copy: BBH −0.49 (−0.75 to +0.02),
+MMLU-PRO −0.44 (−1.03 to +0.21), MATH Lvl 5 −0.15 (−0.45 to +0.19), all level; against the copy and shift, level on
+all three. As on IFEval, the shift helps the models that moved more than 2 points (MMLU-PRO 2.35 against 3.93) and
+not those that stayed. What a model is tuned on bears clearly on IFEval only.

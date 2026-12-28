@@ -33,6 +33,11 @@ project); its method the option node it takes; its owner the one agent of the st
                  Pass mark (SNN.md 35): the datasets' above 95% of shuffles, their excess above the bases'.
    adopted       a technique's rise over the bases, its earlier half against its later owners new to it. Pass mark
                  (SNN.md 36): their interval above zero, no more than 1 point below the earlier half's.
+   within        datasets with the base held fixed, each gain less its base's median, shuffled within bases. Pass
+                 mark (SNN.md 39): above 95% of the shuffles; not readable under 3 datasets across 2 or more bases.
+   shifted       the base's score plus its datasets' median gain among the others, against the copy and the copy and
+                 shift. Pass mark (SNN.md 40): both intervals below zero. With forward (SNN.md 41), only projects
+                 whole before the project's fold; with a score (SNN.md 42, spaces as underscores), that score.
 
    py -m simulation.lineage <dataset> inherited [tags|control]|concentrated|speed|cost|uptake|fades|upstream|passes
                                                                   writes the dataset's section of
@@ -466,6 +471,123 @@ def datasets(M, c, say):
         f"{'not readable' if len(excess) < 2 else 'passed' if held else 'not passed'}")
 
 
+def within(M, c, say):
+    """What a project is tuned on, its base held fixed (2026-12-28, SNN.md 39): the projects of datasets, each one's
+       gain less the median gain of its base's projects, so a base's own pull is taken out; grouped by dataset (a
+       project in each of its datasets' groups, the groups with LEAST_OWNED or more), the datasets' spread of medians
+       against SHUFFLES shuffles of the datasets among the projects of each base. Pass mark: the spread above 95% of
+       the shuffles, read on 3 or more datasets each spanning 2 or more bases; else not readable."""
+    import random
+    s, steps, prefix = c["upstream"], *c["datasets"]
+    L, own = links(M, c), scored(M, c)
+    named = {}
+    for r in M["trace"]:
+        if r.materials and r.step in steps:
+            named.setdefault(r.project, set()).update(m for m in r.materials if m.startswith(prefix))
+    chosen = [(i, bs[0]) for i, (_, bs, _) in L.items() if len(bs) == 1 and named.get(i) and i in own
+              and bs[0] in own and s in own[i] and s in own[bs[0]]]
+    gain = {i: own[i][s] - own[b][s] for i, b in chosen}
+    by_base = {}
+    for i, b in chosen:
+        by_base.setdefault(b, []).append(i)
+    kept = {b: v for b, v in by_base.items() if len(v) >= 2}           # a base with one child holds nothing fixed
+    rows = [(b, d, gain[i] - median([gain[j] for j in v])) for b, v in kept.items() for i in v for d in sorted(named[i])]
+    counts = Counter(d for _, d, _ in rows)
+    rows = [r for r in rows if counts[r[1]] >= LEAST_OWNED]
+    spans = {d: len({b for b, e, _ in rows if e == d}) for d in counts if counts[d] >= LEAST_OWNED}
+    usable = [d for d, n in spans.items() if n >= 2]
+    say(f"{len(chosen)} projects with one scored base and named datasets; {sum(len(v) for v in kept.values())} of them "
+        f"under {len(kept)} bases with 2 or more; {len(spans)} datasets with {LEAST_OWNED} or more rows, {len(usable)} "
+        f"spanning 2 or more bases")
+    if len(usable) < 3:
+        say("pass mark the datasets' spread above 95% of the shuffles within bases: not readable")
+        return
+
+    def spread(rs):
+        by = {}
+        for _, d, v in rs:
+            by.setdefault(d, []).append(v)
+        return st.pstdev([median(v) for v in by.values()])
+    found, rng, shuffled = spread(rows), random.Random(0), []
+    for _ in range(SHUFFLES):
+        dealt = []
+        for b in kept:
+            mine = [r for r in rows if r[0] == b]
+            labels = [d for _, d, _ in mine]
+            rng.shuffle(labels)
+            dealt += [(b, d, v) for (_, _, v), d in zip(mine, labels)]
+        shuffled.append(spread(dealt))
+    beat = sum(x < found for x in shuffled) / SHUFFLES
+    say(f"  {len(rows)} rows in {len(spans)} datasets; spread {found:.2f} points, above {beat:.0%} of the shuffles "
+        f"within bases, whose median is {median(shuffled):.2f}")
+    say(f"pass mark the datasets' spread above 95% of the shuffles within bases: "
+        f"{'passed' if beat > 0.95 else 'not passed'}")
+
+
+def shifted(M, c, say, how=None):
+    """What a project is tuned on, as a forecast (2026-12-28, SNN.md 40): datasets' projects, each forecast as its
+       base's score plus the median, over its datasets, of each dataset's median gain among the other projects naming
+       it (LEAST_OWNED - 1 or more others), each project left out of its own; against the copy, the base's score, and
+       the copy and shift, plus the median gain of every other such project. Pass mark: the median error below both,
+       each 95% interval below zero. how "forward" (SNN.md 41): the others only those whole before the project's fold
+       (preparation's folds, forward in time); how a score of c["scores"], spaces as underscores (SNN.md 42): that
+       score in place of c["upstream"]."""
+    import preparation
+    s = how.replace("_", " ") if how and how != "forward" else c["upstream"]
+    steps, prefix = c["datasets"]
+    before = None                                          # with forward, {project: the projects whole before it}
+    if how == "forward":
+        before = {}
+        for fold in preparation.folds(M, preparation.settings(M["id"])):
+            for i in fold.tested:
+                before[i] = fold.closed
+    L, own = links(M, c), scored(M, c)
+    named = {}
+    for r in M["trace"]:
+        if r.materials and r.step in steps:
+            named.setdefault(r.project, set()).update(m for m in r.materials if m.startswith(prefix))
+    chosen = [(i, bs[0]) for i, (_, bs, _) in L.items() if len(bs) == 1 and named.get(i) and i in own
+              and bs[0] in own and s in own[i] and s in own[bs[0]]]
+    gain = {i: own[i][s] - own[b][s] for i, b in chosen}
+    naming = {}
+    for i, _ in chosen:
+        for d in named[i]:
+            naming.setdefault(d, []).append(i)
+    rows, missed = [], 0
+    for i, b in chosen:
+        seen = (lambda j: j != i) if before is None else (lambda j: j in before.get(i, ()))
+        shifts = [median(g) for d in sorted(named[i]) if len(g := [gain[j] for j in naming[d] if seen(j)]) >=
+                  LEAST_OWNED - 1]
+        everyone = [gain[j] for j, _ in chosen if seen(j)]
+        if not shifts or not everyone:
+            missed += 1
+            continue
+        base, y = own[b][s], own[i][s]
+        rows.append({"actual": y, "datasets": base + median(shifts), "copy": base,
+                     "copy and shift": base + median(everyone)})
+    say(f"{len(chosen)} projects with one scored base and named datasets; {len(rows)} with a dataset named by "
+        f"{LEAST_OWNED - 1} or more others" + (" whole before its fold" if before is not None else "") +
+        f", {missed} not; {s}, median error in points:")
+    if len(rows) < LEAST:
+        say(f"pass mark both intervals below zero: not readable (under {LEAST})")
+        return
+    err = lambda rs, k: median([abs(r["actual"] - r[k]) for r in rs])
+    say("  " + "; ".join(f"{k} {err(rows, k):.2f}" for k in ("datasets", "copy", "copy and shift")))
+    held = []
+    for k in ("copy", "copy and shift"):
+        less = lambda rs, k=k: err(rs, "datasets") - err(rs, k)
+        low, high = interval(rows, less)
+        held.append(high < 0)
+        say(f"  the datasets' less the {k}'s {less(rows):+.2f} ({low:+.2f} to {high:+.2f})")
+    for label, keep in (("moved 2 points or less", lambda r: abs(r["actual"] - r["copy"]) <= 2),
+                        ("moved more than 2 points", lambda r: abs(r["actual"] - r["copy"]) > 2)):
+        rs = [r for r in rows if keep(r)]
+        if rs:
+            say(f"  {label} (n {len(rs)}): " + "; ".join(f"{k} {err(rs, k):.2f}"
+                                                         for k in ("datasets", "copy", "copy and shift")))
+    say(f"pass mark both intervals below zero: {'passed' if all(held) else 'not passed'}")
+
+
 def adopted(M, c, say):
     """A technique (SOURCES' technique, a descriptor) held by its adopters: each project carrying it, every base
        scored, its score less its bases', in release order (the method node's released), split at the median; the
@@ -503,18 +625,24 @@ def adopted(M, c, say):
 
 MODES = {"inherited": inherited, "concentrated": concentrated, "speed": speed, "cost": cost, "uptake": uptake,
          "fades": fades, "upstream": upstream, "passes": passes, "owners": owners, "datasets": datasets,
-         "adopted": adopted}
+         "adopted": adopted, "within": within, "shifted": shifted}
 WAYS = {"tags": lambda M, c, say: inherited(M, c, say, tags=True), "control": control}      # inherited's variants
 
 
 def main(dataset, mode, how=None):
-    if dataset not in SOURCES or mode not in MODES or (how and (how not in WAYS or mode != "inherited")):
+    shifts = ("forward",) + tuple(x.replace(" ", "_") for x in SOURCES.get(dataset, {}).get("scores", ()))
+    if dataset not in SOURCES or mode not in MODES or (how and not (
+            (mode == "inherited" and how in WAYS) or (mode == "shifted" and how in shifts))):
         sys.exit(f"lineage: one of {', '.join(SOURCES)}, one of {', '.join(MODES)}, and inherited's "
-                 f"{' or '.join(WAYS)} or nothing")
+                 f"{' or '.join(WAYS)}, shifted's {' or '.join(shifts)}, or nothing")
     M = business.load_model(dataset)
+    say = lambda s="": print(s, flush=True)
     with across("lineage.txt", f"{dataset} {mode}" + (f" {how}" if how else ""),
                 [f"{d} {k}" for d in SOURCES for k in MODES]):
-        (WAYS[how] if how else MODES[mode])(M, SOURCES[dataset], lambda s="": print(s, flush=True))
+        if how and mode == "shifted":
+            shifted(M, SOURCES[dataset], say, how)
+        else:
+            (WAYS[how] if how else MODES[mode])(M, SOURCES[dataset], say)
 
 
 if __name__ == "__main__":

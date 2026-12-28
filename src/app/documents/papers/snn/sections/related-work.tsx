@@ -20,139 +20,130 @@ export function RelatedWork() {
         declared and grows with what can be delivered, whose learning rule fits each unit on its own records
         throughout use, and whose environment, a stream of queries, sets the priorities each output is read under.
       </p>
-      <p className="paper-todo"><strong>Network.</strong></p>
-      <p>
-        <strong>Algorithms have been built into networks as layers</strong>, made differentiable so that the network
-        trains through them end to end: dynamic programming by smoothing the maximum <Cite id="mensch2018" />,
-        belief propagation as a learned operator <Cite id="kuck2020" />, and optimisation problems as the layers of
-        deep declarative networks <Cite id="gould2022" />. The model also runs an algorithm, the accumulation of
-        forecasts along paths, but across its layers rather than inside one, and no error is passed back through
-        it.
-      </p>
       <p className="paper-todo"><strong>Structure.</strong></p>
       <p>
         <strong>Structure can be declared from the domain</strong>, each unit standing for something in it, rather
-        than set as a generic shape whose units learn what they represent. Knowledge-based networks map a domain theory
-        into a network&rsquo;s topology and initial weights, then refine it with data <Cite id="towell1994" />.
-        Bayesian networks take their structure from experts and learn their parameters from
-        data <Cite id="heckerman1999" />, and influence diagrams add decisions and value, with their specification
-        divided among people <Cite id="howard2005" />. Sum-product networks carry distributions through a structure
-        in which exact inference is tractable <Cite id="poon2011" />, a structure that can be learned from
-        data <Cite id="gens2013" />, and their units are not steps. As in a Bayesian network, the model&rsquo;s structure is declared: it is the
-        process itself, named steps connected by the typed products they pass. In deep declarative
-        networks <Cite id="gould2022" />, by contrast, what is declared is a problem whose solution is a
-        layer&rsquo;s output.
+        than set as a generic shape whose units learn what they represent. Knowledge-based networks <Cite id="towell1994" /> map a
+        domain theory into a network&rsquo;s topology and initial weights, then refine it with data. Bayesian
+        networks <Cite id="heckerman1999" /> take their structure from experts and learn their parameters from data<span className="paper-todo">,
+        each node updated on its own as cases arrive where the data is complete</span>,
+        and influence diagrams <Cite id="howard2005" /> add decisions and value, with their specification divided
+        among people. Sum-product networks <Cite id="poon2011" /> carry distributions through a structure in which
+        exact inference is tractable, a structure that can be learned from
+        data <Cite id="gens2013" />. Their units are rules, variables or sums and products. In the model the
+        structure is declared as the process itself, named steps connected by the products they pass.
       </p>
       <p>
-        <strong>Conditional computation</strong> activates parts of a network per example. In a mixture of experts, a
-        trained gate selects a few experts for each input, and gate and experts are trained together{' '}
-        <Cite id="shazeer2017" />. In the model each input derives the subgraph it calls for, by a stated mapping
-        from input to units rather than through a learned gate.
+        <strong>Networks can grow</strong>, keeping what they have learned, as unfamiliar
+        inputs arrive: adaptive resonance theory <Cite id="carpenter1987" /> starts a new category for an input too
+        unlike those it holds, a resource-allocating network <Cite id="platt1991" /> adds a unit for an unusual
+        input, growing neural gas <Cite id="fritzke1995" /> inserts units where error accumulates and learning
+        classifier systems <Cite id="wilson1995" /> create a readable condition and action rule when none matches the
+        input. Like the model, these grow with their input space and learn locally in use. In the model new units are
+        declared to match new potential requirements of the input, and since they compete with nothing the fits of
+        the others are untouched.
       </p>
       <p>
         <strong>Neuroevolution</strong> searches over networks with a genetic algorithm, and can evolve their
         topology along with their weights, growing from a minimal structure <Cite id="stanley2002" />. Its
-        topology changes by search, weaker networks replaced by stronger. In the model units are declared, during
-        use, and none replaces another.
+        topology changes by search, weaker networks replaced by stronger. In the model units are declared during
+        use by agents guided by the trace, as innovations to the process, and none
+        replaces another.
+      </p>
+      <p className="paper-todo"><strong>Network.</strong></p>
+      <p>
+        <strong>Conditional computation</strong> activates parts of a network per example. In a mixture of
+        experts <Cite id="shazeer2017" />, a trained gate selects a few experts for each input, and gate and experts
+        are trained together. In the model each input derives the subgraph it calls for, by a stated mapping
+        from input to units rather than through a learned gate, and the subgraph grows if the input is extended
+        during use.
+      </p>
+      <p>
+        <strong>Algorithms have been built into networks as layers</strong>, made differentiable so that the network
+        trains through them end to end: dynamic programming by smoothing the maximum <Cite id="mensch2018" />,
+        belief propagation as a learned operator <Cite id="kuck2020" /> and optimisation problems as the layers of
+        deep declarative networks <Cite id="gould2022" />. The model also runs an algorithm, the accumulation of
+        forecasts along paths, but across its layers rather than inside one, and no error is passed back through
+        it.
       </p>
       <p className="paper-todo"><strong>Learning.</strong></p>
-      <p className="paper-todo">
-        <strong>Networks can learn throughout use.</strong> Online learning updates a model from each example as it
-        arrives, and adapts to concept drift, where what is learned from changes over time{' '}
+      <p>
+        <strong>Networks can learn throughout use</strong>, updated from each example as it arrives by online learning,
+        which adapts to concept drift, where what is learned from changes over time{' '}
         <Cite id="gama2014" />. Continual learning adds tasks in sequence, and its central problem is catastrophic
         forgetting, where new training overwrites the old in shared weights <Cite id="mccloskey1989" />. Remedies
         include protecting the weights important to earlier tasks <Cite id="kirkpatrick2017" />, among others
         reviewed by Parisi et al. <Cite id="parisi2019" />. The model learns throughout use, each unit fitted on its
-        own records, with drift followed by weighting recent records more heavily.
+        own records, so new learning leaves the others untouched, and drift can be tracked within each
+        context&rsquo;s effect.
       </p>
-      <p className="paper-todo">
-        <strong>Learning can be local and sequential.</strong> Under complete data each node of a Bayesian network can
-        be updated independently, and sequentially as cases arrive <Cite id="heckerman1999" />. The model shares this
-        local, sequential learning, each unit fitted on its own records as they are made.
+      <p>
+        <strong>Weights can be split by context</strong>, as in multilevel (mixed-effects)
+        models <Cite id="gelman2007" />, which break an effect into parts for each grouping of the data, such as pupil,
+        class and school, estimating each with partial pooling across the groups. Each fits one quantity, over
+        groupings a modeller has fixed. In the model each unit&rsquo;s weights for each metric are compositions by
+        the contexts of its records, so a forecast can be read whole or broken down into their effects.
       </p>
-      <p className="paper-todo">
-        <strong>Weights can be split by context.</strong> Multilevel (mixed-effects) models break an effect into
-        parts for each grouping of the data, such as pupil, class and school, estimating each with partial pooling
-        across the groups <Cite id="gelman2007" />. In the model each unit&rsquo;s weights are likewise
-        compositions by context, so a forecast can be read whole or broken down into the effects of the contexts of
-        the records that formed it.
+      <p>
+        <strong>Units that fall out of use can be kept as memory</strong>, as adaptive resonance
+        theory <Cite id="carpenter1987" /> keeps every category it has formed. Methods for recurring concepts in data
+        streams <Cite id="gama2014recurrent" /> keep a pool of past models and reuse one when an earlier regime
+        returns, and clonal selection algorithms <Cite id="decastro2002" />, modelled on the immune system, keep a set
+        of memory cells for the patterns they have met. In the model a unit that falls out of use keeps its records
+        and fit, so the network does not regress when a method, condition or trend it once met returns.
       </p>
-      <p className="paper-todo">
-        <strong>Networks can grow by task.</strong> Cascade-correlation adds units one at a time and freezes each
-        unit&rsquo;s input weights <Cite id="fahlman1990" />, progressive networks add a column for each new task and
-        freeze the earlier ones <Cite id="rusu2016" />, and dynamically expandable networks decide their capacity as
-        each task arrives <Cite id="yoon2018" />. Each grows when it needs capacity or meets a new task. In the model a
-        new kind of input brings its own units, and the fits of the others are untouched, since each unit learns only
-        from its own records and the trace keeps every record.
-      </p>
-      <p className="paper-todo">
-        <strong>Networks can grow with their inputs.</strong> Some networks add units as unfamiliar inputs arrive. Adaptive
-        resonance theory starts a new category for an input too unlike those it holds <Cite id="carpenter1987" />, a
-        resource-allocating network adds a unit for an unusual input <Cite id="platt1991" />, and growing neural gas
-        inserts units where error accumulates <Cite id="fritzke1995" />. Learning classifier systems hold readable
-        condition and action rules, create a rule when none matches the input, and update the rules that fire{' '}
-        <Cite id="wilson1995" />. Each grows with its input space and learns locally in use, the nearest precedent for
-        the model&rsquo;s learning. Their units are learned prototypes or rules, not the steps of a declared process,
-        and they forecast one quantity rather than several.
-      </p>
-      <p className="paper-todo">
-        <strong>Units that fall out of use can be kept as memory.</strong> Growing neural gas removes edges that age
-        without use, and units left without edges <Cite id="fritzke1995" />, where adaptive resonance theory keeps every category it has
-        formed <Cite id="carpenter1987" />. Methods for recurring concepts in data streams keep a pool of past models
-        and reuse one when an earlier regime returns <Cite id="gama2014recurrent" />, and clonal selection algorithms, modelled on
-        the immune system, keep a set of memory cells for the patterns they have met <Cite id="decastro2002" />. In the model no unit is pruned.
-        A unit that falls out of use keeps its records and fit, so the network does not regress when a method,
-        condition or trend it once met returns.
-      </p>
-      <p className="paper-todo">
+      <p>
         <strong>Stigmergy in neural networks</strong> has been used to add time to a neuron&rsquo;s dynamics, with
         connections strengthened as they are stimulated <Cite id="galatolo2018" />, and as the memory of a recurrent
-        network, where deposits and removals reinforce or weaken each other <Cite id="galatolo2019" />. Here stigmergy is coordination
-        among agents through the trace their work leaves.
+        network, where deposits and removals reinforce or weaken each other <Cite id="galatolo2019" />. In the model the traces are left from
+        outside, by the records of agents&rsquo; work, which train its weights, and its architecture evolves the
+        same way, by the innovations they introduce to the process.
       </p>
       <p className="paper-todo"><strong>Use.</strong></p>
       <p className="paper-todo">
-        <strong>One network can cover many trade-offs</strong> between objectives, conditioned on the weighting
-        chosen at use. Loss-conditional training fits a single network on a distribution of weighted losses,
-        taking the weights as an input <Cite id="dosovitskiy2020" />, and Pareto hypernetworks map a preference
-        to the weights of a network on the Pareto front <Cite id="navon2021" />. In both the trade-off enters the
-        network as an input it was trained on. In the model each metric is forecast and combined its own way, and
-        the priorities weigh those forecasts per query, outside training.
+        <strong>Covering many trade-offs with one network</strong>, conditioned on the weighting chosen at use, is
+        the aim of loss-conditional training <Cite id="dosovitskiy2020" />, which fits a single network on a
+        distribution of weighted losses, taking the weights as an input, and of Pareto
+        hypernetworks <Cite id="navon2021" />, which map a preference to the weights of a network on the Pareto
+        front. In both the trade-off enters the network as an input it was trained on. In the model the priorities
+        weigh each metric&rsquo;s forecast per query, outside training.
       </p>
       <p className="paper-todo">
-        <strong>Algebraic path problems</strong> generalise shortest paths to any semiring, so that one algorithm
-        computes totals, longest paths or reliabilities on a weighted directed acyclic graph{' '}
-        <Cite id={['mohri2002', 'baras2010']} />. The critical path method is its (max,+) instance for project
-        duration <Cite id="kelley1959" />. Accumulation in the model is this computation, applied per metric.{' '}
-        <span className="paper-todo">With several metrics, multicriteria path methods return the paths no other
-        betters on every metric, leaving the trade-off to be chosen afterwards <Cite id="martins1984" />.</span>
+        <strong>Algebraic path problems</strong> <Cite id={['mohri2002', 'baras2010']} /> generalise shortest paths
+        to any semiring, so that one algorithm computes totals, longest paths or reliabilities on a weighted directed
+        acyclic graph. The critical path method <Cite id="kelley1959" /> is its (max,+) instance for project
+        duration. Accumulation in the model is this computation, applied per metric to distributions.
       </p>
       <p className="paper-todo">
-        <strong>Stochastic process models.</strong> Generalised stochastic Petri nets model a process with timed and
-        immediate transitions <Cite id="marsan1984" />, and queueing networks give throughput, queue lengths and
-        response times for networks of service centres <Cite id="baskett1975" />. With discrete-event simulation they
-        forecast several metrics of a declared process, with a distribution at each step. Their parameters are set by
-        a modeller, and the model is rebuilt when the process changes. In the model each step learns from its own
+        <strong>Forecasting a declared process stochastically</strong> is done with generalised stochastic Petri
+        nets <Cite id="marsan1984" />, which model a process with timed and immediate transitions, queueing
+        networks <Cite id="baskett1975" />, which give throughput, queue lengths and response times for networks of
+        service centres, and discrete-event simulation <Cite id="law2015" />. Together they forecast several metrics
+        of a declared process, with a distribution at each step. Their parameters are set by a modeller, and the
+        model is rebuilt when the process changes. In the model each step learns from its own
         records, and the process grows as options and methods are added.
       </p>
-      <p className="paper-todo">Table 1 sets these approaches beside the network.</p>
+      <p className="paper-todo">
+        Table 1 compares these approaches with SNN. The neural approaches have the features of a network but few of
+        structure, and the process methods the reverse.
+      </p>
       <div>
-        <Figure table caption={<>Prior approaches against features of a neural network, and of structure, learning and use. {has} has the feature, {part} a partial form of it, or a family where only some members have it, blank absent. Marks record what each approach provides by design, not what has been shown to work. Columns not self-explanatory are defined below.</>}>
+        <Figure table caption={<>Prior approaches against features of structure, network, learning and use. {has} has the feature, {part} a partial form of it, or a family where only some members have it, blank absent. Marks record what each approach provides by design, not what has been shown to work. Columns not self-explanatory are defined below.</>}>
           <MarkTable
             rowHead="Approach"
             groups={[
+              { title: 'Structure', columns: [
+                { head: <>Structure mirrors<br />a real system</> },
+                { head: <>Grows with<br />its input space</> },
+                { head: <>Units added<br />post-deployment</> },
+                { head: <>Units have<br />a meaning</> },
+              ] },
               { title: 'Network', columns: [
+                { head: <>Conditional<br />computation</> },
                 { head: <>Values passed<br />forward</> },
                 { head: <>Weights learned<br />from data</> },
                 { head: <>Discovers its<br />own features</> },
                 { head: <>Trained<br />end to end</> },
-              ] },
-              { title: 'Structure', columns: [
-                { head: <>Structure mirrors<br />a real system</> },
-                { head: <>Conditional<br />computation</> },
-                { head: <>Grows with<br />its input space</> },
-                { head: <>Units added<br />post-deployment</> },
-                { head: <>Units have<br />a meaning</> },
               ] },
               { title: 'Learning', columns: [
                 { head: <>Learns<br />in use</> },
@@ -169,21 +160,20 @@ export function RelatedWork() {
               ] },
             ]}
             rows={[
-              { name: 'Knowledge or algorithms built into networks', marks: 'hhph p..pp ..... ....' },
-              { name: 'Mixture of experts', marks: 'hhhh .hpp. .p.pp ....' },
-              { name: 'Preference-conditioned networks', marks: 'hhhh ..... ..... h..h' },
-              { name: 'Neuroevolution', marks: 'hphp ..pp. ....p ....' },
-              { name: 'Networks that grow by task', marks: 'hhhp ..pp. ...pp ....' },
-              { name: 'Continual learning', marks: 'hhhh ..pp. h..pp ....' },
-              { name: 'Networks that grow with their inputs (ART, RAN, growing neural gas)', marks: 'hh.. .hhpp hp.pp ....' },
-              { name: 'Learning classifier systems', marks: '.h.. .hhhh hp.p. ....' },
-              { name: 'Sum-product networks', marks: 'hhp. ...pp p.... .h..' },
-              { name: 'Bayesian networks, incl. influence diagrams', marks: 'ph.. h..ph hhppp ph.p' },
-              { name: 'Critical path and algebraic path methods', marks: 'h... h..ph ..... pphp' },
-              { name: 'Stochastic Petri nets and queueing networks', marks: 'hp.. hp.ph .p... hph.' },
-              { name: 'Discrete-event simulation', marks: 'hp.. hp.ph pp... hph.' },
-              // { name: 'SPD', marks: 'hh.. hhp.h hhhhh hh.h' },
-              { name: <strong>SNN</strong>, marks: 'hh.. hhhhh hhhhh hhhh' },
+              { name: 'Knowledge or algorithms built into networks', marks: 'p.pp .hhph ..... ....' },
+              { name: 'Learning classifier systems', marks: '.hhh h.h.. hp.p. ....' },
+              { name: 'Networks that grow with their inputs (ART, RAN, growing neural gas)', marks: '.hpp hhh.. hp.pp ....' },
+              { name: 'Neuroevolution', marks: '.pp. .hphp ....p ....' },
+              { name: 'Mixture of experts', marks: '.pp. hhhhh .p.pp ....' },
+              { name: 'Continual learning', marks: '.pp. .hhhh h..pp ....' },
+              { name: 'Preference-conditioned networks', marks: '.... .hhhh ..... h..h' },
+              { name: 'Sum-product networks', marks: '..pp .hhp. p.... .h..' },
+              { name: 'Bayesian networks, incl. influence diagrams', marks: 'h.ph .ph.. hhppp ph.p' },
+              { name: 'Critical path and algebraic path methods', marks: 'h.ph .h... ..... pphp' },
+              { name: 'Stochastic Petri nets and queueing networks', marks: 'h.ph php.. .p... hph.' },
+              { name: 'Discrete-event simulation', marks: 'h.ph php.. pp... hph.' },
+              // { name: 'SPD', marks: 'hp.h hhh.. hhhhh hh.h' },
+              { name: <strong>SNN</strong>, marks: 'hhhh hhh.. hhhhh hhhh' },
             ]}
           />
         </Figure>
@@ -205,105 +195,139 @@ export function RelatedWork() {
         where only at one level or approximated. <em>Each metric combined its own way</em>: cost sums, for example,
         and time takes the longest path.
       </p>
+      <p className="paper-todo">
+        No prior approach has a structure that mirrors a real system and also grows with its input space. Bayesian
+        networks come closest, declared from the domain and learning each node from its own records, but their
+        structure is fixed in use and their weights are split by context only in part.
+      </p>
 
       <h3>Stigmergy</h3>
-      <p className="paper-todo">
+      <p>
         The paper follows Heylighen&rsquo;s definition of stigmergy <Cite id="heylighen2016a" />, in which agents act on a shared
-        medium and are guided by the traces others leave in it, with coordination emergent. Operations, coordination and improvement are taken in
-        turn, as production learning from its own work.
+        medium and are guided by the traces others leave in it, with coordination emergent.
+        Heylighen&rsquo;s illustration is Wikipedia, whose contributors choose what to improve from its
+        pages <Cite id="heylighen2016b" />. In construction, <Cite id="christensen2013" narrative /> observes
+        builders on structured projects with interdependent skillsets coordinating in part by acting on the evidence
+        of work others have completed, alongside direct communication, a stimulus that tells a builder when to act
+        only at short range.
       </p>
       <p className="paper-todo"><strong>Operations.</strong></p>
-      <p className="paper-todo">
-        <strong>Deriving the process from a requirement</strong> is established in manufacturing, software and care.
-        Computer-aided process planning derives the operations that make a part from its design{' '}
-        <Cite id="alting1989" />, generic bills of materials and operations derive both for each variant of a product
-        family <Cite id={['hegge1991', 'jiao2000']} />, and product-based workflow design derives a process from the
-        structure of its product <Cite id={['vanderaalst1999', 'reijers2003']} />. Build systems derive the steps that
-        build a program from the dependencies of what is asked for <Cite id="feldman1979" />, and
-        computer-interpretable guidelines derive a patient&rsquo;s pathway from their condition{' '}
-        <Cite id="peleg2013" />. In these the derived process is a plan to be carried out. In the model the mapping
-        from option space to process space is the network&rsquo;s architecture, so the executable derived for a
-        need is also the network that forecasts it, each step carrying a fit trained on its own records, and the
-        option space extends as new options are added.
+      <p>
+        <strong>Deriving the process from a requirement</strong> is established in several fields.
+        Computer-aided process planning <Cite id="alting1989" /> derives the operations that make a part from its
+        design, their times from standard data, and generic bills of materials and
+        operations <Cite id="jiao2000" /> derive both for each variant of a product family.
+        Product-based workflow design <Cite id={['vanderaalst1999', 'reijers2003']} /> derives a process from the
+        structure of its product, each rule with a single cost, time and probability set by its designer, and without
+        repeated components. Build systems <Cite id="feldman1979" /> derive the steps that build a program from the
+        dependencies of what is asked for, rebuilding only what is out of date, but their steps are deterministic.
+        Computer-interpretable guidelines <Cite id="peleg2013" /> derive a patient&rsquo;s pathway from their condition
+        by rules experts author, its outcomes not returned to them. In the model the mapping
+        runs from a feature tree <Cite id="kang1990" /> to an activity-on-node network <Cite id="fondahl1961" /> whose arcs carry the products,
+        and is the network&rsquo;s architecture, so the executable derived for a
+        need is also the network that forecasts it, each step carrying a fit trained on its own records.
       </p>
-      <p className="paper-todo">
-        <strong>Changing a running process</strong> is supported by adaptive workflow, which lets a case take on a
-        sub-process chosen by rules on its context, the sub-process joining the process model for all current and
-        future cases <Cite id="adams2006" />, and by case handling, which lets work proceed in any order its data
-        allow <Cite id="vanderaalst2005" />. A change is kept by rule and chosen when its context recurs. In the model
-        a change is an innovation, added to the process space beside the steps already there, which keep their
-        records, and it is kept or dropped on its recorded effect against the forecast.
+      <p>
+        <strong>Extending a need during execution</strong> is supported in part by adaptive
+        workflow <Cite id="adams2006" />, which lets a case take on a sub-process chosen by rules from a repertoire,
+        and by case handling <Cite id="vanderaalst2005" />, which lets work proceed in any order its data allows.
+        Product-based workflow support <Cite id="vanderfeesten2011" /> steers each case at runtime from the structure
+        of its product, though over a fixed specification, and artifact-centric and object-aware
+        approaches <Cite id={['hull2011', 'kunzle2011']} /> drive process from data objects whose lifecycles are
+        authored with them. In the
+        model a running project changes by extension, its need growing and its executable derived from it again
+        through the mapping, the steps complete kept with their records, and the network re-run on the larger need.
       </p>
-      <p className="paper-todo">
-        <strong>Execution can be recorded as it happens.</strong> Manufacturing execution systems record each
-        operation with the people, equipment and material involved, to a standard model of the enterprise{' '}
-        <Cite id="iec62264" />, and digital twins keep a live model of an asset or process from its sensors and
-        forecast from it <Cite id="tao2019" />. Their records serve one plant or asset. In the model they are pooled
-        across organisations, and train each step&rsquo;s forecasts.
+      <p>
+        <strong>Recording execution as it happens</strong> is done by systems such as manufacturing execution systems, which record
+        each operation with the people, equipment and material involved, to a standard model of the
+        enterprise <Cite id="iec62264" />, for the control of one plant, and digital twins <Cite id="tao2019" />,
+        which keep a live model of an asset or process from its sensors and forecast from it, each twin for one
+        asset. In the
+        model each step&rsquo;s records, with their context, are pooled across organisations and train
+        that step&rsquo;s forecasts.
       </p>
-      <p className="paper-todo">
-        <strong>Projects can be forecast and controlled from data.</strong> Earned value tracks progress against a
-        baseline and projects the outcome <Cite id="vanhoucke2014" />, reference class forecasting corrects an
-        estimate by the outcomes of like projects <Cite id="flyvbjerg2006" />, and collaborative planning shares demand
-        forecasts along a supply chain [Cite CPFR, S&amp;OP]. Scheduling, from the critical path method{' '}
-        <Cite id="kelley1959" /> to resource-constrained project scheduling <Cite id="artigues2026" />, plans the
-        baseline these are read against, from estimates. In the model each step is forecast from its own records,
-        and progress is read against those forecasts rather than a plan.
-      </p>
-      <p className="paper-todo">
-        <strong>Process mining</strong> learns from the event logs of business processes. Predictive monitoring
-        forecasts a case&rsquo;s outcome from historical traces <Cite id="teinemaa2019" />, prescriptive monitoring
-        recommends interventions against one or more performance indicators <Cite id="kubrak2022" />, and resource
-        allocation assigns work to resources <Cite id="pufahl2025" />. Its records are one organisation&rsquo;s logs
-        of a discovered or modelled process. In the model the trace is shared across organisations, the process is
-        selected from a process space, and innovation changes the process itself.
+      <p>
+        <strong>Forecasting and controlling projects from data</strong> is done within earned
+        value <Cite id="vanhoucke2014" />, which tracks progress against a baseline and projects the outcome, and
+        within reference class forecasting <Cite id="flyvbjerg2006" />, which corrects an estimate of the whole project by
+        the outcomes of like projects. The baseline is planned from estimates, by scheduling methods from the
+        critical path method <Cite id="kelley1959" /><span className="paper-todo"> and
+        PERT <Cite id="malcolm1959" /></span> to resource-constrained project
+        scheduling <Cite id="artigues2026" /><span className="paper-todo"> and advanced planning
+        systems <Cite id="stadtler2005" /></span>. Collaborative planning, forecasting and
+        replenishment <Cite id="fliedner2003" /> shares forecasts between the firms of a supply chain, and sales and
+        operations planning <Cite id="thome2012" /> between a firm&rsquo;s functions, forecasts of demand rather than
+        of the work. In the
+        model each step is forecast from the records of its past executions, by how they relate to the numerical and
+        categorical descriptors of the need. The whole is accumulated from the steps, and progress is read against
+        those forecasts rather than a baseline.
       </p>
       <p className="paper-todo"><strong>Coordination.</strong></p>
-      <p className="paper-todo">
-        <strong>Several aims can be weighed in a decision.</strong> Multi-criteria decision analysis ranks options by
-        weighted aims, and group decision methods combine the weights of several parties [Cite MCDA, group
-        decisions]. Multicriteria path problems find the routes that no other beats on every aim{' '}
-        <Cite id="martins1984" />. In the model a query&rsquo;s priorities weigh each metric&rsquo;s forecast, so the
-        same network returns a different process and agents for each set of priorities.
+      <p>
+        <strong>Choosing between alternatives by priorities</strong> is the subject of multi-criteria decision
+        analysis <Cite id="keeney1976" />, which ranks alternatives by weighted objectives, their consequences assessed
+        for the decision, and of group decision analysis <Cite id="keeney2013" />, which combines the weights of
+        several parties. Multicriteria path methods <Cite id="martins1984" /> find the routes no other betters on
+        every metric, leaving the choice among them for later. In the model the consequences are forecasts from the
+        trace, read at the query&rsquo;s risk level, and its priorities, one party&rsquo;s or several combined, weigh
+        them, so the same network yields a different process for each set of priorities.
       </p>
-      <p className="paper-todo">
-        <strong>Work can be allocated by mechanism or on records.</strong> In the contract net, agents bid for the
-        tasks a manager announces <Cite id="smith1980" />, market-based systems price resources across projects{' '}
-        <Cite id="confessore2007" />, and holonic manufacturing control coordinates agents through traces left in their
-        environment <Cite id="valckenaers2007" />. Business process management allocates work by resource profiles and
-        history <Cite id="arias2018" />, skills-based routing sends each call to an agent with the skills it needs [Cite
-        skills-based routing], and platforms allocate and rate work by algorithm <Cite id="kellogg2020" />. Each
-        allocates within one system, by price, skill or rating. In the model agents are compared by their forecasts at
-        the step, under the query&rsquo;s priorities, from records pooled across organisations.
+      <p>
+        <strong>Allocating work to agents</strong> is done in the contract net <Cite id="smith1980" /> by bids on the
+        tasks a manager announces, each the agent&rsquo;s own estimate, in market-based
+        systems <Cite id="confessore2007" /> by price and in holonic manufacturing
+        control <Cite id="valckenaers2007" /> through short-lived traces of agents&rsquo; intentions. Business process management <Cite id="pufahl2025" /> allocates work by resource
+        profiles and history, skills-based routing <Cite id="gans2003" /> sends each call to
+        an agent with the skills it needs, and algorithmic management <Cite id="kellogg2020" /> allocates and
+        rates work, as on labour platforms. In the model each job is offered as a contract to every agent whose qualifications and record meet its
+        eligibility criteria.
       </p>
-      <p className="paper-todo">
-        <strong>Agents can choose their own work.</strong> Agile teams assign themselves tasks from a shared board{' '}
-        <Cite id="masood2021" />, the Last Planner System has those doing the work commit to tasks that are ready{' '}
-        <Cite id="ballard2000" />, and open-source developers choose what to work on from the code and its issues,
-        coordinating stigmergically <Cite id="bolici2016" />. Builders coordinate by acting on the evidence of work
-        others have completed <Cite id="christensen2013" />, as Wikipedia&rsquo;s contributors do on its pages{' '}
-        <Cite id="heylighen2016b" />. They choose by judgement and by what the medium shows. In the model the trace also
-        shows each agent&rsquo;s forecasts at the step, so the choice is informed by records.
+      <p>
+        <strong>Selecting one&rsquo;s own work</strong> is practised in agile teams<span className="paper-todo">, working by
+        Scrum <Cite id="schwaber2020" /> or the Kanban method <Cite id="anderson2010" />,</span> whose members take
+        tasks from a shared board <Cite id="masood2021" />, in the Last Planner System <Cite id="ballard2000" />, where those doing
+        the work commit to the tasks that are ready, and in open-source development <Cite id="bolici2016" />, where
+        developers choose what to work on from the code and its issues, coordinating stigmergically. Each chooses by judgement and
+        by what the medium shows. In the model the trace also shows each eligible agent&rsquo;s forecasts on the
+        contract, so the choice is informed by records.
       </p>
       <p className="paper-todo"><strong>Improvement.</strong></p>
-      <p className="paper-todo">
-        <strong>Production can be improved continuously.</strong> Statistical process control separates the common
-        causes of variation from the special [Cite Shewhart], Six Sigma reduces variation project by project [Cite Six
-        Sigma], the theory of constraints directs improvement to the step that limits the whole [Cite Goldratt], and
-        lean and kaizen improve by small changes made by those doing the work <Cite id="ohno1988" />. Each improves
-        within one organisation, on that organisation&rsquo;s own evidence. In the model a deviation is located at the
-        step, against a forecast from shared records, and where improvement is most needed is read from the steps&rsquo;
-        unexplained spread under the priorities.
+      <p>
+        <strong>Learning from a process&rsquo;s records</strong> is the aim of process
+        mining <Cite id="vanderaalst2016" />, which discovers a process from its event logs, checks cases against it
+        and improves it. Predictive monitoring <Cite id="teinemaa2019" /> forecasts a case&rsquo;s outcome from the
+        traces of earlier cases, and prescriptive monitoring <Cite id="kubrak2022" /> recommends interventions against
+        performance indicators. In the
+        model the process is declared rather than discovered, each step learns from its records across the extent of the
+        trace, for every context, and a deviation
+        is read against the step&rsquo;s forecast rather than a model of the flow.
       </p>
-      <p className="paper-todo">
-        <strong>Better methods can spread.</strong> Organisational learning studies how practice transfers within and
-        between firms, and why it often does not [Cite Szulanski 1996; Argote], diffusion research how innovations are
-        taken up [Cite Rogers], and process repositories collect processes for reuse <Cite id="malone1999" />.
-        Evolutionary economics treats routines as what markets select, through the firms that hold them [Cite Nelson
-        and Winter 1982]. In the model a better method is an innovation in the process space, kept or dropped on its
-        records, and reaches every need that calls for it, its originator credited as others adopt it [Cite TBP].
+      <p>
+        <strong>Improving production continuously</strong> is the aim of statistical process
+        control <Cite id="shewhart1931" />, which separates the common causes of variation from the special, of Six
+        Sigma <Cite id="schroeder2008" />, which reduces variation project by project, of the theory of
+        constraints <Cite id="goldratt1984" />, which directs improvement to the step that limits the whole, and of
+        lean and kaizen <Cite id="ohno1988" />, which improve by small changes made by those doing the work. In the
+        model the evidence for optimisation and innovation is a by-product of the process&rsquo;s normal running,
+        each execution recorded with its context, and each party can read from it where optimisation is possible.
       </p>
-      <p className="paper-todo">Table 2 sets these approaches beside the network.</p>
+      <p>
+        <strong>Spreading better methods</strong> is studied in organisational
+        learning <Cite id={['szulanski1996', 'argote2000']} />, which finds that transfer between units falters most
+        for want of the recipient&rsquo;s capacity to absorb it and of clarity about what causes the gain, and in
+        diffusion research <Cite id="rogers2003" />, which finds that innovations are taken up as their advantage is
+        seen. Process repositories <Cite id="malone1999" /> collect processes for reuse, without their performance,
+        and evolutionary economics <Cite id="nelson1982" /> treats routines as what markets select, through the firms
+        that hold them. In the model a better method is evidenced in the trace, by the records of its normal execution, so
+        it is selected on its own record rather than with the firm that holds it, and its originator is credited as
+        others adopt it <Cite id="fyfe2027tbp" />.
+      </p>
+      <p>
+        Table 2 compares these approaches with SNN.<span className="paper-todo"> Read down, the marks move from
+        operations to coordination to improvement, and each approach has most of its marks in one or two
+        groups.</span>
+      </p>
       <div>
         <Figure table caption={<>Approaches to production against features of operations, coordination and improvement. {has} has the feature, {part} a partial form of it, or a family where only some members have it, blank absent. Marks record what each approach provides by design, not what has been shown to work. Columns not self-explanatory are defined below.</>}>
           <MarkTable
@@ -337,7 +361,7 @@ export function RelatedWork() {
             ]}
             rows={[
               { name: 'Process planning, routings and generic BOMs', marks: 'hh.p.. p.p.p.. .....p' },
-              { name: 'Computer-interpretable guidelines and clinical pathways', marks: 'h.p.p. ....... .p.p.p' },
+              { name: 'Computer-interpretable guidelines', marks: 'h.p.p. ....... .p.p.p' },
               { name: 'Workflow and adaptive process management', marks: 'pph.hp ......p .....p' },
               { name: 'Execution systems (MES, ISA-95)', marks: '.hh.h. ....... .p....' },
               { name: 'Earned value and reference class forecasting', marks: '...ph. p..p... pp....' },
@@ -346,7 +370,7 @@ export function RelatedWork() {
               { name: 'Collaborative planning and forecasting (CPFR, S&OP)', marks: '...hhh p...p.. pp....' },
               { name: 'Project and production scheduling (CPM, PERT, RCPSP, APS)', marks: '.p.p.. pphph.. ......' },
               { name: 'Contract net, holonic and market-based allocation', marks: '.....h pph..ph ......' },
-              { name: 'Skills-based and predictive routing', marks: '..hhp. pph..h. p.....' },
+              { name: 'Skills-based routing', marks: '..hhp. pph..h. p.....' },
               { name: 'Algorithmic management and platform work', marks: '..hhhh pph..hh p.....' },
               { name: 'Agile methods (Scrum, Kanban method)', marks: 'pppph. .p....h pp.p.h' },
               { name: 'Open-source development', marks: '..h..h .....ph ppphhp' },
@@ -372,6 +396,9 @@ export function RelatedWork() {
         special, rather than attributed to the resources involved. <em>Improvement credited</em>: whoever introduced a better method is
         credited as others gain from it. <em>Process changed in use</em>: the process can change while in use,
         keeping what was learned. Process repositories and evolutionary economics are discussed in the text, not compared in the table.
+      </p>
+      <p className="paper-todo">
+        None derives the process from the need and also forecasts each step from records of its past executions.
       </p>
       <p className="paper-todo">
         <strong>Stigmergic Project Delivery</strong> (SPD) is closely related. It derives a project&rsquo;s process from a

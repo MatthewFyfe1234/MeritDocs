@@ -85,10 +85,10 @@ export function Introduction() {
         digital record of who took on a piece of work and the document they submitted on completing it, which also
         gives the time taken. Where <em>context</em> is also recorded, such as the tools and materials used or
         the time of day, the model can separate the contribution of each to the <em>metrics</em> recorded, such as
-        time, carbon and material use. A <em>score</em> combines an agent&rsquo;s contributions across metrics with explicit priorities, so
-        evaluation does not rest on a single measure.{' '}
+        time, carbon and material use. <em>Priorities</em> weigh an agent&rsquo;s contributions across metrics, so
+        evaluation need not rest on a single measure.{' '}
         <span className="paper-todo">Capture increasingly extends to telemetry from the tools
-        themselves <Cite id="bakerhubbard2004" />,</span> but
+        themselves, such as the on-board computers of trucks <Cite id="bakerhubbard2004" />,</span> but
         how records are captured lies outside the model, as do implementation and the wider functions of a production
         platform.
       </p>

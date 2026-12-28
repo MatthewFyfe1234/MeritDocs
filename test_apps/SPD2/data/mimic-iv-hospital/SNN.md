@@ -35,6 +35,13 @@ One question each, in order of value. Results go below, each under its own ### h
 
 Tests 1 and 2 carry the example, and test 1 could become the empirical evaluation; then 4, on existing outputs; then 5 and 6; then 3 and 7. Of the rest, 8 to 10 carry the ranking side of the thesis and 14 the network claim; 15 to 20 are speculative. Of 21 to 28: 21 to 23 address the innovation's confounding, 24 and 25 the diffusion's sample size, 26 to 28 optimisation and knowledge retention.
 
+Added 2026-12-26, for the SNN paper's opening: harm that develops in care, adds to the stay, is avoidable by known practice, and is not traced. Each gives the direction expected and its pass mark, fixed before any run of these; none is edited once the first run starts. Seen by then: the metrics the build records and their counts (the first antibiotic on 5,545 admissions, Vancomycin 872 and Piperacillin 229 of them; creatinine peak and last on 9,115; the ICU unit on 3,205, its largest CVICU 1,565; the five year bands), and none of these tests' readings. A kidney injury is the standard criterion on the records already built (`fluids.kidney`): the stay's peak creatinine 1.5 times the value at arrival, or 0.3 mg/dL above it. Like cases are the dataset's own (case type, age band, and the held factors: admission route, comorbidities, lactate). Each result is an association the records show, not a cause.
+
+29. Harm follows the drugs known to carry it (`acquired risk`): each first antibiotic given to 50 or more admissions, the share with a kidney injury less the share expected among like cases, with a bootstrap interval. Pass if Vancomycin's and Piperacillin's excesses are both above zero, their intervals above zero, and both above the median antibiotic's.
+30. The harm adds days and readmissions (`acquired cost`): the stay's days (its records' durations summed) and readmission, injured against not, each less the like cases' expectation. Pass if the injured stay a median 1 day or more longer, its interval above zero, and their readmission excess is above zero.
+31. Units differ in it once the case is held (`acquired units`): each ICU unit with 50 or more admissions, its injury rate less its admissions' like-case expectation; the spread of the units' excesses (their standard deviation) against 1,000 shuffles of the units among those admissions. Pass if above 95% of the shuffles.
+32. A unit's difference persists (`acquired years`): each unit's excess by year band, the units with 20 or more admissions in both bands of a consecutive pair; the rank correlation of one band's excess with the next's, pooled over the pairs. Pass if +0.3 or more over 2 or more pairs.
+
 ## Results
 
 ### 4. Where improvement is needed
@@ -261,3 +268,46 @@ The tests below needed the importer to add the year band (on the patient, read b
 - No measurable knowledge loss at this grain.
 
 Test 2 rerun after its code was shared with test 24: unchanged.
+
+### 29. Harm follows the drugs known to carry it (`acquired risk`): passed
+
+Of the 4,685 admissions whose creatinine gives both readings, 1,119 (23.9%) show a kidney injury. By first antibiotic,
+the share with it less the share expected among like cases: Vancomycin +8.0% (+3.9 to +11.8, 521 admissions),
+Piperacillin +8.0% (+0.9 to +15.6, 151), against a median of +3.4% over the 9 antibiotics read, and Cefazolin, the
+commonest, at −0.4% (−3.0 to +2.4, 1,107). Both watched drugs are above zero with their intervals above zero and above
+the median, as predicted. The records already hold what the claim needs: the harm develops during the stay, and it
+falls more on the admissions given the drugs the literature names. Which antibiotic was first is not a choice made at
+random, so the excess is what the records show, not a cause; pairs of drugs given together are not read here, only the
+first.
+
+### 30. The harm adds days and readmissions (`acquired cost`): not passed on the stay, the outcome as expected
+
+Each measure less its like cases' expectation, the harmed against the rest. The bad outcome (death in hospital or
+readmission within 30 days): harmed +9.6% (+6.9 to +12.4, 1,119), the rest −2.2%, an excess as predicted. The stay's
+days, its records' durations summed: harmed −24.98 (−26.50 to −22.18, 1,114), the rest −29.06. Both groups sit far
+below their expectation, so the mark's "1 day or more above the expected" cannot be met: the expectation is a mean
+over like cases, which a few very long stays pull above the median of every group. It was a fault in the measure,
+fixed before the run in the prediction and so left as it stands, and the test is not passed. Not predicted, read from
+the same two figures: the harmed stay a median 4.08 days longer than the rest of their like cases. Each stay's
+durations summed counts its parallel steps, so it is not the stay's calendar length.
+
+### 31. Units differ in it once the case is held (`acquired units`): passed
+
+On the 2,290 admissions with an ICU unit, each unit's share with a kidney injury less its admissions' like-case
+expectation, for the 7 units with 50 or more: Neuro Intermediate +6.7% (65), CCU +6.6% (145), SICU +4.6% (156), MICU
++3.3% (448), CVICU +0.7% (1,065), MICU/SICU −0.5% (305), TSICU −1.8% (59). Their excesses spread 0.058 against a
+median 0.015 over 1,000 shuffles of the units among the same admissions, above every shuffle. A gap of some 8 points
+between the units at either end remains once the case type, age and held factors are matched: the differences are
+real in the records, and larger than the case alone explains. Which patients reach which unit is not random, so the
+spread may still hold differences in case the descriptors do not carry.
+
+### 32. A unit's difference persists (`acquired years`): not passed
+
+Each unit's excess by year band, the units with 20 or more admissions in both bands of a pair: 2008-2010 to 2011-2013,
+5 units, +0.10; 2011-2013 to 2014-2016, 5 units, +0.20; 2014-2016 to 2017-2019, 3 units, −0.50. The last pair holds
+one unit, too few to read. Pooled over the 3 pairs, 13 unit-pairs: −0.14. A unit's excess in one band says nothing
+about its excess in the next, so on these records the differences of 31 do not hold still long enough to be read as
+one unit's standing effect. With 3 to 5 units a band and 20 to a few hundred admissions each, a band's excess is
+mostly noise: the test is weak, not the claim refuted. Its first run also counted a unit once for each band it
+appears in, which let the one-unit pair through; rerun with each unit counted once a pair, the pooled figure moved
+from −0.10 over 4 pairs to −0.14 over 3.

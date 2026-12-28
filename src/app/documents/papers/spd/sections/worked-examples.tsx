@@ -1,4 +1,4 @@
-import { Cite, Figure, M } from '@/components/paper';
+import { Cite, Figure, M, Rev } from '@/components/paper';
 import { MasterMapFigure, PatientMasterFigure, AnaesthesiaForecastFigure, FrameDiagram, AssemblyTimeline, minimalNails } from '../figures';
 
 export function WorkedExamples() {
@@ -203,8 +203,9 @@ export function WorkedExamples() {
           records each nail it fires against the 31 forecast. Members and nails both tracking their expected use give
           more confidence than either alone. About a share <M>{"1 - r"}</M> of well-forecast steps run over by
           design, so one step&rsquo;s overrun signals little, and the job&rsquo;s forecast at <M>{"t"}</M>, from its
-          recorded and remaining steps, shows whether the contract is at risk. Fix Sheathing gains its first records,
-          from which later projects&rsquo; forecasts can be read in place of the heuristic.
+          recorded and remaining steps, shows whether the contract is at risk. Fix Sheathing gains its first records,{' '}
+          <Rev minor>which begin to refine the heuristic, the fit relying on them more as further projects add to
+          them</Rev>.
         </p>
       
 

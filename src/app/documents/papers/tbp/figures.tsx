@@ -1,21 +1,28 @@
+import { mappingPath, type Box } from '../spd/figure-routing';
+
 /** Creating a request: a round of tea, its need and priorities (left), and the steps the need calls for (right), each
- *  step level with the node it is mapped from. Faded parts are in the option space but not asked for. */
+ *  step level with the node it is mapped from, the mappings routed as in SPD. Faded parts are in the option space but
+ *  not asked for. */
 export function RequestFigure() {
   const H = 20, NW = 84, OFF = '#cfcfcf', BROWN = '#8a6d4a';
-  // [y, label, descriptors, asked for]
-  const nodes: [number, string, string, boolean][] = [
-    [78, 'Hot Water', '4 cups, 100 °C', true],
-    [120, 'Tea', '', true],
-    [162, 'Milk', '2 cups', true],
-    [204, 'Sugar', '', false],
+  // Nodes are features of the cup, not materials: the kind of milk or sweetener is a descriptor, and the material
+  // used is recorded as context. [x, y, label, descriptors, asked for]
+  const nodes: [number, number, string, string, boolean][] = [
+    [30, 72, 'Cup', '×4, black', true],
+    [46, 112, 'Whitened', '×2, dairy', true],
+    [46, 152, 'Sweetened', '', false],
   ];
-  // [x, width, label, index of its node]
-  const steps: [number, number, string, number][] = [
-    [240, 108, 'Fill and Boil Kettle', 0],
-    [370, 76, 'Brew', 1],
-    [470, 76, 'Pour', 1],
-    [556, 76, 'Add Milk', 2],
-    [646, 76, 'Add Sugar', 3],
+  // Steps, every one the same size, a name of more than one word wrapped onto two lines. Each node's steps sit on a
+  // row near it, far enough from the next for a mapping channel between. No two steps overlap across, and each
+  // starts the same 14 past the last. [x, label, index of its node]
+  const SW = 58, SH = 28;
+  const rowY = [66, 110, 152];
+  const steps: [number, string, number][] = [
+    [204, 'Fill and Boil Kettle', 0],
+    [276, 'Brew', 0],
+    [348, 'Pour', 0],
+    [420, 'Add Milk', 1],
+    [492, 'Add Sweetener', 2],
   ];
   const priorities: [string, number][] = [['time', 0.7], ['energy', 0.3]];
   const box = (x: number, y: number, w: number, label: string, on: boolean) => (
@@ -24,8 +31,20 @@ export function RequestFigure() {
       <text x={x + w / 2} y={y + 13.5} fontSize={9} fill={on ? '#4a3c28' : '#bbb'} textAnchor="middle">{label}</text>
     </g>
   );
+  const step = ([x, label, n]: [number, string, number]) => {
+    const on = nodes[n][4], y = rowY[n], words = label.split(' ');
+    const lines = words.length > 1 ? [words.slice(0, words.length / 2).join(' '), words.slice(words.length / 2).join(' ')] : words;
+    return (
+      <g key={label}>
+        <rect x={x} y={y} width={SW} height={SH} rx={3} fill={on ? '#efe9e0' : '#f6f6f6'} stroke={on ? BROWN : OFF} strokeDasharray={on ? undefined : '3 2'} />
+        {lines.map((line, i) => (
+          <text key={line} x={x + SW / 2} y={y + SH / 2 + 3.2 + (i - (lines.length - 1) / 2) * 10} fontSize={9} fill={on ? '#4a3c28' : '#bbb'} textAnchor="middle">{line}</text>
+        ))}
+      </g>
+    );
+  };
   return (
-    <svg viewBox="0 0 730 306" style={{ width: '100%', height: 'auto', display: 'block', margin: '0 auto' }}>
+    <svg viewBox="0 0 564 254" style={{ width: '100%', height: 'auto', display: 'block', margin: '0 auto' }}>
       <defs>
         {[['on', BROWN], ['off', OFF]].map(([key, colour]) => (
           <marker key={key} id={`request-${key}`} viewBox="0 0 6 6" refX={5} refY={3} markerWidth={6} markerHeight={6} orient="auto">
@@ -33,43 +52,47 @@ export function RequestFigure() {
           </marker>
         ))}
       </defs>
-      <text x={93} y={14} fontSize={10} fill="#999" textAnchor="middle" fontStyle="italic">Request</text>
-      <text x={481} y={14} fontSize={10} fill="#999" textAnchor="middle" fontStyle="italic">Process</text>
+      <text x={87} y={14} fontSize={10} fill="#999" textAnchor="middle" fontStyle="italic">Request</text>
+      <text x={372} y={14} fontSize={10} fill="#999" textAnchor="middle" fontStyle="italic">Process</text>
+      <rect x={185} y={22} width={376} height={230} rx={4} fill="#faf9f7" stroke="#ddd9d2" />
 
       {/* The request: the need above, the priorities below. */}
-      <rect x={1} y={22} width={184} height={282} rx={4} fill="#faf9f7" stroke="#ddd9d2" />
+      <rect x={1} y={22} width={172} height={230} rx={4} fill="#faf9f7" stroke="#ddd9d2" />
       <text x={14} y={37} fontSize={9} fill="#777" fontStyle="italic">need</text>
       {box(14, 44, 100, 'Round of Tea', true)}
-      <path d="M22,64 V172 H30 M22,88 H30 M22,130 H30" stroke="#aaa" fill="none" />
-      <path d="M22,172 V214 H30" stroke="#dedede" strokeDasharray="3 2" fill="none" />
-      {nodes.map(([y, label, descriptors, on]) => (
+      <path d="M22,64 V82 H30 M38,92 V122 H46" stroke="#aaa" fill="none" />
+      <path d="M38,122 V162 H46" stroke="#dedede" strokeDasharray="3 2" fill="none" />
+      {nodes.map(([x, y, label, descriptors, on]) => (
         <g key={label}>
-          {box(30, y, NW, label, on)}
-          <text x={34} y={y + H + 10} fontSize={8} fill={BROWN} fontStyle="italic">{descriptors}</text>
+          {box(x, y, NW, label, on)}
+          <text x={x + 14} y={y + H + 10} fontSize={8} fill={BROWN} fontStyle="italic">{descriptors}</text>
         </g>
       ))}
-      <line x1={1} y1={240} x2={185} y2={240} stroke="#ddd9d2" />
-      <text x={14} y={256} fontSize={9} fill="#777" fontStyle="italic">priorities</text>
+      <line x1={1} y1={190} x2={173} y2={190} stroke="#ddd9d2" />
+      <text x={14} y={206} fontSize={9} fill="#777" fontStyle="italic">priorities</text>
       {priorities.map(([metric, share], i) => (
         <g key={metric}>
-          <text x={48} y={274 + i * 17} fontSize={9} fill="#4a3c28" textAnchor="end">{metric}</text>
-          <rect x={54} y={265.5 + i * 17} width={share * 140} height={11} fill="#8d93a3" />
-          <text x={59 + share * 140} y={274 + i * 17} fontSize={8.5} fill="#666">{share}</text>
+          <text x={48} y={224 + i * 17} fontSize={9} fill="#4a3c28" textAnchor="end">{metric}</text>
+          <rect x={54} y={215.5 + i * 17} width={share * 140} height={11} fill="#8d93a3" />
+          <text x={59 + share * 140} y={224 + i * 17} fontSize={8.5} fill="#666">{share}</text>
         </g>
       ))}
 
-      {/* Mapping: each node to the steps on its row. */}
-      {nodes.map(([y, label, , on], n) => (
-        <path key={label} d={`M${30 + NW},${y + H / 2} H${steps.find((s) => s[3] === n)![0]}`} stroke={on ? '#999' : '#dedede'} strokeWidth={0.8} strokeDasharray="3 2" fill="none" />
+      {/* Mapping, routed as in SPD: each node to every step it necessitates, along a channel above the steps' row,
+          entering each at its top-left. */}
+      {nodes.map(([x0, y, label, , on], n) => (
+        <path key={label} d={mappingPath([x0 + NW, y + H / 2], 179, steps.filter((s) => s[2] === n).map(([x]) => ({
+          channelY: rowY[n] - 8, box: { cx: x + SW / 2, cy: rowY[n] + SH / 2, w: SW, h: SH },
+        })))} stroke={on ? '#999' : '#dedede'} strokeWidth={0.8} strokeDasharray="3 2" fill="none" />
       ))}
-      {/* Each step's output to the next, across a row or down to the one below. */}
-      {steps.slice(1).map(([x, w, label, n], i) => {
-        const [px, pw, , pn] = steps[i], on = nodes[n][3];
-        const from = nodes[pn][0] + H / 2;
-        const d = pn === n ? `M${px + pw},${from} H${x - 1}` : `M${px + pw},${from} H${x + w / 2} V${nodes[n][0] - 1}`;
+      {/* Each step's output to the next, across a row or along and down into the next. */}
+      {steps.slice(1).map(([x, label, n], i) => {
+        const [px, , pn] = steps[i], on = nodes[n][4];
+        const from = rowY[pn] + SH / 2;
+        const d = pn === n ? `M${px + SW},${from} H${x - 1}` : `M${px + SW},${from} H${x + SW / 2} V${rowY[n] - 1}`;
         return <path key={label} d={d} stroke={on ? BROWN : OFF} strokeWidth={1.2} fill="none" markerEnd={`url(#request-${on ? 'on' : 'off'})`} />;
       })}
-      {steps.map(([x, w, label, n]) => box(x, nodes[n][0], w, label, nodes[n][3]))}
+      {steps.map(step)}
     </svg>
   );
 }
@@ -159,7 +182,7 @@ export function PartyPrioritiesFigure({
   );
 }
 
-/** Pooling: the parties' priorities of PartyPrioritiesFigure combined into one weighting, each party's shares scaled
+/** Resolution: the parties' priorities of PartyPrioritiesFigure resolved into one set, each party's shares scaled
  *  by its say and summed. Each bar is stacked by the parties' contributions; the say of each is in the legend. Equal
  *  say by default. */
 export function PooledPrioritiesFigure({
@@ -178,7 +201,7 @@ export function PooledPrioritiesFigure({
   return (
     <svg viewBox="0 0 480 112" style={{ width: '80%', height: 'auto', display: 'block', margin: '0 auto' }}>
       <rect x={2} y={2} width={476} height={108} rx={4} fill="#faf9f7" stroke="#ddd9d2" />
-      <text x={14} y={18} fontSize={9.5} fill="#777" fontStyle="italic">pooled</text>
+      <text x={14} y={18} fontSize={9.5} fill="#777" fontStyle="italic">resolved</text>
       {metrics.map((metric, i) => {
         let x = labelX + 6;
         const total = parties.reduce((t, [, shares], p) => t + say[p] * shares[i], 0);
@@ -206,28 +229,38 @@ export function PooledPrioritiesFigure({
 }
 
 /** A crop cycle, for the worked example: a request for a crop of milling wheat, its need and priorities (left), and
- *  the steps the need calls for (right), in the form of RequestFigure. The two steps the section follows are drawn
+ *  the steps the need calls for (right), in the form of RequestFigure. The step the example follows is drawn
  *  bold; every step is asked for, so none is faded. */
 export function CropCycleFigure() {
   const H = 20, BROWN = '#8a6d4a';
   // Second tier: [y, label]. Third tier, the nodes steps are mapped from: [y, label, descriptors].
-  const groups: [number, string][] = [[76, 'Wheat'], [148, 'Nutrients'], [220, 'Crop Protection']];
+  const groups: [number, string][] = [[76, 'Crop Type'], [148, 'Nutrients'], [220, 'Crop Protection']];
   const nodes: [number, string, string][] = [
     [106, 'Winter Wheat', 'milling, 8 t/ha'],
-    [178, 'Ammonium Nitrate', 'kg N/ha'],
+    [178, 'Fertiliser', 'kg N/ha'],
     [250, 'Herbicide', ''],
     [282, 'Fungicide', ''],
   ];
-  // [x, width, label, index of its node, followed]
-  const steps: [number, number, string, number, boolean][] = [
-    [232, 62, 'Cultivate', 0, false],
-    [312, 46, 'Sow', 0, false],
-    [376, 60, 'Fertilise', 1, true],
-    [454, 86, 'Apply Herbicide', 2, false],
-    [558, 88, 'Apply Fungicide', 3, false],
-    [664, 80, 'Harvest Field', 0, true],
-    [762, 62, 'Dry Grain', 0, false],
-    [842, 46, 'Store', 0, false],
+  // Steps, every one the same size, a two-word name wrapped onto two lines. Each row sits near the part of the need
+  // it is mapped from, far enough from the next for a mapping channel between. No two steps overlap across, and
+  // each starts the same 14 past the last.
+  const SW = 52, SH = 28;
+  const rowY = { crop: 40, type: 84, fert: 174, herb: 240, fung: 284 };
+  // [x, y, label, followed]
+  const steps: [number, number, string, boolean][] = [
+    [196, rowY.crop, 'Cultivate', false],
+    [262, rowY.type, 'Sow', false],
+    [328, rowY.fert, 'Fertilise', true],
+    [394, rowY.herb, 'Apply Herbicide', false],
+    [460, rowY.fung, 'Apply Fungicide', false],
+    [526, rowY.crop, 'Harvest Field', false],
+    [592, rowY.crop, 'Dry Grain', false],
+    [658, rowY.crop, 'Store', false],
+  ];
+  // Mappings: [x where it leaves the need, y, the steps necessitated]. Steps any arable crop needs come from Arable
+  // Crop, Sow from Crop Type, the rest from their nodes. The trunks' spans do not overlap, so they share one x.
+  const maps: [number, number, number[]][] = [
+    [145, 54, [0, 5, 6, 7]], [130, 86, [1]], [150, 188, [2]], [150, 260, [3]], [150, 292, [4]],
   ];
   const priorities: [string, number][] = [['cost', 0.6], ['yield', 0.4]];
   const box = (x: number, y: number, w: number, label: string, bold = false) => (
@@ -236,18 +269,30 @@ export function CropCycleFigure() {
       <text x={x + w / 2} y={y + 13.5} fontSize={9} fill="#4a3c28" fontWeight={bold ? 700 : 400} textAnchor="middle">{label}</text>
     </g>
   );
+  const step = ([x, y, label, bold]: [number, number, string, boolean]) => {
+    const lines = label.split(' ');
+    return (
+      <g key={label}>
+        <rect x={x} y={y} width={SW} height={SH} rx={3} fill={bold ? '#e6d8c2' : '#efe9e0'} stroke={BROWN} strokeWidth={bold ? 1.8 : 1} />
+        {lines.map((line, i) => (
+          <text key={line} x={x + SW / 2} y={y + SH / 2 + 3.2 + (i - (lines.length - 1) / 2) * 10} fontSize={9} fill="#4a3c28" fontWeight={bold ? 700 : 400} textAnchor="middle">{line}</text>
+        ))}
+      </g>
+    );
+  };
   return (
-    <svg viewBox="0 0 892 380" style={{ width: '100%', height: 'auto', display: 'block', margin: '0 auto' }}>
+    <svg viewBox="0 0 724 380" style={{ width: '100%', height: 'auto', display: 'block', margin: '0 auto' }}>
       <defs>
         <marker id="crop-on" viewBox="0 0 6 6" refX={5} refY={3} markerWidth={6} markerHeight={6} orient="auto">
           <path d="M0,0 L6,3 L0,6 Z" fill={BROWN} />
         </marker>
       </defs>
-      <text x={101} y={14} fontSize={10} fill="#999" textAnchor="middle" fontStyle="italic">Request</text>
-      <text x={560} y={14} fontSize={10} fill="#999" textAnchor="middle" fontStyle="italic">Process</text>
+      <text x={83} y={14} fontSize={10} fill="#999" textAnchor="middle" fontStyle="italic">Request</text>
+      <text x={449} y={14} fontSize={10} fill="#999" textAnchor="middle" fontStyle="italic">Process</text>
+      <rect x={177} y={22} width={544} height={356} rx={4} fill="#faf9f7" stroke="#ddd9d2" />
 
       {/* The request: the need above, the priorities below. */}
-      <rect x={1} y={22} width={200} height={356} rx={4} fill="#faf9f7" stroke="#ddd9d2" />
+      <rect x={1} y={22} width={164} height={356} rx={4} fill="#faf9f7" stroke="#ddd9d2" />
       <text x={14} y={37} fontSize={9} fill="#777" fontStyle="italic">need</text>
       {box(14, 44, 100, 'Arable Crop')}
       <text x={120} y={57.5} fontSize={8} fill={BROWN} fontStyle="italic">40 ha</text>
@@ -260,7 +305,7 @@ export function CropCycleFigure() {
           <text x={50} y={y + H + 10} fontSize={8} fill={BROWN} fontStyle="italic">{descriptors}</text>
         </g>
       ))}
-      <line x1={1} y1={314} x2={201} y2={314} stroke="#ddd9d2" />
+      <line x1={1} y1={314} x2={165} y2={314} stroke="#ddd9d2" />
       <text x={14} y={330} fontSize={9} fill="#777" fontStyle="italic">priorities</text>
       {priorities.map(([metric, share], i) => (
         <g key={metric}>
@@ -270,25 +315,91 @@ export function CropCycleFigure() {
         </g>
       ))}
 
-      {/* Mapping: each node to the first step on its row. */}
-      {nodes.map(([y, label], n) => (
-        <path key={label} d={`M150,${y + H / 2} H${steps.find((s) => s[3] === n)![0]}`} stroke="#999" strokeWidth={0.8} strokeDasharray="3 2" fill="none" />
+      {/* Mapping, routed as in SPD: each part of the need to every step it necessitates, along a channel above the
+          steps' row, entering each at its top-left. */}
+      {maps.map(([x0, y0, targets]) => (
+        <path key={y0} d={mappingPath([x0, y0], 171, targets.map((i) => {
+          const [x, y] = steps[i];
+          return { channelY: y - 8, box: { cx: x + SW / 2, cy: y + SH / 2, w: SW, h: SH } };
+        }))} stroke="#999" strokeWidth={0.8} strokeDasharray="3 2" fill="none" />
       ))}
-      {/* Each step's output to the next: across a row, or along and then down or up to the next row. */}
-      {steps.slice(1).map(([x, w, label, n], i) => {
-        const [px, pw, , pn] = steps[i];
-        const from = nodes[pn][0] + H / 2, to = nodes[n][0];
-        const d = pn === n
-          ? `M${px + pw},${from} H${x - 1}`
-          : `M${px + pw},${from} H${x + w / 2} V${to > nodes[pn][0] ? to - 1 : to + H + 1}`;
+      {/* Each step's output to the next: across a row, or along and then down or up into its centre. */}
+      {steps.slice(1).map(([x, y, label], i) => {
+        const [px, py] = steps[i];
+        const d = py === y
+          ? `M${px + SW},${py + SH / 2} H${x - 1}`
+          : `M${px + SW},${py + SH / 2} H${x + SW / 2} V${y > py ? y - 1 : y + SH + 1}`;
         return <path key={label} d={d} stroke={BROWN} strokeWidth={1.2} fill="none" markerEnd="url(#crop-on)" />;
       })}
-      {steps.map(([x, w, label, n, bold]) => box(x, nodes[n][0], w, label, bold))}
+      {steps.map(step)}
     </svg>
   );
 }
 
-/** Figure 3 (the attributed step): one node of the need, carrying its descriptors, maps to the one step it
+/** A course of care, for the medical example, in the form of CropCycleFigure but truncated to the branch followed:
+ *  the patient as the need, the bloodstream as the body system and the infection beneath it, with no priorities
+ *  shown; and the steps the need calls for. Detect Infection passes the patient on to both Give Drugs and Take Cultures,
+ *  so the drugs start at once while the cultures are taken and tested. Arrows carry the patient or the sample. The test's result updates the patient's state rather than passing to Give Drugs, drawn bold. */
+export function PatientCareFigure() {
+  const H = 20, BROWN = '#8a6d4a';
+  const y = { patient: 44, inf: 116, lab: 160 };
+  // [x, width, label, y, followed]
+  const steps: Record<string, [number, number, string, number, boolean]> = {
+    identify: [232, 92, 'Detect Infection', y.inf, false],
+    take: [232, 92, 'Take Cultures', y.lab, false],
+    test: [340, 92, 'Test Cultures', y.lab, false],
+    give: [340, 92, 'Give Drugs', y.inf, true],
+    monitor: [448, 92, 'Monitor Creatinine', y.patient, false],
+  };
+  const { identify: id, take, test, give, monitor } = steps;
+  const asBox = ([x, w, , sy]: [number, number, string, number, boolean]): Box => ({ cx: x + w / 2, cy: sy + H / 2, w, h: H });
+  // Each step's output to the next: across, straight down, or along and then up.
+  const flows = [
+    `M${id[0] + id[1]},${y.inf + H / 2} H${give[0] - 1}`,
+    `M${id[0] + id[1] / 2},${y.inf + H} V${y.lab - 1}`,
+    `M${take[0] + take[1]},${y.lab + H / 2} H${test[0] - 1}`,
+    `M${give[0] + give[1]},${y.inf + H / 2} H${monitor[0] + monitor[1] / 2} V${y.patient + H + 1}`,
+  ];
+  const box = (x: number, y: number, w: number, label: string, bold = false) => (
+    <g key={`${label}-${x}`}>
+      <rect x={x} y={y} width={w} height={H} rx={3} fill={bold ? '#e6d8c2' : '#efe9e0'} stroke={BROWN} strokeWidth={bold ? 1.8 : 1} />
+      <text x={x + w / 2} y={y + 13.5} fontSize={9} fill="#4a3c28" fontWeight={bold ? 700 : 400} textAnchor="middle">{label}</text>
+    </g>
+  );
+  return (
+    <svg viewBox="0 0 554 194" style={{ width: '100%', height: 'auto', display: 'block', margin: '0 auto' }}>
+      <defs>
+        <marker id="care-on" viewBox="0 0 6 6" refX={5} refY={3} markerWidth={6} markerHeight={6} orient="auto">
+          <path d="M0,0 L6,3 L0,6 Z" fill={BROWN} />
+        </marker>
+      </defs>
+      <text x={101} y={14} fontSize={10} fill="#999" textAnchor="middle" fontStyle="italic">Request</text>
+      <text x={382} y={14} fontSize={10} fill="#999" textAnchor="middle" fontStyle="italic">Process</text>
+      <rect x={213} y={22} width={338} height={170} rx={4} fill="#faf9f7" stroke="#ddd9d2" />
+
+      {/* The request: the need alone, priorities left out of this example. */}
+      <rect x={1} y={22} width={200} height={170} rx={4} fill="#faf9f7" stroke="#ddd9d2" />
+      <text x={14} y={37} fontSize={9} fill="#777" fontStyle="italic">need</text>
+      {box(14, 44, 100, 'Patient')}
+      <text x={18} y={74} fontSize={8} fill={BROWN} fontStyle="italic">age, kidney function on arrival</text>
+      <path d="M22,64 V68 M22,78 V94 H30 M38,104 V126 H46" stroke="#aaa" fill="none" />
+      {box(30, 84, 100, 'Bloodstream')}
+      {box(46, 116, 104, 'Infection')}
+      <text x={50} y={146} fontSize={8} fill={BROWN} fontStyle="italic">suspected source, severity</text>
+      {/* Mapping, routed as in SPD: the patient to Monitor Creatinine; the infection to every step it necessitates,
+          along a channel above each row, entering each step at its top-left. */}
+      <path d={mappingPath([114, y.patient + H / 2], 205, [{ channelY: y.patient - 8, box: asBox(monitor) }])} stroke="#999" strokeWidth={0.8} strokeDasharray="3 2" fill="none" />
+      <path d={mappingPath([150, y.inf + H / 2], 208, [
+        { channelY: y.inf - 8, box: asBox(id) }, { channelY: y.inf - 8, box: asBox(give) },
+        { channelY: y.lab - 8, box: asBox(take) }, { channelY: y.lab - 8, box: asBox(test) },
+      ])} stroke="#999" strokeWidth={0.8} strokeDasharray="3 2" fill="none" />
+      {flows.map((d) => <path key={d} d={d} stroke={BROWN} strokeWidth={1.2} fill="none" markerEnd="url(#care-on)" />)}
+      {Object.values(steps).map(([x, w, label, sy, bold]) => box(x, sy, w, label, bold))}
+    </svg>
+  );
+}
+
+/** Figure 4 (the attributed step): one node of the need, carrying its descriptors, maps to the one step it
  *  necessitates, and the step holds the record each delivery leaves: the agent, tools and materials involved and the
  *  metrics of the step. The output lies outside the record, with any metrics of its own beneath it, and passes to the
  *  steps that follow. Each node shows only its name, with its details in an inner box, and the record sits inside
@@ -367,185 +478,10 @@ export function AttributedStepFigure({
   );
 }
 
-/** Mix a hex colour toward white by t (0 = colour, 1 = white), or toward black where t is negative. */
-function shade(hex: string, t: number): string {
-  const n = parseInt(hex.slice(1), 16);
-  const ch = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((c) =>
-    Math.round(t >= 0 ? c + (255 - c) * t : c * (1 + t)),
-  );
-  return `#${ch.map((c) => c.toString(16).padStart(2, '0')).join('')}`;
-}
-
-/** A solid isometric column divided into bands, drawn as one box: opaque front and side faces split into bands, and
- *  a single top face, so the stack reads as one object rather than separate open boxes. */
-function SolidStack({ x, baseline, width, depth, bands, labels }: {
-  x: number; baseline: number; width: number; depth: number;
-  bands: { h: number; color: string }[]; labels?: string[];
-}) {
-  const dx = depth * 0.87, dy = depth * 0.5;
-  let y = baseline;
-  const parts = bands.map((b, i) => {
-    const y0 = y, y1 = y - b.h;
-    y = y1;
-    return { ...b, y0, y1, i };
-  });
-  const top = y;
-  return (
-    <g>
-      {parts.map((p) => (
-        <polygon key={`s${p.i}`} points={`${x + width},${p.y1} ${x + width + dx},${p.y1 - dy} ${x + width + dx},${p.y0 - dy} ${x + width},${p.y0}`}
-          fill={shade(p.color, -0.18)} stroke="#fff" strokeWidth={0.6} />
-      ))}
-      {parts.map((p) => (
-        <rect key={`f${p.i}`} x={x} y={p.y1} width={width} height={p.y0 - p.y1} fill={p.color} stroke="#fff" strokeWidth={0.6} />
-      ))}
-      <polygon points={`${x},${top} ${x + width},${top} ${x + width + dx},${top - dy} ${x + dx},${top - dy}`}
-        fill={shade(parts[parts.length - 1].color, 0.25)} stroke="#333" strokeWidth={1} />
-      <polygon points={`${x},${top} ${x + width},${top} ${x + width},${baseline} ${x},${baseline}`} fill="none" stroke="#333" strokeWidth={1.2} />
-      <polygon points={`${x + width},${top} ${x + width + dx},${top - dy} ${x + width + dx},${baseline - dy} ${x + width},${baseline}`} fill="none" stroke="#333" strokeWidth={1} />
-      {labels && parts.map((p) => (p.y0 - p.y1 >= 11 && labels[p.i] ? (
-        <text key={`l${p.i}`} x={x + width / 2} y={(p.y0 + p.y1) / 2 + 3} fontSize={7.5} fontWeight={600} fill="#fff" textAnchor="middle">{labels[p.i]}</text>
-      ) : null))}
-    </g>
-  );
-}
-
-type Group = { label: string; share: number; dev: number };
-// The workers' colours of Figure 4, kept clear of the need's browns
+// The workers' colours of Figure 5, kept clear of the need's browns
 const GROUP_COLOURS = ['#157f8f', '#c2722e', '#6b4c9a', '#5a7d3a', '#4a6a9a', '#a04a5a'];
 
-/** A node of the need stacked by delivery, each slab's height its size and its shade a second descriptor, beside
- *  one column per metric of its step, layered by a component of the trace. The same records are read in one row per
- *  component (by worker, by kettle), so the readings sit together against one stack. A group keeps its colour across
- *  columns; each layer's height is its share of that metric and its label is its deviation from what the descriptors
- *  would predict. Where the deliveries are too many to label, a run of them is drawn enlarged beside the stack. */
-function NodeAndMetricsFigure({ node, step, descriptor, deliveries, explode, readings }: {
-  node: string; step: string; descriptor: string;
-  deliveries: { size: number; dark: boolean; label: string }[];
-  explode?: [number, number];
-  readings: { by: string; metrics: { name: string; groups: Group[] }[] }[];
-}) {
-  const rowH = 205, specOy = ((readings.length - 1) * rowH) / 2;
-  const metrics = readings[0].metrics;
-  const base = 200, H = 130;
-  const spec = { x: explode ? 150 : 64, w: 44, depth: 24 };
-  const col = { w: 50, depth: 30, x0: spec.x + 100, gap: 32 };
-  const sizeTotal = deliveries.reduce((t, d) => t + d.size, 0);
-  const specBands = deliveries.map((d) => ({ h: (d.size / sizeTotal) * H, color: d.dark ? '#6b5236' : '#c2a985' }));
-  const bottoms: number[] = [];
-  specBands.reduce((y, b) => (bottoms.push(y), y - b.h), base);
-  const pct = (d: number) => {
-    const n = Math.round(Math.abs(d) * 100);
-    return n === 0 ? '0%' : `${d < 0 ? '−' : '+'}${n}%`;
-  };
-  const right = col.x0 + metrics.length * (col.w + col.depth * 0.87 + col.gap);
-
-  // The enlarged run: its slabs rescaled to a fixed height and placed level with the run in the main stack.
-  const mag = explode && (() => {
-    const [a, b] = explode;
-    const y0 = bottoms[a], y1 = bottoms[b - 1] - specBands[b - 1].h;
-    const magH = 90, scale = magH / (y0 - y1);
-    const baseline = Math.max(Math.min(base, (y0 + y1) / 2 + magH / 2), 70 + magH);
-    return { a, b, y0, y1, x: 60, w: 40, depth: 20, baseline, top: baseline - magH, bands: specBands.slice(a, b).map((s) => ({ h: s.h * scale, color: s.color })) };
-  })();
-  const labelled = mag
-    ? mag.bands.map((s, i) => ({ label: deliveries[mag.a + i].label, h: s.h, x: mag.x }))
-    : specBands.map((s, i) => ({ label: deliveries[i].label, h: s.h, x: spec.x }));
-  const labelBase = mag ? mag.baseline : base;
-
-  return (
-    <svg viewBox={`0 14 ${right + 10} ${214 + (readings.length - 1) * rowH}`} style={{ width: '88%', height: 'auto', display: 'block', margin: '0 auto' }}>
-      <text x={(col.x0 + right) / 2} y={28} fontSize={9} fill="#999" textAnchor="middle" fontStyle="italic">{step}</text>
-
-      <g transform={`translate(0 ${specOy})`}>
-      <text x={spec.x + spec.w / 2} y={43} fontSize={9} fill="#999" textAnchor="middle" fontStyle="italic">Need</text>
-      <SolidStack x={spec.x} baseline={base} width={spec.w} depth={spec.depth} bands={specBands} />
-      {mag && (
-        <g>
-          <rect x={spec.x} y={mag.y1} width={spec.w} height={mag.y0 - mag.y1} fill="none" stroke="#333" strokeWidth={1} strokeDasharray="3 2" />
-          <line x1={spec.x} y1={mag.y1} x2={mag.x + mag.w + 2} y2={mag.top} stroke="#999" strokeWidth={0.8} strokeDasharray="3 2" />
-          <line x1={spec.x} y1={mag.y0} x2={mag.x + mag.w + 2} y2={mag.baseline} stroke="#999" strokeWidth={0.8} strokeDasharray="3 2" />
-          <SolidStack x={mag.x} baseline={mag.baseline} width={mag.w} depth={mag.depth} bands={mag.bands} />
-        </g>
-      )}
-      {(() => {
-        let y = labelBase;
-        return labelled.map((d, i) => {
-          const mid = y - d.h / 2;
-          y -= d.h;
-          return <text key={`d${i}`} x={d.x - 4} y={mid + 2.5} fontSize={6.5} fill="#4a3c28" textAnchor="end">{d.label}</text>;
-        });
-      })()}
-      <text x={spec.x + spec.w / 2} y={base + 13} fontSize={8.5} fill="#4a3c28" textAnchor="middle">{node}</text>
-      <text x={spec.x + spec.w / 2} y={base + 24} fontSize={7.5} fill="#8a6d4a" textAnchor="middle">{descriptor}</text>
-      </g>
-
-      {readings.map((rd, ri) => (
-        <g key={rd.by} transform={`translate(0 ${ri * rowH})`}>
-          <text x={col.x0} y={43} fontSize={8} fill="#999" fontStyle="italic">{rd.by}</text>
-          {rd.metrics[0].groups.map((g, i) => (
-            <g key={`k${i}`}>
-              <rect x={col.x0 + 58 + i * 62} y={36} width={8} height={8} fill={GROUP_COLOURS[i]} />
-              <text x={col.x0 + 58 + i * 62 + 11} y={43} fontSize={7.5} fill="#444">{g.label}</text>
-            </g>
-          ))}
-          {rd.metrics.map((m, mi) => {
-            const x = col.x0 + mi * (col.w + col.depth * 0.87 + col.gap);
-            return (
-              <g key={m.name}>
-                <SolidStack x={x} baseline={base} width={col.w} depth={col.depth}
-                  bands={m.groups.map((g, gi) => ({ h: g.share * H, color: GROUP_COLOURS[gi] }))}
-                  labels={m.groups.map((g) => pct(g.dev))} />
-                <text x={x + col.w / 2} y={base + 13} fontSize={8.5} fill="#444" textAnchor="middle">{m.name}</text>
-              </g>
-            );
-          })}
-        </g>
-      ))}
-    </svg>
-  );
-}
-
-/** Build each group's share of a metric and its deviation from the descriptor-only forecast. */
-function groupMetric<T>(rows: T[], key: (r: T) => number, n: number, labels: string[], value: (r: T) => number, forecast: (r: T) => number): Group[] {
-  const total = rows.reduce((t, r) => t + value(r), 0);
-  return Array.from({ length: n }, (_, g) => {
-    const rs = rows.filter((r) => key(r) === g);
-    const actual = rs.reduce((t, r) => t + value(r), 0);
-    const expected = rs.reduce((t, r) => t + forecast(r), 0);
-    return { label: labels[g], share: actual / total, dev: actual / expected - 1 };
-  });
-}
 const mean = (xs: number[]) => xs.reduce((t, x) => t + x, 0) / xs.length;
-
-/** Simulated deliveries of step p1 for Figure 4: three quantities and grades of node A, each delivered once by each
- *  of three workers, so nine deliveries. Time and material scale with quantity, at a rate set by the grade, and each
- *  worker has a habitual speed and wastage. Quantity rather than a spatial descriptor, so the stacked slabs do not
- *  read as the product itself. */
-const STEP = (() => {
-  const speed = [1.0, 0.85, 1.2], waste = [1.05, 1.2, 1.0];
-  const hoursPerUnit = [0.2, 0.3], kgPerUnit = [12, 15];
-  const jobs = [{ qty: 30, grade: 0 }, { qty: 20, grade: 1 }, { qty: 45, grade: 1 }];
-  // Jobs in an order where neighbours differ; each job's nth occurrence goes to worker (job + n) mod 3.
-  const order = [0, 2, 1, 0, 1, 2, 1, 0, 2];
-  const seen = [0, 0, 0];
-  const deliveries = order.map((j) => {
-    const w = (j + seen[j]++) % 3, { qty, grade } = jobs[j];
-    return { qty, grade, w, time: qty * hoursPerUnit[grade] * speed[w], material: qty * kgPerUnit[grade] * waste[w] };
-  });
-  const ms = mean(speed), mw = mean(waste);
-  type D = typeof deliveries[number];
-  const workers = ['worker 1', 'worker 2', 'worker 3'];
-  const byWorker = [
-    { name: 'time', groups: groupMetric(deliveries, (d: D) => d.w, 3, workers, (d) => d.time, (d) => d.qty * hoursPerUnit[d.grade] * ms) },
-    { name: 'material', groups: groupMetric(deliveries, (d: D) => d.w, 3, workers, (d) => d.material, (d) => d.qty * kgPerUnit[d.grade] * mw) },
-  ];
-  return { byWorker, deliveries: deliveries.map((d) => ({ size: d.qty, dark: d.grade === 1, label: `${d.qty} units, grade ${d.grade + 1}` })) };
-})();
-
-export function StepScalingFigure() {
-  return <NodeAndMetricsFigure node="A" step="p1" descriptor="quantity, grade" deliveries={STEP.deliveries} readings={[{ by: 'by worker', metrics: STEP.byWorker }]} />;
-}
 
 /** Simulated rounds of tea for the attribution example: two workers and two kettles, each worker making rounds of two
  *  to five cups once with each kettle, so 16 rounds, all to the same target temperature. Water drawn depends on the
@@ -590,7 +526,7 @@ export function KettleForecastFigure() {
   const px = (cups: number) => left + ((cups - 1.5) / 4) * (right - left);
   const py = (v: number) => bottom - (v / max) * (bottom - top);
   return (
-    <svg viewBox="0 0 420 202" style={{ width: '62%', height: 'auto', display: 'block', margin: '0 auto' }}>
+    <svg viewBox="0 0 610 202" style={{ width: '88%', height: 'auto', display: 'block', margin: '0 auto' }}>
       <line x1={left} y1={top} x2={left} y2={bottom} stroke="#444" />
       <line x1={left} y1={bottom} x2={right} y2={bottom} stroke="#444" />
       {[0, 2, 4, 6].map((t) => (
@@ -601,12 +537,35 @@ export function KettleForecastFigure() {
       ))}
       <text x={16} y={(top + bottom) / 2} fontSize={10.5} fontWeight={600} fill="#444" textAnchor="middle" transform={`rotate(-90 16 ${(top + bottom) / 2})`}>time taken (min)</text>
       <text x={(left + right) / 2} y={bottom + 27} fontSize={10.5} fontWeight={600} fill="#8a6d4a" textAnchor="middle">number of cups</text>
-      {settings.map(({ label, pts, colour, dx }) => {
+      {settings.map(({ label, pts, colour, dx }, k) => {
         const mx = mean(pts.map((p) => p.cups)), my = mean(pts.map((p) => p.time));
         const b = pts.reduce((s, p) => s + (p.cups - mx) * (p.time - my), 0) / pts.reduce((s, p) => s + (p.cups - mx) ** 2, 0);
         const fit = (x: number) => my + b * (x - mx);
+        // Right panel, for 100°C only: the forecast for one request, four cups, as the spread about the fit at four
+        // cups on the same time axis, the expected time and the time read at the risk level r = 0.8 marked.
+        const sd = Math.sqrt(mean(pts.map((p) => (p.time - fit(p.cups)) ** 2)));
+        const at = 4, x0 = 440, wide = 60, zs = Array.from({ length: 25 }, (_, i) => -3 + i / 4);
+        const bell = zs.map((z) => `${(x0 + wide * Math.exp(-z * z / 2)).toFixed(1)},${py(fit(at) + z * sd).toFixed(1)}`).join(' L');
+        const mark = (z: number, text: string, bold: boolean) => (
+          <g>
+            <line x1={x0} y1={py(fit(at) + z * sd)} x2={x0 + wide * Math.exp(-z * z / 2)} y2={py(fit(at) + z * sd)} stroke={colour} strokeWidth={bold ? 1.6 : 1} />
+            <text x={x0 + wide + 6} y={py(fit(at) + z * sd) + 3} fontSize={9} fill={colour}>{text}</text>
+          </g>
+        );
         return (
           <g key={label}>
+            {k === 0 && (
+              <>
+                <line x1={x0} y1={top} x2={x0} y2={bottom} stroke="#444" />
+                {[0, 2, 4, 6].map((t) => (
+                  <text key={t} x={x0 - 5} y={py(t) + 3} fontSize={9} fill="#777" textAnchor="end">{t}</text>
+                ))}
+                <text x={x0 + wide / 2} y={bottom + 27} fontSize={10.5} fontWeight={600} fill="#444" textAnchor="middle">forecast, 4 cups at {label}</text>
+                <path d={`M${bell} Z`} fill={colour} opacity={0.22} />
+                {mark(0, `expected, ${fit(at).toFixed(1)} min`, false)}
+                {mark(0.84, `r = 0.8, ${(fit(at) + 0.84 * sd).toFixed(1)} min`, true)}
+              </>
+            )}
             <line x1={px(1.5)} y1={py(fit(1.5))} x2={px(5.5)} y2={py(fit(5.5))} stroke={colour} strokeWidth={1.5} />
             {pts.map((p, i) => <circle key={i} cx={px(p.cups) + dx} cy={py(p.time)} r={3} fill={colour} />)}
             <text x={right + 6} y={py(fit(5.5)) + 3} fontSize={10} fill={colour}>{label}</text>
@@ -617,9 +576,63 @@ export function KettleForecastFigure() {
   );
 }
 
+/** Crediting innovation: time per round over successive rounds in the kitchens that adopt filling by the cup
+ *  markings. Before it, rounds scatter about the forecast; after it, they fall below, and the forecast moves down to
+ *  the new level. The gain, between the forecast that held before and the new level, is shared. The adopter's part
+ *  is the lag beneath the moving forecast, gone once it catches up; the originator's, at the top, is paid from the
+ *  rest and tapers; the organisation keeps what remains, which passes to the client through price where steps are
+ *  priced. Values are illustrative. */
+export function InnovationFigure() {
+  const before = 4.2, after = 2.8, event = 20, n = 60;
+  const left = 46, right = 330, top = 12, bottom = 170, lo = 1.5, hi = 5;
+  const px = (r: number) => left + (r / n) * (right - left);
+  const py = (v: number) => bottom - ((v - lo) / (hi - lo)) * (bottom - top);
+  const forecast = (r: number) => (r <= event ? before : after + (before - after) * Math.exp(-(r - event) / 6));
+  const share = (r: number) => Math.exp(-(r - event) / 14);
+  // The gain from the top down: the originator's share, a tapering part of what lies above the forecast; the
+  // organisation's, the rest above it; and the adopter's, the lag beneath the forecast down to the new level.
+  const originator = (r: number) => 0.7 * share(r) * (before - forecast(r));
+  const split = (r: number) => before - originator(r);
+  const rounds = Array.from({ length: n }, (_, i) => i + 1);
+  const pts = rounds.map((r) => ({
+    r, v: (r <= event ? before : after) + (((Math.sin(r * 12.9898) * 43758.5453) % 1 + 1) % 1 - 0.5) * 0.7,
+  }));
+  const gain = rounds.filter((r) => r >= event);
+  const path = (f: (r: number) => number, rs: number[]) => rs.map((r, i) => `${i ? 'L' : 'M'}${px(r).toFixed(1)},${py(f(r)).toFixed(1)}`).join(' ');
+  const area = (upper: (r: number) => number, lower: (r: number) => number) =>
+    `${path(upper, gain)} ${[...gain].reverse().map((r) => `L${px(r).toFixed(1)},${py(lower(r)).toFixed(1)}`).join(' ')} Z`;
+  return (
+    <svg viewBox="0 0 470 202" style={{ width: '70%', height: 'auto', display: 'block', margin: '0 auto' }}>
+      <path d={area(() => before, split)} fill="#6b5136" opacity={0.3} />
+      <path d={area(split, forecast)} fill="#b8925a" opacity={0.2} />
+      <path d={area(forecast, () => after)} fill="#157f8f" opacity={0.16} />
+      <line x1={left} y1={top} x2={left} y2={bottom} stroke="#444" />
+      <line x1={left} y1={bottom} x2={right} y2={bottom} stroke="#444" />
+      {[2, 3, 4, 5].map((t) => (
+        <text key={t} x={left - 5} y={py(t) + 3} fontSize={9} fill="#777" textAnchor="end">{t}</text>
+      ))}
+      {[0, 20, 40, 60].map((r) => (
+        <text key={r} x={px(r)} y={bottom + 12} fontSize={9} fill="#777" textAnchor="middle">{r}</text>
+      ))}
+      <text x={16} y={(top + bottom) / 2} fontSize={10.5} fontWeight={600} fill="#444" textAnchor="middle" transform={`rotate(-90 16 ${(top + bottom) / 2})`}>time per round (min)</text>
+      <text x={(left + right) / 2} y={bottom + 27} fontSize={10.5} fontWeight={600} fill="#444" textAnchor="middle">rounds</text>
+      <line x1={px(event)} y1={top + 8} x2={px(event)} y2={bottom} stroke="#777" strokeDasharray="1.5 2" />
+      <text x={px(event)} y={top + 4} fontSize={8.5} fill="#777" textAnchor="middle" fontStyle="italic">innovation</text>
+      <path d={path(() => before, gain)} stroke="#999" strokeDasharray="3 2" fill="none" />
+      <path d={path(forecast, rounds)} stroke="#444" strokeWidth={1.5} fill="none" />
+      {pts.map((p) => <circle key={p.r} cx={px(p.r)} cy={py(p.v)} r={2.4} fill={p.r <= event ? '#999' : '#157f8f'} />)}
+      <text x={right + 6} y={py(before) + 3} fontSize={10} fill="#777">forecast before</text>
+      <text x={right + 6} y={py(after) + 3} fontSize={10} fill="#444">forecast</text>
+      <text x={px(26)} y={py(before) - 6} fontSize={9} fill="#6b5136">originator&rsquo;s share</text>
+      <text x={px(46)} y={py(3.6) + 3} fontSize={9} fill="#8a6d4a" textAnchor="middle">organisation&rsquo;s share</text>
+      <text x={px(21)} y={py(2.15) + 3} fontSize={9} fill="#157f8f">adopter&rsquo;s share, while the forecast lags</text>
+    </svg>
+  );
+}
+
 /** Forecasting at Fertilise: yield at harvest against the nitrogen applied, for wheat after wheat and after oilseed
  *  rape, each with its own fit, a curve that flattens toward a plateau. After wheat, the shaded band is the spread at
- *  the insured risk level. The recommended rate is the least at which the band's lower edge meets the target yield;
+ *  the insured risk level. The specified rate is the least at which the band's lower edge meets the target yield;
  *  the typical application lies further along the plateau. Values are illustrative. */
 export function FertiliserForecastFigure() {
   const crops = [
@@ -668,7 +681,7 @@ export function FertiliserForecastFigure() {
       })}
       <line x1={left} y1={py(target)} x2={right} y2={py(target)} stroke="#999" strokeDasharray="3 2" />
       <text x={left + 4} y={py(target) - 4} fontSize={8.5} fill="#777" fontStyle="italic">target yield</text>
-      {[{ n: recommended, label: 'recommended' }, { n: typical, label: 'typical' }].map(({ n, label }) => (
+      {[{ n: recommended, label: 'specified' }, { n: typical, label: 'typical' }].map(({ n, label }) => (
         <g key={label}>
           <line x1={px(n)} y1={top + 8} x2={px(n)} y2={bottom} stroke="#777" strokeDasharray="1.5 2" />
           <text x={px(n)} y={top + 4} fontSize={8.5} fill="#777" textAnchor="middle" fontStyle="italic">{label}</text>
@@ -735,57 +748,65 @@ export function KettleAttributionFigure() {
   );
 }
 
-/** Simulated harvests for the example in Section 6: a contractor's three operators and two combine models
- *  over 36 fields of 10 to 60 hectares of wheat or barley, each combination of operator, combine, crop and moisture
- *  band occurring once. Each operator drives at a habitual pace, which shortens time but raises grain loss; each
- *  combine has its own work rate and fuel use; a damp standing crop
- *  slows the combine and raises fuel use and grain loss. Forecasts condition on area and crop and average over the
- *  rest. Values are illustrative, within the ranges field studies report. */
-const HARVEST = (() => {
-  const pace = [1.0, 1.2, 0.9];
-  const lossRate = [1.1, 2.0, 1.0]; // per cent of yield
-  const workRate = [4.6, 3.1]; // hectares per hour
-  const fuelPerHour = [90, 65]; // litres per hour
-  const cropRate = [1.0, 1.1], yieldT = [8, 6.5], crops = ['wheat', 'barley'];
-  const moistRate = [1.0, 0.9, 0.75], moistFuel = [1.0, 1.05, 1.12], moistLoss = [1.0, 1.15, 1.5];
-  // Fields are taken in the order i × 5 mod 36, so that neighbours in the stack differ.
-  const fields = Array.from({ length: 36 }, (_, i) => {
-    const r = (i * 5) % 36, o = r % 3, c = r % 2, block = Math.floor(r / 6), crop = block % 2, moist = block % 3;
-    const area = 10 + 10 * ((r * 5 + (r >> 2)) % 6);
-    const time = area / (cropRate[crop] * workRate[c] * pace[o] * moistRate[moist]);
-    return { o, c, crop, moist, area, time, fuel: time * fuelPerHour[c] * moistFuel[moist], lost: (area * yieldT[crop] * lossRate[o] * moistLoss[moist]) / 100 };
+/** Attribution at Give Drugs, in the form of Figure 6: kidney injury against case difficulty, read as the forecast
+ *  risk of injury from the case alone, for three units. Each point is one unit's patients in one band of difficulty.
+ *  Solid line the forecast, the fit to all points; dashed lines the forecast scaled by each unit's effect, the ratio
+ *  of its injuries to those forecast for its cases. Values are illustrative. */
+const WARDS = (() => {
+  const lift = [1.35, 1.0, 0.8];
+  const points = [5, 10, 15, 20, 25].flatMap((risk, b) => lift.map((l, u) => {
+    const i = b * 3 + u;
+    return { u, risk, injury: risk * l * (1 + (((i * 37 + 11) % 17) / 17 - 0.5) * 0.24) };
+  }));
+  type P = typeof points[number];
+  const mx = mean(points.map((p) => p.risk)), my = mean(points.map((p) => p.injury));
+  const b = points.reduce((s, p) => s + (p.risk - mx) * (p.injury - my), 0) / points.reduce((s, p) => s + (p.risk - mx) ** 2, 0);
+  const fit = (x: number) => my + b * (x - mx);
+  const effect = lift.map((_, u) => {
+    const ps = points.filter((p: P) => p.u === u);
+    return ps.reduce((s, p) => s + p.injury, 0) / ps.reduce((s, p) => s + fit(p.risk), 0) - 1;
   });
-  const inv = (xs: number[]) => mean(xs.map((x) => 1 / x));
-  const mt = inv(workRate) * inv(pace) * inv(moistRate);
-  const mf = mean(fuelPerHour.map((f, i) => f / workRate[i])) * inv(pace) * mean(moistFuel.map((f, i) => f / moistRate[i]));
-  const ml = mean(lossRate) * mean(moistLoss);
-  type F = typeof fields[number];
-  const metrics = (key: (r: F) => number, labels: string[]) => [
-    { name: 'time', groups: groupMetric(fields, key, labels.length, labels, (r) => r.time, (r) => (r.area / cropRate[r.crop]) * mt) },
-    { name: 'fuel', groups: groupMetric(fields, key, labels.length, labels, (r) => r.fuel, (r) => (r.area / cropRate[r.crop]) * mf) },
-    { name: 'grain lost', groups: groupMetric(fields, key, labels.length, labels, (r) => r.lost, (r) => (r.area * yieldT[r.crop] * ml) / 100) },
-  ];
-  const deliveries = fields.map((r) => ({ size: r.area, dark: r.crop === 0, label: `${r.area} ha, ${crops[r.crop]}` }));
-  return {
-    byOperator: metrics((r) => r.o, ['operator 1', 'operator 2', 'operator 3']),
-    byCombine: metrics((r) => r.c, ['combine A', 'combine B']),
-    byMoisture: metrics((r) => r.moist, ['dry', 'moderate', 'damp']),
-    deliveries,
-  };
+  return { points, fit, effect };
 })();
 
-const HARVEST_EXPLODE: [number, number] = [9, 14];
-
-export function HarvestByOperatorFigure() {
-  return <NodeAndMetricsFigure node="Harvested Crop" step="Harvest Field" descriptor="area, crop" deliveries={HARVEST.deliveries} explode={HARVEST_EXPLODE} readings={[{ by: 'by operator', metrics: HARVEST.byOperator }]} />;
-}
-
-export function HarvestByCombineFigure() {
-  return <NodeAndMetricsFigure node="Harvested Crop" step="Harvest Field" descriptor="area, crop" deliveries={HARVEST.deliveries} explode={HARVEST_EXPLODE} readings={[{ by: 'by combine', metrics: HARVEST.byCombine }]} />;
-}
-
-export function HarvestByMoistureFigure() {
-  return <NodeAndMetricsFigure node="Harvested Crop" step="Harvest Field" descriptor="area, crop" deliveries={HARVEST.deliveries} explode={HARVEST_EXPLODE} readings={[{ by: 'by moisture', metrics: HARVEST.byMoisture }]} />;
+export function UnitAttributionFigure() {
+  const labels = ['unit A', 'unit B', 'unit C'], colours = GROUP_COLOURS.slice(0, 3);
+  const left = 46, right = 300, top = 12, bottom = 170, max = 40, lo = 2.5, hi = 27.5;
+  const px = (r: number) => left + ((r - lo) / (hi - lo)) * (right - left);
+  const py = (v: number) => bottom - (v / max) * (bottom - top);
+  const pct = (e: number) => {
+    const n = Math.round(e * 100);
+    return n === 0 ? '0%' : `${n > 0 ? '+' : '−'}${Math.abs(n)}%`;
+  };
+  // End labels sit level with their lines, pushed apart where the lines meet.
+  const ends = WARDS.effect.map((e) => py(WARDS.fit(hi) * (1 + e)));
+  const order = ends.map((y, g) => ({ y, g })).sort((a, b) => a.y - b.y);
+  const labelY: number[] = [];
+  order.forEach(({ y, g }, k) => { labelY[g] = k ? Math.max(y, labelY[order[k - 1].g] + 13) : y; });
+  return (
+    <svg viewBox="0 0 420 202" style={{ width: '62%', height: 'auto', display: 'block', margin: '0 auto' }}>
+      <line x1={left} y1={top} x2={left} y2={bottom} stroke="#444" />
+      <line x1={left} y1={bottom} x2={right} y2={bottom} stroke="#444" />
+      {[0, 10, 20, 30, 40].map((t) => (
+        <text key={t} x={left - 5} y={py(t) + 3} fontSize={9} fill="#777" textAnchor="end">{t}</text>
+      ))}
+      {[5, 10, 15, 20, 25].map((r) => (
+        <text key={r} x={px(r)} y={bottom + 12} fontSize={9} fill="#777" textAnchor="middle">{r}</text>
+      ))}
+      <text x={16} y={(top + bottom) / 2} fontSize={10.5} fontWeight={600} fill="#444" textAnchor="middle" transform={`rotate(-90 16 ${(top + bottom) / 2})`}>kidney injury (%)</text>
+      <text x={(left + right) / 2} y={bottom + 27} fontSize={10.5} fontWeight={600} fill="#8a6d4a" textAnchor="middle">forecast risk from the case (%)</text>
+      <line x1={px(lo)} y1={py(WARDS.fit(lo))} x2={px(hi)} y2={py(WARDS.fit(hi))} stroke="#444" strokeWidth={1.3} />
+      {WARDS.effect.map((e, g) => (
+        <g key={g}>
+          <line x1={px(lo)} y1={py(WARDS.fit(lo) * (1 + e))} x2={px(hi)} y2={py(WARDS.fit(hi) * (1 + e))} stroke={colours[g]} strokeDasharray="4 3" />
+          <text x={right + 6} y={labelY[g] + 3} fontSize={10} fill={colours[g]}>{labels[g]}, {pct(e)}</text>
+        </g>
+      ))}
+      {WARDS.points.map((p, n) => (
+        <circle key={n} cx={px(p.risk) + (p.u - 1) * 4} cy={py(p.injury)} r={3} fill={colours[p.u]} />
+      ))}
+    </svg>
+  );
 }
 
 /** Boundary cost (introduction), United States data. The client, a circle, stands outside a rectangle that is a

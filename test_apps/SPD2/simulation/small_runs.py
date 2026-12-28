@@ -28,7 +28,23 @@ the end of their training (the share descriptor at 1), the checkpoints apart.
              median error and pairs against the real copy's. Pass mark (SNN.md 7): twice the error, or pairs 60% or
              under.
 
-   py -m simulation.small_runs <dataset> order|cost|forecast|early|below|fit|scrambled     writes the dataset's
+   incoming  as below, against the copy and the copy and shift, SNN's form: the score at the size below as an input
+             weighted by a fitted b (weighted). Pass mark (SNN.md 8): both intervals below zero.
+   checkpoint the final score from the model's own checkpoint at 10%, 25% and 50% of training, weighted. Pass mark
+             (SNN.md 9): every interval below zero at each share.
+   unseen    a choice forecast with its own records left out at every size, from the parts it shares, against the
+             level. Pass mark (SNN.md 10): the interval below zero, the largest's pairs 75% or more.
+   priorities two parties' benchmarks (PRIORITIES) choosing at the largest from the forecasts. Pass mark (SNN.md 11):
+             the picks differ, each within 1 point of its party's best.
+   both      the final score from the checkpoint and the size below at once, both weights fitted (plane), against
+             each alone. Pass mark (SNN.md 12): both intervals below zero at each share.
+   relative  incoming's and checkpoint's r 0.8 in proportion to the score (proportional). Pass mark (SNN.md 13):
+             between 0.15 and 0.25 over it in each.
+   calibrated the same forms' r 0.8 from their own errors at the size below. Pass mark (SNN.md 14): between 0.15 and
+             0.25 over it in each.
+
+   py -m simulation.small_runs <dataset> order|cost|forecast|early|below|fit|scrambled|incoming|checkpoint|unseen|
+                               priorities|both|relative|calibrated                          writes the dataset's
                                                                                   section of
                                                         data/prospectingclaude/small-runs.txt"""
 
@@ -76,7 +92,7 @@ def alike(a, b):
     """The share of pairs of choices both orders rank the same way."""
     keys = sorted(set(a) & set(b))
     pairs = [(x, y) for x, y in combinations(keys, 2) if a[x] != a[y] and b[x] != b[y]]
-    return sum((a[x] > a[y]) == (b[x] > b[y]) for x, y in pairs) / len(pairs)
+    return sum((a[x] > a[y]) == (b[x] > b[y]) for x, y in pairs) / len(pairs) if pairs else None
 
 
 def order(M, c, say):
@@ -182,28 +198,33 @@ def rivalled(M, c):
     return rows
 
 
-def against(rows, rivals, say):
-    """Each size's median error in points and pairs ordered as the actual, the model and each rival; pooled, the
-       model's median error less each rival's, 95% resampling the projects; whether every interval is below zero."""
-    names = ("model",) + rivals
+def against(rows, rivals, say, side="model", beside=(), verdict=True):
+    """Each size's median error in points and pairs ordered as the actual, the side (the model unless said) and each
+       rival; pooled, the side's median error less each rival's, 95% resampling the projects; whether every interval
+       is below zero, returned and, with verdict, said. beside: rivals shown and compared, not in the pass mark."""
+    names = (side,) + rivals + beside
     say(f"each size forecast from those below; median error in points, pairs ordered as the actual, for "
         f"{', '.join(names)}:")
     for n in sorted({r["size"] for r in rows}):
         rs = [r for r in rows if r["size"] == n]
+        paired = lambda k: alike({r['choice']: r[k] for r in rs}, {r['choice']: r['actual'] for r in rs})
         cells = [f"{k} {median([abs(r['actual'] - r[k]) for r in rs]):.2f}, "
-                 f"{100 * alike({r['choice']: r[k] for r in rs}, {r['choice']: r['actual'] for r in rs}):.0f}%"
+                 + ("-" if paired(k) is None else f"{100 * paired(k):.0f}%")       # one value for all: no pairs
                  for k in names]
         say(f"  {n:g} (n {len(rs)}): " + "; ".join(cells))
     passed = []
-    for k in rivals:
-        less = lambda rs, k=k: median([abs(r["actual"] - r["model"]) for r in rs]) - \
+    for k in rivals + beside:
+        less = lambda rs, k=k: median([abs(r["actual"] - r[side]) for r in rs]) - \
             median([abs(r["actual"] - r[k]) for r in rs])
         low, high = interval(rows, less)
-        passed.append(high < 0)
-        say(f"pooled (n {len(rows)}): the model's median error less the {k}'s {less(rows):+.2f} points "
-            f"({low:+.2f} to {high:+.2f})")
-    say(f"pass mark {'each' if len(rivals) > 1 else 'the'} interval below zero: "
-        f"{'passed' if all(passed) else 'not passed'}")
+        if k in rivals:
+            passed.append(high < 0)
+        say(f"pooled (n {len(rows)}): the {side}'s median error less the {k}'s {less(rows):+.2f} points "
+            f"({low:+.2f} to {high:+.2f})" + (", beside" if k in beside else ""))
+    if verdict:
+        say(f"pass mark {'each' if len(rivals) > 1 else 'the'} interval below zero: "
+            f"{'passed' if all(passed) else 'not passed'}")
+    return all(passed)
 
 
 def below(M, c, say):
@@ -239,8 +260,291 @@ def scrambled(M, c, say):
         f"(a control, passing by construction)")
 
 
+def weighted(points, x):
+    """SNN's form for an incoming metric (2026-12-28): y = a + b x, a and b least squares over points [(x, y)], the
+       weight b fitted, not fixed at 1; the forecast at x and its r 0.8, the fit plus the 0.8 quantile of the points'
+       residuals."""
+    xs, ys = [p for p, _ in points], [y for _, y in points]
+    at = line(xs, ys, x)
+    resid = sorted(y - line(xs, ys, p) for p, y in points)
+    return at, at + resid[min(len(resid) - 1, int(0.8 * len(resid)))]
+
+
+def proportional(points, x):
+    """weighted's forecast with its r 0.8 in proportion to the score (2026-12-28, SNN.md 13): the forecast times the
+       0.8 quantile of the points' ratios to the fit, so the band widens as the score rises."""
+    xs, ys = [p for p, _ in points], [y for _, y in points]
+    at = line(xs, ys, x)
+    ratios = sorted(y / line(xs, ys, p) for p, y in points)
+    return at * ratios[min(len(ratios) - 1, int(0.8 * len(ratios)))]
+
+
+def plane(points, x):
+    """Two incoming metrics (2026-12-28, SNN.md 12): y = a + b1 x1 + b2 x2, least squares over points [((x1, x2), y)],
+       both weights fitted; the forecast at x (x1, x2) and its r 0.8 as weighted's. Falls back to the first input's
+       line where the two inputs move together exactly."""
+    m1, m2 = st.fmean(p[0] for p, _ in points), st.fmean(p[1] for p, _ in points)
+    my = st.fmean(y for _, y in points)
+    s11 = sum((p[0] - m1) ** 2 for p, _ in points)
+    s22 = sum((p[1] - m2) ** 2 for p, _ in points)
+    s12 = sum((p[0] - m1) * (p[1] - m2) for p, _ in points)
+    s1y = sum((p[0] - m1) * (y - my) for p, y in points)
+    s2y = sum((p[1] - m2) * (y - my) for p, y in points)
+    det = s11 * s22 - s12 ** 2
+    if not det:
+        return weighted([(p[0], y) for p, y in points], x[0])
+    b1, b2 = (s1y * s22 - s2y * s12) / det, (s2y * s11 - s1y * s12) / det
+    at = lambda p: my + b1 * (p[0] - m1) + b2 * (p[1] - m2)
+    resid = sorted(y - at(p) for p, y in points)
+    return at(x), at(x) + resid[min(len(resid) - 1, int(0.8 * len(resid)))]
+
+
+def over(rows, side):
+    """The share of rows over the side's r 0.8 (side + " 0.8")."""
+    rs = [r for r in rows if r.get(side + " 0.8") is not None]
+    return sum(r["actual"] > r[side + " 0.8"] for r in rs) / len(rs) if rs else None
+
+
+def incoming(M, c, say):
+    """The incoming metric weighted (2026-12-28, SNN.md 8): each size from the third, each choice forecast from its
+       score at the size below, y = a + b x fitted over the choices between the two sizes below (weighted), against
+       the copy and the copy and shift (rivalled), the model beside."""
+    rows = incoming_rows(M, c)
+    say(f"the fitted weight: over its r 0.8 {over(rows, 'fitted'):.2f} (nominal 0.20)")
+    against(rows, ("copy", "copy and shift"), say, side="fitted", beside=("model",))
+
+
+def incoming_rows(M, c):
+    """incoming's rows, each with "fitted", its r 0.8 ("fitted 0.8") and its r 0.8 in proportion ("proportional
+       0.8")."""
+    S, rows = scores(M, c), rivalled(M, c)
+    sizes = sorted(S)
+    for r in rows:
+        k = sizes.index(r["size"])
+        a, b = S[sizes[k - 1]], S[sizes[k - 2]]
+        pts = [(b[x], a[x]) for x in a if x in b]
+        r["fitted"], r["fitted 0.8"] = weighted(pts, r["copy"])
+        r["proportional 0.8"] = proportional(pts, r["copy"])
+    return rows
+
+
+CHECKPOINTS = (0.1, 0.25, 0.5)
+
+
+def checkpoint(M, c, say):
+    """A model's own checkpoint as the incoming metric (2026-12-28, SNN.md 9): at each share of CHECKPOINTS, each size
+       with a smaller one checkpointed there, each choice's final score forecast from its score at the checkpoint, y =
+       a + b x fitted over the choices at the nearest smaller size with both (weighted), against the copy, the
+       checkpoint's score, and the copy and shift, plus the median gain to the end at that smaller size; beside, the
+       model, which holds the size out whole with its checkpoints, so reads none. Pass mark: every interval below zero
+       at each share."""
+    made_at, verdicts = {}, []
+    for share in CHECKPOINTS:
+        rows = checkpoint_rows(M, c, share, made_at)
+        say(f"\nat {100 * share:g}% of training, {len(rows)} models; the fitted weight over its r 0.8 "
+            f"{over(rows, 'fitted'):.2f} (nominal 0.20)")
+        verdicts.append(against(rows, ("copy", "copy and shift"), say, side="fitted", beside=("model",),
+                                verdict=False))
+    say(f"\npass mark every interval below zero at each share: {'passed' if all(verdicts) else 'not passed'}")
+
+
+def checkpoint_rows(M, c, share, made_at):
+    """checkpoint's rows at a share, each with "fitted", its r 0.8 ("fitted 0.8") and its r 0.8 in proportion
+       ("proportional 0.8"); made_at caches the model's forecasts across shares."""
+    given = business.dataset_info(M["id"]).get("preparation", {})
+    end, ids, part = scores(M, c), scores(M, c, ids=True), scores(M, c, share)
+    sizes = sorted(n for n in part if n in end)
+    rows = []
+    bar = Progress(f"checkpoint {share:g}", sum(len(part[n]) for n in sizes[1:]))
+    for k, n in enumerate(sizes[1:], 1):
+        m = sizes[k - 1]
+        pts = [(part[m][x], end[m][x]) for x in part[m] if x in end[m]]
+        gain = median([y - x for x, y in pts])
+        for choice, x in sorted(part[n].items()):
+            bar.step()
+            if choice not in end[n]:
+                continue
+            i = ids[n][choice]
+            if i not in made_at:
+                made_at[i] = made(M, c, given, i)
+            if made_at[i] is None:
+                continue
+            f, f8 = weighted(pts, x)
+            rows.append({"size": n, "choice": choice, "actual": end[n][choice], "fitted": f, "fitted 0.8": f8,
+                         "proportional 0.8": proportional(pts, x), "copy": x, "copy and shift": x + gain,
+                         "model": made_at[i]})
+    return rows
+
+
+def both(M, c, say):
+    """Two incoming metrics at once (2026-12-28, SNN.md 12): at each share of CHECKPOINTS, each size with a smaller
+       one checkpointed there and a size below each, each choice's final score forecast from its own checkpoint and
+       its final score at the size below, both weights fitted over the choices at the nearest smaller size (plane);
+       against each input alone, weighted over the same choices. Pass mark: both intervals below zero at each
+       share."""
+    end = scores(M, c)
+    ends = sorted(end)
+    under = lambda n: max((s for s in ends if s < n), default=None)
+    verdicts = []
+    for share in CHECKPOINTS:
+        part = scores(M, c, share)
+        sizes = sorted(n for n in part if n in end)
+        rows = []
+        for k, n in enumerate(sizes[1:], 1):
+            m = sizes[k - 1]
+            bm, bn = under(m), under(n)
+            if bm is None or bn is None:
+                continue
+            pts = [((part[m][x], end[bm][x]), end[m][x]) for x in part[m] if x in end[m] and x in end[bm]]
+            if len(pts) < 5:
+                continue
+            for choice, x in sorted(part[n].items()):
+                if choice not in end[n] or choice not in end[bn]:
+                    continue
+                f, f8 = plane(pts, (x, end[bn][choice]))
+                rows.append({"size": n, "choice": choice, "actual": end[n][choice], "both": f, "both 0.8": f8,
+                             "checkpoint": weighted([(p[0], y) for p, y in pts], x)[0],
+                             "size below": weighted([(p[1], y) for p, y in pts], end[bn][choice])[0]})
+        say(f"\nat {100 * share:g}% of training, {len(rows)} models; both over their r 0.8 "
+            f"{over(rows, 'both'):.2f} (nominal 0.20)")
+        verdicts.append(against(rows, ("checkpoint", "size below"), say, side="both", verdict=False))
+    say(f"\npass mark both intervals below zero at each share: {'passed' if all(verdicts) else 'not passed'}")
+
+
+def relative(M, c, say):
+    """The r 0.8 in proportion to the score (2026-12-28, SNN.md 13): incoming's and checkpoint's fitted forms, each
+       with its r 0.8 from the residuals in points (weighted) and in proportion (proportional), the share of actuals
+       over each. Pass mark: the proportional's share between 0.15 and 0.25 in incoming and at each checkpoint
+       share."""
+    made_at, held = {}, []
+    for label, rows in [("incoming", incoming_rows(M, c))] + \
+            [(f"checkpoint {100 * s:g}%", checkpoint_rows(M, c, s, made_at)) for s in CHECKPOINTS]:
+        p = over(rows, "proportional")
+        held.append(0.15 <= p <= 0.25)
+        say(f"{label} ({len(rows)} models): over the r 0.8 in points {over(rows, 'fitted'):.2f}, in proportion "
+            f"{p:.2f} (nominal 0.20)")
+    say(f"pass mark in proportion between 0.15 and 0.25 in each: {'passed' if all(held) else 'not passed'}")
+
+
+def unseen(M, c, say):
+    """A new choice from its parts (2026-12-28, SNN.md 10): each size from the third, each choice forecast from the
+       sizes below as in below, its own records left out at every size, so read only through the parts it shares,
+       against the level, the median of every choice at the size below plus the median shift between the two below
+       (what is known of a choice never run); beside, the model with the choice's own smaller sizes (rivalled). Pass
+       mark: the interval below zero, and the largest size's pairs ordered as the actual 75% or more."""
+    given = business.dataset_info(M["id"]).get("preparation", {})
+    S, ids = scores(M, c), scores(M, c, ids=True)
+    sizes = sorted(S)
+    of = {i: root(M, i).get(c["choice"]) for i in M["selections"]}
+    seen = {(r["size"], r["choice"]): r["model"] for r in rivalled(M, c)}
+    rows, missed = [], 0
+    bar = Progress("unseen", sum(len(S[n]) for n in sizes[2:]))
+    for k, n in enumerate(sizes[2:], 2):
+        a, b = S[sizes[k - 1]], S[sizes[k - 2]]
+        level = median(list(a.values())) + median([a[x] - b[x] for x in a if x in b])
+        for choice, y in sorted(S[n].items()):
+            bar.step()
+            i = ids[n][choice]
+            past = [r for r in preparation.fold_of(M, given, i).past if of.get(r.project) != choice]
+            fs = [distribution(c["step"], m, i, past, M["selections"], M["mu"], M["T"], uses=M["uses"].get(m))
+                  for m in c["metrics"]]
+            if not all(fs) or (n, choice) not in seen:
+                missed += 1
+                continue
+            rows.append({"size": n, "choice": choice, "actual": y, "unseen": 100 * st.fmean(percentile(f, 0.5) for f in fs),
+                         "level": level, "model": seen[(n, choice)]})
+    say(f"{len(rows)} forecast with the choice's own records left out, {missed} not (no forecast, or none with them)")
+    ok = against(rows, ("level",), say, side="unseen", beside=("model",), verdict=False)
+    top = [r for r in rows if r["size"] == sizes[-1]]
+    share = (alike({r["choice"]: r["unseen"] for r in top}, {r["choice"]: r["actual"] for r in top}) if top
+             else None) or 0.0                           # under two forecast there: no pairs, so none ordered
+    say(f"the largest ({sizes[-1]:g}), {len(top)} choices: pairs ordered as the actual {100 * share:.0f}%")
+    say(f"pass mark the interval below zero and the largest's pairs 75% or more: "
+        f"{'passed' if ok and share >= 0.75 else 'not passed'}")
+
+
+# two parties' priorities over DataDecide's benchmarks (2026-12-28, SNN.md 11): knowledge against commonsense
+PRIORITIES = {"datadecide": {"knowledge": ["mmlu", "arc_challenge", "arc_easy", "openbookqa", "csqa"],
+                             "commonsense": ["hellaswag", "piqa", "winogrande", "socialiqa", "boolq"]}}
+
+
+def priorities(M, c, say):
+    """Two parties' priorities (PRIORITIES, each the mean of its benchmarks) choosing at the largest size from the
+       model's forecasts (forecast's, each benchmark's median): whether they rank the choices apart (the rank
+       correlation of the two means, actual), whether they pick apart, and what each pick costs each party at the
+       largest (its best less the pick's, actual); beside, picking from the largest size from FROM's actual scores.
+       Pass mark: the two picks differ, each within 1 point of its own party's best."""
+    from simulation.scoring import spearman
+    sets, given = PRIORITIES[M["id"]], business.dataset_info(M["id"]).get("preparation", {})
+    own = records_by_project(M["trace"])
+    largest = max(scores(M, c))
+    ids = scores(M, c, ids=True)
+    mean = lambda vals, ms: 100 * st.fmean(vals[m] for m in ms)
+    actual, fore = {}, {}
+    bar = Progress("priorities", len(ids[largest]))
+    for choice, i in sorted(ids[largest].items()):
+        bar.step()
+        actual[choice] = {m: recorded_value(own[i], c["step"], i, m) for m in c["metrics"]}
+        past = preparation.fold_of(M, given, i).past
+        fs = {m: distribution(c["step"], m, i, past, M["selections"], M["mu"], M["T"], uses=M["uses"].get(m))
+              for m in c["metrics"]}
+        if all(fs.values()):
+            fore[choice] = {m: percentile(f, 0.5) for m, f in fs.items()}
+    small = min((n for n in scores(M, c) if n >= FROM), default=None)
+    early_ = {}
+    if small is not None:
+        for choice, i in ids[small].items():
+            early_[choice] = {m: recorded_value(own[i], c["step"], i, m) for m in c["metrics"]}
+    names = list(sets)
+    rho = spearman([mean(actual[x], sets[names[0]]) for x in sorted(actual)],
+                   [mean(actual[x], sets[names[1]]) for x in sorted(actual)])
+    say(f"the largest ({largest:g}), {len(actual)} choices, {len(fore)} forecast; the two parties' means rank the "
+        f"choices alike at {rho:+.2f} (rank correlation, actual)")
+    picks = {}
+    for name, ms in sets.items():
+        best = max(mean(actual[x], ms) for x in actual)
+        pick = max(fore, key=lambda x: mean(fore[x], ms))
+        rule = max(early_, key=lambda x: mean(early_[x], ms)) if early_ else None
+        picks[name] = (pick, best - mean(actual[pick], ms))
+        cells = "; ".join(f"costs {other} {max(mean(actual[x], sets[other]) for x in actual) - mean(actual[pick], sets[other]):.2f}"
+                          for other in sets)
+        say(f"  {name} ({', '.join(ms)}): best {max(actual, key=lambda x: mean(actual[x], ms))} at {best:.2f}; "
+            f"picked from the forecasts {pick}, {cells}" +
+            (f"; from {small:g}'s actual {rule}, costs {name} {best - mean(actual[rule], ms):.2f}" if rule in actual
+             else ""))
+    apart = len({p for p, _ in picks.values()}) > 1
+    say(f"pass mark the picks differ and each within 1 point of its party's best: "
+        f"{'passed' if apart and all(lost <= 1 for _, lost in picks.values()) else 'not passed'}")
+
+
+def calibrated(M, c, say):
+    """An r 0.8 from past forecast errors (2026-12-28, SNN.md 14): incoming's and checkpoint's fitted forms, each
+       size's r 0.8 the forecast plus the 0.8 quantile of the form's errors (actual less forecast) at the size below
+       it in the same rows, the first size left out; the share of actuals over it, against over weighted's r 0.8 on
+       the same rows. Pass mark: between 0.15 and 0.25 in incoming and at each checkpoint share."""
+    made_at, held = {}, []
+    for label, rows in [("incoming", incoming_rows(M, c))] + \
+            [(f"checkpoint {100 * s:g}%", checkpoint_rows(M, c, s, made_at)) for s in CHECKPOINTS]:
+        sizes = sorted({r["size"] for r in rows})
+        kept = []
+        for k, n in enumerate(sizes[1:], 1):
+            errs = sorted(r["actual"] - r["fitted"] for r in rows if r["size"] == sizes[k - 1])
+            q = errs[min(len(errs) - 1, int(0.8 * len(errs)))]
+            for r in rows:
+                if r["size"] == n:
+                    kept.append(dict(r, **{"calibrated 0.8": r["fitted"] + q}))
+        p = over(kept, "calibrated")
+        held.append(0.15 <= p <= 0.25)
+        by = ", ".join(f"{n:g} {100 * over([r for r in kept if r['size'] == n], 'calibrated'):.0f}%"
+                       for n in sizes[1:])
+        say(f"{label} ({len(kept)} models): over the r 0.8 from past errors {p:.2f}, from the fit's residuals "
+            f"{over(kept, 'fitted'):.2f} (nominal 0.20); by size: {by}")
+    say(f"pass mark from past errors between 0.15 and 0.25 in each: {'passed' if all(held) else 'not passed'}")
+
+
 MODES = {"order": order, "cost": cost, "forecast": forecast, "early": early, "below": below, "fit": fit,
-         "scrambled": scrambled}
+         "scrambled": scrambled, "incoming": incoming, "checkpoint": checkpoint, "unseen": unseen,
+         "priorities": priorities, "both": both, "relative": relative, "calibrated": calibrated}
 
 
 def main(dataset, mode):

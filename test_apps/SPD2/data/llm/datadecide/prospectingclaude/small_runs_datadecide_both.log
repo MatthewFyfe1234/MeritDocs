@@ -1,0 +1,48 @@
+
+at 10% of training, 225 models; both over their r 0.8 0.45 (nominal 0.20)
+each size forecast from those below; median error in points, pairs ordered as the actual, for both, checkpoint, size below:
+  1.6e+07 (n 25): both 1.11, 47%; checkpoint 1.46, 45%; size below 1.03, 57%
+  2e+07 (n 25): both 0.33, 75%; checkpoint 0.57, 60%; size below 0.33, 72%
+  6e+07 (n 25): both 3.69, 79%; checkpoint 3.25, 67%; size below 3.90, 77%
+  9e+07 (n 25): both 2.94, 84%; checkpoint 1.83, 66%; size below 2.88, 86%
+  1.5e+08 (n 25): both 0.92, 92%; checkpoint 0.64, 88%; size below 0.82, 92%
+  3e+08 (n 25): both 1.34, 94%; checkpoint 1.30, 88%; size below 2.15, 92%
+  5.3e+08 (n 25): both 0.51, 92%; checkpoint 1.33, 90%; size below 0.65, 92%
+  7.5e+08 (n 25): both 4.58, 94%; checkpoint 0.93, 88%; size below 5.19, 93%
+  1e+09 (n 25): both 6.81, 86%; checkpoint 1.54, 82%; size below 8.27, 86%
+pooled (n 225): the both's median error less the checkpoint's +0.45 points (+0.20 to +0.96)
+pooled (n 225): the both's median error less the size below's -0.34 points (-0.50 to -0.06)
+
+at 25% of training, 275 models; both over their r 0.8 0.44 (nominal 0.20)
+each size forecast from those below; median error in points, pairs ordered as the actual, for both, checkpoint, size below:
+  1e+07 (n 25): both 0.58, 37%; checkpoint 0.29, 42%; size below 0.32, 66%
+  1.4e+07 (n 25): both 0.85, 58%; checkpoint 0.91, 50%; size below 0.80, 56%
+  1.6e+07 (n 25): both 0.33, 42%; checkpoint 0.30, 39%; size below 0.37, 57%
+  2e+07 (n 25): both 0.27, 76%; checkpoint 0.35, 67%; size below 0.33, 72%
+  6e+07 (n 25): both 3.00, 86%; checkpoint 2.33, 76%; size below 3.90, 77%
+  9e+07 (n 25): both 2.53, 90%; checkpoint 0.90, 86%; size below 2.88, 86%
+  1.5e+08 (n 25): both 0.81, 91%; checkpoint 0.63, 86%; size below 0.82, 92%
+  3e+08 (n 25): both 1.70, 92%; checkpoint 0.53, 89%; size below 2.15, 92%
+  5.3e+08 (n 25): both 0.65, 92%; checkpoint 0.71, 93%; size below 0.65, 92%
+  7.5e+08 (n 25): both 3.20, 95%; checkpoint 1.24, 92%; size below 5.19, 93%
+  1e+09 (n 25): both 5.86, 88%; checkpoint 1.78, 88%; size below 8.27, 86%
+pooled (n 275): the both's median error less the checkpoint's +0.42 points (+0.20 to +0.67)
+pooled (n 275): the both's median error less the size below's -0.10 points (-0.35 to +0.05)
+
+at 50% of training, 275 models; both over their r 0.8 0.41 (nominal 0.20)
+each size forecast from those below; median error in points, pairs ordered as the actual, for both, checkpoint, size below:
+  1e+07 (n 25): both 0.29, 61%; checkpoint 0.27, 60%; size below 0.32, 66%
+  1.4e+07 (n 25): both 0.69, 50%; checkpoint 0.75, 50%; size below 0.80, 56%
+  1.6e+07 (n 25): both 0.36, 62%; checkpoint 0.34, 63%; size below 0.37, 57%
+  2e+07 (n 25): both 0.22, 87%; checkpoint 0.32, 87%; size below 0.33, 72%
+  6e+07 (n 25): both 1.82, 89%; checkpoint 1.50, 87%; size below 3.90, 77%
+  9e+07 (n 25): both 1.90, 91%; checkpoint 0.54, 89%; size below 2.88, 86%
+  1.5e+08 (n 25): both 0.57, 96%; checkpoint 0.34, 94%; size below 0.82, 92%
+  3e+08 (n 25): both 0.75, 95%; checkpoint 0.36, 93%; size below 2.15, 92%
+  5.3e+08 (n 25): both 0.34, 95%; checkpoint 0.67, 92%; size below 0.65, 92%
+  7.5e+08 (n 25): both 3.27, 95%; checkpoint 1.11, 93%; size below 5.19, 93%
+  1e+09 (n 25): both 4.06, 90%; checkpoint 1.01, 90%; size below 8.27, 86%
+pooled (n 275): the both's median error less the checkpoint's +0.20 points (+0.07 to +0.37)
+pooled (n 275): the both's median error less the size below's -0.54 points (-0.88 to -0.28)
+
+pass mark both intervals below zero at each share: not passed

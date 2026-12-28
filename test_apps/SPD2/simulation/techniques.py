@@ -31,8 +31,10 @@ arriving. Each project's runs (business.analysis.trace run) are its samples of t
              resampling the projects. Pass mark (SNN.md 8): each interval below zero.
    scrambled the link broken, a control: the copy from a random earlier project in place of the one built on, its
              median ratio error against the real copy's. Pass mark (SNN.md 9): twice or more.
+   incoming  SNN's form: the project built on as an input weighted by a fitted b (incoming), against the copy and the
+             copy and shift. Pass mark (SNN.md 10): both intervals below zero.
 
-   py -m simulation.techniques <dataset> credit|carried|spread|saved|accepted|rivals|scrambled     writes the
+   py -m simulation.techniques <dataset> credit|carried|spread|saved|accepted|rivals|scrambled|incoming     writes the
                                                                             dataset's section of
                                                                             data/prospectingclaude/techniques.txt"""
 
@@ -266,8 +268,56 @@ def rivals(M, c, say):
     say(f"pass mark each interval below zero: {'passed' if all(passed) else 'not passed'}")
 
 
+def incoming(M, c, say):
+    """The record built on as an input weighted (2026-12-28, SNN.md 10): each project's runs' mean forecast as
+       log y = a + b log x, x the mean of the project built on, a and b least squares over the earlier projects and
+       their own bases (FIT_LEAST or more), r 0.8 the fit plus the 0.8 quantile of their residuals; against the copy
+       and the copy and shift (as rivals), the model beside; median ratio error in log, the fitted's less each rival's,
+       95% resampling the projects. Pass mark: the intervals against the copy and the copy and shift below zero."""
+    from simulation.small_runs import weighted
+    s, m = c["step"], c["metric"]
+    seq = arrivals(M, c)
+    mean = lambda i: st.fmean(runs(M, s, m, i).values())
+    gain, pairs, rows = {}, [], []
+    bar = Progress("incoming", len(seq) - 1)
+    for k, (i, *_) in enumerate(seq[1:], 1):
+        bar.step()
+        base = built_on(M, c, i, seq[k - 1][0])
+        x, y = math.log(mean(base)), math.log(mean(i))
+        gain[i] = y - x
+        recent = [gain[j] for j, *_ in seq[max(1, k - RECENT):k]]
+        if len(pairs) >= FIT_LEAST and len(recent) == RECENT:
+            earlier = {j for j, *_ in seq[:k]}
+            f = distribution(s, m, i, [r for r in M["trace"] if r.project in earlier], M["selections"], M["mu"],
+                             M["T"], uses=M["uses"].get(m))
+            at, at8 = weighted(pairs, x)
+            rows.append({"actual": mean(i), "fitted": math.exp(at), "fitted 0.8": math.exp(at8),
+                         "copy": mean(base), "copy and shift": mean(base) * math.exp(median(recent)),
+                         "model": percentile(f, 0.5) if f else None})
+        pairs.append((x, y))
+    err = lambda rs, k: median([abs(math.log(r[k] / r["actual"])) for r in rs if r[k] is not None])
+    say(f"{len(rows)} records, each with {FIT_LEAST} or more earlier ones to fit on; median ratio error, in log {m}: "
+        + ", ".join(f"{k} {err(rows, k):.3f}" for k in ("fitted", "copy", "copy and shift", "model"))
+        + f"; the fitted over its r 0.8 {sum(r['actual'] > r['fitted 0.8'] for r in rows) / len(rows):.2f} "
+          f"(nominal 0.20)")
+    passed = []
+    for k in ("copy", "copy and shift", "model"):
+        got = [r for r in rows if r[k] is not None]
+        less = lambda rs, k=k: err(rs, "fitted") - err(rs, k)
+        low, high = interval(got, less)
+        if k != "model":
+            passed.append(high < 0)
+        say(f"  the fitted's less the {k}'s {less(got):+.3f} ({low:+.3f} to {high:+.3f}, n {len(got)})"
+            + (", beside" if k == "model" else ""))
+    say(f"pass mark the intervals against the copy and the copy and shift below zero: "
+        f"{'passed' if all(passed) else 'not passed'}")
+
+
+FIT_LEAST = 10
+
+
 MODES = {"credit": credit, "carried": carried, "spread": spread, "saved": saved, "accepted": accepted,
-         "rivals": rivals, "scrambled": scrambled}
+         "rivals": rivals, "scrambled": scrambled, "incoming": incoming}
 
 
 def main(dataset, mode):

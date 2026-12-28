@@ -1,58 +1,60 @@
 import { Cite, Figure } from '@/components/paper';
-import { AttributedStepFigure, CropCycleFigure, FertiliserForecastFigure, PartyPrioritiesFigure, PooledPrioritiesFigure } from '../figures';
+import {
+  AttributedStepFigure, CropCycleFigure, FertiliserForecastFigure, PatientCareFigure, UnitAttributionFigure,
+} from '../figures';
 
 /** Table 2: Table 3's columns for the fertilising example. */
 const FERTILISE_GAINS = [
-  ['Farmer', 'quantity and timing applied, yield, surplus', 'apply the recommended rate', 'the farmer (less spent on fertiliser, cheaper cover and credit), the public'],
-  ['Buyer', 'how the grain was grown, its surplus and carbon', 'buy on the record', 'the buyer (a lower price as adoption spreads, assured provenance), the farmer'],
-  ['Insurer', "the farm's record against the forecast", 'price cover on it', 'the farmer (a premium on their own record), the insurer (less moral hazard)'],
-  ['Public', 'which fields leach', 'set its say and the bound', 'the public (less nitrate, less spent on treatment and repair)'],
+  ['Farmer', 'quantity and timing applied, yield', 'apply the specified rate', 'the farmer (less spent on fertiliser, cover against a poor yield and weather), the public'],
+  ['Buyer', 'how the grain was grown', 'buy on the record', 'the buyer (assured provenance), the farmer (a premium for it)'],
+  ['Insurer', "the farm's record against the forecast", 'price cover on it', 'the farmer (a premium on their own record), the insurer (less moral hazard and adverse selection)'],
+  ['Public', 'which fields leach', 'set its say', 'the public (less nitrate in water, less spent removing it)'],
 ];
 
 export function WorkedExamples() {
   return (
     <>
-      <h2>Worked example</h2>
-
-      <Figure caption="A crop cycle. A farmer requests a crop of milling wheat from a 40 ha field, and puts cost above yield, left. The need calls for the steps on the right, each level with the node it is mapped from along the dashed line, and arrows pass each step's output to the next. The two steps followed in this section, Fertilise and Harvest Field, are drawn in bold. Numbers are illustrative.">
-        <CropCycleFigure />
-      </Figure>
+      <h2>Worked examples</h2>
+      <p className="paper-todo">
+        Two examples are given to show the model&rsquo;s range. The first, from farming, follows a cost borne by the
+        public that cannot be traced to its source. The second, from healthcare, follows work whose value shows only
+        later, in the care of others. Both are hypothetical, with illustrative numbers.
+      </p>
 
       <h3>Fertilise</h3>
       <p>
-        <span className="paper-todo">Fertiliser insures the farmer against a poor harvest. Too little nitrogen costs
-        yield, while too much costs only the fertiliser, so farmers apply more than the crop is expected to take up.
-        What the crop does not take up leaches to rivers and groundwater, and acidifies the soil, at a cost borne by
-        others. Each farmer&rsquo;s choice is reasonable, and together they degrade what all depend on, a tragedy of
-        the commons.</span> Public money pays farmers to restore soil <Cite id="defra2026sfi" />, while the principle
-        that the polluter pays is hardly applied to farming, since diffuse pollution cannot be traced to its source{' '}
-        <Cite id="eca2021" />. <span className="paper-todo">The same holds for erosion, compaction and the loss of
-        organic matter; nitrate is the case followed here.</span>
+        Agriculture is the largest pressure on Europe&rsquo;s rivers, lakes and groundwater{' '}
+        <Cite id="eea2024water" />. About 60% of the nitrogen added to cropland, most of it as fertiliser, is lost to the environment{' '}
+        <Cite id="zhang2015" />, and 14.1% of the EU&rsquo;s groundwater monitoring stations held more nitrate
+        than the 50 mg/l allowed in drinking water in 2016&ndash;2019 <Cite id="eea2025nitrate" />. Public money pays to
+        repair the damage, while measures to prevent it achieve little, since diffuse pollution cannot be traced to
+        its source <Cite id="eca2021" />.
       </p>
-      <p className="paper-todo">
-        Much of the record already exists. Spreaders map what they apply as they work, combines map yield as they
-        harvest and soils are tested every few years, but the records stay on the farm, or with the maker of the
-        machine, and are not read together.
+      <p>
+        Nitrogen raises yield up to a point that varies with the field and the season.
+        Too little costs yield, while too much costs only the fertiliser, so farmers apply more than the crop is
+        expected to take up, insuring against a shortfall themselves, since cover would be costly when insurers
+        know less than the farmer about the field and how it is farmed <Cite id="just1999" />. What the crop does not take
+        up leaches to rivers and groundwater, and acidifies the soil, at a cost borne by others. Each farmer&rsquo;s
+        choice is reasonable, and together they degrade what all depend on.
       </p>
-      <p className="paper-todo">
-        On the trace they are. Fertilise is mapped from the need, with the rate and timing it specifies, and the
-        spreader records the quantity applied beside them (Figure 9). Yield is recorded at Harvest Field. Across the
-        fields of the commons, the trace forecasts yield from the quantity applied and the field&rsquo;s descriptors,
-        among them the previous crop and the soil (Figure 10). Read forward, it gives the yield to expect at a rate.
-        Read back, it gives the least rate at which yield, at a given risk, meets the target. The relationship is
-        confounded, as more is applied where yields are poorer, and soil tests and past yields among the descriptors
-        reduce it.
+      <p>
+        Here we show how TBP, within a process commons, can provide a basis for industry-wide optimisation of the
+        process and for insurance against a yield that falls short, and the insurance in turn regulates the quantity
+        of fertiliser used (Figure 10). The approach leans on telemetry already available in farm machinery.
+        Spreaders map what they apply as they work and combines map yield as they harvest, but the records stay on
+        the farm, or with the maker of the machine, and are not read together.
       </p>
-      <p className="paper-todo">
-        What remains is the risk the extra fertiliser was bought against, and an insurer can carry it. It covers
-        yield at the target, conditional on the conduct recorded, the quantity and timing applied, and prices the
-        cover on the farm&rsquo;s own record. A farmer who takes it has no reason to apply more than the recommended
-        rate. No party prescribes the method (Section 4.7), and the farmer chooses whether to take the cover
-        (Section 7.3). The insured yield is the standing crop, as losses at harvest fall to the pool of Section 6.2.
+      <Figure caption="A crop cycle, in the form of Figure 3: the request for a crop of milling wheat, with its need and priorities (left), and the steps the need calls for (right). Fertilise, the step followed, shown in bold. Values are illustrative.">
+        <CropCycleFigure />
+      </Figure>
+      <p>
+        The case is made mainly at Fertilise, the only step the fertiliser node necessitates (Figure 11). The choice at its
+        heart is the least rate of nitrogen that secures the target yield.
       </p>
-      <Figure caption="Figure 3 instantiated for fertilising. The node ammonium nitrate, with the rate and timing the need specifies, necessitates the step Fertilise. Its record names the operator, spreader and fertiliser involved, when and in what conditions, and the metrics the spreader records as it works, among them the quantity applied, set beside the rate specified. Its output, the fertilised crop, passes to the steps that follow, and its effect is measured in yield at Harvest Field.">
+      <Figure caption="Figure 4 instantiated for fertilising: the node fertiliser, with the rate and timing the need specifies, and the step Fertilise, among whose metrics the spreader records the quantity applied. Its effect is measured in yield at Harvest Field.">
         <AttributedStepFigure
-          node="Ammonium Nitrate"
+          node="Fertiliser"
           step="Fertilise"
           descriptors={['rate (kg N/ha)', 'timing']}
           resources={['operator', 'spreader', 'ammonium nitrate']}
@@ -61,39 +63,29 @@ export function WorkedExamples() {
           output="Fertilised Crop"
         />
       </Figure>
-      <Figure caption="Forecasting yield at Fertilise. Each point is one field, its yield at Harvest Field against the quantity of nitrogen applied, for wheat after wheat and after oilseed rape, each with its own fit. After wheat, the shaded band is the spread at the insured risk level. The recommended rate is the least at which the band&rsquo;s lower edge meets the target yield, below the typical application on the plateau. Values are illustrative.">
+      <p>
+        The spreader records the quantity applied beside the rate specified, and yield is recorded at the Harvest Field
+        step. Across the commons, the trace forecasts yield from the quantity applied and the descriptors of many
+        fields, such as their previous crop and soil type (Figure 12). This gives the least rate at which yield,
+        at a given risk, meets a target.
+      </p>
+      <Figure caption="Forecasting yield at Fertilise. Each point is one field, its yield at Harvest Field against the quantity of nitrogen applied, for wheat after wheat and after oilseed rape, each with its own fit. After wheat, the shaded band is the spread at the insured risk level. The specified rate is the least at which the band&rsquo;s lower edge meets the target yield, below the typical application on the plateau. Values are illustrative.">
         <FertiliserForecastFigure />
       </Figure>
-      <p className="paper-todo">
-        The farmer weighs mostly cost and yield, and the public mostly the nitrate leached (Figure 11). Leaching is not measured at
-        the field but forecast from the surplus, the nitrogen applied less what the grain removes, both on the trace.
-        Given an equal say, the many farmers of a catchment would outweigh the one public. The public&rsquo;s say is
-        therefore set by its exposure, since the leaching from every field falls on it, here at 0.6 (Figure 12). Who
-        sets it is a question of governance (Section 7.3). The cost of removing nitrate from drinking water gives the
-        public&rsquo;s weight a price, and once the trace names the field, that cost can fall on its source.
+      <p>
+        The farmer prioritises mostly cost and yield, and the public mostly the nitrate leached (Section 4.6).
+        The public&rsquo;s say against each farmer is set by its exposure, since the leaching from every field falls
+        on it. Who
+        sets it is a question of governance (Section 7.3). Resolved, the priorities set the target yield and the
+        risk at which the forecast is read, and so the specified rate, which falls as the public&rsquo;s say grows.
       </p>
-      <Figure caption="Figure 6 instantiated for fertilising: the priorities of the farmer and the public over the same metrics. The farmer weighs mostly cost and yield, and the nitrate leached a little, as they bear little of its cost; the public weighs mostly the nitrate leached, and cost and yield through the price and supply of food. Each party&rsquo;s shares sum to one. Values are illustrative.">
-        <PartyPrioritiesFigure
-          metrics={['cost', 'yield', 'nitrate leached']}
-          parties={[
-            ['farmer', [0.5, 0.4, 0.1]],
-            ['public', [0.1, 0.2, 0.7]],
-          ]}
-          labelX={80}
-        />
-      </Figure>
-      <Figure caption="The priorities of Figure 11 pooled as in Figure 7, with the public given 0.6 of the say and the farmer 0.4. Each bar shows what each party contributes. Values are illustrative.">
-        <PooledPrioritiesFigure
-          metrics={['cost', 'yield', 'nitrate leached']}
-          parties={[
-            ['farmer', [0.5, 0.4, 0.1]],
-            ['public', [0.1, 0.2, 0.7]],
-          ]}
-          say={[0.4, 0.6]}
-          labelX={80}
-        />
-      </Figure>
-      <p className="paper-todo">
+      <p>
+        What remains is the risk the extra fertiliser was bought against, which an insurer can carry, together with
+        the risk of damage from weather, on condition that telemetry shows the process was followed at the
+        specified rate and timing. The cover is for yield at the target, priced on the farm&rsquo;s own record. A
+        farmer who takes it has no reason to apply more than the specified rate.
+      </p>
+      <p>
         Each party gains from what the trace records of the others (Table 2). The private gains draw farmers in, and
         the public gain follows without any farmer acting against their interest.
       </p>
@@ -112,82 +104,82 @@ export function WorkedExamples() {
         </table>
       </Figure>
 
-      <h3>Harvest</h3>
-      <p className="paper-todo">
-        Reducing cost, within a small commons. A farm owns a combine, idle most of the year, or hires or shares one and
-        waits its turn in the same weather window. A cooperative shares a combine under a shared risk agreement: its
-        pool compensates the member who waits, the loss from the delay read against what the records of the whole
-        cycle predict, so it is told apart from the loss from husbandry.
-      </p>
-
-      {/* The previous harvest subsection, kept for 6.2 to draw on; delete once 6.2 is written.
-      <h3>Harvesting a cereal crop</h3>
+      <h3>Give Drugs</h3>
       <p>
-        The model applies in the same way where production is larger and its capture already instrumented. The option space
-        for a cereal crop contains several nodes, from sowing to storage. We follow one of them, the harvested crop,
-        whose descriptors are the area of the field and the crop, here wheat or barley. Among the steps it
-        necessitates is Harvest Field. The step
-        records the time taken, the fuel used and the grain lost behind the combine. Each record names the operator,
-        the combine, the contractor and the farm, and the moisture of the standing crop, which the combine measures as
-        it works. The quantity and moisture of its output, grain in store, are recorded as metrics, and the grain is
-        received as an input by the step that follows, Dry Grain. Combines already
-        record area, yield, fuel and position as they work.
+        Around one in 20 patients is harmed by care in ways that could have been prevented{' '}
+        <Cite id="panagioti2019" />, and 4.3 million patients a year acquire an infection while in hospital in the EU
+        and EEA <Cite id="ecdc2024hai" />. Treating such harm takes about 15% of hospital
+        spending and activity in OECD countries <Cite id="slawomirski2017" />. The harm often appears days later,
+        under a different team, so it is not easily traced to the care it followed.
       </p>
-
-      <Figure caption="Figure 3 instantiated for a cereal harvest. The node harvested crop, carrying its descriptors, necessitates the step Harvest Field, whose record names the operator, combine and standing crop involved and the metrics recorded, and whose output, grain in store, passes to Dry Grain.">
+      <p>
+        Take a patient in hospital with suspected sepsis. Before tests can show the cause, guidelines advise broad
+        cover, often vancomycin with piperacillin&ndash;tazobactam. A day or two later the results often show whether
+        that cover is still needed. Where it is not, narrowing to one drug spares the patient the combination&rsquo;s
+        higher risk of kidney injury <Cite id="luther2018" />, which is linked to longer stays and a
+        higher risk of death <Cite id="chertow2005" />. Yet prescribers are often unwilling to stop a treatment that
+        seems to be working <Cite id="krockow2019" />. Stopping carries a risk that would be immediate and theirs,
+        while the injury comes later, often under another team. Each choice is reasonable, but keeping the broad
+        cover adds more harm in aggregate.
+      </p>
+      <p className="paper-todo">
+        Here we show how TBP, within a process commons, can forecast the outcomes of each option when the culture
+        result returns, and attribute the later injury to the drugs given, so that the choice at the bedside is made
+        against what has followed such choices before (Figure 13). The approach leans on records hospitals already
+        keep. Each dose is recorded as it is given and creatinine is measured through the stay, but the records stay
+        with each hospital and are not read together.
+      </p>
+      <Figure caption="A course of care, in the form of Figure 3, truncated to the branch followed: the request for the patient&rsquo;s care, with its need (left), and the steps the need calls for (right). The drugs start at once, while the cultures are taken and tested. The result, the organism or none found, updates the patient&rsquo;s state, and the doses that follow are given against it. Give Drugs, the step followed, shown in bold. Steps are named for what the example follows; in practice several fall within broader steps.">
+        <PatientCareFigure />
+      </Figure>
+      <p className="paper-todo">
+        The case is made at Give Drugs (Figure 14). Each dose leaves a record, and once the cultures return, their
+        result is context in the records that follow. Kidney injury is recorded later, at Monitor Creatinine, and the
+        trace reads it back against the doses before it, including those given before the patient changed hands. The
+        evidence accrues from daily care rather than from separate studies.
+      </p>
+      <Figure caption="Figure 4 instantiated for giving drugs: the node infection, with its suspected source and severity, and the step Give Drugs, each execution of which gives one dose: the drug chosen, the amount given and the time taken to infuse it. Kidney injury, length of stay and death or readmission are metrics of its output, recorded days later, often under another team.">
         <AttributedStepFigure
-          node="Harvested Crop"
-          step="Harvest Field"
-          descriptors={['area', 'crop']}
-          resources={['operator', 'combine', 'standing crop']}
-          context={['contractor', 'farm']}
-          metrics={['time taken', 'fuel used', 'grain lost', 'grain quantity', 'grain moisture']}
-          output="Grain in Store"
+          node="Infection"
+          step="Give Drugs"
+          descriptors={['suspected source', 'severity']}
+          resources={['prescriber', 'unit', 'drug']}
+          context={['timestamp', 'culture result', 'creatinine at the time']}
+          metrics={['amount given', 'infusion time']}
+          output="Treated Patient"
+          outputMetrics={['kidney injury', 'length of stay', 'death or readmission']}
         />
       </Figure>
-
-      <p>
-        Take a contractor whose three operators use two models of combine across 36 fields of between 10 and 60
-        hectares, on many farms. Each operator works both models, on both crops, harvested dry, moderate and damp.
-        The values are illustrative, within the ranges field studies report for work rates and grain losses. Figures
-        9, 10 and 11 read the same records by operator, by combine and by the moisture of the standing crop, a property
-        of the material.
+      <p className="paper-todo">
+        When the result returns, the trace forecasts kidney injury and relapse under each option for like cases.
+        The choice is least certain where no organism is found, and there the forecast matters most. It gives the
+        least cover that secures recovery at a given risk, as at Fertilise it gives the least rate that secures the
+        target yield.
       </p>
-
-      <Figure caption="The 36 fields harvested. The harvested crop is stacked by field, each slab's height its area and its shade its crop, dark for wheat and light for barley, with five fields enlarged to its left. Beside it, the time, fuel and grain lost in harvesting are each layered by operator. Each layer is the operator's share of that metric, labelled with how far it lay above or below what the descriptors of their fields would predict.">
-        <HarvestByOperatorFigure />
-      </Figure>
-
-      <Figure caption="The same fields, with each metric layered by combine. The faster model saves time against its fields, while grain lost, which depends on the operator and the crop, barely differs between combines.">
-        <HarvestByCombineFigure />
-      </Figure>
-
-      <Figure caption="The same fields, with each metric layered by the moisture of the standing crop. A damp crop takes longer, uses more fuel and loses more grain, whichever operator and combine harvest it.">
-        <HarvestByMoistureFigure />
-      </Figure>
-
-      <p>
-        The operator&rsquo;s effect appears mostly in the grain lost, through ground speed and the setting of the
-        header and threshing to the crop, and the combine&rsquo;s in its work rate. The two metrics also trade against
-        each other. An operator who drives fast saves time and loses grain, so attribution on one metric alone would
-        reward the wrong habit. Because a contractor works across many farms with several machines, operators, combines
-        and farms are connected across organisations, not only within one, which is the condition that separates
-        their effects. A damp crop slows the combine and raises fuel use and grain lost. It is estimated net of
-        operator and combine, so no operator is penalised for the weather. When to harvest is itself a decision,
-        recorded as a judgement attributed to whoever made it, so conditioning on moisture at Harvest Field does
-        not absorb that choice. Sunshine before harvest dries the crop, and
-        so enters the trace through the material it leaves. Moisture also passes downstream. Grain harvested damp takes
-        more fuel to dry, so a decision that saves time at harvest can raise cost at Dry Grain, where the grain is
-        received as an input and the effect of its moisture is visible to whoever chose when to harvest.
+      <p className="paper-todo">
+        A prescriber who follows the forecast is covered, since a relapse is read against the forecast rather than
+        as their error. A departure is recorded too, and one that does better is evidence of something the forecast
+        lacked, and is credited.
       </p>
-      <p>
-        A farm choosing a contractor reads the forecast for its fields on both metrics, with their spread, and can
-        weigh time against grain lost. An operator who adjusts the threshing to each crop loses less grain than the
-        forecast. Recorded as a change to the process, the adjustment is credited to them across the fields of every
-        operator who adopts it, diminishing over executions. A manufacturer whose combine loses less at the same work rate sees the same comparison in
-        the records for the combine, across every contractor recording against the process.
+      <p className="paper-todo">
+        Each prescriber&rsquo;s and unit&rsquo;s outcomes are read against what was forecast for their cases, so an
+        injury that appears later, under another team, still returns to their record. A single injury is not pinned
+        on one choice. What the record shows is a pattern, outcomes above or below the forecast across like cases. A
+        rise in creatinine is also context for the next dose, so it informs the drugs still being given.
       </p>
-      */}
+      <p className="paper-todo">
+        Across units, attribution separates a unit&rsquo;s effect from the difficulty of its cases (Figure 15). Who
+        receives which drug, and in which unit, is not random, so these effects are associations, a limit taken up in
+        the boundary conditions.
+      </p>
+      <Figure caption="Attribution at Give Drugs, in the form of Figure 6. Each point is one unit&rsquo;s patients in one band of case difficulty, read as the risk of kidney injury forecast from the case alone. Solid line the forecast; dashed lines the forecast scaled by each unit&rsquo;s effect, the ratio of its injuries to those forecast for its cases. Values are illustrative.">
+        <UnitAttributionFigure />
+      </Figure>
+      <p className="paper-todo">
+        The patient gains from less injury and shorter stays, the prescriber from a choice they can defend, and the
+        hospital or payer from the cost of the stays saved. The evidence itself is a public gain, and better practice
+        spreads across the commons without waiting for trials.
+      </p>
     </>
   );
 }

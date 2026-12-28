@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Cite, Figure } from '@/components/paper';
+import { Cite, Figure, Rev } from '@/components/paper';
 
 /** The comparison table's marks, drawn so they are the same size whatever the font. */
 const glyph = (inner: ReactNode) => (
@@ -178,7 +178,7 @@ export function RelatedWork() {
         <p>
           Table 1 compares prior approaches, which each cluster in one group of features or straddle two.
         </p>
-        <Figure table caption={<>Prior approaches against features of planning and control, process structure, and trace and coordination. {has} has the feature, {part} a partial form of it, blank absent. Typed products are distinct products passed between activities. SPD&rsquo;s {part} for loops is taken up in Section 3.2. Marks record what each approach provides by design, not what has been shown to work.</>}>
+        <Figure table caption={<>Prior approaches against features of planning and control, process structure, and trace and coordination. {has} has the feature, {part} a partial form of it, <Rev>or a family where only some members have it,</Rev> blank absent. <Rev minor>Columns not self-explanatory are defined below.</Rev> SPD&rsquo;s {part} for loops is taken up in Section 3.2. Marks record what each approach provides by design, not what has been shown to work.</>}>
           <table className="paper-table-rotated">
             <thead>
               <tr>
@@ -200,8 +200,8 @@ export function RelatedWork() {
                 <th><span>Loops and<br />rework</span></th>
                 <th><span>Attributed<br />trace</span></th>
                 <th><span>Forecast<br />from trace</span></th>
-                <th><span>Eligibility<br />from trace</span></th>
-                <th><span>Self-selected<br />by agents</span></th>
+                <th><span><Rev minor>Eligibility<br />by criteria</Rev></span></th>
+                <th><span><Rev minor>Work<br />self-selected</Rev></span></th>
               </tr>
             </thead>
             <tbody>
@@ -243,6 +243,9 @@ export function RelatedWork() {
             </tbody>
           </table>
         </Figure>
+        <p>
+          <Rev minor>Typed products are distinct products passed between activities.</Rev>
+        </p>
         <p>
           What no prior approach combines, as the table shows, is the join between derivation and the trace. Project
           methods forecast and control a project, but on a structure authored for it; methods that derive a process

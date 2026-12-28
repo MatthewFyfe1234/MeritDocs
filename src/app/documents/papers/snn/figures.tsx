@@ -1,11 +1,10 @@
 import { mappingPath, terminalIn, terminalOut, type Box } from '../spd/figure-routing';
 
-/** The cake, the model section's running example. Filled parts are chosen, outlined ones an option left open with its
- *  alternatives both active, and faded ones not called for. */
-type State = 'chosen' | 'open' | 'off';
+/** The cake, the model section's running example. Filled parts are chosen and faded ones not called for. */
+type State = 'chosen' | 'off';
 const BROWN = '#8a6d4a', OFF = '#cfcfcf';
 const line = (s: State) => (s === 'off' ? OFF : BROWN);
-const fill = (s: State) => (s === 'chosen' ? '#e3d6c3' : s === 'open' ? '#fff' : '#f6f6f6');
+const fill = (s: State) => (s === 'chosen' ? '#e3d6c3' : '#f6f6f6');
 const text = (s: State) => (s === 'off' ? '#bbb' : '#4a3c28');
 const dash = (s: State) => (s === 'off' ? '3 2' : undefined);
 
@@ -13,8 +12,9 @@ const dash = (s: State) => (s === 'off' ? '3 2' : undefined);
 /** One step's forecasts, the time and waste of spreading buttercream against the sponge's diameter: from starting rules
  *  with their likely range or, where `learnt`, from the records of two confectioners, A the quicker and B the less
  *  wasteful. Time bends because the area to cover grows faster than the diameter, and waste is flat, being what is left
- *  in the bowl. */
-export function StepForecastFigure({ learnt = false }: { learnt?: boolean }) {
+ *  in the bowl. With a `record`, only the time panel is drawn, with the forecast read at r for the flat sponge planned
+ *  and for the domed sponge as baked, and the time recorded on execution: [recorded, at r for the domed sponge]. */
+export function StepForecastFigure({ learnt = false, record }: { learnt?: boolean; record?: [number, number] }) {
   const W = 280, TOP = 12, BASE = 190;
   // The area of the top and an 8 cm side, in square centimetres.
   const area = (d: number) => Math.PI * d * d / 4 + Math.PI * d * 8;
@@ -38,9 +38,11 @@ export function StepForecastFigure({ learnt = false }: { learnt?: boolean }) {
     },
   ];
   const range = (n: number) => Array.from({ length: n + 1 }, (_, i) => i / n);
+  // The risk level's z-score, r = 0.8.
+  const Z_R = 0.84;
   return (
-    <svg viewBox="0 0 730 222" style={{ width: '100%', height: 'auto', display: 'block', margin: '0.5rem auto' }}>
-      {panels.map(({ x0, label, ticks, max, rule, sd, fits, values }) => {
+    <svg viewBox={record === undefined ? '0 0 730 222' : '0 0 400 222'} style={{ width: record === undefined ? '100%' : '55%', height: 'auto', display: 'block', margin: '0.5rem auto' }}>
+      {(record === undefined ? panels : panels.slice(0, 1)).map(({ x0, label, ticks, max, rule, sd, fits, values }) => {
         const px = (d: number) => x0 + (d - 10) * (W / 20);
         const py = (v: number) => BASE - v * ((BASE - TOP) / max);
         const curve = range(24).map(u => -3 + 6 * u)
@@ -74,11 +76,75 @@ export function StepForecastFigure({ learnt = false }: { learnt?: boolean }) {
                 <path d={`M${curve} Z`} fill="#b9996f" opacity={0.55} />
                 <path d={path(rule)} stroke={BROWN} strokeWidth={1.7} fill="none" />
                 <circle cx={px(20)} cy={py(rule(20))} r={3.2} fill={BROWN} />
+                {record !== undefined && (
+                  <>
+                    {([[rule(20) + Z_R * sd, 'at r, flat sponge planned'], [record[1], 'at r, domed sponge as baked']] as const).map(([v, l]) => (
+                      <g key={l}>
+                        <path d={`M${px(20) - 14},${py(v)} H${px(20) + 46}`} stroke={BROWN} strokeDasharray="4 2" fill="none" />
+                        <text x={px(20) + 50} y={py(v) + 3} fontSize={8.5} fill={BROWN} fontStyle="italic">{l}</text>
+                      </g>
+                    ))}
+                    <circle cx={px(20)} cy={py(record[0])} r={3.2} fill="#fff" stroke="#b5543c" strokeWidth={1.5} />
+                    <text x={px(20) - 18} y={py(record[0]) + 3} fontSize={8.5} fill="#b5543c" textAnchor="end">recorded</text>
+                  </>
+                )}
               </>
             )}
           </g>
         );
       })}
+    </svg>
+  );
+}
+
+/** Kept, not shown in the paper (replaced by StepForecastFigure with a record, as too much for most readers).
+ *  A project controlled: the cake's finish time as forecast at each step's completion, its median (solid), its value
+ *  read at r (dashed) and its spread (shaded), against the forecast at r at the start (grey). Whip runs over its own
+ *  forecast while the finish holds; the domed sponge, recorded at Bake, sends Spread's forecast and the finish up. */
+export function ControlFigure() {
+  const X0 = 60, W = 620, TOP = 24, BASE = 180, END = 90;
+  const px = (t: number) => X0 + t * (W / 100);
+  const py = (v: number) => BASE - (v - 60) * ((BASE - TOP) / 45);
+  // [time a step completes, the step, then the finish forecast from then on: low, median, at r, high]
+  const states: [number, string, number, number, number, number][] = [
+    [0, '', 72, 82, 91, 97], [11, 'Mix', 74, 83, 91, 96], [25, 'Whip', 74, 83, 91, 96],
+    [42, 'Bake', 83, 89, 94, 99], [62, 'Cool', 85, 89, 92, 95], [84, 'Spread', 88, 90, 91, 92],
+  ];
+  const until = (i: number) => (i + 1 < states.length ? states[i + 1][0] : END);
+  const run = (k: number) => states.flatMap((s, i) => [[s[0], s[2 + k]], [until(i), s[2 + k]]] as [number, number][]);
+  const path = (pts: [number, number][]) => `M${pts.map(([t, v]) => `${px(t).toFixed(1)},${py(v).toFixed(1)}`).join(' L')}`;
+  const done: [number, string][] = [...states.slice(1).map(s => [s[0], s[1]] as [number, string]), [END, 'Place Fruit']];
+  const RED = '#b5543c';
+  return (
+    <svg viewBox="0 0 730 214" style={{ width: '100%', height: 'auto', display: 'block', margin: '0.5rem auto' }}>
+      {/* Each step's completion, named above. */}
+      {done.map(([t, name], i) => (
+        <g key={name}>
+          <path d={`M${px(t)},${TOP - 4} V${BASE}`} stroke="#ddd" strokeDasharray="2 2" fill="none" />
+          <text x={px(t)} y={TOP - 8} fontSize={8.5} fill="#777" textAnchor={i === done.length - 1 ? 'start' : 'middle'} fontStyle="italic">{name}</text>
+        </g>
+      ))}
+      <path d={`M${X0},${TOP} V${BASE} H${X0 + W}`} stroke="#999" fill="none" />
+      {[0, 20, 40, 60, 80, 100].map(t => <text key={t} x={px(t)} y={BASE + 12} fontSize={8.5} fill="#777" textAnchor="middle">{t}</text>)}
+      {[70, 80, 90, 100].map(v => <text key={v} x={X0 - 5} y={py(v) + 3} fontSize={8.5} fill="#777" textAnchor="end">{v}</text>)}
+      <text x={X0 + W / 2} y={BASE + 27} fontSize={9} fill="#777" textAnchor="middle" fontStyle="italic">elapsed time (min)</text>
+      <text transform={`translate(${X0 - 30},${(TOP + BASE) / 2}) rotate(-90)`} fontSize={9} fill="#777" textAnchor="middle" fontStyle="italic">forecast finish (min)</text>
+
+      {/* The forecast at r at the start, for comparison. */}
+      <path d={`M${px(0)},${py(91)} H${px(100)}`} stroke="#b5b5b5" strokeDasharray="4 3" fill="none" />
+      <text x={px(92)} y={py(91) - 4} fontSize={8} fill="#999" fontStyle="italic">at r, at the start</text>
+
+      {/* The forecast through execution: spread, median and r. */}
+      <path d={`${path([...run(3), ...run(0).reverse()])} Z`} fill="#b9996f" opacity={0.3} />
+      <path d={path(run(1))} stroke={BROWN} strokeWidth={1.7} fill="none" />
+      <path d={path(run(2))} stroke={BROWN} strokeWidth={1.2} strokeDasharray="4 2" fill="none" />
+      <circle cx={px(END)} cy={py(90)} r={3.2} fill={BROWN} />
+      <text x={px(END)} y={py(90) + 16} fontSize={8.5} fill="#4a3c28" textAnchor="middle">finished, 90</text>
+
+      {/* Whip deviates, the finish holding; the domed sponge moves it. */}
+      <circle cx={px(25)} cy={py(83)} r={4} fill="none" stroke={RED} strokeWidth={1.2} />
+      <text x={px(25) + 7} y={py(74) + 13} fontSize={8.5} fill={RED}>Whip over its forecast, finish unchanged</text>
+      <text x={px(42) + 5} y={py(99) - 5} fontSize={8.5} fill="#4a3c28">domed sponge: Spread forecast again</text>
     </svg>
   );
 }
@@ -129,15 +195,16 @@ export function DiffusionFigure() {
 
 /** Creating a query: a need chosen from the option space and a set of priorities (left), mapped to the steps it
  *  calls for in the process space by skillset (right), in the conventions of SPD's master figures. Chosen steps are
- *  filled, the open alternatives' steps outlined, and the step not called for faded. */
+ *  filled and the steps not called for faded. */
 export function QueryFigure() {
-  const W = 76, H = 22, LT = 30, LANE = 56;
+  // The lanes span the query panel's height, so the two spaces stand level.
+  const W = 76, H = 22, LT = 22, LANE = 304 / 3;
   const laneY = (i: number) => LT + i * LANE + LANE / 2;
   // [center x, lane, label, state]
   const steps: [number, number, string, State][] = [
-    [372, 0, 'Mix', 'chosen'], [460, 0, 'Bake', 'chosen'], [548, 0, 'Cool', 'chosen'],
-    [460, 1, 'Whip', 'open'], [548, 1, 'Spread', 'open'], [636, 1, 'Roll', 'open'], [724, 1, 'Drape', 'open'],
-    [724, 2, 'Place Fruit', 'chosen'], [812, 2, 'Place Candles', 'off'],
+    [336, 0, 'Mix', 'chosen'], [424, 0, 'Bake', 'chosen'], [512, 0, 'Cool', 'chosen'],
+    [424, 1, 'Whip', 'chosen'], [512, 1, 'Spread', 'chosen'], [600, 1, 'Roll', 'off'], [688, 1, 'Drape', 'off'],
+    [688, 2, 'Place Fruit', 'chosen'], [776, 2, 'Place Candles', 'off'],
   ];
   const box = (label: string): Box => {
     const [cx, lane] = steps.find(s => s[2] === label)!;
@@ -158,8 +225,8 @@ export function QueryFigure() {
     [14, 46, 'Cake', 'chosen'],
     [30, 70, 'Sponge', 'chosen'],
     [30, 108, 'Topping', 'chosen'],
-    [46, 132, 'Buttercream', 'open'],
-    [46, 156, 'Fondant', 'open'],
+    [46, 132, 'Buttercream', 'chosen'],
+    [46, 156, 'Fondant', 'off'],
     [30, 180, 'Decoration', 'chosen'],
     [46, 204, 'Fruit', 'chosen'],
     [46, 228, 'Candles', 'off'],
@@ -167,39 +234,38 @@ export function QueryFigure() {
   const priorities: [string, number][] = [['time', 0.6], ['waste', 0.4]];
 
   return (
-    <svg viewBox="0 0 870 328" style={{ width: '100%', height: 'auto', display: 'block', margin: '0.5rem auto' }}>
+    <svg viewBox="0 0 834 328" style={{ width: '100%', height: 'auto', display: 'block', margin: '0.5rem auto' }}>
       <defs>
         {([['snQa', BROWN], ['snQaF', OFF], ['snQr', '#157f8f']] as const).map(([mid, colour]) => (
           <marker key={mid} id={mid} markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill={colour} /></marker>
         ))}
       </defs>
       <text x={93} y={14} fontSize={10} fill="#777" textAnchor="middle" fontStyle="italic">Query</text>
-      <text x={556} y={14} fontSize={10} fill="#777" textAnchor="middle" fontStyle="italic">Process space, by skillset</text>
+      <text x={520} y={14} fontSize={10} fill="#777" textAnchor="middle" fontStyle="italic">Process space, by skillset</text>
 
       {/* Lanes by skillset, bordered, as in SPD's master figures. */}
       {['Baker', 'Confectioner', 'Decorator'].map((name, i) => (
         <g key={name}>
-          <rect x={250} y={LT + i * LANE} width={612} height={LANE} fill={i % 2 ? '#f3f1ec' : '#faf9f7'} stroke="#e6e4e0" strokeWidth={1} />
-          <text x={324} y={laneY(i) + 3} fontSize={8.5} fill="#999" textAnchor="end" fontStyle="italic">{name}</text>
+          <rect x={214} y={LT + i * LANE} width={612} height={LANE} fill={i % 2 ? '#f3f1ec' : '#faf9f7'} stroke="#e6e4e0" strokeWidth={1} />
+          <text x={288} y={laneY(i) + 3} fontSize={8.5} fill="#999" textAnchor="end" fontStyle="italic">{name}</text>
         </g>
       ))}
 
       {/* The query: the need above, the priorities below. */}
       <rect x={1} y={22} width={184} height={304} rx={4} fill="#faf9f7" stroke="#ddd9d2" />
       <text x={14} y={38} fontSize={9} fill="#777" fontStyle="italic">Need</text>
-      <path d="M22,64 V189 H30 M22,79 H30 M22,117 H30 M38,126 V165 H46 M38,141 H46 M38,198 V213 H46" stroke="#aaa" fill="none" />
-      <path d="M38,213 V237 H46" stroke="#dedede" strokeDasharray="3 2" fill="none" />
+      <path d="M22,64 V189 H30 M22,79 H30 M22,117 H30 M38,126 V141 H46 M38,198 V213 H46" stroke="#aaa" fill="none" />
+      <path d="M38,141 V165 H46 M38,213 V237 H46" stroke="#dedede" strokeDasharray="3 2" fill="none" />
       {nodes.map(([x, y, label, s]) => (
         <g key={label}>
           <rect x={x} y={y} width={84} height={18} rx={3} fill={fill(s)} stroke={line(s)} strokeDasharray={dash(s)} />
           <text x={x + 42} y={y + 12.5} fontSize={9} fill={text(s)} textAnchor="middle">{label}</text>
         </g>
       ))}
-      <text x={34} y={99} fontSize={8} fill="#888" fontStyle="italic">diameter 20 cm</text>
-      <text x={120} y={121} fontSize={8} fill={BROWN} fontStyle="italic">left open</text>
+      <text x={104} y={58.5} fontSize={8} fill="#888" fontStyle="italic">diameter 20 cm</text>
 
       <line x1={1} y1={260} x2={185} y2={260} stroke="#ddd9d2" />
-      <text x={14} y={277} fontSize={9} fill="#777" fontStyle="italic">Priorities</text>
+      <text x={14} y={277} fontSize={9} fill="#777" fontStyle="italic">Client priorities</text>
       {priorities.map(([m, share], i) => (
         <g key={m}>
           <text x={46} y={296 + i * 18} fontSize={9} fill="#4a3c28" textAnchor="end">{m}</text>
@@ -209,11 +275,11 @@ export function QueryFigure() {
       ))}
 
       {/* Mappings: each node of the need to the steps it calls for, by trunk and in-lane channel. */}
-      {map([114, 79], 196, [['Mix', 36], ['Bake', 36], ['Cool', 36]])}
-      {map([130, 141], 204, [['Whip', 97], ['Spread', 97]])}
-      {map([130, 165], 212, [['Roll', 92], ['Drape', 92]])}
-      {map([130, 213], 220, [['Place Fruit', 148]])}
-      {map([130, 237], 228, [['Place Candles', 153]], true)}
+      {map([114, 79], 190, [['Mix', 32], ['Bake', 32], ['Cool', 32]])}
+      {map([130, 141], 195, [['Whip', 135], ['Spread', 135]])}
+      {map([130, 165], 200, [['Roll', 130], ['Drape', 130]], true)}
+      {map([130, 213], 205, [['Place Fruit', 237]])}
+      {map([130, 237], 210, [['Place Candles', 242]], true)}
 
       {/* Precedence within each lane */}
       {arrow('Mix', 'Bake')}
@@ -223,12 +289,12 @@ export function QueryFigure() {
       {arrow('Place Fruit', 'Place Candles')}
 
       {/* Products: the sponge to either topping, the iced cake to the decorator, the cake out of the process. */}
-      <path d={`M548,${laneY(0) + 11} V${laneY(1) - 13}`} {...prod} />
-      <path d={`M586,${laneY(0)} H724 V${laneY(1) - 13}`} {...prod} />
-      <text x={655} y={laneY(0) - 5} fontSize={7.5} fill="#157f8f" textAnchor="middle">sponge</text>
-      <path d={`M724,${laneY(1) + 11} V${laneY(2) - 13}`} {...prod} />
-      <path d={`M548,${laneY(1) + 11} V${laneY(2)} H684`} {...prod} />
-      <text x={616} y={laneY(2) - 5} fontSize={7.5} fill="#157f8f" textAnchor="middle">topped sponge</text>
+      <path d={`M512,${laneY(0) + 11} V${laneY(1) - 13}`} {...prod} />
+      <text x={517} y={(laneY(0) + laneY(1)) / 2 + 3} fontSize={7.5} fill="#157f8f">sponge</text>
+      <path d={`M550,${laneY(0)} H688 V${laneY(1) - 13}`} {...prod} stroke={OFF} markerEnd="url(#snQaF)" />
+      <path d={`M688,${laneY(1) + 11} V${laneY(2) - 13}`} {...prod} stroke={OFF} markerEnd="url(#snQaF)" />
+      <path d={`M512,${laneY(1) + 11} V${laneY(2)} H648`} {...prod} />
+      <text x={580} y={laneY(2) - 5} fontSize={7.5} fill="#157f8f" textAnchor="middle">topped sponge</text>
       <line {...cakeOut} {...prod} />
       <text x={cakeOut.x1 + 6} y={cakeOut.y2 - 4} fontSize={7.5} fill="#157f8f">cake</text>
 
@@ -236,6 +302,73 @@ export function QueryFigure() {
         <g key={label}>
           <rect x={cx - W / 2} y={laneY(lane) - H / 2} width={W} height={H} rx={3} fill={fill(s)} stroke={line(s)} strokeWidth={1} strokeDasharray={dash(s)} />
           <text x={cx} y={laneY(lane) + 3} fontSize={label.length > 11 ? 8 : 9} fill={text(s)} textAnchor="middle">{label}</text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+/** A contract: the confectioner's job of the cake lifted out of the executable, its steps inside, the product it
+ *  requires crossing in and the one it delivers crossing out, with its qualifications and forecasts. */
+export function ContractFigure() {
+  const W = 76, H = 22;
+  const prod = { stroke: '#157f8f', strokeWidth: 1, strokeDasharray: '4 2', fill: 'none', markerEnd: 'url(#snCr)' };
+  const stepBox = (cx: number, cy: number, label: string, s: State) => (
+    <g key={label}>
+      <rect x={cx - W / 2} y={cy - H / 2} width={W} height={H} rx={3} fill={fill(s)} stroke={line(s)} strokeDasharray={dash(s)} />
+      <text x={cx} y={cy + 3} fontSize={9} fill={text(s)} textAnchor="middle">{label}</text>
+    </g>
+  );
+  // Its part of the need, T̂ⱼ: the node calling for its steps and that node's ancestors, as in Figure 1. [x, y, label]
+  const need: [number, number, string][] = [[194, 52, 'Cake'], [210, 74, 'Topping'], [226, 96, 'Buttercream']];
+  const rows: [string, string][] = [
+    ['in(j)', 'sponge'],
+    ['out(j)', 'topped sponge'],
+    ['Qual(j)', 'confectioner, hygiene certificate, 4 am to noon, nut-free tools'],
+    ['φ(j)', 'time 16 min, waste 52 g, read at r = 0.8'],
+  ];
+  return (
+    <svg viewBox="100 14 580 196" style={{ width: '100%', height: 'auto', display: 'block', margin: '0.5rem auto' }}>
+      <defs>
+        {([['snCr', '#157f8f'], ['snCa', BROWN]] as const).map(([mid, colour]) => (
+          <marker key={mid} id={mid} markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill={colour} /></marker>
+        ))}
+      </defs>
+
+      {/* The contract, its job's steps inside. */}
+      {/* Drawn as a sheet of paper, its top corner folded. */}
+      <path d="M183,27 H587 L603,43 V203 H183 Z" fill="#e8e6e2" />
+      <path d="M180,24 H584 L600,40 V200 H180 Z" fill="#fff" stroke="#cfcac2" />
+      <path d="M584,24 V40 H600" fill="#f1eee9" stroke="#cfcac2" />
+      <text x={194} y={41} fontSize={9.5} fill="#777" fontStyle="italic">Contract C(j), the confectioner&rsquo;s job</text>
+
+      {/* Its part of the need, on the left, carrying the cake's descriptor. */}
+      <path d="M202,70 V83 H210 M218,92 V105 H226" stroke="#aaa" fill="none" />
+      {need.map(([x, y, label]) => (
+        <g key={label}>
+          <rect x={x} y={y} width={84} height={18} rx={3} fill={fill('chosen')} stroke={line('chosen')} />
+          <text x={x + 42} y={y + 12.5} fontSize={9} fill={text('chosen')} textAnchor="middle">{label}</text>
+        </g>
+      ))}
+      <text x={284} y={64.5} fontSize={8} fill="#888" fontStyle="italic">diameter 20 cm</text>
+
+      {/* The job's steps in one row, as in Figure 1's confectioner lane. */}
+      {stepBox(400, 83, 'Whip', 'chosen')}
+      {stepBox(488, 83, 'Spread', 'chosen')}
+      <line x1={400 + W / 2} y1={83} x2={488 - W / 2 - 2} y2={83} stroke={BROWN} strokeWidth={1.2} markerEnd="url(#snCa)" />
+
+      {/* The products in and out: the sponge in from above, the topped sponge out to the right. */}
+      <line x1={488} y1={52} x2={488} y2={83 - H / 2 - 2} {...prod} />
+      <text x={493} y={60} fontSize={7.5} fill="#157f8f">sponge</text>
+      <line x1={488 + W / 2} y1={83} x2={584} y2={83} {...prod} />
+      <text x={555} y={77} fontSize={7.5} fill="#157f8f" textAnchor="middle">topped sponge</text>
+
+      {/* What the contract comprises. */}
+      <line x1={180} y1={126} x2={600} y2={126} stroke="#ddd9d2" />
+      {rows.map(([k, v], i) => (
+        <g key={k}>
+          <text x={250} y={146 + i * 14} fontSize={8.5} fill="#777" textAnchor="end" fontStyle="italic">{k}</text>
+          <text x={260} y={146 + i * 14} fontSize={8.5} fill="#4a3c28">{v}</text>
         </g>
       ))}
     </svg>

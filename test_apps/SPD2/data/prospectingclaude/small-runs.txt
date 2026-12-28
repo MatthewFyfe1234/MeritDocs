@@ -94,3 +94,168 @@ pass mark the interval below zero: not passed
 the copy from the size below, 325 projects: median error in points, real 1.45, the labels shuffled 1.40 (1.0 times); pairs ordered as the actual, the mean over sizes, real 75%, shuffled 49%
 pass mark twice the error or pairs 60% or under: passed (a control, passing by construction)
 
+== datadecide incoming  (made 2026-12-28 20:07)
+the fitted weight: over its r 0.8 0.44 (nominal 0.20)
+each size forecast from those below; median error in points, pairs ordered as the actual, for fitted, copy, copy and shift, model:
+  8e+06 (n 25): fitted 0.59, 51%; copy 0.71, 51%; copy and shift 1.13, 51%; model 0.97, 53%
+  1e+07 (n 25): fitted 0.32, 66%; copy 0.22, 66%; copy and shift 0.43, 66%; model 0.49, 56%
+  1.4e+07 (n 25): fitted 0.80, 56%; copy 0.86, 56%; copy and shift 0.67, 56%; model 1.13, 50%
+  1.6e+07 (n 25): fitted 0.37, 57%; copy 0.41, 57%; copy and shift 0.83, 57%; model 0.42, 60%
+  2e+07 (n 25): fitted 0.33, 72%; copy 0.45, 72%; copy and shift 0.40, 72%; model 0.34, 73%
+  6e+07 (n 25): fitted 3.90, 77%; copy 4.17, 77%; copy and shift 3.89, 77%; model 1.08, 82%
+  9e+07 (n 25): fitted 2.88, 86%; copy 2.01, 86%; copy and shift 2.16, 86%; model 0.80, 81%
+  1.5e+08 (n 25): fitted 0.82, 92%; copy 1.55, 92%; copy and shift 0.55, 92%; model 1.74, 91%
+  3e+08 (n 25): fitted 2.15, 92%; copy 4.15, 92%; copy and shift 2.60, 92%; model 3.95, 85%
+  5.3e+08 (n 25): fitted 0.65, 92%; copy 3.61, 92%; copy and shift 0.55, 92%; model 4.94, 91%
+  7.5e+08 (n 25): fitted 5.19, 93%; copy 1.57, 93%; copy and shift 5.18, 93%; model 7.30, 91%
+  1e+09 (n 25): fitted 8.27, 86%; copy 6.99, 86%; copy and shift 8.57, 86%; model 1.35, 83%
+pooled (n 300): the fitted's median error less the copy's -0.46 points (-0.67 to -0.13)
+pooled (n 300): the fitted's median error less the copy and shift's -0.14 points (-0.23 to +0.13)
+pooled (n 300): the fitted's median error less the model's -0.19 points (-0.37 to +0.20), beside
+pass mark each interval below zero: not passed
+
+== datadecide checkpoint  (made 2026-12-28 20:07)
+
+at 10% of training, 225 models; the fitted weight over its r 0.8 0.50 (nominal 0.20)
+each size forecast from those below; median error in points, pairs ordered as the actual, for fitted, copy, copy and shift, model:
+  1.6e+07 (n 25): fitted 1.46, 45%; copy 1.66, 55%; copy and shift 0.77, 55%; model 0.42, 60%
+  2e+07 (n 25): fitted 0.57, 60%; copy 2.08, 60%; copy and shift 0.56, 60%; model 0.34, 73%
+  6e+07 (n 25): fitted 3.25, 67%; copy 3.72, 67%; copy and shift 1.65, 67%; model 1.08, 82%
+  9e+07 (n 25): fitted 1.83, 66%; copy 5.17, 66%; copy and shift 1.67, 66%; model 0.80, 81%
+  1.5e+08 (n 25): fitted 0.64, 88%; copy 5.05, 88%; copy and shift 0.68, 88%; model 1.74, 91%
+  3e+08 (n 25): fitted 1.30, 88%; copy 5.71, 88%; copy and shift 0.97, 88%; model 3.95, 85%
+  5.3e+08 (n 25): fitted 1.33, 90%; copy 7.26, 90%; copy and shift 1.55, 90%; model 4.94, 91%
+  7.5e+08 (n 25): fitted 0.93, 88%; copy 6.79, 88%; copy and shift 0.70, 88%; model 7.30, 91%
+  1e+09 (n 25): fitted 1.54, 82%; copy 8.82, 82%; copy and shift 2.04, 82%; model 1.35, 83%
+pooled (n 225): the fitted's median error less the copy's -3.91 points (-4.36 to -3.36)
+pooled (n 225): the fitted's median error less the copy and shift's +0.19 points (+0.02 to +0.37)
+pooled (n 225): the fitted's median error less the model's -0.30 points (-0.72 to +0.06), beside
+
+at 25% of training, 300 models; the fitted weight over its r 0.8 0.41 (nominal 0.20)
+each size forecast from those below; median error in points, pairs ordered as the actual, for fitted, copy, copy and shift, model:
+  8e+06 (n 25): fitted 0.25, 65%; copy 0.70, 65%; copy and shift 0.31, 65%; model 0.97, 53%
+  1e+07 (n 25): fitted 0.29, 42%; copy 0.73, 42%; copy and shift 0.39, 42%; model 0.49, 56%
+  1.4e+07 (n 25): fitted 0.91, 50%; copy 1.12, 50%; copy and shift 0.45, 50%; model 1.13, 50%
+  1.6e+07 (n 25): fitted 0.30, 39%; copy 1.10, 61%; copy and shift 0.53, 61%; model 0.42, 60%
+  2e+07 (n 25): fitted 0.35, 67%; copy 1.07, 67%; copy and shift 0.38, 67%; model 0.34, 73%
+  6e+07 (n 25): fitted 2.33, 76%; copy 2.66, 76%; copy and shift 1.59, 76%; model 1.08, 82%
+  9e+07 (n 25): fitted 0.90, 86%; copy 3.01, 86%; copy and shift 0.74, 86%; model 0.80, 81%
+  1.5e+08 (n 25): fitted 0.63, 86%; copy 3.30, 86%; copy and shift 0.68, 86%; model 1.74, 91%
+  3e+08 (n 25): fitted 0.53, 89%; copy 4.11, 89%; copy and shift 0.93, 89%; model 3.95, 85%
+  5.3e+08 (n 25): fitted 0.71, 93%; copy 5.11, 93%; copy and shift 1.00, 93%; model 4.94, 91%
+  7.5e+08 (n 25): fitted 1.24, 92%; copy 3.87, 92%; copy and shift 1.24, 92%; model 7.30, 91%
+  1e+09 (n 25): fitted 1.78, 88%; copy 5.70, 88%; copy and shift 1.83, 88%; model 1.35, 83%
+pooled (n 300): the fitted's median error less the copy's -1.75 points (-2.21 to -1.16)
+pooled (n 300): the fitted's median error less the copy and shift's +0.04 points (-0.08 to +0.13)
+pooled (n 300): the fitted's median error less the model's -0.51 points (-0.74 to -0.31), beside
+
+at 50% of training, 300 models; the fitted weight over its r 0.8 0.42 (nominal 0.20)
+each size forecast from those below; median error in points, pairs ordered as the actual, for fitted, copy, copy and shift, model:
+  8e+06 (n 25): fitted 0.25, 69%; copy 0.43, 69%; copy and shift 0.46, 69%; model 0.97, 53%
+  1e+07 (n 25): fitted 0.27, 60%; copy 0.56, 60%; copy and shift 0.33, 60%; model 0.49, 56%
+  1.4e+07 (n 25): fitted 0.75, 50%; copy 0.63, 50%; copy and shift 0.49, 50%; model 1.13, 50%
+  1.6e+07 (n 25): fitted 0.34, 63%; copy 0.71, 63%; copy and shift 0.50, 63%; model 0.42, 60%
+  2e+07 (n 25): fitted 0.32, 87%; copy 0.93, 87%; copy and shift 0.27, 87%; model 0.34, 73%
+  6e+07 (n 25): fitted 1.50, 87%; copy 1.52, 87%; copy and shift 0.59, 87%; model 1.08, 82%
+  9e+07 (n 25): fitted 0.54, 89%; copy 1.73, 89%; copy and shift 0.56, 89%; model 0.80, 81%
+  1.5e+08 (n 25): fitted 0.34, 94%; copy 1.95, 94%; copy and shift 0.35, 94%; model 1.74, 91%
+  3e+08 (n 25): fitted 0.36, 93%; copy 2.61, 93%; copy and shift 0.69, 93%; model 3.95, 85%
+  5.3e+08 (n 25): fitted 0.67, 92%; copy 3.41, 92%; copy and shift 0.92, 92%; model 4.94, 91%
+  7.5e+08 (n 25): fitted 1.11, 93%; copy 2.21, 93%; copy and shift 1.20, 93%; model 7.30, 91%
+  1e+09 (n 25): fitted 1.01, 90%; copy 3.20, 90%; copy and shift 0.99, 90%; model 1.35, 83%
+pooled (n 300): the fitted's median error less the copy's -0.93 points (-1.11 to -0.74)
+pooled (n 300): the fitted's median error less the copy and shift's -0.01 points (-0.07 to +0.08)
+pooled (n 300): the fitted's median error less the model's -0.73 points (-0.92 to -0.51), beside
+
+pass mark every interval below zero at each share: not passed
+
+== datadecide unseen  (made 2026-12-28 20:09)
+144 forecast with the choice's own records left out, 156 not (no forecast, or none with them)
+each size forecast from those below; median error in points, pairs ordered as the actual, for unseen, level, model:
+  8e+06 (n 12): unseen 0.60, 58%; level 1.05, -; model 0.86, 53%
+  1e+07 (n 12): unseen 0.63, 56%; level 0.19, -; model 0.55, 56%
+  1.4e+07 (n 12): unseen 0.84, 62%; level 0.55, -; model 0.64, 52%
+  1.6e+07 (n 12): unseen 0.49, 62%; level 0.81, -; model 0.47, 50%
+  2e+07 (n 12): unseen 0.34, 65%; level 0.42, -; model 0.27, 68%
+  6e+07 (n 12): unseen 1.45, 61%; level 3.80, -; model 1.09, 76%
+  9e+07 (n 12): unseen 1.36, 76%; level 1.67, -; model 1.19, 86%
+  1.5e+08 (n 12): unseen 1.73, 82%; level 0.94, -; model 1.72, 89%
+  3e+08 (n 12): unseen 3.88, 74%; level 3.21, -; model 3.75, 79%
+  5.3e+08 (n 12): unseen 5.44, 76%; level 1.45, -; model 5.30, 83%
+  7.5e+08 (n 12): unseen 7.47, 76%; level 4.81, -; model 7.59, 83%
+  1e+09 (n 12): unseen 1.16, 64%; level 8.35, -; model 1.23, 71%
+pooled (n 144): the unseen's median error less the level's -0.22 points (-0.66 to +0.25)
+pooled (n 144): the unseen's median error less the model's +0.02 points (-0.19 to +0.21), beside
+the largest (1e+09), 12 choices: pairs ordered as the actual 64%
+pass mark the interval below zero and the largest's pairs 75% or more: not passed
+
+== datadecide priorities  (made 2026-12-28 20:07)
+the largest (1e+09), 25 choices, 25 forecast; the two parties' means rank the choices alike at +0.28 (rank correlation, actual)
+  knowledge (mmlu, arc_challenge, arc_easy, openbookqa, csqa): best DCLM-Baseline (QC FW 10%) at 56.14; picked from the forecasts DCLM-Baseline (QC 7%, FW3), costs knowledge 0.59; costs commonsense 5.65; from 1.5e+08's actual DCLM-Baseline (QC FW 3%), costs knowledge 3.32
+  commonsense (hellaswag, piqa, winogrande, socialiqa, boolq): best Falcon+CC (QC Orig 10%) at 64.37; picked from the forecasts DCLM-Baseline (QC 7%, FW2), costs knowledge 0.51; costs commonsense 2.09; from 1.5e+08's actual Falcon+CC, costs commonsense 2.46
+pass mark the picks differ and each within 1 point of its party's best: not passed
+
+== datadecide both  (made 2026-12-28 20:18)
+
+at 10% of training, 225 models; both over their r 0.8 0.45 (nominal 0.20)
+each size forecast from those below; median error in points, pairs ordered as the actual, for both, checkpoint, size below:
+  1.6e+07 (n 25): both 1.11, 47%; checkpoint 1.46, 45%; size below 1.03, 57%
+  2e+07 (n 25): both 0.33, 75%; checkpoint 0.57, 60%; size below 0.33, 72%
+  6e+07 (n 25): both 3.69, 79%; checkpoint 3.25, 67%; size below 3.90, 77%
+  9e+07 (n 25): both 2.94, 84%; checkpoint 1.83, 66%; size below 2.88, 86%
+  1.5e+08 (n 25): both 0.92, 92%; checkpoint 0.64, 88%; size below 0.82, 92%
+  3e+08 (n 25): both 1.34, 94%; checkpoint 1.30, 88%; size below 2.15, 92%
+  5.3e+08 (n 25): both 0.51, 92%; checkpoint 1.33, 90%; size below 0.65, 92%
+  7.5e+08 (n 25): both 4.58, 94%; checkpoint 0.93, 88%; size below 5.19, 93%
+  1e+09 (n 25): both 6.81, 86%; checkpoint 1.54, 82%; size below 8.27, 86%
+pooled (n 225): the both's median error less the checkpoint's +0.45 points (+0.20 to +0.96)
+pooled (n 225): the both's median error less the size below's -0.34 points (-0.50 to -0.06)
+
+at 25% of training, 275 models; both over their r 0.8 0.44 (nominal 0.20)
+each size forecast from those below; median error in points, pairs ordered as the actual, for both, checkpoint, size below:
+  1e+07 (n 25): both 0.58, 37%; checkpoint 0.29, 42%; size below 0.32, 66%
+  1.4e+07 (n 25): both 0.85, 58%; checkpoint 0.91, 50%; size below 0.80, 56%
+  1.6e+07 (n 25): both 0.33, 42%; checkpoint 0.30, 39%; size below 0.37, 57%
+  2e+07 (n 25): both 0.27, 76%; checkpoint 0.35, 67%; size below 0.33, 72%
+  6e+07 (n 25): both 3.00, 86%; checkpoint 2.33, 76%; size below 3.90, 77%
+  9e+07 (n 25): both 2.53, 90%; checkpoint 0.90, 86%; size below 2.88, 86%
+  1.5e+08 (n 25): both 0.81, 91%; checkpoint 0.63, 86%; size below 0.82, 92%
+  3e+08 (n 25): both 1.70, 92%; checkpoint 0.53, 89%; size below 2.15, 92%
+  5.3e+08 (n 25): both 0.65, 92%; checkpoint 0.71, 93%; size below 0.65, 92%
+  7.5e+08 (n 25): both 3.20, 95%; checkpoint 1.24, 92%; size below 5.19, 93%
+  1e+09 (n 25): both 5.86, 88%; checkpoint 1.78, 88%; size below 8.27, 86%
+pooled (n 275): the both's median error less the checkpoint's +0.42 points (+0.20 to +0.67)
+pooled (n 275): the both's median error less the size below's -0.10 points (-0.35 to +0.05)
+
+at 50% of training, 275 models; both over their r 0.8 0.41 (nominal 0.20)
+each size forecast from those below; median error in points, pairs ordered as the actual, for both, checkpoint, size below:
+  1e+07 (n 25): both 0.29, 61%; checkpoint 0.27, 60%; size below 0.32, 66%
+  1.4e+07 (n 25): both 0.69, 50%; checkpoint 0.75, 50%; size below 0.80, 56%
+  1.6e+07 (n 25): both 0.36, 62%; checkpoint 0.34, 63%; size below 0.37, 57%
+  2e+07 (n 25): both 0.22, 87%; checkpoint 0.32, 87%; size below 0.33, 72%
+  6e+07 (n 25): both 1.82, 89%; checkpoint 1.50, 87%; size below 3.90, 77%
+  9e+07 (n 25): both 1.90, 91%; checkpoint 0.54, 89%; size below 2.88, 86%
+  1.5e+08 (n 25): both 0.57, 96%; checkpoint 0.34, 94%; size below 0.82, 92%
+  3e+08 (n 25): both 0.75, 95%; checkpoint 0.36, 93%; size below 2.15, 92%
+  5.3e+08 (n 25): both 0.34, 95%; checkpoint 0.67, 92%; size below 0.65, 92%
+  7.5e+08 (n 25): both 3.27, 95%; checkpoint 1.11, 93%; size below 5.19, 93%
+  1e+09 (n 25): both 4.06, 90%; checkpoint 1.01, 90%; size below 8.27, 86%
+pooled (n 275): the both's median error less the checkpoint's +0.20 points (+0.07 to +0.37)
+pooled (n 275): the both's median error less the size below's -0.54 points (-0.88 to -0.28)
+
+pass mark both intervals below zero at each share: not passed
+
+== datadecide relative  (made 2026-12-28 20:18)
+incoming (300 models): over the r 0.8 in points 0.44, in proportion 0.44 (nominal 0.20)
+checkpoint 10% (225 models): over the r 0.8 in points 0.50, in proportion 0.50 (nominal 0.20)
+checkpoint 25% (300 models): over the r 0.8 in points 0.41, in proportion 0.40 (nominal 0.20)
+checkpoint 50% (300 models): over the r 0.8 in points 0.42, in proportion 0.41 (nominal 0.20)
+pass mark in proportion between 0.15 and 0.25 in each: not passed
+
+== datadecide calibrated  (made 2026-12-28 20:21)
+incoming (275 models): over the r 0.8 from past errors 0.45, from the fit's residuals 0.43 (nominal 0.20); by size: 1e+07 4%, 1.4e+07 80%, 1.6e+07 4%, 2e+07 12%, 6e+07 100%, 9e+07 0%, 1.5e+08 92%, 3e+08 100%, 5.3e+08 0%, 7.5e+08 0%, 1e+09 100%
+checkpoint 10% (200 models): over the r 0.8 from past errors 0.33, from the fit's residuals 0.45 (nominal 0.20); by size: 2e+07 0%, 6e+07 100%, 9e+07 0%, 1.5e+08 0%, 3e+08 0%, 5.3e+08 92%, 7.5e+08 0%, 1e+09 72%
+checkpoint 25% (275 models): over the r 0.8 from past errors 0.39, from the fit's residuals 0.44 (nominal 0.20); by size: 1e+07 52%, 1.4e+07 80%, 1.6e+07 4%, 2e+07 20%, 6e+07 100%, 9e+07 0%, 1.5e+08 12%, 3e+08 16%, 5.3e+08 52%, 7.5e+08 0%, 1e+09 96%
+checkpoint 50% (275 models): over the r 0.8 from past errors 0.36, from the fit's residuals 0.44 (nominal 0.20); by size: 1e+07 12%, 1.4e+07 76%, 1.6e+07 4%, 2e+07 0%, 6e+07 88%, 9e+07 0%, 1.5e+08 12%, 3e+08 44%, 5.3e+08 60%, 7.5e+08 0%, 1e+09 96%
+pass mark from past errors between 0.15 and 0.25 in each: not passed
+

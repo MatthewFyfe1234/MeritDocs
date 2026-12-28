@@ -107,7 +107,7 @@ Continual learning is several mechanisms, on different timescales, all answering
 
 ## How it evolves
 
-- Artificial immune system: keeps the process from deteriorating as it evolves (named in the introduction, so the model needs a passage to back it). Candidate mapping: the forecast is what is normal, a record well outside it the foreign body, and a change is kept only if it beats the forecast. An established field (sources to find and check); say "deteriorating", not "regression", which this audience reads as the statistical method.
+- Artificial immune system: drafted as Section 3.10, titled "Regression immunity" (the model's term), with "Artificial immunity" as the broader term in the introduction, Related work and Discussion's Implications (dormant units and records as memory cells). The title goes against the earlier rule to say "deteriorating", not "regression" (read as the statistical method); kept for now (2026-12-28), "Immunity to deterioration" the alternative.
 - A skilled individual proposes a new process and tests it in their own work; its advantage on some metric is demonstrated in their use of it. That is the mutation and the first selection.
 - The proposer carries the exploration, inside work they were doing anyway, so the system needs no separate exploration budget. Evidence exists before anyone else adopts.
 - The variant is recorded as context, so once others adopt it the trace separates the method from the person: the gain shows across adopters, not just in its skilled originator's records.
@@ -161,6 +161,7 @@ Choosing a real process as the architecture eases several at once. To place, lik
 
 ## Framing
 
+- Lead with the ambition: whole industries run as one evolving model, making a scrap heap of today's alignment mechanisms (management, appraisal, contracting by claim). The introduction now opens modestly ("Running production involves estimating…") and leaves this implicit. State it in the opening lines, the technical contributions as the means, SPD's evaluation and the MIMIC example as the evidence. Reaches anyone who runs, funds or studies large organisations, not only ML readers.
 - Not led by sustainability: that goes in the introduction, among other societal challenges.
 - Production improves by optimisation, innovation and diffusion, and all three are problems. Likely gains: optimisation largest, innovation not far behind, diffusion a bottleneck throughout.
 - Optimisation: drawing staff's best effort, cutting waste in construction. Extremely valuable, decided by judgement rather than measured contribution.
@@ -255,7 +256,7 @@ CLT shows innovation and diffusion; the second example covers what it leaves: pr
 - Limits to state: dates banded; records not publishable, only results; readmission barely beats the base rate; who the client is (patient, payer, public) needs care for priorities.
 - Tests are SPD2 work (fluids outcome and diffusion, unexplained-spread ranking under priorities, the discharge levers); none run yet.
 
-### Alternative: building an LLM, for safety
+### Worked example: building an LLM, for safety
 
 A frontier problem the field knows from inside. Its point is safety on behalf of the public: the public (through a regulator) is the party whose priorities weigh safety against capability and cost. Range: CLT an old industry slow to change, LLMs a new one moving too fast, the same model serving the public in both.
 - Lead with alignment, safety and energy following (4.2's opening, grey). Two levels: the model's alignment (SNN: the public's priority in the need, the trace showing which production choices yield aligned behaviour) and the producers' (TBP: developers racing on capability while the public bears the risk, misalignment between the exchange and the public, which attribution exposes). The example is where the two papers meet. Evidence gap: no source here measures alignment (the leaderboard's nearest is IFEval, instruction following), so the mechanism is claimed, not tested, unless a source of safety or alignment evaluations by model is found.
@@ -266,9 +267,12 @@ A frontier problem the field knows from inside. Its point is safety on behalf of
 - Scaling laws as a step's fit: a training run's loss forecast from parameters and tokens, numerical descriptors scaling the metric.
 - Lagged outcomes credited back: a benchmark drop or post-release failure traced along the products to the data mix, deduplication or fine-tuning set.
 - Rare harm: serious safety failures too rare in one lab's records, a trace shared across labs gathers enough.
-- Autonomous agents: AI agents running evaluations or writing code beside annotators and researchers, their version as context (the reversal of roles).
+- Autonomous agents: AI agents running evaluations or writing code beside annotators and researchers, their version as context. Strongest candidate to add to the example: preferences and grading done by human annotators or by AI models (RLAIF), compared at the same step (Discussion's Comparability across agent types).
+- To add, candidate: Controlling projects. Pretraining runs deviate (loss spikes, stalls), and the steps after are forecast again from the run as produced rather than as planned.
+- To add, candidate: Regression immunity. A new data mix or tuning recipe trialled beside the incumbent and dropped when alignment or capability falls behind; labs already compare runs this way, so it reads as familiar practice put on a record.
+- Leave eligibility, contracts and extension to the bakery; check what the CLT example already shows before choosing between the three above.
 - Innovation and the commons: a new optimiser or data filter as a new option kept on its recorded gain; labs keep records apart, so methods spread by papers and staff moving, not evidence.
-- Alignment into value and pay (to develop, likely the closing paragraph). Model value: alignment that lasts down the lineage makes a released model worth more to those who build on it (less safety work of their own, a record insurers and buyers can price), so part of the public's priority enters the developer's own score and the two ends of Figure 9's frontier draw together. Pay: a step's and an agent's value is learnt from availability against demand (the learning manifold), so demand weighting alignment raises the value of Filter and of the agents whose records show lasting alignment; their credit from adoption (TBP) pays for others learning the process. What stays unpriced, risk to those outside the exchange, is why the public's set stays separate.
+- Alignment into value and pay (to develop, likely the closing paragraph). Model value: alignment that lasts down the lineage makes a released model worth more to those who build on it (less safety work of their own, a record insurers and buyers can price), so part of the public's priority enters the developer's own score and the two ends of Figure 11's frontier draw together. Pay: a step's and an agent's value is learnt from availability against demand (the learning manifold), so demand weighting alignment raises the value of Filter and of the agents whose records show lasting alignment; their credit from adoption (TBP) pays for others learning the process. What stays unpriced, risk to those outside the exchange, is why the public's set stays separate.
 - Other frontier candidate: drug discovery (stronger lagged outcomes, a trial failure credited back to an assay or target; real rare harm; less familiar to ML readers).
 
 ## Abstract, to polish later
@@ -279,33 +283,35 @@ The substance is settled (2026-12-20): production run (estimation, planning, for
 - "who performs well" does little: "who contributed what"? It sets up "contribution rewarded".
 - "the process of a domain": "of an operational domain"?
 - The comparison with other work, at the end.
+- Keywords line under the abstract (arXiv has no keywords field; its search reads the abstract): stigmergy; neural networks; interpretability; continual learning; project forecasting; process mining; artificial immune systems; recursive self-improvement. arXiv categories: cs.LG or cs.AI primary, cross-listed to cs.MA and cs.NE.
 
 ## Open questions
 
-- Loops: a node's steps are taken once however often it is instanced, and the process is a fixed chain without loops, so iterative work (train and evaluate, design-make-test cycles, repeated inspections) is summed into single steps and the property handed on each round (an evaluation's accuracy to the next block) is lost. Whether SNN should allow a repeated step, unrolled as a recurrent network is, and what that does to the derivation.
-
-- Nelson and Winter line (markets select whole firms, so a good routine dies with a bad firm; the trace keeps it): move to the introduction?
+- Loops: drafted in Scope (a repeating step's records left to an implementation, rounds told apart by a count, times or outputs). SPD's Repeated work goes further (node instances, folding into the step's value, rework as a metric); consider carrying it instead.
 - SNN extends SPD (agreed 2026-12-19). SPD is scoped as the minimal framework to support data-driven project management, so what SNN adds (choice by priorities, innovation, learning across projects) was left out of it by design, not missed. To carry into the introduction's contribution paragraph and Related work's SPD paragraph.
-- Derived properties: cost is not recorded but derived (material used at its rate, time worked at its pay, and so on), so keep it out of the model's examples until derived properties are introduced. Decide where that is. The intro ("time and cost") and the worked example's metrics still use it.
-- How priorities act on each choice (process, tools, materials, agents and so on) is ill-defined and probably needs simulation before the calculations are fixed. For agents: do they rank who has first refusal, set an eligible subset, or both? Candidate to test: the forecasts at the chosen risk level, each relative to what is typical, summed by the shares, lowest best. Also to test: whether each choice can be made on its own or only together, since the best tool may depend on the agent, and time on the longest path. The ranking rule was taken out of the Priorities definition until settled (it read: each metric relative to what is typical, summed in the shares, lower better). It fails for metrics where higher is better and for categorical metrics, and "typical" is undefined. The definition leaves shares unsigned; a negative share could carry direction (higher better), for the rule to decide.
+- How priorities act on each choice (process, tools, materials, agents and so on) is ill-defined and probably needs simulation before the calculations are fixed. The paper now drafts the candidate below as the simplest form, with agents offered contracts in order of preference (first refusal). Candidate to test: the forecasts at the chosen risk level, each relative to what is typical, summed by the shares, lowest best. Also to test: whether each choice can be made on its own or only together, since the best tool may depend on the agent, and time on the longest path. The ranking rule was taken out of the Priorities definition until settled (it read: each metric relative to what is typical, summed in the shares, lower better). It fails for metrics where higher is better and for categorical metrics, and "typical" is undefined. The definition leaves shares unsigned; a negative share could carry direction (higher better), for the rule to decide.
+- Choosing by priorities (drafted with the simplest form): it must show what Related work's priorities paragraph claims: one party's set or several combined, and a different process for each set (the draft shows a different agent, not yet a different process).
 - Where this paper departs from SPD is listed in spd/ALIGNMENT.md.
+- Carried from SPD as drafts (2026-12-28): Scope's opener (now Implications' Breadth); the modelling-choices paragraph (in Scope); in Discussion, Reduced overhead, Forecasts as targets, Integrity of records, spanning work (end of Scope's coordination text) and The granularity of the contract (now "A job is contracted whole"). Any edit to these goes into spd/ALIGNMENT.md.
 - Team: SPD's and SNN's text has a product "complete a team's work" and an option decide "which teams and steps follow", but neither paper defines a team. Define it (a group of jobs?) or cut it.
-- Job, not skillset: "skillset" stays free for an organisation's skillsets (out of scope here). Cost: in job-shop scheduling a job is an item's route through machines, nearly the reverse; the definition's "define one skillset" carries the meaning.
-- Innovation's keep-test (its recorded effect, net of the rest of the trace, improves a metric against its forecast) is out of the definition, which now only bounds scope; it belongs in the Innovation and diffusion subsection.- An extension reaching a step already complete: SPD discusses it in its Section 6; SNN has no passage for it yet. Place one, likely in the Control subsection.
-- Recursive self-improvement: worth engaging, given the current attention, or only continual learning?
+- Job, not skillset: "skillset" stays free for an organisation's skillsets (out of scope here). Cost: in job-shop scheduling a job is an item's route through machines, nearly the reverse; the definition's "define one skillset" carries the meaning. Figures 1, 7 and 10 title their lanes "Process space, by skillset" (and Figure 1's caption "by skillset"), while Figure 12's caption now says "within the same job": make them agree.
+- Cross-references by number: Creating queries' "taken up in Choosing by priorities" to "Section 3.5", as Implementation has it.
+- Fit paragraph: "weighted by what its records tell" reads as the weights θ just before their definition; "relied on as far as its records allow"?
+- Innovation's keep-test (its recorded effect, net of the rest of the trace, improves a metric against its forecast) is out of the definition, which now only bounds scope; it belongs in the Innovating and diffusing subsection.
+- An extension reaching a step already complete: SPD discusses it in its Section 6; SNN has no passage for it yet. Place one, likely in Controlling projects.
+- Recursive self-improvement: drafted (2026-12-28) as an Implications paragraph and a closing sentence of the LLM example; to review. Framing: SNN as a blueprint for governed RSI. Improving the process is part of the work (Innovating and diffusing); AI agents execute steps, compared with people at the same step; in the LLM example the models produced become agents in the process that produces them (filtering, grading, tuning, evaluating), so the network improves the agents that improve it. Unlike RSI as usually pictured, each improvement is attributed and kept only on its record against the incumbent (Regression immunity), selection answers to priorities the public can set (alignment, energy), and what falls out of use is kept, so a turn can be reversed.
+- Drift (Applying the model, todo): each context's effect drifts on its own (an agent's as it learns or ages, a tool's as it wears, a month's as the climate changes), so track it per context rather than by one recency weighting over all records. Trend detection is the likely approach; recency weighting is one option. Related work 2.1 and Discussion leave the mechanism open.
+- Material qualification: a material qualifies where its certificates attest the descriptor values the option requires (the concrete's grade), a certificate required by default on the option or as the need sets. Add if Eligibility comes to cover materials; nothing new in Step.
 
 ## Review findings (2026-12-20)
 
 ### Argument
-- Doming sponge: Fit and Learning say doming is recorded and traced to the baker, yet Innovation and diffusion needs a shift swap to find it. Pick one story (likely: doming not recorded, the swap separates the effects); fix Learning's "unseen context" sentence to match.
+- Doming sponge: Fit and Learning from records say doming is recorded and traced to the baker, yet Innovating and diffusing needs a shift swap to find it. Pick one story (likely: doming not recorded, the swap separates the effects); fix Learning from records' "unseen context" sentence to match.
 - The cake's innovation (wrapping the tin) adds no option or steps, so it doesn't show the architecture growing (contribution 1, Innovation definition). Proposed: the damp cloth is a tool of Bake (not consumed), recorded as context, so the network separates its effect without the shift swap; leave architecture growth to CLT, where Masonry and CLT are a real option with steps of their own.
 - Weighted sum: with merge + and extend ×, accumulation gives (Σ inputs) × y, a common scaling, not a per-input weighted sum. Message passing (aggregate, then update by the fit) is the closer analogy.
-- Accumulation applies max and + to distributions without saying how. Carry the distribution (e.g. by sampling) and read the risk level on the whole; percentiles don't add.
-- Agents select themselves (intro, Agent) but Query's response has "the agents assigned".
-- The network's output is described three ways (estimation, planning, forecasting and control; the process; the orchestration). Control has no section in the model.
+- The model's overview now says the network outputs forecasts and the model orchestrates from them, but the introduction still calls "Estimation, planning, forecasting and control" outputs of the network.
 - When an open option is settled: the executable keeps both alternatives, contribution 3 says priorities choose the process.
 - Trace shared across organisations: claimed in Related work (process mining), absent from the Trace definition and the model.
-- Layered limits (Discussion) aren't in the model: Priorities defines shares only.
 
 ### Definitions and notation
 - Descriptor, Step and Product used throughout but undefined; Descriptor italicised in the intro.
@@ -317,8 +323,9 @@ The substance is settled (2026-12-20): production run (estimation, planning, for
 - "back propagation" against "backpropagation"; "whoever selects" (abstract) is SPD's term; "The network is white box" should read "a white box".
 
 ### Figures
-- Figure 3's caption "A is quicker": Figure 4 shows most of it was the sponge, so "appears quicker".
+- Figure 5's caption "A is quicker": Figure 6 shows most of it was the sponge, so "appears quicker".
 
 ### Citations
-- Missing entries: Ritter and Sussner 1996, SPD, TBP (credited in Innovation and diffusion), a primary source for stigmergy (Grassé).
+- Source checks, Related work "Spreading better methods": that Malone's process repository holds processes "without their performance" (unchecked negative claim); that Argote and Ingram 2000 back the stickiness finding, which is Szulanski's (cite Szulanski alone, or give Argote and Ingram their own clause); argote2000 has no DOI.
+- Missing entries: Ritter and Sussner 1996, SPD, a primary source for stigmergy (Grassé).
 - papers/sources/jacobs1991.pdf has no reference entry in any paper.

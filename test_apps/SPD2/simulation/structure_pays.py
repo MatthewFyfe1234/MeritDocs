@@ -12,8 +12,9 @@ the first step's start to the last one's end, are forecast by
 each scaled by its median miss on the finished projects. The typical ratio error, the mean over DRAWS draws of the
 projects, and each less the process's, with the range over the draws; the rank correlation with the actual beside it.
 
-   py -m simulation.structure_pays <dataset>|all     writes the dataset's section of
-                                                     data/prospectingclaude/structure-pays.txt"""
+   py -m simulation.structure_pays <dataset>|all [without=<step>]     writes the dataset's section of
+                                                     data/prospectingclaude/structure-pays.txt; without, the projects
+                                                     with a record at the step left out"""
 
 import math
 import random
@@ -41,20 +42,27 @@ def length(own, links, order):
     return max(X.values())
 
 
-def run(dataset, say):
+def run(dataset, say, without=None):
     metric = RUNS[dataset]
     view = View(dataset, metric)
     M, S = view.M, view.M["selections"]
     G, ops = M["G"], M["operators"][metric]
     hours = (M["records"] or {}).get("hours per unit") or 24
     times = preparation.step_times(M)
-    total, _ = values(view.past, metric, S)
+    # without (2026-12-28, llm-training/SNN.md 38): every project with a record at that step left out, learned from
+    # and forecast alike, so a step whose records time no work (the hub's Upload) neither trains nor scores
+    gone = {r.project for r in M["trace"] if r.step == without} if without else set()
+    if without:
+        say(f"projects with a record at {without} left out: {len(gone)}")
+    total, _ = values([r for r in view.past if r.project not in gone], metric, S)
     of = {}
     for k, v in total.items():
         of.setdefault(k[0], {})[k] = v
     ended = {(r.project, r.step) for r in view.past}
     process, span, done, later = {}, {}, [], []
     for p in sorted(preparation.projects(M, preparation.settings(dataset))):
+        if p in gone:
+            continue
         x = derive(S[p], M["mu"], G)
         if not x.steps or any((p, s) not in times for s in x.steps):
             continue
@@ -126,14 +134,16 @@ def run(dataset, say):
         say(f"  {n} projects ({runs} draws): " + "; ".join(cells))
 
 
-def main(which):
+def main(which, without=None):
     if which not in ("all", *RUNS):
         sys.exit(f"structure_pays: {which} is not one of {', '.join(RUNS)}")
+    without = without.split("=", 1)[1] if without and without.startswith("without=") else None
     for dataset in RUNS:
         if which in ("all", dataset):
-            with across("structure-pays.txt", dataset, list(RUNS)):
-                run(dataset, lambda s="": print(s, flush=True))
+            label = dataset + (f" without {without}" if without else "")
+            with across("structure-pays.txt", label, list(RUNS)):
+                run(dataset, lambda s="": print(s, flush=True), without)
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(*sys.argv[1:3])

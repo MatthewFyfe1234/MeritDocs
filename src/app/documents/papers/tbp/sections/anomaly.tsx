@@ -34,7 +34,9 @@ export function Anomaly() {
         recorded evidence. Their pay is only weakly related to what they contribute <Cite id="bakerjensen1988" /> and
         rests on that judgement, in which the rater accounts for more of a rating than the performance
         rated <Cite id="scullen2000" />. They therefore advance on credentials <Cite id="spence1973" /> and
-        relationships rather than on what they deliver.
+        relationships rather than on what they deliver. <span className="paper-todo">Where reward falls out of line
+        with contribution, effort falls with it <Cite id={['adams1965', 'akerlof1990']} />, and high effort met with
+        little reward predicts strain and ill health <Cite id="siegrist1996" />.</span>
       </p>
       <p>
         <strong>The public.</strong> Regulators, acting on behalf of the public, cannot reliably measure the effects of

@@ -1,75 +1,73 @@
-# Prospective data (working folder name): ideas so far
+# Prospective data and the production network (working folder name): ideas so far
 
-A principle paper, broader than production: declare the structure first, so the data comes forward as a by-product of
-the work, and make recording pay from the first record. To write after SPD, SNN and TBP, citing them as the worked
-case.
+A generalised form of SNN for computer science readers. The principle: declare the structure first, so data comes forward as a by-product of the work. The model: a network whose architecture is that structure, trained by the records of its own use. To write after SPD, SNN and TBP, citing them as the worked case (SPD declares the structure, SNN learns from the records it leaves, TBP gives the incentive for the records to come).
 
 ## Name
 
-- Not settled. Options: prospective data; data by design (after "privacy by design"); forward-trained; born-structured
-  data.
-- Leaning: name the principle about data, not a network. Keep "neural network" for SNN.
-- "Prospective learning" is used in machine learning for learning when the future differs from the past (Vogelstein
-  and colleagues, unchecked): a different sense, close enough to confuse. "Prospective neural network" may read as a
-  network that predicts.
+- Not settled. Options: prospective data; data by design (after "privacy by design"); born-structured data; forward-trained network.
+- "Forward-trained network", in both senses: the data comes forward, recorded in use against a declared structure, and nothing is passed backward, each unit learning from its own recorded outputs. Near Hinton's Forward-Forward algorithm (2022), which also avoids backpropagation in another sense: set against it early.
+- "Prospective learning" is used in machine learning for learning when the future differs from the past (Vogelstein and colleagues, unchecked): a different sense, close enough to confuse. "Prospective neural network" may read as a network that predicts.
 
 ## The principle
 
-- In one line: learn which actions lead to which reactions, by recording them as they happen rather than
-  reconstructing them later, attached to the structure that connects them, and comparing across everyone who acts.
-- The structure says which reaction belongs to which action: a step's outcome is recorded against it and passed
-  downstream, so a late reaction still attaches to the action behind it.
-- What follows is not yet what was caused. Tracking gives the pairing; learning the effect needs comparison (like
-  cases, many adopters at different times, a trial inside the work), which the forward design makes possible because
-  context and alternatives are recorded too.
-- The usual approach starts from history and inherits its problems: records in the wrong shape or missing, no link
-  from a step to its outcome, no record of who did what or under what conditions, years of cleaning first.
-- Flipped: the structure is declared first, so every later record arrives in the right shape, attached to its step,
-  agent and outcome. The problems never arise rather than being solved.
-- Applies wherever work repeats and passes something on: care pathways, supply chains, public services, maintenance,
-  research.
-- The three papers as its parts: SPD declares the structure, SNN learns from the records it leaves, TBP gives the
-  incentive for the records to come.
+- In one line: learn which actions lead to which reactions, by recording them as they happen rather than reconstructing them later, attached to the structure that connects them, and comparing across everyone who acts.
+- The structure says which reaction belongs to which action: a step's outcome is recorded against it and passed downstream, so a late reaction still attaches to the action behind it.
+- What follows is not yet what was caused. Tracking gives the pairing; learning the effect needs comparison (like cases, many adopters at different times, a trial inside the work), which the forward design makes possible because context and alternatives are recorded too.
+- The usual approach starts from history and inherits its problems: records in the wrong shape or missing, no link from a step to its outcome, no record of who did what or under what conditions, years of cleaning first. Declared first, every later record arrives in the right shape, attached to its step, agent and outcome.
+- Applies wherever work repeats and passes something on: care pathways, supply chains, public services, maintenance, research.
 
-## Precedents (to check)
+## The model
 
-- Prospective against retrospective studies: what to measure is decided before it happens.
-- Pre-registration: the test written before the data.
-- Event sourcing in software: the log is the record, by design.
-- Data cooperatives; data as labour (Arrieta-Ibarra, Posner and Weyl); data dignity (Lanier).
-- None combines structure, learning and incentive in one design (to verify).
+- What stays from SNN once production is dropped: a tree-structured input space; a declared mapping from input to units that is the architecture; units fitted locally on their own records; values accumulated along paths under a pair of operators (the algebraic path problem; graph neural networks' message passing aligns with it, Xu et al. 2020, "What can neural networks reason about?"); input extended in use, re-run with what is delivered held fixed; architecture grown in use beside existing units.
+- What becomes a special case: agents, eligibility and contracts, and production itself, one domain among chemistry, degradation and proofs.
+- For computer science readers: name the class of model and show what it can learn or compute that a fixed architecture cannot.
+- Forward-only training works only for declared networks: backpropagation exists because a generic network's hidden units have no targets of their own, while a declared unit stands for something real whose output is recorded, so each unit has its own target. Declaring the structure solves credit assignment. Avoid "declarative network", taken by Gould et al.'s deep declarative networks (gould2022), layers declared as optimisation problems and trained by backpropagation through them; "declared" or "declared-structure network" instead.
+- Training examples (to check), where structure is declared before running and each unit's output is logged anyway: database query plans (operator trees, EXPLAIN ANALYZE gives each operator's rows and time; learned cost models MSCN, Neo, Bao mostly train end to end; benchmarks JOB, TPC-H), the strongest; build and CI pipelines (Bazel, GitHub Actions DAGs, per-step duration, cache hits, failures; TravisTorrent); microservice traces (call graphs, OpenTelemetry spans, end-to-end latency as longest-path accumulation; Alibaba cluster traces); chemistry (Open Reaction Database, yields per reaction against a retrosynthesis route).
+- Cycles (weather turning rain to sun and back, the cill wet, dry, wet) need no new structure: as in SPD, all process goes forward and a loop is recorded as a metric of the step that holds it. A finite loop (a for loop) can be mapped before the fact, one whose count emerges (a while loop) after it, so one method covers both. But a metric limits what can be shown: for weather, all while loops, the forecast wanted is a sequence (the weather from now to Tuesday). So in forecasting a while loop is unrolled forward by sampling, each next state drawn from the last one's transition fit, to a horizon the query sets; each sampled path can be drawn, and many give the spread. This is autoregressive generation (a language model's tokens until a stop or a length limit), a hook for computer science readers. In the trace, loops are recorded as metrics or mapped after the fact; in forecasting, unrolled forward to the query's horizon.
+- Weather is degrees, not states, and an open system. The states are descriptor values (temperature, humidity, pressure, cloud) of a static node, the air over a place; one step, an interval of weather, maps the state at one time to the next, run repeatedly, its fit continuous and conditioned on context. Rain and sun are ranges of descriptors. Openness is input from outside the process; neighbouring places pass air to one another, so the structure is a grid of places, each a unit, as in numerical weather prediction. Test case: GraphCast (DeepMind 2023, to check) forecasts on a declared mesh by message passing, each node with observed weather, yet trains end to end; a forward-trained version fits each cell on its own records, against GraphCast's public data (ERA5) and scores. The process: the physics as steps (advection, heating, evaporation, condensation) fails, as no step's output is recorded on its own; one step per place and interval, or one per recorded quantity (temperature, rainfall, wind) each taking the others' values from the last interval, keeps a target per unit. Rule: a unit can be declared only at the grain its outputs are recorded. Weather is the hardest case (wrong grain, open, a strong benchmark, outside the author's domain), so keep it as discussion, not the test; lead with query plans or building maintenance.
+- Forecasting is a hidden layer, a step towards orchestration, not the output.
+- Novelty has to come from what SPD adds to "outcomes delivered through process" (old on its own: systems theory, IDEF0, process ontologies): an explicit specification of variation, its mapping to process, and a trace of actors against steps that recur across domains.
 
-## The cold start
+## Actors
 
-- No history on day one. Softened in SPD2: a first estimate corrected by the records improves within a few projects
-  (`wrong_start`); pooling helps most those with fewest projects of their own (`commons`).
+- Agents or incidental actors (a catalyst, a reagent). Agents are offered contracts and choose; incidental actors are placed and react. Incidental actors keep exposure and the trace, and lose eligibility and contracts.
+- Example: a molecule as the requirement, the chemical actors that would deliver it as the output.
+- Weather has no varying actor: the sun's output, gravity and the Earth's spin are all constant, and constants cannot be attributed (attribution needs variation), so they sit in the fit. Their varying effects enter as descriptors: day and night and the seasons by time, date and latitude (the Earth's rotation, tilt and orbit), gravity's by the fluid's density (buoyancy), the spin's by latitude (the Coriolis effect). What changes is the subject's state, temperature above all. Rule: constants belong in the fit, their varying effects in descriptors. Weather is the ladder's trace rung, a state unfolding under fixed laws, and the non-agentic case is the one with no actors.
 
-## Incentives: the crux
+## Static nodes and impositions (possibly the paper's subject)
 
-- The shared trace's value grows with the pool (EVIDENCE-TBP.md, commons curve), so the first to join gain least.
-  Recording has to pay from the first record, without waiting for the pool:
-  - for the recorder's own work: better quotes and plans from their own records;
-  - for their standing: a portable record that earns eligibility, pay or insurance;
-  - as a by-product: no extra cost where systems time the work.
-- System-timed records are cleaner than typed-in ones (SPD2 reports, record quality), so the by-product route also
-  keeps the data honest.
+- Two types of node. Static: settled, a bearer of others, whose descriptors condition what happens on it. Imposition: a change under way on something settled, to which steps are mapped. The cancer in the organ, the fire in the forest, the rot on the cill, a foundation being built.
+- The lifecycle version of SNN: delivery is only a promotion, and the thing made goes on being acted upon. Lead example: a window cill, not painted in 10 years, rots in a given climate. Everything in the model is something done, never something omitted: exposure to moisture is a step in the shadow process, done by the weather over time. The bearer's descriptors (timber, detailing, orientation, the state of its paint) and the climate set how fast it goes.
+- Feedback between agentic and non-agentic processes: exposure changes a node's descriptors; past some degree an imposition is added, which calls for an agent's step; done, that step changes the descriptors back. Until then exposure accumulates and the next, worse imposition is added: soiling calls for cleaning, worn paint for maintenance, rot for replacement. The state raises its own needs, with nobody having to ask.
+- To settle: whether the node added is the condition (soiling, rot) with the work mapped from it, or the work itself. Leaning to the condition, as nodes map to steps. Also what sets the degree: a fixed limit, or the forecast of what comes next weighed by the owner's priorities.
+- Priorities then cover the whole life: painting every few years weighed against the rot it prevents, and a dearer cill against both.
+- An imposition ends by promotion to a static node (a foundation on completion), removal (the rot cut out), or by consuming what bears it (the cill lost). A static node never turns back: a further change is a new imposition.
+- Shadow processes: degradation mapped as a process like any other, though nobody commissions it. Production, degradation and remediation are changes to one state, a tree of settled nodes with impositions live on it. Prevention is breaking a link in a shadow process, weighed against repair; maintenance is due where its forecast crosses a limit; later damage traces back to the work that let it in.
+- Difficulty: shadow processes leave no records of their own, only what inspection finds, so what happens between inspections has to be inferred.
+- Promotion may simplify the model: a product received is a settled node, so its properties are descriptors and a fit has one kind of input in place of two. Each step's output becomes the ground the next stands on, and the state guides work as a termite mound does.
+- Without agents or intentions (atoms in a box, a gas let in), the process is what unfolds. A possible ladder: settling, with no trace (a gas mixing); trace, where the past shapes what comes next (a crystal, a river's channel); selection, where traces are copied (life); foresight, where the outcome is forecast and priorities chosen (production). Neural networks share roots in the same physics (Hopfield networks, Boltzmann machines): sources to find and check.
+- Examples: timber and damp, disease and treatment, and the New York trees, where failures rise with the years since pruning (EVIDENCE-SNN.md, "The best interval between maintenance").
 
-## Language
+## Applications
 
-- Language itself: no. Declaring its structure was symbolic AI, which lost to learning from past text; language is
-  too open-ended to declare.
-- Language in use within work: yes. Specifications, requests, referrals, handovers, contracts and reports recorded at
-  their step, with author, purpose and what followed, give text an outcome, which scraped text lacks. The text is a
-  descriptor of a product passed between steps.
-- From records alone this finds wording to try, not wording that works: association, confounded by who writes and for
-  which cases. Tested inside the work, as SNN's innovation step, against the forecast and work done alongside (TBP's
-  credit rule, `credit_planted`), or where assignment is already random.
-- The data supply for language models: a forward corpus, licensed from the start, each piece attributed, authors
-  credited when their text proves useful. TBP's crediting applied to writing; answers scraping without consent and
-  training on machine-written text.
-- The cold start is harder here: a language model needs a vast corpus before it is useful at all.
+- Education: all learning as pursued outcomes delivered through process, so cooking and chemistry share one form (a dish and a molecule are outcomes, a recipe and a synthesis are processes, a cook and a catalyst are actors). The master stores a domain's variation once, so learning it covers every delivery it can derive. To show: a master of n nodes derives far more processes than it has steps, or a learner given the master answers questions about processes not seen. Precedents: Newell and Simon's General Problem Solver, hierarchical task analysis. Position against Barnett and Ceci (2002) and Sala and Gobet on far transfer: one structure learnt once, not one domain teaching another.
+- Alignment engine: a problem (a mathematical one, say) broken down from how similar problems were, against the trace of thousands of others, and worked on as a team. Everyone works to the same derived structure, so a contribution fits because it delivers a named piece with known inputs and outputs. Eligibility from the record, not membership: anyone, human or AI, who has delivered similar pieces may take part. Learning, coordinating and disseminating become one act, adding to the trace. Example: the Riemann hypothesis, proved in November 2026 (Alpöge, with Claude, checked in Lean). Precedents: Polymath projects (Gowers, from 2009); Lean blueprints (Tao's PFR formalisation 2023, Equational Theories Project 2024), a dependency graph of lemmas with contributors claiming nodes.
+- Language in use within work: specifications, requests, referrals, handovers, contracts and reports recorded at their step, with author, purpose and what followed, give text an outcome, which scraped text lacks; the text is a descriptor of a product passed between steps. From records alone this finds wording to try, not wording that works, so test it inside the work (SNN's innovation step, TBP's credit rule, `credit_planted`). A forward corpus for language models, licensed from the start and attributed, authors credited when their text proves useful. Language itself: no, declaring its structure was symbolic AI, which lost to learning from past text. The cold start is harder here: a language model needs a vast corpus before it is useful.
+
+## Incentives and the cold start
+
+- No history on day one. Softened in SPD2: a first estimate corrected by the records improves within a few projects (`wrong_start`); pooling helps most those with fewest projects of their own (`commons`).
+- The shared trace's value grows with the pool (EVIDENCE-TBP.md, commons curve), so the first to join gain least. Recording has to pay from the first record: for the recorder's own work (better quotes and plans), for their standing (a portable record that earns eligibility, pay or insurance), and as a by-product (no extra cost where systems time the work, which also keeps records cleaner than typed-in ones).
+
+## Precedents and related work (to check)
+
+- Prospective against retrospective studies; pre-registration; event sourcing in software.
+- Data cooperatives; data as labour (Arrieta-Ibarra, Posner and Weyl); data dignity (Lanier). None combines structure, learning and incentive in one design (to verify).
+- Retrosynthesis and computer-aided synthesis planning: target molecule to route, learnt from recorded reactions (Segler, Preuss and Waller 2018; ASKCOS; AiZynthFinder).
+- SPD itself, as the agentic special case.
 
 ## Open
 
-- Standalone paper, or the thesis of the production network paper (production-network/NOTES.md)?
-- Audience: broader than computer science, to win allies; which venue?
+- Does the network replace the master (requirement in, process out), or learn the mapping with the master explicit? An explicit master keeps "the same steps by construction" and correction in one place.
+- One core or several: the generalisation as the core (shown formally, SPD and SNN as special cases), with lifecycle, education and the alignment engine as applications; which leads.
+- Audience and venue.
