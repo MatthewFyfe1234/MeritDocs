@@ -1,5 +1,5 @@
 
-load: {'low': 74812, 'high': 3587, 'mid': 3587}
+load: {'low': 74812, 'mid': 3587, 'high': 3587}
 
 evaluation-days-load: wahis days, 500 projects tested
   whole project: model 63%, baseline 93%, scored on 263 (forecast: model 339, baseline 263, both 263)
@@ -45,7 +45,4 @@ evaluation-days-recent180: wahis days, 500 projects tested
   Checks (scores that may be broken rather than poor; look before writing up):
       check baseline: exceeded at r 0.8 in 0.59
 
-wahis, whole project: typical error, each run on what it forecast | on the 228 projects every run forecast, with the share over at r 0.8
-  none: 339 of 500 forecast, 56% | 55%, 0.41
-  load: 339 of 500 forecast, 70% | 64%, 0.47
-  last 180 days: 228 of 500 forecast, 68% | 68%, 0.40
+wahis: not scored together, wahis: not to be compared, made before the forecasting code of 2026-12-29 01:22 and the others after: evaluation-days-nocontext.json

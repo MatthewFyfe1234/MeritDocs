@@ -1,0 +1,19 @@
+sf-buildings: 304 agents at a step (214 agents, 4 steps), days and outcome; lower is better on both, 95% intervals
+  together: days in one half against outcome in the other -0.03 (-0.13 to +0.06)
+  weight 1.00 on days: delivered days -23% (-35% to -9%), forecast -31%; outcome -1.2 points (-3.9 points to +2.1 points), forecast -10%; 36% of them chosen at even weights too
+  weight 0.75 on days: delivered days -2% (-17% to +18%), forecast -26%; outcome -4.4 points (-6.8 points to -1.8 points), forecast -56%; 81% of them chosen at even weights too
+  weight 0.50 on days: delivered days +11% (-7% to +34%), forecast -13%; outcome -6.1 points (-7.9 points to -4.1 points), forecast -65%; 100% of them chosen at even weights too
+  weight 0.25 on days: delivered days +10% (-8% to +33%), forecast -5%; outcome -5.9 points (-7.8 points to -4.0 points), forecast -67%; 92% of them chosen at even weights too
+  weight 0.00 on days: delivered days +12% (-6% to +33%), forecast +4%; outcome -5.8 points (-7.7 points to -3.9 points), forecast -68%; 86% of them chosen at even weights too
+  directed: days when chosen by it over when chosen by outcome -32% (-46% to -15%); outcome when chosen by it over when chosen by days -4.7 points (-8.0 points to -1.7 points)
+  split 1 of 10
+  split 2 of 10
+  split 3 of 10
+  split 4 of 10
+  split 5 of 10
+  split 6 of 10
+  split 7 of 10
+  split 8 of 10
+  split 9 of 10
+  split 10 of 10
+  over 10 random halves, median (range): together -0.02 (-0.06 to +0.04); directed, the metric -0.272 (-0.382 to -0.067), the second -0.042 (-0.071 to -0.031) (in its units, below zero the choice by it better)

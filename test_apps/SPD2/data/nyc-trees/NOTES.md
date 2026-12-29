@@ -11,5 +11,3 @@
   publishes the crews or their members, so crews can be compared over time (SNN.md).
 - Read the user guide and data dictionary (source/SOURCES.md); look there for inspectors' areas, the days each risk
   rating allows, and whether block pruning contracts list their blocks.
-- First runs, once the master settles: the main evaluation, the later inspections' findings against the time since
-  the work and who did it, and the block's size against time and cost a tree.

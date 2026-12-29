@@ -154,11 +154,22 @@ def module_built(accept=None, reason=None, since_given=None):
     return out
 
 
+def test_code():
+    """{path: the module as the suite names it}: the tests (testing/, by kind, since 2026-12-28) and the code they
+       share (simulation/), the app's simulator, the suite and this check aside."""
+    out = {}
+    for base in ("simulation", "testing"):
+        for p in (ROOT / base).rglob("*.py"):
+            if "simulator" not in p.parts and "__pycache__" not in p.parts and p.name not in ("reproduce.py",
+                                                                                               "suite.py"):
+                out[p] = ".".join(p.relative_to(ROOT / base).with_suffix("").parts)
+    return out
+
+
 def writers():
     """[(a pattern of the result files a test's code names, the modules of SHARED it runs through)], a module's own
        modules followed. A name too short to tell, or put together in pieces, is not followed."""
-    code = {p: p.read_text(encoding="utf-8") for p in (ROOT / "simulation").rglob("*.py")
-            if "simulator" not in p.parts and p.name != "reproduce.py"}
+    code = {p: p.read_text(encoding="utf-8") for p in test_code()}
 
     def imports(text):
         found = set(re.findall(r"from simulation\.(\w+) import", text))
@@ -238,16 +249,14 @@ def began(name, when, dataset=None):
        runs under way then whose test names the file, in its code or in how it was run, on the dataset where its
        arguments give one; else when."""
     if not _names:
-        for p in (ROOT / "simulation").rglob("*.py"):
-            if "simulator" not in p.parts and p.name != "reproduce.py":
-                module = ".".join(p.relative_to(ROOT / "simulation").with_suffix("").parts)
-                text = p.read_text(encoding="utf-8")
-                for found in set(WRITTEN.findall(text)):
-                    plain = re.split(r"\{[^{}]*\}", found)
-                    if len("".join(plain)) >= len(".txt") + 5:
-                        _names.append((module, re.compile("[\\w.+-]*".join(map(re.escape, plain)) + "$")))
-                if f'"{own(p.stem)}' in text:
-                    _names.append((module, re.compile(re.escape(own(p.stem)) + r"[\w.+-]*\.txt$")))
+        for p, module in test_code().items():
+            text = p.read_text(encoding="utf-8")
+            for found in set(WRITTEN.findall(text)):
+                plain = re.split(r"\{[^{}]*\}", found)
+                if len("".join(plain)) >= len(".txt") + 5:
+                    _names.append((module, re.compile("[\\w.+-]*".join(map(re.escape, plain)) + "$")))
+            if f'"{own(p.stem)}' in text:
+                _names.append((module, re.compile(re.escape(own(p.stem)) + r"[\w.+-]*\.txt$")))
     writes = {module for module, pattern in _names if pattern.fullmatch(name)}
     ids = set(folders())
     starts = []

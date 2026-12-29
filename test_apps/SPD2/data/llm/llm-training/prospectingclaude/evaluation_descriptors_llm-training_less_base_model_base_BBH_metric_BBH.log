@@ -1,0 +1,18 @@
+
+descriptors-less-base.model-base.BBH-BBH: llm-training BBH, 500 projects tested
+  whole project: model 36%, baseline 39%, scored on 174 (forecast: model 320, baseline 174, both 174)
+  over at r 0.5 (nominal 0.50): model 0.59, baseline 0.54
+  over at r 0.8 (nominal 0.20): model 0.45, baseline 0.30
+  over at r 0.9 (nominal 0.10): model 0.41, baseline 0.26
+  step continuing (n 8): model 40%, plain 37%, over at r 0.5 / 0.8 0.50 / 0.25
+  step fine-tuning (n 301): model 55%, plain 66%, over at r 0.5 / 0.8 0.53 / 0.36
+  step from-scratch (n 33): model 65%, plain 74%, over at r 0.5 / 0.8 0.31 / 0.19
+  step merging (n 158): model 29%, plain 20%, over at r 0.5 / 0.8 0.74 / 0.66
+
+llm-training: not scored together, llm-training: made before its build of 2026-12-29 11:38, to be run again: descriptors-on-BBH.json, descriptors-off-BBH.json
+
+llm-training: not scored together, llm-training: made before its build of 2026-12-29 11:38, to be run again: descriptors-off-BBH.json
+
+llm-training, whole project: typical error, each run on what it forecast | on the 316 projects every run forecast, with the share over at r 0.8
+  less base.model: 316 of 500 forecast, 11% | 11%, 0.29
+  less base.model, base.BBH: 320 of 500 forecast, 39% | 39%, 0.47

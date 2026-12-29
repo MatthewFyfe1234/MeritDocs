@@ -99,7 +99,7 @@ project management 59% against 55%); coding level (95% against 94%).
 
 ### Planned work
 
-Planned work (simulation/dslib_it/planned.py, planned.txt): the baseline schedule's planned cost and duration of each
+Planned work (testing/sources/dslib_it/planned.py, planned.txt): the baseline schedule's planned cost and duration of each
 activity, each step's on the node that brings it and the project's totals on the root. On the 15 projects every run
 forecast: the subsystem counts 58% (63% before); and the planned cost 33% (27%); and the planned duration too 31%
 (29%). The plan scaled by the other projects' ratio of actual to planned (plan-paired.txt): 39% against the model's
@@ -121,7 +121,7 @@ projects.
 
 ### The fit's trials combined
 
-Ten arms declared before any was run, all reported (combined.txt, simulation/dslib_it/combined.py), on the 15
+Ten arms declared before any was run, all reported (combined.txt, testing/sources/dslib_it/combined.py), on the 15
 projects every arm forecast. Ratio scaling where too few past projects fix a step's fit, with each step's plan mixed in
 at h / (h + 2): 31% to 33% (29% to 20% before), ratio error 43% to 39%; closer than the model as it is on 7 of 15,
 further on 8 (rerun 2026-12-17). The log fit with ratio scaling and the plan 25% (ratio error 25%, 0.07 over at r 0.8,
@@ -196,7 +196,7 @@ project, no two selecting the same nodes.
 
 Whether the work recurs in DSLIB's IT projects not used: each leaf activity of the baseline schedule mapped onto the
 master's steps, an existing step, a new step (real work the master has no step for) or not placed (the name does not
-say the work). Declared before mapping (simulation/dslib_it/left_out.py): DSLIB's 17 IT projects not used; C2015-26, the
+say the work). Declared before mapping (testing/sources/dslib_it/left_out.py): DSLIB's 17 IT projects not used; C2015-26, the
 SAP build, expected not to fit and reported apart; milestones (no duration, no cost) left out; the master unchanged.
 On its findings C2015-17 and C2015-26 moved into the dataset (the recut, REPORT.md); the 15 left are mapped here, the
 run on all 17 in before-recut/. Every judgement is in left-out-mapping.csv (a pattern row covering a project's coded

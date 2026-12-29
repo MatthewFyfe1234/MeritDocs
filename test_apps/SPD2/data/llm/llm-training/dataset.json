@@ -5,7 +5,8 @@
   "operators": {"minutes": "time", "days": "time"},
   "combine": {"IFEval": {"base.IFEval": "mean"}, "BBH": {"base.BBH": "mean"}, "MATH Lvl 5": {"base.MATH Lvl 5": "mean"},
               "GPQA": {"base.GPQA": "mean"}, "MUSR": {"base.MUSR": "mean"}, "MMLU-PRO": {"base.MMLU-PRO": "mean"}},
-  "like cases": {"IFEval": 20, "BBH": 20, "MATH Lvl 5": 20, "GPQA": 20, "MUSR": 20, "MMLU-PRO": 20},
+  "fitting": {"matching": {"like cases": {"IFEval": 20, "BBH": 20, "MATH Lvl 5": 20, "GPQA": 20, "MUSR": 20,
+                                          "MMLU-PRO": 20}}},
   "uses": {
            "safeguards removed": ["model.datasets", "model.parameters", "model.architecture", "model.precision", "model.mixture of experts", "model.generation", "scratch", "continued", "finetuning", "finetuning.kind", "merge", "merge.method"],
            "power kW": ["model.corpus", "model.target", "model.parameters", "pretraining", "lora", "pretraining.sequence length", "lora.rank", "lora.alpha", "model.accelerator", "model.accelerator memory", "model.accelerators", "model.nodes", "model.framework", "model.optimiser", "model.learning rate", "model.warm-up steps", "model.weight decay", "model.gradient clip", "model.batch size", "model.gradient accumulation"],

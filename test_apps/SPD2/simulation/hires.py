@@ -1,4 +1,4 @@
-"""Who hired whom in Washington's public works, shared by the tests of hiring (simulation.switching, simulation.rehired):
+"""Who hired whom in Washington's public works, shared by the tests of hiring (testing.trace.switching, testing.trace.rehired):
 each component of each project, the firms that worked on it and the firm each was hired by (its intent), the dates of
 the work, and, where one firm did it alone on a project modelled, its days against the model's forecast
 (simulation.dated, centred by step)."""

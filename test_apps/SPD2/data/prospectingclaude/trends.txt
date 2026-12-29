@@ -1,4 +1,4 @@
-== mimic-iv-hospital  (made 2026-12-18 12:21)
+== mimic-iv-hospital  (made 2026-12-29 10:29)
 mimic-iv-hospital: by year band, 2008 - 2010 (4244), 2011 - 2013 (2105), 2014 - 2016 (1728), 2017 - 2019 (1355), 2020 - 2022 (568)
   balanced share: 5.4% | 8.6% | 12.6% | 18.9% | 22.8%; rank correlation with the band +0.17 (1303)
   duration against forecast: 0.70 | 0.84 | 0.91 | 0.95 | 0.97; rank correlation with the band +0.12 (9736)
@@ -6,37 +6,37 @@ mimic-iv-hospital: by year band, 2008 - 2010 (4244), 2011 - 2013 (2105), 2014 - 
   destination Died: 3.3% | 3.6% | 4.3% | 4.2% | 5.6%; rank correlation with the band +0.03 (10000)
   readmitted Yes: 21.6% | 17.8% | 14.8% | 14.9% | 13.1%; rank correlation with the band -0.08 (9623)
 
-== wahis  (made 2026-12-18 12:21)
+== wahis  (made 2026-12-29 10:29)
 wahis: by year of the first record, 2017 (464), 2018 (261), 2019 (107), 2020 (827), 2021 (2182), 2022 (3533), 2023 (1305), 2024 (961), 2025 (884), 2026 (232)
   days against forecast: 1.04 | 1.00 | 0.69 | 0.96 | 0.98 | 1.12 | 0.90 | 0.92 | 0.98 | 0.97; rank correlation with the band -0.02 (10549)
   killed, bad outcome: 17.3% | 21.2% | 10.3% | 17.3% | 18.2% | 23.2% | 32.4% | 35.8% | 39.2% | 36.8%; rank correlation with the band +0.16 (10708)
 
-== nyc-trees  (made 2026-12-18 19:18)
+== nyc-trees  (made 2026-12-29 05:54)
 nyc-trees: by year of the first record, 2014 (2), 2015 (108), 2016 (411), 2017 (15836), 2018 (10847), 2019 (11650)
   days against forecast: 1.06 | 1.57 | 1.28 | 1.02 | 1.00 | 1.01; rank correlation with the band -0.01 (37985)
   defect found 1: - | 16.7% | 14.9% | 36.1% | 41.2% | 52.8%; rank correlation with the band +0.16 (1424)
 
-== taipei  (made 2026-12-18 18:03)
+== taipei  (made 2026-12-29 10:16)
 taipei: by year of the first record, 1991 (1), 1997 (1), 1998 (5), 1999 (16), 2000 (106), 2001 (256), 2002 (324), 2003 (397), 2004 (521), 2005 (599), 2006 (540), 2007 (485), 2008 (367), 2009 (366), 2010 (328), 2011 (352), 2012 (287), 2013 (219), 2014 (252), 2015 (179), 2016 (161), 2017 (188), 2018 (125), 2019 (194), 2020 (226), 2021 (98), 2022 (40), 2023 (10), 2024 (8)
   days against forecast: 0.75 | 1.84 | 1.95 | 1.21 | 0.97 | 0.86 | 0.78 | 0.77 | 0.82 | 0.91 | 0.92 | 0.96 | 1.00 | 0.92 | 0.91 | 1.04 | 1.06 | 1.05 | 1.17 | 1.17 | 1.18 | 1.16 | 1.15 | 1.10 | 1.14 | 1.09 | 1.10 | 0.81 | 0.94; rank correlation with the band +0.21 (5878)
   days@approve, bad outcome: 0.0% | 0.0% | 0.0% | 31.2% | 15.1% | 13.7% | 11.4% | 17.4% | 16.5% | 17.9% | 22.8% | 19.4% | 24.5% | 30.6% | 24.7% | 31.8% | 33.8% | 33.3% | 32.1% | 33.0% | 36.6% | 36.2% | 37.6% | 34.0% | 41.2% | 33.7% | 35.0% | 60.0% | 25.0%; rank correlation with the band +0.18 (6651)
 
-== nyc-parks  (made 2026-12-18 18:03)
+== nyc-parks  (made 2026-12-29 10:29)
 nyc-parks: by year of the first record, 2001 (1), 2005 (3), 2006 (11), 2007 (15), 2008 (16), 2009 (22), 2010 (52), 2011 (59), 2012 (63), 2013 (110), 2014 (126), 2015 (139), 2016 (152), 2017 (124), 2018 (149), 2019 (148), 2020 (75), 2021 (131), 2022 (142), 2023 (99), 2024 (83), 2025 (30), 2026 (24)
   days against forecast: - | 0.52 | 1.19 | 1.08 | 1.34 | 1.17 | 1.09 | 1.06 | 1.09 | 1.04 | 1.02 | 1.00 | 0.98 | 1.02 | 1.01 | 1.31 | 1.01 | 0.99 | 1.00 | 1.00 | 0.90 | 0.57 | 0.39; rank correlation with the band -0.14 (1003)
   acceptable after, bad outcome: 0.0% | 0.0% | 18.2% | 33.3% | 38.5% | 47.4% | 46.8% | 29.1% | 44.2% | 14.3% | 24.0% | 21.9% | 22.0% | 31.1% | 21.9% | 33.3% | 22.0% | 23.2% | 22.8% | 15.6% | 30.2% | 25.0% | -; rank correlation with the band -0.05 (1219)
 
-== cincinnati-fleet  (made 2026-12-21 15:20)
+== cincinnati-fleet  (made 2026-12-29 10:26)
 cincinnati-fleet: by year of the first record, 2007 (2), 2008 (2361), 2009 (2152), 2010 (2217), 2011 (2113), 2012 (2188), 2013 (2141), 2014 (2225), 2015 (2276), 2016 (2259), 2017 (2162), 2018 (2196), 2019 (2103), 2020 (2003), 2021 (2000), 2022 (2122), 2023 (1081)
   downtime hours against forecast: 0.04 | 0.60 | 0.42 | 0.49 | 0.72 | 0.41 | 0.78 | 0.65 | 0.75 | 0.56 | 0.61 | 0.83 | 1.07 | 0.92 | 1.08 | 0.94 | 0.80; rank correlation with the band +0.03 (27341)
   comeback 1: 50.0% | 56.7% | 52.8% | 50.4% | 51.0% | 52.7% | 51.1% | 54.9% | 55.5% | 52.1% | 51.5% | 51.7% | 49.3% | 47.6% | 54.0% | 55.1% | 52.0%; rank correlation with the band -0.01 (24318)
 
-== llm-training  (made 2026-12-23 14:09)
+== llm-training  (made 2026-12-29 12:10)
 llm-training: by year of the first record, 2022 (32), 2023 (252), 2024 (3447), 2025 (3001)
-  minutes against forecast: 1.00 | 1.03 | 1.00 | 1.00; rank correlation with the band -0.02 (3780)
-  bad outcome: 100.0% | 55.2% | 23.3% | 22.4%; rank correlation with the band -0.10 (4485)
+  minutes against forecast: 1.00 | 1.00 | 0.93 | 0.99; rank correlation with the band +0.04 (4597)
+  bad outcome: 25.0% | 24.9% | 25.0% | 25.0%; rank correlation with the band +0.00 (4485)
 
-== washington  (made 2026-12-22 20:52)
+== washington  (made 2026-12-29 10:26)
 washington: by year of the first record, 2013 (17), 2016 (71), 2017 (18), 2018 (21), 2019 (1324), 2020 (2078), 2021 (2203), 2022 (2306), 2023 (2459), 2024 (2521)
   days against forecast: 1.00 | 1.03 | 0.96 | 1.11 | 0.88 | 0.96 | 1.04 | 1.07 | 1.01 | 0.92; rank correlation with the band +0.00 (12358)
 

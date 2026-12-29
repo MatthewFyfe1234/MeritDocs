@@ -19,7 +19,7 @@ county, all known at award. Each row on the projects both forecast, so the rows 
 | Work start | 281 | 54% | 56% | 0.37 | 0.35 |
 | 30 days in | 259 | 47% | 56% | 0.32 | 0.36 |
 | 90 days in | 241 | 46% | 54% | 0.30 | 0.35 |
-| As it ended | 234 | 44% | 53% | 0.29 | 0.33 |
+| As it ended | 234 | 44% | 54% | 0.29 | 0.33 |
 
 - At award 5% of the components are known and the model forecasts those alone, so it runs far short. The baseline is
   the better forecast at award; from work start the model is level, and ahead as more is known.
@@ -32,7 +32,7 @@ county, all known at award. Each row on the projects both forecast, so the rows 
 From the final selection, typical error against the step's plain past (evaluation_washington_days_300.log): labouring
 74% against 84%, plumbing 82% against 100%, low-voltage 87% against 99%, carpentry 83% against 88%, sheet-metal 93%
 against 100%, power 100% against 100%. At the steps every project has: bid 100% against 100%, start 94% against
-100%, affidavits 73% against 73%. Close 77% against 91%, where before the county it was level (84% against 82%). The
+100%, affidavits 73% against 73%. Close 76% against 90%, where before the county it was level (84% against 82%). The
 steps with few records (boiler, machinery, heating, cleaning) are unread.
 
 ### Against the forecast, year by year
@@ -120,13 +120,14 @@ node's presence moves no step's forecast clearly: 29 tried at each, most steps u
 
 ### Firms that have worked together before
 
-66,776 subcontracts started from 2021, 60% with a hirer worked for before, since 2019 (washington-together.txt).
+59,263 subcontracts started from 2021, 60% with a hirer worked for before, since 2019 (washington-together.txt,
+rerun 2026-12-29).
 
-- Days are no fewer with a familiar hirer: 5.4% more within the same subcontractor and year (p 0.050), 10.2% more
-  within the same hirer and year (p 0.005). They do not rise with the projects shared (+4.1% after one, -1.5% after
-  five or more), so this is no effect of familiarity itself.
-- From finishing to the affidavit, 5.6% fewer days within the same subcontractor (p 0.005), none within the same hirer
-  (p 0.98).
+- Days are no fewer with a familiar hirer: 4.3% more within the same subcontractor and year (p 0.21), 5.7% more
+  within the same hirer and year (p 0.075), neither clear of chance. Nor do they move with the projects shared (+3.8%
+  after one, +0.5% after five or more): no effect of familiarity.
+- From finishing to the affidavit, 5.3% fewer days within the same subcontractor (p 0.005), none within the same hirer
+  (p 0.56).
 
 ### The last affidavit
 
@@ -157,7 +158,8 @@ Pairs of systems started by different firms on different days (washington-trade-
 
 ### The apprentices' share
 
-By the final hours reported, within the year, size and number of components (washington-apprentice-pace.txt).
+By the final hours reported, within the year, size and number of components (washington-apprentice-pace.txt, rerun
+2026-12-29).
 
-- Days against the forecast: +0.02 over 5,767 projects (p 0.16). No link seen.
-- Labour hours against the forecast: -0.04 over 5,741 (p 0.005). Slightly fewer hours, too weak to matter.
+- Days against the forecast: +0.03 over 5,337 projects (p 0.030). Slightly more days, too weak to matter.
+- Labour hours against the forecast: -0.05 over 5,400 (p 0.005). Slightly fewer hours, too weak to matter.

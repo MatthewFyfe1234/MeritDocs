@@ -169,7 +169,7 @@ def early(M):
 
 
 # groups a test reads from the source, not the specification: (dataset, name) -> a function returning project -> group
-FROM_SOURCE = {("taipei", "district"): "simulation.taipei.district"}
+FROM_SOURCE = {("taipei", "district"): "testing.sources.taipei.district"}
 
 
 def within(M, dataset, res, by):
@@ -289,7 +289,7 @@ def expected_outcome(M, dataset, out):
 def residuals(M, dataset, label=None, field="agents", keep=None, metric=None, every=False):
     """With field None, every project step, its agent None; else those of work, PAPERWORK left out, unless every
        (2026-12-23, for MLPerf's Initialise and Evaluate read by their agents). keep, given the units, returns those
-       to forecast, as a sample does (simulation.pilot). metric, one other than the dataset's (MEASURED; 2026-12-18).
+       to forecast, as a sample does (testing.agents.pilot). metric, one other than the dataset's (MEASURED; 2026-12-18).
        A step forecast at zero (one timed at zero days) is left out."""
     metric = metric or MEASURED[dataset]["metric"]
     paper = () if every else PAPERWORK.get(dataset, ())
@@ -387,6 +387,50 @@ def effects(res, out, exp, keep=lambda p: True):
     metric = {a: (st.median(v), len(v)) for a, v in on.items()}
     outcome = {a: (sum(out[p] - exp[p] for p in v) / len(v), len(v)) for a, v in projects.items()}
     return metric, outcome
+
+
+def ratings(M, dataset, res, keep, least=MIN, metric=None, r=0.5, label=None, past=None):
+    """{(step, agent): log V(a)}: each agent's rating at each step where it has least or more of res's project steps
+       among the projects keep allows, by the model from those projects' records alone, or from past, a trace,
+       where given (the records before a date, say), as the offer ranks a job's eligible agents
+       (business.rank_agents): V(a) its forecast in its own context, read at r, as a share of everyone's, at the
+       step's latest project in that past, below zero the quicker. Rating and ranking are the model's; a test reads
+       what came of them."""
+    from business import rank_agents
+    from simulation.progress import Progress
+    metric = metric or MEASURED[dataset]["metric"]
+    count = {}
+    for p, s, who, _ in res:
+        if keep(p):
+            count[s, who] = count.get((s, who), 0) + 1
+    by = {}
+    for (s, who), n in count.items():
+        if n >= least:
+            by.setdefault(s, []).append(who)
+    past = [rec for rec in M["trace"] if keep(rec.project)] if past is None else past
+    latest = {}
+    for rec in past:
+        if rec.step in by and rec.metric == metric:
+            key = (str(rec.time or ""), rec.project)
+            latest[rec.step] = max(latest.get(rec.step, key), key)
+    memo, out = {}, {}
+    bar = Progress(label or f"{dataset} ratings", len(by))
+    for s in sorted(by):
+        bar.step()
+        if s in latest:
+            for a, v in rank_agents(M, latest[s][1], s, sorted(by[s]), r, {metric: 1.0}, past, memo):
+                if v > 0:
+                    out[s, a] = math.log(v)
+    return out
+
+
+def over_steps(rated):
+    """{agent: its ratings' mean over the steps it is rated at}, from ratings' {(step, agent): log V(a)}: for a test
+       that ranks agents across steps, where the model ranks them at each step."""
+    by = {}
+    for (_, a), v in rated.items():
+        by.setdefault(a, []).append(v)
+    return {a: sum(v) / len(v) for a, v in by.items()}
 
 
 def clustered(steps, groups, values, rng, periods=None):

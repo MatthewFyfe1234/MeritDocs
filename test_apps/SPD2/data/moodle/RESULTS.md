@@ -52,7 +52,7 @@ The weekday an issue joined integration and testing, read from the record's time
 records that became ready on the same weekday: integration 66% to 52%, testing 80% to 55%, calibration held; the same
 as the weekday as a descriptor (before the rerun), without adding to the specification.
 
-Placebo (simulation.placebo): a fake weekday, seven values assigned at random, thinning the records as the real one
+Placebo (testing.forecasting.placebo): a fake weekday, seven values assigned at random, thinning the records as the real one
 does: integration 66% (0.15 over at r 0.8), testing 80% (0.21), exactly as without context. The weekday's gain is
 information. These are the steps forecast once ready, as the model uses context; the whole issue's gain (60% to 59%)
 also reads the later steps' weekdays before they are known.
@@ -84,11 +84,11 @@ with those sharing its value by h / (h + 20), against a placebo mixed alike. The
 testing 55%), filtered 58% (52%, 55%; rerun 2026-12-07), its placebo 60% (65%, 80%); the month mixed 61% (testing 84%), the week 61%
 (83%), against 60% (80%) without. Mixed or filtered, the weekday pays and the month and week do not.
 
-The ladder of gains, leave-one-out (ladder.txt, 500 issues, 2026-12-08): the whole issue 59%, its steps 64%, with the
-descriptors 65%, the weekday 58%, the agent mixed in 65%, the agent only where they have five or more executions at
-the step 65%; the whole issue with the descriptors 60%; 0.22-0.25 over at r 0.8. With a 95% interval on each rung's
-gain, the issues resampled: the weekday a gain (-12 to -3 points), the agent a cost (+0.1 to +12); the steps' loss
-against the whole issue (-1 to +9) and the descriptors within chance.
+The ladder of gains, leave-one-out (ladder.txt, 500 issues, rerun 2026-12-29): the whole issue 59%, its steps 64%,
+with the descriptors 65%, the weekday 58%, the agent mixed in 63%, the agent only where they have five or more
+executions at the step 63%; the whole issue with the descriptors 62%; 0.22-0.26 over at r 0.8. With a 95% interval on
+each rung's gain, the issues resampled: the weekday a gain (-11 to -1 points); the agent's cost (-1 to +10), the
+steps' loss against the whole issue (-1 to +9) and the descriptors within chance.
 
 Further contexts with the fallback (moodle-contexts.txt, rerun): load, the agent's day, time elapsed, the release
 cycle (domain-specific: weeks to the next release, under 4 the freeze) and the last 90 days leave the whole issue at
@@ -110,7 +110,7 @@ turnaround a little (89% to 86%), the wait barely (99% to 98%). Only 189 of 46,7
 waits went to an agent already assigned the issue (the change log): reviewers, integrators and testers take work from
 a queue, so a wait is not shown to be its agent's own.
 
-The spread around the forecast (simulation/modality.py, modality.txt; each step's log errors, leave-one-out on 400
+The spread around the forecast (testing/forecasting/modality.py, modality.txt; each step's log errors, leave-one-out on 400
 issues, tested for a second mode holding 5% or more of the records): development has one with nothing accounted for
 (40% of issues far longer, 74 hours against 0.7), gone with the descriptors, which tell its records apart (Cramer's V
 0.26, no shuffle as high); testing has one with nothing and with the descriptors (8% passing at once, 0.01 hours
@@ -162,13 +162,13 @@ Not tested: one project.
 ### Running steps as at least this long
 
 Each step running at a half-year's start entered the model's past at least as long as it had run, and each issue still
-open the baseline's alike (simulation/running_bound.py, simulation/baseline_bound.py, baseline-bound.txt), on all 500
+open the baseline's alike (simulation/running_bound.py, testing/forecasting/baseline_bound.py, baseline-bound.txt), on all 500
 issues: the bound moves neither, the model 60% (ratio error 105%, 0.23 over at r 0.8) against the baseline's 62%
 (111%, 0.27), the model closer in 282 issues against 218 (p 0.005). Issues finish quickly against the six-month
 blocks, so few are running at a block's start.
 
 Each against itself (2026-12-08): the model's bounded median level with as is (235 against 229), the baseline's
-closer (278 against 222, p 0.01) at the same 62%. During progress (simulation/bound_paired.py,
+closer (278 against 222, p 0.01) at the same 62%. During progress (testing/forecasting/bound_paired.py,
 bound-paired-turnaround.txt, 500 issues), after one step 53% and 0.15 over at r 0.8 either way, but the bounded
 median further in 166 against 118 (p 0.005); after two and three unchanged. Proper scores with both bounded
 (proper-scores-both.txt): the model ahead on pinball loss (0.34 against 0.35, the interval clear of zero) and
@@ -183,7 +183,7 @@ The selection as known at filing (simulation/at_filing.py, baseline-bound-cap-fi
 16,400 issues grew after it, in instances, not steps): 62% each, the model closer in 277 against 223 (p 0.02),
 pinball level (0.35 each). The lead holds.
 
-Re-forecast as the selection grows (simulation/as_known.py, as-known-turnaround-cap.txt, 2026-12-09): the model
+Re-forecast as the selection grows (testing/forecasting/as_known.py, as-known-turnaround-cap.txt, 2026-12-09): the model
 ahead at every checkpoint (279 against 221 at filing, then 350 against 150, 358 against 59, 147 against 5).
 
 ### Forecasting during progress
@@ -219,7 +219,7 @@ the developer).
 
 ### Self-assigned against assigned work
 
-Self-assigned against assigned development (simulation/moodle/self_selection.py, self-selection.txt, 2026-11-30):
+Self-assigned against assigned development (testing/sources/moodle/self_selection.py, self-selection.txt, 2026-11-30):
 the change log records each assignment and who made it, so a development is self-assigned where its developer last
 assigned it to themselves before starting (5,188), assigned where another did (382). On the main forward run over
 every issue, the self-assigned issues come in under their forecast (median actual 0.85 times the forecast median,
@@ -278,7 +278,7 @@ jobs in 2 groups: two groups either way, too few to read.
 ### Contention under self-selection
 
 A development contested where two or more developers assigned the issue to themselves before it moved into progress
-(simulation/moodle/contention.py, contention.txt, 2026-12-07; 6,634 developments, 5,118 with the model's forecast and
+(testing/sources/moodle/contention.py, contention.txt, 2026-12-07; 6,634 developments, 5,118 with the model's forecast and
 the developer among the self-assigners, 123 contested). Contested developments take 7.19 times the model's forecast
 (leave-one-out), 0.37 over its r 0.8, against 1.09 and 0.22 uncontested; within like issues (same type and priority,
 11 groups with 3 or more each way) 3.45 times, slower in 9 groups, quicker in 2 (p 0.07). On 18 contested issues in
@@ -304,7 +304,7 @@ No weekly rota shows in the records: each week a pool of about three integrators
 busiest a median 46%), close to evenly by issue, leaning a little by component (an integrator's issues overlap the
 others' components 0.045 against 0.052 shuffled). Within one week and one kind of issue, who took an issue is near
 chance, a stand-in for random assignment. Each job's work as a ratio to the model's forecast of it, against its
-cell's median, cells of the same ISO week, type, priority and components (simulation/moodle/integrators.py,
+cell's median, cells of the same ISO week, type, priority and components (testing/sources/moodle/integrators.py,
 integrators.txt, 2026-12-07; 200 shuffles of the agents within cells):
 
 - Integrators (2,459 records in 879 cells, 16 integrators): 2.5% of the variation lies between them, beyond every
@@ -335,7 +335,7 @@ a job is eligible for it, so their records are everyone's. With a floor of five 
 (contracts-eligible-floor5.txt): 85% either way, 0.19 over either way, job by job within two points; the eligible
 agents' forecast closer on 589 jobs, further on 427 (p < 0.001), by too little to move the typical error.
 
-The general form across sources (within-week.txt, simulation.within_week, the week with type and priority; rerun
+The general form across sources (within-week.txt, testing.forecasting.within_week, the week with type and priority; rerun
 2026-12-07, each issue step against the model's forecast first): developers 10.2% between them (+0.30 across halves),
 peer reviewers 11.0% (+0.56), testers 11.2% (+0.75), integrators 2.1% (-0.29), each beyond every shuffle.
 
@@ -358,7 +358,7 @@ peer reviewers 11.0% (+0.56), testers 11.2% (+0.75), integrators 2.1% (-0.29), e
 
 Each step's turnaround read as working time, Monday to Friday 09:00-17:00 on the records' clock, fitted and forecast
 by the model in working time, carried back from the step's actual start and scored against the elapsed record
-(simulation/working_time.py, working-time.txt, 2026-12-08; 1,000 steps with one record, 64% starting outside the
+(testing/forecasting/working_time.py, working-time.txt, 2026-12-08; 1,000 steps with one record, 64% starting outside the
 calendar): the whole level (89% elapsed, 91% working). Integration review 85% to 69%; Testing worse, 74% to 87%; the
 rest level. The weekday as context at Testing gains either way (74% to 44% elapsed, 87% to 62% working), so it is
 not the weekend. When the work starts (working-time-starts.txt): integration 39% between 00:00 and 06:00, its 14

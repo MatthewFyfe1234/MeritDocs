@@ -174,7 +174,7 @@ separate.
 
 ### Telemetry with a known end: infusions
 
-Infusions ordered as a bag volume and run to it (simulation.telemetry, telemetry.txt), the hours still to come at a
+Infusions ordered as a bag volume and run to it (testing.forecasting.telemetry, telemetry.txt), the hours still to come at a
 quarter, half and three quarters of the bag given, from the volume left at the current rate against the past
 infusions of the same item and bag, split in half by start; typical error (over at r 0.8, nominal 0.20). Not the
 model's step forecast: the trace records the ICU's fluids by stay, not by infusion.
@@ -277,7 +277,7 @@ Few, as most of a stay's steps are shared by several caregivers and now left out
 
 No admission records every derived step, so the time still to come is read over each admission's recorded steps:
 after each k done, the steps still ahead summed, against the recorded steps' whole forecast given the time spent,
-leave-one-out (simulation/mimic_iv/recorded_progress.py, recorded-progress.txt; 500 admissions). Summing holds where
+leave-one-out (testing/sources/mimic_iv/recorded_progress.py, recorded-progress.txt; 500 admissions). Summing holds where
 the steps run in turn, and 370 of the 500 have recorded steps that overlap, left out; 20 have one step.
 
 | After | Admissions | Steps still ahead | Whole, given the time spent | Steps closer / further |
@@ -296,7 +296,7 @@ easy comparison to beat, far too wide (0.05 over at r 0.8).
 
 MIMIC shifts each patient's dates but keeps their anchor year group, a three-year band of the real years. Each later
 group's recorded steps forecast from the earlier groups' records alone, beside leave-one-out on the same steps
-(simulation/mimic_iv/forward.py, forward-bands.txt, 2026-12-05; the dataset's uses, everything read; 300 admissions a
+(testing/sources/mimic_iv/forward.py, forward-bands.txt, 2026-12-05; the dataset's uses, everything read; 300 admissions a
 group; admissions by group 4,244, 2,105, 1,728, 1,355 and 568 from 2008-2010 to 2020-2022):
 
 | Group | Steps | Forward | Leave-one-out | Plain median | Over at r 0.8, forward / leave-one-out |
@@ -365,7 +365,7 @@ every step of it forecast, and the job's unrecorded steps have none).
 
 ### Working time against elapsed time
 
-A control: each step's duration read as working time, Monday to Friday 09:00-17:00 (simulation/working_time.py,
+A control: each step's duration read as working time, Monday to Friday 09:00-17:00 (testing/forecasting/working_time.py,
 working-time.txt, 2026-12-08; 1,000 steps with one record, 65% starting outside the calendar, the hospital working
 round the clock): worse, 68% to 92% on the 594 forecast both ways, bed management 46% to 93%.
 

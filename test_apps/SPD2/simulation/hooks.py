@@ -7,7 +7,7 @@
    backing_off(k)         the rarest categorical descriptors left out of a step's forecast until k like cases match
    credible(own, every, h, k, rng)
                           samples mixed from a group's own forecast and everyone's, own's share h / (h + k) for h of
-                          the group's records, by the model's own rule (business.project.mix): the weighting the
+                          the group's records, by the model's own rule (business.implementation.contexts.mix): the weighting the
                           executor, transfer and pooled tests share
 
    A hook varies what the model is given, or runs a variant of it across an evaluation; the business rationale
@@ -33,6 +33,24 @@ def model(**change):
         yield
     finally:
         business.load_model = load
+
+
+@contextlib.contextmanager
+def implementation(change):
+    """The dataset's implementation settings (business.implementation: fitting, sampling, risk) with change's laid over
+       them for the length of the block, {part: settings}, dicts merged key by key; blocks nest."""
+    from business import implementation as chosen
+    own = chosen.settings
+
+    def merged(a, b):
+        return {**a, **{k: merged(a[k], v) if isinstance(v, dict) and isinstance(a.get(k), dict) else v
+                        for k, v in b.items()}}
+
+    chosen.settings = lambda T, name: merged(own(T, name), change.get(name, {}))
+    try:
+        yield
+    finally:
+        chosen.settings = own
 
 
 @contextlib.contextmanager
@@ -96,23 +114,13 @@ def descriptor_fallback(descriptor, least=1):
        where its value has a past, and leaves no project without the forecast it would have without it. least:
        the baseline also drops it where fewer than this many past projects match, as a context falls back below 20
        (the steps' forecasts only where none match). Several descriptors (2026-12-18) are dropped one after another,
-       in the order given, until a forecast is had: one call more for each, where nesting them doubled the calls."""
+       in the order given, until a forecast is had. The steps' forecasts are the model's, the dataset's "let go if
+       none" set for the block (business.implementation.fitting.matching; 2026-12-28, before, a wrap kept here)."""
     from simulation import evaluation
-    names = (descriptor,) if isinstance(descriptor, str) else tuple(descriptor)
-
-    def wrap(forecast):
-        def tried(s, m, i, trace, selections, mu, T, context=None, **kw):
-            samples = forecast(s, m, i, trace, selections, mu, T, context, **kw)
-            uses = kw.get("uses")
-            for d in names:
-                if samples is not None or not uses:
-                    break
-                if d in uses:
-                    uses = uses - {d}
-                    samples = forecast(s, m, i, trace, selections, mu, T, context, **{**kw, "uses": uses})
-            return samples
-        return tried
-
+    one = isinstance(descriptor, str) or (isinstance(descriptor, tuple) and len(descriptor) == 2
+                                          and all(isinstance(x, str) for x in descriptor))
+    names = (descriptor,) if one else tuple(descriptor)  # (2026-12-28: a (node, name) given alone was read as two
+                                                         # names before, so it was never dropped)
     base = evaluation.baseline
 
     def baseline(info, others, kinds, *a, **kw):
@@ -127,62 +135,24 @@ def descriptor_fallback(descriptor, least=1):
                 samples = base(info, others, kinds, *a, **kw)
         return samples
     evaluation.baseline = baseline
+    _letting.extend(names)                               # nested fallbacks each add theirs, in the order entered
     try:
-        with forecasting(wrap):
+        with implementation({"fitting": {"matching": {"let go if none": list(_letting)}}}):
             yield
     finally:
+        del _letting[len(_letting) - len(names):]
         evaluation.baseline = base
 
 
+_letting = []                                            # the descriptors the fallbacks in place let go, in order
+
+
 def backed_off(k):
-    """A wrap for forecasting (2026-12-23, a review): where a step's forecast has fewer than k like cases, the
-       categorical descriptor whose value in the project the fewest of the step's past projects share is left out,
-       one at a time, until k match or none is left; the numbers then scale the cases that remain. Each
-       descriptor's values at the step are tallied once for each trace and step."""
-    from business.analysis import forecasting as F
-    from simulation import fit_trials
-    tallies = {}
-
-    def tally(trace, s, m, selections, mu, T, uses):
-        key = (id(trace), s, m)
-        held = tallies.get(key)
-        if held is None or held[0] is not trace:
-            out = {}
-            for p in {r.project for r in trace if r.step == s and r.metric == m}:
-                also = F.bearing(s, T, uses) - {x.node for x in F.served(s, selections[p], mu)}
-                for d, v in F.descriptor_values(s, p, selections, mu, also).items():
-                    out[(d, tuple(sorted(map(str, v))))] = out.get((d, tuple(sorted(map(str, v)))), 0) + 1
-            held = tallies[key] = (trace, out)
-        return held[1]
-
+    """A wrap for forecasting (2026-12-23, a review): each step's forecast backing off to k like cases, as the model
+       does where the dataset sets like cases (business.implementation.fitting.matching; 2026-12-28, before, a copy of
+       the rule kept here)."""
     def wrap(forecast):
-        def tried(s, m, i, trace, selections, mu, T, context=None, **kw):
-            uses, first = kw.get("uses"), kw.get("uses")
-            while True:
-                seen, matching = [], F._matching
-
-                def counted(*a):
-                    out = matching(*a)
-                    seen.append(sum(1 for t in out[0] if t[0] != i))
-                    return out
-                F._matching = counted
-                fit_trials.SEEN = seen                   # a trial's copy of the forecast counts them itself
-                try:
-                    samples = forecast(s, m, i, trace, selections, mu, T, context, **{**kw, "uses": uses})
-                finally:
-                    F._matching, fit_trials.SEEN = matching, None
-                if (seen[-1] if seen else 0) >= k or not uses:
-                    return samples
-                kinds = {(x.id, d.name): d.kind for x in T.nodes.values() for d in x.descriptors}
-                also = F.bearing(s, T, uses) - {x.node for x in F.served(s, selections[i], mu)}
-                own = F.descriptor_values(s, i, selections, mu, also)
-                bound = sorted(d for d in own if d in uses and kinds.get(d) == "categorical")
-                if not bound:
-                    return samples
-                shared = tally(trace, s, m, selections, mu, T, first)
-                d = min(bound, key=lambda d: shared.get((d, tuple(sorted(map(str, own[d])))), 0))
-                uses = frozenset(uses) - {d}
-        return tried
+        return lambda *a, **kw: forecast(*a, **{**kw, "like": k})
     return wrap
 
 
@@ -235,9 +205,9 @@ def finished_only():
 
 def credible(own, every, h, k, rng):
     """own and every mixed at own's share h / (h + k), every alone where own is empty or h is 0: the model's own
-       weighting of a context's parts (business.project.mix; 2026-12-07, before, a rule kept here), rng giving
+       weighting of a context's parts (business.implementation.contexts.mix; 2026-12-07, before, a rule kept here), rng giving
        the draw's seed."""
-    from business.project import mix
+    from business.implementation.contexts import mix
     return mix(own or None, every, h, k, rng.random())
 
 

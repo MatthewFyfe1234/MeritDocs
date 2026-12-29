@@ -68,7 +68,8 @@
            "first unit": ["n0.age", "n0.sex", "n0.admission route", "n0.weight", "n0.height", "n0.prior admissions",
                           "n0.haemoglobin", "n0.platelets", "n0.INR", "n0.creatinine", "n0.potassium", "n0.glucose",
                           "n0.bicarbonate", "n0.lactate", "n0.physician's ICU share"]},
-  "contexts": {"bed-manager-patient-access-bed-management-4": "hour", "cardiac-surgeon-cardiac-surgery-2": "hour",
+  "contexts": {"steps": {
+               "bed-manager-patient-access-bed-management-4": "hour", "cardiac-surgeon-cardiac-surgery-2": "hour",
                "critical-care-nurse-critical-care-3": "hour", "critical-care-nurse-critical-care-4": "hour",
                "emergency-physician-emergency-medicine-5": "hour", "general-physician-general-medicine-1": "hour",
                "general-physician-general-medicine-2": "hour", "general-physician-general-medicine-5": "hour",
@@ -78,7 +79,7 @@
                "neurosurgeon-neurosurgery-5": "hour", "orthopaedic-surgeon-orthopaedics-2": "hour",
                "orthopaedic-surgeon-orthopaedics-4": "hour", "psychiatrist-psychiatry-addiction-1": "hour",
                "psychiatrist-psychiatry-addiction-2": "hour", "vascular-surgeon-vascular-surgery-1": "hour",
-               "vascular-surgeon-vascular-surgery-2": "hour", "vascular-surgeon-vascular-surgery-4": "hour"},
+               "vascular-surgeon-vascular-surgery-2": "hour", "vascular-surgeon-vascular-surgery-4": "hour"}},
   "preparation": {"folds": {"kind": "others"}, "sample": 1500, "score": "steps"},
   "credit": {
     "source": "MIMIC-IV Clinical Database 3.1, PhysioNet (credentialed access); the hospital model of the viewer (models/hospital)",

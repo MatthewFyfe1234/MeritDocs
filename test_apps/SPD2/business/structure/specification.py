@@ -65,6 +65,18 @@ def unbound(S, T):
             if not {d.name for d in T.nodes[x.node].descriptors if d.formula is None} <= set(x.values)]
 
 
+def minimum(w, S, T):
+    """The minimum quantity of material w the need T-hat, S, requires: over the instances whose node may
+       require w, the value of the descriptor the node names for its minimum, none where it names none or the
+       instance leaves it unbound. Waste, expected in the steps, comes on top, forecast as a metric."""
+    total = 0
+    for x in S.instances.values():
+        named = T.nodes[x.node].materials.get(w, None)
+        if named is not None and isinstance(x.values.get(named), (int, float)):
+            total += x.values[named]
+    return total
+
+
 def with_derived(S, T):
     """T-hat with each derived descriptor's value, where its instance leaves it unbound, given by its
        formula over the descriptors of the instance and of the instances above it (see

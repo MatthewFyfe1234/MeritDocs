@@ -4,7 +4,7 @@ How the master is formed and why (importers/import_mimic_hospital.py). Basis M2:
 
 ## The cut
 
-- Fixed before any forecast (simulation/mimic_iv/roles_scope.py): the five commonest billing groups first under a service the hospital model has the team for (sepsis, digestive disorders, heart failure, stroke, psychoses), five more added for descriptors that should drive what a stay uses; at most 1,000 admissions of each, evenly spread.
+- Fixed before any forecast (testing/sources/mimic_iv/roles_scope.py): the five commonest billing groups first under a service the hospital model has the team for (sepsis, digestive disorders, heart failure, stroke, psychoses), five more added for descriptors that should drive what a stay uses; at most 1,000 admissions of each, evenly spread.
 
 ## Steps
 

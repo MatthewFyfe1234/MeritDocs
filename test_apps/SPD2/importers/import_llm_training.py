@@ -10,13 +10,15 @@ the model (parameters, architecture, precision, mixture of experts, its generati
 or tags say so, a floor), its method (trained from scratch, continued pretraining, fine-tuning by kind, a LoRA adapter
 among them, or a merge by its method), each of its bases by id, the datasets its card names and its publication
 (licence, chat template). Steps: the method's own
-(Continue pretraining, Fine-tune or Merge), in days from the latest of its bases' creation on the hub to the model's, so
-mostly how soon the base was taken up, not the work; Upload, in minutes, the dataset's one elapsed metric, from the
-model's creation to its last commit on or before the day it was submitted (the wait from it to the submission no step, as no work); Leaderboard evaluation,
-the evaluation's CO2 cost and the six benchmarks' normalised scores. The bases are materials at the method's step,
-each the base's own project where it is on the leaderboard. The model is the root, its data, hardware, framework and
-training settings its descriptors (data/llm-training/RATIONALE.md). The model's owner (its namespace) is the agent at the method's
-step, the commits' authors at Upload, the leaderboard at its evaluation.
+(Train from scratch, untimed; Continue pretraining, Fine-tune or Merge, in days from the latest of its bases' creation on
+the hub to the model's, so mostly how soon the base was taken up, not the work), where the six benchmarks' normalised
+scores are recorded, metrics of the model it makes (2026-12-29); Upload, in minutes, the dataset's one elapsed metric,
+from the model's creation to its last commit on or before the day it was submitted (the wait from it to the submission
+no step, as no work); Leaderboard evaluation, the evaluation's CO2 cost and its queue. The bases are materials at the
+method's step, each the base's own project where it is on the leaderboard, no product arc (2026-12-29). The model is
+the root, its data, hardware, framework and training settings its descriptors (data/llm-training/RATIONALE.md). The
+model's owner (its namespace) is the agent at the method's step, the scores naming none; the commits' authors at
+Upload; the leaderboard at its evaluation.
 People and models are numbered, so no name is kept.
 
 MLPerf: each run is a project: one result_<n>.txt, a submission's run of a benchmark on one system, about ten to a submission,
@@ -75,13 +77,17 @@ CHIP = {"habana gaudi2": "Intel Gaudi2", "intel(r) gaudi(r) 2 ai accelerator": "
 # training and building models, MLPerf's Evaluate with it as the developer runs it inside the run; Publication, release
 # and documentation, apart though its owner mostly does it, as a role that may split off; Evaluation, the leaderboard's
 STEPS = {"initialise": ("Initialise", "setup"), "train": ("Train", "development"),
-         "evaluate": ("Evaluate", "development"),
+         "evaluate": ("Evaluate", "development"), "from-scratch": ("Train from scratch", "development"),
          "continuing": ("Continue pretraining", "development"), "fine-tuning": ("Fine-tune", "development"),
          "merging": ("Merge", "development"), "upload": ("Upload", "publication"),
          "leaderboard": ("Leaderboard evaluation", "evaluation")}
-# each hub method's step (2026-12-23, a review: the methods process variants, not one Derive)
-STEP_OF = {"continued": "continuing", "finetuning": "fine-tuning", "merge": "merging"}
-# the six benchmarks, each a metric at the leaderboard's evaluation, by their normalised scores
+# each hub method's step (2026-12-23, a review: the methods process variants, not one Derive); trained from scratch its
+# own (2026-12-29), untimed, as the hub does not see the training, so every model has the step that makes it
+STEP_OF = {"scratch": "from-scratch", "continued": "continuing", "finetuning": "fine-tuning", "merge": "merging"}
+MADE_AT = list(STEP_OF.values())                         # the steps that make a hub model, where its scores are recorded
+# the six benchmarks, each a metric of the model, recorded at the step that made it (2026-12-29; before, at the
+# leaderboard's evaluation, which measures them), dated when evaluated, no agent named as none executed that step there;
+# by their normalised scores
 BENCH = ["IFEval", "BBH", "MATH Lvl 5", "GPQA", "MUSR", "MMLU-PRO"]
 UNSAFE = re.compile(r"uncensor|abliterat", re.I)        # safeguards removed, as the name or tags say
 # (2026-12-23, a review) a named dataset drawn from a benchmark's source, by its name: the model's descriptor "names
@@ -126,7 +132,8 @@ HUB_ROOT = [("architecture", CAT), ("precision", CAT), ("mixture of experts", CA
 TAGGED = ("dpo", "orpo", "kto", "sft")                   # the fine-tuning methods an owner may tag, the first found kept
 # The options, the real alternatives, each necessitating its own steps. MLPerf's Pretraining and LoRA the steps its
 # logs time; the hub's methods its own nodes, as the hub does not see MLPerf's steps: a hub model trained from scratch
-# is Trained from scratch, serving no step, and a hub LoRA adapter Fine-tuning of kind adapter. A base model, one
+# is Trained from scratch, serving its own step, untimed (2026-12-29; before, none), and a hub LoRA adapter Fine-tuning
+# of kind adapter. A base model, one
 # instance for each (a merge's several), named by its id, its own project's where it is on the leaderboard, else its
 # number, so a metric can read which base a model was built on (a descriptor holds one value an instance, so a node);
 # the bases are also materials at the method's step. A base on the leaderboard carries its six scores (2026-12-23, a
@@ -146,7 +153,7 @@ OPTIONS = [("pretraining", "Pretraining", [("sequence length", NUM)]),
 # the publication's request (2026-12-23): who sent the model to the leaderboard (numbered), whether its owner, and the
 # evaluations of it that failed before; the weights' type as uploaded; read by no metric
 SERVES = {"pretraining": ["initialise", "train", "evaluate"], "lora": ["initialise", "train", "evaluate"],
-          "continued": ["continuing"], "finetuning": ["fine-tuning"], "merge": ["merging"],
+          "scratch": ["from-scratch"], "continued": ["continuing"], "finetuning": ["fine-tuning"], "merge": ["merging"],
           "publication": ["upload", "leaderboard"]}
 MLPERF_USES = [f"model.{n}" for n, _ in MLPERF_ROOT if n not in ("parameters", "target", "corpus")]
 MLPERF_USES = ["model.corpus", "model.target", "model.parameters", "pretraining", "lora", "pretraining.sequence length",
@@ -397,7 +404,9 @@ def hub(dropped):
                                                     "owner": person[b.split("/")[0]], **flag, **scored},
                                   key=f"base-{k}"))
         step = STEP_OF.get(method)
-        if step and not bases:
+        if step == "from-scratch":                       # no base, and no time: its step records the scores alone
+            pass
+        elif step and not bases:
             dropped[f"hub: (no {step}) no base named"] += 1
         elif step:
             made = [card(b)[0].get("createdAt") for b in bases]
@@ -456,9 +465,9 @@ def hub(dropped):
         if number(r.get("CO₂ cost (kg)")) is not None:
             trace.append(record(project, "leaderboard", at, "CO2 kg", round(number(r["CO₂ cost (kg)"]), 4),
                                 agents=[LEADERBOARD]))
-        for b in BENCH:
-            if number(r.get(b)) is not None:
-                trace.append(record(project, "leaderboard", at, b, round(number(r[b]), 3), agents=[LEADERBOARD]))
+        for b in BENCH:                                  # at the step that made the model, measured by the leaderboard
+            if number(r.get(b)) is not None:             # (see BENCH)
+                trace.append(record(project, step, at, b, round(number(r[b]), 3)))
     print(f"hub: {len(first)} models, {len(person)} people, {len(base_id)} bases off the leaderboard; steps "
           f"{dict(Counter(t['step'] for t in trace if t['metric'] in ('days', 'minutes', 'CO2 kg')))}; methods "
           f"{dict(Counter(s['children'][0]['node'] for s in selections.values()))}; bases scored before the model "
@@ -600,10 +609,11 @@ def derive():
             # (2026-12-23) a model so trained goes on to be published like any other, so every method's chain joins
             # at Upload: one process (MODELLING.md); MLPerf's runs, not published, end at Evaluate
             {"product": "Model at target quality", "src": "evaluate", "tgt": "upload"}]
-    hub_arcs = [a for s in ("continuing", "fine-tuning", "merging")
-                for a in ({"product": "Base models", "src": None, "tgt": s},
-                          {"product": "Model weights", "src": s, "tgt": "upload"})] + [
-                {"product": "Model weights, trained from no base", "src": None, "tgt": "upload"},
+    # (2026-12-29) the bases no product arc from outside: generic, taken off the shelf and embodied in the model, they
+    # are materials at the method's step (MODELLING.md), their scores the base node's descriptors; each method's step
+    # delivers the model's weights, trained from scratch too
+    # the model carries its six scores, recorded at the step that makes it (2026-12-29)
+    hub_arcs = [{"product": "Model weights", "src": s, "tgt": "upload", "carries": BENCH} for s in MADE_AT] + [
                 {"product": "Model published", "src": "upload", "tgt": "leaderboard"},
                 {"product": "Model scored", "src": "leaderboard", "tgt": None}]
     kinds = lambda ds: [{"name": a, "kind": k} for a, k in ds]
@@ -625,7 +635,7 @@ def derive():
                        {"name": "days", "kind": "numerical", "steps": ["continuing", "fine-tuning", "merging"]},
                        {"name": "CO2 kg", "kind": "numerical", "steps": ["leaderboard"]},
                        {"name": "safeguards removed", "kind": "categorical", "steps": ["upload"]}]
-                      + [{"name": b, "kind": "numerical", "steps": ["leaderboard"], "better": "more"}
+                      + [{"name": b, "kind": "numerical", "steps": MADE_AT, "better": "more"}
                          for b in BENCH]},                       # a score, higher the better (2026-12-23)
           specification(root),
           selections, trace, lambda a: names.get(a, a),
@@ -642,7 +652,7 @@ def derive():
     declare_uses(DATASET_ID, "days", HUB_USES)
     declare_uses(DATASET_ID, "CO2 kg", ["model.parameters", "model.precision"])
     # the flag at Upload (2026-12-23) read by the model's own descriptors, the flag's own left out; a test reads the
-    # lineage in their place (simulation.categorical uses=)
+    # lineage in their place (testing.forecasting.categorical uses=)
     declare_uses(DATASET_ID, "safeguards removed", [u for u in HUB_USES if "safeguards" not in u])
     for metric in BENCH:
         declare_uses(DATASET_ID, metric, HUB_USES + ["publication.chat template", f"base.{metric}"])

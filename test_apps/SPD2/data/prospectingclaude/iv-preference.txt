@@ -1,9 +1,9 @@
-== mimic-iv-hospital  (made 2026-12-22 20:15)
+== mimic-iv-hospital  (made 2026-12-29 10:26)
 mimic-iv-hospital: 448 projects whose agent has 5+ others (36 agents); first stage within units, correlation of preference with balanced +0.20, F 19.2
   died or readmitted: balanced less saline, +0.415 (95% -0.199 to +1.326) (448 projects)
   died: balanced less saline, -0.085 (95% -0.322 to +0.064) (448 projects)
   kidney injury: balanced less saline, +0.436 (95% -0.294 to +1.325) (326 projects)
-  the preference against measures taken before the fluid (simulation.negative_control CONTROLS), within units, less like cases; in standard deviations from a caregiver giving none of balanced to one giving only it:
+  the preference against measures taken before the fluid (testing.diffusion.negative_control CONTROLS), within units, less like cases; in standard deviations from a caregiver giving none of balanced to one giving only it:
     creatinine: -0.51 (95% -1.14 to -0.07; 326 projects)
     lactate: -0.36 (95% -0.96 to +0.34; 205 projects)
     haemoglobin: +0.45 (95% -0.32 to +1.19; 319 projects)

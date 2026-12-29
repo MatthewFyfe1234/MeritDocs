@@ -1,8 +1,8 @@
 """Replication (2026-12-09): the current business/ against the one last committed, on the same data and the same
    simulation/, so that a change meant to leave results alone (a reordering, a rename) is shown to, and one meant to
    change them (accumulation into star) changes only what it should. Each side runs in its own process: the committed
-   business/ is taken from git (HEAD) into a temporary folder, with a fitting.py there re-exporting the fit from its
-   forecasting.py, where it then lived, so that today's simulation/ imports it alike. Nothing is written to data/
+   business/ is taken from git (HEAD) into a temporary folder, with a least_squares.py there re-exporting the fit from
+   where it then lived, so that today's simulation/ imports it alike. Nothing is written to data/
    but this test's own output.
 
    values      each project's Offer and Delivery values, r 0.8, for n projects evenly spaced by id (n=, 50)
@@ -58,12 +58,18 @@ print(json.dumps(out, sort_keys=True, default=str))
 
 
 def committed(folder):
-    """The business/ last committed, in folder, with fitting.py standing in where it did not exist."""
+    """The business/ last committed, in folder, with implementation/fitting/least_squares.py standing in where it did
+       not exist, re-exporting the fit from where it then lived (analysis/fitting.py, or before that forecasting.py)."""
     archive = subprocess.run(["git", "archive", "HEAD", "business"], cwd=ROOT, capture_output=True, check=True)
     subprocess.run(["tar", "-x", "-C", str(folder)], input=archive.stdout, check=True)
-    fitting = folder / "business" / "analysis" / "fitting.py"
+    business = folder / "business"
+    fitting = business / "implementation" / "fitting" / "least_squares.py"
     if not fitting.exists():
-        fitting.write_text("from business.analysis.forecasting import independent, least_squares  # noqa: F401\n")
+        lived = "fitting" if (business / "analysis" / "fitting.py").exists() else "forecasting"
+        fitting.parent.mkdir(parents=True, exist_ok=True)
+        for package in (fitting.parent.parent, fitting.parent):
+            (package / "__init__.py").touch()
+        fitting.write_text(f"from business.analysis.{lived} import independent, least_squares  # noqa: F401\n")
 
 
 def side(root, dataset, kind, n, pf, metric, label):

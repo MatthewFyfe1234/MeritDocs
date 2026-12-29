@@ -20,7 +20,7 @@ from dataclasses import replace
 from datetime import date, datetime, timedelta
 
 import business
-from business.analysis import forecasting
+from business.implementation.contexts import CONTEXTS
 from simulation import hooks
 from simulation.prospecting import common, evaluate, fallback, model
 
@@ -243,7 +243,7 @@ def explore(dataset_id, metric, unit, per_fold, none_file, names, days=None, lab
             for v in values.values():
                 counts[v] += 1
             print(f"\n{name}: {dict(counts)}")
-            forecasting.CONTEXTS[name] = (lambda vs: lambda t: vs.get(
+            CONTEXTS[name] = (lambda vs: lambda t: vs.get(
                 (getattr(t, "project", None), getattr(t, "step", None)), "?"))(values)
             with fallback(), model(trace=trace, contexts={s: name for s in steps}):
                 evaluate(dataset_id, f"evaluation-{metric}-{name}", metric, per_fold)

@@ -55,7 +55,7 @@ Not tested: no resources are recorded.
 
 ## Transfer
 
-Houses and the apartment building, each forecast from the other (simulation.transfer, the building's kind as the
+Houses and the apartment building, each forecast from the other (testing.forecasting.transfer, the building's kind as the
 type, kept out of the forecasts; transfer-apartments.txt, transfer-houses.txt; half of each kind tested, the rest of it
 and every project of the other kind trained on). Cost, typical error (over at r 0.8):
 
@@ -96,7 +96,7 @@ the plan.
 
 ### The fit's trials combined
 
-DSLIB IT's ten arms on cost, as declared there (combined.txt, simulation/dslib_it/combined.py), on all 24 projects:
+DSLIB IT's ten arms on cost, as declared there (combined.txt, testing/sources/dslib_it/combined.py), on all 24 projects:
 ratio scaling where too few projects fix a step's fit, with the plan mixed in at the model's share h / (h + 2): 5% to
 3% (0.33 over at r 0.8), closer than the model as it is on 17 of 24 (p 0.06; 12 of 16 before); at h / (h + 5), 2%. The
 plan scaled by the others' ratio is still closer, on 18 of 24 (2%). Calibrated on the other projects' errors, every arm
@@ -264,7 +264,7 @@ kept the process acyclic. The steps carry the forecast; the reasoned arcs change
 
 Whether the work recurs in DSLIB's construction projects not used: each leaf activity of the baseline schedule mapped
 onto the master's 36 steps, an existing step, a new step (real work the master has no step for) or not placed (the name
-does not say the work). Declared before mapping (simulation/dslib_it/left_out.py): every residential project outside the
+does not say the work). Declared before mapping (testing/sources/dslib_it/left_out.py): every residential project outside the
 sixteen, the contractor's apartment building (C2016-27 to 34) included, never having been mapped; the first five by code of
 each other subtype; milestones left out; the master unchanged. On its findings the apartment building moved into the
 dataset (the recut, REPORT.md); the 30 residential projects left and the 20 of other subtypes are mapped here, the run

@@ -1,6 +1,7 @@
 """The state with no project shown, for the dialog: the dataset's name, then what its master holds,
    its resources and inputs, and its trace so far."""
 
+from business.analysis.exposure import each
 from simulation.simulator.events import emit
 
 
@@ -25,7 +26,8 @@ def overview(M, info):
 
     emit(log, "resources", agents=len(M["agents"]), tools=len(M["tools"]), materials=len(M["materials"]))
 
-    floors = ", ".join(f"{M['T'].nodes[x].name}, {d} ≥ {n}" for x, (d, n) in M["floors"].items()) or "none"
+    floors = ", ".join(f"{M['T'].nodes[x].name}, {d} ≥ {n}" for x, criteria in M["floors"].items()
+                       for d, n in each(criteria)) or "none"
     credited = ", ".join(f"{a} at {s} {n}" for a, steps in M["credited"].items() for s, n in steps.items()) or "none"
     given = count(len(M["given"]), "step") if M["given"] else "none"
     emit(log, "inputs", floors=floors, credited=credited, given=given)

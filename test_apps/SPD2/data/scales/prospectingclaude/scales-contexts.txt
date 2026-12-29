@@ -1,5 +1,5 @@
 
-load: {'mid': 13242, 'high': 13537, 'low': 28210}
+load: {'high': 13537, 'low': 28210, 'mid': 13242}
 
 evaluation-duration-load: scales duration, 500 projects tested
   whole project: model 73%, baseline 54%, scored on 346 (forecast: model 446, baseline 346, both 346)
@@ -19,7 +19,7 @@ evaluation-duration-load: scales duration, 500 projects tested
   step sj-response (n 21): model 35%, plain 38%, over at r 0.5 / 0.8 1.00 / 0.67
   step sj-ruling (n 26): model 243%, plain 147%, over at r 0.5 / 0.8 1.00 / 0.71
 
-elapsed: {'low': 33216, 'mid': 11390, 'high': 10383}
+elapsed: {'low': 33216, 'high': 10383, 'mid': 11390}
 
 evaluation-duration-elapsed: scales duration, 500 projects tested
   whole project: model 52%, baseline 54%, scored on 346 (forecast: model 446, baseline 346, both 346)

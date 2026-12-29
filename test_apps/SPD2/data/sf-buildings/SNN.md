@@ -2,7 +2,7 @@
 
 One question each. The agent is the contractor named on the permit, who does every construction stage; the outcome is a failed inspection at any stage. Results go below, each under its own ### heading.
 
-## To do
+## The tests
 
 1. Where improvement is needed: stages ranked by unexplained spread around the forecast, scaled by volume; the ranking held between random halves.
 2. Contractor strengths hold: each contractor's effect on days and on failed inspections, given the permit; agreement between random halves.
@@ -22,7 +22,7 @@ Outcome: failed inspection, less its expected rate among like cases (permit type
 
 ### 1. Where improvement is needed
 
-`py -m simulation.step_spread sf-buildings`, days. 64,154 project steps, 6 stages.
+`py -m testing.forecasting.step_spread sf-buildings`, days. 64,154 project steps, 6 stages.
 
 - Stages differ in spread beyond chance (p 0.005); spread ranks persist between halves (+0.94).
 - Days left unexplained: final 64% (75% before), foundation 11%, frame 9%, review 7%, close 6%, start 3%.
@@ -30,7 +30,7 @@ Outcome: failed inspection, less its expected rate among like cases (permit type
 
 ### 2. Contractor strengths hold
 
-`py -m simulation.effects_hold sf-buildings`
+`py -m testing.agents.effects_hold sf-buildings`
 
 - Days: 378 contractors with 10+ in each half; +0.60 between halves (p 0.010).
 - Failed inspections: 173 contractors; +0.47 (p 0.010). Unlike MIMIC, outcome strengths hold too.
@@ -39,14 +39,14 @@ Outcome: failed inspection, less its expected rate among like cases (permit type
 
 ### The contractor's effect or its caseload's
 
-`py -m simulation.caseload sf-buildings`
+`py -m testing.agents.caseload sf-buildings`
 
 - The city reviews the plans before the contractor starts, yet contractors differ there between halves almost as much as on their own stages: +0.48 (95% interval +0.32 to +0.61, p 0.005) against +0.63, over 153. They are given different work, or their own drawings slow the review.
 - It does not clearly go with their own effects: +0.10 (−0.03 to +0.23), corrected for noise +0.18 (−0.05 to +0.45).
 
 ### 3. No all-rounder
 
-`py -m simulation.all_rounder sf-buildings`
+`py -m testing.agents.all_rounder sf-buildings`
 
 - 566 contractors; days effect against outcome effect −0.09, unrelated.
 - 35 of the quickest 141 among the best 141 on outcome, as many as were they unrelated; the quickest ranks 109th of 566.
@@ -54,14 +54,14 @@ Outcome: failed inspection, less its expected rate among like cases (permit type
 
 ### 4. Priorities reorder the ranking
 
-`py -m simulation.priorities_rank sf-buildings`: weight w on days, 1 − w on failed inspections, against the even weighting.
+`py -m testing.agents.priorities_rank sf-buildings`: weight w on days, 1 − w on failed inspections, against the even weighting.
 
 - w 0: +0.66, 0 of the top 10 shared; w 0.25: +0.88, 7; w 0.75: +0.87, 9; w 1: +0.62, 6.
 - Ranking on outcome alone gives a wholly different top 10.
 
 ### 5. General or stage-specific strengths
 
-`py -m simulation.step_specific sf-buildings`
+`py -m testing.agents.step_specific sf-buildings`
 
 - 160 contractors with 10+ at two stages, each stage read on a different half of the permits; effect at one stage against the other +0.35.
 - Within their main stage between halves +0.60: strengths are partly general.
@@ -72,20 +72,20 @@ Outcome: failed inspection, less its expected rate among like cases (permit type
 
 ### 7. Matching gain
 
-`py -m simulation.matching_gain sf-buildings`: 4 stages with 3+ ranked contractors, 6,092 second-half steps.
+`py -m testing.agents.matching_gain sf-buildings`: 4 stages with 3+ ranked contractors, 6,092 second-half steps.
 
 - The first half's top quarter against the rest: forecast 42% fewer days, realised 52% in the second half. In MIMIC the forecast is twice the realised (16% against 8%).
 
 ### 8. Credit backwards
 
-`py -m simulation.credit_backwards sf-buildings`: failure rate in a stage's longest quarter less its shortest.
+`py -m testing.handovers.credit_backwards sf-buildings`: failure rate in a stage's longest quarter less its shortest.
 
 - Final +0.040, frame +0.037, foundation +0.029, review +0.014, close −0.028, start −0.070.
 - Credit ranks hold between halves +0.83: failures go with a long final, frame and foundation.
 
 ### 9. Specialists on hard cases
 
-`py -m simulation.hard_cases sf-buildings`: top and bottom 139 of 558 contractors (first half), second half by stories.
+`py -m testing.agents.hard_cases sf-buildings`: top and bottom 139 of 558 contractors (first half), second half by stories.
 
 - Days, top less bottom in log: under 2, −1.14; 2 to 3, −0.99; 4 or more, −0.89.
 - Outcome: +0.026, +0.046, +0.031: the quickest fail a little more at every height (before: −0.037, −0.004, +0.013). No interval given, so a lean, not a finding.

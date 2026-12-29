@@ -1,0 +1,33 @@
+llm-training IFEval: 4 projects with model.parameters 14 or more, 4 below, evenly spaced in id order; the forecast's median as recorded and with the model.parameters 14 or more planted (+5 points)
+  hub-m100 (model.parameters 16.376), step from-scratch: 0 categorical values, 0 past points matched
+    inputs: none
+    the fit kept: none (on 0 points); resampled
+    planted among the matched: 0 of 0; median none as recorded, none planted
+  hub-m2142 (model.parameters 14.77), step fine-tuning: 4 categorical values, 37 past points matched (merged)
+    inputs: base.IFEval 36.945, model.generation 2, model.parameters 14.77, finetuning 1 (alike in all matched)
+    the fit kept: base.IFEval, model.generation, model.parameters (on 37 points); solved +36.1, +0.281, +3.55, +0.162
+    planted among the matched: 5 of 37; median 57.32 as recorded, 57.57 planted
+  hub-m3374 (model.parameters 14.77), step fine-tuning: 3 categorical values, 53 past points matched
+    inputs: base.IFEval 81.578, model.datasets 1, model.generation 1, model.parameters 14.77, finetuning 1 (alike in all matched)
+    the fit kept: base.IFEval, model.datasets, model.generation, model.parameters (on 53 points); solved +27.3, +0.465, -0.0472, +3.48, +0.118
+    planted among the matched: 12 of 53; median 72.73 as recorded, 73.15 planted
+  hub-m4178 (model.parameters 14.766), step merging: 5 categorical values, 128 past points matched (merged)
+    inputs: model.generation 0, model.parameters 14.766, merge 1 (alike in all matched)
+    the fit kept: model.generation, model.parameters (on 128 points); solved +44, -1.04, +0.362
+    planted among the matched: 77 of 128; median 50.72 as recorded, 55.67 planted
+  hub-m1 (model.parameters 8.538), step from-scratch: 0 categorical values, 0 past points matched
+    inputs: none
+    the fit kept: none (on 0 points); resampled
+    planted among the matched: 0 of 0; median none as recorded, none planted
+  hub-m1940 (model.parameters 2.0), step fine-tuning: 5 categorical values, 38 past points matched (merged)
+    inputs: model.generation 0, model.parameters 2, finetuning 1 (alike in all matched)
+    the fit kept: model.generation, model.parameters (on 38 points); solved +47.7, -5.58, +0.186
+    planted among the matched: 7 of 38; median 50.5 as recorded, 50.03 planted
+  hub-m2936 (model.parameters 8.03), step merging: 4 categorical values, 49 past points matched (merged)
+    inputs: model.generation 0, model.parameters 8.03, merge 1 (alike in all matched)
+    the fit kept: model.generation, model.parameters (on 49 points); solved +49.1, -11.8, +0.103
+    planted among the matched: 6 of 49; median 48.65 as recorded, 48.72 planted
+  hub-m3978 (model.parameters 3.086), step fine-tuning: 5 categorical values, 45 past points matched (merged)
+    inputs: model.generation 0, model.parameters 3.086, finetuning 1 (alike in all matched)
+    the fit kept: model.generation, model.parameters (on 45 points); solved +22.7, -0.943, +0.302
+    planted among the matched: 9 of 45; median 21.1 as recorded, 21.27 planted

@@ -1,0 +1,14 @@
+
+descriptors-plus-base.owner-IFEval: llm-training IFEval, 500 projects tested
+  whole project: model 26%, baseline 46%, scored on 50 (forecast: model 316, baseline 50, both 50)
+  over at r 0.5 (nominal 0.50): model 0.62, baseline 0.70
+  over at r 0.8 (nominal 0.20): model 0.44, baseline 0.56
+  over at r 0.9 (nominal 0.10): model 0.30, baseline 0.48
+  step continuing (n 8): model 45%, plain 59%, over at r 0.5 / 0.8 0.75 / 0.75
+  step fine-tuning (n 301): model 34%, plain 43%, over at r 0.5 / 0.8 0.47 / 0.31
+  step from-scratch (n 33): model 22%, plain 24%, over at r 0.5 / 0.8 0.42 / 0.17
+  step merging (n 158): model 20%, plain 35%, over at r 0.5 / 0.8 0.52 / 0.34
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check baseline: exceeded at r 0.8 in 0.56
+
+llm-training: not scored together, llm-training: made before its build of 2026-12-29 11:38, to be run again: descriptors-on-IFEval.json, descriptors-off-IFEval.json

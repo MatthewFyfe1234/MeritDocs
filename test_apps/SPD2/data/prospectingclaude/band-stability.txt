@@ -1,4 +1,4 @@
-== mimic-iv-hospital  (made 2026-12-22 19:22)
+== mimic-iv-hospital  (made 2026-12-29 13:21)
 mimic-iv-hospital duration: each band forecast from the band before and from its own; median |log(actual / forecast)| on the steps both forecast
   2011 - 2013: from 2008 - 2010 0.782, from its own 0.781 (4771 steps); the earlier band closer on 50%
   2014 - 2016: from 2011 - 2013 0.789, from its own 0.752 (3614 steps); the earlier band closer on 48%
@@ -8,11 +8,11 @@ mimic-iv-hospital duration: each band forecast from the band before and from its
   2020 - 2022: from 2017 - 2019 0.784, from its own 0.764 (1171 steps); the earlier band closer on 49%
     on the 1049 steps all four forecast: the band before 0.762, the two before 0.744, every band before 0.762, its own 0.749
 
-== sf-buildings  (made 2026-12-22 19:16)
+== sf-buildings  (made 2026-12-29 14:42)
 sf-buildings days: each band forecast from the band before and from its own; median |log(actual / forecast)| on the steps both forecast
   2018: from 2017 0.830, from its own 0.830 (21519 steps); the earlier band closer on 50%
 
-== scales  (made 2026-12-22 19:16)
+== scales  (made 2026-12-29 14:34)
 scales duration: each band forecast from the band before and from its own; median |log(actual / forecast)| on the steps both forecast
   2014: no step forecast both ways
   2015: from 2014 0.949, from its own 0.605 (2235 steps); the earlier band closer on 24%
@@ -30,7 +30,7 @@ scales duration: each band forecast from the band before and from its own; media
   2021: from 2020 0.847, from its own 0.582 (47 steps); the earlier band closer on 32%
     on the 47 steps all four forecast: the band before 0.847, the two before 0.773, every band before 0.880, its own 0.582
 
-== nyc-trees  (made 2026-12-22 19:16)
+== nyc-trees  (made 2026-12-29 14:24)
 nyc-trees days: each band forecast from the band before and from its own; median |log(actual / forecast)| on the steps both forecast
   2015: no step forecast both ways
   2016: from 2015 0.847, from its own 0.733 (911 steps); the earlier band closer on 41%
@@ -42,7 +42,7 @@ nyc-trees days: each band forecast from the band before and from its own; median
   2019: from 2018 0.812, from its own 0.673 (14357 steps); the earlier band closer on 43%
     on the 14188 steps all four forecast: the band before 0.811, the two before 0.816, every band before 0.807, its own 0.671
 
-== taipei  (made 2026-12-22 19:16)
+== taipei  (made 2026-12-29 14:31)
 taipei days: each band forecast from the band before and from its own; median |log(actual / forecast)| on the steps both forecast
   1997: no step forecast both ways
   1998: no step forecast both ways
@@ -97,7 +97,7 @@ taipei days: each band forecast from the band before and from its own; median |l
   2023: no step forecast both ways
   2024: no step forecast both ways
 
-== cincinnati-fleet  (made 2026-12-23 10:26)
+== cincinnati-fleet  (made 2026-12-29 14:33)
 cincinnati-fleet downtime hours: each band forecast from the band before and from its own; median |log(actual / forecast)| on the steps both forecast
   2008: from 2007 2.617, from its own 2.355 (46 steps); the earlier band closer on 43%
   2009: from 2008 1.092, from its own 0.891 (1399 steps); the earlier band closer on 46%
@@ -131,19 +131,19 @@ cincinnati-fleet downtime hours: each band forecast from the band before and fro
   2023: from 2022 1.369, from its own 1.477 (951 steps); the earlier band closer on 52%
     on the 825 steps all four forecast: the band before 1.341, the two before 1.494, every band before 1.458, its own 1.432
 
-== msha  (made 2026-12-22 19:16)
+== msha  (made 2026-12-29 14:37)
 msha days: each band forecast from the band before and from its own; median |log(actual / forecast)| on the steps both forecast
   2018: from 2017 0.260, from its own 0.225 (47969 steps); the earlier band closer on 47%
 
-== llm-training  (made 2026-12-23 14:12)
+== llm-training  (made 2026-12-29 12:20)
 llm-training minutes: each band forecast from the band before and from its own; median |log(actual / forecast)| on the steps both forecast
-  2023: from 2022 1.750, from its own 0.150 (9 steps); the earlier band closer on 0%
-  2024: from 2023 1.440, from its own 0.725 (321 steps); the earlier band closer on 19%
-    on the 321 steps all four forecast: the band before 1.440, the two before 1.440, every band before 1.440, its own 0.725
-  2025: from 2024 0.267, from its own 0.102 (1334 steps); the earlier band closer on 25%
-    on the 1331 steps all four forecast: the band before 0.267, the two before 0.267, every band before 0.267, its own 0.102
+  2023: from 2022 1.750, from its own 0.244 (9 steps); the earlier band closer on 0%
+  2024: from 2023 2.472, from its own 1.583 (602 steps); the earlier band closer on 25%
+    on the 602 steps all four forecast: the band before 2.472, the two before 2.472, every band before 2.472, its own 1.583
+  2025: from 2024 0.344, from its own 0.161 (1643 steps); the earlier band closer on 30%
+    on the 1642 steps all four forecast: the band before 0.344, the two before 0.344, every band before 0.344, its own 0.161
 
-== washington  (made 2026-12-22 19:16)
+== washington  (made 2026-12-29 12:37)
 washington days: each band forecast from the band before and from its own; median |log(actual / forecast)| on the steps both forecast
   2016: from 2013 0.507, from its own 0.407 (435 steps); the earlier band closer on 46%
   2017: no step forecast both ways

@@ -80,7 +80,8 @@ export function TheModel() {
         jobs. Products that leave the process fulfil the <Rev minor>selection</Rev>, each at once the output of its step, its job
         and the whole process. <Rev minor>Each product is carried by an</Rev>{' '}
         arc <M>{"e \\in A_p"}</M> <Rev minor>from the step that delivers it</Rev> to each step that requires it. A product may have metrics, such as the time
-        concrete takes to set before the step it reaches can begin.
+        concrete takes to set before the step it reaches can begin. <Rev>Write <M>{"P(s)"}</M> for the metrics of the
+        products a step <M>{"s"}</M> draws on.</Rev>
       </p>
 
       <p>
@@ -184,9 +185,10 @@ export function TheModel() {
       <Rev block><h4>Records</h4></Rev>
       <p>
         <strong>Trace <M>{"(\\tau)"}</M></strong><strong>.</strong> An accumulating set of records, written <M>{"\\tau"}</M>, committed as agents execute the steps of
-        projects. <Rev>Each record is one metric&rsquo;s value at one execution of a step. It</Rev> ties a
-        project <M>{"i"}</M>, a step <M>{"s"}</M> executed in it at <Rev minor><M>{"t"}</M></Rev> <Rev>and
-        place <M>{"\\ell"}</M></Rev>, the materials <M>{"w"}</M> and
+        projects. <Rev>Each record is a value of one metric at a step. A product&rsquo;s delivery is recorded likewise, naming
+        the product, at the time it was claimed. A record</Rev> ties a
+        project <M>{"i"}</M>, a step <M>{"s"}</M> executed in it <Rev>at place <M>{"\\ell"}</M>, the time <M>{"t"}</M> it
+        was recorded</Rev>, the materials <M>{"w"}</M> and
         tools <M>{"g"}</M> drawn on and the agents <M>{"a"}</M> that executed it, to one metric <M>{"m"}</M> and its
         value <M>{"y"}</M>. Beyond the project, step, metric and value, any field may go
         unrecorded, written <M>{"\\bot"}</M>, as distinct from an empty set of tools or materials, which records that
@@ -224,50 +226,55 @@ export function TheModel() {
         <p>
           Measured in a descriptor <M>{"d"}</M>, the extent in the trace sums the descriptor&rsquo;s values on the
           instances that necessitate the step, over the projects whose records at the step name <M>{"c"}</M>, written{' '}
-          <M>{"P_c(s)"}</M>, each instance counted once.
+          <Rev minor><M>{"I_c(s)"}</M></Rev>, each instance counted once.
         </p>
-        <Rev block><Eq gloss="Exposure measured in a descriptor sums its values on the instances that necessitated the step, over the projects whose records there name the context.">{"n_{c,d}^{\\tau}(s) = \\sum\\nolimits_{i \\in P_c(s)} \\ \\sum\\nolimits_{\\hat{x} \\in \\hat{T}_i : s \\in \\mu(x),\\, d \\in D_x} d(\\hat{x})"}</Eq></Rev>
+        <Rev block><Eq gloss="Exposure measured in a descriptor sums its values on the instances that necessitated the step, over the projects whose records there name the context.">{"n_{c,d}^{\\tau}(s) = \\sum\\nolimits_{i \\in I_c(s)} \\ \\sum\\nolimits_{\\hat{x} \\in \\hat{T}_i : s \\in \\mu(x),\\, d \\in D_x} d(\\hat{x})"}</Eq></Rev>
 
       <Rev block><h4>Learning and forecasting</h4></Rev>
       <Rev block>
         <p>
-          <strong>Fit <M>{"(\\mathrm{fit}(R))"}</M>.</strong> For each metric of a step, a function from the
-          descriptors stated to bear on the metric to the metric&rsquo;s distribution. It is initialised from a heuristic
-          and refined on the step&rsquo;s records matching a context, those of the projects <M>{"I_c(s, m)"}</M>, each
-          giving a point <M>{"(D(s, i'),\\ y_m(s, i'))"}</M>. Together these points are <M>{"R"}</M>,
+          <strong>Fit <M>{"(\\mathrm{fit}(R))"}</M>.</strong> For each metric of a step or of a product it delivers, a
+          function from the descriptors stated to bear on the metric and the metrics of the products the step draws on to
+          the metric&rsquo;s distribution. It is initialised from a heuristic and refined on the step&rsquo;s records
+          matching a context, those of the projects <M>{"I_c(s, m)"}</M>, each giving a
+          point <M>{"(D(s, i'),\\ P(s, i'),\\ y_m(s, i'))"}</M>, the values in project <M>{"i'"}</M> of the descriptors,
+          the metrics drawn on and the metric itself. Together these points are <M>{"R"}</M>,
           and <M>{"\\mathrm{fit}(R)"}</M> is a fit over them of <M>{"\\mathcal{F}_m"}</M> and the
           weights <M>{"\\theta"}</M> within it. Circumstances may call for the empty context, or for any part or
           combination of parts of <M>{"c"}</M>, weighted by what its records tell.
         </p>
-        <Eq gloss="A step's fit for a metric is trained on the points its matching records give.">{"R = \\bigl\\{\\, \\bigl(D(s, i'),\\ y_m(s, i')\\bigr) : i' \\in I_c(s, m) \\,\\bigr\\}"}</Eq>
+        <Eq gloss="A step's fit for a metric is trained on the points its matching records give.">{"R = \\bigl\\{\\, \\bigl(D(s, i'),\\ P(s, i'),\\ y_m(s, i')\\bigr) : i' \\in I_c(s, m) \\,\\bigr\\}"}</Eq>
       </Rev>
 
       <Rev block>
         <p>
           <strong>Weight <M>{"(\\theta)"}</M>.</strong> The effect on a metric at a step of a descriptor bearing on
-          it, learned in its fit. A weight on a numerical value scales the metric, and on a categorical one separates it.
+          it, or a metric of a product it draws on, learned in its fit. A weight on a numerical value scales the metric,
+          and on a categorical one separates it. Weights on a product&rsquo;s metrics join one step to another.
         </p>
       </Rev>
 
       <p>
-        <strong>Forecast <Rev minor><M>{"(\\mathrm{forecast}(s, m, r, c))"}</M></Rev></strong><strong>.</strong> <Rev minor>A metric&rsquo;s predicted value at a step, its fit read at the risk
+        <strong>Forecast <Rev minor><M>{"(\\mathrm{forecast}(s, m, r, c))"}</M></Rev></strong><strong>.</strong> <Rev minor>A metric&rsquo;s predicted value at a step</Rev><Rev> or of a product</Rev><Rev minor>, its fit read at the risk
         level <M>{"r"}</M>,</Rev> <Rev>and for the whole by accumulation.</Rev> <Rev minor>The value <M>{"y_m(s)"}</M> of a
-        metric <M>{"m"}</M> at a step <M>{"s"}</M> is distributed as its fit gives it.</Rev> A product&rsquo;s
-        value <M>{"y_m(e)"}</M> is forecast by the function of descriptors that gives it, <M>{"\\psi_{m,e}"}</M>, using
-        the values of the descriptors chosen as bearing on the product, <M>{"D(e, i)"}</M>.
+        metric <M>{"m"}</M> at a step <M>{"s"}</M> is distributed as its fit gives it</Rev><Rev>, and so is the
+        value <M>{"y_m(e)"}</M> of a metric of a product carried on an arc <M>{"e"}</M></Rev>.
       </p>
 
-      <Eq gloss="A metric's value at a step follows a distribution shaped by the descriptors and conditioned on a context.">{"y_m(s) \\,\\sim\\, \\mathcal{F}_m\\bigl(\\theta(D),\\ s,\\ c\\bigr)"}</Eq>
-
-        <Eq gloss="A product's value is distributed by a function of the descriptors bearing on it.">{"y_m(e) \\,\\sim\\, \\psi_{m,e}\\bigl(D(e, i)\\bigr)"}</Eq>
+      <Rev block>
+        <Eq gloss="A metric's value at a step follows a distribution shaped by the descriptors and the metrics of the products it draws on, and conditioned on a context.">{"y_m(s) \\,\\sim\\, \\mathcal{F}_m\\bigl(\\theta(D, P),\\ s,\\ c\\bigr)"}</Eq>
+        <Eq gloss="A product's metric follows a distribution of its own.">{"y_m(e) \\,\\sim\\, \\mathcal{F}_m\\bigl(\\theta(D, P),\\ e,\\ c\\bigr)"}</Eq>
+      </Rev>
 
       <p>
-        <Rev minor>The fit is evaluated at the values <M>{"D(s, i)"}</M> of the descriptors bearing on the metric, from
-        any node instance of the selection of project <M>{"i"}</M>. It is read</Rev> at
+        <Rev>For a step <M>{"s"}</M>, and likewise for a product <M>{"e"}</M>, the</Rev><Rev minor> fit is evaluated at the values <M>{"D(s, i)"}</M> of the descriptors bearing on the metric, from
+        any node instance of the selection of project <M>{"i"}</M></Rev><Rev>, and at the values <M>{"P(s, i)"}</M>,
+        forecast in planning and recorded once the steps delivering them are complete, a product taking those of the
+        step that delivers it</Rev><Rev minor>. It is read</Rev> at
         its <M>{"r"}</M>-percentile <M>{"Q_r"}</M>, with <M>{"Q_{1-r}"}</M> read instead for a metric where more is better.
       </p>
 
-        <Eq gloss={<>The forecast for a metric is the <M>{"r"}</M>-percentile of a fit over past projects&rsquo; descriptor values and recorded values, evaluated at the step&rsquo;s descriptor values.</>}>{"\\mathrm{forecast}(s, m, r, c) = Q_r\\bigl(\\, \\mathrm{fit}(R)(D(s, i)) \\,\\bigr)"}</Eq>
+        <Rev block><Eq gloss={<>The forecast for a metric is the <M>{"r"}</M>-percentile of the step&rsquo;s fit, evaluated at the project&rsquo;s values.</>}>{"\\mathrm{forecast}(s, m, r, c) = Q_r\\bigl(\\, \\mathrm{fit}(R)(D(s, i),\\ P(s, i)) \\,\\bigr)"}</Eq></Rev>
 
       <p>
         A step necessitated by several instances <Rev minor>has one forecast</Rev> in a project, drawing on all their
@@ -277,8 +284,9 @@ export function TheModel() {
 
         <p>
           <strong>Accumulation <M>{"(X_m)"}</M></strong><strong>.</strong> A numerical metric&rsquo;s <Rev minor>values</Rev> accumulate across the
-          project&rsquo;s process in two ways, both taking each step&rsquo;s value as independent of the others, given the descriptors and context its forecast
-          conditions on. Both are written <M>{"X_m"}</M>, the first taking sets of steps and products, the second a
+          project&rsquo;s process in two ways. <Rev>In both, each step&rsquo;s value is distributed given the values of
+          the products it draws on, so the whole is carried through the process as a distribution, as by sampling
+          forward, and read at the risk level on the whole.</Rev> Both are written <M>{"X_m"}</M>, the first taking sets of steps and products, the second a
           step or product, with the set it runs within as a superscript.
         </p>
         <p>
@@ -312,9 +320,8 @@ export function TheModel() {
           only once its last input arrives, with the project&rsquo;s start, 0, as their identity. The merge also takes in
           the values accumulated through the steps in</Rev> <M>{"\\mathrm{ord}(v) \\cap S"}</M>,
           <Rev minor>which <M>{"v"}</M>&rsquo;s agent must finish first</Rev>, so <M>{"X_{\\mathrm{time}}(v)"}</M> is the earliest <M>{"v"}</M> can
-          finish, and <M>{"X_{\\mathrm{time}}(\\star)"}</M> the length of the critical path. Where converging paths
-          share an upstream step, their values are correlated even when the steps are independent, so the maximum
-          approximates the merge rather than giving it exactly.
+          finish, and <M>{"X_{\\mathrm{time}}(\\star)"}</M> the length of the critical path. <Rev>Carried as a distribution, values
+          that converge from a shared upstream step stay correlated, as they are.</Rev>
         </p>
 
       <Rev block><h4>Delivery</h4></Rev>
@@ -360,7 +367,7 @@ export function TheModel() {
 
       <p>
         <Rev minor>A job&rsquo;s</Rev> contract, written <M>{"C(j)"}</M>, comprises <M>{"\\mathrm{in}(j)"}</M>, <M>{"\\mathrm{out}(j)"}</M>, <Rev><M>{"\\mathrm{Qual}(j)"}</M></Rev> and{' '}
-        <Rev minor>its</Rev> forecasts <M>{"\\varphi(j)"}</M>. For each numerical metric, the forecast is its total over the job&rsquo;s steps, read
+        <Rev minor>its</Rev> forecasts <M>{"\\varphi(j)"}</M>. For each numerical metric, the forecast is its total over the job&rsquo;s steps<Rev> and the products they make</Rev>, read
         at <M>{"r"}</M>. Its context is the agents
         in <M>{"\\mathrm{Elig}(j)"}</M>, since one of them will do the work.
       </p>
@@ -381,9 +388,9 @@ export function TheModel() {
 
         <p>
           <strong>Execution</strong><strong>.</strong> The running of a project or contract,
-          until its outputs are delivered. A step is complete once its outputs are delivered, or, where
-          those are not recorded, once a later step&rsquo;s are, or, for a step with none, once its records are
-          committed. Write <M>{"K_t \\subseteq N_{\\hat{T}_t}"}</M> for the steps complete by <M>{"t"}</M>.{' '}
+          until its outputs are delivered. <Rev minor>A step is understood to be complete once its outputs, or the
+          soonest outputs that depend on them, are recorded, or, for a step with none, once its records are
+          committed.</Rev> Write <M>{"K_t \\subseteq N_{\\hat{T}_t}"}</M> for the steps complete by <M>{"t"}</M>.{' '}
           <Rev>A project is complete when every step of its selection is, with no further extension
           expected, <M>{"K_t = N_{\\hat{T}_t}"}</M>.</Rev>
         </p>
@@ -395,13 +402,14 @@ export function TheModel() {
         </p>
         <Eq gloss="At time t, a complete step contributes its recorded value for a metric recorded there, and otherwise its distributed value.">{"y_m^{t}(s) = \\begin{cases} y_m(s, i) & s \\in K_t \\wedge y_m(s, i) \\neq \\bot \\\\ y_m(s) & \\text{otherwise} \\end{cases}"}</Eq>
         <p>
-          Accumulating these in place of <M>{"y_m(s)"}</M> gives <M>{"X_m^{t}(\\star)"}</M>{' '}
+          <Rev>A product&rsquo;s value at <M>{"t"}</M> is defined likewise, its record standing in once the step
+          delivering it is complete.</Rev> Accumulating these in place of <M>{"y_m(s)"}</M> gives <M>{"X_m^{t}(\\star)"}</M>{' '}
           and <M>{"X_m^{t}(N_{\\hat{T}_t}, A_{\\hat{T}_t})"}</M>, the project&rsquo;s forecasts at <M>{"t"}</M>, so the mechanism that
-          forecasts the project also controls it. A completed step deviates on a numerical metric where its recorded value
-          falls beyond its forecast at the tolerated risk, in the context known when the step became ready, above
+          forecasts the project also controls it. <Rev>A step deviates</Rev> on a numerical metric where its recorded value
+          falls beyond its forecast at the tolerated risk, <Rev>in the context known when its inputs were recorded</Rev>, above
           it, or below it for a metric where more is better,
         </p>
-        <Eq gloss="A completed step deviates on a metric where its recorded value falls beyond its forecast at the tolerated risk: above it, or below it where more is better.">{"y_m(s, i) > \\mathrm{forecast}(s, m, r, c) \\quad \\text{or, where more is better,} \\quad y_m(s, i) < \\mathrm{forecast}(s, m, r, c)"}</Eq>
+        <Eq gloss="A step deviates on a metric where its recorded value falls beyond its forecast at the tolerated risk: above it, or below it where more is better.">{"y_m(s, i) > \\mathrm{forecast}(s, m, r, c) \\quad \\text{or, where more is better,} \\quad y_m(s, i) < \\mathrm{forecast}(s, m, r, c)"}</Eq>
         <p>
           so about a share <M>{"1 - r"}</M> of well-forecast steps deviate by design, and deviation is
           better read at the job or project level.
@@ -464,16 +472,16 @@ export function TheModel() {
           Section 4. A skillset&rsquo;s work typically resolves into a few such steps.
         </p>
         <p>
-          <strong>Repeated work</strong> enters a master in one of three ways. Work repeated a number of times the
-          selection determines, such as the panels a wall needs, is carried by node instances. Work repeated until a condition is met, such as reassessing a patient until stable, folds
-          into the step&rsquo;s value in a project, so forecasts reflect its typical extent. So does rework, a step
-          repeated because its output failed, which is recorded like any other execution and can be measured by a
-          metric of its own, rework time, say, within the step&rsquo;s total time. Work arriving from outside in any
+          <strong>Repeated work</strong> enters a master in one of three ways. <Rev minor>First, work</Rev> repeated a number of times the
+          selection determines, such as the panels a wall needs, is carried by node instances. <Rev minor>Second, work</Rev> repeated until a condition is met, such as reassessing a patient until stable, folds
+          into the step&rsquo;s value in a project, so forecasts reflect its typical extent. <Rev minor>Rework, a step
+          repeated because its output failed, folds in likewise, and may be measured by a metric of its own, such as
+          rework time.</Rev> <Rev minor>Third, work</Rev> arriving from outside in any
           number, such as defects reported against software, each passing through several steps, enters as
           selections of its own, each arrival a project run through the same master.
         </p>
         <p>
-          <strong>The fit.</strong> Any method that maps recorded (descriptor, metric) tuples to a predicted
+          <strong>The fit.</strong> Any method that maps recorded <Rev minor>(descriptor, metric drawn on, metric)</Rev> tuples to a predicted
           distribution serves, from multivariate and non-linear regression to nearest-neighbour matching or a
           lightweight neural network at each step, each fit small and open to inspection because it sees only its
           step&rsquo;s records. What the model contributes is the structured, attributed history those methods need.

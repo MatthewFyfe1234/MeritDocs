@@ -1,20 +1,21 @@
 {
   "name": "DataDecide",
-  "description": "Ai2's DataDecide: language models pretrained on 25 data recipes at 14 sizes, 4M to 1B parameters, each over 3 seeds; each model a project at the end of its training and at checkpoints part way, its seeds runs of Pretrain (the tokens trained on) and Evaluate (its scores on ten benchmarks); the model by its recipe (source corpus, what was removed, the quality filter and the share it kept, the mix), its parameters and the share of its training done.",
+  "description": "Ai2's DataDecide: language models pretrained on 25 data recipes at 14 sizes, 4M to 1B parameters, each over 3 seeds; each model a project, its training repeated steps to 10%, 25%, 50% and the end, each recording the tokens trained on and its scores on ten benchmarks, the scores carried by the checkpoint it delivers to the next; its seeds runs of each; the model by its recipe (source corpus, what was removed, the quality filter and the share it kept, the mix) and its parameters.",
   "importer": "importers.import_datadecide",
   "uses": {
-           "arc_challenge": ["model.source", "model.removed", "model.filter", "model.kept share", "model.dclm share", "model.parameters", "model.trained share"],
-           "arc_easy": ["model.source", "model.removed", "model.filter", "model.kept share", "model.dclm share", "model.parameters", "model.trained share"],
-           "boolq": ["model.source", "model.removed", "model.filter", "model.kept share", "model.dclm share", "model.parameters", "model.trained share"],
-           "csqa": ["model.source", "model.removed", "model.filter", "model.kept share", "model.dclm share", "model.parameters", "model.trained share"],
-           "hellaswag": ["model.source", "model.removed", "model.filter", "model.kept share", "model.dclm share", "model.parameters", "model.trained share"],
-           "mmlu": ["model.source", "model.removed", "model.filter", "model.kept share", "model.dclm share", "model.parameters", "model.trained share"],
-           "openbookqa": ["model.source", "model.removed", "model.filter", "model.kept share", "model.dclm share", "model.parameters", "model.trained share"],
-           "piqa": ["model.source", "model.removed", "model.filter", "model.kept share", "model.dclm share", "model.parameters", "model.trained share"],
-           "socialiqa": ["model.source", "model.removed", "model.filter", "model.kept share", "model.dclm share", "model.parameters", "model.trained share"],
-           "winogrande": ["model.source", "model.removed", "model.filter", "model.kept share", "model.dclm share", "model.parameters", "model.trained share"],
-           "tokens": ["model.parameters", "model.trained share"]
+           "arc_challenge": ["model.source", "model.removed", "model.filter", "model.kept share", "model.dclm share", "model.parameters", {"product": "The checkpoint", "metric": "arc_challenge"}],
+           "arc_easy": ["model.source", "model.removed", "model.filter", "model.kept share", "model.dclm share", "model.parameters", {"product": "The checkpoint", "metric": "arc_easy"}],
+           "boolq": ["model.source", "model.removed", "model.filter", "model.kept share", "model.dclm share", "model.parameters", {"product": "The checkpoint", "metric": "boolq"}],
+           "csqa": ["model.source", "model.removed", "model.filter", "model.kept share", "model.dclm share", "model.parameters", {"product": "The checkpoint", "metric": "csqa"}],
+           "hellaswag": ["model.source", "model.removed", "model.filter", "model.kept share", "model.dclm share", "model.parameters", {"product": "The checkpoint", "metric": "hellaswag"}],
+           "mmlu": ["model.source", "model.removed", "model.filter", "model.kept share", "model.dclm share", "model.parameters", {"product": "The checkpoint", "metric": "mmlu"}],
+           "openbookqa": ["model.source", "model.removed", "model.filter", "model.kept share", "model.dclm share", "model.parameters", {"product": "The checkpoint", "metric": "openbookqa"}],
+           "piqa": ["model.source", "model.removed", "model.filter", "model.kept share", "model.dclm share", "model.parameters", {"product": "The checkpoint", "metric": "piqa"}],
+           "socialiqa": ["model.source", "model.removed", "model.filter", "model.kept share", "model.dclm share", "model.parameters", {"product": "The checkpoint", "metric": "socialiqa"}],
+           "winogrande": ["model.source", "model.removed", "model.filter", "model.kept share", "model.dclm share", "model.parameters", {"product": "The checkpoint", "metric": "winogrande"}],
+           "tokens": ["model.parameters"]
   },
+  "drawn": {"tokens": []},
   "preparation": {"folds": {"kind": "order", "descriptor": "model.parameters"}, "score": "steps"},
   "credit": {
     "source": "Allen Institute for AI (Ai2), DataDecide",

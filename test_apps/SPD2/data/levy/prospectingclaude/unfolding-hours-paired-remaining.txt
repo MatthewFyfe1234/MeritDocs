@@ -1,3 +1,4 @@
+run as: py -m simulation.unfolding levy hours paired remaining, 2026-12-29 09:22
 levy hours: the amount still to come after k steps done, typical error (median |actual -
 forecast| / forecast at r 0.5) and share over the forecast at r 0.8 (nominal 0.20); n checkpoints.
   left out: 0 projects whose steps overlapped (155 kept); the whole-project forecast exhausted (no sample beyond the amount spent, scored as nothing still to come, a miss) at 101 checkpoints
@@ -17,11 +18,11 @@ forecast| / forecast at r 0.5) and share over the forecast at r 0.8 (nominal 0.2
       typical error in hours: model 3.38 | adjusted 3.70 | baseline 14.63 | remaining 4.59
       paired: the model's median closer in 94, the baseline's in 23, tied 0; sign test p 2.23e-11
       paired, the remaining steps whole: the model's median closer in 71, theirs in 46; sign test p 0.0261
-  after 5 done (n 111): model 36% (0.17) | adjusted 52% (0.19) | dependent - | baseline 89% (0.25) | remaining 47% (0.27)
+  after 5 done (n 111): model 36% (0.17) | adjusted 52% (0.19) | dependent - | baseline 89% (0.25) | remaining 47% (0.28)
       typical error in hours: model 1.74 | adjusted 1.89 | baseline 13.49 | remaining 2.33
       paired: the model's median closer in 104, the baseline's in 7, tied 0; sign test p 2.8e-23
       paired, the remaining steps whole: the model's median closer in 67, theirs in 44; sign test p 0.0363
-  after 6 done (n 76): model 41% (0.22) | adjusted 53% (0.20) | dependent - | baseline 96% (0.22) | remaining 50% (0.28)
+  after 6 done (n 76): model 41% (0.22) | adjusted 53% (0.20) | dependent - | baseline 96% (0.22) | remaining 50% (0.27)
       typical error in hours: model 0.94 | adjusted 1.25 | baseline 17.01 | remaining 1.00
       paired: the model's median closer in 71, the baseline's in 5, tied 0; sign test p 5.25e-16
       paired, the remaining steps whole: the model's median closer in 46, theirs in 28; sign test p 0.0474

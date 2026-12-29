@@ -1,0 +1,14 @@
+llm-training minutes, leave-one-out: 500 projects, 388 forecast by every rung; typical error (share over at r 0.8)
+  whole: 88% (0.18)
+  steps: 83% (0.18)
+  + desc: 78% (0.27)
+  + month: 72% (0.32)
+  + agent: 63% (0.34)
+  + agent, 5+ records at the step: 65% (0.34)
+  whole, with the descriptors: 42% (0.28)
+  steps less whole: -4.8%, 95% interval -9.5% to +2.7%
+  + desc less steps: -5.5%, 95% interval -17.0% to +4.7%
+  + month less + desc: -5.7%, 95% interval -22.8% to +0.1%
+  + agent less + month: -9.1%, 95% interval -19.4% to +6.5%
+  + agent, 5+ records at the step less + month: -7.0%, 95% interval -18.5% to +7.7%
+  + desc less whole, with the descriptors: +35.7%, 95% interval +18.9% to +45.3%

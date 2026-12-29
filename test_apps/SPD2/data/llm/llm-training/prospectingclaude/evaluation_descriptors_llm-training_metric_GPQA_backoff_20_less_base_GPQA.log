@@ -1,0 +1,12 @@
+
+descriptors-backoff20-less-base.GPQA-GPQA: llm-training GPQA, 500 projects tested
+  whole project: model 64%, baseline 64%, scored on 174 (forecast: model 320, baseline 174, both 174)
+  over at r 0.5 (nominal 0.50): model 0.58, baseline 0.55
+  over at r 0.8 (nominal 0.20): model 0.38, baseline 0.32
+  over at r 0.9 (nominal 0.10): model 0.30, baseline 0.29
+  step continuing (n 8): model 40%, plain 51%, over at r 0.5 / 0.8 0.00 / 0.00
+  step fine-tuning (n 301): model 75%, plain 72%, over at r 0.5 / 0.8 0.53 / 0.36
+  step from-scratch (n 33): model 92%, plain 70%, over at r 0.5 / 0.8 0.62 / 0.25
+  step merging (n 158): model 42%, plain 56%, over at r 0.5 / 0.8 0.70 / 0.54
+
+llm-training: not scored together, llm-training: made before its build of 2026-12-29 11:38, to be run again: descriptors-off-GPQA.json

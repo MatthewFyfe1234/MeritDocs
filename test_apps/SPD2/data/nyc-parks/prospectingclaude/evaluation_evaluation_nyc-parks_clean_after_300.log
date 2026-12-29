@@ -1,0 +1,7 @@
+nyc-parks clean after: 500 projects tested, saved in evaluation-clean after.json
+  whole project: model 5%, baseline 5%, scored on 33 (forecast: model 40, baseline 33, both 33, of 500)
+  ratio error: model 5%, baseline 5%; the model closer on 0, further on 0, sign test p 1, by fold p 1 (6 folds)
+  over at r 0.5 (nominal 0.50): model 0.48, baseline 0.48
+  over at r 0.8 (nominal 0.20): model 0.47, baseline 0.47
+  over at r 0.9 (nominal 0.10): model 0.47, baseline 0.47
+  step construct (n 500): model 5%, plain 0%, over at r 0.5 / 0.8 0.46 / 0.45

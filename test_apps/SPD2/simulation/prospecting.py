@@ -5,7 +5,7 @@
    py -m simulation.prospecting <task>
 
    A dataset's task is named <prefix>-<function>, the function in simulation/<dataset>/prospecting.py (PREFIXES):
-   levy-rejected runs simulation/levy/prospecting.py's rejected(), etp-contexts simulation/etp/prospecting.py's
+   levy-rejected runs testing/sources/levy/prospecting.py's rejected(), etp-contexts testing/sources/etp/prospecting.py's
    contexts(). Each function's docstring says what it tests. The tasks across datasets are in TASKS."""
 
 import contextlib
@@ -16,8 +16,9 @@ import statistics as st
 import sys
 
 import business
-from business.analysis import forecasting
-from simulation import evaluation, hooks, placebo, results, transfer
+from business.implementation.contexts import CONTEXTS
+from simulation import evaluation, hooks, results
+from testing.forecasting import placebo, transfer
 from simulation.scoring import beyond, checked, typical
 
 
@@ -92,7 +93,7 @@ def contexted(dataset_id, name, metric, context, n, per_fold=None):
     with model(contexts={s: context for s in steps}):
         evaluate(dataset_id, f"{name}-{context}", metric, per_fold)
     for salt in (0, 1):
-        forecasting.CONTEXTS[f"placebo-{context}"] = placebo.shuffled(context, trace, salt)
+        CONTEXTS[f"placebo-{context}"] = placebo.shuffled(context, trace, salt)
         with model(contexts={s: f"placebo-{context}" for s in steps}):
             evaluate(dataset_id, f"{name}-placebo{salt}", metric, per_fold)
     evaluate(dataset_id, f"{name}-none", metric, per_fold, contexts=False)
@@ -148,18 +149,18 @@ def common(dataset_id, runs):
 
 
 # coarser contexts, fewer values than the hour, weekday or month
-forecasting.CONTEXTS.update({
+CONTEXTS.update({
     "season": lambda time: "DJF MAM JJA SON".split()[(int(time[5:7]) % 12) // 3],
     "hourband": lambda time: "night morning afternoon evening".split()[int(time[11:13]) // 6],
     "daynight": lambda time: "day" if 6 <= int(time[11:13]) < 18 else "night",
-    "weekpart": lambda time: "weekend" if forecasting.CONTEXTS["weekday"](time) in ("Sat", "Sun") else "weekday",
+    "weekpart": lambda time: "weekend" if CONTEXTS["weekday"](time) in ("Sat", "Sun") else "weekday",
 })
 
 
 def fallback(least=20):
     """A step forecast in its context only where at least least past projects have records there, and without it
        where the context holds none matching the project's categories: the model's own fallback
-       (business.project.in_context_or_wider), given the threshold through the model (2026-12-07; before, the
+       (business.implementation.contexts.in_context_or_wider), given the threshold through the model (2026-12-07; before, the
        rule kept here as a hook on the forecast)."""
     return hooks.model(least=least)
 
@@ -184,28 +185,29 @@ PREFIXES = {"levy": ("levy", "levy"), "pharma": ("pharma", "pharma"), "lade": ("
             "wahis": ("wahis", "wahis"), "etp": ("etp", "etp"), "trees": ("nyc-trees", "nyc_trees"),
             "taipei": ("taipei", "taipei"), "washington": ("washington", "washington")}
 
-# The tasks across datasets, which no dataset's folder holds: (dataset or None, "module:function" in simulation)
-TASKS = {**{f"trust-{t}": (None, f"trust:{t}") for t in ("gates", "rounding", "consistency", "deliveries")},
-         **{f"order-{d}": (d, (lambda d: lambda: importlib.import_module("simulation.trust").order(d))(d))
+# The tasks across datasets, which no dataset's folder holds: (dataset or None, "module:function" in testing)
+TASKS = {**{f"trust-{t}": (None, f"checks.trust:{t}") for t in ("gates", "rounding", "consistency", "deliveries")},
+         **{f"order-{d}": (d, (lambda d: lambda: importlib.import_module("testing.checks.trust").order(d))(d))
             for d in ("levy", "msha", "dslib-construction", "dslib-it", "wahis", "moodle", "bpic2012",
                       "sf-buildings", "scales", "hot", "pharma", "lade", "etp", "mimic-iv-hospital", "taipei",
                       "washington")},                    # every dataset
-         **{f"hardening-{t}": (None, f"hardening:{t.replace('-', '_')}") for t in ("executors-k", "transfer-alike")}}
+         **{f"hardening-{t}": (None, f"agents.hardening:{t.replace('-', '_')}")
+            for t in ("executors-k", "transfer-alike")}}
 
 
 def task(name):
     """The task's dataset and function: one across datasets from TASKS, a dataset's own by its name,
-       <prefix>-<function>, the function in simulation/<package>/prospecting.py with its dashes as underscores (or
+       <prefix>-<function>, the function in testing/sources/<package>/prospecting.py with its dashes as underscores (or
        with a trailing underscore, where the name is taken by a module the function uses)."""
     if name in TASKS:
         dataset_id, run = TASKS[name]
         if isinstance(run, str):
             module, function = run.split(":")
-            run = getattr(importlib.import_module(f"simulation.{module}"), function)
+            run = getattr(importlib.import_module(f"testing.{module}"), function)
         return dataset_id, run
     prefix, _, rest = name.partition("-")
     dataset_id, package = PREFIXES[prefix]
-    module = importlib.import_module(f"simulation.{package}.prospecting")
+    module = importlib.import_module(f"testing.sources.{package}.prospecting")
     function = rest.replace("-", "_")
     return dataset_id, next(f for f in (getattr(module, n, None) for n in (function, function + "_")) if callable(f))
 

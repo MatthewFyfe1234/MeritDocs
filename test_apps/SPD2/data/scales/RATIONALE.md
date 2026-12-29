@@ -36,7 +36,7 @@ How the master is formed and why (importers/import_scales.py). Basis M2 and M4: 
 
 ## Proposals
 
-- The limit on the time to serve before the amendment of 1 December 2015 (4(m), 90 days since): to confirm, as the cases begin that year; until then only those filed after are held to it (simulation/rule_periods.py).
+- The limit on the time to serve before the amendment of 1 December 2015 (4(m), 90 days since): to confirm, as the cases begin that year; until then only those filed after are held to it (testing/checks/rule_periods.py).
 - More time to answer, as a node the defence adds by asking (FRCP 6(b)): the median answer to a summons comes at 21 days without it and 49 with it, and knowing it takes the typical distance from 12 days to 6. Extensions are left out above as means, not stages, so this would change that rule.
 - Judges' standing orders (decided 2026-12-15): part of the case's specification, as WAHIS's protocol is of the outbreak, keeping the rules a case must follow apart from who executes it. Descriptors are rules several judges share, never "this judge's orders", which is confounded with the judge; each dated, as orders change. Known from assignment at filing (random in N.D. Ill.). Then test whether the order of steps differs by judge once the rules are known: what is left is the finding.
   - Shared on the current pages of six judges (source/SOURCES.md): a status hearing or conference before summary judgment (Lefkow; Harjani, Schenkier, Alexakis from search); settlement referred to the magistrate judge, for Lefkow before summary judgment (Blakey, Kendall, Lefkow). No pre-motion conference for a motion to dismiss in any read.

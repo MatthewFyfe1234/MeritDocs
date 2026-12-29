@@ -1,0 +1,6 @@
+llm-training minutes, contexts off; chosen: fallback; on the 142 projects both model arms and the baseline forecast (the model as it is forecast 200, chosen 496, of 500):
+  model as is              typical 58%, ratio 111%, over at r 0.8 0.27
+  chosen                   typical 58%, ratio 111%, over at r 0.8 0.27
+  baseline                 typical 48%, ratio 72%, over at r 0.8 0.29
+  chosen against model as is: closer on 0, further on 1, sign test p 1.000, by fold p 1.000 (5 folds)
+  chosen against baseline: closer on 51, further on 66, sign test p 0.195, by fold p 0.250 (5 folds)

@@ -8,16 +8,16 @@ paper are in SNN.md.
 
 ## Whole order
 
-On the 474 both forecast (evaluation_nyc-trees_days_300.log): the model 72%, the baseline 70%; over at r 0.8 0.43 and
-0.44. Level. With every descriptor off the model forecasts all 500, 86% on the same 474 (descriptors_nyc-trees.log):
-the descriptors are worth 14 points. Falling back to fewer descriptors where none match
-(model_trials_nyc-trees_fallback.log): 497 forecast; on the 23 it adds, 129% against the baseline's 549%, p 0.13, too
+On the 476 both forecast (evaluation_nyc-trees_days_300.log, rerun 2026-12-29): the model 77%, the baseline 75%; over
+at r 0.8 0.45 and 0.46. Level. With every descriptor off the model forecasts all 500, 87% on the same 476
+(descriptors_nyc-trees.log): the descriptors are worth 10 points. Falling back to fewer descriptors where none match
+(model_trials_nyc-trees_fallback.log): 499 forecast; on the 23 it adds, 123% against the baseline's 562%, p 0.052, too
 few to read.
 
 ### The steps
 
-Close order, on every order and most of the time: 71% against its plain past's 97%. The work steps have 22 to 40
-orders each in the test, too few to read (prune 96% against 100%, remove 160% against 223%, plant 460% against 173%).
+Close order, on every order and most of the time: 70% against its plain past's 96%. The work steps have 23 to 44
+orders each in the test, too few to read (prune 309% against 178%, remove 230% against 457%, plant 180% against 180%).
 
 ### Labour hours and cost
 

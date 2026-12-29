@@ -4,7 +4,7 @@
   "importer": "importers.import_tawos",
   "operators": {"turnaround": "time"},
   "uses": {"turnaround": [], "wait": [], "work": []},
-  "contexts": {"integrate": "weekday", "test": "weekday"},
+  "contexts": {"steps": {"integrate": "weekday", "test": "weekday"}},
   "preparation": {"years": [2011, 2018], "folds": {"kind": "time", "months": 6}},
   "credit": {
     "source": "TAWOS v1.1, a dataset of agile open-source software project issues",

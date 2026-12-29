@@ -63,8 +63,9 @@ export function Discussion() {
       <p>
         <strong>Storage and search</strong> grow with the network, since keeping every unit costs storage and
         enlarges the space of options to be searched at each query. A fit can be
-        updated from summaries of past records, such as their sufficient statistics, and older records summarised
-        with age, which the model leaves to implementation.
+        updated from summaries of past records, such as their sufficient statistics, older records summarised
+        with age<span className="paper-todo">, and the trace split into more than one record type for ease of
+        retrieval, deliveries kept apart from metric values</span>, which the model leaves to implementation.
       </p>
       <h3>Limitations</h3>
       <p>

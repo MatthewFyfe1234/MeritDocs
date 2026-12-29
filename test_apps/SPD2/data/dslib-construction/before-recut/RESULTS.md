@@ -17,7 +17,7 @@ Each activity's planned cost bound on its node; the house's planned cost on the 
 | Over at r 0.9 (nominal 0.10) | 0.27 | 0.18 | |
 
 The plan corrected for bias, the house's planned cost scaled by the other houses' median ratio of actual to planned
-(plan-paired.txt, simulation/plan_paired.py): 2% against the model's 5%, the plan closer on 12 of the 16 houses (sign
+(plan-paired.txt, testing/forecasting/plan_paired.py): 2% against the model's 5%, the plan closer on 12 of the 16 houses (sign
 test p 0.08), the model less the plan +3 to +10 points resampled over houses. The houses' costs follow their plans
 closely, so one factor for the contractor's overrun beats the step-by-step forecast of the whole.
 
@@ -83,7 +83,7 @@ days, 4 houses) than warm (18). No product lag can be told apart from the plan.
 
 ### The fit's trials combined
 
-DSLIB IT's ten arms on cost, as declared there (combined.txt, simulation/dslib_it/combined.py), the plan each step's
+DSLIB IT's ten arms on cost, as declared there (combined.txt, testing/sources/dslib_it/combined.py), the plan each step's
 planned cost; on all 16 houses. Ratio scaling where too few houses fix a step's fit, with the plan mixed in at the
 model's share h / (h + 2): 5% to 4% (0.31 over at r 0.8, unchanged), closer than the model as it is on 12 of 16
 houses (sign test p 0.08); at h / (h + 5), 3%. The plan scaled by the others' ratio is still closer, on 12 of 16 (2%).

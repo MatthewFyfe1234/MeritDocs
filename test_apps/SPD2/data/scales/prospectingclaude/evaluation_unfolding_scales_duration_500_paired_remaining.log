@@ -1,0 +1,39 @@
+scales duration: 181 projects whose steps overlapped left out, 9210 kept
+run as: py -m simulation.unfolding scales duration 500 paired remaining, 2026-12-29 06:16
+scales duration: the amount still to come after k steps done, typical error (median |actual -
+forecast| / forecast at r 0.5) and share over the forecast at r 0.8 (nominal 0.20); n checkpoints.
+  left out: 181 projects whose steps overlapped (9210 kept); the whole-project forecast exhausted (no sample beyond the amount spent, scored as nothing still to come, a miss) at 25 checkpoints
+  after 1 done (n 363): model 58% (0.38) | adjusted 58% (0.38) | dependent - | baseline 56% (0.40) | remaining 56% (0.41)
+      typical error in duration: model 63.00 | adjusted 63.00 | baseline 67.00 | remaining 67.00
+      paired: the model's median closer in 162, the baseline's in 184, tied 17; sign test p 0.259
+      paired, the remaining steps whole: the model's median closer in 160, theirs in 184; sign test p 0.215
+  after 2 done (n 294): model 61% (0.39) | adjusted 86% (0.43) | dependent - | baseline 59% (0.43) | remaining 54% (0.42)
+      typical error in duration: model 65.50 | adjusted 110.86 | baseline 71.50 | remaining 62.00
+      paired: the model's median closer in 131, the baseline's in 152, tied 11; sign test p 0.234
+      paired, the remaining steps whole: the model's median closer in 121, theirs in 156; sign test p 0.0409
+  after 3 done (n 148): model 84% (0.48) | adjusted 84% (0.45) | dependent - | baseline 77% (0.48) | remaining 72% (0.50)
+      typical error in duration: model 91.00 | adjusted 141.09 | baseline 93.50 | remaining 90.50
+      paired: the model's median closer in 67, the baseline's in 81, tied 0; sign test p 0.285
+      paired, the remaining steps whole: the model's median closer in 53, theirs in 87; sign test p 0.0051
+  after 4 done (n 39): model 69% (0.28) | adjusted 76% (0.28) | dependent - | baseline 90% (0.46) | remaining 76% (0.49)
+      typical error in duration: model 79.00 | adjusted 83.27 | baseline 91.00 | remaining 54.00
+      paired: the model's median closer in 26, the baseline's in 13, tied 0; sign test p 0.0533
+      paired, the remaining steps whole: the model's median closer in 15, theirs in 21; sign test p 0.405
+  after 5 done (n 8): model 70% (0.38) | adjusted 67% (0.12) | dependent - | baseline 90% (0.50) | remaining 115% (0.56)
+      typical error in duration: model 69.50 | adjusted 104.93 | baseline 113.00 | remaining 134.00
+      paired: the model's median closer in 7, the baseline's in 1, tied 0; sign test p 0.0703
+      paired, the remaining steps whole: the model's median closer in 6, theirs in 2; sign test p 0.289
+  after 6 done (n 7): model 89% (0.57) | adjusted 76% (0.43) | dependent - | baseline - | remaining -
+      typical error in duration: model 123.00 | adjusted 123.00
+      paired: the model's median closer in 0, the baseline's in 0, tied 0; sign test p 1
+  after 7 done (n 2): model 120% (0.50) | adjusted 118% (0.50) | dependent - | baseline - | remaining -
+      typical error in duration: model 154.50 | adjusted 197.43
+      paired: the model's median closer in 0, the baseline's in 0, tied 0; sign test p 1
+  after 8 done (n 1): model 13% (0.00) | adjusted 10% (0.00) | dependent - | baseline - | remaining -
+      typical error in duration: model 13.00 | adjusted 9.84
+      paired: the model's median closer in 0, the baseline's in 0, tied 0; sign test p 1
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check remaining after 5: exceeded at r 0.8 in 0.56
+      check model after 6: exceeded at r 0.8 in 0.57
+      check model after 8: rarely exceeded at r 0.8 (0.00)
+      check adjusted after 8: rarely exceeded at r 0.8 (0.00)

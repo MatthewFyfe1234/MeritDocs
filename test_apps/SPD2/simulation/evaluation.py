@@ -22,7 +22,6 @@
        -offset<n> with an offset, -sample<n> with the preparation's sample replaced), printing the summary. Run
        from the command line, contexts are on unless nocontext is given; called, off unless asked."""
 
-import importlib
 import json
 import math
 import random
@@ -30,8 +29,9 @@ import sys
 
 import business
 import preparation
-from business.analysis.fitting import independent, least_squares
-from business.analysis.forecasting import SAMPLES, percentile
+from business.implementation.fitting.least_squares import independent, least_squares
+from business.analysis.forecasting import percentile, recorded_value, recorded_values
+from business.implementation.sampling import SAMPLES
 from business.structure.derivation import derive
 from simulation import results
 from simulation.progress import CAP, Memo, Progress, plan, records_by_project
@@ -79,15 +79,9 @@ def timed_only(M):
 
 
 def step_values(records, metric):
-    """Each step's past values of metric by project, {step: {project: value}}, as business recorded_value reads
-       them: a project's records summed, and where the step was repeated, its runs' sums averaged (2026-12-23;
-       before, the runs summed too, so the plain forecast of a repeated step read several times its value)."""
-    runs = {}
-    for r in records:
-        if r.metric == metric:
-            at = runs.setdefault(r.step, {}).setdefault(r.project, {})
-            at[r.run] = at.get(r.run, 0) + r.value
-    return {s: {p: sum(v.values()) / len(v) for p, v in ps.items()} for s, ps in runs.items()}
+    """Each step's past values of metric by project, {step: {project: value}}, y_m(s, i) as the model reads them
+       (business recorded_values)."""
+    return recorded_values(records, metric)
 
 
 def evaluation(dataset_id, rs=RS, given=None, per_fold=None, metric=None, contexts=False, cap=CAP, keep_steps=False):
@@ -192,60 +186,48 @@ def by_steps(M, given, rs, per_fold, metric, contexts, cap, offset=0):
        2026-12-01: mimic-iv-hospital, whose admissions all run steps the data does not time, and the model offers a
        project's forecast only where every step has one). Each project with a record of the metric is held out in
        its fold, as evaluation plans them, and each step it has a record of forecast from the fold's past at that
-       step (business.project.distribution, so the tests' hooks and trials apply; in its context once ready, where
-       contexts are on) and scored as the evaluation's step table is, against the plain one, the step's past values
-       without descriptors. No whole project is scored: projects, summary and typical are empty, steps holds the
-       scores, and every_step them all together."""
-    project = importlib.import_module("business.project")
-    from business.analysis.forecasting import CONTEXTS, in_context
+       step as the offer forecasts one (business.step_forecast, through business.project's distribution, so the
+       tests' hooks and trials apply; in its context once ready, where contexts are on), its value y_m(s, i) as
+       the model reads it, and scored as the evaluation's step table is, against the plain one, the step's past
+       values without descriptors. No whole project is scored: projects, summary and typical are empty, steps holds
+       the scores, and every_step them all together."""
+    from business.implementation.contexts import CONTEXTS, in_context
     own = records_by_project(M["trace"])
     metric = metric or sorted({r.metric for r in M["trace"]})[0]
-    uses = M["uses"].get(metric)
-    combine = M.get("combine", {}).get(metric)               # as the offer combines (2026-12-23: left out before)
     have = {i for i in preparation.projects(M, given) if any(r.metric == metric for r in own.get(i, []))}
     planned = plan(preparation.folds(M, given), lambda i: i in have, per_fold, cap, offset)
     bar = Progress(f"{M.get('id', '')} {metric}, steps", sum(len(c) for _, c in planned))
-    S, mu, T = M["selections"], M["mu"], M["T"]
     named = M.get("contexts", {}) if contexts else {}
     categorical = M["G"].metrics[metric].kind == "categorical"   # scored by its values' shares (categorical_scores)
-    depends = M["G"].metrics[metric].depends                 # a metric read at another's value (2026-12-02)
     tested, last, memo, at = [], None, {}, {}
     for fold, chosen in planned:
         if fold.past is not last:
             last, memo, at = fold.past, {}, {}
-            if categorical:
-                for r in fold.past:
-                    if r.metric == metric:
-                        at.setdefault(r.step, {})[r.project] = r.value
-            else:
-                at = step_values(fold.past, metric)
+            at = step_values(fold.past, metric)
         for i in chosen:
             bar.step()
             for key in [k for k in memo if k[0] == "records"]:
                 del memo[key]                            # the records each forecast read, per project
-            for r in own[i]:
-                if r.metric != metric:
-                    continue
+            for s in sorted({r.step for r in own[i] if r.metric == metric}):
+                actual = recorded_value(own[i], s, i, metric)
                 context = None
-                if r.step in named:
-                    t = preparation.began(M, i, r.step) or r.time
-                    context = in_context(named[r.step], CONTEXTS[named[r.step]](t)) if t else None
-                level = None
-                if depends:                              # a dependent metric read at the value it depends on at the
-                    level = next((x.value for x in own[i] if x.step == r.step and x.metric == depends), None)
-                    if level is None:
-                        continue
-                f = project.distribution(r.step, metric, i, fold.past, S, mu, T, context, uses=uses, memo=memo,
-                                         depends=depends, at=level, combine=combine)
+                if s in named:
+                    t = preparation.began(M, i, s) or next((r.time for r in own[i] if r.step == s), None)
+                    context = in_context(named[s], CONTEXTS[named[s]](t)) if t else None
+                depends = M["G"].metrics[metric].depends
+                if depends and any(recorded_value(own[i], s, i, d) is None
+                                   for d in ((depends,) if isinstance(depends, str) else depends)):
+                    continue                             # a dependent metric whose input is not recorded here
+                f = business.step_forecast(M, i, s, metric, fold.past, context, memo=memo)
                 if categorical:                          # the values' shares, the model's and the step's past's
-                    others = [y for p, y in at.get(r.step, {}).items() if p != i]
-                    tested.append({"project": i, "step": r.step, "actual": r.value,
+                    others = [y for p, y in at.get(s, {}).items() if p != i]
+                    tested.append({"project": i, "step": s, "actual": actual,
                                    "model": {v: f.count(v) / len(f) for v in set(f)} if f else None,
                                    "baseline": {v: others.count(v) / len(others) for v in set(others)} if others
                                    else None})
                     continue
-                plain = sorted(y for p, y in at.get(r.step, {}).items() if p != i)
-                tested.append({"project": i, "fold": fold.name, "step": r.step, "actual": r.value,
+                plain = sorted(y for p, y in at.get(s, {}).items() if p != i)
+                tested.append({"project": i, "fold": fold.name, "step": s, "actual": actual,
                                "model": {q: None if not f else percentile(f, q) for q in rs},
                                "baseline": {q: plain[min(len(plain) - 1, int(q * len(plain)))] if plain else None
                                             for q in rs}})
@@ -424,7 +406,7 @@ def baseline(info, others, kinds, samples=SAMPLES, seed=0, least=1, widen=False)
        (see forecasting.distribution): the projects matching it in its categorical values and in which
        descriptors and nodes it has, its numerical values and node counts scaling the value by least
        squares, the spread the fit's residuals resampled; the matching values resampled where they are
-       too few to fit. None where no project matches. Off unless asked (2026-11-28, simulation.baseline_floor):
+       too few to fit. None where no project matches. Off unless asked (2026-11-28, testing.forecasting.baseline_floor):
        least, where fewer past projects than this match, the categorical values dropped from the match, as a context
        falls back below 20, so a class of two or three is not the forecast; widen, the residuals scaled by
        sqrt(n / (n - p)) for the fit's p terms on n points, as a fit's own residuals understate its spread where n

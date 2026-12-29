@@ -1,0 +1,8 @@
+llm-training minutes, contexts off; each fold's past only the projects filed before its start less the 90% span of those closed by then (past records kept, a fold: 14%-93%); on the 46 projects all four forecast: typical error, ratio error, over at r 0.8
+  model as is       23%, 30%, 0.28
+  baseline as is    23%, 30%, 0.26
+  model settled     24%, 32%, 0.20
+  baseline settled  24%, 32%, 0.17
+  the model settled against the baseline settled: its median closer on 13, further on 30, sign test p 0.0137
+  the model settled against as it is: its median closer on 14, further on 21, sign test p 0.311
+  the baseline settled against as it is: its median closer on 15, further on 20, sign test p 0.5

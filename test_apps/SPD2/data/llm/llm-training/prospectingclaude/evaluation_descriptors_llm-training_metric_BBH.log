@@ -1,0 +1,24 @@
+
+descriptors-on-BBH: llm-training BBH, 500 projects tested
+  whole project: model 8%, baseline 22%, scored on 144 (forecast: model 316, baseline 144, both 144)
+  over at r 0.5 (nominal 0.50): model 0.42, baseline 0.49
+  over at r 0.8 (nominal 0.20): model 0.25, baseline 0.36
+  over at r 0.9 (nominal 0.10): model 0.19, baseline 0.36
+  step continuing (n 8): model 34%, plain 37%, over at r 0.5 / 0.8 0.25 / 0.25
+  step fine-tuning (n 301): model 17%, plain 66%, over at r 0.5 / 0.8 0.44 / 0.23
+  step from-scratch (n 33): model 48%, plain 68%, over at r 0.5 / 0.8 0.33 / 0.17
+  step merging (n 158): model 6%, plain 20%, over at r 0.5 / 0.8 0.44 / 0.37
+
+descriptors-off-BBH: llm-training BBH, 500 projects tested
+  whole project: model 39%, baseline 45%, scored on 322 (forecast: model 322, baseline 322, both 322)
+  over at r 0.5 (nominal 0.50): model 0.56, baseline 0.59
+  over at r 0.8 (nominal 0.20): model 0.38, baseline 0.32
+  over at r 0.9 (nominal 0.10): model 0.28, baseline 0.18
+  step continuing (n 8): model 40%, plain 37%, over at r 0.5 / 0.8 0.50 / 0.25
+  step fine-tuning (n 301): model 66%, plain 66%, over at r 0.5 / 0.8 0.45 / 0.29
+  step from-scratch (n 33): model 74%, plain 74%, over at r 0.5 / 0.8 0.31 / 0.06
+  step merging (n 158): model 20%, plain 20%, over at r 0.5 / 0.8 0.72 / 0.53
+
+llm-training, whole project: typical error, each run on what it forecast | on the 316 projects every run forecast, with the share over at r 0.8
+  descriptors on: 316 of 500 forecast, 11% | 11%, 0.29
+  descriptors off: 322 of 500 forecast, 39% | 39%, 0.38

@@ -1,0 +1,8 @@
+sf-buildings: 304 agents at a step (214 agents, 4 steps), days and outcome; lower is better on both, 95% intervals
+  together: days in one half against outcome in the other -0.03 (-0.13 to +0.06)
+  weight 1.00 on days: delivered days -23% (-35% to -9%), forecast -31%; outcome -1.2 points (-3.9 points to +2.1 points), forecast -10%; 36% of them chosen at even weights too
+  weight 0.75 on days: delivered days -2% (-17% to +18%), forecast -26%; outcome -4.4 points (-6.8 points to -1.8 points), forecast -56%; 81% of them chosen at even weights too
+  weight 0.50 on days: delivered days +11% (-7% to +34%), forecast -13%; outcome -6.1 points (-7.9 points to -4.1 points), forecast -65%; 100% of them chosen at even weights too
+  weight 0.25 on days: delivered days +10% (-8% to +33%), forecast -5%; outcome -5.9 points (-7.8 points to -4.0 points), forecast -67%; 92% of them chosen at even weights too
+  weight 0.00 on days: delivered days +12% (-6% to +33%), forecast +4%; outcome -5.8 points (-7.7 points to -3.9 points), forecast -68%; 86% of them chosen at even weights too
+  directed: days when chosen by it over when chosen by outcome -32% (-46% to -15%); outcome when chosen by it over when chosen by days -4.7 points (-8.0 points to -1.7 points)

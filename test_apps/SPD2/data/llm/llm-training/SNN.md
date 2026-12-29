@@ -388,11 +388,13 @@ run on every source, none predicted here, so none is a pass or a miss.
 
 ### The network (`neural`, `neural added`)
 
-On 349 later steps the network 29% against the model's 27% (+1.9 points, −5.7 to +4.5); with the agent as an input
-44% (+17.1, +10.1 to +20.2). A new option's records added (Merge, 698 past projects): trained again it moves 0.08, 28%
-to 25%; trained on the new records only it moves 0.31, to 45%; the model does not move.
+On 491 later steps (rerun 2026-12-29) the network 45% against the model's 48% (−3.0 points, −10.4 to +2.7); with the
+agent as an input 43% (−5.0, −10.7 to +7.4): level. A new option's records added (Merge, 604 past projects): trained
+again the network moves 0.10, 33% to 38%, about as much as from another start with nothing added (0.10); trained on the
+new records only it moves 0.71, to 68%; the model does not move.
 
-On the scores (`neural metric=IFEval`, `MMLU-PRO`, the model backing off to 20 like cases), 1,500 later steps: the
+On the scores (`neural metric=IFEval`, `MMLU-PRO`, the model backing off to 20 like cases), before the master's rebuild
+(the rerun of 2026-12-29 finds no later step to score, NOTES), 1,500 later steps: the
 network well ahead, IFEval 21% against 33% (−12.4 points, −13.9 to −10.4), MMLU-PRO 18% against 31% (−12.7, −15.2 to
 −10.5), the step's median 41% and 47%; over at r 0.8 0.29 and 0.31 against the model's 0.26 and 0.27. The agent as an
 input helps neither.

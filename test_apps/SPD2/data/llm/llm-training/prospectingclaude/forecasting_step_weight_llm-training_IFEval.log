@@ -1,0 +1,47 @@
+tuning: leaves out finetuning, finetuning.kind, merge, merge.method, model.datasets, publication.chat template; not read, so no change: finetuning.tagged
+base: leaves out base.IFEval, continued, model.architecture, model.generation, model.mixture of experts, model.parameters, scratch
+
+1 of 3: every descriptor
+
+step-weight-on-IFEval: llm-training IFEval, 500 projects tested
+  whole project: model 20%, baseline 32%, scored on 144 (forecast: model 316, baseline 144, both 144)
+  over at r 0.5 (nominal 0.50): model 0.54, baseline 0.65
+  over at r 0.8 (nominal 0.20): model 0.35, baseline 0.56
+  over at r 0.9 (nominal 0.10): model 0.26, baseline 0.53
+  step continuing (n 8): model 45%, plain 59%, over at r 0.5 / 0.8 0.75 / 0.75
+  step fine-tuning (n 301): model 34%, plain 43%, over at r 0.5 / 0.8 0.47 / 0.31
+  step from-scratch (n 33): model 22%, plain 24%, over at r 0.5 / 0.8 0.42 / 0.17
+  step merging (n 158): model 19%, plain 35%, over at r 0.5 / 0.8 0.52 / 0.34
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check baseline: exceeded at r 0.8 in 0.56
+
+2 of 3: less the tuning's
+
+step-weight-less-tuning-IFEval: llm-training IFEval, 500 projects tested
+  whole project: model 25%, baseline 32%, scored on 271 (forecast: model 318, baseline 271, both 271)
+  over at r 0.5 (nominal 0.50): model 0.52, baseline 0.55
+  over at r 0.8 (nominal 0.20): model 0.34, baseline 0.46
+  over at r 0.9 (nominal 0.10): model 0.25, baseline 0.38
+  step continuing (n 8): model 45%, plain 59%, over at r 0.5 / 0.8 0.75 / 0.75
+  step fine-tuning (n 301): model 33%, plain 43%, over at r 0.5 / 0.8 0.46 / 0.29
+  step from-scratch (n 33): model 24%, plain 24%, over at r 0.5 / 0.8 0.42 / 0.17
+  step merging (n 158): model 21%, plain 37%, over at r 0.5 / 0.8 0.54 / 0.35
+
+3 of 3: less the base's
+
+step-weight-less-base-IFEval: llm-training IFEval, 500 projects tested
+  whole project: model 33%, baseline 31%, scored on 293 (forecast: model 320, baseline 293, both 293)
+  over at r 0.5 (nominal 0.50): model 0.64, baseline 0.62
+  over at r 0.8 (nominal 0.20): model 0.47, baseline 0.42
+  over at r 0.9 (nominal 0.10): model 0.32, baseline 0.28
+  step continuing (n 8): model 54%, plain 59%, over at r 0.5 / 0.8 0.75 / 0.75
+  step fine-tuning (n 301): model 41%, plain 43%, over at r 0.5 / 0.8 0.60 / 0.39
+  step from-scratch (n 33): model 26%, plain 27%, over at r 0.5 / 0.8 0.38 / 0.19
+  step merging (n 158): model 20%, plain 35%, over at r 0.5 / 0.8 0.71 / 0.57
+
+llm-training IFEval, backing off to 20: the median absolute error in points, each run on what it forecast | on the 316 models all three forecast
+  every descriptor: 316 forecast, 11.84 | 11.84
+  less the tuning's: 318 forecast, 11.98 | 11.86
+  less the base's: 320 forecast, 13.51 | 13.71
+  less the tuning's less less the base's: -1.84 (-4.16 to +0.45)
+pass mark the tuning's raising it more, the interval above zero: not passed

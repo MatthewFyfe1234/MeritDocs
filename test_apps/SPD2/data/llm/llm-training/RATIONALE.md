@@ -62,7 +62,7 @@ Basis M2: the steps are the spans between the dates the hub and the leaderboard 
 - Methods: fine-tuning 2,456 (60 of them adapters), merge 1,709, trained from scratch 264, continued pretraining 56. 2,339 models name a base: 3,408 of their links to a base lead to a model on the leaderboard, the rest to 948 bases off it. A base on the leaderboard carries its six scores where it was evaluated by the day the model was submitted (3,191 of 4,985 links), so a model's forecast can read its base's results without its sparse id. 256 are flagged safeguards removed.
 - Models and people are numbered, as a model's name carries its owner's.
 - Left out: 12 evaluations with no submission date. Kept without a step: 982 models whose hub card is gone (no creation, so no method step or Upload; the hub no longer serves 476 of the cards asked for); a method step where no base is named (1,927) or a base's creation is unknown (232), or a base was created after the model (30).
-- Recorded: Fine-tune 1,236, Merge 768, Continue pretraining 28, Upload 3,503 (723 with two or more authors), Leaderboard evaluation 4,485.
+- Recorded: the six scores at the method's step for every model (Fine-tune 2,456, Merge 1,709, Train from scratch 264, Continue pretraining 56), its days at Fine-tune 1,236, Merge 768, Continue pretraining 28; Upload 3,503 (723 with two or more authors); Leaderboard evaluation 4,485.
 
 ### Specification
 
@@ -73,10 +73,11 @@ Basis M2: the steps are the spans between the dates the hub and the leaderboard 
 
 ### Steps
 
-- The method's own: Continue pretraining, Fine-tune or Merge, from the latest of its bases' creation on the hub to the model's creation, in days. This is the time from the base's release, not the work: mostly how soon the base was taken up, with the work inside it, which the data cannot separate, so an agent's effect there reads as the speed of take-up. Kept as it is the only record of the step, its agent and its bases. Not the elapsed metric, as the step's start is not known. Trained from scratch necessitates no step here.
+- The method's own: Continue pretraining, Fine-tune or Merge, from the latest of its bases' creation on the hub to the model's creation, in days. This is the time from the base's release, not the work: mostly how soon the base was taken up, with the work inside it, which the data cannot separate, so an agent's effect there reads as the speed of take-up. Kept as it is the only record of the step, its agent and its bases. Not the elapsed metric, as the step's start is not known. Trained from scratch necessitates Train from scratch, undated as the hub does not see its start.
+- The six benchmarks' normalised scores, each a metric of the model the method's step makes (IFEval, instruction following, the nearest the data has to an alignment measure; BBH; MATH Lvl 5; GPQA; MUSR; MMLU-PRO), recorded at that step, when the leaderboard measured them, with no agent: the leaderboard measures the model, it does not make it (2026-12-29; before, at Leaderboard evaluation).
 - Upload: from the model's creation to its last commit on or before the day it was submitted, in minutes. Its commits are collapsed into this one span.
 - No step for the wait from that commit to the submission: no one works on the model then, so it is the product's own time between steps, which the model does not hold. It is also set by the leaderboard's start for the models older than it: its submissions begin in June 2024, 323 on its two launch days.
-- Leaderboard evaluation: the six benchmarks' normalised scores, each a metric (IFEval, instruction following, the nearest the data has to an alignment measure; BBH; MATH Lvl 5; GPQA; MUSR; MMLU-PRO), and the CO2 cost in kg. The CO2 is the cost of the leaderboard's evaluation, not of producing the model.
+- Leaderboard evaluation: the CO2 cost in kg. The CO2 is the cost of the leaderboard's evaluation, not of producing the model.
 
 ### Metrics and descriptors
 
@@ -86,7 +87,8 @@ Read by no metric, for the tests: MLPerf's first evaluation (the loss at the fir
 
 ### Arcs and jobs
 
-- The bases → the method's step → Upload → Leaderboard evaluation → the model scored; a model trained from scratch enters at Upload.
+- The method's step → Upload → Leaderboard evaluation → the model scored. No product arc from outside: the bases are materials at the method's step (2026-12-29).
+- The model's weights carry its six scores, so Upload's metrics draw on them by default (P(s)).
 - Development (the method's steps), Publication (Upload) and Evaluation (Leaderboard evaluation).
 
 ### The lanes

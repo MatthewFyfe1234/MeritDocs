@@ -1,0 +1,15 @@
+  now done, 500 forecast
+  and construction type done, 500 forecast
+  and occupancy done, 500 forecast
+  and use done, 500 forecast
+  and structural notification done, 500 forecast
+  and ADU done, 500 forecast
+  and all five done, 500 forecast
+sf-buildings days, leave-one-out on 500; on the 500 every variant forecast, typical error (share over at r 0.8):
+  now: model 64% (0.22), baseline 58% (0.20)
+  and construction type: model 63% (0.21), baseline 59% (0.20)
+  and occupancy: model 61% (0.22), baseline 61% (0.21)
+  and use: model 59% (0.21), baseline 60% (0.21)
+  and structural notification: model 62% (0.21), baseline 58% (0.20)
+  and ADU: model 64% (0.22), baseline 59% (0.21)
+  and all five: model 57% (0.22), baseline 61% (0.22)

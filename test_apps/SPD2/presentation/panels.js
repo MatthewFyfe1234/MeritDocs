@@ -47,7 +47,7 @@ export function renderAgents(M) {
   const inProject = j => !view || [...view.steps].some(s => M.G.steps[s].job === j);
   let unstaffed = 0;
   for (const job of Object.values(M.G.jobs)) {
-    const qualified = agents.filter(a => a.qualifications.includes(job.id));
+    const qualified = agents.filter(a => a.skillsets.includes(job.id));
     if (!qualified.length) { unstaffed++; continue; }
     const elig = view?.eligible?.[job.id];
     const card = typeCard(job.name, job.id, qualified.map(a => {

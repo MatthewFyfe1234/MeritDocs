@@ -10,6 +10,7 @@
 import contextlib
 import io
 import json
+import pathlib
 import re
 import sys
 import traceback
@@ -27,11 +28,17 @@ class Outdated(Exception):
        than the rest."""
 
 
+class _Named(type(pathlib.Path())):
+    """A folder whose files are named from metrics: a slash in a name (UGI's W/10) becomes "-" rather than a folder."""
+    def __truediv__(self, name):
+        return _Named(self, str(name).replace("/", "-"))
+
+
 def results(dataset_id=None):
     """The folder a test writes its output to: data/<dataset>/prospectingclaude/, or data/prospectingclaude/."""
     path = (business.dataset_dir(dataset_id) if dataset_id else business.DATA) / "prospectingclaude"
     path.mkdir(exist_ok=True)
-    return path
+    return _Named(path)
 
 
 @contextlib.contextmanager

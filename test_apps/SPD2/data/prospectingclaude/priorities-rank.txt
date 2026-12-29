@@ -1,51 +1,56 @@
-== mimic-iv-hospital  (made 2026-12-18 11:52)
-mimic-iv-hospital: 309 agents; w the weight on duration, 1 - w on the outcome
-  w 0.00: rank correlation with w 0.50 +0.68; 3 of the top 10 shared; first P4882O
-  w 0.25: rank correlation with w 0.50 +0.88; 4 of the top 10 shared; first P4882O
-  w 0.50: rank correlation with w 0.50 +1.00; 10 of the top 10 shared; first P85Z8C
-  w 0.75: rank correlation with w 0.50 +0.86; 7 of the top 10 shared; first P85Z8C
-  w 1.00: rank correlation with w 0.50 +0.62; 6 of the top 10 shared; first P85Z8C
+== mimic-iv-hospital  (made 2026-12-29 10:20)
+mimic-iv-hospital: 192 agents; w the weight on duration, 1 - w on the outcome
+  w 0.00: rank correlation with w 0.50 +0.99; 8 of the top 10 shared; first P39CHG
+  w 0.25: rank correlation with w 0.50 +1.00; 9 of the top 10 shared; first P39CHG
+  w 0.50: rank correlation with w 0.50 +1.00; 10 of the top 10 shared; first P39CHG
+  w 0.75: rank correlation with w 0.50 +1.00; 10 of the top 10 shared; first P57MMJ
+  w 1.00: rank correlation with w 0.50 +0.17; 3 of the top 10 shared; first P11OTP
 
-== sf-buildings
-sf-buildings: 566 agents; w the weight on days, 1 - w on the outcome
-  w 0.00: rank correlation with w 0.50 +0.66; 0 of the top 10 shared; first c1212
-  w 0.25: rank correlation with w 0.50 +0.88; 7 of the top 10 shared; first c6
-  w 0.50: rank correlation with w 0.50 +1.00; 10 of the top 10 shared; first c6
-  w 0.75: rank correlation with w 0.50 +0.87; 9 of the top 10 shared; first c6
-  w 1.00: rank correlation with w 0.50 +0.62; 6 of the top 10 shared; first c6
+== sf-buildings  (made 2026-12-29 14:36)
+sf-buildings: 564 agents; w the weight on days, 1 - w on the outcome
+  w 0.00: rank correlation with w 0.50 +0.98; 1 of the top 10 shared; first c1450
+  w 0.25: rank correlation with w 0.50 +0.99; 6 of the top 10 shared; first c1450
+  w 0.50: rank correlation with w 0.50 +1.00; 10 of the top 10 shared; first c3322
+  w 0.75: rank correlation with w 0.50 +0.98; 6 of the top 10 shared; first c3322
+  w 1.00: rank correlation with w 0.50 +0.20; 4 of the top 10 shared; first c1376
 
-== scales
+== scales  (made 2026-12-29 14:34)
 scales: 51 agents; w the weight on duration, 1 - w on the outcome
-  w 0.00: rank correlation with w 0.50 +0.81; 6 of the top 10 shared; first SJ000228
-  w 0.25: rank correlation with w 0.50 +0.95; 8 of the top 10 shared; first SJ000216
-  w 0.50: rank correlation with w 0.50 +1.00; 10 of the top 10 shared; first SJ000243
-  w 0.75: rank correlation with w 0.50 +0.93; 9 of the top 10 shared; first SJ000243
-  w 1.00: rank correlation with w 0.50 +0.78; 7 of the top 10 shared; first SJ000243
+  w 0.00: rank correlation with w 0.50 +0.61; 4 of the top 10 shared; first SJ000216
+  w 0.25: rank correlation with w 0.50 +0.92; 7 of the top 10 shared; first SJ000216
+  w 0.50: rank correlation with w 0.50 +1.00; 10 of the top 10 shared; first SJ000216
+  w 0.75: rank correlation with w 0.50 +0.93; 9 of the top 10 shared; first SJ000216
+  w 1.00: rank correlation with w 0.50 +0.76; 8 of the top 10 shared; first SJ000185
 
-== nyc-trees  (made 2026-12-18 19:18)
+== nyc-trees  (made 2026-12-29 10:20)
 nyc-trees: 35 agents; w the weight on days, 1 - w on the outcome
-  w 0.00: rank correlation with w 0.50 +0.66; 6 of the top 10 shared; first BP-M18
-  w 0.25: rank correlation with w 0.50 +0.86; 8 of the top 10 shared; first XG-216MR
+  w 0.00: rank correlation with w 0.50 +0.91; 10 of the top 10 shared; first XG-216MR
+  w 0.25: rank correlation with w 0.50 +0.99; 10 of the top 10 shared; first XG-216MR
   w 0.50: rank correlation with w 0.50 +1.00; 10 of the top 10 shared; first XG-216MR
-  w 0.75: rank correlation with w 0.50 +0.90; 7 of the top 10 shared; first BP-M17
-  w 1.00: rank correlation with w 0.50 +0.76; 5 of the top 10 shared; first BG-516M
+  w 0.75: rank correlation with w 0.50 +0.93; 9 of the top 10 shared; first XG-216MR
+  w 1.00: rank correlation with w 0.50 +0.20; 5 of the top 10 shared; first XG-216MR
 
-== taipei  (made 2026-12-22 20:56)
+== taipei  (made 2026-12-29 10:25)
 taipei: 142 agents; w the weight on days, 1 - w on the outcome
-  w 0.00: rank correlation with w 0.50 +0.74; 4 of the top 10 shared; first c235
-  w 0.25: rank correlation with w 0.50 +0.92; 7 of the top 10 shared; first c972
-  w 0.50: rank correlation with w 0.50 +1.00; 10 of the top 10 shared; first c972
-  w 0.75: rank correlation with w 0.50 +0.95; 7 of the top 10 shared; first c972
-  w 1.00: rank correlation with w 0.50 +0.81; 5 of the top 10 shared; first c456
+  w 0.00: rank correlation with w 0.50 +1.00; 10 of the top 10 shared; first c173
+  w 0.25: rank correlation with w 0.50 +1.00; 10 of the top 10 shared; first c173
+  w 0.50: rank correlation with w 0.50 +1.00; 10 of the top 10 shared; first c173
+  w 0.75: rank correlation with w 0.50 +1.00; 10 of the top 10 shared; first c173
+  w 1.00: rank correlation with w 0.50 -; 0 of the top 10 shared; first c1006
 
-== cincinnati-fleet  (made 2026-12-23 10:28)
+== cincinnati-fleet  (made 2026-12-29 10:20)
 cincinnati-fleet: 21 agents; w the weight on downtime hours, 1 - w on the outcome
-  w 0.00: rank correlation with w 0.50 +0.69; 8 of the top 10 shared; first shop-4135
-  w 0.25: rank correlation with w 0.50 +0.91; 9 of the top 10 shared; first shop-4135
-  w 0.50: rank correlation with w 0.50 +1.00; 10 of the top 10 shared; first shop-4104
-  w 0.75: rank correlation with w 0.50 +0.96; 9 of the top 10 shared; first shop-4104
-  w 1.00: rank correlation with w 0.50 +0.82; 8 of the top 10 shared; first shop-4104
+  w 0.00: rank correlation with w 0.50 +0.90; 9 of the top 10 shared; first shop-4135
+  w 0.25: rank correlation with w 0.50 +0.98; 9 of the top 10 shared; first shop-4135
+  w 0.50: rank correlation with w 0.50 +1.00; 10 of the top 10 shared; first shop-4135
+  w 0.75: rank correlation with w 0.50 +0.99; 10 of the top 10 shared; first shop-4101
+  w 1.00: rank correlation with w 0.50 +0.14; 4 of the top 10 shared; first shop-4101
 
-== llm-training  (made 2026-12-23 14:14)
-llm-training: 18 agents with 10+ of both, too few
+== llm-training  (made 2026-12-29 12:11)
+llm-training: 33 agents; w the weight on minutes, 1 - w on the outcome
+  w 0.00: rank correlation with w 0.50 +1.00; 10 of the top 10 shared; first h1205
+  w 0.25: rank correlation with w 0.50 +1.00; 10 of the top 10 shared; first h1205
+  w 0.50: rank correlation with w 0.50 +1.00; 10 of the top 10 shared; first h1205
+  w 0.75: rank correlation with w 0.50 +1.00; 10 of the top 10 shared; first h1205
+  w 1.00: rank correlation with w 0.50 -; 4 of the top 10 shared; first h1005
 

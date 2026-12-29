@@ -1,0 +1,13 @@
+llm-training: each arc, of the projects holding its source, those holding its target too (with no step they derived between the two ends, apart), and those passing its product on past the target; fewer than 10 following it marked *
+    initialise -> train: 2247 of 2247 (100%; nothing between 2247, 100%), passed on 0, reasoned, MLCommons, MLPerf Training results: the run's log, its start and stop events
+    train -> evaluate: 2247 of 2247 (100%; nothing between 2247, 100%), passed on 0, reasoned, MLCommons, MLPerf Training results: the run's log, its start and stop events
+    evaluate -> outside: 2247 of 2247 (100%; nothing between 2247, 100%), passed on 0, reasoned, MLCommons, MLPerf Training results: the run's log, its start and stop events
+    from-scratch -> upload: 264 of 264 (100%; nothing between 264, 100%), passed on 0, reasoned, Open LLM Leaderboard and the Hugging Face hub: the model's base, creation, commits and submission
+    continuing -> upload: 56 of 56 (100%; nothing between 56, 100%), passed on 0, reasoned, Open LLM Leaderboard and the Hugging Face hub: the model's base, creation, commits and submission
+    fine-tuning -> upload: 2456 of 2456 (100%; nothing between 2456, 100%), passed on 0, reasoned, Open LLM Leaderboard and the Hugging Face hub: the model's base, creation, commits and submission
+    merging -> upload: 1709 of 1709 (100%; nothing between 1709, 100%), passed on 0, reasoned, Open LLM Leaderboard and the Hugging Face hub: the model's base, creation, commits and submission
+    upload -> leaderboard: 4485 of 4485 (100%; nothing between 4485, 100%), passed on 0, reasoned, Open LLM Leaderboard and the Hugging Face hub: the model's base, creation, commits and submission
+    leaderboard -> outside: 4485 of 4485 (100%; nothing between 4485, 100%), passed on 0, reasoned, Open LLM Leaderboard and the Hugging Face hub: the model's base, creation, commits and submission
+    outside -> initialise: 2247 of 6732 (33%; nothing between 2247, 33%), passed on 0, reasoned, MLCommons, MLPerf Training results: the run's log, its start and stop events
+  * evaluate -> upload: 0 of 2247 (0%; nothing between 0, 0%), passed on 0, reasoned, MLCommons, MLPerf Training results: the run's log, its start and stop events
+  1 of 11 arcs followed by fewer than 10 projects

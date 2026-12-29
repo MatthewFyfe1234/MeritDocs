@@ -1,0 +1,10 @@
+
+descriptors-only-GPQA-GPQA: llm-training GPQA, 500 projects tested
+  whole project: model 32%, baseline 34%, scored on 318 (forecast: model 318, baseline 322, both 318)
+  over at r 0.5 (nominal 0.50): model 0.47, baseline 0.55
+  over at r 0.8 (nominal 0.20): model 0.24, baseline 0.25
+  over at r 0.9 (nominal 0.10): model 0.17, baseline 0.15
+  step continuing (n 8): model 59%, plain 51%, over at r 0.5 / 0.8 0.00 / 0.00
+  step fine-tuning (n 301): model 40%, plain 72%, over at r 0.5 / 0.8 0.45 / 0.21
+  step from-scratch (n 33): model 100%, plain 100%, over at r 0.5 / 0.8 0.33 / 0.17
+  step merging (n 158): model 17%, plain 56%, over at r 0.5 / 0.8 0.53 / 0.30

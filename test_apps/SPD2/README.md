@@ -10,13 +10,13 @@ app.py                  starts the app: python app.py, then open http://localhos
 business/               the model
   structure/            the static, deterministic parts
     specification.py      master specification T, descriptors, selection
-    process.py            master process G, products and their formulas, metrics, jobs
+    process.py            master process G, products and their heuristics, metrics, jobs
     mapping.py            mapping mu from spec nodes to steps
     derivation.py         a project's steps and process, a job's inputs and outputs
     resources.py          agents, tools, materials
   analysis/             the parts built on the trace
     trace.py              execution records
-    experience.py         exposure, experience, eligibility
+    exposure.py           exposure, an agent's, eligibility
     forecasting.py        forecasts
     accumulation.py       how forecasts combine over jobs and paths
   project.py            contracts offered to eligible agents, and the project
@@ -83,7 +83,7 @@ NOTES.md                open items only
   (`window.RUNS` has them; each evaluation's output records its settings from 2026-11-29). Two samples of one build
   move the model 0 to 3 points and the baseline 0 to 10 (attribution-sample-swing.txt).
 - A comparison on common projects reads saved runs, so it goes stale when one of them is rerun: rerun
-  `python -m simulation.recompare` after any main evaluation is rerun.
+  `python -m testing.checks.recompare` after any main evaluation is rerun.
 - `simulation.reproduce` flags an output made before its dataset's last build, or before the last change to the
   shared forecasting code (since 2026-12-05; `py -m simulation.reproduce accept "<reason>"` records a code change
   that moves no figure). The rebuilds of 2026-11-29 (Moodle's story points moved onto the issue, arcs added for the

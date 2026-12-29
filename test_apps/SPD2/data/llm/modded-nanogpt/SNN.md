@@ -91,10 +91,10 @@ by acceptance, so the error is at least each record's gain.
 
 ### 3. Credit for innovation: not passed
 
-`techniques credit`: 2 of 23 credited (9%), polar express and cautious weight decay. Polar express gains nothing
-against its base (+0.002), so its credit is likely the forecast's lag, earlier records' gains it has not caught up
-with, read as a gain: one real credit of 23. A technique that is a new
-component or descriptor value has no earlier records sharing it, so the forecast has nothing to read: 15 of the 23 have
+`techniques credit` (rerun 2026-12-29, the record built on read as a node): 1 of 23 credited (4%), cautious weight
+decay. Polar express, credited before the forecast read the record built on, now falls short of it (+0.012), as it
+gains nothing against its base (+0.002). A technique that is a new
+component or descriptor value has no earlier records sharing it, so the forecast has nothing to read: 14 of the 23 have
 no forecast. The forecast cannot credit what it has not seen. The tools, which the forecast does not read, get one.
 Muon is in record 3, before the first logs, so is never tested. FlashAttention 3 arrives with the attention gate, so it
 has no forecast.
@@ -128,9 +128,10 @@ titles for the 16 failures, so a floor.
 
 ### 8. Against the record built on: not passed
 
-`techniques rivals`, 65 records the model forecasts: median ratio error in log minutes, model 0.047, the copy 0.014,
-the copy and shift 0.012. The model is behind both (+0.033, +0.015 to +0.061; +0.035, +0.016 to +0.060). Reading the
-record built on is the simple rule, and the model does not read it.
+`techniques rivals` (rerun 2026-12-29), 63 records the model forecasts: median ratio error in log minutes, model 0.019,
+the copy 0.014, the copy and shift 0.011. The model is behind both (+0.005, +0.000 to +0.008; +0.008, +0.001 to
++0.013). Reading the record built on, its minutes and final loss, as a node since that day, takes the model from
+0.047 to 0.019, most of the way to the copy, still short of it.
 
 ### 9. The link broken, a control: passed
 
@@ -138,7 +139,7 @@ record built on is the simple rule, and the model does not read it.
 
 ### 10. SNN's form against the copy (`techniques incoming`): not passed
 
-Run 2026-12-28, 74 records: median ratio error in log minutes, the fitted form 0.023, the copy 0.015, the copy and
-shift 0.013, the model 0.046. The fitted form is behind the copy (+0.009, +0.000 to +0.012) and the copy and shift
-(+0.010, +0.001 to +0.015), and ahead of the model (−0.024, −0.051 to −0.006). Its r 0.8 is too wide: 3% of actuals
+Run 2026-12-28, the model rerun 2026-12-29, 74 records: median ratio error in log minutes, the fitted form 0.023, the
+copy 0.015, the copy and shift 0.013, the model 0.019. The fitted form is behind the copy (+0.009, +0.000 to +0.012) and
+the copy and shift (+0.010, +0.001 to +0.015), and level with the model (+0.003, −0.003 to +0.007). Its r 0.8 is too wide: 3% of actuals
 fall outside, against 20%. Reading the record built on is what counts, and a fitted weight only adds noise to it.

@@ -29,8 +29,9 @@ it adds, 39% against the baseline's 47%, closer on 71, further on 30 (p below 0.
 ### Running steps as at least this long
 
 Counting the steps running at each fold's start as at least as long as they had run (baseline-bound.txt): the model
-39%, 0.54 over at r 0.8, the baseline 42%, 0.58; the model closer in 193 buildings against 135 (p 0.002).
-Capped at the 0.9 quantile (baseline-bound-cap.txt) 40% against 43%, closer on 200, further on 129 (p below 0.001).
+39%, 0.54 over at r 0.8, the baseline 42%, 0.58; the model closer in 193 buildings against 135 (p 0.002; by fold 0.020).
+Capped at the 0.9 quantile (baseline-bound-cap.txt) 40% against 43%, closer on 200, further on 129 (p below 0.001; by
+fold 0.004).
 On proper scores, unbounded (proper_scores_taipei.log, 352): the model ahead on the log error (0.38 against 0.43,
 95% -0.092 to -0.011) and the pinball loss (0.29 against 0.43, -0.264 to -0.042), level on the overruns (0.63 each).
 Both bounded (proper_scores_taipei_bounded_both.log): level on the log error (0.38 against 0.37), ahead on the

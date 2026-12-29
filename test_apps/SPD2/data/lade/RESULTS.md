@@ -88,7 +88,7 @@ Pickups are alike across area types: the others' records are as good from the st
 
 ### The spread around the forecast
 
-The spread around the forecast (simulation/modality.py, modality.txt; log errors leave-one-out on 400 pickups, tested
+The spread around the forecast (testing/forecasting/modality.py, modality.txt; log errors leave-one-out on 400 pickups, tested
 for a second mode holding 5% or more of the records; rerun 2026-12-17): unimodal with nothing accounted for, with the
 descriptors, the hour and the courier.
 
@@ -133,7 +133,7 @@ Each pickup running at a month's start entered the model's past at least as long
 unchanged, 28% and 0.19 over at r 0.8 either way. Pickups are short, so few are running at the cut. Likewise the
 learning curve forward (learning-curve-bounded.txt, 30%) and floors (floors-bounded.txt; the level floor +0.11
 against the courier's own forecast, 1 of 50 placebos, as before). With running pickups given to the baseline too
-(simulation/baseline_bound.py, baseline-bound.txt; proper-scores-both.txt): both unchanged and level (closer in 202
+(testing/forecasting/baseline_bound.py, baseline-bound.txt; proper-scores-both.txt): both unchanged and level (closer in 202
 against 189, p 0.54). Under the one rule, capped, and with the past settled (baseline-bound-cap.txt, settled.txt,
 2026-12-09): the same, level.
 

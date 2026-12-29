@@ -27,13 +27,6 @@ The forecast, in business/, which SNN and TBP rest on too.
 - **For:** the one remedy that helps where no descriptor is read, Moodle at 5 records 0.38 over to 0.21 (the same section).
 - **Against:** it moves one percentile and not the samples, so it does not carry into a project's total. Second to mixing elsewhere.
 
-## Adjust a heuristic instead of dropping it
-
-- **Now:** a given estimate is used only until there is a like record, then ignored.
-- **Change:** scale the estimate by the records' median miss from it, at n / (n + 5) for n records.
-- **For:** clearly better from an estimate set too low in Taipei, the courts and mostly Washington, and little lost from a right one (EVIDENCE-SNN.md, "Records correct a wrong heuristic").
-- **Against:** patchier from one set too high, and worse in Taipei at 100 records. It gives a typical value only, so the spread around it is still to be settled.
-
 ## Count running steps
 
 - **Now:** the past holds only the steps that have ended, so it lacks the slowest.
@@ -49,13 +42,6 @@ The forecast, in business/, which SNN and TBP rest on too.
 - **Against:** the log fit tried was level in most sources and worse for DSLIB (IMPLEMENTATION.md, LOG_FIT).
 
 # SNN
-
-## Read how the step before ran, where both work on one output
-
-- **Now:** the code reads nothing of what a step receives.
-- **Change:** add how the earlier step ran against its forecast, at links where the next step works on the same output.
-- **For:** it takes 9% off the miss at HOT's validation and 2% to 4% at Moodle's handovers (EVIDENCE-SNN.md, "Local learning suffices").
-- **Against:** little or nothing at most other links, and who did the earlier step adds 1% at most.
 
 ## A network as each step's fit
 

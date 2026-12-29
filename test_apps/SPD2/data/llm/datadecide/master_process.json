@@ -11,8 +11,23 @@
   ],
   "steps": [
     {
+      "id": "pretrain-10",
+      "name": "Pretrain to 10%",
+      "job": "training"
+    },
+    {
+      "id": "pretrain-25",
+      "name": "Pretrain to 25%",
+      "job": "training"
+    },
+    {
+      "id": "pretrain-50",
+      "name": "Pretrain to 50%",
+      "job": "training"
+    },
+    {
       "id": "pretrain",
-      "name": "Pretrain",
+      "name": "Pretrain to the end",
       "job": "training"
     },
     {
@@ -23,18 +38,80 @@
   ],
   "arcs": [
     {
-      "product": "The recipe's corpus",
-      "src": null,
+      "product": "The checkpoint",
+      "src": "pretrain-10",
+      "tgt": "pretrain-25",
+      "basis": "reasoned",
+      "source": "DataDecide: the evaluations' per-benchmark results, at each run's checkpoints",
+      "carries": [
+        "arc_challenge",
+        "arc_easy",
+        "boolq",
+        "csqa",
+        "hellaswag",
+        "mmlu",
+        "openbookqa",
+        "piqa",
+        "socialiqa",
+        "winogrande"
+      ]
+    },
+    {
+      "product": "The checkpoint",
+      "src": "pretrain-25",
+      "tgt": "pretrain-50",
+      "basis": "reasoned",
+      "source": "DataDecide: the evaluations' per-benchmark results, at each run's checkpoints",
+      "carries": [
+        "arc_challenge",
+        "arc_easy",
+        "boolq",
+        "csqa",
+        "hellaswag",
+        "mmlu",
+        "openbookqa",
+        "piqa",
+        "socialiqa",
+        "winogrande"
+      ]
+    },
+    {
+      "product": "The checkpoint",
+      "src": "pretrain-50",
       "tgt": "pretrain",
       "basis": "reasoned",
-      "source": "DataDecide: the evaluations' per-benchmark results, at each run's checkpoints"
+      "source": "DataDecide: the evaluations' per-benchmark results, at each run's checkpoints",
+      "carries": [
+        "arc_challenge",
+        "arc_easy",
+        "boolq",
+        "csqa",
+        "hellaswag",
+        "mmlu",
+        "openbookqa",
+        "piqa",
+        "socialiqa",
+        "winogrande"
+      ]
     },
     {
       "product": "The pretrained model",
       "src": "pretrain",
       "tgt": "evaluate",
       "basis": "reasoned",
-      "source": "DataDecide: the evaluations' per-benchmark results, at each run's checkpoints"
+      "source": "DataDecide: the evaluations' per-benchmark results, at each run's checkpoints",
+      "carries": [
+        "arc_challenge",
+        "arc_easy",
+        "boolq",
+        "csqa",
+        "hellaswag",
+        "mmlu",
+        "openbookqa",
+        "piqa",
+        "socialiqa",
+        "winogrande"
+      ]
     },
     {
       "product": "The model, scored",
@@ -49,6 +126,9 @@
       "name": "tokens",
       "kind": "numerical",
       "steps": [
+        "pretrain-10",
+        "pretrain-25",
+        "pretrain-50",
         "pretrain"
       ]
     },
@@ -56,70 +136,100 @@
       "name": "arc_challenge",
       "kind": "numerical",
       "steps": [
-        "evaluate"
+        "pretrain-10",
+        "pretrain-25",
+        "pretrain-50",
+        "pretrain"
       ]
     },
     {
       "name": "arc_easy",
       "kind": "numerical",
       "steps": [
-        "evaluate"
+        "pretrain-10",
+        "pretrain-25",
+        "pretrain-50",
+        "pretrain"
       ]
     },
     {
       "name": "boolq",
       "kind": "numerical",
       "steps": [
-        "evaluate"
+        "pretrain-10",
+        "pretrain-25",
+        "pretrain-50",
+        "pretrain"
       ]
     },
     {
       "name": "csqa",
       "kind": "numerical",
       "steps": [
-        "evaluate"
+        "pretrain-10",
+        "pretrain-25",
+        "pretrain-50",
+        "pretrain"
       ]
     },
     {
       "name": "hellaswag",
       "kind": "numerical",
       "steps": [
-        "evaluate"
+        "pretrain-10",
+        "pretrain-25",
+        "pretrain-50",
+        "pretrain"
       ]
     },
     {
       "name": "mmlu",
       "kind": "numerical",
       "steps": [
-        "evaluate"
+        "pretrain-10",
+        "pretrain-25",
+        "pretrain-50",
+        "pretrain"
       ]
     },
     {
       "name": "openbookqa",
       "kind": "numerical",
       "steps": [
-        "evaluate"
+        "pretrain-10",
+        "pretrain-25",
+        "pretrain-50",
+        "pretrain"
       ]
     },
     {
       "name": "piqa",
       "kind": "numerical",
       "steps": [
-        "evaluate"
+        "pretrain-10",
+        "pretrain-25",
+        "pretrain-50",
+        "pretrain"
       ]
     },
     {
       "name": "socialiqa",
       "kind": "numerical",
       "steps": [
-        "evaluate"
+        "pretrain-10",
+        "pretrain-25",
+        "pretrain-50",
+        "pretrain"
       ]
     },
     {
       "name": "winogrande",
       "kind": "numerical",
       "steps": [
-        "evaluate"
+        "pretrain-10",
+        "pretrain-25",
+        "pretrain-50",
+        "pretrain"
       ]
     }
   ]

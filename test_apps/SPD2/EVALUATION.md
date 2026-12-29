@@ -53,7 +53,7 @@ The typical error is the median of the absolute difference between the actual va
 a share of the forecast, so a forecast too high is charged less than one as far too low, which favours forecasts
 that run high. Beside it the ratio error, the median of |log(actual / forecast)| given as a percentage (its exponent
 less one), charges over and under alike: a forecast double the actual and one half of it are both 100% off
-(simulation/rescore.py, rescore.txt). The pinball loss on the log scale, a proper score, is reported too. Calibration is the share of projects over the forecast at r,
+(testing/checks/rescore.py, rescore.txt). The pinball loss on the log scale, a proper score, is reported too. Calibration is the share of projects over the forecast at r,
 against 1 - r; its margin for chance treats projects as independent, though a block's projects share one past, so it
 is narrower than it should be. Each comparison is scored on the projects both forecasts gave, with how many each gave
 beside it: a model forecasting few projects can look accurate on those. Project by project, whose median is the closer

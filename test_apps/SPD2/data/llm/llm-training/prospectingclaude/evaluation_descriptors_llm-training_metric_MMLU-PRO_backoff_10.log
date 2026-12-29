@@ -1,0 +1,15 @@
+
+descriptors-backoff10-MMLU-PRO: llm-training MMLU-PRO, 500 projects tested
+  whole project: model 11%, baseline 21%, scored on 144 (forecast: model 316, baseline 144, both 144)
+  over at r 0.5 (nominal 0.50): model 0.42, baseline 0.56
+  over at r 0.8 (nominal 0.20): model 0.27, baseline 0.43
+  over at r 0.9 (nominal 0.10): model 0.20, baseline 0.38
+  step continuing (n 8): model 79%, plain 31%, over at r 0.5 / 0.8 0.75 / 0.25
+  step fine-tuning (n 301): model 26%, plain 63%, over at r 0.5 / 0.8 0.50 / 0.34
+  step from-scratch (n 33): model 61%, plain 86%, over at r 0.5 / 0.8 0.33 / 0.08
+  step merging (n 158): model 6%, plain 33%, over at r 0.5 / 0.8 0.35 / 0.28
+
+llm-training, whole project: typical error, each run on what it forecast | on the 316 projects every run forecast, with the share over at r 0.8
+  on: 316 of 500 forecast, 14% | 14%, 0.30
+  backoff 10: 316 of 500 forecast, 18% | 18%, 0.31
+  off: 322 of 500 forecast, 53% | 53%, 0.43

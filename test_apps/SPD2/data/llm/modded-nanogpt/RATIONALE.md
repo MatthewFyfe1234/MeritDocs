@@ -29,7 +29,9 @@ The model's components are its nodes, read from every record's first log, which 
 - value embeddings, bigram hash embedding, each from the record that adds it;
 - skip connections: their form, U-net or MUDD.
 
-Train's minutes and final loss read the components' presence and their descriptors; the days read the option the attempt necessitates. The README's change is kept for SNN.md's first prediction alone, out of the readings.
+Record built on, a node: its id, and its runs' mean minutes and final loss (132 of the 142 attempts that build on a record; the rest build on one with no timed run here). A material's recorded results, read by the work done with it, as llm-training's bases' scores are (2026-12-29; before, carried by hand in the tests).
+
+Train's minutes and final loss read the components' presence and their descriptors, and the record built on's own; the days read the option the attempt necessitates. The README's change is kept for SNN.md's first prediction alone, out of the readings.
 
 What the attempt brings selects one of three options, each necessitating its own step:
 
@@ -61,7 +63,7 @@ The data shows the Review split, as commenters other than the author review. The
 
 - Agents: the README's contributors for a record, or the request's author, at Devise, Optimise, Tune and Train; at Review, those commenting on the request other than its author. 113 in the trace, numbered. A GitHub login the README credits under another handle is read as that handle (SAME in the importer, 14, read from the records whose request the login opened); one not met there would still count twice.
 - Tools: the optimisers (Muon, NorMuon, Polar Express, cautious weight decay), the kernels and precisions (flex attention, FlashAttention 3, Triton kernels, low precision) and the PyTorch release, at Train.
-- Materials: the record built on, named by its project's id.
+- Materials: the record built on, named by its project's id. Its code is copied into the attempt's and changed, so it is embodied, a material, with no product arc from outside (2026-12-29).
 
 ## Quality
 

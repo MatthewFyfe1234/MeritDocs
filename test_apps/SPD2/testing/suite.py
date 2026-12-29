@@ -14,7 +14,8 @@
    A test never timed counts as over a length limit, and under a memory one. A test a limit holds back waits while one
    under it starts. With shortest first or longest first, on its own line for every type or after a type's number for
    one, a type runs in that order by testing/lengths.txt, tests with no length known last; with neither, in the order
-   listed. The suite follows these numbers and never sets them; it only shows the memory left. A higher number starts
+   listed. With longest and shortest first, half its places (the odd one to the long end) take the longest and half
+   the shortest, each place filled again from its own end, so the long run alongside the short and light. The suite follows these numbers and never sets them; it only shows the memory left. A higher number starts
    more, a lower one stops nothing and starts no more until enough have ended, and 0, or no line for a type, holds it.
 
    testing/tests.txt is the tests to be run, under the type each belongs to:
@@ -28,12 +29,15 @@
    A test is taken off the list once it has run, whether it ended well or failed; put back, it runs again. One that
    prints nothing counts as failed, and one ended from outside as stopped. A line starting with # is passed over. A line
    saying wait holds the tests below it, in that queue, until those above have ended, for tests that read others'
-   results. Both files are read again whenever they are saved.
+   results. A test of READERS, one that reads others' saved outputs, waits on its own, wherever it is listed, until
+   every test not of READERS and not held by a wait, in any queue, on its dataset or naming none, has ended
+   (2026-12-29; a reader naming no dataset waits on every one). Both files are read again whenever they are saved.
 
    A test's output goes to <test>.log and its progress to <test>.err, in the prospectingclaude/ folder of the dataset
    it names, else data/prospectingclaude/. testing/status.txt shows what is running and what failed, and
    testing/log.txt keeps every start and end. testing/lengths.txt keeps how long each test last took, the most memory
-   it held and the projects it ran on, for ordering the list; how long depends on how many ran beside it.
+   it held and the projects it ran on, for ordering the list; how long depends on how many ran beside it. A failed run
+   is kept only for a test with none, so it is no longer counted as never timed (2026-12-29).
    testing/reset.txt, where there is one, holds a time ("2026-12-23 10:15:00"): the status counts only the tests ended
    since (2026-12-23), so the done and failed counts start again from it; the log keeps everything.
    testing/cleared.txt, the same, for the failed alone: those failed before it are left out (2026-12-23).
@@ -42,6 +46,7 @@
    meanwhile, as how they ended is not known."""
 
 import ctypes
+import hashlib
 import json
 import msvcrt
 import re
@@ -59,11 +64,19 @@ DATA = ROOT / "data"
 COUNTS, LIST = HERE / "queues.txt", HERE / "tests.txt"
 STATUS, LOG, LENGTHS = HERE / "status.txt", HERE / "log.txt", HERE / "lengths.txt"
 RESET, CLEARED = HERE / "reset.txt", HERE / "cleared.txt"
-COUNT = re.compile(r"^([A-Za-z][\w -]*?):\s*(\d+)(?:\s+at once)?(?:[\s,]+(shortest|longest) first)?$")
+BOTH = "longest and shortest"                            # half the places from each end of the lengths (2026-12-29)
+COUNT = re.compile(r"^([A-Za-z][\w -]*?):\s*(\d+)(?:\s+at once)?(?:[\s,]+(longest and shortest|shortest|longest) "
+                   r"first)?$")
 LIMIT = re.compile(r"^([A-Za-z][\w -]*?) over (\d+(?:\.\d+)?) (minutes|GB):\s*(\d+)(?:\s+at once)?$")
-ORDER = re.compile(r"^(shortest|longest) first$")
+ORDER = re.compile(r"^(longest and shortest|shortest|longest) first$")
 QUEUE = re.compile(r"^([A-Za-z][\w -]*):$")
 WAIT = "wait"
+# the tests that read others' saved outputs, by module, held until every other test on their dataset has ended
+# (see reads, holding)
+READERS = {"evaluation.prospecting", "agents.hardening", "checks.late_blocks", "checks.proper_scores", "checks.tally",
+           "forecasting.conformal", "forecasting.plan_paired", "forecasting.points", "forecasting.step_vs_whole",
+           "forecasting.where_level", "sources.dslib_it.planned", "sources.moodle.self_selection",
+           "sources.pharma.prospecting", "sources.sf_buildings.prospecting"}
 SETTLE = 4                                               # seconds a file is left unsaved before it is read
 ROUND = 2                                                # seconds between rounds
 
@@ -83,7 +96,7 @@ def lines_of(path):
 
 def read_counts():
     """How many of each type's tests run at once, which first, and the limits within it by a test's last length or
-       memory, {type: (number, "shortest", "longest" or None, [(minutes or GB, threshold, number)])}. A line half
+       memory, {type: (number, "shortest", "longest", BOTH or None, [(minutes or GB, threshold, number)])}. A line half
        typed raises, and the numbers last read stand."""
     counts, limits, first = {}, [], None
     for line in lines_of(COUNTS):
@@ -120,13 +133,13 @@ def read_list():
         if head:
             queue = queues.setdefault(head[1], [])
             continue
-        line = line.removeprefix("simulation.")
+        line = line.removeprefix("testing.")
         module = line.split()[0]
         if queue is None:
             wrong.append(f"{LIST.name}: {line}: above the first queue")
         elif line == WAIT:
             queue.append(WAIT)
-        elif not (ROOT / "simulation" / (module.replace(".", "/") + ".py")).exists():
+        elif not (HERE / (module.replace(".", "/") + ".py")).exists():     # the tests, testing/<kind>/ (2026-12-28)
             wrong.append(f"{LIST.name}: {line}: no test called {module}")
         elif key(line) in seen:
             wrong.append(f"{LIST.name}: {line}: listed twice")
@@ -156,7 +169,7 @@ def take_off(ended):
     """The tests ended, by key, taken off the list in the file; whether it could be written."""
     try:
         lines = LIST.read_text(encoding="utf-8-sig").splitlines(keepends=True)
-        kept = [x for x in lines if x.strip().startswith("#") or key(x.strip().removeprefix("simulation.")) not in ended]
+        kept = [x for x in lines if x.strip().startswith("#") or key(x.strip().removeprefix("testing.")) not in ended]
         LIST.write_text("".join(kept), encoding="utf-8")
         return True
     except OSError:                                      # open elsewhere for a moment
@@ -208,15 +221,22 @@ def keep_lengths(known):
     LENGTHS.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+def home(test):
+    """The folder of the dataset a test names, its first argument, in data or a group of it (data/llm, 2026-12-24),
+       as business.folders finds it; None where it names none (all, count, or several)."""
+    words = shlex.split(test)
+    return next((d for d in (DATA / words[1], *DATA.glob(f"*/{words[1]}")) if (d / "dataset.json").is_file()),
+                None) if len(words) > 1 and words[1].strip("./\\*") == words[1] else None
+
+
 def files(test):
     """A test's output and progress files."""
-    words = shlex.split(test)
-    # the dataset's folder, in data or a group of it (data/llm, 2026-12-24), as business.folders finds it
-    home = next((d for d in (DATA / words[1], *DATA.glob(f"*/{words[1]}")) if (d / "dataset.json").is_file()),
-                None) if len(words) > 1 and words[1].strip("./\\*") == words[1] else None
-    folder = (home or DATA) / "prospectingclaude"
+    folder = (home(test) or DATA) / "prospectingclaude"
     folder.mkdir(exist_ok=True)
-    return folder / f"{key(test)}.log", folder / f"{key(test)}.err"
+    name = key(test)
+    if len(str(folder / name)) > 200:                    # Windows refuses paths past 260 characters: cut, kept unique
+        name = name[:200 - len(str(folder)) - 10] + "_" + hashlib.sha1(name.encode()).hexdigest()[:8]
+    return folder / f"{name}.log", folder / f"{name}.err"
 
 
 def last_line(path):
@@ -296,7 +316,7 @@ class Running:
 def start(test):
     """The test started as its own process, outliving the suite."""
     log, err = files(test)
-    command = [sys.executable, "-m", *shlex.split("simulation." + test)]
+    command = [sys.executable, "-m", *shlex.split("testing." + test)]
     flags = subprocess.CREATE_NO_WINDOW | subprocess.CREATE_NEW_PROCESS_GROUP
     with open(log, "wb") as out, open(err, "wb") as progress:
         def launch(extra):
@@ -314,14 +334,14 @@ def start(test):
 def already_running():
     """The tests already under way when the suite opens, {key: Running}."""
     ask = ("Get-CimInstance Win32_Process -Filter \"Name='python.exe'\" | Where-Object CommandLine -match "
-           "'-m simulation\\.' | ForEach-Object { [pscustomobject]@{ pid = $_.ProcessId; line = $_.CommandLine; "
+           "'-m testing\\.' | ForEach-Object { [pscustomobject]@{ pid = $_.ProcessId; line = $_.CommandLine; "
            "since = ([DateTimeOffset]$_.CreationDate).ToUnixTimeSeconds() } } | ConvertTo-Json -Compress")
     out = subprocess.run(["powershell", "-NoProfile", "-Command", ask], capture_output=True, text=True,
                          check=True).stdout.strip()
     found = json.loads(out) if out else []
     tests = {}
     for p in found if isinstance(found, list) else [found]:
-        test = re.search(r"-m simulation\.(.*)$", p["line"].strip())
+        test = re.search(r"-m testing\.(.*)$", p["line"].strip())
         if test:
             tests[key(test[1])] = Running(test[1].strip(), p["pid"], p["since"])
     return tests
@@ -330,16 +350,40 @@ def already_running():
 # ---- the suite ----
 
 
-def ready(tests, running, first=None, known=None):
+def reads(test):
+    """Whether a test reads others' saved outputs: its module is one of READERS."""
+    return test.split()[0].removeprefix("testing.") in READERS
+
+
+def unheld(tests):
+    """A queue's tests no wait holds: those down to its first wait with a test above it."""
+    out = []
+    for t in tests:
+        if t == WAIT and out:
+            break
+        if t != WAIT:
+            out.append(t)
+    return out
+
+
+def holding(queues):
+    """Whether a reader is held: while a test not of READERS, and not held by a wait, is still to end in any queue on
+       the reader's dataset (2026-12-29; before, on any dataset), or on none named (all, several), which may read or
+       write any; a reader naming no dataset held by every such test."""
+    ends = {str(home(t)) if home(t) else None for tests in queues for t in unheld(tests) if not reads(t)}
+    return lambda t: bool(ends) and (None in ends or not home(t) or str(home(t)) in ends)
+
+
+def ready(tests, running, first=None, known=None, others=None):
     """The tests of a queue that can start now, in the order listed, or the shortest or longest first by the lengths
-       known, those with none after the rest."""
+       known, those with none after the rest; others(test), whether a reader is held (see holding)."""
     out, above = [], False                               # above: whether any above has still to end
     for t in tests:
         if t == WAIT and above:
             break
         if t != WAIT:
             above = True
-            if key(t) not in running:
+            if key(t) not in running and not (others and reads(t) and others(t)):
                 out.append(t)
     if first:                                            # all of one stretch between waits, so a wait still holds
         way = 1 if first == "shortest" else -1
@@ -408,6 +452,7 @@ def serve():
         if event == "start" and k not in running:
             record("stopped", test, "ended while the suite was closed")
     counts, queues, ended = Saved(COUNTS, read_counts, {}), Saved(LIST, read_list, {}), set()
+    ends = {}                                            # with longest and shortest first, the end each was taken from
     while True:
         counts.look()
         queues.look()
@@ -422,9 +467,9 @@ def serve():
                 queue = next((q for q, tests in queues.value.items() if k in map(key, tests)), "")
                 event = "done" if code == 0 else "stopped" if code == KILLED else "failed"
                 record(event, r.test, (f"{r.minutes():.1f} min" + why).replace("\t", " "), queue)
-                if code == 0:
+                known = lengths()                        # a failed one timed only where never timed, so it
+                if code == 0 or (event == "failed" and k not in known):   # is not held as long, and as light, again
                     size = re.search(r"of (\d+) projects", last_line(files(r.test)[1]))
-                    known = lengths()
                     known[k] = (f"{r.minutes():.1f}", f"{r.most:.1f}" if r.most else "", size[1] if size else "",
                                 f"{datetime.now():%Y-%m-%d}", r.test)
                     keep_lengths(known)
@@ -436,17 +481,34 @@ def serve():
         if ended and take_off(ended):
             ended = set()
         known = lengths()
+        others = holding(queues.value.values())         # one a wait holds holds no reader, so a reader above a
+                                                         # wait is not stuck
         for name, tests in queues.value.items():
             number, first, rules = counts.value.get(name, (0, None, []))
             on = [t for t in tests if key(t) in running]
-            for t in ready(tests, running, first, known):
-                if len(on) >= number:
-                    break
-                if any(over(t, kind, threshold, known) and
-                       sum(over(u, kind, threshold, known) for u in on) >= n for kind, threshold, n in rules):
-                    continue                             # held by a limit; a test under it may still start
-                running[key(t)] = start(t)
-                on.append(t)
+            if first == BOTH:                            # half the places from each end of the lengths, each
+                waiting = ready(tests, running, "longest", known, others)   # filled again from its own end
+                timed = [t for t in waiting if key(t) in known]
+                untimed = [t for t in waiting if key(t) not in known]
+                middle = float(known[key(timed[len(timed) // 2])][0]) if timed else 0.0
+                for t in on:                             # one running when the suite opened: its end by its length
+                    ends.setdefault(key(t), "long" if float(known.get(key(t), ("inf",))[0]) >= middle else "short")
+                places = {"long": number - number // 2, "short": number // 2}
+                lines = {"long": timed + untimed, "short": timed[::-1] + untimed}
+            else:
+                places, lines = {None: number}, {None: ready(tests, running, first, known, others)}
+            for end, line in lines.items():
+                for t in line:
+                    if len(on) >= number or sum(ends.get(key(u)) == end for u in on if end) >= places[end]:
+                        break
+                    if key(t) in running:                # started from the other end this round
+                        continue
+                    if any(over(t, kind, threshold, known) and
+                           sum(over(u, kind, threshold, known) for u in on) >= n for kind, threshold, n in rules):
+                        continue                         # held by a limit; a test under it may still start
+                    running[key(t)] = start(t)
+                    ends[key(t)] = end
+                    on.append(t)
         shown = status(counts.value, queues.value, counts.wrong + queues.wrong, running, recorded())
         try:
             STATUS.write_text(shown, encoding="utf-8")

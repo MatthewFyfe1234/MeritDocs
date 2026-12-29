@@ -5,8 +5,8 @@
   "operators": {"minutes": "time", "days": "time"},
   "uses": {
            "days": ["devise", "optimise", "tune"],
-           "minutes": ["token-embedding", "attention", "mlp", "output-head", "position-encoding", "value-embeddings", "bigram-hash-embedding", "skip-connections", "token-embedding.smear", "output-head.backout", "position-encoding.kind", "attention.kind", "attention.QK-norm", "attention.gate", "attention.paired heads", "attention.XSA", "mlp.activation", "skip-connections.form", "output-head.logit softcap", "output-head.multi-token prediction"],
-           "final loss": ["token-embedding", "attention", "mlp", "output-head", "position-encoding", "value-embeddings", "bigram-hash-embedding", "skip-connections", "token-embedding.smear", "output-head.backout", "position-encoding.kind", "attention.kind", "attention.QK-norm", "attention.gate", "attention.paired heads", "attention.XSA", "mlp.activation", "skip-connections.form", "output-head.logit softcap", "output-head.multi-token prediction"]
+           "minutes": ["token-embedding", "attention", "mlp", "output-head", "position-encoding", "value-embeddings", "bigram-hash-embedding", "skip-connections", "token-embedding.smear", "output-head.backout", "position-encoding.kind", "attention.kind", "attention.QK-norm", "attention.gate", "attention.paired heads", "attention.XSA", "mlp.activation", "skip-connections.form", "output-head.logit softcap", "output-head.multi-token prediction", "base.minutes"],
+           "final loss": ["token-embedding", "attention", "mlp", "output-head", "position-encoding", "value-embeddings", "bigram-hash-embedding", "skip-connections", "token-embedding.smear", "output-head.backout", "position-encoding.kind", "attention.kind", "attention.QK-norm", "attention.gate", "attention.paired heads", "attention.XSA", "mlp.activation", "skip-connections.form", "output-head.logit softcap", "output-head.multi-token prediction", "base.final loss"]
   },
   "preparation": {"folds": {"kind": "time", "days": 7}},
   "credit": {

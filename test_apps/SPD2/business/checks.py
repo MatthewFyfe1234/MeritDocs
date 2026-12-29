@@ -73,7 +73,7 @@ def check_master_process(data):
     """Every step's job is a job of N_j, its functions F(s), where given, a list of names, every metric is
        numerical or categorical, measured at steps, depends, if on anything, on another numerical metric,
        and is better less or more, where said, only if numerical; every arc runs between steps, the star
-       (OUTSIDE) at no more than one end, every formula psi_m,e gives a metric and is only arithmetic, and G
+       (OUTSIDE) at no more than one end, every product's formula gives a metric and is only arithmetic, and G
        is acyclic."""
     jobs, steps = {j["id"] for j in data["jobs"]}, {s["id"] for s in data["steps"]}
     metrics = {m["name"] for m in data.get("metrics", [])}
@@ -84,6 +84,15 @@ def check_master_process(data):
     for s in data["steps"]:
         require(isinstance(s.get("functions", []), list) and all(isinstance(f, str) for f in s.get("functions", [])),
                 f"step {s['id']!r}: its functions are a list of names")
+        for q in s.get("requires", []):
+            require(isinstance(q, dict) and isinstance(q.get("context"), str) and isinstance(q.get("name"), str),
+                    f"step {s['id']!r}: each qualification it requires is {{context, name}}")
+            if q["context"] == "time":
+                require(q["name"] in data.get("windows", {}),
+                        f"step {s['id']!r}: requires the time window {q['name']!r}, not among the windows")
+    for name, hours in data.get("windows", {}).items():
+        require(isinstance(hours, list) and len(hours) == 2 and all(isinstance(h, (int, float)) for h in hours)
+                and 0 <= hours[0] < hours[1] <= 24, f"window {name!r}: [start hour, end hour], within 0 to 24")
     for m in data.get("metrics", []):
         require(m["kind"] in KINDS, f"metric {m['name']!r}: must be one of {KINDS}")
         if "better" in m:
@@ -99,7 +108,7 @@ def check_master_process(data):
                 f"product {a['product']!r} runs from outside to outside")
         for end in (a["src"], a["tgt"]):
             require(end is OUTSIDE or end in steps, f"product {a['product']!r}: {end!r} is not a step")
-        for m, formula in a.get("formulas", {}).items():
+        for m, formula in a.get("heuristics", {}).items():
             require(m in metrics, f"product {a['product']!r}: {m!r} is not a metric")
             check_formula(formula)
 
@@ -158,7 +167,7 @@ def check_mapping(tree, T, G):
                     f"node {item['id']!r}, descriptor {d['name']!r}: informs {sorted(informs - set(G.steps))}, not steps")
     for e in G.arcs:
         s = e.tgt if e.src is OUTSIDE else e.src
-        for m, formula in e.formulas.items():
+        for m, formula in e.heuristics.items():
             check_reads(formula, s, tree, T, f"product {e.product!r}, metric {m!r}")
 
 
@@ -219,14 +228,16 @@ def check_ranges(tree, T):
 
 
 def check_resources(data, G):
-    """Each agent's qualifications are jobs of G, so that Qual(a) is a subset of N_j, and each tool's
-       functions, Qual(g), where given, a list of names."""
+    """Each agent's skillsets are jobs of G, a subset of N_j, and the other qualifications an agent or material
+       holds, and a tool's functions, where given, lists of names; what is known of each, about, an object."""
     for a in data.get("agents", []):
         unknown = set(a.get("qualifications", [])) - set(G.jobs)
         require(not unknown, f"agent {a['id']!r}: {sorted(unknown)} are not jobs")
-    for g in data.get("tools", []):
-        require(isinstance(g.get("functions", []), list) and all(isinstance(f, str) for f in g.get("functions", [])),
-                f"tool {g['id']!r}: its functions are a list of names")
+    for field, key in (("agents", "holds"), ("tools", "functions"), ("materials", "holds")):
+        for x in data.get(field, []):
+            require(isinstance(x.get(key, []), list) and all(isinstance(q, str) for q in x.get(key, [])),
+                    f"{field[:-1]} {x['id']!r}: its {key} are a list of names")
+            require(isinstance(x.get("about", {}), dict), f"{field[:-1]} {x['id']!r}: about is an object")
 
 
 def check_trace(data, G, resources):
@@ -244,26 +255,37 @@ def check_trace(data, G, resources):
         for field, ids in known.items():
             unknown = set(r.get(field) or []) - ids
             require(not unknown, f"record {r}: {sorted(unknown)} are not among the {field}")
+        require(r.get("place") is None or isinstance(r["place"], str), f"record {r}: its place is a name")
+        require(r.get("product") is None or any(e.src == r["step"] and e.product == r["product"] for e in G.arcs),
+                f"record {r}: {r.get('product')!r} is not a product of its step")
 
 
-def check_floors(data, T):
-    """Each floor lambda_x,d is set on a node x of T in one of its numerical descriptors d, or on
-       "executions", the agent's executions of the step, with a numerical value. data gives each floored
-       node's {descriptor, floor} by its id, one floor a node. A floor on exposure is the one kind of
-       criterion this implementation sets."""
-    for x, f in data.items():
+def check_floors(data, T, G=None):
+    """Each criterion is set on a node x of T: a floor lambda_x,d on exposure, in one of its numerical
+       descriptors d, or on "executions", the agent's executions of the step, or a floor on performance, on a
+       numerical metric of G, {metric, floor}; each with a numerical value. data gives each node's criteria
+       by its id, one {descriptor or metric, floor} or a list of them."""
+    for x, given in data.items():
         require(x in T.nodes, f"floor on {x!r}: not a node of T")
-        kinds = {d.name: d.kind for d in T.nodes[x].descriptors}
-        require(f["descriptor"] == "executions" or kinds.get(f["descriptor"]) == "numerical",
-                f"floor on {x!r}: {f['descriptor']!r} is not a numerical descriptor of the node, nor executions")
-        require(isinstance(f["floor"], (int, float)), f"floor on {x!r}: the floor is a number")
+        for f in (given if isinstance(given, list) else [given]):
+            require(isinstance(f, dict) and ("metric" in f or "descriptor" in f),
+                    f"floor on {x!r}: each criterion names a descriptor or a metric")
+            require(isinstance(f["floor"], (int, float)), f"floor on {x!r}: the floor is a number")
+            if "metric" in f:
+                require(G is None or (f["metric"] in G.metrics and G.metrics[f["metric"]].kind == "numerical"),
+                        f"criterion on {x!r}: {f['metric']!r} is not a numerical metric")
+                continue
+            kinds = {d.name: d.kind for d in T.nodes[x].descriptors}
+            require(f["descriptor"] == "executions" or kinds.get(f["descriptor"]) == "numerical",
+                    f"floor on {x!r}: {f['descriptor']!r} is not a numerical descriptor of the node, nor executions")
 
 
 def check_credited(data, G, resources):
-    """Exposure credited by hand, n-tilde_a(s), names agents and steps that exist, with numerical amounts."""
-    agents = {a["id"] for a in resources.get("agents", [])}
+    """Exposure credited by hand, n-tilde_c(s), names agents, tools or materials and steps that exist, with
+       numerical amounts."""
+    agents = {x["id"] for field in ("agents", "tools", "materials") for x in resources.get(field, [])}
     for a, steps in data.items():
-        require(a in agents, f"credited experience: {a!r} is not an agent")
+        require(a in agents, f"credited experience: {a!r} is not an agent, tool or material")
         for s, n in steps.items():
             require(s in G.steps, f"credited experience of {a!r}: {s!r} is not a step")
             require(isinstance(n, (int, float)), f"credited experience of {a!r} at {s!r}: not a number")
@@ -301,6 +323,6 @@ def check_dataset(parts):
         unknown = set(x.materials) - known
         require(not unknown, f"node {x.id!r}: requires {sorted(unknown)}, not among the materials")
     check_trace(parts.get("trace", []), G, parts.get("resources", {}))
-    check_floors(parts.get("floors", {}), T)
+    check_floors(parts.get("floors", {}), T, G)
     check_credited(parts.get("credited", {}), G, parts.get("resources", {}))
     check_given(parts.get("given", {}), parts["master_specification"], T, G)

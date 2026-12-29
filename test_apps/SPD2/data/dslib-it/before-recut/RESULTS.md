@@ -69,7 +69,7 @@ The team as planned (dslib-teams.txt): the schedule assigns the employees to eac
 
 ### Planned work
 
-Planned work (simulation/dslib_it/planned.py, planned.txt): the baseline schedule's planned cost and duration of each activity, known before the work, each step's on the node that brings it and the project's totals on the root. On the 13 projects every run forecast:
+Planned work (testing/sources/dslib_it/planned.py, planned.txt): the baseline schedule's planned cost and duration of each activity, known before the work, each step's on the node that brings it and the project's totals on the root. On the 13 projects every run forecast:
 
 | | Typical error | Over at r 0.8 |
 |---|---|---|
@@ -83,7 +83,7 @@ Planned work (simulation/dslib_it/planned.py, planned.txt): the baseline schedul
 ### The steps with the planned cost
 
 The steps with the planned cost: business analysis 420% to 21%, conceptual design 90% to 11%, technical design 99% to 56%, test coordination 75% to 53%, project management 39% to 27%, coding 92% to 85%; test execution (64%) still behind the plain median (56%), and the two steps in three projects much worse (UAT support 200% to 800%, interface design 169% to 944%). The planned duration is the planner's own estimate of
-the metric, so the cost run is the like-for-like test. The model with the planned cost (27%) is a little ahead of the plan scaled by past overruns (32%), its spread too narrow (0.31 over at r 0.8). Project by project the two are level (plan-paired.txt, simulation/plan_paired.py): the model closer on 6 of the 13, the plan on 7 (sign test p 1.00), the model less the plan -26 to +21 points resampled over projects; the 4 points are noise on 13 projects.
+the metric, so the cost run is the like-for-like test. The model with the planned cost (27%) is a little ahead of the plan scaled by past overruns (32%), its spread too narrow (0.31 over at r 0.8). Project by project the two are level (plan-paired.txt, testing/forecasting/plan_paired.py): the model closer on 6 of the 13, the plan on 7 (sign test p 1.00), the model less the plan -26 to +21 points resampled over projects; the 4 points are noise on 13 projects.
 
 ### Project management as level of effort
 
@@ -95,7 +95,7 @@ From each step's plan alone, before any project of its own (cold-start.txt, reru
 
 ### The fit's trials combined
 
-Ten arms declared before any was run, all reported (combined.txt, simulation/dslib_it/combined.py; IMPLEMENTATION.md
+Ten arms declared before any was run, all reported (combined.txt, testing/sources/dslib_it/combined.py; IMPLEMENTATION.md
 has the switches), on the 13 projects every arm forecast. Where too few past projects fix a step's fit, scaling it by
 one input's ratio rather than resampling unscaled, with each step's plan mixed in at the model's share h / (h + 2):
 29% to 20%, ratio error 40% to 23%, 0.15 over at r 0.8 (calibrated on the other projects' errors, 27% and 0.23);
@@ -123,7 +123,7 @@ Contracts re-issued after extension (reissue.txt, cost, rerun on the rebuild): w
 selection grew, 27 forecast, the original contract 185% off, over at r 0.8 0.59; re-issued 49%, 0.30; closer in 14 of 27; most for testing (over at r 0.8 0.86 to 0.14).
 ### The project's own record
 
-The project's own record as the indices read it (dslib-periods.txt, own record; simulation/own_record.py for the datasets step by step): the cost so far against the model's forecast of the work earned, the rest scaled by it in full, by a share fitted on the projects begun before it at the period (3 or more, else the model), or more as the periods pass; and a placebo, the share fitted on another project's record at random. Typical error:
+The project's own record as the indices read it (dslib-periods.txt, own record; testing/forecasting/own_record.py for the datasets step by step): the cost so far against the model's forecast of the work earned, the rest scaled by it in full, by a share fitted on the projects begun before it at the period (3 or more, else the model), or more as the periods pass; and a placebo, the share fitted on another project's record at random. Typical error:
 
 | Period | Projects | Model | Own record in full | Fitted (share carried, projects fitted) | Growing with the periods | Placebo | CPI | Fitted closer than CPI |
 |---|---|---|---|---|---|---|---|---|

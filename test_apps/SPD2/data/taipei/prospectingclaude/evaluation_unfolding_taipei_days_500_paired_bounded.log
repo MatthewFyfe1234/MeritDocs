@@ -1,0 +1,24 @@
+taipei days: 0 projects whose steps overlapped left out, 6140 kept
+run as: py -m simulation.unfolding taipei days 500 paired bounded, 2026-12-29 05:09
+taipei days: the amount still to come after k steps done, typical error (median |actual -
+forecast| / forecast at r 0.5) and share over the forecast at r 0.8 (nominal 0.20); n checkpoints.
+  left out: 0 projects whose steps overlapped (6140 kept); the whole-project forecast exhausted (no sample beyond the amount spent, scored as nothing still to come, a miss) at 121 checkpoints
+  after 1 done (n 346): model 36% (0.52) | adjusted 36% (0.52) | dependent - | baseline 47% (0.59) | remaining -
+      typical error in days: model 366.89 | adjusted 366.89 | baseline 419.50
+      paired: the model's median closer in 182, the baseline's in 143, tied 21; sign test p 0.0349
+  after 2 done (n 346): model 39% (0.51) | adjusted 64% (0.50) | dependent - | baseline 56% (0.59) | remaining -
+      typical error in days: model 327.07 | adjusted 555.43 | baseline 410.00
+      paired: the model's median closer in 210, the baseline's in 136, tied 0; sign test p 8.2e-05
+  after 3 done (n 346): model 39% (0.50) | adjusted 56% (0.46) | dependent - | baseline 72% (0.59) | remaining -
+      typical error in days: model 279.37 | adjusted 420.81 | baseline 407.00
+      paired: the model's median closer in 233, the baseline's in 113, tied 0; sign test p 1.03e-10
+  after 4 done (n 346): model 63% (0.45) | adjusted 62% (0.38) | dependent - | baseline 77% (0.35) | remaining -
+      typical error in days: model 57.37 | adjusted 62.76 | baseline 125.00
+      paired: the model's median closer in 251, the baseline's in 95, tied 0; sign test p 2.23e-17
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model after 1: exceeded at r 0.8 in 0.52
+      check adjusted after 1: exceeded at r 0.8 in 0.52
+      check baseline after 1: exceeded at r 0.8 in 0.59
+      check model after 2: exceeded at r 0.8 in 0.51
+      check baseline after 2: exceeded at r 0.8 in 0.59
+      check baseline after 3: exceeded at r 0.8 in 0.59

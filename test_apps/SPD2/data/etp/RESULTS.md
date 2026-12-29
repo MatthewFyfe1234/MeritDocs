@@ -267,7 +267,7 @@ between them, beyond every shuffle (410 steps, 76 claimants, too few in both hal
 
 ### Working time against elapsed time
 
-A control: each step's turnaround read as working time, Monday to Friday 09:00-17:00 (simulation/working_time.py,
+A control: each step's turnaround read as working time, Monday to Friday 09:00-17:00 (testing/forecasting/working_time.py,
 working-time.txt, 2026-12-08; 1,000 steps with one record): 82% start outside the calendar, working time a median 0
 of elapsed, so 392 forecast at all, 99% elapsed against 100% working. An office calendar does not fit.
 
@@ -277,11 +277,11 @@ Each step running at a fold's start entered the model's past at least as long as
 running-bound.txt, 2026-12-08; contexts off, 344 proofs, 0 to 17 steps added a fold): the model 96% to 94%, 0.38 to
 0.29 over at r 0.8; the baseline 165% and 0.43. The bound takes up a quarter of the forward overrun.
 
-Given running proofs as a lower bound too (simulation/baseline_bound.py, baseline-bound.txt): the baseline 165% to
+Given running proofs as a lower bound too (testing/forecasting/baseline_bound.py, baseline-bound.txt): the baseline 165% to
 96% (0.43 to 0.31 over at r 0.8) against the bounded model's 94% (0.29), the model closer in 187 against 154 (p
 0.08). Each against itself: the baseline's bounded median closer than as is in 202 against 125 (p < 0.001), the
 model's in 188 against 152 (p 0.06). The model's forward lead was mostly the baseline missing the proofs still
-running. During progress (simulation/bound_paired.py, bound-paired-turnaround.txt, 344 proofs): after one step 192%
+running. During progress (testing/forecasting/bound_paired.py, bound-paired-turnaround.txt, 344 proofs): after one step 192%
 to 113%, the bounded median closer in 139 against 92 (p 0.002); after two level. Proper scores with both bounded
 (proper-scores-both.txt): level, the model a little better calibrated (0.29 against 0.31).
 

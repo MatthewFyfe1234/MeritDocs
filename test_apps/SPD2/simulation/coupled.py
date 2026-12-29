@@ -1,7 +1,7 @@
 """A context with and without the descriptors, on the same projects: four runs of a dataset's evaluation, no
 descriptors and no context, the context alone, the descriptors alone, both, each context with the fallback where
 fewer than 20 past projects share its value (simulation.contexting); then how far the context is tied to the
-descriptors (simulation.coupling). Whether a context stands in where the descriptors are missing, or carries
+descriptors (testing.forecasting.coupling). Whether a context stands in where the descriptors are missing, or carries
 something of its own.
 
    py -m simulation.coupled <dataset>               every context in turn, writes
@@ -18,7 +18,7 @@ import sys
 import business
 from simulation import results
 from simulation.contexting import explore, labels
-from simulation.coupling import report
+from testing.forecasting.coupling import report
 from simulation.descriptors import Nothing
 from simulation.evaluation import case_mix
 from simulation.prospecting import Tee, common, evaluate, model
@@ -31,7 +31,7 @@ def generic(kind):
 
 def levy(name):
     def build(M, metric):
-        from simulation.levy.prospecting import context_labels
+        from testing.sources.levy.prospecting import context_labels
         return context_labels(M)[name]
     return build
 

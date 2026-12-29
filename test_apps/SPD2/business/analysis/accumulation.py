@@ -3,10 +3,13 @@
    the operators extend (oh-times) and merge (oh-plus).
 
    Each distribution is a list of samples (see forecasting), and the samples are combined one run at a
-   time, so the steps' values are taken as independent."""
+   time. A step whose fit reads the metrics of the products it draws on, P(s), is sampled run by run given
+   their samples (see implementation.drawn_on.conditioned), so values that converge from a shared upstream step stay
+   correlated; the other steps' values are independent."""
 
 from dataclasses import dataclass
 
+from business.implementation.ordering import in_turn, ordering
 from business.structure.derivation import ProjectProcess, reaches
 from business.structure.process import OUTSIDE
 
@@ -35,29 +38,28 @@ def along(project, G, ops, order=None, holders=None):
     return add_job_orders(project, G, order, holders) if ops.in_turn else project
 
 
-def total(own, S):
-    """X_m(S, E) with E empty: the sum of the steps' own values over the set of steps S, own giving each
-       step's samples; a step the metric is not measured at, absent from own, adds nothing. (The paper's
-       total also sums a set of products E; no dataset gives products values, so none is summed here.)"""
+def total(own, S, E=()):
+    """X_m(S, E): the sum of the steps' own values over the set of steps S, own giving each step's samples,
+       and the values of the products E, each counted once, one value or samples (a tuple, run by run, see
+       project.product_samples); a step the metric is not measured at, absent from own, adds nothing."""
     runs = len(next(iter(own.values())))
     columns = [own[s] for s in S if s in own]
-    return [sum(run) for run in zip(*columns)] if columns else [0] * runs
+    extra = sum(y for y in E if not isinstance(y, tuple))
+    drawn = [y for y in E if isinstance(y, tuple)]
+    found = [sum(run) + extra for run in zip(*columns)] if columns else [extra] * runs
+    for y in drawn:
+        found = [a + b for a, b in zip(found, y)]
+    return found
 
 
 def add_job_orders(project, G, order=None, holders=None):
     """G_T-hat^J: the project's process with an order assumed between each job's steps, one agent
        performing them one at a time, drawn from one ordering of all the project's steps consistent
        with the process, so that no cycle forms; the steps of v's job placed just before it are ord(v).
-       Once contracts are taken, holders gives each job's agent a_j, {job: agent}: an agent holding several
-       jobs performs all their steps in turn, one chain across them, an implementation's choice (the paper
-       leaves a wait for agents shared with other work out, to scheduling)."""
-    order, holders = ordering(project, order), holders or {}
-    performer = lambda j: holders.get(j, ("job", j))     # a job not yet taken, its own agent to come
-    orders = set()
-    for a in {performer(j) for j in G.jobs}:
-        steps = [s for s in order if performer(G.steps[s].job) == a]
-        orders |= set(zip(steps, steps[1:]))
-    return ProjectProcess(set(project.steps), project.precedence | orders)
+       Once contracts are taken, holders gives each job's agent a_j, {job: agent} (see
+       implementation.ordering.in_turn)."""
+    pairs = in_turn(ordering(project, order), G, holders)
+    return ProjectProcess(set(project.steps), project.precedence | pairs)
 
 
 def passed_on(u, v, project, G):
@@ -97,7 +99,8 @@ def accumulate(ordered, own, products, ops, order=None):
 
        ordered is the process it runs along (see along), own gives each step's samples of y_m(s), products
        (none at a step outside the metric's steps, which passes on what it receives, 2026-12-23)
-       gives the values passed between each pair (see product_values), one value or a list, where a pair
+       gives the values passed between each pair (see product_values), one value or a list, each value
+       a number or a product's samples run by run (a tuple), where a pair
        without one, as between a job's steps in an assumed order, takes the identity of extend. A product
        from outside carries its value from the identity; the products leaving the process, and the steps
        that pass nothing on, extend their values into OUTSIDE, where the project's value accumulates (see
@@ -119,7 +122,9 @@ def accumulate(ordered, own, products, ops, order=None):
     for v in order + [OUTSIDE]:
         merged = [ops.merge_identity] * runs
         for u, y in (supply[v] if v is not OUTSIDE else leaving):
-            if fast:
+            if isinstance(y, tuple):                     # a product's samples, run by run
+                merged = [ops.merge(a, ops.extend(b, c)) for a, b, c in zip(merged, X[u], y)]
+            elif fast:
                 merged = [c if (c := b + y) > a else a for a, b in zip(merged, X[u])]   # max(a, c), exactly
             else:
                 merged = [ops.merge(a, ops.extend(b, y)) for a, b in zip(merged, X[u])]
@@ -136,20 +141,6 @@ def accumulate(ordered, own, products, ops, order=None):
 
 
 # --------------------------------------------------------------------------------------------------
-
-
-def ordering(project, order=None):
-    """One ordering of all the project's steps consistent with its process. order, if given, is used,
-       such as the steps executed in the order executed followed by the rest, and must hold each step
-       once, after those it follows; otherwise a topological sort is taken, breaking ties by id."""
-    if order is not None:
-        return list(order)
-    order, remaining = [], set(project.steps)
-    while remaining:
-        s = min(s for s in remaining if not any(v == s and u in remaining for u, v in project.precedence))
-        order.append(s)
-        remaining.remove(s)
-    return order
 
 
 def product_values(project, G, m, ops, value):

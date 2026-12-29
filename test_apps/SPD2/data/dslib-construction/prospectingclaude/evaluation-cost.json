@@ -9,7 +9,8 @@
   "per_fold": null,
   "cap": 500,
   "contexts": true,
-  "preparation": {}
+  "preparation": {},
+  "filed": false
  },
  "projects": [
   {
@@ -405,6 +406,13 @@
   "model": 24,
   "baseline": 15,
   "both": 15
+ },
+ "paired": {
+  "closer": 10,
+  "further": 5,
+  "p": 0.3017578125,
+  "fold p": 0.3017578125,
+  "folds": 15
  },
  "folds": [],
  "steps": {

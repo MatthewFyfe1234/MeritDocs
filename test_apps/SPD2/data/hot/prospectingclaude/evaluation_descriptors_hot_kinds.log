@@ -1,0 +1,29 @@
+
+descriptors-numerical-work: hot work, 500 projects tested
+  whole project: model 100%, baseline 100%, scored on 500 (forecast: model 500, baseline 500, both 500)
+  over at r 0.5 (nominal 0.50): model 0.64, baseline 0.64
+  over at r 0.8 (nominal 0.20): model 0.42, baseline 0.43
+  over at r 0.9 (nominal 0.10): model 0.31, baseline 0.31
+  step map (n 500): model 178%, plain 159%, over at r 0.5 / 0.8 0.66 / 0.47
+  step validate (n 500): model 93%, plain 85%, over at r 0.5 / 0.8 0.54 / 0.26
+
+descriptors-categorical-work: hot work, 500 projects tested
+  whole project: model 351%, baseline 879%, scored on 50 (forecast: model 50, baseline 50, both 50)
+  over at r 0.5 (nominal 0.50): model 0.86, baseline 0.86
+  over at r 0.8 (nominal 0.20): model 0.58, baseline 0.80
+  over at r 0.9 (nominal 0.10): model 0.42, baseline 0.76
+  step map (n 500): model 349%, plain 195%, over at r 0.5 / 0.8 0.78 / 0.54
+  step validate (n 500): model 470%, plain 81%, over at r 0.5 / 0.8 0.92 / 0.92
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.58; typical error 351%
+      check baseline: exceeded at r 0.8 in 0.80; typical error 879%
+
+hot, whole project: typical error, each run on what it forecast | on the 50 projects every run forecast, with the share over at r 0.8
+  on: 50 of 500 forecast, 145% | 145%, 0.58
+  numerical: 500 of 500 forecast, 100% | 682%, 0.44
+  categorical: 50 of 500 forecast, 351% | 351%, 0.58
+  off: 500 of 500 forecast, 120% | 71%, 0.32
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check on: exceeded at r 0.8 in 0.58
+      check numerical: typical error 682%
+      check categorical: exceeded at r 0.8 in 0.58; typical error 351%

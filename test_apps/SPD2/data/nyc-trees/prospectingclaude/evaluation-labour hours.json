@@ -22,7 +22,8 @@
     "reinspect"
    ],
    "timed only": true
-  }
+  },
+  "filed": false
  },
  "projects": [
   {
@@ -7559,11 +7560,18 @@
   "baseline": 5,
   "both": 5
  },
+ "paired": {
+  "closer": 1,
+  "further": 0,
+  "p": 1.0,
+  "fold p": 1.0,
+  "folds": 2
+ },
  "folds": [
   {
    "name": "2017 H2",
    "n": 100,
-   "past": 13353,
+   "past": 13351,
    "closed": 0,
    "summary": {
     "0.5": {
@@ -7748,7 +7756,7 @@
   {
    "name": "2018 H1",
    "n": 100,
-   "past": 30431,
+   "past": 30384,
    "closed": 452,
    "summary": {
     "0.5": {
@@ -7897,7 +7905,7 @@
   {
    "name": "2018 H2",
    "n": 100,
-   "past": 48823,
+   "past": 48790,
    "closed": 1420,
    "summary": {
     "0.5": {
@@ -8046,7 +8054,7 @@
   {
    "name": "2019 H1",
    "n": 100,
-   "past": 66649,
+   "past": 66615,
    "closed": 2564,
    "summary": {
     "0.5": {
@@ -8195,7 +8203,7 @@
   {
    "name": "2019 H2",
    "n": 100,
-   "past": 84808,
+   "past": 84757,
    "closed": 3613,
    "summary": {
     "0.5": {

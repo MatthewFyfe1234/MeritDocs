@@ -2,6 +2,9 @@
   "id": "model",
   "name": "Model",
   "steps": [
+    "pretrain-10",
+    "pretrain-25",
+    "pretrain-50",
     "pretrain",
     "evaluate"
   ],
@@ -32,10 +35,6 @@
     },
     {
       "name": "parameters",
-      "kind": "numerical"
-    },
-    {
-      "name": "trained share",
       "kind": "numerical"
     }
   ],

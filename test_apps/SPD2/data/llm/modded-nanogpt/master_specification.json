@@ -168,6 +168,26 @@
           "kind": "categorical"
         }
       ]
+    },
+    {
+      "id": "base",
+      "name": "Record built on",
+      "steps": [],
+      "children": [],
+      "descriptors": [
+        {
+          "name": "record",
+          "kind": "categorical"
+        },
+        {
+          "name": "minutes",
+          "kind": "numerical"
+        },
+        {
+          "name": "final loss",
+          "kind": "numerical"
+        }
+      ]
     }
   ]
 }

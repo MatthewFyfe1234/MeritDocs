@@ -5,10 +5,10 @@ or job, done by one agent alone is forecast through the model from that past:
 
    everyone    the step's forecast with every agent's records (business distribution, the empty context)
    agent       the forecast in a named agent's context, its own records mixed with everyone's at its share
-               h / (h + k) (business.project.agent_samples), for the agent who did it or any other
+               h / (h + k) (business.implementation.contexts.agent_samples), for the agent who did it or any other
 
-and an agent's exposure at the cut is the model's count of its executions of the step (business.analysis.experience
-.experience_table). The tests set their criteria and rankings on these, so the business rationale (the fit, the descriptors,
+and an agent's exposure at the cut is the model's count of its executions of the step (business.analysis.exposure
+.exposure_table). The tests set their criteria and rankings on these, so the business rationale (the fit, the descriptors,
 the context and its weighting, exposure) is the model's, and only the criterion, an implementation's choice, is
 theirs.
 
@@ -18,6 +18,7 @@ agent, a week or a context against, so what they find is beyond what the model a
 
 import hashlib
 import json
+import math
 import os
 import random
 import sys
@@ -28,9 +29,9 @@ import preparation
 from simulation import hashed
 from business import DATA
 from business.analysis.accumulation import total
-from business.analysis.experience import experience_table
-from business.analysis.forecasting import distribution, percentile
-from business.project import CONTEXT_K, agent_samples
+from business.analysis.exposure import exposure_table
+from business.analysis.forecasting import percentile, recorded_value
+from business.implementation.contexts import CONTEXT_K
 from simulation.progress import Progress
 
 SHIFTED = {"mimic-iv-hospital"}                          # dates shifted by patient: random halves of the projects
@@ -78,7 +79,7 @@ class View:
             agents = {a for r in rs for a in (r.agents or ())}
             if i not in kept or self.first(i) or len(agents) != 1 or any(not r.agents for r in rs):
                 continue
-            value = sum(r.value for r in rs)
+            value = sum(recorded_value(rs, s, i, metric) for s in {r.step for r in rs})   # y_m(s, i), the model's
             if value > 0:
                 self.work.append((i, tuple(sorted({r.step for r in rs})), next(iter(agents)), value))
         if cap and len(self.work) > cap:
@@ -87,25 +88,32 @@ class View:
     def forecast(self, i, steps, agent=None, k=CONTEXT_K):
         """The forecast of the steps' total in project i from the past at the cut, sample by sample: everyone's, or
            in the named agent's context, weighted at h / (h + k) (k 0, the agent's records alone wherever it has
-           any); None where any step has none."""
-        M, m = self.M, self.metric
+           any), each step's as the offer forecasts it (business.step_forecast); None where any step has none."""
         found = []
         for s in steps:
-            every = distribution(s, m, i, self.past, M["selections"], M["mu"], M["T"], uses=M["uses"].get(m),
-                                 memo=self.memo)
-            if every is None:
+            f = business.step_forecast(self.M, i, s, self.metric, self.past, agent=agent, memo=self.memo, k=k)
+            if f is None:
                 return None
-            found.append(every if agent is None else
-                         agent_samples(s, m, agent, every, i, self.past, M["selections"], M["mu"], M["T"], None,
-                                       self.memo, k, uses=M["uses"].get(m)))
+            found.append(f)
         return total(dict(enumerate(found)), range(len(found)))
 
+    def ranked(self, s, agents, priorities=None, r=0.5):
+        """The agents in order of preference at step s from the past at the cut, [(agent, V(a))], as the offer ranks
+           a job's eligible agents (business.rank_agents), at the step's latest project in the past (its records
+           left out, as every forecast leaves its own project's): one project for all, so they are ranked alike."""
+        at = [rec for rec in self.past if rec.step == s and rec.metric == self.metric]
+        if not at:
+            return []
+        i = max(at, key=lambda rec: (str(rec.time or ""), rec.project)).project
+        return business.rank_agents(self.M, i, s, sorted(agents), r, priorities or {self.metric: 1.0}, self.past,
+                                    self.memo)
+
     def exposure(self, agent, steps):
-        """The agent's executions of the steps at the cut, the model's count (business.analysis.experience, its
-           table of every agent's experience at the cut, read once), the least over the steps."""
+        """The agent's executions of the steps at the cut, the model's count (business.analysis.exposure, its
+           table of every agent's exposure at the cut, read once), the least over the steps."""
         if not hasattr(self, "table"):
             M = self.M
-            self.table = experience_table(M["agents"], M["G"].steps, self.past, {}, {}, M["selections"], M["mu"])
+            self.table = exposure_table(M["agents"], M["G"].steps, self.past, {}, {}, M["selections"], M["mu"])
         return min(self.table.get(agent, {}).get(s, {}).get("executions", 0) for s in steps)
 
     def agents(self, steps):
@@ -113,6 +121,45 @@ class View:
         if not hasattr(self, "table"):
             self.exposure(None, steps)
         return {a for a, at in self.table.items() if all(at.get(s, {}).get("executions") for s in steps)}
+
+
+def rated_in(M, i, steps, metric, name, test, memo, trace=None, agent=None):
+    """The model's rating of work in a context at project i's steps, log of its forecast as a share of everyone's,
+       the mean over the steps (None where any has no forecast): test(record) the context, such as an agent's work
+       for other clients before a date, weighted against everyone's at h / (h + k) as the offer weighs a further
+       context (business.step_forecast's further); with agent, both in that agent's context first, so the rating is
+       the context's beyond the agent's own. name, unique to the context while it is used: its working is taken
+       out of memo after, so a test rating many keeps no more than one's."""
+    found = []
+    for s in steps:
+        every = business.step_forecast(M, i, s, metric, trace, agent=agent, memo=memo)
+        mine = business.step_forecast(M, i, s, metric, trace, agent=agent, memo=memo, further=[(name, test)])
+        if every is None or mine is None:
+            found = None
+        elif found is not None:
+            a, b = percentile(mine, 0.5), percentile(every, 0.5)
+            found = found + [math.log(a / b)] if a > 0 and b > 0 else None
+        forget(memo, s, name)
+    return sum(found) / len(found) if found else None
+
+
+def worked_on(trace):
+    """The projects each agent's records name, {agent: frozenset(project)}: the most a context testing for an agent
+       can match, given it as the context's projects so rated_in reads those alone (business.implementation.contexts
+       records_in)."""
+    found = {}
+    for r in trace:
+        for a in r.agents or ():
+            found.setdefault(a, set()).add(r.project)
+    return {a: frozenset(ps) for a, ps in found.items()}
+
+
+def forget(memo, s, name):
+    """A further context's working at step s taken out of memo (business.step_forecast's further), once used."""
+    f = memo.pop(("context", ("further", s, name), None), None)
+    if f is not None:
+        for k in [k for k in memo if isinstance(k, tuple) and any(x is f for x in k)]:
+            del memo[k]
 
 
 def units(M, metric, steps=None, field="agents"):
@@ -130,7 +177,7 @@ def units(M, metric, steps=None, field="agents"):
         agents = {a for r in rs for a in (getattr(r, field) or ())} if field else {None}
         if len(agents) != 1 or (field and any(not getattr(r, field) for r in rs)):
             continue
-        value = sum(r.value for r in rs)
+        value = recorded_value(rs, s, i, metric)
         if value > 0:
             out.append((i, s, next(iter(agents)), min((str(r.time) for r in rs if r.time), default=""), value))
     return out
@@ -241,8 +288,7 @@ def readings(M, metric, keys, rs, label=None, samples=201):
 
     def work(k):
         i, s = k.rsplit("|", 1)
-        f = distribution(s, metric, i, M["trace"], M["selections"], M["mu"], M["T"], uses=M["uses"].get(metric),
-                         samples=samples, memo=memo)
+        f = business.step_forecast(M, i, s, metric, memo=memo, samples=samples)
         return [percentile(f, r) for r in KEPT] if f else None
 
     keys = list(keys)
@@ -271,8 +317,7 @@ def expected_totals(M, metric, projects, steps, label=None, trace=None, samples=
 
     def work(k):
         i = k.rsplit("|", 1)[0]
-        found = [distribution(s, metric, i, trace, M["selections"], M["mu"], M["T"], uses=M["uses"].get(metric),
-                              samples=samples, memo=memo) for s in steps]
+        found = [business.step_forecast(M, i, s, metric, trace, memo=memo, samples=samples) for s in steps]
         return percentile(total(dict(enumerate(found)), range(len(found))), 0.5) if all(found) else None
 
     cache.fill([f"{i}|{over}" for i in projects], work, label or f"expected {metric}")

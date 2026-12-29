@@ -113,11 +113,11 @@ in advance), on all 500 applications: the model 67% to 61% (0.30 to 0.26 over at
 and under alike, barely moves (99% to 98%) and application by application it is a coin toss (closer in 249 against
 247). The baseline stays ahead (60%, ratio error 87%; closer than the bounded model in 282 against 217, p 0.004). The
 typical error's gain is the forecasts running less high, not running closer. Given running applications as a lower
-bound too (simulation/baseline_bound.py, baseline-bound.txt), the baseline 57% (ratio error 85%), closer than the
-bounded model in 289 applications against 211 (p 0.001).
+bound too (testing/forecasting/baseline_bound.py, baseline-bound.txt), the baseline 57% (ratio error 85%), closer than the
+bounded model in 289 applications against 211 (p 0.001; by fold 0.125, the floor four folds allow).
 
 Each scored against itself, the bound changes neither beyond chance (the model closer than as is in 249 against 247,
-the baseline in 228 against 211, p 0.45). During progress (simulation/bound_paired.py, bound-paired-turnaround.txt,
+the baseline in 228 against 211, p 0.45). During progress (testing/forecasting/bound_paired.py, bound-paired-turnaround.txt,
 601 checkpoints both forecast), level: after one step 46% to 47% (closer in 162 against 134, p 0.12), after two 49%
 to 50% (further in 106 against 80, p 0.07). Proper scores with both arms bounded (proper-scores-both.txt): the
 baseline ahead on pinball loss (0.37 against 0.44, the interval clear of zero) and on the error by the actual (56%
@@ -126,7 +126,7 @@ against 62%).
 Under the one rule, capped (baseline-bound-cap.txt, 2026-12-09; see EVIDENCE): the model 61% (0.28 over at r 0.8)
 against the baseline's 58% (0.24), the baseline closer in 286 against 213 (p 0.001), pinball 0.38 against 0.46.
 The Kaplan-Meier fill (-km) and the past settled (settled.txt: 63% against 57%, 288 against 212) alike: an honest
-loss. Where it sits (simulation/where_level.py, where-level.txt): in the 62 applications whose process is
+loss. Where it sits (testing/forecasting/where_level.py, where-level.txt): in the 62 applications whose process is
 completion alone, the model 1420% against 135%, the baseline closer in 47; elsewhere level.
 With contexts on (baseline-bound-cap-contexts.txt, 2026-12-09) the same to the application: dataset.json sets no
 context for the loans (the hour left out), so the hour's gain (bpic-hour.txt) is not in it. With no descriptors in
@@ -149,7 +149,7 @@ the rule, the baseline's class read at filing too: the model 5597% against the b
 alone; the baseline's class, applications alike at filing, carries what they grew into. Both read the final
 selection before, and the model gained most from it.
 
-Re-forecast as the selection grows (simulation/as_known.py, as-known-turnaround-cap.txt, 2026-12-09; both arms from
+Re-forecast as the selection grows (testing/forecasting/as_known.py, as-known-turnaround-cap.txt, 2026-12-09; both arms from
 the selection known after k steps, the baseline's class past applications as they were after as many, the rule in
 both): the baseline ahead at filing and after one step (closer in 303 against 197, 194 against 102), level after
 two, the model ahead after three and four (73 against 26, 16 against 4).
@@ -182,7 +182,7 @@ The hour is untied to the amount (Cramer's V 0.05) and sharpens the forecast eit
 
 ### The spread around the forecast
 
-The spread around the forecast (simulation/modality.py, modality.txt; each step's work, log errors leave-one-out on
+The spread around the forecast (testing/forecasting/modality.py, modality.txt; each step's work, log errors leave-one-out on
 400 applications, tested for a second mode holding 5% or more of the records; rerun 2026-12-17): the offers'
 follow-up has one (a tenth logged in seconds, 0.004 hours against 0.14), with nothing and with the descriptors, gone
 with the staff member, who tells its records apart (Cramer's V 0.67, no shuffle as high): some staff log the call at
@@ -300,7 +300,7 @@ in both halves.
 
 Each step's turnaround read as working time, Monday to Friday 09:00-17:00, fitted and forecast by the model in
 working time, carried back from the step's actual start and scored against the elapsed record
-(simulation/working_time.py, working-time.txt, 2026-12-08; 1,000 steps with one record, 38% starting outside the
+(testing/forecasting/working_time.py, working-time.txt, 2026-12-08; 1,000 steps with one record, 38% starting outside the
 calendar): the whole 87% to 79%, calibration kept (0.23, 0.22 over at r 0.8); leads 94% to 81%, the incomplete
 files 96% to 92%, the rest level. Records over five times their step's median working time trimmed (10%): on those
 kept 79% elapsed, 70% working, 66% trimmed. On the clock the work keeps (working-time-clocks.txt): the steps' clocks
@@ -308,8 +308,8 @@ within 0 to 4 hours of the records', so the bank keeps one; each agent's own clo
 but the step's clock takes leads to 96%, and an agent's clock is fitted on as few as 10 of their records, the one
 scored among them. Fitted on the records begun before the median start alone and scored after it, against three
 placebos each giving every agent another agent's clock at the step (working-time-clocks-past-placebo3.txt,
-rerun 2026-12-17, 978 steps): the whole 83% elapsed, 74% on the records' clock, 72% on each agent's own, the placebos
-72-78%; leads 98%, 84%, 81%, the placebos 78%, 97% and 98%. The gain is working time itself; an agent's own clock adds
+rerun 2026-12-29, 968 steps): the whole 83% elapsed, 74% on the records' clock, 72% on each agent's own, the placebos
+73-81%; leads 98%, 84%, 81%, the placebos 98%, 87% and 73%. The gain is working time itself; an agent's own clock adds
 no more than another agent's can.
 
 ### Running steps counted in the other forward tests

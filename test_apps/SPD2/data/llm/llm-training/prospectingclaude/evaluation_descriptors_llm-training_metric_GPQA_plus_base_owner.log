@@ -1,0 +1,12 @@
+
+descriptors-plus-base.owner-GPQA: llm-training GPQA, 500 projects tested
+  whole project: model 64%, baseline 69%, scored on 50 (forecast: model 316, baseline 50, both 50)
+  over at r 0.5 (nominal 0.50): model 0.48, baseline 0.46
+  over at r 0.8 (nominal 0.20): model 0.22, baseline 0.34
+  over at r 0.9 (nominal 0.10): model 0.18, baseline 0.32
+  step continuing (n 8): model 57%, plain 51%, over at r 0.5 / 0.8 0.25 / 0.00
+  step fine-tuning (n 301): model 51%, plain 72%, over at r 0.5 / 0.8 0.51 / 0.33
+  step from-scratch (n 33): model 92%, plain 100%, over at r 0.5 / 0.8 0.58 / 0.17
+  step merging (n 158): model 18%, plain 56%, over at r 0.5 / 0.8 0.61 / 0.41
+
+llm-training: not scored together, llm-training: made before its build of 2026-12-29 11:38, to be run again: descriptors-on-GPQA.json, descriptors-off-GPQA.json

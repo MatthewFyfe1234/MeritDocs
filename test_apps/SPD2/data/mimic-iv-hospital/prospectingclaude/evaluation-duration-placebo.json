@@ -6,7 +6,7 @@
  ],
  "metric": "duration",
  "settings": {
-  "per_fold": 1,
+  "per_fold": 0,
   "cap": 500,
   "contexts": true,
   "preparation": {
@@ -996,7 +996,9 @@
   "paired": {
    "closer": 473,
    "further": 699,
-   "p": 4.953719728398544e-11
+   "p": 4.953719728398544e-11,
+   "fold p": 4.999750012499375e-05,
+   "folds": 433
   }
  }
 }

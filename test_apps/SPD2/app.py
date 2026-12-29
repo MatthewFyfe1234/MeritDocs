@@ -139,7 +139,7 @@ class Handler(SimpleHTTPRequestHandler):
                                 "delivery": plain(business.delivered(M, i)),
                                 "taken": run.holders(dataset, i)})
             elif url.path == "/api/experience":
-                self.send_json(business.experience(business.load_model(query.get("id", ""))))
+                self.send_json(business.exposure(business.load_model(query.get("id", ""))))
             elif url.path == "/api/measures":
                 self.send_json(measures(query.get("id", "")))
             elif url.path == "/api/evaluation":

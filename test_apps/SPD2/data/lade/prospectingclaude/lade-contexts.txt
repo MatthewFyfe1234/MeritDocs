@@ -1,5 +1,5 @@
 
-load: {'mid': 10542, 'low': 10163, 'high': 10686}
+load: {'high': 10686, 'low': 10163, 'mid': 10542}
 
 evaluation-minutes-load: lade minutes, 500 projects tested
   whole project: model 32%, baseline 31%, scored on 416 (forecast: model 416, baseline 416, both 416)
@@ -33,9 +33,4 @@ evaluation-minutes-recent30: lade minutes, 500 projects tested
   over at r 0.9 (nominal 0.10): model 0.12, baseline 0.10
   step pickup (n 500): model 33%, plain 46%, over at r 0.5 / 0.8 0.50 / 0.19
 
-lade, whole project: typical error, each run on what it forecast | on the 415 projects every run forecast, with the share over at r 0.8
-  none: 416 of 500 forecast, 31% | 31%, 0.19
-  load: 416 of 500 forecast, 32% | 32%, 0.20
-  agentday: 416 of 500 forecast, 27% | 27%, 0.19
-  holiday-cn: 416 of 500 forecast, 31% | 31%, 0.18
-  last 30 days: 415 of 500 forecast, 33% | 33%, 0.19
+lade: not scored together, lade: made before its build of 2026-12-28 23:58, to be run again: evaluation-minutes-nocontext.json

@@ -26,7 +26,9 @@ code has that the record before's had not (TECHNIQUES, read from the runs' logs,
 optimiser to Devise, a kernel or a precision to Optimise; where the code shows none, the README's change (TUNING,
 SOFTWARE) and its description's words (SYSTEMS); for an attempt with no runs here, its title's. The parts of the
 model the code has are nodes, each selected from its record on; the optimisers and kernels are tools at Train, with
-the PyTorch release. The record built on is the material, named by its project's id. The agents: the contributors
+the PyTorch release. The record built on is the material, named by its project's id, with no product arc from
+outside; and a node, Record built on, its id and its runs' mean minutes and final loss descriptors, read by Train's
+metrics (2026-12-29, as llm-training's bases). The agents: the contributors
 (the README's for a record, the request's author otherwise) at Devise, Optimise, Tune and Train, and those commenting
 on the request, its author aside, at Review; numbered.
 
@@ -39,6 +41,7 @@ Usage:
 
 import json
 import re
+import statistics as st
 from collections import Counter
 from datetime import date, datetime
 from pathlib import Path
@@ -256,9 +259,14 @@ def derive():
         earlier = [i for d, i in accepted if d <= when]
         return earlier[-1] if earlier else None
 
+    ran = {}                                               # an accepted record's runs' mean minutes and final loss
+
     def project(i, opened, base, base_day, kinds, agents, values, runs, pull, outcome, parts=None):
+        built_on = [instance(i, "base", {"record": base, **ran.get(base, {})})] if base else []
         selections[i] = instance(i, "model", values, children=[instance(i, k) for k in sorted(kinds)] + [
-            instance(i, slug(c), vs) for c, vs in (parts or {}).items()])
+            instance(i, slug(c), vs) for c, vs in (parts or {}).items()] + built_on)
+        if runs:
+            ran[i] = {"minutes": round(st.fmean(r[0] for r in runs), 4), "final loss": st.fmean(r[1] for r in runs)}
         used = [base] if base else []
         if base:
             materials[base] = f"Record {base[1:]}"
@@ -342,7 +350,12 @@ def derive():
     root = {"id": "model", "name": "Model", "steps": ["train", "review"],
             "descriptors": [{"name": "change", "kind": CAT}, {"name": "steps", "kind": NUM}],
             "children": [option("devise", "New technique"), option("optimise", "Systems change"),
-                         option("tune", "Tuning")] + [component(c) for c in COMPONENTS]}
+                         option("tune", "Tuning")] + [component(c) for c in COMPONENTS]
+                        # the record built on (2026-12-29, as llm-training's bases): its id and its runs' means, its
+                        # recorded results read by the work done with it, in place of the tests' hand-carried value
+                        + [{"id": "base", "name": "Record built on", "steps": [], "children": [],
+                            "descriptors": [{"name": "record", "kind": CAT}, {"name": "minutes", "kind": NUM},
+                                            {"name": "final loss", "kind": NUM}]}]}
     arc = lambda product, src, tgt: {"product": product, "src": src, "tgt": tgt, "basis": "reasoned", "source": BASIS}
     build(DATASET_ID,
           {"jobs": [{"id": "systems", "name": "Systems engineering"}, {"id": "research", "name": "Research"},
@@ -352,9 +365,9 @@ def derive():
                      {"id": "optimise", "name": "Optimise", "job": "systems"},
                      {"id": "train", "name": "Train", "job": "research"},
                      {"id": "review", "name": "Review", "job": "review"}],
-           "arcs": [arc("The record built on's code", None, "devise"), arc("The record built on's code", None, "tune"),
-                    arc("The record built on's code", None, "optimise"),
-                    arc("The code, changed", "devise", "train"), arc("The code, retuned", "tune", "train"),
+           # (2026-12-29) no product arc from outside: the record built on's code is a generic input embodied in the
+           # attempt's, a material (MODELLING.md), named on the records
+           "arcs": [arc("The code, changed", "devise", "train"), arc("The code, retuned", "tune", "train"),
                     arc("The code, faster", "optimise", "train"),
                     arc("The runs' logs and the code, a pull request", "train", "review"),
                     arc("An accepted record", "review", None)],
@@ -367,9 +380,11 @@ def derive():
           materials=[{"id": m, "name": v} for m, v in sorted(materials.items(), key=lambda kv: int(kv[0][1:]))],
           records=RECORDS)
     # what the forecasts read (2026-12-23, after a review): Train, the model's components, by their presence and their
-    # alternatives; the days, the option the attempt necessitates. Not the README's change, kept for SNN.md 1 alone
+    # alternatives; the days, the option the attempt necessitates. Not the README's change, kept for SNN.md 1 alone.
+    # Each also reads the record built on's own (2026-12-29)
     for m in ("minutes", "final loss"):
-        declare_uses(DATASET_ID, m, [slug(c) for c in COMPONENTS] + [f"{slug(c)}.{d}" for c, d, _ in FORMS])
+        declare_uses(DATASET_ID, m, [slug(c) for c in COMPONENTS] + [f"{slug(c)}.{d}" for c, d, _ in FORMS]
+                     + [f"base.{m}"])
     declare_uses(DATASET_ID, "days", ["devise", "optimise", "tune"])
 
 

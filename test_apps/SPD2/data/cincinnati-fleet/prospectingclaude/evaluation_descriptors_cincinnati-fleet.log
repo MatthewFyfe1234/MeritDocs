@@ -1,0 +1,36 @@
+
+descriptors-on-days: cincinnati-fleet days, 500 projects tested
+  whole project: model 100%, baseline 100%, scored on 471 (forecast: model 476, baseline 472, both 471)
+  over at r 0.5 (nominal 0.50): model 0.46, baseline 0.51
+  over at r 0.8 (nominal 0.20): model 0.25, baseline 0.26
+  over at r 0.9 (nominal 0.10): model 0.18, baseline 0.19
+  step body-wait (n 16): model inf%, plain inf%, over at r 0.5 / 0.8 0.65 / 0.35
+  step body-work (n 16): model 93%, plain 94%, over at r 0.5 / 0.8 0.38 / 0.15
+  step maintenance-wait (n 146): model 110%, plain inf%, over at r 0.5 / 0.8 0.51 / 0.24
+  step maintenance-work (n 146): model 100%, plain inf%, over at r 0.5 / 0.8 0.47 / 0.19
+  step new-wait (n 17): model 110%, plain 200%, over at r 0.5 / 0.8 0.60 / 0.37
+  step new-work (n 17): model 183%, plain 533%, over at r 0.5 / 0.8 0.63 / 0.60
+  step repair-wait (n 343): model 1790%, plain inf%, over at r 0.5 / 0.8 0.52 / 0.26
+  step repair-work (n 343): model 100%, plain 100%, over at r 0.5 / 0.8 0.48 / 0.22
+  step tires-wait (n 34): model inf%, plain inf%, over at r 0.5 / 0.8 0.77 / 0.42
+  step tires-work (n 34): model 48763%, plain inf%, over at r 0.5 / 0.8 0.58 / 0.37
+
+descriptors-off-days: cincinnati-fleet days, 500 projects tested
+  whole project: model 100%, baseline 100%, scored on 500 (forecast: model 500, baseline 500, both 500)
+  over at r 0.5 (nominal 0.50): model 0.54, baseline 0.57
+  over at r 0.8 (nominal 0.20): model 0.22, baseline 0.22
+  over at r 0.9 (nominal 0.10): model 0.13, baseline 0.12
+  step body-wait (n 16): model inf%, plain inf%, over at r 0.5 / 0.8 0.56 / 0.16
+  step body-work (n 16): model 100%, plain 97%, over at r 0.5 / 0.8 0.72 / 0.12
+  step maintenance-wait (n 146): model inf%, plain inf%, over at r 0.5 / 0.8 0.66 / 0.30
+  step maintenance-work (n 146): model inf%, plain inf%, over at r 0.5 / 0.8 0.71 / 0.20
+  step new-wait (n 17): model 200%, plain 200%, over at r 0.5 / 0.8 0.62 / 0.26
+  step new-work (n 17): model 1800%, plain 533%, over at r 0.5 / 0.8 0.59 / 0.35
+  step repair-wait (n 343): model inf%, plain inf%, over at r 0.5 / 0.8 0.60 / 0.60
+  step repair-work (n 343): model 100%, plain 100%, over at r 0.5 / 0.8 0.52 / 0.21
+  step tires-wait (n 34): model inf%, plain inf%, over at r 0.5 / 0.8 0.60 / 0.60
+  step tires-work (n 34): model inf%, plain inf%, over at r 0.5 / 0.8 0.72 / 0.24
+
+cincinnati-fleet, whole project: typical error, each run on what it forecast | on the 476 projects every run forecast, with the share over at r 0.8
+  descriptors on: 476 of 500 forecast, 100% | 100%, 0.25
+  descriptors off: 500 of 500 forecast, 100% | 100%, 0.21

@@ -53,7 +53,7 @@ def summed(lists, rng=None):
 def at_periods(M, metric, rows):
     """The model and the reference class pooled over a dataset's tracking periods (2026-12-02; the checklist's
        Against earned value row): rows, [(project, period, final, model median, model at r 0.8, spent so far)] from
-       a periods test (simulation.dslib_it, dslib_construction). The reference class at each, the steps completed
+       a periods test (testing.sources.dslib_it, dslib_construction). The reference class at each, the steps completed
        rows' baseline: the whole project's forecast (evaluation.baseline) from the other projects' final values,
        leave-one-out, its samples at or beyond what is spent so far (none beyond: what is spent). Typical error both
        ways, / actual as the periods tables give it, / forecast as the other tests do; over at r 0.8; n; and the
@@ -126,17 +126,17 @@ def unfolding(dataset_id, metric, limit=None, dependent=False, merge=None, by_ti
        TIME_POINTS times the median project's span (first start to last end, preparation.step_times): the steps
        ended by then done, the rest to do, the amount still to come the steps to do summed (their work, where steps
        overlap, not the time left); so projects whose steps overlap stay in, and no baseline is given. The
-       checkpoint's label is the share. start: a checkpoint 0 too, before any step is done (simulation.correlated).
+       checkpoint's label is the share. start: a checkpoint 0 too, before any step is done (testing.forecasting.correlated).
        remaining (2026-11-28): a fourth arm, the remaining steps forecast whole, the baseline knowing what the model
        knows of what is left: the past finished projects that ran every step still to do, matched and scaled on the
        same descriptors (evaluation.baseline), their values at those steps summed; so a lead of the steps over it is
        the forecasting, not the knowing which steps remain. keep (2026-11-28): the checkpoints returned, all where
        None; every one still forecast, so the draws, and the rows kept, are as they would be, but the others' samples
-       not held (MIMIC's 1,500 stays at every checkpoint ran to gigabytes for simulation.correlated, which reads
+       not held (MIMIC's 1,500 stays at every checkpoint ran to gigabytes for testing.forecasting.correlated, which reads
        checkpoint 0 alone). finished_rows (2026-12-17): a list to fill, for each fold tested, with the checkpoints of at
        most finished_most of the projects finished before it, evenly spaced, each forecast from the fold's past
        without its own records: (fold, checkpoint, project, actual remaining, forecast median, the done steps'
-       (actual, forecast median)); what simulation.own_record fits on. Each row's detail then names its fold."""
+       (actual, forecast median)); what testing.forecasting.own_record fits on. Each row's detail then names its fold."""
     M = business.load_model(dataset_id)
     given = preparation.settings(dataset_id)
     kinds = {(x.id, d.name): d.kind for x in M["T"].nodes.values() for d in x.descriptors}
@@ -278,8 +278,8 @@ def unfolding(dataset_id, metric, limit=None, dependent=False, merge=None, by_ti
             held = held or {s: array("d", v) for s, v in own.items()}
             detail = {"done": [(values[i][s], percentile(own[s], 0.5)) for s in order[i][:k]],
                       "rest": [held[s] for s in order[i][k:]],
-                      "start": started[i], "end": finished[i], "fold": fold.name,    # for simulation.own_record
-                      "actuals": [values[i][s] for s in order[i][k:]],               # and simulation.correlated
+                      "start": started[i], "end": finished[i], "fold": fold.name,    # for testing.forecasting.own_record
+                      "actuals": [values[i][s] for s in order[i][k:]],               # and testing.forecasting.correlated
                       "steps": list(order[i][k:])}
             if keep is None or k in keep:
                 out.append((k, actual, forecasts, i, detail))
@@ -290,7 +290,7 @@ def report(dataset_id, metric, rows, dependent=False, paired=False, tag="", time
     if timeleft:                                         # 2026-12-05: only checkpoints with something still to come;
         rows = [row for row in rows if row[1] > 0]       # a step left taking nothing is won by a forecast of 0
     """Each arm scored on the checkpoints every arm present forecast, so no arm gains by leaving out the hard ones.
-       tag: added to the file's name, for a run tested another way (simulation.unfolding_others)."""
+       tag: added to the file's name, for a run tested another way (testing.forecasting.unfolding_others)."""
     lines = [ran(),
              f"{dataset_id} {metric}: the amount still to come after k steps done, typical error (median |actual -",
              "forecast| / forecast at r 0.5) and share over the forecast at r 0.8 (nominal 0.20); n checkpoints.",

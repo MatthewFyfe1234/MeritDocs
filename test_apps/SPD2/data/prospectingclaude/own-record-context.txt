@@ -1,4 +1,4 @@
-== levy hours  (made 2026-12-17 10:01)
+== levy hours  (made 2026-12-29 14:39)
 levy hours: bands {'start': 431, 'on': 341, 'under': 272, 'over': 168}
 
 evaluation-hours-plain: levy hours, 155 projects tested
@@ -58,7 +58,7 @@ levy, whole project: typical error, each run on what it forecast | on the 150 pr
   own-record: 150 of 155 forecast, 34% | 34%, 0.22
   own-record-placebo: 150 of 155 forecast, 36% | 36%, 0.24
 
-== sf-buildings days  (made 2026-12-17 08:19)
+== sf-buildings days  (made 2026-12-29 08:46)
 sf-buildings days: bands {'start': 54784, 'on': 5732, 'under': 4669, 'over': 12648}
 
 evaluation-days-plain: sf-buildings days, 500 projects tested
@@ -119,7 +119,7 @@ sf-buildings, whole project: typical error, each run on what it forecast | on th
       check own-record: exceeded at r 0.8 in 0.59
       check own-record-placebo: exceeded at r 0.8 in 0.58
 
-== sf-buildings days placebo seed 2  (made 2026-12-17 08:03)
+== sf-buildings days placebo seed 2  (made 2026-12-29 11:46)
 sf-buildings days: bands {'start': 54784, 'on': 5732, 'under': 4669, 'over': 12648}
 
 own-record-placebo-seed2: {'start': 54784, 'under': 4669, 'over': 12648, 'on': 5732}
@@ -139,14 +139,9 @@ evaluation-days-own-record-placebo-seed2: sf-buildings days, 500 projects tested
       check model: exceeded at r 0.8 in 0.56
       check baseline: exceeded at r 0.8 in 0.60
 
-sf-buildings, whole project: typical error, each run on what it forecast | on the 478 projects every run forecast, with the share over at r 0.8
-  none: 478 of 500 forecast, 101% | 101%, 0.57
-  own-record-placebo-seed2: 478 of 500 forecast, 97% | 97%, 0.58
-  Checks (scores that may be broken rather than poor; look before writing up):
-      check none: exceeded at r 0.8 in 0.57
-      check own-record-placebo-seed2: exceeded at r 0.8 in 0.58
+sf-buildings: not scored together, sf-buildings: not to be compared, made before the forecasting code of 2026-12-29 11:35 and the others after: evaluation-days-plain.json
 
-== sf-buildings days placebo seed 4  (made 2026-12-17 08:05)
+== sf-buildings days placebo seed 4  (made 2026-12-29 12:01)
 sf-buildings days: bands {'start': 54784, 'on': 5732, 'under': 4669, 'over': 12648}
 
 own-record-placebo-seed4: {'start': 54784, 'under': 4669, 'over': 12648, 'on': 5732}
@@ -166,14 +161,9 @@ evaluation-days-own-record-placebo-seed4: sf-buildings days, 500 projects tested
       check model: exceeded at r 0.8 in 0.55
       check baseline: exceeded at r 0.8 in 0.60
 
-sf-buildings, whole project: typical error, each run on what it forecast | on the 478 projects every run forecast, with the share over at r 0.8
-  none: 478 of 500 forecast, 101% | 101%, 0.57
-  own-record-placebo-seed4: 478 of 500 forecast, 100% | 100%, 0.58
-  Checks (scores that may be broken rather than poor; look before writing up):
-      check none: exceeded at r 0.8 in 0.57
-      check own-record-placebo-seed4: exceeded at r 0.8 in 0.58
+sf-buildings: not scored together, sf-buildings: not to be compared, made before the forecasting code of 2026-12-29 11:50 and the others after: evaluation-days-plain.json
 
-== sf-buildings days placebo seed 1  (made 2026-12-17 08:03)
+== sf-buildings days placebo seed 1  (made 2026-12-29 11:45)
 sf-buildings days: bands {'start': 54784, 'on': 5732, 'under': 4669, 'over': 12648}
 
 own-record-placebo-seed1: {'start': 54784, 'under': 4669, 'over': 12648, 'on': 5732}
@@ -193,14 +183,9 @@ evaluation-days-own-record-placebo-seed1: sf-buildings days, 500 projects tested
       check model: exceeded at r 0.8 in 0.56
       check baseline: exceeded at r 0.8 in 0.60
 
-sf-buildings, whole project: typical error, each run on what it forecast | on the 478 projects every run forecast, with the share over at r 0.8
-  none: 478 of 500 forecast, 101% | 101%, 0.57
-  own-record-placebo-seed1: 478 of 500 forecast, 97% | 97%, 0.58
-  Checks (scores that may be broken rather than poor; look before writing up):
-      check none: exceeded at r 0.8 in 0.57
-      check own-record-placebo-seed1: exceeded at r 0.8 in 0.58
+sf-buildings: not scored together, sf-buildings: not to be compared, made before the forecasting code of 2026-12-29 11:35 and the others after: evaluation-days-plain.json
 
-== sf-buildings days placebo seed 3  (made 2026-12-17 08:05)
+== sf-buildings days placebo seed 3  (made 2026-12-29 12:46)
 sf-buildings days: bands {'start': 54784, 'on': 5732, 'under': 4669, 'over': 12648}
 
 own-record-placebo-seed3: {'start': 54784, 'under': 4669, 'over': 12648, 'on': 5732}
@@ -220,14 +205,9 @@ evaluation-days-own-record-placebo-seed3: sf-buildings days, 500 projects tested
       check model: exceeded at r 0.8 in 0.56
       check baseline: exceeded at r 0.8 in 0.60
 
-sf-buildings, whole project: typical error, each run on what it forecast | on the 478 projects every run forecast, with the share over at r 0.8
-  none: 478 of 500 forecast, 101% | 101%, 0.57
-  own-record-placebo-seed3: 478 of 500 forecast, 103% | 103%, 0.58
-  Checks (scores that may be broken rather than poor; look before writing up):
-      check none: exceeded at r 0.8 in 0.57
-      check own-record-placebo-seed3: exceeded at r 0.8 in 0.58
+sf-buildings: not scored together, sf-buildings: not to be compared, made before the forecasting code of 2026-12-29 11:50 and the others after: evaluation-days-plain.json
 
-== levy hours placebo seed 2  (made 2026-12-17 10:08)
+== levy hours placebo seed 2  (made 2026-12-29 10:22)
 levy hours: bands {'start': 431, 'on': 341, 'under': 272, 'over': 168}
 
 own-record-placebo-seed2: {'over': 168, 'start': 431, 'on': 341, 'under': 272}
@@ -248,11 +228,9 @@ evaluation-hours-own-record-placebo-seed2: levy hours, 155 projects tested
   step packing (n 155): model 9%, plain 0%, over at r 0.5 / 0.8 0.48 / 0.19
   step round-grinding (n 93): model 54%, plain 70%, over at r 0.5 / 0.8 0.46 / 0.30
 
-levy, whole project: typical error, each run on what it forecast | on the 150 projects every run forecast, with the share over at r 0.8
-  none: 150 of 155 forecast, 34% | 34%, 0.23
-  own-record-placebo-seed2: 150 of 155 forecast, 35% | 35%, 0.23
+levy: not scored together, levy: not to be compared, made before the forecasting code of 2026-12-29 01:22 and the others after: evaluation-hours-plain.json
 
-== levy hours placebo seed 1  (made 2026-12-17 10:08)
+== levy hours placebo seed 1  (made 2026-12-29 10:22)
 levy hours: bands {'start': 431, 'on': 341, 'under': 272, 'over': 168}
 
 own-record-placebo-seed1: {'under': 272, 'on': 341, 'over': 168, 'start': 431}
@@ -273,11 +251,9 @@ evaluation-hours-own-record-placebo-seed1: levy hours, 155 projects tested
   step packing (n 155): model 8%, plain 0%, over at r 0.5 / 0.8 0.50 / 0.20
   step round-grinding (n 93): model 51%, plain 70%, over at r 0.5 / 0.8 0.53 / 0.30
 
-levy, whole project: typical error, each run on what it forecast | on the 150 projects every run forecast, with the share over at r 0.8
-  none: 150 of 155 forecast, 34% | 34%, 0.23
-  own-record-placebo-seed1: 150 of 155 forecast, 36% | 36%, 0.24
+levy: not scored together, levy: not to be compared, made before the forecasting code of 2026-12-29 01:22 and the others after: evaluation-hours-plain.json
 
-== levy hours placebo seed 3  (made 2026-12-17 10:08)
+== levy hours placebo seed 3  (made 2026-12-29 10:22)
 levy hours: bands {'start': 431, 'on': 341, 'under': 272, 'over': 168}
 
 own-record-placebo-seed3: {'under': 272, 'over': 168, 'on': 341, 'start': 431}
@@ -298,11 +274,9 @@ evaluation-hours-own-record-placebo-seed3: levy hours, 155 projects tested
   step packing (n 155): model 8%, plain 0%, over at r 0.5 / 0.8 0.50 / 0.21
   step round-grinding (n 93): model 52%, plain 70%, over at r 0.5 / 0.8 0.51 / 0.31
 
-levy, whole project: typical error, each run on what it forecast | on the 150 projects every run forecast, with the share over at r 0.8
-  none: 150 of 155 forecast, 34% | 34%, 0.23
-  own-record-placebo-seed3: 150 of 155 forecast, 36% | 36%, 0.27
+levy: not scored together, levy: not to be compared, made before the forecasting code of 2026-12-29 01:22 and the others after: evaluation-hours-plain.json
 
-== levy hours placebo seed 4  (made 2026-12-17 10:08)
+== levy hours placebo seed 4  (made 2026-12-29 10:22)
 levy hours: bands {'start': 431, 'on': 341, 'under': 272, 'over': 168}
 
 own-record-placebo-seed4: {'over': 168, 'on': 341, 'under': 272, 'start': 431}
@@ -323,7 +297,5 @@ evaluation-hours-own-record-placebo-seed4: levy hours, 155 projects tested
   step packing (n 155): model 11%, plain 0%, over at r 0.5 / 0.8 0.47 / 0.19
   step round-grinding (n 93): model 60%, plain 70%, over at r 0.5 / 0.8 0.55 / 0.28
 
-levy, whole project: typical error, each run on what it forecast | on the 150 projects every run forecast, with the share over at r 0.8
-  none: 150 of 155 forecast, 34% | 34%, 0.23
-  own-record-placebo-seed4: 150 of 155 forecast, 37% | 37%, 0.25
+levy: not scored together, levy: not to be compared, made before the forecasting code of 2026-12-29 01:22 and the others after: evaluation-hours-plain.json
 

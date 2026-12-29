@@ -1,0 +1,12 @@
+
+descriptors-plus-base.owner-MUSR: llm-training MUSR, 500 projects tested
+  whole project: model 35%, baseline 54%, scored on 50 (forecast: model 316, baseline 50, both 50)
+  over at r 0.5 (nominal 0.50): model 0.36, baseline 0.42
+  over at r 0.8 (nominal 0.20): model 0.16, baseline 0.28
+  over at r 0.9 (nominal 0.10): model 0.04, baseline 0.26
+  step continuing (n 8): model 60%, plain 53%, over at r 0.5 / 0.8 0.25 / 0.25
+  step fine-tuning (n 301): model 41%, plain 54%, over at r 0.5 / 0.8 0.41 / 0.19
+  step from-scratch (n 33): model 58%, plain 58%, over at r 0.5 / 0.8 0.33 / 0.17
+  step merging (n 158): model 13%, plain 19%, over at r 0.5 / 0.8 0.48 / 0.16
+
+llm-training: not scored together, llm-training: made before its build of 2026-12-29 11:38, to be run again: descriptors-on-MUSR.json, descriptors-off-MUSR.json

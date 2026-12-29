@@ -334,7 +334,7 @@ def derive():
            only, kept out of the forecasts (dataset.json's uses): matching on it left the apartment building's
            foundations and finishing packages too few others to forecast from, and the nodes a package selects
            already tell the packages apart (2026-12-02). The planned durations are for the earned schedule test
-           with the plan only (simulation.dslib_construction.prospecting), kept out of uses likewise (2026-12-02)."""
+           with the plan only (testing.sources.dslib_construction.prospecting), kept out of uses likewise (2026-12-02)."""
         id, n, steps, children = node
         own = ([{"name": plan_of(s), "kind": "numerical", "steps": [s]} for s in steps]
                + [{"name": hours_of(s), "kind": "numerical", "steps": [s]} for s in steps])

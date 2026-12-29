@@ -2,7 +2,7 @@
 selection as it ended, so a part added during the work, known only once it happened, is there from the start: an
 application with a completion and no offer is one that stopped (the loans' whole-application baseline read its lead
 from that). Here a project's selection keeps the instances whose steps' first record came at or before the project's
-first record, and those with no steps recorded (the structure), as simulation.reissue reads the selection when a job
+first record, and those with no steps recorded (the structure), as testing.forecasting.reissue reads the selection when a job
 began.
 
 Used by simulation.evaluation (FILED): the project tested is forecast from its selection at filing, by the model and
@@ -34,7 +34,7 @@ import preparation
 from business import DATA
 from business.structure.specification import read_selection
 from simulation import evaluation, results
-from simulation.derivations import flatten, partial
+from testing.checks.derivations import flatten, partial
 
 
 def selections(M, dataset):
@@ -68,7 +68,7 @@ def selections(M, dataset):
 
 
 def known_by(M, tree, i, t, times):
-    """Project i's selection as known at time t (2026-12-09, simulation.as_known): the instances whose steps had
+    """Project i's selection as known at time t (2026-12-09, testing.forecasting.as_known): the instances whose steps had
        begun by t (preparation.step_times), and those with no step timed; the selection itself where none is left
        out."""
     inst = flatten(tree)

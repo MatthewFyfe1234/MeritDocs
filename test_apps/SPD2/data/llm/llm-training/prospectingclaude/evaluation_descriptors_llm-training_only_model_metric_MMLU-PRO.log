@@ -1,0 +1,10 @@
+
+descriptors-only-model-MMLU-PRO: llm-training MMLU-PRO, 500 projects tested
+  whole project: model 46%, baseline 50%, scored on 84 (forecast: model 322, baseline 84, both 84)
+  over at r 0.5 (nominal 0.50): model 0.37, baseline 0.42
+  over at r 0.8 (nominal 0.20): model 0.14, baseline 0.13
+  over at r 0.9 (nominal 0.10): model 0.11, baseline 0.06
+  step continuing (n 8): model 31%, plain 31%, over at r 0.5 / 0.8 0.00 / 0.00
+  step fine-tuning (n 301): model 64%, plain 63%, over at r 0.5 / 0.8 0.51 / 0.36
+  step from-scratch (n 33): model 87%, plain 85%, over at r 0.5 / 0.8 0.44 / 0.06
+  step merging (n 158): model 33%, plain 33%, over at r 0.5 / 0.8 0.76 / 0.59

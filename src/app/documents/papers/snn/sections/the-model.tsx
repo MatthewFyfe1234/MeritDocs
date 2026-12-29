@@ -16,7 +16,7 @@ export function TheModel() {
       </p>
       <p>
         The network is white box. Its structure represents a real process of named steps, so every unit is a <em>step</em> and
-        every weight is the effect of a <em>descriptor</em>. It is trained
+        every weight is the effect of a <em>descriptor</em><span className="paper-todo"> or of a product drawn on</span>. It is trained
         incidentally, by the records that work leaves for its own purposes, and throughout its use, from a start seeded
         by hand. It learns locally, each unit from its own records, because each step&rsquo;s metrics are
         recorded against it. It is adaptive, since an <em>innovation</em> adds to its architecture. It is
@@ -239,9 +239,10 @@ export function TheModel() {
         <strong>Trace <M>{"(\\tau)"}</M></strong> (the training
         data)<strong>.</strong> An accumulating set of records,
         written <M>{"\\tau"}</M>, committed as agents execute the steps of
-        projects. Each record is one metric&rsquo;s value at one execution of a step. It ties a
-        project <M>{"i"}</M>, the step <M>{"s"}</M> executed in it
-        at <M>{"t"}</M> and place<span className="paper-todo"> <M>{"\\ell"}</M></span>,
+        projects. Each record is <span className="paper-todo">a value of one metric at a step. A product&rsquo;s delivery
+        is recorded likewise, naming the product, at the time it was claimed. A record</span> ties a
+        project <M>{"i"}</M>, the step <M>{"s"}</M> executed in it<span className="paper-todo"> at
+        place <M>{"\\ell"}</M>, the time <M>{"t"}</M> it was recorded</span>,
         the materials <M>{"w"}</M> and tools <M>{"g"}</M> drawn
         on and the agents <M>{"a"}</M> that executed it, to one metric <M>{"m"}</M> and
         its value <M>{"y"}</M>. Beyond the project, step, metric and value, any field may go unrecorded,
@@ -429,7 +430,7 @@ export function TheModel() {
         A job&rsquo;s contract, written <M>{"C(j)"}</M>,
         comprises <span className="paper-todo"><M>{"\\hat{T}_j"}</M>, </span><M>{"\\mathrm{in}(j)"}</M>, <M>{"\\mathrm{out}(j)"}</M>, <M>{"\\mathrm{Qual}(j)"}</M> and its
         forecasts <M>{"\\varphi(j)"}</M>. For each numerical metric, the forecast is its total over the
-        job&rsquo;s steps, read at <M>{"r"}</M>. Its context is the agents in <M>{"\\mathrm{Elig}(j)"}</M>, since one of them will do the work.
+        job&rsquo;s steps<span className="paper-todo"> and the products they make</span>, read at <M>{"r"}</M>. Its context is the agents in <M>{"\\mathrm{Elig}(j)"}</M>, since one of them will do the work.
       </p>
       <div>
         <Eq gloss="A contract is a job's part of the need, inputs, outputs, required qualifications and aggregated forecasts.">{"C(j) = \\bigl(\\,\\hat{T}_j,\\ \\mathrm{in}(j),\\ \\mathrm{out}(j),\\ \\mathrm{Qual}(j),\\ \\varphi(j)\\,\\bigr)"}</Eq>
@@ -437,7 +438,8 @@ export function TheModel() {
       <p>
         <strong>Execution.</strong> The running of a project until its need is fulfilled, with no further
         extension expected, or of a contract until its outputs are delivered. A step is
-        understood to be complete once its outputs, or the soonest outputs that depend on them, are recorded.
+        understood to be complete once its outputs, or the soonest outputs that depend on them, are recorded<span className="paper-todo">,
+        or, for a step with none, once its records are committed</span>.
         Write <M>{"K_t \\subseteq N_{\\hat{T}_t}"}</M> for the steps complete by <M>{"t"}</M>.
       </p>
       <p className="paper-todo">
@@ -449,7 +451,8 @@ export function TheModel() {
         <Eq gloss="At t, a complete step contributes its record for a metric recorded by then, and otherwise its distribution.">{"y_m^{t}(s) = \\begin{cases} y_m(s, i) & s \\in K_t \\wedge y_m(s, i) \\neq \\bot \\\\ y_m(s) & \\text{otherwise} \\end{cases}"}</Eq>
       </div>
       <p className="paper-todo">
-        Accumulating these in place of <M>{"y_m(s)"}</M> gives <M>{"X_m^{t}(\\star)"}</M>{' '}
+        A product&rsquo;s value at <M>{"t"}</M> is defined likewise, its record standing in once the step
+        delivering it is complete. Accumulating these in place of <M>{"y_m(s)"}</M> gives <M>{"X_m^{t}(\\star)"}</M>{' '}
         and <M>{"X_m^{t}(N_{\\hat{T}_t}, A_{\\hat{T}_t})"}</M>, the project&rsquo;s forecasts at <M>{"t"}</M>. A step deviates on a numerical metric where
         its recorded value falls beyond its forecast at the tolerated risk, in the context known when its inputs were
         recorded, above it, or below it for a metric where more is better:
@@ -625,6 +628,18 @@ export function TheModel() {
         butter rather than to any one of them, and the bakery can return to the butter it used before.
       </p>
 
+      <h3>Applying the model</h3>
+      <p className="paper-todo">
+        <strong>Repeated work</strong> enters the process space in one of three ways. First, work repeated a number of times
+        the need determines, such as the panels a wall needs, is carried by node instances. Second, work repeated until a
+        condition is met, such as reassessing a patient until stable, folds into the step&rsquo;s value in a project,
+        so forecasts reflect its typical extent. The rounds may be told apart by a metric counting them, by the times
+        they were recorded, or by pairing each round with its outputs. Rework, a step repeated because its output
+        failed, folds in likewise, and may be measured by a metric of its own, such as rework time. Third, work arriving from
+        outside in any number, such as defects reported against software, each passing through several steps, enters
+        as needs of its own, each arrival a project run through the same process space.
+      </p>
+
       <h3>Scope</h3>
       <p className="paper-todo">
         The model forecasts what a contract requires, in time, materials and tools, and leaves their provision to an
@@ -637,11 +652,6 @@ export function TheModel() {
         concurrently wherever the process allows, and work that spans another job&rsquo;s steps, as an anaesthetist
         keeps a patient under while the surgeon operates, is forecast at its own step, its overlap with the other
         job&rsquo;s steps left to that scheduling.
-      </p>
-      <p className="paper-todo">
-        How the records of a step that repeats, such as rounds of tasting and adjusting, are kept is left to an
-        implementation. Its rounds may be told apart by a metric counting them, by the times they were recorded, or by
-        pairing each round with its outputs.
       </p>
       <p className="paper-todo">
         A node may stand for a choice, its children the options, so that a need instancing it must instance one of

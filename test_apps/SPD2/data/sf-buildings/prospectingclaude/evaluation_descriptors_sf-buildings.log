@@ -1,0 +1,37 @@
+
+descriptors-on-days: sf-buildings days, 500 projects tested
+  whole project: model 88%, baseline 99%, scored on 450 (forecast: model 478, baseline 450, both 450)
+  over at r 0.5 (nominal 0.50): model 0.72, baseline 0.76
+  over at r 0.8 (nominal 0.20): model 0.52, baseline 0.57
+  over at r 0.9 (nominal 0.10): model 0.45, baseline 0.50
+  step close (n 144): model 83%, plain 81%, over at r 0.5 / 0.8 0.52 / 0.31
+  step final (n 500): model 98%, plain 137%, over at r 0.5 / 0.8 0.72 / 0.52
+  step foundation (n 78): model 113%, plain 87%, over at r 0.5 / 0.8 0.68 / 0.58
+  step frame (n 181): model 74%, plain 83%, over at r 0.5 / 0.8 0.61 / 0.37
+  step review (n 500): model 100%, plain inf%, over at r 0.5 / 0.8 0.58 / 0.33
+  step start (n 17): model 117%, plain 211%, over at r 0.5 / 0.8 0.73 / 0.60
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.52
+      check baseline: exceeded at r 0.8 in 0.57
+
+descriptors-off-days: sf-buildings days, 500 projects tested
+  whole project: model 143%, baseline 235%, scored on 500 (forecast: model 500, baseline 500, both 500)
+  over at r 0.5 (nominal 0.50): model 0.78, baseline 0.82
+  over at r 0.8 (nominal 0.20): model 0.59, baseline 0.64
+  over at r 0.9 (nominal 0.10): model 0.51, baseline 0.55
+  step close (n 144): model 86%, plain 88%, over at r 0.5 / 0.8 0.62 / 0.34
+  step final (n 500): model 144%, plain 145%, over at r 0.5 / 0.8 0.78 / 0.55
+  step foundation (n 78): model 204%, plain 200%, over at r 0.5 / 0.8 0.79 / 0.58
+  step frame (n 181): model 83%, plain 83%, over at r 0.5 / 0.8 0.68 / 0.40
+  step review (n 500): model inf%, plain inf%, over at r 0.5 / 0.8 0.78 / 0.35
+  step start (n 17): model 257%, plain 257%, over at r 0.5 / 0.8 0.71 / 0.59
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.59
+      check baseline: exceeded at r 0.8 in 0.64; typical error 235%
+
+sf-buildings, whole project: typical error, each run on what it forecast | on the 478 projects every run forecast, with the share over at r 0.8
+  descriptors on: 478 of 500 forecast, 91% | 91%, 0.54
+  descriptors off: 500 of 500 forecast, 143% | 123%, 0.57
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check descriptors on: exceeded at r 0.8 in 0.54
+      check descriptors off: exceeded at r 0.8 in 0.57

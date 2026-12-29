@@ -17,7 +17,8 @@
                       "permit.signs and awnings", "permit.soft story", "permit.structural", "permit.partitions",
                       "permit.mechanical and electrical", "permit.fire safety", "permit.space added",
                       "permit.building age", "permit.building area", "permit.lot area"]},
-  "contexts": {"review": "month", "foundation": "month", "frame": "month", "close": "month", "final": "month"},
+  "contexts": {"steps": {"review": "month", "foundation": "month", "frame": "month", "close": "month",
+                         "final": "month"}},
   "preparation": {"years": [2017, 2018], "folds": {"kind": "time", "months": 3}},
   "credit": {
     "source": "DataSF: Building Permits, Building Permits Contacts and Building Inspections, Department of Building Inspection",

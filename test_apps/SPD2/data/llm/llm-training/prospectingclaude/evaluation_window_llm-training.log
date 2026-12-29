@@ -1,0 +1,12 @@
+llm-training minutes: 500 projects; typical error (share over at r 0.8, nominal 0.20)
+  forward, all: 142 scored, model 58% (0.27 over at r 0.8), baseline 48% (0.29)
+  others, all: 450 scored, model 72% (0.27 over at r 0.8), baseline 47% (0.29)
+  third 1, folds 2022 H2 to 2024 H2, the baseline's past 0 to 1159 projects whole
+    forward: 14 scored, model 100% (0.29 over at r 0.8), baseline 98% (0.21)
+    others: 140 scored, model 83% (0.25 over at r 0.8), baseline 90% (0.32)
+  third 2, folds 2024 H2 to 2024 H2, the baseline's past 1159 to 1159 projects whole
+    forward: 48 scored, model 100% (0.35 over at r 0.8), baseline 99% (0.40)
+    others: 150 scored, model 99% (0.22 over at r 0.8), baseline 77% (0.23)
+  third 3, folds 2024 H2 to 2025 H2, the baseline's past 1159 to 5750 projects whole
+    forward: 80 scored, model 16% (0.23 over at r 0.8), baseline 16% (0.24)
+    others: 160 scored, model 15% (0.33 over at r 0.8), baseline 15% (0.32)

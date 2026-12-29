@@ -3,7 +3,7 @@
   "description": "Packages picked up by Cainiao couriers in one region of Yantai, May to October 2022, each a project with one step: the courier accepts the task and picks the package up within the customer's window.",
   "importer": "importers.import_lade",
   "operators": {"minutes": "time"},
-  "contexts": {"pickup": "hour"},
+  "contexts": {"steps": {"pickup": "hour"}},
   "preparation": {"years": [2022, 2022], "folds": {"kind": "time", "months": 1}},
   "credit": {
     "source": "LaDe: The First Comprehensive Last-mile Delivery Dataset from Industry (Cainiao Network)",

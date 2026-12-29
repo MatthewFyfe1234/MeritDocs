@@ -1,0 +1,8 @@
+taipei days, contexts off; running projects added to the baseline's past, a fold: 256-1415; on the 352 projects all four forecast: typical error, ratio error, over at r 0.8
+  model as is       42%, 47%, 0.63
+  baseline as is    50%, 54%, 0.63
+  model bounded     40%, 46%, 0.57
+  baseline bounded  43%, 46%, 0.59
+  the model bounded against the baseline bounded: closer on 200, further on 129, sign test p 0.000, by fold p 0.004 (17 folds)
+  the model bounded against as it is: its median closer on 174, further on 126, sign test p 0.00656
+  the baseline bounded against as it is: its median closer on 162, further on 117, sign test p 0.00832

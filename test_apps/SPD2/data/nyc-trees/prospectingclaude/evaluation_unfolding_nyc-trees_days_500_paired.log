@@ -1,0 +1,27 @@
+nyc-trees days: 26 projects whose steps overlapped left out, 8842 kept
+run as: py -m simulation.unfolding nyc-trees days 500 paired, 2026-12-29 05:22
+nyc-trees days: the amount still to come after k steps done, typical error (median |actual -
+forecast| / forecast at r 0.5) and share over the forecast at r 0.8 (nominal 0.20); n checkpoints.
+  left out: 26 projects whose steps overlapped (8842 kept); the whole-project forecast exhausted (no sample beyond the amount spent, scored as nothing still to come, a miss) at 181 checkpoints
+  after 1 done (n 420): model 97% (0.42) | adjusted 100% (0.46) | dependent - | baseline 100% (0.46) | remaining -
+      typical error in days: model 54.71 | adjusted 73.67 | baseline 47.83
+      paired: the model's median closer in 238, the baseline's in 179, tied 3; sign test p 0.00445
+  after 2 done (n 413): model 91% (0.29) | adjusted 97% (0.30) | dependent - | baseline 100% (0.41) | remaining -
+      typical error in days: model 27.74 | adjusted 58.84 | baseline 39.52
+      paired: the model's median closer in 239, the baseline's in 174, tied 0; sign test p 0.00161
+  after 3 done (n 299): model 90% (0.16) | adjusted 98% (0.15) | dependent - | baseline 99% (0.36) | remaining -
+      typical error in days: model 5.56 | adjusted 24.18 | baseline 31.46
+      paired: the model's median closer in 214, the baseline's in 85, tied 0; sign test p 5.41e-14
+  after 4 done (n 39): model 225% (0.64) | adjusted 607% (0.67) | dependent - | baseline 8416% (0.81) | remaining -
+      typical error in days: model 296.78 | adjusted 431.41 | baseline 395.79
+      paired: the model's median closer in 26, the baseline's in 13, tied 0; sign test p 0.0533
+  after 5 done (n 5): model 194% (0.40) | adjusted 674% (0.40) | dependent - | baseline inf% (0.60) | remaining -
+      typical error in days: model 5.69 | adjusted 10.74 | baseline 107.05
+      paired: the model's median closer in 4, the baseline's in 1, tied 0; sign test p 0.375
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model after 4: exceeded at r 0.8 in 0.64; typical error 225%; typical error 225% against 90% at the checkpoint before
+      check adjusted after 4: exceeded at r 0.8 in 0.67; typical error 607%; typical error 607% against 98% at the checkpoint before
+      check baseline after 4: exceeded at r 0.8 in 0.81; typical error 8416%; typical error 8416% against 99% at the checkpoint before
+      check model after 5: typical error 194%
+      check adjusted after 5: typical error 674%
+      check baseline after 5: exceeded at r 0.8 in 0.60; typical error inf%; typical error inf% against 8416% at the checkpoint before

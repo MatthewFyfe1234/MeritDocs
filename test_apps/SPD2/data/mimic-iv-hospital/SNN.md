@@ -2,7 +2,7 @@
 
 One question each, in order of value. Results go below, each under its own ### heading.
 
-## To do
+## The tests
 
 1. Balanced fluids against saline (ICU): kidney injury from creatinine, dialysis, death in hospital and stay length, given the arrival descriptors; direction against SMART. Needs the importer to record fluid type as a material at the step, the outcome a metric depending on it.
 2. Diffusion across caregivers: each caregiver's balanced share by band (2014–2016, 2017–2019, 2020–2022); do those who shared stays with high adopters raise their share by the next band more than those who did not, against shuffled contacts.
@@ -46,7 +46,7 @@ Added 2026-12-26, for the SNN paper's opening: harm that develops in care, adds 
 
 ### 4. Where improvement is needed
 
-`py -m simulation.step_spread mimic-iv-hospital`, duration only (bed-days not a separate metric yet). 41,837 projects, 24 steps.
+`py -m testing.forecasting.step_spread mimic-iv-hospital`, duration only (bed-days not a separate metric yet). 41,837 projects, 24 steps.
 
 - Steps differ in spread beyond chance (p 0.005); spread ranks persist between random halves (+0.72).
 - Duration left unexplained (spread × volume × median forecast): emergency medicine 34%, general medicine 22%, orthopaedics 18%; the next seven 1–5% each.
@@ -75,7 +75,7 @@ Outcome below: died or readmitted, less its expected rate among like cases (case
 
 ### 5. The discharge-hour lever
 
-`py -m simulation.discharge_hour mimic-iv-hospital`: Release bed's duration against forecast, by the hour of the last discharge order.
+`py -m testing.forecasting.discharge_hour mimic-iv-hospital`: Release bed's duration against forecast, by the hour of the last discharge order.
 
 - Before 11: 1.31 of forecast; 11 to 14: 0.99; 14 to 17: 0.83; 17 on: 0.70 (9,025 stays).
 - Rank correlation −0.22; hours shuffled among like cases never as far in 200 (p 0.005).
@@ -83,7 +83,7 @@ Outcome below: died or readmitted, less its expected rate among like cases (case
 
 ### 6. The continuity lever
 
-`py -m simulation.continuity mimic-iv-hospital`: stays compared with the same number of caregiver-named steps.
+`py -m testing.agents.continuity mimic-iv-hospital`: stays compared with the same number of caregiver-named steps.
 
 - Fewer caregivers, quicker against forecast: 2 steps, 0.70 with one against 0.91 with two; 3 steps, 0.48, 0.69, 1.03; 4 steps, 0.65, 0.65, 0.81, 1.15.
 - Outcome: no consistent pattern (within ±0.06).
@@ -91,7 +91,7 @@ Outcome below: died or readmitted, less its expected rate among like cases (case
 
 ### 8. Caregiver strengths hold
 
-`py -m simulation.effects_hold mimic-iv-hospital`
+`py -m testing.agents.effects_hold mimic-iv-hospital`
 
 - Duration: 101 caregivers with 10+ in each half; rank correlation between halves +0.55, shuffled labels never as high in 100 (p 0.010).
 - In follow-ups designed after the first results: early against late (`dates`): +0.47 over 104 (p 0.010). Within year bands (`within=band`): +0.25 (p 0.010); the era carries about half.
@@ -99,7 +99,7 @@ Outcome below: died or readmitted, less its expected rate among like cases (case
 
 ### 9. No all-rounder
 
-`py -m simulation.all_rounder mimic-iv-hospital`
+`py -m testing.agents.all_rounder mimic-iv-hospital`
 
 - 309 caregivers; rank correlation of duration effect with outcome effect −0.10.
 - 12 of the quickest 77 also among the best 77 on outcome, against 19 were they unrelated; the quickest ranks 59th of 309 on outcome.
@@ -107,7 +107,7 @@ Outcome below: died or readmitted, less its expected rate among like cases (case
 
 ### 10. Priorities reorder the ranking
 
-`py -m simulation.priorities_rank mimic-iv-hospital`: 309 caregivers, weight w on duration, 1 − w on outcome.
+`py -m testing.agents.priorities_rank mimic-iv-hospital`: 309 caregivers, weight w on duration, 1 − w on outcome.
 
 - Against the even weighting: all outcome (w 0) shares 3 of the top 10, rank correlation +0.68; all duration (w 1) shares 6, +0.62.
 - First place changes with the weighting (three different caregivers across five weightings).
@@ -115,7 +115,7 @@ Outcome below: died or readmitted, less its expected rate among like cases (case
 
 ### 11. General or step-specific strengths
 
-`py -m simulation.step_specific mimic-iv-hospital`
+`py -m testing.agents.step_specific mimic-iv-hospital`
 
 - Each step read on a different half of the stays, so the two share no patient: 23 caregivers; effect at one against the other +0.63, above their own main step's split-half +0.46.
 - Within the year band +0.36 (95% interval −0.13 to +0.72), against +0.24 within the main step: much of it was the era, and on 23 caregivers whether strengths are general is unread.
@@ -126,20 +126,20 @@ Outcome below: died or readmitted, less its expected rate among like cases (case
 
 ### 15. Matching gain
 
-`py -m simulation.matching_gain mimic-iv-hospital`: 7 steps with 3+ ranked caregivers, 767 later stays.
+`py -m testing.agents.matching_gain mimic-iv-hospital`: 7 steps with 3+ ranked caregivers, 767 later stays.
 
 - The earlier top quarter against the rest: forecast 16% less, realised 8% in the later half. The forecast overstates about twice.
 
 ### 17. Credit backwards
 
-`py -m simulation.credit_backwards mimic-iv-hospital`: 21 steps; readmission or death, longest quarter less shortest.
+`py -m testing.handovers.credit_backwards mimic-iv-hospital`: 21 steps; readmission or death, longest quarter less shortest.
 
 - Acuity at arrival held. Most credit: critical care nurse step 5, +17 points; next general medicine, vascular surgery, orthopaedics, cardiac surgery, +5 to +8.
 - Credit holds between halves only partly: rank correlation +0.42.
 
 ### 19. Specialists on hard cases
 
-`py -m simulation.hard_cases mimic-iv-hospital`: quickest and slowest quarter of 192 caregivers, ranked on one half, read on the other.
+`py -m testing.agents.hard_cases mimic-iv-hospital`: quickest and slowest quarter of 192 caregivers, ranked on one half, read on the other.
 
 - Duration gap (log) grows with comorbidities: none −0.63, 1 to 2 −0.80, 3 or more −0.95.
 - Outcome: the quickest slightly worse in each band (+0.00 to +0.08), as test 9.
@@ -148,7 +148,7 @@ The tests below needed the importer to add the year band (on the patient, read b
 
 ### 2. Diffusion across caregivers
 
-`py -m simulation.diffusion_caregivers mimic-iv-hospital`
+`py -m testing.diffusion.diffusion_caregivers mimic-iv-hospital`
 
 - Only 21 caregiver-band pairs with 3+ ICU stays in a band and the next; 5 exposed to a high adopter.
 - Exposed caregivers' balanced share fell 29 points more than the rest; shuffled exposure as large in 973 of 1,000 (p 0.97). No sign of diffusion through shared stays.
@@ -156,7 +156,7 @@ The tests below needed the importer to add the year band (on the patient, read b
 
 ### 3. Diffusion across units
 
-`py -m simulation.diffusion_units mimic-iv-hospital`
+`py -m testing.diffusion.diffusion_units mimic-iv-hospital`
 
 - Balanced share by band, cardiac vascular ICU: 8%, 12%, 36%, 36%, 30%; the medical ICU 3%, 9%, 3%, 4%, 0%. The cardiac unit adopted; the others barely moved.
 - Units spread apart, not together: spread 0.05, 0.03, 0.14, 0.12, 0.14.
@@ -164,7 +164,7 @@ The tests below needed the importer to add the year band (on the patient, read b
 
 ### 7. The surrogate chain
 
-`py -m simulation.surrogate mimic-iv-hospital`: 9,623 stays with readmission recorded, 18.3% readmitted.
+`py -m testing.diffusion.surrogate mimic-iv-hospital`: 9,623 stays with readmission recorded, 18.3% readmitted.
 
 - Kidney injury carries readmission's signal: readmission 4.6 points above expected with it, 1.4 below without (1,005 and 3,442 stays).
 - Last creatinine against arrival: rose by a fifth or more, +3.1 points; within a fifth, −0.8; fell, +0.2.
@@ -172,7 +172,7 @@ The tests below needed the importer to add the year band (on the patient, read b
 
 ### 13. Emergent trends
 
-`py -m simulation.trends mimic-iv-hospital`: by band, 4,244, 2,105, 1,728, 1,355 and 568 admissions.
+`py -m testing.diffusion.trends mimic-iv-hospital`: by band, 4,244, 2,105, 1,728, 1,355 and 568 admissions.
 
 - Balanced share of ICU stays: 5%, 9%, 13%, 19%, 23% (rank correlation with band +0.17).
 - Duration against the forecast, which reads no band: 0.70, 0.84, 0.91, 0.95, 0.97; stays have lengthened against what the case predicts.
@@ -181,13 +181,13 @@ The tests below needed the importer to add the year band (on the patient, read b
 
 ### 14. Learning from the trace
 
-`py -m simulation.learning_curve mimic-iv-hospital`, scored by steps (MIMIC's admissions are not timed whole): 200 admissions, each step's forecast from N past admissions, the model against the step's plain past values.
+`py -m testing.forecasting.learning_curve mimic-iv-hospital`, scored by steps (MIMIC's admissions are not timed whole): 200 admissions, each step's forecast from N past admissions, the model against the step's plain past values.
 
 - The model forecasts few steps from a small past: 56 of 1,621 at N 10, 941 at N 1,000, as its case-type matching needs like cases.
 - Where both forecast, the model's typical error is 75–84% against the plain one's 64–71%, at every N.
 - Against the claim with every descriptor read; on MIMIC the numerical ones (age, weight, arrival labs) lose to the plain one, as RESULTS.md's descriptors runs found.
 
-`py -m simulation.learning_curve mimic-iv-hospital "descriptors=case type,admission route,sex"`: the categorical descriptors alone.
+`py -m testing.forecasting.learning_curve mimic-iv-hospital "descriptors=case type,admission route,sex"`: the categorical descriptors alone.
 
 - Steps forecast grow with the past: 312 of 1,621 at N 10, 1,202 at N 100, 1,669 at N 1,000.
 - Typical error falls as the past grows: 76–86% up to N 300, then 69%, 68%, 67%; the plain one stays at 71–77%.
@@ -195,7 +195,7 @@ The tests below needed the importer to add the year band (on the patient, read b
 
 ### 16. Unit-level priorities
 
-`py -m simulation.unit_priorities mimic-iv-hospital`: 1,020 ICU stays by caregivers with 10+ steps and outcomes; each unit's caregivers' mean effects.
+`py -m testing.agents.unit_priorities mimic-iv-hospital`: 1,020 ICU stays by caregivers with 10+ steps and outcomes; each unit's caregivers' mean effects.
 
 - Duration (times the forecast): coronary care 0.49, medical 0.94, medical/surgical 1.08, cardiac vascular 1.15 (950 of the stays).
 - Outcome: medical ICU's caregivers best (−0.18), the rest −0.02 to −0.06.
@@ -203,20 +203,20 @@ The tests below needed the importer to add the year band (on the patient, read b
 
 ### 18. Bottleneck of diffusion
 
-`py -m simulation.diffusion_bottleneck mimic-iv-hospital`: the same 21 caregiver-band pairs.
+`py -m testing.diffusion.diffusion_bottleneck mimic-iv-hospital`: the same 21 caregiver-band pairs.
 
 - Contacts against change in balanced share: rank correlation 0.00; by third of contacts +0.06, −0.04, +0.11. No sign of the network constraining adoption; too thin, as test 2.
 
 ### 20. Stability across years
 
-`py -m simulation.band_stability mimic-iv-hospital`: each band's steps forecast from the band before and from its own.
+`py -m testing.diffusion.band_stability mimic-iv-hospital`: each band's steps forecast from the band before and from its own.
 
 - Typical log error, earlier band against own: 0.78 against 0.78, 0.79 against 0.75, 0.76 against 0.81, 0.78 against 0.76; the earlier band closer on 48–53% of steps.
 - What is learnt in one band forecasts the next as well as the next forecasts itself.
 
 ### 21. Caregiver preference as the allocator
 
-`py -m simulation.iv_preference mimic-iv-hospital`: 448 ICU stays whose caregiver has 5+ other stays (36 caregivers), within units.
+`py -m testing.diffusion.iv_preference mimic-iv-hospital`: 448 ICU stays whose caregiver has 5+ other stays (36 caregivers), within units.
 
 - First stage: the caregiver's preference moves the patient's fluid (correlation +0.20, F 19), strong enough to use.
 - Death: balanced −7.5 points (95% −30 to +7); died or readmitted +35 (−25 to +120); kidney injury +34 (−40 to +119).
@@ -224,14 +224,14 @@ The tests below needed the importer to add the year band (on the patient, read b
 
 ### 22. Before and after in the adopting unit
 
-`py -m simulation.unit_did mimic-iv-hospital`: the cardiac vascular ICU against the other units, before 2014 and from 2014; balanced share 10% to 35% there, 5% to 8% elsewhere.
+`py -m testing.diffusion.unit_did mimic-iv-hospital`: the cardiac vascular ICU against the other units, before 2014 and from 2014; balanced share 10% to 35% there, 5% to 8% elsewhere.
 
 - Died or readmitted: −0.6 points (95% −6.3 to +5.2); death +0.6 (−2.9 to +3.9); kidney injury +2.3 (−4.9 to +10.0).
 - The unit's shift to balanced fluid did not change its outcomes measurably. The kidney gap of test 1 (+18 within the cardiac ICU) does not appear at the unit level, so it is most likely who gets which fluid.
 
 ### 23. Negative controls
 
-`py -m simulation.negative_control mimic-iv-hospital`: measures taken before the fluid, balanced against saline, as standardised differences after like cases.
+`py -m testing.diffusion.negative_control mimic-iv-hospital`: measures taken before the fluid, balanced against saline, as standardised differences after like cases.
 
 - Beyond chance: glucose −0.17, bicarbonate +0.18. Near it: haemoglobin +0.21, weight +0.19, creatinine −0.14.
 - Comorbidities and prior admissions balanced (0.00 to 0.01).
@@ -239,7 +239,7 @@ The tests below needed the importer to add the year band (on the patient, read b
 
 ### 24. Restrictive transfusion
 
-`py -m simulation.transfusion mimic-iv-hospital`: 740 first transfusions with the haemoglobin before; restrictive below 8 g/dL.
+`py -m testing.diffusion.transfusion mimic-iv-hospital`: 740 first transfusions with the haemoglobin before; restrictive below 8 g/dL.
 
 - Median haemoglobin before transfusion: 8.5, 8.5, 8.0, 7.5, 7.0 across the bands; restrictive share 31%, 34%, 49%, 63%, 85%. A clear diffusion of a known-answer practice.
 - By unit: medical ICU 57%, 66%, 90%, 83%; medical/surgical 64%, 75%, 100%; coronary care 18%, 54%, 61%; cardiac vascular 17%, 21%, 32%, 57%, 90%. The medical units adopted first, the cardiac unit about a decade later.
@@ -247,14 +247,14 @@ The tests below needed the importer to add the year band (on the patient, read b
 
 ### 26. As-if random caregiver assignment
 
-`py -m simulation.arrival_slots mimic-iv-hospital`: 20,290 caregiver steps, residuals taken within 21 arrival slots (weekday, third of the day).
+`py -m testing.agents.arrival_slots mimic-iv-hospital`: 20,290 caregiver steps, residuals taken within 21 arrival slots (weekday, third of the day).
 
 - Split-half rank correlation of caregiver effects: +0.55 without slots, +0.36 within (101 caregivers).
 - Effects within slots follow those without at +0.89. Most of test 8's caregiver effect survives; some was when they worked.
 
 ### 27. Outcomes at team level
 
-`py -m simulation.team_outcomes mimic-iv-hospital`
+`py -m testing.agents.team_outcomes mimic-iv-hospital`
 
 - Acuity at arrival held (admission route, comorbidities, lactate). By ICU unit: outcome effects hold between halves, +0.73 over 9 units (p 0.025).
 - By job: +0.34 over 17 jobs (p 0.11), not clear of chance.
@@ -262,7 +262,7 @@ The tests below needed the importer to add the year band (on the patient, read b
 
 ### 28. Departures
 
-`py -m simulation.departures mimic-iv-hospital`: 107 caregiver-bands followed by leaving; 47 step-bands.
+`py -m testing.agents.departures mimic-iv-hospital`: 107 caregiver-bands followed by leaving; 47 step-bands.
 
 - Leavers' share against the step's change by the next band: +0.08. Steps with more leavers 1.16 times their earlier level, fewer 1.11.
 - No measurable knowledge loss at this grain.

@@ -256,7 +256,7 @@ export function WorkedExamples() {
 
       <p>
         Executing the step, the anaesthetist draws on that history to set the dose. For this patient&rsquo;s
-        descriptors, the prior cases that match relate the dose given, which joins the descriptors in the fit, to the pressure drop that followed, showing
+        descriptors, the prior cases that match relate the dose given, <span className="paper-todo">which joins the descriptors in the fit</span>, to the pressure drop that followed, showing
         which doses held blood pressure and which let it fall too far. The anaesthetist settles on a dose whose
         forecast drop, read at the tolerated risk, stays within a safe range (Figure 8). The fit is observational. The doses in the trace were chosen by clinicians for the patients in front of them,
         frailer patients receiving less, so the relation it shows is confounded by indication and cannot be read as

@@ -1,0 +1,31 @@
+
+descriptors-on-days: nyc-parks days, 500 projects tested
+  whole project: model 33%, baseline 30%, scored on 73 (forecast: model 83, baseline 73, both 73)
+  over at r 0.5 (nominal 0.50): model 0.70, baseline 0.68
+  over at r 0.8 (nominal 0.20): model 0.53, baseline 0.62
+  over at r 0.9 (nominal 0.10): model 0.48, baseline 0.59
+  step construct (n 500): model 47%, plain 40%, over at r 0.5 / 0.8 0.38 / 0.25
+  step design (n 500): model 58%, plain 70%, over at r 0.5 / 0.8 0.60 / 0.40
+  step procure (n 500): model 72%, plain 73%, over at r 0.5 / 0.8 0.74 / 0.69
+  step start (n 500): model 100%, plain 51%, over at r 0.5 / 0.8 0.64 / 0.46
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.53
+      check baseline: exceeded at r 0.8 in 0.62
+
+descriptors-off-days: nyc-parks days, 500 projects tested
+  whole project: model 44%, baseline 53%, scored on 380 (forecast: model 446, baseline 380, both 380)
+  over at r 0.5 (nominal 0.50): model 0.71, baseline 0.75
+  over at r 0.8 (nominal 0.20): model 0.46, baseline 0.57
+  over at r 0.9 (nominal 0.10): model 0.30, baseline 0.41
+  step construct (n 500): model 50%, plain 50%, over at r 0.5 / 0.8 0.55 / 0.37
+  step design (n 500): model 69%, plain 65%, over at r 0.5 / 0.8 0.63 / 0.30
+  step procure (n 500): model 64%, plain 64%, over at r 0.5 / 0.8 0.71 / 0.57
+  step start (n 500): model 97%, plain 97%, over at r 0.5 / 0.8 0.59 / 0.33
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check baseline: exceeded at r 0.8 in 0.57
+
+nyc-parks, whole project: typical error, each run on what it forecast | on the 83 projects every run forecast, with the share over at r 0.8
+  descriptors on: 83 of 500 forecast, 30% | 30%, 0.54
+  descriptors off: 446 of 500 forecast, 49% | 28%, 0.28
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check descriptors on: exceeded at r 0.8 in 0.54

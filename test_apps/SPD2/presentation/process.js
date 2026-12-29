@@ -350,8 +350,8 @@ export function renderProcess(M) {
   };
 
   const tipOf = e => {
-    const formulas = Object.entries(e.formulas).map(([m, f]) => `\n${m} = ${f}`).join("");
-    return `${e.product}\n${e.src ?? "outside"} → ${e.tgt ?? "outside"}${formulas}`;
+    const heuristics = Object.entries(e.heuristics).map(([m, f]) => `\n${m} = ${f}`).join("");
+    return `${e.product}\n${e.src ?? "outside"} → ${e.tgt ?? "outside"}${heuristics}`;
   };
   const label = (text, x, y, anchor = "middle", faded = false, shade = false, mixed = false) => {
     const kind = shade ? " by-importer" : mixed ? " mixed" : " given";

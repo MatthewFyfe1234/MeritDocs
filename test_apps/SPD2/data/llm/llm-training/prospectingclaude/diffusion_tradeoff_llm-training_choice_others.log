@@ -1,0 +1,15 @@
+GovReport: 80 runs, 80 forecast by the model and the rule from their folds' past
+  6 runs on the actual front
+  weight on time 0.0: the model's choice 25.0 min 3.0 kWh (8), regret 0.40; the rule's regret 0.40; random 0.86
+  weight on time 0.1: the model's choice 9.8 min 1.6 kWh (8), regret 0.00; the rule's regret 0.69; random 0.77
+  weight on time 0.2: the model's choice 4.6 min 3.7 kWh (64), regret 0.24; the rule's regret 0.24; random 0.68
+  weight on time 0.3: the model's choice 4.6 min 3.7 kWh (64), regret 0.16; the rule's regret 0.16; random 0.67
+  weight on time 0.4: the model's choice 3.9 min 3.8 kWh (64), regret 0.13; the rule's regret 0.17; random 0.76
+  weight on time 0.5: the model's choice 3.9 min 3.8 kWh (64), regret 0.12; the rule's regret 0.19; random 0.86
+  weight on time 0.6: the model's choice 3.9 min 3.8 kWh (64), regret 0.12; the rule's regret 0.20; random 0.95
+  weight on time 0.7: the model's choice 3.9 min 3.8 kWh (64), regret 0.11; the rule's regret 0.22; random 1.05
+  weight on time 0.8: the model's choice 1.7 min 9.5 kWh (512), regret 0.06; the rule's regret 0.06; random 1.14
+  weight on time 0.9: the model's choice 1.7 min 9.5 kWh (512), regret 0.02; the rule's regret 0.02; random 1.41
+  weight on time 1.0: the model's choice 1.7 min 9.3 kWh (512), regret 0.01; the rule's regret 0.01; random 1.71
+mean regret: the model 0.13, the rule 0.22, random 0.99; the model's choice on the front at 0 of 11 weights
+pass mark on the front at 8 or more and under half random's regret: not passed

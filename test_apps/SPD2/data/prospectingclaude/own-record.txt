@@ -1,4 +1,4 @@
-== moodle  (made 2026-12-17 11:28)
+== moodle  (made 2026-12-29 08:58)
 moodle turnaround: 0 projects whose steps overlapped left out, 14262 kept
 moodle turnaround: the rest forecast after k steps done, by the project's own record so far; typical error (share over at r 0.8), n checkpoints; b fitted on the projects finished before its fold began, 20 or more
   after 1 done (n 500, 485 with b fitted): model 53% (0.15)
@@ -35,7 +35,7 @@ moodle turnaround: the rest forecast after k steps done, by the project's own re
     check, earlier, robust: 71% (0.15); b 0.01; against the model closer in 44, further in 55; sign test p 0.315
     check, every other project: 64% (0.14); b 0.18; against the model closer in 81, further in 71; sign test p 0.466
 
-== bpic2012  (made 2026-12-17 11:24)
+== bpic2012  (made 2026-12-29 11:05)
 bpic2012 turnaround: 0 projects whose steps overlapped left out, 9606 kept
 bpic2012 turnaround: the rest forecast after k steps done, by the project's own record so far; typical error (share over at r 0.8), n checkpoints; b fitted on the projects finished before its fold began, 20 or more
   after 1 done (n 296, 212 with b fitted): model 46% (0.33)
@@ -83,7 +83,7 @@ bpic2012 turnaround: the rest forecast after k steps done, by the project's own 
     check, earlier, robust: 132% (0.30); b 0.00; against the model closer in 0, further in 0; sign test p 1
     check, every other project: 132% (0.30); b 0.00; against the model closer in 0, further in 0; sign test p 1
 
-== levy  (made 2026-12-17 11:32)
+== levy  (made 2026-12-29 14:27)
 levy hours: 0 projects whose steps overlapped left out, 155 kept
 levy hours: the rest forecast after k steps done, by the project's own record so far; typical error (share over at r 0.8), n checkpoints; b fitted on the projects finished before it began, 20 or more
   after 1 done (n 150, 86 with b fitted): model 37% (0.19)
@@ -165,7 +165,7 @@ levy hours: the rest forecast after k steps done, by the project's own record so
     check, every other project: 33% (0.23); b 0.26; against the model closer in 14, further in 12; sign test p 0.845
   after 8 done: 2 checkpoints, too few
 
-== scales  (made 2026-12-17 11:25)
+== scales  (made 2026-12-29 09:45)
 scales duration: 181 projects whose steps overlapped left out, 9210 kept
 scales duration: the rest forecast after k steps done, by the project's own record so far; typical error (share over at r 0.8), n checkpoints; b fitted on the projects finished before its fold began, 20 or more
   after 1 done (n 458, 0 with b fitted): model 58% (0.42)
@@ -227,7 +227,7 @@ scales duration: the rest forecast after k steps done, by the project's own reco
   after 7 done: 2 checkpoints, too few
   after 8 done: 1 checkpoints, too few
 
-== sf-buildings  (made 2026-12-17 11:26)
+== sf-buildings  (made 2026-12-29 09:35)
 sf-buildings days: 0 projects whose steps overlapped left out, 27874 kept
 sf-buildings days: the rest forecast after k steps done, by the project's own record so far; typical error (share over at r 0.8), n checkpoints; b fitted on the projects finished before its fold began, 20 or more
   after 1 done (n 478, 295 with b fitted): model 100% (0.43)
@@ -276,7 +276,7 @@ sf-buildings days: the rest forecast after k steps done, by the project's own re
     check, every other project: 70% (0.45); b 0.94; against the model closer in 15, further in 7; sign test p 0.134
   after 5 done: 2 checkpoints, too few
 
-== hot  (made 2026-12-17 11:22)
+== hot  (made 2026-12-29 10:40)
 hot turnaround: 0 projects whose steps overlapped left out, 2486 kept
 hot turnaround: the rest forecast after k steps done, by the project's own record so far; typical error (share over at r 0.8), n checkpoints; b fitted on the projects finished before its fold began, 20 or more
   after 1 done (n 50, 14 with b fitted): model 1322% (0.96)
@@ -285,13 +285,13 @@ hot turnaround: the rest forecast after k steps done, by the project's own recor
     recent  full 2529% (0.80) | fitted 1887% (0.90) | fading 1887% (0.90) | evidence 1734% (0.92); b 0.08
     trend   full 2529% (0.80) | fitted 1887% (0.90) | fading 1887% (0.90) | evidence 1734% (0.92); b 0.08
     placebo fitted 1322% (0.96); b 0.00
-    paired, fitted mean: against the model closer in 6, further in 8; sign test p 0.791 | against the placebo closer in 6, further in 8; sign test p 0.791
-    paired, fitted recent: against the model closer in 6, further in 8; sign test p 0.791 | against the placebo closer in 6, further in 8; sign test p 0.791
+    paired, fitted mean: against the model closer in 6, further in 8; sign test p 0.791 | against the placebo closer in 6, further in 9; sign test p 0.607
+    paired, fitted recent: against the model closer in 6, further in 8; sign test p 0.791 | against the placebo closer in 6, further in 9; sign test p 0.607
     check, earlier, either sign: 1630% (0.88); b -0.16; against the model closer in 21, further in 29; sign test p 0.322
     check, earlier, robust: 1365% (0.94); b -0.20; against the model closer in 21, further in 29; sign test p 0.322
     check, every other project: 1312% (0.96); b -0.15; against the model closer in 23, further in 27; sign test p 0.672
 
-== dslib-construction  (made 2026-12-17 08:42)
+== dslib-construction  (made 2026-12-29 13:55)
 dslib-construction cost: 0 projects whose steps overlapped left out, 24 kept
 dslib-construction cost: the rest forecast after k steps done, by the project's own record so far; typical error (share over at r 0.8), n checkpoints; b fitted on the projects finished before it began, 20 or more
   after 1 done (n 22, 0 with b fitted): model 5% (0.41)
@@ -550,11 +550,11 @@ dslib-construction cost: the rest forecast after k steps done, by the project's 
   after 24 done: 4 checkpoints, too few
   after 25 done: 1 checkpoints, too few
 
-== dslib-it  (made 2026-12-16 21:46)
+== dslib-it  (made 2026-12-29 10:30)
 dslib-it duration: 16 projects whose steps overlapped left out, 0 kept
 dslib-it duration: no checkpoints
 
-== dslib-it-time  (made 2026-12-16 21:46)
+== dslib-it-time  (made 2026-12-29 14:45)
 dslib-it duration: 0 projects with a step untimed left out, 16 kept; median span 160 days, 0:00:00
 dslib-it-time duration: the rest forecast at a time into the project, by the project's own record so far; typical error (share over at r 0.8), n checkpoints; b fitted on the projects finished before it began, 20 or more
   at 0.25 of the median span (n 12, 0 with b fitted): model 40% (0.25)
@@ -581,7 +581,7 @@ dslib-it-time duration: the rest forecast at a time into the project, by the pro
     check, every other project: 44% (0.27); b 0.00; against the model closer in 0, further in 0; sign test p 1
   at 1 of the median span: 5 checkpoints, too few
 
-== msha-time  (made 2026-12-17 11:28)
+== msha-time  (made 2026-12-29 08:59)
 msha days: 0 projects with a step untimed left out, 36709 kept; median span 88 days, 0:00:00
 msha-time days: the rest forecast at a time into the project, by the project's own record so far; typical error (share over at r 0.8), n checkpoints; b fitted on the projects finished before its fold began, 20 or more
   at 0.25 of the median span (n 602, 331 with b fitted): model 12% (0.30)
@@ -618,7 +618,7 @@ msha-time days: the rest forecast at a time into the project, by the project's o
     check, earlier, robust: 20% (0.42); b 0.00; against the model closer in 179, further in 185; sign test p 0.793
     check, every other project: 21% (0.43); b -0.07; against the model closer in 207, further in 231; sign test p 0.272
 
-== scales-time  (made 2026-12-17 11:28)
+== scales-time  (made 2026-12-29 09:15)
 scales duration: 0 projects with a step untimed left out, 9391 kept; median span 210 days, 0:00:00
 scales-time duration: the rest forecast at a time into the project, by the project's own record so far; typical error (share over at r 0.8), n checkpoints; b fitted on the projects finished before its fold began, 20 or more
   at 0.25 of the median span (n 804, 0 with b fitted): model 67% (0.52)
@@ -655,7 +655,7 @@ scales-time duration: the rest forecast at a time into the project, by the proje
     check, earlier, robust: 178% (0.72); b -0.52; against the model closer in 120, further in 140; sign test p 0.239
     check, every other project: 175% (0.75); b -0.02; against the model closer in 201, further in 211; sign test p 0.658
 
-== sf-buildings-time  (made 2026-12-17 11:28)
+== sf-buildings-time  (made 2026-12-29 09:07)
 sf-buildings days: 0 projects with a step untimed left out, 27874 kept; median span 158 days, 0:00:00
 sf-buildings-time days: the rest forecast at a time into the project, by the project's own record so far; typical error (share over at r 0.8), n checkpoints; b fitted on the projects finished before its fold began, 20 or more
   at 0.25 of the median span (n 631, 122 with b fitted): model 161% (0.68)
@@ -685,14 +685,14 @@ sf-buildings-time days: the rest forecast at a time into the project, by the pro
     mean    full 277% (0.67) | fitted 409% (0.89) | fading 409% (0.89) | evidence 365% (0.81); b 0.00
     recent  full 254% (0.67) | fitted 409% (0.89) | fading 409% (0.89) | evidence 353% (0.80); b 0.00
     trend   full 207% (0.60) | fitted 409% (0.89) | fading 409% (0.89) | evidence 330% (0.73); b 0.00
-    placebo fitted 395% (0.89); b 0.03
-    paired, fitted mean: against the model closer in 28, further in 39; sign test p 0.222 | against the placebo closer in 48, further in 79; sign test p 0.00752
-    paired, fitted recent: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 50, further in 71; sign test p 0.0686
+    placebo fitted 405% (0.89); b 0.01
+    paired, fitted mean: against the model closer in 28, further in 39; sign test p 0.222 | against the placebo closer in 31, further in 41; sign test p 0.289
+    paired, fitted recent: against the model closer in 0, further in 0; sign test p 1 | against the placebo closer in 32, further in 34; sign test p 0.902
     check, earlier, either sign: 414% (0.89); b -0.04; against the model closer in 77, further in 91; sign test p 0.316
     check, earlier, robust: 387% (0.88); b -0.08; against the model closer in 93, further in 75; sign test p 0.19
     check, every other project: 384% (0.87); b 0.14; against the model closer in 194, further in 169; sign test p 0.208
 
-== cincinnati-fleet  (made 2026-12-23 10:51)
+== cincinnati-fleet  (made 2026-12-29 09:15)
 cincinnati-fleet days: 1560 projects whose steps overlapped left out, 21923 kept
 cincinnati-fleet days: the rest forecast after k steps done, by the project's own record so far; typical error (share over at r 0.8), n checkpoints; b fitted on the projects finished before its fold began, 20 or more
   after 1 done (n 480, 480 with b fitted): model 100% (0.22)
@@ -729,7 +729,7 @@ cincinnati-fleet days: the rest forecast after k steps done, by the project's ow
     check, earlier, robust: 100% (0.18); b 0.00; against the model closer in 0, further in 0; sign test p 1
     check, every other project: 100% (0.18); b 0.00; against the model closer in 0, further in 0; sign test p 1
 
-== llm-training  (made 2026-12-23 14:08)
+== llm-training  (made 2026-12-29 11:07)
 llm-training minutes: 0 projects whose steps overlapped left out, 2247 kept
 llm-training minutes: the rest forecast after k steps done, by the project's own record so far; typical error (share over at r 0.8), n checkpoints; b fitted on the projects finished before its fold began, 20 or more
   after 1 done (n 983, 529 with b fitted): model 14% (0.25)

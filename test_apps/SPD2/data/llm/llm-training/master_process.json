@@ -34,6 +34,11 @@
       "job": "development"
     },
     {
+      "id": "from-scratch",
+      "name": "Train from scratch",
+      "job": "development"
+    },
+    {
       "id": "continuing",
       "name": "Continue pretraining",
       "job": "development"
@@ -96,9 +101,17 @@
       "source": "MLCommons, MLPerf Training results: the run's log, its start and stop events"
     },
     {
-      "product": "Base models",
-      "src": null,
-      "tgt": "continuing",
+      "product": "Model weights",
+      "src": "from-scratch",
+      "tgt": "upload",
+      "carries": [
+        "IFEval",
+        "BBH",
+        "MATH Lvl 5",
+        "GPQA",
+        "MUSR",
+        "MMLU-PRO"
+      ],
       "basis": "reasoned",
       "source": "Open LLM Leaderboard and the Hugging Face hub: the model's base, creation, commits and submission"
     },
@@ -106,13 +119,14 @@
       "product": "Model weights",
       "src": "continuing",
       "tgt": "upload",
-      "basis": "reasoned",
-      "source": "Open LLM Leaderboard and the Hugging Face hub: the model's base, creation, commits and submission"
-    },
-    {
-      "product": "Base models",
-      "src": null,
-      "tgt": "fine-tuning",
+      "carries": [
+        "IFEval",
+        "BBH",
+        "MATH Lvl 5",
+        "GPQA",
+        "MUSR",
+        "MMLU-PRO"
+      ],
       "basis": "reasoned",
       "source": "Open LLM Leaderboard and the Hugging Face hub: the model's base, creation, commits and submission"
     },
@@ -120,13 +134,14 @@
       "product": "Model weights",
       "src": "fine-tuning",
       "tgt": "upload",
-      "basis": "reasoned",
-      "source": "Open LLM Leaderboard and the Hugging Face hub: the model's base, creation, commits and submission"
-    },
-    {
-      "product": "Base models",
-      "src": null,
-      "tgt": "merging",
+      "carries": [
+        "IFEval",
+        "BBH",
+        "MATH Lvl 5",
+        "GPQA",
+        "MUSR",
+        "MMLU-PRO"
+      ],
       "basis": "reasoned",
       "source": "Open LLM Leaderboard and the Hugging Face hub: the model's base, creation, commits and submission"
     },
@@ -134,13 +149,14 @@
       "product": "Model weights",
       "src": "merging",
       "tgt": "upload",
-      "basis": "reasoned",
-      "source": "Open LLM Leaderboard and the Hugging Face hub: the model's base, creation, commits and submission"
-    },
-    {
-      "product": "Model weights, trained from no base",
-      "src": null,
-      "tgt": "upload",
+      "carries": [
+        "IFEval",
+        "BBH",
+        "MATH Lvl 5",
+        "GPQA",
+        "MUSR",
+        "MMLU-PRO"
+      ],
       "basis": "reasoned",
       "source": "Open LLM Leaderboard and the Hugging Face hub: the model's base, creation, commits and submission"
     },
@@ -236,7 +252,10 @@
       "name": "IFEval",
       "kind": "numerical",
       "steps": [
-        "leaderboard"
+        "from-scratch",
+        "continuing",
+        "fine-tuning",
+        "merging"
       ],
       "better": "more"
     },
@@ -244,7 +263,10 @@
       "name": "BBH",
       "kind": "numerical",
       "steps": [
-        "leaderboard"
+        "from-scratch",
+        "continuing",
+        "fine-tuning",
+        "merging"
       ],
       "better": "more"
     },
@@ -252,7 +274,10 @@
       "name": "MATH Lvl 5",
       "kind": "numerical",
       "steps": [
-        "leaderboard"
+        "from-scratch",
+        "continuing",
+        "fine-tuning",
+        "merging"
       ],
       "better": "more"
     },
@@ -260,7 +285,10 @@
       "name": "GPQA",
       "kind": "numerical",
       "steps": [
-        "leaderboard"
+        "from-scratch",
+        "continuing",
+        "fine-tuning",
+        "merging"
       ],
       "better": "more"
     },
@@ -268,7 +296,10 @@
       "name": "MUSR",
       "kind": "numerical",
       "steps": [
-        "leaderboard"
+        "from-scratch",
+        "continuing",
+        "fine-tuning",
+        "merging"
       ],
       "better": "more"
     },
@@ -276,7 +307,10 @@
       "name": "MMLU-PRO",
       "kind": "numerical",
       "steps": [
-        "leaderboard"
+        "from-scratch",
+        "continuing",
+        "fine-tuning",
+        "merging"
       ],
       "better": "more"
     }

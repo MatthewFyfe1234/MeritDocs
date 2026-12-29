@@ -1,0 +1,16 @@
+llm-training minutes: a new option's records added, 2964 past projects
+  Base model (1074 past projects); 83 later steps of projects without it, 213 with
+    model: moved 0.000; error 25% to 25%; with the option 99%
+    network trained again: moved 0.109; error 22% to 29%; with the option 86%
+    network trained on the new only: moved 0.502; error 22% to 50%; with the option 90%
+    network from another start, nothing added: moved 0.230
+  Merge (604 past projects); 86 later steps of projects without it, 202 with
+    model: moved 0.000; error 34% to 34%; with the option 99%
+    network trained again: moved 0.104; error 33% to 38%; with the option 86%
+    network trained on the new only: moved 0.705; error 33% to 68%; with the option 83%
+    network from another start, nothing added: moved 0.095
+  LoRA fine-tuning (569 past projects); 83 later steps of projects without it, 107 with
+    model: moved 0.000; error 100% to 100%; with the option 24%
+    network trained again: moved 0.253; error 85% to 86%; with the option 32%
+    network trained on the new only: moved 1.178; error 85% to 78%; with the option 25%
+    network from another start, nothing added: moved 0.322

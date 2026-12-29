@@ -2,7 +2,7 @@
 
 One question each. Cases in the US District Court for the Northern District of Illinois, filed 2015 to 2017; the agents are the district and magistrate judges and the two sides' attorneys, two to four a case; district judges are assigned by the court's random draw. The outcome is a motion against the plaintiff (to dismiss, for summary judgment) granted. Results go below, each under its own ### heading.
 
-## To do
+## The tests
 
 1. Random assignment holds: whether the district judges' cases differ at filing beyond chance.
 2. Where improvement is needed: steps ranked by unexplained spread around the forecast, scaled by volume; the ranking held between random halves.
@@ -21,7 +21,7 @@ Outcome: a motion against the plaintiff granted, less its expected rate among li
 
 ### 1. Random assignment holds
 
-`py -m simulation.assignment_balance scales`: 51 district judges (the agents at close) with 10+ cases; how far their cases differ at filing, against the judges shuffled (200).
+`py -m testing.agents.assignment_balance scales`: 51 district judges (the agents at close) with 10+ cases; how far their cases differ at filing, against the judges shuffled (200).
 
 - No difference beyond chance in class action (p 0.30), defendants (0.56), demanded (0.69), plaintiffs (0.56).
 - Clear differences in case type and sub-category (p 0.005); smaller in jury demand (0.025), origin and pro se plaintiff (0.045 each).
@@ -29,7 +29,7 @@ Outcome: a motion against the plaintiff granted, less its expected rate among li
 
 ### 2. Where improvement is needed
 
-`py -m simulation.step_spread scales`, duration. 11 steps.
+`py -m testing.forecasting.step_spread scales`, duration. 11 steps.
 
 - Steps differ in spread beyond chance (p 0.005); spread ranks persist between halves (+0.95).
 - Duration left unexplained: close 60%, settlement conference 12%, answer 7%, summary judgment 6%, the ruling on a motion to dismiss 5%, the motion 4%, service 3%, the rest under 3%.
@@ -38,7 +38,7 @@ Outcome: a motion against the plaintiff granted, less its expected rate among li
 
 ### 3. Agent strengths hold
 
-`py -m simulation.effects_hold scales`
+`py -m testing.agents.effects_hold scales`
 
 - Duration: 147 agents with 10+ in each half; +0.65 between halves (p 0.010).
 - Motions granted: 31 agents; +0.63 (p 0.010).
@@ -47,7 +47,7 @@ Outcome: a motion against the plaintiff granted, less its expected rate among li
 
 ### 4. No all-rounder
 
-`py -m simulation.all_rounder scales`
+`py -m testing.agents.all_rounder scales`
 
 - 51 agents; duration effect against outcome effect +0.32.
 - 3 of the quickest 12 among the best 12 on outcome, as many as were they unrelated; the quickest ranks 16th of 51.
@@ -55,14 +55,14 @@ Outcome: a motion against the plaintiff granted, less its expected rate among li
 
 ### 5. Priorities reorder the ranking
 
-`py -m simulation.priorities_rank scales`: weight w on duration, 1 − w on motions granted, against the even weighting.
+`py -m testing.agents.priorities_rank scales`: weight w on duration, 1 − w on motions granted, against the even weighting.
 
 - w 0: +0.81, 6 of the top 10 shared; w 0.25: +0.95, 8; w 0.75: +0.93, 9; w 1: +0.78, 7.
 - The top agent changes as the weight moves to motions granted, not to duration.
 
 ### 6. General or step-specific strengths
 
-`py -m simulation.step_specific scales`
+`py -m testing.agents.step_specific scales`
 
 - 57 agents with 10+ at two steps, each step read on a different half of the cases; effect at one step against the other +0.13.
 - Within their main step between halves +0.65: step-specific.
@@ -73,27 +73,27 @@ Outcome: a motion against the plaintiff granted, less its expected rate among li
 
 ### 8. Matching gain
 
-`py -m simulation.matching_gain scales`: 7 steps with 3+ ranked agents, 11,293 second-half steps.
+`py -m testing.agents.matching_gain scales`: 7 steps with 3+ ranked agents, 11,293 second-half steps.
 
 - The first half's top quarter against the rest: forecast 28% less time, realised 33% in the second half.
 
 ### 9. Credit backwards
 
-`py -m simulation.credit_backwards scales`: motions-granted rate in a step's longest quarter less its shortest.
+`py -m testing.handovers.credit_backwards scales`: motions-granted rate in a step's longest quarter less its shortest.
 
 - Answer +0.23, ruling on the motion to dismiss +0.19, ruling on summary judgment +0.13, summary judgment +0.08, settlement +0.07; close −0.02, service −0.03, reply −0.08.
 - Credit ranks hold between halves only +0.45 over 11 steps (+0.36 before): not a stable finding.
 
 ### 10. Specialists on hard cases
 
-`py -m simulation.hard_cases scales`: top and bottom 50 of 200 agents (first half), second half by defendants.
+`py -m testing.agents.hard_cases scales`: top and bottom 50 of 200 agents (first half), second half by defendants.
 
 - Duration, top less bottom in log: under 2, −0.54; 2 to 3, −0.45; 4 or more, −0.45.
 - Outcome: −0.14, −0.17, −0.24: the top agents' advantage on outcome grows with the defendants, as in MIMIC.
 
 ### A pilot on a sample
 
-`py -m simulation.pilot check scales`: test 3's duration on 30 cases an agent, 200 draws, pursued where clearly above zero and dropped where clearly below 0.3. Run before service was added.
+`py -m testing.agents.pilot check scales`: test 3's duration on 30 cases an agent, 200 draws, pursued where clearly above zero and dropped where clearly below 0.3. Run before service was added.
 
 - 63 agents: the correlation reads +0.38 (median) against the full +0.58; pursued 84%, not clear 15%, dropped under 1%.
 - With the agents shuffled: dropped 64%, not clear 31%, pursued 4%.

@@ -1,0 +1,13 @@
+llm-training GPQA, contexts off, on the 144 projects every arm's model and baseline forecast (of 500 tested):
+  arm      forecast  typical m / b    ratio m / b  over r 0.8 m / b
+  as is         316    33% / 65%      37% / 110%      0.27 / 0.41 
+  widen         316    33% / 64%      38% / 110%      0.26 / 0.40 
+  ridge         316    34% / 65%      37% / 110%      0.29 / 0.41 
+  robust        316    33% / 65%      36% / 110%      0.28 / 0.41 
+  shrink        322    37% / 65%      42% / 110%      0.26 / 0.41 
+  clamp         316    33% / 65%      37% / 110%      0.27 / 0.41 
+  widen less as is: ratio error, in points +0.1 (-0.9 to +1.5); pinball of the limit -0.001 (-0.002 to +0.000)
+  ridge less as is: ratio error, in points +0.1 (-4.0 to +3.4); pinball of the limit +0.001 (-0.001 to +0.002)
+  robust less as is: ratio error, in points -0.5 (-4.8 to +4.0); pinball of the limit +0.001 (-0.003 to +0.005)
+  shrink less as is: ratio error, in points +4.0 (-1.2 to +11.6); pinball of the limit -0.001 (-0.010 to +0.007)
+  clamp less as is: ratio error, in points +0.0 (+0.0 to +0.0); pinball of the limit +0.000 (+0.000 to +0.000)

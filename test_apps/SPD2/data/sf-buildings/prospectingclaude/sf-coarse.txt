@@ -44,17 +44,4 @@ evaluation-days-season-fallback: sf-buildings days, 500 projects tested
       check model: exceeded at r 0.8 in 0.57
       check baseline: exceeded at r 0.8 in 0.57
 
-sf-buildings, whole project: typical error, each run on what it forecast | on the 478 projects every run forecast, with the share over at r 0.8
-  none: 478 of 500 forecast, 91% | 91%, 0.54
-  month: 478 of 500 forecast, 88% | 88%, 0.55
-  placebo: 478 of 500 forecast, 94% | 94%, 0.56
-  season: 478 of 500 forecast, 127% | 127%, 0.60
-  month, fallback: 478 of 500 forecast, 88% | 88%, 0.55
-  season, fallback: 478 of 500 forecast, 128% | 128%, 0.60
-  Checks (scores that may be broken rather than poor; look before writing up):
-      check none: exceeded at r 0.8 in 0.54
-      check month: exceeded at r 0.8 in 0.55
-      check placebo: exceeded at r 0.8 in 0.56
-      check season: exceeded at r 0.8 in 0.60
-      check month, fallback: exceeded at r 0.8 in 0.55
-      check season, fallback: exceeded at r 0.8 in 0.60
+sf-buildings: not scored together, sf-buildings: made before its build of 2026-12-28 23:58, to be run again: evaluation-days-nocontext.json, evaluation-days-placebo.json

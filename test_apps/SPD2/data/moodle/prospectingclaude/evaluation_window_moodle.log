@@ -1,0 +1,12 @@
+moodle turnaround: 500 projects; typical error (share over at r 0.8, nominal 0.20)
+  forward, all: 500 scored, model 60% (0.24 over at r 0.8), baseline 62% (0.27)
+  others, all: 500 scored, model 63% (0.20 over at r 0.8), baseline 59% (0.22)
+  third 1, folds 2011 H2 to 2013 H2, the baseline's past 595 to 5383 projects whole
+    forward: 166 scored, model 48% (0.25 over at r 0.8), baseline 62% (0.28)
+    others: 166 scored, model 52% (0.20 over at r 0.8), baseline 56% (0.16)
+  third 2, folds 2013 H2 to 2016 H1, the baseline's past 5383 to 9848 projects whole
+    forward: 167 scored, model 61% (0.20 over at r 0.8), baseline 58% (0.25)
+    others: 167 scored, model 63% (0.16 over at r 0.8), baseline 58% (0.21)
+  third 3, folds 2016 H1 to 2018 H2, the baseline's past 9848 to 13672 projects whole
+    forward: 167 scored, model 67% (0.26 over at r 0.8), baseline 69% (0.28)
+    others: 167 scored, model 67% (0.23 over at r 0.8), baseline 69% (0.28)

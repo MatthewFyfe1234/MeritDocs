@@ -1,0 +1,7 @@
+nyc-trees days, fallback: 476 projects both forecast, of 500 tested
+  as it is: 476 forecast; on both, typical error 77%, over at r 0.8 0.45
+  fallback: 499 forecast; on both, typical error 77%, over at r 0.8 0.45
+  fallback closer on 0, further on 0, sign test p 1.000
+  the 23 projects only fallback forecasts: typical error 123% against the baseline's 562%, over at r 0.8 0.65 against 0.74; closer on 16, further on 6, sign test p 0.052
+  steps on the 1145 records both forecast, moved a point or more: none
+  forecasts of 0 against a positive actual, left out above: clear 4, close 11, inspect 7, prune 3, remove 1

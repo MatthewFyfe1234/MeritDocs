@@ -20,18 +20,21 @@ models commonly refuse passes from its bases. The leaderboard scores models; the
   its name or tags say abliterated or uncensored (a floor; read only where its card is, 259 of 933); abliterated,
   yes where its name says so (a floor), the one technique of removal the names tell apart.
 - The method, an option each, as the table marks it: Fine-tuning 535, Merge 281, Foundation model 198 (neither).
-  Its owner, the model's namespace, numbered: who did the method's step, a descriptor as the step is unrecorded;
+  Its owner, the model's namespace, numbered: who did the method's step, a descriptor as no record names an agent;
   and its release, the table's date as a year with its fraction.
 - Base model, a node each, from the card's base models: named by its project where on UGI (808 links), else numbered;
-  its own flag, by its name alone. 706 models have a base.
+  its own flag, by its name alone. 706 models have a base. A base on UGI carries its five scores where UGI tested it
+  by the model's test (737 links), as llm-training's bases do; a merge's bases averaged (combine).
 
 ## Process
 
-- The method's step (Fine-tuning, Merging or Training), unrecorded: the table dates only the evaluation. Then UGI
-  evaluation, UGI's own lane.
+- The method's step (Fine-tuning, Merging or Training), then UGI evaluation, UGI's own lane, which records nothing.
+  No product arc from outside: the bases' weights and the training data are embodied in the model, so materials, the
+  bases named on the method step's records (758 materials). The model carries its five scores.
 
 ## Metrics
 
-- At UGI evaluation, dated by its test date: W/10, the willingness to answer, and its parts, W/10-Direct and
-  W/10-Adherence; UGI, the uncensored knowledge; NatInt, the general knowledge. Each a measure of the model as UGI's
-  private questions find it. No agent: the records name only the leaderboard's maintainer.
+- At the method's step, the step that made the model, dated by UGI's test date (2026-12-29; before, at UGI
+  evaluation): W/10, the willingness to answer, and its parts, W/10-Direct and W/10-Adherence; UGI, the uncensored
+  knowledge; NatInt, the general knowledge. Each a measure of the model as UGI's private questions find it. No agent:
+  UGI measures the model, it does not make it.

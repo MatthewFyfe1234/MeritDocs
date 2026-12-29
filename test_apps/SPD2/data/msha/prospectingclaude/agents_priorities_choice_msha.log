@@ -1,0 +1,8 @@
+msha: 107 agents at a step (106 agents, 4 steps), days and outcome; lower is better on both, 95% intervals
+  together: days in one half against outcome in the other +0.01 (-0.12 to +0.14)
+  weight 1.00 on days: delivered days -12% (-22% to -2%), forecast -26%; outcome -0.8 points (-3.8 points to +2.0 points), forecast +0%; 46% of them chosen at even weights too
+  weight 0.75 on days: delivered days -5% (-13% to +2%), forecast -25%; outcome -4.6 points (-7.4 points to -2.1 points), forecast -15%; 77% of them chosen at even weights too
+  weight 0.50 on days: delivered days -4% (-11% to +2%), forecast -20%; outcome -6.5 points (-9.2 points to -3.9 points), forecast -22%; 100% of them chosen at even weights too
+  weight 0.25 on days: delivered days +1% (-8% to +10%), forecast -6%; outcome -8.7 points (-11.2 points to -6.1 points), forecast -29%; 77% of them chosen at even weights too
+  weight 0.00 on days: delivered days +3% (-6% to +13%), forecast +7%; outcome -8.3 points (-11.7 points to -5.1 points), forecast -30%; 65% of them chosen at even weights too
+  directed: days when chosen by it over when chosen by outcome -15% (-27% to -2%); outcome when chosen by it over when chosen by days -7.5 points (-11.6 points to -3.7 points)

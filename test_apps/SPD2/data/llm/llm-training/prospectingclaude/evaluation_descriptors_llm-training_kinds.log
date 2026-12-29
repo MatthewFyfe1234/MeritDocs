@@ -1,0 +1,32 @@
+
+descriptors-numerical-minutes: llm-training minutes, 500 projects tested
+  whole project: model 93%, baseline 90%, scored on 365 (forecast: model 471, baseline 365, both 365)
+  over at r 0.5 (nominal 0.50): model 0.24, baseline 0.24
+  over at r 0.8 (nominal 0.20): model 0.09, baseline 0.08
+  over at r 0.9 (nominal 0.10): model 0.06, baseline 0.06
+  step evaluate (n 196): model 49%, plain 50%, over at r 0.5 / 0.8 0.29 / 0.14
+  step initialise (n 196): model 68%, plain 45%, over at r 0.5 / 0.8 0.64 / 0.56
+  step train (n 196): model 50%, plain 54%, over at r 0.5 / 0.8 0.28 / 0.16
+  step upload (n 304): model 99%, plain 99%, over at r 0.5 / 0.8 0.28 / 0.04
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: rarely exceeded at r 0.8 (0.09)
+      check baseline: rarely exceeded at r 0.8 (0.08)
+
+descriptors-categorical-minutes: llm-training minutes, 500 projects tested
+  whole project: model 72%, baseline 73%, scored on 153 (forecast: model 206, baseline 154, both 153)
+  over at r 0.5 (nominal 0.50): model 0.31, baseline 0.35
+  over at r 0.8 (nominal 0.20): model 0.22, baseline 0.20
+  over at r 0.9 (nominal 0.10): model 0.14, baseline 0.18
+  step evaluate (n 196): model 35%, plain 51%, over at r 0.5 / 0.8 0.27 / 0.15
+  step initialise (n 196): model 41%, plain 43%, over at r 0.5 / 0.8 0.52 / 0.42
+  step train (n 196): model 39%, plain 53%, over at r 0.5 / 0.8 0.21 / 0.10
+  step upload (n 304): model 100%, plain 99%, over at r 0.5 / 0.8 0.29 / 0.18
+
+llm-training, whole project: typical error, each run on what it forecast | on the 200 projects every run forecast, with the share over at r 0.8
+  on: 200 of 500 forecast, 92% | 92%, 0.27
+  numerical: 471 of 500 forecast, 95% | 86%, 0.09
+  categorical: 206 of 500 forecast, 83% | 81%, 0.17
+  off: 496 of 500 forecast, 90% | 85%, 0.04
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check numerical: rarely exceeded at r 0.8 (0.09)
+      check off: rarely exceeded at r 0.8 (0.04)

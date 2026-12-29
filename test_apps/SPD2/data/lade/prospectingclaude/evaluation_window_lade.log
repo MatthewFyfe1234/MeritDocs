@@ -1,0 +1,12 @@
+lade minutes: 500 projects; typical error (share over at r 0.8, nominal 0.20)
+  forward, all: 416 scored, model 31% (0.19 over at r 0.8), baseline 31% (0.19)
+  others, all: 500 scored, model 30% (0.20 over at r 0.8), baseline 31% (0.19)
+  third 1, folds 2022 M5 to 2022 M6, the baseline's past 0 to 5007 projects whole
+    forward: 82 scored, model 33% (0.18 over at r 0.8), baseline 33% (0.18)
+    others: 166 scored, model 32% (0.20 over at r 0.8), baseline 32% (0.19)
+  third 2, folds 2022 M6 to 2022 M8, the baseline's past 5007 to 16372 projects whole
+    forward: 167 scored, model 33% (0.18 over at r 0.8), baseline 32% (0.18)
+    others: 167 scored, model 32% (0.20 over at r 0.8), baseline 33% (0.20)
+  third 3, folds 2022 M8 to 2022 M10, the baseline's past 16372 to 26272 projects whole
+    forward: 167 scored, model 28% (0.20 over at r 0.8), baseline 27% (0.20)
+    others: 167 scored, model 29% (0.20 over at r 0.8), baseline 29% (0.20)

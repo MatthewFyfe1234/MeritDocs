@@ -94,9 +94,9 @@ k scored on the orders every arm forecast:
 
 | Part (orders) | k | Scored | Steps, all parts | Steps, own part | Whole, own part | Whole, all parts (part dropped) |
 |---|---|---|---|---|---|---|
-| Ballnut (44) | 2 / 10 | 10 / 28 | 24% / 36% | 41% / 26% | 41% / 40% | 17% / 26% |
-| Cable Head (28) | 2 / 10 | 13 / 14 | 61% / 47% | 69% / 23% | 69% / 25% | 50% / 45% |
-| Spur Gear (21) | 2 / 10 | 2 / 4 | 8% / 23% | 36% / 15% | 290% / 48% | 44% / 38% |
+| Ballnut (44) | 2 / 10 | 10 / 28 | 24% / 36% | 41% / 26% | 41% / 40% | 19% / 26% |
+| Cable Head (28) | 2 / 10 | 13 / 14 | 61% / 47% | 69% / 23% | 68% / 25% | 60% / 45% |
+| Spur Gear (21) | 2 / 10 | 2 / 4 | 8% / 23% | 36% / 15% | 290% / 48% | 13% / 26% |
 
 The steps fitted on all parts are the better from the first orders; the part's own orders catch up by about ten (the
 cable head 23% from its own ten against 47% pooled, the ballnut 26% against 36%). The whole order on quantity alone,
@@ -135,7 +135,7 @@ Rejected parts (levy-rejected.txt, rerun 2026-12-08, unchanged): calibrated, mod
 
 ### The part's type within orders of similar quantity
 
-The part's type within orders of similar quantity (simulation/levy/within.py, category-within.txt): each step's orders
+The part's type within orders of similar quantity (testing/sources/levy/within.py, category-within.txt): each step's orders
 in quarters of their quantity. The type separates the hours within the quarters beyond 1,000 shuffles of the types
 within each quarter at machining (p 0.008), the machining check (0.014) and round grinding (0.023), not at lapping,
 laser marking or flat grinding. Forecast from the orders in the same quarter, the type makes it worse (52% against
@@ -144,7 +144,7 @@ difference with the quantity held at half the steps, too thinly recorded to fore
 
 ### The spread around the forecast
 
-The spread around the forecast (simulation/modality.py, modality.txt; each step's log errors, leave-one-out, tested
+The spread around the forecast (testing/forecasting/modality.py, modality.txt; each step's log errors, leave-one-out, tested
 for a second mode holding 5% or more of the records): packing has one with nothing accounted for (31% of orders at
 2 hours against 1), gone with the descriptors, which tell its records apart (Cramer's V 0.44, no shuffle as high);
 the weekday leaves it unimodal, only just (bootstrap share 0.05). Machining gains one with the worker as context (6%
@@ -204,7 +204,7 @@ against the model's 37%, closer than the model and a placebo (another order's re
 
 ### The project's own record as a context
 
-As a context the model matches on instead (simulation/own_record_context.py, own-record-context.txt): at each
+As a context the model matches on instead (testing/forecasting/own_record_context.py, own-record-context.txt): at each
 operation, how the operations ended before it ran against each one's usual hours, banded under, on or over, with the
 fallback below 20 past orders, against the bands shuffled. At the operation (rerun 2026-12-07), mixed: packing 5%
 against 10% (the placebo 11%); lapping 53% against 47% and round grinding 52% against 44%, worse than without but
@@ -238,10 +238,11 @@ workers against 4, within chance (below). Too few workers do a step alone to jud
 ### Contexts at the step
 
 Each context scored at the step it applies to, forecast once ready, with the fallback below 20 past orders sharing
-the value, against no context and a placebo of its values shuffled (levy-contexts-steps.txt, rerun 2026-12-17; 8
+the value, against no context and a placebo of its values shuffled (levy-contexts-steps.txt, rerun 2026-12-29; 8
 steps with 30 or more orders). A hit, 2 points or more better than no context: the worker 1 (flat grinding 61%
 against 63%), the machine none, the shift 1 (the machining check 55% against 63%, its placebo 70%), the weekday 1
-(packing 8% against 10%), the load none; the placebos none. Three single hits of two points in 40 tries. Mostly the contexts cost: machining 36% with none, 41-52% with each;
+(packing 8% against 10%), the load none; the placebos 2 (the worker's at flat grinding, 61%; the load's at the laser,
+53% against 57%). Three single hits of two points in 40 tries, as many as the placebos make: chance. Mostly the contexts cost: machining 36% with none, 41-52% with each;
 round grinding 44%, 52-63%; the final check 64%, up to 74% with the worker. Over at r 0.8 0.17-0.33 throughout. At
 the step as on the whole order, the contexts add little, and the one clear gain is the shift at the machining check.
 
@@ -306,7 +307,7 @@ now too few: most of their steps pass between shifts, so no one worker did the s
 
 ### Working time against elapsed time
 
-Each operation's hours read as working time, Monday to Friday 09:00-17:00 (simulation/working_time.py,
+Each operation's hours read as working time, Monday to Friday 09:00-17:00 (testing/forecasting/working_time.py,
 working-time.txt, 2026-12-08; 472 operations with one record): 59% start outside the calendar, the shop working
 nights and weekends, so working time is a median 0.01 of elapsed and the forecast worse, 56% to 89% (packing 23% to
 89%). An office calendar does not fit the shop.

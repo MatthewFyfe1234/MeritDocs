@@ -1,0 +1,25 @@
+
+descriptors-on-work: hot work, 500 projects tested
+  whole project: model 145%, baseline 879%, scored on 50 (forecast: model 50, baseline 50, both 50)
+  over at r 0.5 (nominal 0.50): model 0.84, baseline 0.86
+  over at r 0.8 (nominal 0.20): model 0.58, baseline 0.78
+  over at r 0.9 (nominal 0.10): model 0.38, baseline 0.78
+  step map (n 500): model 97%, plain 195%, over at r 0.5 / 0.8 0.74 / 0.50
+  step validate (n 500): model 470%, plain 81%, over at r 0.5 / 0.8 0.92 / 0.92
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.58
+      check baseline: exceeded at r 0.8 in 0.78; typical error 879%
+
+descriptors-off-work: hot work, 500 projects tested
+  whole project: model 120%, baseline 118%, scored on 500 (forecast: model 500, baseline 500, both 500)
+  over at r 0.5 (nominal 0.50): model 0.65, baseline 0.65
+  over at r 0.8 (nominal 0.20): model 0.42, baseline 0.42
+  over at r 0.9 (nominal 0.10): model 0.31, baseline 0.30
+  step map (n 500): model 172%, plain 159%, over at r 0.5 / 0.8 0.69 / 0.43
+  step validate (n 500): model 86%, plain 85%, over at r 0.5 / 0.8 0.44 / 0.25
+
+hot, whole project: typical error, each run on what it forecast | on the 50 projects every run forecast, with the share over at r 0.8
+  descriptors on: 50 of 500 forecast, 145% | 145%, 0.58
+  descriptors off: 500 of 500 forecast, 120% | 71%, 0.32
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check descriptors on: exceeded at r 0.8 in 0.58

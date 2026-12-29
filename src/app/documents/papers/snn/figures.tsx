@@ -900,3 +900,84 @@ export function LlmAuthoringFigure() {
     </svg>
   );
 }
+
+/** A step's weights in three dimensions: the network on the floor, Spread with its two inputs, the sponge's diameter (a
+ *  descriptor of the need) and the dome of the sponge it draws on from Cool; height is minutes of Spread's time. Each
+ *  input's ribbon rises from the floor to its share of Spread's time, its weight times its value, and the shares stack
+ *  with the fit's constant into Spread's forecast, its likely range beside it. */
+export function WeightsFigure() {
+  const BLUE = '#3f6f9f', K = 11;                        // K: pixels per minute
+  // The floor, (u across, v into the page, z up) drawn obliquely.
+  const P = (u: number, v: number, z = 0): [number, number] => [70 + u + 0.6 * v, 262 - 0.42 * v - z * K];
+  const pt = (q: [number, number]) => q.map(n => n.toFixed(1)).join(',');
+  const poly = (qs: [number, number][]) => qs.map(pt).join(' ');
+  const SPREAD: [number, number] = [330, 80];
+  // [floor position, name, what it gives, colour, weight, share of Spread's time in minutes]
+  const inputs: [[number, number], string, string, string, string, number][] = [
+    [[40, 150], 'Need: sponge', 'diameter 20 cm', BROWN, '0.4 min per cm', 8],
+    [[40, 10], 'Cool', 'sponge, dome 5 mm', BLUE, '0.6 min per mm', 3],
+  ];
+  const BASE = 2;                                        // the fit's constant, in minutes
+  const stack = [BASE, ...inputs.map(x => x[5])];
+  const top = (k: number) => stack.slice(0, k + 1).reduce((a, b) => a + b, 0);
+  const [su, sv] = SPREAD;
+  const COL = 7;                                         // half the column's width, in floor units
+  return (
+    <svg viewBox="0 0 640 300" style={{ width: '100%', height: 'auto', display: 'block', margin: '0.5rem auto' }}>
+      {/* The floor: the network. */}
+      <polygon points={poly([P(0, 0), P(450, 0), P(450, 170), P(0, 170)])} fill="#f6f3ee" stroke="#d8d0c2" />
+      {inputs.map(([[u, v], name, gives], i) => (
+        <g key={name}>
+          <line x1={P(u + 30, v)[0]} y1={P(u + 30, v)[1]} x2={P(su - COL, sv)[0]} y2={P(su - COL, sv)[1]}
+                stroke="#b9ad99" strokeDasharray={i === 0 ? '3 2' : undefined} />
+          <rect x={P(u - 30, v)[0]} y={P(u - 30, v)[1] - 9} width={66} height={18} rx={2} fill="#e3d6c3" stroke={BROWN} />
+          <text x={P(u, v)[0] + 3} y={P(u, v)[1] + 3} fontSize={8.5} fill="#4a3c28" textAnchor="middle">{name}</text>
+          <text x={P(u, v)[0] + 3} y={P(u, v)[1] + 20} fontSize={8} fill="#777" textAnchor="middle" fontStyle="italic">{gives}</text>
+        </g>
+      ))}
+      <rect x={P(su, sv)[0] - 26} y={P(su, sv)[1] + 4} width={52} height={16} rx={2} fill="#e3d6c3" stroke={BROWN} />
+      <text x={P(su, sv)[0]} y={P(su, sv)[1] + 15} fontSize={8.5} fill="#4a3c28" textAnchor="middle">Spread</text>
+
+      {/* Each input's ribbon, from the floor to its share of Spread's time. */}
+      {inputs.map(([[u, v], name, , colour, weight], i) => {
+        const lo = top(i), hi = top(i + 1);
+        const from = P(u + 30, v), edge = P(su - COL, sv, i === 0 ? hi : lo);   // the back ribbon's top edge, the front one's lower
+        const t = i === 0 ? 0.3 : 0.55;
+        return (
+          <g key={name}>
+            <polygon points={poly([from, P(su - COL, sv, lo), P(su - COL, sv, hi)])} fill={colour} opacity={0.28} />
+            <text x={from[0] + t * (edge[0] - from[0])} y={from[1] + t * (edge[1] - from[1]) + (i === 0 ? -7 : 14)}
+                  fontSize={8.5} fill={colour} textAnchor="middle">{weight}</text>
+          </g>
+        );
+      })}
+
+      {/* Spread's time: the constant and the inputs' shares, stacked. */}
+      {stack.map((_, k) => {
+        const lo = k ? top(k - 1) : 0, hi = top(k);
+        const colour = k ? inputs[k - 1][3] : '#bbb';
+        return <polygon key={k} points={poly([P(su - COL, sv, lo), P(su + COL, sv, lo), P(su + COL, sv, hi), P(su - COL, sv, hi)])}
+                        fill={colour} opacity={k ? 0.75 : 0.5} stroke="#fff" strokeWidth={0.5} />;
+      })}
+      <text x={P(su + COL, sv, BASE / 2)[0] + 5} y={P(su + COL, sv, BASE / 2)[1] + 3} fontSize={8} fill="#777">constant 2</text>
+
+      {/* The forecast's likely range, and its median. */}
+      <line x1={P(su + 22, sv, 11)[0]} y1={P(su + 22, sv, 11)[1]} x2={P(su + 22, sv, 15)[0]} y2={P(su + 22, sv, 15)[1]}
+            stroke={BROWN} strokeWidth={5} opacity={0.3} />
+      <line x1={P(su + 16, sv, 13)[0]} y1={P(su + 16, sv, 13)[1]} x2={P(su + 28, sv, 13)[0]} y2={P(su + 28, sv, 13)[1]}
+            stroke={BROWN} strokeWidth={1.5} />
+      <text x={P(su + 34, sv, 13)[0]} y={P(su + 34, sv, 13)[1] + 3} fontSize={8.5} fill="#4a3c28">Spread, 13 min</text>
+      <text x={P(su + 34, sv, 13)[0]} y={P(su + 34, sv, 13)[1] + 14} fontSize={8} fill="#777" fontStyle="italic">likely 11 to 15</text>
+
+      {/* The height axis, in minutes, at Spread's depth so its heights read against it. */}
+      <line x1={P(su + 130, sv)[0]} y1={P(su + 130, sv)[1]} x2={P(su + 130, sv, 16)[0]} y2={P(su + 130, sv, 16)[1]} stroke="#999" />
+      {[0, 5, 10, 15].map(z => (
+        <g key={z}>
+          <line x1={P(su + 130, sv, z)[0] - 3} y1={P(su + 130, sv, z)[1]} x2={P(su + 130, sv, z)[0]} y2={P(su + 130, sv, z)[1]} stroke="#999" />
+          <text x={P(su + 130, sv, z)[0] + 5} y={P(su + 130, sv, z)[1] + 3} fontSize={8} fill="#777">{z}</text>
+        </g>
+      ))}
+      <text x={P(su + 130, sv, 16)[0]} y={P(su + 130, sv, 16)[1] - 6} fontSize={8.5} fill="#777" textAnchor="middle" fontStyle="italic">min</text>
+    </svg>
+  );
+}

@@ -36,7 +36,8 @@ export function Discussion() {
           its own descriptors and context. Monte Carlo sampling over the derived process can then draw the context
           itself, shared factors such as the weather first, as driver-based schedule risk analysis
           does <Cite id="hulett2009" />, then the agents, tools and materials each job might take, and even the
-          selection&rsquo;s further extensions, preserving the correlation independence leaves out. The same
+          selection&rsquo;s further extensions, preserving the correlation <Rev>between steps that share a context but no
+          product</Rev>. The same
           simulation gives each step&rsquo;s sensitivity <Cite id="vanhoucke2015" />, and by extension each
           resource&rsquo;s.
         </p>
@@ -113,8 +114,7 @@ export function Discussion() {
           <strong>Correlated deviations</strong>, where a project departs far or one way from its forecast, point to
           a source its steps share that the specification or trace does not record. Until it is found, forecasts
           made before those steps run understate the risk <Cite id="vandorp1999" />, most in a contract, whose steps
-          share their agent, though where paths converge the maximum is instead
-          conservative <Cite id="kleindorfer1971" />. Investigating the cause after the fact, and recording it as a
+          share their agent. Investigating the cause after the fact, and recording it as a
           descriptor or context, lets later forecasts carry it, and the simulation set out among the implications
           preserves the correlation meanwhile.
         </p>

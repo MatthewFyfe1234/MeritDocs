@@ -122,14 +122,14 @@ transfer-half.txt with half of a small type tested, the rest kept to train on). 
 
 | Permit type | Permits | Steps: other types | Steps: its own | Whole: other types | Whole: its own |
 |---|---|---|---|---|---|
-| Additions, alterations or repairs | 2,118 | 109% | 42% | 81% | 51% |
+| Additions, alterations or repairs | 2,118 | 109% | 42% | 82% | 51% |
 | Over-the-counter alterations | 25,684 | 76% | 69% | 74% | 85% |
-| New construction, wood frame (15 scored) | 38 | 273% | 83% | 147% | 30% |
-| New construction (9 scored) | 34 | 30% | 34% | 50% | 25% |
+| New construction, wood frame (15 scored) | 38 | 273% | 83% | 149% | 30% |
+| New construction (9 scored) | 34 | 30% | 34% | 52% | 35% |
 
 The other types are mostly over-the-counter alterations, so a type of larger work is forecast too short from them
 (additions 0.64 over at r 0.8, wood frame 0.93). The two mixed at each step, the type's own share h / (h + 20)
-(transfer-half-mix.txt): wood frame 78% (0.53 over), new construction 24%. Mixing keeps a new type from the others'
+(transfer-half-mix.txt): wood frame 77% (0.53 over), new construction 23%. Mixing keeps a new type from the others'
 worst.
 
 ## Further tests

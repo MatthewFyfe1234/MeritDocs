@@ -250,12 +250,12 @@ def declare_uses(dataset_id, metric, keys):
     text = raw.replace("\r\n", "\n")
     if json.loads(text).get("uses", {}).get(metric) == keys:
         return
-    line = f'           {json.dumps(metric)}: {json.dumps(keys, ensure_ascii=False)},'
-    own = re.compile(r'^\s+' + re.escape(json.dumps(metric)) + r': \[.*\],?$', re.M)
-    if own.search(text):
-        text = own.sub(lambda m: line, text, count=1)
+    line = f'           {json.dumps(metric)}: {json.dumps(keys, ensure_ascii=False)}'
+    own = re.compile(r'^\s+' + re.escape(json.dumps(metric)) + r': \[.*\](,?)$', re.M)
+    if own.search(text):                                # its comma kept, so the last entry stays the last
+        text = own.sub(lambda m: line + m.group(1), text, count=1)
     elif '"uses": {' in text:
-        text = text.replace('"uses": {', '"uses": {\n' + line, 1)
+        text = text.replace('"uses": {', '"uses": {\n' + line + ',', 1)
     else:
         raise ValueError(f"{path}: no uses to add {metric!r} to")
     json.loads(text)                                    # still valid

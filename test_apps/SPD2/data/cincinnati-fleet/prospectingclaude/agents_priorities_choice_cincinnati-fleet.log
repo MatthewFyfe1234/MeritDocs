@@ -1,0 +1,8 @@
+cincinnati-fleet: 32 agents at a step (18 agents, 2 steps), downtime hours and outcome; lower is better on both, 95% intervals
+  together: downtime hours in one half against outcome in the other +0.00 (-0.23 to +0.23)
+  weight 1.00 on downtime hours: delivered downtime hours -29% (-50% to +7%), forecast +0%; outcome +2.0 points (-11.9 points to +8.7 points), forecast +19%; 14% of them chosen at even weights too
+  weight 0.75 on downtime hours: delivered downtime hours -1% (-53% to +56%), forecast +0%; outcome -13.9 points (-29.8 points to -3.1 points), forecast -46%; 100% of them chosen at even weights too
+  weight 0.50 on downtime hours: delivered downtime hours -1% (-53% to +56%), forecast +0%; outcome -13.9 points (-29.8 points to -3.1 points), forecast -46%; 100% of them chosen at even weights too
+  weight 0.25 on downtime hours: delivered downtime hours -1% (-53% to +56%), forecast +0%; outcome -13.9 points (-29.8 points to -3.1 points), forecast -46%; 100% of them chosen at even weights too
+  weight 0.00 on downtime hours: delivered downtime hours -1% (-53% to +56%), forecast +0%; outcome -13.9 points (-29.8 points to -3.1 points), forecast -46%; 100% of them chosen at even weights too
+  directed: downtime hours when chosen by it over when chosen by outcome -28% (-61% to +53%); outcome when chosen by it over when chosen by downtime hours -15.9 points (-34.3 points to -2.1 points)

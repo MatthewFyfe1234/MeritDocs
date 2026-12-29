@@ -98,7 +98,7 @@ adds a little work and much waiting; an association, as a task left unfinished b
 
 ### Self-selection
 
-Self-selection (simulation/hot/selection.py, selection.txt):
+Self-selection (testing/sources/hot/selection.py, selection.txt):
 
 | Question | Result |
 |---|---|
@@ -130,7 +130,7 @@ those, none 71%, the hour 74%, the mapper 71%; the descriptors 145%, with the ho
 
 ### The editor as a tool
 
-The editor as a tool (simulation/hot/editors.py, editors.txt): each task's first mapping pass matched to the editor
+The editor as a tool (testing/sources/hot/editors.py, editors.txt): each task's first mapping pass matched to the editor
 of its mapper's changesets for the project (OpenStreetMap's created_by tag), 1,012 tasks (iD 800, JOSM 212, 116 not
 matched). No mapper used both editors on enough tasks to compare them within one mapper, so the tool's effect, apart
 from who chose it, cannot be read here.
@@ -145,7 +145,7 @@ speeds the mapping (17.5% per doubling) without steadying it.
 
 ### The spread around the forecast
 
-The spread around the forecast (simulation/modality.py, modality.txt; work, log errors leave-one-out on 400 tasks a
+The spread around the forecast (testing/forecasting/modality.py, modality.txt; work, log errors leave-one-out on 400 tasks a
 step): mapping and validation unimodal in every setting, with and without the descriptors, the hour and the mapper.
 
 ### Work and waiting apart
@@ -213,7 +213,7 @@ mappers 45% between them, beyond every shuffle, too few with records in both hal
 ### Contention under self-selection
 
 A task locked for mapping by two or more mappers before it was mapped, one letting it go and another taking it, against
-one mapper (simulation.hot.prospecting.contention; 2,486 tasks, 1,325 with 2 or more): 1.57 times their like tasks'
+one mapper (testing.sources.hot.prospecting.contention; 2,486 tasks, 1,325 with 2 or more): 1.57 times their like tasks'
 hours against 0.60, invalidated 46% against 10%; within like tasks (same project, area within a doubling; 24 cells)
 3.15 times, slower in 22 (p < 0.001), invalidated 6 points more. A lock let go may be a mapper stopping and another
 finishing rather than a contest, and a hard task may be let go because it is hard.
@@ -236,7 +236,7 @@ task the first mapper saw at a glance is not recorded.
 
 ### Working time against elapsed time
 
-A control: each step's turnaround read as working time, Monday to Friday 09:00-17:00 (simulation/working_time.py,
+A control: each step's turnaround read as working time, Monday to Friday 09:00-17:00 (testing/forecasting/working_time.py,
 working-time.txt, 2026-12-08; 1,000 steps with one record, 62% starting outside the calendar, volunteers working
 when they choose): a little worse, 82% to 85% (mapping 83% to 91%, validation level).
 
@@ -247,7 +247,7 @@ week's start bounds only its elapsed time, so the forecast is unchanged (135%, 0
 or more steps (jobs-work-bounded.txt).
 
 Turnaround is elapsed, so there the bound applies: during progress (unfolding-turnaround-paired-bounded.txt) after one
-step 1441% to 94% (on the same 235 tasks; rerun 2026-12-17). On the 50 tasks both forecast (simulation/bound_paired.py, bound-paired-turnaround.txt): 1322% to 93%,
+step 1441% to 94% (on the same 235 tasks; rerun 2026-12-17). On the 50 tasks both forecast (testing/forecasting/bound_paired.py, bound-paired-turnaround.txt): 1322% to 93%,
 but 0.96 to 0.00 over at r 0.8 and the bounded median further from the actual in 42 against 8 (p < 0.001). The
 typical error divides by the forecast, so a forecast far too high scores well: as is the forecast runs far short, with
 the bound far long. With weekly folds and tasks left open for months, up to 1,045 running tasks join a fold's past,
@@ -255,7 +255,7 @@ and the bound overshoots. Floors (floors-bounded.txt): none, as before.
 
 Capped, a running step counted only while it has run no longer than its step's 90th percentile, the rest left out as
 backlog (bound-paired-turnaround-cap.txt): on the 50 tasks, 388% and 0.62 over at r 0.8, the bounded median closer
-than as is in 25 against 9 (p 0.009). Both arms given the running tasks (simulation/baseline_bound.py,
+than as is in 25 against 9 (p 0.009). Both arms given the running tasks (testing/forecasting/baseline_bound.py,
 baseline-bound-turnaround[-cap].txt, 112 tasks): uncapped, both overshoot (the model 93%, the baseline 92%, each
 0.01 over at r 0.8), each further than as is (85 against 27, 84 against 28) and the model behind the baseline (further
 in 71 against 41, p 0.006); capped, the model 98% (ratio error 220%, 0.52 over) against the baseline's 1097% (1244%,

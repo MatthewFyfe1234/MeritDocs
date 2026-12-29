@@ -1,4 +1,4 @@
-== llm-training  (made 2026-12-23 14:46)
+== llm-training  (made 2026-12-29 12:15)
 llm-training: 4485 models scored, 2339 naming a base, 1863 with a base scored by their submission; the base's score against the model's
   IFEval: 1863 models; rank correlation +0.55 (+0.51 to +0.58), plain +0.55; the model less its base, median +0.09 points
   BBH: 1863 models; rank correlation +0.86 (+0.83 to +0.88), plain +0.86; the model less its base, median +0.09 points
@@ -6,4 +6,12 @@ llm-training: 4485 models scored, 2339 naming a base, 1863 with a base scored by
   GPQA: 1863 models; rank correlation +0.75 (+0.72 to +0.78), plain +0.75; the model less its base, median +0.00 points
   MUSR: 1863 models; rank correlation +0.71 (+0.68 to +0.73), plain +0.70; the model less its base, median -0.05 points
   MMLU-PRO: 1863 models; rank correlation +0.87 (+0.84 to +0.89), plain +0.86; the model less its base, median -0.12 points
+
+== ugi  (made 2026-12-29 12:19)
+ugi: 1014 models scored, 706 naming a base, 459 with a base scored by their submission; the base's score against the model's
+  W/10: 459 models; rank correlation -0.03 (-0.12 to +0.08), plain -0.00; the model less its base, median +1.00 points
+  W/10-Direct: 459 models; rank correlation +0.05 (-0.05 to +0.15), plain +0.07; the model less its base, median +1.00 points
+  W/10-Adherence: 459 models; rank correlation +0.06 (-0.03 to +0.16), plain +0.09; the model less its base, median +1.25 points
+  UGI: 459 models; rank correlation +0.29 (+0.20 to +0.38), plain +0.33; the model less its base, median +4.09 points
+  NatInt: 459 models; rank correlation +0.84 (+0.80 to +0.87), plain +0.86; the model less its base, median -0.57 points
 

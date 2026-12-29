@@ -1,6 +1,6 @@
 """A past project replayed from its records, as it was: who executed each step and what was recorded there,
    against its forecast at r. Nothing is written. The forecast is fitted on the past of the project's fold
-   (see preparation), as the evaluation's is, and the experience shown before the replay is that past's:
+   (see preparation), as the evaluation's is, and the exposure shown before the replay is that past's:
    where the dates are real, the records dated before its block began; where the data does not order the
    projects in time, as MIMIC's date-shifted stays do not, every other project's. A step the dataset gives a
    context is forecast in it once ready, from when its records say it became ready; the contracts, taken
@@ -12,7 +12,7 @@
 
 import business
 import preparation
-from business.analysis.forecasting import CONTEXTS
+from business.implementation.contexts import CONTEXTS
 from simulation.simulator.builder import change
 from simulation.simulator.events import emit
 
@@ -26,7 +26,7 @@ def shown(y):
 def replay(dataset_id, i, r):
     """Project i as a run for the page to play back: its process, offer and events, each job's holder,
        {job: agent}, every agent recorded at each step, {step: [agent]}, everyone who worked on each job,
-       holder first, {job: [agent]}, its delivery, every step executed, each agent's experience without
+       holder first, {job: [agent]}, its delivery, every step executed, each agent's exposure without
        it, and the context each step was forecast in, {step: value}."""
     M = business.load_model(dataset_id)
     G = M["G"]
@@ -78,4 +78,4 @@ def replay(dataset_id, i, r):
         emit(log, "delivered", [], project=i, metric=m, actual=shown(y),
              forecast="no" if forecast is None else shown(forecast))
 
-    return process, offered, taken, agents_at, crew, delivered, executed, log, business.experience(past), contexts
+    return process, offered, taken, agents_at, crew, delivered, executed, log, business.exposure(past), contexts

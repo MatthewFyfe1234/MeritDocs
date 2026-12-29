@@ -94,7 +94,7 @@ the product code most). No agents are recorded.
 
 ### The lot itself as context
 
-The lot itself as context (simulation/material_context.py, material-context.txt; added 2026-11-28): each batch
+The lot itself as context (testing/forecasting/material_context.py, material-context.txt; added 2026-11-28): each batch
 draws one lot of each of four materials, so at each step the lot of each, with the fallback where fewer than 20 past
 batches share it, against the lots shuffled among each step's batches and against the month (consecutive batches
 share a lot within a campaign, so a lot is also a time). On the 468 batches every run forecast, press hours 5% with
@@ -104,7 +104,7 @@ forecast from the batches that drew the same lot does no better than from all of
 
 ### The spread around the forecast
 
-The spread around the forecast (simulation/modality.py, modality.txt; each step's log errors, leave-one-out on 400
+The spread around the forecast (testing/forecasting/modality.py, modality.txt; each step's log errors, leave-one-out on 400
 batches, tested for a second mode holding 5% or more of the records; rerun 2026-12-17): production has one with
 nothing accounted for (22% of batches far shorter, 2.4 hours against 8.5), which the descriptors tell apart (Cramer's
 V 0.88) and remove; with them production is unimodal, with or without the weekday. Start-up unimodal throughout.
@@ -147,7 +147,7 @@ outcome: no warning ahead of time shown.
 
 ### Working time against elapsed time
 
-A check: each step's hours read on weekdays, weekends out (simulation/working_time.py, working-time.txt,
+A check: each step's hours read on weekdays, weekends out (testing/forecasting/working_time.py, working-time.txt,
 2026-12-08; 1,000 steps with one record, 6% starting at a weekend): level, 9% against 10%, as for a line running
 round the clock.
 

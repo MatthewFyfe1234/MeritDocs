@@ -2,7 +2,7 @@
 viewer's models/hospital, distilled with as little reshaping as it allows: its care tree, teams, jobs, steps and the
 products between them, cut to the subset the commonest case types need, each admission a project.
 
-The cut, fixed before any forecast (simulation/mimic_iv/roles_scope.py):
+The cut, fixed before any forecast (testing/sources/mimic_iv/roles_scope.py):
 - the case types: the five commonest billing groups whose admissions are first under a service the hospital model has
   the team for (sepsis, digestive disorders, heart failure, stroke, psychoses), and from 2026-12-01 five more for
   descriptors that should drive what a stay uses (ADDED: GI haemorrhage, coronary bypass, cardiac valve surgery,
@@ -70,14 +70,14 @@ ADDED = ["G.I. HEMORRHAGE", "CORONARY BYPASS", "CARDIAC VALVE & OTH MAJ CARDIOTH
 def admissions():
     """{hadm: billing group} for the cut's admissions: the scope check's five commonest groups and the ADDED ones, at
        most 1,000 of each, evenly spread."""
-    from simulation.mimic_iv.roles_scope import choose, sample
+    from testing.sources.mimic_iv.roles_scope import choose, sample
     chosen, ranked, _ = choose()
     groups = {**chosen, **{g: sorted(hs) for g, hs in ranked if g in ADDED}}
     return {h: g for g, hs in groups.items() for h in sample(hs)}
 
 
 def read():
-    from simulation.mimic_iv.roles_scope import events_of, table
+    from testing.sources.mimic_iv.roles_scope import events_of, table
     of = admissions()
     patients = {}
     info = {}
@@ -105,7 +105,7 @@ def read_more():
        outpatient reading nearest before the admission, hosp/omr) and prior admissions; who made each event the
        records are timed by (poe and prescriptions' ordering provider, the ICU's caregiver), {hadm: {kind: [[time,
        agent]]}}; and the ICU's drugs and fluids started, [[time, item]]."""
-    from simulation.mimic_iv.roles_scope import table
+    from testing.sources.mimic_iv.roles_scope import table
     of = admissions()
     adm, by_subject = {}, defaultdict(list)
     for r in table("hosp/admissions"):
@@ -186,7 +186,7 @@ def read_quantities():
        (hosp/admissions); and, for an arrival through the emergency department, whether its first unit after it was
        an ICU (hosp/transfers), with the time the patient left the department."""
     from datetime import timedelta
-    from simulation.mimic_iv.roles_scope import table
+    from testing.sources.mimic_iv.roles_scope import table
     wanted = set(admissions())
     out = {m: {} for m in QUANTITY}
     admitted = {}
@@ -380,7 +380,7 @@ def read_diagnoses():
        earlier stays, not this stay's, which include what develops during it (an acute kidney injury, partly the
        outcome). The theatre, as the first mimic-iv times it: the first recovery (PACU) or cardiac ICU transfer begins
        on leaving for theatre; a PACU stay ends on leaving recovery, a cardiac ICU's at its OR Received event."""
-    from simulation.mimic_iv.roles_scope import table
+    from testing.sources.mimic_iv.roles_scope import table
     wanted = set(admissions())
     titles = {(r["icd_code"], r["icd_version"]): r["long_title"] for r in table("hosp/d_icd_diagnoses")}
     subject, at = {}, {}
@@ -426,7 +426,7 @@ def clinical_tree(of, links, steps, old_events, old_tree):
     """The specification as intended (see DIAGNOSES): {path: name}, {path: steps it brings}, {path: admissions reaching
        it}, and {hadm: comorbidities}, its maladies and procedures kept where MIN_CASES or more of a type's admissions
        reach them, with their ancestors."""
-    from simulation.mimic_iv.roles_scope import HOSPITAL, paths
+    from testing.sources.mimic_iv.roles_scope import HOSPITAL, paths
     anatomy = json.load(open(HOSPITAL / "authored" / "anatomy.json", encoding="utf-8-sig"))
 
     def place(text):                                     # build_tree's placement: overrides, then the first match
@@ -498,7 +498,7 @@ def clinical_tree(of, links, steps, old_events, old_tree):
         for _, path in ms:
             reached[path].add(h)
     # the route, from the admission (hosp/admissions): through the emergency department, transferred in, or planned
-    from simulation.mimic_iv.roles_scope import table
+    from testing.sources.mimic_iv.roles_scope import table
     for r in table("hosp/admissions"):
         if r["hadm_id"] in of:
             route = "Emergency" if r["edregtime"] else "Transfer" if "TRANSFER" in (r["admission_location"] or "") \
@@ -559,7 +559,7 @@ def read_responses():
        antibiotic prescribed, [time, drug] (hosp/prescriptions); and whether the patient was admitted again within
        READMIT_DAYS of leaving, [discharge, "Yes" or "No"], a death left out (hosp/admissions)."""
     from datetime import timedelta
-    from simulation.mimic_iv.roles_scope import table
+    from testing.sources.mimic_iv.roles_scope import table
     wanted = set(admissions())
     items = {item for _, _, item, _, _, _ in EFFECTS.values()}
     series = defaultdict(lambda: defaultdict(list))
@@ -597,7 +597,7 @@ def read_ventilation():
     """{hadm: [first start, hours, machines]}: the ventilation the ICU records for each of the cut's admissions
        (icu/procedureevents, Invasive and Non-invasive Ventilation, start to end), summed over its spells
        (2026-12-02): a quantity at the respiratory therapist's step, drawing on the machines used, tools."""
-    from simulation.mimic_iv.roles_scope import table
+    from testing.sources.mimic_iv.roles_scope import table
     wanted = set(admissions())
     label = {r["itemid"]: r["label"] for r in table("icu/d_items")}
     out = {}
@@ -634,13 +634,13 @@ RESPONSE = {"potassium fall": (DIALYSIS, "dialysis hours", ("episode", "Hemodial
 
 
 def read_extensions():
-    """From the first mimic-iv's cached extracts of the full tables (simulation/mimic_iv/source.py, filters.py), for
+    """From the first mimic-iv's cached extracts of the full tables (testing/sources/mimic_iv/source.py, filters.py), for
        the cut's admissions: every order of the ORDERS drugs with the lab before it; each RESPONSE's dose and the lab
        before and after; each stay's first CRRT filter's life (until a change, a run ending first censored and left
        out) and its transmembrane pressure 2 to 6 hours in, the filter's early wear."""
     import polars as pl
-    from simulation.mimic_iv import filters as F
-    from simulation.mimic_iv.source import episodes, more_labs, orders, read, timed_labs
+    from testing.sources.mimic_iv import filters as F
+    from testing.sources.mimic_iv.source import episodes, more_labs, orders, read, timed_labs
     wanted = {int(h) for h in admissions()}
     labs = pl.concat([timed_labs().select("hadm_id", pl.col("lab").alias("name"), pl.col("time").cast(pl.Utf8),
                                           "value"),
@@ -720,7 +720,7 @@ def read_snn():
        dates stand for), the first ICU stay's unit and its start (icu/icustays), and the creatinine during the stay
        (hosp/labevents, from the admission to the discharge): the highest and the last, each with its time."""
     import polars as pl
-    from simulation.mimic_iv.source import read as table, timed_labs
+    from testing.sources.mimic_iv.source import read as table, timed_labs
     wanted = set(admissions())
     def rows(name, columns):                              # in the order asked, whatever the table's
         return table(name, columns).select(columns).iter_rows()
@@ -790,8 +790,8 @@ def span(ev, start, end):
 
 
 def derive():
-    from simulation.mimic_iv.roles_scope import HOSPITAL, kinds_at, master, paths, timing
-    from simulation.mimic_iv.roles_scope import build as build_tree
+    from testing.sources.mimic_iv.roles_scope import HOSPITAL, kinds_at, master, paths, timing
+    from testing.sources.mimic_iv.roles_scope import build as build_tree
     CACHE.parent.mkdir(parents=True, exist_ok=True)
     if not (TREE / "care_tree.json").is_file():           # the hospital model's builder on the cut's admissions
         build_tree(set(admissions()))

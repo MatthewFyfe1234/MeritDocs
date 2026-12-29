@@ -10,7 +10,7 @@ order's type and the tree's trunk diameter. Results go below, each under its own
 In the sample of one planting space in ten, 1,424 orders have the outcome (42% with a defect): thin for the agent
 tests. The full data would give about ten times as many.
 
-## To do
+## The tests
 
 1. Where improvement is needed: steps ranked by unexplained spread around the forecast, scaled by volume; the ranking
    held between random halves. `step_spread nyc-trees`

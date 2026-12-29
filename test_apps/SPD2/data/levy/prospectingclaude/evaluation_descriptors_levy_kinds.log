@@ -1,0 +1,34 @@
+
+descriptors-numerical-hours: levy hours, 155 projects tested
+  whole project: model 33%, baseline 34%, scored on 144 (forecast: model 155, baseline 144, both 144)
+  over at r 0.5 (nominal 0.50): model 0.41, baseline 0.49
+  over at r 0.8 (nominal 0.20): model 0.17, baseline 0.25
+  over at r 0.9 (nominal 0.10): model 0.12, baseline 0.17
+  step final-qc (n 155): model 65%, plain 69%, over at r 0.5 / 0.8 0.53 / 0.19
+  step fix (n 4): model 195%, plain 68%, over at r 0.5 / 0.8 0.50 / 0.50
+  step flat-grinding (n 52): model 57%, plain 67%, over at r 0.5 / 0.8 0.50 / 0.19
+  step heat (n 6): model 97%, plain 1666%, over at r 0.5 / 0.8 0.67 / 0.50
+  step lapping (n 108): model 52%, plain 59%, over at r 0.5 / 0.8 0.49 / 0.20
+  step laser (n 134): model 51%, plain 54%, over at r 0.5 / 0.8 0.49 / 0.20
+  step machining (n 136): model 40%, plain 57%, over at r 0.5 / 0.8 0.51 / 0.20
+  step machining-qc (n 136): model 51%, plain 53%, over at r 0.5 / 0.8 0.48 / 0.22
+  step packing (n 155): model 12%, plain 0%, over at r 0.5 / 0.8 0.51 / 0.21
+  step round-grinding (n 93): model 48%, plain 70%, over at r 0.5 / 0.8 0.48 / 0.20
+
+descriptors-categorical-hours: levy hours, 155 projects tested
+  whole project: model 48%, baseline 63%, scored on 150 (forecast: model 150, baseline 155, both 150)
+  over at r 0.5 (nominal 0.50): model 0.38, baseline 0.50
+  over at r 0.8 (nominal 0.20): model 0.21, baseline 0.21
+  over at r 0.9 (nominal 0.10): model 0.17, baseline 0.13
+  step final-qc (n 155): model 67%, plain 69%, over at r 0.5 / 0.8 0.52 / 0.19
+  step fix (n 4): model 55%, plain 68%, over at r 0.5 / 0.8 0.50 / 0.50
+  step flat-grinding (n 52): model 68%, plain 66%, over at r 0.5 / 0.8 0.52 / 0.24
+  step heat (n 6): model 66%, plain 3234%, over at r 0.5 / 0.8 0.60 / 0.40
+  step lapping (n 108): model 61%, plain 58%, over at r 0.5 / 0.8 0.49 / 0.21
+  step laser (n 134): model 59%, plain 56%, over at r 0.5 / 0.8 0.51 / 0.21
+  step machining (n 136): model 55%, plain 55%, over at r 0.5 / 0.8 0.51 / 0.21
+  step machining-qc (n 136): model 55%, plain 53%, over at r 0.5 / 0.8 0.46 / 0.20
+  step packing (n 155): model 0%, plain 0%, over at r 0.5 / 0.8 0.65 / 0.21
+  step round-grinding (n 93): model 59%, plain 70%, over at r 0.5 / 0.8 0.53 / 0.25
+
+levy: not scored together, levy: not to be compared, made before the forecasting code of 2026-12-29 11:50 and the others after: descriptors-on-hours.json, descriptors-off-hours.json

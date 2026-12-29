@@ -8,7 +8,7 @@ specification built as the hospital model intends it. 10,000 admissions of ten c
 
 ### The cut
 
-Fixed before any forecast was run on the dataset (simulation/mimic_iv/roles_scope.py, importers/import_mimic_hospital.py):
+Fixed before any forecast was run on the dataset (testing/sources/mimic_iv/roles_scope.py, importers/import_mimic_hospital.py):
 
 - The five commonest billing groups (HCFA DRG, its severity dropped) whose admissions are first under a service the
   hospital model has the team for: sepsis, digestive disorders, heart failure, stroke, psychoses. Vaginal delivery and

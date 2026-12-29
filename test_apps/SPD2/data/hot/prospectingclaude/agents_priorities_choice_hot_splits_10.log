@@ -1,0 +1,19 @@
+hot: 28 agents at a step (25 agents, 2 steps), work and outcome; lower is better on both, 95% intervals
+  together: work in one half against outcome in the other -0.09 (-0.34 to +0.21)
+  weight 1.00 on work: delivered work -6% (-56% to +100%), forecast -21%; outcome -2.9 points (-14.9 points to +8.3 points), forecast +101%; 0% of them chosen at even weights too
+  weight 0.75 on work: delivered work +35% (-26% to +144%), forecast +8%; outcome -8.6 points (-16.5 points to -2.7 points), forecast -79%; 100% of them chosen at even weights too
+  weight 0.50 on work: delivered work +35% (-26% to +144%), forecast +8%; outcome -8.6 points (-16.5 points to -2.7 points), forecast -79%; 100% of them chosen at even weights too
+  weight 0.25 on work: delivered work +35% (-26% to +144%), forecast +8%; outcome -8.6 points (-16.5 points to -2.7 points), forecast -79%; 100% of them chosen at even weights too
+  weight 0.00 on work: delivered work +35% (-26% to +144%), forecast +8%; outcome -8.6 points (-16.5 points to -2.7 points), forecast -79%; 100% of them chosen at even weights too
+  directed: work when chosen by it over when chosen by outcome -31% (-74% to +69%); outcome when chosen by it over when chosen by work -5.8 points (-20.8 points to +8.2 points)
+  split 1 of 10
+  split 2 of 10
+  split 3 of 10
+  split 4 of 10
+  split 5 of 10
+  split 6 of 10
+  split 7 of 10
+  split 8 of 10
+  split 9 of 10
+  split 10 of 10
+  over 10 random halves, median (range): together -0.12 (-0.25 to -0.06); directed, the metric -0.507 (-1.134 to -0.085), the second -0.117 (-0.178 to -0.049) (in its units, below zero the choice by it better)

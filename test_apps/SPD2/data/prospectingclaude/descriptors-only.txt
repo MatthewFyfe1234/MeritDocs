@@ -57,57 +57,87 @@ descriptors-only-model-MMLU-PRO: llm-training MMLU-PRO, 500 projects tested
   over at r 0.9 (nominal 0.10): model 0.06, baseline 0.11
   step leaderboard (n 500): model 84%, plain 84%, over at r 0.5 / 0.8 0.17 / 0.11
 
-== llm-training MMLU-PRO MMLU-PRO  (made 2026-12-28 20:14)
+== llm-training MMLU-PRO MMLU-PRO  (made 2026-12-29 12:58)
 
 descriptors-only-MMLU-PRO-MMLU-PRO: llm-training MMLU-PRO, 500 projects tested
-  whole project: model 8%, baseline 8%, scored on 346 (forecast: model 346, baseline 346, both 346)
-  over at r 0.5 (nominal 0.50): model 0.56, baseline 0.61
-  over at r 0.8 (nominal 0.20): model 0.24, baseline 0.25
-  over at r 0.9 (nominal 0.10): model 0.09, baseline 0.11
-  step leaderboard (n 500): model 8%, plain 58%, over at r 0.5 / 0.8 0.56 / 0.24
+  whole project: model 11%, baseline 11%, scored on 318 (forecast: model 318, baseline 322, both 318)
+  over at r 0.5 (nominal 0.50): model 0.47, baseline 0.57
+  over at r 0.8 (nominal 0.20): model 0.24, baseline 0.27
+  over at r 0.9 (nominal 0.10): model 0.13, baseline 0.09
+  step continuing (n 8): model 9%, plain 31%, over at r 0.5 / 0.8 1.00 / 0.00
+  step fine-tuning (n 301): model 19%, plain 63%, over at r 0.5 / 0.8 0.50 / 0.26
+  step from-scratch (n 33): model 88%, plain 86%, over at r 0.5 / 0.8 0.50 / 0.00
+  step merging (n 158): model 5%, plain 33%, over at r 0.5 / 0.8 0.42 / 0.24
 
-== llm-training GPQA GPQA  (made 2026-12-23 17:38)
+== llm-training GPQA GPQA  (made 2026-12-29 12:52)
 
 descriptors-only-GPQA-GPQA: llm-training GPQA, 500 projects tested
-  whole project: model 31%, baseline 30%, scored on 346 (forecast: model 346, baseline 346, both 346)
-  over at r 0.5 (nominal 0.50): model 0.61, baseline 0.58
-  over at r 0.8 (nominal 0.20): model 0.29, baseline 0.29
-  over at r 0.9 (nominal 0.10): model 0.20, baseline 0.20
-  step leaderboard (n 500): model 31%, plain 68%, over at r 0.5 / 0.8 0.61 / 0.29
+  whole project: model 32%, baseline 34%, scored on 318 (forecast: model 318, baseline 322, both 318)
+  over at r 0.5 (nominal 0.50): model 0.47, baseline 0.55
+  over at r 0.8 (nominal 0.20): model 0.24, baseline 0.25
+  over at r 0.9 (nominal 0.10): model 0.17, baseline 0.15
+  step continuing (n 8): model 59%, plain 51%, over at r 0.5 / 0.8 0.00 / 0.00
+  step fine-tuning (n 301): model 40%, plain 72%, over at r 0.5 / 0.8 0.45 / 0.21
+  step from-scratch (n 33): model 100%, plain 100%, over at r 0.5 / 0.8 0.33 / 0.17
+  step merging (n 158): model 17%, plain 56%, over at r 0.5 / 0.8 0.53 / 0.30
 
-== llm-training IFEval IFEval  (made 2026-12-28 20:14)
+== llm-training IFEval IFEval  (made 2026-12-29 13:00)
 
 descriptors-only-IFEval-IFEval: llm-training IFEval, 500 projects tested
-  whole project: model 32%, baseline 28%, scored on 346 (forecast: model 346, baseline 346, both 346)
-  over at r 0.5 (nominal 0.50): model 0.38, baseline 0.40
-  over at r 0.8 (nominal 0.20): model 0.23, baseline 0.23
-  over at r 0.9 (nominal 0.10): model 0.16, baseline 0.18
-  step leaderboard (n 500): model 32%, plain 44%, over at r 0.5 / 0.8 0.38 / 0.23
+  whole project: model 28%, baseline 31%, scored on 318 (forecast: model 318, baseline 322, both 318)
+  over at r 0.5 (nominal 0.50): model 0.47, baseline 0.45
+  over at r 0.8 (nominal 0.20): model 0.29, baseline 0.23
+  over at r 0.9 (nominal 0.10): model 0.19, baseline 0.14
+  step continuing (n 8): model 47%, plain 59%, over at r 0.5 / 0.8 0.75 / 0.75
+  step fine-tuning (n 301): model 37%, plain 43%, over at r 0.5 / 0.8 0.41 / 0.24
+  step from-scratch (n 33): model 25%, plain 24%, over at r 0.5 / 0.8 0.42 / 0.17
+  step merging (n 158): model 18%, plain 37%, over at r 0.5 / 0.8 0.54 / 0.35
 
-== llm-training BBH BBH  (made 2026-12-28 20:12)
+== llm-training BBH BBH  (made 2026-12-29 13:02)
 
 descriptors-only-BBH-BBH: llm-training BBH, 500 projects tested
-  whole project: model 10%, baseline 10%, scored on 346 (forecast: model 346, baseline 346, both 346)
-  over at r 0.5 (nominal 0.50): model 0.51, baseline 0.51
-  over at r 0.8 (nominal 0.20): model 0.20, baseline 0.20
-  over at r 0.9 (nominal 0.10): model 0.10, baseline 0.12
-  step leaderboard (n 500): model 10%, plain 46%, over at r 0.5 / 0.8 0.51 / 0.20
+  whole project: model 11%, baseline 13%, scored on 318 (forecast: model 318, baseline 322, both 318)
+  over at r 0.5 (nominal 0.50): model 0.46, baseline 0.52
+  over at r 0.8 (nominal 0.20): model 0.19, baseline 0.20
+  over at r 0.9 (nominal 0.10): model 0.11, baseline 0.07
+  step continuing (n 8): model 30%, plain 37%, over at r 0.5 / 0.8 0.50 / 0.00
+  step fine-tuning (n 301): model 15%, plain 66%, over at r 0.5 / 0.8 0.46 / 0.14
+  step from-scratch (n 33): model 73%, plain 68%, over at r 0.5 / 0.8 0.33 / 0.00
+  step merging (n 158): model 6%, plain 20%, over at r 0.5 / 0.8 0.48 / 0.29
 
-== llm-training MATH Lvl 5 MATH Lvl 5  (made 2026-12-28 20:12)
+== llm-training MATH Lvl 5 MATH Lvl 5  (made 2026-12-29 13:02)
 
 descriptors-only-MATH-Lvl-5-MATH Lvl 5: llm-training MATH Lvl 5, 500 projects tested
-  whole project: model 25%, baseline 24%, scored on 346 (forecast: model 346, baseline 346, both 346)
-  over at r 0.5 (nominal 0.50): model 0.42, baseline 0.45
-  over at r 0.8 (nominal 0.20): model 0.27, baseline 0.29
-  over at r 0.9 (nominal 0.10): model 0.24, baseline 0.25
-  step leaderboard (n 500): model 25%, plain 119%, over at r 0.5 / 0.8 0.42 / 0.27
+  whole project: model 33%, baseline 30%, scored on 318 (forecast: model 318, baseline 322, both 318)
+  over at r 0.5 (nominal 0.50): model 0.52, baseline 0.50
+  over at r 0.8 (nominal 0.20): model 0.32, baseline 0.28
+  over at r 0.9 (nominal 0.10): model 0.26, baseline 0.21
+  step continuing (n 8): model 80%, plain 55%, over at r 0.5 / 0.8 0.50 / 0.25
+  step fine-tuning (n 301): model 40%, plain 125%, over at r 0.5 / 0.8 0.48 / 0.29
+  step from-scratch (n 33): model 63%, plain 60%, over at r 0.5 / 0.8 0.42 / 0.25
+  step merging (n 158): model 20%, plain 95%, over at r 0.5 / 0.8 0.57 / 0.37
 
-== llm-training MUSR MUSR  (made 2026-12-23 17:38)
+== llm-training MUSR MUSR  (made 2026-12-29 12:55)
 
 descriptors-only-MUSR-MUSR: llm-training MUSR, 500 projects tested
-  whole project: model 26%, baseline 30%, scored on 346 (forecast: model 346, baseline 346, both 346)
-  over at r 0.5 (nominal 0.50): model 0.48, baseline 0.47
+  whole project: model 24%, baseline 30%, scored on 318 (forecast: model 318, baseline 322, both 318)
+  over at r 0.5 (nominal 0.50): model 0.39, baseline 0.43
   over at r 0.8 (nominal 0.20): model 0.14, baseline 0.14
-  over at r 0.9 (nominal 0.10): model 0.08, baseline 0.09
-  step leaderboard (n 500): model 26%, plain 46%, over at r 0.5 / 0.8 0.48 / 0.14
+  over at r 0.9 (nominal 0.10): model 0.07, baseline 0.07
+  step continuing (n 8): model 58%, plain 53%, over at r 0.5 / 0.8 0.25 / 0.25
+  step fine-tuning (n 301): model 35%, plain 54%, over at r 0.5 / 0.8 0.32 / 0.11
+  step from-scratch (n 33): model 56%, plain 58%, over at r 0.5 / 0.8 0.33 / 0.08
+  step merging (n 158): model 13%, plain 19%, over at r 0.5 / 0.8 0.49 / 0.17
+
+== llm-training model MMLU-PRO  (made 2026-12-29 12:52)
+
+descriptors-only-model-MMLU-PRO: llm-training MMLU-PRO, 500 projects tested
+  whole project: model 46%, baseline 50%, scored on 84 (forecast: model 322, baseline 84, both 84)
+  over at r 0.5 (nominal 0.50): model 0.37, baseline 0.42
+  over at r 0.8 (nominal 0.20): model 0.14, baseline 0.13
+  over at r 0.9 (nominal 0.10): model 0.11, baseline 0.06
+  step continuing (n 8): model 31%, plain 31%, over at r 0.5 / 0.8 0.00 / 0.00
+  step fine-tuning (n 301): model 64%, plain 63%, over at r 0.5 / 0.8 0.51 / 0.36
+  step from-scratch (n 33): model 87%, plain 85%, over at r 0.5 / 0.8 0.44 / 0.06
+  step merging (n 158): model 33%, plain 33%, over at r 0.5 / 0.8 0.76 / 0.59
 
