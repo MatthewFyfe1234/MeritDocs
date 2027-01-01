@@ -8,7 +8,7 @@ washington: against the forecast, the year and the contract amount band held; 95
   firms a project (7008 projects of two steps or more, 848 clients, a median 3 firms on 4 steps; 21222 steps read, 17181 left out, one span for several): days a step +25.8% (+11.7% to +42.6%) for each doubling
   firms a project (7635 projects of two steps or more, 930 clients, a median 3 firms on 4 steps; 37008 steps read, 698 left out, one span for several): labour hours a step -5.9% (-12.5% to +1.7%) for each doubling
 
-== sf-buildings  (made 2026-12-29 13:52)
+== sf-buildings  (made 2026-12-29 22:36)
 sf-buildings: against the forecast, the year and the stories band held; 95% intervals
   size, across agents (14989 steps, 2466 agents, a median 7 projects in the year before): days -0.4% (-3.2% to +2.7%) for each doubling
   size, within the agent (3964 steps, 152 agents with 10+ at a step): days -7.3% (-22.6% to +15.8%) for each doubling
@@ -44,7 +44,7 @@ hot: against the forecast, the year and the area band held; 95% intervals
   age, across agents (2537 steps, 261 agents first seen from 2020, a median 0.0 years old): work -22.4% (-66.6% to +156.5%) for each doubling of years plus one
   age, its size held: work -21.1% (-62.2% to +83.2%) for each doubling of years plus one
 
-== moodle  (made 2026-12-29 13:52)
+== moodle  (made 2026-12-29 22:28)
 moodle: against the forecast, the year and the description words band held; 95% intervals
   size, across agents (46606 steps, 226 agents, a median 283 projects in the year before): work -8.5% (-13.7% to -1.4%) for each doubling
   size, within the agent (46033 steps, 95 agents with 10+ at a step): work -9.1% (-13.4% to -3.9%) for each doubling
@@ -58,11 +58,11 @@ cincinnati-fleet: against the forecast, the year and the meter band held; 95% in
   size, within the agent (27761 steps, 22 agents with 10+ at a step): downtime hours -7.5% (-33.1% to +42.0%) for each doubling
   size, within the agent, its speed in the year before held (27753 steps, 22 agents): downtime hours +5.1% (-11.4% to +31.6%) for each doubling
 
-== llm-training  (made 2026-12-29 13:52)
+== llm-training  (made 2026-12-31 00:24)
 llm-training: against the forecast, the year and the model.parameters band held; 95% intervals
-  size, across agents (2131 steps, 114 agents, a median 47 projects in the year before): minutes +2.4% (-3.1% to +9.7%) for each doubling
-  size, within the agent (1916 steps, 37 agents with 10+ at a step): minutes -1.9% (-9.5% to +2.2%) for each doubling
-  size, within the agent, its speed in the year before held (1763 steps, 35 agents): minutes -15.1% (-33.4% to +3.9%) for each doubling
+  size, across agents (716 steps, 114 agents, a median 9 projects in the year before): minutes +8.5% (-10.2% to +29.6%) for each doubling
+  size, within the agent (436 steps, 22 agents with 10+ at a step): minutes -31.1% (-58.7% to +27.1%) for each doubling
+  size, within the agent, its speed in the year before held (415 steps, 22 agents): minutes -39.6% (-69.1% to +82.2%) for each doubling
 
 == hot clustered  (made 2026-12-29 05:59)
 hot: against the forecast, the year and the area band held; each reading against 200 worlds with each agent's level and yearly spells kept, no longer falling when it was large or old
@@ -80,7 +80,7 @@ taipei: against the forecast, the year and the basement.levels band held; each r
   age, its size held: days -1.6% (-4.9% to +1.8%) for each doubling, p 0.363, does not count
   size, within the agent, its speed held: days +3.0% (-2.1% to +8.3%) for each doubling, p 0.264, does not count
 
-== sf-buildings clustered  (made 2026-12-29 05:24)
+== sf-buildings clustered  (made 2026-12-29 23:02)
 sf-buildings: against the forecast, the year and the stories band held; each reading against 200 worlds with each agent's level and yearly spells kept, no longer falling when it was large or old
   size, across agents: days -0.4% (-4.6% to +4.0%) for each doubling, p 0.891, does not count
   size, within the agent: days -7.3% (-16.6% to +3.0%) for each doubling, p 0.144, does not count
@@ -108,7 +108,7 @@ washington: against the forecast, the year and the contract amount band held; ea
   age, its size held: days +5.7% (-10.2% to +24.4%) for each doubling, p 0.512, does not count
   size, within the agent, its speed held: days -2.6% (-7.4% to +2.6%) for each doubling, p 0.313, does not count
 
-== moodle clustered  (made 2026-12-29 05:17)
+== moodle clustered  (made 2026-12-29 23:03)
 moodle: against the forecast, the year and the description words band held; each reading against 200 worlds with each agent's level and yearly spells kept, no longer falling when it was large or old
   size, across agents: work -8.5% (-19.7% to +4.3%) for each doubling, p 0.219, does not count
   size, within the agent: work -9.1% (-16.9% to -0.6%) for each doubling, p 0.060, does not count
@@ -122,9 +122,9 @@ cincinnati-fleet: against the forecast, the year and the meter band held; each r
   size, within the agent: downtime hours -7.5% (-23.1% to +11.2%) for each doubling, p 0.408, does not count
   size, within the agent, its speed held: downtime hours +5.1% (-8.4% to +20.5%) for each doubling, p 0.493, does not count
 
-== llm-training clustered  (made 2026-12-29 12:11)
+== llm-training clustered  (made 2026-12-31 00:24)
 llm-training: against the forecast, the year and the model.parameters band held; each reading against 200 worlds with each agent's level and yearly spells kept, no longer falling when it was large or old
-  size, across agents: minutes +2.4% (-11.5% to +18.6%) for each doubling, p 0.761, does not count
-  size, within the agent: minutes -1.9% (-3.9% to +0.2%) for each doubling, p 0.085, does not count
-  size, within the agent, its speed held: minutes -15.1% (-22.4% to -7.2%) for each doubling, p 0.005
+  size, across agents: minutes +8.5% (-33.6% to +77.2%) for each doubling, p 0.761, does not count
+  size, within the agent: minutes -31.1% (-47.4% to -9.8%) for each doubling, p 0.020
+  size, within the agent, its speed held: minutes -39.6% (-60.6% to -7.4%) for each doubling, p 0.015
 

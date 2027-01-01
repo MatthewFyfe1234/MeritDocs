@@ -123,3 +123,25 @@ labour hours, both costs; not yet run.
 
 - The components begun later than half the median project's span, 6,509 projects forecast: Brier skill +0.10 given its
   descriptors, +0.08 from its selection alone, against the base rate.
+
+### Reading a deviation
+
+`deviation_read washington days`, 12,015 steps of 1,430 projects, leave-one-out, 1,490 of zero days (counted within
+their limit; rerun 2026-12-30 after a review found them left out). A lead: no pass mark was set before it ran.
+
+- Each step runs over r 0.8 26%, not 20%. Projects with a step over run above independence's share: 4 steps 53%
+  against 59%, 5 73% against 67%, 6 or more 83% against 74%.
+- One step's deviation says much here: after a step over, the next runs over 43%; after one within, 21%. The rest of
+  the project runs over its medians' sum 58% against 44%.
+- The next step's forecast scaled by the last step's log ratio (slope 0.15 to 0.19, fitted on the other half):
+  typical error 110% against 114%, nearer on 4,399, further on 3,298 (p < 0.001), over 0.28 both. Judging against
+  what was received helps a little.
+
+### Trialling a variant
+
+`variant_trial washington days`, 66 values first appearing after a step's first tenth, each with 20 or more projects.
+A lead: no pass mark was set before it ran.
+
+- The variant against the others in its own period, and against all before it: the period's conditions move the
+  reading by a median 1.16 times; the two disagree in sign on 9%; before/after reads the variant 10% or more better
+  than the same period on 55%. The values are descriptors (contract type, county, agency), not methods chosen.

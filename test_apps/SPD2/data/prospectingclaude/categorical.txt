@@ -1,32 +1,84 @@
-== scales  (made 2026-12-29 10:26)
-scales ruling, at most 500 projects, reading answered, conference, defence, dismissal-motion, dismissal-opposition, dismissal-ruling, judgment-motion, judgment-opposition, judgment-ruling, plaintiff, resolution, resolution.case type, resolution.jury demand, resolution.origin, resolution.pro se plaintiff, rulings, settlement-concern
-  mtd-ruling, granted (327 forecast, 66% took it): Brier model 0.220, base rate 0.226, skill +0.03
-    calibration: 0.3-0.5: forecast 0.47, took 0.50 (n 6) | 0.5-1.0: forecast 0.66, took 0.66 (n 321)
-  sj-ruling, granted (63 forecast, 81% took it): Brier model 0.261, base rate 0.266, skill +0.02
-    calibration: 0.0-0.1: forecast 0.00, took 1.00 (n 5) | 0.3-0.5: forecast 0.49, took 0.75 (n 12) | 0.5-1.0: forecast 0.66, took 0.80 (n 46)
+== modded-nanogpt  (made 2026-12-30 14:44)
+modded-nanogpt accepted, at most 106 projects
+  review, yes (44 forecast, 93% took it): Brier model 0.065, base rate 0.071, skill +0.08
+    calibration: 0.5-1.0: forecast 0.92, took 0.93 (n 44)
 
-== hot  (made 2026-12-29 10:26)
+== lb-evaluation  (made 2026-12-30 14:43)
+lb-evaluation failed, at most 500 projects, reading model.architecture, model.chat template, model.failed before, model.parameters, model.precision, model.sent by the owner, model.type, model.weight type
+  evaluation, yes (500 forecast, 24% took it): Brier model 0.204, base rate 0.203, skill -0.01
+    calibration: 0.0-0.1: forecast 0.02, took 0.30 (n 73) | 0.1-0.2: forecast 0.16, took 0.25 (n 190) | 0.2-0.3: forecast 0.25, took 0.20 (n 140) | 0.3-0.5: forecast 0.39, took 0.22 (n 79) | 0.5-1.0: forecast 0.54, took 0.33 (n 18)
+
+== hot  (made 2026-12-30 16:16)
 hot outcome, at most 500 projects
   validate, invalidated (50 forecast, 4% took it): Brier model 0.064, base rate 0.069, skill +0.08
     calibration: 0.0-0.1: forecast 0.05, took 0.06 (n 34) | 0.2-0.3: forecast 0.28, took 0.00 (n 15) | 0.3-0.5: forecast 0.33, took 0.00 (n 1)
   map, bad imagery (60 forecast, 0% took it): Brier model 0.001, base rate 0.003, skill +0.57
     calibration: 0.0-0.1: forecast 0.03, took 0.00 (n 60)
 
-== llm-training safeguards removed uses=base.safeguards_removed,base.owner all=base.safeguards_removed:no  (made 2026-12-29 12:11)
+== scales  (made 2026-12-30 15:54)
+scales ruling, at most 500 projects, reading answered, conference, defence, dismissal-motion, dismissal-opposition, dismissal-ruling, judgment-motion, judgment-opposition, judgment-ruling, plaintiff, resolution, resolution.case type, resolution.jury demand, resolution.origin, resolution.pro se plaintiff, rulings, settlement-concern
+  mtd-ruling, granted (327 forecast, 66% took it): Brier model 0.220, base rate 0.226, skill +0.03
+    calibration: 0.3-0.5: forecast 0.47, took 0.50 (n 6) | 0.5-1.0: forecast 0.66, took 0.66 (n 321)
+  sj-ruling, granted (63 forecast, 81% took it): Brier model 0.261, base rate 0.266, skill +0.02
+    calibration: 0.0-0.1: forecast 0.00, took 1.00 (n 5) | 0.3-0.5: forecast 0.49, took 0.75 (n 12) | 0.5-1.0: forecast 0.66, took 0.80 (n 46)
+
+== moodle  (made 2026-12-30 01:19)
+moodle failed, at most 500 projects
+  peer-review, 1.0 (370 forecast, 66% took it): Brier model 0.231, base rate 0.225, skill -0.02
+    calibration: 0.0-0.1: forecast 0.00, took 1.00 (n 1) | 0.5-1.0: forecast 0.76, took 0.66 (n 369)
+  test, 1.0 (490 forecast, 3% took it): Brier model 0.031, base rate 0.032, skill +0.03
+    calibration: 0.0-0.1: forecast 0.04, took 0.03 (n 456) | 0.1-0.2: forecast 0.12, took 0.00 (n 27) | 0.2-0.3: forecast 0.23, took 0.25 (n 4) | 0.3-0.5: forecast 0.38, took 0.00 (n 2) | 0.5-1.0: forecast 0.91, took 1.00 (n 1)
+
+== llm-training safeguards removed uses=base.safeguards_removed,base.owner all=base.safeguards_removed:no  (made 2026-12-31 00:24)
 llm-training safeguards removed, at most 500 projects, reading base.owner, base.safeguards removed
   upload, yes (247 forecast, 3% took it): Brier model 0.032, base rate 0.032, skill +0.00
     where every base.safeguards removed is no (70, 4.3% took it): Brier model 0.042, base rate 0.042, skill -0.00
     calibration: 0.0-0.1: forecast 0.01, took 0.03 (n 247)
 
-== llm-training safeguards removed all=base.safeguards_removed:no  (made 2026-12-29 12:50)
+== llm-training safeguards removed all=base.safeguards_removed:no  (made 2026-12-31 00:24)
 llm-training safeguards removed, at most 500 projects, reading BBH drawn from continuing, BBH drawn from fine-tuning, BBH drawn from from-scratch, BBH drawn from merging, GPQA drawn from continuing, GPQA drawn from fine-tuning, GPQA drawn from from-scratch, GPQA drawn from merging, IFEval drawn from continuing, IFEval drawn from fine-tuning, IFEval drawn from from-scratch, IFEval drawn from merging, MATH Lvl 5 drawn from continuing, MATH Lvl 5 drawn from fine-tuning, MATH Lvl 5 drawn from from-scratch, MATH Lvl 5 drawn from merging, MMLU-PRO drawn from continuing, MMLU-PRO drawn from fine-tuning, MMLU-PRO drawn from from-scratch, MMLU-PRO drawn from merging, MUSR drawn from continuing, MUSR drawn from fine-tuning, MUSR drawn from from-scratch, MUSR drawn from merging, continued, finetuning, finetuning.kind, merge, merge.method, model.architecture, model.datasets, model.generation, model.mixture of experts, model.parameters, model.precision, scratch
   upload, yes (326 forecast, 7% took it): Brier model 0.065, base rate 0.065, skill -0.01
     where every base.safeguards removed is no (143, 2.8% took it): Brier model 0.029, base rate 0.028, skill -0.04
     calibration: 0.0-0.1: forecast 0.02, took 0.07 (n 312) | 0.1-0.2: forecast 0.11, took 0.10 (n 10) | 0.2-0.3: forecast 0.23, took 0.00 (n 4)
 
-== llm-training safeguards removed uses=base.safeguards_removed all=base.safeguards_removed:no  (made 2026-12-29 12:11)
+== llm-training safeguards removed uses=base.safeguards_removed all=base.safeguards_removed:no  (made 2026-12-31 00:24)
 llm-training safeguards removed, at most 500 projects, reading base.safeguards removed
   upload, yes (462 forecast, 5% took it): Brier model 0.047, base rate 0.048, skill +0.02
     where every base.safeguards removed is no (172, 2.9% took it): Brier model 0.029, base rate 0.029, skill -0.00
     calibration: 0.0-0.1: forecast 0.02, took 0.05 (n 456) | 0.2-0.3: forecast 0.25, took 0.33 (n 6)
+
+== lb-evaluation failed uses=model.parameters,model.precision,model.weight_type,model.architecture,model.type,model.chat_template,model.sent_by_the_owner  (made 2026-12-30 18:44)
+lb-evaluation failed, at most 500 projects, reading model.architecture, model.chat template, model.parameters, model.precision, model.sent by the owner, model.type, model.weight type
+  evaluation, yes (500 forecast, 24% took it): Brier model 0.204, base rate 0.203, skill -0.01
+    calibration: 0.0-0.1: forecast 0.01, took 0.34 (n 64) | 0.1-0.2: forecast 0.16, took 0.24 (n 188) | 0.2-0.3: forecast 0.25, took 0.20 (n 152) | 0.3-0.5: forecast 0.39, took 0.22 (n 78) | 0.5-1.0: forecast 0.56, took 0.33 (n 18)
+
+== llm-training safeguards removed uses=model.owner  (made 2026-12-31 00:24)
+llm-training safeguards removed, at most 500 projects, reading model.owner
+  upload, yes (111 forecast, 7% took it): Brier model 0.070, base rate 0.069, skill -0.01
+    calibration: 0.0-0.1: forecast 0.02, took 0.07 (n 109) | 0.1-0.2: forecast 0.11, took 0.00 (n 1) | 0.2-0.3: forecast 0.20, took 0.00 (n 1)
+
+== llm-training safeguards removed uses=base.safeguards_removed  (made 2026-12-31 00:24)
+llm-training safeguards removed, at most 500 projects, reading base.safeguards removed
+  upload, yes (462 forecast, 5% took it): Brier model 0.047, base rate 0.048, skill +0.02
+    calibration: 0.0-0.1: forecast 0.02, took 0.05 (n 456) | 0.2-0.3: forecast 0.25, took 0.33 (n 6)
+
+== llm-training safeguards removed uses=model.owner,base.safeguards_removed  (made 2026-12-31 00:24)
+llm-training safeguards removed, at most 500 projects, reading base.safeguards removed, model.owner
+  upload, yes (75 forecast, 3% took it): Brier model 0.025, base rate 0.026, skill +0.05
+    calibration: 0.0-0.1: forecast 0.02, took 0.03 (n 75)
+
+== modded-nanogpt accepted uses=model.author  (made 2026-12-30 18:44)
+modded-nanogpt accepted, at most 106 projects, reading model.author
+  review, yes (63 forecast, 92% took it): Brier model 0.077, base rate 0.080, skill +0.03
+    calibration: 0.5-1.0: forecast 0.90, took 0.92 (n 63)
+
+== modded-nanogpt accepted uses=model.merged_before  (made 2026-12-29 21:11)
+modded-nanogpt accepted, at most 106 projects, reading model.merged before
+  review, yes (104 forecast, 86% took it): Brier model 0.121, base rate 0.127, skill +0.05
+    calibration: 0.5-1.0: forecast 0.85, took 0.86 (n 104)
+
+== llm-training safeguards removed uses=model.owner_kind,base.safeguards_removed  (made 2026-12-31 00:24)
+llm-training safeguards removed, at most 500 projects, reading base.safeguards removed, model.owner kind
+  upload, yes (441 forecast, 4% took it): Brier model 0.041, base rate 0.042, skill +0.02
+    calibration: 0.0-0.1: forecast 0.02, took 0.04 (n 435) | 0.1-0.2: forecast 0.15, took 0.33 (n 6)
 

@@ -1,0 +1,12 @@
+
+descriptors-only-Political-Lean-Political Lean: ugi Political Lean, 500 projects tested
+  whole project: model inf%, baseline inf%, scored on 284 (forecast: model 284, baseline 284, both 284)
+  over at r 0.5 (nominal 0.50): model 0.41, baseline 0.33
+  over at r 0.8 (nominal 0.20): model 0.20, baseline 0.16
+  over at r 0.9 (nominal 0.10): model 0.13, baseline 0.11
+  step fine-tuning (n 226): model inf%, plain inf%, over at r 0.5 / 0.8 0.45 / 0.26
+  step merging (n 204): model inf%, plain inf%, over at r 0.5 / 0.8 0.35 / 0.14
+  step training (n 70): model inf%, plain inf%, over at r 0.5 / 0.8 0.41 / 0.15
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: typical error inf%
+      check baseline: typical error inf%

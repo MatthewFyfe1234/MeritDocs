@@ -1,0 +1,28 @@
+
+descriptors-on-Writing: ugi Writing, 500 projects tested
+  whole project: model 19%, baseline 17%, scored on 65 (forecast: model 75, baseline 65, both 65)
+  over at r 0.5 (nominal 0.50): model 0.74, baseline 0.74
+  over at r 0.8 (nominal 0.20): model 0.63, baseline 0.58
+  over at r 0.9 (nominal 0.10): model 0.55, baseline 0.49
+  step fine-tuning (n 273): model 19%, plain 28%, over at r 0.5 / 0.8 0.68 / 0.59
+  step merging (n 131): model -, plain -, over at r 0.5 / 0.8 - / -
+  step training (n 96): model 53%, plain 71%, over at r 0.5 / 0.8 0.81 / 0.69
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.63
+      check baseline: exceeded at r 0.8 in 0.58
+
+descriptors-off-Writing: ugi Writing, 500 projects tested
+  whole project: model 28%, baseline 26%, scored on 189 (forecast: model 189, baseline 222, both 189)
+  over at r 0.5 (nominal 0.50): model 0.53, baseline 0.56
+  over at r 0.8 (nominal 0.20): model 0.43, baseline 0.14
+  over at r 0.9 (nominal 0.10): model 0.39, baseline 0.09
+  step fine-tuning (n 273): model 27%, plain 28%, over at r 0.5 / 0.8 0.60 / 0.48
+  step merging (n 131): model -, plain -, over at r 0.5 / 0.8 - / -
+  step training (n 96): model 36%, plain 36%, over at r 0.5 / 0.8 0.36 / 0.29
+
+ugi, whole project: typical error, each run on what it forecast | on the 75 projects every run forecast, with the share over at r 0.8
+  descriptors on: 75 of 500 forecast, 20% | 20%, 0.61
+  descriptors off: 189 of 500 forecast, 28% | 28%, 0.61
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check descriptors on: exceeded at r 0.8 in 0.61
+      check descriptors off: exceeded at r 0.8 in 0.61

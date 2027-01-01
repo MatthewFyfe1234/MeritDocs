@@ -10,9 +10,10 @@ or test failed. Who did a stage is
 the author of the change into its "in progress" status.
 
 Usage:
-    py -m importers.import_tawos        (re)import data/moodle/ from data/moodle/source/TAWOS.sql
+    py -m importers.import_tawos        (re)import data/moodle/ from data/moodle/source/TAWOS.sql.gz, the dump gzipped
 """
 
+import gzip
 from collections import Counter, defaultdict
 
 from business import DATA
@@ -21,7 +22,7 @@ from importers.common import (build, cached, hours, instance, moves, process_fro
 
 DATASET_ID = "moodle"
 RECORDS = records_as("start", "turnaround", 1)         # dated when the stage began, in hours
-SOURCE = DATA / DATASET_ID / "source" / "TAWOS.sql"
+SOURCE = DATA / DATASET_ID / "source" / "TAWOS.sql.gz"
 CACHE = SOURCE.parent / "moodle-extract.json"    # the rows read, so a re-import need not parse the dump again
 PROJECT = "MDL"
 FROM_YEAR = 2011                                 # the workflow's statuses begin in 2011
@@ -91,7 +92,7 @@ def rows(table, keep=None):
     """The table's rows from the dump's INSERT statements, each a list of strings, NULL as None; keep(row),
        if given, says which to keep."""
     head = f"INSERT INTO `{table}` VALUES "
-    with open(SOURCE, encoding="utf-8", errors="replace") as f:
+    with gzip.open(SOURCE, "rt", encoding="utf-8", errors="replace") as f:
         for line in f:
             if not line.startswith(head):
                 continue

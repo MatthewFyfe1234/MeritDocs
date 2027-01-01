@@ -1,0 +1,8680 @@
+{
+ "rs": [
+  0.5,
+  0.8,
+  0.9
+ ],
+ "metric": "MMLU-PRO",
+ "settings": {
+  "per_fold": null,
+  "cap": 500,
+  "contexts": false,
+  "preparation": {
+   "folds": {
+    "kind": "time",
+    "months": 6,
+    "from": "2023-01"
+   }
+  }
+ },
+ "projects": [
+  {
+   "project": "hub-m161",
+   "fold": "2022 H2",
+   "actual": 6.952,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m42",
+   "fold": "2022 H2",
+   "actual": 1.208,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m704",
+   "fold": "2022 H2",
+   "actual": 7.875,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m118",
+   "fold": "2023 H1",
+   "actual": 15.919,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m160",
+   "fold": "2023 H1",
+   "actual": 10.369,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m168",
+   "fold": "2023 H1",
+   "actual": 1.217,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m19",
+   "fold": "2023 H1",
+   "actual": 1.725,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2029",
+   "fold": "2023 H1",
+   "actual": 6.73,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2437",
+   "fold": "2023 H1",
+   "actual": 53.744,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m340",
+   "fold": "2023 H1",
+   "actual": 14.497,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m473",
+   "fold": "2023 H1",
+   "actual": 3.48,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m666",
+   "fold": "2023 H1",
+   "actual": 16.593,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1",
+   "fold": "2023 H2",
+   "actual": 21.644,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m108",
+   "fold": "2023 H2",
+   "actual": 3.923,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m125",
+   "fold": "2023 H2",
+   "actual": 19.437,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m136",
+   "fold": "2023 H2",
+   "actual": 29.909,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m145",
+   "fold": "2023 H2",
+   "actual": 23.805,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m152",
+   "fold": "2023 H2",
+   "actual": 5.151,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m159",
+   "fold": "2023 H2",
+   "actual": 22.826,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1766",
+   "fold": "2023 H2",
+   "actual": 23.029,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1829",
+   "fold": "2023 H2",
+   "actual": 22.808,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m195",
+   "fold": "2023 H2",
+   "actual": 1.799,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m209",
+   "fold": "2023 H2",
+   "actual": 12.899,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m241",
+   "fold": "2023 H2",
+   "actual": 21.792,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m249",
+   "fold": "2023 H2",
+   "actual": 23.925,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2895",
+   "fold": "2023 H2",
+   "actual": 1.956,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m31",
+   "fold": "2023 H2",
+   "actual": 20.49,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m353",
+   "fold": "2023 H2",
+   "actual": 23.842,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m362",
+   "fold": "2023 H2",
+   "actual": 26.382,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3689",
+   "fold": "2023 H2",
+   "actual": 7.053,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m39",
+   "fold": "2023 H2",
+   "actual": 17.867,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m408",
+   "fold": "2023 H2",
+   "actual": 25.458,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m4209",
+   "fold": "2023 H2",
+   "actual": 1.097,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m441",
+   "fold": "2023 H2",
+   "actual": 20.952,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m477",
+   "fold": "2023 H2",
+   "actual": 3.396,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m524",
+   "fold": "2023 H2",
+   "actual": 5.391,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m551",
+   "fold": "2023 H2",
+   "actual": 6.241,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m58",
+   "fold": "2023 H2",
+   "actual": 22.955,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m6",
+   "fold": "2023 H2",
+   "actual": 21.293,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m635",
+   "fold": "2023 H2",
+   "actual": 23.306,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m672",
+   "fold": "2023 H2",
+   "actual": 23.417,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m708",
+   "fold": "2023 H2",
+   "actual": 25.541,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m790",
+   "fold": "2023 H2",
+   "actual": 26.132,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m86",
+   "fold": "2023 H2",
+   "actual": 39.365,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m90",
+   "fold": "2023 H2",
+   "actual": 24.128,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m97",
+   "fold": "2023 H2",
+   "actual": 32.707,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1004",
+   "fold": "2024 H1",
+   "actual": 29.918,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1013",
+   "fold": "2024 H1",
+   "actual": 36.022,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1024",
+   "fold": "2024 H1",
+   "actual": 28.348,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1050",
+   "fold": "2024 H1",
+   "actual": 29.761,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m106",
+   "fold": "2024 H1",
+   "actual": 17.599,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1072",
+   "fold": "2024 H1",
+   "actual": 12.493,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1086",
+   "fold": "2024 H1",
+   "actual": 18.837,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1093",
+   "fold": "2024 H1",
+   "actual": 27.979,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1104",
+   "fold": "2024 H1",
+   "actual": 30.122,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1116",
+   "fold": "2024 H1",
+   "actual": 24.11,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1133",
+   "fold": "2024 H1",
+   "actual": 1.199,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1155",
+   "fold": "2024 H1",
+   "actual": 28.385,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1169",
+   "fold": "2024 H1",
+   "actual": 30.048,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1188",
+   "fold": "2024 H1",
+   "actual": 28.875,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1195",
+   "fold": "2024 H1",
+   "actual": 29.133,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m122",
+   "fold": "2024 H1",
+   "actual": 46.744,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1240",
+   "fold": "2024 H1",
+   "actual": 9.731,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1275",
+   "fold": "2024 H1",
+   "actual": 26.769,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1296",
+   "fold": "2024 H1",
+   "actual": 25.92,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1317",
+   "fold": "2024 H1",
+   "actual": 30.334,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1337",
+   "fold": "2024 H1",
+   "actual": 27.674,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1343",
+   "fold": "2024 H1",
+   "actual": 23.14,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m135",
+   "fold": "2024 H1",
+   "actual": 40.437,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1356",
+   "fold": "2024 H1",
+   "actual": 15.531,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1363",
+   "fold": "2024 H1",
+   "actual": 19.742,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1392",
+   "fold": "2024 H1",
+   "actual": 31.017,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1405",
+   "fold": "2024 H1",
+   "actual": 1.402,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1427",
+   "fold": "2024 H1",
+   "actual": 4.431,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1462",
+   "fold": "2024 H1",
+   "actual": 19.982,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m149",
+   "fold": "2024 H1",
+   "actual": 23.279,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1499",
+   "fold": "2024 H1",
+   "actual": 27.157,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1527",
+   "fold": "2024 H1",
+   "actual": 34.388,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1565",
+   "fold": "2024 H1",
+   "actual": 46.485,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1604",
+   "fold": "2024 H1",
+   "actual": 30.26,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1639",
+   "fold": "2024 H1",
+   "actual": 11.717,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1698",
+   "fold": "2024 H1",
+   "actual": 34.693,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m173",
+   "fold": "2024 H1",
+   "actual": 22.798,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1770",
+   "fold": "2024 H1",
+   "actual": 33.898,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1796",
+   "fold": "2024 H1",
+   "actual": 32.439,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m184",
+   "fold": "2024 H1",
+   "actual": 43.512,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1906",
+   "fold": "2024 H1",
+   "actual": 30.768,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1951",
+   "fold": "2024 H1",
+   "actual": 27.564,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1995",
+   "fold": "2024 H1",
+   "actual": 40.88,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2060",
+   "fold": "2024 H1",
+   "actual": 30.094,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2080",
+   "fold": "2024 H1",
+   "actual": 30.048,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m212",
+   "fold": "2024 H1",
+   "actual": 21.478,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2152",
+   "fold": "2024 H1",
+   "actual": 44.029,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2198",
+   "fold": "2024 H1",
+   "actual": 1.854,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2247",
+   "fold": "2024 H1",
+   "actual": 25.135,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m230",
+   "fold": "2024 H1",
+   "actual": 25.079,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m235",
+   "fold": "2024 H1",
+   "actual": 31.784,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2401",
+   "fold": "2024 H1",
+   "actual": 34.48,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m248",
+   "fold": "2024 H1",
+   "actual": 34.397,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2614",
+   "fold": "2024 H1",
+   "actual": 11.449,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2712",
+   "fold": "2024 H1",
+   "actual": 27.868,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2765",
+   "fold": "2024 H1",
+   "actual": 34.582,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2786",
+   "fold": "2024 H1",
+   "actual": 31.1,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m285",
+   "fold": "2024 H1",
+   "actual": 26.677,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2908",
+   "fold": "2024 H1",
+   "actual": 16.362,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2984",
+   "fold": "2024 H1",
+   "actual": 19.714,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3267",
+   "fold": "2024 H1",
+   "actual": 30.223,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m335",
+   "fold": "2024 H1",
+   "actual": 20.665,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m345",
+   "fold": "2024 H1",
+   "actual": 21.635,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3538",
+   "fold": "2024 H1",
+   "actual": 31.193,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3638",
+   "fold": "2024 H1",
+   "actual": 26.723,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m368",
+   "fold": "2024 H1",
+   "actual": 17.424,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m372",
+   "fold": "2024 H1",
+   "actual": 28.09,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3785",
+   "fold": "2024 H1",
+   "actual": 28.598,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m386",
+   "fold": "2024 H1",
+   "actual": 1.919,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m394",
+   "fold": "2024 H1",
+   "actual": 45.276,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m403",
+   "fold": "2024 H1",
+   "actual": 19.419,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m416",
+   "fold": "2024 H1",
+   "actual": 29.531,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m425",
+   "fold": "2024 H1",
+   "actual": 42.893,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m432",
+   "fold": "2024 H1",
+   "actual": 4.126,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m4381",
+   "fold": "2024 H1",
+   "actual": 2.796,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m4454",
+   "fold": "2024 H1",
+   "actual": 19.317,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m452",
+   "fold": "2024 H1",
+   "actual": 31.451,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m462",
+   "fold": "2024 H1",
+   "actual": 24.664,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m469",
+   "fold": "2024 H1",
+   "actual": 20.231,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m479",
+   "fold": "2024 H1",
+   "actual": 16.27,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m487",
+   "fold": "2024 H1",
+   "actual": 24.073,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m497",
+   "fold": "2024 H1",
+   "actual": 23.399,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m504",
+   "fold": "2024 H1",
+   "actual": 2.307,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m511",
+   "fold": "2024 H1",
+   "actual": 49.191,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m519",
+   "fold": "2024 H1",
+   "actual": 36.955,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m527",
+   "fold": "2024 H1",
+   "actual": 27.462,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m536",
+   "fold": "2024 H1",
+   "actual": 40.603,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m543",
+   "fold": "2024 H1",
+   "actual": 15.632,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m555",
+   "fold": "2024 H1",
+   "actual": 5.437,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m566",
+   "fold": "2024 H1",
+   "actual": 29.844,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m573",
+   "fold": "2024 H1",
+   "actual": 32.162,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m580",
+   "fold": "2024 H1",
+   "actual": 37.777,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m592",
+   "fold": "2024 H1",
+   "actual": 10.821,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m601",
+   "fold": "2024 H1",
+   "actual": 17.83,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m608",
+   "fold": "2024 H1",
+   "actual": 29.032,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m615",
+   "fold": "2024 H1",
+   "actual": 27.517,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m623",
+   "fold": "2024 H1",
+   "actual": 25.79,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m629",
+   "fold": "2024 H1",
+   "actual": 22.854,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m643",
+   "fold": "2024 H1",
+   "actual": 23.713,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m652",
+   "fold": "2024 H1",
+   "actual": 38.202,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m659",
+   "fold": "2024 H1",
+   "actual": 45.968,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m668",
+   "fold": "2024 H1",
+   "actual": 3.323,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m678",
+   "fold": "2024 H1",
+   "actual": 16.888,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m689",
+   "fold": "2024 H1",
+   "actual": 3.969,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m7",
+   "fold": "2024 H1",
+   "actual": 17.239,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m710",
+   "fold": "2024 H1",
+   "actual": 23.454,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m718",
+   "fold": "2024 H1",
+   "actual": 1.577,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m726",
+   "fold": "2024 H1",
+   "actual": 49.496,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m734",
+   "fold": "2024 H1",
+   "actual": 47.824,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m742",
+   "fold": "2024 H1",
+   "actual": 31.396,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m749",
+   "fold": "2024 H1",
+   "actual": 29.023,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m756",
+   "fold": "2024 H1",
+   "actual": 20.647,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m763",
+   "fold": "2024 H1",
+   "actual": 23.768,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m77",
+   "fold": "2024 H1",
+   "actual": 16.676,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m777",
+   "fold": "2024 H1",
+   "actual": 46.624,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m783",
+   "fold": "2024 H1",
+   "actual": 39.846,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m795",
+   "fold": "2024 H1",
+   "actual": 49.228,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m802",
+   "fold": "2024 H1",
+   "actual": 25.68,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m821",
+   "fold": "2024 H1",
+   "actual": 26.483,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m828",
+   "fold": "2024 H1",
+   "actual": 31.368,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m834",
+   "fold": "2024 H1",
+   "actual": 28.469,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m840",
+   "fold": "2024 H1",
+   "actual": 32.495,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m850",
+   "fold": "2024 H1",
+   "actual": 26.492,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m860",
+   "fold": "2024 H1",
+   "actual": 27.914,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m869",
+   "fold": "2024 H1",
+   "actual": 17.636,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m900",
+   "fold": "2024 H1",
+   "actual": 49.053,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m918",
+   "fold": "2024 H1",
+   "actual": 22.595,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m934",
+   "fold": "2024 H1",
+   "actual": 28.635,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m956",
+   "fold": "2024 H1",
+   "actual": 29.531,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m968",
+   "fold": "2024 H1",
+   "actual": 31.922,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m980",
+   "fold": "2024 H1",
+   "actual": 25.643,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m994",
+   "fold": "2024 H1",
+   "actual": 22.254,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1010",
+   "fold": "2024 H2",
+   "actual": 43.382,
+   "model": {
+    "0.5": 26.148325924393067,
+    "0.8": 34.232776929920895,
+    "0.9": 35.69886664503393
+   },
+   "baseline": {
+    "0.5": 10.35976548206358,
+    "0.8": 18.959838569494043,
+    "0.9": 22.554648686581718
+   }
+  },
+  {
+   "project": "hub-m1029",
+   "fold": "2024 H2",
+   "actual": 10.064,
+   "model": {
+    "0.5": 5.911404411554708,
+    "0.8": 19.79206058413004,
+    "0.9": 22.396668497237485
+   },
+   "baseline": {
+    "0.5": 18.707211155189306,
+    "0.8": 27.421730023531385,
+    "0.9": 32.81881090989158
+   }
+  },
+  {
+   "project": "hub-m1036",
+   "fold": "2024 H2",
+   "actual": 25.052,
+   "model": {
+    "0.5": 22.78291200942817,
+    "0.8": 30.867363014956,
+    "0.9": 32.33345273006904
+   },
+   "baseline": {
+    "0.5": 6.682039948028253,
+    "0.8": 15.282113035458718,
+    "0.9": 18.876923152546393
+   }
+  },
+  {
+   "project": "hub-m1059",
+   "fold": "2024 H2",
+   "actual": 20.878,
+   "model": {
+    "0.5": 16.193097740504914,
+    "0.8": 25.058084605515706,
+    "0.9": 28.8537924323676
+   },
+   "baseline": {
+    "0.5": 19.34186296972939,
+    "0.8": 24.23104771015849,
+    "0.9": 28.855645251937517
+   }
+  },
+  {
+   "project": "hub-m1079",
+   "fold": "2024 H2",
+   "actual": 29.771,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1110",
+   "fold": "2024 H2",
+   "actual": 1.688,
+   "model": {
+    "0.5": 21.2365911984202,
+    "0.8": 29.32104220394803,
+    "0.9": 30.787131919061068
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1127",
+   "fold": "2024 H2",
+   "actual": 30.177,
+   "model": {
+    "0.5": 24.223665243261728,
+    "0.8": 30.094,
+    "0.9": 32.70619282705816
+   },
+   "baseline": {
+    "0.5": 18.888308777398834,
+    "0.8": 31.442,
+    "0.9": 31.442
+   }
+  },
+  {
+   "project": "hub-m1142",
+   "fold": "2024 H2",
+   "actual": 22.327,
+   "model": {
+    "0.5": 22.742929957508494,
+    "0.8": 23.362,
+    "0.9": 25.642929957508496
+   },
+   "baseline": {
+    "0.5": 22.891,
+    "0.8": 23.417,
+    "0.9": 23.417
+   }
+  },
+  {
+   "project": "hub-m1153",
+   "fold": "2024 H2",
+   "actual": 50.216,
+   "model": {
+    "0.5": 51.99209193245779,
+    "0.8": 52.40195701182287,
+    "0.9": 53.92545701182287
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1168",
+   "fold": "2024 H2",
+   "actual": 46.855,
+   "model": {
+    "0.5": 48.987963367007,
+    "0.8": 57.07241437253483,
+    "0.9": 58.538504087647866
+   },
+   "baseline": {
+    "0.5": 35.31892947591862,
+    "0.8": 43.91900256334908,
+    "0.9": 47.51381268043676
+   }
+  },
+  {
+   "project": "hub-m1176",
+   "fold": "2024 H2",
+   "actual": 17.285,
+   "model": {
+    "0.5": 18.213129855304516,
+    "0.8": 19.63032346432707,
+    "0.9": 20.504129855304516
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1197",
+   "fold": "2024 H2",
+   "actual": 38.137,
+   "model": {
+    "0.5": 35.69432346432706,
+    "0.8": 37.098323464327066,
+    "0.9": 37.96632346432707
+   },
+   "baseline": {
+    "0.5": 49.053,
+    "0.8": 49.644,
+    "0.9": 49.644
+   }
+  },
+  {
+   "project": "hub-m1211",
+   "fold": "2024 H2",
+   "actual": 21.358,
+   "model": {
+    "0.5": 19.652974448274424,
+    "0.8": 21.63445155450153,
+    "0.9": 23.208974448274425
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1218",
+   "fold": "2024 H2",
+   "actual": 29.531,
+   "model": {
+    "0.5": 23.916000000000004,
+    "0.8": 28.86825892325222,
+    "0.9": 31.392598633452838
+   },
+   "baseline": {
+    "0.5": 23.48429027757593,
+    "0.8": 28.348309659465944,
+    "0.9": 29.844
+   }
+  },
+  {
+   "project": "hub-m1236",
+   "fold": "2024 H2",
+   "actual": 17.932,
+   "model": {
+    "0.5": 27.22478398322941,
+    "0.8": 30.373640189572903,
+    "0.9": 31.827695221705874
+   },
+   "baseline": {
+    "0.5": 30.037301998659405,
+    "0.8": 33.45526985023868,
+    "0.9": 33.89631422763672
+   }
+  },
+  {
+   "project": "hub-m1249",
+   "fold": "2024 H2",
+   "actual": 30.02,
+   "model": {
+    "0.5": 23.916000000000004,
+    "0.8": 28.86825892325222,
+    "0.9": 31.392598633452838
+   },
+   "baseline": {
+    "0.5": 23.48429027757593,
+    "0.8": 28.348309659465944,
+    "0.9": 29.844
+   }
+  },
+  {
+   "project": "hub-m1263",
+   "fold": "2024 H2",
+   "actual": 31.34,
+   "model": {
+    "0.5": 21.74809988773574,
+    "0.8": 27.03009988773574,
+    "0.9": 27.85209988773574
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1272",
+   "fold": "2024 H2",
+   "actual": 30.094,
+   "model": {
+    "0.5": 23.916000000000004,
+    "0.8": 28.86825892325222,
+    "0.9": 31.392598633452838
+   },
+   "baseline": {
+    "0.5": 23.48429027757593,
+    "0.8": 28.348309659465944,
+    "0.9": 29.844
+   }
+  },
+  {
+   "project": "hub-m1281",
+   "fold": "2024 H2",
+   "actual": 32.005,
+   "model": {
+    "0.5": 22.944380228700425,
+    "0.8": 27.73,
+    "0.9": 30.759
+   },
+   "baseline": {
+    "0.5": 22.115,
+    "0.8": 29.955,
+    "0.9": 31.747
+   }
+  },
+  {
+   "project": "hub-m1291",
+   "fold": "2024 H2",
+   "actual": 18.985,
+   "model": {
+    "0.5": 23.053685967290374,
+    "0.8": 31.138136972818202,
+    "0.9": 32.604226687931245
+   },
+   "baseline": {
+    "0.5": 19.077,
+    "0.8": 19.077,
+    "0.9": 19.077
+   }
+  },
+  {
+   "project": "hub-m1301",
+   "fold": "2024 H2",
+   "actual": 37.777,
+   "model": {
+    "0.5": 36.95809193245779,
+    "0.8": 37.367957011822874,
+    "0.9": 38.89145701182287
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1309",
+   "fold": "2024 H2",
+   "actual": 23.002,
+   "model": {
+    "0.5": 33.975091932457794,
+    "0.8": 34.38495701182288,
+    "0.9": 35.908457011822875
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1322",
+   "fold": "2024 H2",
+   "actual": 21.182,
+   "model": {
+    "0.5": 20.441591932457786,
+    "0.8": 20.851457011822866,
+    "0.9": 22.374957011822865
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1332",
+   "fold": "2024 H2",
+   "actual": 28.912,
+   "model": {
+    "0.5": 25.711645788178874,
+    "0.8": 29.617341977117196,
+    "0.9": 33.512832951973536
+   },
+   "baseline": {
+    "0.5": 1.8095271175782854,
+    "0.8": 2.5594886560395245,
+    "0.9": 3.505911732962397
+   }
+  },
+  {
+   "project": "hub-m1368",
+   "fold": "2024 H2",
+   "actual": 35.339,
+   "model": {
+    "0.5": 34.77859193245779,
+    "0.8": 35.18845701182288,
+    "0.9": 36.711957011822875
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1387",
+   "fold": "2024 H2",
+   "actual": 35.607,
+   "model": {
+    "0.5": 34.40997444827442,
+    "0.8": 36.39145155450153,
+    "0.9": 37.96597444827442
+   },
+   "baseline": {
+    "0.5": 35.847,
+    "0.8": 35.847,
+    "0.9": 35.847
+   }
+  },
+  {
+   "project": "hub-m1397",
+   "fold": "2024 H2",
+   "actual": 27.009,
+   "model": {
+    "0.5": 19.277246791365208,
+    "0.8": 28.142233656376,
+    "0.9": 31.937941483227895
+   },
+   "baseline": {
+    "0.5": 21.743158524910335,
+    "0.8": 26.632343265339433,
+    "0.9": 31.25694080711846
+   }
+  },
+  {
+   "project": "hub-m1413",
+   "fold": "2024 H2",
+   "actual": 46.67,
+   "model": {
+    "0.5": 46.20204851368946,
+    "0.8": 47.77154851368946,
+    "0.9": 48.65754851368946
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1428",
+   "fold": "2024 H2",
+   "actual": 7.395,
+   "model": {
+    "0.5": 7.042566926174877,
+    "0.8": 8.541187674474198,
+    "0.9": 10.401687674474196
+   },
+   "baseline": {
+    "0.5": 31.747,
+    "0.8": 31.747,
+    "0.9": 31.747
+   }
+  },
+  {
+   "project": "hub-m1445",
+   "fold": "2024 H2",
+   "actual": 19.363,
+   "model": {
+    "0.5": 19.86070932175075,
+    "0.8": 21.94150694079837,
+    "0.9": 24.66666170270313
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1460",
+   "fold": "2024 H2",
+   "actual": 10.036,
+   "model": {
+    "0.5": 7.711591932457787,
+    "0.8": 8.121457011822867,
+    "0.9": 9.644957011822866
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1469",
+   "fold": "2024 H2",
+   "actual": 3.72,
+   "model": {
+    "0.5": 46.143038110616764,
+    "0.8": 50.048734299555086,
+    "0.9": 53.94422527441142
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1482",
+   "fold": "2024 H2",
+   "actual": 51.398,
+   "model": {
+    "0.5": 54.376323464327065,
+    "0.8": 55.78032346432707,
+    "0.9": 56.64832346432707
+   },
+   "baseline": {
+    "0.5": 49.053,
+    "0.8": 49.644,
+    "0.9": 49.644
+   }
+  },
+  {
+   "project": "hub-m1502",
+   "fold": "2024 H2",
+   "actual": 1.457,
+   "model": {
+    "0.5": 20.867289828580162,
+    "0.8": 25.95669906130912,
+    "0.9": 26.80669906130912
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1513",
+   "fold": "2024 H2",
+   "actual": 22.06,
+   "model": {
+    "0.5": 23.426215910096765,
+    "0.8": 25.043215910096766,
+    "0.9": 25.94207956688023
+   },
+   "baseline": {
+    "0.5": 23.306,
+    "0.8": 23.306,
+    "0.9": 23.306
+   }
+  },
+  {
+   "project": "hub-m1522",
+   "fold": "2024 H2",
+   "actual": 46.079,
+   "model": {
+    "0.5": 46.379323464327065,
+    "0.8": 47.78332346432707,
+    "0.9": 48.65132346432707
+   },
+   "baseline": {
+    "0.5": 49.053,
+    "0.8": 49.644,
+    "0.9": 49.644
+   }
+  },
+  {
+   "project": "hub-m1532",
+   "fold": "2024 H2",
+   "actual": 54.566,
+   "model": {
+    "0.5": 50.52970932175075,
+    "0.8": 52.610506940798366,
+    "0.9": 55.335661702703135
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1538",
+   "fold": "2024 H2",
+   "actual": 23.796,
+   "model": {
+    "0.5": 23.916000000000004,
+    "0.8": 28.86825892325222,
+    "0.9": 31.392598633452838
+   },
+   "baseline": {
+    "0.5": 23.48429027757593,
+    "0.8": 28.348309659465944,
+    "0.9": 29.844
+   }
+  },
+  {
+   "project": "hub-m1557",
+   "fold": "2024 H2",
+   "actual": 1.873,
+   "model": {
+    "0.5": 20.96624638427352,
+    "0.8": 26.05565561700248,
+    "0.9": 26.90565561700248
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1567",
+   "fold": "2024 H2",
+   "actual": 21.358,
+   "model": {
+    "0.5": 20.441591932457786,
+    "0.8": 20.851457011822866,
+    "0.9": 22.374957011822865
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1578",
+   "fold": "2024 H2",
+   "actual": 23.62,
+   "model": {
+    "0.5": 27.411975637325813,
+    "0.8": 29.396975637325813,
+    "0.9": 29.909115069798073
+   },
+   "baseline": {
+    "0.5": 30.971,
+    "0.8": 30.971,
+    "0.9": 30.971
+   }
+  },
+  {
+   "project": "hub-m1592",
+   "fold": "2024 H2",
+   "actual": 23.62,
+   "model": {
+    "0.5": 21.711091932457787,
+    "0.8": 22.120957011822867,
+    "0.9": 23.644457011822865
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1606",
+   "fold": "2024 H2",
+   "actual": 22.549,
+   "model": {
+    "0.5": 23.426215910096765,
+    "0.8": 25.043215910096766,
+    "0.9": 25.94207956688023
+   },
+   "baseline": {
+    "0.5": 23.306,
+    "0.8": 23.306,
+    "0.9": 23.306
+   }
+  },
+  {
+   "project": "hub-m1613",
+   "fold": "2024 H2",
+   "actual": 9.039,
+   "model": {
+    "0.5": 7.239287173842137,
+    "0.8": 9.41428717384214,
+    "0.9": 9.89116455479452
+   },
+   "baseline": {
+    "0.5": 7.656974919406008,
+    "0.8": 9.514067223151631,
+    "0.9": 9.523067223151632
+   }
+  },
+  {
+   "project": "hub-m1624",
+   "fold": "2024 H2",
+   "actual": 13.231,
+   "model": {
+    "0.5": 14.621175623463294,
+    "0.8": 16.025175623463298,
+    "0.9": 18.181175623463297
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1640",
+   "fold": "2024 H2",
+   "actual": 45.128,
+   "model": {
+    "0.5": 46.379323464327065,
+    "0.8": 47.78332346432707,
+    "0.9": 48.65132346432707
+   },
+   "baseline": {
+    "0.5": 49.053,
+    "0.8": 49.644,
+    "0.9": 49.644
+   }
+  },
+  {
+   "project": "hub-m1650",
+   "fold": "2024 H2",
+   "actual": 37.131,
+   "model": {
+    "0.5": 37.09609193245779,
+    "0.8": 37.50595701182287,
+    "0.9": 39.02945701182287
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1662",
+   "fold": "2024 H2",
+   "actual": 28.081,
+   "model": {
+    "0.5": 27.092048763736265,
+    "0.8": 28.323048763736264,
+    "0.9": 29.70504876373626
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1671",
+   "fold": "2024 H2",
+   "actual": 17.719,
+   "model": {
+    "0.5": 10.52828340879585,
+    "0.8": 14.025876483717148,
+    "0.9": 14.496430106644626
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1688",
+   "fold": "2024 H2",
+   "actual": 46.725,
+   "model": {
+    "0.5": 46.88306423019937,
+    "0.8": 48.89165217182764,
+    "0.9": 50.31906423019937
+   },
+   "baseline": {
+    "0.5": 49.191,
+    "0.8": 49.191,
+    "0.9": 49.191
+   }
+  },
+  {
+   "project": "hub-m1708",
+   "fold": "2024 H2",
+   "actual": 1.051,
+   "model": {
+    "0.5": 10.45675696136719,
+    "0.8": 19.244936475554667,
+    "0.9": 23.28774296624094
+   },
+   "baseline": {
+    "0.5": 19.717725917314056,
+    "0.8": 23.981638264877922,
+    "0.9": 26.105638264877925
+   }
+  },
+  {
+   "project": "hub-m1716",
+   "fold": "2024 H2",
+   "actual": 39.199,
+   "model": {
+    "0.5": 12.643091932457788,
+    "0.8": 13.052957011822869,
+    "0.9": 14.576457011822868
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1725",
+   "fold": "2024 H2",
+   "actual": 28.672,
+   "model": {
+    "0.5": 32.56878064055948,
+    "0.8": 36.4744768294978,
+    "0.9": 40.36996780435415
+   },
+   "baseline": {
+    "0.5": 40.68502231042172,
+    "0.8": 42.996470089477214,
+    "0.9": 45.12038983279102
+   }
+  },
+  {
+   "project": "hub-m1732",
+   "fold": "2024 H2",
+   "actual": 37.491,
+   "model": {
+    "0.5": 25.089959190842897,
+    "0.8": 30.02301210017247,
+    "0.9": 30.80770485636208
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1743",
+   "fold": "2024 H2",
+   "actual": 26.021,
+   "model": {
+    "0.5": 23.737908244473847,
+    "0.8": 25.169908244473845,
+    "0.9": 27.131908244473845
+   },
+   "baseline": {
+    "0.5": 34.397,
+    "0.8": 34.397,
+    "0.9": 34.397
+   }
+  },
+  {
+   "project": "hub-m1750",
+   "fold": "2024 H2",
+   "actual": 38.95,
+   "model": {
+    "0.5": 38.64759193245779,
+    "0.8": 39.057457011822876,
+    "0.9": 40.580957011822875
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1758",
+   "fold": "2024 H2",
+   "actual": 33.511,
+   "model": {
+    "0.5": 36.57228133667624,
+    "0.8": 38.02503585227558,
+    "0.9": 38.84428133667624
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1769",
+   "fold": "2024 H2",
+   "actual": 1.245,
+   "model": {
+    "0.5": 22.89126702003379,
+    "0.8": 27.843525943286007,
+    "0.9": 30.367865653486625
+   },
+   "baseline": {
+    "0.5": 22.48129325461674,
+    "0.8": 27.345312636506755,
+    "0.9": 28.841002977040812
+   }
+  },
+  {
+   "project": "hub-m1782",
+   "fold": "2024 H2",
+   "actual": 32.661,
+   "model": {
+    "0.5": 38.29832346432706,
+    "0.8": 39.702323464327065,
+    "0.9": 40.57032346432707
+   },
+   "baseline": {
+    "0.5": 49.053,
+    "0.8": 49.644,
+    "0.9": 49.644
+   }
+  },
+  {
+   "project": "hub-m1791",
+   "fold": "2024 H2",
+   "actual": 21.45,
+   "model": {
+    "0.5": 21.24706904232225,
+    "0.8": 26.336478275051206,
+    "0.9": 27.186478275051208
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1806",
+   "fold": "2024 H2",
+   "actual": 33.815,
+   "model": {
+    "0.5": 21.8560530350622,
+    "0.8": 26.945462267791157,
+    "0.9": 27.79546226779116
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1812",
+   "fold": "2024 H2",
+   "actual": 13.037,
+   "model": {
+    "0.5": 18.268146574702815,
+    "0.8": 24.08469131825734,
+    "0.9": 25.9095200010412
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1824",
+   "fold": "2024 H2",
+   "actual": 13.037,
+   "model": {
+    "0.5": 18.268146574702815,
+    "0.8": 24.08469131825734,
+    "0.9": 25.9095200010412
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1841",
+   "fold": "2024 H2",
+   "actual": 45.22,
+   "model": {
+    "0.5": 48.412908244473854,
+    "0.8": 49.84490824447386,
+    "0.9": 51.80690824447385
+   },
+   "baseline": {
+    "0.5": 34.397,
+    "0.8": 34.397,
+    "0.9": 34.397
+   }
+  },
+  {
+   "project": "hub-m1850",
+   "fold": "2024 H2",
+   "actual": 18.449,
+   "model": {
+    "0.5": 25.45974354301523,
+    "0.8": 30.3927964523448,
+    "0.9": 31.17748920853441
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1863",
+   "fold": "2024 H2",
+   "actual": 38.894,
+   "model": {
+    "0.5": 35.81756692617488,
+    "0.8": 37.3161876744742,
+    "0.9": 39.176687674474195
+   },
+   "baseline": {
+    "0.5": 31.747,
+    "0.8": 31.747,
+    "0.9": 31.747
+   }
+  },
+  {
+   "project": "hub-m1876",
+   "fold": "2024 H2",
+   "actual": 17.498,
+   "model": {
+    "0.5": 22.077676196557935,
+    "0.8": 25.575269271479232,
+    "0.9": 26.04582289440671
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1887",
+   "fold": "2024 H2",
+   "actual": 36.263,
+   "model": {
+    "0.5": 22.162458442388104,
+    "0.8": 27.13712986575049,
+    "0.9": 31.718870352501554
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1900",
+   "fold": "2024 H2",
+   "actual": 38.303,
+   "model": {
+    "0.5": 38.34909193245779,
+    "0.8": 38.75895701182287,
+    "0.9": 40.28245701182287
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1911",
+   "fold": "2024 H2",
+   "actual": 0.912,
+   "model": {
+    "0.5": 19.43974694894147,
+    "0.8": 20.75074694894147,
+    "0.9": 21.71064456798909
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1933",
+   "fold": "2024 H2",
+   "actual": 24.248,
+   "model": {
+    "0.5": 27.400091932457787,
+    "0.8": 27.809957011822867,
+    "0.9": 29.333457011822865
+   },
+   "baseline": {
+    "0.5": 29.17,
+    "0.8": 29.17,
+    "0.9": 29.17
+   }
+  },
+  {
+   "project": "hub-m1942",
+   "fold": "2024 H2",
+   "actual": 46.688,
+   "model": {
+    "0.5": 43.006494092506344,
+    "0.8": 44.72823765749991,
+    "0.9": 46.59949409250635
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1950",
+   "fold": "2024 H2",
+   "actual": 23.325,
+   "model": {
+    "0.5": 23.371,
+    "0.8": 23.990070042491503,
+    "0.9": 26.271
+   },
+   "baseline": {
+    "0.5": 22.891,
+    "0.8": 23.417,
+    "0.9": 23.417
+   }
+  },
+  {
+   "project": "hub-m1962",
+   "fold": "2024 H2",
+   "actual": 1.125,
+   "model": {
+    "0.5": 1.1525197048223654,
+    "0.8": 5.579283591582229,
+    "0.9": 9.927044323440622
+   },
+   "baseline": {
+    "0.5": 1.3529180175399191,
+    "0.8": 1.437710706593747,
+    "0.9": 1.5897308227224662
+   }
+  },
+  {
+   "project": "hub-m1969",
+   "fold": "2024 H2",
+   "actual": 27.665,
+   "model": {
+    "0.5": 27.279468493150684,
+    "0.8": 29.450468493150684,
+    "0.9": 31.158468493150682
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1978",
+   "fold": "2024 H2",
+   "actual": 48.166,
+   "model": {
+    "0.5": 48.70909193245779,
+    "0.8": 49.11895701182287,
+    "0.9": 50.64245701182287
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m1992",
+   "fold": "2024 H2",
+   "actual": 2.658,
+   "model": {
+    "0.5": -10.38352368114526,
+    "0.8": -4.566978937590733,
+    "0.9": -2.742150254806873
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2002",
+   "fold": "2024 H2",
+   "actual": 35.164,
+   "model": {
+    "0.5": 19.30998823986829,
+    "0.8": 24.284659663230677,
+    "0.9": 28.86640014998174
+   },
+   "baseline": {
+    "0.5": 35.191,
+    "0.8": 49.2,
+    "0.9": 49.2
+   }
+  },
+  {
+   "project": "hub-m2009",
+   "fold": "2024 H2",
+   "actual": 0.709,
+   "model": {
+    "0.5": 1.0242871738421369,
+    "0.8": 3.199287173842141,
+    "0.9": 3.676164554794519
+   },
+   "baseline": {
+    "0.5": 1.3384939392522623,
+    "0.8": 3.1955862429978845,
+    "0.9": 3.204586242997885
+   }
+  },
+  {
+   "project": "hub-m2035",
+   "fold": "2024 H2",
+   "actual": 37.574,
+   "model": {
+    "0.5": 28.38383331343342,
+    "0.8": 32.94810361902765,
+    "0.9": 36.395627131925465
+   },
+   "baseline": {
+    "0.5": 21.27589482703246,
+    "0.8": 30.531816957580713,
+    "0.9": 36.09929698206274
+   }
+  },
+  {
+   "project": "hub-m2045",
+   "fold": "2024 H2",
+   "actual": 48.12,
+   "model": {
+    "0.5": 46.47024879321592,
+    "0.8": 48.5828811741683,
+    "0.9": 50.8038811741683
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2064",
+   "fold": "2024 H2",
+   "actual": 46.568,
+   "model": {
+    "0.5": 46.88306423019937,
+    "0.8": 48.89165217182764,
+    "0.9": 50.31906423019937
+   },
+   "baseline": {
+    "0.5": 49.191,
+    "0.8": 49.191,
+    "0.9": 49.191
+   }
+  },
+  {
+   "project": "hub-m2079",
+   "fold": "2024 H2",
+   "actual": 39.273,
+   "model": {
+    "0.5": 19.30998823986829,
+    "0.8": 24.284659663230677,
+    "0.9": 28.86640014998174
+   },
+   "baseline": {
+    "0.5": 35.191,
+    "0.8": 49.2,
+    "0.9": 49.2
+   }
+  },
+  {
+   "project": "hub-m2107",
+   "fold": "2024 H2",
+   "actual": 10.249,
+   "model": {
+    "0.5": 6.487737338083164,
+    "0.8": 20.3683935106585,
+    "0.9": 22.97300142376594
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2116",
+   "fold": "2024 H2",
+   "actual": 51.112,
+   "model": {
+    "0.5": 29.01861993074043,
+    "0.8": 34.030977377223586,
+    "0.9": 34.97134302131177
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2128",
+   "fold": "2024 H2",
+   "actual": 6.832,
+   "model": {
+    "0.5": 20.46086286160472,
+    "0.8": 25.435534284967108,
+    "0.9": 30.01727477171817
+   },
+   "baseline": {
+    "0.5": 35.191,
+    "0.8": 49.2,
+    "0.9": 49.2
+   }
+  },
+  {
+   "project": "hub-m2141",
+   "fold": "2024 H2",
+   "actual": 37.925,
+   "model": {
+    "0.5": 46.80795149930692,
+    "0.8": 48.377451499306915,
+    "0.9": 49.26345149930692
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2153",
+   "fold": "2024 H2",
+   "actual": 7.635,
+   "model": {
+    "0.5": 6.838908244473848,
+    "0.8": 8.270908244473848,
+    "0.9": 10.232908244473848
+   },
+   "baseline": {
+    "0.5": 6.742942920228225,
+    "0.8": 7.473560101903557,
+    "0.9": 15.113354176541902
+   }
+  },
+  {
+   "project": "hub-m2163",
+   "fold": "2024 H2",
+   "actual": 39.624,
+   "model": {
+    "0.5": 36.57228133667624,
+    "0.8": 38.02503585227558,
+    "0.9": 38.84428133667624
+   },
+   "baseline": {
+    "0.5": 48.923,
+    "0.8": 48.923,
+    "0.9": 48.923
+   }
+  },
+  {
+   "project": "hub-m2171",
+   "fold": "2024 H2",
+   "actual": 22.641,
+   "model": {
+    "0.5": 9.727145282891204,
+    "0.8": 23.60780145546654,
+    "0.9": 26.21240936857398
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2179",
+   "fold": "2024 H2",
+   "actual": 22.134,
+   "model": {
+    "0.5": 22.627312696176993,
+    "0.8": 23.26,
+    "0.9": 25.545312696176993
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2187",
+   "fold": "2024 H2",
+   "actual": 37.639,
+   "model": {
+    "0.5": 25.089959190842897,
+    "0.8": 30.02301210017247,
+    "0.9": 30.80770485636208
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2195",
+   "fold": "2024 H2",
+   "actual": 14.506,
+   "model": {
+    "0.5": 16.160922557698797,
+    "0.8": 22.96699542186721,
+    "0.9": 25.72799542186721
+   },
+   "baseline": {
+    "0.5": 16.579250000000002,
+    "0.8": 16.75475,
+    "0.9": 16.75475
+   }
+  },
+  {
+   "project": "hub-m2206",
+   "fold": "2024 H2",
+   "actual": 29.567,
+   "model": {
+    "0.5": 29.949091932457787,
+    "0.8": 30.358957011822866,
+    "0.9": 31.882457011822865
+   },
+   "baseline": {
+    "0.5": 23.399,
+    "0.8": 23.399,
+    "0.9": 23.399
+   }
+  },
+  {
+   "project": "hub-m2213",
+   "fold": "2024 H2",
+   "actual": 24.802,
+   "model": {
+    "0.5": 3.623764569662081,
+    "0.8": 9.9490321507399,
+    "0.9": 14.167984001456386
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2220",
+   "fold": "2024 H2",
+   "actual": 34.305,
+   "model": {
+    "0.5": 32.00641780026411,
+    "0.8": 34.009763038359345,
+    "0.9": 34.56941780026411
+   },
+   "baseline": {
+    "0.5": 29.45488737442345,
+    "0.8": 31.398887374423378,
+    "0.9": 33.54088737442341
+   }
+  },
+  {
+   "project": "hub-m2231",
+   "fold": "2024 H2",
+   "actual": 30.426,
+   "model": {
+    "0.5": 25.56941780026411,
+    "0.8": 27.572763038359348,
+    "0.9": 28.132417800264108
+   },
+   "baseline": {
+    "0.5": 25.569173935991994,
+    "0.8": 27.513173935991922,
+    "0.9": 29.655173935991957
+   }
+  },
+  {
+   "project": "hub-m2242",
+   "fold": "2024 H2",
+   "actual": 25.901,
+   "model": {
+    "0.5": 23.916000000000004,
+    "0.8": 28.86825892325222,
+    "0.9": 31.392598633452838
+   },
+   "baseline": {
+    "0.5": 23.48429027757593,
+    "0.8": 28.348309659465944,
+    "0.9": 29.844
+   }
+  },
+  {
+   "project": "hub-m2251",
+   "fold": "2024 H2",
+   "actual": 29.835,
+   "model": {
+    "0.5": 28.946408244473847,
+    "0.8": 30.378408244473846,
+    "0.9": 32.34040824447385
+   },
+   "baseline": {
+    "0.5": 26.409,
+    "0.8": 26.409,
+    "0.9": 26.409
+   }
+  },
+  {
+   "project": "hub-m2258",
+   "fold": "2024 H2",
+   "actual": 28.579,
+   "model": {
+    "0.5": 23.27842813697282,
+    "0.8": 31.36287914250065,
+    "0.9": 32.82896885761369
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2268",
+   "fold": "2024 H2",
+   "actual": 30.657,
+   "model": {
+    "0.5": 25.56941780026411,
+    "0.8": 27.572763038359348,
+    "0.9": 28.132417800264108
+   },
+   "baseline": {
+    "0.5": 25.569173935991994,
+    "0.8": 27.513173935991922,
+    "0.9": 29.655173935991957
+   }
+  },
+  {
+   "project": "hub-m2277",
+   "fold": "2024 H2",
+   "actual": 25.957,
+   "model": {
+    "0.5": 27.410548763736266,
+    "0.8": 28.641548763736264,
+    "0.9": 30.02354876373626
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2290",
+   "fold": "2024 H2",
+   "actual": 32.236,
+   "model": {
+    "0.5": 30.860917800264108,
+    "0.8": 32.86426303835935,
+    "0.9": 33.42391780026411
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2311",
+   "fold": "2024 H2",
+   "actual": 29.743,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2326",
+   "fold": "2024 H2",
+   "actual": 47.972,
+   "model": {
+    "0.5": 46.93809193245779,
+    "0.8": 47.34795701182287,
+    "0.9": 48.87145701182287
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2352",
+   "fold": "2024 H2",
+   "actual": 32.264,
+   "model": {
+    "0.5": 31.039417800264108,
+    "0.8": 33.04276303835935,
+    "0.9": 33.60241780026411
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2369",
+   "fold": "2024 H2",
+   "actual": 36.687,
+   "model": {
+    "0.5": 25.089959190842897,
+    "0.8": 30.02301210017247,
+    "0.9": 30.80770485636208
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2376",
+   "fold": "2024 H2",
+   "actual": 5.807,
+   "model": {
+    "0.5": 19.589246729972476,
+    "0.8": 24.1535170355667,
+    "0.9": 27.60104054846452
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2384",
+   "fold": "2024 H2",
+   "actual": 22.263,
+   "model": {
+    "0.5": 23.978478655622812,
+    "0.8": 26.31827627467043,
+    "0.9": 28.31727627467043
+   },
+   "baseline": {
+    "0.5": 30.417,
+    "0.8": 30.417,
+    "0.9": 30.417
+   }
+  },
+  {
+   "project": "hub-m2396",
+   "fold": "2024 H2",
+   "actual": 29.66,
+   "model": {
+    "0.5": 27.52909193245779,
+    "0.8": 27.93895701182287,
+    "0.9": 29.462457011822867
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2404",
+   "fold": "2024 H2",
+   "actual": 1.254,
+   "model": {
+    "0.5": 1.207116708088342,
+    "0.8": 2.4896167080883442,
+    "0.9": 3.820116708088338
+   },
+   "baseline": {
+    "0.5": 28.542,
+    "0.8": 29.651,
+    "0.9": 29.651
+   }
+  },
+  {
+   "project": "hub-m2412",
+   "fold": "2024 H2",
+   "actual": 31.775,
+   "model": {
+    "0.5": 31.349116708088342,
+    "0.8": 32.631616708088345,
+    "0.9": 33.96211670808834
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2419",
+   "fold": "2024 H2",
+   "actual": 31.507,
+   "model": {
+    "0.5": 31.417091932457787,
+    "0.8": 31.826957011822866,
+    "0.9": 33.35045701182287
+   },
+   "baseline": {
+    "0.5": 29.17,
+    "0.8": 29.17,
+    "0.9": 29.17
+   }
+  },
+  {
+   "project": "hub-m2426",
+   "fold": "2024 H2",
+   "actual": 31.507,
+   "model": {
+    "0.5": 31.486091932457786,
+    "0.8": 31.895957011822865,
+    "0.9": 33.419457011822864
+   },
+   "baseline": {
+    "0.5": 29.17,
+    "0.8": 29.17,
+    "0.9": 29.17
+   }
+  },
+  {
+   "project": "hub-m2433",
+   "fold": "2024 H2",
+   "actual": 31.054,
+   "model": {
+    "0.5": 31.310591932457786,
+    "0.8": 31.720457011822866,
+    "0.9": 33.243957011822864
+   },
+   "baseline": {
+    "0.5": 29.17,
+    "0.8": 29.17,
+    "0.9": 29.17
+   }
+  },
+  {
+   "project": "hub-m2447",
+   "fold": "2024 H2",
+   "actual": 4.588,
+   "model": {
+    "0.5": 9.725974448274426,
+    "0.8": 11.707451554501532,
+    "0.9": 13.281974448274427
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2455",
+   "fold": "2024 H2",
+   "actual": 31.294,
+   "model": {
+    "0.5": 31.573978655622813,
+    "0.8": 33.91377627467043,
+    "0.9": 35.91277627467043
+   },
+   "baseline": {
+    "0.5": 30.417,
+    "0.8": 30.417,
+    "0.9": 30.417
+   }
+  },
+  {
+   "project": "hub-m2462",
+   "fold": "2024 H2",
+   "actual": 32.569,
+   "model": {
+    "0.5": 32.765091932457786,
+    "0.8": 33.17495701182287,
+    "0.9": 34.69845701182287
+   },
+   "baseline": {
+    "0.5": 29.17,
+    "0.8": 29.17,
+    "0.9": 29.17
+   }
+  },
+  {
+   "project": "hub-m2469",
+   "fold": "2024 H2",
+   "actual": 30.842,
+   "model": {
+    "0.5": 31.112591932457786,
+    "0.8": 31.522457011822866,
+    "0.9": 33.045957011822864
+   },
+   "baseline": {
+    "0.5": 29.17,
+    "0.8": 29.17,
+    "0.9": 29.17
+   }
+  },
+  {
+   "project": "hub-m2480",
+   "fold": "2024 H2",
+   "actual": 1.42,
+   "model": {
+    "0.5": 0.9397093217507524,
+    "0.8": 3.0205069407983705,
+    "0.9": 5.745661702703135
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2488",
+   "fold": "2024 H2",
+   "actual": 5.382,
+   "model": {
+    "0.5": 9.725974448274426,
+    "0.8": 11.707451554501532,
+    "0.9": 13.281974448274427
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2495",
+   "fold": "2024 H2",
+   "actual": 7.238,
+   "model": {
+    "0.5": 9.725974448274426,
+    "0.8": 11.707451554501532,
+    "0.9": 13.281974448274427
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2505",
+   "fold": "2024 H2",
+   "actual": 39.153,
+   "model": {
+    "0.5": 37.97790824447385,
+    "0.8": 39.409908244473854,
+    "0.9": 41.37190824447385
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2517",
+   "fold": "2024 H2",
+   "actual": 29.41,
+   "model": {
+    "0.5": 27.760091932457787,
+    "0.8": 28.169957011822866,
+    "0.9": 29.693457011822865
+   },
+   "baseline": {
+    "0.5": 29.17,
+    "0.8": 29.17,
+    "0.9": 29.17
+   }
+  },
+  {
+   "project": "hub-m2524",
+   "fold": "2024 H2",
+   "actual": 30.556,
+   "model": {
+    "0.5": 30.535091932457785,
+    "0.8": 30.944957011822865,
+    "0.9": 32.46845701182286
+   },
+   "baseline": {
+    "0.5": 29.17,
+    "0.8": 29.17,
+    "0.9": 29.17
+   }
+  },
+  {
+   "project": "hub-m2534",
+   "fold": "2024 H2",
+   "actual": 36.992,
+   "model": {
+    "0.5": 25.089959190842897,
+    "0.8": 30.02301210017247,
+    "0.9": 30.80770485636208
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2543",
+   "fold": "2024 H2",
+   "actual": 28.903,
+   "model": {
+    "0.5": 19.937115629900546,
+    "0.8": 20.55618567239205,
+    "0.9": 22.83711562990055
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2551",
+   "fold": "2024 H2",
+   "actual": 3.637,
+   "model": {
+    "0.5": 1.9202871738421368,
+    "0.8": 4.0952871738421415,
+    "0.9": 4.572164554794519
+   },
+   "baseline": {
+    "0.5": 2.747908951085937,
+    "0.8": 4.605001254831559,
+    "0.9": 4.614001254831559
+   }
+  },
+  {
+   "project": "hub-m2567",
+   "fold": "2024 H2",
+   "actual": 6.241,
+   "model": {
+    "0.5": 19.589246729972476,
+    "0.8": 24.1535170355667,
+    "0.9": 27.60104054846452
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2575",
+   "fold": "2024 H2",
+   "actual": 22.272,
+   "model": {
+    "0.5": 23.708164554794525,
+    "0.8": 25.842164554794525,
+    "0.9": 27.341287173842144
+   },
+   "baseline": {
+    "0.5": 23.999,
+    "0.8": 23.999,
+    "0.9": 23.999
+   }
+  },
+  {
+   "project": "hub-m2594",
+   "fold": "2024 H2",
+   "actual": 37.472,
+   "model": {
+    "0.5": 37.55359193245779,
+    "0.8": 37.963457011822875,
+    "0.9": 39.486957011822874
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2603",
+   "fold": "2024 H2",
+   "actual": 6.287,
+   "model": {
+    "0.5": 19.589246729972476,
+    "0.8": 24.1535170355667,
+    "0.9": 27.60104054846452
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2609",
+   "fold": "2024 H2",
+   "actual": 5.991,
+   "model": {
+    "0.5": 19.589246729972476,
+    "0.8": 24.1535170355667,
+    "0.9": 27.60104054846452
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2617",
+   "fold": "2024 H2",
+   "actual": 29.133,
+   "model": {
+    "0.5": 31.896494505494505,
+    "0.8": 32.288161172161175,
+    "0.9": 33.81166117216117
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2625",
+   "fold": "2024 H2",
+   "actual": 32.763,
+   "model": {
+    "0.5": 33.01909193245779,
+    "0.8": 33.428957011822874,
+    "0.9": 34.95245701182287
+   },
+   "baseline": {
+    "0.5": 29.17,
+    "0.8": 29.17,
+    "0.9": 29.17
+   }
+  },
+  {
+   "project": "hub-m2641",
+   "fold": "2024 H2",
+   "actual": 37.648,
+   "model": {
+    "0.5": 25.089959190842897,
+    "0.8": 30.02301210017247,
+    "0.9": 30.80770485636208
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2649",
+   "fold": "2024 H2",
+   "actual": 6.444,
+   "model": {
+    "0.5": 19.589246729972476,
+    "0.8": 24.1535170355667,
+    "0.9": 27.60104054846452
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2656",
+   "fold": "2024 H2",
+   "actual": 5.733,
+   "model": {
+    "0.5": 19.589246729972476,
+    "0.8": 24.1535170355667,
+    "0.9": 27.60104054846452
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2663",
+   "fold": "2024 H2",
+   "actual": 6.536,
+   "model": {
+    "0.5": 19.589246729972476,
+    "0.8": 24.1535170355667,
+    "0.9": 27.60104054846452
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2670",
+   "fold": "2024 H2",
+   "actual": 31.488,
+   "model": {
+    "0.5": 35.67241780026411,
+    "0.8": 37.67576303835934,
+    "0.9": 38.23541780026411
+   },
+   "baseline": {
+    "0.5": 32.267563810769644,
+    "0.8": 34.211563810769576,
+    "0.9": 36.35356381076961
+   }
+  },
+  {
+   "project": "hub-m2681",
+   "fold": "2024 H2",
+   "actual": 32.661,
+   "model": {
+    "0.5": 32.90409193245779,
+    "0.8": 33.31395701182287,
+    "0.9": 34.83745701182287
+   },
+   "baseline": {
+    "0.5": 29.17,
+    "0.8": 29.17,
+    "0.9": 29.17
+   }
+  },
+  {
+   "project": "hub-m2689",
+   "fold": "2024 H2",
+   "actual": 37.731,
+   "model": {
+    "0.5": 25.089959190842897,
+    "0.8": 30.02301210017247,
+    "0.9": 30.80770485636208
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2696",
+   "fold": "2024 H2",
+   "actual": 5.788,
+   "model": {
+    "0.5": 19.589246729972476,
+    "0.8": 24.1535170355667,
+    "0.9": 27.60104054846452
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2707",
+   "fold": "2024 H2",
+   "actual": 2.889,
+   "model": {
+    "0.5": 12.662401775330434,
+    "0.8": 17.20197119133921,
+    "0.9": 23.13438768257241
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2717",
+   "fold": "2024 H2",
+   "actual": 37.574,
+   "model": {
+    "0.5": 25.089959190842897,
+    "0.8": 30.02301210017247,
+    "0.9": 30.80770485636208
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2725",
+   "fold": "2024 H2",
+   "actual": 29.004,
+   "model": {
+    "0.5": 32.25709193245779,
+    "0.8": 32.66695701182287,
+    "0.9": 34.19045701182287
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2734",
+   "fold": "2024 H2",
+   "actual": 37.343,
+   "model": {
+    "0.5": 36.77870932175075,
+    "0.8": 38.85950694079837,
+    "0.9": 41.58466170270314
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2747",
+   "fold": "2024 H2",
+   "actual": 6.25,
+   "model": {
+    "0.5": 8.651564230199373,
+    "0.8": 10.660152171827637,
+    "0.9": 12.087564230199373
+   },
+   "baseline": {
+    "0.5": 49.191,
+    "0.8": 49.191,
+    "0.9": 49.191
+   }
+  },
+  {
+   "project": "hub-m2754",
+   "fold": "2024 H2",
+   "actual": 6.509,
+   "model": {
+    "0.5": 8.651564230199373,
+    "0.8": 10.660152171827637,
+    "0.9": 12.087564230199373
+   },
+   "baseline": {
+    "0.5": 49.191,
+    "0.8": 49.191,
+    "0.9": 49.191
+   }
+  },
+  {
+   "project": "hub-m2761",
+   "fold": "2024 H2",
+   "actual": 2.325,
+   "model": {
+    "0.5": 30.09724879321592,
+    "0.8": 32.209881174168295,
+    "0.9": 34.43088117416829
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2772",
+   "fold": "2024 H2",
+   "actual": 29.817,
+   "model": {
+    "0.5": 27.764591932457787,
+    "0.8": 28.174457011822867,
+    "0.9": 29.697957011822865
+   },
+   "baseline": {
+    "0.5": 29.17,
+    "0.8": 29.17,
+    "0.9": 29.17
+   }
+  },
+  {
+   "project": "hub-m2781",
+   "fold": "2024 H2",
+   "actual": 35.311,
+   "model": {
+    "0.5": 12.013658281078085,
+    "0.8": 24.781488530778063,
+    "0.9": 26.33500190813033
+   },
+   "baseline": {
+    "0.5": 1.1416835574371538,
+    "0.8": 10.298387250492361,
+    "0.9": 17.71387206739085
+   }
+  },
+  {
+   "project": "hub-m2795",
+   "fold": "2024 H2",
+   "actual": 30.814,
+   "model": {
+    "0.5": 16.16002853817721,
+    "0.8": 20.69959795418599,
+    "0.9": 26.632014445419188
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2819",
+   "fold": "2024 H2",
+   "actual": 1.753,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2826",
+   "fold": "2024 H2",
+   "actual": 6.481,
+   "model": {
+    "0.5": 8.651564230199373,
+    "0.8": 10.660152171827637,
+    "0.9": 12.087564230199373
+   },
+   "baseline": {
+    "0.5": 49.191,
+    "0.8": 49.191,
+    "0.9": 49.191
+   }
+  },
+  {
+   "project": "hub-m2833",
+   "fold": "2024 H2",
+   "actual": 6.499,
+   "model": {
+    "0.5": 19.589246729972476,
+    "0.8": 24.1535170355667,
+    "0.9": 27.60104054846452
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2839",
+   "fold": "2024 H2",
+   "actual": 23.269,
+   "model": {
+    "0.5": 19.248882221923942,
+    "0.8": 26.922463861609568,
+    "0.9": 27.435795633013
+   },
+   "baseline": {
+    "0.5": -1.5935408202176,
+    "0.8": 0.2831018381649262,
+    "0.9": 6.514459179782401
+   }
+  },
+  {
+   "project": "hub-m2848",
+   "fold": "2024 H2",
+   "actual": 21.072,
+   "model": {
+    "0.5": 12.662678885291498,
+    "0.8": 17.202248301300276,
+    "0.9": 23.134664792533474
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2855",
+   "fold": "2024 H2",
+   "actual": 47.289,
+   "model": {
+    "0.5": 47.39141780026411,
+    "0.8": 49.39476303835934,
+    "0.9": 49.95441780026411
+   },
+   "baseline": {
+    "0.5": 39.110744332999786,
+    "0.8": 41.05474433299972,
+    "0.9": 43.19674433299975
+   }
+  },
+  {
+   "project": "hub-m2862",
+   "fold": "2024 H2",
+   "actual": 6.444,
+   "model": {
+    "0.5": 8.651564230199373,
+    "0.8": 10.660152171827637,
+    "0.9": 12.087564230199373
+   },
+   "baseline": {
+    "0.5": 49.191,
+    "0.8": 49.191,
+    "0.9": 49.191
+   }
+  },
+  {
+   "project": "hub-m2869",
+   "fold": "2024 H2",
+   "actual": 5.964,
+   "model": {
+    "0.5": 8.651564230199373,
+    "0.8": 10.660152171827637,
+    "0.9": 12.087564230199373
+   },
+   "baseline": {
+    "0.5": 49.191,
+    "0.8": 49.191,
+    "0.9": 49.191
+   }
+  },
+  {
+   "project": "hub-m2879",
+   "fold": "2024 H2",
+   "actual": 26.695,
+   "model": {
+    "0.5": 24.103494092506352,
+    "0.8": 25.825237657499915,
+    "0.9": 27.69649409250635
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2898",
+   "fold": "2024 H2",
+   "actual": 20.093,
+   "model": {
+    "0.5": 21.84203044851164,
+    "0.8": 25.74772663744996,
+    "0.9": 29.6432176123063
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2907",
+   "fold": "2024 H2",
+   "actual": 23.223,
+   "model": {
+    "0.5": 23.978478655622812,
+    "0.8": 26.31827627467043,
+    "0.9": 28.31727627467043
+   },
+   "baseline": {
+    "0.5": 30.417,
+    "0.8": 30.417,
+    "0.9": 30.417
+   }
+  },
+  {
+   "project": "hub-m2916",
+   "fold": "2024 H2",
+   "actual": 47.501,
+   "model": {
+    "0.5": 47.31447865562281,
+    "0.8": 49.65427627467042,
+    "0.9": 51.653276274670425
+   },
+   "baseline": {
+    "0.5": 30.417,
+    "0.8": 30.417,
+    "0.9": 30.417
+   }
+  },
+  {
+   "project": "hub-m2925",
+   "fold": "2024 H2",
+   "actual": 36.475,
+   "model": {
+    "0.5": 36.66209193245779,
+    "0.8": 37.071957011822875,
+    "0.9": 38.59545701182287
+   },
+   "baseline": {
+    "0.5": 5.437,
+    "0.8": 5.557,
+    "0.9": 5.557
+   }
+  },
+  {
+   "project": "hub-m2937",
+   "fold": "2024 H2",
+   "actual": 1.817,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2945",
+   "fold": "2024 H2",
+   "actual": 30.731,
+   "model": {
+    "0.5": 24.31624879321592,
+    "0.8": 26.428881174168293,
+    "0.9": 28.649881174168296
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2952",
+   "fold": "2024 H2",
+   "actual": 21.293,
+   "model": {
+    "0.5": 12.662678885291498,
+    "0.8": 17.202248301300276,
+    "0.9": 23.134664792533474
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2960",
+   "fold": "2024 H2",
+   "actual": 28.035,
+   "model": {
+    "0.5": 15.89042526579112,
+    "0.8": 16.3002903451562,
+    "0.9": 17.823790345156198
+   },
+   "baseline": {
+    "0.5": 28.875,
+    "0.8": 29.087,
+    "0.9": 29.087
+   }
+  },
+  {
+   "project": "hub-m2969",
+   "fold": "2024 H2",
+   "actual": 6.296,
+   "model": {
+    "0.5": 19.589246729972476,
+    "0.8": 24.1535170355667,
+    "0.9": 27.60104054846452
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2976",
+   "fold": "2024 H2",
+   "actual": 6.444,
+   "model": {
+    "0.5": 19.589246729972476,
+    "0.8": 24.1535170355667,
+    "0.9": 27.60104054846452
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2991",
+   "fold": "2024 H2",
+   "actual": 21.256,
+   "model": {
+    "0.5": 12.662678885291498,
+    "0.8": 17.202248301300276,
+    "0.9": 23.134664792533474
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m2999",
+   "fold": "2024 H2",
+   "actual": 13.499,
+   "model": {
+    "0.5": 33.99461670808834,
+    "0.8": 35.27711670808834,
+    "0.9": 36.60761670808834
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3014",
+   "fold": "2024 H2",
+   "actual": 22.992,
+   "model": {
+    "0.5": 23.371,
+    "0.8": 23.990070042491503,
+    "0.9": 26.271
+   },
+   "baseline": {
+    "0.5": 22.891,
+    "0.8": 23.417,
+    "0.9": 23.417
+   }
+  },
+  {
+   "project": "hub-m3021",
+   "fold": "2024 H2",
+   "actual": 32.135,
+   "model": {
+    "0.5": 32.36809193245779,
+    "0.8": 32.77795701182287,
+    "0.9": 34.30145701182287
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3035",
+   "fold": "2024 H2",
+   "actual": 2.076,
+   "model": {
+    "0.5": 16.79924879321592,
+    "0.8": 18.911881174168293,
+    "0.9": 21.132881174168297
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3046",
+   "fold": "2024 H2",
+   "actual": 18.421,
+   "model": {
+    "0.5": 23.371,
+    "0.8": 23.990070042491503,
+    "0.9": 26.271
+   },
+   "baseline": {
+    "0.5": 22.891,
+    "0.8": 23.417,
+    "0.9": 23.417
+   }
+  },
+  {
+   "project": "hub-m3053",
+   "fold": "2024 H2",
+   "actual": 31.904,
+   "model": {
+    "0.5": 31.974091932457785,
+    "0.8": 32.383957011822865,
+    "0.9": 33.90745701182286
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3060",
+   "fold": "2024 H2",
+   "actual": 21.663,
+   "model": {
+    "0.5": 22.216664554794523,
+    "0.8": 24.350664554794523,
+    "0.9": 25.84978717384214
+   },
+   "baseline": {
+    "0.5": 23.999,
+    "0.8": 23.999,
+    "0.9": 23.999
+   }
+  },
+  {
+   "project": "hub-m3072",
+   "fold": "2024 H2",
+   "actual": 1.919,
+   "model": {
+    "0.5": 12.882981304338044,
+    "0.8": 17.42255072034682,
+    "0.9": 23.354967211580018
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3085",
+   "fold": "2024 H2",
+   "actual": 48.221,
+   "model": {
+    "0.5": 46.92809193245779,
+    "0.8": 47.33795701182287,
+    "0.9": 48.86145701182287
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3094",
+   "fold": "2024 H2",
+   "actual": 21.792,
+   "model": {
+    "0.5": 19.56474879321592,
+    "0.8": 21.677381174168293,
+    "0.9": 23.898381174168296
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3103",
+   "fold": "2024 H2",
+   "actual": 27.019,
+   "model": {
+    "0.5": 23.883048763736266,
+    "0.8": 25.114048763736264,
+    "0.9": 26.496048763736262
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3120",
+   "fold": "2024 H2",
+   "actual": 2.076,
+   "model": {
+    "0.5": 21.491070245516102,
+    "0.8": 29.57552125104393,
+    "0.9": 31.04161096615697
+   },
+   "baseline": {
+    "0.5": 16.615472420921474,
+    "0.8": 25.215545508351937,
+    "0.9": 28.810355625439612
+   }
+  },
+  {
+   "project": "hub-m3127",
+   "fold": "2024 H2",
+   "actual": 34.0,
+   "model": {
+    "0.5": 33.984091932457794,
+    "0.8": 34.39395701182288,
+    "0.9": 35.917457011822876
+   },
+   "baseline": {
+    "0.5": 3.803,
+    "0.8": 41.563,
+    "0.9": 41.563
+   }
+  },
+  {
+   "project": "hub-m3138",
+   "fold": "2024 H2",
+   "actual": 33.335,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3145",
+   "fold": "2024 H2",
+   "actual": 31.775,
+   "model": {
+    "0.5": 30.403776379895156,
+    "0.8": 32.304295429864766,
+    "0.9": 32.71277637989516
+   },
+   "baseline": {
+    "0.5": 23.090223531113676,
+    "0.8": 37.18392076815307,
+    "0.9": 37.18392076815307
+   }
+  },
+  {
+   "project": "hub-m3153",
+   "fold": "2024 H2",
+   "actual": 48.886,
+   "model": {
+    "0.5": 46.712425265791126,
+    "0.8": 47.12229034515621,
+    "0.9": 48.64579034515621
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3166",
+   "fold": "2024 H2",
+   "actual": 47.279,
+   "model": {
+    "0.5": 47.38228717384214,
+    "0.8": 49.55728717384214,
+    "0.9": 50.034164554794515
+   },
+   "baseline": {
+    "0.5": 46.00495578502468,
+    "0.8": 47.8620480887703,
+    "0.9": 47.8710480887703
+   }
+  },
+  {
+   "project": "hub-m3174",
+   "fold": "2024 H2",
+   "actual": 25.384,
+   "model": {
+    "0.5": 31.805327838827836,
+    "0.8": 32.1969945054945,
+    "0.9": 33.7204945054945
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3181",
+   "fold": "2024 H2",
+   "actual": 0.995,
+   "model": {
+    "0.5": 20.771048763736264,
+    "0.8": 22.002048763736262,
+    "0.9": 23.38404876373626
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3190",
+   "fold": "2024 H2",
+   "actual": 48.748,
+   "model": {
+    "0.5": 48.150248793215916,
+    "0.8": 50.26288117416829,
+    "0.9": 52.483881174168296
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3199",
+   "fold": "2024 H2",
+   "actual": 48.545,
+   "model": {
+    "0.5": 14.938951639397647,
+    "0.8": 21.74502450356606,
+    "0.9": 24.50602450356606
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3209",
+   "fold": "2024 H2",
+   "actual": 1.984,
+   "model": {
+    "0.5": 50.37535640042498,
+    "0.8": 54.9396267060192,
+    "0.9": 58.387150218917014
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3216",
+   "fold": "2024 H2",
+   "actual": 47.058,
+   "model": {
+    "0.5": 47.11559193245779,
+    "0.8": 47.52545701182287,
+    "0.9": 49.04895701182287
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3226",
+   "fold": "2024 H2",
+   "actual": 6.564,
+   "model": {
+    "0.5": 8.651564230199373,
+    "0.8": 10.660152171827637,
+    "0.9": 12.087564230199373
+   },
+   "baseline": {
+    "0.5": 49.191,
+    "0.8": 49.191,
+    "0.9": 49.191
+   }
+  },
+  {
+   "project": "hub-m3233",
+   "fold": "2024 H2",
+   "actual": 32.301,
+   "model": {
+    "0.5": 26.752494505494504,
+    "0.8": 27.144161172161173,
+    "0.9": 28.66766117216117
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3246",
+   "fold": "2024 H2",
+   "actual": 22.355,
+   "model": {
+    "0.5": 23.371,
+    "0.8": 23.990070042491503,
+    "0.9": 26.271
+   },
+   "baseline": {
+    "0.5": 22.891,
+    "0.8": 23.417,
+    "0.9": 23.417
+   }
+  },
+  {
+   "project": "hub-m3254",
+   "fold": "2024 H2",
+   "actual": 48.166,
+   "model": {
+    "0.5": 43.04397444827442,
+    "0.8": 45.02545155450153,
+    "0.9": 46.59997444827442
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3268",
+   "fold": "2024 H2",
+   "actual": 27.425,
+   "model": {
+    "0.5": 24.688235458064387,
+    "0.8": 29.25250576365861,
+    "0.9": 32.700029276556435
+   },
+   "baseline": {
+    "0.5": 25.458,
+    "0.8": 27.45940000000005,
+    "0.9": 30.33140000000005
+   }
+  },
+  {
+   "project": "hub-m3281",
+   "fold": "2024 H2",
+   "actual": 32.089,
+   "model": {
+    "0.5": 32.073091932457785,
+    "0.8": 32.48295701182287,
+    "0.9": 34.00645701182287
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3289",
+   "fold": "2024 H2",
+   "actual": 1.189,
+   "model": {
+    "0.5": 18.56419507871476,
+    "0.8": 24.380739822269287,
+    "0.9": 26.205568505053147
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3299",
+   "fold": "2024 H2",
+   "actual": 36.281,
+   "model": {
+    "0.5": 27.508064230199373,
+    "0.8": 29.516652171827637,
+    "0.9": 30.944064230199373
+   },
+   "baseline": {
+    "0.5": 49.191,
+    "0.8": 49.191,
+    "0.9": 49.191
+   }
+  },
+  {
+   "project": "hub-m3337",
+   "fold": "2024 H2",
+   "actual": 48.194,
+   "model": {
+    "0.5": 14.938951639397647,
+    "0.8": 21.74502450356606,
+    "0.9": 24.50602450356606
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3344",
+   "fold": "2024 H2",
+   "actual": 35.404,
+   "model": {
+    "0.5": 27.09524879321592,
+    "0.8": 29.207881174168293,
+    "0.9": 31.428881174168296
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3361",
+   "fold": "2024 H2",
+   "actual": 1.162,
+   "model": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3371",
+   "fold": "2024 H2",
+   "actual": 41.157,
+   "model": {
+    "0.5": 44.36675859912445,
+    "0.8": 44.776623678489536,
+    "0.9": 46.300123678489534
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3385",
+   "fold": "2024 H2",
+   "actual": 26.021,
+   "model": {
+    "0.5": 28.80359193245779,
+    "0.8": 29.213457011822868,
+    "0.9": 30.736957011822867
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3407",
+   "fold": "2024 H2",
+   "actual": 48.36,
+   "model": {
+    "0.5": 47.07997444827442,
+    "0.8": 49.06145155450153,
+    "0.9": 50.635974448274425
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3433",
+   "fold": "2024 H2",
+   "actual": 36.549,
+   "model": {
+    "0.5": 36.14549409250635,
+    "0.8": 37.86723765749991,
+    "0.9": 39.73849409250635
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3441",
+   "fold": "2024 H2",
+   "actual": 48.683,
+   "model": {
+    "0.5": 47.24709193245779,
+    "0.8": 47.656957011822875,
+    "0.9": 49.180457011822874
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3449",
+   "fold": "2024 H2",
+   "actual": 45.747,
+   "model": {
+    "0.5": 46.93090824447385,
+    "0.8": 48.36290824447385,
+    "0.9": 50.324908244473846
+   },
+   "baseline": {
+    "0.5": 52.74155889918693,
+    "0.8": 53.472176080862255,
+    "0.9": 61.1119701555006
+   }
+  },
+  {
+   "project": "hub-m3458",
+   "fold": "2024 H2",
+   "actual": 26.594,
+   "model": {
+    "0.5": 28.80359193245779,
+    "0.8": 29.213457011822868,
+    "0.9": 30.736957011822867
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3468",
+   "fold": "2024 H2",
+   "actual": 18.911,
+   "model": {
+    "0.5": 23.371,
+    "0.8": 23.990070042491503,
+    "0.9": 26.271
+   },
+   "baseline": {
+    "0.5": 22.891,
+    "0.8": 23.417,
+    "0.9": 23.417
+   }
+  },
+  {
+   "project": "hub-m3479",
+   "fold": "2024 H2",
+   "actual": 53.208,
+   "model": {
+    "0.5": 25.096638556269678,
+    "0.8": 30.378638556269678,
+    "0.9": 31.200638556269677
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3491",
+   "fold": "2024 H2",
+   "actual": 2.279,
+   "model": {
+    "0.5": 18.182689274575655,
+    "0.8": 23.99923401813018,
+    "0.9": 25.82406270091404
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3498",
+   "fold": "2024 H2",
+   "actual": 30.426,
+   "model": {
+    "0.5": 31.228091932457787,
+    "0.8": 31.637957011822866,
+    "0.9": 33.16145701182287
+   },
+   "baseline": {
+    "0.5": 29.17,
+    "0.8": 29.17,
+    "0.9": 29.17
+   }
+  },
+  {
+   "project": "hub-m3505",
+   "fold": "2024 H2",
+   "actual": 30.833,
+   "model": {
+    "0.5": 31.50009193245779,
+    "0.8": 31.90995701182287,
+    "0.9": 33.43345701182287
+   },
+   "baseline": {
+    "0.5": 29.17,
+    "0.8": 29.17,
+    "0.9": 29.17
+   }
+  },
+  {
+   "project": "hub-m3512",
+   "fold": "2024 H2",
+   "actual": 30.02,
+   "model": {
+    "0.5": 29.944091932457788,
+    "0.8": 30.353957011822867,
+    "0.9": 31.877457011822866
+   },
+   "baseline": {
+    "0.5": 29.17,
+    "0.8": 29.17,
+    "0.9": 29.17
+   }
+  },
+  {
+   "project": "hub-m3519",
+   "fold": "2024 H2",
+   "actual": 28.672,
+   "model": {
+    "0.5": 29.524091932457786,
+    "0.8": 29.933957011822866,
+    "0.9": 31.457457011822864
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3526",
+   "fold": "2024 H2",
+   "actual": 29.826,
+   "model": {
+    "0.5": 30.004091932457786,
+    "0.8": 30.413957011822866,
+    "0.9": 31.937457011822865
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3533",
+   "fold": "2024 H2",
+   "actual": 29.946,
+   "model": {
+    "0.5": 29.979758599124455,
+    "0.8": 30.389623678489535,
+    "0.9": 31.913123678489534
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3547",
+   "fold": "2024 H2",
+   "actual": 7.201,
+   "model": {
+    "0.5": 1.340248793215919,
+    "0.8": 3.4528811741682937,
+    "0.9": 5.673881174168297
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3555",
+   "fold": "2024 H2",
+   "actual": 30.916,
+   "model": {
+    "0.5": 30.47059193245779,
+    "0.8": 30.88045701182287,
+    "0.9": 32.40395701182287
+   },
+   "baseline": {
+    "0.5": 29.17,
+    "0.8": 29.17,
+    "0.9": 29.17
+   }
+  },
+  {
+   "project": "hub-m3562",
+   "fold": "2024 H2",
+   "actual": 31.248,
+   "model": {
+    "0.5": 31.707591932457785,
+    "0.8": 32.117457011822864,
+    "0.9": 33.64095701182286
+   },
+   "baseline": {
+    "0.5": 29.17,
+    "0.8": 29.17,
+    "0.9": 29.17
+   }
+  },
+  {
+   "project": "hub-m3569",
+   "fold": "2024 H2",
+   "actual": 31.461,
+   "model": {
+    "0.5": 31.800591932457788,
+    "0.8": 32.21045701182287,
+    "0.9": 33.733957011822866
+   },
+   "baseline": {
+    "0.5": 29.17,
+    "0.8": 29.17,
+    "0.9": 29.17
+   }
+  },
+  {
+   "project": "hub-m3575",
+   "fold": "2024 H2",
+   "actual": 31.359,
+   "model": {
+    "0.5": 31.496758599124455,
+    "0.8": 31.906623678489535,
+    "0.9": 33.43012367848954
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3582",
+   "fold": "2024 H2",
+   "actual": 31.756,
+   "model": {
+    "0.5": 31.666591932457788,
+    "0.8": 32.07645701182287,
+    "0.9": 33.599957011822866
+   },
+   "baseline": {
+    "0.5": 29.17,
+    "0.8": 29.17,
+    "0.9": 29.17
+   }
+  },
+  {
+   "project": "hub-m3590",
+   "fold": "2024 H2",
+   "actual": 48.896,
+   "model": {
+    "0.5": 46.98797444827442,
+    "0.8": 48.96945155450153,
+    "0.9": 50.543974448274426
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3599",
+   "fold": "2024 H2",
+   "actual": 23.334,
+   "model": {
+    "0.5": 19.557064230199373,
+    "0.8": 21.565652171827637,
+    "0.9": 22.993064230199373
+   },
+   "baseline": {
+    "0.5": 19.021870998084676,
+    "0.8": 20.75055332434712,
+    "0.9": 26.178350322655305
+   }
+  },
+  {
+   "project": "hub-m3613",
+   "fold": "2024 H2",
+   "actual": 49.08,
+   "model": {
+    "0.5": 47.92089193245779,
+    "0.8": 48.330757011822875,
+    "0.9": 49.854257011822874
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3636",
+   "fold": "2024 H2",
+   "actual": 49.588,
+   "model": {
+    "0.5": 45.09309193245779,
+    "0.8": 45.50295701182287,
+    "0.9": 47.02645701182287
+   },
+   "baseline": {
+    "0.5": 44.98417246522621,
+    "0.8": 49.89680153400717,
+    "0.9": 50.14373564369514
+   }
+  },
+  {
+   "project": "hub-m3650",
+   "fold": "2024 H2",
+   "actual": 42.773,
+   "model": {
+    "0.5": 25.20617840160267,
+    "0.8": 33.290629407130496,
+    "0.9": 34.75671912224354
+   },
+   "baseline": {
+    "0.5": 20.675343947150957,
+    "0.8": 29.27541703458142,
+    "0.9": 32.8702271516691
+   }
+  },
+  {
+   "project": "hub-m3659",
+   "fold": "2024 H2",
+   "actual": 35.662,
+   "model": {
+    "0.5": 25.089959190842897,
+    "0.8": 30.02301210017247,
+    "0.9": 30.80770485636208
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3683",
+   "fold": "2024 H2",
+   "actual": 48.84,
+   "model": {
+    "0.5": 47.34724879321592,
+    "0.8": 49.459881174168295,
+    "0.9": 51.6808811741683
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3698",
+   "fold": "2024 H2",
+   "actual": 16.704,
+   "model": {
+    "0.5": 7.990822624474093,
+    "0.8": 21.871478797049427,
+    "0.9": 24.47608671015687
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3706",
+   "fold": "2024 H2",
+   "actual": 48.831,
+   "model": {
+    "0.5": 27.822705013043013,
+    "0.8": 32.7973764364054,
+    "0.9": 37.37911692315646
+   },
+   "baseline": {
+    "0.5": 21.59800521252793,
+    "0.8": 28.743956326530245,
+    "0.9": 28.89779922186342
+   }
+  },
+  {
+   "project": "hub-m3714",
+   "fold": "2024 H2",
+   "actual": 49.154,
+   "model": {
+    "0.5": 49.157091932457796,
+    "0.8": 49.56695701182288,
+    "0.9": 51.09045701182288
+   },
+   "baseline": {
+    "0.5": 3.803,
+    "0.8": 41.563,
+    "0.9": 41.563
+   }
+  },
+  {
+   "project": "hub-m3731",
+   "fold": "2024 H2",
+   "actual": 43.65,
+   "model": {
+    "0.5": 44.15109193245779,
+    "0.8": 44.56095701182287,
+    "0.9": 46.08445701182287
+   },
+   "baseline": {
+    "0.5": 5.557,
+    "0.8": 5.557,
+    "0.9": 5.557
+   }
+  },
+  {
+   "project": "hub-m3739",
+   "fold": "2024 H2",
+   "actual": 23.703,
+   "model": {
+    "0.5": 36.39524879321592,
+    "0.8": 38.5078811741683,
+    "0.9": 40.7288811741683
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3747",
+   "fold": "2024 H2",
+   "actual": 23.685,
+   "model": {
+    "0.5": 22.93946767880218,
+    "0.8": 26.845163867740503,
+    "0.9": 30.740654842596843
+   },
+   "baseline": {
+    "0.5": 22.189246853789786,
+    "0.8": 24.500694632845274,
+    "0.9": 26.624614376159087
+   }
+  },
+  {
+   "project": "hub-m3759",
+   "fold": "2024 H2",
+   "actual": 1.448,
+   "model": {
+    "0.5": 12.32094763969709,
+    "0.8": 19.994529279382718,
+    "0.9": 20.50786105078615
+   },
+   "baseline": {
+    "0.5": -0.388828703935447,
+    "0.8": 1.4878139544470792,
+    "0.9": 7.7191712960645535
+   }
+  },
+  {
+   "project": "hub-m3772",
+   "fold": "2024 H2",
+   "actual": 24.978,
+   "model": {
+    "0.5": 20.410683170748023,
+    "0.8": 26.22722791430255,
+    "0.9": 28.05205659708641
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3779",
+   "fold": "2024 H2",
+   "actual": 10.895,
+   "model": {
+    "0.5": 11.64118717384214,
+    "0.8": 13.645187173842139,
+    "0.9": 15.17818717384214
+   },
+   "baseline": {
+    "0.5": 27.573,
+    "0.8": 27.573,
+    "0.9": 27.573
+   }
+  },
+  {
+   "project": "hub-m3793",
+   "fold": "2024 H2",
+   "actual": 1.282,
+   "model": {
+    "0.5": 11.64118717384214,
+    "0.8": 13.645187173842139,
+    "0.9": 15.17818717384214
+   },
+   "baseline": {
+    "0.5": 27.573,
+    "0.8": 27.573,
+    "0.9": 27.573
+   }
+  },
+  {
+   "project": "hub-m3803",
+   "fold": "2024 H2",
+   "actual": 18.8,
+   "model": {
+    "0.5": 18.156091932457787,
+    "0.8": 18.565957011822867,
+    "0.9": 20.089457011822866
+   },
+   "baseline": {
+    "0.5": 28.875,
+    "0.8": 29.087,
+    "0.9": 29.087
+   }
+  },
+  {
+   "project": "hub-m3813",
+   "fold": "2024 H2",
+   "actual": 36.558,
+   "model": {
+    "0.5": 36.562323464327065,
+    "0.8": 37.96632346432707,
+    "0.9": 38.83432346432707
+   },
+   "baseline": {
+    "0.5": 49.053,
+    "0.8": 49.644,
+    "0.9": 49.644
+   }
+  },
+  {
+   "project": "hub-m3823",
+   "fold": "2024 H2",
+   "actual": 46.338,
+   "model": {
+    "0.5": 46.08817562346329,
+    "0.8": 47.4921756234633,
+    "0.9": 49.648175623463295
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3834",
+   "fold": "2024 H2",
+   "actual": 47.963,
+   "model": {
+    "0.5": 48.10251208120796,
+    "0.8": 49.96445836459937,
+    "0.9": 52.07351208120796
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3843",
+   "fold": "2024 H2",
+   "actual": 37.297,
+   "model": {
+    "0.5": 12.153771428282319,
+    "0.8": 12.786458732105327,
+    "0.9": 15.071771428282318
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3854",
+   "fold": "2024 H2",
+   "actual": 37.842,
+   "model": {
+    "0.5": 36.66209193245779,
+    "0.8": 37.071957011822875,
+    "0.9": 38.59545701182287
+   },
+   "baseline": {
+    "0.5": 5.437,
+    "0.8": 5.557,
+    "0.9": 5.557
+   }
+  },
+  {
+   "project": "hub-m3861",
+   "fold": "2024 H2",
+   "actual": 7.146,
+   "model": {
+    "0.5": 1.6978264462809918,
+    "0.8": 1.6978264462809918,
+    "0.9": 1.6978264462809918
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3870",
+   "fold": "2024 H2",
+   "actual": 21.783,
+   "model": {
+    "0.5": 23.55267387287999,
+    "0.8": 25.27867387287999,
+    "0.9": 27.121673872879988
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3877",
+   "fold": "2024 H2",
+   "actual": 46.005,
+   "model": {
+    "0.5": 47.86121591009677,
+    "0.8": 49.478215910096765,
+    "0.9": 50.377079566880234
+   },
+   "baseline": {
+    "0.5": 30.879,
+    "0.8": 30.879,
+    "0.9": 30.879
+   }
+  },
+  {
+   "project": "hub-m3889",
+   "fold": "2024 H2",
+   "actual": 6.629,
+   "model": {
+    "0.5": 8.651564230199373,
+    "0.8": 10.660152171827637,
+    "0.9": 12.087564230199373
+   },
+   "baseline": {
+    "0.5": 49.191,
+    "0.8": 49.191,
+    "0.9": 49.191
+   }
+  },
+  {
+   "project": "hub-m3896",
+   "fold": "2024 H2",
+   "actual": 17.165,
+   "model": {
+    "0.5": 27.604944637009524,
+    "0.8": 29.589944637009523,
+    "0.9": 30.102084069481784
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3904",
+   "fold": "2024 H2",
+   "actual": 32.873,
+   "model": {
+    "0.5": 31.86789254628282,
+    "0.8": 35.77358873522114,
+    "0.9": 39.66907971007748
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3912",
+   "fold": "2024 H2",
+   "actual": 1.697,
+   "model": {
+    "0.5": 5.49842526579112,
+    "0.8": 5.9082903451562006,
+    "0.9": 7.431790345156199
+   },
+   "baseline": {
+    "0.5": 28.875,
+    "0.8": 29.087,
+    "0.9": 29.087
+   }
+  },
+  {
+   "project": "hub-m3919",
+   "fold": "2024 H2",
+   "actual": 46.744,
+   "model": {
+    "0.5": 44.11895004142167,
+    "0.8": 45.401450041421676,
+    "0.9": 46.73195004142167
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3926",
+   "fold": "2024 H2",
+   "actual": 28.57,
+   "model": {
+    "0.5": 29.312616708088346,
+    "0.8": 30.595116708088348,
+    "0.9": 31.92561670808834
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3938",
+   "fold": "2024 H2",
+   "actual": 1.633,
+   "model": {
+    "0.5": 25.947048763736266,
+    "0.8": 27.178048763736264,
+    "0.9": 28.560048763736262
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3945",
+   "fold": "2024 H2",
+   "actual": 33.723,
+   "model": {
+    "0.5": 29.608561322730225,
+    "0.8": 33.283867321013275,
+    "0.9": 36.01827002986411
+   },
+   "baseline": {
+    "0.5": 9.521505707041976,
+    "0.8": 10.537363400638435,
+    "0.9": 11.992937069798662
+   }
+  },
+  {
+   "project": "hub-m3955",
+   "fold": "2024 H2",
+   "actual": 37.509,
+   "model": {
+    "0.5": 37.858425265791126,
+    "0.8": 38.26829034515621,
+    "0.9": 39.79179034515621
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3965",
+   "fold": "2024 H2",
+   "actual": 1.42,
+   "model": {
+    "0.5": 35.42085164835165,
+    "0.8": 35.812518315018316,
+    "0.9": 37.336018315018315
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3974",
+   "fold": "2024 H2",
+   "actual": 6.85,
+   "model": {
+    "0.5": 13.089982445253476,
+    "0.8": 17.629551861262254,
+    "0.9": 23.56196835249545
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m3986",
+   "fold": "2024 H2",
+   "actual": 22.032,
+   "model": {
+    "0.5": 23.92318717384214,
+    "0.8": 25.927187173842142,
+    "0.9": 27.460187173842144
+   },
+   "baseline": {
+    "0.5": 27.573,
+    "0.8": 27.573,
+    "0.9": 27.573
+   }
+  },
+  {
+   "project": "hub-m3996",
+   "fold": "2024 H2",
+   "actual": 1.854,
+   "model": {
+    "0.5": 44.86397444827442,
+    "0.8": 46.84545155450153,
+    "0.9": 48.419974448274424
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m4009",
+   "fold": "2024 H2",
+   "actual": 38.774,
+   "model": {
+    "0.5": 37.90459193245779,
+    "0.8": 38.314457011822874,
+    "0.9": 39.83795701182287
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m4020",
+   "fold": "2024 H2",
+   "actual": 47.714,
+   "model": {
+    "0.5": 47.16659193245779,
+    "0.8": 47.576457011822875,
+    "0.9": 49.09995701182287
+   },
+   "baseline": {
+    "0.5": 5.437,
+    "0.8": 5.437,
+    "0.9": 5.437
+   }
+  },
+  {
+   "project": "hub-m4029",
+   "fold": "2024 H2",
+   "actual": 1.346,
+   "model": {
+    "0.5": 28.94659193245779,
+    "0.8": 29.35645701182287,
+    "0.9": 30.879957011822867
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m4037",
+   "fold": "2024 H2",
+   "actual": 29.872,
+   "model": {
+    "0.5": 28.551091932457787,
+    "0.8": 28.960957011822867,
+    "0.9": 30.484457011822865
+   },
+   "baseline": {
+    "0.5": 28.875,
+    "0.8": 29.087,
+    "0.9": 29.087
+   }
+  },
+  {
+   "project": "hub-m4044",
+   "fold": "2024 H2",
+   "actual": 20.665,
+   "model": {
+    "0.5": 23.86113940584731,
+    "0.8": 28.873496852330465,
+    "0.9": 29.813862496418643
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m4060",
+   "fold": "2024 H2",
+   "actual": 37.768,
+   "model": {
+    "0.5": 37.53009193245779,
+    "0.8": 37.93995701182288,
+    "0.9": 39.463457011822875
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m4070",
+   "fold": "2024 H2",
+   "actual": 37.278,
+   "model": {
+    "0.5": 37.56409193245779,
+    "0.8": 37.973957011822876,
+    "0.9": 39.497457011822874
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m4077",
+   "fold": "2024 H2",
+   "actual": 48.018,
+   "model": {
+    "0.5": 48.59397444827442,
+    "0.8": 50.575451554501534,
+    "0.9": 52.14997444827443
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m4085",
+   "fold": "2024 H2",
+   "actual": 53.901,
+   "model": {
+    "0.5": 40.279356653811256,
+    "0.8": 45.36876588654022,
+    "0.9": 46.21876588654021
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m4094",
+   "fold": "2024 H2",
+   "actual": 30.186,
+   "model": {
+    "0.5": 26.553891932457784,
+    "0.8": 26.963757011822864,
+    "0.9": 28.487257011822862
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m4102",
+   "fold": "2024 H2",
+   "actual": 1.282,
+   "model": {
+    "0.5": 38.70309193245779,
+    "0.8": 39.11295701182287,
+    "0.9": 40.63645701182287
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m4118",
+   "fold": "2024 H2",
+   "actual": 30.362,
+   "model": {
+    "0.5": 32.54699450549451,
+    "0.8": 32.938661172161176,
+    "0.9": 34.462161172161174
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m4125",
+   "fold": "2024 H2",
+   "actual": 31.691,
+   "model": {
+    "0.5": 31.96609193245779,
+    "0.8": 32.37595701182287,
+    "0.9": 33.89945701182287
+   },
+   "baseline": {
+    "0.5": 28.875,
+    "0.8": 29.087,
+    "0.9": 29.087
+   }
+  },
+  {
+   "project": "hub-m4135",
+   "fold": "2024 H2",
+   "actual": 19.816,
+   "model": {
+    "0.5": 19.38632346432707,
+    "0.8": 20.79032346432707,
+    "0.9": 21.65832346432707
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m4142",
+   "fold": "2024 H2",
+   "actual": 37.999,
+   "model": {
+    "0.5": 37.77342526579112,
+    "0.8": 38.1832903451562,
+    "0.9": 39.7067903451562
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m4149",
+   "fold": "2024 H2",
+   "actual": 47.307,
+   "model": {
+    "0.5": 47.18306423019937,
+    "0.8": 49.191652171827634,
+    "0.9": 50.61906423019937
+   },
+   "baseline": {
+    "0.5": 49.876091275812875,
+    "0.8": 51.60477360207532,
+    "0.9": 57.03257060038351
+   }
+  },
+  {
+   "project": "hub-m4165",
+   "fold": "2024 H2",
+   "actual": 38.719,
+   "model": {
+    "0.5": 37.299591932457794,
+    "0.8": 37.70945701182288,
+    "0.9": 39.232957011822876
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m4173",
+   "fold": "2024 H2",
+   "actual": 47.021,
+   "model": {
+    "0.5": 45.18697444827442,
+    "0.8": 47.16845155450153,
+    "0.9": 48.742974448274424
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m4193",
+   "fold": "2024 H2",
+   "actual": 46.328,
+   "model": {
+    "0.5": 38.970685127372626,
+    "0.8": 40.20168512737262,
+    "0.9": 41.58368512737262
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m4200",
+   "fold": "2024 H2",
+   "actual": 1.725,
+   "model": {
+    "0.5": 22.67883305985767,
+    "0.8": 27.243103365451894,
+    "0.9": 30.690626878349715
+   },
+   "baseline": {
+    "0.5": 16.535597844969722,
+    "0.8": 25.791519975517975,
+    "0.9": 31.359
+   }
+  },
+  {
+   "project": "hub-m4216",
+   "fold": "2024 H2",
+   "actual": 15.291,
+   "model": {
+    "0.5": 11.196943457373967,
+    "0.8": 12.79154009602943,
+    "0.9": 14.488943457373965
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m4229",
+   "fold": "2024 H2",
+   "actual": 28.173,
+   "model": {
+    "0.5": 19.919850077769826,
+    "0.8": 20.552537381592835,
+    "0.9": 22.837850077769826
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m4253",
+   "fold": "2024 H2",
+   "actual": 1.587,
+   "model": {
+    "0.5": 11.479974448274426,
+    "0.8": 13.461451554501533,
+    "0.9": 15.035974448274427
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m4276",
+   "fold": "2024 H2",
+   "actual": 38.617,
+   "model": {
+    "0.5": 43.05906423019937,
+    "0.8": 45.06765217182763,
+    "0.9": 46.49506423019937
+   },
+   "baseline": {
+    "0.5": 49.191,
+    "0.8": 49.191,
+    "0.9": 49.191
+   }
+  },
+  {
+   "project": "hub-m4296",
+   "fold": "2024 H2",
+   "actual": 46.217,
+   "model": {
+    "0.5": 47.40006423019937,
+    "0.8": 49.40865217182763,
+    "0.9": 50.83606423019937
+   },
+   "baseline": {
+    "0.5": 49.91837204106462,
+    "0.8": 51.647054367327065,
+    "0.9": 57.074851365635254
+   }
+  },
+  {
+   "project": "hub-m4311",
+   "fold": "2024 H2",
+   "actual": 1.042,
+   "model": {
+    "0.5": 8.635091932457787,
+    "0.8": 9.044957011822868,
+    "0.9": 10.568457011822865
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m4334",
+   "fold": "2024 H2",
+   "actual": 48.886,
+   "model": {
+    "0.5": 43.04397444827442,
+    "0.8": 45.02545155450153,
+    "0.9": 46.59997444827442
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m4354",
+   "fold": "2024 H2",
+   "actual": 29.263,
+   "model": {
+    "0.5": 29.672091932457786,
+    "0.8": 30.081957011822865,
+    "0.9": 31.605457011822864
+   },
+   "baseline": {
+    "0.5": 23.399,
+    "0.8": 23.399,
+    "0.9": 23.399
+   }
+  },
+  {
+   "project": "hub-m4376",
+   "fold": "2024 H2",
+   "actual": 46.393,
+   "model": {
+    "0.5": 46.67209193245779,
+    "0.8": 47.08195701182287,
+    "0.9": 48.60545701182287
+   },
+   "baseline": {
+    "0.5": 5.437,
+    "0.8": 5.557,
+    "0.9": 5.557
+   }
+  },
+  {
+   "project": "hub-m4420",
+   "fold": "2024 H2",
+   "actual": 1.974,
+   "model": {
+    "0.5": 2.052512817724262,
+    "0.8": 4.1395128177242615,
+    "0.9": 5.956246606984646
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m4449",
+   "fold": "2024 H2",
+   "actual": 4.172,
+   "model": {
+    "0.5": 1.519908244473848,
+    "0.8": 2.951908244473848,
+    "0.9": 4.9139082444738476
+   },
+   "baseline": {
+    "0.5": 1.5111893789524824,
+    "0.8": 2.241806560627814,
+    "0.9": 9.881600635266159
+   }
+  },
+  {
+   "project": "hub-m4466",
+   "fold": "2024 H2",
+   "actual": 39.892,
+   "model": {
+    "0.5": 48.63706423019937,
+    "0.8": 50.645652171827635,
+    "0.9": 52.07306423019937
+   },
+   "baseline": {
+    "0.5": 35.74804720582205,
+    "0.8": 36.48827430490405,
+    "0.9": 37.29235638011217
+   }
+  },
+  {
+   "project": "hub-m852",
+   "fold": "2024 H2",
+   "actual": 19.123,
+   "model": {
+    "0.5": 31.261406629134726,
+    "0.8": 35.16710281807305,
+    "0.9": 39.06259379292939
+   },
+   "baseline": {
+    "0.5": -24.91943442088184,
+    "0.8": -24.1694728824206,
+    "0.9": -23.223049805497727
+   }
+  },
+  {
+   "project": "hub-m891",
+   "fold": "2024 H2",
+   "actual": 1.494,
+   "model": {
+    "0.5": 21.874281324882464,
+    "0.8": 25.779977513820786,
+    "0.9": 29.675468488677126
+   },
+   "baseline": {
+    "0.5": 32.892,
+    "0.8": 32.892,
+    "0.9": 32.892
+   }
+  },
+  {
+   "project": "hub-m910",
+   "fold": "2024 H2",
+   "actual": 22.9,
+   "model": {
+    "0.5": 23.371,
+    "0.8": 23.990070042491503,
+    "0.9": 26.271
+   },
+   "baseline": {
+    "0.5": 22.891,
+    "0.8": 23.417,
+    "0.9": 23.417
+   }
+  },
+  {
+   "project": "hub-m938",
+   "fold": "2024 H2",
+   "actual": 28.256,
+   "model": {
+    "0.5": 27.375003761934412,
+    "0.8": 29.316447214315364,
+    "0.9": 30.70400376193441
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m972",
+   "fold": "2024 H2",
+   "actual": 32.172,
+   "model": {
+    "0.5": 30.829402913161832,
+    "0.8": 32.81440291316183,
+    "0.9": 33.326542345634095
+   },
+   "baseline": {
+    "0.5": 30.74,
+    "0.8": 35.27883423720283,
+    "0.9": 47.693386927108065
+   }
+  },
+  {
+   "project": "hub-m993",
+   "fold": "2024 H2",
+   "actual": 28.736,
+   "model": {
+    "0.5": 15.628863908529498,
+    "0.8": 20.168433324538277,
+    "0.9": 26.100849815771475
+   },
+   "baseline": {
+    "0.5": -31.020251908431916,
+    "0.8": -27.067751908433834,
+    "0.9": -27.067751908433834
+   }
+  },
+  {
+   "project": "hub-m4208",
+   "fold": "2025 H1",
+   "actual": 48.785,
+   "model": {
+    "0.5": 44.268174129871255,
+    "0.8": 46.83617412987125,
+    "0.9": 49.16317412987126
+   },
+   "baseline": {
+    "0.5": 43.8894136231889,
+    "0.8": 47.49630914360086,
+    "0.9": 49.19630914360086
+   }
+  },
+  {
+   "project": "hub-m4240",
+   "fold": "2025 H1",
+   "actual": 1.559,
+   "model": {
+    "0.5": 2.4569406761688874,
+    "0.8": 12.827403926087031,
+    "0.9": 19.94956785317668
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m4263",
+   "fold": "2025 H1",
+   "actual": 0.737,
+   "model": {
+    "0.5": 2.4543257723621177,
+    "0.8": 12.458149977934152,
+    "0.9": 19.71002492389361
+   },
+   "baseline": {
+    "0.5": 1.559,
+    "0.8": 1.6324999999999998,
+    "0.9": 1.6324999999999998
+   }
+  },
+  {
+   "project": "hub-m4270",
+   "fold": "2025 H1",
+   "actual": 1.799,
+   "model": {
+    "0.5": 2.4543257723621177,
+    "0.8": 12.458149977934152,
+    "0.9": 19.71002492389361
+   },
+   "baseline": {
+    "0.5": 1.559,
+    "0.8": 1.6324999999999998,
+    "0.9": 1.6324999999999998
+   }
+  },
+  {
+   "project": "hub-m4284",
+   "fold": "2025 H1",
+   "actual": 30.888,
+   "model": {
+    "0.5": 30.095132696777842,
+    "0.8": 31.732466030111176,
+    "0.9": 33.434452825128886
+   },
+   "baseline": {
+    "0.5": 31.581,
+    "0.8": 31.793,
+    "0.9": 31.793
+   }
+  },
+  {
+   "project": "hub-m4309",
+   "fold": "2025 H1",
+   "actual": 1.273,
+   "model": {
+    "0.5": 3.563833858537542,
+    "0.8": 13.934297108455686,
+    "0.9": 21.056461035545336
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m4319",
+   "fold": "2025 H1",
+   "actual": 3.092,
+   "model": {
+    "0.5": 0.05562134217160741,
+    "0.8": 4.03462134217161,
+    "0.9": 4.89362134217161
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m4330",
+   "fold": "2025 H1",
+   "actual": 31.091,
+   "model": {
+    "0.5": 31.326903073617295,
+    "0.8": 37.84894849943226,
+    "0.9": 46.20588241587345
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m4346",
+   "fold": "2025 H1",
+   "actual": 20.213,
+   "model": {
+    "0.5": 10.937299218145174,
+    "0.8": 21.509531156795276,
+    "0.9": 25.463810541304916
+   },
+   "baseline": {
+    "0.5": 21.18451126845515,
+    "0.8": 33.50650716736596,
+    "0.9": 41.520165255300746
+   }
+  },
+  {
+   "project": "hub-m4358",
+   "fold": "2025 H1",
+   "actual": 47.132,
+   "model": {
+    "0.5": 48.32133217986055,
+    "0.8": 49.203984748687766,
+    "0.9": 49.73333217986055
+   },
+   "baseline": {
+    "0.5": 38.174,
+    "0.8": 38.303,
+    "0.9": 38.303
+   }
+  },
+  {
+   "project": "hub-m4372",
+   "fold": "2025 H1",
+   "actual": 36.198,
+   "model": {
+    "0.5": 36.528522283177935,
+    "0.8": 38.500522283177936,
+    "0.9": 39.50652228317794
+   },
+   "baseline": {
+    "0.5": 38.39337002313463,
+    "0.8": 39.374374935153405,
+    "0.9": 40.446166413091206
+   }
+  },
+  {
+   "project": "hub-m4400",
+   "fold": "2025 H1",
+   "actual": 23.574,
+   "model": {
+    "0.5": 21.644515350319963,
+    "0.8": 23.202182016986633,
+    "0.9": 25.149293456781603
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  },
+  {
+   "project": "hub-m4407",
+   "fold": "2025 H1",
+   "actual": 9.15,
+   "model": {
+    "0.5": 22.080810400572943,
+    "0.8": 31.707110652584287,
+    "0.9": 34.459110652584286
+   },
+   "baseline": {
+    "0.5": 4.043,
+    "0.8": 27.083,
+    "0.9": 27.083
+   }
+  },
+  {
+   "project": "hub-m4426",
+   "fold": "2025 H1",
+   "actual": 34.831,
+   "model": {
+    "0.5": 27.84247503700341,
+    "0.8": 28.725127605830632,
+    "0.9": 29.25447503700341
+   },
+   "baseline": {
+    "0.5": 44.67830862539365,
+    "0.8": 47.38436882600712,
+    "0.9": 47.38436882600712
+   }
+  },
+  {
+   "project": "hub-m4434",
+   "fold": "2025 H1",
+   "actual": 27.342,
+   "model": {
+    "0.5": 23.768272994906027,
+    "0.8": 29.002492722347355,
+    "0.9": 32.309462021031564
+   },
+   "baseline": {
+    "0.5": 34.27700000000001,
+    "0.8": 36.059,
+    "0.9": 36.059
+   }
+  },
+  {
+   "project": "hub-m4451",
+   "fold": "2025 H1",
+   "actual": 37.214,
+   "model": {
+    "0.5": 21.790020657743845,
+    "0.8": 28.31206608355881,
+    "0.9": 36.669
+   },
+   "baseline": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   }
+  }
+ ],
+ "summary": {
+  "0.5": {
+   "nominal": 0.5,
+   "slack": 0.08333333333333333,
+   "model": 0.4444444444444444,
+   "baseline": 0.5625
+  },
+  "0.8": {
+   "nominal": 0.19999999999999996,
+   "slack": 0.06666666666666667,
+   "model": 0.24305555555555555,
+   "baseline": 0.4305555555555556
+  },
+  "0.9": {
+   "nominal": 0.09999999999999998,
+   "slack": 0.049999999999999996,
+   "model": 0.13194444444444445,
+   "baseline": 0.3819444444444444
+  }
+ },
+ "typical": {
+  "model": 0.08102565249114178,
+  "baseline": 0.21203155479081753
+ },
+ "ratio": {
+  "model": 0.08322115785870488,
+  "baseline": 0.23843241725263975
+ },
+ "forecast": {
+  "model": 316,
+  "baseline": 144,
+  "both": 144
+ },
+ "paired": {
+  "closer": 113,
+  "further": 31,
+  "p": 3.70634184088684e-12,
+  "fold p": 1.0,
+  "folds": 2
+ },
+ "folds": [
+  {
+   "name": "2022 H2",
+   "n": 3,
+   "past": 0,
+   "closed": 0,
+   "summary": {
+    "0.5": {
+     "nominal": 0.5,
+     "slack": 0.5773502691896257,
+     "model": null,
+     "baseline": null
+    },
+    "0.8": {
+     "nominal": 0.19999999999999996,
+     "slack": 0.46188021535170054,
+     "model": null,
+     "baseline": null
+    },
+    "0.9": {
+     "nominal": 0.09999999999999998,
+     "slack": 0.3464101615137754,
+     "model": null,
+     "baseline": null
+    }
+   },
+   "typical": {
+    "model": null,
+    "baseline": null
+   },
+   "ratio": {
+    "model": null,
+    "baseline": null
+   },
+   "forecast": {
+    "model": 0,
+    "baseline": 0,
+    "both": 0
+   },
+   "steps": {
+    "fine-tuning": {
+     "n": 1,
+     "summary": {
+      "0.5": {
+       "nominal": 0.5,
+       "slack": 1.0,
+       "model": null,
+       "baseline": null
+      },
+      "0.8": {
+       "nominal": 0.19999999999999996,
+       "slack": 0.7999999999999999,
+       "model": null,
+       "baseline": null
+      },
+      "0.9": {
+       "nominal": 0.09999999999999998,
+       "slack": 0.6,
+       "model": null,
+       "baseline": null
+      }
+     },
+     "typical": {
+      "model": null,
+      "baseline": null
+     },
+     "ratio": {
+      "model": null,
+      "baseline": null
+     },
+     "forecast": {
+      "model": 0,
+      "baseline": 0,
+      "both": 0
+     }
+    },
+    "from-scratch": {
+     "n": 2,
+     "summary": {
+      "0.5": {
+       "nominal": 0.5,
+       "slack": 0.7071067811865476,
+       "model": null,
+       "baseline": null
+      },
+      "0.8": {
+       "nominal": 0.19999999999999996,
+       "slack": 0.565685424949238,
+       "model": null,
+       "baseline": null
+      },
+      "0.9": {
+       "nominal": 0.09999999999999998,
+       "slack": 0.42426406871192845,
+       "model": null,
+       "baseline": null
+      }
+     },
+     "typical": {
+      "model": null,
+      "baseline": null
+     },
+     "ratio": {
+      "model": null,
+      "baseline": null
+     },
+     "forecast": {
+      "model": 0,
+      "baseline": 0,
+      "both": 0
+     }
+    }
+   }
+  },
+  {
+   "name": "2023 H1",
+   "n": 9,
+   "past": 16,
+   "closed": 0,
+   "summary": {
+    "0.5": {
+     "nominal": 0.5,
+     "slack": 0.3333333333333333,
+     "model": null,
+     "baseline": null
+    },
+    "0.8": {
+     "nominal": 0.19999999999999996,
+     "slack": 0.26666666666666666,
+     "model": null,
+     "baseline": null
+    },
+    "0.9": {
+     "nominal": 0.09999999999999998,
+     "slack": 0.19999999999999998,
+     "model": null,
+     "baseline": null
+    }
+   },
+   "typical": {
+    "model": null,
+    "baseline": null
+   },
+   "ratio": {
+    "model": null,
+    "baseline": null
+   },
+   "forecast": {
+    "model": 0,
+    "baseline": 0,
+    "both": 0
+   },
+   "steps": {
+    "fine-tuning": {
+     "n": 8,
+     "summary": {
+      "0.5": {
+       "nominal": 0.5,
+       "slack": 0.3535533905932738,
+       "model": null,
+       "baseline": null
+      },
+      "0.8": {
+       "nominal": 0.19999999999999996,
+       "slack": 0.282842712474619,
+       "model": null,
+       "baseline": null
+      },
+      "0.9": {
+       "nominal": 0.09999999999999998,
+       "slack": 0.21213203435596423,
+       "model": null,
+       "baseline": null
+      }
+     },
+     "typical": {
+      "model": null,
+      "baseline": null
+     },
+     "ratio": {
+      "model": null,
+      "baseline": null
+     },
+     "forecast": {
+      "model": 0,
+      "baseline": 0,
+      "both": 0
+     }
+    },
+    "from-scratch": {
+     "n": 1,
+     "summary": {
+      "0.5": {
+       "nominal": 0.5,
+       "slack": 1.0,
+       "model": null,
+       "baseline": null
+      },
+      "0.8": {
+       "nominal": 0.19999999999999996,
+       "slack": 0.7999999999999999,
+       "model": null,
+       "baseline": null
+      },
+      "0.9": {
+       "nominal": 0.09999999999999998,
+       "slack": 0.6,
+       "model": null,
+       "baseline": null
+      }
+     },
+     "typical": {
+      "model": null,
+      "baseline": null
+     },
+     "ratio": {
+      "model": null,
+      "baseline": null
+     },
+     "forecast": {
+      "model": 0,
+      "baseline": 0,
+      "both": 0
+     }
+    }
+   }
+  },
+  {
+   "name": "2023 H2",
+   "n": 34,
+   "past": 189,
+   "closed": 0,
+   "summary": {
+    "0.5": {
+     "nominal": 0.5,
+     "slack": 0.17149858514250885,
+     "model": null,
+     "baseline": null
+    },
+    "0.8": {
+     "nominal": 0.19999999999999996,
+     "slack": 0.13719886811400706,
+     "model": null,
+     "baseline": null
+    },
+    "0.9": {
+     "nominal": 0.09999999999999998,
+     "slack": 0.10289915108550529,
+     "model": null,
+     "baseline": null
+    }
+   },
+   "typical": {
+    "model": null,
+    "baseline": null
+   },
+   "ratio": {
+    "model": null,
+    "baseline": null
+   },
+   "forecast": {
+    "model": 0,
+    "baseline": 0,
+    "both": 0
+   },
+   "steps": {
+    "fine-tuning": {
+     "n": 25,
+     "summary": {
+      "0.5": {
+       "nominal": 0.5,
+       "slack": 0.2,
+       "model": null,
+       "baseline": null
+      },
+      "0.8": {
+       "nominal": 0.19999999999999996,
+       "slack": 0.16,
+       "model": null,
+       "baseline": null
+      },
+      "0.9": {
+       "nominal": 0.09999999999999998,
+       "slack": 0.12,
+       "model": null,
+       "baseline": null
+      }
+     },
+     "typical": {
+      "model": null,
+      "baseline": null
+     },
+     "ratio": {
+      "model": null,
+      "baseline": null
+     },
+     "forecast": {
+      "model": 0,
+      "baseline": 0,
+      "both": 0
+     }
+    },
+    "from-scratch": {
+     "n": 5,
+     "summary": {
+      "0.5": {
+       "nominal": 0.5,
+       "slack": 0.4472135954999579,
+       "model": null,
+       "baseline": null
+      },
+      "0.8": {
+       "nominal": 0.19999999999999996,
+       "slack": 0.3577708763999663,
+       "model": null,
+       "baseline": null
+      },
+      "0.9": {
+       "nominal": 0.09999999999999998,
+       "slack": 0.2683281572999747,
+       "model": null,
+       "baseline": null
+      }
+     },
+     "typical": {
+      "model": null,
+      "baseline": null
+     },
+     "ratio": {
+      "model": null,
+      "baseline": null
+     },
+     "forecast": {
+      "model": 0,
+      "baseline": 0,
+      "both": 0
+     }
+    },
+    "merging": {
+     "n": 4,
+     "summary": {
+      "0.5": {
+       "nominal": 0.5,
+       "slack": 0.5,
+       "model": null,
+       "baseline": null
+      },
+      "0.8": {
+       "nominal": 0.19999999999999996,
+       "slack": 0.39999999999999997,
+       "model": null,
+       "baseline": null
+      },
+      "0.9": {
+       "nominal": 0.09999999999999998,
+       "slack": 0.3,
+       "model": null,
+       "baseline": null
+      }
+     },
+     "typical": {
+      "model": null,
+      "baseline": null
+     },
+     "ratio": {
+      "model": null,
+      "baseline": null
+     },
+     "forecast": {
+      "model": 0,
+      "baseline": 0,
+      "both": 0
+     }
+    }
+   }
+  },
+  {
+   "name": "2024 H1",
+   "n": 132,
+   "past": 559,
+   "closed": 0,
+   "summary": {
+    "0.5": {
+     "nominal": 0.5,
+     "slack": 0.08703882797784893,
+     "model": null,
+     "baseline": null
+    },
+    "0.8": {
+     "nominal": 0.19999999999999996,
+     "slack": 0.06963106238227913,
+     "model": null,
+     "baseline": null
+    },
+    "0.9": {
+     "nominal": 0.09999999999999998,
+     "slack": 0.052223296786709346,
+     "model": null,
+     "baseline": null
+    }
+   },
+   "typical": {
+    "model": null,
+    "baseline": null
+   },
+   "ratio": {
+    "model": null,
+    "baseline": null
+   },
+   "forecast": {
+    "model": 0,
+    "baseline": 0,
+    "both": 0
+   },
+   "steps": {
+    "continuing": {
+     "n": 4,
+     "summary": {
+      "0.5": {
+       "nominal": 0.5,
+       "slack": 0.5,
+       "model": null,
+       "baseline": null
+      },
+      "0.8": {
+       "nominal": 0.19999999999999996,
+       "slack": 0.39999999999999997,
+       "model": null,
+       "baseline": null
+      },
+      "0.9": {
+       "nominal": 0.09999999999999998,
+       "slack": 0.3,
+       "model": null,
+       "baseline": null
+      }
+     },
+     "typical": {
+      "model": null,
+      "baseline": null
+     },
+     "ratio": {
+      "model": null,
+      "baseline": null
+     },
+     "forecast": {
+      "model": 0,
+      "baseline": 0,
+      "both": 0
+     }
+    },
+    "fine-tuning": {
+     "n": 98,
+     "summary": {
+      "0.5": {
+       "nominal": 0.5,
+       "slack": 0.10101525445522107,
+       "model": null,
+       "baseline": null
+      },
+      "0.8": {
+       "nominal": 0.19999999999999996,
+       "slack": 0.08081220356417686,
+       "model": null,
+       "baseline": null
+      },
+      "0.9": {
+       "nominal": 0.09999999999999998,
+       "slack": 0.06060915267313264,
+       "model": null,
+       "baseline": null
+      }
+     },
+     "typical": {
+      "model": null,
+      "baseline": null
+     },
+     "ratio": {
+      "model": null,
+      "baseline": null
+     },
+     "forecast": {
+      "model": 0,
+      "baseline": 0,
+      "both": 0
+     }
+    },
+    "from-scratch": {
+     "n": 9,
+     "summary": {
+      "0.5": {
+       "nominal": 0.5,
+       "slack": 0.3333333333333333,
+       "model": null,
+       "baseline": null
+      },
+      "0.8": {
+       "nominal": 0.19999999999999996,
+       "slack": 0.26666666666666666,
+       "model": null,
+       "baseline": null
+      },
+      "0.9": {
+       "nominal": 0.09999999999999998,
+       "slack": 0.19999999999999998,
+       "model": null,
+       "baseline": null
+      }
+     },
+     "typical": {
+      "model": null,
+      "baseline": null
+     },
+     "ratio": {
+      "model": null,
+      "baseline": null
+     },
+     "forecast": {
+      "model": 0,
+      "baseline": 0,
+      "both": 0
+     }
+    },
+    "merging": {
+     "n": 21,
+     "summary": {
+      "0.5": {
+       "nominal": 0.5,
+       "slack": 0.21821789023599236,
+       "model": null,
+       "baseline": null
+      },
+      "0.8": {
+       "nominal": 0.19999999999999996,
+       "slack": 0.1745743121887939,
+       "model": null,
+       "baseline": null
+      },
+      "0.9": {
+       "nominal": 0.09999999999999998,
+       "slack": 0.13093073414159542,
+       "model": null,
+       "baseline": null
+      }
+     },
+     "typical": {
+      "model": null,
+      "baseline": null
+     },
+     "ratio": {
+      "model": null,
+      "baseline": null
+     },
+     "forecast": {
+      "model": 0,
+      "baseline": 0,
+      "both": 0
+     }
+    }
+   }
+  },
+  {
+   "name": "2024 H2",
+   "n": 306,
+   "past": 10577,
+   "closed": 704,
+   "summary": {
+    "0.5": {
+     "nominal": 0.5,
+     "slack": 0.08638684255813601,
+     "model": 0.44029850746268656,
+     "baseline": 0.5746268656716418
+    },
+    "0.8": {
+     "nominal": 0.19999999999999996,
+     "slack": 0.0691094740465088,
+     "model": 0.2462686567164179,
+     "baseline": 0.44029850746268656
+    },
+    "0.9": {
+     "nominal": 0.09999999999999998,
+     "slack": 0.0518321055348816,
+     "model": 0.13432835820895522,
+     "baseline": 0.39552238805970147
+    }
+   },
+   "typical": {
+    "model": 0.07286903546429424,
+    "baseline": 0.21874641503203568
+   },
+   "ratio": {
+    "model": 0.07548846185419844,
+    "baseline": 0.2424208346286204
+   },
+   "forecast": {
+    "model": 300,
+    "baseline": 134,
+    "both": 134
+   },
+   "steps": {
+    "continuing": {
+     "n": 3,
+     "summary": {
+      "0.5": {
+       "nominal": 0.5,
+       "slack": 0.5773502691896257,
+       "model": 0.6666666666666666,
+       "baseline": 0.0
+      },
+      "0.8": {
+       "nominal": 0.19999999999999996,
+       "slack": 0.46188021535170054,
+       "model": 0.6666666666666666,
+       "baseline": 0.0
+      },
+      "0.9": {
+       "nominal": 0.09999999999999998,
+       "slack": 0.3464101615137754,
+       "model": 0.6666666666666666,
+       "baseline": 0.0
+      }
+     },
+     "typical": {
+      "model": 0.6829904089774662,
+      "baseline": 0.018620302860347573
+     },
+     "ratio": {
+      "model": 0.6829904089774663,
+      "baseline": 0.018973596982511998
+     },
+     "forecast": {
+      "model": 3,
+      "baseline": 3,
+      "both": 3
+     }
+    },
+    "fine-tuning": {
+     "n": 166,
+     "summary": {
+      "0.5": {
+       "nominal": 0.5,
+       "slack": 0.0776150525706333,
+       "model": 0.4759036144578313,
+       "baseline": 0.5
+      },
+      "0.8": {
+       "nominal": 0.19999999999999996,
+       "slack": 0.062092042056506626,
+       "model": 0.25301204819277107,
+       "baseline": 0.3493975903614458
+      },
+      "0.9": {
+       "nominal": 0.09999999999999998,
+       "slack": 0.04656903154237997,
+       "model": 0.16265060240963855,
+       "baseline": 0.19879518072289157
+      }
+     },
+     "typical": {
+      "model": 0.19604761805430088,
+      "baseline": 0.6618535793956601
+     },
+     "ratio": {
+      "model": 0.21676452746981145,
+      "baseline": 0.8594562516962793
+     },
+     "forecast": {
+      "model": 166,
+      "baseline": 166,
+      "both": 166
+     }
+    },
+    "from-scratch": {
+     "n": 11,
+     "summary": {
+      "0.5": {
+       "nominal": 0.5,
+       "slack": 0.3779644730092272,
+       "model": 0.7142857142857143,
+       "baseline": 0.7142857142857143
+      },
+      "0.8": {
+       "nominal": 0.19999999999999996,
+       "slack": 0.30237157840738177,
+       "model": 0.14285714285714285,
+       "baseline": 0.0
+      },
+      "0.9": {
+       "nominal": 0.09999999999999998,
+       "slack": 0.2267786838055363,
+       "model": 0.14285714285714285,
+       "baseline": 0.0
+      }
+     },
+     "typical": {
+      "model": 0.8994908264691479,
+      "baseline": 0.8786407766990291
+     },
+     "ratio": {
+      "model": 1.0903980459833265,
+      "baseline": 1.4423948220064724
+     },
+     "forecast": {
+      "model": 7,
+      "baseline": 11,
+      "both": 7
+     }
+    },
+    "merging": {
+     "n": 126,
+     "summary": {
+      "0.5": {
+       "nominal": 0.5,
+       "slack": 0.08980265101338746,
+       "model": 0.5,
+       "baseline": 0.7580645161290323
+      },
+      "0.8": {
+       "nominal": 0.19999999999999996,
+       "slack": 0.07184212081070995,
+       "model": 0.3629032258064516,
+       "baseline": 0.6129032258064516
+      },
+      "0.9": {
+       "nominal": 0.09999999999999998,
+       "slack": 0.053881590608032465,
+       "model": 0.22580645161290322,
+       "baseline": 0.5080645161290323
+      }
+     },
+     "typical": {
+      "model": 0.03844666161284152,
+      "baseline": 0.3295360568971219
+     },
+     "ratio": {
+      "model": 0.038446661612841604,
+      "baseline": 0.3329680780681441
+     },
+     "forecast": {
+      "model": 124,
+      "baseline": 126,
+      "both": 124
+     }
+    }
+   }
+  },
+  {
+   "name": "2025 H1",
+   "n": 16,
+   "past": 45245,
+   "closed": 3252,
+   "summary": {
+    "0.5": {
+     "nominal": 0.5,
+     "slack": 0.31622776601683794,
+     "model": 0.5,
+     "baseline": 0.4
+    },
+    "0.8": {
+     "nominal": 0.19999999999999996,
+     "slack": 0.25298221281347033,
+     "model": 0.2,
+     "baseline": 0.3
+    },
+    "0.9": {
+     "nominal": 0.09999999999999998,
+     "slack": 0.18973665961010275,
+     "model": 0.1,
+     "baseline": 0.2
+    }
+   },
+   "typical": {
+    "model": 0.20067966091010658,
+    "baseline": 0.1781335466702877
+   },
+   "ratio": {
+    "model": 0.20067966091010658,
+    "baseline": 0.1943035860273573
+   },
+   "forecast": {
+    "model": 16,
+    "baseline": 10,
+    "both": 10
+   },
+   "steps": {
+    "continuing": {
+     "n": 1,
+     "summary": {
+      "0.5": {
+       "nominal": 0.5,
+       "slack": 1.0,
+       "model": 1.0,
+       "baseline": 0.0
+      },
+      "0.8": {
+       "nominal": 0.19999999999999996,
+       "slack": 0.7999999999999999,
+       "model": 0.0,
+       "baseline": 0.0
+      },
+      "0.9": {
+       "nominal": 0.09999999999999998,
+       "slack": 0.6,
+       "model": 0.0,
+       "baseline": 0.0
+      }
+     },
+     "typical": {
+      "model": 54.59017239210651,
+      "baseline": 0.8149943158020703
+     },
+     "ratio": {
+      "model": 54.590172392106496,
+      "baseline": 4.405239327296249
+     },
+     "forecast": {
+      "model": 1,
+      "baseline": 1,
+      "both": 1
+     }
+    },
+    "fine-tuning": {
+     "n": 3,
+     "summary": {
+      "0.5": {
+       "nominal": 0.5,
+       "slack": 0.5773502691896257,
+       "model": 0.6666666666666666,
+       "baseline": 1.0
+      },
+      "0.8": {
+       "nominal": 0.19999999999999996,
+       "slack": 0.46188021535170054,
+       "model": 0.3333333333333333,
+       "baseline": 0.6666666666666666
+      },
+      "0.9": {
+       "nominal": 0.09999999999999998,
+       "slack": 0.3464101615137754,
+       "model": 0.0,
+       "baseline": 0.3333333333333333
+      }
+     },
+     "typical": {
+      "model": 0.10203325433928119,
+      "baseline": 0.4877317003000288
+     },
+     "ratio": {
+      "model": 0.10203325433928123,
+      "baseline": 0.48773170030002877
+     },
+     "forecast": {
+      "model": 3,
+      "baseline": 3,
+      "both": 3
+     }
+    },
+    "from-scratch": {
+     "n": 5,
+     "summary": {
+      "0.5": {
+       "nominal": 0.5,
+       "slack": 0.4472135954999579,
+       "model": 0.2,
+       "baseline": 0.2
+      },
+      "0.8": {
+       "nominal": 0.19999999999999996,
+       "slack": 0.3577708763999663,
+       "model": 0.0,
+       "baseline": 0.0
+      },
+      "0.9": {
+       "nominal": 0.09999999999999998,
+       "slack": 0.2683281572999747,
+       "model": 0.0,
+       "baseline": 0.0
+      }
+     },
+     "typical": {
+      "model": 0.6428004080632455,
+      "baseline": 0.8342663715662023
+     },
+     "ratio": {
+      "model": 0.8480796398498702,
+      "baseline": 3.926876202694035
+     },
+     "forecast": {
+      "model": 5,
+      "baseline": 5,
+      "both": 5
+     }
+    },
+    "merging": {
+     "n": 7,
+     "summary": {
+      "0.5": {
+       "nominal": 0.5,
+       "slack": 0.3779644730092272,
+       "model": 0.5714285714285714,
+       "baseline": 0.7142857142857143
+      },
+      "0.8": {
+       "nominal": 0.19999999999999996,
+       "slack": 0.30237157840738177,
+       "model": 0.42857142857142855,
+       "baseline": 0.14285714285714285
+      },
+      "0.9": {
+       "nominal": 0.09999999999999998,
+       "slack": 0.2267786838055363,
+       "model": 0.2857142857142857,
+       "baseline": 0.0
+      }
+     },
+     "typical": {
+      "model": 0.08914427597250475,
+      "baseline": 0.20769779970143437
+     },
+     "ratio": {
+      "model": 0.08914427597250474,
+      "baseline": 0.20769779970143443
+     },
+     "forecast": {
+      "model": 7,
+      "baseline": 7,
+      "both": 7
+     }
+    }
+   }
+  },
+  {
+   "name": "2025 H2",
+   "n": 0,
+   "past": 51576,
+   "closed": 3503,
+   "summary": {
+    "0.5": {
+     "nominal": 0.5,
+     "slack": 1.0,
+     "model": null,
+     "baseline": null
+    },
+    "0.8": {
+     "nominal": 0.19999999999999996,
+     "slack": 0.7999999999999999,
+     "model": null,
+     "baseline": null
+    },
+    "0.9": {
+     "nominal": 0.09999999999999998,
+     "slack": 0.6,
+     "model": null,
+     "baseline": null
+    }
+   },
+   "typical": {
+    "model": null,
+    "baseline": null
+   },
+   "ratio": {
+    "model": null,
+    "baseline": null
+   },
+   "forecast": {
+    "model": 0,
+    "baseline": 0,
+    "both": 0
+   },
+   "steps": {}
+  }
+ ],
+ "steps": {
+  "continuing": {
+   "n": 8,
+   "summary": {
+    "0.5": {
+     "nominal": 0.5,
+     "slack": 0.5,
+     "model": 0.75,
+     "baseline": 0.0
+    },
+    "0.8": {
+     "nominal": 0.19999999999999996,
+     "slack": 0.39999999999999997,
+     "model": 0.5,
+     "baseline": 0.0
+    },
+    "0.9": {
+     "nominal": 0.09999999999999998,
+     "slack": 0.3,
+     "model": 0.5,
+     "baseline": 0.0
+    }
+   },
+   "typical": {
+    "model": 1.9459505849703407,
+    "baseline": 0.3089175546831182
+   },
+   "ratio": {
+    "model": 1.9459505849703405,
+    "baseline": 0.7570378760171445
+   },
+   "forecast": {
+    "model": 4,
+    "baseline": 4,
+    "both": 4
+   }
+  },
+  "fine-tuning": {
+   "n": 301,
+   "summary": {
+    "0.5": {
+     "nominal": 0.5,
+     "slack": 0.07692307692307693,
+     "model": 0.47928994082840237,
+     "baseline": 0.5088757396449705
+    },
+    "0.8": {
+     "nominal": 0.19999999999999996,
+     "slack": 0.061538461538461535,
+     "model": 0.25443786982248523,
+     "baseline": 0.35502958579881655
+    },
+    "0.9": {
+     "nominal": 0.09999999999999998,
+     "slack": 0.04615384615384615,
+     "model": 0.15976331360946747,
+     "baseline": 0.20118343195266272
+    }
+   },
+   "typical": {
+    "model": 0.1899371443524117,
+    "baseline": 0.6333806530115595
+   },
+   "ratio": {
+    "model": 0.20884941430506831,
+    "baseline": 0.8554857026972216
+   },
+   "forecast": {
+    "model": 169,
+    "baseline": 169,
+    "both": 169
+   }
+  },
+  "from-scratch": {
+   "n": 33,
+   "summary": {
+    "0.5": {
+     "nominal": 0.5,
+     "slack": 0.28867513459481287,
+     "model": 0.5,
+     "baseline": 0.5
+    },
+    "0.8": {
+     "nominal": 0.19999999999999996,
+     "slack": 0.23094010767585027,
+     "model": 0.08333333333333333,
+     "baseline": 0.0
+    },
+    "0.9": {
+     "nominal": 0.09999999999999998,
+     "slack": 0.1732050807568877,
+     "model": 0.08333333333333333,
+     "baseline": 0.0
+    }
+   },
+   "typical": {
+    "model": 0.7010928909841369,
+    "baseline": 0.8564535741326157
+   },
+   "ratio": {
+    "model": 0.9692388429165983,
+    "baseline": 2.4725533123100276
+   },
+   "forecast": {
+    "model": 12,
+    "baseline": 16,
+    "both": 12
+   }
+  },
+  "merging": {
+   "n": 158,
+   "summary": {
+    "0.5": {
+     "nominal": 0.5,
+     "slack": 0.0873704056661038,
+     "model": 0.5038167938931297,
+     "baseline": 0.7557251908396947
+    },
+    "0.8": {
+     "nominal": 0.19999999999999996,
+     "slack": 0.06989632453288303,
+     "model": 0.366412213740458,
+     "baseline": 0.5877862595419847
+    },
+    "0.9": {
+     "nominal": 0.09999999999999998,
+     "slack": 0.052422243399662276,
+     "model": 0.22900763358778625,
+     "baseline": 0.48091603053435117
+    }
+   },
+   "typical": {
+    "model": 0.03883907131556897,
+    "baseline": 0.32686900430036375
+   },
+   "ratio": {
+    "model": 0.038839071315569074,
+    "baseline": 0.32877108832285784
+   },
+   "forecast": {
+    "model": 131,
+    "baseline": 133,
+    "both": 131
+   }
+  }
+ }
+}

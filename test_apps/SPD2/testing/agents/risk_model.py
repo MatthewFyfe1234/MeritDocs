@@ -17,7 +17,11 @@ step's date (random halves of the projects where the dates are shifted, MIMIC-IV
    The floor on performance it read before 2026-12-07 is testing.agents.floors' level and r 0.8 criteria, through the
    model.
 
-   py -m testing.agents.risk_model <dataset>|all     writes the dataset's section of data/prospectingclaude/risk-model.txt"""
+   "submission" (2026-12-30, a review): where ids are "<submission>--<run>" (MLPerf), the mixed reading's past keeps
+   one run a submission and its second half is read once a submission.
+
+   py -m testing.agents.risk_model <dataset>|all [submission]
+                                    writes the dataset's section of data/prospectingclaude/risk-model.txt"""
 
 import math
 import statistics as st
@@ -26,7 +30,7 @@ import sys
 from business.analysis.forecasting import distribution, percentile
 from business.analysis.exposure import executed
 from business.implementation.contexts import context_of
-from simulation import across, each, hashed
+from simulation import across, each, group, hashed
 from simulation.agent_view import View, read
 from testing.forecasting.claims import collect
 from simulation.descriptors import RUNS
@@ -54,7 +58,7 @@ def own_found(view, i, steps, a):
     return True
 
 
-def run(dataset, metric, per_fold, say):
+def run(dataset, metric, per_fold, say, submission=False):
     M, rows = collect(dataset, metric, per_fold, cap=None, medians=True)   # every record, as following agents needs;
                                                                            # each step's median the only part read
     who = {}
@@ -96,6 +100,19 @@ def run(dataset, metric, per_fold, say):
     ranked = sorted(fitted, key=lambda k: rel[k])
     third = max(1, len(ranked) // 3)
     view = View(dataset, metric, cap=4000)
+    if submission:
+        # (2026-12-30, after a review: own records made the most erratic third's limits worse, 0.35 to 0.48 over; a
+        # submission's runs are near copies, so an agent's own past read as many projects of one spread) the past
+        # keeps each submission's first run alone, and the second half is read once a submission, its first run
+        firsts = {}
+        for p in sorted({r.project for r in view.past} | {w[0] for w in view.work}):
+            firsts.setdefault(group(p), p)
+        once = set(firsts.values())
+        view.past = [r for r in view.past if r.project in once]
+        view.work = [w for w in view.work if w[0] in once]
+        view.memo = {}
+        say(f"  by submission: the past {len({r.project for r in view.past})} runs, one a submission; "
+            f"{len(view.work)} second-half submissions")
     cells = []
     for name, keys in (("steadiest third", set(ranked[:third])), ("most erratic third", set(ranked[-third:]))):
         over = {"everyone's": [], "own": [], "mixed": []}
@@ -138,13 +155,14 @@ def run(dataset, metric, per_fold, say):
     # criteria, through the model
 
 
-def main(which):
+def main(which, *how):
+    submission = "submission" in how
     def act(item):
         dataset, metric, per_fold = item
-        with across("risk-model.txt", dataset, list(AGENTS)):
-            run(dataset, metric, per_fold, lambda s="": print(s, flush=True))
+        with across("risk-model.txt", dataset + (" by submission" if submission else ""), list(AGENTS)):
+            run(dataset, metric, per_fold, lambda s="": print(s, flush=True), submission)
     each([r for r in RUNS if r[0] in AGENTS and which in ("all", r[0])], act)
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(*sys.argv[1:])

@@ -1,0 +1,12 @@
+
+descriptors-on-leaderboard_math_num_theory_hard: llm-subtasks leaderboard_math_num_theory_hard, 500 projects tested
+  whole project: model 79%, baseline 100%, scored on 148 (forecast: model 310, baseline 148, both 148)
+  over at r 0.5 (nominal 0.50): model 0.66, baseline 0.61
+  over at r 0.8 (nominal 0.20): model 0.41, baseline 0.50
+  over at r 0.9 (nominal 0.10): model 0.32, baseline 0.48
+  step continuing (n 9): model inf%, plain 100%, over at r 0.5 / 0.8 0.80 / 0.40
+  step fine-tuning (n 312): model 100%, plain 125%, over at r 0.5 / 0.8 0.61 / 0.43
+  step from-scratch (n 35): model 372%, plain 125%, over at r 0.5 / 0.8 0.80 / 0.60
+  step merging (n 144): model 36%, plain 111%, over at r 0.5 / 0.8 0.53 / 0.34
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check baseline: exceeded at r 0.8 in 0.50

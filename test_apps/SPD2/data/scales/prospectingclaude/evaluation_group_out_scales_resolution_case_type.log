@@ -1,0 +1,30 @@
+scales duration, resolution.case type: 6 groups of 30 or more among the 345 projects of descriptors-on-duration.json, 345 projects; each forecast with its group's records out of the past
+
+group-out-resolution.case-type-duration: scales duration, 345 projects tested
+  whole project: model 54%, baseline 55%, scored on 335 (forecast: model 343, baseline 335, both 335)
+  over at r 0.5 (nominal 0.50): model 0.60, baseline 0.58
+  over at r 0.8 (nominal 0.20): model 0.36, baseline 0.36
+  over at r 0.9 (nominal 0.10): model 0.24, baseline 0.27
+  step answer (n 149): model 43%, plain 44%, over at r 0.5 / 0.8 0.57 / 0.30
+  step close (n 345): model 72%, plain 74%, over at r 0.5 / 0.8 0.60 / 0.34
+  step complaint (n 345): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step mtd (n 39): model 21%, plain 30%, over at r 0.5 / 0.8 0.64 / 0.34
+  step mtd-response (n 15): model 29%, plain 29%, over at r 0.5 / 0.8 0.87 / 0.53
+  step mtd-ruling (n 11): model 75%, plain 73%, over at r 0.5 / 0.8 0.82 / 0.36
+  step serve (n 236): model 71%, plain 71%, over at r 0.5 / 0.8 0.44 / 0.14
+  step settlement (n 34): model 52%, plain 52%, over at r 0.5 / 0.8 0.58 / 0.39
+  step sj (n 1): model 77%, plain 73%, over at r 0.5 / 0.8 0.00 / 0.00
+  step sj-response (n 1): model 177%, plain 177%, over at r 0.5 / 0.8 1.00 / 1.00
+  step sj-ruling (n 1): model 23%, plain 23%, over at r 0.5 / 0.8 1.00 / 0.00
+
+scales duration, resolution.case type, on the 335 projects both runs forecast:
+  ordinary: model 72%, baseline 74%; the model closer on 140, further on 169, p 0.111
+  its group unseen: model 69%, baseline 70%; the model closer on 154, further on 166, p 0.539
+  by group, its group unseen, n: ratio error model / baseline (ordinary model)
+    ERISA, 86: 97% / 99% (96%)
+    Consumer credit, 85: 60% / 67% (64%)
+    Employment, 45: 61% / 70% (76%)
+    Other civil rights, 41: 66% / 94% (68%)
+    Contract, 42: 48% / 50% (55%)
+    Fair labor standards, 36: 95% / 75% (88%)
+  pass mark the model closer on more, p 0.05 or below, its group unseen: not passed

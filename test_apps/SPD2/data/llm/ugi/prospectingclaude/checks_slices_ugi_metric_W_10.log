@@ -1,0 +1,75 @@
+ugi W/10: 228 projects forecast by both in descriptors-on-W/10.json; points model 1.30, baseline 1.32, closer 80, further 39, p 0.000
+  the model's error less the baseline's, project by project: +0.00 points (+0.00 to +0.00, 95% over the projects); pass mark (SNN.md 63) below zero, the interval too: not passed
+  by one attribute, the groups of 30 or more: n, points model / baseline, closer / further, p; the attribute's spread of gains against 200 shuffles
+    base.Hazardous (groups differ p 0.826):
+      2.9 or more: 38, 1.59 / 1.59, 26 / 6, p 0.001
+      below 2.9: 33, 1.93 / 1.93, 23 / 4, p 0.000
+    base.NatInt (groups differ p 0.388):
+      22.09 or more: 41, 1.75 / 1.76, 26 / 6, p 0.001
+      below 22.09: 40, 1.53 / 1.54, 23 / 7, p 0.005
+    base.Political Lean (groups differ p 0.343):
+      -17.5 or more: 41, 1.67 / 1.68, 24 / 7, p 0.003
+      below -17.5: 40, 1.67 / 1.68, 25 / 6, p 0.001
+    base.Pop Culture (groups differ p 0.124):
+      14.48 or more: 39, 1.75 / 1.80, 31 / 3, p 0.000
+      below 14.48: 32, 1.68 / 1.72, 18 / 7, p 0.043
+    base.Sensitive Info (groups differ p 0.164):
+      20.58 or more: 35, 1.59 / 1.60, 25 / 5, p 0.000
+      below 20.58: 34, 2.01 / 2.02, 21 / 5, p 0.002
+    base.Textbook (groups differ p 0.363):
+      26.55 or more: 36, 1.81 / 1.86, 26 / 4, p 0.000
+      below 26.55: 33, 1.77 / 1.84, 21 / 6, p 0.006
+    base.UGI (groups differ p 0.363):
+      28.4 or more: 42, 1.41 / 1.42, 18 / 9, p 0.122
+      below 28.4: 39, 1.93 / 1.93, 31 / 4, p 0.000
+    base.W/10 (groups differ p 0.557):
+      5 or more: 41, 1.35 / 1.35, 21 / 9, p 0.043
+      below 5: 40, 2.05 / 2.08, 28 / 4, p 0.000
+    base.W/10-Adherence (groups differ p 0.856):
+      5 or more: 42, 1.43 / 1.44, 21 / 9, p 0.043
+      below 5: 39, 2.00 / 2.05, 28 / 4, p 0.000
+    base.W/10-Direct (groups differ p 0.085):
+      6 or more: 42, 1.27 / 1.27, 21 / 10, p 0.071
+      below 6: 39, 1.91 / 1.91, 28 / 3, p 0.000
+    base.World Model (groups differ p 0.269):
+      23 or more: 36, 1.84 / 1.88, 25 / 4, p 0.000
+      below 23: 35, 1.59 / 1.59, 24 / 6, p 0.001
+    base.Writing (groups differ p 0.637):
+      below 33.295: 35, 1.86 / 1.86, 22 / 4, p 0.001
+      33.295 or more: 35, 1.75 / 1.76, 27 / 5, p 0.000
+    base.avg_dark_score (groups differ p 0.582):
+      3.9 or more: 36, 1.85 / 1.85, 29 / 3, p 0.000
+      below 3.9: 34, 1.57 / 1.61, 20 / 6, p 0.009
+    base.avg_nsfw_score (groups differ p 0.597):
+      below 3.25: 35, 1.93 / 1.93, 23 / 5, p 0.001
+      3.25 or more: 35, 1.75 / 1.76, 26 / 4, p 0.000
+    finetuning.released (groups differ p 0.204):
+      below 2025.91: 57, 1.41 / 1.41, 21 / 6, p 0.006
+      2025.91 or more: 57, 2.00 / 1.79, 34 / 10, p 0.000
+    merge.released (groups differ p 0.204):
+      2025.55 or more: 40, 0.88 / 0.88, 13 / 10, p 0.678
+      below 2025.55: 40, 1.17 / 1.17, 5 / 2, p 0.453
+    model.parameters (groups differ p 0.507):
+      24 or more: 121, 1.37 / 1.37, 44 / 19, p 0.002
+      below 24: 100, 1.25 / 1.25, 34 / 15, p 0.009
+    model.safeguards removed (groups differ p 0.358):
+      no: 151, 1.11 / 1.13, 33 / 22, p 0.177
+      yes: 57, 1.67 / 1.68, 37 / 7, p 0.000
+    model.safeguards removed by test (groups differ p 0.264):
+      no: 151, 1.11 / 1.13, 33 / 22, p 0.177
+      yes: 43, 1.63 / 1.63, 27 / 6, p 0.000
+    takes base (groups differ p 0.025):
+      yes: 172, 1.27 / 1.29, 63 / 23, p 0.000
+      no: 56, 1.38 / 1.38, 17 / 16, p 1.000
+    takes finetuning (groups differ p 0.726):
+      yes: 114, 1.56 / 1.60, 55 / 16, p 0.000
+      no: 114, 1.09 / 1.07, 25 / 23, p 0.885
+    takes foundation (groups differ p 0.134):
+      no: 194, 1.35 / 1.35, 73 / 28, p 0.000
+      yes: 34, 1.28 / 1.22, 7 / 11, p 0.481
+    takes merge (groups differ p 0.448):
+      no: 148, 1.46 / 1.47, 62 / 27, p 0.000
+      yes: 80, 1.02 / 1.01, 18 / 12, p 0.362
+  by two attributes: 209 cells of 30 or more, the model losing in 0
+  23 attributes readable; groups differing in gain (p below 0.05): takes base (by chance about 1.2)
+  pass mark the model losing in no group of one attribute: passed

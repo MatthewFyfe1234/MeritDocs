@@ -1,0 +1,17 @@
+
+load: {'high': 3775, 'low': 2768, 'mid': 3738}
+
+evaluation-minutes-load: lb-evaluation minutes, 500 projects tested
+  whole project: model 75%, baseline 97%, scored on 371 (forecast: model 451, baseline 371, both 371)
+  over at r 0.5 (nominal 0.50): model 0.32, baseline 0.35
+  over at r 0.8 (nominal 0.20): model 0.14, baseline 0.16
+  over at r 0.9 (nominal 0.10): model 0.07, baseline 0.10
+  step evaluation (n 500): model 32%, plain 29%, over at r 0.5 / 0.8 0.46 / 0.23
+  step queue (n 500): model 100%, plain 99%, over at r 0.5 / 0.8 0.45 / 0.19
+
+lb-evaluation, whole project: typical error, each run on what it forecast | on the 451 projects every run forecast, with the share over at r 0.8
+  none: 451 of 500 forecast, 96% | 96%, 0.12
+  load: 451 of 500 forecast, 79% | 79%, 0.15
+
+paired against evaluation-minutes-plain: the median of each project's error less its own, 95% interval
+  evaluation-minutes-load: -0.0163 (-0.0465 to -0.0052), n 426; below with its interval: yes

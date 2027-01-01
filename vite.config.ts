@@ -191,6 +191,8 @@ export default defineConfig({
       'Cross-Origin-Opener-Policy': 'same-origin',
       'Cross-Origin-Embedder-Policy': 'require-corp',
     },
+    // test_apps holds the SPD2 data (tens of thousands of files), which the app never imports.
+    watch: { ignored: ['**/test_apps/**'] },
   },
   optimizeDeps: {
     // @ffmpeg/ffmpeg spawns its worker via `new Worker(new URL('./worker.js', import.meta.url))`;

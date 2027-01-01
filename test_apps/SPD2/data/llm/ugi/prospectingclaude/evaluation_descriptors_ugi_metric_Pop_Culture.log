@@ -1,0 +1,24 @@
+
+descriptors-on-Pop Culture: ugi Pop Culture, 500 projects tested
+  whole project: model 53%, baseline 42%, scored on 57 (forecast: model 66, baseline 57, both 57)
+  over at r 0.5 (nominal 0.50): model 0.68, baseline 0.58
+  over at r 0.8 (nominal 0.20): model 0.46, baseline 0.45
+  over at r 0.9 (nominal 0.10): model 0.46, baseline 0.43
+  step fine-tuning (n 270): model 45%, plain 43%, over at r 0.5 / 0.8 0.51 / 0.39
+  step merging (n 134): model 18%, plain 31%, over at r 0.5 / 0.8 1.00 / 0.33
+  step training (n 96): model 78%, plain 103%, over at r 0.5 / 0.8 0.79 / 0.46
+
+descriptors-off-Pop Culture: ugi Pop Culture, 500 projects tested
+  whole project: model 58%, baseline 49%, scored on 188 (forecast: model 188, baseline 221, both 188)
+  over at r 0.5 (nominal 0.50): model 0.51, baseline 0.33
+  over at r 0.8 (nominal 0.20): model 0.20, baseline 0.09
+  over at r 0.9 (nominal 0.10): model 0.19, baseline 0.06
+  step fine-tuning (n 270): model 52%, plain 43%, over at r 0.5 / 0.8 0.60 / 0.21
+  step merging (n 134): model 31%, plain 31%, over at r 0.5 / 0.8 1.00 / 0.17
+  step training (n 96): model 71%, plain 71%, over at r 0.5 / 0.8 0.25 / 0.19
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check baseline: rarely exceeded at r 0.8 (0.09)
+
+ugi, whole project: typical error, each run on what it forecast | on the 66 projects every run forecast, with the share over at r 0.8
+  descriptors on: 66 of 500 forecast, 44% | 44%, 0.40
+  descriptors off: 188 of 500 forecast, 58% | 46%, 0.29

@@ -1,0 +1,36 @@
+== llm-training train accelerator band+parameters  (made 2026-12-31 00:24)
+llm-training train, accelerator within cells of the agent and band+parameters: 27 cells holding two or more, 169 units, 13 accelerators; the accelerator carries 15.4% of the residual's variance within cells
+  by chance, the tools shuffled within each cell: a median 26.6%; as high in 966 of 1000, p 0.966
+  each accelerator: times its cells' mean (the mean over cells), cells, quicker in / slower in, sign test
+    NVIDIA Blackwell GPU (B200-SXM-180GB): 0.98, 14 cells, 7 / 7, p 1.000
+    NVIDIA H200-SXM5-141GB: 1.00, 12 cells, 2 / 10, p 0.039
+    NVIDIA H100-SXM5-80GB: 0.97, 8 cells, 7 / 1, p 0.070
+    NVIDIA Blackwell Ultra GPU (B300-SXM-270GB): 0.99, 8 cells, 3 / 5, p 0.727
+    AMD Instinct MI355X: 1.01, 7 cells, 1 / 6, p 0.125
+    AMD Instinct MI325X 256GB HBM3E: 1.00, 6 cells, 4 / 2, p 0.688
+    NVIDIA Blackwell GPU (GB200): 0.98, 6 cells, 3 / 3, p 1.000
+    AMD Instinct MI300X 192GB HBM3: 1.02, 5 cells, 1 / 4, p 0.375
+    NVIDIA Blackwell Ultra GPU (GB300): 1.00, 5 cells, 2 / 3, p 1.000
+    AMD Instinct MI350X: 1.02, 4 cells, 2 / 2, p 1.000
+    AMD Instinct MI325X 256GB HBM3E DLC: 0.98, 2 cells, 1 / 1, p 1.000
+    NVIDIA L40S: 1.04, 1 cells, 0 / 1, p 1.000
+    NVIDIA H200-NVL-141GB: 1.06, 1 cells, 0 / 1, p 1.000
+
+== llm-training train accelerator band+parameters less model.accelerator,model.accelerator_memory  (made 2026-12-31 00:23)
+llm-training train, accelerator within cells of the agent and band+parameters: 27 cells holding two or more, 164 units, 13 accelerators; the accelerator carries 48.4% of the residual's variance within cells
+  by chance, the tools shuffled within each cell: a median 32.9%; as high in 73 of 1000, p 0.074
+  each accelerator: times its cells' mean (the mean over cells), cells, quicker in / slower in, sign test
+    NVIDIA Blackwell GPU (B200-SXM-180GB): 0.95, 14 cells, 8 / 6, p 0.791
+    NVIDIA H200-SXM5-141GB: 1.32, 12 cells, 3 / 9, p 0.146
+    NVIDIA H100-SXM5-80GB: 0.90, 8 cells, 5 / 3, p 0.727
+    NVIDIA Blackwell Ultra GPU (B300-SXM-270GB): 1.04, 8 cells, 3 / 5, p 0.727
+    AMD Instinct MI355X: 0.78, 7 cells, 6 / 1, p 0.125
+    AMD Instinct MI325X 256GB HBM3E: 1.08, 6 cells, 2 / 4, p 0.688
+    NVIDIA Blackwell GPU (GB200): 0.65, 6 cells, 5 / 1, p 0.219
+    AMD Instinct MI300X 192GB HBM3: 1.42, 5 cells, 0 / 5, p 0.062
+    NVIDIA Blackwell Ultra GPU (GB300): 0.64, 5 cells, 5 / 0, p 0.062
+    AMD Instinct MI350X: 0.78, 4 cells, 3 / 1, p 0.625
+    AMD Instinct MI325X 256GB HBM3E DLC: 1.01, 2 cells, 1 / 1, p 1.000
+    NVIDIA L40S: 3.82, 1 cells, 0 / 1, p 1.000
+    NVIDIA H200-NVL-141GB: 1.41, 1 cells, 0 / 1, p 1.000
+

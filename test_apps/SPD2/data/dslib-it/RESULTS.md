@@ -171,25 +171,28 @@ share carried 0.58 and reached 14%. Step by step DSLIB IT has no checkpoints, ev
 
 Against earned value at Vanhoucke's tracking periods (dslib-periods.txt): the final cost forecast at each period, the
 model the actual cost so far plus each step's forecast times its share not yet earned, against the workbooks' own EAC.
-Typical error as a share of the final cost:
+Rerun 2026-12-29. Typical error as a share of the final cost, in brackets the projects whose actuals do not copy the
+plan:
 
-| Period | Projects | Model | Without C2015-26 | PF = 1 | PF = CPI | PF = SCI(t) | 0.8 CPI + 0.2 SPI(t) | Model closer than CPI |
-|---|---|---|---|---|---|---|---|---|
-| 1 | 15 (13) | 28% (21%) | 34% | 27% | 13% | 138% | 24% | 3 of 15 |
-| 2 | 14 (12) | 16% (18%) | 20% | 13% | 10% | 25% | 12% | 6 of 14 |
-| 3 | 9 (7) | 6% (8%) | 9% | 4% | 8% | 9% | 8% | 4 of 9 |
-| 4 | 4 | 5% | 11% | 1% | 2% | 6% | 2% | 1 of 4 |
+| Period | Projects | Model | PF = 1 | PF = CPI | PF = SCI(t) | 0.8 CPI + 0.2 SPI(t) | Model closer than CPI |
+|---|---|---|---|---|---|---|---|
+| 1 | 15 (14) | 22% (22%) | 27% | 13% | 138% | 24% | 3 of 15 |
+| 2 | 14 (13) | 11% (9%) | 13% | 10% | 25% | 12% | 7 of 14 |
+| 3 | 9 (8) | 5% (4%) | 4% | 8% | 9% | 8% | 5 of 9 |
+| 4 | 4 (3) | 1% (0%) | 1% | 2% | 6% | 2% | 1 of 4 |
+| 5 | 2 | 7% | 3% | 2% | 3% | 2% | 0 of 2 |
 
-Earned value wins at the first period and the plan (PF = 1) after it: the indices read each project's own performance
-so far, where the model's step forecasts come from 15 other projects. The model is behind CPI at the first two periods
-and ahead at the third; over its r 0.8 in 0.27 to 0.44. Duration is not compared: the trace holds working hours a step,
+Earned value (CPI) wins at the first period and is level with the model at the second: the indices read each
+project's own performance so far, where the model's step forecasts come from the other projects. The plan (PF = 1)
+leads at the third period, the model at the fourth (4 projects), CPI at the fifth (2). Over its r 0.8 in 0 to 0.50 of
+projects. Duration is not compared: the trace holds working hours a step,
 the EAC(t) a calendar finish, with no calendar between them.
 
 ### Pooled over the tracking periods
 
 The same forecasts pooled over every period (dslib-periods.txt, simulation.unfolding.at_periods): 44 project-periods
-(36), the model's typical error 18.0% / actual (17.2%), 19.0% / forecast (19.0%), 0.34 over at r 0.8 (0.50); without
-C2015-26, 40 project-periods, 19.9% and 21.7%, 0.42. No reference class: the whole-project forecast matches no other
+(40 whose actuals do not copy the plan), the model's typical error 10.5% / actual (10.0%), 11.2% / forecast (10.4%),
+0.32 over at r 0.8 (0.25). No reference class: the whole-project forecast matches no other
 project, no two selecting the same nodes.
 
 ### The left-out projects on the master
@@ -254,27 +257,40 @@ forecast either way: the first half's eight projects leave some step of every jo
 
 ### Against earned schedule, at the tracking periods
 
-The final duration in working days at each period (dslib-earned-schedule.txt, 2026-12-05; through the houses' test, the
-days elapsed and the root's actual duration bridging working hours to the EAC(t)'s finish): the model 50%, 39%, 21%,
-19% and 7% by period, over at r 0.8 0.73, 0.79, 0.56, 0.25, 0.50; earned schedule at PF = 1 16%, 10%, 7%, 9%, 8%
-(SPI(t) 328% and 27% at the first two, far off). Earned schedule at PF = 1 leads until the fifth period (2 projects);
-the project's own record changes little (51%, 39%, 21%, 13%, 4%). C2015-22 not scored: a step with no forecast.
+The final duration in working days at each period (dslib-earned-schedule.txt, rerun 2026-12-29; through the houses'
+test, the days elapsed and the root's actual duration bridging working hours to the EAC(t)'s finish): the model 50%,
+39%, 21%, 8% and 7% by period, over at r 0.8 0.73, 0.79, 0.56, 0.50, 0.50; earned schedule at PF = 1 16%, 10%, 7%, 9%,
+8% (SPI(t) 328% and 27% at the first two, far off). Earned schedule at PF = 1 leads for the first three periods, the
+model level or ahead at the last two (4 and 2 projects); adjusted by the project's own record the model reads 51%, 35%,
+17%, 3%, 4%. C2015-22 not scored: a step with no forecast.
 
-With the plan inside the model (dslib-earned-schedule.txt, rerun 2026-12-05; as for the houses, the dated plan's working
-days from the earned schedule to the planned finish times the remaining work's ratio of actual to planned, drawn step
-by step from the other projects): 8.7%, 4.7%, 3.5%, 3.7% and 4.5% by period against PF = 1's 15.5%, 10.1%, 7.1%, 8.8%
-and 8.0%; closer in 11 of 15, 11 of 14, 8 of 9, 3 of 4 and 2 of 2; over at r 0.8 0.13, 0.14, 0.11, 0.25, 0.00. Given
-the plan earned schedule reads, the model leads at every period, its forecasts a little wide.
+With the plan inside the model (as for the houses, the dated plan's working days from the earned schedule to the
+planned finish times the remaining work's ratio of actual to planned, drawn step by step from the other projects):
+10.1%, 4.3%, 6.4%, 4.3% and 4.3% by period against PF = 1's 15.5%, 10.1%, 7.1%, 8.8% and 8.0%; closer in 11 of 15, 11
+of 14, 8 of 9, 3 of 4 and 2 of 2; over at r 0.8 0.13, 0.21, 0.11, 0.25, 0.00. Given the plan earned schedule reads, the
+model leads at every period, its forecasts a little wide.
 
-Step by step or one ratio (2026-12-05): one ratio drawn from every step's pooled gives earned schedule's own figures
-(15.5%, 10.1%, 6.9%, 5.9%, 6.2%; the pooled ratio's median about one), and the step-by-step forecast is closer in 10
-of 15, 11 of 14, 5 of 9, 3 of 4 and 2 of 2. Here the gain is the steps': which work remains, each scaled by its own
-record, not the plan scaled as a whole.
+Step by step or one ratio (rerun 2026-12-29): one ratio drawn from every step's pooled stays near earned schedule's
+own figures (14.5%, 6.7%, 5.1%, 5.7%, 6.3%), and the step-by-step forecast is closer in 10 of 15, 10 of 14, 4 of 9, 3
+of 4 and 2 of 2. Except at the third period, the gain is the steps': which work remains, each scaled by its own record,
+not the plan scaled as a whole.
 
 ### Less history needed, with every categorical descriptor
 
 Not testable forward (learning-curve-bounded-cap-categorical.txt, 2026-12-09): one project had finished before the
 latest third was filed.
+
+### Schedule risk analysis
+
+The Risk Analysis sheets give every activity ProTrack's 80 / 100 / 120 profile. On 115 steps forecast both ways
+(schedule-risk.txt): the plan drawn through the profiles 28% typical error, 0.20 over r 0.8, width 1.07; the model 58%,
+0.25, 1.26, closer on 45. Where the actuals differ from the plan (96): 36% against 54%.
+
+### Actuals copied from the plan
+
+26 of 137 project steps have every activity's actual equal to its plan (dslib-plan.txt). The plan scaled by the other
+projects' median actual over planned at the step: 20% typical error on those, 43% on the rest, against the model's 105%
+and 59% and the plain baseline's 93% and 82%.
 
 ## Reading
 

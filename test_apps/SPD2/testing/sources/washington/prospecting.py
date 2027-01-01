@@ -424,3 +424,296 @@ def trade_order():
         if m >= LEAST and before[p, q] * 2 >= m and not (before[p, q] * 2 == m and p > q):
             print(f"  {names[p]} before {names[q]}: {pct(before[p, q] / m)} of {m}; finished first "
                   f"{pct(done[p, q] / before[p, q])}")
+
+
+def _chain(o, a, intent):
+    return ("the prime's own" if a["ubi"] == o["prime"] else "hirer not named" if not intent["hirer"]
+            else "hired by the prime" if intent["hirer"] == o["prime"] else "2 or deeper")
+
+
+def chain_context():
+    """The chain of hiring as a context (2026-12-30, after testing.sources.washington.intents chain: the prime's own
+       work ran 2.52 times a step hired by the prime, within like units, two or more deep 0.60). Whether reading the
+       step's place in the chain sharpens the forecast of the trades' steps, not only marks the slow ones. Known
+       before the work, from the firm's intent: its hirer and the prime. Each trade's step done by one firm with one
+       affidavit and its one intent, as intents.found reads it, labelled the prime's own, hired by the prime, 2 or
+       deeper, or hirer not named; other steps unlabelled ("?", left to everyone's records). With the fallback, in the
+       model (simulation.contexting explore), against a run without context made alongside."""
+    _as_context("chain", _chain)
+
+
+def _as_context(name, label_of):
+    """Each trade's step done by one firm with one affidavit and its one intent (as intents.found reads it), labelled
+       label_of(project, affidavit with its "step", intent) (None unlabelled), read as a context with the fallback
+       (simulation.contexting explore), against a run without context made alongside."""
+    import business
+    from simulation.contexting import explore
+    from simulation.prospecting import evaluate
+    M = business.load_model("washington")
+    label = _labels(M, name, label_of)
+    evaluate("washington", f"evaluation-days-{name}-none", "days", 300, contexts=False)
+    explore("washington", "days", "days", 300, f"evaluation-days-{name}-none.json", [], labels={name: label})
+
+
+def labels(which):
+    """A builder of the labels for testing.forecasting.mixed_contexts (2026-12-30: the contexts that mark slow steps
+       within like units but split the past too thinly as filters, mixed in instead): "chain" or "late-start"."""
+    return lambda M, metric: _labels(M, which, {"chain": _chain, "late-start": _late}[which])
+
+
+def _labels(M, name, label_of):
+    """{(project, step): label} for each trade's step done by one firm with one affidavit and its one intent."""
+    from importers import import_washington as W
+    from simulation.agent_view import units
+    P = _projects()
+    steps = {c[0] for c in W.COMPONENTS}
+    print(f"washington: labelling each trade's step, {name}", file=sys.stderr, flush=True)
+    label = {}
+    for p, s, _, _, _ in units(M, "days", steps):
+        o = P.get(p[1:])
+        if o is None:
+            continue
+        mine = [a for a in _dated(o) if any(W.component(t) == s for t in a["trades"])]
+        if len(mine) != 1 or mine[0]["intent"] not in o["intents"]:
+            continue
+        g = label_of(o, {**mine[0], "step": s}, o["intents"][mine[0]["intent"]])
+        if g is not None:
+            label[(p, s)] = g
+    print(f"washington: {len(label)} steps labelled: "
+          + ", ".join(f"{k} {n}" for k, n in Counter(label.values()).most_common()), flush=True)
+    return label
+
+
+def late_start():
+    """The start against the intent's expected start as a context (2026-12-30, after testing.sources.washington.
+       intents changed: a start 30 or more days after the expected start ran 0.77 times within like units). Known on
+       the day the work starts. On the intents filed before their expected start alone, as intents reads them, so a
+       start copied from the intent after the fact is not read: on time or earlier, 1 to 29 days later, 30 or more."""
+    _as_context("late-start", _late)
+
+
+def _late(o, a, intent):
+    if not (intent["expected"] and intent["received"]) or intent["received"] >= intent["expected"]:
+        return None
+    d = _days(intent["expected"], a["start"])
+    return "on time or earlier" if d <= 0 else "1 to 29 days later" if d < 30 else "30 or more later"
+
+
+def intent_trades():
+    """The specification before the work (2026-12-30, data/washington/testing-ideas.md, From EVIDENCE.md:
+       Specification before the work): whether the trade a firm's affidavit reports was planned in its intent, filed
+       before the work. A trade's step labelled "planned" where the intent's planned trades name its component,
+       "not planned" where the intent plans others; an intent planning none unlabelled. Known before the work."""
+    from importers import import_washington as W
+
+    def planned(o, a, intent):
+        named = {W.component(pl["trade"]) for pl in intent["planned"]}
+        if not named:
+            return None
+        return "planned" if a["step"] in named else "not planned"
+    _as_context("intent-trades", planned)
+
+
+def same_firm():
+    """One firm doing several trades in a row (2026-12-30, data/washington/testing-ideas.md, From EVIDENCE.md: same
+       firm, two trades): whether a trade's step runs differently where its firm's intent plans other trades as well,
+       so the firm moves from one to the next on the project. Labelled by the components the intent plans: this one
+       alone, or this and others; an intent planning none, or not this one, unlabelled. Known before the work."""
+    from importers import import_washington as W
+
+    def several(o, a, intent):
+        named = {W.component(pl["trade"]) for pl in intent["planned"]} - {None}
+        if a["step"] not in named:
+            return None
+        return "this trade alone" if len(named) == 1 else "this and others"
+    _as_context("same-firm", several)
+
+
+def completion_dates():
+    """Affidavit dates against the project's completion (2026-12-30, data/washington/testing-ideas.md, From EVIDENCE.md:
+       Readings reconciled). Each firm's affidavit states its own work's completion date; the project states the work
+       completed (projects.csv date_work_completed). A firm's end on the project's own day may be the project's date
+       copied, not the firm's. The share of dated affidavits ending on that day, before it and after it; then each
+       trade's step with one affidavit (as _as_context reads it) against the model's forecast (simulation.agent_view
+       readings, leave-one-out): the share over r 0.8 (nominal 0.20) and actual over forecast, ending on the day
+       against before."""
+    import math
+    import business
+    from importers import import_washington as W
+    from simulation.agent_view import readings, units
+    from simulation.scoring import beyond
+    completed = {}
+    csv.field_size_limit(10 ** 9)
+    with open(SOURCE / "projects.csv", encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            if r["date_work_completed"]:
+                completed[r["project_id"]] = r["date_work_completed"][:10]
+    P = _projects()
+    where = Counter()
+    for p, o in P.items():
+        for a in _dated(o):
+            if p in completed:
+                d = _days(completed[p], a["end"])
+                where["on the day" if d == 0 else "before" if d < 0 else "after"] += 1
+    n = sum(where.values())
+    print(f"washington: {n} dated affidavits, their end against the project's completion: "
+          + ", ".join(f"{k} {pct(v / n)}" for k, v in where.most_common()), flush=True)
+    M = business.load_model("washington")
+    steps = {c[0] for c in W.COMPONENTS}
+    label, value = {}, {}
+    for p, s, _, _, v in units(M, "days", steps):
+        o = P.get(p[1:])
+        if o is None or p[1:] not in completed or not v:
+            continue
+        mine = [a for a in _dated(o) if any(W.component(t) == s for t in a["trades"])]
+        if len(mine) == 1:
+            d = _days(completed[p[1:]], mine[0]["end"])
+            if d <= 0:
+                label[(p, s)], value[(p, s)] = ("on the day" if d == 0 else "before"), v
+    f = readings(M, "days", sorted(value), (0.5, 0.8), "washington days, completion dates")
+    for g in ("on the day", "before"):
+        rows = [(beyond(value[k], f[k][1]), math.log(value[k] / f[k][0])) for k in value if label[k] == g and k in f]
+        if len(rows) >= LEAST:
+            print(f"  {g} ({len(rows)}): over at r 0.8 {pct(st.mean(o for o, _ in rows))}, actual over forecast "
+                  f"{math.exp(st.median(r for _, r in rows)):.2f}", flush=True)
+    # (2026-12-30, after the first run: the steps ending on the completion day 1.03 times, those before 0.71) the
+    # steps ending before it forecast again from a past with the steps ending on the day left out: whether the copied
+    # dates are what lengthens everyone's forecast
+    copied = {k for k, g in label.items() if g == "on the day"}
+    clean = {**M, "trace": [r for r in M["trace"] if (r.project, r.step) not in copied]}
+    before = sorted(k for k, g in label.items() if g == "before")
+    f2 = readings(clean, "days", before, (0.5, 0.8), "washington days, the copied dates left out")
+    rows = [(beyond(value[k], f2[k][1]), math.log(value[k] / f2[k][0])) for k in before if k in f2 and f2[k][0] > 0]
+    if len(rows) >= LEAST:
+        print(f"  before, the past without the steps ending on the day ({len(rows)}): over at r 0.8 "
+              f"{pct(st.mean(o for o, _ in rows))}, actual over forecast {math.exp(st.median(r for _, r in rows)):.2f}",
+              flush=True)
+
+
+def first_job():
+    """A given forecast for a step with no history (2026-12-30, data/washington/testing-ideas.md, From EVIDENCE.md).
+       A firm's first job in the records: its trade's step done by it alone (as _as_context reads it), the firm on no
+       earlier step. The model's forecast (simulation.agent_view readings, leave-one-out) on first jobs against the
+       firms' later jobs: how many have a forecast, the share over r 0.8 and the median absolute log error. Then the
+       intent as the given forecast, for every first job: the step's median days over the other steps, scaled by the
+       intent's amount (the log-log slope of days on amount over the other steps at the step), against the step's
+       plain median; the median absolute log error of each, and where the model had no forecast, the given alone."""
+    import math
+    import business
+    from importers import import_washington as W
+    from simulation.agent_view import readings, units
+    from simulation.scoring import beyond, sign_test
+    M = business.load_model("washington")
+    P = _projects()
+    steps = {c[0] for c in W.COMPONENTS}
+    rows = []                                            # (project, step, start, firm, amount, days)
+    for p, s, _, _, v in units(M, "days", steps):
+        o = P.get(p[1:])
+        if o is None or not v:
+            continue
+        mine = [a for a in _dated(o) if any(W.component(t) == s for t in a["trades"])]
+        if len(mine) == 1:
+            a = mine[0]
+            amount = (o["intents"].get(a["intent"]) or {}).get("amount")
+            rows.append((p, s, a["start"], a["ubi"], amount, v))
+    rows.sort(key=lambda x: x[2])
+    seen, first = set(), set()
+    for p, s, _, firm, *_ in rows:
+        if firm not in seen:
+            first.add((p, s))
+        seen.add(firm)
+    f = readings(M, "days", [(p, s) for p, s, *_ in rows], (0.5, 0.8), "washington days, first jobs")
+    print(f"washington: {len(rows)} trade steps by one firm, {len(first)} a firm's first", flush=True)
+    for name, pick in (("first jobs", lambda k: k in first), ("later jobs", lambda k: k not in first)):
+        k = [(p, s, v) for p, s, _, _, _, v in rows if pick((p, s))]
+        have = [(v, f[(p, s)]) for p, s, v in k if (p, s) in f]
+        if have:
+            print(f"  {name} ({len(k)}): forecast {pct(len(have) / len(k))}, over at r 0.8 "
+                  f"{pct(st.mean(beyond(v, h) for v, (_, h) in have))}, median absolute log error "
+                  f"{st.median(abs(math.log(v / m)) for v, (m, _) in have):.2f}", flush=True)
+    by = defaultdict(list)
+    for p, s, _, _, amount, v in rows:
+        if amount and amount > 0:
+            by[s].append((p, math.log(amount), math.log(v)))
+    # each step's sums, so each first job's fit leaves it out by subtraction; the median over all, its own one of many
+    sums = {s: (len(v), sum(x for _, x, _ in v), sum(y for *_, y in v), sum(x * x for _, x, _ in v),
+                sum(x * y for _, x, y in v), st.median(y for *_, y in v)) for s, v in by.items()}
+    given, plain, alone = [], [], []
+    for p, s, _, _, amount, v in rows:
+        if (p, s) not in first or not amount or amount <= 0:
+            continue
+        n, sx, sy, sxx, sxy, my = sums[s]
+        x0, y0 = math.log(amount), math.log(v)
+        n, sx, sy, sxx, sxy = n - 1, sx - x0, sy - y0, sxx - x0 * x0, sxy - x0 * y0
+        if n < LEAST:
+            continue
+        mx = sx / n
+        var = sxx / n - mx * mx
+        beta = (sxy / n - mx * sy / n) / var if var > 1e-12 else 0
+        g = my + beta * (x0 - mx)
+        given.append(abs(math.log(v) - g))
+        plain.append(abs(math.log(v) - my))
+        if (p, s) not in f:
+            alone.append(abs(math.log(v) - g))
+    if given:
+        w = sum(a < b for a, b in zip(given, plain))
+        l = sum(a > b for a, b in zip(given, plain))
+        print(f"  first jobs, the intent's amount as the given forecast ({len(given)}): median absolute log error "
+              f"{st.median(given):.2f} against the step's plain median {st.median(plain):.2f}; nearer {w}, further {l}, "
+              f"p {sign_test(w, l):.3g}" + (f"; where the model had none ({len(alone)}) {st.median(alone):.2f}"
+                                            if alone else ""), flush=True)
+
+
+def labour_cost():
+    """A metric depending on another (2026-12-30, data/washington/testing-ideas.md, From EVIDENCE.md: Labour cost given
+       the hours). Each affidavit's trade lines (affidavit-trades.csv), its labour cost the hours times the hourly
+       rate and fringe benefits. Its forecast unaided, the median cost of the trade's other lines, against given its
+       hours, those times the median rate with fringe of the trade's other lines in the same county: the median
+       absolute log error of each, by trade with LEAST or more lines. How much of the cost the hours carry, and the
+       rest the rate, set by the prevailing wage."""
+    import math
+    from importers import import_washington as W
+    ids = {a["id"] for o in _projects().values() for a in o["affidavits"]}
+    lines = []                                           # (trade, county, hours, rate)
+    for r in W.rows("affidavit-trades.csv"):
+        if r["id"] in ids:
+            h = W.number(r["number_of_hours_worked"])
+            rate = (W.number(r["hourly_rate"]) or 0) + (W.number(r["hourly_fringe_benefits_rate"]) or 0)
+            if h and h > 0 and rate > 0:
+                lines.append((W.component(W.labelled(r["trade"], r["job_classification"])), r["county"], h, rate))
+    by, cell = defaultdict(list), defaultdict(list)
+    for t, c, h, rate in lines:
+        by[t].append(h * rate)
+        cell[(t, c)].append(rate)
+    med = {t: st.median(v) for t, v in by.items()}
+    rate_med = {k: st.median(v) for k, v in cell.items() if len(v) >= 5}
+    err = defaultdict(lambda: ([], []))
+    for t, c, h, rate in lines:
+        if (t, c) in rate_med and len(by[t]) >= LEAST:
+            cost = h * rate
+            err[t][0].append(abs(math.log(cost / med[t])))
+            err[t][1].append(abs(math.log(cost / (h * rate_med[(t, c)]))))
+    print(f"washington: {len(lines)} trade lines with hours and a rate; labour cost's median absolute log error, "
+          f"unaided | given the hours", flush=True)
+    for t, (a, b) in sorted(err.items(), key=lambda kv: -len(kv[1][0])):
+        print(f"  {t} ({len(a)}): {st.median(a):.2f} | {st.median(b):.2f}", flush=True)
+
+
+def amount_reissued():
+    """The amount re-issued, an upper bound (2026-12-30, after testing.sources.washington.intents changed: an
+       affidavit's amount above its intent's ran 1.78 times within like units). The affidavit states the amount once
+       the work is done, so this is hindsight, as sf-buildings' revised cost: the most the changed amount could add
+       were it known as it changed. As a context: the affidavit's amount within 5% of the intent's, above or below
+       (affidavits.csv contractamount, against the intent's amount)."""
+    from importers import import_washington as W
+    from testing.sources.washington.intents import scan
+    amount, ids = {}, {a["id"] for o in _projects().values() for a in o["affidavits"]}
+    scan("affidavits.csv", lambda r: r["id"] in ids, lambda r: amount.__setitem__(r["id"], W.number(r["contractamount"])))
+
+    def changed(o, a, intent):
+        x, i = amount.get(a["id"]), intent["amount"]
+        if not x or not i:
+            return None
+        return "within 5%" if 0.95 <= x / i <= 1.05 else "above" if x > i else "below"
+    _as_context("amount-reissued", changed)
+

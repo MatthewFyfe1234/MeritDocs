@@ -1,0 +1,17 @@
+
+inspector-rate: {'?': 707, 'rate band 0': 8923, 'rate band 1': 12254, 'rate band 2': 29397, 'rate band 3': 1064}
+
+evaluation-failed-inspector-rate: sf-buildings failed, 500 projects tested
+  whole project: model 100%, baseline 100%, scored on 450 (forecast: model 478, baseline 450, both 450)
+  over at r 0.5 (nominal 0.50): model 0.44, baseline 0.45
+  over at r 0.8 (nominal 0.20): model 0.24, baseline 0.24
+  over at r 0.9 (nominal 0.10): model 0.16, baseline 0.18
+  step close (n 144): model inf%, plain inf%, over at r 0.5 / 0.8 0.55 / 0.34
+  step final (n 500): model 100%, plain inf%, over at r 0.5 / 0.8 0.43 / 0.27
+  step foundation (n 78): model inf%, plain inf%, over at r 0.5 / 0.8 0.43 / 0.27
+  step frame (n 181): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.30
+  step start (n 17): model inf%, plain inf%, over at r 0.5 / 0.8 0.47 / 0.47
+
+sf-buildings, whole project: typical error, each run on what it forecast | on the 478 projects every run forecast, with the share over at r 0.8
+  none: 478 of 500 forecast, 100% | 100%, 0.23
+  inspector-rate: 478 of 500 forecast, 100% | 100%, 0.27

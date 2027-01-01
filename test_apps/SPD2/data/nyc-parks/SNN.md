@@ -22,3 +22,14 @@ after, shows no trend: -0.05 over 1,219 projects (trends_nyc-parks.log).
 
 Unread. Borough is a descriptor the model matches on, so a borough's own past and everyone's forecast alike (54% each,
 every mix the same), and seven boroughs are too few for commons_give.
+
+### Reading a deviation
+
+`deviation_read nyc-parks days`, 3,117 phases of 852 projects, leave-one-out, 124 of zero days (counted within their
+limit; rerun 2026-12-30 after a review found them left out). A lead: no pass mark was set before it ran.
+
+- Each phase runs over r 0.8 33%. Projects with a phase over run above independence's share: 3 phases 62% against
+  49%, 4 76% against 59%; the phases' own excess accounts for most of it.
+- After a phase over, the next runs over 39%; after one within, 30%. The rest of the project runs over its medians'
+  sum 49% against 47%.
+- The next phase's forecast scaled by the last's log ratio (slope 0.03 to 0.04): no change (64% against 63%, p 0.25).

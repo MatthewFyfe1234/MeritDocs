@@ -1,0 +1,36 @@
+== stop  (made 2026-12-29 17:43)
+nanogpt-curves: 789 runs forecast at 0.50 of the training time; a run stopped where under 0.10 of the forecast reaches 3.28
+  101 of 789 runs missed the target; stopped 55: 11 of the misses caught, 44 that would have reached it stopped wrongly (0.06 of those reaching it)
+  training time saved 0.056 of all; the time the misses spent after the checkpoint 0.073
+  pass mark (SNN.md 71) half the misses or more caught, a twentieth or fewer of those reaching it stopped: not passed
+
+== forecast  (made 2026-12-29 17:43)
+nanogpt-curves: 811 runs; the final loss forecast part way through, forward by record; median |actual - forecast| in thousandths, each less the forecast reading the loss so far (95% over the runs)
+  at 0.25 of the training time (789 runs): reading the loss so far 1.12
+    descriptors alone 1.11, less the reading -0.01 (-0.08 to +0.03)
+    shift 86.00, less the reading +84.88 (+57.48 to +137.57)
+    its band r 0.1 to 0.9, median width 5.54; over at r 0.8 0.17 (nominal 0.20)
+  at 0.50 of the training time (789 runs): reading the loss so far 1.40
+    descriptors alone 1.11, less the reading -0.29 (-0.41 to -0.18)
+    shift 23.50, less the reading +22.10 (+16.11 to +30.11)
+    its band r 0.1 to 0.9, median width 5.56; over at r 0.8 0.20 (nominal 0.20)
+  at 0.75 of the training time (789 runs): reading the loss so far 1.49
+    descriptors alone 1.11, less the reading -0.38 (-0.57 to -0.23)
+    shift 20.80, less the reading +19.31 (+17.64 to +20.31)
+    its band r 0.1 to 0.9, median width 5.64; over at r 0.8 0.29 (nominal 0.20)
+
+== mlperf  (made 2026-12-29 17:52)
+llm-training: 2247 MLPerf runs with their evaluations; the rounds forecast at the k-th evaluation, forward by day; median |actual - forecast| in rounds, each less reading the quality (95% over the runs)
+  at evaluation 2 (1780 runs still short of the target; median rounds 6.0): reading the quality 0.56
+    descriptors alone 0.62, less the reading +0.06 (+0.01 to +0.17)
+    the benchmark's past median 1.00, less the reading +0.44 (-0.55 to +0.50)
+    over at r 0.8 0.35 (nominal 0.20)
+  at evaluation 3 (1771 runs still short of the target; median rounds 6): reading the quality 0.53
+    descriptors alone 0.62, less the reading +0.08 (+0.03 to +0.18)
+    the benchmark's past median 1.00, less the reading +0.47 (-0.53 to +0.52)
+    over at r 0.8 0.37 (nominal 0.20)
+  at evaluation 4 (1671 runs still short of the target; median rounds 6): reading the quality 0.44
+    descriptors alone 0.46, less the reading +0.02 (-0.03 to +0.15)
+    the benchmark's past median 0.00, less the reading -0.44 (-0.50 to +0.47)
+    over at r 0.8 0.34 (nominal 0.20)
+

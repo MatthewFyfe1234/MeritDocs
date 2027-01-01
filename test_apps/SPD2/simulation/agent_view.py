@@ -244,6 +244,9 @@ class Cache:
         if not self.on:
             return
         left = [k for k in keys if self.get(k) is ...]
+        if not left:                                     # (2026-12-30: "0 of 0 projects" was read as nothing run)
+            print(f"{label}: all {len(keys)} read from the saved forecasts", file=sys.stderr, flush=True)
+            return
         random.Random(os.getpid()).shuffle(left)
         bar = Progress(label, len(left))
         for k in left:
@@ -276,11 +279,11 @@ class Cache:
             os.remove(lock)
 
 
-def readings(M, metric, keys, rs, label=None, samples=201):
+def readings(M, metric, keys, rs, label=None, samples=201, zero=False):
     """The model's forecast at each (project, step) of keys read at each r of rs, leave-one-out: every other
        project's records, everyone's (the empty context), the descriptors the dataset says the metric uses (business
-       distribution), {key: (value at each r)}, a key without a forecast, or with a median of zero, left out. Each
-       kept read at KEPT (see Cache)."""
+       distribution), {key: (value at each r)}, a key without a forecast, or with a median of zero, left out (with
+       zero, one with a median of zero kept, for readings that need no ratio). Each kept read at KEPT (see Cache)."""
     if not set(rs) <= set(KEPT):
         raise ValueError(f"readings at {rs}: only {KEPT} are kept")
     cache = Cache(M, f"expected-{metric}-{samples}")
@@ -301,7 +304,7 @@ def readings(M, metric, keys, rs, label=None, samples=201):
             v = work(k)
         if bar:
             bar.step()
-        if v and v[KEPT.index(0.5)] > 0:
+        if v and (zero or v[KEPT.index(0.5)] > 0):
             out[(i, s)] = tuple(v[KEPT.index(r)] for r in rs)
     return out
 

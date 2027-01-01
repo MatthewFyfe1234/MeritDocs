@@ -1,0 +1,19 @@
+
+descriptors-fit-pooled-towards-fit-MATH Lvl 5: llm-training MATH Lvl 5, 500 projects tested
+  whole project: model 24%, baseline 66%, scored on 144 (forecast: model 316, baseline 144, both 144)
+  over at r 0.5 (nominal 0.50): model 0.59, baseline 0.70
+  over at r 0.8 (nominal 0.20): model 0.35, baseline 0.59
+  over at r 0.9 (nominal 0.10): model 0.29, baseline 0.58
+  step continuing (n 8): model 651%, plain 55%, over at r 0.5 / 0.8 0.75 / 0.25
+  step fine-tuning (n 301): model 38%, plain 125%, over at r 0.5 / 0.8 0.52 / 0.36
+  step from-scratch (n 33): model 43%, plain 60%, over at r 0.5 / 0.8 0.67 / 0.25
+  step merging (n 158): model 19%, plain 97%, over at r 0.5 / 0.8 0.59 / 0.40
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check baseline: exceeded at r 0.8 in 0.59
+
+llm-training, whole project: typical error, each run on what it forecast | on the 316 projects every run forecast, with the share over at r 0.8
+  on: 316 of 500 forecast, 31% | 31%, 0.42
+  fit pooled:towards=fit: 316 of 500 forecast, 30% | 30%, 0.37
+  off: 322 of 500 forecast, 100% | 100%, 0.57
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check off: exceeded at r 0.8 in 0.57

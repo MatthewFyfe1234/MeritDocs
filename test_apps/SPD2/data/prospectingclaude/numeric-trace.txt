@@ -1,4 +1,4 @@
-== llm-training minutes  (made 2026-12-29 12:10)
+== llm-training minutes  (made 2026-12-30 22:16)
 llm-training minutes: 4 projects with model.accelerators 512 or more, 4 below, evenly spaced in id order; the forecast's median as recorded and with the model.accelerators 512 or more planted (+5%)
   v3-0-nvidia-coreweave-coreweave-hgxh100-n192-ngc23-04-pytorch-gpt3--0 (model.accelerators 1536.0), step initialise: 4 categorical values, 50 past points matched
     inputs: model.accelerator memory 80 (alike in all matched), model.accelerators 1536, model.batch size 3072, model.gradient accumulation 64, model.gradient clip 1 (alike in all matched), model.learning rate 2e-05, model.nodes 192, model.parameters 175 (alike in all matched), model.target 2.69 (alike in all matched), model.warm-up steps 132, model.weight decay 0.1 (alike in all matched), pretraining.sequence length 2048 (alike in all matched), pretraining 1 (alike in all matched)
@@ -33,7 +33,7 @@ llm-training minutes: 4 projects with model.accelerators 512 or more, 4 below, e
     the fit kept: model.accelerators, model.learning rate (on 49 points); solved +3.66, -0.000833, -4.26e+03
     planted among the matched: 0 of 49; median 1.506 as recorded, 1.506 planted
 
-== llm-training IFEval  (made 2026-12-29 12:11)
+== llm-training IFEval  (made 2026-12-30 22:16)
 llm-training IFEval: 4 projects with model.parameters 14 or more, 4 below, evenly spaced in id order; the forecast's median as recorded and with the model.parameters 14 or more planted (+5 points)
   hub-m100 (model.parameters 16.376), step from-scratch: 3 categorical values, 146 past points matched (merged)
     inputs: model.generation 0, model.parameters 16.376, scratch 1 (alike in all matched)
@@ -68,7 +68,7 @@ llm-training IFEval: 4 projects with model.parameters 14 or more, 4 below, evenl
     the fit kept: model.generation, model.parameters (on 57 points); solved +28.1, -5.74, +1.26
     planted among the matched: 10 of 57; median 34.33 as recorded, 34.77 planted
 
-== llm-training IFEval folds  (made 2026-12-29 12:11)
+== llm-training IFEval folds  (made 2026-12-30 22:17)
 llm-training IFEval: 4 projects with model.parameters 14 or more, 4 below, evenly spaced in id order; the forecast's median as recorded and with the model.parameters 14 or more planted (+5 points)
   hub-m100 (model.parameters 16.376), step from-scratch: 0 categorical values, 0 past points matched
     inputs: none
@@ -103,7 +103,7 @@ llm-training IFEval: 4 projects with model.parameters 14 or more, 4 below, evenl
     the fit kept: model.generation, model.parameters (on 45 points); solved +22.7, -0.943, +0.302
     planted among the matched: 9 of 45; median 21.1 as recorded, 21.27 planted
 
-== llm-training BBH copy  (made 2026-12-29 12:10)
+== llm-training BBH copy  (made 2026-12-30 22:16)
 llm-training BBH: 12 of the 1353 models whose bases all carry the score, each from its fold's past, reading the bases' score alone
   hub-m1001: no forecast
   hub-m1390: actual 42.09, bases 41.61, forecast 42.62 (80% 40.96 to 46.04); 32 past points matched, median child less base +0.02
@@ -128,7 +128,7 @@ llm-training BBH: 12 of the 1353 models whose bases all carry the score, each fr
     inputs 50.587; kept [0] on 126 points; solved +1.94, +0.923
   median error, forecast 0.75, copy 0.26
 
-== llm-training MMLU-PRO copy  (made 2026-12-29 12:10)
+== llm-training MMLU-PRO copy  (made 2026-12-30 22:16)
 llm-training MMLU-PRO: 12 of the 1353 models whose bases all carry the score, each from its fold's past, reading the bases' score alone
   hub-m1001: no forecast
   hub-m1390: actual 31.80, bases 33.86, forecast 34.27 (80% 33.33 to 38.05); 32 past points matched, median child less base -0.02

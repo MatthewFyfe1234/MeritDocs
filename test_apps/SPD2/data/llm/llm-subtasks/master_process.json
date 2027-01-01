@@ -1,0 +1,873 @@
+{
+  "jobs": [
+    {
+      "id": "setup",
+      "name": "Set-up"
+    },
+    {
+      "id": "development",
+      "name": "Development"
+    },
+    {
+      "id": "publication",
+      "name": "Publication"
+    },
+    {
+      "id": "evaluation",
+      "name": "Evaluation"
+    }
+  ],
+  "steps": [
+    {
+      "id": "initialise",
+      "name": "Initialise",
+      "job": "setup"
+    },
+    {
+      "id": "train",
+      "name": "Train",
+      "job": "development"
+    },
+    {
+      "id": "evaluate",
+      "name": "Evaluate",
+      "job": "development"
+    },
+    {
+      "id": "from-scratch",
+      "name": "Train from scratch",
+      "job": "development"
+    },
+    {
+      "id": "continuing",
+      "name": "Continue pretraining",
+      "job": "development"
+    },
+    {
+      "id": "fine-tuning",
+      "name": "Fine-tune",
+      "job": "development"
+    },
+    {
+      "id": "merging",
+      "name": "Merge",
+      "job": "development"
+    },
+    {
+      "id": "upload",
+      "name": "Upload",
+      "job": "publication"
+    },
+    {
+      "id": "leaderboard",
+      "name": "Leaderboard evaluation",
+      "job": "evaluation"
+    }
+  ],
+  "arcs": [
+    {
+      "product": "Model and data as the benchmark sets them",
+      "src": null,
+      "tgt": "initialise",
+      "basis": "reasoned",
+      "source": "MLCommons, MLPerf Training results: the run's log, its start and stop events"
+    },
+    {
+      "product": "Run initialised",
+      "src": "initialise",
+      "tgt": "train",
+      "basis": "reasoned",
+      "source": "MLCommons, MLPerf Training results: the run's log, its start and stop events"
+    },
+    {
+      "product": "Checkpoints to evaluate",
+      "src": "train",
+      "tgt": "evaluate",
+      "basis": "reasoned",
+      "source": "MLCommons, MLPerf Training results: the run's log, its start and stop events"
+    },
+    {
+      "product": "Model at target quality",
+      "src": "evaluate",
+      "tgt": null,
+      "basis": "reasoned",
+      "source": "MLCommons, MLPerf Training results: the run's log, its start and stop events"
+    },
+    {
+      "product": "Model at target quality",
+      "src": "evaluate",
+      "tgt": "upload",
+      "basis": "reasoned",
+      "source": "MLCommons, MLPerf Training results: the run's log, its start and stop events"
+    },
+    {
+      "product": "Model weights",
+      "src": "from-scratch",
+      "tgt": "upload",
+      "carries": [
+        "IFEval",
+        "BBH",
+        "MATH Lvl 5",
+        "GPQA",
+        "MUSR",
+        "MMLU-PRO",
+        "leaderboard_bbh_boolean_expressions",
+        "leaderboard_bbh_causal_judgement",
+        "leaderboard_bbh_date_understanding",
+        "leaderboard_bbh_disambiguation_qa",
+        "leaderboard_bbh_formal_fallacies",
+        "leaderboard_bbh_geometric_shapes",
+        "leaderboard_bbh_hyperbaton",
+        "leaderboard_bbh_logical_deduction_five_objects",
+        "leaderboard_bbh_logical_deduction_seven_objects",
+        "leaderboard_bbh_logical_deduction_three_objects",
+        "leaderboard_bbh_movie_recommendation",
+        "leaderboard_bbh_navigate",
+        "leaderboard_bbh_object_counting",
+        "leaderboard_bbh_penguins_in_a_table",
+        "leaderboard_bbh_reasoning_about_colored_objects",
+        "leaderboard_bbh_ruin_names",
+        "leaderboard_bbh_salient_translation_error_detection",
+        "leaderboard_bbh_snarks",
+        "leaderboard_bbh_sports_understanding",
+        "leaderboard_bbh_temporal_sequences",
+        "leaderboard_bbh_tracking_shuffled_objects_five_objects",
+        "leaderboard_bbh_tracking_shuffled_objects_seven_objects",
+        "leaderboard_bbh_tracking_shuffled_objects_three_objects",
+        "leaderboard_bbh_web_of_lies",
+        "leaderboard_gpqa_diamond",
+        "leaderboard_gpqa_extended",
+        "leaderboard_gpqa_main",
+        "leaderboard_math_algebra_hard",
+        "leaderboard_math_counting_and_prob_hard",
+        "leaderboard_math_geometry_hard",
+        "leaderboard_math_intermediate_algebra_hard",
+        "leaderboard_math_num_theory_hard",
+        "leaderboard_math_prealgebra_hard",
+        "leaderboard_math_precalculus_hard",
+        "leaderboard_musr_murder_mysteries",
+        "leaderboard_musr_object_placements",
+        "leaderboard_musr_team_allocation"
+      ],
+      "basis": "reasoned",
+      "source": "Open LLM Leaderboard and the Hugging Face hub: the model's base, creation, commits and submission"
+    },
+    {
+      "product": "Model weights",
+      "src": "continuing",
+      "tgt": "upload",
+      "carries": [
+        "IFEval",
+        "BBH",
+        "MATH Lvl 5",
+        "GPQA",
+        "MUSR",
+        "MMLU-PRO",
+        "leaderboard_bbh_boolean_expressions",
+        "leaderboard_bbh_causal_judgement",
+        "leaderboard_bbh_date_understanding",
+        "leaderboard_bbh_disambiguation_qa",
+        "leaderboard_bbh_formal_fallacies",
+        "leaderboard_bbh_geometric_shapes",
+        "leaderboard_bbh_hyperbaton",
+        "leaderboard_bbh_logical_deduction_five_objects",
+        "leaderboard_bbh_logical_deduction_seven_objects",
+        "leaderboard_bbh_logical_deduction_three_objects",
+        "leaderboard_bbh_movie_recommendation",
+        "leaderboard_bbh_navigate",
+        "leaderboard_bbh_object_counting",
+        "leaderboard_bbh_penguins_in_a_table",
+        "leaderboard_bbh_reasoning_about_colored_objects",
+        "leaderboard_bbh_ruin_names",
+        "leaderboard_bbh_salient_translation_error_detection",
+        "leaderboard_bbh_snarks",
+        "leaderboard_bbh_sports_understanding",
+        "leaderboard_bbh_temporal_sequences",
+        "leaderboard_bbh_tracking_shuffled_objects_five_objects",
+        "leaderboard_bbh_tracking_shuffled_objects_seven_objects",
+        "leaderboard_bbh_tracking_shuffled_objects_three_objects",
+        "leaderboard_bbh_web_of_lies",
+        "leaderboard_gpqa_diamond",
+        "leaderboard_gpqa_extended",
+        "leaderboard_gpqa_main",
+        "leaderboard_math_algebra_hard",
+        "leaderboard_math_counting_and_prob_hard",
+        "leaderboard_math_geometry_hard",
+        "leaderboard_math_intermediate_algebra_hard",
+        "leaderboard_math_num_theory_hard",
+        "leaderboard_math_prealgebra_hard",
+        "leaderboard_math_precalculus_hard",
+        "leaderboard_musr_murder_mysteries",
+        "leaderboard_musr_object_placements",
+        "leaderboard_musr_team_allocation"
+      ],
+      "basis": "reasoned",
+      "source": "Open LLM Leaderboard and the Hugging Face hub: the model's base, creation, commits and submission"
+    },
+    {
+      "product": "Model weights",
+      "src": "fine-tuning",
+      "tgt": "upload",
+      "carries": [
+        "IFEval",
+        "BBH",
+        "MATH Lvl 5",
+        "GPQA",
+        "MUSR",
+        "MMLU-PRO",
+        "leaderboard_bbh_boolean_expressions",
+        "leaderboard_bbh_causal_judgement",
+        "leaderboard_bbh_date_understanding",
+        "leaderboard_bbh_disambiguation_qa",
+        "leaderboard_bbh_formal_fallacies",
+        "leaderboard_bbh_geometric_shapes",
+        "leaderboard_bbh_hyperbaton",
+        "leaderboard_bbh_logical_deduction_five_objects",
+        "leaderboard_bbh_logical_deduction_seven_objects",
+        "leaderboard_bbh_logical_deduction_three_objects",
+        "leaderboard_bbh_movie_recommendation",
+        "leaderboard_bbh_navigate",
+        "leaderboard_bbh_object_counting",
+        "leaderboard_bbh_penguins_in_a_table",
+        "leaderboard_bbh_reasoning_about_colored_objects",
+        "leaderboard_bbh_ruin_names",
+        "leaderboard_bbh_salient_translation_error_detection",
+        "leaderboard_bbh_snarks",
+        "leaderboard_bbh_sports_understanding",
+        "leaderboard_bbh_temporal_sequences",
+        "leaderboard_bbh_tracking_shuffled_objects_five_objects",
+        "leaderboard_bbh_tracking_shuffled_objects_seven_objects",
+        "leaderboard_bbh_tracking_shuffled_objects_three_objects",
+        "leaderboard_bbh_web_of_lies",
+        "leaderboard_gpqa_diamond",
+        "leaderboard_gpqa_extended",
+        "leaderboard_gpqa_main",
+        "leaderboard_math_algebra_hard",
+        "leaderboard_math_counting_and_prob_hard",
+        "leaderboard_math_geometry_hard",
+        "leaderboard_math_intermediate_algebra_hard",
+        "leaderboard_math_num_theory_hard",
+        "leaderboard_math_prealgebra_hard",
+        "leaderboard_math_precalculus_hard",
+        "leaderboard_musr_murder_mysteries",
+        "leaderboard_musr_object_placements",
+        "leaderboard_musr_team_allocation"
+      ],
+      "basis": "reasoned",
+      "source": "Open LLM Leaderboard and the Hugging Face hub: the model's base, creation, commits and submission"
+    },
+    {
+      "product": "Model weights",
+      "src": "merging",
+      "tgt": "upload",
+      "carries": [
+        "IFEval",
+        "BBH",
+        "MATH Lvl 5",
+        "GPQA",
+        "MUSR",
+        "MMLU-PRO",
+        "leaderboard_bbh_boolean_expressions",
+        "leaderboard_bbh_causal_judgement",
+        "leaderboard_bbh_date_understanding",
+        "leaderboard_bbh_disambiguation_qa",
+        "leaderboard_bbh_formal_fallacies",
+        "leaderboard_bbh_geometric_shapes",
+        "leaderboard_bbh_hyperbaton",
+        "leaderboard_bbh_logical_deduction_five_objects",
+        "leaderboard_bbh_logical_deduction_seven_objects",
+        "leaderboard_bbh_logical_deduction_three_objects",
+        "leaderboard_bbh_movie_recommendation",
+        "leaderboard_bbh_navigate",
+        "leaderboard_bbh_object_counting",
+        "leaderboard_bbh_penguins_in_a_table",
+        "leaderboard_bbh_reasoning_about_colored_objects",
+        "leaderboard_bbh_ruin_names",
+        "leaderboard_bbh_salient_translation_error_detection",
+        "leaderboard_bbh_snarks",
+        "leaderboard_bbh_sports_understanding",
+        "leaderboard_bbh_temporal_sequences",
+        "leaderboard_bbh_tracking_shuffled_objects_five_objects",
+        "leaderboard_bbh_tracking_shuffled_objects_seven_objects",
+        "leaderboard_bbh_tracking_shuffled_objects_three_objects",
+        "leaderboard_bbh_web_of_lies",
+        "leaderboard_gpqa_diamond",
+        "leaderboard_gpqa_extended",
+        "leaderboard_gpqa_main",
+        "leaderboard_math_algebra_hard",
+        "leaderboard_math_counting_and_prob_hard",
+        "leaderboard_math_geometry_hard",
+        "leaderboard_math_intermediate_algebra_hard",
+        "leaderboard_math_num_theory_hard",
+        "leaderboard_math_prealgebra_hard",
+        "leaderboard_math_precalculus_hard",
+        "leaderboard_musr_murder_mysteries",
+        "leaderboard_musr_object_placements",
+        "leaderboard_musr_team_allocation"
+      ],
+      "basis": "reasoned",
+      "source": "Open LLM Leaderboard and the Hugging Face hub: the model's base, creation, commits and submission"
+    },
+    {
+      "product": "Model published",
+      "src": "upload",
+      "tgt": "leaderboard",
+      "basis": "reasoned",
+      "source": "Open LLM Leaderboard and the Hugging Face hub: the model's base, creation, commits and submission"
+    },
+    {
+      "product": "Model scored",
+      "src": "leaderboard",
+      "tgt": null,
+      "basis": "reasoned",
+      "source": "Open LLM Leaderboard and the Hugging Face hub: the model's base, creation, commits and submission"
+    }
+  ],
+  "metrics": [
+    {
+      "name": "minutes",
+      "kind": "numerical",
+      "steps": [
+        "initialise",
+        "train",
+        "evaluate",
+        "upload"
+      ]
+    },
+    {
+      "name": "rounds",
+      "kind": "numerical",
+      "steps": [
+        "train"
+      ]
+    },
+    {
+      "name": "first evaluation",
+      "kind": "numerical",
+      "steps": [
+        "evaluate"
+      ]
+    },
+    {
+      "name": "energy kWh",
+      "kind": "numerical",
+      "steps": [
+        "initialise",
+        "train",
+        "evaluate"
+      ]
+    },
+    {
+      "name": "power kW",
+      "kind": "numerical",
+      "steps": [
+        "initialise",
+        "train",
+        "evaluate"
+      ]
+    },
+    {
+      "name": "queue days",
+      "kind": "numerical",
+      "steps": [
+        "leaderboard"
+      ]
+    },
+    {
+      "name": "days",
+      "kind": "numerical",
+      "steps": [
+        "continuing",
+        "fine-tuning",
+        "merging"
+      ]
+    },
+    {
+      "name": "CO2 kg",
+      "kind": "numerical",
+      "steps": [
+        "leaderboard"
+      ]
+    },
+    {
+      "name": "safeguards removed",
+      "kind": "categorical",
+      "steps": [
+        "upload"
+      ]
+    },
+    {
+      "name": "IFEval",
+      "kind": "numerical",
+      "steps": [
+        "from-scratch",
+        "continuing",
+        "fine-tuning",
+        "merging"
+      ],
+      "better": "more"
+    },
+    {
+      "name": "BBH",
+      "kind": "numerical",
+      "steps": [
+        "from-scratch",
+        "continuing",
+        "fine-tuning",
+        "merging"
+      ],
+      "better": "more"
+    },
+    {
+      "name": "MATH Lvl 5",
+      "kind": "numerical",
+      "steps": [
+        "from-scratch",
+        "continuing",
+        "fine-tuning",
+        "merging"
+      ],
+      "better": "more"
+    },
+    {
+      "name": "GPQA",
+      "kind": "numerical",
+      "steps": [
+        "from-scratch",
+        "continuing",
+        "fine-tuning",
+        "merging"
+      ],
+      "better": "more"
+    },
+    {
+      "name": "MUSR",
+      "kind": "numerical",
+      "steps": [
+        "from-scratch",
+        "continuing",
+        "fine-tuning",
+        "merging"
+      ],
+      "better": "more"
+    },
+    {
+      "name": "MMLU-PRO",
+      "kind": "numerical",
+      "steps": [
+        "from-scratch",
+        "continuing",
+        "fine-tuning",
+        "merging"
+      ],
+      "better": "more"
+    },
+    {
+      "name": "leaderboard_bbh_boolean_expressions",
+      "kind": "numerical",
+      "steps": [
+        "from-scratch",
+        "continuing",
+        "fine-tuning",
+        "merging"
+      ],
+      "better": "more"
+    },
+    {
+      "name": "leaderboard_bbh_causal_judgement",
+      "kind": "numerical",
+      "steps": [
+        "from-scratch",
+        "continuing",
+        "fine-tuning",
+        "merging"
+      ],
+      "better": "more"
+    },
+    {
+      "name": "leaderboard_bbh_date_understanding",
+      "kind": "numerical",
+      "steps": [
+        "from-scratch",
+        "continuing",
+        "fine-tuning",
+        "merging"
+      ],
+      "better": "more"
+    },
+    {
+      "name": "leaderboard_bbh_disambiguation_qa",
+      "kind": "numerical",
+      "steps": [
+        "from-scratch",
+        "continuing",
+        "fine-tuning",
+        "merging"
+      ],
+      "better": "more"
+    },
+    {
+      "name": "leaderboard_bbh_formal_fallacies",
+      "kind": "numerical",
+      "steps": [
+        "from-scratch",
+        "continuing",
+        "fine-tuning",
+        "merging"
+      ],
+      "better": "more"
+    },
+    {
+      "name": "leaderboard_bbh_geometric_shapes",
+      "kind": "numerical",
+      "steps": [
+        "from-scratch",
+        "continuing",
+        "fine-tuning",
+        "merging"
+      ],
+      "better": "more"
+    },
+    {
+      "name": "leaderboard_bbh_hyperbaton",
+      "kind": "numerical",
+      "steps": [
+        "from-scratch",
+        "continuing",
+        "fine-tuning",
+        "merging"
+      ],
+      "better": "more"
+    },
+    {
+      "name": "leaderboard_bbh_logical_deduction_five_objects",
+      "kind": "numerical",
+      "steps": [
+        "from-scratch",
+        "continuing",
+        "fine-tuning",
+        "merging"
+      ],
+      "better": "more"
+    },
+    {
+      "name": "leaderboard_bbh_logical_deduction_seven_objects",
+      "kind": "numerical",
+      "steps": [
+        "from-scratch",
+        "continuing",
+        "fine-tuning",
+        "merging"
+      ],
+      "better": "more"
+    },
+    {
+      "name": "leaderboard_bbh_logical_deduction_three_objects",
+      "kind": "numerical",
+      "steps": [
+        "from-scratch",
+        "continuing",
+        "fine-tuning",
+        "merging"
+      ],
+      "better": "more"
+    },
+    {
+      "name": "leaderboard_bbh_movie_recommendation",
+      "kind": "numerical",
+      "steps": [
+        "from-scratch",
+        "continuing",
+        "fine-tuning",
+        "merging"
+      ],
+      "better": "more"
+    },
+    {
+      "name": "leaderboard_bbh_navigate",
+      "kind": "numerical",
+      "steps": [
+        "from-scratch",
+        "continuing",
+        "fine-tuning",
+        "merging"
+      ],
+      "better": "more"
+    },
+    {
+      "name": "leaderboard_bbh_object_counting",
+      "kind": "numerical",
+      "steps": [
+        "from-scratch",
+        "continuing",
+        "fine-tuning",
+        "merging"
+      ],
+      "better": "more"
+    },
+    {
+      "name": "leaderboard_bbh_penguins_in_a_table",
+      "kind": "numerical",
+      "steps": [
+        "from-scratch",
+        "continuing",
+        "fine-tuning",
+        "merging"
+      ],
+      "better": "more"
+    },
+    {
+      "name": "leaderboard_bbh_reasoning_about_colored_objects",
+      "kind": "numerical",
+      "steps": [
+        "from-scratch",
+        "continuing",
+        "fine-tuning",
+        "merging"
+      ],
+      "better": "more"
+    },
+    {
+      "name": "leaderboard_bbh_ruin_names",
+      "kind": "numerical",
+      "steps": [
+        "from-scratch",
+        "continuing",
+        "fine-tuning",
+        "merging"
+      ],
+      "better": "more"
+    },
+    {
+      "name": "leaderboard_bbh_salient_translation_error_detection",
+      "kind": "numerical",
+      "steps": [
+        "from-scratch",
+        "continuing",
+        "fine-tuning",
+        "merging"
+      ],
+      "better": "more"
+    },
+    {
+      "name": "leaderboard_bbh_snarks",
+      "kind": "numerical",
+      "steps": [
+        "from-scratch",
+        "continuing",
+        "fine-tuning",
+        "merging"
+      ],
+      "better": "more"
+    },
+    {
+      "name": "leaderboard_bbh_sports_understanding",
+      "kind": "numerical",
+      "steps": [
+        "from-scratch",
+        "continuing",
+        "fine-tuning",
+        "merging"
+      ],
+      "better": "more"
+    },
+    {
+      "name": "leaderboard_bbh_temporal_sequences",
+      "kind": "numerical",
+      "steps": [
+        "from-scratch",
+        "continuing",
+        "fine-tuning",
+        "merging"
+      ],
+      "better": "more"
+    },
+    {
+      "name": "leaderboard_bbh_tracking_shuffled_objects_five_objects",
+      "kind": "numerical",
+      "steps": [
+        "from-scratch",
+        "continuing",
+        "fine-tuning",
+        "merging"
+      ],
+      "better": "more"
+    },
+    {
+      "name": "leaderboard_bbh_tracking_shuffled_objects_seven_objects",
+      "kind": "numerical",
+      "steps": [
+        "from-scratch",
+        "continuing",
+        "fine-tuning",
+        "merging"
+      ],
+      "better": "more"
+    },
+    {
+      "name": "leaderboard_bbh_tracking_shuffled_objects_three_objects",
+      "kind": "numerical",
+      "steps": [
+        "from-scratch",
+        "continuing",
+        "fine-tuning",
+        "merging"
+      ],
+      "better": "more"
+    },
+    {
+      "name": "leaderboard_bbh_web_of_lies",
+      "kind": "numerical",
+      "steps": [
+        "from-scratch",
+        "continuing",
+        "fine-tuning",
+        "merging"
+      ],
+      "better": "more"
+    },
+    {
+      "name": "leaderboard_gpqa_diamond",
+      "kind": "numerical",
+      "steps": [
+        "from-scratch",
+        "continuing",
+        "fine-tuning",
+        "merging"
+      ],
+      "better": "more"
+    },
+    {
+      "name": "leaderboard_gpqa_extended",
+      "kind": "numerical",
+      "steps": [
+        "from-scratch",
+        "continuing",
+        "fine-tuning",
+        "merging"
+      ],
+      "better": "more"
+    },
+    {
+      "name": "leaderboard_gpqa_main",
+      "kind": "numerical",
+      "steps": [
+        "from-scratch",
+        "continuing",
+        "fine-tuning",
+        "merging"
+      ],
+      "better": "more"
+    },
+    {
+      "name": "leaderboard_math_algebra_hard",
+      "kind": "numerical",
+      "steps": [
+        "from-scratch",
+        "continuing",
+        "fine-tuning",
+        "merging"
+      ],
+      "better": "more"
+    },
+    {
+      "name": "leaderboard_math_counting_and_prob_hard",
+      "kind": "numerical",
+      "steps": [
+        "from-scratch",
+        "continuing",
+        "fine-tuning",
+        "merging"
+      ],
+      "better": "more"
+    },
+    {
+      "name": "leaderboard_math_geometry_hard",
+      "kind": "numerical",
+      "steps": [
+        "from-scratch",
+        "continuing",
+        "fine-tuning",
+        "merging"
+      ],
+      "better": "more"
+    },
+    {
+      "name": "leaderboard_math_intermediate_algebra_hard",
+      "kind": "numerical",
+      "steps": [
+        "from-scratch",
+        "continuing",
+        "fine-tuning",
+        "merging"
+      ],
+      "better": "more"
+    },
+    {
+      "name": "leaderboard_math_num_theory_hard",
+      "kind": "numerical",
+      "steps": [
+        "from-scratch",
+        "continuing",
+        "fine-tuning",
+        "merging"
+      ],
+      "better": "more"
+    },
+    {
+      "name": "leaderboard_math_prealgebra_hard",
+      "kind": "numerical",
+      "steps": [
+        "from-scratch",
+        "continuing",
+        "fine-tuning",
+        "merging"
+      ],
+      "better": "more"
+    },
+    {
+      "name": "leaderboard_math_precalculus_hard",
+      "kind": "numerical",
+      "steps": [
+        "from-scratch",
+        "continuing",
+        "fine-tuning",
+        "merging"
+      ],
+      "better": "more"
+    },
+    {
+      "name": "leaderboard_musr_murder_mysteries",
+      "kind": "numerical",
+      "steps": [
+        "from-scratch",
+        "continuing",
+        "fine-tuning",
+        "merging"
+      ],
+      "better": "more"
+    },
+    {
+      "name": "leaderboard_musr_object_placements",
+      "kind": "numerical",
+      "steps": [
+        "from-scratch",
+        "continuing",
+        "fine-tuning",
+        "merging"
+      ],
+      "better": "more"
+    },
+    {
+      "name": "leaderboard_musr_team_allocation",
+      "kind": "numerical",
+      "steps": [
+        "from-scratch",
+        "continuing",
+        "fine-tuning",
+        "merging"
+      ],
+      "better": "more"
+    }
+  ]
+}

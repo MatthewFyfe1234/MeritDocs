@@ -1,0 +1,24 @@
+
+descriptors-on-leaderboard_bbh_tracking_shuffled_objects_five_objects: llm-training leaderboard_bbh_tracking_shuffled_objects_five_objects, 500 projects tested
+  whole project: model 10%, baseline 14%, scored on 164 (forecast: model 311, baseline 164, both 164)
+  over at r 0.5 (nominal 0.50): model 0.56, baseline 0.52
+  over at r 0.8 (nominal 0.20): model 0.27, baseline 0.41
+  over at r 0.9 (nominal 0.10): model 0.18, baseline 0.37
+  step continuing (n 8): model 6%, plain 7%, over at r 0.5 / 0.8 1.00 / 0.33
+  step fine-tuning (n 307): model 12%, plain 15%, over at r 0.5 / 0.8 0.50 / 0.26
+  step from-scratch (n 39): model 6%, plain 11%, over at r 0.5 / 0.8 0.85 / 0.31
+  step merging (n 146): model 13%, plain 16%, over at r 0.5 / 0.8 0.72 / 0.47
+
+descriptors-off-leaderboard_bbh_tracking_shuffled_objects_five_objects: llm-training leaderboard_bbh_tracking_shuffled_objects_five_objects, 500 projects tested
+  whole project: model 15%, baseline 15%, scored on 321 (forecast: model 321, baseline 321, both 321)
+  over at r 0.5 (nominal 0.50): model 0.64, baseline 0.66
+  over at r 0.8 (nominal 0.20): model 0.37, baseline 0.35
+  over at r 0.9 (nominal 0.10): model 0.21, baseline 0.16
+  step continuing (n 8): model 7%, plain 7%, over at r 0.5 / 0.8 0.83 / 0.00
+  step fine-tuning (n 307): model 15%, plain 15%, over at r 0.5 / 0.8 0.55 / 0.29
+  step from-scratch (n 39): model 13%, plain 13%, over at r 0.5 / 0.8 0.87 / 0.50
+  step merging (n 146): model 16%, plain 16%, over at r 0.5 / 0.8 0.72 / 0.47
+
+llm-training, whole project: typical error, each run on what it forecast | on the 311 projects every run forecast, with the share over at r 0.8
+  descriptors on: 311 of 500 forecast, 12% | 12%, 0.34
+  descriptors off: 321 of 500 forecast, 15% | 15%, 0.37

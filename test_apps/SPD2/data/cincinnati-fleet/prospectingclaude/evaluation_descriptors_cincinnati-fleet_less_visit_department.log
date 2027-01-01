@@ -1,0 +1,25 @@
+
+descriptors-less-visit.department-days: cincinnati-fleet days, 500 projects tested
+  whole project: model 100%, baseline 100%, scored on 493 (forecast: model 496, baseline 494, both 493)
+  over at r 0.5 (nominal 0.50): model 0.51, baseline 0.55
+  over at r 0.8 (nominal 0.20): model 0.23, baseline 0.23
+  over at r 0.9 (nominal 0.10): model 0.15, baseline 0.15
+  step body-wait (n 16): model inf%, plain inf%, over at r 0.5 / 0.8 0.53 / 0.12
+  step body-work (n 16): model 65%, plain 97%, over at r 0.5 / 0.8 0.38 / 0.12
+  step maintenance-wait (n 146): model 1174%, plain inf%, over at r 0.5 / 0.8 0.61 / 0.22
+  step maintenance-work (n 146): model 1220%, plain inf%, over at r 0.5 / 0.8 0.61 / 0.20
+  step new-wait (n 17): model 100%, plain 200%, over at r 0.5 / 0.8 0.62 / 0.24
+  step new-work (n 17): model 477%, plain 533%, over at r 0.5 / 0.8 0.65 / 0.53
+  step repair-wait (n 343): model 2005%, plain inf%, over at r 0.5 / 0.8 0.51 / 0.28
+  step repair-work (n 343): model 100%, plain 100%, over at r 0.5 / 0.8 0.51 / 0.22
+  step tires-wait (n 34): model inf%, plain inf%, over at r 0.5 / 0.8 0.62 / 0.41
+  step tires-work (n 34): model 629%, plain inf%, over at r 0.5 / 0.8 0.62 / 0.29
+
+cincinnati-fleet, whole project: typical error, each run on what it forecast | on the 476 projects every run forecast, with the share over at r 0.8
+  on: 476 of 500 forecast, 100% | 100%, 0.25
+  less visit.department: 496 of 500 forecast, 100% | 100%, 0.22
+  off: 500 of 500 forecast, 100% | 100%, 0.21
+
+cincinnati-fleet, whole project: typical error, each run on what it forecast | on the 496 projects every run forecast, with the share over at r 0.8
+  less visit.department: 496 of 500 forecast, 100% | 100%, 0.23
+  off: 500 of 500 forecast, 100% | 100%, 0.22

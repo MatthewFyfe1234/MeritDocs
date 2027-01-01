@@ -1,0 +1,5 @@
+sf-buildings days: 19597 steps by one agent with a forecast, 2304 agents with two or more (up to 60 each), 0 steps sharing another's span counted once; log ratios less the agent's mean
+  pairs of one agent's steps: overlapping in time -0.104 (40578 pairs), not -0.063 (121421); overlapping as high in 200 of 200 worlds dealt within agents
+  books (one agent's steps begun in a month, 3006 with two or more): the spread of the book's summed log ratios 1.03 times the steps' own; as high in 0 of 200 worlds
+  books, each step less the month's mean over the other agents' steps: 1.04 times the steps' own; as high in 0 of 200 worlds
+  book limits at r 0.8 (3006 books; nominal 0.20): the steps over their own 0.19; the books over, their steps as independent 0.19, widened by the other half's factor (0.91 and 0.89) 0.20

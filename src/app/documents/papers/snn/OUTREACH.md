@@ -16,11 +16,15 @@
 - Kenneth Stanley: neuroevolution (NEAT) and open-endedness; the architecture growing by innovation.
 - Jeff Clune (UBC): open-ended and self-improving systems.
 - Stephen Gould (ANU): deep declarative networks, the nearest declared-structure work.
+- Cynthia Rudin (Duke, Interpretable Machine Learning Lab): interpretable models over explained black boxes, which match their accuracy (2026 keynote). White box by construction. Start here.
+- Andrew Gelman (Columbia): multilevel models, the cited precedent for weights split by context; widely read blog. A reader.
+- Federico Galatolo, Mario Cimino (Pisa): stigmergy in neural networks (cited), the nearest work to the title; nothing on it since 2019.
 
 ### Process mining and operations
 
 - Wil van der Aalst (RWTH Aachen): process mining; the trace against event logs.
 - Marlon Dumas (Tartu): predictive process monitoring.
+- Hajo Reijers (Utrecht, Process Science group): product-based workflow design, cited in SNN and SPD.
 - Arik Senderovich (York, Toronto): predictive monitoring with context.
 - Luise Pufahl (TU Munich): resource allocation in process execution.
 - Mario Vanhoucke (Ghent): project control; already reviewed SPD.
@@ -74,8 +78,19 @@
 - Xiangyu Qi and coauthors: safeguards removed by fine-tuning.
 - UK AI Security Institute, EleutherAI, Epoch AI, MLCommons: evaluations, open models, data on training and energy.
 - Hinton
+- METR: AI agents measured against the time humans take on the same tasks, close to comparing agent types on defined steps; moved away from time horizons as its main measure (November 2026), so a weaker fit.
 
 - AIUC (Rune Kvist, Rajiv Dattani): insurance for AI agents tied to a certification standard (AIUC-1), founded 2025, later auditing frontier models. Insurers need who did what at which step; lead with the lineage results.
+
+### Moloch and tool AI (lead with the case below; the full case and names are in tbp/OUTREACH.md, Moloch and existential risk)
+
+- **The case.** Humanity can no longer afford production dominated by games between its parties; climate, nuclear and biological risk are coordination failures of the same kind. SNN is AI that replaces the games with coordination through the work: narrow, interpretable by construction, each weight a share of a step's time, and kept only on its record. The safe "tool AI" its critics ask for, put to the coordination problem behind the risks. The narrative to shift: from plugging an AI in to make paper clips, to having it improve the paper clip process, each change checked on the record, kept only if it beats the incumbent, attributed and reversible. SNN as the statistical counterpart of guaranteed safe AI (Dalrymple, Skalse, Bengio, Russell, Tegmark et al. 2024), where proposals are checked against a formal model: the check against the records of the work, so it reaches processes no formal model covers. Tegmark is a co-author, so it extends his own programme.
+- Max Tegmark (MIT, Future of Life Institute): Moloch in the AI race; argues for controllable tool AI over the race to AGI. Both his concerns in one programme. Closest fit.
+  - Opening (draft): "I've followed your work since Our Mathematical Universe, and more recently your writing on Moloch and AI safety. I've been working on an approach that addresses the same trap in production: AI that coordinates parties through the work itself rather than through the games between them, and that is narrow, interpretable and controllable by construction. Given your work on tool AI, I'd value your view." Then a link to the SNN summary; under 150 words in all.
+  - Concrete result to add (verify first in prospectingverify): in public model-hub records, safeguard removal is set at one identifiable step by identifiable people, inherited by what is built on it, and stripped models spread further, with more descendants and about three times the downloads (llm-training SNN tests 16, 19, 25, 33, 34, 86, 127, 130). It shows a declared, traceable structure catching where control is lost. Caveats: observational, removal identified by the models' labels, and the hazard score follows the base model.
+- Liv Boeree (Win-Win podcast): Moloch and AI risk; the most reachable.
+- Daniel Schmachtenberger (Consilience Project): anti-rivalrous systems, no mechanism yet.
+- Allison Duettmann (Foresight Institute): coordination and existential hope; Foresight funds individuals (Grants, below).
 
 ### Sources of the LLM data (lead with findings in their data)
 
@@ -92,7 +107,8 @@
 ### Domains
 
 - Healthcare: MIT Laboratory for Computational Physiology (MIMIC); a practising clinician to check the example.
-- Construction: Martin Paver (Project Data Analytics); CLT practitioners.
+- Construction: Martin Paver (Project Data Analytics); CLT practitioners; Mark Farmer (tbp/OUTREACH.md, Other groups).
+- Collective intelligence: Thomas Malone (tbp/OUTREACH.md, Academics).
 
 ### Funders
 

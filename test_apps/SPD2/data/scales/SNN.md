@@ -98,3 +98,12 @@ Outcome: a motion against the plaintiff granted, less its expected rate among li
 - 63 agents: the correlation reads +0.38 (median) against the full +0.58; pursued 84%, not clear 15%, dropped under 1%.
 - With the agents shuffled: dropped 64%, not clear 31%, pursued 4%.
 - So a pilot can spare most runs with nothing to find and rarely loses a strong effect. Motions granted cannot be piloted: too few sampled cases have a ruling.
+
+### Reading a deviation
+
+`deviation_read scales duration`, 5,489 steps of 1,499 cases, leave-one-out, a lead (2026-12-30).
+
+- Each step runs over r 0.8 16%, under the nominal 20%. Cases with a step over run at or below independence's share
+  (2 steps 17% against 36%, 4 54% against 59%, 6 or more 74% against 74%).
+- One step's deviation says nothing: after a step over the next runs over 17%, after one within 19%.
+- Judging the next step against what it received: no gain (typical error 66% against 67%, p 0.41).

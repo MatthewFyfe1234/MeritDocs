@@ -1,0 +1,49 @@
+sf-buildings days: 436 projects forecast by both in evaluation-days.json; ratio error model 125%, baseline 145%, closer 235, further 201, p 0.114
+  by one attribute, the groups of 30 or more: n, ratio error model / baseline, closer / further, p; the attribute's spread of gains against 200 shuffles
+    permit.building age (groups differ p 0.781):
+      91.5 or more: 207, 148% / 161%, 122 / 85, p 0.012
+      below 91.5: 207, 108% / 121%, 102 / 105, p 0.889
+    permit.building area (groups differ p 0.856):
+      2337.5 or more: 197, 113% / 133%, 106 / 91, p 0.319
+      below 2337.5: 197, 129% / 151%, 109 / 88, p 0.154
+    permit.construction type (groups differ p 0.891):
+      5: 350, 133% / 149%, 191 / 159, p 0.097
+      1: 55, 97% / 121%, 27 / 28, p 1.000
+    permit.estimated cost (groups differ p 0.861):
+      17275 or more: 218, 103% / 119%, 116 / 102, p 0.379
+      below 17275: 218, 168% / 182%, 119 / 99, p 0.198
+    permit.lot area (groups differ p 0.279):
+      3000 or more: 196, 118% / 139%, 101 / 95, p 0.721
+      below 3000: 188, 137% / 163%, 106 / 82, p 0.093
+    permit.occupancy (groups differ p 0.358):
+      R-3: 231, 138% / 161%, 129 / 102, p 0.087
+      R-2: 112, 119% / 130%, 62 / 50, p 0.299
+    permit.owner builder (groups differ p 0.955):
+      N: 386, 119% / 136%, 207 / 179, p 0.169
+      Y: 50, 252% / 245%, 28 / 22, p 0.480
+    permit.purpose (groups differ p 0.642):
+      new work: 363, 111% / 127%, 192 / 171, p 0.294
+      revision: 45, 256% / 296%, 26 / 19, p 0.371
+    permit.stories (groups differ p 0.433):
+      3 or more: 253, 129% / 157%, 140 / 113, p 0.102
+      below 3: 183, 122% / 135%, 95 / 88, p 0.657
+    permit.units (groups differ p 0.254):
+      1 or more: 383, 129% / 157%, 212 / 171, p 0.041
+      below 1: 53, 97% / 104%, 23 / 30, p 0.410
+    permit.use (groups differ p 0.423):
+      1 family dwelling: 177, 134% / 158%, 103 / 74, p 0.035
+      apartments: 126, 112% / 140%, 66 / 60, p 0.656
+      2 family dwelling: 58, 162% / 168%, 30 / 28, p 0.896
+      office: 40, 86% / 96%, 17 / 23, p 0.430
+    takes close (groups differ p 0.557):
+      no: 325, 150% / 175%, 174 / 151, p 0.222
+      yes: 111, 81% / 88%, 61 / 50, p 0.343
+    takes foundation (groups differ p 0.085):
+      no: 394, 124% / 141%, 209 / 185, p 0.247
+      yes: 42, 192% / 184%, 26 / 16, p 0.164
+    takes frame (groups differ p 0.299):
+      no: 291, 169% / 162%, 151 / 140, p 0.558
+      yes: 145, 81% / 92%, 84 / 61, p 0.067
+  by two attributes: 303 cells of 30 or more, the model losing in 0
+  14 attributes readable; groups differing in gain (p below 0.05): none (by chance about 0.7)
+  pass mark the model losing in no group of one attribute: passed

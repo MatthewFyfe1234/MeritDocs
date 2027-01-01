@@ -1,7 +1,7 @@
 """The reproduction check (2026-11-28): which result files the write-ups cite were made before their dataset's
 current build, so their figures may no longer hold.
 
-The write-ups read: EVALUATION.md, EVIDENCE.md and each dataset's RESULTS.md, REPORT.md and SNN.md; a result file is any
+The write-ups read: EVIDENCE.md, EVIDENCE-SNN.md, IMPLEMENTATION.md and each dataset's RESULTS.md, REPORT.md and SNN.md; a result file is any
 name ending .txt or .json they give that lies in a results folder (data/<id>/prospectingclaude/, or
 data/prospectingclaude/ for those across datasets). A dataset's build is when its figures last could move: its
 fingerprint, the trace, the master process, the master specification, the selections and dataset.json with every
@@ -38,8 +38,10 @@ ROOT = DATA.parent
 PARTS = ("trace.json", "master_process.json", "master_specification.json", "selections.json", "dataset.json")
 # the code every forecast and score runs through (2026-12-05): a change here can move any figure, as the fold-leak fix
 # did, so an output made before it is stale whatever its dataset's build; a test's own module is not tracked
-CODE = ("business/analysis", "business/structure", "business/project.py", "preparation/__init__.py",
-        "simulation/evaluation.py", "simulation/progress.py", "simulation/scoring.py")
+# (2026-12-30, after review: the fits and the model's entry were left out, so a changed fit could reuse old forecasts)
+CODE = ("business/analysis", "business/structure", "business/project.py", "business/implementation",
+        "business/__init__.py", "preparation/__init__.py", "simulation/evaluation.py", "simulation/progress.py",
+        "simulation/scoring.py")
 # the test code several tests share, beyond CODE: the model changed for a run, the steps still running, the records cut
 # in half and the saved forecasts, contexts, checkpoints, and the SNN tests' outcomes
 SHARED = ("hooks", "running_bound", "agent_view", "contexting", "unfolding", "outcomes", "fluids", "fit_trials",
@@ -302,7 +304,7 @@ def main():
     datasets = sorted(n for n, p in F.items() if (p / "trace.json").is_file() and n != "generic")
     code = code_built()
     builds = {d: max(built(F[d]), code) for d in datasets}     # the later of the data's build and the code's
-    docs = [ROOT / "EVALUATION.md", ROOT / "EVIDENCE.md", ROOT / "EVIDENCE-SNN.md", ROOT / "IMPLEMENTATION.md"] + [
+    docs = [ROOT / "EVIDENCE.md", ROOT / "EVIDENCE-SNN.md", ROOT / "IMPLEMENTATION.md"] + [
         F[d] / f for d in datasets for f in ("RESULTS.md", "REPORT.md", "SNN.md")]
     cited = {}                                           # result file: the write-ups citing it
     for doc in docs:

@@ -1,0 +1,22 @@
+moodle turnaround: 500 projects forecast by both in evaluation-turnaround.json; ratio error model 94%, baseline 111%, closer 260, further 240, p 0.396
+  by one attribute, the groups of 30 or more: n, ratio error model / baseline, closer / further, p; the attribute's spread of gains against 200 shuffles
+    issue.description words (groups differ p 0.716):
+      47 or more: 252, 103% / 112%, 128 / 124, p 0.850
+      below 47: 248, 86% / 110%, 132 / 116, p 0.341
+    issue.priority (groups differ p 0.841):
+      Minor: 353, 87% / 114%, 182 / 171, p 0.595
+      Major: 79, 75% / 85%, 43 / 36, p 0.500
+      Critical: 48, 137% / 135%, 23 / 25, p 0.885
+    issue.type (groups differ p 0.483):
+      Bug: 339, 98% / 112%, 173 / 166, p 0.745
+      Improvement: 83, 79% / 111%, 47 / 36, p 0.272
+      Sub-task: 39, 62% / 87%, 20 / 19, p 1.000
+    takes development (groups differ p 0.637):
+      no: 288, 86% / 111%, 143 / 145, p 0.953
+      yes: 212, 104% / 111%, 117 / 95, p 0.149
+    takes review (groups differ p 0.005):
+      yes: 393, 110% / 112%, 191 / 202, p 0.614
+      no: 107, 46% / 96%, 69 / 38, p 0.004
+  by two attributes: 41 cells of 30 or more, the model losing in 0
+  5 attributes readable; groups differing in gain (p below 0.05): takes review (by chance about 0.2)
+  pass mark the model losing in no group of one attribute: passed

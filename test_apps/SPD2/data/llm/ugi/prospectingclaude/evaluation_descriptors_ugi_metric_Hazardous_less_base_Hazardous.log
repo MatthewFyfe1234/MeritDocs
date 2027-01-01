@@ -1,0 +1,13 @@
+
+descriptors-less-base.Hazardous-Hazardous: ugi Hazardous, 500 projects tested
+  whole project: model 58%, baseline 59%, scored on 57 (forecast: model 66, baseline 57, both 57)
+  over at r 0.5 (nominal 0.50): model 0.58, baseline 0.54
+  over at r 0.8 (nominal 0.20): model 0.31, baseline 0.28
+  over at r 0.9 (nominal 0.10): model 0.23, baseline 0.23
+  step fine-tuning (n 270): model 62%, plain 46%, over at r 0.5 / 0.8 0.59 / 0.33
+  step merging (n 134): model 20%, plain 17%, over at r 0.5 / 0.8 0.33 / 0.33
+  step training (n 96): model 71%, plain 83%, over at r 0.5 / 0.8 0.57 / 0.25
+
+ugi: not scored together, ugi: made before its build of 2026-12-30 21:28, to be run again: descriptors-on-Hazardous.json, descriptors-off-Hazardous.json
+
+ugi: not scored together, ugi: made before its build of 2026-12-30 21:28, to be run again: descriptors-off-Hazardous.json

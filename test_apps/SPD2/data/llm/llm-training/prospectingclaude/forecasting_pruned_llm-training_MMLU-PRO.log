@@ -1,0 +1,5 @@
+llm-training MMLU-PRO: 1032 models forecast from their fold's past, 501 since gone from the hub; the past whole against less the models gone
+  all (n 1032): whole past: above r 0.5 0.50, above r 0.8 0.35, below r 0.2 0.31, actual less median +0.03 | survivors: above r 0.5 0.48, above r 0.8 0.34, below r 0.2 0.36, actual less median -0.30
+  still on the hub (n 531): whole past: above r 0.5 0.56, above r 0.8 0.40, below r 0.2 0.25, actual less median +0.75 | survivors: above r 0.5 0.57, above r 0.8 0.40, below r 0.2 0.27, actual less median +0.97
+  since gone (n 501): whole past: above r 0.5 0.44, above r 0.8 0.30, below r 0.2 0.37, actual less median -0.55 | survivors: above r 0.5 0.39, above r 0.8 0.27, below r 0.2 0.46, actual less median -1.01
+  paired: the survivors' median less the whole past's, median +0.01 points; higher on 520, lower on 259, p 5.22e-21

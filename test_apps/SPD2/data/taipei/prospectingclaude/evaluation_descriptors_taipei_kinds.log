@@ -27,4 +27,13 @@ descriptors-categorical-days: taipei days, 500 projects tested
       check model: exceeded at r 0.8 in 0.62
       check baseline: exceeded at r 0.8 in 0.63
 
-taipei: not scored together, taipei: not to be compared, made before the forecasting code of 2026-12-29 11:50 and the others after: descriptors-on-days.json, descriptors-off-days.json
+taipei, whole project: typical error, each run on what it forecast | on the 352 projects every run forecast, with the share over at r 0.8
+  on: 352 of 500 forecast, 42% | 42%, 0.63
+  numerical: 467 of 500 forecast, 36% | 36%, 0.57
+  categorical: 404 of 500 forecast, 43% | 44%, 0.63
+  off: 467 of 500 forecast, 49% | 50%, 0.62
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check on: exceeded at r 0.8 in 0.63
+      check numerical: exceeded at r 0.8 in 0.57
+      check categorical: exceeded at r 0.8 in 0.63
+      check off: exceeded at r 0.8 in 0.62

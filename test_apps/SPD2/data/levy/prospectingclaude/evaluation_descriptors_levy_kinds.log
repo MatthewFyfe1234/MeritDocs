@@ -31,4 +31,8 @@ descriptors-categorical-hours: levy hours, 155 projects tested
   step packing (n 155): model 0%, plain 0%, over at r 0.5 / 0.8 0.65 / 0.21
   step round-grinding (n 93): model 59%, plain 70%, over at r 0.5 / 0.8 0.53 / 0.25
 
-levy: not scored together, levy: not to be compared, made before the forecasting code of 2026-12-29 11:50 and the others after: descriptors-on-hours.json, descriptors-off-hours.json
+levy, whole project: typical error, each run on what it forecast | on the 150 projects every run forecast, with the share over at r 0.8
+  on: 150 of 155 forecast, 34% | 34%, 0.23
+  numerical: 155 of 155 forecast, 33% | 32%, 0.15
+  categorical: 150 of 155 forecast, 48% | 48%, 0.21
+  off: 155 of 155 forecast, 52% | 51%, 0.17

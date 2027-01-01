@@ -1,0 +1,15 @@
+llm-training train, its agent against the shared tool: 108 projects, 5 and 6 with 10+; the residual's variance carried by train's agent alone 8%, the shared tool alone 10%, the two together 13%
+  train's agent: effects between halves - alone (5), - with the other held (5)
+  the shared tool: effects between halves - alone (6), - with the other held (6)
+  train's agents, shuffles 0 of 100
+  train's agents, shuffles 20 of 100
+  train's agents, shuffles 40 of 100
+  train's agents, shuffles 60 of 100
+  train's agents, shuffles 80 of 100
+  train's agents shuffled among each the shared tool agent's projects: the correlation with the other held not read (under 10 in both halves); the variance they add 2.2%, by chance a median 0.8% (as high in 16 of 100, p 0.168)
+  the shared tool's agents, shuffles 0 of 100
+  the shared tool's agents, shuffles 20 of 100
+  the shared tool's agents, shuffles 40 of 100
+  the shared tool's agents, shuffles 60 of 100
+  the shared tool's agents, shuffles 80 of 100
+  the shared tool's agents shuffled among each train agent's projects: the correlation with the other held not read (under 10 in both halves); the variance they add 5.0%, by chance a median 2.0% (as high in 9 of 100, p 0.099)

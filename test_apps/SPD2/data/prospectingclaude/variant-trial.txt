@@ -1,0 +1,84 @@
+== llm-training minutes  (made 2026-12-31 00:24)
+llm-training minutes: 58 variants appearing after a step's first tenth, 20+ projects, against 20+ others in their period and before; the variant over the others, in times (same period | before/after)
+  initialise, accelerator = NVIDIA Blackwell GPU (B200-SXM-180GB) (528): 1.68 | 1.48
+  train, accelerator = NVIDIA Blackwell GPU (B200-SXM-180GB) (528): 1.13 | 1.19
+  evaluate, accelerator = NVIDIA Blackwell GPU (B200-SXM-180GB) (528): 0.77 | 0.59
+  initialise, accelerator = NVIDIA Blackwell GPU (GB200) (223): 1.66 | 1.82
+  train, accelerator = NVIDIA Blackwell GPU (GB200) (223): 0.32 | 0.29
+  evaluate, accelerator = NVIDIA Blackwell GPU (GB200) (223): 0.30 | 0.20
+  upload, architecture = Gemma2ForCausalLM (200): 0.60 | 0.01
+  initialise, framework = PyTorch ROCm (190): 0.39 | 0.47
+  train, framework = PyTorch ROCm (190): 2.20 | 1.97
+  evaluate, framework = PyTorch ROCm (190): 2.33 | 1.19
+  upload, owner = h1205 (184): 0.05 | 0.00
+  upload, owner = h1197 (174): 0.65 | 0.03
+  initialise, accelerator = AMD Instinct MI300X 192GB HBM3 (110): 0.90 | 0.90
+  train, accelerator = AMD Instinct MI300X 192GB HBM3 (110): 2.12 | 1.80
+  evaluate, accelerator = AMD Instinct MI300X 192GB HBM3 (110): 2.65 | 1.45
+  upload, owner = h1237 (108): 23.88 | 0.69
+  initialise, accelerator = AMD Instinct MI325X 256GB HBM3E (100): 0.76 | 0.72
+  train, accelerator = AMD Instinct MI325X 256GB HBM3E (100): 1.37 | 1.51
+  evaluate, accelerator = AMD Instinct MI325X 256GB HBM3E (100): 2.27 | 1.35
+  initialise, accelerator = NVIDIA Blackwell Ultra GPU (GB300) (93): 1.81 | 1.45
+  train, accelerator = NVIDIA Blackwell Ultra GPU (GB300) (93): 0.21 | 0.36
+  evaluate, accelerator = NVIDIA Blackwell Ultra GPU (GB300) (93): 0.24 | 0.18
+  initialise, accelerator = NVIDIA Blackwell Ultra GPU (B300-SXM-270 (90): 1.54 | 1.19
+  train, accelerator = NVIDIA Blackwell Ultra GPU (B300-SXM-270 (90): 1.42 | 2.06
+  evaluate, accelerator = NVIDIA Blackwell Ultra GPU (B300-SXM-270 (90): 1.74 | 1.06
+  over all 58: the period's conditions move the reading by a median 1.53 times; the two readings disagree in sign on 6 (10%); before/after credits the variant 10% or more beyond the same period on 40 (69%)
+
+== washington days  (made 2026-12-30 10:42)
+washington days: 66 variants appearing after a step's first tenth, 20+ projects, against 20+ others in their period and before; the variant over the others, in times (same period | before/after)
+  affidavits, contract type = *Emergency Work (136): 1.06 | 1.19
+  abatement, federally funded = true (74): 1.36 | 1.44
+  start, contract type = *Emergency Work (70): 0.46 | 0.60
+  labouring, contract type = *Emergency Work (69): 0.72 | 0.55
+  carpentry, contract type = *Emergency Work (61): 0.66 | 0.54
+  affidavits, agency category = Other (59): 1.15 | 1.37
+  plumbing, contract type = *Emergency Work (47): 0.55 | 0.57
+  sprinklers, county = Skagit (45): 0.67 | 0.59
+  power, contract type = *Emergency Work (44): 0.68 | 0.58
+  plumbing, contract type = *Purchased Services (41): 0.36 | 0.38
+  close, contract type = *Emergency Work (41): 0.89 | 0.96
+  paint, contract type = *Emergency Work (40): 0.44 | 0.38
+  haulage, agency category = Hospital District (40): 0.74 | 0.50
+  drywall, contract type = *Emergency Work (40): 0.52 | 0.42
+  power, contract type = *Purchased Services (39): 0.42 | 0.47
+  earthworks, county = Cowlitz (36): 0.92 | 0.65
+  labouring, county = Clallam (35): 1.18 | 1.05
+  sheet-metal, contract type = *Emergency Work (34): 0.66 | 0.61
+  casework, contract type = *Design-Build (32): 1.18 | 1.32
+  earthworks, agency category = Hospital District (32): 0.77 | 0.55
+  labouring, agency category = Parks & Recreation District (32): 0.59 | 0.54
+  flooring, county = Cowlitz (32): 1.13 | 1.23
+  drywall-finish, contract type = *Emergency Work (32): 0.26 | 0.21
+  plumbing, county = Grays Harbor (31): 0.82 | 0.82
+  flooring, county = Yakima (31): 2.30 | 2.51
+  over all 66: the period's conditions move the reading by a median 1.16 times; the two readings disagree in sign on 6 (9%); before/after credits the variant 10% or more beyond the same period on 36 (55%)
+
+== sf-buildings days  (made 2026-12-30 10:42)
+sf-buildings days: 16 variants appearing after a step's first tenth, 20+ projects, against 20+ others in their period and before; the variant over the others, in times (same period | before/after)
+  final, ADU = Y (258): 2.86 | 3.74
+  frame, ADU = Y (171): 2.80 | 3.50
+  close, ADU = Y (169): 1.83 | 2.16
+  foundation, ADU = Y (115): 2.66 | 3.21
+  final, permit type = new construction wood frame (38): 3.06 | 5.04
+  frame, permit type = new construction wood frame (35): 2.26 | 2.83
+  review, permit type = new construction (34): 12.65 | 14.75
+  foundation, permit type = new construction wood frame (34): 2.36 | 2.95
+  final, permit type = new construction (34): 2.78 | 5.47
+  review, occupancy = B,A-3 (33): 0.97 | 1.16
+  close, permit type = new construction wood frame (29): 2.67 | 3.34
+  review, use = lending institution (26): 2.18 | 2.56
+  close, occupancy = B,M,R-2 (26): 1.43 | 1.54
+  foundation, permit type = new construction (25): 2.55 | 3.39
+  frame, permit type = new construction (23): 3.55 | 4.49
+  final, occupancy = R-2,A-2 (20): 0.95 | 1.26
+  over all 16: the period's conditions move the reading by a median 1.25 times; the two readings disagree in sign on 2 (12%); before/after credits the variant 10% or more beyond the same period on 0 (0%)
+
+== cincinnati-fleet days  (made 2026-12-30 10:42)
+cincinnati-fleet days: 2 variants appearing after a step's first tenth, 20+ projects, against 20+ others in their period and before; the variant over the others, in times (same period | before/after)
+  tires-wait, department = Other (27): 0.95 | 2.67
+  tires-wait, department = M.S.D. (27): 0.76 | 1.19
+  over all 2: the period's conditions move the reading by a median 2.09 times; the two readings disagree in sign on 2 (100%); before/after credits the variant 10% or more beyond the same period on 0 (0%)
+

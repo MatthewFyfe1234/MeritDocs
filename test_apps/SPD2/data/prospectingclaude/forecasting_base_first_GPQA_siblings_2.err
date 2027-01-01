@@ -1,0 +1,24 @@
+[----------] llm-training GPQA: 0 of 500 projects, 0 min
+[#---------] llm-training GPQA: 50 of 500 projects, 0 min, about 0 min to go
+[##--------] llm-training GPQA: 100 of 500 projects, 0 min, about 0 min to go
+[###-------] llm-training GPQA: 150 of 500 projects, 0 min, about 0 min to go
+[####------] llm-training GPQA: 200 of 500 projects, 0 min, about 0 min to go
+[#####-----] llm-training GPQA: 250 of 500 projects, 0 min, about 0 min to go
+[######----] llm-training GPQA: 300 of 500 projects, 0 min, about 0 min to go
+[#######---] llm-training GPQA: 350 of 500 projects, 1 min, about 0 min to go
+[########--] llm-training GPQA: 400 of 500 projects, 1 min, about 0 min to go
+[#########-] llm-training GPQA: 450 of 500 projects, 1 min, about 0 min to go
+[##########] llm-training GPQA: 500 of 500 projects, 1 min, about 0 min to go
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\workspace\SlideMaker\test_apps\SPD2\testing\forecasting\base_first.py", line 125, in <module>
+    main(named(DATASET, sys.argv[1]), least)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\workspace\SlideMaker\test_apps\SPD2\testing\forecasting\base_first.py", line 111, in main
+    below, line = score([r for r in rows if r[2] in sib], "121's set, fine-tunes with an earlier sibling")
+                  ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\workspace\SlideMaker\test_apps\SPD2\testing\forecasting\base_first.py", line 60, in score
+    return below, (f"  {label} ({len(rows)}): model {median([a for a, _, _ in rows]):.2f}, the copy "
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: unsupported format string passed to NoneType.__format__

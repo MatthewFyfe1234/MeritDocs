@@ -67,8 +67,53 @@ With every descriptor off the model forecasts 446 whole projects, 44% against th
 - The steps' errors are independent within a project (intraclass correlation -0.01). With half the steps done, a step
   over its r 0.8 raises a warning on 81% of projects, catching 98% of overruns, so it warns of nearly everything.
 
+### The agency's projections as a rival
+
+1,635 phases with a projected length (plan-steps.txt): typical error the projection 29%, scaled 27%, the model 41%
+(construction 16% against 39%, design 30% against 46%, procurement 45% and scaled 36% against 39%). The projection
+equals the actual on 19% (31% at construction), the tracker keeping the latest, so the lead is partly the record
+copying the plan. The model over r 0.8 0.35. On the 1,327 phases whose record is off the projection by more than 1%:
+the projection 42%, scaled 38%, the model 44% (0.37 over), construction 26% against 44%. With the copies set aside the
+projection still leads.
+
+The phases equal to their projection left out of what the model learns from (copied-left-out.txt; 877 of 4,826 within
+1%): the copied run 0.26 over r 0.8 with a median log error 0.33, the rest 0.37 and 0.46. On 1,569 of the rest the
+forecast without the copied is no better: 0.470 against 0.459, nearer on 254, further on 297 (p 0.07), over 0.35 both.
+Unlike Cincinnati's estimates, the copies here do not mislead the model.
+
+The projection refined by the records, in logs at the records' weight n / (n + k), n the past projects at the phase
+(plan-refined.txt, 3,000 phases): the projection 34%, the records 40%, refined 39% to 40% (k 5 to 100); on the 2,436
+off the projection by more than 1%, all 51%. The projection's lead is in the copies; past them, nothing to refine.
+
+### The fiscal year's end
+
+Every nyc-parks date is month-level, each start and end on the 1st, so any figure in days carries a month's rounding
+at each end, and a span under a month cannot be read. Read by month (calendar-fiscal.txt, 3,201 phases), 10.5% end in
+June, the fiscal year's last month, against 8.3% of the year; construction 14.5%. Within each phase and fiscal year
+those ending in June ran 0.91 times the rest against the forecast, over r 0.8 0.06 less (270 phases). Some
+construction is closed out before the year ends, and a little quicker.
+
+### A budget line across projects
+
+The share of the log ratio to the forecast lying between budget lines, against the projects shuffled among lines within
+their borough (shared-line-days.txt): 0.45 to 0.55, design p 0.023, start 0.028, construction 0.080, procurement 0.20.
+The line as a context (83 projects): 27% against 30% without, over r 0.8 0.52 against 0.54. A little, both far over.
+
+### The rater
+
+1,194 projects (raters.txt): the change in the share rated acceptable against the change in the inspectors' strictness
+−0.27 (p below 0.001), the strictness carrying 6% of the change's variance: the outcome partly reads who inspected.
+The inspectors as a context on the share acceptable after (40 projects): 5% against 7% without, 0.40 over r 0.8
+against 0.41. Too few projects to read.
+
+### The arcs
+
+The master varied (master-sensitivity.txt, 2026-12-30, 50 projects scored on their elapsed time): 35% as built, 0.54
+over at r 0.8. With one of its 3 reasoned arcs dropped, 46% to 78% (0.65 to 0.80 over); with each job's steps chained
+at random, 35% to 74%; with each job one step, 36% on the 16 forecast. The forecast turns on the arcs.
+
 ### Not usable
 
-- The evaluations of acceptable after and clean after tested no project, the main evaluation not fitting a share
-  recorded at one step; the outcome is tested in SNN.md.
+- The evaluations of acceptable after and clean after fit a share recorded at one step poorly (40 projects at most,
+  The rater); the outcome is tested in SNN.md.
 - The 102 start-work records ending before they began are left out, a finding (RATIONALE.md, Left out).

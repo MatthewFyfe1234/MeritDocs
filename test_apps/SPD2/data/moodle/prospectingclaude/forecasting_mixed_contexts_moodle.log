@@ -17,7 +17,7 @@ mixed-turnaround-month-mixed: moodle turnaround, 500 projects tested
   step develop (n 212): model 96%, plain 95%, over at r 0.5 / 0.8 0.47 / 0.19
   step integrate (n 500): model 68%, plain 65%, over at r 0.5 / 0.8 0.41 / 0.16
   step peer-review (n 393): model 99%, plain 99%, over at r 0.5 / 0.8 0.53 / 0.25
-  step test (n 500): model 84%, plain 80%, over at r 0.5 / 0.8 0.54 / 0.23
+  step test (n 500): model 83%, plain 80%, over at r 0.5 / 0.8 0.54 / 0.23
 
 mixed-turnaround-month-mixed-placebo: moodle turnaround, 500 projects tested
   whole project: model 61%, baseline 62%, scored on 500 (forecast: model 500, baseline 500, both 500)
@@ -25,7 +25,7 @@ mixed-turnaround-month-mixed-placebo: moodle turnaround, 500 projects tested
   over at r 0.8 (nominal 0.20): model 0.23, baseline 0.27
   over at r 0.9 (nominal 0.10): model 0.14, baseline 0.18
   step develop (n 212): model 95%, plain 95%, over at r 0.5 / 0.8 0.45 / 0.19
-  step integrate (n 500): model 67%, plain 65%, over at r 0.5 / 0.8 0.39 / 0.15
+  step integrate (n 500): model 66%, plain 65%, over at r 0.5 / 0.8 0.39 / 0.15
   step peer-review (n 393): model 99%, plain 99%, over at r 0.5 / 0.8 0.53 / 0.25
   step test (n 500): model 80%, plain 80%, over at r 0.5 / 0.8 0.52 / 0.21
 
@@ -44,17 +44,17 @@ mixed-turnaround-week-mixed: moodle turnaround, 500 projects tested
   over at r 0.5 (nominal 0.50): model 0.48, baseline 0.56
   over at r 0.8 (nominal 0.20): model 0.23, baseline 0.27
   over at r 0.9 (nominal 0.10): model 0.15, baseline 0.18
-  step develop (n 212): model 97%, plain 95%, over at r 0.5 / 0.8 0.47 / 0.20
+  step develop (n 212): model 97%, plain 95%, over at r 0.5 / 0.8 0.46 / 0.20
   step integrate (n 500): model 68%, plain 65%, over at r 0.5 / 0.8 0.41 / 0.16
   step peer-review (n 393): model 99%, plain 99%, over at r 0.5 / 0.8 0.53 / 0.27
   step test (n 500): model 83%, plain 80%, over at r 0.5 / 0.8 0.53 / 0.23
 
 mixed-turnaround-week-mixed-placebo: moodle turnaround, 500 projects tested
   whole project: model 60%, baseline 62%, scored on 500 (forecast: model 500, baseline 500, both 500)
-  over at r 0.5 (nominal 0.50): model 0.48, baseline 0.56
+  over at r 0.5 (nominal 0.50): model 0.47, baseline 0.56
   over at r 0.8 (nominal 0.20): model 0.24, baseline 0.27
   over at r 0.9 (nominal 0.10): model 0.14, baseline 0.18
-  step develop (n 212): model 95%, plain 95%, over at r 0.5 / 0.8 0.45 / 0.20
+  step develop (n 212): model 95%, plain 95%, over at r 0.5 / 0.8 0.46 / 0.20
   step integrate (n 500): model 66%, plain 65%, over at r 0.5 / 0.8 0.39 / 0.16
   step peer-review (n 393): model 99%, plain 99%, over at r 0.5 / 0.8 0.53 / 0.26
   step test (n 500): model 82%, plain 80%, over at r 0.5 / 0.8 0.52 / 0.21
@@ -77,14 +77,14 @@ mixed-turnaround-weekday-mixed: moodle turnaround, 500 projects tested
   step develop (n 212): model 95%, plain 95%, over at r 0.5 / 0.8 0.43 / 0.17
   step integrate (n 500): model 51%, plain 65%, over at r 0.5 / 0.8 0.51 / 0.19
   step peer-review (n 393): model 99%, plain 99%, over at r 0.5 / 0.8 0.53 / 0.26
-  step test (n 500): model 55%, plain 80%, over at r 0.5 / 0.8 0.54 / 0.23
+  step test (n 500): model 55%, plain 80%, over at r 0.5 / 0.8 0.53 / 0.23
 
 mixed-turnaround-weekday-mixed-placebo: moodle turnaround, 500 projects tested
-  whole project: model 61%, baseline 62%, scored on 500 (forecast: model 500, baseline 500, both 500)
+  whole project: model 60%, baseline 62%, scored on 500 (forecast: model 500, baseline 500, both 500)
   over at r 0.5 (nominal 0.50): model 0.48, baseline 0.56
   over at r 0.8 (nominal 0.20): model 0.23, baseline 0.27
   over at r 0.9 (nominal 0.10): model 0.14, baseline 0.18
-  step develop (n 212): model 93%, plain 95%, over at r 0.5 / 0.8 0.46 / 0.19
+  step develop (n 212): model 93%, plain 95%, over at r 0.5 / 0.8 0.45 / 0.19
   step integrate (n 500): model 65%, plain 65%, over at r 0.5 / 0.8 0.39 / 0.16
   step peer-review (n 393): model 99%, plain 99%, over at r 0.5 / 0.8 0.52 / 0.26
   step test (n 500): model 80%, plain 80%, over at r 0.5 / 0.8 0.52 / 0.21
@@ -108,5 +108,5 @@ moodle, whole project: typical error, each run on what it forecast | on the 500 
   week mixed placebo: 500 of 500 forecast, 60% | 60%, 0.24
   week filtered: 500 of 500 forecast, 61% | 61%, 0.24
   weekday mixed: 500 of 500 forecast, 58% | 58%, 0.24
-  weekday mixed placebo: 500 of 500 forecast, 61% | 61%, 0.23
+  weekday mixed placebo: 500 of 500 forecast, 60% | 60%, 0.23
   weekday filtered: 500 of 500 forecast, 58% | 58%, 0.24

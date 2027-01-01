@@ -1,0 +1,10 @@
+
+descriptors-fit-shrunk-leaderboard_bbh_tracking_shuffled_objects_five_objects: llm-subtasks leaderboard_bbh_tracking_shuffled_objects_five_objects, 500 projects tested
+  whole project: model 10%, baseline 14%, scored on 164 (forecast: model 311, baseline 164, both 164)
+  over at r 0.5 (nominal 0.50): model 0.42, baseline 0.52
+  over at r 0.8 (nominal 0.20): model 0.17, baseline 0.41
+  over at r 0.9 (nominal 0.10): model 0.09, baseline 0.37
+  step continuing (n 8): model 7%, plain 7%, over at r 0.5 / 0.8 1.00 / 0.33
+  step fine-tuning (n 307): model 12%, plain 15%, over at r 0.5 / 0.8 0.40 / 0.19
+  step from-scratch (n 39): model 6%, plain 11%, over at r 0.5 / 0.8 0.85 / 0.31
+  step merging (n 146): model 8%, plain 16%, over at r 0.5 / 0.8 0.52 / 0.26

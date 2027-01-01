@@ -1,0 +1,40 @@
+sf-buildings: permits by applicant record: first 1241, 1 to 9 before 3590, 10 or more before 9958
+
+evaluation-days-repeat-applicant-none: sf-buildings days, 500 projects tested
+  whole project: model 88%, baseline 99%, scored on 450 (forecast: model 478, baseline 450, both 450)
+  over at r 0.5 (nominal 0.50): model 0.72, baseline 0.76
+  over at r 0.8 (nominal 0.20): model 0.52, baseline 0.57
+  over at r 0.9 (nominal 0.10): model 0.45, baseline 0.50
+  step close (n 144): model 83%, plain 81%, over at r 0.5 / 0.8 0.52 / 0.31
+  step final (n 500): model 98%, plain 137%, over at r 0.5 / 0.8 0.72 / 0.52
+  step foundation (n 78): model 113%, plain 87%, over at r 0.5 / 0.8 0.68 / 0.58
+  step frame (n 181): model 74%, plain 83%, over at r 0.5 / 0.8 0.61 / 0.37
+  step review (n 500): model 100%, plain inf%, over at r 0.5 / 0.8 0.58 / 0.33
+  step start (n 17): model 117%, plain 211%, over at r 0.5 / 0.8 0.73 / 0.60
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.52
+      check baseline: exceeded at r 0.8 in 0.57
+
+repeat-applicant: {'first': 6205, '1 to 9 before': 17950, '10 or more before': 49790}
+
+evaluation-days-repeat-applicant: sf-buildings days, 500 projects tested
+  whole project: model 89%, baseline 99%, scored on 450 (forecast: model 478, baseline 450, both 450)
+  over at r 0.5 (nominal 0.50): model 0.70, baseline 0.76
+  over at r 0.8 (nominal 0.20): model 0.52, baseline 0.57
+  over at r 0.9 (nominal 0.10): model 0.46, baseline 0.50
+  step close (n 144): model 80%, plain 81%, over at r 0.5 / 0.8 0.53 / 0.33
+  step final (n 500): model 103%, plain 137%, over at r 0.5 / 0.8 0.73 / 0.53
+  step foundation (n 78): model 89%, plain 87%, over at r 0.5 / 0.8 0.70 / 0.53
+  step frame (n 181): model 68%, plain 83%, over at r 0.5 / 0.8 0.66 / 0.38
+  step review (n 500): model 100%, plain inf%, over at r 0.5 / 0.8 0.58 / 0.34
+  step start (n 17): model 117%, plain 211%, over at r 0.5 / 0.8 0.73 / 0.60
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.52
+      check baseline: exceeded at r 0.8 in 0.57
+
+sf-buildings, whole project: typical error, each run on what it forecast | on the 478 projects every run forecast, with the share over at r 0.8
+  none: 478 of 500 forecast, 91% | 91%, 0.54
+  repeat-applicant: 478 of 500 forecast, 91% | 91%, 0.54
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check none: exceeded at r 0.8 in 0.54
+      check repeat-applicant: exceeded at r 0.8 in 0.54

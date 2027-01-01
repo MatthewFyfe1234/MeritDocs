@@ -1,0 +1,32 @@
+llm-training minutes: 127 projects forecast by both in evaluation-minutes.json; ratio error model 63%, baseline 50%, closer 49, further 63, p 0.219
+  by one attribute, the groups of 30 or more: n, ratio error model / baseline, closer / further, p; the attribute's spread of gains against 200 shuffles
+    model.accelerator memory (groups differ p 0.234):
+      141 or more: 48, 17% / 15%, 22 / 26, p 0.665
+      below 141: 31, 29% / 29%, 12 / 19, p 0.281
+    model.accelerators (groups differ p 0.881):
+      16 or more: 40, 55% / 53%, 15 / 25, p 0.154
+      below 16: 39, 9% / 9%, 19 / 20, p 1.000
+    model.learning rate (groups differ p 0.876):
+      0.0005 or more: 42, 24% / 24%, 17 / 25, p 0.280
+      below 0.0005: 37, 16% / 16%, 17 / 20, p 0.743
+    model.nodes (groups differ p 0.915):
+      2 or more: 41, 54% / 50%, 15 / 26, p 0.117
+      below 2: 38, 9% / 8%, 19 / 19, p 1.000
+    model.parameters (groups differ p 0.408):
+      70 or more: 78, 18% / 18%, 33 / 45, p 0.213
+      below 70: 49, 1207% / 1074%, 16 / 18, p 0.864
+    takes base (groups differ p 0.090):
+      no: 89, 20% / 21%, 38 / 47, p 0.386
+      yes: 38, 1497% / 1095%, 11 / 16, p 0.442
+    takes finetuning (groups differ p 0.005):
+      no: 89, 20% / 21%, 38 / 47, p 0.386
+      yes: 38, 1568% / 926%, 11 / 16, p 0.442
+    takes lora (groups differ p 0.473):
+      yes: 72, 18% / 17%, 32 / 40, p 0.410
+      no: 55, 732% / 704%, 17 / 23, p 0.430
+    takes publication (groups differ p 0.438):
+      no: 79, 18% / 18%, 34 / 45, p 0.260
+      yes: 48, 1349% / 1095%, 15 / 18, p 0.728
+  by two attributes: 63 cells of 30 or more, the model losing in 0
+  9 attributes readable; groups differing in gain (p below 0.05): takes finetuning (by chance about 0.5)
+  pass mark: not read, the model not closer than the baseline overall

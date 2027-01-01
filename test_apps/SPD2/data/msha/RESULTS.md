@@ -127,7 +127,7 @@ typical error (over at r 0.8):
 |---|---|---|---|
 | As is | 14% (0.23) | 17% (0.29) | |
 | Bounded (baseline-bound.txt) | 15% (0.19) | 19% (0.28) | 290 / 191 (p < 0.001) |
-| Capped (baseline-bound-cap.txt) | 15% (0.20) | 20% (0.30) | 281 / 199 (p < 0.001) |
+| Capped (baseline-bound-cap.txt) | 15% (0.20) | 20% (0.30) | 282 / 200 (p < 0.001) |
 | The past settled (settled.txt) | 15% (0.21) | 18% (0.28) | 283 / 193 (p < 0.001) |
 
 The pinball loss is clear of chance bounded and capped (0.14 against 0.18; proper-scores-both.txt). Against itself as
@@ -280,10 +280,10 @@ is.
 
 ### The violations' descriptors, one at a time
 
-Each of the violations' five descriptors added, then all five (new-descriptors.txt, leave-one-out on 500 inspections,
-all forecast by every arm): without them 13% against the baseline's 15% (0.18 over at r 0.8 each); with the standard,
-likelihood or citation type 13%, the injury or negligence 14%, over at r 0.8 0.19-0.22; all five 15% (0.27). None adds;
-together they split the past too finely.
+Each of the violations' five descriptors added, then all five (new-descriptors.txt, rerun 2026-12-30 leave-one-out on
+250 inspections, as 500 holds more memory than a test may; all forecast by every arm): without them 13% against the
+baseline's 16% (0.22 over at r 0.8 each); with the likelihood 12%, the standard, injury or citation type 13%, the
+negligence 14%, over at r 0.8 0.22-0.25; all five 14% (0.29). None adds; together they split the past too finely.
 
 ### Times against the law's periods
 
@@ -307,6 +307,51 @@ requested on 9% of bills (2,332), and every request goes on to the contest and i
 Against the order the arcs citing a rule set (order-msha.txt): 296 of 26,645 inspections (1.1%) have a target begun on
 an earlier day than its source, the final order before the bill in 270 and the hearing request before the bill in 26;
 the bill dated by the last violation's, so these may be different violations' (see Times against the law's periods).
+
+### Completion dated by the return
+
+6,115 abatements running past the inspection's end (return-visit.txt) all run far over their forecast, 4.08 to 4.48
+times, 0.61 to 0.71 over r 0.8, whether a follow-up, another inspection or no return dates their end; within 44
+offices, dated by a return 3.2 points more over.
+
+### The regulator's criteria
+
+9 operators with 5 or more abatements in each half (history-points.txt): too few to read. By the mine instead
+(history-points-mine.txt), no mine has 5 in each half of 5,087 abatements: too few as well, as the abatements spread over 4,505 mines,
+6 at most to one.
+
+### The abatement's term
+
+3,000 terms (terms.txt): met 68%, the model's chance 48%, Brier 0.375 against the base rate's 0.160 (skill −1.34); worst
+where 0 to 1 days are given (met 83%, chance 38%). The chance is inverted: under 0.2 met 61%, over 0.8 met 33%. Read
+against the latest due date of a term extended (terms-extended.txt) met rises to 72% and skill falls to −1.50; read with the
+term among the forecast's descriptors (terms-term.txt), −1.23. Neither repairs it: the forecast of days does not know
+what was given.
+
+The actual over the term (terms-ratio.txt, 5,135 terms of a day or more, no forecast; a term of 0 days, nearly always
+met during the inspection, has no ratio): 21% under half the term, 6% on the due day exactly, 51% over twice it. A
+small spike on the day where 4 to 7 days are given (9%, against under 3% just either side), none elsewhere. Abatement
+is not paced to the term: past the inspection itself most run well beyond it. With the forecast held (terms.txt,
+"paced", 721 terms), the log actual moves with the log term at 0.36 (0.08 to 0.80); within bands of the days given the
+slopes run from −0.06 to 0.98 with intervals too wide to read.
+
+### Forecast again at the original due date
+
+599 abatements extended past their original due date, forecast again on that date (reforecast.txt): typical error at
+the start 1,558% (over r 0.8 0.97), with the days elapsed known 132% (0.59), with the extension known as well 45%
+(0.15), closer than elapsed alone on 413 of 599 (p 9e−21). An extension granted is a term re-issued; read as it
+happens, it brings the forecast back to calibration.
+
+### Nodes chosen together
+
+493 inspections (claims.txt): the log error against distinct nodes +0.02, against instances (violations counted each)
++0.02; over r 0.8 0.33 in the quarter with most instances, 0.24 in the rarest quarter of nodes. Nothing.
+
+### Steps that wait on two others
+
+1,598 steps with two predecessors, each when it was ready against its forecast (converging-days.txt): the model 23%
+typical error, over r 0.5, 0.8, 0.9 0.63, 0.43, 0.33; the medians along the paths 24%, 0.65 over. Both run late where
+paths meet, the model's spread too narrow to cover it.
 
 ## Reading
 

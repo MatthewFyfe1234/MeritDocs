@@ -8,20 +8,60 @@
 
    py -m testing.forecasting.points <dataset> <metric> <run> <run> [...]     each run a saved descriptors run named by its
                                     label's middle ("on", "off", "less-base.IFEval": descriptors-<it>-<metric>.json);
-                                    writes the section "<dataset> <metric>" of data/prospectingclaude/points.txt"""
+                                    writes the section "<dataset> <metric>" of data/prospectingclaude/points.txt
+   ... among=<node.descriptor>     only the projects every instance of whose node carries it (2026-12-29, SNN.md 54,
+                                    55: the models the added descriptor reaches); the section "<dataset> <metric>
+                                    among <node.descriptor>"; among=<node.descriptor>:<value> only those with that
+                                    value on every instance (2026-12-29, SNN.md 112: the merges whose recipe differs)
+   ... ratio                       a time's ratio error (scoring.ratio_error) in place of points (2026-12-29, matching
+                                    too narrow: a group's descriptor never matched on, `descriptors less=`, against
+                                    every descriptor, "on" first); the section "<dataset> <metric> ratio"
+   ... took=<node>                 only the projects whose selection takes the node (2026-12-29, SNN.md 66: the
+                                    merges, took=merge); the section "<dataset> <metric> took <node>"
+
+   Matching too narrow (2026-12-29, after leave one group out, evaluation.group_out, where the errors fell with the
+   group unseen): in Taipei (building.district), the fleet (visit.department), the courts (resolution.case type),
+   the permits (permit.use) and Washington (project.agency category), every descriptor less that one against every
+   descriptor, the baseline reading the same. Pass mark, fixed before its run: the run less the descriptor below on,
+   its interval below zero, in 3 or more of the 5. Expected: not passed, the falls with the group unseen the smaller
+   past's, not the matching's; passed would mean the like cases cut too narrowly in several sources. Run 2026-12-29:
+   not passed, as expected, below with its interval in none of the five (EVIDENCE.md, A group the past has not
+   seen)."""
 
 import sys
 
+import business
 from simulation import Outdated, across, results, saved_runs
 from simulation.descriptors import named
-from simulation.scoring import beyond, interval, median
+from simulation.scoring import beyond, interval, median, ratio_error
+
+
+def carrying(dataset, key, value=None):
+    """The projects with an instance of the node and the descriptor on every such instance, that value where given."""
+    node, name = key.split(".", 1)
+    out = set()
+    for i, sel in business.load_model(dataset)["selections"].items():
+        mine = [x for x in sel.instances.values() if x.node == node]
+        if mine and all(x.values.get(name) is not None and (value is None or x.values.get(name) == value)
+                        for x in mine):
+            out.add(i)
+    return out
 
 
 def main(dataset, metric, *names):
     metric = named(dataset, metric)
+    among = next((n.split("=", 1)[1] for n in names if n.startswith("among=")), None)
+    among, _, value = (among or "").partition(":")
+    among = named(dataset, among) if among else None
+    if value:
+        among += f":{value}"
+    ratio = "ratio" in names
+    took = next((n.split("=", 1)[1] for n in names if n.startswith("took=")), None)
+    names = [n for n in names if not n.startswith(("among=", "took=")) and n != "ratio"]
     # as simulation.descriptors names them: the run's names with dashes for spaces, the metric as it is
     files = {n: f"descriptors-{n.replace('_', '-').replace(' ', '-')}-{metric}.json" for n in names}
-    with across("points.txt", f"{dataset} {metric}", [dataset]):
+    with across("points.txt", f"{dataset} {metric}" + (f" among {among}" if among else "")
+                + (" ratio" if ratio else "") + (f" took {took}" if took else ""), [dataset]):
         runs = {}
         for n, f in files.items():
             if not (results(dataset) / f).is_file():
@@ -35,19 +75,34 @@ def main(dataset, metric, *names):
                 print(f"{dataset} {metric}: {f} not scored, {e}")
                 return
         shared = sorted(set.intersection(*(set(r) for r in runs.values())))
-        print(f"{dataset} {metric}, in points: {len(shared)} projects every run forecast; the median |actual - "
-              f"forecast| at r 0.5, the share over at r 0.8")
+        if among:
+            shared = sorted(set(shared) & carrying(dataset, *among.split(":", 1)))
+        if took:                                         # only the projects whose selection takes the node
+            sel = business.load_model(dataset)["selections"]
+            shared = [p for p in shared if any(x.node == took for x in sel[p].instances.values())]
+        if ratio:                                        # a time: positive actuals and forecasts only
+            shared = [p for p in shared if all(runs[n][p][0] > 0 and runs[n][p][1]["0.5"] > 0 for n in runs)]
+        print(f"{dataset} {metric}, " + ("as ratio error" if ratio else "in points") + f": {len(shared)} projects "
+              f"every run forecast" + (f", each carrying {among}" if among else "") + "; the median "
+              + ("ratio error" if ratio else "|actual - forecast|") + " at r 0.5, the share over at r 0.8")
         if len(shared) < 10:
             print("  too few")
             return
-        err = lambda n, ps: median([abs(runs[n][p][0] - runs[n][p][1]["0.5"]) for p in ps])
+        if ratio:
+            err = lambda n, ps: median([ratio_error(runs[n][p][0], runs[n][p][1]["0.5"]) for p in ps])
+            show = lambda x, sign="": f"{100 * x:{sign}.0f}%"
+        else:
+            err = lambda n, ps: median([abs(runs[n][p][0] - runs[n][p][1]["0.5"]) for p in ps])
+            show = lambda x, sign="": f"{x:{sign}.2f} points"
         first = names[0]
         for n in names:
             over = sum(beyond(runs[n][p][0], runs[n][p][1]["0.8"]) for p in shared) / len(shared)
-            line = f"  {n}: {err(n, shared):.2f} points, over {over:.2f}"
+            line = f"  {n}: {show(err(n, shared))}, over {over:.2f}"
             if n != first:
                 lo, hi = interval(shared, lambda ps: err(n, ps) - err(first, ps))
-                line += f"; less {first} {err(n, shared) - err(first, shared):+.2f} ({lo:+.2f} to {hi:+.2f})"
+                line += (f"; less {first} {show(err(n, shared) - err(first, shared), '+')} ({show(lo, '+')} to "
+                         f"{show(hi, '+')})" + (f", below with the interval: {'yes' if hi < 0 else 'no'}"
+                                                 if ratio else ""))
             print(line)
 
 

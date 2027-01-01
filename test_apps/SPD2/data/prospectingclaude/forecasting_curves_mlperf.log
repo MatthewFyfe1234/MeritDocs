@@ -1,0 +1,13 @@
+llm-training: 2247 MLPerf runs with their evaluations; the rounds forecast at the k-th evaluation, forward by day; median |actual - forecast| in rounds, each less reading the quality (95% over the runs)
+  at evaluation 2 (1780 runs still short of the target; median rounds 6.0): reading the quality 0.56
+    descriptors alone 0.62, less the reading +0.06 (+0.01 to +0.17)
+    the benchmark's past median 1.00, less the reading +0.44 (-0.55 to +0.50)
+    over at r 0.8 0.35 (nominal 0.20)
+  at evaluation 3 (1771 runs still short of the target; median rounds 6): reading the quality 0.53
+    descriptors alone 0.62, less the reading +0.08 (+0.03 to +0.18)
+    the benchmark's past median 1.00, less the reading +0.47 (-0.53 to +0.52)
+    over at r 0.8 0.37 (nominal 0.20)
+  at evaluation 4 (1671 runs still short of the target; median rounds 6): reading the quality 0.44
+    descriptors alone 0.46, less the reading +0.02 (-0.03 to +0.15)
+    the benchmark's past median 0.00, less the reading -0.44 (-0.50 to +0.47)
+    over at r 0.8 0.34 (nominal 0.20)

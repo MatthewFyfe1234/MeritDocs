@@ -40,7 +40,9 @@ TWO = {"washington": "labour hours", "nyc-trees": "cost", "sf-buildings": OUTCOM
        "msha": OUTCOME, "hot": OUTCOME, "moodle": OUTCOME,      # their outcomes from 2026-12-22
        # (2026-12-23) the comeback; LLM production its low scores (before the hub's models, MLPerf's evaluation
        # rounds at Train)
-       "cincinnati-fleet": OUTCOME, "llm-training": OUTCOME}
+       "cincinnati-fleet": OUTCOME, "llm-training": OUTCOME,
+       # (2026-12-30) the loans, no outcome imported: the turnaround beside the staff's work; the shop's rejects
+       "bpic2012": "turnaround", "levy": OUTCOME}
 
 
 def effects_of(M, dataset, rows, second_mean, split=half):

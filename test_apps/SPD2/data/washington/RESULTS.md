@@ -33,7 +33,9 @@ From the final selection, typical error against the step's plain past (evaluatio
 74% against 84%, plumbing 82% against 100%, low-voltage 87% against 99%, carpentry 83% against 88%, sheet-metal 93%
 against 100%, power 100% against 100%. At the steps every project has: bid 100% against 100%, start 94% against
 100%, affidavits 73% against 73%. Close 76% against 90%, where before the county it was level (84% against 82%). The
-steps with few records (boiler, machinery, heating, cleaning) are unread.
+steps with few records (boiler, machinery, heating, cleaning) are unread. Zero days are 42% of bid's records, 14% of
+start's and 15% of power's (zero-steps-days.txt), at most 28% elsewhere: bid's 100% is its zeros, as a zero actual is
+100% off whatever the forecast; power's and start's are not explained by theirs.
 
 ### Against the forecast, year by year
 
@@ -70,10 +72,11 @@ all 12,691 the model's error goes from 54% to 42%, the share of projects it can 
 
 ### The steps together, and early warning
 
-On 257 projects (claims_washington.log). Steps' errors barely go together (intraclass +0.04). Along paths 48%, summed
-52%; 46% of projects have steps overlapping. Half the steps done, their sum over its r 0.8 is followed by an overrun
-58% of the time (29% of all projects overrun), catching 59%; clean (the steps still to come over their own), 24%
-against 25%.
+On 257 projects (claims.txt). Steps' errors barely go together (intraclass +0.06), and a project with more distinct
+nodes runs no longer against its forecast (−0.10; the quarters with most and fewest nodes both 0.27 over r 0.8).
+Along paths 48%, summed 51%; 46% of projects have steps overlapping. Half the steps done, their sum over its r 0.8 is
+followed by an overrun 59% of the time (30% of all projects overrun), catching 61%; clean (the steps still to come
+over their own), 27% against 26%.
 
 ### Changes to the model tried
 
@@ -137,6 +140,9 @@ rerun 2026-12-29).
 - Lateness belongs to the firm: +0.86 between random halves of its projects, over 905 firms (p 0.005).
 - A firm files a median 54 days after finishing. Were none to take longer, the last affidavit would come a median 10
   days sooner (quartiles 0 and 74), on a median wait of 55 days from the last completion.
+- The affidavit's end against the project's completion (washington-completion-dates.txt, 215,632 dated): before 66%,
+  on the day 23%, after 11%. Those ending on the completion day run 1.03 times their forecast, 0.28 over r 0.8,
+  against 0.71 and 0.21 for those before: a fifth of firms date their end by the project's, lengthening their step.
 
 ### The order of the trades
 
@@ -163,3 +169,70 @@ By the final hours reported, within the year, size and number of components (was
 
 - Days against the forecast: +0.03 over 5,337 projects (p 0.030). Slightly more days, too weak to matter.
 - Labour hours against the forecast: -0.05 over 5,400 (p 0.005). Slightly fewer hours, too weak to matter.
+
+### The intent as the contract
+
+35,876 trades' steps done by one firm with its one affidavit and intent, each step's days against its forecast, groups
+compared within like units (the step, contract type and quarter of the contract amount; intents-*.txt):
+
+- The start against the intent's expected start, on the 18,230 intents filed before it (12% start on the day): 1 to 29
+  days later 0.80 times on time or earlier (0.75 to 0.85), 30 or more later 0.77 (0.71 to 0.84). Late starters work
+  quicker against the forecast.
+- The affidavit's amount above the intent's: 1.78 times within 5% (1.66 to 1.92); below, 1.11 (0.96 to 1.29). More
+  workers reported than planned: 2.32 times as planned (2.15 to 2.51); fewer, 1.07 (0.98 to 1.16). Longer work may
+  itself bring more workers and money, so these mark the change more than explain it.
+- Time and materials against fixed: 0.84 times (0.71 to 0.99); within 60 firms holding both 0.79, quicker for 34 and
+  slower for 26 (p 0.37).
+- The chain of hiring: the prime's own work 2.52 times work hired by the prime (2.11 to 2.90); hired two or more deep
+  0.60 (0.53 to 0.67).
+- The bond or retainage waived: 22 and 34 units, too few.
+- Requirements: apprentice utilization 1.05 times (1.00 to 1.11), federal funding 1.10 (1.00 to 1.21), women- and
+  minority-owned utilization 0.99 (0.93 to 1.05).
+
+Read as contexts in the model, with the fallback, against a run without context (240 projects every run forecast, 44%
+over the whole project, 0.29 over r 0.8): the chain of hiring 47% (washington-chain-context.txt); the start against
+the intent's expected start 44% (washington-late-start.txt); the affidavit's amount against the intent's, known only
+once the work is done, an upper bound, 46% (washington-amount-reissued.txt); whether the trade was in the intent
+(40,936 planned, 4,896 not) 47% (washington-intent-trades.txt); whether the firm did other trades on the project too
+(16,011, against 24,925 this trade alone) 46% (washington-same-firm.txt). None sharpens the forecast: the first
+three mark the slow steps within like units but split the past too thinly to help. Mixed with everyone's records at
+h / (h + 20) (forecasting_mixed_contexts_washington.log): the chain 46% (a placebo of shuffled labels 44%), the late
+start 44% (placebo 45%); filtered to the context alone 47% and 44%. Mixing removes the cost, no gain.
+
+How large an effect a context could hide (planted_context_planted_washington_days.log): a fifth of the steps marked at
+random, their days multiplied by 1, 1.25, 1.5, 2 and 3, the mark read as a context. The whole project with it against
+without: 48% against 46%, 49% against 45%, 48% against 46%, 47% against 45%, 50% against 49%; over r 0.8 within 0.03.
+Even a mark tripling a fifth of the steps costs a point or more: at the whole project the model cannot use a context
+here, so "none sharpens" above rules nothing out.
+
+A firm's first job (washington-first-job.txt, 45,837 trade steps by one firm, 4,878 firsts): the model forecasts 68% of
+firsts against 79% of later jobs, its median log error 0.98 against 0.84, over r 0.8 0.21 and 0.25. On firsts, the
+intent's amount as the forecast of labour cost misses by 0.77 against the step's plain median's 1.02, nearer on 2,815
+and further on 1,489 (p 1e−90); where the model has no forecast, 0.86. For a newcomer the intent is the best guess.
+
+Labour cost given the hours (washington-labour-cost.txt, 729,593 trade lines): median log error 0.02 to 0.28 by trade,
+against 0.79 to 1.81 unaided. The rates are fixed by trade, so cost follows from hours; forecasting hours is the
+work.
+
+### The fiscal year's end, COVID and portfolio risk
+
+5,063 steps, 7.8% ending in the 28 days before 30 June against 7.7% of the year (calendar-fiscal.txt): no bunching,
+and those few run like the rest (0.98 times, +0.5 points over r 0.8). Steps open in 2020 from 15 March ran 0.97 times
+their forecast against 0.77 for those ended before and 1.03 for those begun after (calendar-covid.txt): along the
+trend, no break of their own.
+
+16,563 steps by one firm, 1,837 firms with two or more (portfolio.txt). A firm's trades on one affidavit share its
+dates, one span recorded once a trade, so a firm's steps on one project with the same span count once (254 steps).
+Log ratios less the firm's own mean: steps under way at the same time correlate −0.09, those not −0.05, the
+overlapping no higher than in 200 worlds dealt within firms. A firm's month of starts runs 1.11 times as wide as its
+steps taken alone, none of 200 dealt as high; 1.09 with each step less the month's mean over other firms, so the
+little shock there is the firm's own, not the month's. Limits at r 0.8 on the book's sum (1,370 books): with its
+steps' spreads added as independent, 22% of books run over, beside 23% of steps over their own; widened by the other
+half's factor (1.04 and 1.44 in variance), 20%. Read job by job, a firm's book is about right.
+
+### Paths that meet, and the whole project
+
+2,855 steps waiting on two or more others, each when it was ready (converging-days.txt): the model 51% typical error,
+over r 0.5, 0.8, 0.9 0.40, 0.25, 0.18; the medians along the paths 57%, 0.54 over. The whole project's value, 4,996
+projects (converging-days-whole.txt): the model 45%, 0.46, 0.26, 0.17; the medians 53%, 0.62. The model is closer at
+nearly every count of predecessors and of steps, and near calibration where the medians run late.

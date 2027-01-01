@@ -45,7 +45,11 @@ from simulation.prospecting import model
 
 CAP, DRAWS = 300, 3
 DATASETS = ("dslib-it", "dslib-construction", "levy", "pharma", "scales", "sf-buildings", "msha",
-            "cincinnati-fleet", "llm-training")                              # the last two 2026-12-23
+            "cincinnati-fleet", "llm-training",                              # these two 2026-12-23
+            # (2026-12-30) the sources never given the data report's "master varied" check; LaDe's one step has nothing
+            # to vary
+            "bpic2012", "etp", "hot", "mimic-iv-hospital", "moodle", "nyc-parks", "nyc-trees", "taipei", "wahis",
+            "washington")
 
 
 def acyclic(steps, arcs):
@@ -179,7 +183,10 @@ def order(G, rng):
 # How each dates its records and in what unit is read from the importer's declaration (dataset.json "records",
 # preparation.step_times); MIMIC's value sums a step's stays, so start plus value can fall short of the end where a
 # step was split. The machine shop's and tablets' hours are work, not the project's elapsed time, so not listed.
-SPAN = {("scales", "duration"), ("sf-buildings", "days"), ("msha", "days")}
+SPAN = {("scales", "duration"), ("sf-buildings", "days"), ("msha", "days"),
+        # (2026-12-30) elapsed too; HOT's work and MIMIC's summed stays not
+        ("bpic2012", "turnaround"), ("etp", "turnaround"), ("moodle", "turnaround"), ("nyc-parks", "days"),
+        ("nyc-trees", "days"), ("taipei", "days"), ("wahis", "days"), ("washington", "days")}
 
 
 def spans(dataset, metric):

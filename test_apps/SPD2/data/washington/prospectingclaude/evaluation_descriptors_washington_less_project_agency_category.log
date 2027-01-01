@@ -1,0 +1,56 @@
+
+descriptors-less-project.agency-category-days: washington days, 500 projects tested
+  whole project: model 45%, baseline 63%, scored on 324 (forecast: model 363, baseline 370, both 324)
+  over at r 0.5 (nominal 0.50): model 0.48, baseline 0.55
+  over at r 0.8 (nominal 0.20): model 0.26, baseline 0.38
+  over at r 0.9 (nominal 0.10): model 0.21, baseline 0.32
+  step abatement (n 32): model 100%, plain 153%, over at r 0.5 / 0.8 0.62 / 0.44
+  step affidavits (n 500): model 76%, plain 77%, over at r 0.5 / 0.8 0.58 / 0.30
+  step bid (n 500): model 100%, plain 100%, over at r 0.5 / 0.8 0.44 / 0.20
+  step boiler (n 8): model 42%, plain 516%, over at r 0.5 / 0.8 0.00 / 0.00
+  step carpentry (n 208): model 78%, plain 94%, over at r 0.5 / 0.8 0.60 / 0.37
+  step casework (n 21): model 71%, plain 57%, over at r 0.5 / 0.8 0.50 / 0.42
+  step ceiling (n 55): model 83%, plain 68%, over at r 0.5 / 0.8 0.59 / 0.32
+  step cleaning (n 12): model 96%, plain 89%, over at r 0.5 / 0.8 0.33 / 0.33
+  step close (n 215): model 77%, plain 77%, over at r 0.5 / 0.8 0.57 / 0.36
+  step concrete (n 59): model 99%, plain 99%, over at r 0.5 / 0.8 0.45 / 0.30
+  step concrete-delivery (n 57): model 83%, plain 100%, over at r 0.5 / 0.8 0.38 / 0.21
+  step drywall (n 77): model 90%, plain 90%, over at r 0.5 / 0.8 0.59 / 0.48
+  step drywall-finish (n 83): model 83%, plain 93%, over at r 0.5 / 0.8 0.53 / 0.37
+  step earthworks (n 107): model 97%, plain 100%, over at r 0.5 / 0.8 0.42 / 0.23
+  step elevator (n 16): model 54%, plain 79%, over at r 0.5 / 0.8 0.40 / 0.40
+  step fence (n 48): model 186%, plain 106%, over at r 0.5 / 0.8 0.70 / 0.45
+  step flooring (n 128): model 91%, plain 100%, over at r 0.5 / 0.8 0.46 / 0.18
+  step glazing (n 73): model 98%, plain 97%, over at r 0.5 / 0.8 0.58 / 0.35
+  step haulage (n 90): model 82%, plain 96%, over at r 0.5 / 0.8 0.45 / 0.31
+  step heating (n 16): model 13000%, plain 285%, over at r 0.5 / 0.8 0.80 / 0.20
+  step insulation (n 71): model 81%, plain 88%, over at r 0.5 / 0.8 0.43 / 0.27
+  step labouring (n 229): model 80%, plain 96%, over at r 0.5 / 0.8 0.53 / 0.31
+  step landscape (n 40): model 96%, plain 96%, over at r 0.5 / 0.8 0.31 / 0.25
+  step low-voltage (n 102): model 89%, plain 100%, over at r 0.5 / 0.8 0.59 / 0.38
+  step machinery (n 7): model 5850%, plain 325%, over at r 0.5 / 0.8 1.00 / 1.00
+  step markings (n 24): model 100%, plain 246%, over at r 0.5 / 0.8 0.43 / 0.43
+  step masonry (n 39): model 79%, plain 196%, over at r 0.5 / 0.8 0.47 / 0.33
+  step metalwork (n 22): model 70%, plain 186%, over at r 0.5 / 0.8 0.50 / 0.50
+  step other (n 10): model 71%, plain 43%, over at r 0.5 / 0.8 0.33 / 0.00
+  step paint (n 127): model 71%, plain 85%, over at r 0.5 / 0.8 0.55 / 0.25
+  step pipe-insulation (n 104): model 96%, plain 100%, over at r 0.5 / 0.8 0.48 / 0.33
+  step plaster (n 18): model 76%, plain 93%, over at r 0.5 / 0.8 0.38 / 0.12
+  step playground (n 12): model 70%, plain 83%, over at r 0.5 / 0.8 0.14 / 0.00
+  step plumbing (n 175): model 96%, plain 100%, over at r 0.5 / 0.8 0.56 / 0.33
+  step power (n 266): model 92%, plain 100%, over at r 0.5 / 0.8 0.58 / 0.37
+  step refrigeration (n 65): model 100%, plain 100%, over at r 0.5 / 0.8 0.47 / 0.29
+  step roof (n 120): model 88%, plain 100%, over at r 0.5 / 0.8 0.47 / 0.21
+  step sewer-water (n 23): model 74%, plain 94%, over at r 0.5 / 0.8 0.45 / 0.36
+  step sheet-metal (n 223): model 89%, plain 100%, over at r 0.5 / 0.8 0.54 / 0.30
+  step signs (n 17): model 135%, plain 93%, over at r 0.5 / 0.8 0.75 / 0.50
+  step sprinklers (n 74): model 97%, plain 97%, over at r 0.5 / 0.8 0.36 / 0.23
+  step start (n 500): model 97%, plain 100%, over at r 0.5 / 0.8 0.52 / 0.24
+  step steel (n 62): model 63%, plain 77%, over at r 0.5 / 0.8 0.44 / 0.34
+  step survey (n 35): model 100%, plain 100%, over at r 0.5 / 0.8 0.38 / 0.25
+  step tile (n 29): model 63%, plain 78%, over at r 0.5 / 0.8 0.57 / 0.50
+  step traffic (n 13): model 79%, plain 63%, over at r 0.5 / 0.8 0.33 / 0.33
+
+washington: not scored together, washington: not to be compared, made before the forecasting code of 2026-12-29 11:50 and the others after: descriptors-on-days.json, descriptors-off-days.json
+
+washington: not scored together, washington: not to be compared, made before the forecasting code of 2026-12-29 11:50 and the others after: descriptors-off-days.json

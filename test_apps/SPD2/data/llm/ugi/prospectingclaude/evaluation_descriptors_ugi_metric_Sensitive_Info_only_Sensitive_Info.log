@@ -1,0 +1,9 @@
+
+descriptors-only-Sensitive-Info-Sensitive Info: ugi Sensitive Info, 500 projects tested
+  whole project: model 44%, baseline 52%, scored on 28 (forecast: model 28, baseline 28, both 28)
+  over at r 0.5 (nominal 0.50): model 0.71, baseline 0.71
+  over at r 0.8 (nominal 0.20): model 0.39, baseline 0.50
+  over at r 0.9 (nominal 0.10): model 0.29, baseline 0.36
+  step fine-tuning (n 268): model 28%, plain 42%, over at r 0.5 / 0.8 0.64 / 0.43
+  step merging (n 135): model 4%, plain 2%, over at r 0.5 / 0.8 1.00 / 0.00
+  step training (n 97): model 97%, plain 92%, over at r 0.5 / 0.8 0.77 / 0.38

@@ -1,0 +1,17 @@
+pharma: 1005 batches, 64 failing on quality (dissolution minimum under 80% or yield under 95%); a lot at a tail: its product's top or bottom 10% of lots
+  api water: failed, tail less rest -0.005 (230 tail batches; p 0.83); spread, with the dissolution minimum -0.03
+  api impurities: failed, tail less rest -0.009 (279 tail batches; p 0.68); spread, with the dissolution minimum +0.01
+  api assay: failed, tail less rest -0.006 (269 tail batches; p 0.73); spread, with the dissolution minimum +0.03
+  api particle size d10: failed, tail less rest -0.001 (263 tail batches; p 0.98); spread, with the dissolution minimum +0.04
+  api particle size d50: failed, tail less rest +0.028 (234 tail batches; p 0.24); spread, with the dissolution minimum -0.02
+  api particle size d90: failed, tail less rest -0.024 (241 tail batches; p 0.28); spread, with the dissolution minimum -0.05
+  lactose water: failed, tail less rest -0.067 (426 tail batches; p 0.15); spread, with the dissolution minimum -0.02
+  lactose sieve 0.045: failed, tail less rest +0.087 (311 tail batches; p 0.10); spread, with the dissolution minimum +0.04
+  lactose sieve 0.15: failed, tail less rest +0.063 (233 tail batches; p 0.07); spread, with the dissolution minimum -0.02
+  lactose sieve 0.25: failed, tail less rest -0.043 (459 tail batches; p 0.27); spread, with the dissolution minimum -0.06
+  smcc water: failed, tail less rest -0.005 (172 tail batches; p 0.89); spread, with the dissolution minimum +0.01
+  smcc tapped density: failed, tail less rest +0.019 (104 tail batches; p 0.42); spread, with the dissolution minimum -0.11
+  smcc bulk density: failed, tail less rest +0.041 (284 tail batches; p 0.30); spread, with the dissolution minimum -0.06
+  smcc particle size d50: failed, tail less rest +0.039 (159 tail batches; p 0.20); spread, with the dissolution minimum +0.07
+  starch water: failed, tail less rest +0.025 (194 tail batches; p 0.52); spread, with the dissolution minimum -0.01
+  starch pH: failed, tail less rest -0.062 (458 tail batches; p 0.13); spread, with the dissolution minimum -0.06

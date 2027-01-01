@@ -21,6 +21,31 @@ def context():
             labels={"hour": generic("hour")(business.load_model("bpic2012"), "work")})
 
 
+def preaccepted_by():
+    """Who pre-accepted as a context (2026-12-30, after testing.sources.bpic2012.decision_agents: staff's
+       pre-acceptances declined later twice as often as the system's, 45% against 22% in the first quarter of
+       amounts). Each step of an application pre-accepted (A_PREACCEPTED, its first decision) labelled by who made it,
+       the system (resource 112) or staff, known from then on; the others unlabelled. Turnaround, with the fallback
+       (simulation.contexting explore), against a run without context made alongside."""
+    import business
+    from simulation.contexting import explore
+    from simulation.prospecting import evaluate
+    from testing.sources.bpic2012.decision_agents import DECISIONS, SYSTEM
+    M = business.load_model("bpic2012")
+    who = {}
+    for i, (_, events) in B.read_log().items():
+        first = next((e for e in events if e["concept:name"] in DECISIONS), None)
+        if first is not None and first["concept:name"] == "A_PREACCEPTED":
+            who[i] = "the system" if str(first.get("org:resource")) == SYSTEM else "staff"
+    steps = {r.step for r in M["trace"] if r.metric == "turnaround"} - {"leads"}   # the leads handled before it
+    label = {(i, s): w for i, w in who.items() if i in M["selections"] for s in steps}
+    print(f"bpic2012: {sum(w == 'staff' for w in who.values())} applications pre-accepted by staff, "
+          f"{sum(w == 'the system' for w in who.values())} by the system", flush=True)
+    none = "evaluation-turnaround-preaccepted-none"
+    evaluate("bpic2012", none, "turnaround", 300, contexts=False)
+    explore("bpic2012", "turnaround", "hours", 300, f"{none}.json", [], labels={"preaccepted-by": label})
+
+
 def hour():
     """The hour each step became ready as context, with the fallback, against four placebos: the hours shuffled among
        each step's own records, so a step keeps its mix of hours but they mean nothing, each a different shuffle."""

@@ -1,0 +1,196 @@
+sf-buildings days: 15692 of 77833 steps marked (share 0.2), the effect planted at each of (1.0, 1.25, 1.5, 2.0, 3.0)
+
+== factor 1
+
+evaluation-days-planted-0.2-1-none: sf-buildings days, 500 projects tested
+  whole project: model 95%, baseline 108%, scored on 443 (forecast: model 478, baseline 443, both 443)
+  over at r 0.5 (nominal 0.50): model 0.74, baseline 0.77
+  over at r 0.8 (nominal 0.20): model 0.55, baseline 0.60
+  over at r 0.9 (nominal 0.10): model 0.47, baseline 0.50
+  step close (n 126): model 84%, plain 85%, over at r 0.5 / 0.8 0.61 / 0.34
+  step final (n 500): model 106%, plain 158%, over at r 0.5 / 0.8 0.74 / 0.55
+  step foundation (n 78): model 80%, plain 88%, over at r 0.5 / 0.8 0.72 / 0.52
+  step frame (n 194): model 78%, plain 74%, over at r 0.5 / 0.8 0.67 / 0.43
+  step review (n 500): model 106%, plain inf%, over at r 0.5 / 0.8 0.58 / 0.32
+  step start (n 17): model 88%, plain 126%, over at r 0.5 / 0.8 0.60 / 0.47
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.55
+      check baseline: exceeded at r 0.8 in 0.60
+
+evaluation-days-planted-0.2-1-context: sf-buildings days, 500 projects tested
+  whole project: model 92%, baseline 108%, scored on 443 (forecast: model 478, baseline 443, both 443)
+  over at r 0.5 (nominal 0.50): model 0.73, baseline 0.77
+  over at r 0.8 (nominal 0.20): model 0.54, baseline 0.60
+  over at r 0.9 (nominal 0.10): model 0.47, baseline 0.50
+  step close (n 126): model 87%, plain 85%, over at r 0.5 / 0.8 0.59 / 0.34
+  step final (n 500): model 106%, plain 158%, over at r 0.5 / 0.8 0.75 / 0.55
+  step foundation (n 78): model 77%, plain 88%, over at r 0.5 / 0.8 0.72 / 0.51
+  step frame (n 194): model 76%, plain 74%, over at r 0.5 / 0.8 0.66 / 0.42
+  step review (n 500): model 100%, plain inf%, over at r 0.5 / 0.8 0.57 / 0.32
+  step start (n 17): model 94%, plain 126%, over at r 0.5 / 0.8 0.60 / 0.47
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.54
+      check baseline: exceeded at r 0.8 in 0.60
+
+sf-buildings, whole project: typical error, each run on what it forecast | on the 478 projects every run forecast, with the share over at r 0.8
+  factor 1, none: 478 of 500 forecast, 101% | 101%, 0.57
+  factor 1, the planted context: 478 of 500 forecast, 98% | 98%, 0.56
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check factor 1, none: exceeded at r 0.8 in 0.57
+      check factor 1, the planted context: exceeded at r 0.8 in 0.56
+
+== factor 1.25
+
+evaluation-days-planted-0.2-1.25-none: sf-buildings days, 500 projects tested
+  whole project: model 97%, baseline 124%, scored on 443 (forecast: model 478, baseline 443, both 443)
+  over at r 0.5 (nominal 0.50): model 0.74, baseline 0.78
+  over at r 0.8 (nominal 0.20): model 0.56, baseline 0.58
+  over at r 0.9 (nominal 0.10): model 0.48, baseline 0.52
+  step close (n 126): model 87%, plain 82%, over at r 0.5 / 0.8 0.63 / 0.35
+  step final (n 500): model 109%, plain 169%, over at r 0.5 / 0.8 0.75 / 0.55
+  step foundation (n 78): model 100%, plain 80%, over at r 0.5 / 0.8 0.70 / 0.52
+  step frame (n 194): model 80%, plain 73%, over at r 0.5 / 0.8 0.66 / 0.43
+  step review (n 500): model 125%, plain inf%, over at r 0.5 / 0.8 0.59 / 0.33
+  step start (n 17): model 86%, plain 136%, over at r 0.5 / 0.8 0.60 / 0.47
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.56
+      check baseline: exceeded at r 0.8 in 0.58
+
+evaluation-days-planted-0.2-1.25-context: sf-buildings days, 500 projects tested
+  whole project: model 96%, baseline 124%, scored on 443 (forecast: model 478, baseline 443, both 443)
+  over at r 0.5 (nominal 0.50): model 0.74, baseline 0.78
+  over at r 0.8 (nominal 0.20): model 0.55, baseline 0.58
+  over at r 0.9 (nominal 0.10): model 0.47, baseline 0.52
+  step close (n 126): model 86%, plain 82%, over at r 0.5 / 0.8 0.59 / 0.33
+  step final (n 500): model 110%, plain 169%, over at r 0.5 / 0.8 0.76 / 0.55
+  step foundation (n 78): model 85%, plain 80%, over at r 0.5 / 0.8 0.72 / 0.51
+  step frame (n 194): model 77%, plain 73%, over at r 0.5 / 0.8 0.66 / 0.43
+  step review (n 500): model 105%, plain inf%, over at r 0.5 / 0.8 0.58 / 0.32
+  step start (n 17): model 94%, plain 136%, over at r 0.5 / 0.8 0.60 / 0.47
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.55
+      check baseline: exceeded at r 0.8 in 0.58
+
+sf-buildings, whole project: typical error, each run on what it forecast | on the 478 projects every run forecast, with the share over at r 0.8
+  factor 1.25, none: 478 of 500 forecast, 112% | 112%, 0.58
+  factor 1.25, the planted context: 478 of 500 forecast, 107% | 107%, 0.58
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check factor 1.25, none: exceeded at r 0.8 in 0.58
+      check factor 1.25, the planted context: exceeded at r 0.8 in 0.58
+
+== factor 1.5
+
+evaluation-days-planted-0.2-1.5-none: sf-buildings days, 500 projects tested
+  whole project: model 103%, baseline 127%, scored on 443 (forecast: model 478, baseline 443, both 443)
+  over at r 0.5 (nominal 0.50): model 0.75, baseline 0.77
+  over at r 0.8 (nominal 0.20): model 0.57, baseline 0.60
+  over at r 0.9 (nominal 0.10): model 0.49, baseline 0.52
+  step close (n 126): model 87%, plain 83%, over at r 0.5 / 0.8 0.64 / 0.34
+  step final (n 500): model 119%, plain 177%, over at r 0.5 / 0.8 0.76 / 0.57
+  step foundation (n 78): model 125%, plain 79%, over at r 0.5 / 0.8 0.73 / 0.52
+  step frame (n 194): model 80%, plain 75%, over at r 0.5 / 0.8 0.66 / 0.43
+  step review (n 500): model 130%, plain inf%, over at r 0.5 / 0.8 0.59 / 0.33
+  step start (n 17): model 84%, plain 162%, over at r 0.5 / 0.8 0.53 / 0.53
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.57
+      check baseline: exceeded at r 0.8 in 0.60
+
+evaluation-days-planted-0.2-1.5-context: sf-buildings days, 500 projects tested
+  whole project: model 96%, baseline 127%, scored on 443 (forecast: model 478, baseline 443, both 443)
+  over at r 0.5 (nominal 0.50): model 0.73, baseline 0.77
+  over at r 0.8 (nominal 0.20): model 0.56, baseline 0.60
+  over at r 0.9 (nominal 0.10): model 0.47, baseline 0.52
+  step close (n 126): model 87%, plain 83%, over at r 0.5 / 0.8 0.59 / 0.34
+  step final (n 500): model 109%, plain 177%, over at r 0.5 / 0.8 0.76 / 0.55
+  step foundation (n 78): model 85%, plain 79%, over at r 0.5 / 0.8 0.72 / 0.51
+  step frame (n 194): model 76%, plain 75%, over at r 0.5 / 0.8 0.66 / 0.43
+  step review (n 500): model 111%, plain inf%, over at r 0.5 / 0.8 0.58 / 0.32
+  step start (n 17): model 94%, plain 162%, over at r 0.5 / 0.8 0.60 / 0.53
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.56
+      check baseline: exceeded at r 0.8 in 0.60
+
+sf-buildings, whole project: typical error, each run on what it forecast | on the 478 projects every run forecast, with the share over at r 0.8
+  factor 1.5, none: 478 of 500 forecast, 118% | 118%, 0.59
+  factor 1.5, the planted context: 478 of 500 forecast, 110% | 110%, 0.58
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check factor 1.5, none: exceeded at r 0.8 in 0.59
+      check factor 1.5, the planted context: exceeded at r 0.8 in 0.58
+
+== factor 2
+
+evaluation-days-planted-0.2-2-none: sf-buildings days, 500 projects tested
+  whole project: model 114%, baseline 128%, scored on 442 (forecast: model 478, baseline 442, both 442)
+  over at r 0.5 (nominal 0.50): model 0.74, baseline 0.78
+  over at r 0.8 (nominal 0.20): model 0.58, baseline 0.61
+  over at r 0.9 (nominal 0.10): model 0.51, baseline 0.52
+  step close (n 126): model 89%, plain 84%, over at r 0.5 / 0.8 0.64 / 0.33
+  step final (n 500): model 121%, plain 193%, over at r 0.5 / 0.8 0.77 / 0.57
+  step foundation (n 78): model 178%, plain 85%, over at r 0.5 / 0.8 0.70 / 0.54
+  step frame (n 194): model 85%, plain 77%, over at r 0.5 / 0.8 0.67 / 0.43
+  step review (n 500): model 135%, plain inf%, over at r 0.5 / 0.8 0.58 / 0.34
+  step start (n 17): model 329%, plain 240%, over at r 0.5 / 0.8 0.60 / 0.60
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.58
+      check baseline: exceeded at r 0.8 in 0.61
+
+evaluation-days-planted-0.2-2-context: sf-buildings days, 500 projects tested
+  whole project: model 106%, baseline 128%, scored on 442 (forecast: model 478, baseline 442, both 442)
+  over at r 0.5 (nominal 0.50): model 0.74, baseline 0.78
+  over at r 0.8 (nominal 0.20): model 0.57, baseline 0.61
+  over at r 0.9 (nominal 0.10): model 0.50, baseline 0.52
+  step close (n 126): model 87%, plain 84%, over at r 0.5 / 0.8 0.60 / 0.34
+  step final (n 500): model 110%, plain 193%, over at r 0.5 / 0.8 0.77 / 0.57
+  step foundation (n 78): model 83%, plain 85%, over at r 0.5 / 0.8 0.72 / 0.51
+  step frame (n 194): model 76%, plain 77%, over at r 0.5 / 0.8 0.66 / 0.43
+  step review (n 500): model 113%, plain inf%, over at r 0.5 / 0.8 0.58 / 0.33
+  step start (n 17): model 96%, plain 240%, over at r 0.5 / 0.8 0.60 / 0.53
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.57
+      check baseline: exceeded at r 0.8 in 0.61
+
+sf-buildings, whole project: typical error, each run on what it forecast | on the 478 projects every run forecast, with the share over at r 0.8
+  factor 2, none: 478 of 500 forecast, 125% | 125%, 0.60
+  factor 2, the planted context: 478 of 500 forecast, 122% | 122%, 0.60
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check factor 2, none: exceeded at r 0.8 in 0.60
+      check factor 2, the planted context: exceeded at r 0.8 in 0.60
+
+== factor 3
+
+evaluation-days-planted-0.2-3-none: sf-buildings days, 500 projects tested
+  whole project: model 127%, baseline 147%, scored on 442 (forecast: model 478, baseline 442, both 442)
+  over at r 0.5 (nominal 0.50): model 0.76, baseline 0.78
+  over at r 0.8 (nominal 0.20): model 0.59, baseline 0.61
+  over at r 0.9 (nominal 0.10): model 0.52, baseline 0.54
+  step close (n 126): model 91%, plain 88%, over at r 0.5 / 0.8 0.64 / 0.39
+  step final (n 500): model 133%, plain 210%, over at r 0.5 / 0.8 0.78 / 0.57
+  step foundation (n 78): model 141%, plain 133%, over at r 0.5 / 0.8 0.69 / 0.52
+  step frame (n 194): model 86%, plain 86%, over at r 0.5 / 0.8 0.69 / 0.47
+  step review (n 500): model 115%, plain inf%, over at r 0.5 / 0.8 0.58 / 0.34
+  step start (n 17): model 329%, plain 386%, over at r 0.5 / 0.8 0.60 / 0.60
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.59
+      check baseline: exceeded at r 0.8 in 0.61
+
+evaluation-days-planted-0.2-3-context: sf-buildings days, 500 projects tested
+  whole project: model 120%, baseline 147%, scored on 442 (forecast: model 478, baseline 442, both 442)
+  over at r 0.5 (nominal 0.50): model 0.75, baseline 0.78
+  over at r 0.8 (nominal 0.20): model 0.60, baseline 0.61
+  over at r 0.9 (nominal 0.10): model 0.52, baseline 0.54
+  step close (n 126): model 90%, plain 88%, over at r 0.5 / 0.8 0.64 / 0.36
+  step final (n 500): model 128%, plain 210%, over at r 0.5 / 0.8 0.77 / 0.58
+  step foundation (n 78): model 106%, plain 133%, over at r 0.5 / 0.8 0.75 / 0.54
+  step frame (n 194): model 75%, plain 86%, over at r 0.5 / 0.8 0.67 / 0.43
+  step review (n 500): model 128%, plain inf%, over at r 0.5 / 0.8 0.59 / 0.34
+  step start (n 17): model 198%, plain 386%, over at r 0.5 / 0.8 0.60 / 0.53
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.60
+      check baseline: exceeded at r 0.8 in 0.61
+
+sf-buildings, whole project: typical error, each run on what it forecast | on the 478 projects every run forecast, with the share over at r 0.8
+  factor 3, none: 478 of 500 forecast, 152% | 152%, 0.62
+  factor 3, the planted context: 478 of 500 forecast, 140% | 140%, 0.62
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check factor 3, none: exceeded at r 0.8 in 0.62; typical error 152%
+      check factor 3, the planted context: exceeded at r 0.8 in 0.62

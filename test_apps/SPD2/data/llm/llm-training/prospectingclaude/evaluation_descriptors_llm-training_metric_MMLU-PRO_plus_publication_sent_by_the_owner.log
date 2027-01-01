@@ -9,4 +9,7 @@ descriptors-plus-publication.sent-by-the-owner-MMLU-PRO: llm-training MMLU-PRO, 
   step from-scratch (n 33): model 91%, plain 86%, over at r 0.5 / 0.8 0.50 / 0.08
   step merging (n 158): model 5%, plain 33%, over at r 0.5 / 0.8 0.35 / 0.27
 
-llm-training: not scored together, llm-training: made before its build of 2026-12-29 11:38, to be run again: descriptors-on-MMLU-PRO.json, descriptors-off-MMLU-PRO.json
+llm-training, whole project: typical error, each run on what it forecast | on the 316 projects every run forecast, with the share over at r 0.8
+  on: 316 of 500 forecast, 14% | 14%, 0.30
+  plus publication.sent by the owner: 316 of 500 forecast, 14% | 14%, 0.30
+  off: 322 of 500 forecast, 53% | 53%, 0.43

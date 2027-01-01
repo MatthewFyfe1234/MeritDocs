@@ -83,7 +83,8 @@ Outcome below: died or readmitted, less its expected rate among like cases (case
 
 ### 6. The continuity lever
 
-`py -m testing.agents.continuity mimic-iv-hospital`: stays compared with the same number of caregiver-named steps.
+`py -m testing.agents.continuity mimic-iv-hospital`: stays compared with the same number of caregiver-named steps
+(rerun 2026-12-30, the same).
 
 - Fewer caregivers, quicker against forecast: 2 steps, 0.70 with one against 0.91 with two; 3 steps, 0.48, 0.69, 1.03; 4 steps, 0.65, 0.65, 0.81, 1.15.
 - Outcome: no consistent pattern (within ±0.06).
@@ -311,3 +312,14 @@ one unit's standing effect. With 3 to 5 units a band and 20 to a few hundred adm
 mostly noise: the test is weak, not the claim refuted. Its first run also counted a unit once for each band it
 appears in, which let the one-unit pair through; rerun with each unit counted once a pair, the pooled figure moved
 from −0.10 over 4 pairs to −0.14 over 3.
+
+### Reading a deviation
+
+`deviation_read mimic-iv-hospital duration`, 5,353 steps of 1,480 stays, leave-one-out, a lead (2026-12-30).
+
+- Each step runs over r 0.8 28%, not 20%. Stays with a step over run above independence's share (2 steps 44% against
+  36%, 5 82% against 67%, 6 or more 83% against 74%).
+- One step's deviation says much: after a step over the next runs over 37%, after one within 24%. The rest of the
+  stay over its medians' sum 59% against 48%.
+- Judging the next step against what it received is worse: typical error 127% against 116%, though nearer on 1,485
+  and further on 1,310 (p 0.001), over 0.27 against 0.24.

@@ -1,0 +1,5 @@
+lb-evaluation: 5941 requests forecast in order, 1401 failed; 156 whose model failed before, 102 of them failing
+  Brier: the past's rate 0.1895, the period's (30 days) 0.1827, with rework 0.1786
+  with rework less the period's -0.0040 (-0.0054 to -0.0026); beside, the period's less the past's -0.0068 (-0.0086 to -0.0050)
+  on the 156 whose model failed before: the period's 0.4041, with rework 0.2502; they failed 65%, forecast 57% with rework
+  pass mark below the period's, its interval below zero: passed

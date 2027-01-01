@@ -1,0 +1,10 @@
+
+descriptors-on-leaderboard_bbh_salient_translation_error_detection: llm-subtasks leaderboard_bbh_salient_translation_error_detection, 500 projects tested
+  whole project: model 8%, baseline 25%, scored on 164 (forecast: model 311, baseline 164, both 164)
+  over at r 0.5 (nominal 0.50): model 0.45, baseline 0.50
+  over at r 0.8 (nominal 0.20): model 0.20, baseline 0.44
+  over at r 0.9 (nominal 0.10): model 0.12, baseline 0.40
+  step continuing (n 8): model 17%, plain 48%, over at r 0.5 / 0.8 0.33 / 0.00
+  step fine-tuning (n 307): model 14%, plain 40%, over at r 0.5 / 0.8 0.43 / 0.19
+  step from-scratch (n 39): model 42%, plain 45%, over at r 0.5 / 0.8 0.38 / 0.23
+  step merging (n 146): model 5%, plain 19%, over at r 0.5 / 0.8 0.48 / 0.26

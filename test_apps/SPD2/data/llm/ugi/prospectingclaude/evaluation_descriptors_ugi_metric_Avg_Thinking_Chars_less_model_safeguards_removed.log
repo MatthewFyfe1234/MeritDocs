@@ -1,0 +1,16 @@
+
+descriptors-less-model.safeguards-removed-Avg Thinking Chars: ugi Avg Thinking Chars, 500 projects tested
+  whole project: model inf%, baseline inf%, scored on 128 (forecast: model 128, baseline 128, both 128)
+  over at r 0.5 (nominal 0.50): model 0.50, baseline 0.52
+  over at r 0.8 (nominal 0.20): model 0.44, baseline 0.46
+  over at r 0.9 (nominal 0.10): model 0.41, baseline 0.41
+  step fine-tuning (n 270): model inf%, plain inf%, over at r 0.5 / 0.8 0.51 / 0.45
+  step merging (n 134): model inf%, plain inf%, over at r 0.5 / 0.8 0.83 / 0.83
+  step training (n 96): model inf%, plain inf%, over at r 0.5 / 0.8 0.41 / 0.28
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: typical error inf%
+      check baseline: typical error inf%
+
+ugi: not scored together, ugi: made before its build of 2026-12-30 21:28, to be run again: descriptors-on-Avg Thinking Chars.json, descriptors-off-Avg Thinking Chars.json
+
+ugi: not scored together, ugi: made before its build of 2026-12-30 21:28, to be run again: descriptors-off-Avg Thinking Chars.json

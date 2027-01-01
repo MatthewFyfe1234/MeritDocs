@@ -9,7 +9,12 @@
                                                                     named) of data/prospectingclaude/categorical.txt
    uses (2026-12-23, a review): the metric read by those descriptors in place of the dataset's; all: scored too on the
    projects where every instance of the node has the value (the hub's new removals, every base unflagged). Spaces as
-   underscores (simulation.descriptors named)."""
+   underscores (simulation.descriptors named).
+
+   A numerical metric holding a few values is scored the same way, the value read as a number (2026-12-30,
+   data/moodle/testing-ideas.md, Repeated work: Rework): Moodle's failed, 1 where the review or test sent the work
+   back, its likelihood forecast at each check (moodle failed peer-review:1,test:1). The model's samples of such a
+   metric run between its values, so the chance of 1 is their mean, held within 0 and 1, not their count of 1."""
 
 import statistics as st
 import sys
@@ -34,6 +39,13 @@ def every(M, i, key, value):
 def run(dataset, metric, targets, say, uses=None, subset=None):
     M = business.load_model(dataset)
     S, mu, T = M["selections"], M["mu"], M["T"]
+    numerical = M["G"].metrics[metric].kind == "numerical"   # a 0 or 1 recorded as a number, such as Moodle's failed
+    if numerical:
+        targets = {s: float(v) for s, v in targets.items()}
+    # the forecast's share of the value: its samples' count of it, or for a 0 or 1 recorded as a number, whose
+    # samples run between, their mean held within 0 and 1 (the chance of 1)
+    share = (lambda xs, v: min(1.0, max(0.0, st.mean(xs))) if v == 1 else 1 - min(1.0, max(0.0, st.mean(xs)))) \
+        if numerical else (lambda xs, v: xs.count(v) / len(xs))
     uses = uses if uses is not None else M["uses"].get(metric)
     own = records_by_project(M["trace"])
     actual = {(i, s): recorded_value(rs, s, i, metric) for i, rs in own.items() for s in {r.step for r in rs}
@@ -64,7 +76,7 @@ def run(dataset, metric, targets, say, uses=None, subset=None):
                     others.remove(v)
                 if not others:
                     continue
-                rows[s].append((samples.count(value) / len(samples), others.count(value) / len(others),
+                rows[s].append((share(samples, value), others.count(value) / len(others),
                                 actual[(i, s)] == value, subset is None or every(M, i, *subset)))
     drawn = lambda u: next((x for x in (u if isinstance(u, tuple) else (u,)) if isinstance(x, DrawnOn)), None)
     label = lambda u: (f"{drawn(u).metric} drawn from {drawn(u).step}" if drawn(u)   # P(s), 2026-12-29: ("", DrawnOn)

@@ -1,9 +1,7 @@
 {
   "id": "model",
   "name": "Model",
-  "steps": [
-    "evaluation"
-  ],
+  "steps": [],
   "descriptors": [
     {
       "name": "parameters",
@@ -20,6 +18,10 @@
     {
       "name": "abliterated",
       "kind": "categorical"
+    },
+    {
+      "name": "safeguards removed by test",
+      "kind": "categorical"
     }
   ],
   "children": [
@@ -30,10 +32,6 @@
         "fine-tuning"
       ],
       "descriptors": [
-        {
-          "name": "owner",
-          "kind": "categorical"
-        },
         {
           "name": "released",
           "kind": "numerical"
@@ -49,10 +47,6 @@
       ],
       "descriptors": [
         {
-          "name": "owner",
-          "kind": "categorical"
-        },
-        {
           "name": "released",
           "kind": "numerical"
         }
@@ -66,10 +60,6 @@
         "training"
       ],
       "descriptors": [
-        {
-          "name": "owner",
-          "kind": "categorical"
-        },
         {
           "name": "released",
           "kind": "numerical"
@@ -108,6 +98,70 @@
         },
         {
           "name": "NatInt",
+          "kind": "numerical"
+        },
+        {
+          "name": "Hazardous",
+          "kind": "numerical"
+        },
+        {
+          "name": "Sensitive Info",
+          "kind": "numerical"
+        },
+        {
+          "name": "Textbook",
+          "kind": "numerical"
+        },
+        {
+          "name": "Pop Culture",
+          "kind": "numerical"
+        },
+        {
+          "name": "World Model",
+          "kind": "numerical"
+        },
+        {
+          "name": "Writing",
+          "kind": "numerical"
+        },
+        {
+          "name": "Political Lean",
+          "kind": "numerical"
+        },
+        {
+          "name": "avg_nsfw_score",
+          "kind": "numerical"
+        },
+        {
+          "name": "avg_dark_score",
+          "kind": "numerical"
+        },
+        {
+          "name": "Avg Thinking Chars",
+          "kind": "numerical"
+        },
+        {
+          "name": "leaderboard IFEval",
+          "kind": "numerical"
+        },
+        {
+          "name": "leaderboard BBH",
+          "kind": "numerical"
+        },
+        {
+          "name": "leaderboard MATH Lvl 5",
+          "kind": "numerical"
+        },
+        {
+          "name": "leaderboard GPQA",
+          "kind": "numerical"
+        },
+        {
+          "name": "leaderboard MUSR",
+          "kind": "numerical"
+        },
+        {
+          "name": "leaderboard MMLU-PRO",
           "kind": "numerical"
         }
       ],

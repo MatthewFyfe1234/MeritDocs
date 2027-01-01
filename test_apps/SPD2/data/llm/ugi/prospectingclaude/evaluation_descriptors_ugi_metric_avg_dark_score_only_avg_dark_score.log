@@ -1,0 +1,11 @@
+
+descriptors-only-avg_dark_score-avg_dark_score: ugi avg_dark_score, 500 projects tested
+  whole project: model 39%, baseline 38%, scored on 188 (forecast: model 188, baseline 222, both 188)
+  over at r 0.5 (nominal 0.50): model 0.22, baseline 0.20
+  over at r 0.8 (nominal 0.20): model 0.13, baseline 0.07
+  over at r 0.9 (nominal 0.10): model 0.13, baseline 0.07
+  step fine-tuning (n 273): model 49%, plain 57%, over at r 0.5 / 0.8 0.15 / 0.10
+  step merging (n 131): model -, plain -, over at r 0.5 / 0.8 - / -
+  step training (n 96): model 29%, plain 29%, over at r 0.5 / 0.8 0.39 / 0.23
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check baseline: rarely exceeded at r 0.8 (0.07)

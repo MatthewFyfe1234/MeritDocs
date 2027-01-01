@@ -1,0 +1,15 @@
+llm-training IFEval: 1709 projects taking merge, cut from every fold's past
+
+past-without-merge-IFEval: llm-training IFEval, 500 projects tested
+  whole project: model 26%, baseline 42%, scored on 145 (forecast: model 267, baseline 145, both 145)
+  over at r 0.5 (nominal 0.50): model 0.53, baseline 0.56
+  over at r 0.8 (nominal 0.20): model 0.30, baseline 0.45
+  over at r 0.9 (nominal 0.10): model 0.21, baseline 0.41
+  step continuing (n 16): model 47%, plain 54%, over at r 0.5 / 0.8 0.88 / 0.75
+  step fine-tuning (n 438): model 30%, plain 42%, over at r 0.5 / 0.8 0.44 / 0.27
+  step from-scratch (n 46): model 25%, plain 27%, over at r 0.5 / 0.8 0.56 / 0.28
+  on the 34 projects both forecast, none taking merge: ordinary 14.39 points, without 14.39; the ordinary less the cut +0.00 (+0.00 to +0.00)
+  by fold: merge's share of the past's records of IFEval; ordinary / without, n
+    2024 H2: 0.19; 15.59 / 15.59, 32
+    2025 H1: 0.38; 6.35 / 6.35, 2
+  pass mark (SNN.md 69) the interval below +0.25: passed

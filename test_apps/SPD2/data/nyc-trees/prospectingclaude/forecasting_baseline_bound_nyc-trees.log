@@ -1,0 +1,8 @@
+nyc-trees days, contexts off; running projects added to the baseline's past, a fold: 5097-8604; on the 476 projects all four forecast: typical error, ratio error, over at r 0.8
+  model as is       77%, 123%, 0.45
+  baseline as is    75%, 127%, 0.46
+  model bounded     66%, 107%, 0.35
+  baseline bounded  65%, 110%, 0.34
+  the model bounded against the baseline bounded: closer on 214, further on 252, sign test p 0.086, by fold p 0.500 (5 folds)
+  the model bounded against as it is: its median closer on 274, further on 194, sign test p 0.000252
+  the baseline bounded against as it is: its median closer on 279, further on 190, sign test p 4.61e-05

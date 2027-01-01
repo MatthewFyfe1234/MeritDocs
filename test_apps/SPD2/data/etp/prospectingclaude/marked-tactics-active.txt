@@ -1,0 +1,54 @@
+etp active at the draft, the delivered tasks marked by tactics, against the model's forecast
+delivering pull requests with their patches read: 449; a longer proof uses more tactics and takes more effort, so each tactic is compared within projects and 4 bands of Lean lines added
+grind:
+  without grind (302): median actual / forecast 1.00, over at r 0.8 0.28
+  with grind (86): median actual / forecast 1.00, over at r 0.8 0.29
+  within projects and bands of lines added (4 with 5+ of each, 83 tasks): over at r 0.8, with grind less without grind, +0.006
+aesop:
+  without aesop (352): median actual / forecast 1.00, over at r 0.8 0.27
+  with aesop (36): median actual / forecast 1.06, over at r 0.8 0.33
+  within projects and bands of lines added (3 with 5+ of each, 32 tasks): over at r 0.8, with aesop less without aesop, -0.199
+omega:
+  without omega (315): median actual / forecast 1.00, over at r 0.8 0.27
+  with omega (73): median actual / forecast 1.02, over at r 0.8 0.34
+  within projects and bands of lines added (4 with 5+ of each, 67 tasks): over at r 0.8, with omega less without omega, +0.017
+decide:
+  without decide (334): median actual / forecast 1.00, over at r 0.8 0.26
+  with decide (54): median actual / forecast 1.00, over at r 0.8 0.43
+  within projects and bands of lines added (4 with 5+ of each, 46 tasks): over at r 0.8, with decide less without decide, +0.008
+linarith:
+  without linarith (212): median actual / forecast 1.00, over at r 0.8 0.26
+  with linarith (176): median actual / forecast 1.00, over at r 0.8 0.30
+  within projects and bands of lines added (4 with 5+ of each, 171 tasks): over at r 0.8, with linarith less without linarith, -0.006
+nlinarith:
+  without nlinarith (319): median actual / forecast 1.00, over at r 0.8 0.28
+  with nlinarith (69): median actual / forecast 1.00, over at r 0.8 0.28
+  within projects and bands of lines added (3 with 5+ of each, 67 tasks): over at r 0.8, with nlinarith less without nlinarith, -0.007
+positivity:
+  without positivity (278): median actual / forecast 1.00, over at r 0.8 0.27
+  with positivity (110): median actual / forecast 1.00, over at r 0.8 0.30
+  within projects and bands of lines added (3 with 5+ of each, 105 tasks): over at r 0.8, with positivity less without positivity, -0.026
+norm_num:
+  without norm_num (243): median actual / forecast 1.00, over at r 0.8 0.26
+  with norm_num (145): median actual / forecast 1.02, over at r 0.8 0.31
+  within projects and bands of lines added (4 with 5+ of each, 141 tasks): over at r 0.8, with norm_num less without norm_num, +0.014
+ring:
+  without ring (239): median actual / forecast 1.00, over at r 0.8 0.25
+  with ring (149): median actual / forecast 1.03, over at r 0.8 0.33
+  within projects and bands of lines added (4 with 5+ of each, 143 tasks): over at r 0.8, with ring less without ring, +0.108
+field_simp:
+  without field_simp (298): median actual / forecast 1.00, over at r 0.8 0.27
+  with field_simp (90): median actual / forecast 1.00, over at r 0.8 0.32
+  within projects and bands of lines added (4 with 5+ of each, 90 tasks): over at r 0.8, with field_simp less without field_simp, +0.057
+gcongr:
+  without gcongr (307): median actual / forecast 1.00, over at r 0.8 0.24
+  with gcongr (81): median actual / forecast 1.51, over at r 0.8 0.43
+  within projects and bands of lines added (3 with 5+ of each, 73 tasks): over at r 0.8, with gcongr less without gcongr, +0.169
+bound:
+  without bound (347): median actual / forecast 1.00, over at r 0.8 0.26
+  with bound (41): median actual / forecast 1.52, over at r 0.8 0.43
+  within projects and bands of lines added (2 with 5+ of each, 34 tasks): over at r 0.8, with bound less without bound, +0.132
+simp:
+  without simp (135): median actual / forecast 1.00, over at r 0.8 0.23
+  with simp (253): median actual / forecast 1.01, over at r 0.8 0.30
+  within projects and bands of lines added (7 with 5+ of each, 159 tasks): over at r 0.8, with simp less without simp, -0.043

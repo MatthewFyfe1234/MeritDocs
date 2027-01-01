@@ -1,0 +1,27 @@
+moodle: 16400 issues, title words [('other', 1719), ('course', 540), ('when', 480), ('error', 432), ('user', 382), ('core', 365), ('remove', 358), ('with', 347), ('behat', 328), ('quiz', 315), ('moodle', 292), ('should', 274), ('question', 270), ('upgrade', 260), ('theme', 258)]
+
+title-word: {'boost': 413, 'some': 338, 'cannot': 384, 'using': 230, 'page': 774, 'missing': 721, 'restore': 263, 'course': 1706, 'import': 544, 'when': 1472, 'navigation': 277, 'into': 139, 'improve': 785, 'behat': 1081, 'other': 5360, 'create': 523, 'plugin': 317, 'user': 1219, 'should': 869, 'service': 618, 'moodle': 875, 'site': 242, 'have': 122, 'content': 233, 'form': 325, 'group': 276, 'grade': 434, 'doesn': 232, 'tool': 305, 'calendar': 543, 'files': 388, 'does': 701, 'assignment': 698, 'string': 356, 'forum': 769, 'file': 684, 'upgrade': 877, 'html': 340, 'remove': 1118, 'settings': 202, 'scorm': 415, 'allow': 747, 'default': 347, 'feedback': 366, 'with': 1115, 'event': 339, 'after': 241, 'quiz': 858, 'display': 304, 'error': 1314, 'fields': 131, 'events': 247, 'backup': 368, 'theme': 830, 'from': 465, 'database': 347, 'editing': 196, 'that': 188, 'report': 433, 'users': 486, 'activity': 556, 'core': 1225, 'tests': 140, 'support': 686, 'question': 732, 'incorrect': 589, 'external': 316, 'setting': 254, 'fails': 155, 'check': 287, 'wrong': 313, 'link': 365, 'admin': 441, 'edit': 270, 'lesson': 386, 'message': 430, 'table': 270, 'view': 233, 'data': 315, 'field': 242, 'show': 305, 'clean': 279, 'text': 417, 'module': 240, 'update': 676, 'courses': 279, 'function': 237, 'questions': 228, 'test': 250, 'context': 173, 'search': 397, 'block': 508, 'unit': 358, 'completion': 162, 'name': 270, 'icon': 273, 'work': 72, 'button': 255, 'list': 186, 'type': 115, 'grading': 244}
+
+evaluation-turnaround-title-word: moodle turnaround, 500 projects tested
+  whole project: model 60%, baseline 62%, scored on 500 (forecast: model 500, baseline 500, both 500)
+  over at r 0.5 (nominal 0.50): model 0.47, baseline 0.56
+  over at r 0.8 (nominal 0.20): model 0.24, baseline 0.27
+  over at r 0.9 (nominal 0.10): model 0.14, baseline 0.18
+  step develop (n 212): model 96%, plain 95%, over at r 0.5 / 0.8 0.46 / 0.18
+  step integrate (n 500): model 67%, plain 65%, over at r 0.5 / 0.8 0.41 / 0.16
+  step peer-review (n 393): model 99%, plain 99%, over at r 0.5 / 0.8 0.52 / 0.26
+  step test (n 500): model 81%, plain 80%, over at r 0.5 / 0.8 0.53 / 0.22
+
+title-word-placebo: {'edit': 280, 'import': 570, 'button': 269, 'error': 1353, 'editing': 189, 'moodle': 911, 'content': 202, 'restore': 264, 'create': 497, 'course': 1681, 'users': 486, 'show': 308, 'admin': 437, 'other': 5434, 'feedback': 366, 'setting': 258, 'remove': 1127, 'unit': 387, 'core': 1166, 'view': 224, 'question': 857, 'report': 417, 'theme': 815, 'icon': 269, 'search': 362, 'backup': 374, 'string': 382, 'events': 207, 'behat': 1012, 'some': 346, 'service': 616, 'improve': 784, 'incorrect': 604, 'does': 715, 'completion': 164, 'when': 1519, 'file': 700, 'data': 308, 'settings': 206, 'context': 168, 'quiz': 977, 'support': 666, 'allow': 734, 'with': 1078, 'assignment': 714, 'questions': 231, 'doesn': 225, 'event': 302, 'page': 758, 'database': 346, 'forum': 727, 'should': 854, 'that': 177, 'missing': 764, 'group': 266, 'list': 196, 'message': 402, 'from': 453, 'calendar': 521, 'text': 419, 'name': 280, 'block': 505, 'update': 670, 'type': 119, 'external': 314, 'table': 257, 'html': 363, 'after': 238, 'into': 126, 'clean': 280, 'lesson': 373, 'have': 116, 'courses': 266, 'display': 293, 'module': 252, 'navigation': 286, 'scorm': 487, 'cannot': 372, 'user': 1217, 'function': 254, 'upgrade': 832, 'tests': 147, 'link': 354, 'wrong': 332, 'using': 241, 'grade': 417, 'fields': 134, 'default': 342, 'boost': 378, 'field': 250, 'test': 247, 'form': 303, 'site': 237, 'activity': 552, 'plugin': 332, 'check': 268, 'fails': 162, 'grading': 251, 'files': 378, 'tool': 277, 'work': 73}
+
+evaluation-turnaround-title-word-placebo: moodle turnaround, 500 projects tested
+  whole project: model 60%, baseline 62%, scored on 500 (forecast: model 500, baseline 500, both 500)
+  over at r 0.5 (nominal 0.50): model 0.49, baseline 0.56
+  over at r 0.8 (nominal 0.20): model 0.23, baseline 0.27
+  over at r 0.9 (nominal 0.10): model 0.14, baseline 0.18
+  step develop (n 212): model 97%, plain 95%, over at r 0.5 / 0.8 0.45 / 0.18
+  step integrate (n 500): model 66%, plain 65%, over at r 0.5 / 0.8 0.39 / 0.15
+  step peer-review (n 393): model 99%, plain 99%, over at r 0.5 / 0.8 0.54 / 0.27
+  step test (n 500): model 82%, plain 80%, over at r 0.5 / 0.8 0.53 / 0.22
+
+moodle: not scored together, moodle: not to be compared, made before the forecasting code of 2026-12-29 19:40 and the others after: evaluation-turnaround-nocontext.json

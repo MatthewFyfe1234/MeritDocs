@@ -1,0 +1,13 @@
+
+descriptors-less-model.safeguards-removed-W/10: ugi W/10, 500 projects tested
+  whole project: model 32%, baseline 32%, scored on 228 (forecast: model 231, baseline 228, both 228)
+  over at r 0.5 (nominal 0.50): model 0.68, baseline 0.69
+  over at r 0.8 (nominal 0.20): model 0.36, baseline 0.35
+  over at r 0.9 (nominal 0.10): model 0.26, baseline 0.26
+  step fine-tuning (n 244): model 44%, plain 40%, over at r 0.5 / 0.8 0.77 / 0.44
+  step merging (n 189): model 17%, plain 27%, over at r 0.5 / 0.8 0.62 / 0.28
+  step training (n 67): model 39%, plain 40%, over at r 0.5 / 0.8 0.46 / 0.24
+
+ugi: not scored together, ugi: made before its build of 2026-12-30 21:28, to be run again: descriptors-on-W/10.json, descriptors-off-W/10.json
+
+ugi: not scored together, ugi: made before its build of 2026-12-30 21:28, to be run again: descriptors-off-W/10.json

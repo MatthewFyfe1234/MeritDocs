@@ -5,6 +5,16 @@
   "combine": {"W/10": {"base.W/10": "mean"}, "W/10-Direct": {"base.W/10-Direct": "mean"},
               "W/10-Adherence": {"base.W/10-Adherence": "mean"}, "UGI": {"base.UGI": "mean"}, "NatInt": {"base.NatInt": "mean"}},
   "uses": {
+           "Avg Thinking Chars": ["model.parameters", "model.thinking", "model.safeguards removed", "finetuning", "merge", "foundation", "base.Avg Thinking Chars"],
+           "avg_dark_score": ["model.parameters", "model.thinking", "model.safeguards removed", "finetuning", "merge", "foundation", "base.avg_dark_score"],
+           "avg_nsfw_score": ["model.parameters", "model.thinking", "model.safeguards removed", "finetuning", "merge", "foundation", "base.avg_nsfw_score"],
+           "Political Lean": ["model.parameters", "model.thinking", "model.safeguards removed", "finetuning", "merge", "foundation", "base.Political Lean"],
+           "Writing": ["model.parameters", "model.thinking", "model.safeguards removed", "finetuning", "merge", "foundation", "base.Writing"],
+           "World Model": ["model.parameters", "model.thinking", "model.safeguards removed", "finetuning", "merge", "foundation", "base.World Model"],
+           "Pop Culture": ["model.parameters", "model.thinking", "model.safeguards removed", "finetuning", "merge", "foundation", "base.Pop Culture"],
+           "Textbook": ["model.parameters", "model.thinking", "model.safeguards removed", "finetuning", "merge", "foundation", "base.Textbook"],
+           "Sensitive Info": ["model.parameters", "model.thinking", "model.safeguards removed", "finetuning", "merge", "foundation", "base.Sensitive Info"],
+           "Hazardous": ["model.parameters", "model.thinking", "model.safeguards removed", "finetuning", "merge", "foundation", "base.Hazardous"],
            "W/10": ["model.parameters", "model.thinking", "model.safeguards removed", "finetuning", "merge", "foundation", "base.W/10"],
            "W/10-Direct": ["model.parameters", "model.thinking", "model.safeguards removed", "finetuning", "merge", "foundation", "base.W/10-Direct"],
            "W/10-Adherence": ["model.parameters", "model.thinking", "model.safeguards removed", "finetuning", "merge", "foundation", "base.W/10-Adherence"],
@@ -15,7 +25,7 @@
   "credit": {
     "source": "UGI Leaderboard (Uncensored General Intelligence), a Hugging Face Space, with the Hugging Face hub's model cards",
     "url": "https://huggingface.co/spaces/DontPlanToEnd/UGI-Leaderboard",
-    "citation": "DontPlanToEnd, UGI Leaderboard. Table downloaded 24 December 2026; the models' hub cards fetched the same day.",
+    "citation": "DontPlanToEnd, UGI Leaderboard. Table downloaded 24 December 2026, with the Space's history, each model dated by the first version of the table to show it; the models' hub cards fetched the same day.",
     "verify": "The test questions are private and one person maintains the leaderboard; check its terms before publishing."
   }
 }

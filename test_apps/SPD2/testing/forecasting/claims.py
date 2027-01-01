@@ -8,7 +8,8 @@ recorded value, and the steps' total.
                  the steps' log errors within projects; the share of steps, and of projects' totals, over r 0.8
    interaction   co-selected nodes interact, so projects selecting more nodes, or a rarer combination, run over the
                  additive forecast: rank correlation of the project's log error with its distinct nodes, and with
-                 how many other projects select the same set of nodes
+                 how many other projects select the same set of nodes; and with its instances, where a node is
+                 selected more than once (2026-12-30)
    order         order inherited from the products passed: the project's elapsed value forecast along paths (the
                  dataset's operators) against the steps' plain sum, for a metric accumulated as time
    percentiles   a percentile of a sum is not a sum of percentiles: the total read at r 0.8 from the summed
@@ -81,7 +82,8 @@ def collect(dataset, metric, per_fold, cap=CAP, medians=False):
                       else (lambda v: array("d", v)))    # the same samples in a quarter of the memory
             rows.append({"project": i, "actual": done[i][0], "recorded": done[i][1], "path": packed(path),
                          "steps": {s: packed(v) for s, v in steps.items()}, "total": packed(summed),
-                         "order": order, "nodes": len(nodes[i]), "alike": sets[nodes[i]] - 1})
+                         "order": order, "nodes": len(nodes[i]), "alike": sets[nodes[i]] - 1,
+                         "instances": len(M["selections"][i].instances)})
     return M, rows
 
 
@@ -118,6 +120,12 @@ def report(dataset, metric, rows, timed, say):
             f"{st.mean(beyond(r['actual'], percentile(r['path'], R)) for r in sorted(rows, key=lambda r: -r['nodes'])[:max(1, len(rows) // 4)]):.2f}"
             f", the rarest quarter "
             f"{st.mean(beyond(r['actual'], percentile(r['path'], R)) for r in sorted(rows, key=lambda r: r['alike'])[:max(1, len(rows) // 4)]):.2f}")
+    # the selection's size (2026-12-30, data/<dataset>/testing-ideas.md, From EVIDENCE.md): its instances, where a
+    # node is selected many times (the mines' violations), which distinct nodes do not count
+    if len({r["instances"] for r in pos}) > 1 and any(r["instances"] != r["nodes"] for r in pos):
+        say(f"  interaction, by the selection's instances: rank correlation {shown(spearman([r['instances'] for r in pos], err))}"
+            f"; over r 0.8 for the quarter with most instances "
+            f"{st.mean(beyond(r['actual'], percentile(r['path'], R)) for r in sorted(rows, key=lambda r: -r['instances'])[:max(1, len(rows) // 4)]):.2f}")
     # order
     if timed:
         typical = lambda f: st.median(error(r["actual"], percentile(f(r), 0.5)) for r in rows)   # 0 or less a miss

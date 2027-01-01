@@ -11,4 +11,9 @@ descriptors-backoff20-less-base.IFEval-IFEval: llm-training IFEval, 500 projects
   Checks (scores that may be broken rather than poor; look before writing up):
       check model: exceeded at r 0.8 in 0.55
 
-llm-training: not scored together, llm-training: made before its build of 2026-12-29 11:38, to be run again: descriptors-off-IFEval.json
+llm-training, whole project: typical error, each run on what it forecast | on the 316 projects every run forecast, with the share over at r 0.8
+  backoff 20: 316 of 500 forecast, 25% | 25%, 0.32
+  backoff 20 less base.IFEval: 320 of 500 forecast, 38% | 38%, 0.52
+  off: 322 of 500 forecast, 40% | 40%, 0.37
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check backoff 20 less base.IFEval: exceeded at r 0.8 in 0.52

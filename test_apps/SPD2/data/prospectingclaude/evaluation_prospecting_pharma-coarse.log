@@ -23,9 +23,4 @@ evaluation-hours-weekpart-fallback: pharma hours, 500 projects tested
   step production (n 500): model 3%, plain 52%, over at r 0.5 / 0.8 0.45 / 0.24
   step start-up (n 500): model 19%, plain 20%, over at r 0.5 / 0.8 0.53 / 0.25
 
-pharma, whole project: typical error, each run on what it forecast | on the 468 projects every run forecast, with the share over at r 0.8
-  none: 468 of 500 forecast, 5% | 5%, 0.22
-  weekday: 468 of 500 forecast, 5% | 5%, 0.26
-  weekpart: 468 of 500 forecast, 4% | 4%, 0.24
-  weekday, fallback: 468 of 500 forecast, 5% | 5%, 0.26
-  weekpart, fallback: 468 of 500 forecast, 4% | 4%, 0.24
+pharma: not scored together, pharma: not to be compared, made before the forecasting code of 2026-12-29 19:40 and the others after: evaluation-hours-none.json, evaluation-hours-weekday.json

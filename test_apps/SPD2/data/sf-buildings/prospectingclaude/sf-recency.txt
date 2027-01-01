@@ -72,7 +72,18 @@ evaluation-days-recency-bounded: sf-buildings days, 500 projects tested
   Checks (scores that may be broken rather than poor; look before writing up):
       check baseline: exceeded at r 0.8 in 0.57
 
-sf-buildings: not scored together, sf-buildings: made before its build of 2026-12-28 23:58, to be run again: evaluation-days-nocontext.json
+sf-buildings, whole project: typical error, each run on what it forecast | on the 451 projects every run forecast, with the share over at r 0.8
+  none: 478 of 500 forecast, 91% | 90%, 0.54
+  last 90 days: 465 of 500 forecast, 79% | 78%, 0.47
+  placebo 1: 462 of 500 forecast, 89% | 89%, 0.53
+  placebo 2: 462 of 500 forecast, 86% | 86%, 0.52
+  placebo 3: 460 of 500 forecast, 87% | 87%, 0.55
+  running stages counted: 483 of 500 forecast, 68% | 68%, 0.42
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check none: exceeded at r 0.8 in 0.54
+      check placebo 1: exceeded at r 0.8 in 0.53
+      check placebo 2: exceeded at r 0.8 in 0.52
+      check placebo 3: exceeded at r 0.8 in 0.55
 
 the last 90 days, permit by permit on the 451: closer, further, sign test p
   against none: 256, 186, p 0.001

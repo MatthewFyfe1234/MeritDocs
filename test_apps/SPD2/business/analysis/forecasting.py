@@ -7,7 +7,7 @@ from bisect import insort
 from typing import NamedTuple
 
 from business import implementation
-from business.implementation import contexts, fitting, risk, sampling
+from business.implementation import combining, contexts, fitting, risk, sampling
 from business.implementation.fitting import matching as alike
 from business.implementation.sampling import SAMPLES
 from business.structure.derivation import served
@@ -179,8 +179,8 @@ def distribution(s, m, i, trace, selections, mu, T, context=None, uses=None, com
         return None
     also, own, kinds, used, describe, key, x = read
     memo = {} if memo is None else memo
-    points, values, group, shares = _matching(s, m, i, trace, selections, mu, T, context, depends, memo, also,
-                                              uses, combine, own, key, describe, used, product)
+    points, values, group, shares, everyone = _matching(s, m, i, trace, selections, mu, T, context, depends, memo,
+                                                        also, uses, combine, own, key, describe, used, product)
     matching = lambda: [(p, px, y) for p, px, y in points if p != i]   # read only where the fit kept does not serve
     none = all(p == i for p, _, _ in points[:2])         # none but i's own
     letting = None
@@ -210,7 +210,7 @@ def distribution(s, m, i, trace, selections, mu, T, context=None, uses=None, com
         ys = [y for _, _, y in matching()]               # with the step's base rate
         return alike.base_rate(ys, every(), rng, samples)
     (fit, options), found = fitting.chosen(T), None
-    ask = fitting.Asked(i, seed, trace, selections, T)
+    ask = fitting.Asked(i, seed, trace, selections, T, m, key[1], everyone, key)
     if group is not None:                                # the group's fit kept, i's point taken out of it
         found = fit.group_samples(memo, group[0], group[1], i, x, rng, samples, options, ask)
     if found is None:
@@ -237,8 +237,8 @@ def effects(s, m, i, trace, selections, mu, T, context=None, uses=None, combine=
         return None
     also, own, kinds, used, describe, key, x = read
     memo = {} if memo is None else memo
-    points, _, _, _ = _matching(s, m, i, trace, selections, mu, T, context, depends, memo, also, uses, combine,
-                                own, key, describe, used, product)
+    points, _, _, _, _ = _matching(s, m, i, trace, selections, mu, T, context, depends, memo, also, uses, combine,
+                                   own, key, describe, used, product)
     rows = [(px, y) for p, px, y in points if p != i]
     if not rows or isinstance(rows[0][1], str):
         return None
@@ -322,7 +322,7 @@ def _reading(s, i, selections, mu, T, uses, combine, depends, at):
         group = tuple((d, tuple(sorted(D[d]))) for d in names if kinds[d] == "categorical")
         numerical = [d for d in names if kinds[d] == "numerical"]
         counted = [x for x in sorted(n) if used(x)]
-        inputs = [combine.get(d, sum)(D[d]) for d in numerical] + [n[x] for x in counted]
+        inputs = [combining.combined(combine.get(d, sum), d, D) for d in numerical] + [n[x] for x in counted]
         return (group, tuple(numerical), tuple(counted)), inputs
 
     key, x = describe(own, numbers(s, i, selections, mu))
@@ -475,6 +475,9 @@ def _matching(s, m, i, trace, selections, mu, T, context, depends, memo, also, u
             held.discard(p)
     def shares(d, v):                                    # the past projects at the step holding v of descriptor d
         return sum(sum(q != i for q, _, _ in members) for g, members in groups.items() if dict(g[0]).get(d) == v)
+    def everyone(whole=False):                           # every past point at the step, (its numerical inputs' names,
+        return [(g if whole else g[1], px, y)            # inputs, value); whole, its description in place of the
+                for g, members in groups.items() for q, px, y in members if q != i]   # names (categorical values too)
     served_i = {x.node for x in served(s, selections[i], mu)}
     unbound = {(x, d.name) for x in served_i for d in T.nodes[x].descriptors
                if (x, d.name) not in own and used((x, d.name))}
@@ -482,7 +485,7 @@ def _matching(s, m, i, trace, selections, mu, T, context, depends, memo, also, u
         merged = ("merged", reading, key, frozenset(unbound))
         kept = memo.get(merged) if sampling.kept(context) else None
         if kept is not None and kept[0] == len(values):  # the same points as another project leaving these unbound
-            return kept[1], values, (merged, kept[1]), shares
+            return kept[1], values, (merged, kept[1]), shares, everyone
         mine = dict(key[0])
         found = []
         for g, members in groups.items():
@@ -499,6 +502,6 @@ def _matching(s, m, i, trace, selections, mu, T, context, depends, memo, also, u
             if sampling.kept(context):
                 memo[merged] = (len(values), found)
                 _used(memo, reading, len(found))
-            return found, values, (merged, found) if sampling.kept(context) else None, shares
+            return found, values, (merged, found) if sampling.kept(context) else None, shares, everyone
     group = ((reading, key), groups[key]) if sampling.kept(context) and key in groups else None
-    return groups.get(key, []), values, group, shares
+    return groups.get(key, []), values, group, shares, everyone

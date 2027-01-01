@@ -117,6 +117,10 @@ issues, tested for a second mode holding 5% or more of the records): development
 against 19), gone with the weekday, a random weekday leaving it, though the weekday does not tell its sides apart
 beyond shuffles (Cramer's V 0.12, shuffles as high 0.28). Review and integration unimodal throughout.
 
+The title's commonest word as context, 16,400 issues (moodle-title-words.txt): 60% against the baseline's 62%, and the
+same words dealt at random give 60% too. The title tells nothing. The run without context predates the forecasting
+code of 2026-12-29, so it is not compared.
+
 ## Executors
 
 The person's own past records against everyone's, and the two mixed with own's share h / (h + k), best k shown
@@ -137,10 +141,10 @@ integration with 100+ past records 0.20 against everyone's 0.15, 20-100 0.30 aga
 against 0.19-0.24 everyone's, level. The tester's own record sharpens testing, a few points to thirteen, at little
 cost to calibration; the integrator's barely, and runs over more.
 
-Over all tests, whatever the agent's past (executors-weighted.txt, the all-tests row, 2026-11-30): integration
-everyone's 69% (0.15 over at r 0.8), own 70% (0.20), mixed at k 20 69% (0.20), on 2,129; testing everyone's 82%
-(0.19), own 77% (0.22), mixed 78% (0.21), on 2,000; development and peer review within two points either way. The
-agent's own record gains 4-5 points at testing and nothing at integration, and costs a few points of calibration at
+Over all tests, whatever the agent's past (executors-weighted.txt, the all-tests row, rerun 2026-12-29): integration
+everyone's 67% (0.14 over at r 0.8), own 67% (0.19), mixed at k 20 67% (0.19), on 2,147; testing everyone's 80%
+(0.19), own 77% (0.21), mixed 79% (0.20), on 1,987; development and peer review within a point either way. The
+agent's own record gains 3 points at testing and nothing at integration, and costs a few points of calibration at
 both. As context on the main forward run, mixed in at h / (h + 20) (two-contexts.txt): integration 67% to 68%, 0.16
 to 0.23; testing 76% to 73%, 0.21 to 0.24.
 
@@ -396,9 +400,31 @@ Type and priority split 10 issues too thin: fewer forecast, and those worse. Fro
 
 Capped without them (learning-curve-bounded-cap.txt): as uncapped, 85% against 95% from 10, 69% against 71% from all.
 With them and the fallback, each dropped where its value has no past, the reference class's where fewer than 20
-match (learning-curve-bounded-cap-type-priority-fallback.txt): all 400 forecast from 10, the model 92% (0.44) against
+match (learning-curve-bounded-cap-type-priority-fallback.txt): all 400 forecast from 10, the model 93% (0.44) against
 95% (0.37); from all 68% (0.26) against 71% (0.32). The fallback restores every forecast; the model stays worse from
 10 than without the descriptors.
+
+### The specification re-stated
+
+On 901 estimated issues (marked-restated-turnaround.txt): those with a title, description or story points changed after
+estimation (400) 1.12 times their forecast, 0.55 over the median, against 1.01 and 0.51; within type and priority no
+difference (0.000, 352 issues).
+
+### Contracts re-issued with a new date
+
+16,400 issues by their fix version (marked-fix-version-turnaround.txt): taken off and replaced during the work on 7,040,
+before it on 200, after it on 935, never on 8,214. Against the forecast all alike (0.93 to 0.98 times, 0.46 to 0.49
+over the median); within type and priority −0.04 to +0.04.
+
+### Rework as a likelihood
+
+Failed as a 0 or 1 (categorical.txt): at peer review, 370 forecast, 66% failed, the model's chance 0.76, Brier 0.231
+against the base rate's 0.225 (skill −0.02); at test, 490, 3% failed, 0.031 against 0.032 (+0.03).
+
+### The arcs
+
+The master varied (master-sensitivity.txt, 2026-12-30): its arcs are the moves the issues make, none reasoned, and no
+job has more than one step, so there is nothing to vary. As built 82% on 300 issues, scored on their elapsed time.
 
 ## Reading
 

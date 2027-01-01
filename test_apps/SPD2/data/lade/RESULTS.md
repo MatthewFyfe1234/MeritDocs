@@ -34,6 +34,10 @@ Against placebos (lade-placebo.txt, rerun with the placebo fixed): on 415 pickup
 hour (24 values shuffled across the records' times, four draws) 30-34%. The hour's gain is within what a meaningless
 split gives.
 
+The weekday and the month, each against its own placebo (tally, rerun 2026-12-31, 200 pickups every run forecast):
+none 31%, the weekday 26% against its placebo's 30%, the month 31% against 29%. The weekday gains 4 points beyond a
+meaningless split; the month nothing.
+
 Within each courier's own pickups (within-agent.txt; the share of the log minutes the hour explains among one
 courier's pickups, against shuffles within the courier): 12.6%, against 12.1% across everyone and 0.0% for the
 shuffles. The hour is a real difference within a courier, not who works when, though as context it gains a point.
@@ -141,6 +145,39 @@ against 189, p 0.54). Under the one rule, capped, and with the past settled (bas
 
 The area type is read already (learning-curve-bounded-cap-categorical.txt, 2026-12-09): as before. From 10, both
 forecast 321 of 400, 50% (0.37 over at r 0.8) against 47% (0.37); from all, 30% (0.12) against 29% (0.12).
+
+### The window broken
+
+Region 108, 31,391 pickups, 29.9% before the window opens; 87% of 12,746 area-days have one courier (early.txt). On the
+7,513 pickups of area-days with two or more, each against the area-day's other couriers: a courier's early share holds
+from the first half of the dates to the second (+0.89, 7 couriers with 30 or more in each; 2 of 200 worlds with the
+names dealt within area-days as high), and couriers differ beyond chance (standard deviation 0.103 over 13 couriers, 0
+of 200).
+
+Forecast at acceptance, the chance of an early pickup (early-forecast.txt, 30,391 pickups): the area's share scores a
+Brier skill of +0.033 over the overall share, the area and the courier +0.031. The courier, plain in the halves, adds
+nothing to the chance once the area is known. On area-days with two or more couriers (7,291) the courier adds a
+little, +0.038 against the area's +0.034. Couriers do not keep to one area: nearly every pickup by a courier with 50
+before is in an area holding under half of them, so the area does not stand in for the courier; the habit is the
+courier's, too small to sharpen the chance.
+
+### Fatigue
+
+A pickup's place in the courier's day, against its log ratio to the forecast within the area-day (fatigue.txt, 25,594
+pickups): correlation +0.007, no trend across 0-4, 5-14, 15-29 and 30 or more before it. Nothing.
+
+### The pickup time against the GPS
+
+A GPS fix at the pickup on 82% of 31,391 (reconciled.txt), a median 65 m from the stop, in the same minute as the
+recorded time on 81%. Forecasts score alike whether the fix agrees, disagrees or is missing (typical error 30%, 31%,
+32%), but pickups whose fix disagrees run 0.24 over r 0.8 against 0.15 where it agrees and 0.20 where it is missing.
+Nearly all disagree by place, the fix over 200 m from the stop at the recorded minute (1,901 of 2,000; 0.24); 99 by
+time (0.26). Rescored with the fix's time as the pickup's, the same 0.24. The time is recorded right; a pickup made away
+from the stop is the harder to forecast, a quality flag on the record.
+
+### The window as the term
+
+2,521 windows (terms.txt), all but a few met: nothing to forecast.
 
 ## Reading
 

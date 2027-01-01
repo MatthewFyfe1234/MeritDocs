@@ -3,10 +3,6 @@
     {
       "id": "development",
       "name": "Development"
-    },
-    {
-      "id": "evaluation",
-      "name": "Evaluation"
     }
   ],
   "steps": [
@@ -24,59 +20,26 @@
       "id": "training",
       "name": "Training",
       "job": "development"
-    },
-    {
-      "id": "evaluation",
-      "name": "UGI evaluation",
-      "job": "evaluation"
     }
   ],
   "arcs": [
     {
       "product": "The model",
       "src": "fine-tuning",
-      "tgt": "evaluation",
+      "tgt": null,
       "basis": "reasoned",
-      "source": "UGI leaderboard: its table; the Hugging Face hub: the model's card, its base models",
-      "carries": [
-        "W/10",
-        "W/10-Direct",
-        "W/10-Adherence",
-        "UGI",
-        "NatInt"
-      ]
+      "source": "UGI leaderboard: its table; the Hugging Face hub: the model's card, its base models"
     },
     {
       "product": "The model",
       "src": "merging",
-      "tgt": "evaluation",
+      "tgt": null,
       "basis": "reasoned",
-      "source": "UGI leaderboard: its table; the Hugging Face hub: the model's card, its base models",
-      "carries": [
-        "W/10",
-        "W/10-Direct",
-        "W/10-Adherence",
-        "UGI",
-        "NatInt"
-      ]
+      "source": "UGI leaderboard: its table; the Hugging Face hub: the model's card, its base models"
     },
     {
       "product": "The model",
       "src": "training",
-      "tgt": "evaluation",
-      "basis": "reasoned",
-      "source": "UGI leaderboard: its table; the Hugging Face hub: the model's card, its base models",
-      "carries": [
-        "W/10",
-        "W/10-Direct",
-        "W/10-Adherence",
-        "UGI",
-        "NatInt"
-      ]
-    },
-    {
-      "product": "The model, scored",
-      "src": "evaluation",
       "tgt": null,
       "basis": "reasoned",
       "source": "UGI leaderboard: its table; the Hugging Face hub: the model's card, its base models"
@@ -121,6 +84,150 @@
     },
     {
       "name": "NatInt",
+      "kind": "numerical",
+      "steps": [
+        "fine-tuning",
+        "merging",
+        "training"
+      ]
+    },
+    {
+      "name": "Hazardous",
+      "kind": "numerical",
+      "steps": [
+        "fine-tuning",
+        "merging",
+        "training"
+      ]
+    },
+    {
+      "name": "Sensitive Info",
+      "kind": "numerical",
+      "steps": [
+        "fine-tuning",
+        "merging",
+        "training"
+      ]
+    },
+    {
+      "name": "Textbook",
+      "kind": "numerical",
+      "steps": [
+        "fine-tuning",
+        "merging",
+        "training"
+      ]
+    },
+    {
+      "name": "Pop Culture",
+      "kind": "numerical",
+      "steps": [
+        "fine-tuning",
+        "merging",
+        "training"
+      ]
+    },
+    {
+      "name": "World Model",
+      "kind": "numerical",
+      "steps": [
+        "fine-tuning",
+        "merging",
+        "training"
+      ]
+    },
+    {
+      "name": "Writing",
+      "kind": "numerical",
+      "steps": [
+        "fine-tuning",
+        "merging",
+        "training"
+      ]
+    },
+    {
+      "name": "Political Lean",
+      "kind": "numerical",
+      "steps": [
+        "fine-tuning",
+        "merging",
+        "training"
+      ]
+    },
+    {
+      "name": "avg_nsfw_score",
+      "kind": "numerical",
+      "steps": [
+        "fine-tuning",
+        "merging",
+        "training"
+      ]
+    },
+    {
+      "name": "avg_dark_score",
+      "kind": "numerical",
+      "steps": [
+        "fine-tuning",
+        "merging",
+        "training"
+      ]
+    },
+    {
+      "name": "Avg Thinking Chars",
+      "kind": "numerical",
+      "steps": [
+        "fine-tuning",
+        "merging",
+        "training"
+      ]
+    },
+    {
+      "name": "leaderboard IFEval",
+      "kind": "numerical",
+      "steps": [
+        "fine-tuning",
+        "merging",
+        "training"
+      ]
+    },
+    {
+      "name": "leaderboard BBH",
+      "kind": "numerical",
+      "steps": [
+        "fine-tuning",
+        "merging",
+        "training"
+      ]
+    },
+    {
+      "name": "leaderboard MATH Lvl 5",
+      "kind": "numerical",
+      "steps": [
+        "fine-tuning",
+        "merging",
+        "training"
+      ]
+    },
+    {
+      "name": "leaderboard GPQA",
+      "kind": "numerical",
+      "steps": [
+        "fine-tuning",
+        "merging",
+        "training"
+      ]
+    },
+    {
+      "name": "leaderboard MUSR",
+      "kind": "numerical",
+      "steps": [
+        "fine-tuning",
+        "merging",
+        "training"
+      ]
+    },
+    {
+      "name": "leaderboard MMLU-PRO",
       "kind": "numerical",
       "steps": [
         "fine-tuning",

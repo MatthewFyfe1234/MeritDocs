@@ -82,10 +82,10 @@ tested, the rest kept to train on; transfer-half.txt; steps, at 100 of its own o
 
 Each project's own tasks are better from 10 to 30 of them. Over at r 0.8: own 0.16-0.25, the others 0.03-0.30.
 
-The two mixed at each step, the project's own share h / (h + 20) (transfer-half-mix.txt, rerun 2026-12-07): from 30
-of its own within 1 to 5 points of its own in three projects (10881 45% against 44%; 7588 63% against 58%; 13893 53%
-against 54%), better in one (9838 76% against 95%), 15 points worse in Laos (4944, 72% against 57%); below the
-others' in every project, 0.11-0.29 over at r 0.8 (rerun 2026-12-17). At 10 of its own Laos mixed reaches 363%, the
+The two mixed at each step, the project's own share h / (h + 20) (transfer-half-mix.txt, rerun 2026-12-30): from 30
+of its own within 1 to 5 points of its own in three projects (10881 46% against 44%; 7588 63% against 58%; 13893 53%
+against 54%), better in one (9838 75% against 95%), 15 points worse in Laos (4944, 72% against 57%); below the
+others' in every project, 0.12-0.28 over at r 0.8. At 10 of its own Laos mixed reaches 361%, the
 others' forecasts there near zero.
 
 ## Further tests
@@ -109,6 +109,14 @@ Self-selection (testing/sources/hot/selection.py, selection.txt):
 The fast validators are also the most active, so the third shows the fast ending up with the work, not that the
 faster of those who looked at a task took it: who looked is not recorded.
 
+Volunteers do not pick to their own advantage (advantage-work.txt, 1,500 picks): the picked task's place among those
+open by the picker's own forecast work is 0.60 at mapping (0.58 to 0.63), 0.52 at validation, where 0.5 means it plays
+no part. Mappers lean slightly toward tasks that are long for them. The same picks placed by the task's size as
+everyone's forecast reads it and by its number: mappers take the shorter (0.44, 0.42 to 0.46) and the lower numbered
+(0.44); validators by number alone (0.46). Mappers pick tasks short for everyone and work down the grid; the 0.60 is
+likely that a picker's own forecast leans to their own level, so a task short for everyone reads relatively long for
+them.
+
 ### The model on the same records as the baseline
 
 The model on the same records as the baseline (finished-only.txt, rerun 2026-12-05): cut to the finished tasks'
@@ -118,7 +126,7 @@ lead is entirely the records of tasks still open, which only the steps can use.
 ### The validation's outcome as a categorical metric
 
 The validation's outcome as a categorical metric, with the step's base rate mixed in where few tasks match
-(categorical.txt, rerun 2026-11-26): invalidated, Brier skill +0.08 on the 50 tasks forecast (4% invalidated; the
+(categorical.txt, rerun 2026-12-30): invalidated, Brier skill +0.08 on the 50 tasks forecast (4% invalidated; the
 others' project had no earlier week); bad imagery at mapping +0.57 on 60, none of which had it, so nothing to forecast.
 
 ### Each context with and without the descriptors
@@ -286,6 +294,24 @@ finding.
 The project is read already (learning-curve-bounded-cap-categorical.txt, 2026-12-09): as before. From 10, both
 forecast 160 of 400, neither usable (the typical error unbounded, 0.99 over at r 0.8); from all, both 80 of 200,
 1340% (0.84) against 1358% (0.85).
+
+### Extension by splitting
+
+Mapping against its forecast (splits-work.txt, 2,482 tasks): parts split before any mapping (152) 0.48 times, over r
+0.8 0.13; split during the first mapping (298) 0.88, 0.36; split after an invalidation (499) 1.28, 0.42, rework; never
+split (1,533) 1.20, 0.15. Within 3 projects, parts (rework left out) 15.7 points more over than tasks never split.
+Parts split during the work, less the hours locked before the split (218): 0.23 times, 0.08 over. Counted from the
+split, a part runs short of the whole task's forecast; its excess over r 0.8 is the hours before it.
+
+### The validator's level
+
+50 tasks with the validator's level (validator-level.txt): skill against the base rate +0.08 from everyone, +0.03 by
+level. Too few to read. The mapper's level, on the same 50 (mapper-level.txt): +0.08 from everyone, +0.02 by level.
+
+### The arcs
+
+The master varied (master-sensitivity.txt, 2026-12-30): mapping then validation, no reasoned arc and no job of more
+than one step, so there is nothing to vary.
 
 ## Reading
 

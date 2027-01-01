@@ -3,7 +3,7 @@
 import csv
 import statistics as st
 from dataclasses import replace
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from simulation import evaluation, results
 from testing.agents import executors
@@ -342,3 +342,279 @@ def contexts():
     """Load, the worker's day and time elapsed as contexts (simulation.contexting), before the re-specification."""
     from simulation.contexting import explore
     explore("levy", "hours", "hours", None, "evaluation-hours-none.json", ["load", "agentday", "elapsed"])
+
+
+def lots():
+    """Products in lots (2026-12-30, data/levy/testing-ideas.md, Products on the arcs): the master lets a step start
+       once its last input arrives; here an order passes between operations in lots, the next step often starting on
+       the first. Each order that reached packing, its steps in the route's order (importers.import_levy.ROUTE), each
+       step's span its earliest report's start to its latest report's end (preparation.step_times).
+
+          pairs   per consecutive pair of an order's steps, the share where the next began before the previous
+                  ended, and where it did, how far into the previous step's span (0 its start, 1 its end), median
+          span    the order's span, its first start to its last end, against its span by order: each step begun no
+                  sooner than the one before it ended, keeping its own span and any wait before it, as the master's
+                  elapsed time reads; the ratio's median and quartiles, by the order's quantity in halves, lots
+                  saving more on the larger"""
+    import sys
+    import business
+    import preparation
+    from importers import import_levy as L
+    M = business.load_model("levy")
+    times, S = preparation.step_times(M), M["selections"]
+    print("levy: reading each order's steps", file=sys.stderr, flush=True)
+    qty = {i: next(x.values["quantity"] for x in S[i].instances.values() if x.node == "order") for i in S}
+    pairs, rows = {}, []
+    for i in S:
+        steps = [s for s in L.ROUTE if (i, s) in times]
+        if "packing" not in steps or len(steps) < 2:
+            continue
+        by_order = (times[(i, steps[0])][1] - times[(i, steps[0])][0]).total_seconds()
+        for u, v in zip(steps, steps[1:]):
+            (a, b), (c, d) = times[(i, u)], times[(i, v)]
+            span_u = (b - a).total_seconds()
+            pairs.setdefault((u, v), []).append(None if c >= b else
+                                                 max(0.0, (c - a).total_seconds()) / span_u if span_u else 0.0)
+            by_order += max(0.0, (c - b).total_seconds()) + (d - c).total_seconds()
+        actual = (max(times[(i, s)][1] for s in steps) - min(times[(i, s)][0] for s in steps)).total_seconds()
+        if by_order > 0:
+            rows.append((qty[i], actual / by_order))
+    print(f"levy: {len(rows)} orders reaching packing; consecutive steps, the next begun before the previous ended "
+          f"(share), and how far into the previous step's span (median, 0 its start, 1 its end)")
+    for (u, v), xs in sorted(pairs.items(), key=lambda kv: -len(kv[1])):
+        early = [x for x in xs if x is not None]
+        if len(xs) >= 10:
+            print(f"  {u} to {v} ({len(xs)}): {len(early) / len(xs):.0%}"
+                  + (f", {st.median(early):.2f} into it" if early else ""))
+    cut = st.median(q for q, _ in rows)
+
+    def quartiles(v):
+        v = sorted(v)
+        return f"median {st.median(v):.2f} (quartiles {v[len(v) // 4]:.2f} to {v[3 * len(v) // 4]:.2f}; n {len(v)})"
+    print("The order's span against its span by order (each step after the one before it ended):")
+    for label, part in (("all", rows), (f"quantity up to {cut:g}", [r for r in rows if r[0] <= cut]),
+                        (f"quantity above {cut:g}", [r for r in rows if r[0] > cut])):
+        if len(part) >= 10:
+            print(f"  {label}: {quartiles([x for _, x in part])}")
+
+
+def lots_rule():
+    """Lots as a rule (2026-12-30, after lots: an order's span 0.85 of its span by order, 0.65 on large orders).
+       Whether starting each step on a share of the one before it rebuilds the order's span better than finish to
+       start. The dataset records worked hours only, so the steps' own spans are taken as recorded (preparation.
+       step_times) and only the rule joining them is tested; each order's offsets are learned from the other orders
+       alone, by consecutive pair of steps and by the order's quantity half (the pair alone below FEW orders):
+
+          master   each step begins when the one before it ends, no wait
+          order    each step begins when the one before it ends, plus the pair's median wait (0 or more)
+          lots     each step begins its pair's median share into the one before it (its start offset over the
+                   previous step's span; above 1 where it waited)
+
+       The order's span rebuilt from its first start to its last end; per rule, the typical error against the
+       recorded span, the median ratio, and lots against order, closer or further (sign test)."""
+    import sys
+    import math
+    import business
+    import preparation
+    from importers import import_levy as L
+    FEW = 5
+    M = business.load_model("levy")
+    times, S = preparation.step_times(M), M["selections"]
+    print("levy: reading each order's steps", file=sys.stderr, flush=True)
+    qty = {i: next(x.values["quantity"] for x in S[i].instances.values() if x.node == "order") for i in S}
+    orders = {}
+    for i in S:
+        steps = [s for s in L.ROUTE if (i, s) in times]
+        if "packing" in steps and len(steps) >= 2:
+            orders[i] = steps
+    cut = st.median(qty[i] for i in orders)
+    half = {i: qty[i] > cut for i in orders}
+    # (2026-12-30, after the first run: lots 53% against order 49%) the share learned by the part's type, the
+    # product's own way of overlapping, before the quantity half and the pair alone
+    kind = {i: next((x.values.get("type") for x in S[i].instances.values() if x.node == "part"), None) for i in orders}
+    obs = {}                                   # (pair, order): (wait after the previous ended, share into it)
+    for i, steps in orders.items():
+        for u, v in zip(steps, steps[1:]):
+            (a, b), (c, _) = times[(i, u)], times[(i, v)]
+            span = (b - a).total_seconds()
+            obs[((u, v), i)] = (max(0.0, (c - b).total_seconds()), (c - a).total_seconds() / span if span > 0 else None)
+
+    def learned(pair, i, k, by_type=False):
+        own = [x[k] for (p, j), x in obs.items() if p == pair and j != i and x[k] is not None]
+        same = [x[k] for (p, j), x in obs.items() if p == pair and j != i and half[j] == half[i] and x[k] is not None]
+        typed = [x[k] for (p, j), x in obs.items() if p == pair and j != i and kind[j] == kind[i] and x[k] is not None]
+        use = typed if by_type and len(typed) >= FEW else same if len(same) >= FEW else own
+        return st.median(use) if use else None
+
+    rows = []
+    for n, (i, steps) in enumerate(orders.items()):
+        if n % 50 == 0:
+            print(f"levy: order {n} of {len(orders)}", file=sys.stderr, flush=True)
+        span = {s: (times[(i, s)][1] - times[(i, s)][0]).total_seconds() for s in steps}
+        actual = (max(times[(i, s)][1] for s in steps) - min(times[(i, s)][0] for s in steps)).total_seconds()
+        if actual <= 0:
+            continue
+        built = {}
+        for rule in ("master", "order", "lots", "lots by type"):
+            start, end = 0.0, span[steps[0]]
+            for u, v in zip(steps, steps[1:]):
+                if rule == "master":
+                    nxt = start + span[u]
+                elif rule == "order":
+                    nxt = start + span[u] + (learned((u, v), i, 0) or 0.0)
+                else:
+                    f = learned((u, v), i, 1, rule == "lots by type")
+                    nxt = start + span[u] * (1.0 if f is None else f)
+                start = nxt
+                end = max(end, start + span[v])
+            built[rule] = end
+        if all(x > 0 for x in built.values()):
+            rows.append((half[i], actual, built))
+    print(f"levy: {len(rows)} orders reaching packing, each span rebuilt from its steps' recorded spans; typical "
+          f"error, median rebuilt / recorded; lots against order, closer / further")
+    for label, part in (("all", rows), (f"quantity up to {cut:g}", [r for r in rows if not r[0]]),
+                        (f"quantity above {cut:g}", [r for r in rows if r[0]])):
+        if len(part) < 10:
+            continue
+        cells = [f"{rule} {st.median(error(y, b[rule]) for _, y, b in part):.0%} "
+                 f"({math.exp(st.median(math.log(b[rule] / y) for _, y, b in part)):.2f})"
+                 for rule in ("master", "order", "lots", "lots by type")]
+        w = sum(abs(b["lots"] - y) < abs(b["order"] - y) for _, y, b in part)
+        l = sum(abs(b["lots"] - y) > abs(b["order"] - y) for _, y, b in part)
+        w2 = sum(abs(b["lots by type"] - y) < abs(b["order"] - y) for _, y, b in part)
+        l2 = sum(abs(b["lots by type"] - y) > abs(b["order"] - y) for _, y, b in part)
+        print(f"  {label} (n {len(part)}): {'; '.join(cells)}; lots closer {w}, further {l}, p {sign_test(w, l):.3g}; "
+              f"lots by type closer {w2}, further {l2}, p {sign_test(w2, l2):.3g}")
+
+
+def round_grinding():
+    """One step on several tools (2026-12-30, data/levy/testing-ideas.md, One step on several tools): round grinding
+       on machines 3, 2, 27 (its reports named manual, and its grinding rework), 12 and a few others. A tool providing
+       the step's function, read as machine 4 against 5 for turning (machines_4_5): each record naming one machine
+       against the median of its cell's other records, the cell like orders (the part's type, the quantity within a
+       doubling), the machine's own left out so they do not pull the difference towards zero; per machine with 30 or more records, the median over its cells of
+       its own median less the cell's, as a ratio, the cells where it is quicker and slower, and the sign test."""
+    import math
+    import business
+    M = business.load_model("levy")
+    S = M["selections"]
+    kind = lambda i: (next(x.values["type"] for x in S[i].instances.values() if x.node == "part"),
+                      int(math.log2(max(1, next(x.values["quantity"] for x in S[i].instances.values()
+                                                if x.node == "order")))))
+    cells, mine = {}, {}                                 # cell -> [(machine or None, log hours)]
+    for r in M["trace"]:
+        if r.step == "round-grinding" and r.metric == "hours" and r.value and r.value > 0 and r.project in S:
+            y = math.log(r.value)
+            tool = next(iter(r.tools)) if r.tools and len(r.tools) == 1 else None
+            cells.setdefault(kind(r.project), []).append((tool, y))
+            if tool is not None:
+                mine.setdefault(tool, {}).setdefault(kind(r.project), []).append(y)
+    print(f"Round grinding hours by machine within like orders (part type, quantity within a doubling), each machine "
+          f"against the cell's other records: {sum(len(v) for v in cells.values())} records in {len(cells)} cells")
+    for tool, by in sorted(mine.items(), key=lambda kv: -sum(len(v) for v in kv[1].values())):
+        n = sum(len(v) for v in by.values())
+        rest = {k: [y for t, y in cells[k] if t != tool] for k in by}     # the machine's own records left out
+        diffs = [st.median(v) - st.median(rest[k]) for k, v in by.items() if rest[k]]
+        if n < 30 or len(diffs) < 3:
+            print(f"  {tool}: {n} records, {len(diffs)} cells shared with others, too few")
+            continue
+        q, s = sum(d < 0 for d in diffs), sum(d > 0 for d in diffs)
+        print(f"  {tool}: {n} records, {len(diffs)} cells shared: {math.exp(st.median(diffs)):.2f} times the cell's "
+              f"median, quicker in {q}, slower in {s} (sign test p {sign_test(q, s):.3f})")
+
+
+def breakdowns():
+    """The tool's state (2026-12-30, data/levy/testing-ideas.md, The tool's state): 53 breakdown reports (Report Type
+       B) on 37 orders, their hours among the step's. Whether a breakdown marks the step and those after it as running
+       over the model's forecast (simulation.agent_view readings, leave-one-out, at r 0.5 and 0.8, every order's
+       step). Per order and step from the source's reports: the hours of its breakdowns. Against the forecast, the
+       median ratio and the share over r 0.8 (nominal 0.20), for the steps with a breakdown as recorded and less its
+       breakdown hours, the later steps of the same order (the route's order, importers.import_levy.ROUTE), and the
+       steps of orders with no breakdown."""
+    import math
+    import sys
+    import business
+    from importers import import_levy as L
+    from simulation.agent_view import readings, units
+    M = business.load_model("levy")
+    broke = {}
+    with open(L.SOURCE, encoding="latin-1") as f:
+        for r in csv.DictReader(f):
+            if r["Report Type"].strip() != "B":
+                continue
+            activity = r["Activity"].split(" - ")[0].strip() if " - " in r["Activity"] else r["Activity"].strip()
+            step = L.STEP_OF.get(activity) or L.STEP_OF.get(r["Activity"].split(" - ")[0])
+            a, b = L.at(r["Start Timestamp"]), L.at(r["Complete Timestamp"])
+            if step is not None and a and b and b >= a:      # a blank timestamp reads as None
+                h = (datetime.fromisoformat(b) - datetime.fromisoformat(a)).total_seconds() / 3600
+                broke[(r["Case ID"], step)] = broke.get((r["Case ID"], step), 0) + h
+    value = {(i, s): v for i, s, _, _, v in units(M, "hours", field=None)}
+    print(f"levy: {len(broke)} order steps with a breakdown; forecasting {len(value)} order steps", file=sys.stderr,
+          flush=True)
+    f = readings(M, "hours", sorted(value), (0.5, 0.8), "levy breakdowns")
+    orders = {i for i, _ in broke}
+    later = {(i, s) for i, b in broke for s in L.ROUTE[L.ROUTE.index(b) + 1:]}
+    groups = {"the step, as recorded": [(value[k], f[k]) for k in broke if k in f],
+              "the step, less its breakdowns": [(value[k] - broke[k], f[k]) for k in broke
+                                                if k in f and value[k] - broke[k] > 0],
+              "later steps of the order": [(value[k], f[k]) for k in later if k in f and k not in broke],
+              "steps of orders with none": [(v, f[k]) for k, v in value.items() if k in f and k[0] not in orders]}
+    print("Order steps against the model's forecast: median actual / forecast, over at r 0.8 (nominal 0.20)")
+    for label, v in groups.items():
+        if len(v) < 10:
+            print(f"  {label}: {len(v)}, too few")
+            continue
+        ratio = math.exp(st.median(math.log(y / m) for y, (m, _) in v if m > 0))
+        print(f"  {label} ({len(v)}): {ratio:.2f}, over {sum(beyond(y, h) for y, (_, h) in v) / len(v):.2f}")
+
+
+RECENT = 30                                              # days before a step's start a machine's breakdown counts
+
+
+def breakdown_contexts():
+    """The tool's state as a context (2026-12-30, after breakdowns: the order's later steps over r 0.8 on 0.33 after a
+       breakdown, against 0.20). Two contexts, each known when the step begins, with the fallback (simulation.
+       contexting explore), against a run without context made alongside:
+
+          after-breakdown   the order's steps begun after one of its reports was a breakdown (Report Type B): "after a
+                            breakdown" or "none before"; the re-issued forecast of the rest of the order
+          machine-broke     the step's machine (its first record's tool) broken down within RECENT days before the
+                            step began, on any order: "broke lately" or "not lately"; known in advance"""
+    import bisect
+    import sys
+    from collections import defaultdict
+    import business
+    from importers import import_levy as L
+    from simulation.contexting import explore
+    machine = lambda text: "-".join(text.lower().replace(" - ", " ").split()[:2])     # "Machine 8 ..." as machine-8
+    ended = defaultdict(list)                            # order: breakdown ends; machine: breakdown ends
+    by_machine = defaultdict(list)
+    with open(L.SOURCE, encoding="latin-1") as f:
+        for r in csv.DictReader(f):
+            if r["Report Type"].strip() == "B" and r["Complete Timestamp"].strip():
+                t = datetime.fromisoformat(L.at(r["Complete Timestamp"]))
+                ended[r["Case ID"]].append(t)
+                if r["Resource"].lower().startswith("machine"):
+                    by_machine[machine(r["Resource"])].append(t)
+    for v in by_machine.values():
+        v.sort()
+    M = business.load_model("levy")
+    first = {}
+    for r in M["trace"]:
+        if r.metric == "hours" and r.time:
+            k, t = (r.project, r.step), datetime.fromisoformat(str(r.time)[:19])
+            if k not in first or t < first[k][0]:
+                first[k] = (t, next(iter(r.tools)) if r.tools else None)
+    after, broke = {}, {}
+    for (i, s), (t, tool) in first.items():
+        after[(i, s)] = "after a breakdown" if any(e <= t for e in ended.get(i, ())) else "none before"
+        if tool:
+            v = by_machine.get("-".join(tool.split("-")[:2]), [])
+            lo, hi = bisect.bisect_left(v, t - timedelta(days=RECENT)), bisect.bisect_right(v, t)
+            broke[(i, s)] = "broke lately" if hi > lo else "not lately"
+    print(f"levy: {sum(x == 'after a breakdown' for x in after.values())} steps after a breakdown, "
+          f"{sum(x == 'broke lately' for x in broke.values())} on a machine broken down within {RECENT} days",
+          file=sys.stderr, flush=True)
+    evaluate("levy", "evaluation-hours-breakdown-none", "hours", contexts=False)
+    explore("levy", "hours", "hours", None, "evaluation-hours-breakdown-none.json", [],
+            labels={"after-breakdown": after, "machine-broke": broke})

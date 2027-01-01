@@ -49,8 +49,8 @@ Pretraining and LoRA fine-tuning each necessitate the three.
 ### Resources
 
 - Agents: the submitting organisations, 31, as the source names them, a joint submission (Azure+NVIDIA, IBM+CoreWeave+NVIDIA) its own. Two named two ways across rounds are one: krai and Krai, QCT and Quanta_Cloud_Technology.
-- Tools at every step: the system, an organisation's own by its name (234), and the framework's release (NeMo 25.09 and so on), which many organisations share.
-- Each organisation runs only its own systems, so an organisation and its systems cannot be told apart; a test separating an agent from its tool reads them together here. Many organisations run NVIDIA's reference code, so their differences may be small.
+- Tools at every step: the system, an organisation's own by its name (202), the framework's release (NeMo 25.09 and so on), which many organisations share, and the accelerator (2026-12-30), also a descriptor of the model.
+- Each organisation runs only its own systems, so an organisation and its systems cannot be told apart. The accelerator crosses them: at Train, 14 organisations ran two or more chips with two or more submissions on each, and the H100 was run by 19. Many organisations run NVIDIA's reference code, so their differences may be small.
 
 ## Leaderboard models
 

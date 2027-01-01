@@ -201,7 +201,7 @@ whoever took the item from the queue.
 
 What the completer adds downstream (added-downstream.txt): the incomplete-file follow-up in 14% of applications for
 the quarter of completers drawing fewest, 30% for the quarter drawing most (1.0% of the variation, rank correlation
-0.17); offers 60% against 78% (1.4%, 0.37). Small.
+0.16); offers 60% against 78% (1.4%, 0.38). Small.
 
 ### Forecasting during progress
 
@@ -324,6 +324,71 @@ The steps running at each cut counted at least as long as they had run (2026-12-
 No categorical descriptor to add (learning-curve-bounded-cap-categorical.txt, 2026-12-09), so the run is the forward
 learning curve with the running steps capped. From 10: the model forecasts 400 of 400, the reference class 245; on
 the 245, 65% (0.29 over at r 0.8) against 74% (0.47), as before. From all: 57% (0.23) against 51% (0.20).
+
+### Self-selection from the queue
+
+Items taken out of order, an older item of the step still waiting, sit slightly lower among those waiting by their
+forecast work (queue-choice-quicker-work.txt): 0.46 against 0.50 in order at leads, complete and offers, alike at
+validate, the other way at incomplete (0.53 against 0.46). Picks from one queue at one time are not independent, so
+the intervals are too narrow. Staff who pick out of order do no better against the forecast
+(queue-choice-beat-work.txt): 0.96 times within 40 staff (23 quicker, 17 slower, p 0.43), across staff −0.11.
+
+Staff do not pick to their own advantage (queue-choice-advantage-work.txt, 1,500 picks): the picked item's place among
+those waiting by the starter's own forecast work is 0.51 to 0.56 at every step, where 0.5 means it plays no part.
+
+Items scheduled by one member of staff and started by them wait, by member, as they did before (rank correlation +0.35
+across halves, 35 staff); started by another, +0.73 (42) (queue-choice-own-wait-work.txt). Waits belong to the
+starter more than to who scheduled.
+
+The recorded queues replayed under other rules (queue-choice-dispatch-work.txt): the mean wait is the same under any
+rule, so only the median and the tail move. Shortest forecast work first takes the offers' median from 0.1 hours as
+recorded to 0.5 (oldest first 71.9) and validation's from 52.6 to 4.2 (oldest 52.0, share over a day 0.76 to 0.31).
+At offers the recorded order already does better than shortest first; at validation it is close to oldest first.
+At random the medians are the same as shortest forecast first (offers 0.5, validation 4.2), and so with each item's
+actual work known: the forecast's order adds nothing a random order does not. With the start times as recorded a rule
+only reorders who waits; whether one saves time needs a simulation of the staff, which the log does not give.
+
+### Offers re-issued
+
+Against the forecast of the follow-up (offers-turnaround.txt, 5,006 applications): one offer 0.96 times, over r 0.8
+0.17; two 1.33, 0.31; three or more 1.35, 0.32; within quarters of the amount, two or more 13.8 points more over. A
+later offer is made during the follow-up, so part of this is mechanical.
+
+The chance of a further offer, read as the follow-up runs (offers-chance.txt): at its start no better than the overall
+rate (Brier 0.205 both); at half the median follow-up 0.121 against 0.143, at the median 0.123 against 0.144. Mixing
+the forecast by that chance leaves the over at r 0.8 where it was (0.196 to 0.202 against 0.200).
+
+Forecast again when the second offer is made (reforecast.txt, 600 follow-ups): 48% at the start (0.35 over r 0.8),
+34% (0.25) knowing only the time elapsed, 34% (0.19) knowing the offer, closer 327 against 273 (p 0.03). The offer
+mostly corrects the calibration.
+
+### The whole application's value
+
+The application's turnaround against the model's whole-project forecast and the critical path of the steps' medians
+(converging-turnaround-whole.txt, 7,801 applications): typical error 70% against 82%, the model over r 0.5, 0.8, 0.9
+0.59, 0.31, 0.20, the medians over their single forecast 0.65. By steps taken: alike on one step (134%), the model
+ahead on two (91% against 143%) and five (34% against 46%), alike on three and four (36%).
+
+### Agents of two types
+
+The first decision after submission (decision-agents.txt, 13,086 applications): the system (resource 112) makes 64% to
+68% of pre-acceptances and 59% to 61% of declines in each quarter of the amount, at submission (0.01 hours), staff a
+median of about an hour (90th percentile 17 to 18). The system's pre-acceptances end activated more often (28% to 40%
+by quarter, staff's 15% to 31%) and declined less (17% to 22%, staff's 30% to 45%).
+
+Who pre-accepted, as a context (bpic-preaccepted-by.txt, 500 applications): 67% with and without, 0.30 over r 0.8 both.
+
+### Nodes chosen together
+
+500 applications (claims.txt): the steps' errors go together a little within an application (intraclass +0.15). An
+application with more distinct nodes runs shorter against its forecast (−0.26), 0.18 over r 0.8 in the quarter with
+most nodes against 0.30 in the rarest. No node is chosen more than once, so instances add nothing here.
+
+### The arcs
+
+The master varied (master-sensitivity.txt, 2026-12-30): its arcs are the moves the applications make, none reasoned,
+and no job has more than one step, so there is nothing to vary. As built 62% on 300 applications, scored on their
+elapsed time.
 
 ## Reading
 

@@ -1,0 +1,14 @@
+nyc-parks days: 73 projects forecast by both in evaluation-days.json; ratio error model 35%, baseline 37%, closer 31, further 21, p 0.212
+  by one attribute, the groups of 30 or more: n, ratio error model / baseline, closer / further, p; the attribute's spread of gains against 200 shuffles
+    project.funding (groups differ p 0.488):
+      1.475e+06 or more: 37, 39% / 41%, 18 / 11, p 0.265
+      below 1.475e+06: 36, 29% / 32%, 13 / 10, p 0.678
+    project.planned design days (groups differ p 0.861):
+      212 or more: 38, 39% / 40%, 10 / 8, p 0.815
+      below 212: 35, 29% / 30%, 21 / 13, p 0.229
+    takes planting (groups differ p 0.259):
+      yes: 43, 29% / 27%, 27 / 16, p 0.126
+      no: 30, 39% / 52%, 4 / 5, p 1.000
+  by two attributes: 1 cells of 30 or more, the model losing in 0
+  3 attributes readable; groups differing in gain (p below 0.05): none (by chance about 0.2)
+  pass mark the model losing in no group of one attribute: passed

@@ -7,9 +7,11 @@
    py -m testing.forecasting.step_vs_whole <dataset> <metric> [<run>]     writes its section of
                                     data/prospectingclaude/step-vs-whole.txt; run another saved one,
                                     descriptors-<run>-<metric>.json (backoff5, say), than on
-   py -m testing.forecasting.step_vs_whole <dataset> <metric> copy [carried|scrambled|fitted]     against copying the bases'
-                                    score (copied), with the score carried from the bases (carry), the links broken,
-                                    or the bases' score weighted by a fitted b"""
+   py -m testing.forecasting.step_vs_whole <dataset> <metric> copy [carried|scrambled|fitted|gated|gated_datasets|pooled|pooled_fit|shrunk]
+                                    against copying the bases' score (copied), with the score carried from the bases
+                                    (carry), the links broken, the bases' score weighted by a fitted b, or the copy
+                                    where the model is forecast to stay on its bases and the model's forecast where to
+                                    move (gated; gated_datasets, its like children first by the datasets named)"""
 
 import sys
 
@@ -20,6 +22,14 @@ from simulation.outcomes import cut, described, load
 from simulation.scoring import interval, median
 
 METHODS = ("finetuning", "merge", "scratch", "continued", "foundation")     # llm-training's and ugi's
+# SNN.md 60's pass mark, fixed before its run, by score: (the rival it must also be level with, the bound on the
+# interval's upper end, the pooled less the copy); level with a rival, the upper end below POOLED_LEVEL
+POOLED = {"BBH": (None, 0.5), "MMLU-PRO": (None, 0.5), "MATH Lvl 5": (None, 0.5), "NatInt": (None, 0.5),
+          "IFEval": (None, 0.0), "W/10": ("model", 0.0)}
+POOLED_LEVEL = 0.25
+# SNN.md 61's, fixed before its run: shrunk towards the model's change, the interval's upper end below POOLED_BOTH
+# less the copy and less the model alike, on each of POOLED's scores
+POOLED_BOTH = 0.5
 
 
 def run(dataset, metric, which="on"):
@@ -86,9 +96,47 @@ def carry(dataset, M, metric, base, tested):
 
 
 FIT_LEAST = 20
+MOVE, LIKE = 2, 5                                        # points from the bases' mean that count as moving; the
+#                                                          fewest past like children a gate reads, else every past one
 
 
-def copied(dataset, metric, which="on", with_change=False, scramble=False, fit_weight=False):
+def gate(dataset, M, metric, of, tested, by_datasets=False):
+    """{model: whether forecast to move} (2026-12-29, SNN.md 48): a model forecast to move more than MOVE points from
+       its bases' mean where half or more of the fold's past children made the same way (method and tag, as the copy
+       and shift's) and alike in the safeguards flag moved so, LIKE or more of them, else every past child; known
+       before the score, as the like cases are the model's own past. With by_datasets (SNN.md 53), the like children
+       first those naming any dataset it names (lineage's SOURCES' datasets, materials at the method's steps), LIKE or
+       more, else as above."""
+    kind = lambda i: (of[i][1], described(M, i, "model.safeguards removed"))
+    named = {}
+    if by_datasets:
+        from testing.forecasting.lineage import SOURCES
+        steps, prefix = SOURCES[dataset]["datasets"]
+        for r in M["trace"]:
+            if r.materials and r.step in steps:
+                named.setdefault(r.project, set()).update(m for m in r.materials if m.startswith(prefix))
+    out = {}
+    for fold in preparation.folds(M, preparation.settings(dataset)):
+        moved, by_named = {}, {}
+        for r in fold.past:
+            if r.metric == metric and r.project in of and isinstance(r.value, (int, float)):
+                m = abs(r.value - of[r.project][0]) > MOVE
+                moved.setdefault(kind(r.project), []).append(m)
+                for d in named.get(r.project, ()):
+                    by_named.setdefault(d, []).append(m)
+        every = [m for v in moved.values() for m in v]
+        for i in fold.tested:
+            if i in of and i in tested:
+                alike = [m for d in named.get(i, ()) for m in by_named.get(d, ())]
+                use = alike if len(alike) >= LIKE else \
+                    moved.get(kind(i), []) if len(moved.get(kind(i), [])) >= LIKE else every
+                if use:
+                    out[i] = sum(use) / len(use) >= 0.5
+    return out
+
+
+def copied(dataset, metric, which="on", with_change=False, scramble=False, fit_weight=False, gated=False,
+           pooled=False):
     """Against copying the material (2026-12-23, a review): the rival "the model scores what its bases scored", their
        mean, on the models the saved run forecast whose bases all carry the score; the model's median error in points
        less the copy's, with its 95% interval resampling the models, and the same of the model reading the bases' score
@@ -104,9 +152,17 @@ def copied(dataset, metric, which="on", with_change=False, scramble=False, fit_w
        real copy's; pass mark, fixed before its first run (SNN.md 13): twice or more. With fitted (2026-12-28), SNN's
        form: the bases' score an input weighted by a fitted b (the fitted dict above), its r 0.8 from the fit's
        residuals; pass mark, fixed before its first run (SNN.md 37): the fitted below the copy, the interval below
-       zero, on each of BBH, MMLU-PRO and MATH Lvl 5."""
+       zero, on each of BBH, MMLU-PRO and MATH Lvl 5. With pooled (2026-12-29, SNN.md 60), the run with the change
+       pooled (descriptors fit=pooled, business.implementation.fitting.pooled) against the copy, the copy and shift,
+       the model and the plain baseline, and its share over r 0.8; the pass mark is SNN.md 60's, by score (POOLED).
+       With pooled_fit (2026-12-29, SNN.md 61), the same of the run shrunk towards the model's change (descriptors
+       fit=pooled:towards=fit); its pass mark POOLED_BOTH's. With shrunk (2026-12-29, SNN.md 62), the same of the run
+       with the change fitted, each weight shrunk (descriptors fit=shrunk); its pass mark POOLED_BOTH's."""
     runs = {"model": f"descriptors-{which}-{metric}.json",
             "bases alone": f"descriptors-only-{metric.replace(' ', '-')}-{metric}.json"}
+    if pooled:
+        run = {"fit": "pooled-towards-fit", "shrunk": "shrunk"}.get(pooled, "pooled")
+        runs["pooled"] = f"descriptors-fit-{run}-{metric}.json"
     saved = {}
     for k, name in runs.items():
         try:
@@ -176,6 +232,9 @@ def copied(dataset, metric, which="on", with_change=False, scramble=False, fit_w
                    "copy and shift": copy + shift[i] if i in shift else None, "carried": carried.get(i),
                    "fitted": fitted[i][0] if i in fitted else None, "fitted 0.8": fitted[i][1] if i in fitted else None,
                    "model 0.8": p["model"].get("0.8"),
+                   "pooled": saved.get("pooled", {}).get(i, {}).get("model", {}).get("0.5"),
+                   "pooled 0.8": saved.get("pooled", {}).get(i, {}).get("model", {}).get("0.8"),
+                   "baseline": (p.get("baseline") or {}).get("0.5"),
                    "bases alone": saved.get("bases alone", {}).get(i, {}).get("model", {}).get("0.5"),
                    "method": method, "precision": described(M, i, "model.precision") or "none",
                    "weight type": described(M, i, "publication.weight type") or "none",
@@ -203,12 +262,67 @@ def copied(dataset, metric, which="on", with_change=False, scramble=False, fit_w
                              f"{less(side, rival)(got):+.2f} ({low:+.2f} to {high:+.2f}, n {len(got)})")
         print(f"  {label} (n {len(rs)}): " + "; ".join(cells))
     every = list(rows.values())
+    if pooled:
+        rs = [r for r in every if r["pooled"] is not None]
+        if len(rs) < 10:
+            print(f"  pooled: {len(rs)} models forecast, too few")
+            return
+        print(f"  pooled {median([abs(r['actual'] - r['pooled']) for r in rs]):.2f} points (n {len(rs)}), each rival's "
+              f"error less the pooled's rival-wise, the difference pooled less rival (95% over the models):")
+        gaps = {}
+        for rival in ("copy", "copy and shift", "model", "baseline"):
+            got = [r for r in rs if r[rival] is not None]
+            if len(got) >= 10:
+                low, high = interval(got, less("pooled", rival), draws=1000) or (float("nan"),) * 2
+                gaps[rival] = (less("pooled", rival)(got), low, high)
+                print(f"    {rival} {median([abs(r['actual'] - r[rival]) for r in got]):.2f}: pooled less it "
+                      f"{gaps[rival][0]:+.2f} ({low:+.2f} to {high:+.2f}, n {len(got)})")
+        over = [r for r in rs if r["pooled 0.8"] is not None]
+        share = sum(r["actual"] > r["pooled 0.8"] for r in over) / len(over) if over else None
+        print(f"  pooled over its r 0.8: {share:.2f} (nominal 0.20; mark 0.15 to 0.25)" if share is not None else
+              "  pooled over its r 0.8: none read")
+        for by in ("method", "moved"):
+            for k in sorted({r[by] for r in rs}):
+                g = [r for r in rs if r[by] == k]
+                if len(g) >= 10:
+                    print(f"    {by} {k} (n {len(g)}): pooled {median([abs(r['actual'] - r['pooled']) for r in g]):.2f}, "
+                          f"copy {median([abs(r['actual'] - r['copy']) for r in g]):.2f}, "
+                          f"model {median([abs(r['actual'] - r['model']) for r in g]):.2f}")
+        mark = POOLED.get(metric)
+        if mark and pooled in ("fit", "shrunk"):
+            ok = all(r in gaps and gaps[r][2] < POOLED_BOTH for r in ("copy", "model"))
+            print(f"  pass mark (SNN.md {61 if pooled == 'fit' else 62}) the interval less the copy and less the model below {POOLED_BOTH:+.2f}: "
+                  f"{'passed' if ok else 'not passed'}")
+        elif mark and "copy" in gaps:
+            rival, bound = mark
+            ok = gaps["copy"][2] < bound and (rival is None or (rival in gaps and gaps[rival][2] < POOLED_LEVEL))
+            print(f"  pass mark (SNN.md 60) the interval less the copy below {bound:+.2f}"
+                  + (f" and less the {rival} below {POOLED_LEVEL:+.2f}" if rival else "")
+                  + f": {'passed' if ok else 'not passed'}")
+        return
     if scramble:
         real = median([abs(r["actual"] - r["copy"]) for r in every])
         broken = median([abs(r["actual"] - scrambled[i]) for i, r in rows.items()])
         print(f"  the links broken (each copy from a random model's bases in its size band): copy {real:.2f}, "
               f"scrambled {broken:.2f}, {broken / real if real else float('inf'):.1f} times; pass mark twice or "
               f"more: {'passed' if broken >= 2 * real else 'not passed'}")
+        return
+    if gated:
+        calls = gate(dataset, M, metric, of, set(rows), by_datasets=gated == "gated_datasets")
+        rs = [dict(r, gated=r["model"] if calls[i] else r["copy"], move=calls[i]) for i, r in rows.items() if i in calls]
+        moves = [abs(r["actual"] - r["copy"]) > MOVE for r in rs]
+        right = sum(r["move"] == m for r, m in zip(rs, moves)) / max(1, len(rs))
+        print(f"  whether each moves more than {MOVE} points from its bases, forecast from the like children before "
+              f"it (n {len(rs)}): {sum(moves) / max(1, len(rs)):.2f} moved, {sum(r['move'] for r in rs)} forecast to; "
+              f"the call right in {right:.2f}, the commoner outcome alone {max(moves.count(True), moves.count(False)) / max(1, len(rs)):.2f}")
+        ok = True
+        for rival in ("copy", "model"):
+            low, high = interval(rs, less("gated", rival), draws=1000) or (float("nan"),) * 2
+            ok &= high < 0
+            print(f"  gated {median([abs(r['actual'] - r['gated']) for r in rs]):.2f}, less {rival} "
+                  f"{less('gated', rival)(rs):+.2f} ({low:+.2f} to {high:+.2f})")
+        print(f"  pass mark the gated below the copy and the model, each interval below zero: "
+              f"{'passed' if ok else 'not passed'}")
         return
     line("all", every)
     if fit_weight:
@@ -234,12 +348,16 @@ def main(dataset, metric, which="on", how=None):
     if which == "copy":
         which, how = "on", "copy" if how is None else how
     change, scramble, fit_weight = how == "carried", how == "scrambled", how == "fitted"
+    gated = how if how in ("gated", "gated_datasets") else False
+    pooled = {"pooled_fit": "fit", "shrunk": "shrunk"}.get(how, how == "pooled")
     metric = named(dataset, metric)
     with across("step-vs-whole.txt", f"{dataset} {metric}" + ("" if which == "on" else f" {which}")
                 + (" copy" if how else "") + (" carried" if change else "") + (" scrambled" if scramble else "")
-                + (" fitted" if fit_weight else ""), [dataset]):
+                + (" fitted" if fit_weight else "") + (f" {gated}" if gated else "") + (" shrunk" if pooled == "shrunk" else " pooled" if pooled else "")
+                + (" towards fit" if pooled == "fit" else ""),
+                [dataset]):
         if how:
-            copied(dataset, metric, which, change, scramble, fit_weight)
+            copied(dataset, metric, which, change, scramble, fit_weight, gated, pooled)
         else:
             run(dataset, metric, which)
 

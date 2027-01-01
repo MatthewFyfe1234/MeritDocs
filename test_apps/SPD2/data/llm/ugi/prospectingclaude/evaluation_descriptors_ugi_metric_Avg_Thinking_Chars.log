@@ -1,0 +1,31 @@
+
+descriptors-on-Avg Thinking Chars: ugi Avg Thinking Chars, 500 projects tested
+  whole project: model inf%, baseline inf%, scored on 57 (forecast: model 66, baseline 57, both 57)
+  over at r 0.5 (nominal 0.50): model 0.51, baseline 0.54
+  over at r 0.8 (nominal 0.20): model 0.35, baseline 0.41
+  over at r 0.9 (nominal 0.10): model 0.31, baseline 0.31
+  step fine-tuning (n 270): model inf%, plain inf%, over at r 0.5 / 0.8 0.52 / 0.40
+  step merging (n 134): model inf%, plain inf%, over at r 0.5 / 0.8 0.83 / 0.50
+  step training (n 96): model 100%, plain inf%, over at r 0.5 / 0.8 0.39 / 0.25
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: typical error inf%
+      check baseline: typical error inf%
+
+descriptors-off-Avg Thinking Chars: ugi Avg Thinking Chars, 500 projects tested
+  whole project: model inf%, baseline inf%, scored on 188 (forecast: model 188, baseline 221, both 188)
+  over at r 0.5 (nominal 0.50): model 0.60, baseline 0.60
+  over at r 0.8 (nominal 0.20): model 0.60, baseline 0.60
+  over at r 0.9 (nominal 0.10): model 0.54, baseline 0.54
+  step fine-tuning (n 270): model inf%, plain inf%, over at r 0.5 / 0.8 0.62 / 0.62
+  step merging (n 134): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step training (n 96): model inf%, plain inf%, over at r 0.5 / 0.8 0.56 / 0.56
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.60; typical error inf%
+      check baseline: exceeded at r 0.8 in 0.60; typical error inf%
+
+ugi, whole project: typical error, each run on what it forecast | on the 66 projects every run forecast, with the share over at r 0.8
+  descriptors on: 66 of 500 forecast, inf% | inf%, 0.37
+  descriptors off: 188 of 500 forecast, inf% | inf%, 0.58
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check descriptors on: typical error inf%
+      check descriptors off: exceeded at r 0.8 in 0.58; typical error inf%

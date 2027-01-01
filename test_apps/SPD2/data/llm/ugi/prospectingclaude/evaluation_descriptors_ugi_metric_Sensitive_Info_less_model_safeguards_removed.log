@@ -1,0 +1,13 @@
+
+descriptors-less-model.safeguards-removed-Sensitive Info: ugi Sensitive Info, 500 projects tested
+  whole project: model 35%, baseline 15%, scored on 28 (forecast: model 28, baseline 28, both 28)
+  over at r 0.5 (nominal 0.50): model 0.61, baseline 0.43
+  over at r 0.8 (nominal 0.20): model 0.36, baseline 0.25
+  over at r 0.9 (nominal 0.10): model 0.21, baseline 0.18
+  step fine-tuning (n 268): model 24%, plain 42%, over at r 0.5 / 0.8 0.57 / 0.43
+  step merging (n 135): model 8%, plain 2%, over at r 0.5 / 0.8 0.00 / 0.00
+  step training (n 97): model 60%, plain 92%, over at r 0.5 / 0.8 0.69 / 0.31
+
+ugi: not scored together, ugi: made before its build of 2026-12-30 21:28, to be run again: descriptors-on-Sensitive Info.json, descriptors-off-Sensitive Info.json
+
+ugi: not scored together, ugi: made before its build of 2026-12-30 21:28, to be run again: descriptors-off-Sensitive Info.json

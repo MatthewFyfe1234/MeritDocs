@@ -1,0 +1,6 @@
+llm-training IFEval: 1032 models forecast from their fold's past, 501 since gone from the hub; the past whole against less the models gone
+  all (n 1032): whole past: above r 0.5 0.50, above r 0.8 0.34, below r 0.2 0.26, actual less median +0.10 | survivors: above r 0.5 0.50, above r 0.8 0.37, below r 0.2 0.27, actual less median -0.02
+  still on the hub (n 531): whole past: above r 0.5 0.54, above r 0.8 0.37, below r 0.2 0.26, actual less median +2.16 | survivors: above r 0.5 0.53, above r 0.8 0.39, below r 0.2 0.27, actual less median +2.30
+  since gone (n 501): whole past: above r 0.5 0.47, above r 0.8 0.32, below r 0.2 0.26, actual less median -0.62 | survivors: above r 0.5 0.46, above r 0.8 0.35, below r 0.2 0.27, actual less median -0.68
+  paired: the survivors' median less the whole past's, median +0.00 points; higher on 394, lower on 396, p 0.972
+  pass mark (IFEval): above the median lower by 0.05 or more (+0.00), the survivors' median higher, p 0.05 or below: not passed

@@ -1,0 +1,16 @@
+
+descriptors-combine-recipe-MATH Lvl 5: llm-training MATH Lvl 5, 500 projects tested
+  whole project: model 25%, baseline 66%, scored on 144 (forecast: model 316, baseline 144, both 144)
+  over at r 0.5 (nominal 0.50): model 0.66, baseline 0.70
+  over at r 0.8 (nominal 0.20): model 0.41, baseline 0.59
+  over at r 0.9 (nominal 0.10): model 0.35, baseline 0.58
+  step continuing (n 8): model inf%, plain 55%, over at r 0.5 / 0.8 0.75 / 0.25
+  step fine-tuning (n 301): model 41%, plain 125%, over at r 0.5 / 0.8 0.57 / 0.42
+  step from-scratch (n 33): model 43%, plain 60%, over at r 0.5 / 0.8 0.67 / 0.25
+  step merging (n 158): model 19%, plain 97%, over at r 0.5 / 0.8 0.66 / 0.43
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check baseline: exceeded at r 0.8 in 0.59
+
+llm-training, whole project: typical error, each run on what it forecast | on the 316 projects every run forecast, with the share over at r 0.8
+  on: 316 of 500 forecast, 31% | 31%, 0.42
+  combine recipe: 316 of 500 forecast, 31% | 31%, 0.41

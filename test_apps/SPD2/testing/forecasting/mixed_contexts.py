@@ -22,7 +22,16 @@ from simulation.prospecting import common, evaluate, fallback, model
 # dataset: (metric, projects a fold, [(context name, builder)])
 RUNS = {"moodle": ("turnaround", 200, [("month", generic("month")), ("week", generic("week")),
                                         ("weekday", generic("weekday"))]),
-        "bpic2012": ("turnaround", 300, [("hour", generic("hour"))])}
+        "bpic2012": ("turnaround", 300, [("hour", generic("hour"))]),
+        # (2026-12-30) contexts that mark slow steps within like units yet tell nothing filtered, splitting the past
+        "washington": ("days", 300, [("chain", lambda M, m: _source("washington").labels("chain")(M, m)),
+                                     ("late-start", lambda M, m: _source("washington").labels("late-start")(M, m))]),
+        "sf-buildings": ("days", 300, [("failed-before", lambda M, m: _source("sf_buildings").failed_labels(M))])}
+
+
+def _source(name):
+    import importlib
+    return importlib.import_module(f"testing.sources.{name}.prospecting")
 
 
 def shuffled(labels, seed=0):

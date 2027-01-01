@@ -1,0 +1,74 @@
+washington days: 232 projects forecast by both in evaluation-days.json; ratio error model 60%, baseline 75%, closer 130, further 100, p 0.056
+  by one attribute, the groups of 30 or more: n, ratio error model / baseline, closer / further, p; the attribute's spread of gains against 200 shuffles
+    labouring.workers (groups differ p 0.871):
+      4 or more: 36, 54% / 106%, 24 / 12, p 0.065
+      below 4: 33, 73% / 71%, 22 / 11, p 0.080
+    power.subcontract amount (groups differ p 0.005):
+      12000 or more: 37, 44% / 109%, 27 / 10, p 0.008
+      below 12000: 36, 95% / 57%, 13 / 23, p 0.132
+    project.agency category (groups differ p 0.149):
+      School District: 90, 72% / 74%, 45 / 45, p 1.000
+      State Agency: 33, 42% / 48%, 19 / 14, p 0.487
+    project.apprentice utilization required (groups differ p 0.453):
+      false: 194, 59% / 71%, 110 / 82, p 0.051
+      true: 38, 65% / 114%, 20 / 18, p 0.871
+    project.contract amount (groups differ p 0.204):
+      40102.2 or more: 112, 61% / 79%, 67 / 45, p 0.047
+      below 40102.2: 112, 59% / 74%, 59 / 51, p 0.505
+    project.contract type (groups differ p 0.741):
+      Bid-Build (Traditional): 139, 62% / 71%, 74 / 65, p 0.498
+      *Small Works Less than $350,000: 34, 54% / 61%, 20 / 12, p 0.215
+    project.planned start days (groups differ p 0.483):
+      18 or more: 117, 66% / 71%, 65 / 50, p 0.191
+      below 18: 115, 55% / 82%, 65 / 50, p 0.191
+    takes carpentry (groups differ p 0.095):
+      no: 166, 56% / 70%, 88 / 76, p 0.390
+      yes: 66, 62% / 106%, 42 / 24, p 0.036
+    takes electrical (groups differ p 0.095):
+      no: 137, 60% / 68%, 74 / 63, p 0.393
+      yes: 95, 60% / 89%, 56 / 37, p 0.061
+    takes envelope (groups differ p 0.891):
+      no: 138, 55% / 75%, 79 / 57, p 0.071
+      yes: 94, 63% / 78%, 51 / 43, p 0.470
+    takes flooring (groups differ p 0.537):
+      no: 174, 62% / 78%, 99 / 73, p 0.056
+      yes: 58, 55% / 75%, 31 / 27, p 0.694
+    takes general (groups differ p 0.015):
+      no: 143, 62% / 68%, 75 / 66, p 0.501
+      yes: 89, 60% / 104%, 55 / 34, p 0.033
+    takes interior (groups differ p 0.692):
+      no: 139, 62% / 82%, 77 / 60, p 0.171
+      yes: 93, 56% / 74%, 53 / 40, p 0.213
+    takes labouring (groups differ p 0.005):
+      no: 159, 62% / 70%, 82 / 75, p 0.632
+      yes: 73, 56% / 104%, 48 / 25, p 0.010
+    takes mechanical (groups differ p 0.080):
+      no: 147, 72% / 71%, 77 / 68, p 0.507
+      yes: 85, 51% / 83%, 53 / 32, p 0.029
+    takes notice (groups differ p 0.144):
+      yes: 118, 61% / 73%, 70 / 48, p 0.053
+      no: 114, 59% / 76%, 60 / 52, p 0.509
+    takes paint (groups differ p 0.020):
+      no: 199, 60% / 74%, 106 / 91, p 0.319
+      yes: 33, 51% / 109%, 24 / 9, p 0.014
+    takes pipe-insulation (groups differ p 0.239):
+      no: 196, 59% / 74%, 110 / 84, p 0.072
+      yes: 36, 60% / 86%, 20 / 16, p 0.618
+    takes plumbing (groups differ p 0.020):
+      no: 181, 71% / 71%, 95 / 84, p 0.455
+      yes: 51, 44% / 83%, 35 / 16, p 0.011
+    takes power (groups differ p 0.174):
+      no: 143, 59% / 68%, 78 / 63, p 0.238
+      yes: 89, 60% / 89%, 52 / 37, p 0.137
+    takes roof (groups differ p 0.299):
+      no: 172, 57% / 82%, 99 / 71, p 0.038
+      yes: 60, 70% / 68%, 31 / 29, p 0.897
+    takes sheet-metal (groups differ p 0.005):
+      no: 156, 62% / 72%, 82 / 72, p 0.468
+      yes: 76, 57% / 94%, 48 / 28, p 0.029
+    takes site (groups differ p 0.114):
+      no: 191, 60% / 71%, 103 / 86, p 0.244
+      yes: 41, 56% / 108%, 27 / 14, p 0.060
+  by two attributes: 560 cells of 30 or more, the model losing in 0
+  23 attributes readable; groups differing in gain (p below 0.05): power.subcontract amount, takes general, takes labouring, takes paint, takes plumbing, takes sheet-metal (by chance about 1.2)
+  pass mark the model losing in no group of one attribute: passed

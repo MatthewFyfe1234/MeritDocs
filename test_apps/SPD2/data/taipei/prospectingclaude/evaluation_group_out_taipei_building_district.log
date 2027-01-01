@@ -1,0 +1,29 @@
+taipei days, building.district: 8 groups of 30 or more among the 345 projects of descriptors-on-days.json, 299 projects; each forecast with its group's records out of the past
+
+group-out-building.district-days: taipei days, 299 projects tested
+  whole project: model 37%, baseline 41%, scored on 290 (forecast: model 290, baseline 290, both 290)
+  over at r 0.5 (nominal 0.50): model 0.75, baseline 0.79
+  over at r 0.8 (nominal 0.20): model 0.56, baseline 0.59
+  over at r 0.9 (nominal 0.10): model 0.45, baseline 0.46
+  step apply (n 299): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step approve (n 299): model 66%, plain 47%, over at r 0.5 / 0.8 0.69 / 0.48
+  step build (n 299): model 40%, plain 56%, over at r 0.5 / 0.8 0.80 / 0.57
+  step permit (n 299): model 63%, plain 64%, over at r 0.5 / 0.8 0.57 / 0.32
+  step start (n 299): model 67%, plain 62%, over at r 0.5 / 0.8 0.58 / 0.32
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.56
+      check baseline: exceeded at r 0.8 in 0.59
+
+taipei days, building.district, on the 284 projects both runs forecast:
+  ordinary: model 45%, baseline 49%; the model closer on 162, further on 106, p 0.001
+  its group unseen: model 39%, baseline 43%; the model closer on 195, further on 88, p 0.000
+  by group, its group unseen, n: ratio error model / baseline (ordinary model)
+    Neihu, 49: 43% / 47% (45%)
+    Shilin, 38: 38% / 50% (35%)
+    Da'an, 36: 45% / 40% (50%)
+    Zhongzheng, 37: 32% / 40% (38%)
+    Zhongshan, 35: 39% / 38% (45%)
+    Wenshan, 35: 34% / 37% (34%)
+    Beitou, 30: 42% / 64% (45%)
+    Datong, 24: 43% / 43% (49%)
+  pass mark the model closer on more, p 0.05 or below, its group unseen: passed

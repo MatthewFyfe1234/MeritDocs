@@ -49,9 +49,9 @@ Not tested: no operator or press is recorded.
 ## Transfer
 
 Product codes forecast from the other codes (pharma-transfer.txt), k of the code's own batches in training, each k
-scored on the batches every arm forecast: the code's own five batches 2-21%, the other codes 46-77% (code 21's every
-forecast from the others at or below zero, so a miss); with thirty, 5-36% against 31-59%. Each product runs at its own
-press speed, so the others say little about it.
+scored on the batches every arm forecast: the code's own five batches 3-5%, the other codes 4-31%; with thirty, 3-6%
+against 5-25%. Codes 1 and 21 are forecast as well from the others (4-6%); code 15 is not, 25-38% from the others
+against 2-4% from its own. Each product runs at its own press speed, so the others can miss one badly.
 
 ## Further tests
 
@@ -166,6 +166,25 @@ no forecast changes (bound-paired-hours.txt). Under the one rule, capped, and wi
 Code, opens campaign and strength are read already (learning-curve-bounded-cap-categorical.txt, 2026-12-09): as
 before. From 10, both forecast 287 of 400, 6% (0.40 over at r 0.8) against 15% (0.43); from all, 5% (0.19) against
 5% (0.18).
+
+### The material's certificate
+
+1,005 batches, 64 failing on quality (certificate.txt): a lot at its product's tail of any of the 16 tests marks no more
+failures than the rest (p 0.07 to 0.98 against the lots shuffled).
+
+### Corrective action
+
+A new running speed held a minute within the first hour of production, on 4 of 1,005 batches (control-foretell.txt,
+control-follow.txt): too few, whether against the quality result or against a start-up running past its r 0.8 forecast
+(196 of 930).
+
+A new fill or compression force held for six readings in the first hour is common (fill 617 of 1,005 batches,
+compression 396; control-*-fill.txt, control-*-compression.txt). Within products, a start-up past its r 0.8 forecast
+is followed by a correction no more often than one within it (fill −0.028, compression +0.044), and corrected batches
+fail on quality no less (+0.028, −0.002), their dissolution within a quarter point (−0.21, +0.22). Nothing either way.
+Counting only changes over 2% (control-*-0.02.txt): fill changes are small (quartiles 0.4% to 0.7%, 6% over 2%, 102
+batches corrected), compression's not (1.7% to 2.3%, 53% over 2%, 196). The same nothing: past r 0.8 followed by a
+correction +0.005 and −0.024, quality +0.003 and −0.009, dissolution +0.46 and +0.95 points.
 
 ## Reading
 

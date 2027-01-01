@@ -1,4 +1,4 @@
-import { Cite, Figure } from '@/components/paper';
+import { Cite, Figure, M } from '@/components/paper';
 import { CltForecastFigure, CltMasterFigure, CltStepFigure, LlmAuthoringFigure, LlmMasterFigure, LlmPrioritiesFigure } from '../figures';
 
 export function WorkedExamples() {
@@ -62,55 +62,69 @@ export function WorkedExamples() {
       </p>
       <h3>Large language models</h3>
       <p>
-        In the production of large language models new models are built on earlier ones, and there is
-        pressure to keep them aligned and to cut the energy they use. Alignment, that a model pursues what people
-        intend <Cite id="ngo2024" />, bears on risks the public bears without choosing them, from misuse to the loss
-        of control <Cite id="bengio2025" />. Data centres used about 1.5% of the world&rsquo;s
-        electricity in 2024, set to more than double by 2030 <Cite id="iea2025" />. Reducing each of these depends on identifying its sources in how models are produced
-        and comparing them.
+        In the production of large language models, developers and users seek greater capability, while the public presses
+        for models that take less energy to produce and stay aligned. Data centres used about 1.5% of the world&rsquo;s
+        electricity in 2024, a share set to more than double by 2030 <Cite id="iea2025" />. Model alignment (that a
+        model pursues what people intend <Cite id="ngo2024" />) bears on risks the public carries without choosing
+        them, from misuse to the loss of control <Cite id="bengio2025" />. Reducing each depends on
+        finding its sources in how models are produced and comparing them.
       </p>
-      <p className="paper-todo">
-        This example shows how the priorities of two parties over one product, the developer and the public, are
-        reconciled, and how an outcome measured late in the process is traced to the step that most determines it,
-        including in the models fine-tuned after release. Figure 10 illustrates how a model is specified and the
-        process of its delivery. The public records hold parts of it, which the data reports map.
+      <p>
+        For the developer, the model serves as in any domain: the need maps to an evolving
+        process, forecast and improved from its records, raising capability while keeping models aligned. This example
+        shows how an outcome measured late is traced along the lineage to the step that most
+        determines it, how the priorities of the developer and the public can be reconciled,
+        and how a model can itself be an agent at a step, compared on the same record with the
+        people who do that work. Its model, shown in Figure 10, is tested in part on public
+        records in Section 5. The example makes three implementation choices (Section 6.2): resolving
+        the parties&rsquo; priorities into one set, offering contracts in ranked order, and keeping steps that fall out of use.
       </p>
       <Figure caption="An illustration of how a large language model is specified (left) and the process of its delivery (right).">
         <LlmMasterFigure />
       </Figure>
-      <p className="paper-todo">
-        The developer and the public weigh the model differently. The developer weighs capability, cost and time; the
-        public weighs alignment and the energy the model uses. Plans that score well for one score less well for the
-        other. They are narrowed to those on which neither party&rsquo;s score can rise without the other&rsquo;s
-        falling, and the two sets, combined, choose between them (Figure 11).
+      <p>
+        We take the developer&rsquo;s main priorities to be capability, cost and time, and the public&rsquo;s to be model
+        alignment and the energy used in production. Different combinations of contexts serve different balances
+        of priorities, those that score well for the developer scoring less well for the public. They are narrowed to
+        those on which neither party&rsquo;s score can rise without the other&rsquo;s falling, and the resolved
+        priorities choose between them (Figure 11). Further parties, such as users, add a score each.
       </p>
-      <Figure caption="Two sets of priorities over the same model and their combination (left), and the plans they choose between (right). Each point is a plan, a choice of context at each step, scored by its forecasts under each set. The line joins the plans on which neither party's score can rise without the other's falling. Numbers are illustrative.">
+      <Figure caption="Two sets of priorities over the same model, resolved into one set (left), and the combinations they choose between (right). Each point is a combination of contexts at one step, scored by its forecasts under each set of priorities. Its letter is the agent, one context in the combination among others, such as hardware and data centre. The line joins the combinations on which neither party's score can rise without the other's falling, and the dashed lines join those of equal score under the resolved priorities. Numbers are illustrative.">
         <LlmPrioritiesFigure />
       </Figure>
-      <p className="paper-todo">
-        Alignment is measured at Benchmark Testing, and its forecast takes the metrics of the products it draws on,
-        and so of the steps that made them. Several bear on it: the demonstrations and preferences of the annotators, the graders reinforcement
-        is scored by, and the data the model learns from. The weights learnt for each show which steps a result
-        depends on. At release, the tuning steps weigh most. A model fine-tuned downstream takes the released model
-        as its material, so the trace follows alignment along the lineage, and there Filter weighs most: safeguards
-        learnt in tuning can be removed by fine-tuning on as few as 10 examples <Cite id="qi2024" />, while
-        knowledge filtered from the pretraining data stays absent through thousands of steps of
-        it <Cite id="obrien2025" />. Energy, recorded at each step, is traced likewise, most of it to Pretrain.
+      <p>
+        Energy use can be measured at each step, so its forecast for a combination of contexts is read from that step&rsquo;s
+        own records and summed along the process, most of it at Pretrain. There each combination is forecast from the
+        runs recorded with the same contexts, and, prioritised alone, energy would favour the one forecast lowest.
+      </p>
+      <p>
+        Model alignment is measured only at Benchmark Testing, but the trace shows how its score depends on the
+        contexts at earlier steps, through the products they pass on, such as the annotators&rsquo; preferences, the
+        graders and the training data. At release the tuning steps matter most. A model fine-tuned downstream takes
+        the released model as its material, so the trace follows model alignment along the lineage, and there Filter
+        matters most: safeguards learnt in tuning can be removed by fine-tuning on as few as 10
+        examples <Cite id="qi2024" />, while knowledge filtered from the pretraining data stays absent through
+        thousands of fine-tuning steps <Cite id="obrien2025" />.
+      </p>
+      <p>
+        For each step, the eligible agents are ranked by their best combination under the resolved priorities, and
+        the contract is offered first to the top <M>n</M>. The ranking decides the contexts in demand.
       </p>
       <p className="paper-todo">
-        Within Filter, the trace links the deliveries of particular agents to alignment that lasts along the lineage.
-        Invited to set out their process, such an agent adds finer steps under Filter (Figure 12), which others can
-        adopt, and the records of those who do show whether it holds in their work.
+        The trace attributes lasting alignment to particular agents&rsquo; work at Filter, and the priorities reward
+        it with contracts, so those agents are incentivised to improve the process and train others in it. One sets
+        out their process as finer steps under Filter (Figure 12), which others adopt on the strength of the
+        innovator&rsquo;s record and for the reward to their own, their records showing whether it holds. Filter is kept beside the finer steps
+        and, if it falls out of use, remains with its records, showing what the change gained and lost, ready for
+        return should the finer process regress.
       </p>
       <Figure caption="Filter set out as a finer process. The steps are added within the same job, and the step's product, the corpus, is unchanged.">
         <LlmAuthoringFigure />
       </Figure>
       <p className="paper-todo">
-        The public&rsquo;s score of each plan is read from the same trace as the developer&rsquo;s, so their
-        priorities are combined on the record rather than on assurances. Safety institutes and those who fine-tune
-        the released model read the same records, and a safeguard removed downstream is traced to the work that
-        removed it. Where the models produced take part in the process, filtering data, grading or evaluating, the
-        process improves its own agents, under the same records (Section 6.1).
+        Safety institutes and those who fine-tune the released model read the same trace as the developer, and a safeguard removed downstream is traced to the work that
+        removed it. A released model can itself take a step in a later run, filtering data, grading or evaluating,
+        compared on the same records with the people who do that work (Section 6.1).
       </p>
     </>
   );

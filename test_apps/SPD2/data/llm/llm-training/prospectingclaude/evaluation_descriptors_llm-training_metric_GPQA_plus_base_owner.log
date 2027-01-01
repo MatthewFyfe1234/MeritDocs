@@ -9,4 +9,7 @@ descriptors-plus-base.owner-GPQA: llm-training GPQA, 500 projects tested
   step from-scratch (n 33): model 92%, plain 100%, over at r 0.5 / 0.8 0.58 / 0.17
   step merging (n 158): model 18%, plain 56%, over at r 0.5 / 0.8 0.61 / 0.41
 
-llm-training: not scored together, llm-training: made before its build of 2026-12-29 11:38, to be run again: descriptors-on-GPQA.json, descriptors-off-GPQA.json
+llm-training, whole project: typical error, each run on what it forecast | on the 316 projects every run forecast, with the share over at r 0.8
+  on: 316 of 500 forecast, 35% | 35%, 0.35
+  plus base.owner: 316 of 500 forecast, 34% | 34%, 0.35
+  off: 322 of 500 forecast, 63% | 63%, 0.38

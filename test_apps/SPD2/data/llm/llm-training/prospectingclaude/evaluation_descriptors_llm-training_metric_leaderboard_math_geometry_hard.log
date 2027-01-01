@@ -1,0 +1,31 @@
+
+descriptors-on-leaderboard_math_geometry_hard: llm-training leaderboard_math_geometry_hard, 500 projects tested
+  whole project: model 99%, baseline 100%, scored on 148 (forecast: model 310, baseline 148, both 148)
+  over at r 0.5 (nominal 0.50): model 0.61, baseline 0.59
+  over at r 0.8 (nominal 0.20): model 0.34, baseline 0.50
+  over at r 0.9 (nominal 0.10): model 0.21, baseline 0.47
+  step continuing (n 9): model 100%, plain 100%, over at r 0.5 / 0.8 0.40 / 0.20
+  step fine-tuning (n 312): model 100%, plain 100%, over at r 0.5 / 0.8 0.65 / 0.40
+  step from-scratch (n 35): model 306%, plain inf%, over at r 0.5 / 0.8 0.60 / 0.40
+  step merging (n 144): model 46%, plain 200%, over at r 0.5 / 0.8 0.61 / 0.30
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check baseline: exceeded at r 0.8 in 0.50
+
+descriptors-off-leaderboard_math_geometry_hard: llm-training leaderboard_math_geometry_hard, 500 projects tested
+  whole project: model 200%, baseline 150%, scored on 322 (forecast: model 322, baseline 322, both 322)
+  over at r 0.5 (nominal 0.50): model 0.67, baseline 0.65
+  over at r 0.8 (nominal 0.20): model 0.47, baseline 0.50
+  over at r 0.9 (nominal 0.10): model 0.38, baseline 0.34
+  step continuing (n 9): model 100%, plain 100%, over at r 0.5 / 0.8 0.40 / 0.30
+  step fine-tuning (n 312): model 100%, plain 100%, over at r 0.5 / 0.8 0.59 / 0.42
+  step from-scratch (n 35): model inf%, plain inf%, over at r 0.5 / 0.8 0.78 / 0.31
+  step merging (n 144): model 200%, plain 200%, over at r 0.5 / 0.8 0.77 / 0.58
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: typical error 200%
+      check baseline: typical error 150%
+
+llm-training, whole project: typical error, each run on what it forecast | on the 310 projects every run forecast, with the share over at r 0.8
+  descriptors on: 310 of 500 forecast, 100% | 100%, 0.36
+  descriptors off: 322 of 500 forecast, 200% | 200%, 0.48
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check descriptors off: typical error 200%

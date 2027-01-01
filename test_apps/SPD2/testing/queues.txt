@@ -3,14 +3,14 @@
 # A test never timed counts as over a length. Order: "longest first" or "shortest first", else as listed.
 
 # The evaluation's own results
-main: 18
+main: 5 longest first
 
 # Checks of them, and supporting findings
-supporting: 5
+supporting: 12
 supporting over 15 minutes: 16
 
 longest first
 
 # The LLM sources' tests
-llm: 8 shortest first
-llm over 15 minutes: 2
+llm: 15 longest first
+llm over 15 minutes: 12

@@ -371,6 +371,42 @@ Not testable: no agents recorded (contracts-eligible.txt).
 Not testable forward (learning-curve-bounded-cap-categorical.txt, 2026-12-09): no project had finished before the
 latest third was filed.
 
+### The calendar as a qualification of time
+
+Holiday weeks from 25 DSLIB agendas: weeks 1, 29 to 31, 52 and 53 (holidays.txt). The 42 of 396 house steps spanning 3
+or more holiday weekdays run 1.23 times their forecast, 0.51 over r 0.8, against 1.00 and 0.20; within bands of the
+span (2 of 4 with 5 or more of each, 41 crossing) 1.12 times, 11.8 points more over. Among those crossing, more holiday
+weekdays do not run longer (−0.15); the holidays' hours a median 38% of the step. With the holidays' hours taken out
+(26): 0.89 times, 0.25 over. The holidays account for the excess.
+
+### Schedule risk analysis
+
+Against the project's span, 24 projects (risk-analysis.txt): the baseline durations 0% typical error, so most recorded
+spans equal the baselines; ProTrack's profiles through the links 2% (over r 0.5, 0.8, 0.9: 0.46, 0.42, 0.42); the model 25%
+(0.46, 0.46, 0.42), and 8% against its own actual along paths (0.38, 0.12, 0.04).
+
+How closely the records follow the plan (as-planned.txt, 661 activities at the last tracking period): 70% of durations
+as planned (within 1%), half of starts on the baseline's day. 11 houses (C2016-11, 13, 15, 27 to 34) span 1.03 to 1.15
+times their baseline. On those 11, risk analysis misses by 9% and the plan by 11%, both under the span every time
+(over r 0.8 0.91 and 1.00); the model 42%, never over. Where the houses depart from the plan, the method forecasts
+little better than the plan, and the model overshoots. The apartment building's eight (C2016-27 to 34) all start on 21
+March 2016 and run 1.09 to 1.15 times their baseline, one block slipping together, not eight misses; the records name
+no agents to tell more.
+
+The activities equal to their planned duration left out of what the model learns from (copied-left-out.txt; 308 of
+400 within 1%): the rest (91) run 0.37 over r 0.8 against the copied's 0.19. Forecast without the copied, the rest's
+median log error is 0.232 against 0.238 (nearer on 40, further on 38, p 0.91) and the over falls to 0.32 from 0.37. Too
+few to read beyond a slight gain in the limits.
+
+The plan refined by the records, in logs at the records' weight n / (n + k), n the past projects at the activity
+(plan-refined.txt): on the 92 off the plan by more than 1%, the plan 17%, the records 28%, refined 19% (k 5 and 20)
+and 15% (k 100). Leaning mostly on the plan beats both, on few activities.
+
+### Planned lags
+
+450 house-arcs linked, 10 with a planned lag (lags-planned.txt): the planned lag misses by a median 25 working days,
+assuming none 12.5, the other houses' median 14.5; the plan closest on 2.
+
 ## Reading
 
 - At the start the model forecasts the 24 projects within 4% (5% on the 16 houses before), houses and apartment

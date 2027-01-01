@@ -1,0 +1,10 @@
+
+descriptors-on-leaderboard_bbh_boolean_expressions: llm-subtasks leaderboard_bbh_boolean_expressions, 500 projects tested
+  whole project: model 5%, baseline 9%, scored on 164 (forecast: model 311, baseline 164, both 164)
+  over at r 0.5 (nominal 0.50): model 0.53, baseline 0.51
+  over at r 0.8 (nominal 0.20): model 0.36, baseline 0.41
+  over at r 0.9 (nominal 0.10): model 0.26, baseline 0.40
+  step continuing (n 8): model 15%, plain 5%, over at r 0.5 / 0.8 0.00 / 0.00
+  step fine-tuning (n 307): model 6%, plain 9%, over at r 0.5 / 0.8 0.53 / 0.32
+  step from-scratch (n 39): model 16%, plain 30%, over at r 0.5 / 0.8 0.38 / 0.23
+  step merging (n 146): model 3%, plain 6%, over at r 0.5 / 0.8 0.46 / 0.36

@@ -9,8 +9,11 @@ import { MarkLegend, marks, toneStyle, type MarkCode, type Tone } from './marks'
  * counter it, beneath.
  */
 
-/** One claim, under its stage, and indented under its group where it has one. A draft claim is faded until reviewed. */
-export type Claim = { id: string; stage: string; group?: string; name: string; claim: string; tone?: Tone; draft?: true };
+/** One claim, under its stage, and indented under its group where it has one; a sub claim is indented further, under
+    the row before it. A draft claim is faded until reviewed. */
+export type Claim = {
+  id: string; stage: string; group?: string; sub?: true; name: string; claim: string; tone?: Tone; draft?: true;
+};
 const draftRow: CSSProperties = { opacity: 0.45 };
 
 /** Shown: tested and borne out. In part: at some steps or for some agents. Countered: tested, and the opposite found,
@@ -22,7 +25,12 @@ const order: Status[] = ['shown', 'partial', 'countered', 'not shown', 'not test
 
 /** A source's result for one claim: its status and a one-line note (the result, or why not). A negative result is
     'countered' or 'not shown', never 'not testable'. */
-export type Entry = { status: Status; note: ReactNode };
+export type Entry = {
+  status: Status; note: ReactNode;
+  /** The figures a source report shows beside the note: the measured result, what it is compared with (a baseline,
+      chance or an interval), and what it rests on. */
+  result?: ReactNode; against?: ReactNode; n?: ReactNode;
+};
 export type SourceChecklist = Partial<Record<string, Entry>>;
 
 /** A source as the central report lists it; one whose report is not yet written is shown in red, preliminary. */
@@ -60,7 +68,7 @@ function byStage(claims: readonly Claim[], only?: string) {
 type Row = ReturnType<typeof byStage>[number]['rows'][number];
 
 const nameCell = (r: Row) => (
-  <td style={r.group ? { paddingLeft: '5mm' } : undefined}>
+  <td style={r.sub ? { paddingLeft: '10mm' } : r.group ? { paddingLeft: '5mm' } : undefined}>
     <span style={{ color: '#888', fontSize: '8pt', marginRight: '1.5mm' }}>{r.code}</span>{r.name}
   </td>
 );
@@ -88,8 +96,22 @@ export function Legend({ preliminary }: { preliminary?: boolean }) {
   );
 }
 
-/** One source's checklist: a row per claim, with its status and note. Given a stage, only that stage's rows. */
+/** The figure columns within the note's cell, so stage and group rows keep their three cells. */
+const figuresGrid: CSSProperties = { display: 'grid', gridTemplateColumns: '17mm 27mm 20mm 1fr', columnGap: '2mm' };
+const figureHead: CSSProperties = { fontSize: '8pt', color: '#666' };
+
+/** One source's checklist: a row per claim, with its status, its figures where the source gives any, and its note.
+    Given a stage, only that stage's rows. */
 export function Checklist({ claims, entries, stage: only }: { claims: readonly Claim[]; entries: SourceChecklist; stage?: string }) {
+  const figured = Object.values(entries).some(e => e && (e.result ?? e.against ?? e.n) !== undefined);
+  const noteCell = (e: Entry | undefined, claim: string) => {
+    const text = e?.note ?? <span className="paper-todo">{claim}</span>;
+    return figured ? (
+      <div style={figuresGrid}>
+        <span>{e?.result}</span><span>{e?.against}</span><span>{e?.n}</span><span>{text}</span>
+      </div>
+    ) : text;
+  };
   return (
     <table style={breakable}>
       {columns}
@@ -97,7 +119,14 @@ export function Checklist({ claims, entries, stage: only }: { claims: readonly C
         <tr>
           <th style={{ width: nameWidth }}>Test</th>
           <th style={statusCol}>Status</th>
-          <th style={{ textAlign: 'left' }}>Note</th>
+          <th style={{ textAlign: 'left' }}>
+            {figured ? (
+              <div style={{ ...figuresGrid, alignItems: 'end' }}>
+                <span style={figureHead}>Result</span><span style={figureHead}>Against</span>
+                <span style={figureHead}>n</span><span>Note</span>
+              </div>
+            ) : 'Note'}
+          </th>
         </tr>
       </thead>
       <tbody>
@@ -110,7 +139,7 @@ export function Checklist({ claims, entries, stage: only }: { claims: readonly C
               <tr key={r.id} style={{ ...(r.tone && toneStyle[r.tone]), ...(e?.status === 'not testable' && absent), ...(r.draft && draftRow) }}>
                 {nameCell(r)}
                 <td style={statusCol}>{e ? marks[code[e.status]] : ''}</td>
-                <td style={{ textAlign: 'left' }}>{e?.note ?? <span className="paper-todo">{r.claim}</span>}</td>
+                <td style={{ textAlign: 'left' }}>{noteCell(e, r.claim)}</td>
               </tr>,
             ];
           }),

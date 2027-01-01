@@ -1,0 +1,13 @@
+
+descriptors-less-base.UGI-UGI: ugi UGI, 500 projects tested
+  whole project: model 28%, baseline 28%, scored on 228 (forecast: model 231, baseline 228, both 228)
+  over at r 0.5 (nominal 0.50): model 0.73, baseline 0.72
+  over at r 0.8 (nominal 0.20): model 0.47, baseline 0.47
+  over at r 0.9 (nominal 0.10): model 0.33, baseline 0.33
+  step fine-tuning (n 244): model 35%, plain 42%, over at r 0.5 / 0.8 0.82 / 0.59
+  step merging (n 189): model 17%, plain 25%, over at r 0.5 / 0.8 0.65 / 0.33
+  step training (n 67): model 34%, plain 44%, over at r 0.5 / 0.8 0.65 / 0.46
+
+ugi: not scored together, ugi: made before its build of 2026-12-30 21:28, to be run again: descriptors-on-UGI.json, descriptors-off-UGI.json
+
+ugi: not scored together, ugi: made before its build of 2026-12-30 21:28, to be run again: descriptors-off-UGI.json

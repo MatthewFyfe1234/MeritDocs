@@ -29,7 +29,8 @@ RUNS = [("sf-buildings", "days", 300), ("scales", "duration", 300), ("wahis", "d
         ("bpic2012", "turnaround", 300), ("msha", "days", 300), ("moodle", "turnaround", 200), ("hot", "work", None),
         ("lade", "minutes", 500), ("pharma", "hours", None), ("etp", "turnaround", None),
         ("taipei", "days", 300), ("washington", "days", 300), ("nyc-parks", "days", None),
-        ("cincinnati-fleet", "days", 300), ("llm-training", "minutes", None)]        # 2026-12-23
+        ("cincinnati-fleet", "days", 300), ("llm-training", "minutes", None),        # 2026-12-23
+        ("nyc-trees", "days", 300)]                                                  # 2026-12-30
 
 
 # the projects left out together (2026-12-23): MLPerf's runs of one submission, which share every descriptor and differ

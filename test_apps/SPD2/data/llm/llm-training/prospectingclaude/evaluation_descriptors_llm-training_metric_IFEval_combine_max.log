@@ -1,0 +1,16 @@
+
+descriptors-combine-max-IFEval: llm-training IFEval, 500 projects tested
+  whole project: model 21%, baseline 31%, scored on 144 (forecast: model 316, baseline 144, both 144)
+  over at r 0.5 (nominal 0.50): model 0.57, baseline 0.65
+  over at r 0.8 (nominal 0.20): model 0.40, baseline 0.54
+  over at r 0.9 (nominal 0.10): model 0.33, baseline 0.51
+  step continuing (n 8): model 49%, plain 59%, over at r 0.5 / 0.8 0.75 / 0.75
+  step fine-tuning (n 301): model 32%, plain 43%, over at r 0.5 / 0.8 0.47 / 0.31
+  step from-scratch (n 33): model 22%, plain 24%, over at r 0.5 / 0.8 0.42 / 0.17
+  step merging (n 158): model 19%, plain 35%, over at r 0.5 / 0.8 0.57 / 0.39
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check baseline: exceeded at r 0.8 in 0.54
+
+llm-training, whole project: typical error, each run on what it forecast | on the 316 projects every run forecast, with the share over at r 0.8
+  on: 316 of 500 forecast, 25% | 25%, 0.32
+  combine max: 316 of 500 forecast, 26% | 26%, 0.34

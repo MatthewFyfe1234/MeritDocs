@@ -1,0 +1,11 @@
+dslib-construction: 24 houses, each schedule simulated 2000 times through its links; the activities' profiles: standard - skewed left 283, standard - symmetric 268, standard - skewed right 110
+typical error at r 0.5; share over r 0.5 / 0.8 / 0.9 (nominal 0.50 / 0.20 / 0.10)
+  risk analysis, against the span (24): 2%; over 0.46 / 0.42 / 0.42
+  the plan (baseline durations), against the span (24): 0%; over 0.71 / 0.71 / 0.71
+  the model, against the span (24): 25%; over 0.46 / 0.46 / 0.42
+  the model, against its own actual (along paths) (24): 8%; over 0.38 / 0.12 / 0.04
+  against the span, risk analysis the closer on 24 of 24 houses
+  the houses whose span is off the plan by more than 1%: 11
+      risk analysis (11): 9%; over 1.00 / 0.91 / 0.91
+      the plan (11): 11%; over 1.00 / 1.00 / 1.00
+      the model (11): 42%; over 0.00 / 0.00 / 0.00

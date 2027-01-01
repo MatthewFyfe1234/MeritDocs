@@ -1,0 +1,32 @@
+msha days: 491 projects forecast by both in evaluation-days.json; ratio error model 16%, baseline 19%, closer 280, further 200, p 0.000
+  by one attribute, the groups of 30 or more: n, ratio error model / baseline, closer / further, p; the attribute's spread of gains against 200 shuffles
+    inspection.commodity (groups differ p 0.015):
+      SandAndGravel: 197, 14% / 14%, 104 / 93, p 0.476
+      Stone: 174, 16% / 19%, 102 / 72, p 0.028
+      Coal: 66, 35% / 40%, 35 / 23, p 0.148
+      Nonmetal: 37, 12% / 27%, 28 / 8, p 0.001
+    inspection.employees (groups differ p 0.124):
+      7 or more: 253, 16% / 18%, 151 / 99, p 0.001
+      below 7: 238, 17% / 20%, 129 / 101, p 0.075
+    inspection.miles from office (groups differ p 0.080):
+      95 or more: 250, 15% / 16%, 135 / 114, p 0.205
+      below 95: 241, 18% / 26%, 145 / 86, p 0.000
+    inspection.mine employee hours (groups differ p 0.109):
+      3530 or more: 246, 15% / 17%, 148 / 95, p 0.001
+      below 3530: 245, 17% / 21%, 132 / 105, p 0.091
+    inspection.mine parts worked (groups differ p 0.955):
+      1 or more: 460, 16% / 18%, 258 / 194, p 0.003
+      below 1: 31, 31% / 32%, 22 / 6, p 0.004
+    inspection.mine type (groups differ p 0.025):
+      Surface: 408, 16% / 18%, 231 / 172, p 0.004
+      Underground: 46, 20% / 30%, 27 / 14, p 0.060
+      Facility: 37, 22% / 32%, 22 / 14, p 0.243
+    takes contest (groups differ p 0.005):
+      no: 460, 16% / 16%, 252 / 197, p 0.011
+      yes: 31, 29% / 141%, 28 / 3, p 0.000
+    takes violation (groups differ p 0.005):
+      yes: 359, 13% / 15%, 219 / 140, p 0.000
+      no: 132, 58% / 57%, 61 / 60, p 1.000
+  by two attributes: 95 cells of 30 or more, the model losing in 0
+  8 attributes readable; groups differing in gain (p below 0.05): inspection.commodity, inspection.mine type, takes contest, takes violation (by chance about 0.4)
+  pass mark the model losing in no group of one attribute: passed

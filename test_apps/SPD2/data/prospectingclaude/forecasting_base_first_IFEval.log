@@ -1,0 +1,14 @@
+
+descriptors-base-first-IFEval: llm-training IFEval, 500 projects tested
+  whole project: model 34%, baseline 38%, scored on 31 (forecast: model 316, baseline 31, both 31)
+  over at r 0.5 (nominal 0.50): model 0.55, baseline 0.61
+  over at r 0.8 (nominal 0.20): model 0.42, baseline 0.45
+  over at r 0.9 (nominal 0.10): model 0.26, baseline 0.32
+  step continuing (n 8): model 35%, plain 59%, over at r 0.5 / 0.8 0.75 / 0.75
+  step fine-tuning (n 301): model 35%, plain 43%, over at r 0.5 / 0.8 0.38 / 0.22
+  step from-scratch (n 33): model 22%, plain 24%, over at r 0.5 / 0.8 0.42 / 0.17
+  step merging (n 158): model 15%, plain 35%, over at r 0.5 / 0.8 0.54 / 0.32
+llm-training IFEval, the base's id read and let go last, the change fitted each weight shrunk: 137 models whose bases all carry the score
+  model 11.92, the copy 10.12 points; less the copy +0.05 (-0.02 to +0.09); closer on 60, further on 77
+  below the copy with its interval: no
+

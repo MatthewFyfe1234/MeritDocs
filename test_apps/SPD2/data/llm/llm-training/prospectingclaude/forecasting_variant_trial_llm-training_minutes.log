@@ -1,0 +1,27 @@
+llm-training minutes: 58 variants appearing after a step's first tenth, 20+ projects, against 20+ others in their period and before; the variant over the others, in times (same period | before/after)
+  initialise, accelerator = NVIDIA Blackwell GPU (B200-SXM-180GB) (528): 1.68 | 1.48
+  train, accelerator = NVIDIA Blackwell GPU (B200-SXM-180GB) (528): 1.13 | 1.19
+  evaluate, accelerator = NVIDIA Blackwell GPU (B200-SXM-180GB) (528): 0.77 | 0.59
+  initialise, accelerator = NVIDIA Blackwell GPU (GB200) (223): 1.66 | 1.82
+  train, accelerator = NVIDIA Blackwell GPU (GB200) (223): 0.32 | 0.29
+  evaluate, accelerator = NVIDIA Blackwell GPU (GB200) (223): 0.30 | 0.20
+  upload, architecture = Gemma2ForCausalLM (200): 0.60 | 0.01
+  initialise, framework = PyTorch ROCm (190): 0.39 | 0.47
+  train, framework = PyTorch ROCm (190): 2.20 | 1.97
+  evaluate, framework = PyTorch ROCm (190): 2.33 | 1.19
+  upload, owner = h1205 (184): 0.05 | 0.00
+  upload, owner = h1197 (174): 0.65 | 0.03
+  initialise, accelerator = AMD Instinct MI300X 192GB HBM3 (110): 0.90 | 0.90
+  train, accelerator = AMD Instinct MI300X 192GB HBM3 (110): 2.12 | 1.80
+  evaluate, accelerator = AMD Instinct MI300X 192GB HBM3 (110): 2.65 | 1.45
+  upload, owner = h1237 (108): 23.88 | 0.69
+  initialise, accelerator = AMD Instinct MI325X 256GB HBM3E (100): 0.76 | 0.72
+  train, accelerator = AMD Instinct MI325X 256GB HBM3E (100): 1.37 | 1.51
+  evaluate, accelerator = AMD Instinct MI325X 256GB HBM3E (100): 2.27 | 1.35
+  initialise, accelerator = NVIDIA Blackwell Ultra GPU (GB300) (93): 1.81 | 1.45
+  train, accelerator = NVIDIA Blackwell Ultra GPU (GB300) (93): 0.21 | 0.36
+  evaluate, accelerator = NVIDIA Blackwell Ultra GPU (GB300) (93): 0.24 | 0.18
+  initialise, accelerator = NVIDIA Blackwell Ultra GPU (B300-SXM-270 (90): 1.54 | 1.19
+  train, accelerator = NVIDIA Blackwell Ultra GPU (B300-SXM-270 (90): 1.42 | 2.06
+  evaluate, accelerator = NVIDIA Blackwell Ultra GPU (B300-SXM-270 (90): 1.74 | 1.06
+  over all 58: the period's conditions move the reading by a median 1.53 times; the two readings disagree in sign on 6 (10%); before/after credits the variant 10% or more beyond the same period on 40 (69%)

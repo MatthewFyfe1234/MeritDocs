@@ -1,0 +1,402 @@
+== llm-training IFEval fit pooled  (made 2026-12-31 00:15)
+
+descriptors-fit-pooled-IFEval: llm-training IFEval, 500 projects tested
+  whole project: model 22%, baseline 32%, scored on 144 (forecast: model 316, baseline 144, both 144)
+  over at r 0.5 (nominal 0.50): model 0.53, baseline 0.65
+  over at r 0.8 (nominal 0.20): model 0.33, baseline 0.56
+  over at r 0.9 (nominal 0.10): model 0.21, baseline 0.53
+  step continuing (n 8): model 61%, plain 59%, over at r 0.5 / 0.8 0.75 / 0.50
+  step fine-tuning (n 301): model 34%, plain 43%, over at r 0.5 / 0.8 0.37 / 0.23
+  step from-scratch (n 33): model 22%, plain 24%, over at r 0.5 / 0.8 0.42 / 0.17
+  step merging (n 158): model 15%, plain 35%, over at r 0.5 / 0.8 0.57 / 0.35
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check baseline: exceeded at r 0.8 in 0.56
+
+llm-training, whole project: typical error, each run on what it forecast | on the 316 projects every run forecast, with the share over at r 0.8
+  on: 316 of 500 forecast, 25% | 25%, 0.32
+  fit pooled: 316 of 500 forecast, 26% | 26%, 0.28
+  off: 322 of 500 forecast, 40% | 40%, 0.37
+
+== llm-training BBH fit pooled  (made 2026-12-31 00:15)
+
+descriptors-fit-pooled-BBH: llm-training BBH, 500 projects tested
+  whole project: model 8%, baseline 22%, scored on 144 (forecast: model 316, baseline 144, both 144)
+  over at r 0.5 (nominal 0.50): model 0.53, baseline 0.49
+  over at r 0.8 (nominal 0.20): model 0.23, baseline 0.36
+  over at r 0.9 (nominal 0.10): model 0.15, baseline 0.36
+  step continuing (n 8): model 50%, plain 37%, over at r 0.5 / 0.8 0.50 / 0.50
+  step fine-tuning (n 301): model 10%, plain 66%, over at r 0.5 / 0.8 0.49 / 0.16
+  step from-scratch (n 33): model 48%, plain 68%, over at r 0.5 / 0.8 0.33 / 0.17
+  step merging (n 158): model 7%, plain 20%, over at r 0.5 / 0.8 0.48 / 0.37
+
+llm-training, whole project: typical error, each run on what it forecast | on the 316 projects every run forecast, with the share over at r 0.8
+  on: 316 of 500 forecast, 11% | 11%, 0.29
+  fit pooled: 316 of 500 forecast, 9% | 9%, 0.25
+  off: 322 of 500 forecast, 39% | 39%, 0.38
+
+== llm-training GPQA fit pooled  (made 2026-12-31 00:15)
+
+descriptors-fit-pooled-GPQA: llm-training GPQA, 500 projects tested
+  whole project: model 36%, baseline 65%, scored on 144 (forecast: model 316, baseline 144, both 144)
+  over at r 0.5 (nominal 0.50): model 0.48, baseline 0.49
+  over at r 0.8 (nominal 0.20): model 0.22, baseline 0.41
+  over at r 0.9 (nominal 0.10): model 0.13, baseline 0.40
+  step continuing (n 8): model 47%, plain 51%, over at r 0.5 / 0.8 0.25 / 0.00
+  step fine-tuning (n 301): model 62%, plain 72%, over at r 0.5 / 0.8 0.53 / 0.26
+  step from-scratch (n 33): model 92%, plain 100%, over at r 0.5 / 0.8 0.58 / 0.17
+  step merging (n 158): model 17%, plain 56%, over at r 0.5 / 0.8 0.50 / 0.34
+
+llm-training, whole project: typical error, each run on what it forecast | on the 316 projects every run forecast, with the share over at r 0.8
+  on: 316 of 500 forecast, 35% | 35%, 0.35
+  fit pooled: 316 of 500 forecast, 35% | 35%, 0.29
+  off: 322 of 500 forecast, 63% | 63%, 0.38
+
+== llm-training MATH Lvl 5 fit pooled  (made 2026-12-31 00:16)
+
+descriptors-fit-pooled-MATH Lvl 5: llm-training MATH Lvl 5, 500 projects tested
+  whole project: model 25%, baseline 66%, scored on 144 (forecast: model 316, baseline 144, both 144)
+  over at r 0.5 (nominal 0.50): model 0.54, baseline 0.70
+  over at r 0.8 (nominal 0.20): model 0.32, baseline 0.59
+  over at r 0.9 (nominal 0.10): model 0.25, baseline 0.58
+  step continuing (n 8): model 722%, plain 55%, over at r 0.5 / 0.8 0.75 / 0.25
+  step fine-tuning (n 301): model 38%, plain 125%, over at r 0.5 / 0.8 0.53 / 0.34
+  step from-scratch (n 33): model 43%, plain 60%, over at r 0.5 / 0.8 0.67 / 0.25
+  step merging (n 158): model 16%, plain 97%, over at r 0.5 / 0.8 0.50 / 0.37
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check baseline: exceeded at r 0.8 in 0.59
+
+llm-training, whole project: typical error, each run on what it forecast | on the 316 projects every run forecast, with the share over at r 0.8
+  on: 316 of 500 forecast, 31% | 31%, 0.42
+  fit pooled: 316 of 500 forecast, 29% | 29%, 0.35
+  off: 322 of 500 forecast, 100% | 100%, 0.57
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check off: exceeded at r 0.8 in 0.57
+
+== ugi NatInt fit pooled  (made 2026-12-30 21:35)
+
+descriptors-fit-pooled-NatInt: ugi NatInt, 500 projects tested
+  whole project: model 15%, baseline 14%, scored on 228 (forecast: model 231, baseline 228, both 228)
+  over at r 0.5 (nominal 0.50): model 0.57, baseline 0.57
+  over at r 0.8 (nominal 0.20): model 0.24, baseline 0.28
+  over at r 0.9 (nominal 0.10): model 0.11, baseline 0.11
+  step fine-tuning (n 244): model 13%, plain 22%, over at r 0.5 / 0.8 0.54 / 0.13
+  step merging (n 189): model 14%, plain 32%, over at r 0.5 / 0.8 0.56 / 0.31
+  step training (n 67): model 36%, plain 74%, over at r 0.5 / 0.8 0.70 / 0.46
+
+ugi: not scored together, ugi: made before its build of 2026-12-30 21:28, to be run again: descriptors-on-NatInt.json, descriptors-off-NatInt.json
+
+== ugi W/10 fit pooled  (made 2026-12-30 21:35)
+
+descriptors-fit-pooled-W/10: ugi W/10, 500 projects tested
+  whole project: model 28%, baseline 25%, scored on 228 (forecast: model 231, baseline 228, both 228)
+  over at r 0.5 (nominal 0.50): model 0.62, baseline 0.68
+  over at r 0.8 (nominal 0.20): model 0.34, baseline 0.36
+  over at r 0.9 (nominal 0.10): model 0.21, baseline 0.21
+  step fine-tuning (n 244): model 28%, plain 40%, over at r 0.5 / 0.8 0.68 / 0.46
+  step merging (n 189): model 15%, plain 27%, over at r 0.5 / 0.8 0.59 / 0.23
+  step training (n 67): model 41%, plain 40%, over at r 0.5 / 0.8 0.49 / 0.23
+
+ugi: not scored together, ugi: made before its build of 2026-12-30 21:28, to be run again: descriptors-on-W/10.json, descriptors-off-W/10.json
+
+== llm-training MUSR fit pooled  (made 2026-12-31 00:16)
+
+descriptors-fit-pooled-MUSR: llm-training MUSR, 500 projects tested
+  whole project: model 26%, baseline 40%, scored on 144 (forecast: model 316, baseline 144, both 144)
+  over at r 0.5 (nominal 0.50): model 0.32, baseline 0.42
+  over at r 0.8 (nominal 0.20): model 0.11, baseline 0.34
+  over at r 0.9 (nominal 0.10): model 0.07, baseline 0.32
+  step continuing (n 8): model 49%, plain 53%, over at r 0.5 / 0.8 0.25 / 0.25
+  step fine-tuning (n 301): model 39%, plain 54%, over at r 0.5 / 0.8 0.34 / 0.11
+  step from-scratch (n 33): model 58%, plain 58%, over at r 0.5 / 0.8 0.33 / 0.17
+  step merging (n 158): model 12%, plain 19%, over at r 0.5 / 0.8 0.38 / 0.15
+
+llm-training, whole project: typical error, each run on what it forecast | on the 316 projects every run forecast, with the share over at r 0.8
+  on: 316 of 500 forecast, 27% | 27%, 0.17
+  fit pooled: 316 of 500 forecast, 24% | 24%, 0.13
+  off: 322 of 500 forecast, 35% | 36%, 0.16
+
+== llm-training MMLU-PRO fit pooled  (made 2026-12-31 00:16)
+
+descriptors-fit-pooled-MMLU-PRO: llm-training MMLU-PRO, 500 projects tested
+  whole project: model 8%, baseline 21%, scored on 144 (forecast: model 316, baseline 144, both 144)
+  over at r 0.5 (nominal 0.50): model 0.44, baseline 0.56
+  over at r 0.8 (nominal 0.20): model 0.24, baseline 0.43
+  over at r 0.9 (nominal 0.10): model 0.13, baseline 0.38
+  step continuing (n 8): model 195%, plain 31%, over at r 0.5 / 0.8 0.75 / 0.50
+  step fine-tuning (n 301): model 19%, plain 63%, over at r 0.5 / 0.8 0.48 / 0.25
+  step from-scratch (n 33): model 70%, plain 86%, over at r 0.5 / 0.8 0.50 / 0.08
+  step merging (n 158): model 4%, plain 33%, over at r 0.5 / 0.8 0.50 / 0.37
+
+llm-training, whole project: typical error, each run on what it forecast | on the 316 projects every run forecast, with the share over at r 0.8
+  on: 316 of 500 forecast, 14% | 14%, 0.30
+  fit pooled: 316 of 500 forecast, 11% | 11%, 0.30
+  off: 322 of 500 forecast, 53% | 53%, 0.43
+
+== ugi NatInt fit pooled:towards=fit  (made 2026-12-30 21:35)
+
+descriptors-fit-pooled-towards-fit-NatInt: ugi NatInt, 500 projects tested
+  whole project: model 14%, baseline 14%, scored on 228 (forecast: model 231, baseline 228, both 228)
+  over at r 0.5 (nominal 0.50): model 0.56, baseline 0.57
+  over at r 0.8 (nominal 0.20): model 0.25, baseline 0.28
+  over at r 0.9 (nominal 0.10): model 0.11, baseline 0.11
+  step fine-tuning (n 244): model 13%, plain 22%, over at r 0.5 / 0.8 0.52 / 0.18
+  step merging (n 189): model 14%, plain 32%, over at r 0.5 / 0.8 0.56 / 0.29
+  step training (n 67): model 38%, plain 74%, over at r 0.5 / 0.8 0.70 / 0.46
+
+ugi: not scored together, ugi: made before its build of 2026-12-30 21:28, to be run again: descriptors-on-NatInt.json, descriptors-off-NatInt.json
+
+== ugi W/10 fit pooled:towards=fit  (made 2026-12-30 21:35)
+
+descriptors-fit-pooled-towards-fit-W/10: ugi W/10, 500 projects tested
+  whole project: model 27%, baseline 25%, scored on 228 (forecast: model 231, baseline 228, both 228)
+  over at r 0.5 (nominal 0.50): model 0.64, baseline 0.68
+  over at r 0.8 (nominal 0.20): model 0.34, baseline 0.36
+  over at r 0.9 (nominal 0.10): model 0.19, baseline 0.21
+  step fine-tuning (n 244): model 28%, plain 40%, over at r 0.5 / 0.8 0.68 / 0.45
+  step merging (n 189): model 15%, plain 27%, over at r 0.5 / 0.8 0.64 / 0.23
+  step training (n 67): model 41%, plain 40%, over at r 0.5 / 0.8 0.49 / 0.23
+
+ugi: not scored together, ugi: made before its build of 2026-12-30 21:28, to be run again: descriptors-on-W/10.json, descriptors-off-W/10.json
+
+== llm-training MUSR fit pooled:towards=fit  (made 2026-12-31 00:14)
+
+descriptors-fit-pooled-towards-fit-MUSR: llm-training MUSR, 500 projects tested
+  whole project: model 25%, baseline 40%, scored on 144 (forecast: model 316, baseline 144, both 144)
+  over at r 0.5 (nominal 0.50): model 0.31, baseline 0.42
+  over at r 0.8 (nominal 0.20): model 0.11, baseline 0.34
+  over at r 0.9 (nominal 0.10): model 0.08, baseline 0.32
+  step continuing (n 8): model 61%, plain 53%, over at r 0.5 / 0.8 0.25 / 0.25
+  step fine-tuning (n 301): model 36%, plain 54%, over at r 0.5 / 0.8 0.34 / 0.12
+  step from-scratch (n 33): model 58%, plain 58%, over at r 0.5 / 0.8 0.33 / 0.17
+  step merging (n 158): model 13%, plain 19%, over at r 0.5 / 0.8 0.37 / 0.15
+
+llm-training, whole project: typical error, each run on what it forecast | on the 316 projects every run forecast, with the share over at r 0.8
+  on: 316 of 500 forecast, 27% | 27%, 0.17
+  fit pooled:towards=fit: 316 of 500 forecast, 24% | 24%, 0.13
+  off: 322 of 500 forecast, 35% | 36%, 0.16
+
+== llm-training GPQA fit pooled:towards=fit  (made 2026-12-31 00:16)
+
+descriptors-fit-pooled-towards-fit-GPQA: llm-training GPQA, 500 projects tested
+  whole project: model 26%, baseline 65%, scored on 144 (forecast: model 316, baseline 144, both 144)
+  over at r 0.5 (nominal 0.50): model 0.50, baseline 0.49
+  over at r 0.8 (nominal 0.20): model 0.20, baseline 0.41
+  over at r 0.9 (nominal 0.10): model 0.12, baseline 0.40
+  step continuing (n 8): model 57%, plain 51%, over at r 0.5 / 0.8 0.25 / 0.00
+  step fine-tuning (n 301): model 49%, plain 72%, over at r 0.5 / 0.8 0.51 / 0.24
+  step from-scratch (n 33): model 92%, plain 100%, over at r 0.5 / 0.8 0.58 / 0.17
+  step merging (n 158): model 17%, plain 56%, over at r 0.5 / 0.8 0.59 / 0.36
+
+llm-training, whole project: typical error, each run on what it forecast | on the 316 projects every run forecast, with the share over at r 0.8
+  on: 316 of 500 forecast, 35% | 35%, 0.35
+  fit pooled:towards=fit: 316 of 500 forecast, 32% | 32%, 0.28
+  off: 322 of 500 forecast, 63% | 63%, 0.38
+
+== llm-training IFEval fit pooled:towards=fit  (made 2026-12-31 00:14)
+
+descriptors-fit-pooled-towards-fit-IFEval: llm-training IFEval, 500 projects tested
+  whole project: model 23%, baseline 32%, scored on 144 (forecast: model 316, baseline 144, both 144)
+  over at r 0.5 (nominal 0.50): model 0.48, baseline 0.65
+  over at r 0.8 (nominal 0.20): model 0.31, baseline 0.56
+  over at r 0.9 (nominal 0.10): model 0.24, baseline 0.53
+  step continuing (n 8): model 33%, plain 59%, over at r 0.5 / 0.8 0.75 / 0.75
+  step fine-tuning (n 301): model 34%, plain 43%, over at r 0.5 / 0.8 0.36 / 0.24
+  step from-scratch (n 33): model 22%, plain 24%, over at r 0.5 / 0.8 0.42 / 0.17
+  step merging (n 158): model 16%, plain 35%, over at r 0.5 / 0.8 0.53 / 0.31
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check baseline: exceeded at r 0.8 in 0.56
+
+llm-training, whole project: typical error, each run on what it forecast | on the 316 projects every run forecast, with the share over at r 0.8
+  on: 316 of 500 forecast, 25% | 25%, 0.32
+  fit pooled:towards=fit: 316 of 500 forecast, 26% | 26%, 0.27
+  off: 322 of 500 forecast, 40% | 40%, 0.37
+
+== llm-training BBH fit pooled:towards=fit  (made 2026-12-31 00:16)
+
+descriptors-fit-pooled-towards-fit-BBH: llm-training BBH, 500 projects tested
+  whole project: model 7%, baseline 22%, scored on 144 (forecast: model 316, baseline 144, both 144)
+  over at r 0.5 (nominal 0.50): model 0.47, baseline 0.49
+  over at r 0.8 (nominal 0.20): model 0.24, baseline 0.36
+  over at r 0.9 (nominal 0.10): model 0.17, baseline 0.36
+  step continuing (n 8): model 32%, plain 37%, over at r 0.5 / 0.8 0.25 / 0.25
+  step fine-tuning (n 301): model 10%, plain 66%, over at r 0.5 / 0.8 0.46 / 0.18
+  step from-scratch (n 33): model 48%, plain 68%, over at r 0.5 / 0.8 0.33 / 0.17
+  step merging (n 158): model 7%, plain 20%, over at r 0.5 / 0.8 0.48 / 0.39
+
+llm-training, whole project: typical error, each run on what it forecast | on the 316 projects every run forecast, with the share over at r 0.8
+  on: 316 of 500 forecast, 11% | 11%, 0.29
+  fit pooled:towards=fit: 316 of 500 forecast, 10% | 10%, 0.27
+  off: 322 of 500 forecast, 39% | 39%, 0.38
+
+== llm-training MATH Lvl 5 fit pooled:towards=fit  (made 2026-12-31 00:14)
+
+descriptors-fit-pooled-towards-fit-MATH Lvl 5: llm-training MATH Lvl 5, 500 projects tested
+  whole project: model 24%, baseline 66%, scored on 144 (forecast: model 316, baseline 144, both 144)
+  over at r 0.5 (nominal 0.50): model 0.59, baseline 0.70
+  over at r 0.8 (nominal 0.20): model 0.35, baseline 0.59
+  over at r 0.9 (nominal 0.10): model 0.29, baseline 0.58
+  step continuing (n 8): model 651%, plain 55%, over at r 0.5 / 0.8 0.75 / 0.25
+  step fine-tuning (n 301): model 38%, plain 125%, over at r 0.5 / 0.8 0.52 / 0.36
+  step from-scratch (n 33): model 43%, plain 60%, over at r 0.5 / 0.8 0.67 / 0.25
+  step merging (n 158): model 19%, plain 97%, over at r 0.5 / 0.8 0.59 / 0.40
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check baseline: exceeded at r 0.8 in 0.59
+
+llm-training, whole project: typical error, each run on what it forecast | on the 316 projects every run forecast, with the share over at r 0.8
+  on: 316 of 500 forecast, 31% | 31%, 0.42
+  fit pooled:towards=fit: 316 of 500 forecast, 30% | 30%, 0.37
+  off: 322 of 500 forecast, 100% | 100%, 0.57
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check off: exceeded at r 0.8 in 0.57
+
+== llm-training MMLU-PRO fit pooled:towards=fit  (made 2026-12-31 00:14)
+
+descriptors-fit-pooled-towards-fit-MMLU-PRO: llm-training MMLU-PRO, 500 projects tested
+  whole project: model 9%, baseline 21%, scored on 144 (forecast: model 316, baseline 144, both 144)
+  over at r 0.5 (nominal 0.50): model 0.44, baseline 0.56
+  over at r 0.8 (nominal 0.20): model 0.25, baseline 0.43
+  over at r 0.9 (nominal 0.10): model 0.15, baseline 0.38
+  step continuing (n 8): model 265%, plain 31%, over at r 0.5 / 0.8 0.75 / 0.25
+  step fine-tuning (n 301): model 18%, plain 63%, over at r 0.5 / 0.8 0.50 / 0.31
+  step from-scratch (n 33): model 70%, plain 86%, over at r 0.5 / 0.8 0.50 / 0.08
+  step merging (n 158): model 4%, plain 33%, over at r 0.5 / 0.8 0.43 / 0.33
+
+llm-training, whole project: typical error, each run on what it forecast | on the 316 projects every run forecast, with the share over at r 0.8
+  on: 316 of 500 forecast, 14% | 14%, 0.30
+  fit pooled:towards=fit: 316 of 500 forecast, 12% | 12%, 0.31
+  off: 322 of 500 forecast, 53% | 53%, 0.43
+
+== ugi NatInt fit shrunk  (made 2026-12-30 21:36)
+
+descriptors-fit-shrunk-NatInt: ugi NatInt, 500 projects tested
+  whole project: model 15%, baseline 14%, scored on 228 (forecast: model 231, baseline 228, both 228)
+  over at r 0.5 (nominal 0.50): model 0.54, baseline 0.57
+  over at r 0.8 (nominal 0.20): model 0.23, baseline 0.28
+  over at r 0.9 (nominal 0.10): model 0.11, baseline 0.11
+  step fine-tuning (n 244): model 13%, plain 22%, over at r 0.5 / 0.8 0.49 / 0.10
+  step merging (n 189): model 14%, plain 32%, over at r 0.5 / 0.8 0.54 / 0.34
+  step training (n 67): model 38%, plain 74%, over at r 0.5 / 0.8 0.70 / 0.46
+
+ugi: not scored together, ugi: made before its build of 2026-12-30 21:28, to be run again: descriptors-on-NatInt.json, descriptors-off-NatInt.json
+
+== ugi W/10 fit shrunk  (made 2026-12-30 21:37)
+
+descriptors-fit-shrunk-W/10: ugi W/10, 500 projects tested
+  whole project: model 28%, baseline 25%, scored on 228 (forecast: model 231, baseline 228, both 228)
+  over at r 0.5 (nominal 0.50): model 0.64, baseline 0.68
+  over at r 0.8 (nominal 0.20): model 0.33, baseline 0.36
+  over at r 0.9 (nominal 0.10): model 0.21, baseline 0.21
+  step fine-tuning (n 244): model 29%, plain 40%, over at r 0.5 / 0.8 0.70 / 0.43
+  step merging (n 189): model 16%, plain 27%, over at r 0.5 / 0.8 0.60 / 0.23
+  step training (n 67): model 41%, plain 40%, over at r 0.5 / 0.8 0.49 / 0.23
+
+ugi: not scored together, ugi: made before its build of 2026-12-30 21:28, to be run again: descriptors-on-W/10.json, descriptors-off-W/10.json
+
+== llm-training GPQA fit shrunk  (made 2026-12-31 00:14)
+
+descriptors-fit-shrunk-GPQA: llm-training GPQA, 500 projects tested
+  whole project: model 33%, baseline 65%, scored on 144 (forecast: model 316, baseline 144, both 144)
+  over at r 0.5 (nominal 0.50): model 0.47, baseline 0.49
+  over at r 0.8 (nominal 0.20): model 0.22, baseline 0.41
+  over at r 0.9 (nominal 0.10): model 0.12, baseline 0.40
+  step continuing (n 8): model 57%, plain 51%, over at r 0.5 / 0.8 0.25 / 0.00
+  step fine-tuning (n 301): model 49%, plain 72%, over at r 0.5 / 0.8 0.49 / 0.26
+  step from-scratch (n 33): model 92%, plain 100%, over at r 0.5 / 0.8 0.58 / 0.17
+  step merging (n 158): model 17%, plain 56%, over at r 0.5 / 0.8 0.52 / 0.34
+
+llm-training, whole project: typical error, each run on what it forecast | on the 316 projects every run forecast, with the share over at r 0.8
+  on: 316 of 500 forecast, 35% | 35%, 0.35
+  fit shrunk: 316 of 500 forecast, 34% | 34%, 0.28
+  off: 322 of 500 forecast, 63% | 63%, 0.38
+
+== llm-training IFEval fit shrunk  (made 2026-12-31 00:14)
+
+descriptors-fit-shrunk-IFEval: llm-training IFEval, 500 projects tested
+  whole project: model 22%, baseline 32%, scored on 144 (forecast: model 316, baseline 144, both 144)
+  over at r 0.5 (nominal 0.50): model 0.52, baseline 0.65
+  over at r 0.8 (nominal 0.20): model 0.33, baseline 0.56
+  over at r 0.9 (nominal 0.10): model 0.19, baseline 0.53
+  step continuing (n 8): model 35%, plain 59%, over at r 0.5 / 0.8 0.75 / 0.75
+  step fine-tuning (n 301): model 34%, plain 43%, over at r 0.5 / 0.8 0.38 / 0.24
+  step from-scratch (n 33): model 22%, plain 24%, over at r 0.5 / 0.8 0.42 / 0.17
+  step merging (n 158): model 15%, plain 35%, over at r 0.5 / 0.8 0.53 / 0.31
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check baseline: exceeded at r 0.8 in 0.56
+
+llm-training, whole project: typical error, each run on what it forecast | on the 316 projects every run forecast, with the share over at r 0.8
+  on: 316 of 500 forecast, 25% | 25%, 0.32
+  fit shrunk: 316 of 500 forecast, 25% | 25%, 0.27
+  off: 322 of 500 forecast, 40% | 40%, 0.37
+
+== llm-training MMLU-PRO fit shrunk  (made 2026-12-31 00:14)
+
+descriptors-fit-shrunk-MMLU-PRO: llm-training MMLU-PRO, 500 projects tested
+  whole project: model 8%, baseline 21%, scored on 144 (forecast: model 316, baseline 144, both 144)
+  over at r 0.5 (nominal 0.50): model 0.49, baseline 0.56
+  over at r 0.8 (nominal 0.20): model 0.25, baseline 0.43
+  over at r 0.9 (nominal 0.10): model 0.12, baseline 0.38
+  step continuing (n 8): model 237%, plain 31%, over at r 0.5 / 0.8 0.75 / 0.50
+  step fine-tuning (n 301): model 18%, plain 63%, over at r 0.5 / 0.8 0.47 / 0.27
+  step from-scratch (n 33): model 70%, plain 86%, over at r 0.5 / 0.8 0.50 / 0.08
+  step merging (n 158): model 5%, plain 33%, over at r 0.5 / 0.8 0.63 / 0.37
+
+llm-training, whole project: typical error, each run on what it forecast | on the 316 projects every run forecast, with the share over at r 0.8
+  on: 316 of 500 forecast, 14% | 14%, 0.30
+  fit shrunk: 316 of 500 forecast, 12% | 12%, 0.31
+  off: 322 of 500 forecast, 53% | 53%, 0.43
+
+== llm-training MUSR fit shrunk  (made 2026-12-31 00:14)
+
+descriptors-fit-shrunk-MUSR: llm-training MUSR, 500 projects tested
+  whole project: model 27%, baseline 40%, scored on 144 (forecast: model 316, baseline 144, both 144)
+  over at r 0.5 (nominal 0.50): model 0.38, baseline 0.42
+  over at r 0.8 (nominal 0.20): model 0.12, baseline 0.34
+  over at r 0.9 (nominal 0.10): model 0.07, baseline 0.32
+  step continuing (n 8): model 61%, plain 53%, over at r 0.5 / 0.8 0.25 / 0.25
+  step fine-tuning (n 301): model 40%, plain 54%, over at r 0.5 / 0.8 0.36 / 0.12
+  step from-scratch (n 33): model 58%, plain 58%, over at r 0.5 / 0.8 0.33 / 0.17
+  step merging (n 158): model 12%, plain 19%, over at r 0.5 / 0.8 0.46 / 0.15
+
+llm-training, whole project: typical error, each run on what it forecast | on the 316 projects every run forecast, with the share over at r 0.8
+  on: 316 of 500 forecast, 27% | 27%, 0.17
+  fit shrunk: 316 of 500 forecast, 24% | 24%, 0.14
+  off: 322 of 500 forecast, 35% | 36%, 0.16
+
+== llm-training MATH Lvl 5 fit shrunk  (made 2026-12-31 00:14)
+
+descriptors-fit-shrunk-MATH Lvl 5: llm-training MATH Lvl 5, 500 projects tested
+  whole project: model 26%, baseline 66%, scored on 144 (forecast: model 316, baseline 144, both 144)
+  over at r 0.5 (nominal 0.50): model 0.53, baseline 0.70
+  over at r 0.8 (nominal 0.20): model 0.28, baseline 0.59
+  over at r 0.9 (nominal 0.10): model 0.24, baseline 0.58
+  step continuing (n 8): model inf%, plain 55%, over at r 0.5 / 0.8 0.75 / 0.25
+  step fine-tuning (n 301): model 39%, plain 125%, over at r 0.5 / 0.8 0.52 / 0.32
+  step from-scratch (n 33): model 43%, plain 60%, over at r 0.5 / 0.8 0.67 / 0.25
+  step merging (n 158): model 15%, plain 97%, over at r 0.5 / 0.8 0.50 / 0.34
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check baseline: exceeded at r 0.8 in 0.59
+
+llm-training, whole project: typical error, each run on what it forecast | on the 316 projects every run forecast, with the share over at r 0.8
+  on: 316 of 500 forecast, 31% | 31%, 0.42
+  fit shrunk: 316 of 500 forecast, 29% | 29%, 0.32
+  off: 322 of 500 forecast, 100% | 100%, 0.57
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check off: exceeded at r 0.8 in 0.57
+
+== llm-training BBH fit shrunk  (made 2026-12-31 00:14)
+
+descriptors-fit-shrunk-BBH: llm-training BBH, 500 projects tested
+  whole project: model 8%, baseline 22%, scored on 144 (forecast: model 316, baseline 144, both 144)
+  over at r 0.5 (nominal 0.50): model 0.54, baseline 0.49
+  over at r 0.8 (nominal 0.20): model 0.20, baseline 0.36
+  over at r 0.9 (nominal 0.10): model 0.12, baseline 0.36
+  step continuing (n 8): model 116%, plain 37%, over at r 0.5 / 0.8 0.50 / 0.25
+  step fine-tuning (n 301): model 10%, plain 66%, over at r 0.5 / 0.8 0.51 / 0.15
+  step from-scratch (n 33): model 48%, plain 68%, over at r 0.5 / 0.8 0.33 / 0.17
+  step merging (n 158): model 6%, plain 20%, over at r 0.5 / 0.8 0.53 / 0.33
+
+llm-training, whole project: typical error, each run on what it forecast | on the 316 projects every run forecast, with the share over at r 0.8
+  on: 316 of 500 forecast, 11% | 11%, 0.29
+  fit shrunk: 316 of 500 forecast, 10% | 10%, 0.22
+  off: 322 of 500 forecast, 39% | 39%, 0.38
+

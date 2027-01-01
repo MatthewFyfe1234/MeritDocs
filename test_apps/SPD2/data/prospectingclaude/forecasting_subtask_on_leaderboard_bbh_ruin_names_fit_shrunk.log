@@ -1,0 +1,10 @@
+
+descriptors-fit-shrunk-leaderboard_bbh_ruin_names: llm-subtasks leaderboard_bbh_ruin_names, 500 projects tested
+  whole project: model 9%, baseline 31%, scored on 164 (forecast: model 311, baseline 164, both 164)
+  over at r 0.5 (nominal 0.50): model 0.41, baseline 0.38
+  over at r 0.8 (nominal 0.20): model 0.15, baseline 0.33
+  over at r 0.9 (nominal 0.10): model 0.09, baseline 0.30
+  step continuing (n 8): model 23%, plain 70%, over at r 0.5 / 0.8 1.00 / 0.33
+  step fine-tuning (n 307): model 14%, plain 46%, over at r 0.5 / 0.8 0.38 / 0.13
+  step from-scratch (n 39): model 23%, plain 18%, over at r 0.5 / 0.8 0.77 / 0.23
+  step merging (n 146): model 7%, plain 24%, over at r 0.5 / 0.8 0.55 / 0.32

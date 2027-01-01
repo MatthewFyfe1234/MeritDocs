@@ -30,6 +30,7 @@ from pathlib import Path
 
 from business import implementation
 from business.implementation import contexts
+from business.implementation.combining import Weighted
 from business.implementation.contexts import CONTEXT_K
 from business.implementation.fitting.refining import refined
 from business.analysis.accumulation import TIME
@@ -159,7 +160,8 @@ def _operators(settings):
 
 
 # how a numerical descriptor's values over several instances of its node combine for a metric (see distribution)
-COMBINE = {"sum": sum, "mean": statistics.fmean, "max": max, "min": min}
+COMBINE = {"sum": sum, "mean": statistics.fmean, "max": max, "min": min,
+           "recipe": Weighted("recipe weight")}          # 2026-12-29, SNN.md 105: by a merge's recipe (combining)
 
 
 def _combine(settings):

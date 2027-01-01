@@ -1,0 +1,23 @@
+msha days, inspection.commodity: 4 groups of 30 or more among the 491 projects of descriptors-on-days.json, 474 projects; each forecast with its group's records out of the past
+
+group-out-inspection.commodity-days: msha days, 474 projects tested
+  whole project: model 18%, baseline 22%, scored on 474 (forecast: model 474, baseline 474, both 474)
+  over at r 0.5 (nominal 0.50): model 0.46, baseline 0.52
+  over at r 0.8 (nominal 0.20): model 0.22, baseline 0.30
+  over at r 0.9 (nominal 0.10): model 0.15, baseline 0.24
+  step abate (n 346): model 100%, plain inf%, over at r 0.5 / 0.8 0.41 / 0.19
+  step assess (n 346): model 19%, plain 19%, over at r 0.5 / 0.8 0.54 / 0.23
+  step contest (n 29): model 46%, plain 44%, over at r 0.5 / 0.8 0.48 / 0.38
+  step finalise (n 346): model 18%, plain 18%, over at r 0.5 / 0.8 0.36 / 0.20
+  step inspect (n 474): model 77%, plain 67%, over at r 0.5 / 0.8 0.50 / 0.22
+  step request (n 29): model 57%, plain 45%, over at r 0.5 / 0.8 0.48 / 0.31
+
+msha days, inspection.commodity, on the 450 projects both runs forecast:
+  ordinary: model 16%, baseline 18%; the model closer on 256, further on 185, p 0.001
+  its group unseen: model 18%, baseline 22%; the model closer on 230, further on 204, p 0.230
+  by group, its group unseen, n: ratio error model / baseline (ordinary model)
+    SandAndGravel, 181: 15% / 15% (13%)
+    Stone, 168: 20% / 21% (16%)
+    Coal, 65: 43% / 57% (34%)
+    Nonmetal, 36: 11% / 20% (10%)
+  pass mark the model closer on more, p 0.05 or below, its group unseen: not passed

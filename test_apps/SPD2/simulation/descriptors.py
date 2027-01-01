@@ -17,8 +17,18 @@ r 0.8, and each step's against its plain median.
    py -m simulation.descriptors <dataset> [metric=<m>] backoff=<k> [less=<descriptor>[,...]]     every descriptor
                                     (less those), backing off to k like cases (see backoff), its section of
                                     data/prospectingclaude/descriptors-backoff.txt
-   py -m simulation.descriptors <dataset> [metric=<m>] plus=<node.descriptor>[,...]     every descriptor and those
-                                    (see plus), its section of data/prospectingclaude/descriptors-plus.txt"""
+   py -m simulation.descriptors <dataset> [metric=<m>] plus=<node.descriptor>[,...] [less=<descriptor>[,...]]
+                                    every descriptor and those (less those; see plus), its section of
+                                    data/prospectingclaude/descriptors-plus.txt
+   py -m simulation.descriptors <dataset> [metric=<m>] fit=<fit>[:<option>=<value>]     every descriptor, the
+                                    forecast's fit another of
+                                    business.implementation.fitting's (2026-12-29, SNN.md 60: pooled), saved as
+                                    descriptors-fit-<fit>-<metric>.json, its section of
+                                    data/prospectingclaude/descriptors-fit.txt
+   py -m simulation.descriptors <dataset> [metric=<m>] combine=<sum|mean|max|min|recipe>     every descriptor, several
+                                    instances combined so wherever the dataset combines them (2026-12-29, SNN.md 66),
+                                    saved as descriptors-combine-<how>-<metric>.json, its section of
+                                    data/prospectingclaude/descriptors-combine.txt"""
 
 import json
 import sys
@@ -35,7 +45,8 @@ RUNS = [("dslib-it", "duration", None), ("dslib-construction", "duration", None)
         ("msha", "days", 300), ("wahis", "days", 300), ("lade", "minutes", 500),
         ("mimic-iv-hospital", "duration", None), ("taipei", "days", 300), ("nyc-trees", "days", 300),
         ("washington", "days", 300), ("nyc-parks", "days", None), ("cincinnati-fleet", "days", 300),
-        ("llm-training", "minutes", None), ("modded-nanogpt", "minutes", None)]
+        ("llm-training", "minutes", None), ("modded-nanogpt", "minutes", None), ("ugi", "W/10", None),
+        ("lb-evaluation", "minutes", 300), ("etp", "turnaround", None)]                # etp 2026-12-30
 
 
 class Nothing(dict):
@@ -83,16 +94,49 @@ def backoff(dataset, metric, per_fold, k, names=None):
                      "off": f"descriptors-off-{metric}.json"})
 
 
-def plus(dataset, metric, per_fold, names):
+def plus(dataset, metric, per_fold, names, drop=None):
     """Every descriptor the metric reads and those too (2026-12-23): whether one read by no metric, such as who made a
-       material (llm-training's base.owner), bears on the metric beyond what it reads; scored beside on and off."""
+       material (llm-training's base.owner), bears on the metric beyond what it reads; scored beside on and off. With
+       drop (2026-12-29, SNN.md 57), less those, so one descriptor in place of another (see less)."""
     def change(M):
-        return {**M["uses"], metric: set(reads(M, metric)) | {tuple(n.split(".", 1)) for n in names}}
-    label = f"descriptors-plus-{'-'.join(n.replace(' ', '-') for n in names)}-{metric}"
+        kept = {k for k in reads(M, metric) if not (drop and isinstance(k, tuple)
+                                                     and (k[1] in drop or f"{k[0]}.{k[1]}" in drop))}
+        return {**M["uses"], metric: kept | {tuple(n.split(".", 1)) for n in names}}
+    label = f"descriptors-plus-{'-'.join(n.replace(' ', '-') for n in names)}" + \
+        (f"-less-{'-'.join(n.replace(' ', '-') for n in drop)}" if drop else "") + f"-{metric}"
     with model(uses=change):
         evaluate(dataset, label, metric, per_fold, contexts=False)
-    common(dataset, {"on": f"descriptors-on-{metric}.json", f"plus {', '.join(names)}": f"{label}.json",
+    common(dataset, {"on": f"descriptors-on-{metric}.json", f"plus {', '.join(names)}"
+                     + (f" less {', '.join(drop)}" if drop else ""): f"{label}.json",
                      "off": f"descriptors-off-{metric}.json"})
+
+
+def fitted_by(dataset, metric, per_fold, fit):
+    """Every descriptor, the forecast's fit another (2026-12-29): whether the form of the fit, not what it reads,
+       is behind a result; scored beside on and off. The fit may carry one option, <fit>:<option>=<value> (SNN.md
+       61: pooled:towards=fit), saved as descriptors-fit-<fit>-<option>-<value>-<metric>.json."""
+    from simulation.hooks import implementation
+    name, _, option = fit.partition(":")
+    settings = {"fit": name}
+    if option:
+        o, _, v = option.partition("=")
+        settings[name] = {o: v}
+    label = f"descriptors-fit-{fit.replace(':', '-').replace('=', '-')}-{metric}"
+    with implementation({"fitting": settings}):
+        evaluate(dataset, label, metric, per_fold, contexts=False)
+    common(dataset, {"on": f"descriptors-on-{metric}.json", f"fit {fit}": f"{label}.json",
+                     "off": f"descriptors-off-{metric}.json"})
+
+
+def combined_by(dataset, metric, per_fold, how):
+    """Every descriptor, a node's several instances combined by how (sum, mean, max or min) wherever the dataset
+       combines them (2026-12-29, SNN.md 66: a merge's parents by their best), scored beside on."""
+    from business import COMBINE
+    from simulation.hooks import model as changed
+    label = f"descriptors-combine-{how}-{metric}"
+    with changed(combine=lambda M: {m: {k: COMBINE[how] for k in given} for m, given in M["combine"].items()}):
+        evaluate(dataset, label, metric, per_fold, contexts=False)
+    common(dataset, {"on": f"descriptors-on-{metric}.json", f"combine {how}": f"{label}.json"})
 
 
 def of_kind(metric, kind):
@@ -196,15 +240,27 @@ def only(dataset, metric, per_fold, names):
         evaluate(dataset, label, metric, per_fold, contexts=False)
 
 
-def main(which, split=False, metric=None, leave=None, keep=None, drop=None, k=None, add=None):
+def main(which, split=False, metric=None, leave=None, keep=None, drop=None, k=None, add=None, fit=None, how=None):
     for dataset, usual, per_fold in RUNS:
         if which not in ("all", dataset):
+            continue
+        if how:
+            m = named(dataset, metric) if metric else usual
+            with across("descriptors-combine.txt", f"{dataset} {m} combine {how}", [d for d, *_ in RUNS]):
+                combined_by(dataset, m, per_fold, how)
+            continue
+        if fit:
+            m = named(dataset, metric) if metric else usual
+            with across("descriptors-fit.txt", f"{dataset} {m} fit {fit}", [d for d, *_ in RUNS]):
+                fitted_by(dataset, m, per_fold, fit)
             continue
         if add:
             m = named(dataset, metric) if metric else usual
             add = [named(dataset, n) for n in add]
-            with across("descriptors-plus.txt", f"{dataset} {m} plus {'+'.join(add)}", [d for d, *_ in RUNS]):
-                plus(dataset, m, per_fold, add)
+            drop = drop and [named(dataset, n) for n in drop]
+            with across("descriptors-plus.txt", f"{dataset} {m} plus {'+'.join(add)}"
+                        + (f" less {'+'.join(drop)}" if drop else ""), [d for d, *_ in RUNS]):
+                plus(dataset, m, per_fold, add, drop)
             continue
         if k:
             m = named(dataset, metric) if metric else usual
@@ -240,4 +296,6 @@ if __name__ == "__main__":
          next((a.split("=", 1)[1].split(",") for a in args if a.startswith("only=")), None),
          next((a.split("=", 1)[1].split(",") for a in args if a.startswith("less=")), None),
          next((int(a.split("=", 1)[1]) for a in args if a.startswith("backoff=")), None),
-         next((a.split("=", 1)[1].split(",") for a in args if a.startswith("plus=")), None))
+         next((a.split("=", 1)[1].split(",") for a in args if a.startswith("plus=")), None),
+         next((a.split("=", 1)[1] for a in args if a.startswith("fit=")), None),
+         next((a.split("=", 1)[1] for a in args if a.startswith("combine=")), None))

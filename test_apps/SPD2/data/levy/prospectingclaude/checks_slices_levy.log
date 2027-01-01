@@ -1,0 +1,14 @@
+levy hours: 124 projects forecast by both in evaluation-hours.json; ratio error model 39%, baseline 51%, closer 77, further 47, p 0.009
+  by one attribute, the groups of 30 or more: n, ratio error model / baseline, closer / further, p; the attribute's spread of gains against 200 shuffles
+    order.quantity (groups differ p 0.433):
+      35 or more: 63, 41% / 56%, 34 / 29, p 0.615
+      below 35: 61, 34% / 49%, 43 / 18, p 0.002
+    takes flat-ground (groups differ p 0.726):
+      no: 83, 42% / 49%, 50 / 33, p 0.078
+      yes: 41, 38% / 55%, 27 / 14, p 0.060
+    takes round-ground (groups differ p 0.388):
+      yes: 75, 38% / 48%, 51 / 24, p 0.002
+      no: 49, 43% / 61%, 26 / 23, p 0.775
+  by two attributes: 5 cells of 30 or more, the model losing in 0
+  3 attributes readable; groups differing in gain (p below 0.05): none (by chance about 0.2)
+  pass mark the model losing in no group of one attribute: passed

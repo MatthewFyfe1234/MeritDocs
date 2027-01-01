@@ -122,3 +122,24 @@ Not testable: credit backwards and teams (4 steps, 4 jobs); step-specific streng
   unsafe old building scheme and smart building): the floor area bonus +3.8 (p 0.005), urban renewal −2.8 (p 0.87),
   green label 0.0 (p 0.66), on one or two strata each. Unread: too few designers a district to hold it, so contact
   and a shared market (renewal sites, a district, a kind of owner) are not told apart.
+
+### A floor on harm
+
+`prospecting taipei-unoccupied-designers`: building permits to 2019 never occupied, by designer, halves split at
+2008-05-15; 130 designers with 5 or more permits in each half; 10% unoccupied in the first. A lead: no pass mark was
+set before it ran.
+
+- A designer's share in one half does not carry to the other: rank correlation 0.05. A floor at twice the first
+  half's share would have excluded 21 designers, whose second-half share is 2.0 points above the rest's, reached by
+  26% of 200 shuffles. A floor on the designer would exclude by chance. The contractor, nearer the building's
+  completion, is named only on occupancy, so cannot be read.
+
+### Reading a deviation
+
+`deviation_read taipei days`, 6,610 steps of 1,322 buildings, leave-one-out, a lead (2026-12-30).
+
+- Each step runs over r 0.8 20%, as nominal. Buildings with a step over: 59% against independence's 67% (5 steps).
+- One step's deviation says much: after a step over the next runs over 42%, after one within 22%. The rest of the
+  building over its medians' sum 63% against 47%.
+- Judging the next step against what it received helps a little: typical error 53% against 55%, nearer on 2,089,
+  further on 1,732 (p < 0.001), over 0.25 against 0.24.

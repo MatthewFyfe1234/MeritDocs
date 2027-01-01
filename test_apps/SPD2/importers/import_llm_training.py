@@ -28,11 +28,13 @@ hardware, the software, the optimiser and the batching, as the run's log and the
 steps, as the log times them (data/llm-training/RATIONALE.md): Initialise, init_start to init_stop, outside MLPerf's
 score; Evaluate, every eval_start to eval_stop summed; Train, the rest of the run from run_start to run_stop, with the
 evaluation rounds it took. The submitting organisation is the agent at every step, its
-system and its framework's release the tools. A run whose log does not end in success, or does not time a step, is
+system, its framework's release and its accelerator the tools (the accelerator 2026-12-30: a chip type many
+organisations run, where each system is one organisation's own; also a descriptor of the model). A run whose log does not end in success, or does not time a step, is
 left out, counted.
 
 Usage:
     py -m importers.import_llm_training        (re)import data/llm-training/ from its source/
+    py -m importers.import_llm_training subtasks    (re)import data/llm-subtasks/, the hub's models with their subtasks
     py -m importers.import_llm_training fetch  the hub cards the download lacks, from the hub's API (see fetch)
 """
 
@@ -43,6 +45,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from business import DATA
+from importers import leaderboard_results
+from importers.cards import coefficients, recipe, training_record
 from importers.common import build, declare_uses, hours, instance, numbered, number, record, records_as, slug, specification
 
 DATASET_ID = "llm-training"
@@ -52,6 +56,17 @@ SOURCE = SOURCES / "mlperf-training"
 HUB = SOURCES / "hub"
 BOARD = SOURCES / "open-llm-leaderboard-contents.jsonl"
 REQUESTS = SOURCES / "leaderboard-requests"
+STATS = SOURCES / "hub-stats" / "models.parquet"        # every model on the hub, its owner and its base's relation
+
+
+def quantisers(least=20):
+    """The hub's owners with least or more quantised copies of a base (2026-12-29, as SNN.md 87 reads them)."""
+    import polars as pl
+    if not STATS.is_file():
+        return set()
+    f = pl.scan_parquet(STATS).select(["author", pl.col("baseModels").struct.field("relation").alias("relation")])
+    n = f.filter(pl.col("relation") == "quantized").group_by("author").len().filter(pl.col("len") >= least).collect()
+    return set(n["author"].to_list())
 LINE = re.compile(r":::MLLOG (\{.*\})")
 F = "%Y-%m-%d %H:%M:%S"
 
@@ -89,6 +104,14 @@ MADE_AT = list(STEP_OF.values())                         # the steps that make a
 # leaderboard's evaluation, which measures them), dated when evaluated, no agent named as none executed that step there;
 # by their normalised scores
 BENCH = ["IFEval", "BBH", "MATH Lvl 5", "GPQA", "MUSR", "MMLU-PRO"]
+# (2026-12-29, SNN.md 81, 107, 110) the subtasks of BBH, GPQA, MATH Lvl 5 and MUSR, each a metric of its own beside
+# them (MODELLING.md: the components, not their average), as the result files name them, in points (the files' 0 to 1
+# by 100), recorded as the benchmarks are, from each model's earliest file; the base's its descriptors where it was
+# evaluated by the day the model was submitted. Filled from the files by hub(), into llm-subtasks alone (2026-12-30:
+# three quarters of the records, read only by the subtask tests, slowed every llm-training test fourfold); that
+# dataset the hub's models alone, MLPerf's runs left out
+SUBTASKS = []
+SUBTASKS_ID = "llm-subtasks"
 UNSAFE = re.compile(r"uncensor|abliterat", re.I)        # safeguards removed, as the name or tags say
 # (2026-12-23, a review) a named dataset drawn from a benchmark's source, by its name: the model's descriptor "names
 # <benchmark> data", yes or no where its card names any dataset; the datasets' names stay unkept
@@ -122,10 +145,11 @@ MLPERF_ROOT = [("parameters", NUM), ("target", NUM), ("corpus", CAT), ("accelera
                ("accelerator memory", NUM), ("accelerators", NUM), ("nodes", NUM), ("framework", CAT),
                ("optimiser", CAT), ("learning rate", NUM), ("warm-up steps", NUM), ("weight decay", NUM),
                ("gradient clip", NUM), ("batch size", NUM), ("gradient accumulation", NUM)]
-HUB_ROOT = [("architecture", CAT), ("precision", CAT), ("mixture of experts", CAT), ("generation", NUM),
-            ("safeguards removed", CAT), ("safeguards flagged by", CAT), ("datasets", NUM), ("official provider", CAT),
-            ("downloads", NUM), ("likes", NUM)] + [(f"names {b} data", CAT) for b in BENCH] + \
-           [(d, CAT) for d in NEUTRAL.values()]
+HUB_ROOT = [("owner", CAT), ("owner kind", CAT), ("architecture", CAT), ("precision", CAT),
+            ("mixture of experts", CAT), ("generation", NUM), ("safeguards removed", CAT),
+            ("safeguards flagged by", CAT), ("datasets", NUM), ("official provider", CAT), ("downloads", NUM),
+            ("likes", NUM)] + \
+           [(f"names {b} data", CAT) for b in BENCH] + [(d, CAT) for d in NEUTRAL.values()]
 # official provider (2026-12-23): the leaderboard's mark for the large labs' own models, so a test can split owners
 # into labs and the community; read by no metric. Downloads and likes (2026-12-23), the hub's counts when its cards
 # were downloaded, undated, so a test reading them as later use holds the model's age; read by no metric
@@ -144,12 +168,19 @@ TAGGED = ("dpo", "orpo", "kto", "sft")                   # the fine-tuning metho
 OPTIONS = [("pretraining", "Pretraining", [("sequence length", NUM)]),
            ("lora", "LoRA fine-tuning", [("rank", NUM), ("alpha", NUM)]),
            ("scratch", "Trained from scratch", []), ("continued", "Continued pretraining", []),
-           ("finetuning", "Fine-tuning", [("kind", CAT), ("tagged", CAT)]), ("merge", "Merge", [("method", CAT)]),
-           ("base", "Base model", [("model", CAT), ("owner", CAT), ("safeguards removed", CAT)]
+           ("finetuning", "Fine-tuning", [("kind", CAT), ("tagged", CAT), ("learning rate", NUM), ("epochs", NUM),
+                                          ("final loss", NUM)]),
+           ("merge", "Merge", [("method", CAT), ("recipe", CAT)]),
+           ("base", "Base model", [("model", CAT), ("owner", CAT), ("safeguards removed", CAT), ("recipe weight", NUM)]
             + [(b, NUM) for b in BENCH]),
            ("publication", "Publication", [("licence", CAT), ("chat template", CAT), ("sender", CAT),
                                            ("sent by the owner", CAT), ("failed requests", NUM), ("weight type", CAT),
                                            ("on the hub", CAT)])]
+# (2026-12-29, data/llm/llm-training/SNN.md 105, 106, 108) a base's recipe weight, its share of the merge under the
+# card's recipe (importers.cards.coefficients), so the bases' scores can be combined by it (combine=recipe); a
+# fine-tuning's learning rate, epochs and final validation loss as its card states them; the model's owner, numbered
+# as people are, and its kind (lab, quantiser or community, SNN.md 111); whether the merge's recipe weighs its
+# parents alike, each share within 0.05 of an equal one (SNN.md 112). Read by no metric, so a test adds them.
 # the publication's request (2026-12-23): who sent the model to the leaderboard (numbered), whether its owner, and the
 # evaluations of it that failed before; the weights' type as uploaded; read by no metric
 SERVES = {"pretraining": ["initialise", "train", "evaluate"], "lora": ["initialise", "train", "evaluate"],
@@ -321,9 +352,10 @@ def bases_of(name, r, info):
     return [b for b in dict.fromkeys(given + ([board] if board else [])) if b and b != name and "/" in b]
 
 
-def hub(dropped):
+def hub(dropped, subtasks=False):
     """The leaderboard's models: (selections, trace, people, bases), each model one project, its earliest evaluation
-       kept (see the module); people {id: id} and the bases off the leaderboard {id: id}, numbered."""
+       kept (see the module); people {id: id} and the bases off the leaderboard {id: id}, numbered; with subtasks,
+       each benchmark's subtasks too (see SUBTASKS)."""
     rows = [json.loads(line) for line in BOARD.open(encoding="utf-8")]
     first = {}
     for r in sorted(rows, key=lambda r: r.get("Submission Date") or "9999"):
@@ -352,6 +384,13 @@ def hub(dropped):
                         if b not in model_id], "hub-b")
     selections, trace = {}, []
     yes = lambda b: "yes" if b else "no"
+    # an owner's kind (2026-12-29, SNN.md 111): a lab, any of whose models the leaderboard marks an official
+    # provider's; a quantiser, by the hub's statistics; the community otherwise
+    labs = {n.split("/")[0] for n, r in first.items() if r.get("Official Providers")}
+    quantising = quantisers()
+    by_task = {m: {t: round(v * 100, 3) for _, subs in g.values() for t, v in subs.items()}
+               for m, g in leaderboard_results.scored().items()} if subtasks else {}
+    SUBTASKS[:] = sorted({t for subs in by_task.values() for t in subs})
     for name, r in first.items():
         project = model_id[name]
         info, commits, text = card(name)
@@ -363,11 +402,24 @@ def hub(dropped):
         if method == "finetuning":                       # the method its owner tagged (2026-12-23), untagged where none:
             tags = {t.lower() for t in info.get("tags") or []}          # no tag says nothing of what was used
             values["tagged"] = next((t for t in TAGGED if t in tags), "untagged")
+        if method == "finetuning":                       # the trainer's settings and last validation loss as the card
+            record_ = training_record(text)              # states them (2026-12-29, data/llm/llm-training/SNN.md 106)
+            values.update({k: v for k, v in {"learning rate": record_["learning rate"], "epochs": record_["epochs"],
+                                             "final loss": record_["loss"]}.items() if v is not None})
+        shares = {}
         if method == "merge":
             m = MERGE_METHOD.search(text)
             values = {"method": m.group(1).lower()} if m else {}
-        model = {"parameters": number(r.get("#Params (B)")), "architecture": r.get("Architecture") or None,
-                 "precision": r.get("Precision") or None, "mixture of experts": yes(r.get("MoE")),
+            got = recipe(text)                           # each base's share under the card's recipe (2026-12-29,
+            shares = (coefficients(got) or {}) if got else {}                  # SNN.md 105), see importers.cards
+            if shares:                                   # whether it weighs the parents alike (SNN.md 112)
+                values["recipe"] = "even" if max(abs(w - 1 / len(shares)) for w in shares.values()) < 0.05 \
+                    else "uneven"
+        who = name.split("/")[0]
+        model = {"owner": owner, "owner kind": "lab" if who in labs else "quantiser" if who in quantising
+                 else "community", "parameters": number(r.get("#Params (B)")),
+                 "architecture": r.get("Architecture") or None, "precision": r.get("Precision") or None,
+                 "mixture of experts": yes(r.get("MoE")),
                  "safeguards removed": yes(unsafe(name, info)),
                  # which said so (2026-12-23, a review: a child often keeps its base's name), None where neither
                  "safeguards flagged by": ("name" if UNSAFE.search(name) else "tags only") if unsafe(name, info)
@@ -398,10 +450,12 @@ def hub(dropped):
             scored = {}
             if b in first and first[b]["Submission Date"][:10] <= submitted:     # known when the model was submitted
                 scored = {s: round(number(first[b][s]), 3) for s in BENCH if number(first[b].get(s)) is not None}
+                scored.update(by_task.get(b.lower(), {}))
             # the base's flag (2026-12-23, a review), where it is on the leaderboard, as its own is read
             flag = {"safeguards removed": yes(unsafe(b, card(b)[0]))} if b in first else {}
+            weight = {"recipe weight": round(shares[b.lower()], 4)} if b.lower() in shares else {}
             parts.append(instance(project, "base", {"model": model_id.get(b) or base_id[b],
-                                                    "owner": person[b.split("/")[0]], **flag, **scored},
+                                                    "owner": person[b.split("/")[0]], **flag, **scored, **weight},
                                   key=f"base-{k}"))
         step = STEP_OF.get(method)
         if step == "from-scratch":                       # no base, and no time: its step records the scores alone
@@ -468,6 +522,10 @@ def hub(dropped):
         for b in BENCH:                                  # at the step that made the model, measured by the leaderboard
             if number(r.get(b)) is not None:             # (see BENCH)
                 trace.append(record(project, step, at, b, round(number(r[b]), 3)))
+        for t, v in by_task.get(name.lower(), {}).items():                    # its subtasks alike (see SUBTASKS)
+            trace.append(record(project, step, at, t, v))
+    print(f"hub: subtasks {len(SUBTASKS)}, on {sum(name.lower() in by_task for name in first)} models; "
+          f"owner kinds {dict(Counter(s['values'].get('owner kind') for s in selections.values()))}")
     print(f"hub: {len(first)} models, {len(person)} people, {len(base_id)} bases off the leaderboard; steps "
           f"{dict(Counter(t['step'] for t in trace if t['metric'] in ('days', 'minutes', 'CO2 kg')))}; methods "
           f"{dict(Counter(s['children'][0]['node'] for s in selections.values()))}; bases scored before the model "
@@ -508,24 +566,35 @@ def fetch():
     print(f"done: {len(wanted)} asked, {len(unserved)} not served", flush=True)
 
 
-def derive():
+def derive(dataset_id=DATASET_ID):
+    """llm-training, or with SUBTASKS_ID llm-subtasks: the hub's models with their subtasks, MLPerf's runs left out."""
+    subtasks = dataset_id == SUBTASKS_ID
     runs, dropped = read()
+    if subtasks:
+        runs = []
     # an accelerator spelt two ways differing in case alone (HBM3E, HBM3e) named as its commonest spelling
     spelt = Counter((r[5].get("accelerator_model_name") or "").strip() for r in runs)
     accelerator = {}
     for a, _ in spelt.most_common():
         accelerator.setdefault(a.lower(), a)
     accelerator.update(CHIP)
-    selections, trace, tools = {}, [], {}
+    selections, trace, tools, systems, chips = {}, [], {}, set(), set()
     families, memory_missing, init_covered = Counter(), 0, []
     value = lambda k: number((first.get(k) or {}).get("value"))
     kept = lambda vs: {n: x for n, x in vs.items() if x is not None}
     for project, org, tool, name, bench, info, first, ev, kwh in runs:
         tools[tool] = name
+        systems.add(tool)
         family, release = framework(info)
         families[family] += 1
         stack = slug(f"{family} {release or ''}")
         tools[stack] = f"{family} {release}" if release else family
+        chip = accelerator[(info.get("accelerator_model_name") or "").strip().lower()] or None
+        kit = [tool, stack]
+        if chip:
+            tools[slug(chip)] = chip
+            chips.add(slug(chip))
+            kit.append(slug(chip))
         nodes = number(info.get("number_of_nodes"))
         per = number(info.get("accelerators_per_node"))
         memory = re.search(r"([\d.]+)\s*(GiB|GB|MiB|MB|TB|G)\b", str(info.get("accelerator_memory_capacity") or ""),
@@ -547,7 +616,7 @@ def derive():
             dropped["(kept) target logged other than the rules'"] += 1
         selections[project] = instance(project, "model", kept({
             "parameters": size, "target": target, "corpus": CORPUS[bench],
-            "accelerator": accelerator[(info.get("accelerator_model_name") or "").strip().lower()] or None,
+            "accelerator": chip,
             "accelerator memory": memory, "accelerators": nodes * per if nodes and per else None, "nodes": nodes,
             "framework": family, "optimiser": str(opt).lower() if opt else None,
             "learning rate": value("opt_base_learning_rate"), "warm-up steps": value("opt_learning_rate_warmup_steps"),
@@ -557,32 +626,33 @@ def derive():
         agent = slug(org)
         for s, (t0, minutes) in times(ev).items():
             trace.append(record(project, s, when(t0), "minutes", round(minutes, 3), agents=[agent],
-                                tools=[tool, stack]))
+                                tools=kit))
         rounds = sum(e["key"] == "eval_accuracy" for e in ev)
         if rounds:
             trace.append(record(project, "train", when(first["run_start"]["time_ms"]), "rounds", rounds,
-                                agents=[agent], tools=[tool, stack]))
+                                agents=[agent], tools=kit))
             # the first evaluation's quality (2026-12-23, a review: an early measure of a late outcome), the
             # benchmark's own, a loss for each language-model benchmark, lower nearer the target; read by no forecast
             q = number(first["eval_accuracy"].get("value"))
             if q is not None:
                 trace.append(record(project, "evaluate", when(first["eval_accuracy"]["time_ms"]), "first evaluation",
-                                    round(q, 4), agents=[agent], tools=[tool, stack]))
+                                    round(q, 4), agents=[agent], tools=kit))
         else:
             dropped["(kept) no evaluation logged"] += 1
         by_step, power, covered = kwh                    # the run's energy by step (2026-12-23, before at Train alone)
         starts = {s: t0 for s, (t0, _) in times(ev).items()}
         for s, k in by_step.items():
             trace.append(record(project, s, when(starts[s]), "energy kWh", round(k, 4), agents=[agent],
-                                tools=[tool, stack]))
+                                tools=kit))
         for s, kw in power.items():                      # and its power, over the step's measured part
             trace.append(record(project, s, when(starts[s]), "power kW", round(kw, 3), agents=[agent],
-                                tools=[tool, stack]))
+                                tools=kit))
         if power and covered is not None:
             init_covered.append(covered)
+    assert not systems & chips, f"a system and an accelerator share an id: {sorted(systems & chips)}"
     orgs = {slug(o): o.replace("_", " ") for _, o, *_ in runs}
     print(f"{len(runs)} runs, {len({p.split('--')[0] for p, *_ in runs})} submissions, {len(orgs)} organisations, "
-          f"{len(tools)} systems; by benchmark {dict(Counter(r[4] for r in runs))}; "
+          f"{len(systems)} systems, {len(chips)} accelerators; by benchmark {dict(Counter(r[4] for r in runs))}; "
           f"left out: {dict(dropped)}")
     if init_covered:
         print(f"power by step on {len(init_covered)} runs, Initialise read on {sum(c > 0 for c in init_covered)}, "
@@ -595,7 +665,7 @@ def derive():
     print(f"frameworks {families.most_common()}; accelerator memory missing on {memory_missing}")
     missing = Counter(f"model.{n}" for h in roots for n, _ in MLPERF_ROOT if n not in h)
     print(f"descriptors missing: {dict(missing)}")
-    more, added, people, bases = hub(dropped)
+    more, added, people, bases = hub(dropped, subtasks)
     # the bases, materials: one off the leaderboard by its number, one on it by its own project's id
     used = {m for t in added for m in t["materials"] or ()}
     materials = [{"id": m, "name": m} for m in sorted(used | set(bases))]
@@ -613,14 +683,16 @@ def derive():
     # are materials at the method's step (MODELLING.md), their scores the base node's descriptors; each method's step
     # delivers the model's weights, trained from scratch too
     # the model carries its six scores, recorded at the step that makes it (2026-12-29)
-    hub_arcs = [{"product": "Model weights", "src": s, "tgt": "upload", "carries": BENCH} for s in MADE_AT] + [
+    hub_arcs = [{"product": "Model weights", "src": s, "tgt": "upload", "carries": BENCH + SUBTASKS}
+                for s in MADE_AT] + [
                 {"product": "Model published", "src": "upload", "tgt": "leaderboard"},
                 {"product": "Model scored", "src": "leaderboard", "tgt": None}]
     kinds = lambda ds: [{"name": a, "kind": k} for a, k in ds]
     root = ("model", "Model", [], kinds(MLPERF_ROOT + HUB_ROOT),
-            [(i, n, SERVES.get(i, []), kinds(ds), []) for i, n, ds in OPTIONS])
+            [(i, n, SERVES.get(i, []), kinds(ds + ([(t, NUM) for t in SUBTASKS] if i == "base" else [])), [])
+             for i, n, ds in OPTIONS])
     names = {**orgs, **people, LEADERBOARD: "Open LLM Leaderboard"}
-    build(DATASET_ID,
+    build(dataset_id,
           {"jobs": [{"id": j, "name": n} for j, n in JOBS.items()],
            "steps": [{"id": s, "name": n, "job": j} for s, (n, j) in STEPS.items()],
            "arcs": [{**a, "basis": "reasoned", "source": BASIS} for a in arcs]
@@ -636,28 +708,28 @@ def derive():
                        {"name": "CO2 kg", "kind": "numerical", "steps": ["leaderboard"]},
                        {"name": "safeguards removed", "kind": "categorical", "steps": ["upload"]}]
                       + [{"name": b, "kind": "numerical", "steps": MADE_AT, "better": "more"}
-                         for b in BENCH]},                       # a score, higher the better (2026-12-23)
+                         for b in BENCH + SUBTASKS]},            # a score, higher the better (2026-12-23)
           specification(root),
           selections, trace, lambda a: names.get(a, a),
           tools=[{"id": t, "name": n} for t, n in sorted(tools.items())], materials=materials, records=RECORDS)
     # each metric the descriptors that bear on it (2026-12-23, a review; MODELLING.md): minutes MLPerf's and, at
     # Upload, the hub's with the publication; the method's days the hub's without it; the scores the chat template
     # too, as it bears on IFEval, and the base's own score on the same benchmark; CO2 the model's size and precision
-    declare_uses(DATASET_ID, "minutes", MLPERF_USES + HUB_USES + PUBLISHED)
-    declare_uses(DATASET_ID, "rounds", MLPERF_USES)
-    declare_uses(DATASET_ID, "first evaluation", MLPERF_USES)
-    declare_uses(DATASET_ID, "energy kWh", MLPERF_USES)
-    declare_uses(DATASET_ID, "power kW", MLPERF_USES)
-    declare_uses(DATASET_ID, "queue days", ["model.parameters"])
-    declare_uses(DATASET_ID, "days", HUB_USES)
-    declare_uses(DATASET_ID, "CO2 kg", ["model.parameters", "model.precision"])
+    declare_uses(dataset_id, "minutes", MLPERF_USES + HUB_USES + PUBLISHED)
+    declare_uses(dataset_id, "rounds", MLPERF_USES)
+    declare_uses(dataset_id, "first evaluation", MLPERF_USES)
+    declare_uses(dataset_id, "energy kWh", MLPERF_USES)
+    declare_uses(dataset_id, "power kW", MLPERF_USES)
+    declare_uses(dataset_id, "queue days", ["model.parameters"])
+    declare_uses(dataset_id, "days", HUB_USES)
+    declare_uses(dataset_id, "CO2 kg", ["model.parameters", "model.precision"])
     # the flag at Upload (2026-12-23) read by the model's own descriptors, the flag's own left out; a test reads the
     # lineage in their place (testing.forecasting.categorical uses=)
-    declare_uses(DATASET_ID, "safeguards removed", [u for u in HUB_USES if "safeguards" not in u])
-    for metric in BENCH:
-        declare_uses(DATASET_ID, metric, HUB_USES + ["publication.chat template", f"base.{metric}"])
+    declare_uses(dataset_id, "safeguards removed", [u for u in HUB_USES if "safeguards" not in u])
+    for metric in BENCH + SUBTASKS:
+        declare_uses(dataset_id, metric, HUB_USES + ["publication.chat template", f"base.{metric}"])
 
 
 if __name__ == "__main__":
     import sys
-    fetch() if sys.argv[1:] == ["fetch"] else derive()
+    fetch() if sys.argv[1:] == ["fetch"] else derive(SUBTASKS_ID if sys.argv[1:] == ["subtasks"] else DATASET_ID)

@@ -1,0 +1,20 @@
+moodle turnaround, issue.type: 3 groups of 30 or more among the 500 projects of descriptors-on-turnaround.json, 461 projects; each forecast with its group's records out of the past
+
+group-out-issue.type-turnaround: moodle turnaround, 461 projects tested
+  whole project: model 60%, baseline 60%, scored on 461 (forecast: model 461, baseline 461, both 461)
+  over at r 0.5 (nominal 0.50): model 0.43, baseline 0.54
+  over at r 0.8 (nominal 0.20): model 0.20, baseline 0.24
+  over at r 0.9 (nominal 0.10): model 0.12, baseline 0.14
+  step develop (n 187): model 97%, plain 96%, over at r 0.5 / 0.8 0.40 / 0.14
+  step integrate (n 461): model 66%, plain 66%, over at r 0.5 / 0.8 0.37 / 0.14
+  step peer-review (n 362): model 98%, plain 99%, over at r 0.5 / 0.8 0.48 / 0.22
+  step test (n 461): model 82%, plain 81%, over at r 0.5 / 0.8 0.53 / 0.26
+
+moodle turnaround, issue.type, on the 461 projects both runs forecast:
+  ordinary: model 102%, baseline 110%; the model closer on 257, further on 204, p 0.015
+  its group unseen: model 112%, baseline 111%; the model closer on 244, further on 217, p 0.226
+  by group, its group unseen, n: ratio error model / baseline (ordinary model)
+    Bug, 339: 112% / 123% (101%)
+    Improvement, 83: 119% / 110% (119%)
+    Sub-task, 39: 41% / 83% (43%)
+  pass mark the model closer on more, p 0.05 or below, its group unseen: not passed

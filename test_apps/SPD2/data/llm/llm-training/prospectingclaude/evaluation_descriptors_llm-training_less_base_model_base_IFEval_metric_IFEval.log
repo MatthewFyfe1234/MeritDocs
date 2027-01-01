@@ -11,9 +11,18 @@ descriptors-less-base.model-base.IFEval-IFEval: llm-training IFEval, 500 project
   Checks (scores that may be broken rather than poor; look before writing up):
       check model: exceeded at r 0.8 in 0.55
 
-llm-training: not scored together, llm-training: made before its build of 2026-12-29 11:38, to be run again: descriptors-on-IFEval.json, descriptors-off-IFEval.json
+llm-training, whole project: typical error, each run on what it forecast | on the 316 projects every run forecast, with the share over at r 0.8
+  on: 316 of 500 forecast, 25% | 25%, 0.32
+  less base.model, base.IFEval: 320 of 500 forecast, 38% | 38%, 0.52
+  off: 322 of 500 forecast, 40% | 40%, 0.37
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check less base.model, base.IFEval: exceeded at r 0.8 in 0.52
 
-llm-training: not scored together, llm-training: made before its build of 2026-12-29 11:38, to be run again: descriptors-off-IFEval.json
+llm-training, whole project: typical error, each run on what it forecast | on the 320 projects every run forecast, with the share over at r 0.8
+  less base.model, base.IFEval: 320 of 500 forecast, 38% | 38%, 0.52
+  off: 322 of 500 forecast, 40% | 40%, 0.37
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check less base.model, base.IFEval: exceeded at r 0.8 in 0.52
 
 llm-training, whole project: typical error, each run on what it forecast | on the 316 projects every run forecast, with the share over at r 0.8
   less base.model: 316 of 500 forecast, 25% | 25%, 0.32

@@ -1,0 +1,10 @@
+
+descriptors-fit-shrunk-leaderboard_bbh_sports_understanding: llm-subtasks leaderboard_bbh_sports_understanding, 500 projects tested
+  whole project: model 5%, baseline 14%, scored on 164 (forecast: model 311, baseline 164, both 164)
+  over at r 0.5 (nominal 0.50): model 0.44, baseline 0.24
+  over at r 0.8 (nominal 0.20): model 0.20, baseline 0.16
+  over at r 0.9 (nominal 0.10): model 0.05, baseline 0.15
+  step continuing (n 8): model 13%, plain 25%, over at r 0.5 / 0.8 0.33 / 0.33
+  step fine-tuning (n 307): model 7%, plain 16%, over at r 0.5 / 0.8 0.36 / 0.19
+  step from-scratch (n 39): model 9%, plain 16%, over at r 0.5 / 0.8 0.46 / 0.08
+  step merging (n 146): model 4%, plain 6%, over at r 0.5 / 0.8 0.38 / 0.19

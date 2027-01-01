@@ -1,0 +1,24 @@
+
+descriptors-on-leaderboard_musr_murder_mysteries: llm-training leaderboard_musr_murder_mysteries, 500 projects tested
+  whole project: model 4%, baseline 4%, scored on 157 (forecast: model 317, baseline 157, both 157)
+  over at r 0.5 (nominal 0.50): model 0.43, baseline 0.41
+  over at r 0.8 (nominal 0.20): model 0.25, baseline 0.28
+  over at r 0.9 (nominal 0.10): model 0.17, baseline 0.25
+  step continuing (n 7): model 4%, plain 2%, over at r 0.5 / 0.8 0.50 / 0.50
+  step fine-tuning (n 321): model 4%, plain 5%, over at r 0.5 / 0.8 0.36 / 0.19
+  step from-scratch (n 19): model 2%, plain 2%, over at r 0.5 / 0.8 0.38 / 0.12
+  step merging (n 153): model 3%, plain 4%, over at r 0.5 / 0.8 0.54 / 0.26
+
+descriptors-off-leaderboard_musr_murder_mysteries: llm-training leaderboard_musr_murder_mysteries, 500 projects tested
+  whole project: model 4%, baseline 5%, scored on 322 (forecast: model 322, baseline 322, both 322)
+  over at r 0.5 (nominal 0.50): model 0.45, baseline 0.52
+  over at r 0.8 (nominal 0.20): model 0.25, baseline 0.27
+  over at r 0.9 (nominal 0.10): model 0.12, baseline 0.16
+  step continuing (n 7): model 2%, plain 2%, over at r 0.5 / 0.8 1.00 / 0.00
+  step fine-tuning (n 321): model 6%, plain 5%, over at r 0.5 / 0.8 0.37 / 0.22
+  step from-scratch (n 19): model 2%, plain 2%, over at r 0.5 / 0.8 0.50 / 0.05
+  step merging (n 153): model 4%, plain 4%, over at r 0.5 / 0.8 0.55 / 0.32
+
+llm-training, whole project: typical error, each run on what it forecast | on the 317 projects every run forecast, with the share over at r 0.8
+  descriptors on: 317 of 500 forecast, 4% | 4%, 0.22
+  descriptors off: 322 of 500 forecast, 4% | 4%, 0.25

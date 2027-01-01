@@ -1,0 +1,16 @@
+llm-training MUSR: 316 models forecast in descriptors-on-MUSR.json, at r 0.9 and below its mirror
+  gone from the hub:
+    above the forecast's r 0.9: 9 of 32 (0.28), the rest 0.40; -0.12, p 0.174
+    below the forecast's r 0.1: 27 of 50 (0.54), the rest 0.36; +0.18, p 0.020
+    within: 88 of 234
+  naming the benchmark's source data:
+    above the forecast's r 0.9: 0 of 6 (0.00), the rest 0.00; +0.00, p 1.000
+    below the forecast's r 0.1: 0 of 17 (0.00), the rest 0.00; +0.00, p 1.000
+    within: 0 of 28
+  gone from the hub by quarter of the score (SNN.md 72), above the forecast's r 0.9 against the rest of the quarter:
+    quarter 1: above 0 of 0 (0.00), the rest 34 of 79 (0.43)
+    quarter 2: above 1 of 1 (1.00), the rest 28 of 78 (0.36)
+    quarter 3: above 1 of 4 (0.25), the rest 36 of 75 (0.48)
+    quarter 4: above 7 of 27 (0.26), the rest 17 of 52 (0.33)
+  pooled over the quarters, above less expected -1.4 models, p 0.519: not clear
+  above gone more often, by 0.05 or more, p 0.05 or below, and not below likewise: no (SNN.md 68 counts the scores)

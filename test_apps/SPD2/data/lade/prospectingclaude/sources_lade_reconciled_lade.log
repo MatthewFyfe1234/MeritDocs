@@ -1,0 +1,10 @@
+lade region 108: 31391 pickups, a GPS fix at the pickup on 82%
+  the fix's distance from the stop: median 65 m, beyond 200 m on 21%, beyond 1 km on 2%
+  the fix's time against the recorded pickup: the same minute on 81%, more than 5 minutes apart on 1% (fix earlier 1%, later 0%)
+  pickup minutes against the model's forecast, by the fix (up to 2000 a group): typical error, over at r 0.8 (nominal 0.20)
+    agreeing (2000 of 20140): 30%, over 0.15
+    disagreeing (2000 of 5479): 31%, over 0.24
+    missing (1999 of 5772): 32%, over 0.20
+    disagreeing, far, beyond 200 m, the time agreeing (1901): 31%, over 0.24
+    disagreeing, off the time by more than 5 minutes (99): 35%, over 0.26
+    disagreeing, the fix's time as the pickup's (1990): 30%, over 0.24

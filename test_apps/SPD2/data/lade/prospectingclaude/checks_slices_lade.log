@@ -1,0 +1,13 @@
+lade minutes: 414 projects forecast by both in evaluation-minutes.json; ratio error model 32%, baseline 33%, closer 213, further 201, p 0.589
+  by one attribute, the groups of 30 or more: n, ratio error model / baseline, closer / further, p; the attribute's spread of gains against 200 shuffles
+    package.area type (groups differ p 0.090):
+      14: 176, 40% / 35%, 73 / 103, p 0.029
+      7: 68, 26% / 30%, 43 / 25, p 0.038
+      1: 67, 42% / 35%, 37 / 30, p 0.464
+      0: 46, 27% / 29%, 31 / 15, p 0.026
+    package.window minutes (groups differ p 0.731):
+      191.5 or more: 207, 25% / 26%, 107 / 100, p 0.677
+      below 191.5: 207, 44% / 49%, 106 / 101, p 0.781
+  by two attributes: 6 cells of 30 or more, the model losing in 0
+  2 attributes readable; groups differing in gain (p below 0.05): none (by chance about 0.1)
+  pass mark the model losing in no group of one attribute: passed

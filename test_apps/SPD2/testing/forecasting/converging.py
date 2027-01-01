@@ -16,7 +16,12 @@ the same way, not read from the records' times, so waiting between steps does no
 scored against the process's own timing of the records: reading it from the records would be sound only where a
 system timed the work as it happened, not where the actuals were typed in afterwards (DSLIB).
 
-   py -m testing.forecasting.converging <dataset> <metric> [projects]   writes data/<dataset>/converging-<metric>.txt"""
+With whole (2026-12-30, methods compared): the project's own value in place of the converging steps, every project
+with each step recorded, whether or not any step converges. The model's X_m(star) against the critical path of the
+steps' medians as a rival method of the forecast, the one a planner without the records' spread would give.
+
+   py -m testing.forecasting.converging <dataset> <metric> [projects] [whole]
+                                       writes data/<dataset>/prospectingclaude/converging-<metric>[-whole].txt"""
 
 import statistics as st
 import sys
@@ -43,7 +48,7 @@ def readiness(steps, path, own, products, ops):
     return {v: [arriving(v, path, h, products, ops) for h in here] for v in steps}
 
 
-def main(dataset_id, metric, limit=None):
+def main(dataset_id, metric, limit=None, whole=False):
     M = business.load_model(dataset_id)
     given = preparation.settings(dataset_id)
     ops, G = M["operators"].get(metric), M["G"]
@@ -65,7 +70,7 @@ def main(dataset_id, metric, limit=None):
             continue
         preds = {s: sorted(u for u, v in process.precedence if v == s) for s in process.steps}
         converging = [s for s in process.steps if len(preds[s]) >= 2]
-        if not converging:
+        if not converging and not whole:
             continue
         offered = business.offer({**M, "trace": fold.past}, M["selections"], i, 0.5, memo=memo.of(fold.past))
         own = {s: offered.step_samples.get(s, {}).get(metric) for s in process.steps}
@@ -74,16 +79,25 @@ def main(dataset_id, metric, limit=None):
         path = along(process, G, ops)
         products = product_values(process, G, metric, ops,
                                   lambda e: product_value(e, metric, i, M["selections"], M["mu"]))
+        if whole:                                        # the project's value, X_m(star), each way
+            actual = d.value.get(metric)
+            if actual is not None:
+                _, model = accumulate(path, own, products, ops)
+                _, medians = accumulate(path, {s: [percentile(own[s], 0.5)] for s in process.steps}, products, ops)
+                rows.append((len(process.steps), actual, model, medians[0]))
+            continue
         forecast = readiness(converging, path, own, products, ops)
         medians = readiness(converging, path, {s: [percentile(own[s], 0.5)] for s in process.steps}, products, ops)
         for v in converging:
             actual = d.arrived.get(metric, {}).get(v)
             if actual is not None:
                 rows.append((len(preds[v]), actual, forecast[v], medians[v][0]))
-    lines = [f"{dataset_id} {metric}: {len(rows)} converging steps (two or more predecessors), when each was ready",
+    what, by = ("projects, the whole project's value", "steps") if whole else \
+        ("converging steps (two or more predecessors), when each was ready", "predecessors")
+    lines = [f"{dataset_id} {metric}: {len(rows)} {what}",
              "against its forecast; share later than the forecast at r 0.5 / 0.8 / 0.9 (nominal 0.50 / 0.20 / 0.10)",
              "and typical error at r 0.5; the medians give one forecast, scored at each r alike"]
-    for label, part in [("all", rows)] + [(f"{k} predecessors", [r for r in rows if r[0] == k])
+    for label, part in [("all", rows)] + [(f"{k} {by}", [r for r in rows if r[0] == k])
                                           for k in sorted({r[0] for r in rows})]:
         if len(part) < 20:
             continue
@@ -95,8 +109,10 @@ def main(dataset_id, metric, limit=None):
                      f"{model_err:.0%} | medians over {med_over:.2f}, error {med_err:.0%}")
     text = "\n".join(lines)
     print(text)
-    (results(dataset_id) / f"converging-{metric}.txt").write_text(text + "\n", encoding="utf-8")
+    (results(dataset_id) / f"converging-{metric}{'-whole' if whole else ''}.txt").write_text(text + "\n",
+                                                                                          encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else None)
+    args = [a for a in sys.argv[1:] if a != "whole"]
+    main(args[0], args[1], int(args[2]) if len(args) > 2 else None, whole="whole" in sys.argv[1:])

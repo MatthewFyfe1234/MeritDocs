@@ -1,0 +1,10 @@
+
+descriptors-fit-shrunk-leaderboard_bbh_logical_deduction_three_objects: llm-subtasks leaderboard_bbh_logical_deduction_three_objects, 500 projects tested
+  whole project: model 6%, baseline 17%, scored on 164 (forecast: model 311, baseline 164, both 164)
+  over at r 0.5 (nominal 0.50): model 0.57, baseline 0.53
+  over at r 0.8 (nominal 0.20): model 0.18, baseline 0.46
+  over at r 0.9 (nominal 0.10): model 0.12, baseline 0.45
+  step continuing (n 8): model 6%, plain 25%, over at r 0.5 / 0.8 0.67 / 0.33
+  step fine-tuning (n 307): model 7%, plain 36%, over at r 0.5 / 0.8 0.50 / 0.12
+  step from-scratch (n 39): model 9%, plain 12%, over at r 0.5 / 0.8 0.54 / 0.31
+  step merging (n 146): model 4%, plain 22%, over at r 0.5 / 0.8 0.54 / 0.21

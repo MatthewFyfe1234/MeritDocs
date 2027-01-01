@@ -1,0 +1,36 @@
+nyc-parks: 124 projects on 36 shared lines
+
+evaluation-days-line-none: nyc-parks days, 500 projects tested
+  whole project: model 33%, baseline 30%, scored on 73 (forecast: model 83, baseline 73, both 73)
+  over at r 0.5 (nominal 0.50): model 0.70, baseline 0.68
+  over at r 0.8 (nominal 0.20): model 0.53, baseline 0.62
+  over at r 0.9 (nominal 0.10): model 0.48, baseline 0.59
+  step construct (n 500): model 47%, plain 40%, over at r 0.5 / 0.8 0.38 / 0.25
+  step design (n 500): model 58%, plain 70%, over at r 0.5 / 0.8 0.60 / 0.40
+  step procure (n 500): model 72%, plain 73%, over at r 0.5 / 0.8 0.74 / 0.69
+  step start (n 500): model 100%, plain 51%, over at r 0.5 / 0.8 0.64 / 0.46
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.53
+      check baseline: exceeded at r 0.8 in 0.62
+
+line: {'846 P-4SPRNGF': 8, '846 EXPENSE': 36, '846 P-6COMF18': 8, '846 P-412P157': 8, '846 P-6ROOF15': 24, '846 P-6CWSTF2': 28, '846 P-6SUSTN1': 40, '846 P-6POGC15': 20, '846 P-6PVMNT2': 8, '846 P-6RETW18': 20, '846 P-6POOL18': 12, '846 P-6ROOF22': 8, '846 P-1PAVBRX': 16, '846 P-6RETW23': 40, '846 P-210DBPP': 8, '846 P-6BLGC15': 8, '846 P-6PBBP15': 12, '846 P-6ELBR15': 8, '846 P-2BKPAV2': 8, '846 P-1FERRY6': 8, '846 P-6PVMNT1': 8, '846 P-409FPAP': 8, '846 P-4HILNDP': 12, '846 P-6WTRSWR': 8, '846 P-405JPSS': 8, '846 P-307SAPO': 8, '846 P-6CWPLG1': 8, '846 P-6CSBLDG': 8, '846 P-210OWLR': 8, '846 P-2PEPWIN': 8, '846 P-6PBUT15': 8, '846 P-3SRAWIN': 12, '846 P-207SUNS': 8, '846 P-2GRNTHB': 36, '846 P-412WATR': 12, '846 P-6CGDWTR': 8}
+
+evaluation-days-line: nyc-parks days, 500 projects tested
+  whole project: model 30%, baseline 30%, scored on 73 (forecast: model 83, baseline 73, both 73)
+  over at r 0.5 (nominal 0.50): model 0.68, baseline 0.68
+  over at r 0.8 (nominal 0.20): model 0.52, baseline 0.62
+  over at r 0.9 (nominal 0.10): model 0.48, baseline 0.59
+  step construct (n 500): model 47%, plain 40%, over at r 0.5 / 0.8 0.38 / 0.25
+  step design (n 500): model 54%, plain 70%, over at r 0.5 / 0.8 0.59 / 0.40
+  step procure (n 500): model 72%, plain 73%, over at r 0.5 / 0.8 0.74 / 0.69
+  step start (n 500): model 100%, plain 51%, over at r 0.5 / 0.8 0.63 / 0.46
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.52
+      check baseline: exceeded at r 0.8 in 0.62
+
+nyc-parks, whole project: typical error, each run on what it forecast | on the 83 projects every run forecast, with the share over at r 0.8
+  none: 83 of 500 forecast, 30% | 30%, 0.54
+  line: 83 of 500 forecast, 27% | 27%, 0.52
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check none: exceeded at r 0.8 in 0.54
+      check line: exceeded at r 0.8 in 0.52

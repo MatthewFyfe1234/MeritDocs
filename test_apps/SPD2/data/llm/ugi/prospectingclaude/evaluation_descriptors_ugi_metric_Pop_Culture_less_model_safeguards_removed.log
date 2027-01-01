@@ -1,0 +1,13 @@
+
+descriptors-less-model.safeguards-removed-Pop Culture: ugi Pop Culture, 500 projects tested
+  whole project: model 66%, baseline 46%, scored on 128 (forecast: model 128, baseline 128, both 128)
+  over at r 0.5 (nominal 0.50): model 0.59, baseline 0.51
+  over at r 0.8 (nominal 0.20): model 0.45, baseline 0.44
+  over at r 0.9 (nominal 0.10): model 0.44, baseline 0.43
+  step fine-tuning (n 270): model 70%, plain 43%, over at r 0.5 / 0.8 0.56 / 0.46
+  step merging (n 134): model 20%, plain 31%, over at r 0.5 / 0.8 1.00 / 0.33
+  step training (n 96): model 50%, plain 60%, over at r 0.5 / 0.8 0.69 / 0.41
+
+ugi: not scored together, ugi: made before its build of 2026-12-30 21:28, to be run again: descriptors-on-Pop Culture.json, descriptors-off-Pop Culture.json
+
+ugi: not scored together, ugi: made before its build of 2026-12-30 21:28, to be run again: descriptors-off-Pop Culture.json

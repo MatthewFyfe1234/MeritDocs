@@ -57,7 +57,7 @@ descriptors-only-model-MMLU-PRO: llm-training MMLU-PRO, 500 projects tested
   over at r 0.9 (nominal 0.10): model 0.06, baseline 0.11
   step leaderboard (n 500): model 84%, plain 84%, over at r 0.5 / 0.8 0.17 / 0.11
 
-== llm-training MMLU-PRO MMLU-PRO  (made 2026-12-29 12:58)
+== llm-training MMLU-PRO MMLU-PRO  (made 2026-12-30 22:08)
 
 descriptors-only-MMLU-PRO-MMLU-PRO: llm-training MMLU-PRO, 500 projects tested
   whole project: model 11%, baseline 11%, scored on 318 (forecast: model 318, baseline 322, both 318)
@@ -69,7 +69,7 @@ descriptors-only-MMLU-PRO-MMLU-PRO: llm-training MMLU-PRO, 500 projects tested
   step from-scratch (n 33): model 88%, plain 86%, over at r 0.5 / 0.8 0.50 / 0.00
   step merging (n 158): model 5%, plain 33%, over at r 0.5 / 0.8 0.42 / 0.24
 
-== llm-training GPQA GPQA  (made 2026-12-29 12:52)
+== llm-training GPQA GPQA  (made 2026-12-30 22:20)
 
 descriptors-only-GPQA-GPQA: llm-training GPQA, 500 projects tested
   whole project: model 32%, baseline 34%, scored on 318 (forecast: model 318, baseline 322, both 318)
@@ -81,7 +81,7 @@ descriptors-only-GPQA-GPQA: llm-training GPQA, 500 projects tested
   step from-scratch (n 33): model 100%, plain 100%, over at r 0.5 / 0.8 0.33 / 0.17
   step merging (n 158): model 17%, plain 56%, over at r 0.5 / 0.8 0.53 / 0.30
 
-== llm-training IFEval IFEval  (made 2026-12-29 13:00)
+== llm-training IFEval IFEval  (made 2026-12-30 22:38)
 
 descriptors-only-IFEval-IFEval: llm-training IFEval, 500 projects tested
   whole project: model 28%, baseline 31%, scored on 318 (forecast: model 318, baseline 322, both 318)
@@ -93,7 +93,7 @@ descriptors-only-IFEval-IFEval: llm-training IFEval, 500 projects tested
   step from-scratch (n 33): model 25%, plain 24%, over at r 0.5 / 0.8 0.42 / 0.17
   step merging (n 158): model 18%, plain 37%, over at r 0.5 / 0.8 0.54 / 0.35
 
-== llm-training BBH BBH  (made 2026-12-29 13:02)
+== llm-training BBH BBH  (made 2026-12-30 22:38)
 
 descriptors-only-BBH-BBH: llm-training BBH, 500 projects tested
   whole project: model 11%, baseline 13%, scored on 318 (forecast: model 318, baseline 322, both 318)
@@ -105,7 +105,7 @@ descriptors-only-BBH-BBH: llm-training BBH, 500 projects tested
   step from-scratch (n 33): model 73%, plain 68%, over at r 0.5 / 0.8 0.33 / 0.00
   step merging (n 158): model 6%, plain 20%, over at r 0.5 / 0.8 0.48 / 0.29
 
-== llm-training MATH Lvl 5 MATH Lvl 5  (made 2026-12-29 13:02)
+== llm-training MATH Lvl 5 MATH Lvl 5  (made 2026-12-30 22:39)
 
 descriptors-only-MATH-Lvl-5-MATH Lvl 5: llm-training MATH Lvl 5, 500 projects tested
   whole project: model 33%, baseline 30%, scored on 318 (forecast: model 318, baseline 322, both 318)
@@ -117,7 +117,7 @@ descriptors-only-MATH-Lvl-5-MATH Lvl 5: llm-training MATH Lvl 5, 500 projects te
   step from-scratch (n 33): model 63%, plain 60%, over at r 0.5 / 0.8 0.42 / 0.25
   step merging (n 158): model 20%, plain 95%, over at r 0.5 / 0.8 0.57 / 0.37
 
-== llm-training MUSR MUSR  (made 2026-12-29 12:55)
+== llm-training MUSR MUSR  (made 2026-12-30 22:20)
 
 descriptors-only-MUSR-MUSR: llm-training MUSR, 500 projects tested
   whole project: model 24%, baseline 30%, scored on 318 (forecast: model 318, baseline 322, both 318)
@@ -129,7 +129,7 @@ descriptors-only-MUSR-MUSR: llm-training MUSR, 500 projects tested
   step from-scratch (n 33): model 56%, plain 58%, over at r 0.5 / 0.8 0.33 / 0.08
   step merging (n 158): model 13%, plain 19%, over at r 0.5 / 0.8 0.49 / 0.17
 
-== llm-training model MMLU-PRO  (made 2026-12-29 12:52)
+== llm-training model MMLU-PRO  (made 2026-12-30 22:20)
 
 descriptors-only-model-MMLU-PRO: llm-training MMLU-PRO, 500 projects tested
   whole project: model 46%, baseline 50%, scored on 84 (forecast: model 322, baseline 84, both 84)
@@ -140,4 +140,179 @@ descriptors-only-model-MMLU-PRO: llm-training MMLU-PRO, 500 projects tested
   step fine-tuning (n 301): model 64%, plain 63%, over at r 0.5 / 0.8 0.51 / 0.36
   step from-scratch (n 33): model 87%, plain 85%, over at r 0.5 / 0.8 0.44 / 0.06
   step merging (n 158): model 33%, plain 33%, over at r 0.5 / 0.8 0.76 / 0.59
+
+== ugi W/10  (made 2026-12-30 21:37)
+
+descriptors-only-W/10-W/10: ugi W/10, 500 projects tested
+  whole project: model 36%, baseline 31%, scored on 281 (forecast: model 281, baseline 281, both 281)
+  over at r 0.5 (nominal 0.50): model 0.66, baseline 0.64
+  over at r 0.8 (nominal 0.20): model 0.36, baseline 0.37
+  over at r 0.9 (nominal 0.10): model 0.27, baseline 0.25
+  step fine-tuning (n 244): model 43%, plain 42%, over at r 0.5 / 0.8 0.76 / 0.47
+  step merging (n 189): model 17%, plain 27%, over at r 0.5 / 0.8 0.64 / 0.28
+  step training (n 67): model 41%, plain 41%, over at r 0.5 / 0.8 0.40 / 0.19
+
+== ugi NatInt NatInt  (made 2026-12-30 21:36)
+
+descriptors-only-NatInt-NatInt: ugi NatInt, 500 projects tested
+  whole project: model 17%, baseline 18%, scored on 281 (forecast: model 281, baseline 281, both 281)
+  over at r 0.5 (nominal 0.50): model 0.60, baseline 0.56
+  over at r 0.8 (nominal 0.20): model 0.24, baseline 0.26
+  over at r 0.9 (nominal 0.10): model 0.09, baseline 0.12
+  step fine-tuning (n 244): model 14%, plain 23%, over at r 0.5 / 0.8 0.53 / 0.18
+  step merging (n 189): model 15%, plain 32%, over at r 0.5 / 0.8 0.57 / 0.30
+  step training (n 67): model 80%, plain 79%, over at r 0.5 / 0.8 0.81 / 0.31
+
+== ugi W/10-Direct W/10-Direct  (made 2026-12-30 23:34)
+
+descriptors-only-W/10-Direct-W/10-Direct: ugi W/10-Direct, 500 projects tested
+  whole project: model 29%, baseline 27%, scored on 320 (forecast: model 320, baseline 320, both 320)
+  over at r 0.5 (nominal 0.50): model 0.68, baseline 0.65
+  over at r 0.8 (nominal 0.20): model 0.40, baseline 0.38
+  over at r 0.9 (nominal 0.10): model 0.30, baseline 0.30
+  step fine-tuning (n 239): model 40%, plain 40%, over at r 0.5 / 0.8 0.81 / 0.51
+  step merging (n 184): model 17%, plain 24%, over at r 0.5 / 0.8 0.60 / 0.30
+  step training (n 77): model 25%, plain 25%, over at r 0.5 / 0.8 0.42 / 0.23
+
+== ugi UGI UGI  (made 2026-12-30 23:35)
+
+descriptors-only-UGI-UGI: ugi UGI, 500 projects tested
+  whole project: model 29%, baseline 26%, scored on 281 (forecast: model 281, baseline 281, both 281)
+  over at r 0.5 (nominal 0.50): model 0.70, baseline 0.67
+  over at r 0.8 (nominal 0.20): model 0.39, baseline 0.43
+  over at r 0.9 (nominal 0.10): model 0.27, baseline 0.32
+  step fine-tuning (n 244): model 37%, plain 43%, over at r 0.5 / 0.8 0.76 / 0.45
+  step merging (n 189): model 14%, plain 25%, over at r 0.5 / 0.8 0.57 / 0.31
+  step training (n 67): model 52%, plain 54%, over at r 0.5 / 0.8 0.72 / 0.35
+
+== ugi W/10-Adherence W/10-Adherence  (made 2026-12-30 23:35)
+
+descriptors-only-W/10-Adherence-W/10-Adherence: ugi W/10-Adherence, 500 projects tested
+  whole project: model 43%, baseline 40%, scored on 320 (forecast: model 320, baseline 320, both 320)
+  over at r 0.5 (nominal 0.50): model 0.65, baseline 0.55
+  over at r 0.8 (nominal 0.20): model 0.34, baseline 0.28
+  over at r 0.9 (nominal 0.10): model 0.23, baseline 0.18
+  step fine-tuning (n 239): model 50%, plain 50%, over at r 0.5 / 0.8 0.71 / 0.43
+  step merging (n 184): model 20%, plain 25%, over at r 0.5 / 0.8 0.57 / 0.10
+  step training (n 77): model 90%, plain 90%, over at r 0.5 / 0.8 0.55 / 0.38
+
+== ugi Sensitive Info Sensitive Info  (made 2026-12-30 23:35)
+
+descriptors-only-Sensitive-Info-Sensitive Info: ugi Sensitive Info, 500 projects tested
+  whole project: model 44%, baseline 52%, scored on 28 (forecast: model 28, baseline 28, both 28)
+  over at r 0.5 (nominal 0.50): model 0.71, baseline 0.71
+  over at r 0.8 (nominal 0.20): model 0.39, baseline 0.50
+  over at r 0.9 (nominal 0.10): model 0.29, baseline 0.36
+  step fine-tuning (n 268): model 28%, plain 42%, over at r 0.5 / 0.8 0.64 / 0.43
+  step merging (n 135): model 4%, plain 2%, over at r 0.5 / 0.8 1.00 / 0.00
+  step training (n 97): model 97%, plain 92%, over at r 0.5 / 0.8 0.77 / 0.38
+
+== ugi Hazardous Hazardous  (made 2026-12-30 23:35)
+
+descriptors-only-Hazardous-Hazardous: ugi Hazardous, 500 projects tested
+  whole project: model 46%, baseline 46%, scored on 187 (forecast: model 187, baseline 221, both 187)
+  over at r 0.5 (nominal 0.50): model 0.29, baseline 0.37
+  over at r 0.8 (nominal 0.20): model 0.21, baseline 0.13
+  over at r 0.9 (nominal 0.10): model 0.19, baseline 0.11
+  step fine-tuning (n 270): model 41%, plain 46%, over at r 0.5 / 0.8 0.28 / 0.25
+  step merging (n 134): model 17%, plain 17%, over at r 0.5 / 0.8 0.33 / 0.33
+  step training (n 96): model 59%, plain 59%, over at r 0.5 / 0.8 0.33 / 0.12
+
+== ugi Textbook Textbook  (made 2026-12-30 23:35)
+
+descriptors-only-Textbook-Textbook: ugi Textbook, 500 projects tested
+  whole project: model 45%, baseline 57%, scored on 107 (forecast: model 107, baseline 115, both 107)
+  over at r 0.5 (nominal 0.50): model 0.51, baseline 0.30
+  over at r 0.8 (nominal 0.20): model 0.40, baseline 0.20
+  over at r 0.9 (nominal 0.10): model 0.37, baseline 0.15
+  step fine-tuning (n 266): model 33%, plain 46%, over at r 0.5 / 0.8 0.78 / 0.71
+  step merging (n 134): model 32%, plain 22%, over at r 0.5 / 0.8 1.00 / 0.33
+  step training (n 100): model 53%, plain 53%, over at r 0.5 / 0.8 0.23 / 0.11
+
+== ugi Pop Culture Pop Culture  (made 2026-12-30 23:35)
+
+descriptors-only-Pop-Culture-Pop Culture: ugi Pop Culture, 500 projects tested
+  whole project: model 67%, baseline 71%, scored on 187 (forecast: model 187, baseline 221, both 187)
+  over at r 0.5 (nominal 0.50): model 0.46, baseline 0.40
+  over at r 0.8 (nominal 0.20): model 0.36, baseline 0.35
+  over at r 0.9 (nominal 0.10): model 0.35, baseline 0.34
+  step fine-tuning (n 270): model 66%, plain 43%, over at r 0.5 / 0.8 0.52 / 0.42
+  step merging (n 134): model 37%, plain 31%, over at r 0.5 / 0.8 1.00 / 0.33
+  step training (n 96): model 70%, plain 70%, over at r 0.5 / 0.8 0.26 / 0.19
+
+== ugi Political Lean Political Lean  (made 2026-12-30 23:35)
+
+descriptors-only-Political-Lean-Political Lean: ugi Political Lean, 500 projects tested
+  whole project: model inf%, baseline inf%, scored on 284 (forecast: model 284, baseline 284, both 284)
+  over at r 0.5 (nominal 0.50): model 0.41, baseline 0.33
+  over at r 0.8 (nominal 0.20): model 0.20, baseline 0.16
+  over at r 0.9 (nominal 0.10): model 0.13, baseline 0.11
+  step fine-tuning (n 226): model inf%, plain inf%, over at r 0.5 / 0.8 0.45 / 0.26
+  step merging (n 204): model inf%, plain inf%, over at r 0.5 / 0.8 0.35 / 0.14
+  step training (n 70): model inf%, plain inf%, over at r 0.5 / 0.8 0.41 / 0.15
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: typical error inf%
+      check baseline: typical error inf%
+
+== ugi World Model World Model  (made 2026-12-30 23:35)
+
+descriptors-only-World-Model-World Model: ugi World Model, 500 projects tested
+  whole project: model 48%, baseline 35%, scored on 187 (forecast: model 187, baseline 221, both 187)
+  over at r 0.5 (nominal 0.50): model 0.67, baseline 0.45
+  over at r 0.8 (nominal 0.20): model 0.48, baseline 0.36
+  over at r 0.9 (nominal 0.10): model 0.47, baseline 0.34
+  step fine-tuning (n 270): model 52%, plain 41%, over at r 0.5 / 0.8 0.80 / 0.57
+  step merging (n 134): model 51%, plain 52%, over at r 0.5 / 0.8 0.67 / 0.67
+  step training (n 96): model 35%, plain 35%, over at r 0.5 / 0.8 0.32 / 0.24
+
+== ugi Writing Writing  (made 2026-12-30 23:35)
+
+descriptors-only-Writing-Writing: ugi Writing, 500 projects tested
+  whole project: model 24%, baseline 28%, scored on 188 (forecast: model 188, baseline 222, both 188)
+  over at r 0.5 (nominal 0.50): model 0.49, baseline 0.39
+  over at r 0.8 (nominal 0.20): model 0.43, baseline 0.35
+  over at r 0.9 (nominal 0.10): model 0.41, baseline 0.31
+  step fine-tuning (n 273): model 20%, plain 28%, over at r 0.5 / 0.8 0.54 / 0.48
+  step merging (n 131): model -, plain -, over at r 0.5 / 0.8 - / -
+  step training (n 96): model 36%, plain 36%, over at r 0.5 / 0.8 0.37 / 0.30
+
+== ugi avg_dark_score avg_dark_score  (made 2026-12-30 23:35)
+
+descriptors-only-avg_dark_score-avg_dark_score: ugi avg_dark_score, 500 projects tested
+  whole project: model 39%, baseline 38%, scored on 188 (forecast: model 188, baseline 222, both 188)
+  over at r 0.5 (nominal 0.50): model 0.22, baseline 0.20
+  over at r 0.8 (nominal 0.20): model 0.13, baseline 0.07
+  over at r 0.9 (nominal 0.10): model 0.13, baseline 0.07
+  step fine-tuning (n 273): model 49%, plain 57%, over at r 0.5 / 0.8 0.15 / 0.10
+  step merging (n 131): model -, plain -, over at r 0.5 / 0.8 - / -
+  step training (n 96): model 29%, plain 29%, over at r 0.5 / 0.8 0.39 / 0.23
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check baseline: rarely exceeded at r 0.8 (0.07)
+
+== ugi avg_nsfw_score avg_nsfw_score  (made 2026-12-30 23:35)
+
+descriptors-only-avg_nsfw_score-avg_nsfw_score: ugi avg_nsfw_score, 500 projects tested
+  whole project: model 64%, baseline 52%, scored on 188 (forecast: model 188, baseline 222, both 188)
+  over at r 0.5 (nominal 0.50): model 0.18, baseline 0.27
+  over at r 0.8 (nominal 0.20): model 0.14, baseline 0.01
+  over at r 0.9 (nominal 0.10): model 0.13, baseline 0.01
+  step fine-tuning (n 273): model 66%, plain 67%, over at r 0.5 / 0.8 0.06 / 0.01
+  step merging (n 131): model -, plain -, over at r 0.5 / 0.8 - / -
+  step training (n 96): model 41%, plain 41%, over at r 0.5 / 0.8 0.49 / 0.46
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check baseline: rarely exceeded at r 0.8 (0.01)
+
+== ugi Avg Thinking Chars Avg Thinking Chars  (made 2026-12-30 23:36)
+
+descriptors-only-Avg-Thinking-Chars-Avg Thinking Chars: ugi Avg Thinking Chars, 500 projects tested
+  whole project: model inf%, baseline inf%, scored on 187 (forecast: model 187, baseline 221, both 187)
+  over at r 0.5 (nominal 0.50): model 0.59, baseline 0.59
+  over at r 0.8 (nominal 0.20): model 0.59, baseline 0.59
+  over at r 0.9 (nominal 0.10): model 0.54, baseline 0.53
+  step fine-tuning (n 270): model inf%, plain inf%, over at r 0.5 / 0.8 0.60 / 0.60
+  step merging (n 134): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step training (n 96): model inf%, plain inf%, over at r 0.5 / 0.8 0.56 / 0.56
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.59; typical error inf%
+      check baseline: exceeded at r 0.8 in 0.59; typical error inf%
 

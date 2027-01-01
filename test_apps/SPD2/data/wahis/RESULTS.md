@@ -204,6 +204,30 @@ the outbreaks nearby the model 33% against the baseline's 28%; with them 31% aga
 protocol 32% against 27%; 0.19 over at r 0.8 in each. They gain two points and one, too little to close the baseline's
 lead leave-one-out.
 
+### Deviations the records declare
+
+423 outbreaks declare a measure not implemented (deviations-declared.txt). Those declaring disposal, zoning, quarantine
+or movement control not implemented (50 to 63 each) run 2.6 times their forecast, 0.83 to 0.96 over r 0.8, against
+about 1.0 and 0.20 for those silent on it; within protocols 72 to 90 points more over. Declaring culling, surveillance
+outside the zone, screening or wildlife control not implemented makes no difference.
+
+The declaring outbreaks are nearly all Korea's (deviations-countries.txt): 47 or 48 of each 50 to 63, from 17 to 24
+reports. Within countries the declaring run 78 to 92 points more over; with Korea left out, one or two outbreaks
+remain, the other way. Almost none of the declaring were known at the first report alone (0 to 2 never updated,
+deviations-first.txt), so the declaration comes with the outbreak's later reports. This is one country's reporting
+of long outbreaks, not yet a deviation read across countries.
+
+### The quantity against its minimum
+
+33 stamping outs with the birds lost under 90% of those at risk (deviations-short.txt): 0.87 times their forecast
+against 1.03, too few.
+
+### The arcs
+
+The master varied (master-sensitivity.txt, 2026-12-30, 196 outbreaks scored on their elapsed time): 57% as built, 0.42
+over at r 0.8. With 13 of its 26 reasoned arcs dropped, or each job's steps chained at random, the same; with each job
+one step, 52% on the 167 forecast. The forecast does not turn on the arcs.
+
 ## Reading
 
 - Forward in time the model beats the baseline, and both run under long outbreaks, the past holding only those resolved

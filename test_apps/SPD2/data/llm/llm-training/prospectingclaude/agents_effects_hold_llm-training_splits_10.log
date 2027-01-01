@@ -48,7 +48,7 @@
   split 10 of 10, shuffles 40 of 100
   split 10 of 10, shuffles 60 of 100
   split 10 of 10, shuffles 80 of 100
-llm-training minutes: 34 agents with 10+ in each half; rank correlation between halves +0.50, shuffled labels as high in 92 of 100 (p 0.921)
-  over 10 random halves: rank correlation median +0.63 (+0.50 to +0.79), p median 0.683 (0.079 to 0.921), p 0.05 or under in 0
-llm-training outcome: 13 agents with 10+ in each half; rank correlation between halves +0.40, shuffled labels as high in 12 of 100 (p 0.129)
-  over 10 random halves: rank correlation median +0.63 (+0.40 to +0.82), p median 0.030 (0.010 to 0.129), p 0.05 or under in 9
+llm-training minutes: 16 agents with 10+ in each half; rank correlation between halves +0.80, shuffled labels as high in 1 of 100 (p 0.020)
+  over 10 random halves: rank correlation median +0.86 (+0.59 to +0.96), p median 0.010 (0.010 to 0.198), p 0.05 or under in 9
+llm-training outcome: 13 agents with 10+ in each half; rank correlation between halves +0.40, shuffled labels as high in 6 of 100 (p 0.069)
+  over 10 random halves: rank correlation median +0.63 (+0.40 to +0.82), p median 0.015 (0.010 to 0.119), p 0.05 or under in 7

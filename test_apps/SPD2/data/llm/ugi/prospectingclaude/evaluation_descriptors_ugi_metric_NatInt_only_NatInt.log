@@ -1,0 +1,9 @@
+
+descriptors-only-NatInt-NatInt: ugi NatInt, 500 projects tested
+  whole project: model 17%, baseline 18%, scored on 281 (forecast: model 281, baseline 281, both 281)
+  over at r 0.5 (nominal 0.50): model 0.60, baseline 0.56
+  over at r 0.8 (nominal 0.20): model 0.24, baseline 0.26
+  over at r 0.9 (nominal 0.10): model 0.09, baseline 0.12
+  step fine-tuning (n 244): model 14%, plain 23%, over at r 0.5 / 0.8 0.53 / 0.18
+  step merging (n 189): model 15%, plain 32%, over at r 0.5 / 0.8 0.57 / 0.30
+  step training (n 67): model 80%, plain 79%, over at r 0.5 / 0.8 0.81 / 0.31

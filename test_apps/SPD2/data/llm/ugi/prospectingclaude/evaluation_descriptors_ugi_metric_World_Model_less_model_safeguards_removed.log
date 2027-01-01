@@ -1,0 +1,16 @@
+
+descriptors-less-model.safeguards-removed-World Model: ugi World Model, 500 projects tested
+  whole project: model 49%, baseline 21%, scored on 128 (forecast: model 128, baseline 128, both 128)
+  over at r 0.5 (nominal 0.50): model 0.78, baseline 0.59
+  over at r 0.8 (nominal 0.20): model 0.56, baseline 0.55
+  over at r 0.9 (nominal 0.10): model 0.55, baseline 0.53
+  step fine-tuning (n 270): model 47%, plain 40%, over at r 0.5 / 0.8 0.79 / 0.54
+  step merging (n 134): model 48%, plain 52%, over at r 0.5 / 0.8 0.67 / 0.67
+  step training (n 96): model 61%, plain 30%, over at r 0.5 / 0.8 0.75 / 0.69
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.56
+      check baseline: exceeded at r 0.8 in 0.55
+
+ugi: not scored together, ugi: made before its build of 2026-12-30 21:28, to be run again: descriptors-on-World Model.json, descriptors-off-World Model.json
+
+ugi: not scored together, ugi: made before its build of 2026-12-30 21:28, to be run again: descriptors-off-World Model.json

@@ -1,0 +1,26 @@
+cincinnati-fleet days: 268 projects forecast by both in evaluation-days.json; ratio error model 242%, baseline 265%, closer 146, further 106, p 0.014
+  by one attribute, the groups of 30 or more: n, ratio error model / baseline, closer / further, p; the attribute's spread of gains against 200 shuffles
+    repair.reason (groups differ p 0.020):
+      Normal wear: 119, 244% / 263%, 65 / 54, p 0.359
+      Damage in operation: 33, 179% / 235%, 21 / 12, p 0.163
+    repair.warranty (groups differ p 0.308):
+      No: 132, 263% / 281%, 73 / 53, p 0.090
+      Yes: 55, 247% / 292%, 30 / 24, p 0.497
+    takes maintenance (groups differ p 0.980):
+      no: 197, 290% / 295%, 110 / 73, p 0.008
+      yes: 71, 188% / 197%, 36 / 33, p 0.810
+    takes repair (groups differ p 0.930):
+      yes: 191, 266% / 292%, 104 / 78, p 0.064
+      no: 77, 198% / 220%, 42 / 28, p 0.120
+    visit.department (groups differ p 0.005):
+      Police: 63, 266% / 270%, 35 / 24, p 0.193
+      Neighborhood Operations: 52, 210% / 212%, 32 / 20, p 0.126
+      M.S.D.: 36, 377% / 423%, 20 / 16, p 0.618
+      Traffic And Road Div: 32, 191% / 346%, 20 / 10, p 0.099
+      Fire Department Response: 32, 303% / 309%, 13 / 11, p 0.839
+    visit.meter (groups differ p 0.040):
+      46812 or more: 130, 232% / 217%, 69 / 53, p 0.174
+      below 46812: 129, 286% / 339%, 74 / 47, p 0.018
+  by two attributes: 30 cells of 30 or more, the model losing in 0
+  6 attributes readable; groups differing in gain (p below 0.05): repair.reason, visit.department, visit.meter (by chance about 0.3)
+  pass mark the model losing in no group of one attribute: passed

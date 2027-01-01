@@ -1,0 +1,17 @@
+3850 models with three seeds at the end, 154 sizes by benchmark
+  the seeds' shared deviation 0.00198, above 65.2% of 1,000 shuffles within models (median 0.00183, 1.1 times)
+    4M: default +0.13 points; small aux 2 -0.01 points; small aux 3 -0.11 points
+    6M: default +0.07 points; small aux 2 -0.04 points; small aux 3 -0.03 points
+    8M: default +0.08 points; small aux 2 -0.02 points; small aux 3 -0.06 points
+    10M: default +0.18 points; small aux 2 -0.25 points; small aux 3 +0.07 points
+    14M: default +0.09 points; small aux 2 -0.09 points; small aux 3 +0.01 points
+    16M: default +0.22 points; small aux 2 -0.17 points; small aux 3 -0.05 points
+    20M: default -0.07 points; small aux 2 -0.11 points; small aux 3 +0.19 points
+    60M: default +0.19 points; small aux 2 -0.19 points; small aux 3 +0.00 points
+    90M: default -0.02 points; small aux 2 -0.03 points; small aux 3 +0.05 points
+    150M: default -0.12 points; small aux 2 -0.02 points; small aux 3 +0.14 points
+    300M: default -0.12 points; small aux 2 +0.10 points; small aux 3 +0.02 points
+    530M: default -0.17 points; small aux 2 +0.18 points; small aux 3 -0.00 points
+    750M: default -0.01 points; small aux 2 -0.16 points; small aux 3 +0.17 points
+    1B: default -0.06 points; large aux 2 +0.06 points; large aux 3 -0.00 points
+  pass mark above 95% of the shuffles: not passed

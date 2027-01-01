@@ -1,0 +1,15 @@
+llm-training MUSR: 1709 projects taking merge, cut from every fold's past
+
+past-without-merge-MUSR: llm-training MUSR, 500 projects tested
+  whole project: model 40%, baseline 42%, scored on 145 (forecast: model 267, baseline 145, both 145)
+  over at r 0.5 (nominal 0.50): model 0.41, baseline 0.37
+  over at r 0.8 (nominal 0.20): model 0.19, baseline 0.25
+  over at r 0.9 (nominal 0.10): model 0.13, baseline 0.21
+  step continuing (n 16): model 64%, plain 56%, over at r 0.5 / 0.8 0.38 / 0.12
+  step fine-tuning (n 438): model 45%, plain 56%, over at r 0.5 / 0.8 0.41 / 0.20
+  step from-scratch (n 46): model 27%, plain 51%, over at r 0.5 / 0.8 0.28 / 0.11
+  on the 34 projects both forecast, none taking merge: ordinary 3.88 points, without 3.88; the ordinary less the cut +0.00 (+0.00 to +0.00)
+  by fold: merge's share of the past's records of MUSR; ordinary / without, n
+    2024 H2: 0.19; 3.88 / 3.88, 32
+    2025 H1: 0.38; 4.29 / 4.29, 2
+  pass mark (SNN.md 69) the interval below +0.25: passed

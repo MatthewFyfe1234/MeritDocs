@@ -1,0 +1,30 @@
+cincinnati-fleet days, visit.department: 5 groups of 30 or more among the 268 projects of descriptors-on-days.json, 215 projects; each forecast with its group's records out of the past
+
+group-out-visit.department-days: cincinnati-fleet days, 215 projects tested
+  whole project: model 96%, baseline 158%, scored on 214 (forecast: model 214, baseline 214, both 214)
+  over at r 0.5 (nominal 0.50): model 0.67, baseline 0.68
+  over at r 0.8 (nominal 0.20): model 0.30, baseline 0.32
+  over at r 0.9 (nominal 0.10): model 0.19, baseline 0.19
+  step body-wait (n 9): model 100%, plain inf%, over at r 0.5 / 0.8 0.39 / 0.11
+  step body-work (n 9): model 71%, plain 93%, over at r 0.5 / 0.8 0.22 / 0.22
+  step maintenance-wait (n 54): model 660%, plain inf%, over at r 0.5 / 0.8 0.65 / 0.26
+  step maintenance-work (n 54): model 164%, plain inf%, over at r 0.5 / 0.8 0.63 / 0.24
+  step new-wait (n 6): model 149%, plain 375%, over at r 0.5 / 0.8 0.50 / 0.33
+  step new-work (n 6): model 642%, plain 485%, over at r 0.5 / 0.8 0.67 / 0.67
+  step repair-wait (n 160): model 1883%, plain inf%, over at r 0.5 / 0.8 0.53 / 0.31
+  step repair-work (n 160): model 111%, plain 275%, over at r 0.5 / 0.8 0.65 / 0.30
+  step tires-wait (n 11): model inf%, plain inf%, over at r 0.5 / 0.8 0.65 / 0.35
+  step tires-work (n 11): model 2101%, plain inf%, over at r 0.5 / 0.8 0.75 / 0.55
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check baseline: typical error 158%
+
+cincinnati-fleet days, visit.department, on the 197 projects both runs forecast:
+  ordinary: model 290%, baseline 294%; the model closer on 112, further on 74, p 0.007
+  its group unseen: model 258%, baseline 282%; the model closer on 95, further on 95, p 1.000
+  by group, its group unseen, n: ratio error model / baseline (ordinary model)
+    Police, 59: 247% / 258% (278%)
+    Neighborhood Operations, 46: 231% / 252% (236%)
+    M.S.D., 34: 230% / 235% (377%)
+    Traffic And Road Div, 29: 437% / 449% (231%)
+    Fire Department Response, 29: 296% / 296% (315%)
+  pass mark the model closer on more, p 0.05 or below, its group unseen: not passed

@@ -1,0 +1,13 @@
+lade minutes: 2521 terms forecast at the start, the chance of meeting the term against whether it was met; Brier, model | base rate (skill); flagged at r 0.8, the forecast past the term
+  all (n 2521, met 100%, mean chance 93%): Brier 0.008 | 0.003 (skill -1.79); flagged 4, missed 0%; not flagged 2517, missed 0%
+    calibration, chance against met: 0.6-0.8: 0.75 against 1.00 (4) | 0.8-1.0: 0.93 against 1.00 (2517)
+  window 121 to 240 minutes (n 1716, met 100%, mean chance 93%): Brier 0.007 | 0.001 (skill -5.12); flagged 4, missed 0%; not flagged 1712, missed 0%
+    calibration, chance against met: 0.6-0.8: 0.75 against 1.00 (4) | 0.8-1.0: 0.93 against 1.00 (1712)
+  window 241 to 1000000 minutes (n 660, met 99%, mean chance 96%): Brier 0.009 | 0.008 (skill -0.18); none flagged; not flagged 660, missed 1%
+    calibration, chance against met: 0.8-1.0: 0.96 against 0.99 (660)
+  window 61 to 120 minutes (n 145, met 100%, mean chance 91%): Brier 0.009 | 0.000 (skill -14637.55); none flagged; not flagged 145, missed 0%
+    calibration, chance against met: 0.8-1.0: 0.91 against 1.00 (145)
+  paced, all (n 2516): the log actual on the log term, the forecast held, slope -0.70 (-1.04 to -0.29); 1 the term sets the time, 0 it moves nothing
+  paced, window 121 to 240 minutes (n 1712): the log actual on the log term, the forecast held, slope -0.27 (-0.96 to 0.56); 1 the term sets the time, 0 it moves nothing
+  paced, window 241 to 1000000 minutes (n 660): the log actual on the log term, the forecast held, slope -0.51 (-1.26 to 0.29); 1 the term sets the time, 0 it moves nothing
+  paced, window 61 to 120 minutes (n 144): the log actual on the log term, the forecast held, slope -2.91 (-93.49 to 77.89); 1 the term sets the time, 0 it moves nothing

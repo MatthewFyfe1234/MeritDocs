@@ -1,0 +1,15 @@
+
+descriptors-fit-pooled-towards-fit-MUSR: llm-training MUSR, 500 projects tested
+  whole project: model 25%, baseline 40%, scored on 144 (forecast: model 316, baseline 144, both 144)
+  over at r 0.5 (nominal 0.50): model 0.31, baseline 0.42
+  over at r 0.8 (nominal 0.20): model 0.11, baseline 0.34
+  over at r 0.9 (nominal 0.10): model 0.08, baseline 0.32
+  step continuing (n 8): model 61%, plain 53%, over at r 0.5 / 0.8 0.25 / 0.25
+  step fine-tuning (n 301): model 36%, plain 54%, over at r 0.5 / 0.8 0.34 / 0.12
+  step from-scratch (n 33): model 58%, plain 58%, over at r 0.5 / 0.8 0.33 / 0.17
+  step merging (n 158): model 13%, plain 19%, over at r 0.5 / 0.8 0.37 / 0.15
+
+llm-training, whole project: typical error, each run on what it forecast | on the 316 projects every run forecast, with the share over at r 0.8
+  on: 316 of 500 forecast, 27% | 27%, 0.17
+  fit pooled:towards=fit: 316 of 500 forecast, 24% | 24%, 0.13
+  off: 322 of 500 forecast, 35% | 36%, 0.16

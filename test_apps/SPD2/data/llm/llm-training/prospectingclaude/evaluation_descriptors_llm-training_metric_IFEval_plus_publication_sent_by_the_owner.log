@@ -9,4 +9,7 @@ descriptors-plus-publication.sent-by-the-owner-IFEval: llm-training IFEval, 500 
   step from-scratch (n 33): model 24%, plain 24%, over at r 0.5 / 0.8 0.42 / 0.17
   step merging (n 158): model 20%, plain 35%, over at r 0.5 / 0.8 0.50 / 0.34
 
-llm-training: not scored together, llm-training: made before its build of 2026-12-29 11:38, to be run again: descriptors-on-IFEval.json, descriptors-off-IFEval.json
+llm-training, whole project: typical error, each run on what it forecast | on the 316 projects every run forecast, with the share over at r 0.8
+  on: 316 of 500 forecast, 25% | 25%, 0.32
+  plus publication.sent by the owner: 316 of 500 forecast, 25% | 25%, 0.32
+  off: 322 of 500 forecast, 40% | 40%, 0.37

@@ -1,0 +1,104 @@
+== llm-training IFEval without merge  (made 2026-12-30 22:31)
+llm-training IFEval: 1709 projects taking merge, cut from every fold's past
+
+past-without-merge-IFEval: llm-training IFEval, 500 projects tested
+  whole project: model 26%, baseline 42%, scored on 145 (forecast: model 267, baseline 145, both 145)
+  over at r 0.5 (nominal 0.50): model 0.53, baseline 0.56
+  over at r 0.8 (nominal 0.20): model 0.30, baseline 0.45
+  over at r 0.9 (nominal 0.10): model 0.21, baseline 0.41
+  step continuing (n 16): model 47%, plain 54%, over at r 0.5 / 0.8 0.88 / 0.75
+  step fine-tuning (n 438): model 30%, plain 42%, over at r 0.5 / 0.8 0.44 / 0.27
+  step from-scratch (n 46): model 25%, plain 27%, over at r 0.5 / 0.8 0.56 / 0.28
+  on the 34 projects both forecast, none taking merge: ordinary 14.39 points, without 14.39; the ordinary less the cut +0.00 (+0.00 to +0.00)
+  by fold: merge's share of the past's records of IFEval; ordinary / without, n
+    2024 H2: 0.19; 15.59 / 15.59, 32
+    2025 H1: 0.38; 6.35 / 6.35, 2
+  pass mark (SNN.md 69) the interval below +0.25: passed
+
+== llm-training BBH without merge  (made 2026-12-30 22:31)
+llm-training BBH: 1709 projects taking merge, cut from every fold's past
+
+past-without-merge-BBH: llm-training BBH, 500 projects tested
+  whole project: model 16%, baseline 36%, scored on 145 (forecast: model 267, baseline 145, both 145)
+  over at r 0.5 (nominal 0.50): model 0.41, baseline 0.38
+  over at r 0.8 (nominal 0.20): model 0.19, baseline 0.30
+  over at r 0.9 (nominal 0.10): model 0.10, baseline 0.26
+  step continuing (n 16): model 40%, plain 58%, over at r 0.5 / 0.8 0.38 / 0.25
+  step fine-tuning (n 438): model 20%, plain 57%, over at r 0.5 / 0.8 0.39 / 0.20
+  step from-scratch (n 46): model 56%, plain 69%, over at r 0.5 / 0.8 0.50 / 0.28
+  on the 34 projects both forecast, none taking merge: ordinary 4.58 points, without 4.58; the ordinary less the cut +0.00 (+0.00 to +0.00)
+  by fold: merge's share of the past's records of BBH; ordinary / without, n
+    2024 H2: 0.19; 4.91 / 4.91, 32
+    2025 H1: 0.38; 2.11 / 2.11, 2
+  pass mark (SNN.md 69) the interval below +0.25: passed
+
+== llm-training MUSR without merge  (made 2026-12-30 22:33)
+llm-training MUSR: 1709 projects taking merge, cut from every fold's past
+
+past-without-merge-MUSR: llm-training MUSR, 500 projects tested
+  whole project: model 40%, baseline 42%, scored on 145 (forecast: model 267, baseline 145, both 145)
+  over at r 0.5 (nominal 0.50): model 0.41, baseline 0.37
+  over at r 0.8 (nominal 0.20): model 0.19, baseline 0.25
+  over at r 0.9 (nominal 0.10): model 0.13, baseline 0.21
+  step continuing (n 16): model 64%, plain 56%, over at r 0.5 / 0.8 0.38 / 0.12
+  step fine-tuning (n 438): model 45%, plain 56%, over at r 0.5 / 0.8 0.41 / 0.20
+  step from-scratch (n 46): model 27%, plain 51%, over at r 0.5 / 0.8 0.28 / 0.11
+  on the 34 projects both forecast, none taking merge: ordinary 3.88 points, without 3.88; the ordinary less the cut +0.00 (+0.00 to +0.00)
+  by fold: merge's share of the past's records of MUSR; ordinary / without, n
+    2024 H2: 0.19; 3.88 / 3.88, 32
+    2025 H1: 0.38; 4.29 / 4.29, 2
+  pass mark (SNN.md 69) the interval below +0.25: passed
+
+== llm-training MMLU-PRO without merge  (made 2026-12-30 22:33)
+llm-training MMLU-PRO: 1709 projects taking merge, cut from every fold's past
+
+past-without-merge-MMLU-PRO: llm-training MMLU-PRO, 500 projects tested
+  whole project: model 20%, baseline 33%, scored on 145 (forecast: model 267, baseline 145, both 145)
+  over at r 0.5 (nominal 0.50): model 0.50, baseline 0.43
+  over at r 0.8 (nominal 0.20): model 0.30, baseline 0.32
+  over at r 0.9 (nominal 0.10): model 0.22, baseline 0.27
+  step continuing (n 16): model 162%, plain 68%, over at r 0.5 / 0.8 0.75 / 0.25
+  step fine-tuning (n 438): model 22%, plain 57%, over at r 0.5 / 0.8 0.49 / 0.34
+  step from-scratch (n 46): model 60%, plain 86%, over at r 0.5 / 0.8 0.56 / 0.17
+  on the 34 projects both forecast, none taking merge: ordinary 5.30 points, without 5.30; the ordinary less the cut +0.00 (+0.00 to +0.00)
+  by fold: merge's share of the past's records of MMLU-PRO; ordinary / without, n
+    2024 H2: 0.19; 5.80 / 5.80, 32
+    2025 H1: 0.38; 1.55 / 1.55, 2
+  pass mark (SNN.md 69) the interval below +0.25: passed
+
+== llm-training GPQA without merge  (made 2026-12-30 22:31)
+llm-training GPQA: 1709 projects taking merge, cut from every fold's past
+
+past-without-merge-GPQA: llm-training GPQA, 500 projects tested
+  whole project: model 46%, baseline 63%, scored on 145 (forecast: model 267, baseline 145, both 145)
+  over at r 0.5 (nominal 0.50): model 0.51, baseline 0.42
+  over at r 0.8 (nominal 0.20): model 0.28, baseline 0.30
+  over at r 0.9 (nominal 0.10): model 0.21, baseline 0.24
+  step continuing (n 16): model 88%, plain 41%, over at r 0.5 / 0.8 0.50 / 0.12
+  step fine-tuning (n 438): model 46%, plain 61%, over at r 0.5 / 0.8 0.54 / 0.32
+  step from-scratch (n 46): model 100%, plain 100%, over at r 0.5 / 0.8 0.72 / 0.17
+  on the 34 projects both forecast, none taking merge: ordinary 1.84 points, without 1.84; the ordinary less the cut +0.00 (+0.00 to +0.00)
+  by fold: merge's share of the past's records of GPQA; ordinary / without, n
+    2024 H2: 0.19; 1.97 / 1.97, 32
+    2025 H1: 0.38; 0.20 / 0.20, 2
+  pass mark (SNN.md 69) the interval below +0.25: passed
+
+== llm-training MATH Lvl 5 without merge  (made 2026-12-30 22:32)
+llm-training MATH Lvl 5: 1709 projects taking merge, cut from every fold's past
+
+past-without-merge-MATH-Lvl-5: llm-training MATH Lvl 5, 500 projects tested
+  whole project: model 43%, baseline 74%, scored on 145 (forecast: model 267, baseline 145, both 145)
+  over at r 0.5 (nominal 0.50): model 0.65, baseline 0.60
+  over at r 0.8 (nominal 0.20): model 0.47, baseline 0.50
+  over at r 0.9 (nominal 0.10): model 0.36, baseline 0.48
+  step continuing (n 16): model 428%, plain 62%, over at r 0.5 / 0.8 0.75 / 0.38
+  step fine-tuning (n 438): model 40%, plain 106%, over at r 0.5 / 0.8 0.60 / 0.45
+  step from-scratch (n 46): model 76%, plain 71%, over at r 0.5 / 0.8 0.61 / 0.33
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check baseline: exceeded at r 0.8 in 0.50
+  on the 34 projects both forecast, none taking merge: ordinary 2.87 points, without 2.87; the ordinary less the cut +0.00 (+0.00 to +0.00)
+  by fold: merge's share of the past's records of MATH Lvl 5; ordinary / without, n
+    2024 H2: 0.19; 3.55 / 3.55, 32
+    2025 H1: 0.38; 0.88 / 0.88, 2
+  pass mark (SNN.md 69) the interval below +0.25: passed
+

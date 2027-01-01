@@ -1,5 +1,5 @@
 {
- "fingerprint": "c4ab6bfb8d736e8ff7f0abb30d864d90fe1264a004889e1555dd1e0316881da5",
+ "fingerprint": "4b68bd6380083ae32fd78dc00f1183baaf067e87ed9b39320e9e56a49d24385b",
  "since": "2026-12-29T11:50:24",
  "accepted": [
   {
@@ -225,36 +225,81 @@
   {
    "at": "2026-12-23T09:58:11",
    "reason": "preparation folds 'from' (2026-12-22): read only where dataset.json sets it, llm-training alone; no other figure moves"
+  },
+  {
+   "at": "2026-12-29T15:39:38",
+   "reason": "descriptors: ugi added to RUNS; moves no other dataset's figure"
+  },
+  {
+   "at": "2026-12-29T16:32:44",
+   "reason": "descriptors: plus= takes less= beside it, an option off by default; moves no figure"
+  },
+  {
+   "at": "2026-12-29T17:05:38",
+   "reason": "business.analysis.forecasting distribution passes the fit the metric, the inputs' names and every past point at the step (Asked), for the pooled fit; least squares reads none of them, so no figure moves"
+  },
+  {
+   "at": "2026-12-29T17:05:39",
+   "reason": "simulation.descriptors fit= runs the descriptors with another fit, an option off by default; moves no figure"
+  },
+  {
+   "at": "2026-12-29T17:13:00",
+   "reason": "simulation.descriptors fit= takes one option, <fit>:<option>=<value>, off by default; moves no figure"
+  },
+  {
+   "at": "2026-12-29T17:13:00",
+   "reason": "business.implementation.fitting.pooled pooled's towards option, zero by default as before; moves no figure"
+  },
+  {
+   "at": "2026-12-29T17:28:36",
+   "reason": "business.analysis.forecasting Asked carries the project's description and every past point's, for the shrunk fit; least squares reads neither, so no figure moves"
+  },
+  {
+   "at": "2026-12-29T17:28:37",
+   "reason": "testing.forecasting.points ratio option, off by default; moves no figure"
+  },
+  {
+   "at": "2026-12-29T17:34:50",
+   "reason": "simulation.descriptors combine= option, off by default; moves no figure"
+  },
+  {
+   "at": "2026-12-30T13:15:33",
+   "reason": "business/implementation and business/__init__.py now tracked (review 2026-12-30); their changes since 11:50 on 29 Dec are options off by default (the pooled and shrunk fits, the nearest fit, the recipe combine, Asked's extra fields) and a docstring in risk.py: no dataset selects them, so no figure moves"
+  },
+  {
+   "at": "2026-12-30T13:16:18",
+   "reason": "agent_view: readings zero= option, off by default (deviation_read alone sets it); moves no figure"
   }
  ],
  "modules": {
   "hooks": {
-   "fingerprint": "025a769e779666dc920b121c781a8d9238733fc0fde5bf92a04162c3d104b633",
-   "since": "2026-12-18T15:58:20",
-   "before": "2026-12-07T08:40:38"
+   "fingerprint": "4577756cfc0b74055429e180434b4585004c6df20805bc873d2ca359196c01fb",
+   "since": "2026-12-29T00:00:30",
+   "before": "2026-12-18T15:58:20"
   },
   "running_bound": {
-   "fingerprint": "72021b1fc7918574fe76c9e721266276f533911e4492982abd090efa6a61943c",
-   "since": "2026-12-18T17:21:44",
-   "before": "2026-12-08T23:27:23"
+   "fingerprint": "a8d7903fc546ea023119f959a02883b31fb0a2bc9bcbcf3c81e172eaff90a858",
+   "since": "2026-12-30T19:53:37",
+   "before": "2026-12-29T00:06:29"
   },
   "agent_view": {
-   "fingerprint": "cb77ffd0932a93afe20966db60d0748784f7c22029fe5a5ab41c64df3d43c51c",
-   "since": "2026-12-22T22:09:24",
-   "before": "2026-12-16T21:35:30"
+   "fingerprint": "0c1259415010a31109c3b8dfd97380a981138b1b945e91d3959d517617301f66",
+   "since": "2026-12-30T13:23:47",
+   "before": "2026-12-29T01:29:04"
   },
   "contexting": {
-   "fingerprint": "4692b5463e292295af4ed08e84c52fecd30e59327d9724edb2c556e51e542118",
-   "since": "2026-12-10T09:46:12"
+   "fingerprint": "ff63dcb74b8fccb9e935c41b2680c56607d8fa1490b3cc1dac21c621b982c611",
+   "since": "2026-12-28T23:59:15",
+   "before": "2026-12-10T09:46:12"
   },
   "unfolding": {
    "fingerprint": "11ddfa910aabb3ddc7d8152246c917adc0717f8a565c1bc8e7566cf0c6460944",
    "since": "2026-12-10T09:46:12"
   },
   "outcomes": {
-   "fingerprint": "e2041a43d4e644fef3b567e471cdbe1544d174cc8c2e0cc4beaa69056999184c",
-   "since": "2026-12-23T09:40:00",
-   "before": "2026-12-18T12:24:32"
+   "fingerprint": "c8fd4ed78118493a6081f67215e3df3f0531437296d4eea28d3e23b1a7c0c599",
+   "since": "2026-12-30T19:45:12",
+   "before": "2026-12-30T09:52:04"
   },
   "fluids": {
    "fingerprint": "a77ea343454db628e547bcf6e093e9116cf64c66bcfce59e58eda4aef3e9ee92",
@@ -262,28 +307,29 @@
    "before": "2026-12-15T17:31:22"
   },
   "fit_trials": {
-   "fingerprint": "c38f7dab035916d5ada040b0ce5e1ad1f187c206b334fca2fc92f33eecf1274f",
-   "since": "2026-12-16T21:57:36"
+   "fingerprint": "d7203626594d5d5232cf3c5e01203cc9ee7d386071f3b49154648b2e4b72ea1b",
+   "since": "2026-12-29T12:21:48",
+   "before": "2026-12-16T21:57:36"
   },
   "prospecting": {
-   "fingerprint": "c60b033cec60e4af62b8004408c65e5b44767968b8b2bc1ebfddebcafe7ed891",
-   "since": "2026-12-10T09:46:12"
+   "fingerprint": "ec8d4ed71cd88b6f521dfed97f00425a82c0dfaec376f2285050676df3589b3e",
+   "since": "2026-12-29T18:38:11",
+   "before": "2026-12-29T00:00:31"
   },
   "descriptors": {
-   "fingerprint": "6c1e9648dbccd1f3f62adb786bf30f46aac0524f272d4ad581324542932f760a",
-   "since": "2026-12-22T21:41:32",
-   "before": "2026-12-05T20:02:46"
+   "fingerprint": "389774da4aa0d054f69208ad8b1389fe7bc4142757a5a9936991d7d5346ef728",
+   "since": "2026-12-30T19:53:33",
+   "before": "2026-12-29T19:30:12"
   },
   "window": {
-   "fingerprint": "444a6926b4116aaaeaebe554bced608c417e81435f423d2cc9431ba523146990",
-   "since": "2026-12-18T17:17:55",
-   "before": "2026-11-27T17:15:17"
+   "fingerprint": "4c03c60db004dd6b910215c8250a3d131d411a0c0278d62de2cffddde91b80c8",
+   "since": "2026-12-30T19:53:34",
+   "before": "2026-12-23T14:30:43"
   },
   "coupled": {
-   "fingerprint": "180f92819b46ac4e0d6f445f1f19cbdaabde30530d9e83793e3c7bc83df1c917",
-   "since": "2026-12-05T20:00:48",
+   "fingerprint": "c5ad372c878a925df45cd9acb3c53ca2c3daa9d99507b78d066e997d1cb11fc6",
+   "since": "2026-12-28T23:11:21",
    "before": "2026-12-05T20:00:48"
   }
- },
- "before": "2026-12-29T11:35:29"
+ }
 }

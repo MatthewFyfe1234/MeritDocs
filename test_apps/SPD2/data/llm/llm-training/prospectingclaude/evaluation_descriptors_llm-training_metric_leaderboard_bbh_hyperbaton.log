@@ -1,0 +1,24 @@
+
+descriptors-on-leaderboard_bbh_hyperbaton: llm-training leaderboard_bbh_hyperbaton, 500 projects tested
+  whole project: model 9%, baseline 21%, scored on 164 (forecast: model 311, baseline 164, both 164)
+  over at r 0.5 (nominal 0.50): model 0.44, baseline 0.44
+  over at r 0.8 (nominal 0.20): model 0.24, baseline 0.38
+  over at r 0.9 (nominal 0.10): model 0.15, baseline 0.37
+  step continuing (n 8): model 11%, plain 4%, over at r 0.5 / 0.8 0.67 / 0.33
+  step fine-tuning (n 307): model 13%, plain 15%, over at r 0.5 / 0.8 0.40 / 0.19
+  step from-scratch (n 39): model 6%, plain 6%, over at r 0.5 / 0.8 0.46 / 0.31
+  step merging (n 146): model 5%, plain 8%, over at r 0.5 / 0.8 0.50 / 0.27
+
+descriptors-off-leaderboard_bbh_hyperbaton: llm-training leaderboard_bbh_hyperbaton, 500 projects tested
+  whole project: model 12%, baseline 15%, scored on 321 (forecast: model 321, baseline 321, both 321)
+  over at r 0.5 (nominal 0.50): model 0.44, baseline 0.50
+  over at r 0.8 (nominal 0.20): model 0.18, baseline 0.20
+  over at r 0.9 (nominal 0.10): model 0.09, baseline 0.08
+  step continuing (n 8): model 4%, plain 4%, over at r 0.5 / 0.8 0.00 / 0.00
+  step fine-tuning (n 307): model 15%, plain 15%, over at r 0.5 / 0.8 0.40 / 0.15
+  step from-scratch (n 39): model 6%, plain 6%, over at r 0.5 / 0.8 0.39 / 0.05
+  step merging (n 146): model 9%, plain 8%, over at r 0.5 / 0.8 0.52 / 0.24
+
+llm-training, whole project: typical error, each run on what it forecast | on the 311 projects every run forecast, with the share over at r 0.8
+  descriptors on: 311 of 500 forecast, 9% | 9%, 0.23
+  descriptors off: 321 of 500 forecast, 12% | 13%, 0.19

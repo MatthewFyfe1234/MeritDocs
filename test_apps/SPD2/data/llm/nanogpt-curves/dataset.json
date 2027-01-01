@@ -1,0 +1,18 @@
+{
+  "name": "NanoGPT speedrun, the training runs",
+  "description": "The NanoGPT speedrun's short track as training runs: each project one run (a seed) of an accepted record, training a GPT-2 small model to 3.28 validation loss on FineWeb on 8 H100s; its Train step repeated, a block of 125 training steps each, each block's minutes and the validation loss of the checkpoint it delivers.",
+  "importer": "importers.import_nanogpt_curves",
+  "operators": {"minutes": "time"},
+  "uses": {
+           "minutes": ["model.planned steps"],
+           "loss": ["model.planned steps"]
+  },
+  "preparation": {"folds": {"kind": "time", "months": 3}},
+  "credit": {
+    "source": "Keller Jordan and contributors, modded-nanogpt",
+    "url": "https://github.com/KellerJordan/modded-nanogpt",
+    "citation": "Jordan, K. et al. modded-nanogpt: the NanoGPT speedrun, records and run logs, GitHub, downloaded December 2026.",
+    "verify": "Check the repository's licence (MIT) for the logs' use before publishing."
+  },
+  "records": {"dated": "end", "elapsed": "minutes", "hours per unit": 0.016666666666666666}
+}

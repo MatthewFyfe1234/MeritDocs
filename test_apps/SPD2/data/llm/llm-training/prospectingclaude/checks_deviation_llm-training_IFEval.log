@@ -1,0 +1,16 @@
+llm-training IFEval: 316 models forecast in descriptors-on-IFEval.json, at r 0.9 and below its mirror
+  gone from the hub:
+    above the forecast's r 0.9: 20 of 82 (0.24), the rest 0.44; -0.20, p 0.001
+    below the forecast's r 0.1: 44 of 95 (0.46), the rest 0.36; +0.10, p 0.091
+    within: 60 of 139
+  naming the benchmark's source data:
+    above the forecast's r 0.9: 0 of 15 (0.00), the rest 0.00; +0.00, p 1.000
+    below the forecast's r 0.1: 0 of 19 (0.00), the rest 0.00; +0.00, p 1.000
+    within: 0 of 17
+  gone from the hub by quarter of the score (SNN.md 72), above the forecast's r 0.9 against the rest of the quarter:
+    quarter 1: above 0 of 1 (0.00), the rest 37 of 78 (0.47)
+    quarter 2: above 0 of 7 (0.00), the rest 33 of 72 (0.46)
+    quarter 3: above 8 of 25 (0.32), the rest 20 of 54 (0.37)
+    quarter 4: above 12 of 49 (0.24), the rest 14 of 30 (0.47)
+  pooled over the quarters, above less expected -8.4 models, p 0.008: kept more often, the score held fixed
+  above gone more often, by 0.05 or more, p 0.05 or below, and not below likewise: no (SNN.md 68 counts the scores)

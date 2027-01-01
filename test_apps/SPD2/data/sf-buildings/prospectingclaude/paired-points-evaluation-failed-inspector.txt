@@ -1,0 +1,4 @@
+sf-buildings: evaluation-failed-inspector-none.json against evaluation-failed-inspector.json, on the 478 cases both forecast
+  evaluation-failed-inspector-none.json: |actual - r 0.5| mean 0.316, median 0.070; pinball 0.1512; over at r 0.8 0.22
+  evaluation-failed-inspector.json: |actual - r 0.5| mean 0.376, median 0.092; pinball 0.1771; over at r 0.8 0.22
+  the second closer at r 0.5 on 187, further on 212 (ties 79), p 0.23; pinball, second less first, +0.0258 (+0.0062 to +0.0504)

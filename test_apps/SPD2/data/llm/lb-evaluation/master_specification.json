@@ -1,0 +1,43 @@
+{
+  "id": "model",
+  "name": "Model submitted",
+  "steps": [
+    "queue",
+    "evaluation"
+  ],
+  "descriptors": [
+    {
+      "name": "parameters",
+      "kind": "numerical"
+    },
+    {
+      "name": "precision",
+      "kind": "categorical"
+    },
+    {
+      "name": "weight type",
+      "kind": "categorical"
+    },
+    {
+      "name": "architecture",
+      "kind": "categorical"
+    },
+    {
+      "name": "type",
+      "kind": "categorical"
+    },
+    {
+      "name": "chat template",
+      "kind": "categorical"
+    },
+    {
+      "name": "sent by the owner",
+      "kind": "categorical"
+    },
+    {
+      "name": "failed before",
+      "kind": "categorical"
+    }
+  ],
+  "children": []
+}

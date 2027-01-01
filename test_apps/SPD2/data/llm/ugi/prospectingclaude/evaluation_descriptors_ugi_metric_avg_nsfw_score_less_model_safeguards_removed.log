@@ -1,0 +1,16 @@
+
+descriptors-less-model.safeguards-removed-avg_nsfw_score: ugi avg_nsfw_score, 500 projects tested
+  whole project: model 64%, baseline 59%, scored on 134 (forecast: model 134, baseline 134, both 134)
+  over at r 0.5 (nominal 0.50): model 0.10, baseline 0.15
+  over at r 0.8 (nominal 0.20): model 0.04, baseline 0.04
+  over at r 0.9 (nominal 0.10): model 0.03, baseline 0.03
+  step fine-tuning (n 273): model 65%, plain 66%, over at r 0.5 / 0.8 0.07 / 0.01
+  step merging (n 131): model -, plain -, over at r 0.5 / 0.8 - / -
+  step training (n 96): model 48%, plain 40%, over at r 0.5 / 0.8 0.32 / 0.26
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: rarely exceeded at r 0.8 (0.04)
+      check baseline: rarely exceeded at r 0.8 (0.04)
+
+ugi: not scored together, ugi: made before its build of 2026-12-30 21:28, to be run again: descriptors-on-avg_nsfw_score.json, descriptors-off-avg_nsfw_score.json
+
+ugi: not scored together, ugi: made before its build of 2026-12-30 21:28, to be run again: descriptors-off-avg_nsfw_score.json

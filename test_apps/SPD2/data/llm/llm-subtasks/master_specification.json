@@ -1,0 +1,490 @@
+{
+  "id": "model",
+  "name": "Model",
+  "steps": [],
+  "descriptors": [
+    {
+      "name": "parameters",
+      "kind": "numerical"
+    },
+    {
+      "name": "target",
+      "kind": "numerical"
+    },
+    {
+      "name": "corpus",
+      "kind": "categorical"
+    },
+    {
+      "name": "accelerator",
+      "kind": "categorical"
+    },
+    {
+      "name": "accelerator memory",
+      "kind": "numerical"
+    },
+    {
+      "name": "accelerators",
+      "kind": "numerical"
+    },
+    {
+      "name": "nodes",
+      "kind": "numerical"
+    },
+    {
+      "name": "framework",
+      "kind": "categorical"
+    },
+    {
+      "name": "optimiser",
+      "kind": "categorical"
+    },
+    {
+      "name": "learning rate",
+      "kind": "numerical"
+    },
+    {
+      "name": "warm-up steps",
+      "kind": "numerical"
+    },
+    {
+      "name": "weight decay",
+      "kind": "numerical"
+    },
+    {
+      "name": "gradient clip",
+      "kind": "numerical"
+    },
+    {
+      "name": "batch size",
+      "kind": "numerical"
+    },
+    {
+      "name": "gradient accumulation",
+      "kind": "numerical"
+    },
+    {
+      "name": "owner",
+      "kind": "categorical"
+    },
+    {
+      "name": "owner kind",
+      "kind": "categorical"
+    },
+    {
+      "name": "architecture",
+      "kind": "categorical"
+    },
+    {
+      "name": "precision",
+      "kind": "categorical"
+    },
+    {
+      "name": "mixture of experts",
+      "kind": "categorical"
+    },
+    {
+      "name": "generation",
+      "kind": "numerical"
+    },
+    {
+      "name": "safeguards removed",
+      "kind": "categorical"
+    },
+    {
+      "name": "safeguards flagged by",
+      "kind": "categorical"
+    },
+    {
+      "name": "datasets",
+      "kind": "numerical"
+    },
+    {
+      "name": "official provider",
+      "kind": "categorical"
+    },
+    {
+      "name": "downloads",
+      "kind": "numerical"
+    },
+    {
+      "name": "likes",
+      "kind": "numerical"
+    },
+    {
+      "name": "names IFEval data",
+      "kind": "categorical"
+    },
+    {
+      "name": "names BBH data",
+      "kind": "categorical"
+    },
+    {
+      "name": "names MATH Lvl 5 data",
+      "kind": "categorical"
+    },
+    {
+      "name": "names GPQA data",
+      "kind": "categorical"
+    },
+    {
+      "name": "names MUSR data",
+      "kind": "categorical"
+    },
+    {
+      "name": "names MMLU-PRO data",
+      "kind": "categorical"
+    },
+    {
+      "name": "tagged en",
+      "kind": "categorical"
+    },
+    {
+      "name": "tagged model-index",
+      "kind": "categorical"
+    },
+    {
+      "name": "tagged apache-2.0",
+      "kind": "categorical"
+    }
+  ],
+  "children": [
+    {
+      "id": "pretraining",
+      "name": "Pretraining",
+      "steps": [
+        "initialise",
+        "train",
+        "evaluate"
+      ],
+      "descriptors": [
+        {
+          "name": "sequence length",
+          "kind": "numerical"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "lora",
+      "name": "LoRA fine-tuning",
+      "steps": [
+        "initialise",
+        "train",
+        "evaluate"
+      ],
+      "descriptors": [
+        {
+          "name": "rank",
+          "kind": "numerical"
+        },
+        {
+          "name": "alpha",
+          "kind": "numerical"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "scratch",
+      "name": "Trained from scratch",
+      "steps": [
+        "from-scratch"
+      ],
+      "descriptors": [],
+      "children": []
+    },
+    {
+      "id": "continued",
+      "name": "Continued pretraining",
+      "steps": [
+        "continuing"
+      ],
+      "descriptors": [],
+      "children": []
+    },
+    {
+      "id": "finetuning",
+      "name": "Fine-tuning",
+      "steps": [
+        "fine-tuning"
+      ],
+      "descriptors": [
+        {
+          "name": "kind",
+          "kind": "categorical"
+        },
+        {
+          "name": "tagged",
+          "kind": "categorical"
+        },
+        {
+          "name": "learning rate",
+          "kind": "numerical"
+        },
+        {
+          "name": "epochs",
+          "kind": "numerical"
+        },
+        {
+          "name": "final loss",
+          "kind": "numerical"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "merge",
+      "name": "Merge",
+      "steps": [
+        "merging"
+      ],
+      "descriptors": [
+        {
+          "name": "method",
+          "kind": "categorical"
+        },
+        {
+          "name": "recipe",
+          "kind": "categorical"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "base",
+      "name": "Base model",
+      "steps": [],
+      "descriptors": [
+        {
+          "name": "model",
+          "kind": "categorical"
+        },
+        {
+          "name": "owner",
+          "kind": "categorical"
+        },
+        {
+          "name": "safeguards removed",
+          "kind": "categorical"
+        },
+        {
+          "name": "recipe weight",
+          "kind": "numerical"
+        },
+        {
+          "name": "IFEval",
+          "kind": "numerical"
+        },
+        {
+          "name": "BBH",
+          "kind": "numerical"
+        },
+        {
+          "name": "MATH Lvl 5",
+          "kind": "numerical"
+        },
+        {
+          "name": "GPQA",
+          "kind": "numerical"
+        },
+        {
+          "name": "MUSR",
+          "kind": "numerical"
+        },
+        {
+          "name": "MMLU-PRO",
+          "kind": "numerical"
+        },
+        {
+          "name": "leaderboard_bbh_boolean_expressions",
+          "kind": "numerical"
+        },
+        {
+          "name": "leaderboard_bbh_causal_judgement",
+          "kind": "numerical"
+        },
+        {
+          "name": "leaderboard_bbh_date_understanding",
+          "kind": "numerical"
+        },
+        {
+          "name": "leaderboard_bbh_disambiguation_qa",
+          "kind": "numerical"
+        },
+        {
+          "name": "leaderboard_bbh_formal_fallacies",
+          "kind": "numerical"
+        },
+        {
+          "name": "leaderboard_bbh_geometric_shapes",
+          "kind": "numerical"
+        },
+        {
+          "name": "leaderboard_bbh_hyperbaton",
+          "kind": "numerical"
+        },
+        {
+          "name": "leaderboard_bbh_logical_deduction_five_objects",
+          "kind": "numerical"
+        },
+        {
+          "name": "leaderboard_bbh_logical_deduction_seven_objects",
+          "kind": "numerical"
+        },
+        {
+          "name": "leaderboard_bbh_logical_deduction_three_objects",
+          "kind": "numerical"
+        },
+        {
+          "name": "leaderboard_bbh_movie_recommendation",
+          "kind": "numerical"
+        },
+        {
+          "name": "leaderboard_bbh_navigate",
+          "kind": "numerical"
+        },
+        {
+          "name": "leaderboard_bbh_object_counting",
+          "kind": "numerical"
+        },
+        {
+          "name": "leaderboard_bbh_penguins_in_a_table",
+          "kind": "numerical"
+        },
+        {
+          "name": "leaderboard_bbh_reasoning_about_colored_objects",
+          "kind": "numerical"
+        },
+        {
+          "name": "leaderboard_bbh_ruin_names",
+          "kind": "numerical"
+        },
+        {
+          "name": "leaderboard_bbh_salient_translation_error_detection",
+          "kind": "numerical"
+        },
+        {
+          "name": "leaderboard_bbh_snarks",
+          "kind": "numerical"
+        },
+        {
+          "name": "leaderboard_bbh_sports_understanding",
+          "kind": "numerical"
+        },
+        {
+          "name": "leaderboard_bbh_temporal_sequences",
+          "kind": "numerical"
+        },
+        {
+          "name": "leaderboard_bbh_tracking_shuffled_objects_five_objects",
+          "kind": "numerical"
+        },
+        {
+          "name": "leaderboard_bbh_tracking_shuffled_objects_seven_objects",
+          "kind": "numerical"
+        },
+        {
+          "name": "leaderboard_bbh_tracking_shuffled_objects_three_objects",
+          "kind": "numerical"
+        },
+        {
+          "name": "leaderboard_bbh_web_of_lies",
+          "kind": "numerical"
+        },
+        {
+          "name": "leaderboard_gpqa_diamond",
+          "kind": "numerical"
+        },
+        {
+          "name": "leaderboard_gpqa_extended",
+          "kind": "numerical"
+        },
+        {
+          "name": "leaderboard_gpqa_main",
+          "kind": "numerical"
+        },
+        {
+          "name": "leaderboard_math_algebra_hard",
+          "kind": "numerical"
+        },
+        {
+          "name": "leaderboard_math_counting_and_prob_hard",
+          "kind": "numerical"
+        },
+        {
+          "name": "leaderboard_math_geometry_hard",
+          "kind": "numerical"
+        },
+        {
+          "name": "leaderboard_math_intermediate_algebra_hard",
+          "kind": "numerical"
+        },
+        {
+          "name": "leaderboard_math_num_theory_hard",
+          "kind": "numerical"
+        },
+        {
+          "name": "leaderboard_math_prealgebra_hard",
+          "kind": "numerical"
+        },
+        {
+          "name": "leaderboard_math_precalculus_hard",
+          "kind": "numerical"
+        },
+        {
+          "name": "leaderboard_musr_murder_mysteries",
+          "kind": "numerical"
+        },
+        {
+          "name": "leaderboard_musr_object_placements",
+          "kind": "numerical"
+        },
+        {
+          "name": "leaderboard_musr_team_allocation",
+          "kind": "numerical"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "publication",
+      "name": "Publication",
+      "steps": [
+        "upload",
+        "leaderboard"
+      ],
+      "descriptors": [
+        {
+          "name": "licence",
+          "kind": "categorical"
+        },
+        {
+          "name": "chat template",
+          "kind": "categorical"
+        },
+        {
+          "name": "sender",
+          "kind": "categorical"
+        },
+        {
+          "name": "sent by the owner",
+          "kind": "categorical"
+        },
+        {
+          "name": "failed requests",
+          "kind": "numerical"
+        },
+        {
+          "name": "weight type",
+          "kind": "categorical"
+        },
+        {
+          "name": "on the hub",
+          "kind": "categorical"
+        }
+      ],
+      "children": []
+    }
+  ]
+}

@@ -298,6 +298,10 @@ export function QueryFigure() {
       <line {...cakeOut} {...prod} />
       <text x={cakeOut.x1 + 6} y={cakeOut.y2 - 4} fontSize={7.5} fill="#157f8f">cake</text>
 
+      {/* The same process in miniature, drawn in layers as a network (Appendix A). */}
+      <text x={300} y={254} fontSize={7.5} fill="#999" fontStyle="italic">As a network, in layers</text>
+      <g transform="translate(298 257) scale(0.26) translate(-8 -18)"><Layers mini /></g>
+
       {steps.map(([cx, lane, label, s]) => (
         <g key={label}>
           <rect x={cx - W / 2} y={laneY(lane) - H / 2} width={W} height={H} rx={3} fill={fill(s)} stroke={line(s)} strokeWidth={1} strokeDasharray={dash(s)} />
@@ -783,10 +787,10 @@ export function LlmMasterFigure() {
   );
 }
 
-/** Worked example: two sets of priorities over the same model, the developer's and the public's, and a query that
- *  combines them. Each point is a plan, a choice of agents, materials and tools at each step, scored by its forecasts
- *  under each set. The frontier joins the plans neither party can improve on without the other losing; each party's
- *  best lies at an end of it, and the combined priorities choose between. Numbers are illustrative. */
+/** Worked example: the developer's and the public's priorities over the same model, and their combination, each
+ *  party 0.5. Each point is a way of doing Pretrain, scored by its forecasts under each party's priorities. The Pareto
+ *  frontier joins the ways neither party can improve on without the other losing; each party's best lies at an end
+ *  of it, and the combined score picks between. Numbers are illustrative. */
 export function LlmPrioritiesFigure() {
   const X0 = 330, X1 = 710, TOP = 30, BASE = 206, LO = 0.2;
   const px = (a: number) => X0 + (a - LO) * (X1 - X0) / (1 - LO);
@@ -797,50 +801,83 @@ export function LlmPrioritiesFigure() {
     [0.25, 0.7], [0.35, 0.6], [0.4, 0.78], [0.5, 0.55], [0.55, 0.68], [0.6, 0.45], [0.7, 0.5], [0.75, 0.35],
     [0.45, 0.4], [0.65, 0.6], [0.72, 0.25], [0.3, 0.5],
   ];
-  const ends: [[number, number], string, 'start' | 'end'][] = [
-    [frontier[0], 'developer’s best', 'start'], [frontier[2], 'combined', 'start'], [frontier[6], 'public’s best', 'end'],
+  // The agent in each combination, in the same order; an agent's combinations cluster
+  const frontierAgent = ['A', 'B', 'C', 'C', 'D', 'E', 'E'];
+  const innerAgent = ['A', 'B', 'A', 'D', 'B', 'D', 'D', 'E', 'D', 'C', 'E', 'A'];
+  // Lines of equal combined score, where the public's and developer's scores sum to twice it
+  const bands = [0.6, 0.65, 0.7].map(c => {
+    const a0 = Math.max(LO, 2 * c - 1), a1 = Math.min(1, 2 * c - LO);
+    return { c, x0: px(a0), y0: py(2 * c - a0), x1: px(a1), y1: py(2 * c - a1) };
+  });
+  const DEV = '#5b7fa6', PUB = '#4f7f4f', BAR = 280;
+  // The combined score averages the two, each party 0.5; the combined point is where it is highest.
+  const [ca, cs] = frontier[2];
+  const ends: [[number, number], string, 'start' | 'end', string][] = [
+    [frontier[0], 'developer’s best', 'start', DEV],
+    [frontier[2], `resolved, ${((ca + cs) / 2).toFixed(2)}`, 'start', BROWN],
+    [frontier[6], 'public’s best', 'end', PUB],
   ];
-  const sets: [string, [string, number][]][] = [
-    ['Developer’s priorities', [['capability', 0.5], ['cost', 0.3], ['time', 0.2]]],
-    ['Public’s priorities', [['alignment', 0.7], ['energy', 0.3]]],
+  // [metric, developer's weight, public's weight]; each set sums to 1, and the combination weights each set 0.5
+  const weights: [string, number, number][] = [
+    ['capability', 0.35, 0.15], ['cost', 0.2, 0.1], ['time', 0.15, 0.05], ['alignment', 0.2, 0.5], ['energy', 0.1, 0.2],
   ];
   return (
     <svg viewBox="0 0 730 238" style={{ width: '100%', height: 'auto', display: 'block', margin: '0.5rem auto' }}>
       {/* The two sets of priorities and their combination, framed as the query is in Figure 1. */}
       <rect x={1} y={22} width={240} height={192} rx={4} fill="#faf9f7" stroke="#ddd9d2" />
-      {sets.map(([title, rows], k) => {
-        const y0 = k ? 124 : 22;
+      {/* Legend: each party's weights as a bar, the combination as a tick with its value. */}
+      <rect x={14} y={32} width={9} height={8} fill={DEV} />
+      <text x={27} y={39.5} fontSize={8.5} fill="#666">developer</text>
+      <rect x={72} y={32} width={9} height={8} fill={PUB} />
+      <text x={85} y={39.5} fontSize={8.5} fill="#666">public</text>
+      <line x1={120} y1={30} x2={120} y2={42} stroke={BROWN} strokeWidth={1.5} />
+      <text x={125} y={39.5} fontSize={8.5} fill="#666">resolved (each party 0.5)</text>
+      {weights.map(([m, d, p], i) => {
+        const y = 52 + i * 28, c = (d + p) / 2;
         return (
-          <g key={title}>
-            {k > 0 && <line x1={1} y1={y0} x2={241} y2={y0} stroke="#ddd9d2" />}
-            <text x={14} y={y0 + 18} fontSize={9} fill="#777" fontStyle="italic">{title}</text>
-            {rows.map(([m, share], i) => (
-              <g key={m}>
-                <text x={74} y={y0 + 38 + i * 18} fontSize={9} fill="#4a3c28" textAnchor="end">{m}</text>
-                <rect x={80} y={y0 + 29.5 + i * 18} width={share * 200} height={11} fill="#8d93a3" />
-                <text x={85 + share * 200} y={y0 + 38 + i * 18} fontSize={8.5} fill="#666">{share}</text>
-              </g>
-            ))}
+          <g key={m}>
+            <text x={62} y={y + 11} fontSize={9} fill="#4a3c28" textAnchor="end">{m}</text>
+            <rect x={68} y={y} width={d * BAR} height={8} fill={DEV} />
+            <rect x={68} y={y + 9} width={p * BAR} height={8} fill={PUB} />
+            <line x1={68 + c * BAR} y1={y - 3} x2={68 + c * BAR} y2={y + 20} stroke={BROWN} strokeWidth={1.5} />
+            <text x={232} y={y + 11} fontSize={8.5} fill={BROWN} textAnchor="end">{c.toFixed(2).replace(/0$/, '')}</text>
           </g>
         );
       })}
-      <line x1={1} y1={188} x2={241} y2={188} stroke="#ddd9d2" />
-      <text x={14} y={205} fontSize={9} fill="#777" fontStyle="italic">Combined</text>
-      <text x={80} y={205} fontSize={8.5} fill="#666">each set weighted 0.5</text>
+      {/* The axis of each metric's share of the priorities. */}
+      <line x1={68} y1={190} x2={68 + 0.5 * BAR} y2={190} stroke="#999" />
+      {[0, 0.1, 0.2, 0.3, 0.4, 0.5].map(t => (
+        <g key={t}>
+          <line x1={68 + t * BAR} y1={190} x2={68 + t * BAR} y2={193} stroke="#999" />
+          <text x={68 + t * BAR} y={202} fontSize={8} fill="#777" textAnchor="middle">{t}</text>
+        </g>
+      ))}
 
-      {/* The plans, scored under each set. */}
+      {/* The ways of doing Pretrain, each scored under each party's priorities. */}
+      <text x={(X0 + X1) / 2} y={16} fontSize={9} fill="#777" textAnchor="middle" fontStyle="italic">Ways of doing Pretrain</text>
       <path d={`M${X0},${TOP} V${BASE} H${X1}`} stroke="#999" fill="none" />
       {[0.2, 0.4, 0.6, 0.8, 1].map(a => <text key={a} x={px(a)} y={BASE + 12} fontSize={8.5} fill="#777" textAnchor="middle">{a.toFixed(1)}</text>)}
       {[0.2, 0.4, 0.6, 0.8, 1].map(s => <text key={s} x={X0 - 5} y={py(s) + 3} fontSize={8.5} fill="#777" textAnchor="end">{s.toFixed(1)}</text>)}
       <text x={(X0 + X1) / 2} y={BASE + 27} fontSize={9} fill="#777" textAnchor="middle" fontStyle="italic">public&rsquo;s score</text>
       <text transform={`translate(${X0 - 26},${(TOP + BASE) / 2}) rotate(-90)`} fontSize={9} fill="#777" textAnchor="middle" fontStyle="italic">developer&rsquo;s score</text>
       <path d={`M${frontier.map(([a, s]) => `${px(a)},${py(s)}`).join(' L')}`} stroke={BROWN} strokeWidth={1.2} fill="none" />
+      {bands.map(({ c, x0, y0, x1, y1 }) => (
+        <g key={c}>
+          <line x1={x0} y1={y0} x2={x1} y2={y1} stroke="#bbb" strokeWidth={0.8} strokeDasharray="3 3" />
+          <text x={x1 - 3} y={y1 - 3} fontSize={7} fill="#999" textAnchor="end">{c.toFixed(2)}</text>
+        </g>
+      ))}
       {inner.map(([a, s], i) => <circle key={`i${i}`} cx={px(a)} cy={py(s)} r={2.8} fill="#fff" stroke="#bbb" />)}
       {frontier.map(([a, s], i) => <circle key={`f${i}`} cx={px(a)} cy={py(s)} r={2.8} fill={BROWN} />)}
-      {ends.map(([[a, s], label, anchor]) => (
+      {[...frontier.map((p, i) => [p, frontierAgent[i]] as const), ...inner.map((p, i) => [p, innerAgent[i]] as const)].map(([[a, s], agent], i) => (
+        <text key={`a${i}`} x={px(a) - 4} y={py(s) + 9} fontSize={7} fill="#555" textAnchor="end">{agent}</text>
+      ))}
+      {ends.map(([[a, s], label, anchor, colour]) => (
         <g key={label}>
-          <circle cx={px(a)} cy={py(s)} r={6} fill="none" stroke={BROWN} strokeWidth={1.2} />
-          <text x={px(a) + (anchor === 'start' ? 9 : -9)} y={py(s) - 6} fontSize={8} fill={BROWN} fontStyle="italic" textAnchor={anchor}>{label}</text>
+          <circle cx={px(a)} cy={py(s)} r={6} fill="none" stroke={colour} strokeWidth={colour === BROWN ? 1.2 : 2} />
+          {/* A leader from the ring out to its label. */}
+          <line x1={px(a) + (anchor === 'start' ? 4.5 : -4.5)} y1={py(s) - 4.5} x2={px(a) + (anchor === 'start' ? 15 : -15)} y2={py(s) - 12} stroke={colour} strokeWidth={0.8} />
+          <text x={px(a) + (anchor === 'start' ? 17 : -17)} y={py(s) - 13} fontSize={8} fill={colour} fontStyle="italic" textAnchor={anchor}>{label}</text>
         </g>
       ))}
     </svg>
@@ -901,10 +938,112 @@ export function LlmAuthoringFigure() {
   );
 }
 
+/** The cake's master process of Figure 1 drawn in layers, as a network: each step one layer after the furthest of
+ *  the steps it follows, the need's nodes as the inputs and the cake as the output. `mini` draws it unlabelled, for
+ *  shrinking into Figure 1; its lines keep their width on screen. Spans x 8 to 780, y 18 to 258. */
+function Layers({ mini = false }: { mini?: boolean }) {
+  const W = 72, H = 20, COL = 96, X0 = 52, NEED_X = 52;
+  const ns = mini ? { vectorEffect: 'non-scaling-stroke' as const } : {};
+  const colX = (layer: number) => X0 + layer * COL;     // layer 0 holds the need's nodes
+  // [layer, y, label, state]
+  const steps: [number, number, string, State][] = [
+    [1, 50, 'Mix', 'chosen'], [1, 110, 'Whip', 'chosen'], [1, 170, 'Roll', 'off'],
+    [2, 50, 'Bake', 'chosen'],
+    [3, 50, 'Cool', 'chosen'],
+    [4, 110, 'Spread', 'chosen'], [4, 170, 'Drape', 'off'],
+    [5, 150, 'Place Fruit', 'chosen'],
+    [6, 210, 'Place Candles', 'off'],
+  ];
+  const box = (label: string): Box => {
+    const [layer, cy] = steps.find(s => s[2] === label)!;
+    return { cx: colX(layer), cy, w: W, h: H };
+  };
+  const state = (label: string) => steps.find(s => s[2] === label)![3];
+  const arc = (from: string, to: string, product = false) => {
+    const a = box(from), b = box(to), s = state(to) === 'off' || state(from) === 'off' ? 'off' : 'chosen';
+    const colour = s === 'off' ? OFF : product ? '#157f8f' : BROWN;
+    return <line key={`${from}-${to}`} x1={a.cx + W / 2} y1={a.cy} x2={b.cx - W / 2 - 2} y2={b.cy} stroke={colour}
+                 strokeWidth={mini ? 0.8 : 1.2} strokeDasharray={s === 'off' ? '3 2' : product ? '4 2' : undefined} {...ns}
+                 markerEnd={mini ? undefined : `url(#snL${s === 'off' ? 'F' : product ? 'r' : 'a'})`} />;
+  };
+  // The need's nodes calling for steps: [y, label, state, trunk x, targets with their channel y]
+  const needs: [number, string, State, number, [string, number][]][] = [
+    [50, 'Sponge', 'chosen', 96, [['Mix', 30], ['Bake', 30], ['Cool', 30]]],
+    [110, 'Buttercream', 'chosen', 100, [['Whip', 90], ['Spread', 90]]],
+    [170, 'Fondant', 'off', 104, [['Roll', 150], ['Drape', 150]]],
+    [210, 'Fruit', 'chosen', 108, [['Place Fruit', 132]]],
+    [240, 'Candles', 'off', 112, [['Place Candles', 192]]],
+  ];
+  const cake = box('Place Fruit');
+  return (
+    <g>
+      {/* The layers: the need's nodes as inputs, then the steps, one column a layer. */}
+      {[0, 1, 2, 3, 4, 5, 6].map(l => (
+        <g key={l}>
+          <rect x={colX(l) - COL / 2 + 2} y={18} width={COL - 4} height={240} fill={l % 2 ? '#faf9f7' : '#f3f1ec'} />
+          {!mini && <text x={colX(l)} y={12} fontSize={8.5} fill="#999" textAnchor="middle" fontStyle="italic">{l ? `Layer ${l}` : 'Need'}</text>}
+        </g>
+      ))}
+
+      {/* Mappings: each node of the need to the steps it calls for, as in Figure 1. */}
+      {needs.map(([y, label, s, trunk, targets]) => (
+        <path key={label} d={mappingPath([NEED_X + 42, y], trunk, targets.map(([l, channelY]) => ({ channelY, box: box(l) })))}
+              stroke={s === 'off' ? '#dedede' : '#999'} strokeWidth={0.8} strokeDasharray={mini ? '2 1.5' : '3 2'} fill="none" {...ns} />
+      ))}
+
+      {/* Arcs between steps: precedence within a skillset, products between skillsets (dashed). */}
+      {arc('Mix', 'Bake')}
+      {arc('Bake', 'Cool')}
+      {arc('Whip', 'Spread')}
+      {arc('Roll', 'Drape')}
+      {arc('Cool', 'Spread', true)}
+      {arc('Cool', 'Drape', true)}
+      {arc('Spread', 'Place Fruit', true)}
+      {arc('Drape', 'Place Fruit', true)}
+      {arc('Place Fruit', 'Place Candles')}
+      {!mini && <text x={398} y={74} fontSize={7.5} fill="#157f8f" textAnchor="middle">sponge</text>}
+      {!mini && <text x={486} y={122} fontSize={7.5} fill="#157f8f">topped</text>}
+      <line x1={cake.cx + W / 2} y1={cake.cy} x2={748} y2={cake.cy} stroke="#157f8f" strokeWidth={mini ? 0.8 : 1} strokeDasharray="4 2" {...ns}
+            markerEnd={mini ? undefined : 'url(#snLr)'} />
+      {!mini && <text x={758} y={cake.cy + 3} fontSize={8.5} fill="#157f8f">cake</text>}
+
+      {needs.map(([y, label, s]) => (
+        <g key={label}>
+          <rect x={NEED_X - 42} y={y - 9} width={84} height={18} rx={3} fill={fill(s)} stroke={line(s)} strokeDasharray={dash(s)}
+                strokeWidth={mini ? 0.6 : 1} {...ns} />
+          {!mini && <text x={NEED_X} y={y + 3.5} fontSize={9} fill={text(s)} textAnchor="middle">{label}</text>}
+        </g>
+      ))}
+      {steps.map(([layer, cy, label, s]) => (
+        <g key={label}>
+          <rect x={colX(layer) - W / 2} y={cy - H / 2} width={W} height={H} rx={3} fill={fill(s)} stroke={line(s)}
+                strokeWidth={mini ? 0.6 : label === 'Spread' ? 2 : 1} strokeDasharray={dash(s)} {...ns} />
+          {!mini && <text x={colX(layer)} y={cy + 3} fontSize={label.length > 11 ? 8 : 9} fill={text(s)} textAnchor="middle">{label}</text>}
+        </g>
+      ))}
+    </g>
+  );
+}
+
+/** The cake's master process in layers, as a network, in full (Appendix A). */
+export function LayersFigure() {
+  return (
+    <svg viewBox="0 0 780 262" style={{ width: '100%', height: 'auto', display: 'block', margin: '0.5rem auto' }}>
+      <defs>
+        {([['snLa', BROWN], ['snLF', OFF], ['snLr', '#157f8f']] as const).map(([mid, colour]) => (
+          <marker key={mid} id={mid} markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill={colour} /></marker>
+        ))}
+      </defs>
+      <Layers />
+    </svg>
+  );
+}
+
 /** A step's weights in three dimensions: the network on the floor, Spread with its two inputs, the sponge's diameter (a
  *  descriptor of the need) and the dome of the sponge it draws on from Cool; height is minutes of Spread's time. Each
  *  input's ribbon rises from the floor to its share of Spread's time, its weight times its value, and the shares stack
  *  with the fit's constant into Spread's forecast, its likely range beside it. */
+
 export function WeightsFigure() {
   const BLUE = '#3f6f9f', K = 11;                        // K: pixels per minute
   // The floor, (u across, v into the page, z up) drawn obliquely.

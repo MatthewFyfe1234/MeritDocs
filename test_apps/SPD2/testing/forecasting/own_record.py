@@ -54,7 +54,7 @@ RUNS = {
     "dslib-it": ("dslib-it", "duration", None, None, False),
     "dslib-it-time": ("dslib-it", "duration", None, None, True),
     "msha-time": ("msha", "days", 1000, None, True),
-    "scales-time": ("scales", "duration", 1000, None, True),
+    "scales-time": ("scales", "duration", 800, None, True),      # 1,000 held 2.7 GB, over the suite's cap (2026-12-30)
     "sf-buildings-time": ("sf-buildings", "days", 1000, None, True),
     "cincinnati-fleet": ("cincinnati-fleet", "days", 500, None, False),             # 2026-12-23
     "llm-training": ("llm-training", "minutes", None, None, False),

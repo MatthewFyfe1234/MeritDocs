@@ -1,0 +1,57 @@
+wahis days: 216 projects forecast by both in evaluation-days.json; ratio error model 63%, baseline 82%, closer 106, further 91, p 0.319
+  by one attribute, the groups of 30 or more: n, ratio error model / baseline, closer / further, p; the attribute's spread of gains against 200 shuffles
+    outbreak.outbreaks before (groups differ p 0.264):
+      below 33.5: 108, 68% / 80%, 45 / 51, p 0.610
+      33.5 or more: 108, 62% / 98%, 61 / 40, p 0.046
+    outbreak.protocol (groups differ p 0.020):
+      EU: 101, 68% / 102%, 57 / 38, p 0.064
+      other: 61, 109% / 106%, 22 / 26, p 0.665
+      USA: 34, 44% / 46%, 16 / 18, p 0.864
+    outbreak.susceptible (groups differ p 0.134):
+      12125 or more: 108, 50% / 90%, 51 / 44, p 0.538
+      below 12125: 108, 91% / 81%, 55 / 47, p 0.488
+    outbreak.unit (groups differ p 0.015):
+      Farm: 178, 63% / 95%, 88 / 74, p 0.307
+      Backyard: 31, 109% / 51%, 12 / 16, p 0.572
+    takes contacts (groups differ p 0.060):
+      yes: 131, 59% / 68%, 64 / 54, p 0.407
+      no: 85, 81% / 112%, 42 / 37, p 0.653
+    takes cull (groups differ p 0.075):
+      yes: 139, 56% / 67%, 69 / 57, p 0.327
+      no: 77, 91% / 140%, 37 / 34, p 0.813
+    takes disinfect (groups differ p 0.065):
+      yes: 139, 58% / 67%, 68 / 58, p 0.423
+      no: 77, 83% / 140%, 38 / 33, p 0.635
+    takes dispose (groups differ p 0.154):
+      no: 116, 129% / 204%, 57 / 44, p 0.232
+      yes: 100, 45% / 47%, 49 / 47, p 0.919
+    takes movement (groups differ p 0.055):
+      yes: 124, 63% / 75%, 56 / 56, p 1.000
+      no: 92, 64% / 117%, 50 / 35, p 0.128
+    takes premises (groups differ p 0.085):
+      yes: 140, 57% / 67%, 69 / 58, p 0.375
+      no: 76, 87% / 145%, 37 / 33, p 0.720
+    takes quarantine (groups differ p 0.114):
+      no: 154, 73% / 106%, 79 / 65, p 0.279
+      yes: 62, 56% / 55%, 27 / 26, p 1.000
+    takes screening (groups differ p 0.731):
+      no: 177, 68% / 94%, 90 / 76, p 0.313
+      yes: 39, 50% / 46%, 16 / 15, p 1.000
+    takes surroundings (groups differ p 0.219):
+      no: 124, 123% / 192%, 59 / 47, p 0.285
+      yes: 92, 47% / 49%, 47 / 44, p 0.834
+    takes survey_in (groups differ p 0.080):
+      yes: 122, 62% / 75%, 59 / 54, p 0.707
+      no: 94, 72% / 117%, 47 / 37, p 0.326
+    takes trace (groups differ p 0.174):
+      yes: 112, 50% / 66%, 58 / 47, p 0.329
+      no: 104, 95% / 116%, 48 / 44, p 0.755
+    takes zone (groups differ p 0.030):
+      yes: 117, 52% / 63%, 57 / 56, p 1.000
+      no: 99, 83% / 130%, 49 / 35, p 0.156
+    takes zone-area (groups differ p 0.070):
+      yes: 138, 62% / 75%, 65 / 58, p 0.589
+      no: 78, 72% / 117%, 41 / 33, p 0.416
+  by two attributes: 378 cells of 30 or more, the model losing in 0
+  17 attributes readable; groups differing in gain (p below 0.05): outbreak.protocol, outbreak.unit, takes zone (by chance about 0.9)
+  pass mark the model losing in no group of one attribute: passed

@@ -40,7 +40,8 @@ RUNS ={"bpic2012": ("turnaround", 300), "wahis": ("days", 300), "msha": ("days",
         "scales": ("duration", 300), "sf-buildings": ("days", 300), "lade": ("minutes", 300),
         "pharma": ("hours", 300), "etp": ("turnaround", 300), "hot": ("work", 300),
         "taipei": ("days", 300), "washington": ("days", 300), "nyc-parks": ("days", 300),
-        "cincinnati-fleet": ("days", 300), "llm-training": ("minutes", 300)}           # 2026-12-23
+        "cincinnati-fleet": ("days", 300), "llm-training": ("minutes", 300),           # 2026-12-23
+        "nyc-trees": ("days", 300)}                                                    # 2026-12-30
 
 
 def cutoff(name, given):

@@ -1,0 +1,54 @@
+llm-training IFEval: 144 projects forecast by both in descriptors-on-IFEval.json; points model 9.96, baseline 13.36, closer 89, further 55, p 0.006
+  the model's error less the baseline's, project by project: -2.33 points (-4.52 to -1.24, 95% over the projects)
+  by one attribute, the groups of 30 or more: n, points model / baseline, closer / further, p; the attribute's spread of gains against 200 shuffles
+    finetuning.kind (groups differ p 0.373):
+      domain: 59, 13.43 / 18.58, 39 / 20, p 0.018
+      chat: 31, 14.04 / 19.16, 22 / 9, p 0.029
+    model.architecture (groups differ p 0.005):
+      LlamaForCausalLM: 76, 11.43 / 12.01, 47 / 29, p 0.050
+      Qwen2ForCausalLM: 48, 10.48 / 22.90, 31 / 17, p 0.059
+    model.downloads (groups differ p 0.975):
+      52 or more: 72, 8.62 / 12.76, 41 / 31, p 0.289
+      below 52: 72, 10.36 / 13.94, 48 / 24, p 0.006
+    model.generation (groups differ p 0.547):
+      1 or more: 112, 9.99 / 12.12, 67 / 45, p 0.047
+      below 1: 32, 9.74 / 15.32, 22 / 10, p 0.050
+    model.likes (groups differ p 0.657):
+      1 or more: 90, 9.41 / 12.83, 53 / 37, p 0.113
+      below 1: 54, 11.08 / 14.37, 36 / 18, p 0.020
+    model.owner kind (groups differ p 0.114):
+      community: 96, 10.97 / 15.38, 62 / 34, p 0.006
+      quantiser: 37, 2.62 / 4.81, 20 / 17, p 0.743
+    model.parameters (groups differ p 0.990):
+      8.03 or more: 80, 9.26 / 12.05, 47 / 33, p 0.146
+      below 8.03: 64, 10.36 / 15.08, 42 / 22, p 0.017
+    model.tagged apache-2.0 (groups differ p 0.781):
+      no: 105, 10.44 / 12.39, 66 / 39, p 0.011
+      yes: 39, 8.25 / 13.41, 23 / 16, p 0.337
+    model.tagged en (groups differ p 0.736):
+      no: 87, 8.30 / 12.02, 52 / 35, p 0.086
+      yes: 57, 12.75 / 16.32, 37 / 20, p 0.033
+    model.tagged model-index (groups differ p 0.512):
+      no: 106, 10.24 / 13.87, 71 / 35, p 0.001
+      yes: 38, 9.64 / 12.71, 18 / 20, p 0.871
+    publication.chat template (groups differ p 0.741):
+      yes: 88, 12.81 / 16.26, 58 / 30, p 0.004
+      no: 56, 5.04 / 8.27, 31 / 25, p 0.504
+    publication.on the hub (groups differ p 0.532):
+      yes: 87, 9.71 / 15.11, 55 / 32, p 0.018
+      no: 57, 10.21 / 11.61, 34 / 23, p 0.185
+    publication.sent by the owner (groups differ p 0.085):
+      yes: 94, 7.73 / 12.21, 57 / 37, p 0.049
+      no: 47, 13.82 / 14.03, 29 / 18, p 0.144
+    takes base (groups differ p 0.886):
+      yes: 106, 9.64 / 12.85, 67 / 39, p 0.008
+      no: 38, 10.24 / 13.92, 22 / 16, p 0.418
+    takes finetuning (groups differ p 0.343):
+      yes: 90, 13.62 / 18.59, 61 / 29, p 0.001
+      no: 54, 4.60 / 6.06, 28 / 26, p 0.892
+    takes merge (groups differ p 0.537):
+      no: 96, 12.81 / 16.65, 64 / 32, p 0.001
+      yes: 48, 4.49 / 7.32, 25 / 23, p 0.885
+  by two attributes: 251 cells of 30 or more, the model losing in 0
+  16 attributes readable; groups differing in gain (p below 0.05): model.architecture (by chance about 0.8)
+  pass mark the model losing in no group of one attribute: passed

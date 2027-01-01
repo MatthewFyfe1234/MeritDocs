@@ -95,8 +95,8 @@ k scored on the orders every arm forecast:
 | Part (orders) | k | Scored | Steps, all parts | Steps, own part | Whole, own part | Whole, all parts (part dropped) |
 |---|---|---|---|---|---|---|
 | Ballnut (44) | 2 / 10 | 10 / 28 | 24% / 36% | 41% / 26% | 41% / 40% | 19% / 26% |
-| Cable Head (28) | 2 / 10 | 13 / 14 | 61% / 47% | 69% / 23% | 68% / 25% | 60% / 45% |
-| Spur Gear (21) | 2 / 10 | 2 / 4 | 8% / 23% | 36% / 15% | 290% / 48% | 13% / 26% |
+| Cable Head (28) | 2 / 10 | 13 / 14 | 61% / 47% | 69% / 23% | 68% / 25% | 50% / 45% |
+| Spur Gear (21) | 2 / 10 | 2 / 4 | 8% / 23% | 36% / 15% | 290% / 48% | 44% / 38% |
 
 The steps fitted on all parts are the better from the first orders; the part's own orders catch up by about ten (the
 cable head 23% from its own ten against 47% pooled, the ballnut 26% against 36%). The whole order on quantity alone,
@@ -241,8 +241,8 @@ Each context scored at the step it applies to, forecast once ready, with the fal
 the value, against no context and a placebo of its values shuffled (levy-contexts-steps.txt, rerun 2026-12-29; 8
 steps with 30 or more orders). A hit, 2 points or more better than no context: the worker 1 (flat grinding 61%
 against 63%), the machine none, the shift 1 (the machining check 55% against 63%, its placebo 70%), the weekday 1
-(packing 8% against 10%), the load none; the placebos 2 (the worker's at flat grinding, 61%; the load's at the laser,
-53% against 57%). Three single hits of two points in 40 tries, as many as the placebos make: chance. Mostly the contexts cost: machining 36% with none, 41-52% with each;
+(packing 8% against 10%), the load none; the placebos 1 (the worker's at flat grinding, 61%). Three single hits of two
+points in 40 tries, against one for the placebos: too few to tell from chance. Mostly the contexts cost: machining 36% with none, 41-52% with each;
 round grinding 44%, 52-63%; the final check 64%, up to 74% with the worker. Over at r 0.8 0.17-0.33 throughout. At
 the step as on the whole order, the contexts add little, and the one clear gain is the shift at the machining check.
 
@@ -318,6 +318,38 @@ The part's type is read already (learning-curve-bounded-cap-categorical.txt, 202
 learning curve with the running steps capped. From 10: the model forecasts 32 of 64, the reference class 16; on the
 16, 57% (0.38 over at r 0.8) against 53% (0.38), as before. From all: the model 31 of 32, the reference class 25; on
 the 25, 36% (0.20) against 55% (0.24).
+
+### Products in lots
+
+174 orders reaching packing (levy-lots.txt): the next step begins before the previous ends in 25% to 69% of
+consecutive pairs (machining to machining-qc 69%, final-qc to packing 63%), mostly early in the previous step's span.
+The order's span is a median 0.85 of what each step starting after the one before ended would take (quartiles 0.55 to
+0.98): 0.94 for orders of up to 35.5 pieces, 0.65 above. Finish-to-start overstates elapsed time, most on large orders.
+
+Rebuilding each span from its steps' recorded spans (levy-lots-rule.txt): finish-to-start misses by 49%, the lots
+rule 53%, and the master as it stands 57%. Lots comes
+closer on 71 orders and further on 103 (p 0.019), worse on orders of up to 35.5 pieces (28 against 59, p 0.001) and
+level above (43 against 44). Steps overlap, but the lots rule does not rebuild the span better than finish-to-start.
+Learned by part type instead (lots by type): 61%, further on 115 against 59 (p 3e-5), worse still.
+
+### One step on several tools
+
+873 round grinding records in 36 cells of like orders, each machine against its cell's other records
+(levy-round-grinding.txt): machines 3 and 2 1.37 and 1.40 times (p 0.48 and 0.52), 27 0.89 (p 0.65), 12 0.82 (quicker
+in 13 cells, slower in 5, p 0.10). No machine differs clearly.
+
+### The tool's state
+
+Against the forecast (levy-breakdowns.txt): the 38 order steps with a breakdown 1.15 times, over r 0.8 0.39; less
+their breakdown hours 1.07, 0.34; the later steps of those orders (190) 1.04, 0.33; orders with none (961) 1.01, 0.20.
+A breakdown marks the order, not only its step.
+
+As a context (levy-breakdown-contexts.txt, the 150 projects every run forecast): none 34%, after a breakdown on the
+order 35%, the machine broke lately 36%, all 0.23 over r 0.8. Known at the step, the breakdown does not help.
+
+Forecast again when the breakdown begins (reforecast.txt, 32 steps, 29 at machining): typical error 33% at the start,
+30% knowing the hours worked so far, 33% knowing the breakdown too, further on 30 of 32 (p 2e-7); over r 0.8 0.44,
+0.31, 0.38. The hours elapsed help; scaling by what breakdowns meant elsewhere does not, on too few to say more.
 
 ## Reading
 

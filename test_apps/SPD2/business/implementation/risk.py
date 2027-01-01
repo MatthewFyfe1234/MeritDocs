@@ -1,6 +1,6 @@
 """Reading a distribution at risk, where the papers leave it open: samples outside the metric's range. dataset.json's
    "risk" sets "clamp", true: a numerical step's samples below zero raised to zero, the rest as they are (2026-12-23;
-   the fleet's 29.5% of step samples below zero, IMPLEMENTATION-CHANGES.md, Keep samples above zero); and with it
+   the fleet's 29.5% of step samples below zero, IMPLEMENTATION.md, negative-samples.txt); and with it
    "ceiling", a number the samples above are lowered to (a score's 100)."""
 
 from business import implementation

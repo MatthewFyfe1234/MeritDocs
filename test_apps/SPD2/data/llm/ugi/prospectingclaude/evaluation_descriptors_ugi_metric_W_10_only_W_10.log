@@ -1,0 +1,9 @@
+
+descriptors-only-W/10-W/10: ugi W/10, 500 projects tested
+  whole project: model 36%, baseline 31%, scored on 281 (forecast: model 281, baseline 281, both 281)
+  over at r 0.5 (nominal 0.50): model 0.66, baseline 0.64
+  over at r 0.8 (nominal 0.20): model 0.36, baseline 0.37
+  over at r 0.9 (nominal 0.10): model 0.27, baseline 0.25
+  step fine-tuning (n 244): model 43%, plain 42%, over at r 0.5 / 0.8 0.76 / 0.47
+  step merging (n 189): model 17%, plain 27%, over at r 0.5 / 0.8 0.64 / 0.28
+  step training (n 67): model 41%, plain 41%, over at r 0.5 / 0.8 0.40 / 0.19

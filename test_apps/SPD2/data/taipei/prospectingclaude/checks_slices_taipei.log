@@ -1,0 +1,68 @@
+taipei days: 345 projects forecast by both in evaluation-days.json; ratio error model 45%, baseline 51%, closer 195, further 127, p 0.000
+  by one attribute, the groups of 30 or more: n, ratio error model / baseline, closer / further, p; the attribute's spread of gains against 200 shuffles
+    basement.floor area (groups differ p 0.269):
+      below 1231.07: 157, 42% / 50%, 95 / 54, p 0.001
+      1231.07 or more: 157, 44% / 60%, 87 / 62, p 0.049
+    basement.levels (groups differ p 0.318):
+      2 or more: 221, 44% / 55%, 130 / 81, p 0.001
+      below 2: 93, 41% / 50%, 52 / 35, p 0.086
+    basement.parking area (groups differ p 0.234):
+      below 1170.74: 157, 41% / 50%, 96 / 54, p 0.001
+      1170.74 or more: 157, 45% / 61%, 86 / 62, p 0.058
+    building.building area (groups differ p 0.144):
+      315.61 or more: 173, 44% / 60%, 92 / 68, p 0.069
+      below 315.61: 172, 45% / 48%, 103 / 59, p 0.001
+    building.cost (groups differ p 0.299):
+      3.70969e+07 or more: 173, 44% / 60%, 100 / 62, p 0.004
+      below 3.70969e+07: 172, 45% / 48%, 95 / 65, p 0.022
+    building.district (groups differ p 0.602):
+      Neihu: 53, 45% / 58%, 28 / 21, p 0.392
+      Shilin: 38, 35% / 48%, 17 / 18, p 1.000
+      Da'an: 37, 49% / 73%, 22 / 12, p 0.121
+      Zhongzheng: 37, 38% / 50%, 20 / 15, p 0.500
+      Zhongshan: 36, 42% / 46%, 23 / 11, p 0.058
+      Wenshan: 35, 34% / 46%, 24 / 10, p 0.024
+      Beitou: 33, 49% / 69%, 22 / 9, p 0.029
+      Datong: 30, 48% / 42%, 14 / 14, p 1.000
+    building.homes (groups differ p 0.552):
+      15 or more: 174, 40% / 51%, 109 / 60, p 0.000
+      below 15: 171, 49% / 51%, 86 / 67, p 0.145
+    building.months allowed (groups differ p 0.502):
+      32 or more: 177, 47% / 62%, 107 / 62, p 0.001
+      below 32: 168, 42% / 46%, 88 / 65, p 0.075
+    building.plots (groups differ p 0.055):
+      2 or more: 226, 46% / 51%, 125 / 88, p 0.013
+      below 2: 119, 42% / 51%, 70 / 39, p 0.004
+    building.public use (groups differ p 0.433):
+      Y: 266, 45% / 55%, 154 / 95, p 0.000
+      N: 76, 42% / 47%, 39 / 31, p 0.403
+    building.site area (groups differ p 0.149):
+      747.24 or more: 173, 47% / 61%, 90 / 66, p 0.065
+      below 747.24: 172, 42% / 47%, 105 / 61, p 0.001
+    building.zoning (groups differ p 0.861):
+      Residential: 237, 41% / 51%, 145 / 87, p 0.000
+      Commercial: 46, 46% / 46%, 30 / 14, p 0.023
+    roof.floor area (groups differ p 0.224):
+      below 97.505: 154, 42% / 51%, 95 / 54, p 0.001
+      97.505 or more: 154, 41% / 50%, 88 / 58, p 0.016
+    storeys.floor area (groups differ p 0.458):
+      2176.22 or more: 173, 44% / 60%, 97 / 65, p 0.015
+      below 2176.22: 172, 45% / 48%, 98 / 62, p 0.005
+    storeys.home area (groups differ p 0.542):
+      1027.87 or more: 173, 41% / 52%, 108 / 60, p 0.000
+      below 1027.87: 172, 48% / 51%, 87 / 67, p 0.125
+    storeys.levels (groups differ p 0.816):
+      8 or more: 175, 44% / 59%, 107 / 60, p 0.000
+      below 8: 170, 45% / 47%, 88 / 67, p 0.108
+    takes basement (groups differ p 0.975):
+      yes: 314, 43% / 54%, 182 / 116, p 0.000
+      no: 31, 48% / 32%, 13 / 11, p 0.839
+    takes minor (groups differ p 0.264):
+      yes: 261, 42% / 50%, 154 / 96, p 0.000
+      no: 84, 50% / 61%, 41 / 31, p 0.289
+    takes roof (groups differ p 0.597):
+      yes: 308, 42% / 51%, 183 / 112, p 0.000
+      no: 37, 61% / 63%, 12 / 15, p 0.701
+  by two attributes: 481 cells of 30 or more, the model losing in 0
+  19 attributes readable; groups differing in gain (p below 0.05): none (by chance about 1.0)
+  pass mark the model losing in no group of one attribute: passed

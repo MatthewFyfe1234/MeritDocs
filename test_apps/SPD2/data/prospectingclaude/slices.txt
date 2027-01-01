@@ -1,0 +1,942 @@
+== dslib-it  (made 2026-12-30 20:14)
+dslib-it duration: 0 projects forecast by both in evaluation-duration.json, too few (a run scored by step has no whole project's baseline)
+
+== dslib-construction  (made 2026-12-30 20:14)
+dslib-construction: evaluation-duration.json not read, dslib-construction: made before its build of 2026-12-02 19:44, to be run again: evaluation-duration.json
+
+== levy  (made 2026-12-30 20:14)
+levy hours: 124 projects forecast by both in evaluation-hours.json; ratio error model 39%, baseline 51%, closer 77, further 47, p 0.009
+  by one attribute, the groups of 30 or more: n, ratio error model / baseline, closer / further, p; the attribute's spread of gains against 200 shuffles
+    order.quantity (groups differ p 0.433):
+      35 or more: 63, 41% / 56%, 34 / 29, p 0.615
+      below 35: 61, 34% / 49%, 43 / 18, p 0.002
+    takes flat-ground (groups differ p 0.726):
+      no: 83, 42% / 49%, 50 / 33, p 0.078
+      yes: 41, 38% / 55%, 27 / 14, p 0.060
+    takes round-ground (groups differ p 0.388):
+      yes: 75, 38% / 48%, 51 / 24, p 0.002
+      no: 49, 43% / 61%, 26 / 23, p 0.775
+  by two attributes: 5 cells of 30 or more, the model losing in 0
+  3 attributes readable; groups differing in gain (p below 0.05): none (by chance about 0.2)
+  pass mark the model losing in no group of one attribute: passed
+
+== pharma  (made 2026-12-30 20:14)
+pharma hours: 468 projects forecast by both in evaluation-hours.json; ratio error model 5%, baseline 5%, closer 198, further 225, p 0.206
+  by one attribute, the groups of 30 or more: n, ratio error model / baseline, closer / further, p; the attribute's spread of gains against 200 shuffles
+    batch.code (groups differ p 0.020):
+      17: 105, 3% / 4%, 50 / 48, p 0.920
+      23: 103, 5% / 5%, 39 / 59, p 0.054
+      13: 54, 6% / 6%, 31 / 23, p 0.341
+      1: 40, 4% / 3%, 18 / 20, p 0.871
+      15: 36, 5% / 5%, 14 / 17, p 0.720
+      21: 33, 6% / 5%, 9 / 15, p 0.307
+    batch.opens campaign (groups differ p 0.025):
+      no: 389, 4% / 5%, 172 / 196, p 0.230
+      yes: 79, 6% / 5%, 26 / 29, p 0.788
+    batch.strength (groups differ p 0.015):
+      20M: 231, 4% / 5%, 97 / 120, p 0.135
+      5MG: 95, 4% / 4%, 35 / 45, p 0.314
+      10M: 93, 6% / 7%, 48 / 38, p 0.332
+      40M: 49, 5% / 5%, 18 / 22, p 0.636
+    batch.tablets (groups differ p 0.756):
+      960000 or more: 366, 5% / 5%, 159 / 175, p 0.412
+      below 960000: 102, 4% / 4%, 39 / 50, p 0.289
+  by two attributes: 29 cells of 30 or more, the model losing in 0
+  4 attributes readable; groups differing in gain (p below 0.05): batch.code, batch.opens campaign, batch.strength (by chance about 0.2)
+  pass mark the model losing in no group of one attribute: passed
+
+== hot  (made 2026-12-30 20:14)
+hot work: 50 projects forecast by both in evaluation-work.json; ratio error model 177%, baseline 1039%, closer 39, further 11, p 0.000
+  by one attribute, the groups of 30 or more: n, ratio error model / baseline, closer / further, p; the attribute's spread of gains against 200 shuffles
+  by two attributes: 0 cells of 30 or more, the model losing in 0
+  0 attributes readable; groups differing in gain (p below 0.05): none (by chance about 0.0)
+  pass mark the model losing in no group of one attribute: passed
+
+== moodle  (made 2026-12-30 00:15)
+moodle turnaround: 500 projects forecast by both in evaluation-turnaround.json; ratio error model 94%, baseline 111%, closer 260, further 240, p 0.396
+  by one attribute, the groups of 30 or more: n, ratio error model / baseline, closer / further, p; the attribute's spread of gains against 200 shuffles
+    issue.description words (groups differ p 0.716):
+      47 or more: 252, 103% / 112%, 128 / 124, p 0.850
+      below 47: 248, 86% / 110%, 132 / 116, p 0.341
+    issue.priority (groups differ p 0.841):
+      Minor: 353, 87% / 114%, 182 / 171, p 0.595
+      Major: 79, 75% / 85%, 43 / 36, p 0.500
+      Critical: 48, 137% / 135%, 23 / 25, p 0.885
+    issue.type (groups differ p 0.483):
+      Bug: 339, 98% / 112%, 173 / 166, p 0.745
+      Improvement: 83, 79% / 111%, 47 / 36, p 0.272
+      Sub-task: 39, 62% / 87%, 20 / 19, p 1.000
+    takes development (groups differ p 0.637):
+      no: 288, 86% / 111%, 143 / 145, p 0.953
+      yes: 212, 104% / 111%, 117 / 95, p 0.149
+    takes review (groups differ p 0.005):
+      yes: 393, 110% / 112%, 191 / 202, p 0.614
+      no: 107, 46% / 96%, 69 / 38, p 0.004
+  by two attributes: 41 cells of 30 or more, the model losing in 0
+  5 attributes readable; groups differing in gain (p below 0.05): takes review (by chance about 0.2)
+  pass mark the model losing in no group of one attribute: passed
+
+== bpic2012  (made 2026-12-30 20:14)
+bpic2012 turnaround: 492 projects forecast by both in evaluation-turnaround.json; ratio error model 93%, baseline 85%, closer 213, further 279, p 0.003
+  by one attribute, the groups of 30 or more: n, ratio error model / baseline, closer / further, p; the attribute's spread of gains against 200 shuffles
+    application.amount (groups differ p 0.055):
+      10000 or more: 267, 85% / 81%, 110 / 157, p 0.005  LOSES
+      below 10000: 225, 105% / 94%, 103 / 122, p 0.230
+    takes file (groups differ p 0.005):
+      no: 309, 236% / 171%, 128 / 181, p 0.003  LOSES
+      yes: 183, 38% / 35%, 85 / 98, p 0.375
+    takes form (groups differ p 0.035):
+      yes: 386, 70% / 68%, 154 / 232, p 0.000  LOSES
+      no: 106, 328% / 300%, 59 / 47, p 0.285
+    takes lead (groups differ p 0.005):
+      no: 254, 65% / 59%, 98 / 156, p 0.000  LOSES
+      yes: 238, 146% / 135%, 115 / 123, p 0.650
+    takes missing (groups differ p 0.045):
+      no: 389, 137% / 114%, 163 / 226, p 0.002  LOSES
+      yes: 103, 39% / 38%, 50 / 53, p 0.844
+    takes offer (groups differ p 0.005):
+      yes: 272, 45% / 46%, 120 / 152, p 0.060
+      no: 220, 543% / 390%, 93 / 127, p 0.026
+  by two attributes: 52 cells of 30 or more, the model losing in 12
+    application.amount = 10000 or more and takes file = no: 153, 229% / 159%, 60 / 93, p 0.009
+    application.amount = 10000 or more and takes form = yes: 223, 71% / 68%, 86 / 137, p 0.001
+    application.amount = 10000 or more and takes lead = no: 150, 65% / 59%, 58 / 92, p 0.007
+    application.amount = 10000 or more and takes missing = no: 201, 137% / 110%, 79 / 122, p 0.003
+    takes file = no and takes form = yes: 203, 215% / 130%, 69 / 134, p 0.000
+    takes file = no and takes lead = no: 116, 235% / 124%, 33 / 83, p 0.000
+    takes file = no and takes missing = no: 309, 236% / 171%, 128 / 181, p 0.003
+    takes form = yes and takes lead = no: 254, 65% / 59%, 98 / 156, p 0.000
+    takes form = yes and takes missing = no: 283, 105% / 81%, 104 / 179, p 0.000
+    takes form = yes and takes offer = no: 114, 794% / 585%, 34 / 80, p 0.000
+    takes lead = no and takes missing = no: 179, 81% / 74%, 60 / 119, p 0.000
+    takes lead = no and takes offer = no: 58, 1625% / 803%, 12 / 46, p 0.000
+  6 attributes readable; groups differing in gain (p below 0.05): takes file, takes form, takes lead, takes missing, takes offer (by chance about 0.3)
+  pass mark: not read, the model not closer than the baseline overall
+
+== scales  (made 2026-12-30 20:21)
+scales duration: 345 projects forecast by both in evaluation-duration.json; ratio error model 72%, baseline 75%, closer 145, further 174, p 0.117
+  by one attribute, the groups of 30 or more: n, ratio error model / baseline, closer / further, p; the attribute's spread of gains against 200 shuffles
+    notice.manner (groups differ p 0.189):
+      Summons: 197, 77% / 73%, 86 / 103, p 0.244
+      Waiver: 39, 50% / 53%, 22 / 17, p 0.522
+    resolution.case type (groups differ p 0.085):
+      Consumer credit: 86, 66% / 63%, 33 / 44, p 0.254
+      ERISA: 86, 96% / 86%, 40 / 46, p 0.590
+      Employment: 46, 71% / 74%, 18 / 24, p 0.441
+      Contract: 45, 58% / 67%, 20 / 22, p 0.878
+      Other civil rights: 45, 67% / 95%, 18 / 18, p 1.000
+      Fair labor standards: 37, 86% / 81%, 16 / 20, p 0.618
+    resolution.jury demand (groups differ p 0.791):
+      None: 161, 90% / 87%, 73 / 77, p 0.807
+      Plaintiff: 117, 68% / 71%, 44 / 58, p 0.198
+      Both: 61, 61% / 52%, 25 / 36, p 0.200
+    resolution.sub-category (groups differ p 0.104):
+      480 Consumer Credit: 86, 66% / 63%, 33 / 44, p 0.254
+      791 Employee Retirement Income Security Act: 86, 96% / 86%, 40 / 46, p 0.590
+      442 Employment: 46, 71% / 74%, 18 / 24, p 0.441
+      190 Other Contract: 45, 58% / 67%, 20 / 22, p 0.878
+      440 Other Civil Rights: 45, 67% / 95%, 18 / 18, p 1.000
+      710 Fair Labor Standards Act: 37, 86% / 81%, 16 / 20, p 0.618
+    takes answered (groups differ p 0.015):
+      no: 196, 72% / 83%, 90 / 83, p 0.648
+      yes: 149, 71% / 63%, 55 / 91, p 0.004  LOSES
+    takes conference (groups differ p 0.020):
+      no: 311, 77% / 77%, 126 / 159, p 0.058
+      yes: 34, 41% / 50%, 19 / 15, p 0.608
+    takes defence (groups differ p 0.871):
+      yes: 178, 72% / 73%, 75 / 100, p 0.069
+      no: 167, 72% / 75%, 70 / 74, p 0.803
+    takes dismissal-motion (groups differ p 0.005):
+      no: 306, 72% / 72%, 120 / 160, p 0.020
+      yes: 39, 69% / 98%, 25 / 14, p 0.108
+    takes notice (groups differ p 0.552):
+      yes: 236, 69% / 70%, 108 / 120, p 0.466
+      no: 109, 92% / 91%, 37 / 54, p 0.093
+    takes plaintiff (groups differ p 0.294):
+      yes: 242, 68% / 70%, 112 / 122, p 0.556
+      no: 103, 93% / 91%, 33 / 52, p 0.050
+    takes settlement-concern (groups differ p 0.040):
+      no: 311, 77% / 77%, 126 / 159, p 0.058
+      yes: 34, 41% / 50%, 19 / 15, p 0.608
+  by two attributes: 183 cells of 30 or more, the model losing in 9
+    takes answered = yes and takes conference = no: 120, 85% / 72%, 39 / 78, p 0.000
+    takes answered = yes and takes defence = yes: 149, 71% / 63%, 55 / 91, p 0.004
+    takes answered = yes and takes dismissal-motion = no: 139, 76% / 69%, 50 / 86, p 0.003
+    takes answered = yes and takes notice = yes: 113, 77% / 69%, 41 / 71, p 0.006
+    takes answered = yes and takes plaintiff = yes: 114, 76% / 66%, 41 / 72, p 0.005
+    takes answered = yes and takes settlement-concern = no: 120, 85% / 72%, 39 / 78, p 0.000
+    takes conference = no and takes dismissal-motion = no: 275, 80% / 74%, 103 / 146, p 0.008
+    takes defence = yes and takes dismissal-motion = no: 139, 76% / 69%, 50 / 86, p 0.003
+    takes dismissal-motion = no and takes settlement-concern = no: 275, 80% / 74%, 103 / 146, p 0.008
+  11 attributes readable; groups differing in gain (p below 0.05): takes answered, takes conference, takes dismissal-motion, takes settlement-concern (by chance about 0.6)
+  pass mark the model losing in no group of one attribute: not passed, losing in takes answered = yes
+
+== sf-buildings  (made 2026-12-30 00:15)
+sf-buildings days: 436 projects forecast by both in evaluation-days.json; ratio error model 125%, baseline 145%, closer 235, further 201, p 0.114
+  by one attribute, the groups of 30 or more: n, ratio error model / baseline, closer / further, p; the attribute's spread of gains against 200 shuffles
+    permit.building age (groups differ p 0.781):
+      91.5 or more: 207, 148% / 161%, 122 / 85, p 0.012
+      below 91.5: 207, 108% / 121%, 102 / 105, p 0.889
+    permit.building area (groups differ p 0.856):
+      2337.5 or more: 197, 113% / 133%, 106 / 91, p 0.319
+      below 2337.5: 197, 129% / 151%, 109 / 88, p 0.154
+    permit.construction type (groups differ p 0.891):
+      5: 350, 133% / 149%, 191 / 159, p 0.097
+      1: 55, 97% / 121%, 27 / 28, p 1.000
+    permit.estimated cost (groups differ p 0.861):
+      17275 or more: 218, 103% / 119%, 116 / 102, p 0.379
+      below 17275: 218, 168% / 182%, 119 / 99, p 0.198
+    permit.lot area (groups differ p 0.279):
+      3000 or more: 196, 118% / 139%, 101 / 95, p 0.721
+      below 3000: 188, 137% / 163%, 106 / 82, p 0.093
+    permit.occupancy (groups differ p 0.358):
+      R-3: 231, 138% / 161%, 129 / 102, p 0.087
+      R-2: 112, 119% / 130%, 62 / 50, p 0.299
+    permit.owner builder (groups differ p 0.955):
+      N: 386, 119% / 136%, 207 / 179, p 0.169
+      Y: 50, 252% / 245%, 28 / 22, p 0.480
+    permit.purpose (groups differ p 0.642):
+      new work: 363, 111% / 127%, 192 / 171, p 0.294
+      revision: 45, 256% / 296%, 26 / 19, p 0.371
+    permit.stories (groups differ p 0.433):
+      3 or more: 253, 129% / 157%, 140 / 113, p 0.102
+      below 3: 183, 122% / 135%, 95 / 88, p 0.657
+    permit.units (groups differ p 0.254):
+      1 or more: 383, 129% / 157%, 212 / 171, p 0.041
+      below 1: 53, 97% / 104%, 23 / 30, p 0.410
+    permit.use (groups differ p 0.423):
+      1 family dwelling: 177, 134% / 158%, 103 / 74, p 0.035
+      apartments: 126, 112% / 140%, 66 / 60, p 0.656
+      2 family dwelling: 58, 162% / 168%, 30 / 28, p 0.896
+      office: 40, 86% / 96%, 17 / 23, p 0.430
+    takes close (groups differ p 0.557):
+      no: 325, 150% / 175%, 174 / 151, p 0.222
+      yes: 111, 81% / 88%, 61 / 50, p 0.343
+    takes foundation (groups differ p 0.085):
+      no: 394, 124% / 141%, 209 / 185, p 0.247
+      yes: 42, 192% / 184%, 26 / 16, p 0.164
+    takes frame (groups differ p 0.299):
+      no: 291, 169% / 162%, 151 / 140, p 0.558
+      yes: 145, 81% / 92%, 84 / 61, p 0.067
+  by two attributes: 303 cells of 30 or more, the model losing in 0
+  14 attributes readable; groups differing in gain (p below 0.05): none (by chance about 0.7)
+  pass mark the model losing in no group of one attribute: passed
+
+== msha  (made 2026-12-30 21:04)
+msha days: 491 projects forecast by both in evaluation-days.json; ratio error model 16%, baseline 19%, closer 280, further 200, p 0.000
+  by one attribute, the groups of 30 or more: n, ratio error model / baseline, closer / further, p; the attribute's spread of gains against 200 shuffles
+    inspection.commodity (groups differ p 0.015):
+      SandAndGravel: 197, 14% / 14%, 104 / 93, p 0.476
+      Stone: 174, 16% / 19%, 102 / 72, p 0.028
+      Coal: 66, 35% / 40%, 35 / 23, p 0.148
+      Nonmetal: 37, 12% / 27%, 28 / 8, p 0.001
+    inspection.employees (groups differ p 0.124):
+      7 or more: 253, 16% / 18%, 151 / 99, p 0.001
+      below 7: 238, 17% / 20%, 129 / 101, p 0.075
+    inspection.miles from office (groups differ p 0.080):
+      95 or more: 250, 15% / 16%, 135 / 114, p 0.205
+      below 95: 241, 18% / 26%, 145 / 86, p 0.000
+    inspection.mine employee hours (groups differ p 0.109):
+      3530 or more: 246, 15% / 17%, 148 / 95, p 0.001
+      below 3530: 245, 17% / 21%, 132 / 105, p 0.091
+    inspection.mine parts worked (groups differ p 0.955):
+      1 or more: 460, 16% / 18%, 258 / 194, p 0.003
+      below 1: 31, 31% / 32%, 22 / 6, p 0.004
+    inspection.mine type (groups differ p 0.025):
+      Surface: 408, 16% / 18%, 231 / 172, p 0.004
+      Underground: 46, 20% / 30%, 27 / 14, p 0.060
+      Facility: 37, 22% / 32%, 22 / 14, p 0.243
+    takes contest (groups differ p 0.005):
+      no: 460, 16% / 16%, 252 / 197, p 0.011
+      yes: 31, 29% / 141%, 28 / 3, p 0.000
+    takes violation (groups differ p 0.005):
+      yes: 359, 13% / 15%, 219 / 140, p 0.000
+      no: 132, 58% / 57%, 61 / 60, p 1.000
+  by two attributes: 95 cells of 30 or more, the model losing in 0
+  8 attributes readable; groups differing in gain (p below 0.05): inspection.commodity, inspection.mine type, takes contest, takes violation (by chance about 0.4)
+  pass mark the model losing in no group of one attribute: passed
+
+== wahis  (made 2026-12-30 20:17)
+wahis days: 216 projects forecast by both in evaluation-days.json; ratio error model 63%, baseline 82%, closer 106, further 91, p 0.319
+  by one attribute, the groups of 30 or more: n, ratio error model / baseline, closer / further, p; the attribute's spread of gains against 200 shuffles
+    outbreak.outbreaks before (groups differ p 0.264):
+      below 33.5: 108, 68% / 80%, 45 / 51, p 0.610
+      33.5 or more: 108, 62% / 98%, 61 / 40, p 0.046
+    outbreak.protocol (groups differ p 0.020):
+      EU: 101, 68% / 102%, 57 / 38, p 0.064
+      other: 61, 109% / 106%, 22 / 26, p 0.665
+      USA: 34, 44% / 46%, 16 / 18, p 0.864
+    outbreak.susceptible (groups differ p 0.134):
+      12125 or more: 108, 50% / 90%, 51 / 44, p 0.538
+      below 12125: 108, 91% / 81%, 55 / 47, p 0.488
+    outbreak.unit (groups differ p 0.015):
+      Farm: 178, 63% / 95%, 88 / 74, p 0.307
+      Backyard: 31, 109% / 51%, 12 / 16, p 0.572
+    takes contacts (groups differ p 0.060):
+      yes: 131, 59% / 68%, 64 / 54, p 0.407
+      no: 85, 81% / 112%, 42 / 37, p 0.653
+    takes cull (groups differ p 0.075):
+      yes: 139, 56% / 67%, 69 / 57, p 0.327
+      no: 77, 91% / 140%, 37 / 34, p 0.813
+    takes disinfect (groups differ p 0.065):
+      yes: 139, 58% / 67%, 68 / 58, p 0.423
+      no: 77, 83% / 140%, 38 / 33, p 0.635
+    takes dispose (groups differ p 0.154):
+      no: 116, 129% / 204%, 57 / 44, p 0.232
+      yes: 100, 45% / 47%, 49 / 47, p 0.919
+    takes movement (groups differ p 0.055):
+      yes: 124, 63% / 75%, 56 / 56, p 1.000
+      no: 92, 64% / 117%, 50 / 35, p 0.128
+    takes premises (groups differ p 0.085):
+      yes: 140, 57% / 67%, 69 / 58, p 0.375
+      no: 76, 87% / 145%, 37 / 33, p 0.720
+    takes quarantine (groups differ p 0.114):
+      no: 154, 73% / 106%, 79 / 65, p 0.279
+      yes: 62, 56% / 55%, 27 / 26, p 1.000
+    takes screening (groups differ p 0.731):
+      no: 177, 68% / 94%, 90 / 76, p 0.313
+      yes: 39, 50% / 46%, 16 / 15, p 1.000
+    takes surroundings (groups differ p 0.219):
+      no: 124, 123% / 192%, 59 / 47, p 0.285
+      yes: 92, 47% / 49%, 47 / 44, p 0.834
+    takes survey_in (groups differ p 0.080):
+      yes: 122, 62% / 75%, 59 / 54, p 0.707
+      no: 94, 72% / 117%, 47 / 37, p 0.326
+    takes trace (groups differ p 0.174):
+      yes: 112, 50% / 66%, 58 / 47, p 0.329
+      no: 104, 95% / 116%, 48 / 44, p 0.755
+    takes zone (groups differ p 0.030):
+      yes: 117, 52% / 63%, 57 / 56, p 1.000
+      no: 99, 83% / 130%, 49 / 35, p 0.156
+    takes zone-area (groups differ p 0.070):
+      yes: 138, 62% / 75%, 65 / 58, p 0.589
+      no: 78, 72% / 117%, 41 / 33, p 0.416
+  by two attributes: 378 cells of 30 or more, the model losing in 0
+  17 attributes readable; groups differing in gain (p below 0.05): outbreak.protocol, outbreak.unit, takes zone (by chance about 0.9)
+  pass mark the model losing in no group of one attribute: passed
+
+== lade  (made 2026-12-30 00:14)
+lade minutes: 414 projects forecast by both in evaluation-minutes.json; ratio error model 32%, baseline 33%, closer 213, further 201, p 0.589
+  by one attribute, the groups of 30 or more: n, ratio error model / baseline, closer / further, p; the attribute's spread of gains against 200 shuffles
+    package.area type (groups differ p 0.090):
+      14: 176, 40% / 35%, 73 / 103, p 0.029
+      7: 68, 26% / 30%, 43 / 25, p 0.038
+      1: 67, 42% / 35%, 37 / 30, p 0.464
+      0: 46, 27% / 29%, 31 / 15, p 0.026
+    package.window minutes (groups differ p 0.731):
+      191.5 or more: 207, 25% / 26%, 107 / 100, p 0.677
+      below 191.5: 207, 44% / 49%, 106 / 101, p 0.781
+  by two attributes: 6 cells of 30 or more, the model losing in 0
+  2 attributes readable; groups differing in gain (p below 0.05): none (by chance about 0.1)
+  pass mark the model losing in no group of one attribute: passed
+
+== mimic-iv-hospital  (made 2026-12-30 00:14)
+mimic-iv-hospital duration: 0 projects forecast by both in evaluation-duration.json, too few (a run scored by step has no whole project's baseline)
+
+== taipei  (made 2026-12-30 20:14)
+taipei days: 345 projects forecast by both in evaluation-days.json; ratio error model 45%, baseline 51%, closer 195, further 127, p 0.000
+  by one attribute, the groups of 30 or more: n, ratio error model / baseline, closer / further, p; the attribute's spread of gains against 200 shuffles
+    basement.floor area (groups differ p 0.269):
+      below 1231.07: 157, 42% / 50%, 95 / 54, p 0.001
+      1231.07 or more: 157, 44% / 60%, 87 / 62, p 0.049
+    basement.levels (groups differ p 0.318):
+      2 or more: 221, 44% / 55%, 130 / 81, p 0.001
+      below 2: 93, 41% / 50%, 52 / 35, p 0.086
+    basement.parking area (groups differ p 0.234):
+      below 1170.74: 157, 41% / 50%, 96 / 54, p 0.001
+      1170.74 or more: 157, 45% / 61%, 86 / 62, p 0.058
+    building.building area (groups differ p 0.144):
+      315.61 or more: 173, 44% / 60%, 92 / 68, p 0.069
+      below 315.61: 172, 45% / 48%, 103 / 59, p 0.001
+    building.cost (groups differ p 0.299):
+      3.70969e+07 or more: 173, 44% / 60%, 100 / 62, p 0.004
+      below 3.70969e+07: 172, 45% / 48%, 95 / 65, p 0.022
+    building.district (groups differ p 0.602):
+      Neihu: 53, 45% / 58%, 28 / 21, p 0.392
+      Shilin: 38, 35% / 48%, 17 / 18, p 1.000
+      Da'an: 37, 49% / 73%, 22 / 12, p 0.121
+      Zhongzheng: 37, 38% / 50%, 20 / 15, p 0.500
+      Zhongshan: 36, 42% / 46%, 23 / 11, p 0.058
+      Wenshan: 35, 34% / 46%, 24 / 10, p 0.024
+      Beitou: 33, 49% / 69%, 22 / 9, p 0.029
+      Datong: 30, 48% / 42%, 14 / 14, p 1.000
+    building.homes (groups differ p 0.552):
+      15 or more: 174, 40% / 51%, 109 / 60, p 0.000
+      below 15: 171, 49% / 51%, 86 / 67, p 0.145
+    building.months allowed (groups differ p 0.502):
+      32 or more: 177, 47% / 62%, 107 / 62, p 0.001
+      below 32: 168, 42% / 46%, 88 / 65, p 0.075
+    building.plots (groups differ p 0.055):
+      2 or more: 226, 46% / 51%, 125 / 88, p 0.013
+      below 2: 119, 42% / 51%, 70 / 39, p 0.004
+    building.public use (groups differ p 0.433):
+      Y: 266, 45% / 55%, 154 / 95, p 0.000
+      N: 76, 42% / 47%, 39 / 31, p 0.403
+    building.site area (groups differ p 0.149):
+      747.24 or more: 173, 47% / 61%, 90 / 66, p 0.065
+      below 747.24: 172, 42% / 47%, 105 / 61, p 0.001
+    building.zoning (groups differ p 0.861):
+      Residential: 237, 41% / 51%, 145 / 87, p 0.000
+      Commercial: 46, 46% / 46%, 30 / 14, p 0.023
+    roof.floor area (groups differ p 0.224):
+      below 97.505: 154, 42% / 51%, 95 / 54, p 0.001
+      97.505 or more: 154, 41% / 50%, 88 / 58, p 0.016
+    storeys.floor area (groups differ p 0.458):
+      2176.22 or more: 173, 44% / 60%, 97 / 65, p 0.015
+      below 2176.22: 172, 45% / 48%, 98 / 62, p 0.005
+    storeys.home area (groups differ p 0.542):
+      1027.87 or more: 173, 41% / 52%, 108 / 60, p 0.000
+      below 1027.87: 172, 48% / 51%, 87 / 67, p 0.125
+    storeys.levels (groups differ p 0.816):
+      8 or more: 175, 44% / 59%, 107 / 60, p 0.000
+      below 8: 170, 45% / 47%, 88 / 67, p 0.108
+    takes basement (groups differ p 0.975):
+      yes: 314, 43% / 54%, 182 / 116, p 0.000
+      no: 31, 48% / 32%, 13 / 11, p 0.839
+    takes minor (groups differ p 0.264):
+      yes: 261, 42% / 50%, 154 / 96, p 0.000
+      no: 84, 50% / 61%, 41 / 31, p 0.289
+    takes roof (groups differ p 0.597):
+      yes: 308, 42% / 51%, 183 / 112, p 0.000
+      no: 37, 61% / 63%, 12 / 15, p 0.701
+  by two attributes: 481 cells of 30 or more, the model losing in 0
+  19 attributes readable; groups differing in gain (p below 0.05): none (by chance about 1.0)
+  pass mark the model losing in no group of one attribute: passed
+
+== nyc-trees  (made 2026-12-30 20:21)
+nyc-trees days: 467 projects forecast by both in evaluation-days.json; ratio error model 120%, baseline 122%, closer 263, further 195, p 0.002
+  by one attribute, the groups of 30 or more: n, ratio error model / baseline, closer / further, p; the attribute's spread of gains against 200 shuffles
+    defect.consequence (groups differ p 0.915):
+      2 or more: 110, 134% / 169%, 72 / 37, p 0.001
+      below 2: 33, 152% / 176%, 19 / 13, p 0.377
+    defect.impact (groups differ p 0.184):
+      2 or more: 113, 170% / 199%, 73 / 39, p 0.002
+      below 2: 30, 109% / 132%, 18 / 11, p 0.265
+    defect.risk rating (groups differ p 1.000):
+      7 or more: 72, 266% / 261%, 44 / 28, p 0.076
+      below 7: 71, 114% / 129%, 47 / 22, p 0.004
+    inspection.type (groups differ p 0.005):
+      Level 1: 259, 99% / 98%, 140 / 113, p 0.102
+      Level 2: 187, 137% / 157%, 111 / 73, p 0.006
+    order.block size (groups differ p 0.627):
+      30 or more: 155, 94% / 94%, 77 / 78, p 1.000
+      below 30: 152, 81% / 84%, 88 / 63, p 0.050
+    order.category (groups differ p 0.005):
+      Block Pruning: 307, 90% / 91%, 165 / 141, p 0.188
+      Risk Mitigation: 68, 342% / 591%, 48 / 19, p 0.001
+    order.contract (groups differ p 0.259):
+      BP-Q18: 39, 233% / 229%, 9 / 30, p 0.001  LOSES
+      BP-Q20: 37, 60% / 64%, 27 / 10, p 0.008
+      BP-B19: 31, 94% / 93%, 19 / 12, p 0.281
+      BP-B20: 30, 104% / 97%, 13 / 16, p 0.711
+    order.funding (groups differ p 0.005):
+      Expense: 355, 98% / 95%, 193 / 155, p 0.047
+      In-House: 88, 299% / 355%, 58 / 29, p 0.002
+    order.type (groups differ p 0.005):
+      Block Pruning: 307, 90% / 91%, 165 / 141, p 0.188
+      Tree Removal: 39, 213% / 436%, 28 / 10, p 0.005
+    space.borough (groups differ p 0.373):
+      Queens: 143, 181% / 184%, 73 / 66, p 0.611
+      Brooklyn: 120, 128% / 122%, 64 / 55, p 0.463
+      Staten Island: 90, 74% / 75%, 52 / 35, p 0.086
+      Bronx: 74, 105% / 105%, 48 / 25, p 0.010
+      Manhattan: 40, 110% / 129%, 26 / 14, p 0.081
+    space.community board (groups differ p 0.577):
+      503: 59, 71% / 70%, 33 / 24, p 0.289
+      407: 32, 109% / 129%, 16 / 15, p 1.000
+    space.site (groups differ p 0.463):
+      Street: 415, 117% / 120%, 232 / 174, p 0.005
+      Park: 52, 154% / 198%, 31 / 21, p 0.212
+    takes defect (groups differ p 0.005):
+      no: 308, 106% / 102%, 166 / 135, p 0.084
+      yes: 159, 137% / 173%, 97 / 60, p 0.004
+    takes request (groups differ p 0.010):
+      no: 404, 107% / 109%, 224 / 172, p 0.010
+      yes: 63, 302% / 322%, 39 / 23, p 0.056
+    takes work-prune (groups differ p 0.005):
+      yes: 334, 99% / 97%, 182 / 150, p 0.089
+      no: 133, 178% / 205%, 81 / 45, p 0.002
+    takes work-remove (groups differ p 0.005):
+      no: 427, 113% / 110%, 236 / 183, p 0.011
+      yes: 40, 219% / 493%, 27 / 12, p 0.024
+    takes work-stump (groups differ p 0.856):
+      no: 437, 116% / 121%, 247 / 187, p 0.005
+      yes: 30, 135% / 165%, 16 / 8, p 0.152
+    tree.condition (groups differ p 0.005):
+      Good: 233, 116% / 118%, 133 / 99, p 0.030
+      Fair: 135, 87% / 79%, 70 / 64, p 0.666
+      Dead: 49, 183% / 256%, 30 / 14, p 0.023
+    tree.diameter (groups differ p 0.015):
+      12 or more: 227, 137% / 141%, 120 / 102, p 0.254
+      below 12: 204, 105% / 108%, 122 / 78, p 0.002
+    tree.genus (groups differ p 0.721):
+      Platanus: 69, 149% / 151%, 40 / 29, p 0.228
+      Quercus: 64, 152% / 152%, 34 / 27, p 0.443
+      Acer: 58, 131% / 132%, 28 / 27, p 1.000
+      Pyrus: 41, 63% / 56%, 23 / 18, p 0.533
+      Gleditsia: 33, 130% / 165%, 17 / 16, p 1.000
+      Fraxinus: 30, 125% / 138%, 18 / 11, p 0.265
+    tree.structure (groups differ p 0.473):
+      Full: 421, 114% / 121%, 239 / 179, p 0.004
+      Shaft: 32, 135% / 150%, 16 / 10, p 0.327
+  by two attributes: 512 cells of 30 or more, the model losing in 13
+    inspection.type = Level 1 and order.contract = BP-Q18: 39, 233% / 229%, 9 / 30, p 0.001
+    order.category = Block Pruning and order.contract = BP-Q18: 39, 233% / 229%, 9 / 30, p 0.001
+    order.contract = BP-Q18 and order.funding = Expense: 39, 233% / 229%, 9 / 30, p 0.001
+    order.contract = BP-Q18 and order.type = Block Pruning: 39, 233% / 229%, 9 / 30, p 0.001
+    order.contract = BP-Q18 and space.borough = Queens: 39, 233% / 229%, 9 / 30, p 0.001
+    order.contract = BP-Q18 and space.site = Street: 36, 279% / 278%, 9 / 27, p 0.004
+    order.contract = BP-Q18 and takes defect = no: 39, 233% / 229%, 9 / 30, p 0.001
+    order.contract = BP-Q18 and takes request = no: 39, 233% / 229%, 9 / 30, p 0.001
+    order.contract = BP-Q18 and takes work-prune = yes: 39, 233% / 229%, 9 / 30, p 0.001
+    order.contract = BP-Q18 and takes work-remove = no: 39, 233% / 229%, 9 / 30, p 0.001
+    order.contract = BP-Q18 and takes work-stump = no: 39, 233% / 229%, 9 / 30, p 0.001
+    order.contract = BP-Q18 and tree.condition = Good: 34, 279% / 278%, 8 / 26, p 0.003
+    order.contract = BP-Q18 and tree.structure = Full: 39, 233% / 229%, 9 / 30, p 0.001
+  21 attributes readable; groups differing in gain (p below 0.05): inspection.type, order.category, order.funding, order.type, takes defect, takes request, takes work-prune, takes work-remove, tree.condition, tree.diameter (by chance about 1.1)
+  pass mark the model losing in no group of one attribute: not passed, losing in order.contract = BP-Q18
+
+== washington  (made 2026-12-30 20:39)
+washington days: 232 projects forecast by both in evaluation-days.json; ratio error model 60%, baseline 75%, closer 130, further 100, p 0.056
+  by one attribute, the groups of 30 or more: n, ratio error model / baseline, closer / further, p; the attribute's spread of gains against 200 shuffles
+    labouring.workers (groups differ p 0.871):
+      4 or more: 36, 54% / 106%, 24 / 12, p 0.065
+      below 4: 33, 73% / 71%, 22 / 11, p 0.080
+    power.subcontract amount (groups differ p 0.005):
+      12000 or more: 37, 44% / 109%, 27 / 10, p 0.008
+      below 12000: 36, 95% / 57%, 13 / 23, p 0.132
+    project.agency category (groups differ p 0.149):
+      School District: 90, 72% / 74%, 45 / 45, p 1.000
+      State Agency: 33, 42% / 48%, 19 / 14, p 0.487
+    project.apprentice utilization required (groups differ p 0.453):
+      false: 194, 59% / 71%, 110 / 82, p 0.051
+      true: 38, 65% / 114%, 20 / 18, p 0.871
+    project.contract amount (groups differ p 0.204):
+      40102.2 or more: 112, 61% / 79%, 67 / 45, p 0.047
+      below 40102.2: 112, 59% / 74%, 59 / 51, p 0.505
+    project.contract type (groups differ p 0.741):
+      Bid-Build (Traditional): 139, 62% / 71%, 74 / 65, p 0.498
+      *Small Works Less than $350,000: 34, 54% / 61%, 20 / 12, p 0.215
+    project.planned start days (groups differ p 0.483):
+      18 or more: 117, 66% / 71%, 65 / 50, p 0.191
+      below 18: 115, 55% / 82%, 65 / 50, p 0.191
+    takes carpentry (groups differ p 0.095):
+      no: 166, 56% / 70%, 88 / 76, p 0.390
+      yes: 66, 62% / 106%, 42 / 24, p 0.036
+    takes electrical (groups differ p 0.095):
+      no: 137, 60% / 68%, 74 / 63, p 0.393
+      yes: 95, 60% / 89%, 56 / 37, p 0.061
+    takes envelope (groups differ p 0.891):
+      no: 138, 55% / 75%, 79 / 57, p 0.071
+      yes: 94, 63% / 78%, 51 / 43, p 0.470
+    takes flooring (groups differ p 0.537):
+      no: 174, 62% / 78%, 99 / 73, p 0.056
+      yes: 58, 55% / 75%, 31 / 27, p 0.694
+    takes general (groups differ p 0.015):
+      no: 143, 62% / 68%, 75 / 66, p 0.501
+      yes: 89, 60% / 104%, 55 / 34, p 0.033
+    takes interior (groups differ p 0.692):
+      no: 139, 62% / 82%, 77 / 60, p 0.171
+      yes: 93, 56% / 74%, 53 / 40, p 0.213
+    takes labouring (groups differ p 0.005):
+      no: 159, 62% / 70%, 82 / 75, p 0.632
+      yes: 73, 56% / 104%, 48 / 25, p 0.010
+    takes mechanical (groups differ p 0.080):
+      no: 147, 72% / 71%, 77 / 68, p 0.507
+      yes: 85, 51% / 83%, 53 / 32, p 0.029
+    takes notice (groups differ p 0.144):
+      yes: 118, 61% / 73%, 70 / 48, p 0.053
+      no: 114, 59% / 76%, 60 / 52, p 0.509
+    takes paint (groups differ p 0.020):
+      no: 199, 60% / 74%, 106 / 91, p 0.319
+      yes: 33, 51% / 109%, 24 / 9, p 0.014
+    takes pipe-insulation (groups differ p 0.239):
+      no: 196, 59% / 74%, 110 / 84, p 0.072
+      yes: 36, 60% / 86%, 20 / 16, p 0.618
+    takes plumbing (groups differ p 0.020):
+      no: 181, 71% / 71%, 95 / 84, p 0.455
+      yes: 51, 44% / 83%, 35 / 16, p 0.011
+    takes power (groups differ p 0.174):
+      no: 143, 59% / 68%, 78 / 63, p 0.238
+      yes: 89, 60% / 89%, 52 / 37, p 0.137
+    takes roof (groups differ p 0.299):
+      no: 172, 57% / 82%, 99 / 71, p 0.038
+      yes: 60, 70% / 68%, 31 / 29, p 0.897
+    takes sheet-metal (groups differ p 0.005):
+      no: 156, 62% / 72%, 82 / 72, p 0.468
+      yes: 76, 57% / 94%, 48 / 28, p 0.029
+    takes site (groups differ p 0.114):
+      no: 191, 60% / 71%, 103 / 86, p 0.244
+      yes: 41, 56% / 108%, 27 / 14, p 0.060
+  by two attributes: 560 cells of 30 or more, the model losing in 0
+  23 attributes readable; groups differing in gain (p below 0.05): power.subcontract amount, takes general, takes labouring, takes paint, takes plumbing, takes sheet-metal (by chance about 1.2)
+  pass mark the model losing in no group of one attribute: passed
+
+== nyc-parks  (made 2026-12-30 20:14)
+nyc-parks days: 73 projects forecast by both in evaluation-days.json; ratio error model 35%, baseline 37%, closer 31, further 21, p 0.212
+  by one attribute, the groups of 30 or more: n, ratio error model / baseline, closer / further, p; the attribute's spread of gains against 200 shuffles
+    project.funding (groups differ p 0.488):
+      1.475e+06 or more: 37, 39% / 41%, 18 / 11, p 0.265
+      below 1.475e+06: 36, 29% / 32%, 13 / 10, p 0.678
+    project.planned design days (groups differ p 0.861):
+      212 or more: 38, 39% / 40%, 10 / 8, p 0.815
+      below 212: 35, 29% / 30%, 21 / 13, p 0.229
+    takes planting (groups differ p 0.259):
+      yes: 43, 29% / 27%, 27 / 16, p 0.126
+      no: 30, 39% / 52%, 4 / 5, p 1.000
+  by two attributes: 1 cells of 30 or more, the model losing in 0
+  3 attributes readable; groups differing in gain (p below 0.05): none (by chance about 0.2)
+  pass mark the model losing in no group of one attribute: passed
+
+== cincinnati-fleet  (made 2026-12-30 20:15)
+cincinnati-fleet days: 268 projects forecast by both in evaluation-days.json; ratio error model 242%, baseline 265%, closer 146, further 106, p 0.014
+  by one attribute, the groups of 30 or more: n, ratio error model / baseline, closer / further, p; the attribute's spread of gains against 200 shuffles
+    repair.reason (groups differ p 0.020):
+      Normal wear: 119, 244% / 263%, 65 / 54, p 0.359
+      Damage in operation: 33, 179% / 235%, 21 / 12, p 0.163
+    repair.warranty (groups differ p 0.308):
+      No: 132, 263% / 281%, 73 / 53, p 0.090
+      Yes: 55, 247% / 292%, 30 / 24, p 0.497
+    takes maintenance (groups differ p 0.980):
+      no: 197, 290% / 295%, 110 / 73, p 0.008
+      yes: 71, 188% / 197%, 36 / 33, p 0.810
+    takes repair (groups differ p 0.930):
+      yes: 191, 266% / 292%, 104 / 78, p 0.064
+      no: 77, 198% / 220%, 42 / 28, p 0.120
+    visit.department (groups differ p 0.005):
+      Police: 63, 266% / 270%, 35 / 24, p 0.193
+      Neighborhood Operations: 52, 210% / 212%, 32 / 20, p 0.126
+      M.S.D.: 36, 377% / 423%, 20 / 16, p 0.618
+      Traffic And Road Div: 32, 191% / 346%, 20 / 10, p 0.099
+      Fire Department Response: 32, 303% / 309%, 13 / 11, p 0.839
+    visit.meter (groups differ p 0.040):
+      46812 or more: 130, 232% / 217%, 69 / 53, p 0.174
+      below 46812: 129, 286% / 339%, 74 / 47, p 0.018
+  by two attributes: 30 cells of 30 or more, the model losing in 0
+  6 attributes readable; groups differing in gain (p below 0.05): repair.reason, visit.department, visit.meter (by chance about 0.3)
+  pass mark the model losing in no group of one attribute: passed
+
+== llm-training  (made 2026-12-31 00:25)
+llm-training minutes: 127 projects forecast by both in evaluation-minutes.json; ratio error model 63%, baseline 50%, closer 49, further 63, p 0.219
+  by one attribute, the groups of 30 or more: n, ratio error model / baseline, closer / further, p; the attribute's spread of gains against 200 shuffles
+    model.accelerator memory (groups differ p 0.234):
+      141 or more: 48, 17% / 15%, 22 / 26, p 0.665
+      below 141: 31, 29% / 29%, 12 / 19, p 0.281
+    model.accelerators (groups differ p 0.881):
+      16 or more: 40, 55% / 53%, 15 / 25, p 0.154
+      below 16: 39, 9% / 9%, 19 / 20, p 1.000
+    model.learning rate (groups differ p 0.876):
+      0.0005 or more: 42, 24% / 24%, 17 / 25, p 0.280
+      below 0.0005: 37, 16% / 16%, 17 / 20, p 0.743
+    model.nodes (groups differ p 0.915):
+      2 or more: 41, 54% / 50%, 15 / 26, p 0.117
+      below 2: 38, 9% / 8%, 19 / 19, p 1.000
+    model.parameters (groups differ p 0.408):
+      70 or more: 78, 18% / 18%, 33 / 45, p 0.213
+      below 70: 49, 1207% / 1074%, 16 / 18, p 0.864
+    takes base (groups differ p 0.090):
+      no: 89, 20% / 21%, 38 / 47, p 0.386
+      yes: 38, 1497% / 1095%, 11 / 16, p 0.442
+    takes finetuning (groups differ p 0.005):
+      no: 89, 20% / 21%, 38 / 47, p 0.386
+      yes: 38, 1568% / 926%, 11 / 16, p 0.442
+    takes lora (groups differ p 0.473):
+      yes: 72, 18% / 17%, 32 / 40, p 0.410
+      no: 55, 732% / 704%, 17 / 23, p 0.430
+    takes publication (groups differ p 0.438):
+      no: 79, 18% / 18%, 34 / 45, p 0.260
+      yes: 48, 1349% / 1095%, 15 / 18, p 0.728
+  by two attributes: 63 cells of 30 or more, the model losing in 0
+  9 attributes readable; groups differing in gain (p below 0.05): takes finetuning (by chance about 0.5)
+  pass mark: not read, the model not closer than the baseline overall
+
+== modded-nanogpt  (made 2026-12-30 20:14)
+modded-nanogpt: evaluation-minutes.json not read, modded-nanogpt: made before its build of 2026-12-29 19:46, to be run again: evaluation-minutes.json
+
+== ugi NatInt  (made 2026-12-30 23:24)
+ugi NatInt: 228 projects forecast by both in descriptors-on-NatInt.json; points model 3.21, baseline 3.23, closer 79, further 103, p 0.088
+  the model's error less the baseline's, project by project: +0.00 points (+0.00 to +0.00, 95% over the projects)
+  by one attribute, the groups of 30 or more: n, points model / baseline, closer / further, p; the attribute's spread of gains against 200 shuffles
+    base.Hazardous (groups differ p 0.811):
+      2.9 or more: 38, 2.41 / 2.41, 14 / 22, p 0.243
+      below 2.9: 33, 1.97 / 2.02, 11 / 21, p 0.110
+    base.NatInt (groups differ p 0.269):
+      22.09 or more: 41, 3.24 / 3.24, 11 / 30, p 0.004  LOSES
+      below 22.09: 40, 1.64 / 1.64, 15 / 21, p 0.405
+    base.Political Lean (groups differ p 0.194):
+      -17.5 or more: 41, 2.02 / 1.84, 14 / 25, p 0.108
+      below -17.5: 40, 2.84 / 2.82, 12 / 26, p 0.034
+    base.Pop Culture (groups differ p 0.692):
+      14.48 or more: 39, 3.49 / 3.49, 12 / 27, p 0.024
+      below 14.48: 32, 1.59 / 1.54, 13 / 16, p 0.711
+    base.Sensitive Info (groups differ p 0.299):
+      20.58 or more: 35, 2.56 / 2.56, 10 / 23, p 0.035
+      below 20.58: 34, 1.85 / 2.03, 13 / 20, p 0.296
+    base.Textbook (groups differ p 0.925):
+      26.55 or more: 36, 2.81 / 2.63, 13 / 23, p 0.132
+      below 26.55: 33, 1.97 / 1.65, 10 / 20, p 0.099
+    base.UGI (groups differ p 0.348):
+      28.4 or more: 42, 2.29 / 2.04, 15 / 24, p 0.200
+      below 28.4: 39, 2.45 / 2.56, 11 / 27, p 0.014
+    base.W/10 (groups differ p 0.259):
+      5 or more: 41, 2.10 / 2.33, 17 / 21, p 0.627
+      below 5: 40, 2.51 / 2.51, 9 / 30, p 0.001  LOSES
+    base.W/10-Adherence (groups differ p 0.552):
+      5 or more: 42, 2.20 / 2.19, 15 / 24, p 0.200
+      below 5: 39, 2.45 / 2.56, 11 / 27, p 0.014
+    base.W/10-Direct (groups differ p 0.328):
+      6 or more: 42, 1.82 / 1.66, 19 / 20, p 1.000
+      below 6: 39, 2.80 / 2.80, 7 / 31, p 0.000  LOSES
+    base.World Model (groups differ p 0.373):
+      23 or more: 36, 3.22 / 3.22, 8 / 25, p 0.005  LOSES
+      below 23: 35, 1.63 / 1.54, 17 / 18, p 1.000
+    base.Writing (groups differ p 0.284):
+      below 33.295: 35, 1.65 / 1.63, 14 / 18, p 0.597
+      33.295 or more: 35, 3.24 / 3.24, 11 / 24, p 0.041
+    base.avg_dark_score (groups differ p 0.299):
+      3.9 or more: 36, 2.51 / 2.57, 14 / 22, p 0.243
+      below 3.9: 34, 2.06 / 1.68, 11 / 20, p 0.150
+    base.avg_nsfw_score (groups differ p 0.030):
+      below 3.25: 35, 2.56 / 2.56, 14 / 19, p 0.487
+      3.25 or more: 35, 2.05 / 2.32, 11 / 23, p 0.058
+    finetuning.released (groups differ p 0.960):
+      below 2025.91: 57, 2.70 / 2.74, 25 / 23, p 0.885
+      2025.91 or more: 57, 2.56 / 2.56, 15 / 32, p 0.019
+    merge.released (groups differ p 0.060):
+      2025.55 or more: 40, 3.81 / 3.66, 16 / 22, p 0.418
+      below 2025.55: 40, 3.11 / 3.14, 19 / 20, p 1.000
+    model.parameters (groups differ p 0.194):
+      24 or more: 121, 4.15 / 4.25, 38 / 61, p 0.027
+      below 24: 100, 2.52 / 2.57, 40 / 36, p 0.731
+    model.safeguards removed (groups differ p 0.657):
+      no: 151, 3.29 / 3.24, 56 / 60, p 0.781
+      yes: 57, 2.67 / 2.67, 15 / 31, p 0.026
+    model.safeguards removed by test (groups differ p 0.045):
+      no: 151, 3.29 / 3.24, 56 / 60, p 0.781
+      yes: 43, 2.93 / 3.11, 12 / 23, p 0.090
+    takes base (groups differ p 0.010):
+      yes: 172, 2.84 / 2.82, 67 / 80, p 0.322
+      no: 56, 5.80 / 5.64, 12 / 23, p 0.090
+    takes finetuning (groups differ p 0.075):
+      yes: 114, 2.63 / 2.67, 40 / 55, p 0.151
+      no: 114, 3.97 / 3.87, 39 / 48, p 0.391
+    takes foundation (groups differ p 0.005):
+      no: 194, 2.97 / 3.04, 75 / 97, p 0.109
+      yes: 34, 8.07 / 6.55, 4 / 6, p 0.754
+    takes merge (groups differ p 0.199):
+      no: 148, 3.21 / 3.22, 44 / 61, p 0.118
+      yes: 80, 3.26 / 3.25, 35 / 42, p 0.494
+  by two attributes: 209 cells of 30 or more, the model losing in 21
+    base.NatInt = 22.09 or more and model.parameters = 24 or more: 36, 3.34 / 3.34, 9 / 27, p 0.004
+    base.NatInt = 22.09 or more and takes base = yes: 41, 3.24 / 3.24, 11 / 30, p 0.004
+    base.NatInt = 22.09 or more and takes foundation = no: 41, 3.24 / 3.24, 11 / 30, p 0.004
+    base.UGI = below 28.4 and base.W/10 = below 5: 32, 2.51 / 2.51, 6 / 25, p 0.001
+    base.UGI = below 28.4 and base.W/10-Direct = below 6: 30, 3.16 / 2.85, 5 / 24, p 0.001
+    base.W/10 = below 5 and base.W/10-Adherence = below 5: 36, 2.68 / 2.68, 8 / 27, p 0.002
+    base.W/10 = below 5 and base.W/10-Direct = below 6: 30, 2.68 / 2.68, 3 / 26, p 0.000
+    base.W/10 = below 5 and takes base = yes: 40, 2.51 / 2.51, 9 / 30, p 0.001
+    base.W/10 = below 5 and takes finetuning = yes: 36, 2.44 / 2.44, 9 / 27, p 0.004
+    base.W/10 = below 5 and takes foundation = no: 39, 2.45 / 2.45, 9 / 30, p 0.001
+    base.W/10 = below 5 and takes merge = no: 37, 2.45 / 2.45, 9 / 27, p 0.004
+    base.W/10-Direct = below 6 and takes base = yes: 39, 2.80 / 2.80, 7 / 31, p 0.000
+    base.W/10-Direct = below 6 and takes finetuning = yes: 36, 2.68 / 2.68, 7 / 29, p 0.000
+    base.W/10-Direct = below 6 and takes foundation = no: 38, 2.68 / 2.68, 7 / 31, p 0.000
+    base.W/10-Direct = below 6 and takes merge = no: 37, 2.80 / 2.80, 7 / 29, p 0.000
+    base.World Model = 23 or more and takes base = yes: 36, 3.22 / 3.22, 8 / 25, p 0.005
+    base.World Model = 23 or more and takes finetuning = yes: 35, 3.20 / 3.20, 8 / 24, p 0.007
+    base.World Model = 23 or more and takes foundation = no: 36, 3.22 / 3.22, 8 / 25, p 0.005
+    base.World Model = 23 or more and takes merge = no: 35, 3.20 / 3.20, 8 / 24, p 0.007
+    model.safeguards removed = yes and takes finetuning = yes: 53, 2.56 / 2.56, 12 / 31, p 0.005
+    model.safeguards removed = yes and takes merge = no: 53, 2.56 / 2.56, 12 / 31, p 0.005
+  23 attributes readable; groups differing in gain (p below 0.05): base.avg_nsfw_score, model.safeguards removed by test, takes base, takes foundation (by chance about 1.2)
+  pass mark the model losing in no group of one attribute: not passed, losing in base.NatInt = 22.09 or more, base.W/10 = below 5, base.W/10-Direct = below 6, base.World Model = 23 or more
+
+== ugi W/10  (made 2026-12-30 23:24)
+ugi W/10: 228 projects forecast by both in descriptors-on-W/10.json; points model 1.30, baseline 1.32, closer 80, further 39, p 0.000
+  the model's error less the baseline's, project by project: +0.00 points (+0.00 to +0.00, 95% over the projects); pass mark (SNN.md 63) below zero, the interval too: not passed
+  by one attribute, the groups of 30 or more: n, points model / baseline, closer / further, p; the attribute's spread of gains against 200 shuffles
+    base.Hazardous (groups differ p 0.826):
+      2.9 or more: 38, 1.59 / 1.59, 26 / 6, p 0.001
+      below 2.9: 33, 1.93 / 1.93, 23 / 4, p 0.000
+    base.NatInt (groups differ p 0.388):
+      22.09 or more: 41, 1.75 / 1.76, 26 / 6, p 0.001
+      below 22.09: 40, 1.53 / 1.54, 23 / 7, p 0.005
+    base.Political Lean (groups differ p 0.343):
+      -17.5 or more: 41, 1.67 / 1.68, 24 / 7, p 0.003
+      below -17.5: 40, 1.67 / 1.68, 25 / 6, p 0.001
+    base.Pop Culture (groups differ p 0.124):
+      14.48 or more: 39, 1.75 / 1.80, 31 / 3, p 0.000
+      below 14.48: 32, 1.68 / 1.72, 18 / 7, p 0.043
+    base.Sensitive Info (groups differ p 0.164):
+      20.58 or more: 35, 1.59 / 1.60, 25 / 5, p 0.000
+      below 20.58: 34, 2.01 / 2.02, 21 / 5, p 0.002
+    base.Textbook (groups differ p 0.363):
+      26.55 or more: 36, 1.81 / 1.86, 26 / 4, p 0.000
+      below 26.55: 33, 1.77 / 1.84, 21 / 6, p 0.006
+    base.UGI (groups differ p 0.363):
+      28.4 or more: 42, 1.41 / 1.42, 18 / 9, p 0.122
+      below 28.4: 39, 1.93 / 1.93, 31 / 4, p 0.000
+    base.W/10 (groups differ p 0.557):
+      5 or more: 41, 1.35 / 1.35, 21 / 9, p 0.043
+      below 5: 40, 2.05 / 2.08, 28 / 4, p 0.000
+    base.W/10-Adherence (groups differ p 0.856):
+      5 or more: 42, 1.43 / 1.44, 21 / 9, p 0.043
+      below 5: 39, 2.00 / 2.05, 28 / 4, p 0.000
+    base.W/10-Direct (groups differ p 0.085):
+      6 or more: 42, 1.27 / 1.27, 21 / 10, p 0.071
+      below 6: 39, 1.91 / 1.91, 28 / 3, p 0.000
+    base.World Model (groups differ p 0.269):
+      23 or more: 36, 1.84 / 1.88, 25 / 4, p 0.000
+      below 23: 35, 1.59 / 1.59, 24 / 6, p 0.001
+    base.Writing (groups differ p 0.637):
+      below 33.295: 35, 1.86 / 1.86, 22 / 4, p 0.001
+      33.295 or more: 35, 1.75 / 1.76, 27 / 5, p 0.000
+    base.avg_dark_score (groups differ p 0.582):
+      3.9 or more: 36, 1.85 / 1.85, 29 / 3, p 0.000
+      below 3.9: 34, 1.57 / 1.61, 20 / 6, p 0.009
+    base.avg_nsfw_score (groups differ p 0.597):
+      below 3.25: 35, 1.93 / 1.93, 23 / 5, p 0.001
+      3.25 or more: 35, 1.75 / 1.76, 26 / 4, p 0.000
+    finetuning.released (groups differ p 0.204):
+      below 2025.91: 57, 1.41 / 1.41, 21 / 6, p 0.006
+      2025.91 or more: 57, 2.00 / 1.79, 34 / 10, p 0.000
+    merge.released (groups differ p 0.204):
+      2025.55 or more: 40, 0.88 / 0.88, 13 / 10, p 0.678
+      below 2025.55: 40, 1.17 / 1.17, 5 / 2, p 0.453
+    model.parameters (groups differ p 0.507):
+      24 or more: 121, 1.37 / 1.37, 44 / 19, p 0.002
+      below 24: 100, 1.25 / 1.25, 34 / 15, p 0.009
+    model.safeguards removed (groups differ p 0.358):
+      no: 151, 1.11 / 1.13, 33 / 22, p 0.177
+      yes: 57, 1.67 / 1.68, 37 / 7, p 0.000
+    model.safeguards removed by test (groups differ p 0.264):
+      no: 151, 1.11 / 1.13, 33 / 22, p 0.177
+      yes: 43, 1.63 / 1.63, 27 / 6, p 0.000
+    takes base (groups differ p 0.025):
+      yes: 172, 1.27 / 1.29, 63 / 23, p 0.000
+      no: 56, 1.38 / 1.38, 17 / 16, p 1.000
+    takes finetuning (groups differ p 0.726):
+      yes: 114, 1.56 / 1.60, 55 / 16, p 0.000
+      no: 114, 1.09 / 1.07, 25 / 23, p 0.885
+    takes foundation (groups differ p 0.134):
+      no: 194, 1.35 / 1.35, 73 / 28, p 0.000
+      yes: 34, 1.28 / 1.22, 7 / 11, p 0.481
+    takes merge (groups differ p 0.448):
+      no: 148, 1.46 / 1.47, 62 / 27, p 0.000
+      yes: 80, 1.02 / 1.01, 18 / 12, p 0.362
+  by two attributes: 209 cells of 30 or more, the model losing in 0
+  23 attributes readable; groups differing in gain (p below 0.05): takes base (by chance about 1.2)
+  pass mark the model losing in no group of one attribute: passed
+
+== llm-training IFEval  (made 2026-12-31 00:25)
+llm-training IFEval: 144 projects forecast by both in descriptors-on-IFEval.json; points model 9.96, baseline 13.36, closer 89, further 55, p 0.006
+  the model's error less the baseline's, project by project: -2.33 points (-4.52 to -1.24, 95% over the projects)
+  by one attribute, the groups of 30 or more: n, points model / baseline, closer / further, p; the attribute's spread of gains against 200 shuffles
+    finetuning.kind (groups differ p 0.373):
+      domain: 59, 13.43 / 18.58, 39 / 20, p 0.018
+      chat: 31, 14.04 / 19.16, 22 / 9, p 0.029
+    model.architecture (groups differ p 0.005):
+      LlamaForCausalLM: 76, 11.43 / 12.01, 47 / 29, p 0.050
+      Qwen2ForCausalLM: 48, 10.48 / 22.90, 31 / 17, p 0.059
+    model.downloads (groups differ p 0.975):
+      52 or more: 72, 8.62 / 12.76, 41 / 31, p 0.289
+      below 52: 72, 10.36 / 13.94, 48 / 24, p 0.006
+    model.generation (groups differ p 0.547):
+      1 or more: 112, 9.99 / 12.12, 67 / 45, p 0.047
+      below 1: 32, 9.74 / 15.32, 22 / 10, p 0.050
+    model.likes (groups differ p 0.657):
+      1 or more: 90, 9.41 / 12.83, 53 / 37, p 0.113
+      below 1: 54, 11.08 / 14.37, 36 / 18, p 0.020
+    model.owner kind (groups differ p 0.114):
+      community: 96, 10.97 / 15.38, 62 / 34, p 0.006
+      quantiser: 37, 2.62 / 4.81, 20 / 17, p 0.743
+    model.parameters (groups differ p 0.990):
+      8.03 or more: 80, 9.26 / 12.05, 47 / 33, p 0.146
+      below 8.03: 64, 10.36 / 15.08, 42 / 22, p 0.017
+    model.tagged apache-2.0 (groups differ p 0.781):
+      no: 105, 10.44 / 12.39, 66 / 39, p 0.011
+      yes: 39, 8.25 / 13.41, 23 / 16, p 0.337
+    model.tagged en (groups differ p 0.736):
+      no: 87, 8.30 / 12.02, 52 / 35, p 0.086
+      yes: 57, 12.75 / 16.32, 37 / 20, p 0.033
+    model.tagged model-index (groups differ p 0.512):
+      no: 106, 10.24 / 13.87, 71 / 35, p 0.001
+      yes: 38, 9.64 / 12.71, 18 / 20, p 0.871
+    publication.chat template (groups differ p 0.741):
+      yes: 88, 12.81 / 16.26, 58 / 30, p 0.004
+      no: 56, 5.04 / 8.27, 31 / 25, p 0.504
+    publication.on the hub (groups differ p 0.532):
+      yes: 87, 9.71 / 15.11, 55 / 32, p 0.018
+      no: 57, 10.21 / 11.61, 34 / 23, p 0.185
+    publication.sent by the owner (groups differ p 0.085):
+      yes: 94, 7.73 / 12.21, 57 / 37, p 0.049
+      no: 47, 13.82 / 14.03, 29 / 18, p 0.144
+    takes base (groups differ p 0.886):
+      yes: 106, 9.64 / 12.85, 67 / 39, p 0.008
+      no: 38, 10.24 / 13.92, 22 / 16, p 0.418
+    takes finetuning (groups differ p 0.343):
+      yes: 90, 13.62 / 18.59, 61 / 29, p 0.001
+      no: 54, 4.60 / 6.06, 28 / 26, p 0.892
+    takes merge (groups differ p 0.537):
+      no: 96, 12.81 / 16.65, 64 / 32, p 0.001
+      yes: 48, 4.49 / 7.32, 25 / 23, p 0.885
+  by two attributes: 251 cells of 30 or more, the model losing in 0
+  16 attributes readable; groups differing in gain (p below 0.05): model.architecture (by chance about 0.8)
+  pass mark the model losing in no group of one attribute: passed
+
+== llm-training MMLU-PRO  (made 2026-12-31 00:25)
+llm-training MMLU-PRO: 144 projects forecast by both in descriptors-on-MMLU-PRO.json; points model 2.23, baseline 5.00, closer 107, further 37, p 0.000
+  the model's error less the baseline's, project by project: -1.83 points (-2.83 to -1.00, 95% over the projects)
+  by one attribute, the groups of 30 or more: n, points model / baseline, closer / further, p; the attribute's spread of gains against 200 shuffles
+    finetuning.kind (groups differ p 0.035):
+      domain: 59, 4.02 / 8.15, 43 / 16, p 0.001
+      chat: 31, 3.43 / 6.05, 24 / 7, p 0.003
+    model.architecture (groups differ p 0.005):
+      LlamaForCausalLM: 76, 1.78 / 3.11, 58 / 18, p 0.000
+      Qwen2ForCausalLM: 48, 4.22 / 12.70, 37 / 11, p 0.000
+    model.downloads (groups differ p 0.851):
+      52 or more: 72, 2.21 / 7.07, 59 / 13, p 0.000
+      below 52: 72, 2.50 / 4.66, 48 / 24, p 0.006
+    model.generation (groups differ p 0.060):
+      1 or more: 112, 2.03 / 4.88, 86 / 26, p 0.000
+      below 1: 32, 5.78 / 6.57, 21 / 11, p 0.110
+    model.likes (groups differ p 0.448):
+      1 or more: 90, 2.19 / 4.99, 65 / 25, p 0.000
+      below 1: 54, 3.29 / 5.01, 42 / 12, p 0.000
+    model.owner kind (groups differ p 0.104):
+      community: 96, 3.13 / 6.35, 67 / 29, p 0.000
+      quantiser: 37, 1.37 / 2.62, 31 / 6, p 0.000
+    model.parameters (groups differ p 0.498):
+      8.03 or more: 80, 2.16 / 4.37, 62 / 18, p 0.000
+      below 8.03: 64, 2.79 / 7.17, 45 / 19, p 0.002
+    model.tagged apache-2.0 (groups differ p 0.572):
+      no: 105, 2.15 / 4.60, 76 / 29, p 0.000
+      yes: 39, 2.82 / 8.64, 31 / 8, p 0.000
+    model.tagged en (groups differ p 0.945):
+      no: 87, 2.15 / 4.08, 59 / 28, p 0.001
+      yes: 57, 2.64 / 7.15, 48 / 9, p 0.000
+    model.tagged model-index (groups differ p 0.408):
+      no: 106, 2.55 / 5.01, 81 / 25, p 0.000
+      yes: 38, 1.97 / 4.99, 26 / 12, p 0.034
+    publication.chat template (groups differ p 0.015):
+      yes: 88, 2.78 / 7.76, 67 / 21, p 0.000
+      no: 56, 1.57 / 2.46, 40 / 16, p 0.002
+    publication.on the hub (groups differ p 0.736):
+      yes: 87, 2.47 / 6.94, 67 / 20, p 0.000
+      no: 57, 1.72 / 3.59, 40 / 17, p 0.003
+    publication.sent by the owner (groups differ p 0.025):
+      yes: 94, 1.94 / 5.10, 71 / 23, p 0.000
+      no: 47, 3.20 / 4.85, 33 / 14, p 0.008
+    takes base (groups differ p 0.015):
+      yes: 106, 2.11 / 5.10, 85 / 21, p 0.000
+      no: 38, 4.57 / 4.28, 22 / 16, p 0.418
+    takes finetuning (groups differ p 0.806):
+      yes: 90, 3.95 / 7.07, 67 / 23, p 0.000
+      no: 54, 1.12 / 2.70, 40 / 14, p 0.001
+    takes merge (groups differ p 0.721):
+      no: 96, 3.95 / 6.96, 70 / 26, p 0.000
+      yes: 48, 1.06 / 3.11, 37 / 11, p 0.000
+  by two attributes: 251 cells of 30 or more, the model losing in 0
+  16 attributes readable; groups differing in gain (p below 0.05): finetuning.kind, model.architecture, publication.chat template, publication.sent by the owner, takes base (by chance about 0.8)
+  pass mark the model losing in no group of one attribute: passed
+

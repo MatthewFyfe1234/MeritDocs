@@ -1,0 +1,43 @@
+== llm-training BBH  (made 2026-12-31 00:23)
+llm-training BBH: 1032 models forecast from their fold's past, 501 since gone from the hub; the past whole against less the models gone
+  all (n 1032): whole past: above r 0.5 0.46, above r 0.8 0.33, below r 0.2 0.37, actual less median -0.55 | survivors: above r 0.5 0.43, above r 0.8 0.30, below r 0.2 0.41, actual less median -1.22
+  still on the hub (n 531): whole past: above r 0.5 0.51, above r 0.8 0.37, below r 0.2 0.30, actual less median +0.07 | survivors: above r 0.5 0.48, above r 0.8 0.35, below r 0.2 0.34, actual less median -0.24
+  since gone (n 501): whole past: above r 0.5 0.41, above r 0.8 0.28, below r 0.2 0.45, actual less median -0.90 | survivors: above r 0.5 0.38, above r 0.8 0.25, below r 0.2 0.48, actual less median -1.92
+  paired: the survivors' median less the whole past's, median +0.09 points; higher on 553, lower on 238, p 1.06e-29
+
+== llm-training IFEval  (made 2026-12-31 00:23)
+llm-training IFEval: 1032 models forecast from their fold's past, 501 since gone from the hub; the past whole against less the models gone
+  all (n 1032): whole past: above r 0.5 0.50, above r 0.8 0.34, below r 0.2 0.26, actual less median +0.10 | survivors: above r 0.5 0.50, above r 0.8 0.37, below r 0.2 0.27, actual less median -0.02
+  still on the hub (n 531): whole past: above r 0.5 0.54, above r 0.8 0.37, below r 0.2 0.26, actual less median +2.16 | survivors: above r 0.5 0.53, above r 0.8 0.39, below r 0.2 0.27, actual less median +2.30
+  since gone (n 501): whole past: above r 0.5 0.47, above r 0.8 0.32, below r 0.2 0.26, actual less median -0.62 | survivors: above r 0.5 0.46, above r 0.8 0.35, below r 0.2 0.27, actual less median -0.68
+  paired: the survivors' median less the whole past's, median +0.00 points; higher on 394, lower on 396, p 0.972
+  pass mark (IFEval): above the median lower by 0.05 or more (+0.00), the survivors' median higher, p 0.05 or below: not passed
+
+== llm-training GPQA  (made 2026-12-31 00:23)
+llm-training GPQA: 1032 models forecast from their fold's past, 501 since gone from the hub; the past whole against less the models gone
+  all (n 1032): whole past: above r 0.5 0.57, above r 0.8 0.39, below r 0.2 0.20, actual less median +0.50 | survivors: above r 0.5 0.55, above r 0.8 0.38, below r 0.2 0.22, actual less median +0.38
+  still on the hub (n 531): whole past: above r 0.5 0.61, above r 0.8 0.43, below r 0.2 0.20, actual less median +1.04 | survivors: above r 0.5 0.61, above r 0.8 0.43, below r 0.2 0.20, actual less median +0.95
+  since gone (n 501): whole past: above r 0.5 0.54, above r 0.8 0.34, below r 0.2 0.21, actual less median +0.16 | survivors: above r 0.5 0.49, above r 0.8 0.33, below r 0.2 0.24, actual less median -0.05
+  paired: the survivors' median less the whole past's, median +0.01 points; higher on 545, lower on 230, p 2.57e-30
+
+== llm-training MUSR  (made 2026-12-31 00:24)
+llm-training MUSR: 1032 models forecast from their fold's past, 501 since gone from the hub; the past whole against less the models gone
+  all (n 1032): whole past: above r 0.5 0.46, above r 0.8 0.20, below r 0.2 0.31, actual less median -0.39 | survivors: above r 0.5 0.46, above r 0.8 0.24, below r 0.2 0.30, actual less median -0.43
+  still on the hub (n 531): whole past: above r 0.5 0.46, above r 0.8 0.24, below r 0.2 0.30, actual less median -0.35 | survivors: above r 0.5 0.46, above r 0.8 0.26, below r 0.2 0.30, actual less median -0.46
+  since gone (n 501): whole past: above r 0.5 0.45, above r 0.8 0.17, below r 0.2 0.33, actual less median -0.40 | survivors: above r 0.5 0.46, above r 0.8 0.21, below r 0.2 0.30, actual less median -0.40
+  paired: the survivors' median less the whole past's, median +0.00 points; higher on 448, lower on 341, p 0.000157
+
+== llm-training MATH Lvl 5  (made 2026-12-31 00:24)
+llm-training MATH Lvl 5: 1032 models forecast from their fold's past, 501 since gone from the hub; the past whole against less the models gone
+  all (n 1032): whole past: above r 0.5 0.66, above r 0.8 0.47, below r 0.2 0.22, actual less median +1.85 | survivors: above r 0.5 0.64, above r 0.8 0.47, below r 0.2 0.22, actual less median +1.71
+  still on the hub (n 531): whole past: above r 0.5 0.65, above r 0.8 0.52, below r 0.2 0.24, actual less median +2.70 | survivors: above r 0.5 0.64, above r 0.8 0.51, below r 0.2 0.24, actual less median +2.53
+  since gone (n 501): whole past: above r 0.5 0.67, above r 0.8 0.43, below r 0.2 0.20, actual less median +1.23 | survivors: above r 0.5 0.64, above r 0.8 0.42, below r 0.2 0.19, actual less median +1.03
+  paired: the survivors' median less the whole past's, median +0.00 points; higher on 486, lower on 300, p 3.38e-11
+
+== llm-training MMLU-PRO  (made 2026-12-31 00:24)
+llm-training MMLU-PRO: 1032 models forecast from their fold's past, 501 since gone from the hub; the past whole against less the models gone
+  all (n 1032): whole past: above r 0.5 0.50, above r 0.8 0.35, below r 0.2 0.31, actual less median +0.03 | survivors: above r 0.5 0.48, above r 0.8 0.34, below r 0.2 0.36, actual less median -0.30
+  still on the hub (n 531): whole past: above r 0.5 0.56, above r 0.8 0.40, below r 0.2 0.25, actual less median +0.75 | survivors: above r 0.5 0.57, above r 0.8 0.40, below r 0.2 0.27, actual less median +0.97
+  since gone (n 501): whole past: above r 0.5 0.44, above r 0.8 0.30, below r 0.2 0.37, actual less median -0.55 | survivors: above r 0.5 0.39, above r 0.8 0.27, below r 0.2 0.46, actual less median -1.01
+  paired: the survivors' median less the whole past's, median +0.01 points; higher on 520, lower on 259, p 5.22e-21
+

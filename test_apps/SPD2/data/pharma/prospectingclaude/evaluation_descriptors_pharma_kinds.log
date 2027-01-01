@@ -15,4 +15,8 @@ descriptors-categorical-hours: pharma hours, 500 projects tested
   step production (n 500): model 3%, plain 52%, over at r 0.5 / 0.8 0.45 / 0.23
   step start-up (n 500): model 19%, plain 20%, over at r 0.5 / 0.8 0.54 / 0.25
 
-pharma: not scored together, pharma: not to be compared, made before the forecasting code of 2026-12-29 11:50 and the others after: descriptors-on-hours.json, descriptors-off-hours.json
+pharma, whole project: typical error, each run on what it forecast | on the 468 projects every run forecast, with the share over at r 0.8
+  on: 468 of 500 forecast, 5% | 5%, 0.22
+  numerical: 500 of 500 forecast, 20% | 21%, 0.16
+  categorical: 468 of 500 forecast, 5% | 5%, 0.22
+  off: 500 of 500 forecast, 44% | 44%, 0.19

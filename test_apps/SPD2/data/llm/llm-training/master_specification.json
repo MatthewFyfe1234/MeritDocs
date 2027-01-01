@@ -64,6 +64,14 @@
       "kind": "numerical"
     },
     {
+      "name": "owner",
+      "kind": "categorical"
+    },
+    {
+      "name": "owner kind",
+      "kind": "categorical"
+    },
+    {
       "name": "architecture",
       "kind": "categorical"
     },
@@ -209,6 +217,18 @@
         {
           "name": "tagged",
           "kind": "categorical"
+        },
+        {
+          "name": "learning rate",
+          "kind": "numerical"
+        },
+        {
+          "name": "epochs",
+          "kind": "numerical"
+        },
+        {
+          "name": "final loss",
+          "kind": "numerical"
         }
       ],
       "children": []
@@ -222,6 +242,10 @@
       "descriptors": [
         {
           "name": "method",
+          "kind": "categorical"
+        },
+        {
+          "name": "recipe",
           "kind": "categorical"
         }
       ],
@@ -243,6 +267,10 @@
         {
           "name": "safeguards removed",
           "kind": "categorical"
+        },
+        {
+          "name": "recipe weight",
+          "kind": "numerical"
         },
         {
           "name": "IFEval",

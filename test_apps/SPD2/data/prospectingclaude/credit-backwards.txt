@@ -1,11 +1,11 @@
-== mimic-iv-hospital  (made 2026-12-29 05:59)
+== mimic-iv-hospital  (made 2026-12-29 22:34)
 mimic-iv-hospital: 21 steps; credit's rank correlation between halves +0.42
   most credit (bad outcome rate, longest quarter less shortest): critical-care-nurse-critical-care-5 +0.174; general-physician-general-medicine-1 +0.079; vascular-surgeon-vascular-surgery-4 +0.055; orthopaedic-surgeon-orthopaedics-4 +0.054; cardiac-surgeon-cardiac-surgery-2 +0.052
   least: neurosurgeon-neurosurgery-2 -0.740; neurosurgeon-neurosurgery-5 -0.433; psychiatrist-psychiatry-addiction-1 -0.083; neurologist-neurology-4 -0.058; emergency-physician-emergency-medicine-5 -0.023
   net of how the case ran at its other steps, 20 steps: rank correlation between halves +0.25; credit positive at 13 of 20 alone, 13 net
     most credit net: critical-care-nurse-critical-care-5 +0.184; general-physician-general-medicine-1 +0.067; vascular-surgeon-vascular-surgery-4 +0.056; orthopaedic-surgeon-orthopaedics-4 +0.054; cardiac-surgeon-cardiac-surgery-2 +0.050
 
-== sf-buildings  (made 2026-12-29 05:59)
+== sf-buildings  (made 2026-12-29 22:34)
 sf-buildings: 6 steps; credit's rank correlation between halves +0.83
   most credit (bad outcome rate, longest quarter less shortest): final +0.040; frame +0.037; foundation +0.029; review +0.014; close -0.028
   least: start -0.070; close -0.028; review +0.014; foundation +0.029; frame +0.037
@@ -48,9 +48,16 @@ msha: 6 steps; credit's rank correlation between halves +1.00
 == hot  (made 2026-12-29 06:00)
 hot: 2 steps with 30+ projects in each half, too few
 
-== moodle  (made 2026-12-29 05:59)
+== moodle  (made 2026-12-29 22:34)
 moodle: 4 steps with 30+ projects in each half, too few
 
-== llm-training  (made 2026-12-29 12:10)
+== llm-training  (made 2026-12-30 22:16)
 llm-training: 1 steps with 30+ projects in each half, too few
+
+== levy  (made 2026-12-30 19:49)
+levy: 7 steps; credit's rank correlation between halves +0.50
+  most credit (bad outcome rate, longest quarter less shortest): machining-qc +0.351; machining +0.265; lapping +0.147; final-qc +0.101; round-grinding +0.087
+  least: packing +0.061; laser +0.068; round-grinding +0.087; final-qc +0.101; lapping +0.147
+  net of how the case ran at its other steps, 7 steps: rank correlation between halves +0.32; credit positive at 7 of 7 alone, 6 net
+    most credit net: machining-qc +0.308; machining +0.099; final-qc +0.063; lapping +0.047; round-grinding +0.033
 

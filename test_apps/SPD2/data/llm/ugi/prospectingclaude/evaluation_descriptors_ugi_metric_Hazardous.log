@@ -1,0 +1,22 @@
+
+descriptors-on-Hazardous: ugi Hazardous, 500 projects tested
+  whole project: model 39%, baseline 39%, scored on 57 (forecast: model 66, baseline 57, both 57)
+  over at r 0.5 (nominal 0.50): model 0.40, baseline 0.36
+  over at r 0.8 (nominal 0.20): model 0.22, baseline 0.19
+  over at r 0.9 (nominal 0.10): model 0.18, baseline 0.18
+  step fine-tuning (n 270): model 39%, plain 46%, over at r 0.5 / 0.8 0.38 / 0.28
+  step merging (n 134): model 30%, plain 17%, over at r 0.5 / 0.8 0.67 / 0.33
+  step training (n 96): model 71%, plain 83%, over at r 0.5 / 0.8 0.57 / 0.25
+
+descriptors-off-Hazardous: ugi Hazardous, 500 projects tested
+  whole project: model 46%, baseline 46%, scored on 188 (forecast: model 188, baseline 221, both 188)
+  over at r 0.5 (nominal 0.50): model 0.48, baseline 0.55
+  over at r 0.8 (nominal 0.20): model 0.13, baseline 0.12
+  over at r 0.9 (nominal 0.10): model 0.10, baseline 0.05
+  step fine-tuning (n 270): model 46%, plain 46%, over at r 0.5 / 0.8 0.54 / 0.13
+  step merging (n 134): model 17%, plain 17%, over at r 0.5 / 0.8 0.33 / 0.33
+  step training (n 96): model 59%, plain 59%, over at r 0.5 / 0.8 0.33 / 0.12
+
+ugi, whole project: typical error, each run on what it forecast | on the 66 projects every run forecast, with the share over at r 0.8
+  descriptors on: 66 of 500 forecast, 40% | 40%, 0.27
+  descriptors off: 188 of 500 forecast, 46% | 46%, 0.16

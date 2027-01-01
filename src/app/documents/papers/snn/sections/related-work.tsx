@@ -180,20 +180,10 @@ export function RelatedWork() {
       </div>
       <p className="paper-todo">
         Columns of Table 1 that need a definition. <em>Structure mirrors a real system</em>: units and connections
-        correspond to the parts or variables of a real system and how they act on one another; partial where the
-        structure encodes rules about the system. <em>Grows with its input space</em>: new inputs add structure,
-        leaving the rest unchanged; partial where it grows for other reasons, such as capacity. <em>Units added
-        post-deployment</em>: units are added in use for the same inputs, such as a new method for an existing step,
-        keeping what was learned; partial where a modeller edits and rebuilds the structure, or units are added only
-        in training. <em>Units have a meaning</em>: each unit names a thing in the domain. <em>Each unit from its own
-        records</em>: a unit&rsquo;s parameters are fitted only on data recorded at that unit. <em>Weights split by
-        context</em>: a parameter can be broken down into the effects of the contexts of the records that formed
-        it. <em>New learning leaves the old untouched</em>: partial where forgetting is reduced, not
-        prevented. <em>Unused units kept</em>: a unit no longer used is kept with what it learned, as a memory ready
-        if what it learned recurs; partial where only some members keep them, or units are disabled rather than kept
-        whole. <em>Distributions carried forward</em>: partial
-        where only at one level or approximated. <em>Each metric combined its own way</em>: cost sums, for example,
-        and time takes the longest path.
+        correspond to the parts of a real system and how they act on one another. <em>Grows with its input
+        space</em>: new inputs add structure, leaving the rest unchanged. <em>Units added post-deployment</em>: units
+        are added in use for the same inputs, such as a new method for an existing step. <em>Weights split by
+        context</em>: a weight can be broken down into the effects of the contexts of the records that formed it.
       </p>
       <p className="paper-todo">
         No prior approach has a structure that mirrors a real system and also grows with its input space. Bayesian
@@ -386,16 +376,11 @@ export function RelatedWork() {
       </div>
       <p className="paper-todo">
         Columns of Table 2 that need a definition. <em>Process derived from the need</em>: the steps follow from what
-        is asked for, by a stated mapping. <em>Products passed between steps</em>: each step&rsquo;s output is
-        recorded as the next step&rsquo;s input. <em>Forecasts from records, per step</em>: each step&rsquo;s
-        expected outcome is estimated from records of its past executions, not set by estimate or standard.{' '}
-        <em>Eligibility by criteria</em>: who may take work is set by stated criteria on their record.{' '}
-        <em>Deviations located at the step</em>: a departure
-        from what was expected is traced to the step where it arose. <em>Effects attributed</em>: the effects of agent,
-        tool, material and method on an outcome are told apart; partial where causes are classed, as common or
-        special, rather than attributed to the resources involved. <em>Improvement credited</em>: whoever introduced a better method is
-        credited as others gain from it. <em>Process changed in use</em>: the process can change while in use,
-        keeping what was learned. Process repositories and evolutionary economics are discussed in the text, not compared in the table.
+        is asked for, by a stated mapping. <em>Forecasts from records, per step</em>: each step&rsquo;s outcome is
+        estimated from records of its past executions, not set by estimate or standard. <em>Effects attributed</em>:
+        the effects of each context on an outcome are told apart. <em>Improvement credited</em>: whoever introduced a
+        better method is credited as others gain from it. Process repositories and evolutionary economics are
+        discussed in the text, not compared in the table.
       </p>
       <p className="paper-todo">
         None derives the process from the need and also forecasts each step from records of its past executions.

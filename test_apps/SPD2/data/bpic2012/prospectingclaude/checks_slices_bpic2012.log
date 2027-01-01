@@ -1,0 +1,35 @@
+bpic2012 turnaround: 492 projects forecast by both in evaluation-turnaround.json; ratio error model 93%, baseline 85%, closer 213, further 279, p 0.003
+  by one attribute, the groups of 30 or more: n, ratio error model / baseline, closer / further, p; the attribute's spread of gains against 200 shuffles
+    application.amount (groups differ p 0.055):
+      10000 or more: 267, 85% / 81%, 110 / 157, p 0.005  LOSES
+      below 10000: 225, 105% / 94%, 103 / 122, p 0.230
+    takes file (groups differ p 0.005):
+      no: 309, 236% / 171%, 128 / 181, p 0.003  LOSES
+      yes: 183, 38% / 35%, 85 / 98, p 0.375
+    takes form (groups differ p 0.035):
+      yes: 386, 70% / 68%, 154 / 232, p 0.000  LOSES
+      no: 106, 328% / 300%, 59 / 47, p 0.285
+    takes lead (groups differ p 0.005):
+      no: 254, 65% / 59%, 98 / 156, p 0.000  LOSES
+      yes: 238, 146% / 135%, 115 / 123, p 0.650
+    takes missing (groups differ p 0.045):
+      no: 389, 137% / 114%, 163 / 226, p 0.002  LOSES
+      yes: 103, 39% / 38%, 50 / 53, p 0.844
+    takes offer (groups differ p 0.005):
+      yes: 272, 45% / 46%, 120 / 152, p 0.060
+      no: 220, 543% / 390%, 93 / 127, p 0.026
+  by two attributes: 52 cells of 30 or more, the model losing in 12
+    application.amount = 10000 or more and takes file = no: 153, 229% / 159%, 60 / 93, p 0.009
+    application.amount = 10000 or more and takes form = yes: 223, 71% / 68%, 86 / 137, p 0.001
+    application.amount = 10000 or more and takes lead = no: 150, 65% / 59%, 58 / 92, p 0.007
+    application.amount = 10000 or more and takes missing = no: 201, 137% / 110%, 79 / 122, p 0.003
+    takes file = no and takes form = yes: 203, 215% / 130%, 69 / 134, p 0.000
+    takes file = no and takes lead = no: 116, 235% / 124%, 33 / 83, p 0.000
+    takes file = no and takes missing = no: 309, 236% / 171%, 128 / 181, p 0.003
+    takes form = yes and takes lead = no: 254, 65% / 59%, 98 / 156, p 0.000
+    takes form = yes and takes missing = no: 283, 105% / 81%, 104 / 179, p 0.000
+    takes form = yes and takes offer = no: 114, 794% / 585%, 34 / 80, p 0.000
+    takes lead = no and takes missing = no: 179, 81% / 74%, 60 / 119, p 0.000
+    takes lead = no and takes offer = no: 58, 1625% / 803%, 12 / 46, p 0.000
+  6 attributes readable; groups differing in gain (p below 0.05): takes file, takes form, takes lead, takes missing, takes offer (by chance about 0.3)
+  pass mark: not read, the model not closer than the baseline overall

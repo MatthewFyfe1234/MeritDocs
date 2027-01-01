@@ -64,6 +64,73 @@ it is no better (180% against 139%; working_time).
 Dropping reasoned arcs or chaining each job's steps at random leaves the over at 0.22 to 0.23; each job one step, 0.28
 (master_sensitivity).
 
+### The estimate as the shop's plan
+
+On 2,879 steps with an estimate (plan-steps.txt) the estimated hours equal the recorded labour hours on 47% (repair 69%,
+maintenance 42%): the records copy the plan, and it wins by that, typical error 1% against the model's 10%, the model
+closer than the scaled estimate on 992 and further on 1,844. The model over at r 0.8 0.20. On the 1,491 steps whose
+record is more than 1% off the estimate the two are level: model 17%, estimate 24%, scaled estimate 17% (model closer on
+764, further on 726, p 0.34); maintenance level (p 0.96), repair the model ahead (92 against 57, p 0.005).
+
+The estimate refined by the records, in logs at the records' weight n / (n + k) (plan-refined.txt, 3,000 steps, every
+one with 200 or more past visits, so the weight is near 1): on the 1,744 off the estimate by more than 1%, the estimate
+25%, the records and the refined 19% each.
+
+### Labour booked at the estimate
+
+3,956 of 8,204 orders' labour hours equal their estimate within 1% (copied.txt). Against the forecast those run 0.09
+over r 0.8 with a median absolute log error of 0.06; the rest 0.31 and 0.17. Fitted with the copied records left out,
+the rest are forecast nearer on more orders (1,501 against 1,335, p 0.002) but with a slightly larger median error
+(0.179 against 0.164), and a truer upper end (over r 0.8 0.21 against 0.30): mixed at the middle, while the copied
+records narrow the spread the model learns.
+
+### The maintenance schedule
+
+77,489 maintenance orders with a scheduled date (schedule-plan.txt): the vehicle came in 8 or more days early on 44%,
+within 7 days on 22%, 8 to 60 days late on 21%, later on 13%; every one finished. In the sample, maintenance waits over
+r 0.8 0.13 when early or on time, 0.15 at 8 to 60 days late, 0.22 later; the work 0.14 to 0.15, then 0.18 and 0.21.
+Maintenance that comes in late runs over its forecast a little more often.
+
+A repair followed within 30 days of 31.4% of 72,285 maintenance orders (schedule-repair-chance.txt): 39.4% when 8 or
+more days early, 27.3% within 7, 23.8% at 8 to 60 days late, 21.1% later. Held to the vehicle's use (quarters of its
+meter and of its orders a year, 16 cells), the gap closes to 1 to 2 points: Brier 0.2154 at the base rate, 0.2097 by
+lateness, 0.1691 by use, 0.1689 by both. Early maintenance marks heavy use, not a cause of repairs.
+
+### A comeback as the work runs
+
+20,939 repairs with a comeback recorded (outcome-chance-comeback.txt): the chance of a comeback, read again once the
+repair has run past half, all or twice its forecast median, scores the same as the chance at the start (Brier 0.250
+each time). How long the repair runs says nothing of a comeback.
+
+### Outside work
+
+3,670 of 36,538 orders have outside work, a vendor's cost (outside-work-days.txt, outside-work-labour hours.txt).
+Within 17 shops and steps they run over r 0.8 more often, +8.9 points in days and +8.1 in labour hours; in days 1.44
+times the forecast against the shop's own (slower in 12 cells, quicker in 5, p 0.14), in labour hours 1.12 (p 0.63).
+
+### Terms
+
+2,875 terms, nearly all priority 3 (terms.txt): met 55%, the model's chance 49%, Brier 0.266 against the base rate's
+0.248 (skill −0.07). The chance runs too low at the bottom and too high at the top: chances under 0.2 met 37%, over
+0.8 met 73%.
+
+The actual over the term (terms-ratio.txt, 36,030 orders, no forecast): 46% under half the term, 4.5% on the due day,
+37% over twice it; priority 1, 16% on the day (217). The terms are a few days and the records whole days, so the bins
+near the term are empty; little sign of work paced to the due day. With the forecast held (terms.txt, "paced", 1,638
+terms), the slope on the log term is 0.05 (−3.09 to 0.87): the terms barely vary, so it cannot be read.
+
+### Nodes chosen together
+
+476 visits (claims.txt): the visit's log error against its distinct nodes −0.28, against its instances (orders of a
+kind counted each) −0.27; over r 0.8 0.35 in the quarter with most nodes and 0.32 in the rarest. Counting instances
+changes nothing; more orders in a visit do not make it run over more often.
+
+### The whole visit
+
+The whole visit's days against its forecast, 2,841 visits of a 3,000 sample (converging-days-whole.txt): the model over
+r 0.5, 0.8, 0.9 0.48, 0.23, 0.14, typical error 100%; the medians along the paths 0.52 over, 100%. Level on error, the
+model near calibration; on visits of four steps (289) the model 87% against 96%.
+
 ### Not usable
 
 The other order kinds as context (node_presence), the next order's kind (next_nodes: 14 of 16,801 visits add one after

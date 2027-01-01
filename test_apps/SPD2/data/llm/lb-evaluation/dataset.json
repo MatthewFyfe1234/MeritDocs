@@ -1,0 +1,19 @@
+{
+  "name": "Open LLM Leaderboard, its evaluation",
+  "description": "The Open LLM Leaderboard's evaluation as its own process: each project one request to evaluate a model, finished or failed; its queue and its run, timed by the requests and the harness, whether the job failed, and the harness version and GPUs as tools.",
+  "importer": "importers.import_lb_evaluation",
+  "operators": {"minutes": "time"},
+  "uses": {
+           "minutes": ["model.parameters", "model.precision", "model.weight type", "model.architecture", "model.type", "model.chat template", "model.sent by the owner", "model.failed before"],
+           "failed": ["model.parameters", "model.precision", "model.weight type", "model.architecture", "model.type", "model.chat template", "model.sent by the owner", "model.failed before"]
+  },
+  "fitting": {"matching": {"like cases": {"minutes": 20, "failed": 20}}},
+  "preparation": {"folds": {"kind": "time", "months": 2}},
+  "credit": {
+    "source": "Hugging Face, Open LLM Leaderboard: its requests and results datasets",
+    "url": "https://huggingface.co/datasets/open-llm-leaderboard/requests",
+    "citation": "Fourrier, C. et al. Open LLM Leaderboard v2, Hugging Face, 2024; its requests and results datasets, downloaded December 2026.",
+    "verify": "Check the datasets' licences before publishing."
+  },
+  "records": {"dated": "start", "elapsed": "minutes", "hours per unit": 0.016666666666666666}
+}

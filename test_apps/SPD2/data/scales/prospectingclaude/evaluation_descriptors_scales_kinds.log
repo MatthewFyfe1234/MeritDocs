@@ -35,4 +35,8 @@ descriptors-categorical-duration: scales duration, 500 projects tested
   step sj-response (n 21): model 35%, plain 38%, over at r 0.5 / 0.8 1.00 / 0.67
   step sj-ruling (n 26): model 243%, plain 147%, over at r 0.5 / 0.8 1.00 / 0.71
 
-scales: not scored together, scales: not to be compared, made before the forecasting code of 2026-12-29 11:50 and the others after: descriptors-on-duration.json, descriptors-off-duration.json
+scales, whole project: typical error, each run on what it forecast | on the 446 projects every run forecast, with the share over at r 0.8
+  on: 446 of 500 forecast, 56% | 56%, 0.43
+  numerical: 491 of 500 forecast, 59% | 58%, 0.41
+  categorical: 446 of 500 forecast, 56% | 56%, 0.43
+  off: 491 of 500 forecast, 59% | 58%, 0.41

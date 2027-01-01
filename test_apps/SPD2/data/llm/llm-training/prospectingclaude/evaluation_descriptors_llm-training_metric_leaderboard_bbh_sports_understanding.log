@@ -1,0 +1,29 @@
+
+descriptors-on-leaderboard_bbh_sports_understanding: llm-training leaderboard_bbh_sports_understanding, 500 projects tested
+  whole project: model 8%, baseline 14%, scored on 164 (forecast: model 311, baseline 164, both 164)
+  over at r 0.5 (nominal 0.50): model 0.46, baseline 0.24
+  over at r 0.8 (nominal 0.20): model 0.20, baseline 0.16
+  over at r 0.9 (nominal 0.10): model 0.07, baseline 0.15
+  step continuing (n 8): model 8%, plain 25%, over at r 0.5 / 0.8 0.33 / 0.00
+  step fine-tuning (n 307): model 11%, plain 16%, over at r 0.5 / 0.8 0.36 / 0.18
+  step from-scratch (n 39): model 9%, plain 16%, over at r 0.5 / 0.8 0.46 / 0.08
+  step merging (n 146): model 4%, plain 6%, over at r 0.5 / 0.8 0.35 / 0.17
+
+descriptors-off-leaderboard_bbh_sports_understanding: llm-training leaderboard_bbh_sports_understanding, 500 projects tested
+  whole project: model 11%, baseline 12%, scored on 321 (forecast: model 321, baseline 321, both 321)
+  over at r 0.5 (nominal 0.50): model 0.24, baseline 0.38
+  over at r 0.8 (nominal 0.20): model 0.08, baseline 0.09
+  over at r 0.9 (nominal 0.10): model 0.05, baseline 0.04
+  step continuing (n 8): model 24%, plain 25%, over at r 0.5 / 0.8 0.00 / 0.00
+  step fine-tuning (n 307): model 16%, plain 16%, over at r 0.5 / 0.8 0.25 / 0.07
+  step from-scratch (n 39): model 17%, plain 16%, over at r 0.5 / 0.8 0.32 / 0.00
+  step merging (n 146): model 6%, plain 6%, over at r 0.5 / 0.8 0.23 / 0.11
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: rarely exceeded at r 0.8 (0.08)
+      check baseline: rarely exceeded at r 0.8 (0.09)
+
+llm-training, whole project: typical error, each run on what it forecast | on the 311 projects every run forecast, with the share over at r 0.8
+  descriptors on: 311 of 500 forecast, 8% | 8%, 0.17
+  descriptors off: 321 of 500 forecast, 11% | 11%, 0.08
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check descriptors off: rarely exceeded at r 0.8 (0.08)

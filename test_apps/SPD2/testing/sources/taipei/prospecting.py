@@ -2,6 +2,7 @@
 taipei-...). Each one question, on the importer's records (data/taipei/RATIONALE.md) or, where the specification does
 not hold it, the source permits."""
 
+import random
 import re
 import statistics as st
 from collections import Counter, defaultdict
@@ -286,3 +287,191 @@ def _incentives(placebo=False):
                 beat += s is not None and s >= g
             print(f"    {k}: {g * 100:+.1f} points in uptake ({n} strata), shuffles as high {beat} of {SHUFFLES} "
                   f"(p {(beat + 1) / (SHUFFLES + 1):.3f})")
+
+
+def _as_context(name, group):
+    """A grouping of the buildings read as a context at Build and Approve occupancy (simulation.contexting explore,
+       with the fallback), against a run without made alongside, so nothing else need run first."""
+    import business
+    from simulation.contexting import explore
+    from simulation.prospecting import evaluate
+    M = business.load_model("taipei")
+    none = f"evaluation-days-{name}-none"
+    evaluate("taipei", none, "days", 300, contexts=False)
+    explore("taipei", "days", "days", 300, f"{none}.json", [],
+            labels={name: {(p, s): group.get(p, "?") for p in M["selections"] for s in ("build", "approve")}})
+
+
+def supervised():
+    """Three jobs, often one agent, as a context (2026-12-30, after testing.sources.taipei.supervisor: Build ran 1.22
+       times its forecast within the year where another firm than the designer supervised). Whether reading who
+       supervised sharpens the forecast of Build and Approve occupancy, not only marks the late ones. The supervisor
+       is named on the occupancy permit, but engaged before building begins, so known at the step's start."""
+    from testing.sources.taipei.source import extras
+    _as_context("supervisor", {p: "another" if v["supervisor"] == "other" else "the designer"
+                               for p, v in extras().items() if v["supervisor"]})
+
+
+def contractor_record():
+    """The contractor's record as a context (2026-12-30, after testing.sources.taipei.as_built: contractors persist in
+       building off the permit, 1 of 200 worlds as high, and those buildings run 1.33 times at Build). Known when
+       Build begins: the contractor's buildings whose occupancy was approved before it (the approve record's start
+       plus its days), their share more than 5% off the permit's floor area; with 3 or more such buildings, the
+       share above the share of all buildings approved by then ("often off") or not ("mostly as permitted"), else
+       unlabelled. The fair counterpart of off_permit, read on Build alone."""
+    from datetime import date, timedelta
+    import business
+    from testing.sources.taipei.source import extras
+    M = business.load_model("taipei")
+    x = extras()
+    off = {p: abs(v["built"] / v["permitted"] - 1) > 0.05 for p, v in x.items() if v["permitted"] and v["built"]}
+    day = lambda t: date.fromisoformat(str(t)[:10])
+    began, who, done = {}, {}, {}
+    for r in M["trace"]:
+        if r.metric != "days" or not r.time:
+            continue
+        if r.step == "build" and r.agents:
+            began[r.project], who[r.project] = day(r.time), next(iter(r.agents))
+        elif r.step == "approve" and isinstance(r.value, (int, float)):
+            done[r.project] = day(r.time) + timedelta(days=r.value)
+    import bisect
+    ended = sorted((d, p) for p, d in done.items() if p in off)
+    days_all, offs_all = [d for d, _ in ended], [0]
+    for _, q in ended:
+        offs_all.append(offs_all[-1] + off[q])
+    mine = defaultdict(lambda: ([], [0]))                # contractor: (end days, running count off)
+    for d, q in ended:
+        if q in who:
+            ds, cs = mine[who[q]]
+            ds.append(d)
+            cs.append(cs[-1] + off[q])
+    group = {}
+    for p, t in began.items():
+        n_all = bisect.bisect_left(days_all, t)
+        ds, cs = mine.get(who[p], ([], [0]))
+        n = bisect.bisect_left(ds, t)
+        if n >= 3 and n_all:
+            group[p] = "often off" if cs[n] / n > offs_all[n_all] / n_all else "mostly as permitted"
+    print(f"taipei: {len(group)} buildings with the contractor's record: "
+          + ", ".join(f"{k} {n}" for k, n in Counter(group.values()).most_common()), flush=True)
+    none = "evaluation-days-contractor-record-none"
+    from simulation.contexting import explore
+    from simulation.prospecting import evaluate
+    evaluate("taipei", none, "days", 300, contexts=False)
+    explore("taipei", "days", "days", 300, f"{none}.json", [],
+            labels={"contractor-record": {(p, "build"): g for p, g in group.items()}})
+
+
+def unoccupied():
+    """Failures kept (2026-12-30, data/taipei/testing-ideas.md, From EVIDENCE.md: Failures kept): the building permits
+       with no occupancy permit naming them, counted by permit year (the permit number's, Republic of China years
+       read as AD) before any is read as a failure: a recent permit may still be building, so the share is read
+       beside the years since; a permit whose months allowed (建築期限) have run out with no occupancy is the nearer
+       failure, shown apart. The source files' last occupancy permit dates the end of the records."""
+    from importers import import_taipei as I
+    occupied, last = {}, None
+    for r in I.records(I.OCCUPANCY):
+        p = I.permit(I.field(r, "原核發執照"))
+        d = I.day(I.field(r, "發照日期"))
+        if p and d:
+            occupied[p] = min(occupied.get(p, d), d)
+        if d and (last is None or d > last):
+            last = d
+    between = lambda a, b: (int(b[:4]) - int(a[:4])) * 12 + int(b[5:7]) - int(a[5:7])
+    n, none, lapsed = Counter(), Counter(), Counter()
+    met, missed = Counter(), Counter()
+    for r in I.records(I.BUILDING):
+        p = I.permit(I.field(r, "執照號碼"))
+        issued = I.day(I.field(r, "發照日期"))
+        if not p or not issued:
+            continue
+        year = issued[:4]
+        n[year] += 1
+        allowed = re.search(r"(\d+)\s*個月", I.field(r, "建築期限"))
+        if p not in occupied:
+            none[year] += 1
+            months = between(issued, last)
+            lapsed[year] += bool(allowed) and months > int(allowed[1])
+        elif allowed:
+            ok = between(issued, occupied[p]) <= int(allowed[1])
+            met[year] += ok
+            missed[year] += not ok
+    print(f"taipei: building permits with no occupancy permit, by year issued (the records end {last}): share with "
+          f"none | of those, past their months allowed")
+    for y in sorted(n):
+        if n[y] >= LEAST:
+            print(f"  {y}: {pct(none[y] / n[y])} of {n[y]} | {pct(lapsed[y] / none[y]) if none[y] else '-'}")
+    # (2026-12-30, after the first run: one permit in eight never occupied, dropping out of the past) the months
+    # allowed met by occupancy, among the occupied alone as the forecast's past reads them, and with the lapsed
+    # unoccupied counted as missed, over the years whose permits have mostly ended (to 2019)
+    done = [y for y in n if y <= "2019" and n[y] >= LEAST]
+    a, b, c = (sum(x[y] for y in done) for x in (met, missed, lapsed))
+    if a + b:
+        print(f"  the months allowed met, permits of {min(done)} to {max(done)}: among the occupied {pct(a / (a + b))} of "
+              f"{a + b}; the lapsed unoccupied counted as missed {pct(a / (a + b + c))} of {a + b + c}")
+
+
+def unoccupied_designers(least=5, shuffles=SHUFFLES):
+    """Harm floor (2026-12-30, SNN Assessing eligibility: a floor on performance): whether a designer's share of
+       building permits never occupied in the first half of the permits to 2019 (split at the median issue date)
+       carries to the second half, among designers with at least least permits in each. Read three ways: the rank
+       correlation between halves' shares; the second half's share among designers a floor would have excluded (the
+       first half's share at least twice the whole first half's) against the rest; and that gap's place among
+       shuffles of the first half's shares across the same designers. The contractor is named only on occupancy, so
+       the designer is the agent unoccupied permits name."""
+    from importers import import_taipei as I
+    occupied = {I.permit(I.field(r, "原核發執照")) for r in I.records(I.OCCUPANCY)}
+    rows = []
+    for r in I.records(I.BUILDING):
+        p, d = I.permit(I.field(r, "執照號碼")), I.day(I.field(r, "發照日期"))
+        who = re.sub(r"\s*[（(].*", "", I.field(r, "設計人")).strip()
+        if p and d and who and d[:4] <= "2019":
+            rows.append((d, who, p not in occupied))
+    middle = st.median(d for d, _, _ in rows)
+    n, bad = [Counter(), Counter()], [Counter(), Counter()]
+    for d, who, none in rows:
+        h = d > middle
+        n[h][who] += 1
+        bad[h][who] += none
+    whole = sum(bad[0].values()) / sum(n[0].values())
+    kept = sorted(w for w in n[0] if n[0][w] >= least and n[1][w] >= least)
+    first = [bad[0][w] / n[0][w] for w in kept]
+    second = [bad[1][w] / n[1][w] for w in kept]
+
+    def gap(shares):
+        out = [w for w, s in zip(kept, shares) if s >= 2 * whole]
+        if not out or len(out) == len(kept):
+            return None, 0
+        share = lambda ws: sum(bad[1][w] for w in ws) / sum(n[1][w] for w in ws)
+        return share(out) - share([w for w in kept if w not in set(out)]), len(out)
+
+    print(f"taipei: building permits to 2019 never occupied, by designer, halves split at {middle}; {len(kept)} "
+          f"designers with {least} or more permits in each half; the first half's share overall {pct(whole)}")
+    rho = spearman(first, second)
+    print(f"  rank correlation of the halves' shares: {rho:.2f}" if rho is not None else "  rank correlation: -")
+    g, out = gap(first)
+    if g is None:
+        print("  no designer at twice the first half's share, or every one")
+        return
+    rng = random.Random(0)
+    draws = []
+    for _ in range(shuffles):
+        s = first[:]
+        rng.shuffle(s)
+        x, _ = gap(s)
+        if x is not None:
+            draws.append(x)
+    above = sum(x >= g for x in draws) / len(draws) if draws else None
+    print(f"  a floor at twice the share would have excluded {out}; their second-half share less the rest's "
+          f"{g * 100:+.1f} points; shuffled first halves reach it {pct(above) if above is not None else '-'} of "
+          f"{len(draws)}")
+
+
+def off_permit():
+    """The product against its specification as a context (2026-12-30, after testing.sources.taipei.as_built: Build
+       ran 1.33 times its forecast within the year where the area as built was more than 5% off the permit's). The
+       area as built is known only at the end, so this is hindsight: the most the deviation could add were it seen
+       as it arose, an upper bound, not a forecast."""
+    from testing.sources.taipei.source import extras
+    _as_context("off-permit", {p: "off" if abs(v["built"] / v["permitted"] - 1) > 0.05 else "as permitted"
+                               for p, v in extras().items() if v["permitted"] and v["built"]})

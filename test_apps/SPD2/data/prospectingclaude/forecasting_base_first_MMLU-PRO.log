@@ -1,0 +1,14 @@
+
+descriptors-base-first-MMLU-PRO: llm-training MMLU-PRO, 500 projects tested
+  whole project: model 33%, baseline 28%, scored on 31 (forecast: model 316, baseline 31, both 31)
+  over at r 0.5 (nominal 0.50): model 0.61, baseline 0.55
+  over at r 0.8 (nominal 0.20): model 0.26, baseline 0.29
+  over at r 0.9 (nominal 0.10): model 0.16, baseline 0.19
+  step continuing (n 8): model 235%, plain 31%, over at r 0.5 / 0.8 0.75 / 0.50
+  step fine-tuning (n 301): model 21%, plain 63%, over at r 0.5 / 0.8 0.53 / 0.30
+  step from-scratch (n 33): model 70%, plain 86%, over at r 0.5 / 0.8 0.50 / 0.08
+  step merging (n 158): model 5%, plain 33%, over at r 0.5 / 0.8 0.56 / 0.27
+llm-training MMLU-PRO, the base's id read and let go last, the change fitted each weight shrunk: 137 models whose bases all carry the score
+  model 1.39, the copy 1.46 points; less the copy -0.06 (-0.07 to +0.06); closer on 72, further on 65
+  below the copy with its interval: no
+

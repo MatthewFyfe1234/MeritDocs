@@ -1,0 +1,11 @@
+
+descriptors-plus-base.leaderboard-MMLU-PRO-base.leaderboard-BBH-NatInt: ugi NatInt, 500 projects tested
+  whole project: model 15%, baseline 15%, scored on 227 (forecast: model 230, baseline 227, both 227)
+  over at r 0.5 (nominal 0.50): model 0.55, baseline 0.54
+  over at r 0.8 (nominal 0.20): model 0.27, baseline 0.26
+  over at r 0.9 (nominal 0.10): model 0.15, baseline 0.15
+  step fine-tuning (n 244): model 14%, plain 22%, over at r 0.5 / 0.8 0.52 / 0.22
+  step merging (n 189): model 13%, plain 32%, over at r 0.5 / 0.8 0.54 / 0.29
+  step training (n 67): model 38%, plain 75%, over at r 0.5 / 0.8 0.69 / 0.44
+
+ugi: not scored together, ugi: made before its build of 2026-12-30 21:28, to be run again: descriptors-on-NatInt.json, descriptors-off-NatInt.json

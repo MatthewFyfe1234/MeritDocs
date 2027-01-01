@@ -651,3 +651,186 @@ def domain():
                              f" {dict(Counter(given.values()))}")
     write("domain", lines)
 
+
+def issue_text():
+    """The issue's text as context (2026-12-30, data/etp/testing-ideas.md, From EVIDENCE.md: title words and issue
+       length, reactions before the claim). Known at posting: the title's first word that LEAST or more other titles
+       share (lower case, four letters or more, the kind's prefix left out), else "other"; the body's length in
+       thirds. Reactions are counted on the issue now, undated, so read as an upper bound: none, one or more. Each on
+       the draft's work and active hours, with the fallback and a placebo (the values shuffled), as domain reads its
+       contexts."""
+    import re
+    M, tasks, rec = load()
+    iss = issues()
+    tasks = [i for i in tasks if i in iss]
+    word = re.compile(r"[a-z]{4,}")
+    words = {i: word.findall(re.sub(r"^\s*(\[[^\]]*\]|[A-Z][A-Z0-9_]+:)", "", iss[i][0]["title"]).lower())
+             for i in tasks}
+    common = Counter(w for ws in words.values() for w in set(ws))
+    labels = {
+        "title word": {i: next((w for w in words[i] if common[w] > LEAST), "other") for i in tasks},
+        "issue length": thirds({i: len(iss[i][0].get("body") or "") for i in tasks}),
+        "reactions": {i: "none" if not (iss[i][0].get("reactions") or {}).get("total_count") else "one or more"
+                      for i in tasks}}
+    rng = random.Random(0)
+    lines = [f"etp, the issue's text as context on the draft, leave-one-out with the module names and the fallback,"
+             f" {len(tasks)} tasks; typical error (share over at r 0.8)"]
+    bar = Progress("etp issue text", len(tasks) * 2 * (1 + 2 * len(labels)))
+    with descriptor_fallback(("module", "module")):
+        for metric in ("work", "active"):
+            none = by_context(M, tasks, rec, "draft", metric, {i: "all" for i in tasks}, bar)
+            lines.append(f"\n  {metric}, none: {score(none)}, {len(none)} forecast")
+            for name, given in labels.items():
+                keys, vs = list(given), list(given.values())
+                rng.shuffle(vs)
+                real = by_context(M, tasks, rec, "draft", metric, given, bar)
+                fake = by_context(M, tasks, rec, "draft", metric, dict(zip(keys, vs)), bar)
+                lines.append(f"  {metric}, {name}: {score(real)} (placebo {score(fake)}); values"
+                             f" {dict(Counter(given.values()).most_common(12))}")
+    write("issue-text", lines)
+
+
+RECENT = 60                                              # days a delivery on a module counts as recent
+
+
+def _contexts_on(name, step, metric, labels, M, tasks, rec):
+    """Each label set as context on the step's metric, with the fallback and a placebo, as domain reads them."""
+    rng = random.Random(0)
+    lines = [f"etp, {name} as context on the {step}'s {metric}, leave-one-out with the module names and the fallback,"
+             f" {len(tasks)} tasks; typical error (share over at r 0.8)"]
+    bar = Progress(f"etp {name}", len(tasks) * (1 + 2 * len(labels)))
+    with descriptor_fallback(("module", "module")):
+        none = by_context(M, tasks, rec, step, metric, {i: "all" for i in tasks}, bar)
+        lines.append(f"  none: {score(none)}, {len(none)} forecast")
+        for label, given in labels.items():
+            keys, vs = list(given), list(given.values())
+            rng.shuffle(vs)
+            real = by_context(M, tasks, rec, step, metric, given, bar)
+            fake = by_context(M, tasks, rec, step, metric, dict(zip(keys, vs)), bar)
+            lines.append(f"  {label}: {score(real)} (placebo {score(fake)}); values {dict(Counter(given.values()))}")
+    return lines
+
+
+def continuing():
+    """Continuing one's own work (2026-12-30, data/etp/testing-ideas.md, From EVIDENCE.md): the claimant revising
+       their own pull request after review, against another committing to it too. Each delivered task's pull
+       request, its commits after the first review (the revise step's start): all by the pull request's author
+       ("own"), one or more by someone else ("another's too"), or none after the review. A label known only as the
+       revision runs, so read as a mark on the revise step's turnaround, with the fallback and a placebo."""
+    M, tasks, rec = load()
+    began = {r.project: datetime.fromisoformat(str(r.time)[:19]) for r in M["trace"]
+             if r.step == "revise" and r.metric == "turnaround" and r.time}
+    label = {}
+    for repo in E.REPOS:
+        folder = E.SOURCE / repo.replace("/", "__")
+        pulls = {p["number"]: p for p in json.loads((folder / "pulls.json").read_text(encoding="utf-8"))}
+        for x in json.loads((folder / "issues.json").read_text(encoding="utf-8")):
+            i = f"{E.PROJECT[repo]}-{x['number']}"
+            if i not in began or "pull_request" in x:
+                continue
+            tl = json.loads((folder / "timelines" / f"{x['number']}.json").read_text(encoding="utf-8"))
+            _, ok, pull = E.task(repo, x, tl, pulls, folder)
+            path = folder / "pulls" / f"{pull}-commits.json"
+            if not ok or pull not in pulls or not path.exists():
+                continue
+            author = (pulls[pull].get("user") or {}).get("login")
+            after = [(c.get("author") or {}).get("login") for c in json.loads(path.read_text(encoding="utf-8"))
+                     if datetime.fromisoformat(c["commit"]["author"]["date"][:19]) > began[i]]
+            label[i] = ("none after the review" if not after else "own" if all(a == author for a in after)
+                        else "another's too")
+    tasks = [i for i in tasks if i in label]
+    write("continuing", _contexts_on("continuing", "revise", "turnaround", {"continuing": label}, M, tasks, rec))
+
+
+def uptake():
+    """The record guiding others (2026-12-30, data/etp/testing-ideas.md, From EVIDENCE.md): after a quick delivery on
+       a module, do others claim that module's tasks sooner? Each task labelled at posting by the latest delivery
+       merged on its first named module in the RECENT days before: quick (its draft's work in the lowest third of
+       all tasks'), not quick, or none; as context on the draft's wait on the board (posting to claim), with the
+       fallback and a placebo. Only another's delivery counts: the claimant's own last delivery is left out."""
+    M, tasks, rec = load()
+    iss = issues()
+    posted = {i: datetime.fromisoformat(iss[i][0]["created_at"][:19]) for i in tasks if i in iss}
+    module = {i: next((x.values["module"] for x in M["selections"][i].instances.values() if x.node == "module"), None)
+              for i in tasks}
+    merged, claimant = {}, {}
+    for r in M["trace"]:
+        if r.project in rec and r.step == "merge" and r.metric == "turnaround" and r.time:
+            merged[r.project] = datetime.fromisoformat(str(r.time)[:19]) + timedelta(hours=r.value)
+        if r.project in rec and r.step == "draft" and r.metric == "work" and r.agents:
+            claimant[r.project] = min(r.agents)
+    work = {i: rec[i]["draft"]["work"] for i in tasks if "work" in rec[i]["draft"]}
+    cut = sorted(work.values())[len(work) // 3] if work else 0
+    label = {}
+    for j in tasks:
+        if j not in posted or not module[j]:
+            continue
+        prior = [(merged[i], i) for i in tasks if i != j and i in merged and module[i] == module[j]
+                 and claimant.get(i) != claimant.get(j)
+                 and posted[j] - timedelta(days=RECENT) <= merged[i] <= posted[j]]
+        if not prior:
+            label[j] = "none recent"
+        else:
+            last = max(prior)[1]
+            label[j] = "after a quick delivery" if work.get(last, cut + 1) <= cut else "after a slower delivery"
+    tasks = [i for i in tasks if i in label]
+    write("uptake", _contexts_on("uptake", "draft", "wait", {"uptake": label}, M, tasks, rec))
+
+
+def signals():
+    """Signals before the work (2026-12-30, data/etp/testing-ideas.md, From EVIDENCE.md): comments on the issue before
+       its claim (the timeline's commented events, by anyone, before the draft's start), counted first: none, one,
+       two or more; as context on the draft's wait, with the fallback and a placebo. A comment made just before the
+       claim may be the claim's own request, so the count is read beside its kind."""
+    M, tasks, rec = load()
+    claimed = {r.project: datetime.fromisoformat(str(r.time)[:19]) for r in M["trace"]
+               if r.step == "draft" and r.metric == "work" and r.time}
+    label = {}
+    for repo in E.REPOS:
+        folder = E.SOURCE / repo.replace("/", "__")
+        for x in json.loads((folder / "issues.json").read_text(encoding="utf-8")):
+            i = f"{E.PROJECT[repo]}-{x['number']}"
+            if i not in claimed or "pull_request" in x:
+                continue
+            tl = json.loads((folder / "timelines" / f"{x['number']}.json").read_text(encoding="utf-8"))
+            n = sum(1 for e in tl if e.get("event") == "commented" and e.get("created_at")
+                    and datetime.fromisoformat(e["created_at"][:19]) < claimed[i])
+            label[i] = "none" if n == 0 else "one" if n == 1 else "two or more"
+    tasks = [i for i in tasks if i in label]
+    write("signals", _contexts_on("comments before the claim", "draft", "wait", {"comments": label}, M, tasks, rec))
+
+
+def kind():
+    """The task's kind as a descriptor (2026-12-30, after gcongr and bound ran 0.13 to 0.17 more over within bands of
+       lines added, inequality proofs taking longer). The blueprint does not state a statement's form apart, so the
+       nearest known at posting is the task's kind, its title's prefix (importers.import_etp kind_of: ZETABOUND,
+       CHEBYSHEV, BKLNW), which the dataset holds but the forecast does not read. Each delivered task's turnaround
+       at each step, leave-one-out, as the other tests here form it, with the dataset's names and with the kind too
+       (categorical): each's typical error, over at r 0.8 and hours off (score), and the kind closer or further at
+       r 0.5 (sign test)."""
+    from simulation.scoring import sign_test
+    M, tasks, rec = load()
+    project = __import__("business.project", fromlist=["distribution"])
+    bar = Progress("etp kind", len(tasks))
+    rows = defaultdict(list)                             # step: [(actual, names' samples, with the kind's)]
+    for i in tasks:
+        bar.step()
+        past = [r for r in M["trace"] if r.project != i]
+        for s, got in rec[i].items():
+            a = got.get("turnaround")
+            if a is None:
+                continue
+            f = [project.distribution(s, "turnaround", i, past, M["selections"], M["mu"], M["T"], None, uses=u)
+                 for u in ({*NAMES}, {*NAMES, ("task", "kind")})]
+            if all(f):
+                rows[s].append((a, *f))
+    lines = ["etp turnaround: each delivered task's steps, the dataset's names against the names and the task's kind"]
+    for s, v in sorted(rows.items()):
+        if len(v) < 30:
+            continue
+        w = sum(abs(a - percentile(k, 0.5)) < abs(a - percentile(n, 0.5)) for a, n, k in v)
+        l = sum(abs(a - percentile(k, 0.5)) > abs(a - percentile(n, 0.5)) for a, n, k in v)
+        lines.append(f"  {s} ({len(v)}): names {score([(a, n) for a, n, _ in v])} | with the kind "
+                     f"{score([(a, k) for a, _, k in v])}; the kind closer {w}, further {l}, p {sign_test(w, l):.3g}")
+    write("kind", lines)
+

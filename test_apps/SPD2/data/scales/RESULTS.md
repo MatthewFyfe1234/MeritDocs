@@ -178,7 +178,7 @@ the cases'. On district judges alone (scales-district.txt; the 12 magistrates' c
 | Days to the answer | 0.7% | 98 | 0.03 |
 
 The quarter of judges holding conferences most hold them 20 points above like cases, the least 5 below. Knowing the
-judge does not sharpen the forecast of the ruling (84% against 85%). With the magistrates included, who close cases
+judge does not sharpen the forecast of the ruling (85%, the same as without). With the magistrates included, who close cases
 only where the parties consent, not at random (scales-judges.txt, 13,406 cases), conferences vary more (7.2%).
 
 ### What the upstream agent adds downstream
@@ -197,9 +197,10 @@ goes with the descriptors (36%, 14 days against 54). The other nine steps have n
 
 ### Steps that wait on others
 
-When a step that waits on others is ready (converging-duration.txt): 11,604 steps with two or more predecessors; the
-model, sampling each path, a little more accurate than each step at its median (46% against 49%), both too early, the
-more so the more paths converge (0.24 over at r 0.8 with two, 0.40 with four, 0.55 with six). A contested case is slow
+When a step that waits on others is ready (converging-duration.txt, rerun 2026-12-30 on 3,000 cases): 4,498 steps
+with two or more predecessors; the model, sampling each path, a little more accurate than each step at its median (47%
+against 50%), both too early, the more so the more paths converge (0.24 over at r 0.8 with two, 0.42 with four, 0.52
+with six). A contested case is slow
 on every track at once, and nothing in the data says which cases are.
 
 ### A job's steps added up
@@ -381,6 +382,49 @@ only where the defendant moved for time to answer:
 Service itself, due within 90 days of the complaint (FRCP 4(m), cases filed from 1 December 2015): kept in 97% of
 7,664 cases, 7 days at the median, quartiles 3 and 16. Only cases whose service the docket dates, so none that failed
 for want of it.
+
+### Monitoring and the plan revised
+
+20,498 steps that lasted their forecast median, read up to it (resets.txt): with a status hearing held, 0.43 over r 0.8
+against 0.39 (+4 points, +2 to +5); with a hearing or date reset, 0.38 against 0.42 (−3, −4 to −2), at answer and close
+alike, the summary judgment reply the exception (+18).
+
+### The court's dates as terms
+
+210 briefing terms (terms.txt; the base rate from terms already due before the fold): met 79%, the model's chance 58%,
+Brier 0.348 against the base rate's 0.171 (skill −1.03). Met about as often whatever the chance: under 0.2 met 82%,
+over 0.8 met 73%.
+
+Why (terms-ratio.txt, 477 terms, the actual over the term, no forecast): 62% are filed on the due day exactly, 6% in
+the 5% before it and 3% in the 5% after; 2.5% before half the term. Re-set terms are met on the day 71%. The brief is
+filed at the deadline, whatever the work, so its time is the term, which a forecast blind to the term cannot give.
+With the forecast held (terms.txt, "paced", 206 terms), the log actual moves with the log term at 0.94 (0.84 to 1.04),
+the responses as first set 1.01: the term sets the time.
+
+### Forecast again at the status hearing
+
+595 steps with a status hearing held inside them, forecast again on its day (reforecast.txt): typical error at the
+start 63% (over r 0.8 0.36), with the time elapsed known 39% (0.23), with the hearing known as well 40% (0.19), closer
+than elapsed alone on 262 against 258 (p 0.90). The hearing adds to the calibration at close (0.17 against 0.24) but
+not to the median; at the response to a motion to dismiss it moves every forecast the wrong way (21 of 21 further).
+The three listed (reforecast.txt, cases) show why: the hearing scales the forecast by 0.88 to 1.02, small shifts,
+each away from the actual, as the response is filed at its deadline, not by the hearing. The typical error moves only
+36% to 39%: 21 small shifts all one way, not a large harm.
+
+### The answer's second mode
+
+The answer's spread around its forecast has a second mode, 21% to 23% of answers far quicker (median 21 days against
+60) (modality-answer.txt). Read with the defendant's motion for more time to answer, or a waiver of service, the spread
+is unimodal (bootstrap share 0.29, the placebo 0.30), and the factor tells the two sides apart (Cramer's V 0.37, no
+shuffle as high); the agent does too (0.15, 1% of shuffles), the month not (0.15, 71%). The factor EVIDENCE.md named
+accounts for the second mode.
+
+### Holidays
+
+5,976 steps, 4,177 spanning a federal holiday weekday (calendar-holidays.txt): within each step and quarter of the
+span, each holiday weekday 1.10 times longer (correlation +0.35). As many ordinary weekdays drawn at random in each
+year (20 draws) give 1.09 (+0.33), as high as the holidays in 2 of 20: a longer step spans more weekdays of any kind,
+and the holidays add nothing beyond it.
 
 ## Reading
 

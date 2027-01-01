@@ -1,6 +1,7 @@
 moodle turnaround: 500 projects
   correlation: intraclass correlation of the steps' log errors within projects +0.09 (499 projects with 2+ steps); over r 0.8: steps 0.21, totals 0.24
   interaction: rank correlation of the project's log error with its distinct nodes -0.04, with how many others select the same nodes +0.09; over r 0.8 for the quarter with most nodes 0.19, the rarest quarter 0.18
+  interaction, by the selection's instances: rank correlation +0.01; over r 0.8 for the quarter with most instances 0.24
   order: the elapsed value, along paths 60% (over 0.24) against the steps' sum 60% (over 0.24); projects whose steps overlapped 0%
   percentiles: totals over the r 0.8 of the sum 0.24, over the sum of r 0.8s 0.23 (nominal 0.20); the sum of r 0.8s 1.05 times the r 0.8 of the sum (median)
   warning, half the steps done (500 projects, overruns 24%): any step over: raised 30%, followed by an overrun 68%, catching 85% of overruns; their sum over: raised 24%, followed by an overrun 81%, catching 82% of overruns

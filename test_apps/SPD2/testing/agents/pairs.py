@@ -40,7 +40,11 @@ from simulation.progress import Progress
 SHUFFLES, PLANTS, PLANTED = 200, 40, (0.05, 0.1, 0.2)
 # the partner's step, the steps read (None, every other) and the client's step, if any
 PARTNERS = {"washington": ("start", None, "bid"), "taipei": ("apply", ("build",), None),
-            "scales": ("complaint", ("mtd-ruling", "sj-ruling", "close"), None)}
+            "scales": ("complaint", ("mtd-ruling", "sj-ruling", "close"), None),
+            # (2026-12-30) the developer with the reviewer, integrator and tester; the inspector with the operator who
+            # abates; the loans' completer with the validator; the machinist with the machining check
+            "moodle": ("develop", ("peer-review", "integrate", "test"), None), "msha": ("inspect", ("abate",), None),
+            "bpic2012": ("complete", ("validate",), None), "levy": ("machining", ("machining-qc",), None)}
 
 
 class Pairs:

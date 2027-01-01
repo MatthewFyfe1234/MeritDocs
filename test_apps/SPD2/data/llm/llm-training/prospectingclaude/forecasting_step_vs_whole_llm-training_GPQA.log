@@ -1,6 +1,6 @@
-llm-training GPQA: 160 models both forecast; the median error in points, model | baseline
-  all: 1.33 | 3.92; the two more than 5 points apart on 53 (33%)
-  by method: finetuning 2.07 | 5.37 (n 101); merge 0.70 | 2.35 (n 52); scratch 3.15 | 0.39 (n 7)
-  by base scored: no 1.15 | 1.45 (n 17); yes 1.35 | 4.36 (n 143)
-  by bases: 0 3.15 | 0.39 (n 7); 1 1.85 | 5.03 (n 69); 2+ 1.18 | 3.41 (n 84)
-  by size band: 0 1.75 | 6.26 (n 37); 1 1.12 | 4.03 (n 33); 2 1.03 | 2.01 (n 59); 3 3.24 | 6.49 (n 27); 5 6.58 | 5.95 (n 4)
+llm-training GPQA: 144 models both forecast; the median error in points, model | baseline
+  all: 1.64 | 3.36; the two more than 5 points apart on 36 (25%)
+  by method: finetuning 2.63 | 4.34 (n 90); merge 0.83 | 2.41 (n 48); scratch 1.31 | 1.72 (n 6)
+  by base scored: no 2.69 | 2.69 (n 53); yes 1.15 | 4.36 (n 91)
+  by bases: 0 2.69 | 2.18 (n 38); 1 2.09 | 5.48 (n 47); 2+ 1.07 | 3.36 (n 59)
+  by size band: 0 1.75 | 4.70 (n 25); 1 1.86 | 2.57 (n 39); 2 1.43 | 2.57 (n 52); 3 1.27 | 7.94 (n 25); 5 3.05 | 4.14 (n 3)

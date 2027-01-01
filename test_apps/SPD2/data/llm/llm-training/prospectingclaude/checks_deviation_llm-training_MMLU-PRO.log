@@ -1,0 +1,16 @@
+llm-training MMLU-PRO: 316 models forecast in descriptors-on-MMLU-PRO.json, at r 0.9 and below its mirror
+  gone from the hub:
+    above the forecast's r 0.9: 19 of 78 (0.24), the rest 0.44; -0.20, p 0.002
+    below the forecast's r 0.1: 44 of 84 (0.52), the rest 0.34; +0.18, p 0.004
+    within: 61 of 154
+  naming the benchmark's source data:
+    above the forecast's r 0.9: 0 of 7 (0.00), the rest 0.02; -0.02, p 0.687
+    below the forecast's r 0.1: 0 of 17 (0.00), the rest 0.03; -0.03, p 0.475
+    within: 1 of 27
+  gone from the hub by quarter of the score (SNN.md 72), above the forecast's r 0.9 against the rest of the quarter:
+    quarter 1: above 0 of 3 (0.00), the rest 34 of 76 (0.45)
+    quarter 2: above 2 of 10 (0.20), the rest 21 of 69 (0.30)
+    quarter 3: above 11 of 27 (0.41), the rest 37 of 52 (0.71)
+    quarter 4: above 6 of 38 (0.16), the rest 13 of 41 (0.32)
+  pooled over the quarters, above less expected -10.7 models, p 0.001: kept more often, the score held fixed
+  above gone more often, by 0.05 or more, p 0.05 or below, and not below likewise: no (SNN.md 68 counts the scores)

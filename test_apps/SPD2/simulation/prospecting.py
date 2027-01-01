@@ -183,7 +183,8 @@ PREFIXES = {"levy": ("levy", "levy"), "pharma": ("pharma", "pharma"), "lade": ("
             "sf": ("sf-buildings", "sf_buildings"), "bpic": ("bpic2012", "bpic2012"), "scales": ("scales", "scales"),
             "moodle": ("moodle", "moodle"), "msha": ("msha", "msha"), "hot": ("hot", "hot"),
             "wahis": ("wahis", "wahis"), "etp": ("etp", "etp"), "trees": ("nyc-trees", "nyc_trees"),
-            "taipei": ("taipei", "taipei"), "washington": ("washington", "washington")}
+            "taipei": ("taipei", "taipei"), "washington": ("washington", "washington"),
+            "lbeval": ("lb-evaluation", "lb_evaluation")}
 
 # The tasks across datasets, which no dataset's folder holds: (dataset or None, "module:function" in testing)
 TASKS = {**{f"trust-{t}": (None, f"checks.trust:{t}") for t in ("gates", "rounding", "consistency", "deliveries")},

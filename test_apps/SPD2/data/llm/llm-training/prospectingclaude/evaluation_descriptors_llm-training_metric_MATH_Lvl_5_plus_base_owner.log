@@ -9,4 +9,9 @@ descriptors-plus-base.owner-MATH Lvl 5: llm-training MATH Lvl 5, 500 projects te
   step from-scratch (n 33): model 44%, plain 60%, over at r 0.5 / 0.8 0.67 / 0.25
   step merging (n 158): model 19%, plain 97%, over at r 0.5 / 0.8 0.66 / 0.44
 
-llm-training: not scored together, llm-training: made before its build of 2026-12-29 11:38, to be run again: descriptors-on-MATH Lvl 5.json, descriptors-off-MATH Lvl 5.json
+llm-training, whole project: typical error, each run on what it forecast | on the 316 projects every run forecast, with the share over at r 0.8
+  on: 316 of 500 forecast, 31% | 31%, 0.42
+  plus base.owner: 316 of 500 forecast, 30% | 30%, 0.42
+  off: 322 of 500 forecast, 100% | 100%, 0.57
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check off: exceeded at r 0.8 in 0.57

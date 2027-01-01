@@ -86,9 +86,32 @@ Added 2026-12-28, after 13's result, before any run of it.
     to 25% of actuals fall over it, in 8 and at each share of 9. Expected to come nearer 20% and miss at 750M and
     1B, where the error jumps from the size below (the part-trained 750M).
 
+Added 2026-12-29, after llm-training/SNN.md 74 (the measurement's floor), before any run of it.
+
+15. The seeds as a floor (`noise_floor datadecide <benchmark> repeats step=pretrain`): each model's three seeds at
+    the end of training, their standard deviation over √3, as the floor of a forecast of its score, against the
+    evaluation's typical ratio error there, on each of the ten benchmarks. Pass if twice its floor or more on each.
+    Expected not to pass on most: at small sizes the seeds move a score by about as much as the forecast misses.
+
+Added 2026-12-29, before any run of it (data/llm/CLAIMS.md 23). Not tested, CLAIMS.md 24: every model is trained to
+five times Chinchilla's tokens per parameter, so the ratio never varies.
+
+16. A finer record part way (`datadecide.proxies`): at 10%, 25% and 50% of training, the 25 recipes of a size ranked
+    by the probability given the correct answer (per character) and by accuracy, each against the final accuracy, by
+    benchmark and size. Pass if at 10% the probability's rank correlation is above the accuracy's, its interval above
+    zero. Expected to pass: early accuracy sits near chance on most benchmarks, where the probability still moves.
+
+Added 2026-12-29, before any run of it (data/llm/CLAIMS.md 55). Seen by then: each size has the default seed and
+two others, the same three across its 25 recipes (large aux 2 and 3 at 1B, small aux 2 and 3 below).
+
+17. The kind of seed (`datadecide.seeds`): at the end of training, each seed's score less its model's mean, the
+    variance of the seeds' mean deviations over the recipes of a size, summed over sizes and benchmarks, against
+    1,000 shuffles of the seeds within each model. Pass if above 95% of them. Expected not to pass: a seed sets the
+    initial weights and the data's order, and the data differs by recipe.
+
 ## Results
 
-Run 2026-12-23 on the master with checkpoints. Output in data/prospectingclaude/small-runs.txt and
+Run 2026-12-23 on the master with checkpoints, every test rerun 2026-12-29 after the rebuild. Output in data/prospectingclaude/small-runs.txt and
 data/datadecide/prospectingclaude.
 
 ### 1. Choosing from small runs: not passed
@@ -105,9 +128,9 @@ cost is 0.05 to 4.68 points, not falling steadily with size.
 
 ### 3. A recipe's parts carry it: not passed
 
-`small_runs forecast`: all 25 1B recipes forecast from the smaller sizes; typical error 2.3% against 2%, pairs ordered
-as the actual 83%. The 2% was set after the evaluation's errors were seen, so the miss is a miss, not near a pass. The
-83% matches ranking at 150M alone (test 1): the model adds nothing to that simple rule here.
+`small_runs forecast`: all 25 1B recipes forecast from the smaller sizes; typical error 5.9% against 2%, pairs ordered
+as the actual 86%. The forecasts run high, 3 to 5 points over each of the five leading recipes. The 2% was set after the
+evaluation's errors were seen, so the miss is a miss. The 86% is a little above ranking at 150M alone (83%, test 1).
 
 ### 4. Early reads late: passed
 
@@ -122,15 +145,16 @@ The plain median ignores size, so this is a weak rival; test 5 sets the model ag
 
 ### 5. Against the size below: not passed, as expected
 
-`small_runs below`, 300 projects from 8M: the model's median error 0.27 points below the copy's (−0.57 to −0.06), level
-with the copy and shift (+0.05, −0.21 to +0.29). The model is ahead at 60M, 90M and 1B, behind at 530M and 750M. The
+`small_runs below`, 300 projects from 8M: the model's median error level with the copy's (+0.14 points, −0.24 to
++0.68), and 0.47 points behind the copy and shift (+0.07 to +1.03). Against the copy the model is ahead at 8M, 14M,
+60M, 90M and 1B, behind from 150M to 750M (8.00 to 11.92 points from 300M, against the copy's 1.57 to 4.15). The
 750M models are part-trained (RATIONALE.md, Quality), which the copy from them at 1B and the model at 750M both miss.
 Pairs ordered as the actual: the copy at or above the model from 90M.
 
 ### 6. Against a scaling fit: not passed
 
-`small_runs fit`, the same projects: the model's median error 0.21 points below the fit's (−0.46 to +0.07), level. The
-fit orders pairs at least as well at every size.
+`small_runs fit`, the same projects: the model's median error 0.20 points above the fit's (−0.18 to +0.76), level. The
+fit orders pairs at least as well at every size but 14M.
 
 ### 7. The link broken, a control: passed
 
@@ -140,8 +164,8 @@ scores at a size lie close together: the level comes from the size, the order fr
 ### 8. SNN's form against the copy (`small_runs incoming`): not passed
 
 Run 2026-12-28. The fitted form's median error, pooled over sizes, is 0.46 points below the copy's (−0.67 to −0.13)
-and level with the copy and shift (−0.14, −0.23 to +0.13). Beside it, level with the model (−0.19, −0.37 to +0.20).
-At 1B it misses by 8.27 points, the copy 6.99, the model 1.35, as 750M is part-trained. Its r 0.8 is too narrow:
+and level with the copy and shift (−0.14, −0.23 to +0.13). Beside it, ahead of the model (−0.60, −1.11 to −0.12).
+At 1B it misses by 8.27 points, the copy 6.99, the model 3.47, as 750M is part-trained. Its r 0.8 is too narrow:
 44% of actuals fall outside it, against 20%. Fitting the weight on the incoming score adds nothing to a shift of 1.
 
 ### 9. A model's own checkpoint (`small_runs checkpoint`): not passed
@@ -149,14 +173,14 @@ At 1B it misses by 8.27 points, the copy 6.99, the model 1.35, as 750M is part-t
 Run 2026-12-28, 225 models at each share. Against the copy, the fitted form is ahead at every share: 3.91 points
 (−4.36 to −3.36) at 10%, 1.75 (−2.21 to −1.16) at 25%, 0.93 (−1.11 to −0.74) at 50%. Against the copy and shift it
 is 0.19 points behind at 10% (+0.02 to +0.37) and level at 25% and 50%. The model, which reads no checkpoint, is
-level with it at 10% and behind at 25% (+0.51) and 50% (+0.73). Its r 0.8 is too narrow: 41% to 50% fall outside. A
+level with it at 10% and 25% and behind at 50% (+0.18, +0.02 to +0.34). Its r 0.8 is too narrow: 41% to 50% fall outside. A
 checkpoint is worth reading, and the smaller size's gain to the end reads it as well as a fitted weight.
 
 ### 10. A new recipe from its parts (`small_runs unseen`): not passed
 
 Run 2026-12-28. 144 of the 300 forecast with the recipe's own records left out; the other 156 share no corpus, filter
-or mix with another recipe. Pooled, level with the level (−0.22 points, −0.66 to +0.25) and with the model, which
-sees the recipe (+0.02, −0.19 to +0.21). At 1B, 64% of pairs ordered as the actual, under the 75%, as expected. The
+or mix with another recipe. Pooled, level with the level (+0.46 points, −0.30 to +1.55) and with the model, which
+sees the recipe (+0.16, −0.47 to +0.47). At 1B, 65% of pairs ordered as the actual, under the 75%, as expected. The
 level has no pairs, as it gives every recipe at a size the same score. Half the recipes have no parts to forecast
 from, and on the rest the parts forecast no better than the size alone.
 
@@ -165,9 +189,9 @@ from, and on the rest the parts forecast no better than the size alone.
 Run 2026-12-28, the 25 recipes at 1B. The two parties' means rank the recipes alike at only +0.28 (rank
 correlation), so the parties do pull apart, unlike the hub's. Knowledge's best is DCLM-Baseline (QC FW 10%) at
 56.14; the forecasts pick DCLM-Baseline (QC 7%, FW3), 0.59 short. Commonsense's best is Falcon+CC (QC Orig 10%) at
-64.37; the forecasts pick DCLM-Baseline (QC 7%, FW2), 2.09 short, so the pass fails on commonsense. The picks differ,
-and each costs the other party 5.65 and 0.51. From 150M's actual alone the picks cost 3.32 and 2.46: the forecasts
-choose better for both parties.
+64.37; the forecasts pick DCLM-Baseline (QC 20%), 1.31 short, so the pass fails on commonsense. The picks differ,
+and each costs the other party 5.65 and 1.00. From 150M's actual alone the picks cost 3.32 and 1.31: the forecasts
+choose better for knowledge, the same for commonsense.
 
 ### 12. Two incoming metrics at once (`small_runs both`): not passed
 
@@ -179,14 +203,37 @@ Adding a second input with a fitted weight lets a bad input in; the model's own 
 
 ### 13. An r 0.8 in proportion to the score (`small_runs relative`): not passed, as expected
 
-Run 2026-12-28. Over the r 0.8 in proportion: 44% in 8, and 50%, 40% and 41% at 10%, 25% and 50% of training,
-against 44%, 50%, 41% and 42% in points. Scaling the band changes nothing: it is too narrow because it is read from
+Run 2026-12-28. Over the r 0.8 in proportion: 44% in 8, and 50%, 43% and 43% at 10%, 25% and 50% of training,
+against 44%, 50%, 44% and 44% in points. Scaling the band changes nothing: it is too narrow because it is read from
 the fit's own residuals, a size below, not because of its scale.
 
 ### 14. An r 0.8 from past forecast errors (`small_runs calibrated`): not passed
 
-Run 2026-12-28. Over it: 45% in 8, and 33%, 39% and 36% at 10%, 25% and 50% of training, against 43% to 45% from the
+Run 2026-12-28. Over it: 45% in 8, and 33%, 38% and 38% at 10%, 25% and 50% of training, against 43% to 45% from the
 fit's residuals. By size the share is near 0% or near 100%, 0% at one size and 100% at the next: the recipes at a size
 miss together, all high or all low, so their errors at one size say little of the next. The miss is a shift common
 to every recipe at a size; a band for it would be read from how that shift varies between sizes, not from the
 recipes.
+
+### 15. The seeds as a floor (`noise_floor datadecide <benchmark> repeats step=pretrain`): passed, against the expectation
+
+Run 2026-12-29, 350 models, three seeds each, at the end of training. The evaluation's typical ratio error against the
+seeds' floor as a share of the score: HellaSwag 7.4x, arc_easy 5.3x, MMLU 4.9x, PIQA 4.8x, CSQA 3.7x, OpenBookQA and
+SocialIQA 3.1x, BoolQ 2.9x, arc_challenge 2.7x, Winogrande 2.3x; twice or more on all ten. No interval, as the saved
+run keeps no projects. The seeds do not account for the forecast's misses: averaged over three, they move a score
+by a third or less of what the forecast misses by, so most of the error is between recipes and sizes.
+
+### 16. A finer record part way (`datadecide.proxies`): passed, narrowly
+
+Run 2026-12-29, the 25 recipes ranked within each size and benchmark. At 10% of training (121 cells; 4M and 10M have
+no checkpoint that early) the probability of the correct answer ranks the recipes' final accuracy at +0.64, accuracy
+itself at +0.54; paired, +0.02 (+0.00 to +0.06), above in 73 of 121, passed at the edge. The gain sits at the small
+sizes (8M +0.12, 60M +0.10, 90M +0.14; 1B +0.01). By 25% the two are level, and by 50% accuracy is ahead (−0.05,
+−0.12 to −0.03), most at the smallest sizes. Normalised over the choices, the probability is level at 10% and behind
+later. A finer record of the product tells the end better only early, while accuracy still sits near chance.
+
+### 17. The kind of seed (`datadecide.seeds`): not passed, as expected
+
+Run 2026-12-29, 3,850 models with three seeds at the end, 154 sizes by benchmark. The seeds' deviation shared across
+a size's recipes is 1.1 times the shuffles' median, above 65% of them. No seed is lucky across recipes (each within
+a quarter of a point at every size): the seeds' spread is noise of each run, so 15's floor reads it rightly.

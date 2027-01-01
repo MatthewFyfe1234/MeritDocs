@@ -1,0 +1,13 @@
+
+descriptors-less-base.W/10-Direct-W/10-Direct: ugi W/10-Direct, 500 projects tested
+  whole project: model 27%, baseline 27%, scored on 266 (forecast: model 267, baseline 266, both 266)
+  over at r 0.5 (nominal 0.50): model 0.68, baseline 0.68
+  over at r 0.8 (nominal 0.20): model 0.45, baseline 0.44
+  over at r 0.9 (nominal 0.10): model 0.25, baseline 0.25
+  step fine-tuning (n 239): model 29%, plain 40%, over at r 0.5 / 0.8 0.71 / 0.48
+  step merging (n 184): model 22%, plain 31%, over at r 0.5 / 0.8 0.76 / 0.53
+  step training (n 77): model 26%, plain 25%, over at r 0.5 / 0.8 0.47 / 0.22
+
+ugi: not scored together, ugi: made before its build of 2026-12-30 21:28, to be run again: descriptors-on-W/10-Direct.json, descriptors-off-W/10-Direct.json
+
+ugi: not scored together, ugi: made before its build of 2026-12-30 21:28, to be run again: descriptors-off-W/10-Direct.json

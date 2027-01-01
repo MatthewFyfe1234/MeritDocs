@@ -55,6 +55,27 @@ def contested(M, metric):
     return {(r.project, r.step): "contested" if r.project in hit else "not" for r in M["trace"] if r.metric == metric}
 
 
+def more_time(M, metric):
+    """The courts (2026-12-30, data/scales/testing-ideas.md, From EVIDENCE.md: A spread still multimodal): the factor
+       EVIDENCE.md names for the answer's second mode, more time or a waiver. At the answer: "more time" where the
+       defendant moved for more time to answer before answering (testing.sources.scales.deadlines, its rule), else
+       "waived" where service was waived (a waiver entry), else "neither"; other steps unlabelled. Filed during the
+       step, so known only within it."""
+    from testing.sources.scales.deadlines import BY_DEFENDANT, FOR_ANSWER, entries
+    from datetime import date
+    docket = entries()
+    out = {}
+    for r in M["trace"]:
+        if r.metric != metric or r.step != "answer" or not r.time:
+            continue
+        a, es = date.fromisoformat(str(r.time)[:10]), docket.get(r.project, ())
+        asked = any("motion_for_time_extension" in e["labels"] and e["date"] <= a and FOR_ANSWER.search(e["text"])
+                    and BY_DEFENDANT.search(e["text"]) for e in es)
+        waived = any("waiver" in e["labels"] and e["date"] <= a for e in es)
+        out[(r.project, r.step)] = "more time" if asked else "waived" if waived else "neither"
+    return out
+
+
 # dataset: (metric, {context: builder(M, metric) -> {(project, step): value}})
 generic = lambda kind: lambda M, metric: labels(M, metric, kind)
 RUNS = {"moodle": ("turnaround", {"weekday": generic("weekday")}),
@@ -64,7 +85,8 @@ RUNS = {"moodle": ("turnaround", {"weekday": generic("weekday")}),
         "levy": ("hours", {"weekday": generic("weekday"), "worker": generic("agent")}),
         "msha": ("days", {"office": generic("agent"), "contested": contested}),
         "pharma": ("hours", {"weekday": generic("weekday")}),
-        "scales": ("duration", {"month": generic("month"), "agent": generic("agent")}),   # the step's, often a lawyer
+        "scales": ("duration", {"month": generic("month"), "agent": generic("agent"),    # the step's, often a lawyer
+                                "more time": more_time}),
         "sf-buildings": ("days", {"month": generic("month"), "contractor": generic("agent")}),
         "wahis": ("days", {"month": generic("month"), "reporter": generic("agent")}),
         "cincinnati-fleet": ("days", {"weekday": generic("weekday"), "shop": generic("agent")}),     # 2026-12-23

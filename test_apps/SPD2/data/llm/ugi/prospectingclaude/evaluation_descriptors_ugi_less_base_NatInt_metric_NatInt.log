@@ -1,0 +1,13 @@
+
+descriptors-less-base.NatInt-NatInt: ugi NatInt, 500 projects tested
+  whole project: model 22%, baseline 21%, scored on 228 (forecast: model 231, baseline 228, both 228)
+  over at r 0.5 (nominal 0.50): model 0.68, baseline 0.66
+  over at r 0.8 (nominal 0.20): model 0.27, baseline 0.25
+  over at r 0.9 (nominal 0.10): model 0.15, baseline 0.14
+  step fine-tuning (n 244): model 20%, plain 22%, over at r 0.5 / 0.8 0.68 / 0.18
+  step merging (n 189): model 22%, plain 32%, over at r 0.5 / 0.8 0.66 / 0.33
+  step training (n 67): model 43%, plain 74%, over at r 0.5 / 0.8 0.78 / 0.49
+
+ugi: not scored together, ugi: made before its build of 2026-12-30 21:28, to be run again: descriptors-on-NatInt.json, descriptors-off-NatInt.json
+
+ugi: not scored together, ugi: made before its build of 2026-12-30 21:28, to be run again: descriptors-off-NatInt.json

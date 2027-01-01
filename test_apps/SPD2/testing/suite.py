@@ -27,11 +27,13 @@
        modality wahis
 
    A test is taken off the list once it has run, whether it ended well or failed; put back, it runs again. One that
-   prints nothing counts as failed, and one ended from outside as stopped. A line starting with # is passed over. A line
+   prints nothing counts as failed, and one ended from outside as stopped. One holding more than CAP GB is stopped and
+   counted as failed (2026-12-30, after a 7 GB test left the computer without memory and it crashed): run it on fewer
+   projects. A line starting with # is passed over. A line
    saying wait holds the tests below it, in that queue, until those above have ended, for tests that read others'
    results. A test of READERS, one that reads others' saved outputs, waits on its own, wherever it is listed, until
    every test not of READERS and not held by a wait, in any queue, on its dataset or naming none, has ended
-   (2026-12-29; a reader naming no dataset waits on every one). Both files are read again whenever they are saved.
+   (2026-12-29; a reader naming no dataset waits on those READS_FROM lists, else on every one, 2026-12-30). Both files are read again whenever they are saved.
 
    A test's output goes to <test>.log and its progress to <test>.err, in the prospectingclaude/ folder of the dataset
    it names, else data/prospectingclaude/. testing/status.txt shows what is running and what failed, and
@@ -73,10 +75,12 @@ QUEUE = re.compile(r"^([A-Za-z][\w -]*):$")
 WAIT = "wait"
 # the tests that read others' saved outputs, by module, held until every other test on their dataset has ended
 # (see reads, holding)
-READERS = {"evaluation.prospecting", "agents.hardening", "checks.late_blocks", "checks.proper_scores", "checks.tally",
-           "forecasting.conformal", "forecasting.plan_paired", "forecasting.points", "forecasting.step_vs_whole",
+READERS = {"evaluation.prospecting", "agents.hardening", "checks.fold_misses", "checks.late_blocks",
+           "checks.proper_scores", "checks.slices", "evaluation.group_out", "checks.tally", "forecasting.screen", "forecasting.siblings",
+           "forecasting.conformal", "forecasting.plan_paired", "forecasting.points", "forecasting.step_vs_whole", "forecasting.two_steps",
            "forecasting.where_level", "sources.dslib_it.planned", "sources.moodle.self_selection",
-           "sources.pharma.prospecting", "sources.sf_buildings.prospecting"}
+           "sources.dslib_construction.risk_analysis",
+           "sources.pharma.prospecting", "sources.sf_buildings.prospecting", "forecasting.subtask_model"}
 SETTLE = 4                                               # seconds a file is left unsaved before it is read
 ROUND = 2                                                # seconds between rounds
 
@@ -229,6 +233,51 @@ def home(test):
                 None) if len(words) > 1 and words[1].strip("./\\*") == words[1] else None
 
 
+def constant(path, name, default=None):
+    """A module's constant, read from its source, not imported (which would load the model's code into the suite)."""
+    import ast
+    tree = ast.parse((ROOT / path).read_text(encoding="utf-8"))
+    return next((ast.literal_eval(n.value) for n in tree.body if isinstance(n, ast.Assign)
+                 and any(getattr(t, "id", None) == name for t in n.targets)), default)
+
+
+PREFIXES = constant("simulation/prospecting.py", "PREFIXES", {})     # {prefix: (dataset, package)}
+
+# (2026-12-30) the readers naming no dataset, by module or prospecting task, and the list in a source naming the
+# datasets each reads: its keys, or each entry's first; a glob, the datasets holding a file it reads
+READS_FROM = {"checks.tally": ("testing/checks/tally.py", "RUNS"),
+              "checks.late_blocks": ("simulation/running_bound.py", "RUNS"),
+              "forecasting.conformal": ("testing/forecasting/conformal.py", "RUNS"),
+              "hardening-transfer-alike": ("testing/agents/hardening.py", "TRANSFERS"),
+              "trust-deliveries": ("testing/checks/trust.py", "DELIVERIES"),
+              "hardening-executors-k": "*/prospectingclaude/executors-weighted.txt"}
+
+
+def reads_on(test):
+    """The folders of the datasets a reader reads, a set, or None where not known: home's; for evaluation.prospecting's
+       tasks, which name a task rather than a dataset, the task's (order-<dataset>, or its prefix's in
+       simulation.prospecting; 2026-12-29, before, held by every test as naming none); for a source's own test
+       (sources.<package>), its package's dataset; else READS_FROM's (2026-12-30)."""
+    words = shlex.split(test)
+    module = words[0].removeprefix("testing.")
+    if home(test):
+        return {str(home(test))}
+    task = words[1] if module == "evaluation.prospecting" and len(words) > 1 else module
+    named = []
+    if module.startswith("sources."):
+        named = [d for d, package in PREFIXES.values() if package == module.split(".")[1]]
+    elif module == "evaluation.prospecting" and len(words) > 1 and task not in READS_FROM:
+        prefix, _, rest = task.partition("-")
+        named = [rest if prefix == "order" else PREFIXES.get(prefix, (None,))[0]]
+    elif isinstance(READS_FROM.get(task), str):
+        return {str(p.parent.parent) for p in DATA.glob(READS_FROM[task])}
+    elif task in READS_FROM:
+        listed = constant(*READS_FROM[task], [])
+        named = list(listed) if isinstance(listed, dict) else [entry[0] for entry in listed]
+    folders = {home(f"{module} {d}") for d in named if d}
+    return {str(f) for f in folders} if folders and None not in folders else None
+
+
 def files(test):
     """A test's output and progress files."""
     folder = (home(test) or DATA) / "prospectingclaude"
@@ -254,6 +303,8 @@ def last_line(path):
 
 kernel = ctypes.WinDLL("kernel32", use_last_error=True)
 READ, SET, ALIVE, KILLED = 0x1000, 0x0200, 259, 0xFFFFFFFF      # KILLED: the code of one ended from outside
+TERMINATE, OVER = 0x0001, 0xC0DE25                       # OVER: the code of one stopped for holding over CAP
+CAP = 2.5                                                # GB a test may hold
 
 
 class Throttling(ctypes.Structure):
@@ -277,6 +328,7 @@ kernel.OpenProcess.restype = wintypes.HANDLE
 kernel.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
 kernel.GetExitCodeProcess.argtypes = [wintypes.HANDLE, ctypes.POINTER(wintypes.DWORD)]
 kernel.CloseHandle.argtypes = [wintypes.HANDLE]
+kernel.TerminateProcess.argtypes = [wintypes.HANDLE, wintypes.UINT]
 kernel.SetProcessInformation.argtypes = [wintypes.HANDLE, ctypes.c_int, ctypes.c_void_p, wintypes.DWORD]
 kernel.K32GetProcessMemoryInfo.argtypes = [wintypes.HANDLE, ctypes.POINTER(Memory), wintypes.DWORD]
 
@@ -286,7 +338,7 @@ class Running:
 
     def __init__(self, test, pid, since):
         self.test, self.since, self.most = test, since, 0.0      # most: the most memory it has held, in GB
-        self.handle = kernel.OpenProcess(READ | SET, False, pid)
+        self.handle = kernel.OpenProcess(READ | SET | TERMINATE, False, pid)
         # Windows saves power on a process with no window, keeping it to the slow cores: told not to
         full = Throttling(1, 1, 0)
         kernel.SetProcessInformation(self.handle, 4, ctypes.byref(full), ctypes.sizeof(full))
@@ -304,6 +356,11 @@ class Running:
         kernel.K32GetProcessMemoryInfo(self.handle, ctypes.byref(m), m.cb)
         self.most = max(self.most, m.peak_pagefile / 2 ** 30)
         return m.private / 2 ** 30
+
+    def capped(self):
+        """Stopped, where it holds more than CAP GB."""
+        if self.handle and self.memory() > CAP:
+            kernel.TerminateProcess(self.handle, OVER)
 
     def minutes(self):
         return (time.time() - self.since) / 60
@@ -369,9 +426,9 @@ def unheld(tests):
 def holding(queues):
     """Whether a reader is held: while a test not of READERS, and not held by a wait, is still to end in any queue on
        the reader's dataset (2026-12-29; before, on any dataset), or on none named (all, several), which may read or
-       write any; a reader naming no dataset held by every such test."""
+       write any; a reader whose datasets are not known (see reads_on) held by every such test."""
     ends = {str(home(t)) if home(t) else None for tests in queues for t in unheld(tests) if not reads(t)}
-    return lambda t: bool(ends) and (None in ends or not home(t) or str(home(t)) in ends)
+    return lambda t: bool(ends) and (None in ends or not reads_on(t) or bool(reads_on(t) & ends))
 
 
 def ready(tests, running, first=None, known=None, others=None):
@@ -457,11 +514,13 @@ def serve():
         counts.look()
         queues.look()
         for k, r in list(running.items()):
+            r.capped()
             code = r.code()
             if code is not None:
                 log = files(r.test)[0]
                 empty = code == 0 and not (log.exists() and log.stat().st_size)
                 why = ", printed nothing: does it cover this dataset?" if empty else \
+                    f", stopped at over {CAP} GB: run it on fewer projects" if code == OVER else \
                     "" if code == 0 else f", exit {code}: {last_line(files(r.test)[1])}"
                 code = code or int(empty)                # every test prints its result
                 queue = next((q for q, tests in queues.value.items() if k in map(key, tests)), "")

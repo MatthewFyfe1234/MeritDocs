@@ -1,0 +1,10 @@
+
+descriptors-on-leaderboard_gpqa_main: llm-subtasks leaderboard_gpqa_main, 500 projects tested
+  whole project: model 5%, baseline 10%, scored on 157 (forecast: model 317, baseline 157, both 157)
+  over at r 0.5 (nominal 0.50): model 0.54, baseline 0.50
+  over at r 0.8 (nominal 0.20): model 0.25, baseline 0.41
+  over at r 0.9 (nominal 0.10): model 0.19, baseline 0.36
+  step continuing (n 7): model 6%, plain 7%, over at r 0.5 / 0.8 0.50 / 0.50
+  step fine-tuning (n 321): model 8%, plain 10%, over at r 0.5 / 0.8 0.49 / 0.30
+  step from-scratch (n 19): model 3%, plain 7%, over at r 0.5 / 0.8 0.62 / 0.25
+  step merging (n 153): model 6%, plain 9%, over at r 0.5 / 0.8 0.67 / 0.32

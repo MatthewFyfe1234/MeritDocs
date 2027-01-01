@@ -1,0 +1,9 @@
+
+descriptors-only-Textbook-Textbook: ugi Textbook, 500 projects tested
+  whole project: model 45%, baseline 57%, scored on 107 (forecast: model 107, baseline 115, both 107)
+  over at r 0.5 (nominal 0.50): model 0.51, baseline 0.30
+  over at r 0.8 (nominal 0.20): model 0.40, baseline 0.20
+  over at r 0.9 (nominal 0.10): model 0.37, baseline 0.15
+  step fine-tuning (n 266): model 33%, plain 46%, over at r 0.5 / 0.8 0.78 / 0.71
+  step merging (n 134): model 32%, plain 22%, over at r 0.5 / 0.8 1.00 / 0.33
+  step training (n 100): model 53%, plain 53%, over at r 0.5 / 0.8 0.23 / 0.11

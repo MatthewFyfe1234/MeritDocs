@@ -1,0 +1,21 @@
+msha days with the term: 3000 terms forecast at the start, the chance of meeting the term against whether it was met; Brier, model | base rate (skill); flagged at r 0.8, the forecast past the term
+  all (n 3000, met 68%, mean chance 45%): Brier 0.357 | 0.160 (skill -1.23); flagged 2664, missed 28%; not flagged 336, missed 65%
+    calibration, chance against met: 0.0-0.2: 0.09 against 0.57 (757) | 0.2-0.4: 0.30 against 0.80 (602) | 0.4-0.6: 0.50 against 0.84 (636) | 0.6-0.8: 0.71 against 0.72 (669) | 0.8-1.0: 0.88 against 0.35 (336)
+  given 0 to 1 days (n 2194, met 83%, mean chance 39%): Brier 0.347 | 0.144 (skill -1.41); flagged 2178, missed 17%; not flagged 16, missed 38%
+    calibration, chance against met: 0.0-0.2: 0.10 against 0.67 (591) | 0.2-0.4: 0.30 against 0.85 (544) | 0.4-0.6: 0.50 against 0.90 (579) | 0.6-0.8: 0.69 against 0.91 (464) | 0.8-1.0: 0.85 against 0.62 (16)
+  given 15 to 30 days (n 119, met 35%, mean chance 73%): Brier 0.492 | 0.232 (skill -1.12); flagged 37, missed 65%; not flagged 82, missed 65%
+    calibration, chance against met: 0.0-0.2: 0.03 against 0.41 (17) | 0.2-0.4: 0.26 against 0.60 (5) | 0.4-0.6: 0.58 against 0.00 (2) | 0.6-0.8: 0.76 against 0.23 (13) | 0.8-1.0: 0.90 against 0.35 (82)
+  given 2 to 3 days (n 135, met 27%, mean chance 46%): Brier 0.315 | 0.196 (skill -0.61); flagged 126, missed 75%; not flagged 9, missed 56%
+    calibration, chance against met: 0.0-0.2: 0.09 against 0.28 (40) | 0.2-0.4: 0.28 against 0.26 (19) | 0.4-0.6: 0.51 against 0.20 (15) | 0.6-0.8: 0.74 against 0.25 (52) | 0.8-1.0: 0.83 against 0.44 (9)
+  given 31 to 1000000 days (n 63, met 35%, mean chance 79%): Brier 0.467 | 0.229 (skill -1.03); flagged 15, missed 87%; not flagged 48, missed 58%
+    calibration, chance against met: 0.0-0.2: 0.03 against 0.11 (9) | 0.2-0.4: 0.26 against 1.00 (1) | 0.4-0.6: 0.50 against 0.00 (4) | 0.6-0.8: 0.79 against 0.00 (1) | 0.8-1.0: 0.97 against 0.42 (48)
+  given 4 to 7 days (n 314, met 26%, mean chance 54%): Brier 0.333 | 0.194 (skill -0.71); flagged 242, missed 75%; not flagged 72, missed 71%
+    calibration, chance against met: 0.0-0.2: 0.06 against 0.14 (76) | 0.2-0.4: 0.29 against 0.26 (23) | 0.4-0.6: 0.50 against 0.29 (31) | 0.6-0.8: 0.75 against 0.31 (112) | 0.8-1.0: 0.83 against 0.29 (72)
+  given 8 to 14 days (n 175, met 27%, mean chance 69%): Brier 0.426 | 0.200 (skill -1.13); flagged 66, missed 76%; not flagged 109, missed 71%
+    calibration, chance against met: 0.0-0.2: 0.06 against 0.17 (24) | 0.2-0.4: 0.27 against 0.20 (10) | 0.4-0.6: 0.46 against 0.40 (5) | 0.6-0.8: 0.74 against 0.30 (27) | 0.8-1.0: 0.86 against 0.29 (109)
+  paced, all (n 824): the log actual on the log term, the forecast held, slope 0.35 (0.03 to 0.76); 1 the term sets the time, 0 it moves nothing
+  paced, given 15 to 30 days (n 112): the log actual on the log term, the forecast held, slope 0.99 (0.55 to 1.46); 1 the term sets the time, 0 it moves nothing
+  paced, given 2 to 3 days (n 96): the log actual on the log term, the forecast held, slope 0.80 (-0.07 to 1.63); 1 the term sets the time, 0 it moves nothing
+  paced, given 31 to 1000000 days (n 59): the log actual on the log term, the forecast held, slope -0.04 (-0.44 to 0.94); 1 the term sets the time, 0 it moves nothing
+  paced, given 4 to 7 days (n 269): the log actual on the log term, the forecast held, slope 0.32 (-0.17 to 0.94); 1 the term sets the time, 0 it moves nothing
+  paced, given 8 to 14 days (n 153): the log actual on the log term, the forecast held, slope 0.70 (0.24 to 1.22); 1 the term sets the time, 0 it moves nothing

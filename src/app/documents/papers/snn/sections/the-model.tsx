@@ -7,45 +7,39 @@ export function TheModel() {
     <>
       <h2>The model</h2>
       <p>
-        At the core of the model is a neural network that takes as input a <em>need</em> (what a project is to
+        At the core of the model is the <em>process space</em> (a neural network), whose input is a <em>need</em> (what a project is to
         deliver), defined within an <em>option space</em> (a tree of all that the domain can deliver, broken down
-        into parts, features and conditions), and outputs <em>forecasts</em> of its delivery, from which the model
-        orchestrates it (which steps, by whom, when and on what contracts). Its <em>weights</em> (the effects
-        learned at each step) are compositions by <em>context</em> (anything beyond the need that a forecast can be
-        conditioned on), so a forecast can be read whole or broken down into the effects of each context.
-      </p>
-      <p>
-        The network is white box. Its structure represents a real process of named steps, so every unit is a <em>step</em> and
-        every weight is the effect of a <em>descriptor</em><span className="paper-todo"> or of a product drawn on</span>. It is trained
-        incidentally, by the records that work leaves for its own purposes, and throughout its use, from a start seeded
-        by hand. It learns locally, each unit from its own records, because each step&rsquo;s metrics are
-        recorded against it. It is adaptive, since an <em>innovation</em> adds to its architecture. It is
-        queryable: one network answers any set of <em>priorities</em>, choosing the process and <em>agents</em> to
-        suit.
-      </p>
-      <p>
-        As a neural network, the <em>process space</em> is the architecture. A
-        need is the input, and activates the part of the architecture it necessitates, so the active structure
-        depends on the input, as in conditional computation. Each step is a unit, and its <em>fit</em>, trained on the
-        step&rsquo;s own records, holds the unit&rsquo;s weights. The fit may itself be any learned function, from a
-        regression to a conventional neural network. Values flow forward along the products<span className="paper-todo">, and the weights on a
-        product&rsquo;s metrics join the fits of the steps it passes between, so the steps form one network rather
-        than a set of separate fits</span>. Where products meet they
-        are merged, as a neuron sums its inputs, and each step extends them by its own value, as a neuron transforms
-        the sum. With merging and extending as addition and multiplication this is the weighted sum, and with maximum
-        and addition it gives elapsed time along the longest path, as in morphological neural networks.{' '}
-        <span className="paper-todo">[Cite Ritter and Sussner 1996.] In the terms of the general framework of
-        parallel distributed processing <Cite id="rumelhart1986" />, the process space is the pattern of
-        connectivity, merging and extending are the propagation and activation rules, each step&rsquo;s fit is the
-        learning rule and the stream of queries is the environment.</span>
+        into parts, features and conditions). The need maps to the steps of the process
+        space, activating only those it calls for, much as a mixture of experts activates only the experts suited to its
+        input. Each part of the need carries <em>descriptors</em>, and each step records <em>metrics</em>. Through
+        the mapping, a step&rsquo;s metrics are forecast from the descriptors of the parts it delivers. The wider model orchestrates delivery from those <em>forecasts</em> (by whom, when and on what
+        contracts).
       </p>
       <p className="paper-todo">
-        Agents act on the network from outside. At each step the agent is an input to the fit, is chosen by
-        its forecasts under the priorities, and carries out the step, so the unit&rsquo;s true output is recorded and no
-        error has to be passed back to it. Agents also find what matters in the work and add it as a new option or
-        descriptor. What a conventional network does internally, by back propagation, is done here by the agents,
-        through the records their work leaves. The process space, with its <em>trace</em>, is the medium through which the
-        agents coordinate.
+        Each step is a unit, and its <em>fit</em>, trained on the step&rsquo;s own records, holds the
+        unit&rsquo;s <em>weights</em> (the effects learned at the step). The fit may be any learned function, from a
+        regression to a conventional neural network. Its weights are compositions by <em>context</em> (anything beyond
+        the need that a forecast can be conditioned on), built up with each project, so a forecast can be read whole or
+        broken down into the effects of each context. Values flow forward along the products passed between steps,
+        and the weights on a product&rsquo;s metrics join the fits of the steps it passes between, so the steps form
+        one network rather than a set of separate fits. Where products meet they are merged, as a neuron sums its
+        inputs, and each step extends them by its own value, as a neuron transforms the sum. With merging and
+        extending as addition and multiplication this is the weighted sum, and with maximum and addition it gives
+        elapsed time along the longest path, as in morphological neural networks [cite Ritter and Sussner 1996].
+      </p>
+      <p className="paper-todo">
+        The wider model interfaces the network&rsquo;s forecasts with the resources that deliver each
+        project. <em>Agents</em> carry out the steps, each an input to the step&rsquo;s fit, chosen with the process by their forecasts under each
+        query&rsquo;s priorities, and their work is recorded against the step, so the unit&rsquo;s true
+        output is known and no error is passed back. The process space, with its <em>trace</em>, is the medium
+        through which they coordinate.
+      </p>
+      <p className="paper-todo">
+        Parties to a project set its <em>priorities</em>, weighting the metrics, and the process and agents are chosen
+        to serve them. Agents whose past work best suits a need&rsquo;s priorities are more likely to be chosen for it, so priorities become incentives:
+        agents act on the process, find what matters in the work and add it as an <em>innovation</em>, a new
+        option, descriptor or method that extends the architecture, as a conventional network finds features in its
+        hidden layers.
       </p>
 
       <h3>Definitions</h3>
@@ -549,8 +543,8 @@ export function TheModel() {
         With the client&rsquo;s priorities of Figure 1, time 0.6 and waste 0.4, and typical values of 12 minutes and 30 g,
         confectioner A of Figure 5, at 10 minutes and 36 g, is valued at 0.98, and B, at 14 minutes and 24 g, at 1.02,
         so A is offered the confectioner&rsquo;s contract first. Another client, giving waste 0.7, would offer it to B
-        first, at 0.91 against 1.09. Where several parties hold priorities, their values may be combined, each weighted
-        by the party&rsquo;s say, or the options narrowed to those no party would exchange for another (Figure 11).
+        first, at 0.91 against 1.09. Where several parties hold priorities, their priorities may be resolved into one set, each
+        party&rsquo;s scaled by its say (Figure 11), or the options narrowed to those no party would exchange for another.
       </p>
 
       <h3>Creating contracts</h3>
@@ -613,19 +607,9 @@ export function TheModel() {
       <p className="paper-todo">
         Where innovation is most needed: the network shows where operations fall short, read against the priorities.
       </p>
-
-      <h3>Regression immunity</h3>
       <p className="paper-todo">
-        A process that evolves can also deteriorate, as a change that looked better spreads before its cost shows. A
-        change can be trialled as a variant beside the work it would replace and kept only if it beats that work over
-        the same period, so a gain brought by conditions is not credited to the change. A variant that later declines
-        shows in its records against its forecast, and work can return to the incumbent, which keeps its records and
-        fit. Used this way, the model works as clonal selection does (Section 2.1), keeping and spreading
-        what serves and holding what was set aside ready for return.
-      </p>
-      <p className="paper-todo">
-        If the bakery tries a cheaper butter and waste at Spread rises across confectioners, the records point to the
-        butter rather than to any one of them, and the bakery can return to the butter it used before.
+        A change can be trialled beside the work it would replace and kept only if it beats that work over the same
+        period, so a gain brought by conditions is not credited to the change.
       </p>
 
       <h3>Applying the model</h3>

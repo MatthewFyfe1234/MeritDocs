@@ -1,0 +1,58 @@
+washington days, project.agency category: 2 groups of 30 or more among the 232 projects of descriptors-on-days.json, 123 projects; each forecast with its group's records out of the past
+
+group-out-project.agency-category-days: washington days, 123 projects tested
+  whole project: model 46%, baseline 50%, scored on 114 (forecast: model 114, baseline 121, both 114)
+  over at r 0.5 (nominal 0.50): model 0.46, baseline 0.61
+  over at r 0.8 (nominal 0.20): model 0.21, baseline 0.30
+  over at r 0.9 (nominal 0.10): model 0.17, baseline 0.21
+  step abatement (n 6): model 107%, plain 173%, over at r 0.5 / 0.8 0.50 / 0.33
+  step affidavits (n 123): model 76%, plain 84%, over at r 0.5 / 0.8 0.63 / 0.28
+  step bid (n 123): model 100%, plain 100%, over at r 0.5 / 0.8 0.35 / 0.14
+  step carpentry (n 41): model 78%, plain 97%, over at r 0.5 / 0.8 0.43 / 0.32
+  step casework (n 2): model 29%, plain 77%, over at r 0.5 / 0.8 0.00 / 0.00
+  step ceiling (n 11): model 64%, plain 55%, over at r 0.5 / 0.8 0.33 / 0.11
+  step cleaning (n 4): model inf%, plain 314%, over at r 0.5 / 0.8 0.75 / 0.50
+  step close (n 55): model 75%, plain 91%, over at r 0.5 / 0.8 0.61 / 0.31
+  step concrete (n 12): model 90%, plain 93%, over at r 0.5 / 0.8 0.25 / 0.17
+  step concrete-delivery (n 13): model 75%, plain 92%, over at r 0.5 / 0.8 0.23 / 0.08
+  step drywall (n 11): model 89%, plain 91%, over at r 0.5 / 0.8 0.50 / 0.30
+  step drywall-finish (n 14): model 90%, plain 95%, over at r 0.5 / 0.8 0.42 / 0.33
+  step earthworks (n 18): model 94%, plain 95%, over at r 0.5 / 0.8 0.56 / 0.22
+  step elevator (n 4): model 119%, plain 77%, over at r 0.5 / 0.8 0.50 / 0.25
+  step fence (n 8): model 88%, plain 218%, over at r 0.5 / 0.8 0.75 / 0.25
+  step flooring (n 31): model 80%, plain 86%, over at r 0.5 / 0.8 0.39 / 0.06
+  step glazing (n 11): model 98%, plain 96%, over at r 0.5 / 0.8 0.67 / 0.33
+  step haulage (n 17): model 76%, plain 96%, over at r 0.5 / 0.8 0.53 / 0.29
+  step heating (n 1): model 13000%, plain 309%, over at r 0.5 / 0.8 1.00 / 0.00
+  step insulation (n 6): model 94%, plain 98%, over at r 0.5 / 0.8 0.50 / 0.17
+  step labouring (n 46): model 69%, plain 87%, over at r 0.5 / 0.8 0.52 / 0.29
+  step landscape (n 7): model 99%, plain 100%, over at r 0.5 / 0.8 0.29 / 0.29
+  step low-voltage (n 18): model 46%, plain 97%, over at r 0.5 / 0.8 0.47 / 0.18
+  step markings (n 2): model 93%, plain 225%, over at r 0.5 / 0.8 0.00 / 0.00
+  step masonry (n 2): model 242%, plain 1018%, over at r 0.5 / 0.8 0.50 / 0.50
+  step metalwork (n 1): model 53%, plain 64%, over at r 0.5 / 0.8 0.00 / 0.00
+  step other (n 1): model inf%, plain 96%, over at r 0.5 / 0.8 1.00 / 0.00
+  step paint (n 22): model 76%, plain 84%, over at r 0.5 / 0.8 0.59 / 0.27
+  step pipe-insulation (n 13): model 96%, plain 96%, over at r 0.5 / 0.8 0.42 / 0.38
+  step plaster (n 4): model 73%, plain 92%, over at r 0.5 / 0.8 0.25 / 0.00
+  step playground (n 4): model 131%, plain 85%, over at r 0.5 / 0.8 0.50 / 0.25
+  step plumbing (n 36): model 44%, plain 100%, over at r 0.5 / 0.8 0.48 / 0.15
+  step power (n 44): model 66%, plain 145%, over at r 0.5 / 0.8 0.54 / 0.36
+  step refrigeration (n 4): model 65%, plain 340%, over at r 0.5 / 0.8 0.75 / 0.25
+  step roof (n 38): model 100%, plain 98%, over at r 0.5 / 0.8 0.47 / 0.23
+  step sewer-water (n 3): model 40%, plain 82%, over at r 0.5 / 0.8 0.00 / 0.00
+  step sheet-metal (n 46): model 88%, plain 104%, over at r 0.5 / 0.8 0.54 / 0.24
+  step sprinklers (n 12): model 90%, plain 92%, over at r 0.5 / 0.8 0.30 / 0.30
+  step start (n 123): model 97%, plain 100%, over at r 0.5 / 0.8 0.46 / 0.24
+  step steel (n 9): model 69%, plain 75%, over at r 0.5 / 0.8 0.33 / 0.11
+  step survey (n 5): model 100%, plain 60%, over at r 0.5 / 0.8 0.20 / 0.00
+  step tile (n 1): model 39%, plain 67%, over at r 0.5 / 0.8 0.00 / 0.00
+  step traffic (n 2): model 81%, plain 84%, over at r 0.5 / 0.8 0.00 / 0.00
+
+washington days, project.agency category, on the 114 projects both runs forecast:
+  ordinary: model 62%, baseline 65%; the model closer on 60, further on 54, p 0.640
+  its group unseen: model 59%, baseline 70%; the model closer on 64, further on 50, p 0.223
+  by group, its group unseen, n: ratio error model / baseline (ordinary model)
+    School District, 84: 66% / 75% (70%)
+    State Agency, 30: 49% / 57% (41%)
+  pass mark the model closer on more, p 0.05 or below, its group unseen: not passed

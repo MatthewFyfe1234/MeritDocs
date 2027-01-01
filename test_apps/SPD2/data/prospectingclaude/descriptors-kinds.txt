@@ -1,4 +1,4 @@
-== dslib-it  (made 2026-12-29 10:26)
+== dslib-it  (made 2026-12-30 16:15)
 
 descriptors-numerical-duration: dslib-it duration, 16 projects tested
   whole project: model 31%, baseline -, scored on 15 (forecast: model 15, baseline 0, both 0)
@@ -56,7 +56,7 @@ dslib-it, whole project: typical error, each run on what it forecast | on the 15
   categorical: 15 of 16 forecast, 72% | 72%, 0.13
   off: 15 of 16 forecast, 72% | 72%, 0.13
 
-== dslib-construction  (made 2026-12-29 10:15)
+== dslib-construction  (made 2026-12-30 20:23)
 
 descriptors-numerical-duration: dslib-construction duration, 24 projects tested
   whole project: model 7%, baseline 14%, scored on 15 (forecast: model 24, baseline 15, both 15)
@@ -148,7 +148,7 @@ dslib-construction, whole project: typical error, each run on what it forecast |
   categorical: 24 of 24 forecast, 30% | 30%, 0.29
   off: 24 of 24 forecast, 30% | 30%, 0.29
 
-== levy  (made 2026-12-29 14:14)
+== levy  (made 2026-12-30 13:58)
 
 descriptors-numerical-hours: levy hours, 155 projects tested
   whole project: model 33%, baseline 34%, scored on 144 (forecast: model 155, baseline 144, both 144)
@@ -182,9 +182,13 @@ descriptors-categorical-hours: levy hours, 155 projects tested
   step packing (n 155): model 0%, plain 0%, over at r 0.5 / 0.8 0.65 / 0.21
   step round-grinding (n 93): model 59%, plain 70%, over at r 0.5 / 0.8 0.53 / 0.25
 
-levy: not scored together, levy: not to be compared, made before the forecasting code of 2026-12-29 11:50 and the others after: descriptors-on-hours.json, descriptors-off-hours.json
+levy, whole project: typical error, each run on what it forecast | on the 150 projects every run forecast, with the share over at r 0.8
+  on: 150 of 155 forecast, 34% | 34%, 0.23
+  numerical: 155 of 155 forecast, 33% | 32%, 0.15
+  categorical: 150 of 155 forecast, 48% | 48%, 0.21
+  off: 155 of 155 forecast, 52% | 51%, 0.17
 
-== pharma  (made 2026-12-29 13:53)
+== pharma  (made 2026-12-30 13:59)
 
 descriptors-numerical-hours: pharma hours, 500 projects tested
   whole project: model 20%, baseline 20%, scored on 500 (forecast: model 500, baseline 500, both 500)
@@ -202,9 +206,13 @@ descriptors-categorical-hours: pharma hours, 500 projects tested
   step production (n 500): model 3%, plain 52%, over at r 0.5 / 0.8 0.45 / 0.23
   step start-up (n 500): model 19%, plain 20%, over at r 0.5 / 0.8 0.54 / 0.25
 
-pharma: not scored together, pharma: not to be compared, made before the forecasting code of 2026-12-29 11:50 and the others after: descriptors-on-hours.json, descriptors-off-hours.json
+pharma, whole project: typical error, each run on what it forecast | on the 468 projects every run forecast, with the share over at r 0.8
+  on: 468 of 500 forecast, 5% | 5%, 0.22
+  numerical: 500 of 500 forecast, 20% | 21%, 0.16
+  categorical: 468 of 500 forecast, 5% | 5%, 0.22
+  off: 500 of 500 forecast, 44% | 44%, 0.19
 
-== hot  (made 2026-12-29 14:33)
+== hot  (made 2026-12-30 15:32)
 
 descriptors-numerical-work: hot work, 500 projects tested
   whole project: model 100%, baseline 100%, scored on 500 (forecast: model 500, baseline 500, both 500)
@@ -235,7 +243,7 @@ hot, whole project: typical error, each run on what it forecast | on the 50 proj
       check numerical: typical error 682%
       check categorical: exceeded at r 0.8 in 0.58; typical error 351%
 
-== moodle  (made 2026-12-29 11:43)
+== moodle  (made 2026-12-30 17:23)
 
 descriptors-numerical-turnaround: moodle turnaround, 500 projects tested
   whole project: model 60%, baseline 62%, scored on 500 (forecast: model 500, baseline 500, both 500)
@@ -257,9 +265,13 @@ descriptors-categorical-turnaround: moodle turnaround, 500 projects tested
   step peer-review (n 393): model 99%, plain 99%, over at r 0.5 / 0.8 0.52 / 0.27
   step test (n 500): model 80%, plain 80%, over at r 0.5 / 0.8 0.52 / 0.22
 
-moodle: not scored together, moodle: not to be compared, made before the forecasting code of 2026-12-29 11:35 and the others after: descriptors-on-turnaround.json
+moodle, whole project: typical error, each run on what it forecast | on the 500 projects every run forecast, with the share over at r 0.8
+  on: 500 of 500 forecast, 60% | 60%, 0.24
+  numerical: 500 of 500 forecast, 60% | 60%, 0.24
+  categorical: 500 of 500 forecast, 60% | 60%, 0.24
+  off: 500 of 500 forecast, 60% | 60%, 0.24
 
-== bpic2012  (made 2026-12-29 12:17)
+== bpic2012  (made 2026-12-30 14:17)
 
 descriptors-numerical-turnaround: bpic2012 turnaround, 500 projects tested
   whole project: model 67%, baseline 60%, scored on 500 (forecast: model 500, baseline 500, both 500)
@@ -283,9 +295,13 @@ descriptors-categorical-turnaround: bpic2012 turnaround, 500 projects tested
   step offers (n 272): model 37%, plain 37%, over at r 0.5 / 0.8 0.56 / 0.26
   step validate (n 183): model 51%, plain 51%, over at r 0.5 / 0.8 0.46 / 0.26
 
-bpic2012: not scored together, bpic2012: not to be compared, made before the forecasting code of 2026-12-29 11:50 and the others after: descriptors-on-turnaround.json, descriptors-off-turnaround.json
+bpic2012, whole project: typical error, each run on what it forecast | on the 500 projects every run forecast, with the share over at r 0.8
+  on: 500 of 500 forecast, 67% | 67%, 0.30
+  numerical: 500 of 500 forecast, 67% | 67%, 0.30
+  categorical: 500 of 500 forecast, 65% | 65%, 0.30
+  off: 500 of 500 forecast, 65% | 65%, 0.30
 
-== scales  (made 2026-12-29 13:43)
+== scales  (made 2026-12-30 14:20)
 
 descriptors-numerical-duration: scales duration, 500 projects tested
   whole project: model 58%, baseline 59%, scored on 448 (forecast: model 491, baseline 448, both 448)
@@ -323,9 +339,13 @@ descriptors-categorical-duration: scales duration, 500 projects tested
   step sj-response (n 21): model 35%, plain 38%, over at r 0.5 / 0.8 1.00 / 0.67
   step sj-ruling (n 26): model 243%, plain 147%, over at r 0.5 / 0.8 1.00 / 0.71
 
-scales: not scored together, scales: not to be compared, made before the forecasting code of 2026-12-29 11:50 and the others after: descriptors-on-duration.json, descriptors-off-duration.json
+scales, whole project: typical error, each run on what it forecast | on the 446 projects every run forecast, with the share over at r 0.8
+  on: 446 of 500 forecast, 56% | 56%, 0.43
+  numerical: 491 of 500 forecast, 59% | 58%, 0.41
+  categorical: 446 of 500 forecast, 56% | 56%, 0.43
+  off: 491 of 500 forecast, 59% | 58%, 0.41
 
-== sf-buildings  (made 2026-12-29 11:04)
+== sf-buildings  (made 2026-12-30 14:43)
 
 descriptors-numerical-days: sf-buildings days, 500 projects tested
   whole project: model 109%, baseline 116%, scored on 484 (forecast: model 500, baseline 484, both 484)
@@ -368,7 +388,7 @@ sf-buildings, whole project: typical error, each run on what it forecast | on th
       check categorical: exceeded at r 0.8 in 0.56
       check off: exceeded at r 0.8 in 0.57
 
-== msha  (made 2026-12-29 10:54)
+== msha  (made 2026-12-30 14:20)
 
 descriptors-numerical-days: msha days, 500 projects tested
   whole project: model 17%, baseline 20%, scored on 495 (forecast: model 495, baseline 500, both 495)
@@ -394,13 +414,9 @@ descriptors-categorical-days: msha days, 500 projects tested
   step inspect (n 500): model 50%, plain 50%, over at r 0.5 / 0.8 0.52 / 0.25
   step request (n 38): model 47%, plain 45%, over at r 0.5 / 0.8 0.53 / 0.24
 
-msha, whole project: typical error, each run on what it forecast | on the 493 projects every run forecast, with the share over at r 0.8
-  on: 493 of 500 forecast, 14% | 14%, 0.23
-  numerical: 495 of 500 forecast, 17% | 17%, 0.21
-  categorical: 493 of 500 forecast, 15% | 15%, 0.20
-  off: 495 of 500 forecast, 15% | 15%, 0.21
+msha: not scored together, msha: not to be compared, made before the forecasting code of 2026-12-29 11:50 and the others after: descriptors-on-days.json, descriptors-off-days.json
 
-== wahis  (made 2026-12-29 11:43)
+== wahis  (made 2026-12-30 14:27)
 
 descriptors-numerical-days: wahis days, 500 projects tested
   whole project: model 90%, baseline 92%, scored on 402 (forecast: model 500, baseline 402, both 402)
@@ -442,9 +458,13 @@ descriptors-categorical-days: wahis days, 500 projects tested
   step wildlife (n 75): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
   step zone (n 275): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
 
-wahis: not scored together, wahis: not to be compared, made before the forecasting code of 2026-12-29 11:35 and the others after: descriptors-on-days.json, descriptors-off-days.json
+wahis, whole project: typical error, each run on what it forecast | on the 339 projects every run forecast, with the share over at r 0.8
+  on: 339 of 500 forecast, 56% | 56%, 0.40
+  numerical: 500 of 500 forecast, 89% | 87%, 0.28
+  categorical: 339 of 500 forecast, 45% | 45%, 0.29
+  off: 500 of 500 forecast, 88% | 88%, 0.26
 
-== lade  (made 2026-12-29 13:38)
+== lade  (made 2026-12-30 15:11)
 
 descriptors-numerical-minutes: lade minutes, 500 projects tested
   whole project: model 30%, baseline 30%, scored on 416 (forecast: model 416, baseline 416, both 416)
@@ -466,7 +486,7 @@ lade, whole project: typical error, each run on what it forecast | on the 416 pr
   categorical: 416 of 500 forecast, 47% | 47%, 0.15
   off: 416 of 500 forecast, 47% | 47%, 0.16
 
-== mimic-iv-hospital  (made 2026-12-29 14:16)
+== mimic-iv-hospital  (made 2026-12-30 13:58)
 
 descriptors-numerical-duration: mimic-iv-hospital duration, scored by step
   every step (n 2012): model 78%, plain 73%, over at r 0.8 0.23 / 0.20; closer than the plain 815, further 1121, sign test p 0.000
@@ -526,9 +546,9 @@ descriptors-categorical-duration: mimic-iv-hospital duration, scored by step
   step vascular-surgeon-vascular-surgery-2 (n 16): model 33%, plain 35%, over at r 0.8 0.19
   step vascular-surgeon-vascular-surgery-4 (n 17): model 90%, plain 100%, over at r 0.8 0.29
 
-mimic-iv-hospital: not scored together, mimic-iv-hospital: made before its build of 2026-12-28 23:58, to be run again: descriptors-on-duration.json, descriptors-off-duration.json
+mimic-iv-hospital: no project every run forecast
 
-== taipei  (made 2026-12-29 11:55)
+== taipei  (made 2026-12-30 14:17)
 
 descriptors-numerical-days: taipei days, 500 projects tested
   whole project: model 36%, baseline 44%, scored on 467 (forecast: model 467, baseline 467, both 467)
@@ -558,9 +578,18 @@ descriptors-categorical-days: taipei days, 500 projects tested
       check model: exceeded at r 0.8 in 0.62
       check baseline: exceeded at r 0.8 in 0.63
 
-taipei: not scored together, taipei: not to be compared, made before the forecasting code of 2026-12-29 11:50 and the others after: descriptors-on-days.json, descriptors-off-days.json
+taipei, whole project: typical error, each run on what it forecast | on the 352 projects every run forecast, with the share over at r 0.8
+  on: 352 of 500 forecast, 42% | 42%, 0.63
+  numerical: 467 of 500 forecast, 36% | 36%, 0.57
+  categorical: 404 of 500 forecast, 43% | 44%, 0.63
+  off: 467 of 500 forecast, 49% | 50%, 0.62
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check on: exceeded at r 0.8 in 0.63
+      check numerical: exceeded at r 0.8 in 0.57
+      check categorical: exceeded at r 0.8 in 0.63
+      check off: exceeded at r 0.8 in 0.62
 
-== washington  (made 2026-12-29 10:30)
+== washington  (made 2026-12-30 13:59)
 
 descriptors-numerical-days: washington days, 500 projects tested
   whole project: model 51%, baseline 64%, scored on 369 (forecast: model 495, baseline 370, both 369)
@@ -666,11 +695,7 @@ descriptors-categorical-days: washington days, 500 projects tested
   step tile (n 29): model 86%, plain 84%, over at r 0.5 / 0.8 0.50 / 0.25
   step traffic (n 13): model 94%, plain 79%, over at r 0.5 / 0.8 0.33 / 0.33
 
-washington, whole project: typical error, each run on what it forecast | on the 240 projects every run forecast, with the share over at r 0.8
-  on: 240 of 500 forecast, 44% | 44%, 0.29
-  numerical: 495 of 500 forecast, 53% | 52%, 0.23
-  categorical: 249 of 500 forecast, 47% | 46%, 0.20
-  off: 495 of 500 forecast, 57% | 52%, 0.17
+washington: not scored together, washington: not to be compared, made before the forecasting code of 2026-12-29 11:50 and the others after: descriptors-on-days.json, descriptors-off-days.json
 
 == nyc-parks  (made 2026-12-29 14:29)
 
@@ -746,7 +771,7 @@ cincinnati-fleet, whole project: typical error, each run on what it forecast | o
   categorical: 477 of 500 forecast, 100% | 100%, 0.24
   off: 500 of 500 forecast, 100% | 100%, 0.21
 
-== llm-training  (made 2026-12-29 13:06)
+== llm-training  (made 2026-12-31 00:04)
 
 descriptors-numerical-minutes: llm-training minutes, 500 projects tested
   whole project: model 93%, baseline 90%, scored on 365 (forecast: model 471, baseline 365, both 365)
@@ -780,7 +805,7 @@ llm-training, whole project: typical error, each run on what it forecast | on th
       check numerical: rarely exceeded at r 0.8 (0.09)
       check off: rarely exceeded at r 0.8 (0.04)
 
-== llm-training IFEval  (made 2026-12-29 12:52)
+== llm-training IFEval  (made 2026-12-30 23:58)
 
 descriptors-numerical-IFEval: llm-training IFEval, 500 projects tested
   whole project: model 26%, baseline 25%, scored on 316 (forecast: model 316, baseline 316, both 316)
@@ -802,5 +827,9 @@ descriptors-categorical-IFEval: llm-training IFEval, 500 projects tested
   step from-scratch (n 33): model 28%, plain 27%, over at r 0.5 / 0.8 0.38 / 0.19
   step merging (n 158): model 32%, plain 37%, over at r 0.5 / 0.8 0.73 / 0.64
 
-llm-training: not scored together, llm-training: made before its build of 2026-12-29 11:38, to be run again: descriptors-on-IFEval.json, descriptors-off-IFEval.json
+llm-training, whole project: typical error, each run on what it forecast | on the 316 projects every run forecast, with the share over at r 0.8
+  on: 316 of 500 forecast, 25% | 25%, 0.32
+  numerical: 316 of 500 forecast, 26% | 26%, 0.31
+  categorical: 322 of 500 forecast, 35% | 35%, 0.46
+  off: 322 of 500 forecast, 40% | 40%, 0.37
 

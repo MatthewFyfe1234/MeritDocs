@@ -1,0 +1,26 @@
+
+descriptors-on-minutes: lb-evaluation minutes, 500 projects tested
+  whole project: model 95%, baseline 97%, scored on 313 (forecast: model 416, baseline 313, both 313)
+  over at r 0.5 (nominal 0.50): model 0.27, baseline 0.30
+  over at r 0.8 (nominal 0.20): model 0.08, baseline 0.12
+  over at r 0.9 (nominal 0.10): model 0.06, baseline 0.10
+  step evaluation (n 500): model 35%, plain 30%, over at r 0.5 / 0.8 0.43 / 0.22
+  step queue (n 500): model 100%, plain 99%, over at r 0.5 / 0.8 0.37 / 0.14
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: rarely exceeded at r 0.8 (0.08)
+
+descriptors-off-minutes: lb-evaluation minutes, 500 projects tested
+  whole project: model 95%, baseline 92%, scored on 416 (forecast: model 416, baseline 416, both 416)
+  over at r 0.5 (nominal 0.50): model 0.23, baseline 0.26
+  over at r 0.8 (nominal 0.20): model 0.10, baseline 0.11
+  over at r 0.9 (nominal 0.10): model 0.07, baseline 0.08
+  step evaluation (n 500): model 30%, plain 30%, over at r 0.5 / 0.8 0.48 / 0.16
+  step queue (n 500): model 99%, plain 99%, over at r 0.5 / 0.8 0.27 / 0.10
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: rarely exceeded at r 0.8 (0.10)
+
+lb-evaluation, whole project: typical error, each run on what it forecast | on the 416 projects every run forecast, with the share over at r 0.8
+  descriptors on: 416 of 500 forecast, 95% | 95%, 0.14
+  descriptors off: 416 of 500 forecast, 95% | 95%, 0.10
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check descriptors off: rarely exceeded at r 0.8 (0.10)

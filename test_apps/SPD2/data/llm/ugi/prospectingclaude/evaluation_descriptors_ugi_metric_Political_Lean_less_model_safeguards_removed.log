@@ -1,0 +1,16 @@
+
+descriptors-less-model.safeguards-removed-Political Lean: ugi Political Lean, 500 projects tested
+  whole project: model inf%, baseline inf%, scored on 233 (forecast: model 237, baseline 233, both 233)
+  over at r 0.5 (nominal 0.50): model 0.41, baseline 0.41
+  over at r 0.8 (nominal 0.20): model 0.21, baseline 0.21
+  over at r 0.9 (nominal 0.10): model 0.12, baseline 0.12
+  step fine-tuning (n 226): model inf%, plain inf%, over at r 0.5 / 0.8 0.48 / 0.27
+  step merging (n 204): model inf%, plain inf%, over at r 0.5 / 0.8 0.33 / 0.15
+  step training (n 70): model inf%, plain inf%, over at r 0.5 / 0.8 0.35 / 0.17
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: typical error inf%
+      check baseline: typical error inf%
+
+ugi: not scored together, ugi: made before its build of 2026-12-30 21:28, to be run again: descriptors-on-Political Lean.json, descriptors-off-Political Lean.json
+
+ugi: not scored together, ugi: made before its build of 2026-12-30 21:28, to be run again: descriptors-off-Political Lean.json

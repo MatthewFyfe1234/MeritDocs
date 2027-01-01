@@ -26,24 +26,24 @@ export const paper: PaperConfig = {
   abstract: (
     <>
       <p>
-        Production has to be run, improved and sustained, and the three are usually kept apart. It is
+        Production must be run, improved and sustained, and the three are usually kept apart. It is
         run to plans that fall out of date as the work proceeds. It improves by optimising existing practice,
-        innovating and diffusing what works, but falters when practice hardens and alignment weakens, as organisations
+        innovating and diffusing what works, but is hard to sustain as practice hardens and alignment weakens, as organisations
         grow and age. Production is understood through its parts, but its outcomes largely depend on their interactions, which no
         shared record shows.
-      </p>
-      <p style={{ marginTop: '0.6em' }}>
-        We propose Stigmergic Neural Networks (SNN), neural networks whose architecture is the process of a domain,
+        We propose<span className="paper-todo"> and formalise</span> Stigmergic Neural Networks (SNN), neural networks whose architecture is the process of a domain,
         with its steps as the units. The input is a need, stated within a template of what the domain can deliver, and
         training comes from the records that work already leaves. Each project draws
         on the network for forecasts, process and agents, chosen under the priorities of whoever selects. Its records
         follow the work from step to step, so they show how the parts affect one another, where operations fall short
         and who performs well. Effort and innovation can then be directed to where they are needed, and contribution
         rewarded. As innovations are adopted the architecture extends, and what is learned remains as people and
-        projects come and go. We show how,
-        through the delivery of a house's external walls in masonry or cross-laminated timber, claimed benefits become
-        measured ones and priorities direct both the choice and where innovation is needed.{' '}
-        <span className="paper-todo">[Comparison with other work at the end.]</span>
+        projects come and go.{' '}
+        <span className="paper-todo">On the records of [n] sources across [domains], [what the evaluation shows, once
+        written, following the central data report].</span>{' '}
+        We position SNN against neural networks whose structure is declared, grows or
+        learns in use, and against prior work on running, coordinating and improving production, to show how it
+        compares.
       </p>
     </>
   ),

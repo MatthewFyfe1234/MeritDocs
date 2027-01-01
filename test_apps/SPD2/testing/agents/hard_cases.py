@@ -36,7 +36,9 @@ HARD = {"mimic-iv-hospital": ("comorbidities", (1, 3)),  # bands: under 1, 1 to 
         # (2026-12-23) the vehicle's meter reading, its quartiles as the like cases'; the model's size, billions of
         # parameters: under 3, 3 to 14, 14 to 70, 70 or more (2026-12-23, with the hub's models, mostly small; before
         # 70 and 175, MLPerf's alone)
-        "cincinnati-fleet": ("meter", (15_000, 85_000)), "llm-training": ("model.parameters", (3, 14, 70))}
+        "cincinnati-fleet": ("meter", (15_000, 85_000)), "llm-training": ("model.parameters", (3, 14, 70)),
+        # (2026-12-30) the amount asked for; the order's quantity of parts: their quartiles
+        "bpic2012": ("amount", (5_500, 20_000)), "levy": ("quantity", (15, 110))}
 
 
 def run(dataset, say, own=False, splits=1):

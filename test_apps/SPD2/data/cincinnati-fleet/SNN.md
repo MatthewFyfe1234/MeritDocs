@@ -224,3 +224,16 @@ the flagged steps quickened since: −0.04 (p 0.48).
 Experience as estimated repair hours worked, and as records counted, each against the shop's own median: +0.033.
 A floor by either admits no better work (typical ratio admitted 1.32 against 1.17 excluded by quantity, 1.36 against
 1.09 by count).
+
+### Reading a deviation (`deviation_read`)
+
+3,268 steps of 1,478 visits, nearly all of two steps, 1,853 of zero days (counted within their limit; rerun
+2026-12-30 after a review found them left out: the first run read 67% of visits over against 36%, on the nonzero
+steps alone). A lead: no pass mark was set before it ran. Each step over r 0.8 21%; visits of two steps with one
+over 37% against independence's 36%. After a step over the next runs over 27%, after one within 21%; the rest of the
+visit over its medians' sum 58% against 46%. The next step scaled by the last's log ratio (slope 0.20 to 0.31, on
+the 181 pairs both above zero): typical error 313% against 328%, nearer on 104, further on 76 (p 0.04).
+
+### Trialling a variant (`variant_trial`)
+
+Two values (departments at the tyre wait) first appear late enough: too few to read. A lead, no pass mark set.

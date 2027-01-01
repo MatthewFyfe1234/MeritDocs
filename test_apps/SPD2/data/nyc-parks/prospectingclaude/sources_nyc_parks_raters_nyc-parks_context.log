@@ -1,0 +1,21 @@
+nyc-parks: 1194 projects with the raters' strictness the year after, cut at 0.113 and 0.142
+
+evaluation-acceptable-after-raters-none: nyc-parks acceptable after, 500 projects tested
+  whole project: model 8%, baseline 8%, scored on 33 (forecast: model 40, baseline 33, both 33)
+  over at r 0.5 (nominal 0.50): model 0.42, baseline 0.42
+  over at r 0.8 (nominal 0.20): model 0.38, baseline 0.38
+  over at r 0.9 (nominal 0.10): model 0.38, baseline 0.38
+  step construct (n 500): model 7%, plain 8%, over at r 0.5 / 0.8 0.45 / 0.41
+
+raters: {'lenient': 399, 'middling': 398, 'strict': 397}
+
+evaluation-acceptable after-raters: nyc-parks acceptable after, 500 projects tested
+  whole project: model 6%, baseline 8%, scored on 33 (forecast: model 40, baseline 33, both 33)
+  over at r 0.5 (nominal 0.50): model 0.41, baseline 0.42
+  over at r 0.8 (nominal 0.20): model 0.38, baseline 0.38
+  over at r 0.9 (nominal 0.10): model 0.38, baseline 0.38
+  step construct (n 500): model 5%, plain 8%, over at r 0.5 / 0.8 0.42 / 0.40
+
+nyc-parks, whole project: typical error, each run on what it forecast | on the 40 projects every run forecast, with the share over at r 0.8
+  none: 40 of 500 forecast, 7% | 7%, 0.41
+  raters: 40 of 500 forecast, 5% | 5%, 0.40

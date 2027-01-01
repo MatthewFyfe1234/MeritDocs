@@ -14,7 +14,7 @@ nyc-trees days: each borough's later steps forecast from its own past, everyone'
   50 to 199 past projects (184 steps, 5 boroughs, too few to trust the intervals): own 160% (over at r 0.8 0.54); everyone 210% (over at r 0.8 0.52), less own +49.7 points (-68.9 to +132.1); mixed 144% (over at r 0.8 0.52), less own -16.3 points (-53.7 to +0.1); mixed, less everyone -66.0 points (-133.0 to +68.9)
   200+ past projects (1040 steps, 5 boroughs, too few to trust the intervals): own 88% (over at r 0.8 0.42); everyone 75% (over at r 0.8 0.35), less own -13.2 points (-37.0 to -1.4); mixed 88% (over at r 0.8 0.42), less own -0.0 points (-0.3 to +0.5); mixed, less everyone +13.1 points (+1.4 to +37.0)
 
-== mimic-iv-hospital  (made 2026-12-29 10:23)
+== mimic-iv-hospital  (made 2026-12-29 22:49)
 mimic-iv-hospital duration: each unit's later steps forecast from its own past, everyone's, and the two mixed; 736 of 1500 steps every way forecasts, 9 units; 95% intervals over the units
   all (736 steps, 9 units, too few to trust the intervals): own 82% (over at r 0.8 0.36); everyone 74% (over at r 0.8 0.35), less own -8.2 points (-16.1 to +0.3); mixed 79% (over at r 0.8 0.35), less own -3.2 points (-6.2 to -0.1); mixed, less everyone +5.0 points (-2.5 to +13.5)
     the mix at k 5 82%, 20 79%, 80 77%, 320 78%, 1280 76% (the model's k 20; own alone is k 0, everyone's k infinite)
@@ -36,7 +36,7 @@ taipei days: each contractor's later steps forecast from its own past, everyone'
   1 to 9 past projects (118 steps, 70 contractors): own 54% (over at r 0.8 0.63); everyone 57% (over at r 0.8 0.50), less own +2.6 points (-14.2 to +15.2); mixed 58% (over at r 0.8 0.47), less own +4.4 points (-12.4 to +14.5); mixed, less everyone +1.9 points (-5.7 to +6.3)
   10 to 49 past projects (109 steps, 32 contractors): own 71% (over at r 0.8 0.65); everyone 62% (over at r 0.8 0.45), less own -9.2 points (-43.3 to +15.9); mixed 60% (over at r 0.8 0.52), less own -11.4 points (-38.9 to +9.7); mixed, less everyone -2.2 points (-13.5 to +14.0)
 
-== sf-buildings  (made 2026-12-29 10:18)
+== sf-buildings  (made 2026-12-30 15:48)
 sf-buildings days: each contractor's later steps forecast from its own past, everyone's, and the two mixed; 1122 of 1500 steps every way forecasts, 415 contractors; 95% intervals over the contractors
   all (1122 steps, 415 contractors): own 80% (over at r 0.8 0.54); everyone 69% (over at r 0.8 0.36), less own -10.6 points (-17.9 to -5.5); mixed 69% (over at r 0.8 0.37), less own -10.9 points (-17.2 to -5.5); mixed, less everyone -0.3 points (-2.2 to +2.6)
     the mix at k 5 70%, 20 69%, 80 69%, 320 69%, 1280 69% (the model's k 20; own alone is k 0, everyone's k infinite)
@@ -67,7 +67,7 @@ msha days: each operator's later steps forecast from its own past, everyone's, a
   10 to 49 past projects (194 steps, 74 operators): own 41% (over at r 0.8 0.36); everyone 26% (over at r 0.8 0.27), less own -14.4 points (-21.0 to -5.3); mixed 31% (over at r 0.8 0.26), less own -9.9 points (-14.3 to -1.5); mixed, less everyone +4.5 points (+1.3 to +10.6)
   50 to 199 past projects (56 steps, 4 operators, too few to trust the intervals): own 26% (over at r 0.8 0.23); everyone 23% (over at r 0.8 0.21); mixed 25% (over at r 0.8 0.23); mixed
 
-== llm-training  (made 2026-12-29 12:11)
+== llm-training  (made 2026-12-30 22:17)
 llm-training minutes: each organisation's later steps forecast from its own past, everyone's, and the two mixed; 131 of 1500 steps every way forecasts, 21 organisations; 95% intervals over the organisations
   all (131 steps, 21 organisations): own 20% (over at r 0.8 0.22); everyone 36% (over at r 0.8 0.14), less own +16.1 points (-2.6 to +29.1); mixed 30% (over at r 0.8 0.18), less own +10.1 points (-0.0 to +19.6); mixed, less everyone -6.0 points (-19.8 to +2.8)
     the mix at k 5 25%, 20 30%, 80 34%, 320 34%, 1280 36% (the model's k 20; own alone is k 0, everyone's k infinite)
@@ -265,7 +265,7 @@ taipei days, the pool's size: 227 of 1500 steps every pool forecasts, 89 contrac
   75%: +2.6 points (-10.0 to +13.2), draws -3.7 to +6.9
   all: -0.4 points (-15.2 to +10.9)
 
-== mimic-iv-hospital curve  (made 2026-12-29 05:35)
+== mimic-iv-hospital curve  (made 2026-12-29 23:03)
 mimic-iv-hospital duration, the pool's size: 736 of 1500 steps every pool forecasts, 9 units, too few to trust the intervals; own 82%; everyone's less own at each share of the other units, the mean of 5 draws, 95% interval over the units, the draws' range
   10%: -1.1 points (-3.3 to +1.0), draws -2.4 to -0.2
   25%: -3.8 points (-8.5 to +1.2), draws -5.0 to -2.1
@@ -289,7 +289,7 @@ washington days, the pool's size: 944 of 1500 steps every pool forecasts, 246 ag
   75%: -7.9 points (-10.5 to -2.8), draws -9.0 to -5.7
   all: -8.5 points (-11.6 to -2.8)
 
-== sf-buildings curve  (made 2026-12-29 03:35)
+== sf-buildings curve  (made 2026-12-29 21:43)
 sf-buildings days, the pool's size: 1122 of 1500 steps every pool forecasts, 415 contractors; own 80%; everyone's less own at each share of the other contractors, the mean of 5 draws, 95% interval over the contractors, the draws' range
   10%: -11.0 points (-17.4 to -5.2), draws -12.0 to -10.2
   25%: -12.8 points (-19.8 to -7.9), draws -15.8 to -10.5
@@ -385,7 +385,7 @@ cincinnati-fleet downtime hours, the pool shuffled (a negative control): 1397 of
   the mixed less the shuffled mixed: -0.0 points (-0.2 to +0.1)
   pass mark (the real mixed ahead of the shuffled, its interval below zero; the shuffled's gain under half the real's): not passed
 
-== llm-training shuffled  (made 2026-12-29 14:34)
+== llm-training shuffled  (made 2026-12-30 22:17)
 llm-training minutes, the pool shuffled (a negative control): 131 of 1500 steps every way forecasts, 21 organisations; typical error, over at r 0.8, less own (95% over the organisations)
   own: 20%, 0.22
   everyone: 36%, 0.14, +16.1 points (-2.6 to +29.1)
@@ -395,7 +395,7 @@ llm-training minutes, the pool shuffled (a negative control): 131 of 1500 steps 
   the mixed less the shuffled mixed: -17.2 points (-64.1 to +8.6)
   pass mark (the real mixed ahead of the shuffled, its interval below zero; the shuffled's gain under half the real's): not passed
 
-== llm-training curve  (made 2026-12-29 12:11)
+== llm-training curve  (made 2026-12-30 22:18)
 llm-training minutes, the pool's size: 131 of 1500 steps every pool forecasts, 21 organisations; own 20%; everyone's less own at each share of the other organisations, the mean of 5 draws, 95% interval over the organisations, the draws' range
   10%: +4.7 points (-2.0 to +12.1), draws +4.7 to +4.7
   25%: +18.2 points (-0.4 to +30.1), draws +4.7 to +27.2
@@ -411,21 +411,21 @@ cincinnati-fleet downtime hours, the pool's size: 1397 of 1500 steps every pool 
   75%: -0.0 points (-0.0 to +0.0), draws +0.0 to +0.0
   all: +0.0 points (+0.0 to +0.0)
 
-== llm-training MMLU-PRO  (made 2026-12-29 12:12)
+== llm-training MMLU-PRO  (made 2026-12-30 22:17)
 llm-training MMLU-PRO: each organisation's later steps forecast from its own past, everyone's, and the two mixed; 258 of 281 steps every way forecasts, 36 organisations; 95% intervals over the organisations
   all (258 steps, 36 organisations): own 16% (over at r 0.8 0.33); everyone 9% (over at r 0.8 0.28), less own -7.5 points (-30.8 to +0.7); mixed 7% (over at r 0.8 0.23), less own -8.9 points (-31.9 to -0.6); mixed, less everyone -1.4 points (-4.5 to +1.1)
     the mix at k 5 9%, 20 7%, 80 8%, 320 8%, 1280 9% (the model's k 20; own alone is k 0, everyone's k infinite)
   1 to 9 past projects (154 steps, 30 organisations): own 28% (over at r 0.8 0.40); everyone 13% (over at r 0.8 0.30), less own -15.3 points (-42.3 to +1.4); mixed 11% (over at r 0.8 0.27), less own -17.3 points (-41.8 to -0.9); mixed, less everyone -2.0 points (-6.8 to +2.0)
   10 to 49 past projects (104 steps, 8 organisations, too few to trust the intervals): own 7% (over at r 0.8 0.24); everyone 7% (over at r 0.8 0.26), less own -0.6 points (-13.5 to +1.1); mixed 7% (over at r 0.8 0.17), less own -0.6 points (-11.1 to +0.0); mixed, less everyone +0.1 points (-6.3 to +4.4)
 
-== llm-training IFEval  (made 2026-12-29 12:12)
+== llm-training IFEval  (made 2026-12-30 22:17)
 llm-training IFEval: each organisation's later steps forecast from its own past, everyone's, and the two mixed; 258 of 281 steps every way forecasts, 36 organisations; 95% intervals over the organisations
   all (258 steps, 36 organisations): own 17% (over at r 0.8 0.47); everyone 17% (over at r 0.8 0.29), less own -0.5 points (-19.5 to +6.8); mixed 16% (over at r 0.8 0.29), less own -1.4 points (-17.4 to +6.3); mixed, less everyone -0.9 points (-3.6 to +3.5)
     the mix at k 5 19%, 20 16%, 80 16%, 320 17%, 1280 17% (the model's k 20; own alone is k 0, everyone's k infinite)
   1 to 9 past projects (154 steps, 30 organisations): own 23% (over at r 0.8 0.51); everyone 22% (over at r 0.8 0.31), less own -1.4 points (-23.3 to +13.4); mixed 24% (over at r 0.8 0.29), less own +0.7 points (-20.4 to +11.7); mixed, less everyone +2.1 points (-3.4 to +4.3)
   10 to 49 past projects (104 steps, 8 organisations, too few to trust the intervals): own 11% (over at r 0.8 0.39); everyone 13% (over at r 0.8 0.28), less own +2.1 points (-18.6 to +3.6); mixed 10% (over at r 0.8 0.30), less own -1.2 points (-22.1 to -0.1); mixed, less everyone -3.3 points (-5.7 to +0.2)
 
-== llm-training IFEval by model.official_provider  (made 2026-12-29 12:12)
+== llm-training IFEval by model.official_provider  (made 2026-12-30 22:18)
 llm-training IFEval: each organisation's later steps forecast from its own past, everyone's, and the two mixed; 258 of 281 steps every way forecasts, 36 organisations; 95% intervals over the organisations
   all (258 steps, 36 organisations): own 17% (over at r 0.8 0.47); everyone 17% (over at r 0.8 0.29), less own -0.5 points (-19.5 to +6.8); mixed 16% (over at r 0.8 0.29), less own -1.4 points (-17.4 to +6.3); mixed, less everyone -0.9 points (-3.6 to +3.5)
     the mix at k 5 19%, 20 16%, 80 16%, 320 17%, 1280 17% (the model's k 20; own alone is k 0, everyone's k infinite)
@@ -433,7 +433,7 @@ llm-training IFEval: each organisation's later steps forecast from its own past,
   10 to 49 past projects (104 steps, 8 organisations, too few to trust the intervals): own 11% (over at r 0.8 0.39); everyone 13% (over at r 0.8 0.28), less own +2.1 points (-18.6 to +3.6); mixed 10% (over at r 0.8 0.30), less own -1.2 points (-22.1 to -0.1); mixed, less everyone -3.3 points (-5.7 to +0.2)
   model.official provider no (258 steps, 36 organisations): own 17% (over at r 0.8 0.47); everyone 17% (over at r 0.8 0.29), less own -0.5 points (-19.5 to +6.8); mixed 16% (over at r 0.8 0.29), less own -1.4 points (-17.4 to +6.3); mixed, less everyone -0.9 points (-3.6 to +3.5)
 
-== llm-training MMLU-PRO by model.official_provider  (made 2026-12-29 12:12)
+== llm-training MMLU-PRO by model.official_provider  (made 2026-12-30 22:18)
 llm-training MMLU-PRO: each organisation's later steps forecast from its own past, everyone's, and the two mixed; 258 of 281 steps every way forecasts, 36 organisations; 95% intervals over the organisations
   all (258 steps, 36 organisations): own 16% (over at r 0.8 0.33); everyone 9% (over at r 0.8 0.28), less own -7.5 points (-30.8 to +0.7); mixed 7% (over at r 0.8 0.23), less own -8.9 points (-31.9 to -0.6); mixed, less everyone -1.4 points (-4.5 to +1.1)
     the mix at k 5 9%, 20 7%, 80 8%, 320 8%, 1280 9% (the model's k 20; own alone is k 0, everyone's k infinite)
@@ -441,21 +441,21 @@ llm-training MMLU-PRO: each organisation's later steps forecast from its own pas
   10 to 49 past projects (104 steps, 8 organisations, too few to trust the intervals): own 7% (over at r 0.8 0.24); everyone 7% (over at r 0.8 0.26), less own -0.6 points (-13.5 to +1.1); mixed 7% (over at r 0.8 0.17), less own -0.6 points (-11.1 to +0.0); mixed, less everyone +0.1 points (-6.3 to +4.4)
   model.official provider no (258 steps, 36 organisations): own 16% (over at r 0.8 0.33); everyone 9% (over at r 0.8 0.28), less own -7.5 points (-30.8 to +0.7); mixed 7% (over at r 0.8 0.23), less own -8.9 points (-31.9 to -0.6); mixed, less everyone -1.4 points (-4.5 to +1.1)
 
-== llm-training MMLU-PRO backoff 20  (made 2026-12-29 12:11)
+== llm-training MMLU-PRO backoff 20  (made 2026-12-30 22:17)
 llm-training MMLU-PRO: each organisation's later steps forecast from its own past, everyone's, and the two mixed; 258 of 281 steps every way forecasts, 36 organisations; 95% intervals over the organisations
   all (258 steps, 36 organisations): own 16% (over at r 0.8 0.33); everyone 9% (over at r 0.8 0.28), less own -7.5 points (-30.8 to +0.7); mixed 7% (over at r 0.8 0.23), less own -8.9 points (-31.9 to -0.6); mixed, less everyone -1.4 points (-4.5 to +1.1)
     the mix at k 5 9%, 20 7%, 80 8%, 320 8%, 1280 9% (the model's k 20; own alone is k 0, everyone's k infinite)
   1 to 9 past projects (154 steps, 30 organisations): own 28% (over at r 0.8 0.40); everyone 13% (over at r 0.8 0.30), less own -15.3 points (-42.3 to +1.4); mixed 11% (over at r 0.8 0.27), less own -17.3 points (-41.8 to -0.9); mixed, less everyone -2.0 points (-6.8 to +2.0)
   10 to 49 past projects (104 steps, 8 organisations, too few to trust the intervals): own 7% (over at r 0.8 0.24); everyone 7% (over at r 0.8 0.26), less own -0.6 points (-13.5 to +1.1); mixed 7% (over at r 0.8 0.17), less own -0.6 points (-11.1 to +0.0); mixed, less everyone +0.1 points (-6.3 to +4.4)
 
-== llm-training IFEval backoff 20  (made 2026-12-29 12:12)
+== llm-training IFEval backoff 20  (made 2026-12-30 22:17)
 llm-training IFEval: each organisation's later steps forecast from its own past, everyone's, and the two mixed; 258 of 281 steps every way forecasts, 36 organisations; 95% intervals over the organisations
   all (258 steps, 36 organisations): own 17% (over at r 0.8 0.47); everyone 17% (over at r 0.8 0.29), less own -0.5 points (-19.5 to +6.8); mixed 16% (over at r 0.8 0.29), less own -1.4 points (-17.4 to +6.3); mixed, less everyone -0.9 points (-3.6 to +3.5)
     the mix at k 5 19%, 20 16%, 80 16%, 320 17%, 1280 17% (the model's k 20; own alone is k 0, everyone's k infinite)
   1 to 9 past projects (154 steps, 30 organisations): own 23% (over at r 0.8 0.51); everyone 22% (over at r 0.8 0.31), less own -1.4 points (-23.3 to +13.4); mixed 24% (over at r 0.8 0.29), less own +0.7 points (-20.4 to +11.7); mixed, less everyone +2.1 points (-3.4 to +4.3)
   10 to 49 past projects (104 steps, 8 organisations, too few to trust the intervals): own 11% (over at r 0.8 0.39); everyone 13% (over at r 0.8 0.28), less own +2.1 points (-18.6 to +3.6); mixed 10% (over at r 0.8 0.30), less own -1.2 points (-22.1 to -0.1); mixed, less everyone -3.3 points (-5.7 to +0.2)
 
-== llm-training curve MATH_Lvl_5 backoff 20  (made 2026-12-29 12:25)
+== llm-training curve MATH_Lvl_5 backoff 20  (made 2026-12-30 22:20)
 llm-training MATH Lvl 5, the pool's size: 246 of 268 steps every pool forecasts, 35 organisations; own 47%; everyone's less own at each share of the other organisations, the mean of 5 draws, 95% interval over the organisations, the draws' range
   10%: -21.2 points (-53.7 to -3.0), draws -25.4 to -17.4
   25%: -18.1 points (-49.9 to -0.0), draws -21.6 to -13.3
@@ -463,7 +463,7 @@ llm-training MATH Lvl 5, the pool's size: 246 of 268 steps every pool forecasts,
   75%: -15.4 points (-46.9 to +1.7), draws -16.2 to -13.4
   all: -13.8 points (-44.9 to +3.2)
 
-== llm-training curve MMLU-PRO backoff 20  (made 2026-12-29 12:25)
+== llm-training curve MMLU-PRO backoff 20  (made 2026-12-30 22:20)
 llm-training MMLU-PRO, the pool's size: 258 of 281 steps every pool forecasts, 36 organisations; own 16%; everyone's less own at each share of the other organisations, the mean of 5 draws, 95% interval over the organisations, the draws' range
   10%: -7.7 points (-29.9 to +0.2), draws -8.3 to -7.1
   25%: -7.0 points (-31.0 to +1.2), draws -8.4 to -6.0
@@ -471,7 +471,7 @@ llm-training MMLU-PRO, the pool's size: 258 of 281 steps every pool forecasts, 3
   75%: -6.6 points (-27.6 to +1.0), draws -8.4 to -5.5
   all: -7.5 points (-30.8 to +0.7)
 
-== llm-training curve BBH backoff 20  (made 2026-12-29 12:25)
+== llm-training curve BBH backoff 20  (made 2026-12-30 22:20)
 llm-training BBH, the pool's size: 258 of 281 steps every pool forecasts, 36 organisations; own 10%; everyone's less own at each share of the other organisations, the mean of 5 draws, 95% interval over the organisations, the draws' range
   10%: -2.8 points (-23.8 to +1.4), draws -4.0 to -1.7
   25%: -1.9 points (-24.9 to +1.8), draws -3.6 to +1.8

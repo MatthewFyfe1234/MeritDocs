@@ -1,0 +1,31 @@
+
+descriptors-on-leaderboard_math_num_theory_hard: llm-training leaderboard_math_num_theory_hard, 500 projects tested
+  whole project: model 79%, baseline 100%, scored on 148 (forecast: model 310, baseline 148, both 148)
+  over at r 0.5 (nominal 0.50): model 0.66, baseline 0.61
+  over at r 0.8 (nominal 0.20): model 0.41, baseline 0.50
+  over at r 0.9 (nominal 0.10): model 0.32, baseline 0.48
+  step continuing (n 9): model inf%, plain 100%, over at r 0.5 / 0.8 0.80 / 0.40
+  step fine-tuning (n 312): model 100%, plain 125%, over at r 0.5 / 0.8 0.61 / 0.43
+  step from-scratch (n 35): model 372%, plain 125%, over at r 0.5 / 0.8 0.80 / 0.60
+  step merging (n 144): model 36%, plain 111%, over at r 0.5 / 0.8 0.53 / 0.34
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check baseline: exceeded at r 0.8 in 0.50
+
+descriptors-off-leaderboard_math_num_theory_hard: llm-training leaderboard_math_num_theory_hard, 500 projects tested
+  whole project: model 100%, baseline 200%, scored on 322 (forecast: model 322, baseline 322, both 322)
+  over at r 0.5 (nominal 0.50): model 0.64, baseline 0.67
+  over at r 0.8 (nominal 0.20): model 0.53, baseline 0.50
+  over at r 0.9 (nominal 0.10): model 0.40, baseline 0.32
+  step continuing (n 9): model 100%, plain 100%, over at r 0.5 / 0.8 0.60 / 0.40
+  step fine-tuning (n 312): model 100%, plain 125%, over at r 0.5 / 0.8 0.58 / 0.47
+  step from-scratch (n 35): model 100%, plain 100%, over at r 0.5 / 0.8 0.56 / 0.31
+  step merging (n 144): model 111%, plain 111%, over at r 0.5 / 0.8 0.74 / 0.65
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.53
+      check baseline: typical error 200%
+
+llm-training, whole project: typical error, each run on what it forecast | on the 310 projects every run forecast, with the share over at r 0.8
+  descriptors on: 310 of 500 forecast, 95% | 95%, 0.40
+  descriptors off: 322 of 500 forecast, 100% | 100%, 0.54
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check descriptors off: exceeded at r 0.8 in 0.54

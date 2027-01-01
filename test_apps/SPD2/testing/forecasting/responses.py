@@ -11,7 +11,9 @@ importer's, scored by the evaluation):
    moodle-queue   Moodle: the turnaround at peer review, integration and testing, depending on how many issues are
                   already waiting at the step when the issue joins it
    pharma        tablet batches: each step's waste, depending on the hours the step took
-   levy           machine shop: each step's rejected parts, depending on the hours the step took"""
+   levy           machine shop: each step's rejected parts, depending on the hours the step took
+   llm-benchmarks llm-training: each of a model's six scores, depending on each of its other five, then all
+                  (2026-12-29, data/llm/llm-training/SNN.md 67)"""
 
 import math
 import statistics as st
@@ -174,7 +176,31 @@ def moodle_queue(limit, say):
     return "moodle"
 
 
-TESTS = {"pharma": pharma, "levy": levy, "moodle-queue": moodle_queue}
+SCORES = ("IFEval", "BBH", "MATH Lvl 5", "GPQA", "MUSR", "MMLU-PRO")
+
+
+def llm_benchmarks(limit, say):
+    """A model's evaluations as a process (2026-12-29, data/llm/llm-training/SNN.md 67): each of llm-training's six
+       scores forecast at the step that made the model from its descriptors as the dataset reads them (its bases'
+       score among them), then depending on each one of the model's own other five scores, as if that benchmark had
+       been run first, then on all five; leave-one-out, on the models with all six. Which one first tells most: the
+       other score that most often gives the least error across the six targets."""
+    M = business.load_model("llm-training")
+    rec = {}
+    for r in M["trace"]:
+        if r.metric in SCORES and isinstance(r.value, (int, float)):
+            rec.setdefault((r.project, r.step), {})[r.metric] = r
+    full = {k: d for k, d in rec.items() if len(d) == len(SCORES)}
+    for m in SCORES:
+        others = [b for b in SCORES if b != m]
+        cases = [(p, s, d[m].time, {b: d[b].value for b in others}, d[m].value) for (p, s), d in full.items()]
+        say(f"== {m}: depending on each of the model's other scores, then all ({len(cases)} models with all six)")
+        forward(M, cases, m, set(M["uses"].get(m) or ()), [()] + [(b,) for b in others] + [tuple(others)], limit,
+                say)
+    return "llm-training"
+
+
+TESTS = {"pharma": pharma, "levy": levy, "moodle-queue": moodle_queue, "llm-benchmarks": llm_benchmarks}
 
 
 def main(test, limit=1000):

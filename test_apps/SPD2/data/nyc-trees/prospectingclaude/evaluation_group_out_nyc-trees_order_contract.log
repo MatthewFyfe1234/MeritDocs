@@ -1,0 +1,19 @@
+nyc-trees days, order.contract: 4 groups of 30 or more among the 467 projects of descriptors-on-days.json, 137 projects; each forecast with its group's records out of the past
+
+group-out-order.contract-days: nyc-trees days, 137 projects tested
+  whole project: model 67%, baseline 68%, scored on 137 (forecast: model 137, baseline 137, both 137)
+  over at r 0.5 (nominal 0.50): model 0.69, baseline 0.70
+  over at r 0.8 (nominal 0.20): model 0.50, baseline 0.49
+  over at r 0.9 (nominal 0.10): model 0.40, baseline 0.40
+  step close (n 137): model 67%, plain 115%, over at r 0.5 / 0.8 0.69 / 0.50
+  step inspect (n 137): model inf%, plain inf%, over at r 0.5 / 0.8 0.48 / 0.37
+
+nyc-trees days, order.contract, on the 137 projects both runs forecast:
+  ordinary: model 114%, baseline 113%; the model closer on 68, further on 68, p 1.000
+  its group unseen: model 114%, baseline 112%; the model closer on 60, further on 76, p 0.198
+  by group, its group unseen, n: ratio error model / baseline (ordinary model)
+    BP-Q18, 39: 233% / 229% (233%)
+    BP-Q20, 37: 60% / 62% (60%)
+    BP-B19, 31: 95% / 93% (94%)
+    BP-B20, 30: 104% / 97% (104%)
+  pass mark the model closer on more, p 0.05 or below, its group unseen: not passed

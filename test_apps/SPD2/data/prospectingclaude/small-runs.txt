@@ -1,4 +1,4 @@
-== datadecide order  (made 2026-12-29 12:10)
+== datadecide order  (made 2026-12-30 18:44)
 25 choices; the share of pairs ordered alike, each size against the largest (1e+09):
   4e+06: 31%
   6e+06: 44%
@@ -15,7 +15,7 @@
   7.5e+08: 86%
 the smallest (4e+06) against the largest: 31%; pass mark 75% or more: not passed
 
-== datadecide cost  (made 2026-12-29 12:10)
+== datadecide cost  (made 2026-12-30 14:44)
 the largest (1e+09): best DCLM-Baseline (QC 20%), 59.10 points; the choice best at each size, taken to the largest:
   4e+06: Dolma1.7, -5.89
   6e+06: DCLM-Baseline 50% / Dolma 50%, -2.81
@@ -32,7 +32,7 @@ the largest (1e+09): best DCLM-Baseline (QC 20%), 59.10 points; the choice best 
   7.5e+08: DCLM-Baseline (QC 7%, FW3), -1.96
 the smallest's pick costs 5.89 points at the largest; pass mark within 1: not passed
 
-== datadecide forecast  (made 2026-12-29 12:11)
+== datadecide forecast  (made 2026-12-30 18:44)
 the largest (1e+09): 25 of 25 choices forecast from the sizes below; the benchmarks' mean, typical error 5.9%, pairs ordered as the actual 86%
   DCLM-Baseline (QC 20%): forecast 63.34, actual 59.10
   Falcon+CC (QC Orig 10%): forecast 62.52, actual 59.05
@@ -41,7 +41,7 @@ the largest (1e+09): 25 of 25 choices forecast from the sizes below; the benchma
   Falcon+CC (QC 10%): forecast 61.88, actual 58.58
 pass mark error 2% or under and pairs 75% or more: not passed
 
-== datadecide early  (made 2026-12-29 12:10)
+== datadecide early  (made 2026-12-30 18:44)
 the choices' order at 10% of training against at the end, the share of pairs alike, by size:
   8e+06: 35%
   1.6e+07: 55%
@@ -55,7 +55,7 @@ the choices' order at 10% of training against at the end, the share of pairs ali
   1e+09: 82%
 pass mark 80% or more at each size from 1.5e+08: passed
 
-== datadecide below  (made 2026-12-29 12:15)
+== datadecide below  (made 2026-12-30 18:42)
 each size forecast from those below; median error in points, pairs ordered as the actual, for model, copy, copy and shift:
   8e+06 (n 25): model 0.55, 55%; copy 0.71, 51%; copy and shift 1.13, 51%
   1e+07 (n 25): model 0.55, 59%; copy 0.22, 66%; copy and shift 0.43, 66%
@@ -73,7 +73,7 @@ pooled (n 300): the model's median error less the copy's +0.14 points (-0.24 to 
 pooled (n 300): the model's median error less the copy and shift's +0.47 points (+0.07 to +1.03)
 pass mark each interval below zero: not passed
 
-== datadecide fit  (made 2026-12-29 12:15)
+== datadecide fit  (made 2026-12-30 18:42)
 each size forecast from those below; median error in points, pairs ordered as the actual, for model, fit:
   8e+06 (n 25): model 0.55, 55%; fit 0.91, 58%
   1e+07 (n 25): model 0.55, 59%; fit 0.54, 62%
@@ -90,11 +90,11 @@ each size forecast from those below; median error in points, pairs ordered as th
 pooled (n 300): the model's median error less the fit's +0.20 points (-0.18 to +0.76)
 pass mark the interval below zero: not passed
 
-== datadecide scrambled  (made 2026-12-29 12:10)
+== datadecide scrambled  (made 2026-12-30 18:44)
 the copy from the size below, 325 projects: median error in points, real 1.45, the labels shuffled 1.40 (1.0 times); pairs ordered as the actual, the mean over sizes, real 75%, shuffled 49%
 pass mark twice the error or pairs 60% or under: passed (a control, passing by construction)
 
-== datadecide incoming  (made 2026-12-29 12:15)
+== datadecide incoming  (made 2026-12-30 14:42)
 the fitted weight: over its r 0.8 0.44 (nominal 0.20)
 each size forecast from those below; median error in points, pairs ordered as the actual, for fitted, copy, copy and shift, model:
   8e+06 (n 25): fitted 0.59, 51%; copy 0.71, 51%; copy and shift 1.13, 51%; model 0.55, 55%
@@ -114,7 +114,7 @@ pooled (n 300): the fitted's median error less the copy and shift's -0.14 points
 pooled (n 300): the fitted's median error less the model's -0.60 points (-1.11 to -0.12), beside
 pass mark each interval below zero: not passed
 
-== datadecide checkpoint  (made 2026-12-29 12:15)
+== datadecide checkpoint  (made 2026-12-30 17:51)
 
 at 10% of training, 225 models; the fitted weight over its r 0.8 0.50 (nominal 0.20)
 each size forecast from those below; median error in points, pairs ordered as the actual, for fitted, copy, copy and shift, model:
@@ -167,7 +167,7 @@ pooled (n 275): the fitted's median error less the model's -0.18 points (-0.34 t
 
 pass mark every interval below zero at each share: not passed
 
-== datadecide unseen  (made 2026-12-29 12:17)
+== datadecide unseen  (made 2026-12-30 20:24)
 144 forecast with the choice's own records left out, 156 not (no forecast, or none with them)
 each size forecast from those below; median error in points, pairs ordered as the actual, for unseen, level, model:
   8e+06 (n 12): unseen 0.49, 56%; level 1.05, -; model 0.99, 53%
@@ -187,13 +187,13 @@ pooled (n 144): the unseen's median error less the model's +0.16 points (-0.47 t
 the largest (1e+09), 12 choices: pairs ordered as the actual 65%
 pass mark the interval below zero and the largest's pairs 75% or more: not passed
 
-== datadecide priorities  (made 2026-12-29 12:12)
+== datadecide priorities  (made 2026-12-30 20:24)
 the largest (1e+09), 25 choices, 25 forecast; the two parties' means rank the choices alike at +0.28 (rank correlation, actual)
   knowledge (mmlu, arc_challenge, arc_easy, openbookqa, csqa): best DCLM-Baseline (QC FW 10%) at 56.14; picked from the forecasts DCLM-Baseline (QC 7%, FW3), costs knowledge 0.59; costs commonsense 5.65; from 1.5e+08's actual DCLM-Baseline (QC FW 3%), costs knowledge 3.32
   commonsense (hellaswag, piqa, winogrande, socialiqa, boolq): best Falcon+CC (QC Orig 10%) at 64.37; picked from the forecasts DCLM-Baseline (QC 20%), costs knowledge 1.00; costs commonsense 1.31; from 1.5e+08's actual DCLM-Baseline (QC 20%), costs commonsense 1.31
 pass mark the picks differ and each within 1 point of its party's best: not passed
 
-== datadecide both  (made 2026-12-29 12:11)
+== datadecide both  (made 2026-12-30 18:44)
 
 at 10% of training, 225 models; both over their r 0.8 0.45 (nominal 0.20)
 each size forecast from those below; median error in points, pairs ordered as the actual, for both, checkpoint, size below:
@@ -243,14 +243,14 @@ pooled (n 275): the both's median error less the size below's -0.54 points (-0.8
 
 pass mark both intervals below zero at each share: not passed
 
-== datadecide relative  (made 2026-12-29 12:16)
+== datadecide relative  (made 2026-12-30 20:24)
 incoming (300 models): over the r 0.8 in points 0.44, in proportion 0.44 (nominal 0.20)
 checkpoint 10% (225 models): over the r 0.8 in points 0.50, in proportion 0.50 (nominal 0.20)
 checkpoint 25% (275 models): over the r 0.8 in points 0.44, in proportion 0.43 (nominal 0.20)
 checkpoint 50% (275 models): over the r 0.8 in points 0.44, in proportion 0.43 (nominal 0.20)
 pass mark in proportion between 0.15 and 0.25 in each: not passed
 
-== datadecide calibrated  (made 2026-12-29 12:16)
+== datadecide calibrated  (made 2026-12-30 20:24)
 incoming (275 models): over the r 0.8 from past errors 0.45, from the fit's residuals 0.43 (nominal 0.20); by size: 1e+07 4%, 1.4e+07 80%, 1.6e+07 4%, 2e+07 12%, 6e+07 100%, 9e+07 0%, 1.5e+08 92%, 3e+08 100%, 5.3e+08 0%, 7.5e+08 0%, 1e+09 100%
 checkpoint 10% (200 models): over the r 0.8 from past errors 0.33, from the fit's residuals 0.45 (nominal 0.20); by size: 2e+07 0%, 6e+07 100%, 9e+07 0%, 1.5e+08 0%, 3e+08 0%, 5.3e+08 92%, 7.5e+08 0%, 1e+09 72%
 checkpoint 25% (250 models): over the r 0.8 from past errors 0.38, from the fit's residuals 0.44 (nominal 0.20); by size: 1.4e+07 80%, 1.6e+07 4%, 2e+07 20%, 6e+07 100%, 9e+07 0%, 1.5e+08 12%, 3e+08 16%, 5.3e+08 52%, 7.5e+08 0%, 1e+09 96%

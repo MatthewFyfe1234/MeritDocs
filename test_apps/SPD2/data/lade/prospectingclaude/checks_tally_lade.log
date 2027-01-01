@@ -1,0 +1,70 @@
+
+evaluation-minutes-tally-none: lade minutes, 240 projects tested
+  whole project: model 31%, baseline 30%, scored on 200 (forecast: model 200, baseline 200, both 200)
+  over at r 0.5 (nominal 0.50): model 0.47, baseline 0.47
+  over at r 0.8 (nominal 0.20): model 0.20, baseline 0.20
+  over at r 0.9 (nominal 0.10): model 0.10, baseline 0.10
+  step pickup (n 240): model 31%, plain 51%, over at r 0.5 / 0.8 0.47 / 0.20
+
+tally-hour: {'07': 7617, '08': 8303, '09': 3860, '15': 1496, '10': 2117, '11': 1497, '12': 1682, '13': 1555, '14': 1724, '16': 1518, '17': 14, '20': 2, '18': 1, '06': 4, '19': 1}
+
+evaluation-minutes-tally-hour: lade minutes, 240 projects tested
+  whole project: model 28%, baseline 30%, scored on 200 (forecast: model 200, baseline 200, both 200)
+  over at r 0.5 (nominal 0.50): model 0.44, baseline 0.47
+  over at r 0.8 (nominal 0.20): model 0.19, baseline 0.20
+  over at r 0.9 (nominal 0.10): model 0.10, baseline 0.10
+  step pickup (n 240): model 28%, plain 51%, over at r 0.5 / 0.8 0.44 / 0.19
+
+tally-hour-placebo: {'16': 1518, '15': 1496, '10': 2117, '08': 8303, '09': 3860, '07': 7617, '12': 1682, '14': 1724, '13': 1555, '11': 1497, '20': 2, '17': 14, '19': 1, '18': 1, '06': 4}
+
+evaluation-minutes-tally-hour-placebo: lade minutes, 240 projects tested
+  whole project: model 30%, baseline 30%, scored on 200 (forecast: model 200, baseline 200, both 200)
+  over at r 0.5 (nominal 0.50): model 0.47, baseline 0.47
+  over at r 0.8 (nominal 0.20): model 0.21, baseline 0.20
+  over at r 0.9 (nominal 0.10): model 0.12, baseline 0.10
+  step pickup (n 240): model 30%, plain 51%, over at r 0.5 / 0.8 0.47 / 0.21
+
+tally-weekday: {'Fri': 4334, 'Sat': 4361, 'Sun': 4486, 'Mon': 4738, 'Tue': 4560, 'Wed': 4551, 'Thu': 4361}
+
+evaluation-minutes-tally-weekday: lade minutes, 240 projects tested
+  whole project: model 26%, baseline 30%, scored on 200 (forecast: model 200, baseline 200, both 200)
+  over at r 0.5 (nominal 0.50): model 0.48, baseline 0.47
+  over at r 0.8 (nominal 0.20): model 0.21, baseline 0.20
+  over at r 0.9 (nominal 0.10): model 0.10, baseline 0.10
+  step pickup (n 240): model 26%, plain 51%, over at r 0.5 / 0.8 0.48 / 0.21
+
+tally-weekday-placebo: {'Thu': 4361, 'Tue': 4560, 'Sun': 4486, 'Fri': 4334, 'Sat': 4361, 'Mon': 4738, 'Wed': 4551}
+
+evaluation-minutes-tally-weekday-placebo: lade minutes, 240 projects tested
+  whole project: model 30%, baseline 30%, scored on 200 (forecast: model 200, baseline 200, both 200)
+  over at r 0.5 (nominal 0.50): model 0.47, baseline 0.47
+  over at r 0.8 (nominal 0.20): model 0.20, baseline 0.20
+  over at r 0.9 (nominal 0.10): model 0.12, baseline 0.10
+  step pickup (n 240): model 30%, plain 51%, over at r 0.5 / 0.8 0.47 / 0.20
+
+tally-month: {'04': 7, '05': 5005, '06': 6268, '07': 5099, '08': 4681, '09': 5222, '10': 5109}
+
+evaluation-minutes-tally-month: lade minutes, 240 projects tested
+  whole project: model 31%, baseline 30%, scored on 200 (forecast: model 200, baseline 200, both 200)
+  over at r 0.5 (nominal 0.50): model 0.47, baseline 0.47
+  over at r 0.8 (nominal 0.20): model 0.20, baseline 0.20
+  over at r 0.9 (nominal 0.10): model 0.10, baseline 0.10
+  step pickup (n 240): model 31%, plain 51%, over at r 0.5 / 0.8 0.47 / 0.20
+
+tally-month-placebo: {'06': 6268, '08': 4681, '09': 5222, '05': 5005, '10': 5109, '07': 5099, '04': 7}
+
+evaluation-minutes-tally-month-placebo: lade minutes, 240 projects tested
+  whole project: model 29%, baseline 30%, scored on 200 (forecast: model 200, baseline 200, both 200)
+  over at r 0.5 (nominal 0.50): model 0.47, baseline 0.47
+  over at r 0.8 (nominal 0.20): model 0.19, baseline 0.20
+  over at r 0.9 (nominal 0.10): model 0.10, baseline 0.10
+  step pickup (n 240): model 29%, plain 51%, over at r 0.5 / 0.8 0.47 / 0.19
+
+lade, whole project: typical error, each run on what it forecast | on the 200 projects every run forecast, with the share over at r 0.8
+  none: 200 of 240 forecast, 31% | 31%, 0.20
+  tally-hour: 200 of 240 forecast, 28% | 28%, 0.19
+  tally-hour-placebo: 200 of 240 forecast, 30% | 30%, 0.21
+  tally-weekday: 200 of 240 forecast, 26% | 26%, 0.21
+  tally-weekday-placebo: 200 of 240 forecast, 30% | 30%, 0.20
+  tally-month: 200 of 240 forecast, 31% | 31%, 0.20
+  tally-month-placebo: 200 of 240 forecast, 29% | 29%, 0.19

@@ -1,60 +1,45 @@
+import { Cite } from '@/components/paper';
+
 export function Introduction() {
   return (
     <>
       <h2>Introduction</h2>
       <p>
         Running production involves estimating the work, then planning and assigning it. Improving it involves
-        finding where it falls short, trying something better and spreading what works. Sustaining it involves
-        keeping those who do the work aligned, and their practice open to change, as the organisation grows and ages.
-        Each is given its own people, systems and records, while drawing on similar information about how the work is
+        finding where it underperforms, experimenting and spreading what works. Sustaining it involves
+        keeping those who do the work aligned in interest and understanding, and their practice open to change, as the organisation grows and ages.
+        Each function is given its own people, systems and records, while drawing on similar information about how the work is
         done, how well it is done by each measure and the range across those who do it.
       </p>
-      <p className="paper-todo">
-        Optimisation, innovation and diffusion each depend on measuring process against chosen metrics. Those
-        measurements first guide where there is potential to improve a system, second inform if a change made had the
-        desired effect and third inform if those changes are being adopted throughout a workforce. The same measurements show where production worsens: where what is learned is
-        lost, where work fragments with complexity, and where organisations stiffen with scale and age. Within a single
-        party, those measurements are confounded: scale, staff, methods and markets change together, so the effect of
-        any one change is hard to separate.
+      <p>
+        Organisations spend heavily on each of these functions, yet the effort often falls
+        short <Cite id={['flyvbjerg2006', 'castellion2013']} />. Work is run on estimates with no systematic feedback from how it was done, and to plans that are
+        brittle once the work is under way. Innovation happens in isolation, as each party improves its own part against its own
+        measures, based on claimed needs and perceived benefits, judged by that party alone. The cost that falls between
+        the parts, in handovers, rework, waiting and added communication, is owned by no one. Within one organisation,
+        scale, staff, methods and markets change together, so the effect of any one change is hard to separate. New methods are hard to prove and slow to spread. Contribution
+        is settled by judgement rather than measured, so effort goes into the games between parties and alignment
+        weakens.
       </p>
-      <p className="paper-todo">
-        Optimisation problems such as drawing out workers&rsquo; best effort or reducing waste are settled by judgement
-        rather than measured contribution. Innovation is counted by its inputs and announcements, rather than directed
-        to where it is needed and judged by what it achieves. New methods are hard to prove and slow to spread. Each
-        lacks a shared record of what work contributes.
-      </p>
-      <p className="paper-todo">
-        A product is intrinsically linked to the process that delivers it. Through executing that process, lessons are
-        learned and experience is gained.
+      <p>
+        The understanding that a product is intrinsically linked to the process that delivers it is central to this paper. Plainly stated: a need breaks down into components, each necessitating an ordered part of a greater process. Through executing that process, lessons can be learned and experience gained. Though few would dispute this, it is not how organisations and industries operate. They are organised around functions and parties, each with its own records, rather than around the process the product needs.
       </p>
       <p>
         In Stigmergic Neural Networks (SNN), the running of production and its improvement both emerge from the same
-        data, structured around a process network that learns from the records of the work. Estimation, planning, forecasting and
-        control are outputs of the network, in response to a <em>need</em> as its input. Delivery is stigmergic, as
-        agents select their own work from the network. Improvement is stigmergic in the same way. The network is open
-        to those who deliver the work, and shows them where the frontier challenges lie as priorities shift, for them
-        to respond to. A form of artificial immune system keeps the process from deteriorating as it evolves.
+        data, structured around a process network that learns from the records of the work.<span className="paper-todo"> These records are already kept, by telemetry and
+        telematics, such as sensor data and vehicle tracking, in the logs of software functions used, by hand, in
+        timesheets and progress reports, or as outputs are delivered, such as documents uploaded and submissions
+        recorded.</span> Delivery is stigmergic, as
+        work is offered to agents whose records in a shared trace meet open criteria. Similarly, the trace shows where
+        the frontier challenges lie as priorities shift, so those who do the work can propose improvements, whose effect shows in the trace once
+        tried, for others to adopt. Through these mechanisms the network self-organises, evolves and avoids regression.
       </p>
       <p>
-        The architecture of a neural network is usually settled by trial and error. Here it represents a real process,
-        so its units are steps, linked by the products passed between them. The need is defined within a template of what can be
-        delivered, and activates only the steps it calls for. Values such as time and cost pass forward along the
-        links, combined where products meet and extended by each step. Because the records follow those links, they
-        show how one step affects another, which separate records cannot. The architecture grows as innovations add new
-        options, each bringing steps of its own.
-      </p>
-      <p>
-        Training from execution tunes the relationships between <em>descriptors</em> of the need and the metrics of its
-        delivery. These are first formed by hand, then adjusted from each step&rsquo;s own records with a human in the
-        loop. Improvement changes the network itself, or the resources that deliver its steps, such as skills, tools
-        and equipment.
-      </p>
-      <p>
-        The process, with the data recorded against it, is the network&rsquo;s output and also a reference for those who
-        do the work. It serves as a guide to how work is done, a benchmark of what good performance looks like and a
-        directory of who does each step best, and with which tools and materials. What counts as best depends on the{' '}
-        <em>priorities</em> each need carries, such as time, cost or carbon. Forecasts of the materials each need will
-        use also inform the stock to hold.
+        The architecture of a neural network is usually a generic shape, its units learning what they come to
+        represent. Here it represents a real process, its units the steps, linked by the products passed between them.
+        The input is defined within a template of what can be delivered, and activates only the steps it calls for.
+        The output is the process to be executed and forecasts of its metrics, such as time, energy and materials used.        The architecture grows as the input space extends and innovations add new options, each requiring steps of its
+        own.
       </p>
       <p>
         The conceptual contribution is that a domain&rsquo;s functions, running production, improving it and
@@ -64,38 +49,27 @@ export function Introduction() {
       <div className="paper-todo">
         <ol>
           <li>
-            <strong>Architecture that grows with its input and its methods.</strong> Networks that grow usually add
-            units for capacity or for a new task. Here a new option extends the option space, with the steps that
-            deliver it, and an innovation adds a variant beside the steps already there, so what other steps have
-            learned is untouched.
+            <strong>The process as the architecture.</strong> The units are a real process&rsquo;s steps, the links its
+            products, and the input activates only the steps it calls for.
           </li>
           <li>
-            <strong>Local training.</strong> Each step learns from its own records, as its metrics are recorded
-            against it, so no error is passed back through the network.
+            <strong>Local learning, composed by context.</strong> Each step learns from its own records as work
+            proceeds, and each weight breaks down into the effects of its contexts, so the network is white box.
           </li>
           <li>
-            <strong>Forecasts carried through the network.</strong> Each step&rsquo;s forecast is a distribution, and
-            accumulation carries it forward for each metric, each combined its own way, so the whole is forecast from
-            its steps.
+            <strong>Forecasts carried through the network.</strong> Each step&rsquo;s forecast is a distribution,
+            carried forward for each metric in its own way, so the whole is forecast from its steps.
           </li>
           <li>
-            <strong>Process chosen by priorities.</strong> Each query carries its own priorities, so one network
-            returns a different process for the same product under each.
+            <strong>Choice by priorities.</strong> Each query&rsquo;s priorities choose the process and rank the
+            eligible agents by their forecasts.
           </li>
           <li>
-            <strong>Improvement as a by-product.</strong> The evidence for optimisation and innovation is recorded in
-            the normal running of the work, each execution with its context, so each party can read where
-            optimisation is possible and whether a new method holds in others&rsquo; work.
-          </li>
-          <li>
-            <strong>White box by construction.</strong> Every unit and weight has a meaning before training, so nothing
-            has to be recovered afterwards.
+            <strong>Improvement from a shared trace.</strong> Records pooled across parties show where optimisation is
+            possible and whether an innovation holds in others&rsquo; work, and credit it to whoever introduced it.
           </li>
         </ol>
       </div>
-      <p className="paper-todo">
-        How SNN builds on SPD and takes the crediting of innovation from TBP.
-      </p>
       <p>
         Section 2 positions SNN against prior work. Section 3 gives the model, including how it learns, and Section 4
         works <span className="paper-todo">two examples</span>. Section 5 evaluates the model, Section 6 discusses its implications and limitations, and

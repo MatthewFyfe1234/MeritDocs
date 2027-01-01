@@ -1,0 +1,10 @@
+
+descriptors-fit-shrunk-leaderboard_bbh_temporal_sequences: llm-subtasks leaderboard_bbh_temporal_sequences, 500 projects tested
+  whole project: model 15%, baseline 43%, scored on 164 (forecast: model 311, baseline 164, both 164)
+  over at r 0.5 (nominal 0.50): model 0.37, baseline 0.48
+  over at r 0.8 (nominal 0.20): model 0.15, baseline 0.41
+  over at r 0.9 (nominal 0.10): model 0.08, baseline 0.37
+  step continuing (n 8): model 34%, plain 20%, over at r 0.5 / 0.8 0.67 / 0.33
+  step fine-tuning (n 307): model 19%, plain 49%, over at r 0.5 / 0.8 0.35 / 0.12
+  step from-scratch (n 39): model 18%, plain 9%, over at r 0.5 / 0.8 0.46 / 0.23
+  step merging (n 146): model 14%, plain 57%, over at r 0.5 / 0.8 0.47 / 0.33

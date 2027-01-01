@@ -1,0 +1,12 @@
+cincinnati-fleet: 72285 maintenance orders with a scheduled date, a meter and 30 days after; a repair followed 31.4%; by band:
+  8+ early: 39.4% of 32995
+  within 7: 27.3% of 15919
+  8 to 60 late: 23.8% of 15664
+  over 60 late: 21.1% of 7707
+  Brier, base (leave-one-out): 0.2154
+  Brier, band (leave-one-out): 0.2097
+  Brier, use held (leave-one-out): 0.1691
+  Brier, band and use (leave-one-out): 0.1689
+  within use cells (16): 8+ early less within 7, -1.0%
+  within use cells (16): 8 to 60 late less within 7, -1.4%
+  within use cells (16): over 60 late less within 7, -1.8%

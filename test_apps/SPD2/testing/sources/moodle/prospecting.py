@@ -51,6 +51,36 @@ def month():
     explore("moodle", "turnaround", "hours", 200, "evaluation-turnaround-nocontext.json", [], labels=labels)
 
 
+def title_words():
+    """The title's words as context (2026-12-30, data/moodle/testing-ideas.md, From EVIDENCE.md: title words). The
+       title's first word, lower case and four letters or more, that LEAST or more of the issues kept share, else
+       "other" (TAWOS Issue Title, the dump's; the dump keeps the title as it stands, edited after filing on some
+       issues), on every step of the issue; with a placebo, the same values shuffled across the issues. With the
+       fallback, against the saved run without context."""
+    import random
+    import re
+    from collections import Counter
+    from importers import import_tawos as T
+    LEAST = 200
+    M = business.load_model("moodle")
+    project = next(r[0] for r in T.rows("Project") if r[1] == T.PROJECT)
+    kept = set(M["selections"])
+    title = {r[T.ISSUE["key"]]: r[4] or "" for r in T.rows("Issue", lambda r: r[T.ISSUE["project"]] == project
+                                                         and r[T.ISSUE["key"]] in kept)}
+    words = {k: re.findall(r"[a-z]{4,}", t.lower()) for k, t in title.items()}
+    common = Counter(w for ws in words.values() for w in set(ws))
+    word = {k: next((w for w in ws if common[w] >= LEAST), "other") for k, ws in words.items()}
+    keys = list(word)
+    shuffled = [word[k] for k in keys]
+    random.Random(0).shuffle(shuffled)
+    placebo = dict(zip(keys, shuffled))
+    steps = {(r.project, r.step) for r in M["trace"] if r.metric == "turnaround" and r.project in word}
+    print(f"moodle: {len(word)} issues, title words {Counter(word.values()).most_common(15)}", flush=True)
+    explore("moodle", "turnaround", "hours", 200, "evaluation-turnaround-nocontext.json", [],
+            labels={"title-word": {k: word[k[0]] for k in steps},
+                    "title-word-placebo": {k: placebo[k[0]] for k in steps}})
+
+
 def contexts():
     """Load, the agent's day, the time elapsed and the release cycle as contexts, and the last 90 days."""
     M = business.load_model("moodle")

@@ -172,6 +172,11 @@ record's tool (evaluation-ventilation hours-nocontext.json, -tool.json): 60% aga
 0.8; the tool as context changes nothing, 1,761 spells on an invasive ventilator to 57 non-invasive, too few to
 separate.
 
+The make the ICU charted (devices-vent.txt, 1,378 ventilation steps with a forecast): Drager (885) and Hamilton (481)
+both 0.29 over r 0.8; the spread of log actual over forecast 1.50 then 1.54 (Drager) and 1.24 then 1.27 (Hamilton),
+earlier against later. Hamilton's runs are a little steadier, and each make's spread holds, but neither runs over
+more often.
+
 ### Telemetry with a known end: infusions
 
 Infusions ordered as a bag volume and run to it (testing.forecasting.telemetry, telemetry.txt), the hours still to come at a
@@ -368,6 +373,36 @@ every step of it forecast, and the job's unrecorded steps have none).
 A control: each step's duration read as working time, Monday to Friday 09:00-17:00 (testing/forecasting/working_time.py,
 working-time.txt, 2026-12-08; 1,000 steps with one record, 65% starting outside the calendar, the hospital working
 round the clock): worse, 68% to 92% on the 594 forecast both ways, bed management 46% to 93%.
+
+### The need re-specified
+
+9,727 admissions by quarter of their orders changed or stopped over those placed (respecified.txt): steps against their
+forecast 0.74 times in the lowest quarter, 0.80 in the others; over r 0.8 0.21 rising to 0.26. Within 10 case types,
+the top quarter against the bottom 1.16 times, 5.7 points more over. D/C counts routine stops too.
+
+Read as it runs (respecified-window.txt, 13,916 steps that lasted their forecast median): those with an order changed
+before the median elapsed 0.55 over r 0.8 against 0.53 with none, +0.034 within case types; with an order stopped
+0.54 both, +0.011. A change or stop known during the step says little about its running over.
+
+### Orders and what was given
+
+Administrations name their order (orders-given-join.txt, 10,000 admissions): 97% of 687,898 name a MAIN prescription,
+but only 33% of MAIN prescriptions have any administration recorded. In the ICU (orders-given-icu.txt, 4,368 stays) the
+administration record covers 50% of stays, the ICU's infusion record 92%, both 43%. What was given is recorded for a
+part of the orders, and the ICU's part sits in another table.
+
+Doses given against those the prescription implies (orders-given-implied.txt, 85,046 MAIN prescriptions given at least
+once): within 20% on 65%, fewer on 22%, more on 13%, the median given over implied 0.98. Ordered doses are mostly
+given. Within the 5,216 admissions emar records administrations for, every order counted (107,485): 21% never given,
+51% within 20%, 38% fewer. Where emar covers the ward, one order in five is never given at all. The admission's doses step against its forecast (4,507 admissions), by third of given over implied: over r 0.8
+0.21, 0.27 and 0.19, actual over forecast 0.89, 1.03 and 0.89. Doses short of the order do not mark the forecast's
+misses.
+
+### Consults
+
+Steps with a consult ordered before they began (devices-consults.txt, 31,525 steps): 0.27 over r 0.8 with one, 0.26 with
+two or more, against 0.23 with none; within case types +0.009. The consult goes with the case, not the step's running
+over.
 
 ### Not testable here
 

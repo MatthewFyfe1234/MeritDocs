@@ -1,0 +1,16 @@
+llm-training train, accelerator within cells of the agent and band+parameters: 27 cells holding two or more, 169 units, 13 accelerators; the accelerator carries 15.4% of the residual's variance within cells
+  by chance, the tools shuffled within each cell: a median 26.6%; as high in 966 of 1000, p 0.966
+  each accelerator: times its cells' mean (the mean over cells), cells, quicker in / slower in, sign test
+    NVIDIA Blackwell GPU (B200-SXM-180GB): 0.98, 14 cells, 7 / 7, p 1.000
+    NVIDIA H200-SXM5-141GB: 1.00, 12 cells, 2 / 10, p 0.039
+    NVIDIA H100-SXM5-80GB: 0.97, 8 cells, 7 / 1, p 0.070
+    NVIDIA Blackwell Ultra GPU (B300-SXM-270GB): 0.99, 8 cells, 3 / 5, p 0.727
+    AMD Instinct MI355X: 1.01, 7 cells, 1 / 6, p 0.125
+    AMD Instinct MI325X 256GB HBM3E: 1.00, 6 cells, 4 / 2, p 0.688
+    NVIDIA Blackwell GPU (GB200): 0.98, 6 cells, 3 / 3, p 1.000
+    AMD Instinct MI300X 192GB HBM3: 1.02, 5 cells, 1 / 4, p 0.375
+    NVIDIA Blackwell Ultra GPU (GB300): 1.00, 5 cells, 2 / 3, p 1.000
+    AMD Instinct MI350X: 1.02, 4 cells, 2 / 2, p 1.000
+    AMD Instinct MI325X 256GB HBM3E DLC: 0.98, 2 cells, 1 / 1, p 1.000
+    NVIDIA L40S: 1.04, 1 cells, 0 / 1, p 1.000
+    NVIDIA H200-NVL-141GB: 1.06, 1 cells, 0 / 1, p 1.000

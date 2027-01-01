@@ -1,0 +1,15 @@
+llm-training GPQA: 1709 projects taking merge, cut from every fold's past
+
+past-without-merge-GPQA: llm-training GPQA, 500 projects tested
+  whole project: model 46%, baseline 63%, scored on 145 (forecast: model 267, baseline 145, both 145)
+  over at r 0.5 (nominal 0.50): model 0.51, baseline 0.42
+  over at r 0.8 (nominal 0.20): model 0.28, baseline 0.30
+  over at r 0.9 (nominal 0.10): model 0.21, baseline 0.24
+  step continuing (n 16): model 88%, plain 41%, over at r 0.5 / 0.8 0.50 / 0.12
+  step fine-tuning (n 438): model 46%, plain 61%, over at r 0.5 / 0.8 0.54 / 0.32
+  step from-scratch (n 46): model 100%, plain 100%, over at r 0.5 / 0.8 0.72 / 0.17
+  on the 34 projects both forecast, none taking merge: ordinary 1.84 points, without 1.84; the ordinary less the cut +0.00 (+0.00 to +0.00)
+  by fold: merge's share of the past's records of GPQA; ordinary / without, n
+    2024 H2: 0.19; 1.97 / 1.97, 32
+    2025 H1: 0.38; 0.20 / 0.20, 2
+  pass mark (SNN.md 69) the interval below +0.25: passed

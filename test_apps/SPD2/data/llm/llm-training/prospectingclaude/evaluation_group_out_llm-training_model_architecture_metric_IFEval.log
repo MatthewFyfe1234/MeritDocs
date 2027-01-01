@@ -1,0 +1,20 @@
+llm-training IFEval, model.architecture: 2 groups of 30 or more among the 144 projects of descriptors-on-IFEval.json, 124 projects; each forecast with its group's records out of the past
+
+group-out-model.architecture-IFEval: llm-training IFEval, 124 projects tested
+  whole project: model 21%, baseline 27%, scored on 122 (forecast: model 124, baseline 122, both 122)
+  over at r 0.5 (nominal 0.50): model 0.58, baseline 0.66
+  over at r 0.8 (nominal 0.20): model 0.41, baseline 0.55
+  over at r 0.9 (nominal 0.10): model 0.27, baseline 0.48
+  step fine-tuning (n 79): model 33%, plain 43%, over at r 0.5 / 0.8 0.59 / 0.44
+  step from-scratch (n 6): model 21%, plain 22%, over at r 0.5 / 0.8 0.17 / 0.00
+  step merging (n 39): model 5%, plain 31%, over at r 0.5 / 0.8 0.64 / 0.41
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check baseline: exceeded at r 0.8 in 0.55
+
+llm-training IFEval, model.architecture, on the 122 projects both runs forecast:
+  ordinary: model 11.21 points, baseline 15.20 points; the model closer on 77, further on 45, p 0.005
+  its group unseen: model 10.31 points, baseline 13.57 points; the model closer on 66, further on 56, p 0.415
+  by group, its group unseen, n: ratio error model / baseline (ordinary model)
+    LlamaForCausalLM, 75: 7.61 points / 8.21 points (11.23 points)
+    Qwen2ForCausalLM, 47: 12.59 points / 18.49 points (10.75 points)
+  pass mark the model closer on more, p 0.05 or below, its group unseen: not passed

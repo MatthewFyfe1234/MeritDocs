@@ -11,4 +11,7 @@ descriptors-plus-publication.failed-requests-IFEval: llm-training IFEval, 500 pr
   Checks (scores that may be broken rather than poor; look before writing up):
       check baseline: exceeded at r 0.8 in 0.56
 
-llm-training: not scored together, llm-training: made before its build of 2026-12-29 11:38, to be run again: descriptors-on-IFEval.json, descriptors-off-IFEval.json
+llm-training, whole project: typical error, each run on what it forecast | on the 316 projects every run forecast, with the share over at r 0.8
+  on: 316 of 500 forecast, 25% | 25%, 0.32
+  plus publication.failed requests: 316 of 500 forecast, 26% | 26%, 0.31
+  off: 322 of 500 forecast, 40% | 40%, 0.37

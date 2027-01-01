@@ -62,6 +62,40 @@ Written 2026-12-28, after a review of 1 to 9's results, before any run of it.
     its r 0.8 from the fit's residuals. Pass if its median ratio error is below the copy's and the copy and shift's,
     each 95% interval below zero. Expected to beat the copy and to be level with the copy and shift.
 
+Added 2026-12-29, after llm-training/SNN.md 74 (the measurement's floor), before any run of it.
+
+11. A record's runs as a floor (`noise_floor modded-nanogpt minutes repeats`): the runs of a record, their standard
+    deviation over √n, as the floor of a forecast of its mean minutes, against the evaluation's error. Pass if the
+    model's median error is twice its floor or more, the interval's lower end too. Expected to pass by far: runs of a
+    record differ by seconds, the forecast of a new record by much more.
+
+Added 2026-12-29, before any run of it (data/llm/CLAIMS.md 52).
+
+12. Competitive pressure (`conditions pressure`): each accepted record, the days since the record before against the
+    share of the time it cut, by rank. Pass if above zero, its interval above. Expected to pass: a quick follow-up
+    takes a small gain left open, a long wait ends with a larger idea.
+
+Added 2026-12-29, before any run of it (data/llm/CLAIMS.md 45). Seen by then: GitHub's author association is as of
+the download, so a merged pull request makes its author a contributor by construction; it is not read.
+
+13. An agent's standing (`conditions association`): the closed pull requests, accepted or not, by whether the author
+    had one merged before it was opened. Pass if those authors are accepted more, the interval above zero. Expected
+    to pass: the regulars know what the review asks.
+
+Added 2026-12-29, after 13's result, before any run of it. Seen by then: the request's author is a descriptor of the
+86 decided requests' models (70 accepted, 16 not).
+
+14. The author in the acceptance forecast (`categorical accepted review:yes uses=model.author`, beside the dataset's
+    uses): 13 through the model. Pass if the skill with the author is above without by 0.05 or more. Expected not to
+    pass: 16 refusals among 201 people leave too few like cases per author.
+
+Added 2026-12-29, after 14's result, before any run of it. Seen by then: of the 121 projects with a request, 44 were
+opened by an author with one merged before, 77 not.
+
+15. An author's standing in the acceptance forecast (`categorical accepted review:yes uses=model.merged_before`,
+    beside the dataset's uses): 13 through the model, two values in place of 14's authors. Pass if the skill is above
+    without by 0.05 or more. Expected to pass: 13 found +0.32 in acceptance between the two.
+
 Not predicted: whether a record keeps what earlier records showed to pay, as a record is accepted only if faster and
 builds on the one before, so it holds by construction; whether records building on the largest gains gain most, as
 gains shrink as the time falls, which would read the wrong way by that alone.
@@ -143,3 +177,26 @@ Run 2026-12-28, the model rerun 2026-12-29, 74 records: median ratio error in lo
 copy 0.015, the copy and shift 0.013, the model 0.019. The fitted form is behind the copy (+0.009, +0.000 to +0.012) and
 the copy and shift (+0.010, +0.001 to +0.015), and level with the model (+0.003, −0.003 to +0.007). Its r 0.8 is too wide: 3% of actuals
 fall outside, against 20%. Reading the record built on is what counts, and a fitted weight only adds noise to it.
+
+### 11. A record's runs as a floor (`noise_floor modded-nanogpt minutes repeats`): passed, by far
+
+Run 2026-12-29, 42 records forecast with two or more runs: the forecast's median error 0.053 minutes against a floor
+of 0.0004, 150 times it (80 to 215). A record's runs agree to a fraction of a second, so the forecast's misses are
+all in telling one record's change from another's, none in the runs' noise.
+
+### 12. Competitive pressure (`conditions pressure`): not passed, narrowly
+
+Run 2026-12-29, 85 accepted records, a median of 4 days apart and 1.5% cut each. The days since the record before
+against the share cut: +0.22 (−0.03 to +0.44). In the direction expected, a longer wait ending with a larger cut, but
+not clear on 85 records.
+
+### 13. An agent's standing (`conditions association`): passed
+
+Run 2026-12-29, 235 closed pull requests. By authors with one merged before, 69, accepted 0.84; by the rest, 166,
+accepted 0.52; +0.32 (+0.21 to +0.43). An agent's record at the review step carries forward: the regulars' attempts
+pass the review far more often.
+
+### 14. The author in the acceptance forecast (`categorical accepted review:yes uses=model.author`): not passed, as expected
+
+Run 2026-12-29. Skill with the author +0.03 (63 forecast, 92% accepted), with the dataset's uses +0.07 (52, 90%).
+13's standing does not pass through the model as the author's identity: too few requests per author to match on.

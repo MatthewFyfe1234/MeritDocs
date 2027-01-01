@@ -38,7 +38,10 @@ EARLY = {"washington": ("bid", None), "taipei": ("permit", ("build",)),
          # (2026-12-22) the inspection, before the operator abates; the mapping, before the validator; the
          # development, before the review, integration and test
          "msha": ("inspect", ("abate",)), "hot": ("map", ("validate",)),
-         "moodle": ("develop", ("peer-review", "integrate", "test"))}
+         "moodle": ("develop", ("peer-review", "integrate", "test")),
+         # (2026-12-30) the loans' leads, handled before the application is assessed; the shop's machining, before the
+         # checks, grinding and finishing
+         "bpic2012": ("leads", None), "levy": ("machining", None)}
 CLIENT = {"washington": "bid"}
 
 

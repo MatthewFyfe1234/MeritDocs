@@ -1,29 +1,22 @@
 [----------] wahis days: 0 of 500 projects, 0 min
-[#---------] wahis days: 50 of 500 projects, 0 min, about 2 min to go
-[##--------] wahis days: 100 of 500 projects, 0 min, about 1 min to go
-[###-------] wahis days: 150 of 500 projects, 0 min, about 1 min to go
-[####------] wahis days: 200 of 500 projects, 1 min, about 1 min to go
+[#---------] wahis days: 50 of 500 projects, 0 min, about 4 min to go
+[##--------] wahis days: 100 of 500 projects, 1 min, about 2 min to go
+[###-------] wahis days: 150 of 500 projects, 1 min, about 2 min to go
+[####------] wahis days: 200 of 500 projects, 1 min, about 2 min to go
 [#####-----] wahis days: 250 of 500 projects, 1 min, about 1 min to go
-[######----] wahis days: 300 of 500 projects, 1 min, about 1 min to go
-[#######---] wahis days: 350 of 500 projects, 1 min, about 0 min to go
-[########--] wahis days: 400 of 500 projects, 1 min, about 0 min to go
-[#########-] wahis days: 450 of 500 projects, 1 min, about 0 min to go
-[##########] wahis days: 500 of 500 projects, 1 min, about 0 min to go
-Traceback (most recent call last):
-  File "<frozen runpy>", line 203, in _run_module_as_main
-  File "<frozen runpy>", line 88, in _run_code
-  File "C:\workspace\SlideMaker\test_apps\SPD2\testing\evaluation\prospecting.py", line 8, in <module>
-    runpy.run_module("simulation.prospecting", run_name="__main__", alter_sys=True)
-    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<frozen runpy>", line 231, in run_module
-  File "<frozen runpy>", line 98, in _run_module_code
-  File "<frozen runpy>", line 88, in _run_code
-  File "C:\workspace\SlideMaker\test_apps\SPD2\simulation\prospecting.py", line 220, in <module>
-    run()
-    ~~~^^
-  File "C:\workspace\SlideMaker\test_apps\SPD2\testing\sources\wahis\prospecting.py", line 52, in measures
-    found = evaluation.evaluation("wahis", metric="days", contexts=False, cap=None)
-  File "C:\workspace\SlideMaker\test_apps\SPD2\simulation\evaluation.py", line 121, in evaluation
-    inputs = {i: whole(known[i], reads, M.get("combine", {}).get(metric)) for i in done}
-                 ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-TypeError: measures.<locals>.found_only.<locals>.at_start() takes from 1 to 2 positional arguments but 3 were given
+[######----] wahis days: 300 of 500 projects, 2 min, about 1 min to go
+[#######---] wahis days: 350 of 500 projects, 2 min, about 1 min to go
+[########--] wahis days: 400 of 500 projects, 2 min, about 1 min to go
+[#########-] wahis days: 450 of 500 projects, 2 min, about 0 min to go
+[##########] wahis days: 500 of 500 projects, 3 min, about 0 min to go
+[----------] wahis days: 0 of 500 projects, 0 min
+[#---------] wahis days: 50 of 500 projects, 0 min, about 4 min to go
+[##--------] wahis days: 100 of 500 projects, 1 min, about 3 min to go
+[###-------] wahis days: 150 of 500 projects, 1 min, about 2 min to go
+[####------] wahis days: 200 of 500 projects, 1 min, about 2 min to go
+[#####-----] wahis days: 250 of 500 projects, 2 min, about 2 min to go
+[######----] wahis days: 300 of 500 projects, 2 min, about 1 min to go
+[#######---] wahis days: 350 of 500 projects, 2 min, about 1 min to go
+[########--] wahis days: 400 of 500 projects, 3 min, about 1 min to go
+[#########-] wahis days: 450 of 500 projects, 3 min, about 0 min to go
+[##########] wahis days: 500 of 500 projects, 3 min, about 0 min to go

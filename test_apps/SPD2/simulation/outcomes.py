@@ -98,13 +98,24 @@ OUTCOMES = {"mimic-iv-hospital": {"metric": "duration",
             # the speedrun (2026-12-23): an attempt not accepted at Review; like cases by the change and the steps
             # trained for (its quartiles)
             "modded-nanogpt": {"metric": "minutes", "bad": [("accepted@review", "no")],
-                               "like": ("model.change", "model.steps", (1500, 3200)), "band": YEAR}}
+                               "like": ("model.change", "model.steps", (1500, 3200)), "band": YEAR},
+            # the machine shop (2026-12-30): an order with any part rejected (122 of 225), like cases by part and
+            # quantity (its quartiles); three months, so no band
+            "levy": {"metric": "hours", "bad": [("rejected", lambda v: v > 0)],
+                     "like": ("part.type", "quantity", (15, 110))}}
 # those with no outcome recorded too, read by band and residuals alone (2026-12-17): Washington's public buildings, which
 # record nothing of the work's quality (2026-12-18)
 # Its like cases (2026-12-22, after a review: the shuffle within like cases needs them): the contract type, the
 # project's kind, and the contract amount in hard_cases' bands
 MEASURED = {**OUTCOMES, "washington": {"metric": "days", "bad": [], "band": YEAR,
-                                       "like": ("contract type", "contract amount", (100_000, 1_000_000))}}
+                                       "like": ("contract type", "contract amount", (100_000, 1_000_000))},
+            # added 2026-12-30, sources with agents across many projects never read by the agent tests. The loans: no
+            # outcome imported, the staff's own work; no kind recorded (""), like cases by the amount's quartiles. Six
+            # months, so no band.
+            "bpic2012": {"metric": "work", "bad": [], "like": ("", "amount", (5_500, 20_000))},
+            # LaDe's couriers: no outcome, late pickups too rare to read (60 of 31,391); like cases by area type and
+            # the window's quartiles
+            "lade": {"metric": "minutes", "bad": [], "like": ("area type", "window minutes", (166, 265))}}
 # the steps of the office's paperwork, no agent's work, so left out wherever agents are read: an agency's own (bid,
 # close), the prime's wait for the first trade (start), and one whose agent is named by the time read (affidavits,
 # whichever firm filed last) (2026-12-18)
@@ -175,14 +186,19 @@ FROM_SOURCE = {("taipei", "district"): "testing.sources.taipei.district"}
 def within(M, dataset, res, by):
     """The residuals taken within a group (2026-12-18): each less the median of its step's in the project's group, so
        an agent working mostly in one era or borough is not read as quick or slow for it. by: "band" (the dataset's
-       band), a descriptor, "node.name", or a function of the project (one read from the source)."""
+       band), a descriptor, "node.name", or a function of the project (one read from the source); or several of the
+       first three joined by "+", their cells together (2026-12-30, MLPerf's round, benchmark and framework)."""
     import importlib
     import statistics as st
     if (dataset, by) in FROM_SOURCE:
         module, name = FROM_SOURCE[(dataset, by)].rsplit(".", 1)
         by = getattr(importlib.import_module(module), name)()
-    group = by if callable(by) else (lambda p: band(M, dataset, p)) if by == "band" else \
-        (lambda p: described(M, p, by))
+    one = lambda key: (lambda p: band(M, dataset, p)) if key == "band" else (lambda p: described(M, p, key))
+    if callable(by):
+        group = by
+    else:
+        parts = [one(key) for key in by.split("+")]
+        group = lambda p: tuple(f(p) for f in parts)
     at = {}
     for p, s, _, e in res:
         at.setdefault((s, group(p)), []).append(e)
@@ -286,19 +302,31 @@ def expected_outcome(M, dataset, out):
     return exp
 
 
-def residuals(M, dataset, label=None, field="agents", keep=None, metric=None, every=False):
+def residuals(M, dataset, label=None, field="agents", keep=None, metric=None, every=False, grouped=True):
     """With field None, every project step, its agent None; else those of work, PAPERWORK left out, unless every
        (2026-12-23, for MLPerf's Initialise and Evaluate read by their agents). keep, given the units, returns those
        to forecast, as a sample does (testing.agents.pilot). metric, one other than the dataset's (MEASURED; 2026-12-18).
-       A step forecast at zero (one timed at zero days) is left out."""
+       A step forecast at zero (one timed at zero days) is left out.
+
+       Where ids are "<group>--<n>" (MLPerf: a submission's runs, replicates differing by seed), each group's step by
+       one agent is one row, its residual the median of its runs', under the group's first project id, so effects,
+       counts and shuffles go by submission, not run (2026-12-30, after a review: by run, the release's effect read
+       p 0.01, by submission 0.10); grouped=False keeps the runs. No other dataset's ids have groups."""
+    import statistics as st
     metric = metric or MEASURED[dataset]["metric"]
     paper = () if every else PAPERWORK.get(dataset, ())
     recs = [u for u in units(M, metric, field=field) if not field or u[1] not in paper]
     if keep:
         recs = keep(recs)
     exp = expected(M, metric, [(p, s) for p, s, *_ in recs], label or f"{dataset} expected")
-    return [(p, s, who, math.log(v / exp[(p, s)])) for p, s, who, _, v in recs
+    rows = [(p, s, who, math.log(v / exp[(p, s)])) for p, s, who, _, v in recs
             if exp.get((p, s), 0) > 0]
+    if not grouped or all(group(p) == p for p, *_ in rows):
+        return rows
+    joined = {}
+    for p, s, who, e in sorted(rows, key=lambda x: x[0]):
+        joined.setdefault((group(p), s, who), (p, []))[1].append(e)
+    return [(p, s, who, st.median(es)) for (_, s, who), (p, es) in joined.items()]
 
 
 def at_step(M, step):
@@ -468,3 +496,13 @@ def clustered(steps, groups, values, rng, periods=None):
 
 def load(dataset):
     return business.load_model(dataset)
+
+
+def blind(M, less):
+    """M with the descriptors less names ("node.name", comma separated) read by no metric (2026-12-30, after a review:
+       the forecast reading MLPerf's accelerator takes the chip's effect out before an agent-and-tool test sees it). A
+       copy, so the saved forecasts are not read or kept for it (agent_view Cache)."""
+    if not less:
+        return M
+    drop = {tuple(d.replace(*sp).split(".", 1)) for d in less.split(",") for sp in (("", ""), ("_", " "))}   # "_" a space
+    return {**M, "uses": {m: {u for u in us if u not in drop} for m, us in M["uses"].items()}}

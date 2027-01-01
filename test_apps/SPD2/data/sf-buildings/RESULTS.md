@@ -61,7 +61,15 @@ On the 478 permits every run forecast, typical error (over at r 0.8):
 | Season (sf-coarse.txt) | 127% (0.60) | far worse |
 | Load (sf-contexts.txt, 450 permits) | 152% (0.71) | far worse, against 88% |
 | US holidays (sf-contexts.txt, 450 permits) | 90% (0.52) | nothing, against 88% |
+| The applicant's permits before: first, 1 to 9, 10 or more (sf-repeat-applicant.txt) | 91% (0.54) | nothing |
+| The permit's inspections failed before the stage: none, one, two or more (sf-failed-before.txt) | 91% (0.54) | nothing; mixed with everyone's records at h / (h + 20), the same (mixed-contexts.txt) |
 | Last 90 days as the past (sf-recency.txt, 451 permits) | 78% (0.46) | against 90% without and 86-89% for as many past permits at random (p under 0.01 each) |
+
+How large an effect these contexts could hide (context-planted.txt): a fifth of the stages marked at random, their days
+multiplied by 1, 1.25, 1.5, 2 and 3, the mark read as a context. The whole project with it against without: 98%
+against 101% at 1 (no effect), 107% against 112%, 110% against 118%, 122% against 125%, 140% against 152%; over r 0.8
+moves 0.01 at most. A context with no effect gains 3 points here, and one tripling a fifth of the stages 12. The rows
+above that read "nothing" rule out only large effects.
 
 The recent past makes up in part for the stages still running: the whole past with them counted gives 68%, closer than
 the 90 days in 278 permits against 173. The month at a stage, against a placebo run alike (tally.txt), is ahead at 3 of
@@ -74,7 +82,7 @@ each contractor's own permits the month explains 2.7% of foundation's log days (
 framing's, nothing at the other stages (within-agent.txt).
 
 The ladder of gains, leave-one-out (ladder.txt, 497 permits): the whole permit 78%, its stages 68%, with the
-descriptors 57%, the month 61%, the contractor 59%; 0.20-0.22 over at r 0.8. The stages (-14 to -5 points) and the
+descriptors 57%, the month 61%, the contractor 60%; 0.20-0.22 over at r 0.8. The stages (-14 to -5 points) and the
 descriptors (-16 to -5) are clear of chance, the permits resampled; the month and the contractor are not. The whole
 permit with the descriptors is 61%.
 
@@ -319,6 +327,55 @@ cites a rule, so none is tested against the order a rule sets (order-sf-building
 
 Of the samples drawn, 14.8% fall below zero (negative-samples.txt), most at the start of work (34%) and review (31%);
 no permit's total does.
+
+### The specification changed
+
+Permits whose revised cost is more than 10% off the estimate run against their forecast as the rest do, at every stage
+(revised-longer.txt; review 1.16 times revised up against 1.13 not revised, final 1.03 against 0.94).
+Re-issued at the revised cost, 500 revised permits (revised-reissued.txt, every other permit's records): typical error
+71% as filed against 70%, over r 0.8 0.26 both; the re-issued forecast closer on 799 steps, further on 646 (p below
+0.001), at review 207 against 164 (p 0.03), at frame 140 against 106 (p 0.04). Consistently a little closer, by little.
+
+### The failed inspection as quality
+
+The failed inspections before a stage passed, forecast with the stage's first inspector as a context (sf-inspector.txt,
+the run without made alongside): over r 0.8 0.31 against 0.23 without. The inspector widens the miss. Typical error
+cannot be read, most stages failing none. In points instead (paired-points-evaluation-failed-inspector.txt, 478
+cases): the absolute error at the median 0.376 with the inspector against 0.316 without, the pinball loss 0.177
+against 0.151 (+0.026, +0.006 to +0.050), over r 0.8 0.22 both; closer on 187, further on 212 (p 0.23). The inspector
+makes the forecast worse. As one number instead, the inspector's fail rate on their inspections before the stage in
+four bands (sf-inspector-rate.txt): over r 0.8 0.27 against 0.23 without. Worse too, if less so than the name.
+
+Failures against the permit's overrun of its forecast total (sf-trace-overrun.txt, 1,234 permits with every stage):
+with failures at frame, close or final the permit runs 1.08 to 1.14 times its forecast against 1.01 to 1.03 without;
+at foundation 1.03 both. Taken together, each failure adds 1.06 times at frame and 1.03 at close and final, none at
+review or foundation. A failure late in the work marks a modest overrun.
+
+Forecast again at the stage's first failure (reforecast.txt, 595 stages): typical error 70% at the start, 42% knowing
+only the time elapsed, 32% knowing the failure too (closer on 413, further on 182, p 1e-21); over r 0.8 0.29, 0.09 and
+0.18. Every stage gains: final 66% to 30%, frame 69% to 31%, close 95% to 34%. A failure known when it happens
+re-issues the stage's contract well, where known before the stage it told nothing.
+
+### Hand-offs
+
+Of 27,874 permits, 1,068 name two or more contractors, 852 with the first ending before the final passed (handoffs.txt).
+Stages begun after the hand-off run 0.97 times their forecast, 0.21 over r 0.8, against 0.93 and 0.19.
+
+### COVID and portfolio risk
+
+Stages open in 2020 from 15 March ran 3.20 times their forecast, 0.66 over r 0.8 (298), against 0.95 and 0.21 for
+those ended before and 0.85 and 0.22 for those begun after (calendar-covid.txt); final inspection 3.95 times (181),
+review 3.45 (33). The same window in years without COVID: 1.06 in 2017, 1.31 in 2018, 2.45 in 2019 (0.57 over). A
+stage open in a window is likelier a long one, the more so the nearer the records' end, so most of 2020's 3.20 is that
+selection; 2020 runs 1.3 times 2019's window.
+
+19,597 stages by one contractor, 2,304 contractors with two or more (portfolio.txt). Log ratios less the contractor's
+own mean: stages under way at the same time correlate −0.10, those not −0.06, the overlapping no higher than in 200
+worlds dealt within contractors. A contractor's month of starts runs 1.03 times as wide as its stages taken alone,
+none of 200 dealt as high: a little shared, at most; 1.04 with each stage less the month's mean over other
+contractors, so the little there is the contractor's own, not the month's. Limits at r 0.8 on the book's sum (3,006
+books): with its steps' spreads added as independent, 19% of books run over, as do 19% of steps over their own; the
+other half's factor (0.89 and 0.91) leaves it at 20%. Read job by job, a contractor's book is right.
 
 ## Reading
 

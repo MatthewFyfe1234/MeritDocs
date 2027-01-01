@@ -1,0 +1,91 @@
+nyc-trees days: 467 projects forecast by both in evaluation-days.json; ratio error model 120%, baseline 122%, closer 263, further 195, p 0.002
+  by one attribute, the groups of 30 or more: n, ratio error model / baseline, closer / further, p; the attribute's spread of gains against 200 shuffles
+    defect.consequence (groups differ p 0.915):
+      2 or more: 110, 134% / 169%, 72 / 37, p 0.001
+      below 2: 33, 152% / 176%, 19 / 13, p 0.377
+    defect.impact (groups differ p 0.184):
+      2 or more: 113, 170% / 199%, 73 / 39, p 0.002
+      below 2: 30, 109% / 132%, 18 / 11, p 0.265
+    defect.risk rating (groups differ p 1.000):
+      7 or more: 72, 266% / 261%, 44 / 28, p 0.076
+      below 7: 71, 114% / 129%, 47 / 22, p 0.004
+    inspection.type (groups differ p 0.005):
+      Level 1: 259, 99% / 98%, 140 / 113, p 0.102
+      Level 2: 187, 137% / 157%, 111 / 73, p 0.006
+    order.block size (groups differ p 0.627):
+      30 or more: 155, 94% / 94%, 77 / 78, p 1.000
+      below 30: 152, 81% / 84%, 88 / 63, p 0.050
+    order.category (groups differ p 0.005):
+      Block Pruning: 307, 90% / 91%, 165 / 141, p 0.188
+      Risk Mitigation: 68, 342% / 591%, 48 / 19, p 0.001
+    order.contract (groups differ p 0.259):
+      BP-Q18: 39, 233% / 229%, 9 / 30, p 0.001  LOSES
+      BP-Q20: 37, 60% / 64%, 27 / 10, p 0.008
+      BP-B19: 31, 94% / 93%, 19 / 12, p 0.281
+      BP-B20: 30, 104% / 97%, 13 / 16, p 0.711
+    order.funding (groups differ p 0.005):
+      Expense: 355, 98% / 95%, 193 / 155, p 0.047
+      In-House: 88, 299% / 355%, 58 / 29, p 0.002
+    order.type (groups differ p 0.005):
+      Block Pruning: 307, 90% / 91%, 165 / 141, p 0.188
+      Tree Removal: 39, 213% / 436%, 28 / 10, p 0.005
+    space.borough (groups differ p 0.373):
+      Queens: 143, 181% / 184%, 73 / 66, p 0.611
+      Brooklyn: 120, 128% / 122%, 64 / 55, p 0.463
+      Staten Island: 90, 74% / 75%, 52 / 35, p 0.086
+      Bronx: 74, 105% / 105%, 48 / 25, p 0.010
+      Manhattan: 40, 110% / 129%, 26 / 14, p 0.081
+    space.community board (groups differ p 0.577):
+      503: 59, 71% / 70%, 33 / 24, p 0.289
+      407: 32, 109% / 129%, 16 / 15, p 1.000
+    space.site (groups differ p 0.463):
+      Street: 415, 117% / 120%, 232 / 174, p 0.005
+      Park: 52, 154% / 198%, 31 / 21, p 0.212
+    takes defect (groups differ p 0.005):
+      no: 308, 106% / 102%, 166 / 135, p 0.084
+      yes: 159, 137% / 173%, 97 / 60, p 0.004
+    takes request (groups differ p 0.010):
+      no: 404, 107% / 109%, 224 / 172, p 0.010
+      yes: 63, 302% / 322%, 39 / 23, p 0.056
+    takes work-prune (groups differ p 0.005):
+      yes: 334, 99% / 97%, 182 / 150, p 0.089
+      no: 133, 178% / 205%, 81 / 45, p 0.002
+    takes work-remove (groups differ p 0.005):
+      no: 427, 113% / 110%, 236 / 183, p 0.011
+      yes: 40, 219% / 493%, 27 / 12, p 0.024
+    takes work-stump (groups differ p 0.856):
+      no: 437, 116% / 121%, 247 / 187, p 0.005
+      yes: 30, 135% / 165%, 16 / 8, p 0.152
+    tree.condition (groups differ p 0.005):
+      Good: 233, 116% / 118%, 133 / 99, p 0.030
+      Fair: 135, 87% / 79%, 70 / 64, p 0.666
+      Dead: 49, 183% / 256%, 30 / 14, p 0.023
+    tree.diameter (groups differ p 0.015):
+      12 or more: 227, 137% / 141%, 120 / 102, p 0.254
+      below 12: 204, 105% / 108%, 122 / 78, p 0.002
+    tree.genus (groups differ p 0.721):
+      Platanus: 69, 149% / 151%, 40 / 29, p 0.228
+      Quercus: 64, 152% / 152%, 34 / 27, p 0.443
+      Acer: 58, 131% / 132%, 28 / 27, p 1.000
+      Pyrus: 41, 63% / 56%, 23 / 18, p 0.533
+      Gleditsia: 33, 130% / 165%, 17 / 16, p 1.000
+      Fraxinus: 30, 125% / 138%, 18 / 11, p 0.265
+    tree.structure (groups differ p 0.473):
+      Full: 421, 114% / 121%, 239 / 179, p 0.004
+      Shaft: 32, 135% / 150%, 16 / 10, p 0.327
+  by two attributes: 512 cells of 30 or more, the model losing in 13
+    inspection.type = Level 1 and order.contract = BP-Q18: 39, 233% / 229%, 9 / 30, p 0.001
+    order.category = Block Pruning and order.contract = BP-Q18: 39, 233% / 229%, 9 / 30, p 0.001
+    order.contract = BP-Q18 and order.funding = Expense: 39, 233% / 229%, 9 / 30, p 0.001
+    order.contract = BP-Q18 and order.type = Block Pruning: 39, 233% / 229%, 9 / 30, p 0.001
+    order.contract = BP-Q18 and space.borough = Queens: 39, 233% / 229%, 9 / 30, p 0.001
+    order.contract = BP-Q18 and space.site = Street: 36, 279% / 278%, 9 / 27, p 0.004
+    order.contract = BP-Q18 and takes defect = no: 39, 233% / 229%, 9 / 30, p 0.001
+    order.contract = BP-Q18 and takes request = no: 39, 233% / 229%, 9 / 30, p 0.001
+    order.contract = BP-Q18 and takes work-prune = yes: 39, 233% / 229%, 9 / 30, p 0.001
+    order.contract = BP-Q18 and takes work-remove = no: 39, 233% / 229%, 9 / 30, p 0.001
+    order.contract = BP-Q18 and takes work-stump = no: 39, 233% / 229%, 9 / 30, p 0.001
+    order.contract = BP-Q18 and tree.condition = Good: 34, 279% / 278%, 8 / 26, p 0.003
+    order.contract = BP-Q18 and tree.structure = Full: 39, 233% / 229%, 9 / 30, p 0.001
+  21 attributes readable; groups differing in gain (p below 0.05): inspection.type, order.category, order.funding, order.type, takes defect, takes request, takes work-prune, takes work-remove, tree.condition, tree.diameter (by chance about 1.1)
+  pass mark the model losing in no group of one attribute: not passed, losing in order.contract = BP-Q18

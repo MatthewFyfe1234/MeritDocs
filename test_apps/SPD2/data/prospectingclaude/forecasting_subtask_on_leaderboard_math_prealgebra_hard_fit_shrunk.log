@@ -1,0 +1,12 @@
+
+descriptors-fit-shrunk-leaderboard_math_prealgebra_hard: llm-subtasks leaderboard_math_prealgebra_hard, 500 projects tested
+  whole project: model 48%, baseline 80%, scored on 148 (forecast: model 310, baseline 148, both 148)
+  over at r 0.5 (nominal 0.50): model 0.64, baseline 0.65
+  over at r 0.8 (nominal 0.20): model 0.36, baseline 0.55
+  over at r 0.9 (nominal 0.10): model 0.30, baseline 0.55
+  step continuing (n 9): model 100%, plain 100%, over at r 0.5 / 0.8 0.60 / 0.20
+  step fine-tuning (n 312): model 100%, plain 115%, over at r 0.5 / 0.8 0.58 / 0.36
+  step from-scratch (n 35): model 195%, plain 100%, over at r 0.5 / 0.8 0.90 / 0.40
+  step merging (n 144): model 24%, plain 77%, over at r 0.5 / 0.8 0.52 / 0.32
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check baseline: exceeded at r 0.8 in 0.55

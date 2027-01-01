@@ -6,8 +6,10 @@ llm-training BBH, contexts off, on the 144 projects every arm's model and baseli
   robust        316     8% / 22%       8% / 27%       0.29 / 0.36 
   shrink        322    10% / 22%      10% / 27%       0.23 / 0.36 
   clamp         316     8% / 22%       9% / 27%       0.25 / 0.36 
+  nearest       316    30% / 22%      34% / 27%       0.43 / 0.36 
   widen less as is: ratio error, in points +0.0 (-0.1 to +0.2); pinball of the limit -0.005 (-0.014 to +0.000)
   ridge less as is: ratio error, in points +0.1 (-1.4 to +2.0); pinball of the limit -0.006 (-0.022 to +0.004)
   robust less as is: ratio error, in points -0.6 (-1.3 to +0.8); pinball of the limit +0.003 (-0.002 to +0.009)
   shrink less as is: ratio error, in points +0.7 (-0.8 to +2.9); pinball of the limit +0.016 (+0.002 to +0.032)
   clamp less as is: ratio error, in points +0.0 (+0.0 to +0.0); pinball of the limit +0.000 (+0.000 to +0.000)
+  nearest less as is: ratio error, in points +24.6 (+17.8 to +29.7); pinball of the limit +0.062 (+0.041 to +0.082)

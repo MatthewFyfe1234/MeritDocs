@@ -25,9 +25,8 @@ against 90%.
 
 The typical error saturates here (a quarter of the tasks take under 42 minutes, so a forecast a little high reads
 near 100%). On the log scale instead, the ratio error, over and under alike (rescore.txt in data/prospectingclaude/,
-on the 344): 394% against 418%, both a median factor of about five off. On the posted build's 317 tasks
-(proper-scores.txt, 2026-11-28): the pinball score on the log scale 0.74
-against 0.76, the model a little better beyond chance (95% -0.026 to -0.013). Both forecasts are far off; the model's
+on the 344): 394% against 418%, both a median factor of about five off. On the 344 (proper-scores.txt, rerun 2026-12-30): the pinball
+score on the log scale 0.78 against 0.83, the model better beyond chance (95% -0.065 to -0.028). Both forecasts are far off; the model's
 forward lead on the typical error is mostly not a lead on a score that does not saturate.
 
 ## The steps
@@ -297,10 +296,54 @@ The steps running at each fold's start counted at least as long as they had run 
 after two unchanged (99%); floors (floors-bounded.txt) the experience floor +0.04 against everyone's forecast (2 of 50
 placebos as high), -0.07 against the claimant's own.
 
+### Tasks marked by their history
+
+Each against the forecast of its draft (marked-*-turnaround.txt, marked-tactics-active.txt):
+
+- Released: never handed back (418) 0.83 times, over r 0.8 0.18; handed back and taken by another (22) 1.33, 0.23,
+  8 points more over within 2 projects; handed back and taken again by the same claimant (6) 59 times. 18 handed back
+  were never delivered. For those taken by another, the hours held before against the ratio −0.22.
+- Delivery proposed twice or more (17): 2.12 times, 0.35 over, against 0.87 and 0.18.
+- Renamed after the claim (20): 3.09 times but 0.10 over; renamed before only (74) as never renamed.
+- Tactics, active effort within projects and bands of Lean lines added: gcongr 17 points more over, bound 13, ring 11;
+  simp 4 fewer, positivity 3 fewer (34 to 159 tasks a tactic).
+- Lemmas: 8 tasks draw on a lemma delivered before their claim, too few.
+
+### The task's kind at each step
+
+Each step forecast by the dataset's names and again with the task's kind added (etp-kind.txt, 388 delivered tasks):
+the await 186% against 100% (closer 92, further 113, p 0.16), the draft 99% against 98% (p 0.85), the merge 83%
+against 97% (closer 103, further 141, p 0.018). The kind adds nothing and makes the merge worse.
+
+### Nodes chosen together
+
+344 tasks (claims.txt): the task's log error against its distinct nodes −0.02, against its instances +0.01; over r 0.8
+0.45 in the quarter with most nodes and 0.42 in the rarest. Nothing.
+
+### The issue, the board and the revision as contexts
+
+Leave-one-out with the module names and the fallback, each against a placebo (etp-*.txt, 449 tasks; 230 for uptake):
+
+- The issue's text on the draft (etp-issue-text.txt): the title's word, the issue's length and its reactions leave
+  the work at 99% to 100% and the active effort at 50% to 57%, no better than without or than their placebos.
+- Comments before the claim on the wait (etp-signals.txt): 95% against 93% without, the placebo 96%.
+- A recent delivery on the module on the wait (etp-uptake.txt): 79% against 78%, the placebo 87%; off by a median 89
+  hours against 132 without. Level in typical error, so who claims sooner after a quick delivery is not shown.
+- Revising one's own pull request or another's (etp-continuing.txt): the revise is mostly timed at zero (87% of 449,
+  zero-steps-turnaround.txt; await 29%), so its error cannot be read; over r 0.8 0.45 against 0.49 without and the placebo's 0.47.
+
+None of these tells the work or the wait.
+
+### The arcs
+
+The master varied (master-sensitivity.txt, 2026-12-30, 300 tasks scored on their elapsed time): 96% as built, 0.39
+over at r 0.8. Dropping one of its 3 reasoned arcs, or chaining each job's steps at random, changes nothing (96%); each
+job one step, 131%. The forecast turns on the jobs' grain, not the arcs.
+
 ## Reading
 
 - On a score that does not saturate, the log scale, both forecasts are a median factor of about five off and level
-  (1.60 against 1.55), the model a little better on the log-scale pinball (0.74 against 0.76): the forecasts are
+  (1.60 against 1.55), the model better on the log-scale pinball (0.78 against 0.83): the forecasts are
   poor here, and the typical error's forward lead (96% against 166%) mostly the saturation. In hours the model's
   forecast of the work is further off than a plain median, a fit to fix (NOTES).
 - Most of a task's time is unclaimed on the board, and neither the wait nor the work is told much by what is known.

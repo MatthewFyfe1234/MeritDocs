@@ -1,0 +1,17 @@
+235125 evaluations
+at 10% of training, 121 cells (size by benchmark), median rank correlation with the final accuracy: accuracy +0.54
+  correct_prob_per_char +0.64; less the accuracy's +0.02 (+0.00 to +0.06); above in 73 of 121
+  norm_correct_prob_per_char +0.56; less the accuracy's -0.00 (-0.02 to +0.03); above in 57 of 121
+    correct_prob_per_char less the accuracy's by size: 8M +0.12; 14M -0.06; 16M +0.11; 20M -0.05; 60M +0.10; 90M +0.14; 150M +0.04; 300M +0.05; 530M +0.01; 750M +0.03; 1B +0.01
+    norm_correct_prob_per_char less the accuracy's by size: 8M +0.05; 14M +0.01; 16M +0.15; 20M +0.08; 60M +0.08; 90M +0.03; 150M -0.04; 300M -0.02; 530M -0.04; 750M -0.01; 1B -0.03
+at 25% of training, 143 cells (size by benchmark), median rank correlation with the final accuracy: accuracy +0.59
+  correct_prob_per_char +0.60; less the accuracy's -0.00 (-0.03 to +0.01); above in 70 of 143
+  norm_correct_prob_per_char +0.59; less the accuracy's -0.02 (-0.03 to -0.01); above in 51 of 143
+    correct_prob_per_char less the accuracy's by size: 4M -0.24; 8M -0.00; 10M +0.01; 14M -0.04; 16M +0.19; 20M -0.17; 60M +0.07; 90M +0.02; 150M +0.01; 300M +0.01; 530M +0.00; 750M -0.01; 1B -0.03
+    norm_correct_prob_per_char less the accuracy's by size: 4M +0.00; 8M -0.02; 10M -0.06; 14M -0.02; 16M +0.04; 20M -0.02; 60M -0.09; 90M +0.04; 150M -0.02; 300M -0.02; 530M -0.02; 750M -0.03; 1B -0.04
+at 50% of training, 143 cells (size by benchmark), median rank correlation with the final accuracy: accuracy +0.70
+  correct_prob_per_char +0.60; less the accuracy's -0.05 (-0.12 to -0.03); above in 36 of 143
+  norm_correct_prob_per_char +0.63; less the accuracy's -0.05 (-0.07 to -0.02); above in 42 of 143
+    correct_prob_per_char less the accuracy's by size: 4M -0.43; 8M -0.23; 10M -0.23; 14M +0.05; 16M -0.27; 20M -0.20; 60M -0.02; 90M -0.03; 150M -0.05; 300M -0.01; 530M -0.01; 750M -0.06; 1B -0.03
+    norm_correct_prob_per_char less the accuracy's by size: 4M -0.06; 8M -0.07; 10M -0.19; 14M +0.01; 16M -0.06; 20M -0.08; 60M -0.02; 90M -0.02; 150M -0.02; 300M -0.02; 530M -0.04; 750M -0.06; 1B -0.09
+pass mark at 10%, correct_prob_per_char above, its interval above zero: passed

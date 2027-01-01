@@ -1,0 +1,24 @@
+
+descriptors-on-leaderboard_bbh_logical_deduction_three_objects: llm-training leaderboard_bbh_logical_deduction_three_objects, 500 projects tested
+  whole project: model 7%, baseline 17%, scored on 164 (forecast: model 311, baseline 164, both 164)
+  over at r 0.5 (nominal 0.50): model 0.57, baseline 0.53
+  over at r 0.8 (nominal 0.20): model 0.31, baseline 0.46
+  over at r 0.9 (nominal 0.10): model 0.15, baseline 0.45
+  step continuing (n 8): model 6%, plain 25%, over at r 0.5 / 0.8 0.67 / 0.00
+  step fine-tuning (n 307): model 9%, plain 36%, over at r 0.5 / 0.8 0.47 / 0.19
+  step from-scratch (n 39): model 9%, plain 12%, over at r 0.5 / 0.8 0.54 / 0.31
+  step merging (n 146): model 6%, plain 22%, over at r 0.5 / 0.8 0.71 / 0.55
+
+descriptors-off-leaderboard_bbh_logical_deduction_three_objects: llm-training leaderboard_bbh_logical_deduction_three_objects, 500 projects tested
+  whole project: model 31%, baseline 35%, scored on 321 (forecast: model 321, baseline 321, both 321)
+  over at r 0.5 (nominal 0.50): model 0.55, baseline 0.60
+  over at r 0.8 (nominal 0.20): model 0.31, baseline 0.32
+  over at r 0.9 (nominal 0.10): model 0.23, baseline 0.20
+  step continuing (n 8): model 25%, plain 25%, over at r 0.5 / 0.8 0.33 / 0.00
+  step fine-tuning (n 307): model 36%, plain 36%, over at r 0.5 / 0.8 0.52 / 0.29
+  step from-scratch (n 39): model 12%, plain 12%, over at r 0.5 / 0.8 0.26 / 0.16
+  step merging (n 146): model 21%, plain 21%, over at r 0.5 / 0.8 0.65 / 0.38
+
+llm-training, whole project: typical error, each run on what it forecast | on the 311 projects every run forecast, with the share over at r 0.8
+  descriptors on: 311 of 500 forecast, 8% | 8%, 0.33
+  descriptors off: 321 of 500 forecast, 31% | 31%, 0.32

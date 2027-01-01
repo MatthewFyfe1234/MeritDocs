@@ -1,0 +1,14 @@
+1106 merges with a recipe on their card; by method {'slerp': 501, 'model_stock': 211, 'ties': 126, 'dare_ties': 72, 'passthrough': 66, 'sce': 29, 'della': 22, 'linear': 20, 'task_arithmetic': 17, 'della_linear': 16, 'dare_linear': 7, 'arcee_fusion': 6, 'task_swapping': 3, 'breadcrumbs_ties': 3, 'nuslerp': 3, 'nearswap': 2, 'dare': 1, 'mult': 1}
+  IFEval (n 164): the recipe 3.49, the parents' mean 7.05; less it -0.39 (-0.63 to -0.13); below with its interval: yes
+    by method: dare_linear 8.54 | 7.57 (n 2); dare_ties 4.72 | 7.73 (n 18); della 12.91 | 24.68 (n 10); della_linear 7.10 | 7.67 (n 3); slerp 2.05 | 1.87 (n 77); task_arithmetic 2.50 | 10.48 (n 2); ties 10.08 | 10.77 (n 52)
+  BBH (n 137): the recipe 0.72, the parents' mean 2.18; less it -0.66 (-0.95 to -0.34); below with its interval: yes
+    by method: dare_linear 30.15 | 25.96 (n 1); dare_ties 1.45 | 1.11 (n 13); della 3.30 | 1.71 (n 9); della_linear 2.09 | 2.45 (n 2); slerp 0.40 | 2.61 (n 63); task_arithmetic 1.98 | 6.03 (n 2); ties 0.93 | 1.58 (n 47)
+  MATH Lvl 5 (n 137): the recipe 1.74, the parents' mean 1.85; less it -0.15 (-0.25 to +0.10); below with its interval: no
+    by method: dare_linear 23.18 | 25.37 (n 2); dare_ties 2.76 | 1.91 (n 16); della 4.57 | 9.17 (n 10); della_linear 2.08 | 3.35 (n 2); slerp 0.50 | 1.08 (n 56); task_arithmetic 2.32 | 3.86 (n 2); ties 5.21 | 4.08 (n 49)
+  GPQA (n 145): the recipe 0.95, the parents' mean 1.12; less it -0.11 (-0.22 to +0.13); below with its interval: no
+    by method: dare_linear 4.15 | 2.93 (n 2); dare_ties 0.81 | 0.86 (n 13); della 2.35 | 2.63 (n 9); della_linear 1.97 | 1.43 (n 2); slerp 0.76 | 0.87 (n 70); task_arithmetic 3.12 | 5.67 (n 1); ties 2.57 | 1.93 (n 48)
+  MUSR (n 149): the recipe 0.93, the parents' mean 1.50; less it -0.15 (-0.25 to -0.03); below with its interval: yes
+    by method: dare_linear 5.44 | 3.32 (n 2); dare_ties 1.29 | 1.23 (n 14); della 1.29 | 3.21 (n 9); della_linear 0.95 | 1.14 (n 2); slerp 0.69 | 0.95 (n 68); task_arithmetic 0.89 | 4.56 (n 2); ties 1.38 | 1.85 (n 52)
+  MMLU-PRO (n 131): the recipe 0.62, the parents' mean 1.00; less it -0.18 (-0.29 to -0.11); below with its interval: yes
+    by method: dare_linear 32.66 | 27.22 (n 1); dare_ties 0.70 | 1.04 (n 15); della 4.57 | 4.03 (n 9); della_linear 2.69 | 2.34 (n 1); slerp 0.30 | 0.64 (n 60); task_arithmetic 1.09 | 6.05 (n 2); ties 1.80 | 1.43 (n 43)
+pass mark below on 4 or more of six: passed (4)

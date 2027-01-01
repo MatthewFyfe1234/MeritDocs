@@ -1,4 +1,4 @@
-== llm-training energy  (made 2026-12-29 12:10)
+== llm-training energy  (made 2026-12-30 22:16)
 86 runs with train's minutes and energy; by benchmark, the rank correlation of minutes with energy (95% interval), and the runs on the front:
   GovReport (80 runs): -0.85 (-0.89 to -0.77); front 6: 1.7 min 9.1 kWh (512), 1.7 min 9.0 kWh (512), 3.4 min 3.2 kWh (64), 9.7 min 1.6 kWh (8), 9.8 min 1.6 kWh (8), 9.8 min 1.6 kWh (8)
     by accelerators, median minutes, energy kWh: 8 (30) 24.9, 2.9; 64 (30) 4.6, 3.6; 512 (20) 1.7, 9.3
@@ -6,7 +6,7 @@
     by accelerators, median minutes, energy kWh: 512 (6) 51.7, 377.7
 pass mark -0.3 or less, each benchmark with 20 or more runs: passed
 
-== llm-training scores  (made 2026-12-29 12:10)
+== llm-training scores  (made 2026-12-30 22:16)
 4485 models scored on all six; IFEval against the others' mean, rank correlation over all +0.65; within each method and size band with 30 or more:
   finetuning, size 0 (533): +0.57
   finetuning, size 1 (666): +0.62
@@ -23,11 +23,11 @@ pass mark -0.3 or less, each benchmark with 20 or more runs: passed
   scratch, size 2 (31): +0.29
 median +0.51 over 13 groups; pass mark -0.1 or less: not passed
 
-== llm-training choice  (made 2026-12-29 12:10)
+== llm-training choice  (made 2026-12-31 00:24)
 GovReport: 80 runs, 0 forecast by the model and the rule from their folds' past
 pass mark: not readable
 
-== llm-training choice others  (made 2026-12-29 12:11)
+== llm-training choice others  (made 2026-12-30 22:17)
 GovReport: 80 runs, 80 forecast by the model and the rule from their folds' past
   6 runs on the actual front
   weight on time 0.0: the model's choice 25.0 min 3.0 kWh (8), regret 0.40; the rule's regret 0.40; random 0.86

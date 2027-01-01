@@ -1,0 +1,27 @@
+
+descriptors-less-resolution.case-type-duration: scales duration, 500 projects tested
+  whole project: model 56%, baseline 55%, scored on 397 (forecast: model 479, baseline 397, both 397)
+  over at r 0.5 (nominal 0.50): model 0.62, baseline 0.62
+  over at r 0.8 (nominal 0.20): model 0.39, baseline 0.41
+  over at r 0.9 (nominal 0.10): model 0.27, baseline 0.31
+  step answer (n 233): model 50%, plain 50%, over at r 0.5 / 0.8 0.56 / 0.31
+  step close (n 500): model 76%, plain 83%, over at r 0.5 / 0.8 0.62 / 0.37
+  step complaint (n 500): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  step mtd (n 134): model 35%, plain 38%, over at r 0.5 / 0.8 0.57 / 0.29
+  step mtd-response (n 66): model 26%, plain 24%, over at r 0.5 / 0.8 0.61 / 0.23
+  step mtd-ruling (n 65): model 84%, plain 81%, over at r 0.5 / 0.8 0.63 / 0.41
+  step serve (n 324): model 71%, plain 71%, over at r 0.5 / 0.8 0.45 / 0.18
+  step settlement (n 79): model 74%, plain 75%, over at r 0.5 / 0.8 0.69 / 0.54
+  step sj (n 37): model 73%, plain 71%, over at r 0.5 / 0.8 0.74 / 0.53
+  step sj-reply (n 13): model 96%, plain 88%, over at r 0.5 / 0.8 0.67 / 0.67
+  step sj-response (n 21): model 45%, plain 42%, over at r 0.5 / 0.8 1.00 / 0.88
+  step sj-ruling (n 26): model 50%, plain 99%, over at r 0.5 / 0.8 0.73 / 0.55
+
+scales, whole project: typical error, each run on what it forecast | on the 446 projects every run forecast, with the share over at r 0.8
+  on: 446 of 500 forecast, 56% | 56%, 0.43
+  less resolution.case type: 479 of 500 forecast, 57% | 56%, 0.42
+  off: 491 of 500 forecast, 59% | 58%, 0.41
+
+scales, whole project: typical error, each run on what it forecast | on the 479 projects every run forecast, with the share over at r 0.8
+  less resolution.case type: 479 of 500 forecast, 57% | 57%, 0.43
+  off: 491 of 500 forecast, 59% | 58%, 0.42

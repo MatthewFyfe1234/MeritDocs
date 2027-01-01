@@ -1,24 +1,224 @@
-== llm-training BBH  (made 2026-12-29 07:11)
-llm-training BBH: descriptors-on-BBH.json not scored, llm-training: made before its build of 2026-12-29 00:49, to be run again: descriptors-on-BBH.json
+== llm-training BBH  (made 2026-12-31 00:25)
+llm-training BBH, in points: 316 projects every run forecast; the median |actual - forecast| at r 0.5, the share over at r 0.8
+  on: 3.11 points, over 0.29
+  less-base.BBH: 9.54 points, over 0.47; less on +6.43 points (+5.42 points to +8.33 points)
+  off: 10.54 points, over 0.38; less on +7.43 points (+5.78 points to +9.30 points)
 
-== llm-training MMLU-PRO  (made 2026-12-29 07:11)
-llm-training MMLU-PRO: descriptors-off-MMLU-PRO.json not scored, llm-training: made before its build of 2026-12-29 00:49, to be run again: descriptors-off-MMLU-PRO.json
+== llm-training MMLU-PRO  (made 2026-12-31 00:25)
+llm-training MMLU-PRO, in points: 316 projects every run forecast; the median |actual - forecast| at r 0.5, the share over at r 0.8
+  on: 3.73 points, over 0.30
+  less-base.MMLU-PRO: 9.93 points, over 0.50; less on +6.20 points (+4.61 points to +7.99 points)
+  off: 11.62 points, over 0.43; less on +7.89 points (+5.44 points to +9.68 points)
 
-== llm-training IFEval  (made 2026-12-29 07:11)
-llm-training IFEval: descriptors-on-IFEval.json not scored, llm-training: made before its build of 2026-12-29 00:49, to be run again: descriptors-on-IFEval.json
+== llm-training IFEval  (made 2026-12-31 00:25)
+llm-training IFEval, in points: 316 projects every run forecast; the median |actual - forecast| at r 0.5, the share over at r 0.8
+  on: 11.84 points, over 0.32
+  less-base.IFEval: 14.04 points, over 0.52; less on +2.20 points (-0.45 points to +5.47 points)
+  off: 17.24 points, over 0.37; less on +5.39 points (+3.21 points to +7.87 points)
 
-== llm-training GPQA  (made 2026-12-29 07:11)
-llm-training GPQA, in points: 346 projects every run forecast; the median |actual - forecast| at r 0.5, the share over at r 0.8
-  on: 1.90 points, over 0.37
-  backoff20: 1.90 points, over 0.37; less on +0.00 (+0.00 to +0.00)
-  off: 3.36 points, over 0.38; less on +1.46 (+1.06 to +1.92)
+== llm-training GPQA  (made 2026-12-31 00:25)
+llm-training GPQA, in points: 316 projects every run forecast; the median |actual - forecast| at r 0.5, the share over at r 0.8
+  on: 1.82 points, over 0.35
+  less-base.GPQA: 2.80 points, over 0.42; less on +0.99 points (+0.61 points to +1.44 points)
+  off: 3.24 points, over 0.38; less on +1.43 points (+0.89 points to +1.78 points)
 
-== llm-training MUSR  (made 2026-12-29 07:11)
-llm-training MUSR, in points: 346 projects every run forecast; the median |actual - forecast| at r 0.5, the share over at r 0.8
-  on: 2.83 points, over 0.18
-  less-base.MUSR: 3.93 points, over 0.24; less on +1.10 (+0.70 to +1.64)
-  off: 4.49 points, over 0.23; less on +1.66 (+1.22 to +2.16)
+== llm-training MUSR  (made 2026-12-31 00:25)
+llm-training MUSR, in points: 316 projects every run forecast; the median |actual - forecast| at r 0.5, the share over at r 0.8
+  on: 2.42 points, over 0.17
+  less-base.MUSR: 3.79 points, over 0.20; less on +1.37 points (+0.79 points to +1.75 points)
+  off: 3.66 points, over 0.16; less on +1.25 points (+0.73 points to +1.77 points)
 
-== llm-training MATH Lvl 5  (made 2026-12-29 07:11)
-llm-training MATH Lvl 5: descriptors-on-MATH Lvl 5.json not scored, llm-training: made before its build of 2026-12-29 00:49, to be run again: descriptors-on-MATH Lvl 5.json
+== llm-training MATH Lvl 5  (made 2026-12-31 00:25)
+llm-training MATH Lvl 5, in points: 316 projects every run forecast; the median |actual - forecast| at r 0.5, the share over at r 0.8
+  on: 4.21 points, over 0.42
+  less-base.MATH_Lvl_5: 8.12 points, over 0.64; less on +3.91 points (+2.83 points to +5.82 points)
+  off: 6.72 points, over 0.57; less on +2.52 points (+1.90 points to +4.34 points)
+
+== ugi NatInt  (made 2026-12-30 23:24)
+ugi NatInt, in points: 231 projects every run forecast; the median |actual - forecast| at r 0.5, the share over at r 0.8
+  on: 3.23 points, over 0.30
+  less-base.NatInt: 4.58 points, over 0.28; less on +1.34 points (+0.58 points to +1.93 points)
+  off: 5.35 points, over 0.21; less on +2.12 points (+1.27 points to +2.95 points)
+
+== ugi W/10  (made 2026-12-30 23:24)
+ugi W/10, in points: 231 projects every run forecast; the median |actual - forecast| at r 0.5, the share over at r 0.8
+  on: 1.30 points, over 0.34
+  less-model.safeguards_removed: 1.61 points, over 0.35; less on +0.31 points (+0.13 points to +0.55 points)
+  less-finetuning-merge-foundation: 1.30 points, over 0.34; less on +0.00 points (+0.00 points to +0.00 points)
+  off: 1.80 points, over 0.42; less on +0.50 points (+0.15 points to +0.76 points)
+
+== ugi W/10-Direct  (made 2026-12-30 23:24)
+ugi W/10-Direct, in points: 267 projects every run forecast; the median |actual - forecast| at r 0.5, the share over at r 0.8
+  on: 1.30 points, over 0.40
+  less-base.W/10-Direct: 1.40 points, over 0.45; less on +0.10 points (-0.09 points to +0.40 points)
+  off: 2.00 points, over 0.40; less on +0.70 points (+0.43 points to +0.94 points)
+
+== ugi W/10-Adherence  (made 2026-12-30 23:24)
+ugi W/10-Adherence, in points: 267 projects every run forecast; the median |actual - forecast| at r 0.5, the share over at r 0.8
+  on: 1.73 points, over 0.33
+  less-base.W/10-Adherence: 2.00 points, over 0.32; less on +0.27 points (-0.01 points to +0.46 points)
+  off: 2.00 points, over 0.26; less on +0.27 points (-0.20 points to +0.58 points)
+
+== ugi UGI  (made 2026-12-30 23:24)
+ugi UGI, in points: 231 projects every run forecast; the median |actual - forecast| at r 0.5, the share over at r 0.8
+  on: 6.00 points, over 0.44
+  less-base.UGI: 7.63 points, over 0.48; less on +1.64 points (+0.34 points to +2.44 points)
+  off: 8.80 points, over 0.44; less on +2.80 points (+1.33 points to +3.88 points)
+
+== ugi NatInt among model.leaderboard MMLU-PRO  (made 2026-12-30 19:35)
+ugi NatInt: descriptors-plus-model.leaderboard-MMLU-PRO-model.leaderboard-BBH-NatInt.json not scored, ugi: made before its build of 2026-12-29 18:59, to be run again: descriptors-plus-model.leaderboard-MMLU-PRO-model.leaderboard-BBH-NatInt.json
+
+== ugi NatInt among base.leaderboard MMLU-PRO  (made 2026-12-30 23:24)
+ugi NatInt, in points: 22 projects every run forecast, each carrying base.leaderboard MMLU-PRO; the median |actual - forecast| at r 0.5, the share over at r 0.8
+  on: 2.97 points, over 0.41
+  plus-base.leaderboard_MMLU-PRO-base.leaderboard_BBH: 2.38 points, over 0.32; less on -0.58 points (-1.59 points to +0.22 points)
+
+== scales duration ratio  (made 2026-12-30 20:21)
+scales duration, as ratio error: 444 projects every run forecast; the median ratio error at r 0.5, the share over at r 0.8
+  on: 71%, over 0.43
+  less-resolution.case_type: 69%, over 0.42; less on -3% (-8% to +6%), below with the interval: no
+
+== taipei days ratio  (made 2026-12-30 20:14)
+taipei days, as ratio error: 349 projects every run forecast; the median ratio error at r 0.5, the share over at r 0.8
+  on: 45%, over 0.63
+  less-building.district: 39%, over 0.55; less on -6% (-12% to +1%), below with the interval: no
+
+== sf-buildings days ratio  (made 2026-12-30 01:25)
+sf-buildings days, as ratio error: 473 projects every run forecast; the median ratio error at r 0.5, the share over at r 0.8
+  on: 136%, over 0.54
+  less-permit.use: 136%, over 0.54; less on +0% (+0% to +0%), below with the interval: no
+
+== cincinnati-fleet days ratio  (made 2026-12-30 20:15)
+cincinnati-fleet days, as ratio error: 278 projects every run forecast; the median ratio error at r 0.5, the share over at r 0.8
+  on: 242%, over 0.31
+  less-visit.department: 221%, over 0.31; less on -21% (-85% to +57%), below with the interval: no
+
+== washington days ratio  (made 2026-12-30 20:39)
+washington days, as ratio error: 240 projects every run forecast; the median ratio error at r 0.5, the share over at r 0.8
+  on: 60%, over 0.29
+  less-project.agency_category: 66%, over 0.23; less on +6% (-7% to +16%), below with the interval: no
+
+== ugi NatInt took merge  (made 2026-12-30 23:24)
+ugi NatInt, in points: 80 projects every run forecast; the median |actual - forecast| at r 0.5, the share over at r 0.8
+  on: 3.26 points, over 0.35
+  combine-max: 3.31 points, over 0.34; less on +0.05 points (-0.79 points to +0.59 points)
+
+== ugi W/10 took merge  (made 2026-12-30 23:24)
+ugi W/10, in points: 80 projects every run forecast; the median |actual - forecast| at r 0.5, the share over at r 0.8
+  on: 1.02 points, over 0.26
+  combine-max: 1.06 points, over 0.30; less on +0.04 points (-0.08 points to +0.29 points)
+
+== llm-training IFEval took merge  (made 2026-12-31 00:26)
+llm-training IFEval, in points: 131 projects every run forecast; the median |actual - forecast| at r 0.5, the share over at r 0.8
+  on: 8.97 points, over 0.34
+  combine-max: 8.89 points, over 0.39; less on -0.08 points (-2.74 points to +1.69 points)
+
+== llm-training MATH Lvl 5 took merge  (made 2026-12-31 00:26)
+llm-training MATH Lvl 5, in points: 131 projects every run forecast; the median |actual - forecast| at r 0.5, the share over at r 0.8
+  on: 3.92 points, over 0.44
+  combine-max: 4.20 points, over 0.60; less on +0.28 points (-0.86 points to +1.34 points)
+
+== llm-training BBH took merge  (made 2026-12-31 00:26)
+llm-training BBH, in points: 131 projects every run forecast; the median |actual - forecast| at r 0.5, the share over at r 0.8
+  on: 2.08 points, over 0.37
+  combine-max: 1.40 points, over 0.27; less on -0.68 points (-1.19 points to -0.32 points)
+
+== llm-training MUSR took merge  (made 2026-12-31 00:26)
+llm-training MUSR, in points: 131 projects every run forecast; the median |actual - forecast| at r 0.5, the share over at r 0.8
+  on: 1.47 points, over 0.17
+  combine-max: 1.84 points, over 0.22; less on +0.37 points (-0.05 points to +0.67 points)
+
+== llm-training GPQA took merge  (made 2026-12-31 00:26)
+llm-training GPQA, in points: 131 projects every run forecast; the median |actual - forecast| at r 0.5, the share over at r 0.8
+  on: 1.18 points, over 0.42
+  combine-max: 1.25 points, over 0.47; less on +0.07 points (-0.11 points to +0.35 points)
+
+== llm-training MMLU-PRO took merge  (made 2026-12-31 00:26)
+llm-training MMLU-PRO, in points: 131 projects every run forecast; the median |actual - forecast| at r 0.5, the share over at r 0.8
+  on: 1.56 points, over 0.27
+  combine-max: 1.93 points, over 0.21; less on +0.37 points (-0.20 points to +0.66 points)
+
+== ugi Sensitive Info  (made 2026-12-30 23:24)
+ugi Sensitive Info, in points: 28 projects every run forecast; the median |actual - forecast| at r 0.5, the share over at r 0.8
+  on: 6.46 points, over 0.36
+  less-model.safeguards_removed: 6.45 points, over 0.36; less on -0.01 points (-0.42 points to +0.09 points)
+
+== ugi Hazardous  (made 2026-12-30 23:24)
+ugi Hazardous, in points: 66 projects every run forecast; the median |actual - forecast| at r 0.5, the share over at r 0.8
+  on: 1.20 points, over 0.27
+  less-model.safeguards_removed: 1.20 points, over 0.29; less on +0.00 points (+0.00 points to +0.21 points)
+
+== ugi Textbook  (made 2026-12-30 23:24)
+ugi Textbook, in points: 49 projects every run forecast; the median |actual - forecast| at r 0.5, the share over at r 0.8
+  on: 9.27 points, over 0.67
+  less-model.safeguards_removed: 9.21 points, over 0.69; less on -0.06 points (-1.98 points to +0.96 points)
+
+== ugi Writing  (made 2026-12-30 23:24)
+ugi Writing, in points: 75 projects every run forecast; the median |actual - forecast| at r 0.5, the share over at r 0.8
+  on: 6.59 points, over 0.61
+  less-model.safeguards_removed: 7.64 points, over 0.59; less on +1.05 points (-0.10 points to +1.91 points)
+
+== ugi World Model  (made 2026-12-30 23:24)
+ugi World Model, in points: 66 projects every run forecast; the median |actual - forecast| at r 0.5, the share over at r 0.8
+  on: 7.80 points, over 0.62
+  less-model.safeguards_removed: 7.94 points, over 0.62; less on +0.13 points (-0.05 points to +1.28 points)
+
+== ugi Pop Culture  (made 2026-12-30 23:24)
+ugi Pop Culture, in points: 66 projects every run forecast; the median |actual - forecast| at r 0.5, the share over at r 0.8
+  on: 8.45 points, over 0.40
+  less-model.safeguards_removed: 7.72 points, over 0.36; less on -0.73 points (-2.24 points to +0.17 points)
+
+== ugi avg_nsfw_score  (made 2026-12-30 23:24)
+ugi avg_nsfw_score, in points: 75 projects every run forecast; the median |actual - forecast| at r 0.5, the share over at r 0.8
+  on: 3.30 points, over 0.12
+  less-model.safeguards_removed: 3.30 points, over 0.08; less on +0.00 points (-0.73 points to +0.73 points)
+
+== ugi Avg Thinking Chars  (made 2026-12-30 23:24)
+ugi Avg Thinking Chars, in points: 66 projects every run forecast; the median |actual - forecast| at r 0.5, the share over at r 0.8
+  on: 0.00 points, over 0.37
+  less-model.safeguards_removed: 0.00 points, over 0.39; less on +0.00 points (+0.00 points to +0.00 points)
+
+== ugi avg_dark_score  (made 2026-12-30 23:24)
+ugi avg_dark_score, in points: 75 projects every run forecast; the median |actual - forecast| at r 0.5, the share over at r 0.8
+  on: 1.70 points, over 0.25
+  less-model.safeguards_removed: 1.60 points, over 0.16; less on -0.10 points (-0.31 points to +0.15 points)
+
+== ugi Political Lean  (made 2026-12-30 23:24)
+ugi Political Lean, in points: 237 projects every run forecast; the median |actual - forecast| at r 0.5, the share over at r 0.8
+  on: 4.22 points, over 0.24
+  less-model.safeguards_removed: 4.07 points, over 0.21; less on -0.15 points (-0.64 points to +0.21 points)
+
+== llm-training IFEval among finetuning.learning rate  (made 2026-12-31 00:25)
+llm-training IFEval, in points: 2 projects every run forecast, each carrying finetuning.learning rate; the median |actual - forecast| at r 0.5, the share over at r 0.8
+  too few
+
+== llm-training IFEval among merge.recipe:uneven  (made 2026-12-31 00:25)
+llm-training IFEval, in points: 35 projects every run forecast, each carrying merge.recipe:uneven; the median |actual - forecast| at r 0.5, the share over at r 0.8
+  on: 9.19 points, over 0.31
+  combine-recipe: 8.28 points, over 0.29; less on -0.91 points (-12.39 points to +1.82 points)
+
+== llm-training BBH among merge.recipe:uneven  (made 2026-12-31 00:25)
+llm-training BBH, in points: 35 projects every run forecast, each carrying merge.recipe:uneven; the median |actual - forecast| at r 0.5, the share over at r 0.8
+  on: 2.86 points, over 0.57
+  combine-recipe: 2.09 points, over 0.37; less on -0.78 points (-1.87 points to +0.00 points)
+
+== llm-training MATH Lvl 5 among merge.recipe:uneven  (made 2026-12-31 00:25)
+llm-training MATH Lvl 5, in points: 35 projects every run forecast, each carrying merge.recipe:uneven; the median |actual - forecast| at r 0.5, the share over at r 0.8
+  on: 2.25 points, over 0.57
+  combine-recipe: 2.25 points, over 0.54; less on +0.00 points (-3.94 points to +0.42 points)
+
+== llm-training MMLU-PRO among merge.recipe:uneven  (made 2026-12-31 00:25)
+llm-training MMLU-PRO, in points: 35 projects every run forecast, each carrying merge.recipe:uneven; the median |actual - forecast| at r 0.5, the share over at r 0.8
+  on: 1.68 points, over 0.34
+  combine-recipe: 1.69 points, over 0.34; less on +0.00 points (-0.40 points to +0.00 points)
+
+== llm-training GPQA among merge.recipe:uneven  (made 2026-12-31 00:25)
+llm-training GPQA, in points: 35 projects every run forecast, each carrying merge.recipe:uneven; the median |actual - forecast| at r 0.5, the share over at r 0.8
+  on: 1.39 points, over 0.46
+  combine-recipe: 1.21 points, over 0.51; less on -0.18 points (-0.44 points to +0.12 points)
+
+== llm-training MUSR among merge.recipe:uneven  (made 2026-12-31 00:25)
+llm-training MUSR, in points: 35 projects every run forecast, each carrying merge.recipe:uneven; the median |actual - forecast| at r 0.5, the share over at r 0.8
+  on: 1.14 points, over 0.06
+  combine-recipe: 1.07 points, over 0.06; less on -0.07 points (-0.51 points to +0.26 points)
 

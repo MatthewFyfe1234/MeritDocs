@@ -30,7 +30,9 @@ the PyTorch release. The record built on is the material, named by its project's
 outside; and a node, Record built on, its id and its runs' mean minutes and final loss descriptors, read by Train's
 metrics (2026-12-29, as llm-training's bases). The agents: the contributors
 (the README's for a record, the request's author otherwise) at Devise, Optimise, Tune and Train, and those commenting
-on the request, its author aside, at Review; numbered.
+on the request, its author aside, at Review; numbered. The request's author, where there is a request, also a
+descriptor of the model (2026-12-29), read by no metric, so a test can ask whether who opened it bears on acceptance;
+and whether a request of theirs was merged before this one was opened (merged before), their standing as it then was.
 
 Left out, counted: a README row marking no new record (a re-timing); a run whose log lists other than 8 GPUs; a merged
 request matching no record (a fix, the docs, the medium track's); the medium and other tracks' requests.
@@ -262,6 +264,12 @@ def derive():
     ran = {}                                               # an accepted record's runs' mean minutes and final loss
 
     def project(i, opened, base, base_day, kinds, agents, values, runs, pull, outcome, parts=None):
+        if pull:                                           # the request's author (2026-12-29, SNN.md 14), and whether
+            p = pulls[pull]                                # one of theirs was merged before it was opened (SNN.md 15)
+            regular = any(q["user"]["login"] == p["user"]["login"] and q["merged_at"]
+                          and q["merged_at"] < p["created_at"] for q in pulls.values())
+            values = {**values, "author": people[person(p["user"]["login"])],
+                      "merged before": "yes" if regular else "no"}
         built_on = [instance(i, "base", {"record": base, **ran.get(base, {})})] if base else []
         selections[i] = instance(i, "model", values, children=[instance(i, k) for k in sorted(kinds)] + [
             instance(i, slug(c), vs) for c, vs in (parts or {}).items()] + built_on)
@@ -348,7 +356,8 @@ def derive():
     component = lambda c: {"id": slug(c), "name": c[0].upper() + c[1:], "steps": ["train"], "children": [],
                            "descriptors": [{"name": d, "kind": CAT} for x, d, _ in FORMS if x == c]}
     root = {"id": "model", "name": "Model", "steps": ["train", "review"],
-            "descriptors": [{"name": "change", "kind": CAT}, {"name": "steps", "kind": NUM}],
+            "descriptors": [{"name": "change", "kind": CAT}, {"name": "steps", "kind": NUM},
+                            {"name": "author", "kind": CAT}, {"name": "merged before", "kind": CAT}],
             "children": [option("devise", "New technique"), option("optimise", "Systems change"),
                          option("tune", "Tuning")] + [component(c) for c in COMPONENTS]
                         # the record built on (2026-12-29, as llm-training's bases): its id and its runs' means, its

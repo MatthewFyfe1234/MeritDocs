@@ -131,3 +131,79 @@ Built within the months the permit allows (Art 53) in 67% of 6,636; the extensio
 Every building holds every step, so each arc is followed by all 6,651, nothing between (arc-use.txt). In the trace
 none has a target begun on an earlier day than its source (order-taipei.txt); the departures are the 111 buildings
 the importer set aside with their dates out of order (RATIONALE.md), 1.6% of 6,762.
+
+### Two agent types on Approve permit
+
+Permits reviewed by the architects' association (2,030) run 1.13 times their forecast, the office's (3,671) 0.88, but
+the association's are the later years; within the 7 years with both, 0.93 times, over r 0.8 alike (delegated.txt).
+
+### Three jobs, often one agent
+
+Where another firm than the designer supervises (884), Build runs 1.15 times its forecast, 0.39 over r 0.8, against
+0.98 and 0.24; within the year 1.22 times, 14 points more over, in nearly every year from 2001 to 2021
+(supervisor.txt). Within the year and quarter of the permitted floor area (70 cells) 1.20 times, 15 points: not the
+larger buildings alone. At Approve the gap is small (1.07 times, 3 points).
+
+As a context on Build and Approve, against a run without context (taipei-supervised.txt, 352 buildings every run
+forecast): 43% against 42%, over r 0.8 0.64 against 0.63. Both runs are 0.63 over r 0.8, so the forward folds run
+short here and the comparison says little.
+
+### A criterion added
+
+The seismic design code is cited by the year of approval, none before 2008, 241 of 383 in 2011, nearly all from 2012;
+by the permit's year gradually, 2006 to 2011 (seismic.txt). Within a permit year it marks the buildings finished later,
+so the step's time is not compared.
+
+### The product against its specification
+
+The floor area as built is more than 5% off the permit's on 797 of 6,624 buildings (as-built.txt). Off the permit,
+Build runs 1.30 times its forecast, 0.47 over r 0.8, against 0.98 and 0.24; within the year 1.33 times, 24 points
+more over. A contractor's share off the permit holds between random halves (+0.25, 1 of 200 worlds dealt within years
+as high), a designer's less (+0.15, 8 of 200).
+
+As contexts on Build (352 buildings every run forecast, 42% without): the building off its permit, known only once
+built, an upper bound, 40% (taipei-off-permit.txt); the contractor's record known by then, mostly as permitted or
+often off over its past buildings approved before this Build began (2,617 buildings with 3 or more), 39%
+(taipei-contractor-record.txt). Over r 0.8 0.63 in every run, as above.
+
+### The permit's period as a term
+
+2,004 terms (terms.txt; the base rate from terms already due before the fold): met 70%, the model's chance 80%, Brier 0.182 against the base rate's 0.161 (skill −0.13). Too sure at both
+ends: chances under 0.2 met 20%, over 0.8 met 82%. With the months allowed among the forecast's descriptors
+(terms-term.txt), −0.11.
+
+The actual over the term (terms-ratio.txt, 6,636 buildings, no forecast): no bunching at the term, 3% in the 5% before
+it and 2% in the 5% after. Build runs at its own pace against the months allowed: with 12 or fewer allowed 48% run over
+twice the term, with 37 or more 42% finish in under half of it. The months allowed follow the building, not the work.
+With the forecast held (terms.txt, "paced", 1,945 terms), the log actual moves with the log term at 0.47 (0.38 to
+0.56), and from 0.01 to 0.73 within bands of months allowed: the term carries the building's size beyond what the
+forecast reads, without the bunching pacing would show.
+
+Building permits with no occupancy permit by the records' end, 2026-11-25 (taipei-unoccupied.txt): 6% to 17% of each
+year's from 2001 to 2019, nearly all past their months allowed; then 26% (2020), 41%, 71%, 91% and more as the work is
+still under way. About one permit in eight never reaches occupancy and drops out of the forecast's past, so the
+past reads only those finished and terms met look likelier than they are. For permits of 2001 to 2019, the months
+allowed are met on 48% of the 6,487 occupied, and on 42% of 7,364 with the lapsed unoccupied counted as missed.
+
+### Holidays
+
+5,184 steps, 2,833 spanning a Lunar New Year holiday weekday (calendar-holidays.txt): within each step and quarter of
+the span, each holiday weekday 1.05 times longer (correlation +0.17). As many ordinary weekdays drawn at random give
+1.06 (+0.19), as high in 20 of 20 draws: all of it is a longer step spanning more days, the holiday adds nothing.
+
+### Portfolio risk
+
+5,812 steps by one contractor, 779 contractors with two or more (portfolio.txt). Log ratios less the contractor's own
+mean: steps under way at the same time correlate −0.03, those not −0.07, and none of 200 worlds dealt within
+contractors has the overlapping pairs as high. A contractor's month of starts runs 1.09 times as wide as its steps
+taken alone (none of 200 dealt as high); 1.14 with each step less the month's mean over other contractors (none
+as high), so the shock is the contractor's own, not the month's. A contractor's buildings under way together move
+together a little. Limits at r 0.8 on the book's sum (310 books): with its steps' spreads added as independent, 29% of
+books run over, beside 25% of steps over their own; widened by the other half's factor (1.71 and 1.91 in variance),
+19%.
+
+### The arcs
+
+The master varied (master-sensitivity.txt, 2026-12-30, 220 buildings scored on their elapsed time): 37% as built, 0.60
+over at r 0.8. With two of its 4 reasoned arcs dropped, 34% to 79% (0.60 to 0.81 over), as the draw goes; with each
+job one step, 43%; with each job's steps chained at random, 37%. The forecast turns on some of the arcs.

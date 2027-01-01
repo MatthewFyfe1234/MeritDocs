@@ -90,3 +90,24 @@ Outcome: failed inspection, less its expected rate among like cases (permit type
 - Days, top less bottom in log: under 2, −1.14; 2 to 3, −0.99; 4 or more, −0.89.
 - Outcome: +0.026, +0.046, +0.031: the quickest fail a little more at every height (before: −0.037, −0.004, +0.013). No interval given, so a lean, not a finding.
 - The top contractors' advantage in days shrinks on taller buildings, the reverse of MIMIC, but not clearly against each band's usual spread (`scaled`, a follow-up designed after the first results): the last less the first +0.16 (95% interval −0.14 to +0.35).
+
+### Reading a deviation
+
+`deviation_read sf-buildings days`, 4,168 stages of 1,500 projects, leave-one-out, 750 of zero days (counted within
+their limit; rerun 2026-12-30 after a review found them left out). A lead: no pass mark was set before it ran.
+
+- Each stage runs over r 0.8 21%. Projects with a stage over match independence up to four stages: 2 stages 35%
+  against 36%, 3 44% against 49%, 4 56% against 59%. Five stages run above it, 76% against 67%.
+- After a stage over, the next runs over 26%; after one within, 15%. The rest of the project runs over its medians'
+  sum 62% against 48%.
+- The next stage's forecast scaled by the last's log ratio (slope 0.10 to 0.11): typical error 114% against 116%,
+  nearer on 785, further on 712 (p 0.06), over 0.23 both.
+
+### Trialling a variant
+
+`variant_trial sf-buildings days`, 16 values first appearing after a stage's first tenth (ADU = Y, new construction
+and some occupancies). A lead: no pass mark was set before it ran.
+
+- The period's conditions move the reading by a median 1.25 times; the two disagree in sign on 2 (12%). Before/after
+  reads every one worse than the same period does (ADU final 3.74 against 2.86 times the others), as stages lengthened
+  over the years: the period charges the variant rather than crediting it.

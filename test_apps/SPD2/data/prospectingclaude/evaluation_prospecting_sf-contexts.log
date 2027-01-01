@@ -1,5 +1,5 @@
 
-load: {'mid': 25918, 'low': 25823, 'high': 26092}
+load: {'low': 25823, 'mid': 25918, 'high': 26092}
 
 evaluation-days-load: sf-buildings days, 500 projects tested
   whole project: model 152%, baseline 99%, scored on 450 (forecast: model 478, baseline 450, both 450)
@@ -16,7 +16,7 @@ evaluation-days-load: sf-buildings days, 500 projects tested
       check model: exceeded at r 0.8 in 0.71; typical error 152%
       check baseline: exceeded at r 0.8 in 0.57
 
-elapsed: {'high': 16742, 'low': 43940, 'mid': 17151}
+elapsed: {'low': 43940, 'mid': 17151, 'high': 16742}
 
 evaluation-days-elapsed: sf-buildings days, 500 projects tested
   whole project: model 86%, baseline 99%, scored on 450 (forecast: model 478, baseline 450, both 450)
@@ -64,4 +64,14 @@ evaluation-days-recent90: sf-buildings days, 500 projects tested
   Checks (scores that may be broken rather than poor; look before writing up):
       check baseline: exceeded at r 0.8 in 0.57
 
-sf-buildings: not scored together, sf-buildings: made before its build of 2026-12-28 23:58, to be run again: evaluation-days-nocontext.json
+sf-buildings, whole project: typical error, each run on what it forecast | on the 465 projects every run forecast, with the share over at r 0.8
+  none: 478 of 500 forecast, 91% | 90%, 0.54
+  load: 478 of 500 forecast, 156% | 158%, 0.72
+  elapsed: 478 of 500 forecast, 89% | 88%, 0.54
+  holiday-us: 478 of 500 forecast, 93% | 92%, 0.54
+  last 90 days: 465 of 500 forecast, 79% | 79%, 0.48
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check none: exceeded at r 0.8 in 0.54
+      check load: exceeded at r 0.8 in 0.72; typical error 158%
+      check elapsed: exceeded at r 0.8 in 0.54
+      check holiday-us: exceeded at r 0.8 in 0.54

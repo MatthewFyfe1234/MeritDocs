@@ -1,0 +1,12 @@
+nyc-trees days: 500 projects; typical error (share over at r 0.8, nominal 0.20)
+  forward, all: 476 scored, model 77% (0.45 over at r 0.8), baseline 75% (0.46)
+  others, all: 495 scored, model 58% (0.21 over at r 0.8), baseline 59% (0.22)
+  third 1, folds 2017 H2 to 2018 H1, the baseline's past 2794 to 7634 projects whole
+    forward: 153 scored, model 96% (0.65 over at r 0.8), baseline 112% (0.66)
+    others: 163 scored, model 48% (0.21 over at r 0.8), baseline 51% (0.22)
+  third 2, folds 2018 H1 to 2019 H1, the baseline's past 7634 to 18679 projects whole
+    forward: 159 scored, model 67% (0.36 over at r 0.8), baseline 64% (0.40)
+    others: 165 scored, model 60% (0.21 over at r 0.8), baseline 60% (0.21)
+  third 3, folds 2019 H1 to 2019 H2, the baseline's past 18679 to 23666 projects whole
+    forward: 164 scored, model 73% (0.34 over at r 0.8), baseline 73% (0.34)
+    others: 167 scored, model 61% (0.22 over at r 0.8), baseline 61% (0.23)

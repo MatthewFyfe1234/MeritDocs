@@ -333,16 +333,18 @@ def whole(selection, uses=None, combine=None):
        of instances of each node it selects; where the dataset says what influences the metric (uses, see
        forecasting.distribution), only those, so the baseline has the information the model has; a descriptor the
        metric combines otherwise than by sum (combine, dataset.json's, 2026-12-23) as the model combines it."""
-    D, n = {}, {}
+    from business.implementation.combining import combined
+    D, n, every = {}, {}, {}
     for x in selection.instances.values():
         if uses is None or x.node in uses:
             n[x.node] = n.get(x.node, 0) + 1
         for name, v in x.values.items():
+            every.setdefault((x.node, name), []).append(v)     # a weight read by no metric too (combine=recipe)
             if uses is None or (x.node, name) in uses:
                 D.setdefault((x.node, name), []).append(v)
     for d, f in (combine or {}).items():
         if d in D:
-            D[d] = [f(D[d])]
+            D[d] = [combined(f, d, {**every, d: D[d]})]
     return D, n
 
 

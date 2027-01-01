@@ -24,7 +24,8 @@ than LEAST past projects match, as a context falls back, so its reference classe
                                                       data/prospectingclaude/new-descriptors.txt
    py -m testing.forecasting.new_descriptors <dataset> forward     the variants FORWARD names on the forward folds
    py -m testing.forecasting.new_descriptors <dataset> described [forward]     the descriptors added 2026-12-15 (DESCRIBED),
-                                                      for sf-buildings, msha (hours), wahis and moodle (work)"""
+                                                      for sf-buildings, msha (hours), wahis and moodle (work)
+   n=<projects>                                       leave-one-out on that many in place of N"""
 
 import contextlib
 import sys
@@ -133,11 +134,11 @@ def read_now(metric, uses):
     return model(uses=lambda M: {**M["uses"], metric: set(uses(M) if callable(uses) else uses)})
 
 
-def run(dataset, runs=RUNS):
+def run(dataset, runs=RUNS, n=N):
     metric, variants = runs[dataset]
     M = business.load_model(dataset)
     kept = preparation.projects(M, preparation.settings(dataset))
-    ids = [kept[k * len(kept) // N] for k in range(min(N, len(kept)))]
+    ids = [kept[k * len(kept) // n] for k in range(min(n, len(kept)))]
     runs = {}
     with others(ids):
         for name, (uses, fall) in variants.items():
@@ -188,10 +189,17 @@ def forward(dataset, given=RUNS):
 
 def main(which, *how):
     given = DESCRIBED if "described" in how else RUNS
+    # n=<projects> (2026-12-30): fewer than N, where the whole holds over the suite's 2.5 GB cap (msha); the section
+    # keeps its name, the count is in its text
+    n = next((int(h.split("=", 1)[1]) for h in how if h.startswith("n=")), N)
+    how = [h for h in how if not h.startswith("n=")]
     for dataset in given:
         if which in ("all", dataset):
             with across("new-descriptors.txt", " ".join([dataset, *how]), list(RUNS)):
-                (forward if "forward" in how else run)(dataset, given)
+                if "forward" in how:
+                    forward(dataset, given)
+                else:
+                    run(dataset, given, n)
 
 
 if __name__ == "__main__":

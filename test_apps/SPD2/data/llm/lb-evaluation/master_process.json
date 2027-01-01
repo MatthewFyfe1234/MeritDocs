@@ -1,0 +1,60 @@
+{
+  "jobs": [
+    {
+      "id": "evaluation",
+      "name": "Evaluation"
+    }
+  ],
+  "steps": [
+    {
+      "id": "queue",
+      "name": "Queue",
+      "job": "evaluation"
+    },
+    {
+      "id": "evaluation",
+      "name": "Evaluation",
+      "job": "evaluation"
+    }
+  ],
+  "arcs": [
+    {
+      "product": "Model submitted",
+      "src": null,
+      "tgt": "queue",
+      "basis": "reasoned",
+      "source": "Open LLM Leaderboard: its requests and result files"
+    },
+    {
+      "product": "Model in its job",
+      "src": "queue",
+      "tgt": "evaluation",
+      "basis": "reasoned",
+      "source": "Open LLM Leaderboard: its requests and result files"
+    },
+    {
+      "product": "Model scored",
+      "src": "evaluation",
+      "tgt": null,
+      "basis": "reasoned",
+      "source": "Open LLM Leaderboard: its requests and result files"
+    }
+  ],
+  "metrics": [
+    {
+      "name": "minutes",
+      "kind": "numerical",
+      "steps": [
+        "queue",
+        "evaluation"
+      ]
+    },
+    {
+      "name": "failed",
+      "kind": "categorical",
+      "steps": [
+        "evaluation"
+      ]
+    }
+  ]
+}

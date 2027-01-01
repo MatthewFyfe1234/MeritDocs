@@ -1,0 +1,16 @@
+llm-training BBH: 316 models forecast in descriptors-on-BBH.json, at r 0.9 and below its mirror
+  gone from the hub:
+    above the forecast's r 0.9: 22 of 68 (0.32), the rest 0.41; -0.09, p 0.189
+    below the forecast's r 0.1: 47 of 93 (0.51), the rest 0.35; +0.16, p 0.008
+    within: 55 of 155
+  naming the benchmark's source data:
+    above the forecast's r 0.9: 0 of 5 (0.00), the rest 0.00; +0.00, p 1.000
+    below the forecast's r 0.1: 0 of 12 (0.00), the rest 0.00; +0.00, p 1.000
+    within: 0 of 34
+  gone from the hub by quarter of the score (SNN.md 72), above the forecast's r 0.9 against the rest of the quarter:
+    quarter 1: above 0 of 2 (0.00), the rest 34 of 77 (0.44)
+    quarter 2: above 2 of 7 (0.29), the rest 26 of 72 (0.36)
+    quarter 3: above 10 of 20 (0.50), the rest 31 of 59 (0.53)
+    quarter 4: above 10 of 39 (0.26), the rest 11 of 40 (0.28)
+  pooled over the quarters, above less expected -2.1 models, p 0.501: not clear
+  above gone more often, by 0.05 or more, p 0.05 or below, and not below likewise: no (SNN.md 68 counts the scores)

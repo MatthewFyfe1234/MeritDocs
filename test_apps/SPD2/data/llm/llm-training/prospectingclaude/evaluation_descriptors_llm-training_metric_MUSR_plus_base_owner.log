@@ -9,4 +9,7 @@ descriptors-plus-base.owner-MUSR: llm-training MUSR, 500 projects tested
   step from-scratch (n 33): model 58%, plain 58%, over at r 0.5 / 0.8 0.33 / 0.17
   step merging (n 158): model 13%, plain 19%, over at r 0.5 / 0.8 0.48 / 0.16
 
-llm-training: not scored together, llm-training: made before its build of 2026-12-29 11:38, to be run again: descriptors-on-MUSR.json, descriptors-off-MUSR.json
+llm-training, whole project: typical error, each run on what it forecast | on the 316 projects every run forecast, with the share over at r 0.8
+  on: 316 of 500 forecast, 27% | 27%, 0.17
+  plus base.owner: 316 of 500 forecast, 29% | 29%, 0.18
+  off: 322 of 500 forecast, 35% | 36%, 0.16

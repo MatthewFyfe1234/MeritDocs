@@ -1,0 +1,32 @@
+
+evaluation-failed-inspector-none: sf-buildings failed, 500 projects tested
+  whole project: model 100%, baseline 100%, scored on 450 (forecast: model 478, baseline 450, both 450)
+  over at r 0.5 (nominal 0.50): model 0.45, baseline 0.45
+  over at r 0.8 (nominal 0.20): model 0.21, baseline 0.24
+  over at r 0.9 (nominal 0.10): model 0.12, baseline 0.18
+  step close (n 144): model inf%, plain inf%, over at r 0.5 / 0.8 0.55 / 0.32
+  step final (n 500): model 100%, plain inf%, over at r 0.5 / 0.8 0.42 / 0.22
+  step foundation (n 78): model inf%, plain inf%, over at r 0.5 / 0.8 0.49 / 0.30
+  step frame (n 181): model inf%, plain inf%, over at r 0.5 / 0.8 0.52 / 0.28
+  step start (n 17): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+
+inspector: {'Hector Hernandez': 2515, 'Carl Weaver': 1889, "Jaime O'Leary": 1512, 'Darlene Hartley': 1831, 'Bernard Curran': 1413, 'Yin Sheng Lei': 2786, 'William Walsh': 3513, 'James Kelly': 1802, 'Thomas Keane': 322, 'Robert Power': 3258, 'Colette Cummins': 2355, 'Braulio Tienda': 67, 'Jonathan Chiu': 899, 'Michael Gunnell': 494, 'John Romaidis': 713, 'Kenneth Gonzalez': 1749, 'Donald Simas': 1692, 'Kevin Birmingham': 2920, 'Peter Eisenbeiser': 1083, 'Philip Saunders': 1251, 'Sean Birmingham': 2316, 'Carl Malchow': 272, 'Edward Greene': 611, 'Kevin McHugh': 686, 'Jeffrey Barnes': 1242, 'Matthew Armour': 607, 'Brett Howard': 1550, 'Yuang-Tam Chiu': 233, 'Damien Martin': 253, 'Thomas Fessler': 644, 'Daniel Helminiak': 735, 'Michael (Yuet) Chan': 2813, 'Chester Chiu': 720, 'Van Zeng': 183, 'Fergal Clancy': 2104, 'Dennis Carlin Jr.': 656, 'Christopher Schroeder': 799, 'Joseph Duffy': 91, 'Steve Hajnal': 134, 'Matthew Greene': 152, 'Liam McCarthy': 878, 'Enrique Argumedo': 60, 'James Li': 88, 'Chris Francis': 10, 'Trevor Byrne': 34, 'Peter Wynne': 15, 'Travis Kappes': 29, 'David Lara Araiza': 34, 'Miguel Padilla': 7, 'Jimmy Guaiumi': 31, 'Onaje Boone': 3, 'Mauricio Hernandez': 149, 'Matthew Sum': 21, 'Juan Calderon': 24, 'Paul Matthews': 13, 'Nicholas Lo Buglio': 15, 'Joe Pena': 3, 'Donal Duffy': 58, 'James McCloskey': 1, 'David Real': 2, "Patrick O'Riordan": 3, 'Joe Ng': 2}
+
+evaluation-failed-inspector: sf-buildings failed, 500 projects tested
+  whole project: model 3419%, baseline 100%, scored on 450 (forecast: model 478, baseline 450, both 450)
+  over at r 0.5 (nominal 0.50): model 0.46, baseline 0.45
+  over at r 0.8 (nominal 0.20): model 0.30, baseline 0.24
+  over at r 0.9 (nominal 0.10): model 0.21, baseline 0.18
+  step close (n 144): model inf%, plain inf%, over at r 0.5 / 0.8 0.53 / 0.37
+  step final (n 500): model inf%, plain inf%, over at r 0.5 / 0.8 0.44 / 0.31
+  step foundation (n 78): model inf%, plain inf%, over at r 0.5 / 0.8 0.47 / 0.35
+  step frame (n 181): model inf%, plain inf%, over at r 0.5 / 0.8 0.49 / 0.35
+  step start (n 17): model inf%, plain inf%, over at r 0.5 / 0.8 0.50 / 0.50
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: typical error 3419%
+
+sf-buildings, whole project: typical error, each run on what it forecast | on the 478 projects every run forecast, with the share over at r 0.8
+  none: 478 of 500 forecast, 100% | 100%, 0.23
+  inspector: 478 of 500 forecast, inf% | inf%, 0.31
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check inspector: typical error inf%

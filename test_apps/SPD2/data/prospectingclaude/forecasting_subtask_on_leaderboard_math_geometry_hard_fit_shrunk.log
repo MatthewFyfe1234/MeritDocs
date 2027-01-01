@@ -1,0 +1,12 @@
+
+descriptors-fit-shrunk-leaderboard_math_geometry_hard: llm-subtasks leaderboard_math_geometry_hard, 500 projects tested
+  whole project: model 100%, baseline 100%, scored on 148 (forecast: model 310, baseline 148, both 148)
+  over at r 0.5 (nominal 0.50): model 0.59, baseline 0.59
+  over at r 0.8 (nominal 0.20): model 0.30, baseline 0.50
+  over at r 0.9 (nominal 0.10): model 0.22, baseline 0.47
+  step continuing (n 9): model 109%, plain 100%, over at r 0.5 / 0.8 0.60 / 0.20
+  step fine-tuning (n 312): model 100%, plain 100%, over at r 0.5 / 0.8 0.64 / 0.35
+  step from-scratch (n 35): model 306%, plain inf%, over at r 0.5 / 0.8 0.60 / 0.40
+  step merging (n 144): model 46%, plain 200%, over at r 0.5 / 0.8 0.62 / 0.32
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check baseline: exceeded at r 0.8 in 0.50

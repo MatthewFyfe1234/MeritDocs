@@ -1,0 +1,23 @@
+pharma hours: 468 projects forecast by both in evaluation-hours.json; ratio error model 5%, baseline 5%, closer 198, further 225, p 0.206
+  by one attribute, the groups of 30 or more: n, ratio error model / baseline, closer / further, p; the attribute's spread of gains against 200 shuffles
+    batch.code (groups differ p 0.020):
+      17: 105, 3% / 4%, 50 / 48, p 0.920
+      23: 103, 5% / 5%, 39 / 59, p 0.054
+      13: 54, 6% / 6%, 31 / 23, p 0.341
+      1: 40, 4% / 3%, 18 / 20, p 0.871
+      15: 36, 5% / 5%, 14 / 17, p 0.720
+      21: 33, 6% / 5%, 9 / 15, p 0.307
+    batch.opens campaign (groups differ p 0.025):
+      no: 389, 4% / 5%, 172 / 196, p 0.230
+      yes: 79, 6% / 5%, 26 / 29, p 0.788
+    batch.strength (groups differ p 0.015):
+      20M: 231, 4% / 5%, 97 / 120, p 0.135
+      5MG: 95, 4% / 4%, 35 / 45, p 0.314
+      10M: 93, 6% / 7%, 48 / 38, p 0.332
+      40M: 49, 5% / 5%, 18 / 22, p 0.636
+    batch.tablets (groups differ p 0.756):
+      960000 or more: 366, 5% / 5%, 159 / 175, p 0.412
+      below 960000: 102, 4% / 4%, 39 / 50, p 0.289
+  by two attributes: 29 cells of 30 or more, the model losing in 0
+  4 attributes readable; groups differing in gain (p below 0.05): batch.code, batch.opens campaign, batch.strength (by chance about 0.2)
+  pass mark the model losing in no group of one attribute: passed

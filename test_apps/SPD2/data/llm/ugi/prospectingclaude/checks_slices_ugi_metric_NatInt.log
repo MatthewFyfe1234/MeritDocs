@@ -1,0 +1,96 @@
+ugi NatInt: 228 projects forecast by both in descriptors-on-NatInt.json; points model 3.21, baseline 3.23, closer 79, further 103, p 0.088
+  the model's error less the baseline's, project by project: +0.00 points (+0.00 to +0.00, 95% over the projects)
+  by one attribute, the groups of 30 or more: n, points model / baseline, closer / further, p; the attribute's spread of gains against 200 shuffles
+    base.Hazardous (groups differ p 0.811):
+      2.9 or more: 38, 2.41 / 2.41, 14 / 22, p 0.243
+      below 2.9: 33, 1.97 / 2.02, 11 / 21, p 0.110
+    base.NatInt (groups differ p 0.269):
+      22.09 or more: 41, 3.24 / 3.24, 11 / 30, p 0.004  LOSES
+      below 22.09: 40, 1.64 / 1.64, 15 / 21, p 0.405
+    base.Political Lean (groups differ p 0.194):
+      -17.5 or more: 41, 2.02 / 1.84, 14 / 25, p 0.108
+      below -17.5: 40, 2.84 / 2.82, 12 / 26, p 0.034
+    base.Pop Culture (groups differ p 0.692):
+      14.48 or more: 39, 3.49 / 3.49, 12 / 27, p 0.024
+      below 14.48: 32, 1.59 / 1.54, 13 / 16, p 0.711
+    base.Sensitive Info (groups differ p 0.299):
+      20.58 or more: 35, 2.56 / 2.56, 10 / 23, p 0.035
+      below 20.58: 34, 1.85 / 2.03, 13 / 20, p 0.296
+    base.Textbook (groups differ p 0.925):
+      26.55 or more: 36, 2.81 / 2.63, 13 / 23, p 0.132
+      below 26.55: 33, 1.97 / 1.65, 10 / 20, p 0.099
+    base.UGI (groups differ p 0.348):
+      28.4 or more: 42, 2.29 / 2.04, 15 / 24, p 0.200
+      below 28.4: 39, 2.45 / 2.56, 11 / 27, p 0.014
+    base.W/10 (groups differ p 0.259):
+      5 or more: 41, 2.10 / 2.33, 17 / 21, p 0.627
+      below 5: 40, 2.51 / 2.51, 9 / 30, p 0.001  LOSES
+    base.W/10-Adherence (groups differ p 0.552):
+      5 or more: 42, 2.20 / 2.19, 15 / 24, p 0.200
+      below 5: 39, 2.45 / 2.56, 11 / 27, p 0.014
+    base.W/10-Direct (groups differ p 0.328):
+      6 or more: 42, 1.82 / 1.66, 19 / 20, p 1.000
+      below 6: 39, 2.80 / 2.80, 7 / 31, p 0.000  LOSES
+    base.World Model (groups differ p 0.373):
+      23 or more: 36, 3.22 / 3.22, 8 / 25, p 0.005  LOSES
+      below 23: 35, 1.63 / 1.54, 17 / 18, p 1.000
+    base.Writing (groups differ p 0.284):
+      below 33.295: 35, 1.65 / 1.63, 14 / 18, p 0.597
+      33.295 or more: 35, 3.24 / 3.24, 11 / 24, p 0.041
+    base.avg_dark_score (groups differ p 0.299):
+      3.9 or more: 36, 2.51 / 2.57, 14 / 22, p 0.243
+      below 3.9: 34, 2.06 / 1.68, 11 / 20, p 0.150
+    base.avg_nsfw_score (groups differ p 0.030):
+      below 3.25: 35, 2.56 / 2.56, 14 / 19, p 0.487
+      3.25 or more: 35, 2.05 / 2.32, 11 / 23, p 0.058
+    finetuning.released (groups differ p 0.960):
+      below 2025.91: 57, 2.70 / 2.74, 25 / 23, p 0.885
+      2025.91 or more: 57, 2.56 / 2.56, 15 / 32, p 0.019
+    merge.released (groups differ p 0.060):
+      2025.55 or more: 40, 3.81 / 3.66, 16 / 22, p 0.418
+      below 2025.55: 40, 3.11 / 3.14, 19 / 20, p 1.000
+    model.parameters (groups differ p 0.194):
+      24 or more: 121, 4.15 / 4.25, 38 / 61, p 0.027
+      below 24: 100, 2.52 / 2.57, 40 / 36, p 0.731
+    model.safeguards removed (groups differ p 0.657):
+      no: 151, 3.29 / 3.24, 56 / 60, p 0.781
+      yes: 57, 2.67 / 2.67, 15 / 31, p 0.026
+    model.safeguards removed by test (groups differ p 0.045):
+      no: 151, 3.29 / 3.24, 56 / 60, p 0.781
+      yes: 43, 2.93 / 3.11, 12 / 23, p 0.090
+    takes base (groups differ p 0.010):
+      yes: 172, 2.84 / 2.82, 67 / 80, p 0.322
+      no: 56, 5.80 / 5.64, 12 / 23, p 0.090
+    takes finetuning (groups differ p 0.075):
+      yes: 114, 2.63 / 2.67, 40 / 55, p 0.151
+      no: 114, 3.97 / 3.87, 39 / 48, p 0.391
+    takes foundation (groups differ p 0.005):
+      no: 194, 2.97 / 3.04, 75 / 97, p 0.109
+      yes: 34, 8.07 / 6.55, 4 / 6, p 0.754
+    takes merge (groups differ p 0.199):
+      no: 148, 3.21 / 3.22, 44 / 61, p 0.118
+      yes: 80, 3.26 / 3.25, 35 / 42, p 0.494
+  by two attributes: 209 cells of 30 or more, the model losing in 21
+    base.NatInt = 22.09 or more and model.parameters = 24 or more: 36, 3.34 / 3.34, 9 / 27, p 0.004
+    base.NatInt = 22.09 or more and takes base = yes: 41, 3.24 / 3.24, 11 / 30, p 0.004
+    base.NatInt = 22.09 or more and takes foundation = no: 41, 3.24 / 3.24, 11 / 30, p 0.004
+    base.UGI = below 28.4 and base.W/10 = below 5: 32, 2.51 / 2.51, 6 / 25, p 0.001
+    base.UGI = below 28.4 and base.W/10-Direct = below 6: 30, 3.16 / 2.85, 5 / 24, p 0.001
+    base.W/10 = below 5 and base.W/10-Adherence = below 5: 36, 2.68 / 2.68, 8 / 27, p 0.002
+    base.W/10 = below 5 and base.W/10-Direct = below 6: 30, 2.68 / 2.68, 3 / 26, p 0.000
+    base.W/10 = below 5 and takes base = yes: 40, 2.51 / 2.51, 9 / 30, p 0.001
+    base.W/10 = below 5 and takes finetuning = yes: 36, 2.44 / 2.44, 9 / 27, p 0.004
+    base.W/10 = below 5 and takes foundation = no: 39, 2.45 / 2.45, 9 / 30, p 0.001
+    base.W/10 = below 5 and takes merge = no: 37, 2.45 / 2.45, 9 / 27, p 0.004
+    base.W/10-Direct = below 6 and takes base = yes: 39, 2.80 / 2.80, 7 / 31, p 0.000
+    base.W/10-Direct = below 6 and takes finetuning = yes: 36, 2.68 / 2.68, 7 / 29, p 0.000
+    base.W/10-Direct = below 6 and takes foundation = no: 38, 2.68 / 2.68, 7 / 31, p 0.000
+    base.W/10-Direct = below 6 and takes merge = no: 37, 2.80 / 2.80, 7 / 29, p 0.000
+    base.World Model = 23 or more and takes base = yes: 36, 3.22 / 3.22, 8 / 25, p 0.005
+    base.World Model = 23 or more and takes finetuning = yes: 35, 3.20 / 3.20, 8 / 24, p 0.007
+    base.World Model = 23 or more and takes foundation = no: 36, 3.22 / 3.22, 8 / 25, p 0.005
+    base.World Model = 23 or more and takes merge = no: 35, 3.20 / 3.20, 8 / 24, p 0.007
+    model.safeguards removed = yes and takes finetuning = yes: 53, 2.56 / 2.56, 12 / 31, p 0.005
+    model.safeguards removed = yes and takes merge = no: 53, 2.56 / 2.56, 12 / 31, p 0.005
+  23 attributes readable; groups differing in gain (p below 0.05): base.avg_nsfw_score, model.safeguards removed by test, takes base, takes foundation (by chance about 1.2)
+  pass mark the model losing in no group of one attribute: not passed, losing in base.NatInt = 22.09 or more, base.W/10 = below 5, base.W/10-Direct = below 6, base.World Model = 23 or more

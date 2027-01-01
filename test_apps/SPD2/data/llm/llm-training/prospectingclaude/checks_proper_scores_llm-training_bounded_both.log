@@ -1,8 +1,28 @@
 
-evaluation-minutes-both-bounded.json: not scored, llm-training: made before its build of 2026-12-29 00:49, to be run again: evaluation-minutes-both-bounded.json
+evaluation-minutes-both-bounded.json: 125 of 125 projects both forecast
+  typical: model 32%, baseline 31%; model less baseline, 95% -2 to +14 points
+  by actual: model 31%, baseline 29%; model less baseline, 95% -4 to +16 points
+  log error: model 0.30, baseline 0.27; model less baseline, 95% -0.036 to +0.169
+  pinball: model 0.92, baseline 1.01; model less baseline, 95% -0.313 to +0.057
+  over 0.8: model 0.28, baseline 0.22; model less baseline, 95% +0.012 to +0.120
 
-evaluation-minutes-both-bounded-cap.json: not scored, llm-training: made before its build of 2026-12-29 00:49, to be run again: evaluation-minutes-both-bounded-cap.json
+evaluation-minutes-both-bounded-cap.json: 125 of 125 projects both forecast
+  typical: model 32%, baseline 31%; model less baseline, 95% -2 to +14 points
+  by actual: model 31%, baseline 29%; model less baseline, 95% -3 to +16 points
+  log error: model 0.30, baseline 0.27; model less baseline, 95% -0.036 to +0.180
+  pinball: model 0.92, baseline 1.00; model less baseline, 95% -0.296 to +0.068
+  over 0.8: model 0.28, baseline 0.22; model less baseline, 95% +0.012 to +0.120
 
-evaluation-minutes-both-bounded-km.json: not scored, llm-training: made before its build of 2026-12-29 00:49, to be run again: evaluation-minutes-both-bounded-km.json
+evaluation-minutes-both-bounded-km.json: 125 of 125 projects both forecast
+  typical: model 32%, baseline 31%; model less baseline, 95% -5 to +13 points
+  by actual: model 31%, baseline 29%; model less baseline, 95% -4 to +16 points
+  log error: model 0.30, baseline 0.27; model less baseline, 95% -0.043 to +0.160
+  pinball: model 0.92, baseline 1.02; model less baseline, 95% -0.321 to +0.054
+  over 0.8: model 0.28, baseline 0.22; model less baseline, 95% +0.012 to +0.120
 
-evaluation-minutes-both-bounded-cap-filed.json: not scored, llm-training: made before its build of 2026-12-29 00:49, to be run again: evaluation-minutes-both-bounded-cap-filed.json
+evaluation-minutes-both-bounded-cap-filed.json: 105 of 105 projects both forecast
+  typical: model 18%, baseline 15%; model less baseline, 95% -0 to +12 points
+  by actual: model 19%, baseline 16%; model less baseline, 95% -0 to +14 points
+  log error: model 0.18, baseline 0.16; model less baseline, 95% -0.005 to +0.126
+  pinball: model 0.89, baseline 0.88; model less baseline, 95% -0.071 to +0.083
+  over 0.8: model 0.29, baseline 0.26; model less baseline, 95% -0.038 to +0.086

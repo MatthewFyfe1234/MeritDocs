@@ -1,0 +1,16 @@
+taipei days: 2004 terms forecast at the start, the chance of meeting the term against whether it was met; Brier, model | base rate (skill); flagged at r 0.8, the forecast past the term
+  all (n 2004, met 70%, mean chance 80%): Brier 0.182 | 0.161 (skill -0.13); flagged 487, missed 69%; not flagged 1517, missed 18%
+    calibration, chance against met: 0.0-0.2: 0.02 against 0.20 (258) | 0.2-0.4: 0.29 against 0.33 (51) | 0.4-0.6: 0.51 against 0.31 (61) | 0.6-0.8: 0.72 against 0.56 (117) | 0.8-1.0: 0.97 against 0.82 (1517)
+  0 to 12 months allowed (n 200, met 12%, mean chance 15%): Brier 0.147 | 0.121 (skill -0.21); flagged 178, missed 92%; not flagged 22, missed 64%
+    calibration, chance against met: 0.0-0.2: 0.01 against 0.07 (161) | 0.2-0.4: 0.27 against 0.00 (6) | 0.4-0.6: 0.49 against 0.30 (10) | 0.6-0.8: 0.67 against 0.00 (1) | 0.8-1.0: 1.00 against 0.36 (22)
+  13 to 24 months allowed (n 431, met 47%, mean chance 65%): Brier 0.295 | 0.270 (skill -0.09); flagged 229, missed 66%; not flagged 202, missed 39%
+    calibration, chance against met: 0.0-0.2: 0.04 against 0.23 (71) | 0.2-0.4: 0.30 against 0.35 (40) | 0.4-0.6: 0.51 against 0.24 (45) | 0.6-0.8: 0.71 against 0.49 (73) | 0.8-1.0: 0.94 against 0.61 (202)
+  25 to 36 months allowed (n 644, met 79%, mean chance 92%): Brier 0.202 | 0.170 (skill -0.19); flagged 57, missed 32%; not flagged 587, missed 20%
+    calibration, chance against met: 0.0-0.2: 0.02 against 0.92 (13) | 0.2-0.4: 0.30 against 0.50 (4) | 0.4-0.6: 0.56 against 0.67 (3) | 0.6-0.8: 0.74 against 0.62 (37) | 0.8-1.0: 0.96 against 0.80 (587)
+  37 to 1000000 months allowed (n 729, met 91%, mean chance 97%): Brier 0.106 | 0.100 (skill -0.07); flagged 23, missed 9%; not flagged 706, missed 9%
+    calibration, chance against met: 0.0-0.2: 0.03 against 0.85 (13) | 0.2-0.4: 0.20 against 1.00 (1) | 0.4-0.6: 0.49 against 1.00 (3) | 0.6-0.8: 0.76 against 1.00 (6) | 0.8-1.0: 0.99 against 0.91 (706)
+  paced, all (n 1945): the log actual on the log term, the forecast held, slope 0.47 (0.38 to 0.56); 1 the term sets the time, 0 it moves nothing
+  paced, 0 to 12 months allowed (n 199): the log actual on the log term, the forecast held, slope 0.47 (0.29 to 0.64); 1 the term sets the time, 0 it moves nothing
+  paced, 13 to 24 months allowed (n 420): the log actual on the log term, the forecast held, slope 0.01 (-0.21 to 0.21); 1 the term sets the time, 0 it moves nothing
+  paced, 25 to 36 months allowed (n 630): the log actual on the log term, the forecast held, slope 0.73 (0.41 to 1.01); 1 the term sets the time, 0 it moves nothing
+  paced, 37 to 1000000 months allowed (n 696): the log actual on the log term, the forecast held, slope 0.59 (0.47 to 0.70); 1 the term sets the time, 0 it moves nothing

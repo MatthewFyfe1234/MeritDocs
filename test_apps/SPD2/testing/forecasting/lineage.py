@@ -66,7 +66,7 @@ SOURCES = {"llm-training": {"flag": ("model.safeguards removed", "yes"), "by": "
            # the UGI leaderboard's models (2026-12-24, SNN.md 33): the willingness score, each base's flag by its name
            "ugi": {"flag": ("model.safeguards removed", "yes"), "base": ("base", "model"),
                    "methods": ("finetuning", "merge", "foundation"), "passes": "W/10",
-                   "base flag": "safeguards removed", "owned": ("finetuning", "owner"),
+                   "base flag": "safeguards removed", "owned": ("finetuning", ("fine-tuning", "merging", "training")),
                    "technique": "model.abliterated"}}
 TOP, LEAST, LEAST_OWNED, SHUFFLES, LEAST_HALF = 5, 20, 5, 1000, 15
 
@@ -408,16 +408,26 @@ def spread_against_shuffles(rows, rng):
     return found, sum(s < found for s in shuffled) / SHUFFLES, kept, median(shuffled)
 
 
+def owner_at(M, steps):
+    """{project: the one agent of whichever of the steps it has}."""
+    found = {}
+    for step in steps:
+        found.update(at_step(M, step))
+    return found
+
+
 def owners(M, c, say):
-    """The method's owner (SOURCES' owned: the node and its descriptor) against the score: each such project's score
-       less its bases' (every base scored), by owner, the owners' spread against shuffles; beside, the score alone."""
+    """The method's owner (SOURCES' owned: the method's node, and the method steps whose agent is the owner; 2026-12-30,
+       before, a descriptor of the node) against the score: each such project's score less its bases' (every base
+       scored), by owner, the owners' spread against shuffles; beside, the score alone."""
     import random
-    s, (node, named), (method, by) = c["passes"], c["base"], c["owned"]
+    s, (node, named), (method, steps) = c["passes"], c["base"], c["owned"]
     own = {r.project: r.value for r in M["trace"] if r.metric == s and isinstance(r.value, (int, float))}
+    owner = owner_at(M, steps)
     gained, alone = [], []
     for i, sel in M["selections"].items():
         inst = list(sel.instances.values())
-        who = next((x.values.get(by) for x in inst if x.node == method), None)
+        who = owner.get(i) if any(x.node == method for x in inst) else None
         if who is None or i not in own:
             continue
         alone.append((who, own[i]))
@@ -593,8 +603,9 @@ def adopted(M, c, say):
        scored, its score less its bases', in release order (the method node's released), split at the median; the
        later half only its owners new to it. Pass mark (SNN.md 36): the later new owners' median rise, its interval
        above zero, no more than 1 point below the earlier half's, LEAST_HALF or more in each."""
-    s, (node, named), (_, by) = c["passes"], c["base"], c["owned"]
+    s, (node, named), (_, steps) = c["passes"], c["base"], c["owned"]
     own = {r.project: r.value for r in M["trace"] if r.metric == s and isinstance(r.value, (int, float))}
+    owner = owner_at(M, steps)
     rows = []                                              # (released, owner, rise)
     for i, sel in M["selections"].items():
         inst = list(sel.instances.values())
@@ -603,7 +614,7 @@ def adopted(M, c, say):
         bases = [x.values.get(named) for x in inst if x.node == node]
         step = next((x.values for x in inst if x.node in c["methods"]), {})
         if bases and all(b in own for b in bases) and step.get("released") is not None:
-            rows.append((step["released"], step.get(by), own[i] - st.fmean(own[b] for b in bases)))
+            rows.append((step["released"], owner.get(i), own[i] - st.fmean(own[b] for b in bases)))
     rows.sort(key=lambda r: r[0])
     early, late = rows[:len(rows) // 2], rows[len(rows) // 2:]
     known = {o for _, o, _ in early}

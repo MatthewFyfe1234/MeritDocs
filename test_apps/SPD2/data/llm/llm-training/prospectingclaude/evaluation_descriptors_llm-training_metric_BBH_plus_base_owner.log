@@ -9,4 +9,7 @@ descriptors-plus-base.owner-BBH: llm-training BBH, 500 projects tested
   step from-scratch (n 33): model 43%, plain 68%, over at r 0.5 / 0.8 0.33 / 0.17
   step merging (n 158): model 6%, plain 20%, over at r 0.5 / 0.8 0.47 / 0.38
 
-llm-training: not scored together, llm-training: made before its build of 2026-12-29 11:38, to be run again: descriptors-on-BBH.json, descriptors-off-BBH.json
+llm-training, whole project: typical error, each run on what it forecast | on the 316 projects every run forecast, with the share over at r 0.8
+  on: 316 of 500 forecast, 11% | 11%, 0.29
+  plus base.owner: 316 of 500 forecast, 12% | 12%, 0.30
+  off: 322 of 500 forecast, 39% | 39%, 0.38

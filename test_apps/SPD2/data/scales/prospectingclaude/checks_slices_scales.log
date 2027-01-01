@@ -1,0 +1,56 @@
+scales duration: 345 projects forecast by both in evaluation-duration.json; ratio error model 72%, baseline 75%, closer 145, further 174, p 0.117
+  by one attribute, the groups of 30 or more: n, ratio error model / baseline, closer / further, p; the attribute's spread of gains against 200 shuffles
+    notice.manner (groups differ p 0.189):
+      Summons: 197, 77% / 73%, 86 / 103, p 0.244
+      Waiver: 39, 50% / 53%, 22 / 17, p 0.522
+    resolution.case type (groups differ p 0.085):
+      Consumer credit: 86, 66% / 63%, 33 / 44, p 0.254
+      ERISA: 86, 96% / 86%, 40 / 46, p 0.590
+      Employment: 46, 71% / 74%, 18 / 24, p 0.441
+      Contract: 45, 58% / 67%, 20 / 22, p 0.878
+      Other civil rights: 45, 67% / 95%, 18 / 18, p 1.000
+      Fair labor standards: 37, 86% / 81%, 16 / 20, p 0.618
+    resolution.jury demand (groups differ p 0.791):
+      None: 161, 90% / 87%, 73 / 77, p 0.807
+      Plaintiff: 117, 68% / 71%, 44 / 58, p 0.198
+      Both: 61, 61% / 52%, 25 / 36, p 0.200
+    resolution.sub-category (groups differ p 0.104):
+      480 Consumer Credit: 86, 66% / 63%, 33 / 44, p 0.254
+      791 Employee Retirement Income Security Act: 86, 96% / 86%, 40 / 46, p 0.590
+      442 Employment: 46, 71% / 74%, 18 / 24, p 0.441
+      190 Other Contract: 45, 58% / 67%, 20 / 22, p 0.878
+      440 Other Civil Rights: 45, 67% / 95%, 18 / 18, p 1.000
+      710 Fair Labor Standards Act: 37, 86% / 81%, 16 / 20, p 0.618
+    takes answered (groups differ p 0.015):
+      no: 196, 72% / 83%, 90 / 83, p 0.648
+      yes: 149, 71% / 63%, 55 / 91, p 0.004  LOSES
+    takes conference (groups differ p 0.020):
+      no: 311, 77% / 77%, 126 / 159, p 0.058
+      yes: 34, 41% / 50%, 19 / 15, p 0.608
+    takes defence (groups differ p 0.871):
+      yes: 178, 72% / 73%, 75 / 100, p 0.069
+      no: 167, 72% / 75%, 70 / 74, p 0.803
+    takes dismissal-motion (groups differ p 0.005):
+      no: 306, 72% / 72%, 120 / 160, p 0.020
+      yes: 39, 69% / 98%, 25 / 14, p 0.108
+    takes notice (groups differ p 0.552):
+      yes: 236, 69% / 70%, 108 / 120, p 0.466
+      no: 109, 92% / 91%, 37 / 54, p 0.093
+    takes plaintiff (groups differ p 0.294):
+      yes: 242, 68% / 70%, 112 / 122, p 0.556
+      no: 103, 93% / 91%, 33 / 52, p 0.050
+    takes settlement-concern (groups differ p 0.040):
+      no: 311, 77% / 77%, 126 / 159, p 0.058
+      yes: 34, 41% / 50%, 19 / 15, p 0.608
+  by two attributes: 183 cells of 30 or more, the model losing in 9
+    takes answered = yes and takes conference = no: 120, 85% / 72%, 39 / 78, p 0.000
+    takes answered = yes and takes defence = yes: 149, 71% / 63%, 55 / 91, p 0.004
+    takes answered = yes and takes dismissal-motion = no: 139, 76% / 69%, 50 / 86, p 0.003
+    takes answered = yes and takes notice = yes: 113, 77% / 69%, 41 / 71, p 0.006
+    takes answered = yes and takes plaintiff = yes: 114, 76% / 66%, 41 / 72, p 0.005
+    takes answered = yes and takes settlement-concern = no: 120, 85% / 72%, 39 / 78, p 0.000
+    takes conference = no and takes dismissal-motion = no: 275, 80% / 74%, 103 / 146, p 0.008
+    takes defence = yes and takes dismissal-motion = no: 139, 76% / 69%, 50 / 86, p 0.003
+    takes dismissal-motion = no and takes settlement-concern = no: 275, 80% / 74%, 103 / 146, p 0.008
+  11 attributes readable; groups differing in gain (p below 0.05): takes answered, takes conference, takes dismissal-motion, takes settlement-concern (by chance about 0.6)
+  pass mark the model losing in no group of one attribute: not passed, losing in takes answered = yes

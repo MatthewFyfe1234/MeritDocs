@@ -1,0 +1,10 @@
+cincinnati-fleet days: 2875 terms forecast at the start, the chance of meeting the term against whether it was met; Brier, model | base rate (skill); flagged at r 0.8, the forecast past the term
+  all (n 2875, met 55%, mean chance 49%): Brier 0.266 | 0.248 (skill -0.07); flagged 2506, missed 47%; not flagged 369, missed 27%
+    calibration, chance against met: 0.0-0.2: 0.08 against 0.37 (473) | 0.2-0.4: 0.31 against 0.53 (603) | 0.4-0.6: 0.50 against 0.54 (754) | 0.6-0.8: 0.69 against 0.61 (676) | 0.8-1.0: 0.91 against 0.73 (369)
+  priority 1: 3, too few
+  priority 2: 1, too few
+  priority 3 (n 2868, met 55%, mean chance 49%): Brier 0.266 | 0.248 (skill -0.07); flagged 2500, missed 47%; not flagged 368, missed 27%
+    calibration, chance against met: 0.0-0.2: 0.08 against 0.37 (471) | 0.2-0.4: 0.31 against 0.54 (600) | 0.4-0.6: 0.50 against 0.54 (753) | 0.6-0.8: 0.69 against 0.61 (676) | 0.8-1.0: 0.91 against 0.73 (368)
+  priority 4: 3, too few
+  paced, all (n 1638): the log actual on the log term, the forecast held, slope 0.05 (-3.09 to 0.87); 1 the term sets the time, 0 it moves nothing
+  paced, priority 3 (n 1634): the log actual on the log term, the forecast held, slope 0.05 (-2.84 to 0.88); 1 the term sets the time, 0 it moves nothing

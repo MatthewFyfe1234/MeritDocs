@@ -1,4 +1,4 @@
-run as: py -m testing.forecasting.unfolding_others llm-training, 2026-12-29 12:25
+run as: py -m testing.forecasting.unfolding_others llm-training, 2026-12-30 22:19
 llm-training minutes: the amount still to come after k steps done, typical error (median |actual -
 forecast| / forecast at r 0.5) and share over the forecast at r 0.8 (nominal 0.20); n checkpoints.
   left out: 0 projects whose steps overlapped (2247 kept); the whole-project forecast exhausted (no sample beyond the amount spent, scored as nothing still to come, a miss) at 0 checkpoints

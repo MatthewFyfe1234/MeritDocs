@@ -19,19 +19,12 @@ export function Discussion() {
         the trace. Other parts of the management role are distributed across the model, as work is offered as
         contracts to eligible agents and progress read against the forecasts as each step completes.
       </p>
-      <p>
-        <strong>Artificial immunity</strong> follows from keeping dormant units and records, as the immune system keeps memory
-        cells for what it has met. When context changes, production loses knowledge, which it rebuilds at cost when
-        earlier conditions return, as with clients&rsquo; priorities swinging back, a supply that resumes, a
-        season, a material revived or a regulation reversed. In the network a returning condition is forecast from what was
-        learned before, so optimising for present conditions does not narrow what it can deliver.      </p>
       <p className="paper-todo">
-        <strong>Recursive self-improvement</strong> becomes governable where a process produces the agents that take
-        part in it. Improving the process is part of the work, a change may be kept only on its record against the
-        incumbent, and artificial agents are compared with people at the same step. Where a process produces such
-        agents, as in the production of language models (Section 4.2), the network improves the agents that improve
-        it. Each improvement is attributed, the choice between them answers to priorities the public can set, and
-        what falls out of use is kept, so a turn can be reversed.
+        <strong>Recursive self-improvement</strong> becomes governable within a system weighed on several metrics,
+        driven by the resolved priorities of the human parties to it.<span className="paper-todo"> SNN is safe by construction: it is a
+        white box, forecasting rather than acting, its forecasts checked against the records as they arrive, and
+        innovation is rewarded only as it serves explicit priorities set by those parties; and where artificial agents propose changes to it, each is adopted only on its record, a
+        statistical counterpart to guaranteed safe AI&rsquo;s proofs against a formal model <Cite id="dalrymple2024" />.</span>
       </p>
       <p>
         <strong>The breadth of application</strong> extends as far as parties share enough metrics and descriptors to be compared. Firms
@@ -59,6 +52,13 @@ export function Discussion() {
         <strong>Integrity of records</strong> should rest on sources independent of the agent&rsquo;s own account, such
         as telemetry, metered materials or the handoff of a product. Records wrong but consistent within a project can be checked across projects, against an
         agent&rsquo;s working hours or pay.
+      </p>
+      <p>
+        <strong>Artificial immunity</strong> follows from pruning only selectively, as the immune system keeps memory
+        cells for what it has met. As conditions and contexts change, earlier knowledge fades, and is rebuilt at cost when
+        they return, as with clients&rsquo; priorities swinging back, a supply that resumes, a season, a tool brought
+        back, a material revived or a regulation reversed. In the network, whatever returns is forecast from what was
+        learned before, so adapting to the present does not erase the past.
       </p>
       <p>
         <strong>Storage and search</strong> grow with the network, since keeping every unit costs storage and

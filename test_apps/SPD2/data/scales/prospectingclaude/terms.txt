@@ -1,0 +1,12 @@
+scales duration: 210 terms forecast at the start, the chance of meeting the term against whether it was met; Brier, model | base rate (skill); flagged at r 0.8, the forecast past the term
+  all (n 210, met 79%, mean chance 58%): Brier 0.348 | 0.171 (skill -1.03); flagged 139, missed 19%; not flagged 71, missed 27%
+    calibration, chance against met: 0.0-0.2: 0.06 against 0.82 (40) | 0.2-0.4: 0.30 against 0.82 (22) | 0.4-0.6: 0.49 against 0.82 (44) | 0.6-0.8: 0.68 against 0.79 (33) | 0.8-1.0: 0.95 against 0.73 (71)
+  mtd-response, as first set (n 178, met 79%, mean chance 56%): Brier 0.350 | 0.167 (skill -1.09); flagged 123, missed 20%; not flagged 55, missed 24%
+    calibration, chance against met: 0.0-0.2: 0.07 against 0.83 (35) | 0.2-0.4: 0.30 against 0.84 (19) | 0.4-0.6: 0.49 against 0.81 (42) | 0.6-0.8: 0.67 against 0.74 (27) | 0.8-1.0: 0.96 against 0.76 (55)
+  mtd-response, re-set: 15, too few
+  sj-reply, as first set: 2, too few
+  sj-reply, re-set: 1, too few
+  sj-response, as first set: 8, too few
+  sj-response, re-set: 6, too few
+  paced, all (n 206): the log actual on the log term, the forecast held, slope 0.94 (0.84 to 1.04); 1 the term sets the time, 0 it moves nothing
+  paced, mtd-response, as first set (n 174): the log actual on the log term, the forecast held, slope 1.01 (0.96 to 1.05); 1 the term sets the time, 0 it moves nothing

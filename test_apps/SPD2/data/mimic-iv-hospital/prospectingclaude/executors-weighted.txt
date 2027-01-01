@@ -1,4 +1,4 @@
-run as: py -m testing.agents.executors mimic-iv-hospital duration general-physician-general-medicine-2,general-physician-general-medicine-5,emergency-physician-emergency-medicine-5,haematologist-haematology-oncology-2,psychiatrist-psychiatry-addiction-2,intensivist-critical-care-5,neurologist-neurology-4,critical-care-nurse-critical-care-3 150 1500, 2026-12-29 04:41
+run as: py -m testing.agents.executors mimic-iv-hospital duration general-physician-general-medicine-2,general-physician-general-medicine-5,emergency-physician-emergency-medicine-5,haematologist-haematology-oncology-2,psychiatrist-psychiatry-addiction-2,intensivist-critical-care-5,neurologist-neurology-4,critical-care-nurse-critical-care-3 150 1500, 2026-12-30 00:37
 
 mimic-iv-hospital general-physician-general-medicine-2 duration
   agent's past records 0-5: pooled 0.60 (0.11, n 88) | own 0.62 (0.52, n 88) | both 0.60 (0.11, n 88) | w5 0.52 (0.14, n 88) | w20 0.54 (0.10, n 88) | w50 0.55 (0.10, n 88)

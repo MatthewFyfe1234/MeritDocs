@@ -1,0 +1,26 @@
+sf-buildings days, permit.use: 4 groups of 30 or more among the 442 projects of descriptors-on-days.json, 406 projects; each forecast with its group's records out of the past
+
+group-out-permit.use-days: sf-buildings days, 406 projects tested
+  whole project: model 82%, baseline 92%, scored on 403 (forecast: model 406, baseline 403, both 403)
+  over at r 0.5 (nominal 0.50): model 0.66, baseline 0.73
+  over at r 0.8 (nominal 0.20): model 0.51, baseline 0.55
+  over at r 0.9 (nominal 0.10): model 0.43, baseline 0.48
+  step close (n 102): model 81%, plain 82%, over at r 0.5 / 0.8 0.50 / 0.29
+  step final (n 406): model 97%, plain 133%, over at r 0.5 / 0.8 0.67 / 0.51
+  step foundation (n 40): model 75%, plain 73%, over at r 0.5 / 0.8 0.65 / 0.45
+  step frame (n 131): model 70%, plain 79%, over at r 0.5 / 0.8 0.56 / 0.34
+  step review (n 406): model 100%, plain inf%, over at r 0.5 / 0.8 0.52 / 0.24
+  step start (n 11): model 209%, plain 195%, over at r 0.5 / 0.8 0.73 / 0.55
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check model: exceeded at r 0.8 in 0.51
+      check baseline: exceeded at r 0.8 in 0.55
+
+sf-buildings days, permit.use, on the 393 projects both runs forecast:
+  ordinary: model 134%, baseline 145%; the model closer on 215, further on 178, p 0.069
+  its group unseen: model 126%, baseline 147%; the model closer on 229, further on 164, p 0.001
+  by group, its group unseen, n: ratio error model / baseline (ordinary model)
+    1 family dwelling, 171: 137% / 151% (137%)
+    apartments, 126: 120% / 151% (138%)
+    2 family dwelling, 57: 200% / 160% (197%)
+    office, 39: 113% / 87% (75%)
+  pass mark the model closer on more, p 0.05 or below, its group unseen: passed

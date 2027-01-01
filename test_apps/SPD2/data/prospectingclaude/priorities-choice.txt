@@ -18,7 +18,7 @@ nyc-trees: 29 agents at a step (29 agents, 1 steps), days and cost; lower is bet
   weight 0.00 on days: delivered days -22% (-50% to +22%), forecast -22%; cost +0% (+0% to +0%), forecast +0%; 43% of them chosen at even weights too
   directed: days when chosen by it over when chosen by cost -34% (-61% to +1%); cost when chosen by it over when chosen by days +0% (-0% to +0%)
 
-== sf-buildings  (made 2026-12-29 10:14)
+== sf-buildings  (made 2026-12-29 22:43)
 sf-buildings: 304 agents at a step (214 agents, 4 steps), days and outcome; lower is better on both, 95% intervals
   together: days in one half against outcome in the other -0.03 (-0.13 to +0.06)
   weight 1.00 on days: delivered days -23% (-35% to -9%), forecast -31%; outcome -1.2 points (-3.9 points to +2.1 points), forecast -10%; 36% of them chosen at even weights too
@@ -64,7 +64,7 @@ hot: 28 agents at a step (25 agents, 2 steps), work and outcome; lower is better
   weight 0.00 on work: delivered work +35% (-26% to +144%), forecast +8%; outcome -8.6 points (-16.5 points to -2.7 points), forecast -79%; 100% of them chosen at even weights too
   directed: work when chosen by it over when chosen by outcome -31% (-74% to +69%); outcome when chosen by it over when chosen by work -5.8 points (-20.8 points to +8.2 points)
 
-== moodle  (made 2026-12-29 10:14)
+== moodle  (made 2026-12-29 22:37)
 moodle: 172 agents at a step (77 agents, 4 steps), work and outcome; lower is better on both, 95% intervals
   together: work in one half against outcome in the other +0.02 (-0.12 to +0.16)
   weight 1.00 on work: delivered work -77% (-82% to -70%), forecast -76%; outcome -2.1 points (-8.1 points to +3.2 points), forecast -6%; 73% of them chosen at even weights too
@@ -84,8 +84,21 @@ cincinnati-fleet: 32 agents at a step (18 agents, 2 steps), downtime hours and o
   weight 0.00 on downtime hours: delivered downtime hours -1% (-53% to +56%), forecast +0%; outcome -13.9 points (-29.8 points to -3.1 points), forecast -46%; 100% of them chosen at even weights too
   directed: downtime hours when chosen by it over when chosen by outcome -28% (-61% to +53%); outcome when chosen by it over when chosen by downtime hours -15.9 points (-34.3 points to -2.1 points)
 
-== llm-training  (made 2026-12-29 12:11)
+== llm-training  (made 2026-12-30 22:15)
 llm-training: 17 agents at a step with 10+ and 5+ in the halves, too few
+
+== bpic2012  (made 2026-12-30 19:49)
+bpic2012: 48 agents at a step (36 agents, 4 steps), work and turnaround; lower is better on both, 95% intervals
+  together: work in one half against turnaround in the other +0.11 (-0.10 to +0.31)
+  weight 1.00 on work: delivered work -9% (-37% to +17%), forecast -71%; turnaround -13% (-59% to +121%), forecast +1%; 40% of them chosen at even weights too
+  weight 0.75 on work: delivered work -13% (-35% to +18%), forecast -67%; turnaround +13% (-43% to +125%), forecast -50%; 70% of them chosen at even weights too
+  weight 0.50 on work: delivered work -12% (-36% to +20%), forecast -61%; turnaround +8% (-44% to +129%), forecast -63%; 100% of them chosen at even weights too
+  weight 0.25 on work: delivered work +4% (-27% to +53%), forecast -52%; turnaround -37% (-87% to +210%), forecast -65%; 80% of them chosen at even weights too
+  weight 0.00 on work: delivered work +1% (-25% to +32%), forecast -41%; turnaround -61% (-94% to +48%), forecast -67%; 70% of them chosen at even weights too
+  directed: work when chosen by it over when chosen by turnaround -10% (-38% to +22%); turnaround when chosen by it over when chosen by work -55% (-95% to +100%)
+
+== levy  (made 2026-12-30 19:49)
+levy: 4 agents at a step with 10+ and 5+ in the halves, too few
 
 == taipei own  (made 2026-12-29 10:14)
 taipei: 0 agents at a step with 10+ and 5+ in the halves, too few
@@ -110,10 +123,10 @@ hot, own pull taken out: 28 agents at a step (25 agents, 2 steps), work and outc
   weight 0.00 on work: delivered work +36% (-26% to +150%), forecast +8%; outcome -8.6 points (-16.5 points to -2.7 points), forecast -79%; 100% of them chosen at even weights too
   directed: work when chosen by it over when chosen by outcome -31% (-75% to +82%); outcome when chosen by it over when chosen by work -5.8 points (-20.8 points to +8.2 points)
 
-== mimic-iv-hospital own  (made 2026-12-29 10:25)
+== mimic-iv-hospital own  (made 2026-12-29 22:29)
 mimic-iv-hospital: 19 agents at a step with 10+ and 5+ in the halves, too few
 
-== sf-buildings own  (made 2026-12-29 10:13)
+== sf-buildings own  (made 2026-12-29 22:43)
 sf-buildings, own pull taken out: 304 agents at a step (214 agents, 4 steps), days and outcome; lower is better on both, 95% intervals
   together: days in one half against outcome in the other -0.03 (-0.13 to +0.06)
   weight 1.00 on days: delivered days -23% (-35% to -9%), forecast -31%; outcome -1.2 points (-3.9 points to +2.1 points), forecast -10%; 36% of them chosen at even weights too
@@ -133,7 +146,7 @@ washington, own pull taken out: 259 agents at a step (208 agents, 17 steps), day
   weight 0.00 on days: delivered days -21% (-35% to -7%), forecast -9%; labour hours -4% (-14% to +9%), forecast -17%; 93% of them chosen at even weights too
   directed: days when chosen by it over when chosen by labour hours -1% (-8% to +7%); labour hours when chosen by it over when chosen by days +5% (-3% to +16%)
 
-== moodle own  (made 2026-12-29 10:14)
+== moodle own  (made 2026-12-29 22:37)
 moodle, own pull taken out: 172 agents at a step (77 agents, 4 steps), work and outcome; lower is better on both, 95% intervals
   together: work in one half against outcome in the other +0.02 (-0.11 to +0.16)
   weight 1.00 on work: delivered work -78% (-83% to -70%), forecast -76%; outcome -2.1 points (-8.1 points to +3.2 points), forecast -6%; 73% of them chosen at even weights too
@@ -251,7 +264,7 @@ hot: 28 agents at a step (25 agents, 2 steps), work and outcome; lower is better
   split 10 of 10
   over 10 random halves, median (range): together -0.12 (-0.25 to -0.06); directed, the metric -0.507 (-1.134 to -0.085), the second -0.117 (-0.178 to -0.049) (in its units, below zero the choice by it better)
 
-== mimic-iv-hospital splits 10  (made 2026-12-29 10:13)
+== mimic-iv-hospital splits 10  (made 2026-12-29 22:48)
 mimic-iv-hospital: 19 agents at a step with 10+ and 5+ in the halves, too few
   split 1 of 10
   split 2 of 10
@@ -348,7 +361,7 @@ cincinnati-fleet, own pull taken out: 32 agents at a step (18 agents, 2 steps), 
   weight 0.00 on downtime hours: delivered downtime hours +0% (-53% to +58%), forecast +0%; outcome -13.9 points (-29.8 points to -3.1 points), forecast -46%; 100% of them chosen at even weights too
   directed: downtime hours when chosen by it over when chosen by outcome -30% (-62% to +51%); outcome when chosen by it over when chosen by downtime hours -15.9 points (-34.3 points to -2.1 points)
 
-== llm-training own  (made 2026-12-29 12:11)
+== llm-training own  (made 2026-12-30 22:15)
 llm-training: 17 agents at a step with 10+ and 5+ in the halves, too few
 
 == cincinnati-fleet splits 10  (made 2026-12-29 14:39)
@@ -372,7 +385,7 @@ cincinnati-fleet: 32 agents at a step (18 agents, 2 steps), downtime hours and o
   split 10 of 10
   over 10 random halves, median (range): together +0.05 (-0.11 to +0.12); directed, the metric -0.132 (-0.645 to +0.354), the second -0.151 (-0.188 to -0.080) (in its units, below zero the choice by it better)
 
-== llm-training splits 10  (made 2026-12-29 12:11)
+== llm-training splits 10  (made 2026-12-30 22:18)
 llm-training: 17 agents at a step with 10+ and 5+ in the halves, too few
   split 1 of 10
   split 2 of 10

@@ -283,9 +283,12 @@ def order():
 
 def plan():
     """The step forecasts of DSLIB IT's evaluation, scored apart where every activity's actual duration equals its
-       planned one and where any differs."""
+       planned one and where any differs. With them the plan as a rival (2026-12-30, data/dslib-it/testing-ideas.md,
+       Actuals copied from the plan): the step's planned hours scaled by the other projects' median ratio of actual to
+       planned at the step (as testing.forecasting.plan_paired takes it for the whole project), so whether the copied
+       steps change the methods' ranking is read from the two sets side by side."""
     from importers import import_dslib as D
-    copied = {}
+    copied, plan_of = {}, defaultdict(float)
     for path in sorted(D.SOURCE.glob("*.xlsx")):
         project = path.stem.split(" ")[0]
         if project not in D.PROJECTS:
@@ -297,6 +300,7 @@ def plan():
                 continue
             key = (project, D.slug(a["name"]))
             copied[key] = copied.get(key, True) and abs(planned.get(a["id"], -1) - a["hours"]) < 0.01
+            plan_of[key] += planned.get(a["id"], 0.0)
     print(f"steps of a project: {len(copied)}, every activity's actual as planned in {sum(copied.values())}")
     captured = []
     by_step = evaluation.by_step
@@ -307,12 +311,19 @@ def plan():
         evaluation.by_step = by_step
     steps = captured[-1]
     (results("dslib-it") / "plan-steps.json").write_text(json.dumps(steps, indent=1, default=str), encoding="utf-8")
+    for t in steps:                                      # the scaled plan, one forecast, read at each r alike
+        k = (t["project"], t["step"])
+        ratios = [u["actual"] / plan_of[(u["project"], u["step"])] for u in steps if u["step"] == t["step"]
+                  and u["project"] != t["project"] and plan_of.get((u["project"], u["step"]))]
+        f = plan_of[k] * st.median(ratios) if ratios and plan_of.get(k) else None
+        t["plan"] = {0.5: f, 0.8: f}
     for label, keep in (("as planned", True), ("differs", False)):
         ts = [t for t in steps if copied.get((t["project"], t["step"])) == keep]
-        for kind in ("model", "baseline"):
+        for kind in ("model", "baseline", "plan"):
             errs = [error(t["actual"], t[kind][0.5]) for t in ts if t[kind][0.5] is not None]   # 0 or less a miss
             over = [beyond(t["actual"], t[kind][0.8]) for t in ts if t[kind][0.8] is not None]
-            print(f"  {label}, {kind if kind == 'model' else 'plain'}: n {len(errs)}, typical error "
+            name = {"model": "model", "baseline": "plain", "plan": "scaled plan"}[kind]
+            print(f"  {label}, {name}: n {len(errs)}, typical error "
                   f"{pct(st.median(errs) if errs else None)}, over at r 0.8 "
                   f"{two(sum(over) / len(over) if over else None)}")
     print(f"whole project: model {pct(e['typical']['model'])}, baseline {pct(e['typical']['baseline'])}")

@@ -22,6 +22,7 @@
 - Zack Polansky - green agenda
 - Naomi Klein Astra Taylor. anti-capitalists
 - Gary Stevenson
+- neither bosses nor beaurocrats - Yani Varoufakis
 
 - Ezra Klein: why public projects fail (California high-speed rail), the boundary-costs point; approach him alone, not the abundance movement. Later, once there is a short public essay to point to, or through someone he trusts.
 
@@ -30,6 +31,7 @@
 - Trade unions: whose contribution is seen. TUC and tech-sector unions such as Prospect, through their research staff.
 - Think tanks across the spectrum, so it reads as not picking sides: RSA, Institute for Government (UK); Niskanen, Institute for Progress (US).
 - Builders of the record: the Valueflows community (REA with recipes), open-source project-data groups such as Project Data Analytics (Martin Paver). Could build it, not only read it.
+- Mark Farmer (Cast Consultancy board, CEO until 2025): the Farmer Review (2016), "Modernise or Die"; says construction has not modernised since. The construction story, and SNN's CLT example.
 - Practitioner bodies, where pilots come from: Construction Leadership Council, Institute for Healthcare Improvement, NHS improvement teams.
 - Public research funders: UKRI (ESRC, EPSRC); the Sloan Foundation (US).
 - Early-career researchers in process mining, cooperative economics and operations research: likeliest collaborators.
@@ -63,6 +65,11 @@
 - Stian Westlake (executive chair, ESRC), with Jonathan Haskel (Imperial): institutions lagging an economy of intangibles (Restarting the Future). Heads the funder that would fund TBP's social science.
 - Gregory Dow (Simon Fraser, Governing the Firm): why labour-managed firms are rare, including workers' fear that what they reveal is used against them. The cooperative scale point.
 - Ifeoma Ajunwa (Emory, The Quantified Worker): measurement of workers as control. An ally on measurement that credits rather than controls.
+- Thomas Malone (MIT Sloan, director of the Center for Collective Intelligence): coordination theory and the MIT Process Handbook, cited in all three papers; TBP calls the Handbook the closest precedent for a process commons. Active (2026). Fits SNN too. Start here.
+- Sandy Pentland (now Stanford HAI and Digital Economy Lab): data cooperatives (cited, Hardjono and Pentland). Who holds the record.
+- Sylvie Delacroix (reportedly King's College London, Centre for Data Futures; one source): data trusts (cited, with Neil Lawrence); her work led to the first data trust pilots (2022). Who holds the record. Lawrence (DeepMind Professor, Cambridge; AI@Cam) as a reader.
+- Paul Adler (USC, emeritus): NUMMI and enabling rules, the paper's answer to the Taylorism objection. A reader rather than a collaborator.
+- Eden Medina (head of MIT's STS programme): Project Cybersyn (cited), a story activists know; now works on Chile's dictatorship and repair. A reader.
 - Jerry Muller (Catholic University, The Tyranny of Metrics): attaching reward to metrics invites gaming. A critic to test the Gaming section against, not a lead.
 
 ### Insurance (lead with insurers pricing on claims and averages because they cannot see the work)
@@ -74,6 +81,7 @@
 ### Future of work and the economy (lead with the record, not AI; most of this field is framed by AI)
 
 - Zeynep Ton (MIT Sloan, Good Jobs Institute): good jobs as an operations choice, standardised work with discretion. Close to TBP's mechanism. Start here.
+- Katherine Kellogg (MIT Sloan): algorithmic management as contested control (cited); now on overseeing and implementing AI in organisations. A critic TBP must answer, so lead with what separates TBP from algorithmic management.
 - Institute for the Future of Work (UK, Anna Thomas): transparency and accountability at work, algorithmic management; ran the Pissarides Review (2025). Policy reach.
 - David Autor (MIT, Work of the Future): good jobs and what makes work valuable.
 - Mariana Mazzucato (UCL IIPP): public value, who creates value and who captures it.
@@ -105,6 +113,48 @@
 - Mondragon Corporation: scaled anyway; ask how it handles the visibility of contribution.
 - John Lewis Partnership: employee-owned at scale, with its own democratic structures.
 - Federations: International Cooperative Alliance, CICOPA (worker and producer cooperatives), Co-operatives UK, Employee Ownership Association, US Federation of Worker Cooperatives, Democracy at Work Institute.
+
+### Government and policy (lead with procurement and regulation acting on records rather than claims; names unchecked)
+
+- Public procurement: the Cabinet Office's Government Commercial Function, under the Procurement Act 2023; Crown Commercial Service.
+- Scrutiny: the National Audit Office and the Public Accounts Committee, who report on why public projects overrun.
+- Major projects: the government's major projects authority (the Infrastructure and Projects Authority, reportedly merged into NISTA in 2025; to check).
+- Regulators acting at the step: Health and Safety Executive, Environment Agency; the Building Safety Regulator is under Already building.
+- Parliamentarians across parties with procurement, productivity or work in their briefs, through all-party parliamentary groups.
+
+### Domains of the worked examples (lead with the example in their own domain)
+
+- Agriculture (Fertilise): Rothamsted Research; AHDB, the farm levy board; NFU; Soil Association; farm data cooperatives and agricultural data-sharing groups (to find).
+- Healthcare (Give Drugs): The Health Foundation, The King's Fund, Nuffield Trust; NICE; ICHOM and IHI are listed above.
+
+### Activist organisations and media (lead with what the reader can do; across the spectrum, so it reads as picking no side)
+
+- Campaign and democracy groups: Compass, Unlock Democracy, 38 Degrees; More in Common for research on what unites voters.
+- Climate movements, for the greenwashing point (Environment above for the research side).
+- Independent media and podcasts with activist audiences, on left and right, for interviews once there is a short public essay (Writers below).
+
+### Clients and buyers (lead with buying on records rather than claims)
+
+- Large public clients: Network Rail, National Highways, NHS Supply Chain, local authorities through the Local Government Association.
+- Client groups in construction: the clients' side of the Construction Leadership Council.
+- Private buyers through procurement bodies: the Chartered Institute of Procurement and Supply (CIPS).
+
+### Educators and training bodies (lead with the trace showing what training does to performance)
+
+- Skills England; CITB (construction training levy); City & Guilds; apprenticeship providers.
+- The Open University and further education colleges, which train people already in work.
+
+### Moloch and existential risk (lead with the case below; they have the diagnosis, TBP brings a mechanism, in production)
+
+- **The case.** Humanity can no longer afford to play games. Production is dominated by games between its parties (bidding, negotiating, claims, guarding information), dwarfing the share where work happens. Climate change, nuclear war and biological war are coordination failures of the same kind, and a species that spends its production on games will lose to them. The way out is coordination through the work itself, recorded in shared terms and read by every party. Its AI counterpart, for SNN, is in snn/OUTREACH.md.
+- Daniel Schmachtenberger (Consilience Project, reportedly now under the Civilization Research Institute): rivalrous dynamics times exponential technology as the generator of existential risk; calls for anti-rivalrous systems without a mechanism. Closest fit.
+- Liv Boeree (Win-Win podcast, since 2024): Moloch as coordination failure behind catastrophic risk. A podcast takes pitches; the most reachable.
+- Kristian Rönn (The Darwinian Trap): a book on the same trap; a Win-Win guest.
+- Max Tegmark (MIT, Future of Life Institute): Moloch in the AI race; FLI funds and convenes. Lead with SNN (snn/OUTREACH.md).
+- Allison Duettmann (Foresight Institute): global coordination, "existential hope"; Foresight funds individuals (snn/OUTREACH.md, Grants).
+- Gary Hamel, Michele Zanini (Humanocracy, updated 2025): excess bureaucracy put at $3 trillion a year in the US, $9 trillion across the OECD (their 2017 estimate). The production side, without the stakes.
+- Jim Rutt, Jordan Hall (Game B): leaving the rivalrous "Game A"; current activity unchecked.
+- To check before quoting: Wallis and North (1986), the transaction sector at about half of US GDP by 1970.
 
 ### Funders
 

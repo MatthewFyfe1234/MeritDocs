@@ -12,6 +12,17 @@ descriptors-less-base.MATH-Lvl-5-MATH Lvl 5: llm-training MATH Lvl 5, 500 projec
       check model: exceeded at r 0.8 in 0.63
       check baseline: exceeded at r 0.8 in 0.55
 
-llm-training: not scored together, llm-training: made before its build of 2026-12-29 11:38, to be run again: descriptors-on-MATH Lvl 5.json, descriptors-off-MATH Lvl 5.json
+llm-training, whole project: typical error, each run on what it forecast | on the 316 projects every run forecast, with the share over at r 0.8
+  on: 316 of 500 forecast, 31% | 31%, 0.42
+  less base.MATH Lvl 5: 320 of 500 forecast, 122% | 121%, 0.64
+  off: 322 of 500 forecast, 100% | 100%, 0.57
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check less base.MATH Lvl 5: exceeded at r 0.8 in 0.64
+      check off: exceeded at r 0.8 in 0.57
 
-llm-training: not scored together, llm-training: made before its build of 2026-12-29 11:38, to be run again: descriptors-off-MATH Lvl 5.json
+llm-training, whole project: typical error, each run on what it forecast | on the 320 projects every run forecast, with the share over at r 0.8
+  less base.MATH Lvl 5: 320 of 500 forecast, 122% | 122%, 0.65
+  off: 322 of 500 forecast, 100% | 100%, 0.56
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check less base.MATH Lvl 5: exceeded at r 0.8 in 0.65
+      check off: exceeded at r 0.8 in 0.56

@@ -1,0 +1,17 @@
+llm-training MATH Lvl 5: 1709 projects taking merge, cut from every fold's past
+
+past-without-merge-MATH-Lvl-5: llm-training MATH Lvl 5, 500 projects tested
+  whole project: model 43%, baseline 74%, scored on 145 (forecast: model 267, baseline 145, both 145)
+  over at r 0.5 (nominal 0.50): model 0.65, baseline 0.60
+  over at r 0.8 (nominal 0.20): model 0.47, baseline 0.50
+  over at r 0.9 (nominal 0.10): model 0.36, baseline 0.48
+  step continuing (n 16): model 428%, plain 62%, over at r 0.5 / 0.8 0.75 / 0.38
+  step fine-tuning (n 438): model 40%, plain 106%, over at r 0.5 / 0.8 0.60 / 0.45
+  step from-scratch (n 46): model 76%, plain 71%, over at r 0.5 / 0.8 0.61 / 0.33
+  Checks (scores that may be broken rather than poor; look before writing up):
+      check baseline: exceeded at r 0.8 in 0.50
+  on the 34 projects both forecast, none taking merge: ordinary 2.87 points, without 2.87; the ordinary less the cut +0.00 (+0.00 to +0.00)
+  by fold: merge's share of the past's records of MATH Lvl 5; ordinary / without, n
+    2024 H2: 0.19; 3.55 / 3.55, 32
+    2025 H1: 0.38; 0.88 / 0.88, 2
+  pass mark (SNN.md 69) the interval below +0.25: passed

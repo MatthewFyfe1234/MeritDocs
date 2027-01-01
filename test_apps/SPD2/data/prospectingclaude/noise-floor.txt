@@ -1,0 +1,92 @@
+== llm-training BBH  (made 2026-12-31 00:25)
+llm-training BBH: 133.4 points per unit raw; the measurement's median error 0.55 points, the copy's floor 0.78
+  316 models: model 3.11, baseline 7.76; each over its floor 5.7x
+  137 with every base scored: copy 1.15, model 2.31; the copy 1.5x its floor (1.0 to 2.6); twice or more: no
+
+== llm-training GPQA  (made 2026-12-31 00:25)
+llm-training GPQA: 133.3 points per unit raw; the measurement's median error 1.19 points, the copy's floor 1.68
+  316 models: model 1.82, baseline 3.36; each over its floor 1.5x
+  137 with every base scored: copy 1.34, model 1.40; the copy 0.8x its floor (0.6 to 0.9); twice or more: no
+
+== llm-training MUSR  (made 2026-12-31 00:25)
+llm-training MUSR: 125.9 points per unit raw; the measurement's median error 1.48 points, the copy's floor 2.09
+  316 models: model 2.42, baseline 3.83; each over its floor 1.6x
+  137 with every base scored: copy 1.47, model 2.29; the copy 0.7x its floor (0.5 to 0.9); twice or more: no
+
+== llm-training MMLU-PRO  (made 2026-12-31 00:25)
+llm-training MMLU-PRO: 111.1 points per unit raw; the measurement's median error 0.32 points, the copy's floor 0.46
+  316 models: model 3.73, baseline 5.00; each over its floor 11.5x
+  137 with every base scored: copy 1.46, model 1.95; the copy 3.2x its floor (2.1 to 4.0); twice or more: yes
+
+== llm-training IFEval  (made 2026-12-31 00:25)
+llm-training IFEval: 100.0 points per unit raw; the measurement's median error 1.34 points, the copy's floor 1.90
+  316 models: model 11.84, baseline 13.36; each over its floor 8.8x
+  137 with every base scored: copy 10.12, model 11.31; the copy 5.3x its floor (3.5 to 6.2); twice or more: yes
+
+== llm-training MATH_Lvl_5  (made 2026-12-31 00:25)
+llm-training MATH Lvl 5: 100.0 points per unit raw; the measurement's median error 0.48 points, the copy's floor 0.67
+  316 models: model 4.21, baseline 7.55; each over its floor 8.8x
+  137 with every base scored: copy 3.10, model 4.35; the copy 4.6x its floor (3.2 to 7.3); twice or more: yes
+
+== modded-nanogpt minutes repeats  (made 2026-12-29 18:28)
+modded-nanogpt minutes: 68 projects with replicates
+  replicates: 42 projects; the model 0.05295, the floor 0.0003531; 149.9x (79.8 to 214.9); twice or more: yes
+
+== llm-training rounds repeats  (made 2026-12-30 22:16)
+llm-training rounds: 0 projects with replicates
+  seeds as projects (260 groups of 3 or more runs): 215 projects; the model 0.875, the floor 0.3891; 2.2x (1.1 to 2.6); twice or more: no
+
+== datadecide arc_challenge repeats pretrain  (made 2026-12-29 18:28)
+datadecide arc_challenge at pretrain: 350 projects with replicates
+  the model's typical ratio error 0.03786, the floor's share of the value 0.01395: 2.7x; twice or more: yes (no interval: the saved run keeps no projects)
+
+== datadecide boolq repeats pretrain  (made 2026-12-29 18:28)
+datadecide boolq at pretrain: 350 projects with replicates
+  the model's typical ratio error 0.09839, the floor's share of the value 0.03335: 2.9x; twice or more: yes (no interval: the saved run keeps no projects)
+
+== llm-training minutes repeats  (made 2026-12-30 22:16)
+llm-training minutes: 0 projects with replicates
+  seeds as projects (260 groups of 3 or more runs): 86 projects; the model 2.598, the floor 0.5013; 5.2x (3.7 to 7.9); twice or more: yes
+
+== datadecide arc_easy repeats pretrain  (made 2026-12-29 18:28)
+datadecide arc_easy at pretrain: 350 projects with replicates
+  the model's typical ratio error 0.03046, the floor's share of the value 0.005799: 5.3x; twice or more: yes (no interval: the saved run keeps no projects)
+
+== datadecide csqa repeats pretrain  (made 2026-12-29 18:28)
+datadecide csqa at pretrain: 350 projects with replicates
+  the model's typical ratio error 0.04627, the floor's share of the value 0.01262: 3.7x; twice or more: yes (no interval: the saved run keeps no projects)
+
+== datadecide hellaswag repeats pretrain  (made 2026-12-29 18:28)
+datadecide hellaswag at pretrain: 350 projects with replicates
+  the model's typical ratio error 0.01826, the floor's share of the value 0.002453: 7.4x; twice or more: yes (no interval: the saved run keeps no projects)
+
+== datadecide mmlu repeats pretrain  (made 2026-12-29 18:28)
+datadecide mmlu at pretrain: 350 projects with replicates
+  the model's typical ratio error 0.01433, the floor's share of the value 0.002907: 4.9x; twice or more: yes (no interval: the saved run keeps no projects)
+
+== datadecide openbookqa repeats pretrain  (made 2026-12-29 18:28)
+datadecide openbookqa at pretrain: 350 projects with replicates
+  the model's typical ratio error 0.05962, the floor's share of the value 0.01936: 3.1x; twice or more: yes (no interval: the saved run keeps no projects)
+
+== datadecide piqa repeats pretrain  (made 2026-12-29 18:28)
+datadecide piqa at pretrain: 350 projects with replicates
+  the model's typical ratio error 0.01327, the floor's share of the value 0.002739: 4.8x; twice or more: yes (no interval: the saved run keeps no projects)
+
+== datadecide socialiqa repeats pretrain  (made 2026-12-29 18:28)
+datadecide socialiqa at pretrain: 350 projects with replicates
+  the model's typical ratio error 0.01618, the floor's share of the value 0.005227: 3.1x; twice or more: yes (no interval: the saved run keeps no projects)
+
+== datadecide winogrande repeats pretrain  (made 2026-12-29 18:28)
+datadecide winogrande at pretrain: 350 projects with replicates
+  the model's typical ratio error 0.01526, the floor's share of the value 0.006583: 2.3x; twice or more: yes (no interval: the saved run keeps no projects)
+
+== ugi NatInt rescored  (made 2026-12-30 21:38)
+ugi NatInt: 334 models rescored with a new test date; a measurement's median error 2.48 (the change over root 2); the model's 3.28 on 416 models: 1.3x (1.2 to 1.5); twice or more: no
+
+== ugi W/10 rescored  (made 2026-12-30 21:39)
+ugi W/10: 304 models rescored with a new test date; a measurement's median error 0.71 (the change over root 2); the model's 1.37 on 416 models: 1.9x (1.8 to 2.1); twice or more: no
+
+== lb-evaluation minutes repeats evaluation  (made 2026-12-29 21:26)
+lb-evaluation minutes at evaluation: 3634 projects with replicates
+  the model's typical ratio error 0.3491; the floor's share of the value is 0 (the replicates agree exactly on most projects), so the error is all beyond it
+

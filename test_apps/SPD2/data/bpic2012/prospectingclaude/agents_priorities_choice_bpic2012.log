@@ -1,0 +1,8 @@
+bpic2012: 48 agents at a step (36 agents, 4 steps), work and turnaround; lower is better on both, 95% intervals
+  together: work in one half against turnaround in the other +0.11 (-0.10 to +0.31)
+  weight 1.00 on work: delivered work -9% (-37% to +17%), forecast -71%; turnaround -13% (-59% to +121%), forecast +1%; 40% of them chosen at even weights too
+  weight 0.75 on work: delivered work -13% (-35% to +18%), forecast -67%; turnaround +13% (-43% to +125%), forecast -50%; 70% of them chosen at even weights too
+  weight 0.50 on work: delivered work -12% (-36% to +20%), forecast -61%; turnaround +8% (-44% to +129%), forecast -63%; 100% of them chosen at even weights too
+  weight 0.25 on work: delivered work +4% (-27% to +53%), forecast -52%; turnaround -37% (-87% to +210%), forecast -65%; 80% of them chosen at even weights too
+  weight 0.00 on work: delivered work +1% (-25% to +32%), forecast -41%; turnaround -61% (-94% to +48%), forecast -67%; 70% of them chosen at even weights too
+  directed: work when chosen by it over when chosen by turnaround -10% (-38% to +22%); turnaround when chosen by it over when chosen by work -55% (-95% to +100%)

@@ -1,0 +1,47 @@
+{
+  "jobs": [
+    {
+      "id": "research",
+      "name": "Research"
+    }
+  ],
+  "steps": [
+    {
+      "id": "train",
+      "name": "Train",
+      "job": "research"
+    }
+  ],
+  "arcs": [
+    {
+      "product": "The model",
+      "src": "train",
+      "tgt": null,
+      "basis": "reasoned",
+      "source": "modded-nanogpt: the runs' logs"
+    },
+    {
+      "product": "Checkpoint",
+      "src": "train",
+      "tgt": null,
+      "basis": "reasoned",
+      "source": "modded-nanogpt: the runs' logs"
+    }
+  ],
+  "metrics": [
+    {
+      "name": "minutes",
+      "kind": "numerical",
+      "steps": [
+        "train"
+      ]
+    },
+    {
+      "name": "loss",
+      "kind": "numerical",
+      "steps": [
+        "train"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+llm-training settings: 539 fine-tunes with one base on the leaderboard and a card
+  learning rate, IFEval (n 87): rank correlation with the change -0.35 (-0.57 to -0.11); clear of zero
+  learning rate, BBH (n 87): rank correlation with the change -0.30 (-0.46 to -0.12); clear of zero
+  learning rate, MATH Lvl 5 (n 87): rank correlation with the change -0.11 (-0.34 to +0.13)
+  learning rate, GPQA (n 87): rank correlation with the change +0.07 (-0.16 to +0.30)
+  learning rate, MUSR (n 87): rank correlation with the change -0.27 (-0.47 to -0.04); clear of zero
+  learning rate, MMLU-PRO (n 87): rank correlation with the change +0.41 (+0.21 to +0.58); clear of zero
+  epochs, IFEval (n 85): rank correlation with the change +0.43 (+0.25 to +0.60); clear of zero
+  epochs, BBH (n 85): rank correlation with the change +0.04 (-0.19 to +0.28)
+  epochs, MATH Lvl 5 (n 85): rank correlation with the change +0.37 (+0.17 to +0.57); clear of zero
+  epochs, GPQA (n 85): rank correlation with the change -0.41 (-0.60 to -0.20); clear of zero
+  epochs, MUSR (n 85): rank correlation with the change +0.21 (-0.00 to +0.43)
+  epochs, MMLU-PRO (n 85): rank correlation with the change -0.19 (-0.41 to +0.06)
+pass mark on IFEval, clear of zero: passed

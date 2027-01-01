@@ -1,0 +1,15 @@
+llm-training MMLU-PRO: 1709 projects taking merge, cut from every fold's past
+
+past-without-merge-MMLU-PRO: llm-training MMLU-PRO, 500 projects tested
+  whole project: model 20%, baseline 33%, scored on 145 (forecast: model 267, baseline 145, both 145)
+  over at r 0.5 (nominal 0.50): model 0.50, baseline 0.43
+  over at r 0.8 (nominal 0.20): model 0.30, baseline 0.32
+  over at r 0.9 (nominal 0.10): model 0.22, baseline 0.27
+  step continuing (n 16): model 162%, plain 68%, over at r 0.5 / 0.8 0.75 / 0.25
+  step fine-tuning (n 438): model 22%, plain 57%, over at r 0.5 / 0.8 0.49 / 0.34
+  step from-scratch (n 46): model 60%, plain 86%, over at r 0.5 / 0.8 0.56 / 0.17
+  on the 34 projects both forecast, none taking merge: ordinary 5.30 points, without 5.30; the ordinary less the cut +0.00 (+0.00 to +0.00)
+  by fold: merge's share of the past's records of MMLU-PRO; ordinary / without, n
+    2024 H2: 0.19; 5.80 / 5.80, 32
+    2025 H1: 0.38; 1.55 / 1.55, 2
+  pass mark (SNN.md 69) the interval below +0.25: passed
